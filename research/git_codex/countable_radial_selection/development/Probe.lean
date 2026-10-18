@@ -1,0 +1,9 @@
+import SegmentAvoidance
+#check AffineSubspace.smul_mem
+#check AffineSubspace.smul_vsub_vadd_mem
+#check Nat.rec
+#check Function.update_of_ne
+#check AffineSubspace.vadd_mem_of_mem_direction
+#check AffineSubspace.vsub_mem_direction
+#check subset_affineSpan
+#check Set.mem_insert_iff
