@@ -24,6 +24,13 @@ def cusp (c λ : ℝ) (w : ℝ → ℝ) (x : ℝ × E3) : ℝ × E3 :=
   (height c λ x, (w (height c λ x) / (1 + ‖x.2‖)) • x.2)
 ```
 
+API-verified implementation choice: Mathlib's `univUnitBall` uses
+`z / sqrt (1 + ‖z‖²)`, rather than the rational denominator above. The owner
+may instead choose the explicit denominator `Real.sqrt (1 + ‖x.2‖ ^ 2)`
+in `cusp` to reuse that existing homeomorphism. Record which of these TWO
+concrete formulas is used before the attempt; all four conclusions below
+must hold for that same formula. No abstract chosen chart is allowed.
+
 Prove all of the following from precisely those elementary hypotheses:
 
 ```lean
@@ -54,7 +61,9 @@ For openness/injectivity, first send `(s,z)` to
 `z ↦ z/(1+‖z‖)` into the open unit ball, followed by multiplication by the
 positive continuous width `w(t)`. This is an outline to verify, not a
 supplied proof hypothesis. Existing Mathlib ball homeomorphism and proper
-map APIs should be reused where their literal formulas agree.
+map APIs should be reused where their literal formulas agree. For the
+square-root option use the existing `univUnitBall` formula throughout;
+do not identify the two distinct radial functions.
 
 On the closed halfspace, bounded first output coordinate bounds `‖z‖²`
 and `exp(s)`; together with `s ≥ 0`, this bounds the whole source. Use
