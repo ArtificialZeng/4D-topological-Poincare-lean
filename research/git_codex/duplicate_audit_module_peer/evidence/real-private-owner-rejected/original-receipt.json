@@ -1,0 +1,137 @@
+{
+  "artifacts": [
+    {
+      "path": "AllOwned.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Proof.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "zero-owned-0001.lean",
+      "sha256": "00c59bd0e2c64d5929fcf6abf706e6f546cf5e121e99557afc107aa4ab21c26a"
+    },
+    {
+      "path": "zero-owned-0001.txt",
+      "sha256": "1e2f1e3b91bb85015ac23223f4c383010836f7232c63c788ceddd63cf4b42118"
+    },
+    {
+      "path": "objects/AllOwned.olean",
+      "sha256": "3ced0b0d647ceefd4ea7b93ae3faf2f613dea4955d9526536ee371b78f3d53b9"
+    },
+    {
+      "path": "objects/Proof.olean",
+      "sha256": "ca1d92a23d6e8cd8b4e344ba65606d07b5f3086985d2e5df7d439ac547a5d36d"
+    }
+  ],
+  "base_sha": "fe8e7ff4881f96db0815d757099901549ef05140",
+  "candidate_sha": "ac4b26f0cd3be8264725d41f454e6caa4e50a677",
+  "changed_paths": [
+    "coord/milestones/CX-TEST/first/AllOwned.lean",
+    "coord/milestones/CX-TEST/second/AllOwned.lean",
+    "proofs/Proof.lean"
+  ],
+  "child_environment_policy": "OS allowlist plus constructed LEAN_PATH/Git controls; no inherited API/provider/token variables",
+  "dependency_scope": "Inherited accepted native/research caches; no recursive rebuild or full dependency hash lock; not L3.",
+  "errors": [
+    "Duplicate audit owns declarations or loaded a fallback"
+  ],
+  "gate_elapsed_seconds": 2.5847758339999998,
+  "gate_timeout_seconds": 30,
+  "kernel": {
+    "exit_code": null,
+    "runs": [
+      {
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=8000000",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/worktree/proofs",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/worktree/proofs/Proof.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/objects/Proof.olean"
+        ],
+        "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "log": "Proof.txt",
+        "module": "Proof"
+      },
+      {
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=8000000",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/worktree/coord/milestones/CX-TEST/first",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/worktree/coord/milestones/CX-TEST/first/AllOwned.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/objects/AllOwned.olean"
+        ],
+        "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "log": "AllOwned.txt",
+        "module": "AllOwned"
+      }
+    ],
+    "status": "FAIL"
+  },
+  "objects": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/objects",
+  "outputs_isolated": true,
+  "owner": "codex",
+  "schema": "proof-orchestrator/lean-gate/v1",
+  "source_compiled_from_candidate_worktree": true,
+  "source_plan": [
+    {
+      "log": "Proof.txt",
+      "module": "Proof",
+      "object": "objects/Proof.olean",
+      "source": "proofs/Proof.lean"
+    },
+    {
+      "log": "AllOwned.txt",
+      "module": "AllOwned",
+      "object": "objects/AllOwned.olean",
+      "source": "coord/milestones/CX-TEST/first/AllOwned.lean",
+      "zero_audit": "zero-owned-0001"
+    },
+    {
+      "log": "compile-0002-AllOwned.txt",
+      "module": "AllOwned",
+      "object": "duplicate-objects/0002/AllOwned.olean",
+      "source": "coord/milestones/CX-TEST/second/AllOwned.lean",
+      "zero_audit": "zero-owned-0002"
+    }
+  ],
+  "source_sha256": {
+    "coord/milestones/CX-TEST/first/AllOwned.lean": "d6a534bf9cfd14003a5da1a5504a7905865939ad46421a5b62fa835ad861236b",
+    "coord/milestones/CX-TEST/second/AllOwned.lean": "d6a534bf9cfd14003a5da1a5504a7905865939ad46421a5b62fa835ad861236b",
+    "proofs/Proof.lean": "06b57e932dec9d0fcb621509e2c50e09390d7167a81d3c97b12beafc58b1dcb4"
+  },
+  "sources": [
+    {
+      "module": "Proof",
+      "path": "proofs/Proof.lean",
+      "sha256": "06b57e932dec9d0fcb621509e2c50e09390d7167a81d3c97b12beafc58b1dcb4"
+    },
+    {
+      "module": "AllOwned",
+      "path": "coord/milestones/CX-TEST/first/AllOwned.lean",
+      "sha256": "d6a534bf9cfd14003a5da1a5504a7905865939ad46421a5b62fa835ad861236b"
+    },
+    {
+      "module": "AllOwned",
+      "path": "coord/milestones/CX-TEST/second/AllOwned.lean",
+      "sha256": "d6a534bf9cfd14003a5da1a5504a7905865939ad46421a5b62fa835ad861236b"
+    }
+  ],
+  "status": "FAIL",
+  "task": "CX-TEST",
+  "timeout_scope": "One monotonic deadline for the whole gate, including all source compilations and native audit",
+  "tool": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+  "tool_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "tool_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "trusted_environment_sha256": "be03d8cb439e8006f7a32df14c1a17f3002159c4834a4572d2127056b5593968",
+  "worktree": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-vx3mwkqu/repo/.git/proof-orchestrator/CX-TEST-ets4qp_s/worktree",
+  "worktree_retained": true,
+  "zero_owned_audits": []
+}
