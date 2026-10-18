@@ -1342,3 +1342,30 @@ Verification: official Lean 4.35.0, exit 0; **318** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `58d94af659948374cdbf671884d24b0e771cbd2f957a4a80b3834a1004e67f34`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T111046Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 46. Addendum 40 (round 40): producer contract as a first-class type
+
+Commit **`6dd9ca4f`** makes the remaining geometric obligation a named Lean target:
+
+```lean
+structure LashofTubeAssembly.TubeChartProducer (M : Type*) [TopologicalSpace M] (k : ℕ)
+    (ι : Type*) where
+  chart : ι → TubeChart M k
+  hdisj : ∀ i j, i ≠ j → Disjoint (chart i).T (chart j).T
+  hlf : LocallyFinite fun i => (chart i).T
+
+theorem TubeChartProducer.toGlobalIsotopy (P : TubeChartProducer M k ι) :
+    ∃ Ψ : C(unitInterval × M, M), (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (P.chart i).D)
+```
+
+plus the Euclidean inhabitant `euclideanTubeChartProducer` (the L1 tube), so the contract is
+non-vacuous. Commit **`8a3c13ca`** brings `DS-001-REVIEW-REQUEST.md` and
+`DS-001-FINAL-HANDOFF.md` to the current proof HEAD `6dd9ca4f` (source SHA256
+`60fd17047eacb674f6245d3c7864b9740008a36bd56c177307b47d76a8607bd1`, **340** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/`), adding the
+chart bridge, `TubeChart.ofChart` and the producer contract to the records.
+
+The remaining obligation is now exactly: inhabit `TubeChartProducer M 3 ι` in the 4-manifold
+(L4-b general position + L4-c′ locally flat chart and disc). Everything downstream is proved.
