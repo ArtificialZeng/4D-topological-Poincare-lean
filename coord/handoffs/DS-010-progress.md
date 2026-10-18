@@ -89,3 +89,22 @@ points, with `H` fixing the old ones.
 
 Remaining: the bounded-ball shrink (`u ∘ ball parametrisation`, closure inside the compact
 `u '' closedBall 0 R`) and the terminal theorem with the `M = E4, a = 0, S = {2e₀}` calibration.
+
+## Round 11 update: TERMINAL THEOREM + CALIBRATION COMPILED
+
+Official compile + author audit: **28 owned declarations**, standard three axioms, receipt
+`coord/milestones/DS-010-FINAL/20261018T162921Z`.
+
+* `exists_ball_subset_of_finite`: a finite subset of a cell's range lies in some `ball 0 R`
+  (the bound via `Finset.sup` over `NNReal`).
+* `shrink_cell`: from a cell through a finite set, `u ∘ β` with `β z = R • unitBall z`,
+  `range β = ball 0 R`, hence `closure (range (u ∘ β)) ⊆ u '' closedBall 0 R` is compact.
+* **`exists_precompact_open_cell_containing_finite`**: the contract's terminal statement —
+  `∃ u : E4 → M, IsOpenEmbedding u ∧ (S ∪ {a}) ⊆ range u ∧ IsCompact (closure (range u))`
+  for every finite `S` and `a` in a metric, E4-charted, contractible `M`.
+* `e0`, `twoE0`, `twoE0_ne_zero` and **`calibration`**: the actual `M = E4`, `a = 0`,
+  `S = {2e₀}` instance (both original points in one precompact open cell).
+
+Remaining for the task: the contract's full completion ritual (a NEW empty target prefix, the
+whole-source official compile with the exact command, all-owned stored-declaration audit, exact
+loader/source hashes) and the independent review.  No acceptance is claimed.
