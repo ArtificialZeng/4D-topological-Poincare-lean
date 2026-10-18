@@ -1,0 +1,47 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-CONTRACT",
+  "owner": "claude",
+  "candidate_sha": "14ed1681a1e443137f0fc89f082c6a6293442a43",
+  "base_sha": "89d41817582e35d812804d396d1b6576331cb997",
+  "contract": {
+    "theorem_statement": "-- ScaleJoint.lean\ntheorem continuous_scale₂ : Continuous fun q : ℝ × ℝ => scale q.1 q.2\ntheorem continuousOn_scaleInv₂ : ContinuousOn (fun q : ℝ × ℝ => scaleInv q.1 q.2) {q | 0 < q.1 ∧ q.1 ≤ 1}\ntheorem scale_one (r : ℝ) : scale 1 r = 1;   theorem scaleInv_one (r : ℝ) : scaleInv 1 r = 1\n\n-- FibreContraction.lean  (c : ℂ) (R : ℝ) (ℓ : Real.Angle × ℝ → ℝ) (hR : 0 < R) (hl₀ : 0 < l₀) (hℓ0 : ∀ q, l₀ ≤ ℓ q) (hℓ1 : ∀ q, ℓ q ≤ 1) (hℓ : Continuous ℓ)\ndef fibreNorm (p : Ambient) : ℝ := ‖p.2.2 - c‖ / R\ndef fibreContractionMap (p) : Ambient := (p.1, p.2.1, c + (scale (ℓ (p.1, p.2.1)) (fibreNorm c R p) : ℂ) * (p.2.2 - c))\ndef fibreContraction : Ambient ≃ₜ Ambient        -- inverse with `scaleInv`\ntheorem fibreContraction_fst, fibreContraction_snd_fst (θ, y₁ unchanged)\ntheorem fibreContraction_apply_of_one_le (h : 1 ≤ fibreNorm c R p) : fibreContraction … p = p\ntheorem fibreContraction_apply_of_eq_one (h : ℓ (p.1, p.2.1) = 1) : fibreContraction … p = p\ntheorem fibreNorm_fibreContraction (p) : fibreNorm c R (fibreContraction … p) = profile (ℓ (p.1, p.2.1)) (fibreNorm c R p)\ntheorem norm_sub_fibreContraction_le (p) : ‖(fibreContraction … p).2.2 - c‖ ≤ ‖p.2.2 - c‖\ntheorem norm_sub_fibreContraction_of_le_half (h : fibreNorm c R p ≤ 1/2) : ‖(fibreContraction … p).2.2 - c‖ = ℓ (p.1, p.2.1) * ‖p.2.2 - c‖\ntheorem fibreContraction_mem_solidTorus (hr : ‖c‖ + R ≤ r) (hp : p ∈ solidTorus r) : fibreContraction … p ∈ solidTorus r\ntheorem fibreContraction_apply_of_notMem_solidTorus (hr : ‖c‖ + R ≤ r) (hℓr : ∀ q, r ≤ |q.2| → ℓ q = 1) (hp : p ∉ solidTorus r) : fibreContraction … p = p\n\n-- CircleContraction.lean  (θ₀ : Real.Angle) (y₀ : ℝ) (R₁ R₂ : ℝ) (ℓ : ℂ → ℝ) (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) (hℓ) (hl₀ : 0 < l₀) (hℓ0 : ∀ w, l₀ ≤ ℓ w) (hℓ1 : ∀ w, ℓ w ≤ 1)\ndef cNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (|p.2.1 - y₀| / R₂)\ndef cFactor (p) : ℝ := scale (ℓ p.2.2) (cNorm θ₀ y₀ R₁ R₂ p)\ndef cMap (p) : Ambient := (θ₀ + ((cFactor … p * lift θ₀ p : ℝ) : Real.Angle), y₀ + cFactor … p * (p.2.1 - y₀), p.2.2)\ndef circleContraction (hR₁) (hR₁π) (hR₂) (hℓ) (hl₀) (hℓ0) (hℓ1) : Ambient ≃ₜ Ambient   -- inverse with `scaleInv`; `0 < R₂` is a specification binder\ntheorem circleContraction_snd_snd (p) : (circleContraction … p).2.2 = p.2.2\ntheorem circleContraction_apply_of_one_le (h : 1 ≤ cNorm θ₀ y₀ R₁ R₂ p) : circleContraction … p = p\ntheorem circleContraction_apply_of_eq_one (h : ℓ p.2.2 = 1) : circleContraction … p = p\ntheorem circleContraction_apply_of_mem_plane (h1 : p.1 = θ₀) (h2 : p.2.1 = y₀) : circleContraction … p = p\ntheorem cNorm_circleContraction (p) : cNorm θ₀ y₀ R₁ R₂ (circleContraction … p) = profile (ℓ p.2.2) (cNorm θ₀ y₀ R₁ R₂ p)\ntheorem cFactor_of_le_half (h : cNorm θ₀ y₀ R₁ R₂ p ≤ 1/2) : cFactor … p = ℓ p.2.2\ntheorem lift_circleContraction (p) : lift θ₀ (circleContraction … p) = cFactor … p * lift θ₀ p\ntheorem snd_fst_circleContraction_sub (p) : (circleContraction … p).2.1 - y₀ = cFactor … p * (p.2.1 - y₀)\ntheorem circleContraction_mem_solidTorus (hy₀ : |y₀| ≤ r) (hp : p ∈ solidTorus r) : circleContraction … p ∈ solidTorus r\ntheorem circleContraction_apply_of_notMem_solidTorus (hr : |y₀| + R₂ ≤ r) (hℓr : ∀ w, r ≤ ‖w‖ → ℓ w = 1) (hp : p ∉ solidTorus r) : circleContraction … p = p\n",
+    "mathematical_source": "Freedman 1982 Lemma 8.1 proof (p. 427: 'an unclasping (away from d) followed by an ambient isotopy which may be taken to be the identity near d') and Diagram 8.2 (p. 428: 'ambient isotopy fixed near d ∪ S_{n−1} makes S_n small'). The contractions are the radial piecewise-linear shrink of BoxShrink (CL-003-BOXSHRINK-2) applied to a subset of the coordinates of the standard model, with a contraction factor depending continuously on the other, unchanged coordinates and equal to 1 where nothing should move: fibreContraction scales the complex fibre coordinate towards c on ‖w − c‖ < R with factor ℓ(θ, y₁); circleContraction scales (lift θ, y₁ − y₀) towards (θ₀, y₀) on the box {‖θ − θ₀‖ < R₁, |y₁ − y₀| < R₂} with factor ℓ(w), fixing the plane {θ = θ₀, y₁ = y₀} pointwise; both have explicit inverses (scaleInv at the new norm) and the circle coordinate is handled through the lift with R₁ < π as for boxShrink. New ingredient: joint continuity of the profile family in (l, r) (continuous_scale₂; continuousOn_scaleInv₂ on {0 < l ≤ 1}). Support statements need r ≥ ‖c‖ + R (resp. r ≥ |y₀| + R₂) and the factor equal to 1 for |y₁| ≥ r (resp. ‖w‖ ≥ r). Consumer: CL-003-RELUNCLASP (the relative unclasping of the standard clasped loop fixing a transverse plane). Nothing about the Whitehead loop is proved here.",
+    "dependencies": [
+      "CL-003-BOXSHRINK-2",
+      "CL-003-TWISTS"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-CONTRACT/",
+      "coord/tasks/CL-003-CONTRACT.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+        "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298"
+      },
+      {
+        "path": "research/git_claude/shrinking/BoxShrink.lean",
+        "sha256": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569"
+      },
+      {
+        "path": "research/git_claude/shrinking/ScaleJoint.lean",
+        "sha256": "a6dd7f4e0eb233260f24c7ddd55f520ac5336a9f650c624e0b07c4ee08c2f42c"
+      },
+      {
+        "path": "research/git_claude/shrinking/FibreContraction.lean",
+        "sha256": "cafb7978b29a027be5fbf5de41e5b3481a99b5c0ca0575070811964515b526ec"
+      },
+      {
+        "path": "research/git_claude/shrinking/CircleContraction.lean",
+        "sha256": "f4849d2c9e2ad9a2be0a0bdbcff4dd41fd08a8baf9d72ace96caed30f3d9faba"
+      },
+      {
+        "path": "coord/milestones/CL-003-CONTRACT/20261018T135048Z/AllOwned.lean",
+        "sha256": "e53abc97f52aa2b95ec997935c49eaed10f432c3117893b416d19dcf595bd27e"
+      }
+    ]
+  }
+}

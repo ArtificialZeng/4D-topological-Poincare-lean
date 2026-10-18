@@ -1,0 +1,46 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-STAGEWISE",
+  "owner": "claude",
+  "candidate_sha": "89d41817582e35d812804d396d1b6576331cb997",
+  "base_sha": "ef5fa57fb63d65fc62bc36f7f832c4acdce2ea62",
+  "contract": {
+    "theorem_statement": "theorem shrinksInside_of_stagewise {T : ℕ → Set X} {A : Set X} (hnest : ∀ k, T (k + 1) ⊆ T k) {ρ : ℕ → ℝ}\n    (hρ : Tendsto ρ atTop (𝓝 0))\n    (hT : ∀ k, ∃ g : X ≃ₜ X, (∀ x ∈ A, g x = x) ∧ (∀ x, x ∉ T k → g x = x) ∧\n      (∀ x ∈ T k, g x ∈ connectedComponentIn (T k) x) ∧\n      ∀ x ∈ T (k + 1), ∀ x' ∈ connectedComponentIn (T (k + 1)) x, dist (g x) (g x') ≤ ρ k) :\n    ShrinksInside T A\n\ntheorem shrinksInside_of_stagewise_ball {T : ℕ → Set X} {A : Set X} (hnest : ∀ k, T (k + 1) ⊆ T k) {ρ : ℕ → ℝ}\n    (hρ : Tendsto ρ atTop (𝓝 0))\n    (hT : ∀ k, ∃ g : X ≃ₜ X, (∀ x ∈ A, g x = x) ∧ (∀ x, x ∉ T k → g x = x) ∧\n      (∀ x ∈ T k, g x ∈ connectedComponentIn (T k) x) ∧\n      ∀ x ∈ T (k + 1), ∃ z : X, ∀ x' ∈ connectedComponentIn (T (k + 1)) x, dist (g x') z ≤ ρ k / 2) :\n    ShrinksInside T A\n",
+    "mathematical_source": "Freedman 1982 Theorem 7.4 Addendum B (pp. 423–424) and Lemma 8.1 / Diagram 8.2 (pp. 427–428): the shrinking homeomorphisms are built stage by stage ('ambient isotopy fixed near d ∪ S_{n−1} makes S_n small'). ShrinksInside T A (CL-003-RELNULL-2) follows from per-stage moves g_k (identity on A and outside T k, respecting the components of T k) making the components of T (k+1) ρ k-small with ρ k → 0: for (i, ε) take k ≥ i with ρ k < ε; g_k is supported in T k ⊆ T i and moves points of T k within their components of T k, which lie in their components of T i (connectedComponentIn_mono). Needed because a component meeting a fixed disk d in a disk of radius r cannot be made smaller than 2r by a homeomorphism fixing d (so the single-stage criterion of CL-003-BOXCHART does not apply to Lemma 8.1), while the stage tube radii tend to 0. Trivial mathematics, fixed as the target of the relative stage theorems.",
+    "dependencies": [
+      "CL-003-RELNULL-2"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-STAGEWISE/",
+      "coord/tasks/CL-003-STAGEWISE.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinking.lean",
+        "sha256": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "research/git_claude/shrinking/DefiningSequence.lean",
+        "sha256": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063"
+      },
+      {
+        "path": "research/git_claude/shrinking/Stagewise.lean",
+        "sha256": "2068cd94616d8a1d4e3ca06faf9ea622b0c5101a5a5efd63d76e3eeae7c4a7e4"
+      },
+      {
+        "path": "coord/milestones/CL-003-STAGEWISE/20261018T135031Z/AllOwned.lean",
+        "sha256": "452f2ab92bee6f9c82297d48f7735edbdb2ddce77f76f21b7173a6ce3183b411"
+      }
+    ]
+  }
+}
