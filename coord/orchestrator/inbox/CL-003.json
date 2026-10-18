@@ -1,22 +1,28 @@
 {
-  "schema": "task_proposal",
+  "schema": "proof_submission",
   "version": 1,
   "task_id": "CL-003",
   "owner": "claude",
-  "proposal_sha": "c7516f91a7cc3111b6f3f0d2543275c721dcdf57",
-  "proposal_base_sha": "46c6832ad791180d2692c9564a1fd08bd1ec79e3",
-  "contract_path": "coord/tasks/CL-003.md",
-  "contract_sha256": "761e6830a9c145ab84c505f4cfd3251aac34de04400967633a14453b1242efe4",
+  "candidate_sha": "41d36531cb04d9ea60978fd9f4761e921e773585",
+  "base_sha": "099bbe40bc5387e0d2810de7a13baf3c02783d24",
   "contract": {
     "theorem_statement": "namespace Poincare4D.BingShrinking\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] [CompactSpace Y]\ndef Shrinkable (f : X → Y) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ k : X ≃ₜ X,\n    (∀ x x', f x = f x' → dist (k x) (k x') < ε) ∧ ∀ x, dist (f x) (f (k x)) < ε\ntheorem nearHomeomorphism_iff_shrinkable (f : X → Y) (hf : Continuous f) (hsurj : Function.Surjective f) :\n    NearHomeomorphism f ↔ Shrinkable f\n-- NearHomeomorphism is the canonical Poincare4D.NearHomeomorphism (FiniteShrinking.lean)",
-    "mathematical_source": "Freedman 1982 §7, printed pp. 413-415: Theorem 7.1 (Bing shrinking criterion) in the compact constant-ε form, proved by the Baire category argument on the complete metric space C(X,Y); the proper/majorant form is a later batch. Consumers: CL-004 (§8 Steps 1-3, Stages 1-4 via Theorem 7.2/7.4 which build on this), the compactified §6 route (CL-002), and the canonical FiniteShrinking.NearHomeomorphism results.",
+    "mathematical_source": "Freedman 1982 §7, printed pp. 413-415, Theorem 7.1 (Bing shrinking criterion), compact constant-ε form, proved by Freedman's Baire category argument on the complete metric space of continuous maps. The proper/majorant form is a later batch. Consumers: CL-004 (§8), the compactified §6 route (CL-002), canonical FiniteShrinking.NearHomeomorphism results.",
     "dependencies": [],
     "allowed_paths": [
       "research/git_claude/shrinking/",
+      "coord/milestones/CL-003/",
       "coord/tasks/CL-003.md"
     ],
-    "desired_sources": [
-      "research/git_claude/shrinking/BingShrinking.lean"
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "coord/milestones/CL-003/20261018T050608Z/AllOwned.lean",
+        "sha256": "3b2904c1b887457e10151742b9fcdeb08150ac8ba7851f0a70f50b11faa41447"
+      }
     ]
   }
 }
