@@ -1,0 +1,46 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-004-STARCELL",
+  "owner": "claude",
+  "candidate_sha": "53a228d4195c6f0b3c0727eb7ed0d5e011821ac5",
+  "base_sha": "46d27c8b33c3495a298b6f373330911aeea3f3cb",
+  "contract": {
+    "theorem_statement": "variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [Nontrivial E]\nabbrev Dir (E : Type) [NormedAddCommGroup E] : Type := sphere (0 : E) 1\n\n/-- Polar coordinates `(z, t) ↦ t⁺ • z` as a homeomorphism `Cone (sphere 0 1) ≃ₜ E`. -/\ndef polarHomeomorph : Cone (Dir E) ≃ₜ E\n\n/-- `1` on directions in `W`, `0` elsewhere; upper semicontinuous for closed `W`. -/\ndef coneRadius (W : Set E) (z : Dir E) : ℝ\ntheorem coneRadius_usc {W : Set E} (hW : IsClosed W) : UpperSemicontinuous (coneRadius W)\n\ntheorem polar_image_closedStar_coneRadius {W : Set E} (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) :\n    polar '' closedStar (coneRadius W) = W ∩ closedBall (0 : E) 1\n\n/-- The standard cell of a closed cone is \"star-like\"-equivalent in `E`. -/\ndef standardCellChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) : StarLikeChart (W ∩ closedBall (0 : E) 1)\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- A flat `W`-cell: the image of the standard cell under an open embedding of `E`. -/\ndef IsFlatCellOf (W : Set E) (C : Set X) : Prop :=\n  ∃ φ : E → X, IsOpenEmbedding φ ∧ φ '' (W ∩ closedBall (0 : E) 1) = C\n\ntheorem IsFlatCellOf.nonempty_starLikeChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) {C : Set X} (hC : IsFlatCellOf W C) :\n    Nonempty (StarLikeChart C)\n\nabbrev E4 : Type := EuclideanSpace ℝ (Fin 4)\ndef plane : Set E4 := {x | x 2 = 0 ∧ x 3 = 0}\ndef IsFlatTwoCell (C : Set X) : Prop := IsFlatCellOf plane C\n\n/-- Flat 2-cells in a space with an `ℝ⁴`-chart are \"star-like\"-equivalent. -/\ntheorem IsFlatTwoCell.nonempty_starLikeChart {C : Set X} (hC : IsFlatTwoCell C) :\n    Nonempty (StarLikeChart C)\n",
+    "mathematical_source": "Freedman 1982 §7 p. 417, Remark after Theorem 7.2 (the cone over S^{n-1} is R^n: 'Replacing the metric space Z by S^n in the definition below would recover the usual notion'), and §8 p. 428 (Theorem 7.2 applied to null families of flat 2-cells). Flatness = image of the standard cell W ∩ closedBall 0 1 under an open embedding of the whole model space E (the collared convention of the canonical HasFlatCellNeighborhoods); no equivalence with general tameness is claimed. Consumers: CL-004 §8 Step 2 via shrinkable_of_countableNull_of_starLike (CL-003-STARLIKE) with IsFlatTwoCell.nonempty_starLikeChart.",
+    "dependencies": [
+      "CL-003-STARLIKE"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-004-STARCELL/",
+      "coord/tasks/CL-004-STARCELL.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/MetricCone.lean",
+        "sha256": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLike.lean",
+        "sha256": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeChart.lean",
+        "sha256": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3"
+      },
+      {
+        "path": "research/git_claude/shrinking/ConePolar.lean",
+        "sha256": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207"
+      },
+      {
+        "path": "research/git_claude/shrinking/FlatCellStar.lean",
+        "sha256": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2"
+      },
+      {
+        "path": "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean",
+        "sha256": "6cc7d04b987afa2be38277c90b6b0b46d563ce6c0b49384e9b2caa10c6840bab"
+      }
+    ]
+  }
+}
