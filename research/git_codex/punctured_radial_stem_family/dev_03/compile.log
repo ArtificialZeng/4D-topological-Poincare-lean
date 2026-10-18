@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/punctured_radial_stem_family/dev_03/PuncturedRadialStemFamily.lean:123:71: error: Application type mismatch: The argument
+  sq_nonneg ?m.69
+has type
+  @OfNat.ofNat ?m.63 0 (@Zero.toOfNat0 ?m.63 instMulZeroClassOfSemiring.toZero) ≤ ?m.69 ^ 2
+but is expected to have type
+  @OfNat.ofNat ?m.58 0 (@Zero.toOfNat0 ?m.58 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.61
+in the application
+  abs_of_nonneg (sq_nonneg ?m.69)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/punctured_radial_stem_family/dev_03/PuncturedRadialStemFamily.lean:124:4: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.norm_single`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/punctured_radial_stem_family/dev_03/PuncturedRadialStemFamily.lean:124:32: error(lean.unknownIdentifier): Unknown constant `Real.norm_one`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/punctured_radial_stem_family/dev_03/PuncturedRadialStemFamily.lean:127:2: error: linarith failed to find a contradiction
+n : ℕ
+hr : 0 < radius n
+hr1 : radius n ≤ 1
+hle :
+  ‖radius n • EuclideanSpace.single 0 1 + radius n ^ 2 • EuclideanSpace.single 1 1‖ ≤
+    radius n * ‖EuclideanSpace.single 0 1‖ + |radius n ^ 2| * ‖EuclideanSpace.single 1 1‖
+a✝ : 2 * radius n < ‖radius n • EuclideanSpace.single 0 1 + radius n ^ 2 • EuclideanSpace.single 1 1‖
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/punctured_radial_stem_family/dev_03/PuncturedRadialStemFamily.lean:124:47: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_smul, Real.norm_eq_abs, abs_of_pos hr, abs_of_nonneg (sq_nonneg _),
+    EuclideanSpace.norm_single, Real.norm_one] at hle
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
