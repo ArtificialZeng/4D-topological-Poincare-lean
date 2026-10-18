@@ -50,17 +50,15 @@ Starting from the ray family `r` produced above, a tube producer must add:
    to the collar. L1 (`singleTubeData`, compiled in `TubeAssembly.lean`) provides this once a
    half-space chart is available; the manifold case needs the local flatness + product
    structure to supply the chart.
-4. **Tube local finiteness.** The clean producer-side route is *corridors*: choose for each
-   `i` an open corridor `U i ⊇ range (r i)` such that the family `{U i}` is locally finite,
-   then place the tube `T i` inside `U i`. The compiled lemma
-   `LashofTubeAssembly.locallyFinite_of_subset` then gives local finiteness of the tubes
-   immediately (`T i ⊆ U i` and `U` locally finite). What is missing for this route is the
-   general-topology expansion lemma: a locally finite family of closed sets in a manifold
-   (metric, hence collectionwise normal) can be expanded to a locally finite family of open
-   neighbourhoods. Mathlib does not currently provide it; it is a standard normality /
-   collectionwise-normality result and should be split off as a separate producer task, since
-   it has no 4-dimensional content. (The older distance-based controlled-thickening route is
-   equivalent but needs the same local uniformity.)
+4. **Tube local finiteness.** The producer-side route is *corridors*: choose for each `i` an
+   open corridor `U i ⊇ range (r i)` with `{U i}` locally finite, then place `T i` inside
+   `U i`; Mathlib's `LocallyFinite.subset` gives local finiteness of the tubes immediately.
+   The needed expansion is now **compiled**:
+   `LashofTubeAssembly.exists_locallyFinite_open_superset` expands a pairwise disjoint locally
+   finite family of closed sets in a paracompact space to a locally finite family of open
+   neighbourhoods. Pseudo-emetric spaces are paracompact (Mathlib instance), so a metrizable
+   4-manifold qualifies. The remaining geometric input is that the ray images can be taken
+   pairwise disjoint (part of the general-position task).
 5. **Disjointness from the prescribed compact obstacles** (the discs / earlier tubes) and the
    prescribed exhaustion avoidance, if the construction is to be iterated with
    `TubeFamilyData.insert`.

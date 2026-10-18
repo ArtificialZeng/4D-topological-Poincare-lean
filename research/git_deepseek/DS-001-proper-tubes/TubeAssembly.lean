@@ -12,6 +12,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Topology.Compactness.Paracompact
 import Mathlib.Tactic
 
 /-!
@@ -2647,20 +2648,58 @@ theorem exists_singleTubeData_avoiding
   obtain ⟨n, hn, d, hd, hK⟩ := exists_separating_functional hKne hp
   exact ⟨n, hn, d / 2, by linarith, tube_disjoint_obstacle (by linarith) hK⟩
 
-end EuclideanGeometry
+/-- **Expansion of a pairwise disjoint locally finite closed family to locally finite open
+corridors** (in a paracompact space).  This is the topological half of the p. 308 tube local
+finiteness: put each tube inside its corridor, and the tube family is locally finite by
+`LocallyFinite.subset`.  It is derived from Mathlib's paracompact `precise_refinement` applied
+to the open cover `u i = M \ ⋃_{j ≠ i} S j` (which is a cover exactly because the family is
+pairwise disjoint). -/
+theorem exists_locallyFinite_open_superset
+    {M : Type*} [TopologicalSpace M] [ParacompactSpace M]
+    {ι : Type*} (S : ι → Set M)
+    (hclosed : ∀ i, IsClosed (S i)) (hlf : LocallyFinite S)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j)) :
+    ∃ U : ι → Set M, (∀ i, IsOpen (U i)) ∧ (∀ i, S i ⊆ U i) ∧ LocallyFinite U := by
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · refine ⟨fun i => (hι.false i).elim, ?_, ?_, ?_⟩
+    · intro i; exact (hι.false i).elim
+    · intro i; exact (hι.false i).elim
+    · intro x
+      exact ⟨univ, Filter.univ_mem, Set.toFinite _⟩
+  · let u : ι → Set M := fun i => (⋃ j ∈ {j | j ≠ i}, S j)ᶜ
+    have hu_closed : ∀ i, IsClosed (⋃ j ∈ {j | j ≠ i}, S j) := by
+      intro i
+      have hsub : LocallyFinite (fun j : {j : ι // j ≠ i} => S j) :=
+        hlf.comp_injective Subtype.val_injective
+      have := hsub.isClosed_iUnion (fun j => hclosed j)
+      simpa [iUnion_subtype] using this
+    have hu_open : ∀ i, IsOpen (u i) := fun i => (hu_closed i).isOpen_compl
+    have hu_cover : ⋃ i, u i = univ := by
+      apply eq_univ_of_forall
+      intro x
+      by_cases hx : ∃ i, x ∈ S i
+      · obtain ⟨i, hxi⟩ := hx
+        have hxnot : ∀ j, j ≠ i → x ∉ S j := fun j hj =>
+          (Set.disjoint_left.mp (hdisj i j (Ne.symm hj))) hxi
+        have hmem : x ∈ u i := by
+          simp only [u, Set.mem_compl_iff, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop,
+            not_exists, not_and]
+          exact fun j hj => hxnot j hj
+        exact mem_iUnion.mpr ⟨i, hmem⟩
+      · push_neg at hx
+        exact mem_iUnion.mpr ⟨Classical.arbitrary ι, by simp [u, hx]⟩
+    obtain ⟨U, hUopen, hUcover, hUlf, hUsub⟩ := precise_refinement u hu_open hu_cover
+    refine ⟨U, hUopen, ?_, hUlf⟩
+    intro i x hxS
+    obtain ⟨k, hxk⟩ := mem_iUnion.mp (hUcover ▸ mem_univ x)
+    have hki : k = i := by
+      by_contra hne
+      have hxIn : x ∈ ⋃ j ∈ {j | j ≠ k}, S j :=
+        mem_iUnion₂.mpr ⟨i, by simp [Ne.symm hne], hxS⟩
+      exact (hUsub k hxk) hxIn
+    rwa [hki] at hxk
 
-/-- **Corridor criterion for tube local finiteness.**  If every tube `T i` is contained in a
-corridor `S i` and the corridor family is locally finite, then the tube family is locally
-finite.  This is the producer-side route suggested by the CX109 proper-ray output: place the
-tubes inside locally finite corridors around the rays. -/
-lemma locallyFinite_of_subset
-    {M : Type*} [TopologicalSpace M] {ι : Type*} {T S : ι → Set M}
-    (hS : LocallyFinite S) (h : ∀ i, T i ⊆ S i) : LocallyFinite T := by
-  intro x
-  obtain ⟨U, hU, hfin⟩ := hS x
-  exact ⟨U, hU, hfin.subset (fun i hi => by
-    obtain ⟨y, hyT, hyU⟩ := hi
-    exact ⟨y, h i hyT, hyU⟩)⟩
+end EuclideanGeometry
 
 end Conjugation
 

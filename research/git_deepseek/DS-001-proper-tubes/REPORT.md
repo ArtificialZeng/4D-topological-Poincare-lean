@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**L4-a: closed-to-open locally finite expansion (commit `PLACEHOLDER13`).**  The topological half of
+the p. 308 tube local finiteness is compiled: `exists_locallyFinite_open_superset` says that a
+pairwise disjoint locally finite family of closed sets in a paracompact space has a locally
+finite family of open neighbourhoods. It is derived from Mathlib's paracompact
+`precise_refinement` applied to the open cover `u i = M \ ⋃_{j ≠ i} S j` (a cover exactly
+because the family is pairwise disjoint); each `S i` lands in `U i` because the refined cover
+still covers and `U k ⊆ u k` for `k ≠ i`. Pseudo-emetric spaces are paracompact by a Mathlib
+instance. Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T110126Z/` (270 owned
+declarations, same axiom result).
+
 **L1 complete: Euclidean compact-obstacle tube datum (commit `9be451a7`).**  The Euclidean
 single-obstacle tube producer is now compiled end to end.  `interior_halfSpace` and
 `frontier_halfSpace` give the model interior/frontier; `tube_eq_preimage_halfSpace`,
