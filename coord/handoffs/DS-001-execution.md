@@ -1045,3 +1045,26 @@ Verification: official Lean 4.35.0, exit 0; **219** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `9e8bb99f544dd0a791382017cd1f4f31c1f3123db5cc941c81eea1708211a666`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T105221Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 34. Addendum 28 (round 28): full L1 half-space coordinate
+
+Commit **`d9d81c53`** completes the half-space coordinate of the Euclidean compact-obstacle
+lemma (L1):
+
+* `orthComplementHomeomorph`: for a unit vector `n` and `finrank ℝ E = k + 1`, the
+  orthogonal complement `(ℝ ∙ n)ᗮ` is homeomorphic to `ℝ^k` (equal finrank, linear
+  equivalence, finite-dimensional linear homeomorphism);
+* `halfspaceCoordinateAmbient`: the composite `E ≃ₜ ℝ × ℝ^k` (translate by `-p`, split
+  along `n`, flip the first coordinate by `r`);
+* `halfspaceCoordinateAmbient_fst`: its first coordinate is `r - ⟪x - p, n⟫`;
+* `halfspaceCoordinateAmbient_mem`: membership in the closed positive half-space;
+* `halfspaceCoordinate`: the restriction `↥{x | ⟪x - p, n⟫ ≤ r} ≃ₜ ↥(HalfSpace k)`.
+
+Remaining for a compiled L1 single-tube datum: assemble the disc as the preimage of
+`modelDisc`, verify `InteriorMatching` and the boundary collar from the coordinate formula,
+and package the `TubeFamilyData` entry (or feed it to `TubeFamilyData.insert`).
+
+Verification: official Lean 4.35.0, exit 0; **248** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `9070bf95bdb28fa8f9bbb80271fd9d1b5a70b6a15dcaa4d4e53af318cb01296c`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T105440Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

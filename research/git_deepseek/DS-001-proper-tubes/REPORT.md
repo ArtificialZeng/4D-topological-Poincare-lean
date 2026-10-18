@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Full L1 half-space coordinate (commit `PLACEHOLDER11`).**  The half-space tube coordinate is
+**Full L1 half-space coordinate (commit `d9d81c53`).**  The half-space tube coordinate is
 compiled end to end: `orthonormalSplitHomeomorph` (`E ≃ₜ ℝ × (ℝ ∙ n)ᗮ`),
 `orthComplementHomeomorph` (`(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` for `finrank E = k + 1`, via equal-finrank
 linear equivalence and the finite-dimensional linear homeomorphism),
