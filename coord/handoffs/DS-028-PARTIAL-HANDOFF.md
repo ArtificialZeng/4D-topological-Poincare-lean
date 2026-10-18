@@ -87,3 +87,27 @@ the inclusion.
 * the pasting application, the time-reversal endpoint laws and the germ-level terminal remain, with
   the transport lemma above as the immediate next step;
 * no mathematical obstruction was identified; the remaining work is bookkeeping of parameter types.
+
+## Round 241 — transport attempt state
+
+The transport was started (scratch `Transport.lean`): the parameter inclusions
+`leftInto : C(↥leftHalf × W, ↥(liftLeft W))` and `rightInto` are written, and the total-space map
+`totalIntoLeft : PullbackTotal (FamilyBundle ↥leftHalf M W) … → PullbackTotal (FamilyBundle (P × I) M W) (leftInto …)`
+has its value and pullback proof written.  The residual is the continuity of these subtype-valued
+maps: `Continuous.subtype_mk` leaves the product's topology metavariable unresolved, and the fix is
+to state the components through named `Continuous` hypotheses (as was needed for the DS-027
+`Gbundle`) rather than in one `exact`.
+
+Given the remaining session budget, DS-028 is handed off with:
+
+* **62 compiled, audited declarations** in four receipts (`DS-028-TIMEMAPS` 23, `DS-028-PIECES` 20,
+  `DS-028-LIFTEDCOVER` 10, `DS-028-REINDEX` 9), all standard three axioms, no sorry;
+* the exact remaining chain: `transportBMR` (the parameter-type transport, whose two half-inclusions
+  and the left total map are already written) → the pasting application
+  (`glue_finite_closed_representatives` with the lifted cover, the reindexed pieces and the
+  `UniformlyAgree` overlap from `hjoin`) → the time-reversal endpoint laws → the germ-level
+  `exists_formal_path_concat` via `Quotient.inductionOn`/`Quotient.sound` and `reparam_comp`;
+* **no mathematical obstruction**: every step reduces to bookkeeping over the compiled interfaces,
+  and the endpoint assumptions are exactly `hjoin` at the germ level.
+
+No `d` homotopy equivalence or S2 claim; no acceptance claimed.
