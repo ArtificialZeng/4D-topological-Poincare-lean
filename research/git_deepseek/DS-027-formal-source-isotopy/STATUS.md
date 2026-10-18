@@ -102,7 +102,15 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   pullback property, so on the `O`-region the equality is `hfixO` plus `rebasePoint_val`.  The
   remaining work was the dependent rewrite; it is now **DONE**: `Lmap_eq_parameterTotal` is proved
   (receipt `DS-027-OPENREGION`, 3 declarations), with the pair equality built before the subtype
-  packaging.  The earlier note below describes the pre-fix state.  The remaining work (`rw [hx']` fails because the coordinate occurs in the
+  packaging.  The earlier note below describes the pre-fix state.  The relative agreement's draft
+  (`RelativeAgree`, scratch) now has the witness `W = F.domain ⊓ O` and the explicit open set
+  `S = {both coordinates in O} ∩ totalInclusion ⁻¹' Gdef.map.source`; the three residuals are
+  elaboration-only: (a) `Continuous.isOpen_preimage` needs the set supplied through
+  `IsOpen.preimage` rather than the ambiguous `_`; (b) the section-membership uses the
+  `(F.domain ⊓ O)`-bundle's section, so the base map must be composed with the inclusion before
+  `Jmap`; (c) the value clause must unfold the **reparametrised** source
+  (`((restrict F).reparam forgetTime).map.source`) — the mathematical content of all three is
+  already the proved `Lmap_eq_parameterTotal`.  The remaining work (`rw [hx']` fails because the coordinate occurs in the
   subtype proof), for which the standard fix is to build the equality by `Subtype.ext` and prove
   the pair equality with the `O`-values substituted **before** the `Subtype` packaging (e.g. via
   `Prod.ext` on the raw pairs and `dif`-free rewriting), not by rewriting inside the packed term;
