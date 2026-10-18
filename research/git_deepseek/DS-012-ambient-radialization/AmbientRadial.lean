@@ -960,7 +960,31 @@ theorem exists_ambient_radialization_gen (R : ℝ) (hR : 0 < R) (q : ι → P0)
       exact hmul
     exact hfin.subset hset
 
+
+/-- The consumer-facing package: a genuine ambient homeomorphism of `P0` that radializes the original
+centers (the four contract conclusions, at the fixed bound `5/16`). -/
+structure AmbientRadialization (q : ι → P0) where
+  /-- the ambient homeomorphism -/
+  H : P0 ≃ₜ P0
+  /-- it fixes the exterior of the bound -/
+  fixed : ∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x
+  /-- it keeps the centers inside the bound -/
+  inside : ∀ i, ‖(H (q i) : E4)‖ < bound
+  /-- the images have pairwise disjoint whole positive rays -/
+  rays : ∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))
+  /-- finitely many images outside any `ε`-ball -/
+  finite : ∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite
+
+/-- The package exists for every injective locally finite family inside the bound. -/
+theorem exists_ambient_radialization (q : ι → P0) (hinj : Function.Injective q)
+    (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, (q i) ∈ boundSet) :
+    Nonempty (AmbientRadialization q) := by
+  obtain ⟨H, h1, h2, h3, h4⟩ := exists_ambient_radialization_core q hinj hLF hbound
+  exact ⟨{ H := H, fixed := h1, inside := h2, rays := h3, finite := h4 }⟩
+
 end DSTubeModel
+
 
 
 
