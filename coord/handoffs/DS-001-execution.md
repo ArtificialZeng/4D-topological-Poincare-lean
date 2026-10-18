@@ -2745,3 +2745,19 @@ and its center lies in the tube and in the interior of the derived disc, a concr
 check of the family-to-anchored bridge.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125653Z/` (326 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 134. Addendum 128 (round 130): engulfing build attempted — environment-blocked
+
+Attempted to unblock the engulfing reuse input (`exists_protected_chart_polyhedron_engulfing`,
+Codex's reuse audit) by building its **66-module** differential-geometry import closure from
+the pinned sources (copied byte-for-byte into `research/git_deepseek/DS-001-engulfing-build/`,
+dependency-ordered build script): **37/66 built**, **30 failed**, and every failure is a
+**missing pinned-Mathlib olean** (`Mathlib/Analysis/Convex/Radon`, `Caratheodory`,
+`LocallyConvex/AbsConvex`, `Topology/Semicontinuity/Michael`, deeper `Anal/Convex/TotallyBounded`).
+Root cause: the pinned Mathlib is a **deliberately incomplete shared build**
+(`.mathlib-shared-incomplete` plus a partial package build), so the engulfing input is
+**environment-blocked** — importing it would require building missing Mathlib parts (a
+project-level environment task).  Recorded in `coord/handoffs/DS-001-ENGULFING-BUILD-REPORT.md`
+with the scripts, logs and source copies as evidence; no reference file was modified.  The
+DS-001 formal layer is unaffected (326 declarations, `protection: protected_chart_extension`
+compiled against the interface; geometric gap still `RayStraighteningExists`).

@@ -144,11 +144,14 @@ reads off, combining the closed-form axis with the chart.
 homeomorphism `H` fixes a protected set `C` pointwise, then `H ∘ j` is again an open embedding
 for any open embedding `j`, agreeing with `j` on the whole preimage `j ⁻¹' C`
 (`protected_chart_extension_image` for the image).  This is the elementary consumer step of the
-protected-polyhedron engulfing producer located in Codex's reuse audit.  **Cache finding**: the
+protected-polyhedron engulfing producer located in Codex's reuse audit.  **Cache finding (now precise)**: the
 engulfing modules (`ProtectedPolyhedron`, `NewmanTheorem`) are **not built** in the pinned
-differential-geometry cache (the `Engulfing` build directory is absent; only modules such as
-`ClosedCover` are built), so the engulfing input cannot be imported here without building that
-subtree — recorded for integration.
+differential-geometry cache, and an attempted build of its 66-module import closure (37/66
+built) failed on **missing pinned-Mathlib oleans** (`Radon`, `Caratheodory`, `AbsConvex`,
+`Michael`, deeper `TotallyBounded`): the pinned Mathlib is a **deliberately incomplete shared
+build** (`.mathlib-shared-incomplete`). So the engulfing input is **environment-blocked**, not
+merely unbuilt; see `coord/handoffs/DS-001-ENGULFING-BUILD-REPORT.md` and
+`research/git_deepseek/DS-001-engulfing-build/`.
 
 **Generic chart transfer compiled (shared interface).**  `halfHomeomorphOf` restricts any
 tube-preserving ambient model homeomorphism to the closed half-space, and
