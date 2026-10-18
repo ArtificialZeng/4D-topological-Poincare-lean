@@ -199,6 +199,29 @@ class RepositoryTest(unittest.TestCase):
                 "axioms": True, "all_owned": True}
         self.assertFalse(self.validate(fake)["ok"])
 
+    def test_malformed_review_and_receipt_fail_closed(self):
+        for malformed in (None, [], "PASS", 1, {"status": "PASS", "receipt_path": []}):
+            with self.subTest(value=malformed):
+                result = v.validate_candidate(self.repo, self.candidate, self.base,
+                                              ["proofs/"], self.review, malformed, "codex")
+                self.assertEqual(result["status"], "FAIL")
+
+    def test_relabelled_persisted_receipt_does_not_fake_exact_sha_gate(self):
+        receipt = self.gate()
+        other = self.commit({"proofs/note.txt": b"different immutable candidate"}, self.candidate)
+        forged = copy.deepcopy(receipt)
+        path = Path(forged.pop("receipt_path"))
+        forged.pop("receipt_sha256")
+        forged["candidate_sha"] = other
+        forged["worktree_head_after"] = other
+        body = v._json_bytes(forged)
+        path.write_bytes(body)
+        supplied = dict(forged, receipt_path=str(path), receipt_sha256=hashlib.sha256(body).hexdigest())
+        review = dict(self.review, candidate_sha=other)
+        result = self.validate(supplied, review=review, sha=other)
+        self.assertFalse(result["ok"])
+        self.assertIn("worktree", " ".join(result["errors"]))
+
     def test_review_is_exact_independent_and_semantic(self):
         receipt = self.gate()
         edits = ({"candidate_sha": self.base}, {"reviewer": " CODEX "},

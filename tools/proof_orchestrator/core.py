@@ -117,7 +117,7 @@ class Engine:
         self.write_status()
         if commit:
             paths=['coord/orchestrator/state.json','coord/STATUS.md','coord/human',
-                   'coord/orchestrator/receipts','coord/orchestrator/milestones']
+                   'coord/orchestrator/receipts','coord/orchestrator/milestones','coord/handoffs/auto']
             paths=[p for p in paths if (self.root/p).exists()]
             # Never accidentally include somebody else's staged work.
             if git(self.root,'diff','--cached','--name-only'):
@@ -127,6 +127,13 @@ class Engine:
                 git(self.root,'-c','user.name=Proof orchestrator','-c','user.email=orchestrator@local.invalid',
                     'commit','-q','-m','coord: persist proof scheduler transitions and receipts')
         self.changed=False
+    def handoff(self,t,stage,detail):
+        p=self.root/'coord/handoffs/auto'/f"{t['id']}-{stage}.md"
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(f"# {t['id']} — {stage}\n\nOwner: {t['owner']}\n\nProof commit: `{t.get('candidate_sha')}`\n\n"
+                     f"State: {t['state']}\n\n{detail}\n\n"
+                     "Author, peer, kernel and integration statuses are separate. Original Poincaré theorem remains incomplete.\n")
+        self.changed=True
     def write_status(self):
         rows=['# Freedman 4D orchestration status','',f'Updated: {now()}',
               f"Scheduler enabled: {self.state['enabled']}. Original theorem complete: **false**.",'',
@@ -311,6 +318,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                     answer['runner_job']=jid;answer['status']='PASS';answer['owner']=t['owner'];t['review']=answer
                     atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
                     transition(t,'PEER_REVIEWED','Opposite engineer accepted exact committed statement and proof')
+                    self.handoff(t,'peer-review',f"Reviewer: {j['agent']}\n\n{answer.get('reason','')}\n\nKernel gate: pending independent execution.")
                 else:
                     if answer.get('outcome')!='SUBMITTED':
                         transition(t,'BLOCKED',answer.get('reason','Worker could not complete exact contract'))
@@ -329,13 +337,17 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         if not ready(t,self.state['tasks']):
             transition(t,'BLOCKED','Peer checked, but prerequisite acceptance still open');self.changed=True;return
         candidate=t['candidate_sha']
-        receipt=run_lean_gate(str(self.root),candidate,t,self.cfg)
+        receipt=t['validation'] if t['state']=='VERIFIED' else run_lean_gate(str(self.root),candidate,t,self.cfg)
+        if any('Resource budget' in str(x) for x in receipt.get('errors',[])):
+            transition(t,'BLOCKED','Verification resource budget reached')
+            self.report('E','Verification resource budget',str(receipt.get('errors')));return
         check=validate_candidate(str(self.root),candidate,t['base_sha'],t['allowed_paths'],t['review'],receipt,t['owner'])
         t['validation']=receipt
         atomic(self.root/f"coord/orchestrator/receipts/{t['id']}-kernel.json",receipt)
         if check.get('status')!='PASS': self.failure(t,'proof',json.dumps(check));return
-        transition(t,'VERIFIED','Exact SHA passed independent Lean kernel/all-owned and semantic gates')
-        self.event('verified',task=t['id'],candidate_sha=candidate)
+        if t['state']!='VERIFIED':
+            transition(t,'VERIFIED','Exact SHA passed independent Lean kernel/all-owned and semantic gates')
+            self.event('verified',task=t['id'],candidate_sha=candidate)
         self.save()  # durable boundary before any merge operation
         before=git(self.root,'rev-parse','HEAD')
         if git(self.root,'status','--porcelain'):
@@ -360,9 +372,12 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
            'peer_review':t['review'],'kernel_verified':True,'human_expert_semantic_confirmation':False,
            'original_theorem_complete':False,'at':now()}
         self.state['milestones'].append(m);atomic(self.root/f"coord/orchestrator/milestones/{t['id']}.json",m)
+        self.handoff(t,'merged',f"Integration commit: `{merged_sha}`\n\nKernel and all-owned axiom checks: PASS on candidate and assembled commit.\n\nMilestone: {level}. Human expert semantic confirmation: not recorded.")
         self.event('merged',task=t['id'],sha=merged_sha,level=level)
     def tick(self):
         self.preflight();self.complete_jobs()
+        if (self.runtime/'pause-request').exists() and self.state['enabled']:
+            self.state['enabled']=False;self.event('scheduler_draining')
         if not self.state['enabled']: self.save();return
         for t in list(self.state['tasks'].values()):
             if t['state']=='RETRYABLE_ERROR' and time.time()>=t.get('retry_after',0):
@@ -371,7 +386,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                 transition(t,target,'Bounded retry backoff elapsed');self.changed=True
             if t['state']=='BLOCKED' and t.get('auto_unblock') and ready(t,self.state['tasks']):
                 transition(t,'SUBMITTED' if t.get('candidate_sha') else 'READY','Prerequisite gates closed');self.changed=True
-            if t['state']=='PEER_REVIEWED': self.validate_and_merge(t)
+            if t['state'] in {'PEER_REVIEWED','VERIFIED'}: self.validate_and_merge(t)
         self.save()
         for t in list(self.state['tasks'].values()):
             if any(j['task']==t['id'] for j in self.state['jobs'].values()): continue

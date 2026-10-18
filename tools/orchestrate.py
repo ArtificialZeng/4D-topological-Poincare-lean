@@ -16,6 +16,9 @@ def main():
     a=p.parse_args();e=Engine(a.config)
     if a.command=='run-job': run_job(e,a.job);return
     if a.command=='status': print(json.dumps(e.state,ensure_ascii=False,indent=2));return
+    if a.command=='pause':
+        # Durable stop intent even if a kernel check currently owns the scheduler lock.
+        (e.runtime/'pause-request').write_text(now()+'\n')
     if a.command in {'install','uninstall'}:
         label='local.freedman4d.proof-orchestrator';pl=Path.home()/'Library/LaunchAgents'/f'{label}.plist'
         target=f'gui/{os.getuid()}'
@@ -56,7 +59,9 @@ def main():
                 raise ValueError('Unbound capability receipt')
             e.state['workers'][a.agent].update(status='AVAILABLE',reason='Authenticated model probe passed',model_receipt=r)
             e.event('worker_enabled',agent=a.agent);e.save()
-        elif a.command=='enable': e.state['enabled']=True;e.event('scheduler_enabled');e.save()
+        elif a.command=='enable':
+            (e.runtime/'pause-request').unlink(missing_ok=True)
+            e.state['enabled']=True;e.event('scheduler_enabled');e.save()
         elif a.command=='pause': e.state['enabled']=False;e.event('scheduler_draining');e.save()
         elif a.command=='tick': e.tick()
         elif a.command=='desktop-claim':

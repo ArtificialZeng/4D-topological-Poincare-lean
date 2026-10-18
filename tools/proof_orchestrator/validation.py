@@ -230,6 +230,7 @@ def _anchored_receipt(repo, supplied):
     payload = path.read_bytes()
     _require(_digest(payload) == supplied.get("receipt_sha256"), "Kernel receipt hash mismatch")
     receipt = json.loads(payload)
+    _require(isinstance(receipt, dict), "Malformed persisted receipt")
     claimed = {k: v for k, v in supplied.items() if k not in ("receipt_path", "receipt_sha256")}
     _require(receipt == claimed, "Supplied validation differs from persisted gate result")
     _require(receipt.get("schema") == "proof-orchestrator/lean-gate/v1", "Unknown kernel receipt schema")
@@ -237,6 +238,13 @@ def _anchored_receipt(repo, supplied):
     _require(receipt.get("outputs_isolated") is True, "Gate did not isolate outputs")
     _require(receipt.get("source_compiled_from_candidate_worktree") is True, "Gate did not compile candidate worktree")
     _require(receipt.get("worktree_head_after") == receipt.get("candidate_sha"), "Gate worktree HEAD changed")
+    candidate = _commit(repo, receipt.get("candidate_sha"))
+    worktree = Path(receipt.get("worktree", ""))
+    _require(worktree == path.parent / "worktree" and worktree.is_dir(), "Missing retained candidate worktree")
+    _no_symlink(worktree, parent)
+    _require(_common(worktree) == _common(repo)
+             and _git(worktree, "rev-parse", "HEAD").stdout.decode().strip() == candidate,
+             "Retained worktree is not at the exact candidate SHA")
     artifacts = receipt.get("artifacts")
     _require(isinstance(artifacts, list) and bool(artifacts), "Missing kernel evidence artifacts")
     artifacts_by_name = {}
@@ -334,7 +342,7 @@ def validate_candidate(repo, candidate_sha, base_sha, allowed_paths, review,
                       receipt_path=validation["receipt_path"],
                       receipt_sha256=validation["receipt_sha256"],
                       all_owned_count=receipt["axioms"]["count"])
-    except (ValidationError, OSError, ValueError, KeyError, TypeError,
+    except (ValidationError, OSError, ValueError, KeyError, TypeError, AttributeError,
             subprocess.SubprocessError, UnicodeError) as exc:
         result["errors"].append(str(exc))
     return result
@@ -345,6 +353,12 @@ def _isolated(repo, sha, config, label):
     _require(root.is_absolute() and root.resolve() == repo, "config.root must identify integration repo")
     store = _control_store(repo, config)
     store.mkdir(parents=True, exist_ok=True)
+    import shutil
+    retained = sum(1 for p in store.iterdir() if p.is_dir() and (p / 'worktree').is_dir())
+    _require(retained < config.get('max_retained_gate_worktrees', 24),
+             'Resource budget: retained verification worktree limit reached; preserve all evidence')
+    _require(shutil.disk_usage(store).free >= config.get('minimum_free_disk_bytes', 3 * 1024**3),
+             'Resource budget: insufficient free disk for another verification worktree')
     run = Path(tempfile.mkdtemp(prefix=label + "-", dir=str(store)))
     worktree = run / "worktree"
     _git(repo, "worktree", "add", "--detach", str(worktree), sha)
@@ -544,7 +558,7 @@ def run_lean_gate(repo, sha, task, config):
         receipt["worktree_head_after"] = _git(worktree, "rev-parse", "HEAD").stdout.decode().strip()
         _require(receipt["worktree_head_after"] == sha, "Gate changed candidate HEAD")
         receipt["status"] = "PASS"
-    except (ValidationError, OSError, ValueError, KeyError, TypeError,
+    except (ValidationError, OSError, ValueError, KeyError, TypeError, AttributeError,
             subprocess.SubprocessError, UnicodeError) as exc:
         receipt["errors"].append(str(exc))
     if run is not None:
@@ -606,7 +620,7 @@ def probe_cherry_pick(repo, candidate_sha, base_sha, config):
         _require(_git(repo, "rev-parse", "HEAD").stdout.decode().strip() == head,
                  "Integration HEAD changed during probe; discard assembly")
         result.update(status="PASS", assembled_sha=assembled, assembled_tree=tree)
-    except (ValidationError, OSError, ValueError, KeyError, TypeError,
+    except (ValidationError, OSError, ValueError, KeyError, TypeError, AttributeError,
             subprocess.SubprocessError, UnicodeError) as exc:
         result["errors"].append(str(exc))
     return result
