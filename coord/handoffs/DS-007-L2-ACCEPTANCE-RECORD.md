@@ -97,3 +97,11 @@ I re-read the accepted `TwoStep.lean` line by line against its statement:
 No gap found: every hypothesis is used, the chart equalities are definitional, and the support
 argument is the standard two-factor union.  (This is an author-side audit, not a substitute for
 the independent kernel review that already passed.)
+
+## Final history integrity (round 250)
+
+`git merge-base --is-ancestor` confirms all key commits are ancestors of the current HEAD:
+`1f1cc671` (DS-001), `a39d2080`/`b3f010ee` (DS-006 audited pair), `7af09143`/`09f4a73f` (DS-007
+accepted).  The five accepted source files still hash to their recorded prefixes
+(`cf0817a6…`, `a75804b0…`, `1558dc2a…`, `bbb6c5b5…`, `6051a131…`).  Branch `agent/deepseek` at 636
+commits, working tree clean.  The accepted proof and its provenance are intact.

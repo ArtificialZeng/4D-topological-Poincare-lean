@@ -3831,3 +3831,9 @@ proposed + 2 unassigned).  No claim.
 Grep across all 32 of my Lean sources (9,718 lines; DS-001/005/006/007 scopes) for
 sorry/admit/axiom/unsafe/partial/implemented_by: zero occurrences.  Recorded in
 `DS-001-HYGIENE-AUDIT.md`.  All receipts carry the standard three axioms.  No claim.
+
+## 256. Addendum 250 (round 250): final history integrity
+
+All key commits (DS-001 `1f1cc671`, DS-006 `a39d2080`/`b3f010ee`, DS-007 `7af09143`/`09f4a73f`)
+are ancestors of HEAD; the five accepted sources still hash to their recorded prefixes; the branch
+is at 636 commits with a clean tree.  Recorded in `DS-007-L2-ACCEPTANCE-RECORD.md`.  No claim.
