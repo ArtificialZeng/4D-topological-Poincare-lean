@@ -291,8 +291,7 @@ frontier point (closedness) and is fixed by hypothesis.
 Verification: official Lean 4.35.0, exit 0; **70** owned declarations, all with only
 `propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`sorryAx`/owned axiom/unsafe
 bypass. Source SHA256
-`ba2bbd3ca72ff27fabc4d3ff5eb5d0e6bc2f9b7e0e6e0a1d9d1d4b0c1b1e0e0e` (regenerate from the
-committed file; the receipt records the exact hash); receipt
+`f728fd7e3cf561423e0158cde22889632f933af5fe2d699f88845210cc38bc21`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T100755Z/`. Status remains
 `AUTHOR_KERNEL_PASS_PENDING_PEER`.
 
