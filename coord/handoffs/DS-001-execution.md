@@ -2502,3 +2502,13 @@ sheared with the collar `{x₁ ≤ c}` fixed pointwise.  This is the model-side 
 mechanism, complementary to Codex's ambient elbow straightening.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123316Z/` (209 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 20 filed.
+
+## 112. Addendum 106 (round 108): two-bend polygonal transition
+
+Proof commit **`fa8fe72f`** (source SHA256 `c1290715...`) adds `positiveShearAtComp`: the
+composition of two buffered shears with ordered cutoffs.  The collar `{x₁ ≤ c₁}` stays fixed
+pointwise, the half-space tube is preserved, and any ambient chart precomposed with the
+composite remains an open embedding with the same tube while its axis becomes a two-bend
+polygonal path.  This is the multi-bend transition mechanism, covering polygonal axes inside a
+fixed tube.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123424Z/`
+(214 owned declarations, standard three axioms, zero diagnostics).  Handoff 21 filed.
