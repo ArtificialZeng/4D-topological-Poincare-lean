@@ -1576449,6 +1576449,103 @@
         "receipt_key": "a01942c7cc89d3fe77cb5ea3fc5f9df6077bde70259ae30f16d16f720dc1ebec"
       },
       "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-003-LEVELUNCLASP": {
+      "id": "CL-003-LEVELUNCLASP",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "-- ThetaContraction.lean: contraction of the circle coordinate only, fibre (y₁, w) unchanged\ndef tMap (p : Ambient) : Ambient := (θ₀ + ((tFactor θ₀ R₁ ℓ p * lift θ₀ p : ℝ) : Real.Angle), p.2)\n  -- tFactor θ₀ R₁ ℓ p = scale (ℓ p.2) (‖p.1 - θ₀‖ / R₁)\ndef thetaContraction (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hℓ : Continuous ℓ) (hl₀ : 0 < l₀)\n    (hℓ0 : ∀ y, l₀ ≤ ℓ y) (hℓ1 : ∀ y, ℓ y ≤ 1) : Ambient ≃ₜ Ambient          -- toFun = tMap θ₀ R₁ ℓ\ndef thetaContractionIter (k : ℕ) : Ambient ≃ₜ Ambient\ntheorem lift_thetaContractionIter_of_le_half {l : ℝ} {p : Ambient} (hlp : ℓ p.2 = l)\n    (hp : tNorm θ₀ R₁ p ≤ 1 / 2) (k : ℕ) :\n    lift θ₀ (thetaContractionIter θ₀ ℓ hR₁ hR₁π hℓ hl₀ hℓ0 hℓ1 k p) = l ^ k * lift θ₀ p ∧\n      tNorm θ₀ R₁ (thetaContractionIter θ₀ ℓ hR₁ hR₁π hℓ hl₀ hℓ0 hℓ1 k p) = l ^ k * tNorm θ₀ R₁ p\ntheorem tNorm_le_of_thetaContractionIter {l c : ℝ} {p : Ambient} (hlp : ℓ p.2 = l) (hc0 : 0 ≤ c)\n    (hc : c ≤ 1 / 2) (k : ℕ) (h : tNorm θ₀ R₁ (thetaContractionIter θ₀ ℓ hR₁ hR₁π hℓ hl₀ hℓ0 hℓ1 k p) ≤ l ^ k * c) :\n    tNorm θ₀ R₁ p ≤ c\n\n-- LevelLoop.lean: the standard level-clasped Whitehead loop in Real.Angle × ℂ and its tube\ndef levelLoop : Set (Real.Angle × ℂ)      -- strands w = ±1/4 for |θ| ∈ [3/8, π]; hook A (w = ±1/4, θ ∈ [-3/8, 1/8],\n                                          -- crossbar θ = 1/8 real); hook B (w = ±i/4, θ ∈ [-1/8, 3/8], crossbar\n                                          -- θ = -1/8 imaginary); connectors at θ = 3/8\ndef levelTube (r : ℝ) : Set (Real.Angle × ℂ) := ⋃ x ∈ levelLoop, closedBall x r\ndef bHook (u : ℝ) (w : ℂ) : ℝ := min (1 - sigR u) (max (sigL u) (clamp01 (1 / 2 + fH u w * (32 / 3))))\ntheorem bHook_mem_of_mem_levelTube {q : Real.Angle × ℂ} (hq : q ∈ levelTube (1 / 64)) (hq1 : ‖q.1‖ ≤ 3 / 8) :\n    bHook q.1.toReal q.2 = 0 ∨ bHook q.1.toReal q.2 = 1\n\n-- LevelUnclasp.lean: the move W^j ∘ T ∘ L ∘ C^k and the instances\ndef bComp (σ : ℝ) (θ : Real.Angle) (w : ℂ) : ℝ :=\n  if ‖θ‖ ≤ σ * (3 / 8) then bHook (θ.toReal / σ) w\n  else ((θ - (π : Real.Angle)).toReal + π - σ * (3 / 8)) / (2 * π - σ * (3 / 4))\ndef compBump (hσ : 0 < σ) (hσ1 : σ ≤ 1) : LevelBump\ndef levelMove (k j : ℕ) {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1 / 16) : Ambient ≃ₜ Ambient :=\n  ((levelC k).trans (levelLiftK k hs hs')).trans ((twistK k s).trans (fibreIter (l := 1 / 2) _ _ j))\ntheorem exists_levelMove {s : ℝ} (hs : 0 < s) {ρ : ℝ} (hρ : 0 < ρ) :\n    ∃ h : Ambient ≃ₜ Ambient, (∀ p, p ∉ solidTorus 1 → h p = p) ∧ (∀ p ∈ solidTorus 1, h p ∈ solidTorus 1) ∧\n      (∀ p, |(h p).2.1 - p.2.1| ≤ s) ∧\n      ∀ t : ℝ, |t| ≤ 1 / 2 → ∀ p ∈ levelSet (levelTube (1 / 64)) t, ∀ p' ∈ levelSet (levelTube (1 / 64)) t,\n        dist (levelProj (h p)) (levelProj (h p')) < ρ\ndef standardLevelMoveData : LevelMoveData      -- tube := levelTube\ndef fixedLevelMoveData : LevelMoveData         -- tube _ := levelTube (1 / 64)\ntheorem nearHomeomorphism_of_standardLevelStages {X Y : Type*} [MetricSpace X] [CompactSpace X]\n    [MetricSpace Y] [CompactSpace Y] {f : X → Y} (hf : Continuous f) (hsurj : Surjective f) {n : ℕ → ℕ}\n    (φ : ∀ k, Fin (n k) → OpenPartialHomeomorph Ambient X) (hsrc : ∀ k m, solidTorus 1 ⊆ (φ k m).source)\n    (hdisj : ∀ k, Pairwise fun m m' => Disjoint (φ k m '' solidTorus 1) (φ k m' '' solidTorus 1))\n    (hcomp : ∀ k y, (f ⁻¹' {y}).Nontrivial →\n      ∃ m, ∃ t : ℝ, |t| ≤ 1 / 2 ∧ f ⁻¹' {y} ⊆ φ k m '' levelSet (levelTube (1 / 64)) t)\n    (hvert : ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ ∀ k m, ∀ p ∈ solidTorus 1, ∀ q ∈ solidTorus 1,\n      p.1 = q.1 → p.2.2 = q.2.2 → |p.2.1 - q.2.1| ≤ s → dist (φ k m p) (φ k m q) < ε)\n    (hslab : ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ ∃ K : ℕ, ∀ k, K ≤ k → ∀ m, ∀ p ∈ solidTorus 1,\n      ∀ q ∈ solidTorus 1, |p.2.1 - q.2.1| ≤ s → dist (f (φ k m p)) (f (φ k m q)) < ε) :\n    NearHomeomorphism f\n",
+      "mathematical_source": "Freedman 1982, proof of Theorem 7.4 (p. 423, Diagram 7.4): \"An individual shrinking homeomorphism h_i will have support in T_i × R and consist of a composition h = T ∘ L, a 'lift' followed by a 'twist.' The lift shears in the fourth coordinate to exchange 'self-clasping' of each T_{i+1} × r with 'clasping' of T_{i+1} × r₀ with T_{i+1} × r₁. The twist places each T_{i+1} in a fixed rod D² × θ × R and is tapered continuously (but not uniformly continuously) to the identity near ∂T_i\"; Addendum A (p. 423). Formal content: the LevelMoveData instance required by the Theorem 7.4 chart criterion (CL-003-LEVELCRIT) for an explicit standard level-clasped Whitehead loop. (1) ThetaContraction.lean: thetaContraction θ₀ ℓ (0 < R₁ < π, factor ℓ(y₁,w) ∈ [l₀,1] continuous) contracts only the circle coordinate towards θ₀ by the piecewise-linear profile of BoxShrink, the fibre (y₁, w) unchanged, with explicit inverse (proofs as for CircleContraction); iterates thetaContractionIter with lift_thetaContractionIter_of_le_half (on the inner half arc where ℓ = l the k-th iterate multiplies the lift by l^k) and tNorm_le_of_thetaContractionIter (a point whose k-th iterate lies within l^k c, c ≤ 1/2, came from within c). (2) LevelLoop.lean: levelLoop ⊂ Real.Angle × ℂ, twelve pieces: strands at w = ±1/4 for |θ| ∈ [3/8, π]; hook A with legs at w = ±1/4 over θ ∈ [-3/8, 1/8] and crossbar at θ = 1/8 along the real segment [-1/4, 1/4]; hook B with legs at w = ±i/4 over θ ∈ [-1/8, 3/8] and crossbar at θ = -1/8 along the imaginary segment; connectors at θ = 3/8 from ±i/4 to ±1/4 — each crossbar pierces the other hook's spanning rectangle (the clasp); levelTube r = closed r-neighbourhood; the explicit hook bump bHook u w = min (1 - sigR u) (max (sigL u) (clamp01 (1/2 + fH u w · 32/3))) with fH u w = u + 4(|Re w| - |Im w|); bHook_mem_of_mem_levelTube: on the 1/64-tube over the clasp arc ‖θ‖ ≤ 3/8 the hook bump takes only the values 0 (near hook B and the connectors) and 1 (near hook A), by a case analysis over the twelve pieces. (3) LevelUnclasp.lean: the move levelMove k j = W^j ∘ T ∘ L ∘ C^k: C^k = thetaContractionIter at θ₀ = 0, R₁ = 1 with factor ℓC (1/2) (tapered in y₁ and ‖w‖), compressing the clasp arc by σ = (1/2)^k; L = levelLift with bump compBump σ = taper ‖w‖ · bComp σ, where bComp σ θ w is bHook (θ.toReal/σ) w on ‖θ‖ ≤ σ·3/8 and the linear ramp ((θ - π).toReal + π - σ·3/8)/(2π - σ·3/4) elsewhere (continuous by continuous_if_le, values in [0,1] via ‖θ‖ = π - |(θ - π).toReal|); T = dehnShear m with m = -(2π - σ·3/4)/s; W^j = iterated fibreContraction towards 0 with factor ℓW (1/2). exists_angle_of_mem_levelSet: for p in a level set of the 1/64-tube, (C^k p).1 - (2π - σ·3/4)·β ≡ x with x ∈ [-σ·3/8, σ·9/8] (inner region: β = bHook ∈ {0,1}; outer region: the twist cancels the ramp exactly, x = σ·3/8); hence dist_levelMove_le: two points of one level set end within max (σ·3/2) ((1/2)^j·17/32) in (θ, w). exists_levelMove: for every s > 0 and ρ > 0 an explicit homeomorphism, identity outside solidTorus 1, preserving it, moving levels by ≤ s, making each level set of the 1/64-tube (|t| ≤ 1/2) ρ-small; standardLevelMoveData (tube := levelTube) and fixedLevelMoveData (tube _ := levelTube (1/64)) : LevelMoveData; nearHomeomorphism_of_standardLevelStages = nearHomeomorphism_of_levelWhiteheadStages fixedLevelMoveData with r k = (1/2)^k: Theorem 7.4's chart form with only chart hypotheses (fibres in charted level sets of the 1/64-tube, pairwise disjoint charted tori, vertical equicontinuity, slab smallness). levelBoxShrink of CL-003-LEVELMOVES is not used (not compactly supported in the level direction). Not claimed: any stage sequence (a self-similar sequence needs a parametrization of the tube as a charted torus), Theorem 7.4 on a concrete continuum, Addenda C/E, the §6 design's charts and mapping-cylinder neighbourhoods (D6/D8). Nonvacuity: exists_levelMove is unconditional and the instances use the genuine clasped tube; the corollary specializes to continuous bijections when there are no nontrivial fibres. Consumer: Addenda C/E (pair forms) and §8 Step 3 (theorem81_assembly's hstar₃, CL-003-ASSEMBLY81).",
+      "dependencies": [
+        "CL-003-LEVELCRIT",
+        "CL-003-LEVELMOVES",
+        "CL-003-CONTRACT",
+        "CL-003-UNCLASP",
+        "CL-003-BOXSHRINK-2",
+        "CL-003-MOVETOOLS",
+        "CL-003-STDSTAGES",
+        "CL-003-TWISTS"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-LEVELUNCLASP/",
+        "coord/tasks/CL-003-LEVELUNCLASP.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/RelativeBing.lean",
+        "research/git_claude/shrinking/DefiningSequence.lean",
+        "research/git_claude/shrinking/BoxChartShrinking.lean",
+        "research/git_claude/shrinking/MoveTools.lean",
+        "research/git_claude/shrinking/Unclasp.lean",
+        "research/git_claude/shrinking/StandardStages.lean",
+        "research/git_claude/shrinking/LevelMoves.lean",
+        "research/git_claude/shrinking/LevelLoop.lean",
+        "research/git_claude/shrinking/ScaleJoint.lean",
+        "research/git_claude/shrinking/ThetaContraction.lean",
+        "research/git_claude/shrinking/FibreContraction.lean",
+        "research/git_claude/shrinking/LevelStages.lean",
+        "research/git_claude/shrinking/LevelUnclasp.lean",
+        "coord/milestones/CL-003-LEVELUNCLASP/20261018T185939Z/AllOwned.lean"
+      ],
+      "candidate_sha": "8b768b455e2bb1d18b7a079d0c72845db7ae67ed",
+      "base_sha": "3feeddb85bd01e7c27c0905436523bbcf70ddd60",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "c9755e11972bf25c89c61ebf125d12685d8b6ed2127f4caec8c75440af05686d",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+          "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+          "research/git_claude/shrinking/BoxChartShrinking.lean": "896556d2b64c3099938b54398451829396a03db5296f90371ed41ac0aef86d12",
+          "research/git_claude/shrinking/MoveTools.lean": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+          "research/git_claude/shrinking/Unclasp.lean": "6b9d63c4b8a31ab17a55ff93fcae5a676d855adbfb3a6e1d6222252c151f4be5",
+          "research/git_claude/shrinking/StandardStages.lean": "c1bf3b15ed2f62cfb393fcf5af9998bb33449644bc32a5e32dd6799866575347",
+          "research/git_claude/shrinking/LevelMoves.lean": "79fee0b508a386660a8ece5173c07b165d6b1a462aa3a9c19cc965cc4a218149",
+          "research/git_claude/shrinking/LevelLoop.lean": "dd2f122a55caf4dcba873375cdba4ad223ef918366a2c6ff129e0e74ae5ea8ed",
+          "research/git_claude/shrinking/ScaleJoint.lean": "a6dd7f4e0eb233260f24c7ddd55f520ac5336a9f650c624e0b07c4ee08c2f42c",
+          "research/git_claude/shrinking/ThetaContraction.lean": "b92546f852f35ca376a9c308e8966dd5de1119faf803c22982ffb87021c7601b",
+          "research/git_claude/shrinking/FibreContraction.lean": "cafb7978b29a027be5fbf5de41e5b3481a99b5c0ca0575070811964515b526ec",
+          "research/git_claude/shrinking/LevelStages.lean": "e4f1c765ae4af7601aeddfd9bde1d1cd8d1bf08d022380bc8b880bd4feef8166",
+          "research/git_claude/shrinking/LevelUnclasp.lean": "325e3253f4b61195883441fdba31e3ae481d7e66ed042a95f0e3866b95911b0e",
+          "coord/milestones/CL-003-LEVELUNCLASP/20261018T185939Z/AllOwned.lean": "f00a56ea6a1ead632874741eeab6e568ef53d1413d224d30fd4e670f5d7d076a"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+          "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+          "research/git_claude/shrinking/BoxChartShrinking.lean": "8b6d1fbb4a662f4ac214e1210add9d667d2861f1",
+          "research/git_claude/shrinking/MoveTools.lean": "c824ab3de408aee9406268661932ba59908a548b",
+          "research/git_claude/shrinking/Unclasp.lean": "512057b5a370fab89aaa308939686de718d5baff",
+          "research/git_claude/shrinking/StandardStages.lean": "01c18a8925e5d04d7fdd72aa41cb45e4a04f4956",
+          "research/git_claude/shrinking/LevelMoves.lean": "d419aeb25512881b03637758b7ba5678c6962fd9",
+          "research/git_claude/shrinking/LevelLoop.lean": "c9bfa7c8039856e6d6a80aeeefa29d68670b15c0",
+          "research/git_claude/shrinking/ScaleJoint.lean": "10c1f3379964fce30259a6af0c4a7fa8249e53f7",
+          "research/git_claude/shrinking/ThetaContraction.lean": "4e0d71543b71013608ac98339e02375b66f46d7d",
+          "research/git_claude/shrinking/FibreContraction.lean": "56925e8eec3f63b6e4082f769334509cf11630c5",
+          "research/git_claude/shrinking/LevelStages.lean": "5d145cb2e2bad42cbab7b077c696dba86ccf8a54",
+          "research/git_claude/shrinking/LevelUnclasp.lean": "94ddbe5b3ca439811ee580496ada8295e0dc1d9f",
+          "coord/milestones/CL-003-LEVELUNCLASP/20261018T185939Z/AllOwned.lean": "bb2acb7b7464b0fa58a32855a2f8594fee0f6e40"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "f858008ddb156193da1ebea7042d7c87292d7758",
+        "path": "coord/orchestrator/inbox/CL-003-LEVELUNCLASP.json",
+        "inbox_blob": "b9b87602a8dfd43ccd2d0e7a1e27329f1b291cbd",
+        "receipt_key": "e4d872df9991bee614fe62be7aad99b2aae4108338b1b54238ece68d848e4a01"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -1580055,6 +1580152,20 @@
         "whole original hole per-module review"
       ],
       "replacement": "Actual original-puncture whole-hole producer and required compilation support"
+    },
+    {
+      "at": "2026-10-18T19:02:15.497374+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-LEVELUNCLASP"
+    },
+    {
+      "at": "2026-10-18T19:02:15.498282+00:00",
+      "kind": "git_intake",
+      "receipt": "e4d872df9991bee614fe62be7aad99b2aae4108338b1b54238ece68d848e4a01",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-LEVELUNCLASP",
+      "reason": null
     }
   ],
   "milestones": [
@@ -1580889,7 +1581000,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T18:48:11.484647+00:00",
+  "updated_at": "2026-10-18T19:02:15.622060+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1582380,6 +1582491,59 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "e4d872df9991bee614fe62be7aad99b2aae4108338b1b54238ece68d848e4a01": {
+      "at": "2026-10-18T19:02:15.498254+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "f858008ddb156193da1ebea7042d7c87292d7758",
+      "path": "coord/orchestrator/inbox/CL-003-LEVELUNCLASP.json",
+      "inbox_blob": "b9b87602a8dfd43ccd2d0e7a1e27329f1b291cbd",
+      "task_id": "CL-003-LEVELUNCLASP",
+      "status": "SUBMITTED",
+      "candidate_sha": "8b768b455e2bb1d18b7a079d0c72845db7ae67ed",
+      "base_sha": "3feeddb85bd01e7c27c0905436523bbcf70ddd60",
+      "contract_sha256": "c9755e11972bf25c89c61ebf125d12685d8b6ed2127f4caec8c75440af05686d",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+        "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+        "research/git_claude/shrinking/BoxChartShrinking.lean": "896556d2b64c3099938b54398451829396a03db5296f90371ed41ac0aef86d12",
+        "research/git_claude/shrinking/MoveTools.lean": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+        "research/git_claude/shrinking/Unclasp.lean": "6b9d63c4b8a31ab17a55ff93fcae5a676d855adbfb3a6e1d6222252c151f4be5",
+        "research/git_claude/shrinking/StandardStages.lean": "c1bf3b15ed2f62cfb393fcf5af9998bb33449644bc32a5e32dd6799866575347",
+        "research/git_claude/shrinking/LevelMoves.lean": "79fee0b508a386660a8ece5173c07b165d6b1a462aa3a9c19cc965cc4a218149",
+        "research/git_claude/shrinking/LevelLoop.lean": "dd2f122a55caf4dcba873375cdba4ad223ef918366a2c6ff129e0e74ae5ea8ed",
+        "research/git_claude/shrinking/ScaleJoint.lean": "a6dd7f4e0eb233260f24c7ddd55f520ac5336a9f650c624e0b07c4ee08c2f42c",
+        "research/git_claude/shrinking/ThetaContraction.lean": "b92546f852f35ca376a9c308e8966dd5de1119faf803c22982ffb87021c7601b",
+        "research/git_claude/shrinking/FibreContraction.lean": "cafb7978b29a027be5fbf5de41e5b3481a99b5c0ca0575070811964515b526ec",
+        "research/git_claude/shrinking/LevelStages.lean": "e4f1c765ae4af7601aeddfd9bde1d1cd8d1bf08d022380bc8b880bd4feef8166",
+        "research/git_claude/shrinking/LevelUnclasp.lean": "325e3253f4b61195883441fdba31e3ae481d7e66ed042a95f0e3866b95911b0e",
+        "coord/milestones/CL-003-LEVELUNCLASP/20261018T185939Z/AllOwned.lean": "f00a56ea6a1ead632874741eeab6e568ef53d1413d224d30fd4e670f5d7d076a"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+        "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+        "research/git_claude/shrinking/BoxChartShrinking.lean": "8b6d1fbb4a662f4ac214e1210add9d667d2861f1",
+        "research/git_claude/shrinking/MoveTools.lean": "c824ab3de408aee9406268661932ba59908a548b",
+        "research/git_claude/shrinking/Unclasp.lean": "512057b5a370fab89aaa308939686de718d5baff",
+        "research/git_claude/shrinking/StandardStages.lean": "01c18a8925e5d04d7fdd72aa41cb45e4a04f4956",
+        "research/git_claude/shrinking/LevelMoves.lean": "d419aeb25512881b03637758b7ba5678c6962fd9",
+        "research/git_claude/shrinking/LevelLoop.lean": "c9bfa7c8039856e6d6a80aeeefa29d68670b15c0",
+        "research/git_claude/shrinking/ScaleJoint.lean": "10c1f3379964fce30259a6af0c4a7fa8249e53f7",
+        "research/git_claude/shrinking/ThetaContraction.lean": "4e0d71543b71013608ac98339e02375b66f46d7d",
+        "research/git_claude/shrinking/FibreContraction.lean": "56925e8eec3f63b6e4082f769334509cf11630c5",
+        "research/git_claude/shrinking/LevelStages.lean": "5d145cb2e2bad42cbab7b077c696dba86ccf8a54",
+        "research/git_claude/shrinking/LevelUnclasp.lean": "94ddbe5b3ca439811ee580496ada8295e0dc1d9f",
+        "coord/milestones/CL-003-LEVELUNCLASP/20261018T185939Z/AllOwned.lean": "bb2acb7b7464b0fa58a32855a2f8594fee0f6e40"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
