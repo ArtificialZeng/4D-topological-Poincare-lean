@@ -11,6 +11,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Analysis.Convex.Topology
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic
 
 /-!
@@ -43,7 +44,7 @@ this assembly.  Local finiteness of the tube family is used essentially, in
 -/
 
 noncomputable section
-open Set Topology Function Filter
+open Set Topology Function Filter Module
 open scoped Topology InnerProductSpace
 
 namespace LashofTubeAssembly
@@ -2428,6 +2429,68 @@ noncomputable def orthonormalSplitHomeomorph
     apply Continuous.add
     · exact continuous_subtype_val.comp continuous_snd
     · exact continuous_fst.smul continuous_const
+
+/-- The orthogonal complement of a unit vector in a `(k+1)`-dimensional real inner product
+space is homeomorphic to `ℝ^k` (via a linear equivalence of equal finrank and the
+finite-dimensional linear homeomorphism). -/
+noncomputable def orthComplementHomeomorph
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} {k : ℕ} (hn : ‖n‖ = 1) (hk : finrank ℝ E = k + 1) :
+    ((ℝ ∙ n)ᗮ : Submodule ℝ E) ≃ₜ EuclideanSpace ℝ (Fin k) := by
+  have hn0 : n ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hn
+    norm_num at hn
+  have hspan : finrank ℝ (ℝ ∙ n) = 1 := finrank_span_singleton hn0
+  have horth : finrank ℝ ((ℝ ∙ n)ᗮ) = k := by
+    have h := (ℝ ∙ n).finrank_add_finrank_orthogonal
+    omega
+  let e : ((ℝ ∙ n)ᗮ : Submodule ℝ E) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin k) :=
+    LinearEquiv.ofFinrankEq _ _ (by rw [horth, finrank_euclideanSpace_fin])
+  exact e.toContinuousLinearEquiv.toHomeomorph
+
+/-- The ambient half-space coordinate: translate by `-p`, split along `n`, identify the
+orthogonal complement with `ℝ^k`, and flip the first coordinate by `r`.  It sends the
+half-space `{x | ⟪x - p, n⟫ ≤ r}` onto the closed positive half-space. -/
+noncomputable def halfspaceCoordinateAmbient
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    E ≃ₜ ℝ × EuclideanSpace ℝ (Fin k) :=
+  (Homeomorph.addRight (-p)).trans
+    ((orthonormalSplitHomeomorph hn).trans
+      ((Homeomorph.prodCongr (Homeomorph.refl ℝ) (orthComplementHomeomorph hn hk)).trans
+        (Homeomorph.prodCongr
+          ((Homeomorph.neg ℝ).trans (Homeomorph.addRight r))
+          (Homeomorph.refl (EuclideanSpace ℝ (Fin k))))))
+
+/-- The first coordinate of the ambient half-space coordinate is `r - ⟪x - p, n⟫`. -/
+theorem halfspaceCoordinateAmbient_fst
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) (x : E) :
+    ((halfspaceCoordinateAmbient hn hk p r) x).1 = r - ⟪x - p, n⟫_ℝ := by
+  simp [halfspaceCoordinateAmbient, Homeomorph.trans_apply, Homeomorph.addRight]
+  rw [show ((orthonormalSplitHomeomorph hn) (x + -p)).1 = ⟪n, x + -p⟫_ℝ from rfl,
+    real_inner_comm]
+  simp only [sub_eq_add_neg]
+  ring
+
+/-- Membership in the closed positive half-space under the ambient coordinate. -/
+theorem halfspaceCoordinateAmbient_mem
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) (x : E) :
+    ⟪x - p, n⟫_ℝ ≤ r ↔ ((halfspaceCoordinateAmbient hn hk p r) x) ∈ HalfSpace k := by
+  change ⟪x - p, n⟫_ℝ ≤ r ↔ (0 : ℝ) ≤ ((halfspaceCoordinateAmbient hn hk p r) x).1
+  rw [halfspaceCoordinateAmbient_fst hn hk p r x]
+  constructor <;> intro h <;> linarith
+
+/-- **The half-space tube coordinate.**  The half-space `{x | ⟪x - p, n⟫ ≤ r}` is
+homeomorphic to the model half-space `H^k` by the ambient coordinate restricted. -/
+noncomputable def halfspaceCoordinate
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    ↥{x : E | ⟪x - p, n⟫_ℝ ≤ r} ≃ₜ ↥(HalfSpace k) :=
+  (halfspaceCoordinateAmbient hn hk p r).subtype
+    (fun x => halfspaceCoordinateAmbient_mem hn hk p r x)
 
 end EuclideanGeometry
 
