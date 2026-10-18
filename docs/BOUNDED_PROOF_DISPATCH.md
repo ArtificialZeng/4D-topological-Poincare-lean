@@ -44,3 +44,7 @@ an unconditional producer. The original theorem remains incomplete.
 * DS-004: reuse the newly available geometric vertex to construct an actual
   injective compact arc. Existing path-concatenation proof must be credited
   and reused. Global proper rays and locally flat tube production stay OPEN.
+
+## Observed transfer and successful guidance, 2026-10-18
+
+DS007 corrected the retained-original-target obligation after one precise guidance and was independently accepted with DS006 at integration 34e0b5a28e0d20956785f1448c238920a8e1006f. This is a success, not a stagnant round. DS009 could not resume because the desktop client reported its 256-round ceiling; no DS009 source existed. Its exact local cusp obligation moved to a disjoint Codex scope as CX009 and is now accepted at 6ae6d9d3203ef49dca89b1f6d7366fcdae2c28fa. The runtime interruption counts as zero mathematical failed attempts. All previous DeepSeek drafts and credit remain. Next CX010 removes the remaining width-selection input for actual open corridors; global family obligations are still open.

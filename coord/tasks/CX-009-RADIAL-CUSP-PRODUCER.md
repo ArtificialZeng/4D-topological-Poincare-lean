@@ -2,7 +2,7 @@
 
 Owner: Codex, branch `agent/codex`, worktree
 `/Users/zeng/Lean4D-worktrees/codex`.
-State: IN_PROGRESS, new independent write scope
+State: MERGED (scoped L1 acceptance), independent write scope
 `research/git_codex/radial_cusp_producer/` only.
 
 The exact data, four mathematical conclusions, intended original-space
@@ -37,3 +37,5 @@ pending. Stop and report a precise failed obligation after a bounded attempt;
 do not replace this producer by more conditional wrappers.
 
 The scalar is spelled `scale` in Lean; the earlier mathematical glyph lambda is reserved syntax and is not a valid binder. This is a spelling correction, with no change to the formula, hypotheses or conclusions.
+
+Accepted update: proof `37131dd3a26770c901e50756acda07e544dc4d8c`; independent peer `3c5afb3cbe0c6677b6ff4b35ae86402f24071ede`; actual integration acceptance `6ae6d9d3203ef49dca89b1f6d7366fcdae2c28fa`. Independent fresh3/all86 and integration fresh1/all25, zero diagnostics and strict std3. Earlier pending lines describe the initial contract; this exact receipt supersedes their status only.
