@@ -54,7 +54,25 @@ reusable `affineIndependent_pair_of_ne`), take `v₀ := e.symm (-1, 0)`, and pro
 
 No acceptance claimed; DS-005 remains frozen and untouched.
 
-## Non-vacuity: exact blocker (after several compile attempts)
+## Non-vacuity: RESOLVED and compiled
+
+The blocker below was resolved; `Nonvac.lean` now compiles (16 owned declarations, receipt
+`coord/milestones/DS-006-NONVAC/20261018T141343Z/`, standard three axioms).  The working fixes:
+
+* the vertex powerset must be `(Finset.univ : Finset (Fin 2)).powerset` (not over the face type);
+* the finiteness uses `Set.Finite.image` with `(by simpa using hsub)` to bridge the
+  `Finset.image`/`Set.image` coercion;
+* `ofAffineIndependent`'s independence uses the **forward-only** `edgeMapAt_union_subset` with
+  `AffineIndependent.mono` (avoiding the overloaded `Set.mem_iUnion.mpr` direction);
+* the space membership uses `Geometry.SimplicialComplex.mem_space_iff` with a `change` unfolding
+  and an explicit `show` for the convex hull;
+* `r.F (-1,0) ∉ r.tube` by `r.F` injectivity (`HalfSpace` unfolded, `norm_num`).
+
+Compiled result: `growth_nonidentity` — the produced `H` fixes the compact interior set, puts the
+concrete edge-complex target into the **new tube**, has compact moved closure, `r.F (-1,0)` lies
+in the new tube but outside the old one, and **`H ≠ Homeomorph.refl M`**.
+
+## Historical note: the blocker as first recorded
 
 The growth theorem itself is compiled; the remaining contract item is the non-vacuity witness.
 Attempted: a generic edge complex `edgeComplexAt v₀ v₁` over `stdEdge.map ![v₀, v₁]`, with

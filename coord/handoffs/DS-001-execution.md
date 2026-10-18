@@ -3168,3 +3168,13 @@ variable vertices; `ofAffineIndependent` faces not reducing to the abstract's fa
 `change`; `obtain` type inference on the faces membership).  Recorded the exact blocker and the
 planned fix in `coord/handoffs/DS-006-HANDOFF-1.md`; no uncompiled source committed, DS-005
 frozen.
+
+## 174. Addendum 168 (round 168): DS-006 non-vacuity compiled (contract complete)
+
+`Nonvac.lean` compiles (16 owned declarations, receipt `DS-006-NONVAC/20261018T141343Z`,
+standard three axioms): the generic `edgeComplexAt` (arbitrary distinct vertices, forward-only
+union subset + `AffineIndependent.mono` + DS-005 pair lemma), `RF_neg_one_notMem_tube` (by
+injectivity), and `growth_nonidentity` — the produced H fixes the compact interior set, puts the
+concrete edge-complex target into the **new tube**, has compact moved closure, the witness
+`r.F (-1,0)` is in the new tube but outside the old one, and `H ≠ id`.  The DS-006 contract
+(growth + non-vacuity) is now fully compiled.
