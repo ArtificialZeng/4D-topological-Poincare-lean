@@ -146,3 +146,20 @@ Deferred: the self-similar model sequence (needs a parametrisation of the tube),
 set `A` (Lemma 8.1's input: the criterion `shrinksInside_of_partialBoxCharts_of_move` already carries `A`; the
 standard-stages theorem would need the tubes to miss `A`), Andrews–Rubin proper (Wh × ℝ), Addenda C/E (star-like
 neighbourhoods of the `Q_i`).
+
+## Relative programme (Lemma 8.1), 2026-10-18 ≈15:00Z
+
+- `Stagewise.lean` (CL-003-STAGEWISE): per-stage moves with smallness `ρ k → 0` give `ShrinksInside T A`.
+- `ScaleJoint.lean`, `FibreContraction.lean`, `CircleContraction.lean` (CL-003-CONTRACT): the disk-fixing
+  contractions — radial PL shrinks of a subset of the coordinates with a factor depending on the other coordinates.
+- `RelUnclasp.lean` (CL-003-RELUNCLASP): the plane `dPlane = {θ = θ₀, y₁ = 1/2}` through `z₀ ∈ P` meets the clasped
+  loop only at `z₀`; lift and twist fix it; `relH₁` (fibre contraction towards the fibre of `z₀`, factor `1` near the
+  plane) and iterated `relH₂` (circle contraction towards `(θ₀, 1/2)`) collapse the moved loop, and a thin tube, into
+  any ball around `z₀` while fixing the plane pointwise — Diagram 8.2's "ambient isotopy fixed near `d` makes `S_n`
+  small", with stage torus `solidTorus 2`.
+- `RelStandardStages.lean` (CL-003-RELSTAGES): the design-facing relative criterion
+  `shrinksInside_rel_of_standardWhiteheadStages` (charts of `solidTorus 2`, `A` = charted plane, next-stage
+  components = charted tubes of radii `→ 0`, equicontinuity of the charts at `z₀`).
+
+Remaining for Step 2 of §8: the design's chart data (D6/D8). Remaining for Step 3: the star-like neighbourhoods of
+the `Q_i` (Addenda C/E).
