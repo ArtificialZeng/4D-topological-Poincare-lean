@@ -137,3 +137,22 @@ the tubes and the tube LF/disjointness applies.  The remaining Lean obstacle is 
 `|(splitHomeomorph x).1| ≤ ‖x‖` (the bank's `PiLp.norm_apply_le` has the `WithLp.ofLp` form); after
 that the composition is `exists_whole_original_holes_pushoff u hu (5/16) bound_pos (H ∘ q) hbound' c
 hc hsep hLF' hcenter'`.
+
+## L1-L3 chart-domain bridge (round 113)
+
+`workers/ChartDomainLF.lean` (audited, receipt `DS-012-L1L3/20261018T191414Z`, 6 owned declarations,
+standard three axioms):
+
+* `PunctureClosedMargin.transportRegularRayChart_chartDomain` — the transported chart domain is the
+  puncture image of the original chart domain (`Set.range_comp`, no hypothesis);
+* `chartDomain_transport_locallyFinite` — with the **full-range bound**
+  `hfull : ∀ i x, ‖(r i).F x‖ ≤ R` over all of `ℝ × E³` (genuinely necessary: the half-space
+  properness controls only the tube; the negative-first-coordinate side can drift);
+* `chartDomain_transport_pairwise_disjoint` — only `hbound`/`hdisj` needed;
+* `transport_family_chartDomain_geometry` — the audit's L2;
+* `DSCenterChain.toChart_pairwiseDisjoint_closedBall` /
+  `toChart_locallyFinite_closedBall` — the audit's L3.
+
+Key observation for the chain: `ChainFull.hunit` gives `hfull` with `R = 1` by `le_of_lt`, and
+`ChainFull`'s internal `hLF'`/`hdisj` are already the model chart-domain LF/disjointness — so the
+push-off's `hLF`/`hdisj` need no tube-to-chartDomain detour, and **L4 is a short composition**.
