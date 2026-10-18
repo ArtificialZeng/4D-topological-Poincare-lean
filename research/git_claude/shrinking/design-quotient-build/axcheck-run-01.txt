@@ -1,0 +1,28 @@
+exists_designQuotient_ambient : ∀ (D : DesignTree) (e : OpenPartialHomeomorph Ambient Ambient),
+  solidTorus 2 ⊆ e.source →
+    ∃ Y _inst π,
+      Continuous π ∧
+        Function.Surjective π ∧
+          (∀ (x y : Ambient), π x = π y ↔ x = y ∨ ∀ (k : ℕ), D.sameTorus e k x y) ∧
+            Poincare4D.BingShrinking.DefiningSequenceData π (D.stage e) ∧
+              Poincare4D.BingShrinking.ShrinkableRel π (↑e '' (relPlane ∩ solidTorus 2))
+DesignTree.designQuotMap_eq_iff : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) (x y : X),
+  D.designQuotMap e he x = D.designQuotMap e he y ↔ x = y ∨ ∀ (k : ℕ), D.sameTorus e k x y
+'Poincare4D.BingShrinking.Whitehead.exists_finiteCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.designQuotMap_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.definingSequenceData_designQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.shrinkableRel_designQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_designQuotient_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_designQuotient_uniformTree_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

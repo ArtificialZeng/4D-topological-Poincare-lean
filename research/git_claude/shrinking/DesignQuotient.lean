@@ -3,7 +3,7 @@ import WhiteheadQuotient
 import Mathlib.Topology.MetricSpace.PiNat
 
 /-!
-# The actual quotient of a design's branch decomposition (CL-003-WHQUOTIENT, second consumer)
+# The actual quotient of a design's branch decomposition (CL-003-WHQUOTIENT second consumer; CL-003-DESIGNQUOTIENT)
 
 * `exists_finiteCollapse`: finitely many pairwise disjoint nonempty compact sets of a metric space can be collapsed,
   each to its own point, by a 1-Lipschitz surjection onto a metric space with exactly these fibres (iterating
@@ -14,6 +14,9 @@ import Mathlib.Topology.MetricSpace.PiNat
   surjective, with exactly the branch fibres `π x = π y ↔ x = y ∨ ∀ k, D.sameTorus e k x y`.
 * Hence `DefiningSequenceData` and `ShrinkableRel ... (e '' (relPlane ∩ solidTorus 2))` for this actual map, with
   no hypothesis left. The single continuum (`WhiteheadQuotient.lean`) is a separate, simpler instance.
+* `exists_designQuotient_ambient`: the packet's literal form, domain `Ambient`; nonvacuity
+  `exists_designQuotient_uniformTree_model` (identity chart, uniform trees).
+* Not claimed here: identification with an arbitrary Casson handle, or a near-homeomorphism on noncompact `Ambient`.
 -/
 
 noncomputable section
@@ -174,6 +177,32 @@ theorem shrinkableRel_designQuotMap :
 
 end DesignTree
 
+/-! ### The packet's literal form (CL-003-DESIGNQUOTIENT): the domain is `Ambient` -/
+
+/-- **CL-003-DESIGNQUOTIENT.** For the actual stages `D.stage e` of any design tree `D` in any root chart `e` of
+`Ambient` with `solidTorus 2 ⊆ e.source`: an actual metric space `Y` and a continuous surjection `π : Ambient → Y`
+with exactly the branch fibres, its defining-sequence data and its relative shrinkability at the root disk. -/
+theorem exists_designQuotient_ambient (D : DesignTree) (e : OpenPartialHomeomorph Ambient Ambient)
+    (he : solidTorus 2 ⊆ e.source) :
+    ∃ (Y : Type) (_inst : MetricSpace Y) (π : Ambient → Y), Continuous π ∧ Surjective π ∧
+      (∀ x y, π x = π y ↔ x = y ∨ ∀ k, D.sameTorus e k x y) ∧
+      Poincare4D.BingShrinking.DefiningSequenceData π (D.stage e) ∧
+      Poincare4D.BingShrinking.ShrinkableRel π (e '' (relPlane ∩ solidTorus 2)) :=
+  ⟨D.DesignQuot e he, inferInstance, D.designQuotMap e he, D.continuous_designQuotMap e he,
+    D.surjective_designQuotMap e he, D.designQuotMap_eq_iff e he, D.definingSequenceData_designQuotMap e he,
+    D.shrinkableRel_designQuotMap e he⟩
+
+/-- Nonvacuity: the model chart (identity of `Ambient`) and every uniform design tree `uniformTree r s`. -/
+theorem exists_designQuotient_uniformTree_model (r : ℕ) (s : Fin r → Bool) :
+    ∃ (Y : Type) (_inst : MetricSpace Y) (π : Ambient → Y), Continuous π ∧ Surjective π ∧
+      (∀ x y, π x = π y ↔ x = y ∨
+        ∀ k, (uniformTree r s).sameTorus (OpenPartialHomeomorph.refl Ambient) k x y) ∧
+      Poincare4D.BingShrinking.DefiningSequenceData π
+        ((uniformTree r s).stage (OpenPartialHomeomorph.refl Ambient)) ∧
+      Poincare4D.BingShrinking.ShrinkableRel π
+        ((OpenPartialHomeomorph.refl Ambient) '' (relPlane ∩ solidTorus 2)) :=
+  exists_designQuotient_ambient (uniformTree r s) (OpenPartialHomeomorph.refl Ambient) (fun _ _ => mem_univ _)
+
 #print axioms Poincare4D.BingShrinking.Whitehead.exists_finiteCollapse
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.designProd_topology
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.continuous_designQuotMap
@@ -181,5 +210,7 @@ end DesignTree
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.designQuotMap_eq_iff
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.definingSequenceData_designQuotMap
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.shrinkableRel_designQuotMap
+#print axioms Poincare4D.BingShrinking.Whitehead.exists_designQuotient_ambient
+#print axioms Poincare4D.BingShrinking.Whitehead.exists_designQuotient_uniformTree_model
 
 end Poincare4D.BingShrinking.Whitehead
