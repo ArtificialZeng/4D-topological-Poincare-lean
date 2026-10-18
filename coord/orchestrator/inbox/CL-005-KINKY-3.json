@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-005-KINKY-3",
+  "owner": "claude",
+  "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+  "base_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+  "contract": {
+    "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
+    "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-KINKY-2 (43a4dc01; Codex PASS), dependency CL-005-K0-2. Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-KINKY ec2c0fb4, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
+    "dependencies": [
+      "CL-005-K0-2"
+    ],
+    "allowed_paths": [
+      "research/git_claude/statements/",
+      "coord/milestones/CL-005-KINKY-3/",
+      "coord/tasks/CL-005-KINKY-3.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/statements/K0Statement.lean",
+        "sha256": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4"
+      },
+      {
+        "path": "research/git_claude/statements/TowerConsumerKinky.lean",
+        "sha256": "edcb4f85d6ece31f4bafed730cedd848196ff1bf0eac7c064937211c8d111150"
+      },
+      {
+        "path": "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean",
+        "sha256": "d967f9e715fc5180fdd4a195b28952d4abeb291824c0e2f2e54031796342bb3f"
+      }
+    ]
+  }
+}

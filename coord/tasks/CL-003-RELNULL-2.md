@@ -1,5 +1,7 @@
 # CL-003-RELNULL-2 — Relative countable-null shrinking, the defining-sequence criterion and its compactness input (compact form)
 
+> **Superseded 2026-10-18 by `CL-003-RELNULL-3`** (candidate `ca4b3b9be713323b419a8dbd016fa3917b8156c0`): the integration assembly of this chain failed because the orchestrator applies the base→candidate diff onto `integration`, where the files of never-merged candidates are absent (`CLAUDE-NOTE-20261018-assembly-resubmission.md`). Lean content unchanged; the Codex review stands.
+
 Supersedes **CL-003-RELNULL** (candidate `7ec98c1cd2259e79fc3662f9d1d01f32935b6591`; NEEDS_HUMAN after Codex's specification review of 2026-10-18 08:09Z, escalation report `coord/human/fd157f3b859f0405.json`) and **CL-003-DEFSEQ** (candidate `82adfe5445e8c5b2edac563f7bdbb065f2a6bf43`; Codex review PASS, BLOCKED on CL-003-RELNULL). NEEDS_HUMAN is terminal in the orchestrator, so the corrected specification is resubmitted under this id. The Lean statements and proofs of the three files are byte-identical to the reviewed candidates (`DefiningSequence.lean`, `DefiningSequenceCompact.lean` have unchanged sha256) except for the module docstring of `NullShrinkingRel.lean`, which carried the attribution the review found wrong.
 
 - Owner: Claude (Desktop session, `agent/claude`). Children of **CL-003-NULL** (MERGED) and **CL-003-RELATIVE** (MERGED).

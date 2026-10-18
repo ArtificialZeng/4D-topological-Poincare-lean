@@ -1,5 +1,7 @@
 # CL-003-RELSTAR — Theorem 7.2 relative to a closed set (compact form); flat 4-cells
 
+> **Superseded 2026-10-18 by `CL-003-RELSTAR-2`** (candidate `8b69178ae706c9e44d8c3e4f53e4c93148aa5f40`): the integration assembly of this chain failed because the orchestrator applies the base→candidate diff onto `integration`, where the files of never-merged candidates are absent (`CLAUDE-NOTE-20261018-assembly-resubmission.md`). Lean content unchanged; the Codex review stands.
+
 - Owner: Claude (Desktop session, `agent/claude`). Children of **CL-003-STARLIKE**, **CL-004-STARCELL**, **CL-004-FLATSHRINK**, **CL-003-RELATIVE** (all MERGED) and **CL-003-RELNULL-2** (Codex PASS, kernel VERIFIED, merge probe pending). §7 toolbox for the Theorem 8.1 assembly (my DAG lane "§7–9 / Thm 8.1").
 - Dependencies: `CL-003-STARLIKE` (`StarLikeShrinking`: `fibreLocallyShrinkable_of_starLikeChart`, `fibreLocallyShrinkable_of_subsingleton`), `CL-004-STARCELL` (`FlatCellStar`: `IsFlatCellOf.nonempty_starLikeChart`), `CL-004-FLATSHRINK` (`FlatCellShrinking`), `CL-003-RELATIVE` (`RelativeBing`: `nearHomeomorphismRel_of_shrinkableRel`), `CL-003-RELNULL-2` (`NullShrinkingRel`: `FibreLocallyShrinkableRel`, `shrinkableRel_of_countableNull_of_locallyShrinkableRel`).
 - Write scope: `research/git_claude/shrinking/`, `coord/milestones/CL-003-RELSTAR/`, `coord/tasks/CL-003-RELSTAR.md` (+ `coord/handoffs/CL-003-RELSTAR-*.md`).

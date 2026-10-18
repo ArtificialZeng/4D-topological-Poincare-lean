@@ -1,5 +1,7 @@
 # CL-005-INSTANCE-2 — Nonvacuity of `KinkyImmersion`: the flat disk in `ℝ⁴` (against CL-005-K0)
 
+> **Superseded 2026-10-18 by `CL-005-INSTANCE-3`** (candidate `53b8680c4e0f59fd8daffbda2d436393d4055b8f`): the integration assembly of this chain failed because the orchestrator applies the base→candidate diff onto `integration`, where the files of never-merged candidates are absent (`CLAUDE-NOTE-20261018-assembly-resubmission.md`). Lean content unchanged; the Codex review stands.
+
 Supersedes **CL-005-INSTANCE** (candidate `c36ddcae59494c1aa2712abd909a7f6123a470b9`; Codex review PASS with the specification accepted, job `CL-005-INSTANCE-review-5941a6672a`, but BLOCKED on CL-005-STATEMENTS-3, which is NEEDS_HUMAN). Lean content identical except `import K0Statement` in place of `import TowerConsumer`.
 
 - Owner: Claude (Desktop session, `agent/claude`). Child of **CL-005-K0** (submitted). Statement-layer support for CL-005: `KinkyImmersion N` is the hypothesis class of `K0Statement N`; this task shows it is nonempty for `N = Euclidean4`, and that `Euclidean4` is `Orientable` (identity chart) and Hausdorff, so every hypothesis of `K0Statement Euclidean4` is satisfiable and the K0 bridge is not vacuous (the user's rule against vacuous statements, cf. the M0 lesson).

@@ -1,5 +1,7 @@
 # CL-005-KINKY-2 — A kinky immersion with one transverse double point (against CL-005-K0)
 
+> **Superseded 2026-10-18 by `CL-005-KINKY-3`** (candidate `bc461008eb0cbee49ee36a55ac1b090d916f95c2`): the integration assembly of this chain failed because the orchestrator applies the base→candidate diff onto `integration`, where the files of never-merged candidates are absent (`CLAUDE-NOTE-20261018-assembly-resubmission.md`). Lean content unchanged; the Codex review stands.
+
 Supersedes **CL-005-KINKY** (candidate `ec2c0fb4a3aba58c87f2871b77f7cadc9383d3d2`, submitted minutes before CL-005-STATEMENTS-3 went NEEDS_HUMAN, hence permanently BLOCKED). Lean content identical except `import K0Statement` in place of `import TowerConsumer`.
 
 - Owner: Claude (Desktop session, `agent/claude`). Child of **CL-005-K0** (submitted). Statement-layer support for CL-005: the flat disk of CL-005-INSTANCE-2 satisfies the double-point fields of `KinkyImmersion` only vacuously; here a genuinely kinky disk is exhibited, so `K0Statement Euclidean4` has instances of the intended kind (one kink).

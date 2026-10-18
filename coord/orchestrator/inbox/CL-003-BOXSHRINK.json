@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-BOXSHRINK",
+  "owner": "claude",
+  "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+  "base_sha": "bb9134b938c75db50fada4153aa91ad17fc904b5",
+  "contract": {
+    "theorem_statement": "def profile (l r : ℝ) : ℝ                 -- l·r on [0, 1/2], linear from (1/2, l/2) to (1, 1), r beyond\ndef scale (l r : ℝ) : ℝ                   -- profile l r / r, in a form continuous on ℝ\ndef profileInv (l r : ℝ) : ℝ\ndef scaleInv (l r : ℝ) : ℝ\ntheorem scale_mul {r : ℝ} (hr : 0 ≤ r) : scale l r * r = profile l r\ntheorem scaleInv_profile_mul_scale (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scaleInv l (profile l r) * scale l r = 1\ntheorem scale_profileInv_mul_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scale l (profileInv l r) * scaleInv l r = 1\ntheorem continuous_scale : Continuous (scale l)\ntheorem continuous_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) : Continuous (scaleInv l)\n\ntheorem norm_angle_eq_abs_toReal (φ : Real.Angle) : ‖φ‖ = |φ.toReal|\ntheorem continuousAt_toReal {θ : Real.Angle} (h : θ ≠ π) : ContinuousAt Real.Angle.toReal θ\n\nvariable (θ₀ : Real.Angle) (R₁ R₂ : ℝ)\ndef lift (p : Ambient) : ℝ := (p.1 - θ₀).toReal\ndef boxNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (‖p.2‖ / R₂)\ntheorem dist_center_le (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (p : Ambient) :\n    dist p (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * boxNorm θ₀ R₁ R₂ p\ndef boxMap (l : ℝ) (p : Ambient) : Ambient      -- (θ₀ + ↑(scale l (boxNorm p) * lift p), scale l (boxNorm p) • p.2)\ndef boxMapInv (l : ℝ) (p : Ambient) : Ambient   -- the same with scaleInv\n\n/-- the box shrink, supported in {‖θ − θ₀‖ < R₁, ‖y‖ < R₂}, R₁ < π -/\ndef boxShrink (hR₁ : 0 < R₁) (hR₁π : R₁ < π) {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient\ntheorem boxShrink_apply_of_one_le (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p = p\ntheorem boxNorm_boxShrink (p) : boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) = profile l (boxNorm θ₀ R₁ R₂ p)\ntheorem boxNorm_boxShrink_le_of_le_half (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) ≤ l / 2\ntheorem norm_snd_boxShrink_le (p) : ‖(boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p).2‖ ≤ ‖p.2‖\ntheorem boxShrink_mem_solidTorus (hp : p ∈ solidTorus r) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p ∈ solidTorus r\ntheorem dist_boxShrink_center_le (hR₂ : 0 < R₂) (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    dist (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * (l / 2)\n",
+    "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms 'tapered continuously … to the identity near ∂T_i') and Addendum B (p. 424: 'T_{i+1} may be shrunk small inside T_i'): the final move of every shrinking is a radial contraction inside a chart (standard, not a numbered statement). Standard Whitehead model programme, second task (after CL-003-TWISTS): on Ambient = S¹×ℝ×ℂ, the box {‖θ−θ₀‖ < R₁, ‖y‖ < R₂} (R₁ < π) with cube norm boxNorm = max(‖θ−θ₀‖/R₁, ‖y‖/R₂); boxShrink scales towards (θ₀, 0) by the piecewise-linear factor scale l (boxNorm p) — l on the inner half-box, linearly tapered to 1 at the box boundary, 1 outside — with explicit PL inverse (scaleInv at the new norm). The circle coordinate is handled by the lift Real.Angle.toReal, continuous away from π (via AddCircle.continuousAt_equivIoc); at the antipode the box norm exceeds 1 and the map is locally the identity. Consequences: identity outside the box, inner half-box carried into the box of norm l/2 (image diameter ≤ l·max R₁ R₂), fibre norm never increased so every solid torus is preserved. Consumer: CL-003-UNCLASP (final shrink and self-similar induction for ShrinksInside). No Whitehead curve is involved.",
+    "dependencies": [
+      "CL-003-TWISTS"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-BOXSHRINK/",
+      "coord/tasks/CL-003-BOXSHRINK.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+        "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298"
+      },
+      {
+        "path": "research/git_claude/shrinking/BoxShrink.lean",
+        "sha256": "450d611cf86e0ae9f8c01b55095d7fd5c1def145fdd7f01c9d5ce838ecceed40"
+      },
+      {
+        "path": "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean",
+        "sha256": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76"
+      }
+    ]
+  }
+}
