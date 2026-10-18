@@ -188,3 +188,19 @@ and are not counted as progress on countable assembly.
   positive half-space, contradiction).  The identity satisfies neither the movement nor (with the
   fixed point outside the old tube) the interior conclusion, so this is not an identity-satisfiable
   wrapper.
+
+## Definitive full-chain receipt (all six files)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **10 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-FULL2/20261018T144058Z/`.
+
+The DS-007 scope therefore contains: the fixed second-vertex specialization of DS-006, the
+generalized one-step (arbitrary original `j`, interior conclusion), the retained-new-target
+two-step (increasing `C₁ = C ∪ A₁`, no `A₂ ⊆ C₁` premise), the single- and two-target concrete
+non-vacuities with `H ≠ id`, and the genuine-movement witness (`H₁` moves the target point, `H₂`
+retains it).  All previous drafts are preserved; DS-006 sources are byte-identical to the frozen
+bank.  Awaiting independent semantic/kernel review and the integration gates.

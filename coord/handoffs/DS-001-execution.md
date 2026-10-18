@@ -3436,3 +3436,11 @@ axioms): the refined theorem exposes `H₁`/`H₂` (fixing `C`, engulfing `A₁`
 `H₂ (r.F(-1,0)) = r.F(-1,0)` while `H₁ (r.F(-1,0)) ≠ r.F(-1,0)` — the first step genuinely moves
 the target point, directly distinguishing the construction from the identity-satisfied iteration
 statements.  DS-007 remains READY; no acceptance claim.
+
+## 205. Addendum 199 (round 198): definitive DS-007 full chain (10 declarations)
+
+Fresh compile of all six DS-007 files in dependency order: 10 owned declarations, standard three
+axioms, receipt `DS-007-FULL2/20261018T144058Z`.  The scope has the fixed-vertex specialization,
+the generalized one-step (arbitrary j, interior conclusion), the retained-new-target two-step
+(increasing C₁, no A₂ ⊆ C₁), the single/two-target non-vacuities and the genuine-movement
+witness.  DS-007 remains READY pending Codex review; no claim.
