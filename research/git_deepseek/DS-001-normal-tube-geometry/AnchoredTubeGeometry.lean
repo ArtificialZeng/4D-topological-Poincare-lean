@@ -2298,6 +2298,23 @@ theorem RegularRayChart.ambientExtend_apply_of_fixed (r : RegularRayChart M k) (
   show H (r.F x.1) = r.F x.1
   exact hx
 
+/-- The extended chart agrees with the original on a protected collar that `H` fixes and that
+lies in the tube. -/
+theorem RegularRayChart.ambientExtend_agrees_on_collar (r : RegularRayChart M k) (H : M ≃ₜ M)
+    {C : Set M} (hC : ∀ y ∈ C, H y = y) {x : ↥(HalfSpace k)} (hx : r.F x.1 ∈ C) :
+    (r.ambientExtend H).F x.1 = r.F x.1 :=
+  r.ambientExtend_apply_of_fixed (x := x) H
+    (show H (r.F x.1) = r.F x.1 from hC (r.F x.1) hx)
+
+/-- **The extended tube contains the protected collar**: if `H` fixes a collar `C` inside the
+original tube, then `C` is still inside the extended tube. -/
+theorem RegularRayChart.collar_subset_ambientExtend_tube (r : RegularRayChart M k) (H : M ≃ₜ M)
+    {C : Set M} (hC : ∀ y ∈ C, H y = y) (hCtube : C ⊆ r.tube) :
+    C ⊆ (r.ambientExtend H).tube := by
+  intro y hy
+  rw [r.ambientExtend_tube]
+  exact ⟨y, hCtube hy, hC y hy⟩
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

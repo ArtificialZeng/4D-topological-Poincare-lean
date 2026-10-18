@@ -89,6 +89,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Collar-preservation corollaries compiled.**  `ambientExtend_agrees_on_collar` (the extended
+chart agrees with the original on a protected collar that `H` fixes) and
+`collar_subset_ambientExtend_tube` (a collar inside the original tube and fixed by `H` is still
+inside the extended tube) make the collar-extension interface concrete.
+
 **Ambient chart extension compiled.**  `RegularRayChart.ambientExtend`: composing a regular ray
 chart with **any** ambient homeomorphism of `M` gives another regular ray chart with the
 transformed tube (`ambientExtend_tube`: the new tube is `H '' r.tube`), agreeing with the
