@@ -15,7 +15,7 @@ Codex initially coordinates merges and conflicts. This does not give it authorit
 
 ## Routine
 
-1. Start by checking `git status --short --branch`, `git worktree list`, `git log --oneline --all -12`, the other branch's new commits and integration task contracts. There is no timer and no GUI messaging.
+1. Start by checking `git status --short --branch`, `git worktree list`, `git log --oneline --all -12`, the other branch's new commits and integration task contracts. The old two-hour review timer is cancelled; the shared scheduler checks Git events and performs a lightweight 60-second recovery poll. There is no GUI messaging.
 2. Claim/propose a task with exact Lean statement, source citation, inputs, nonvacuity/consumer, owner and allowed paths. Integration registry is shared authority. Small independent proposals may start in the proposer’s own new namespace while status is explicitly proposed; core interfaces and overlapping paths require coordination by handoff. No simultaneous edits to the same core Lean file without an explicit joint task.
 3. Develop only in your own worktree. Frozen historical source/evidence are read-only by convention. Reuse them via import/provenance; do not silently replace their definitions. Outputs/caches belong to your worktree.
 4. Compile actual local source using pinned official Lean. Audit all target-owned declarations, including private/generated names, and transitive axioms. Record exact command, tool version, source SHA, output, exit status and residual mathematical assumptions.
@@ -36,3 +36,5 @@ Both engineers may challenge a route with source/Lean evidence and propose a dif
 ## Autonomous scheduler supplement (2026-10-18)
 
 The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
+
+Current committed task/proposal intake, including separate proof and handoff commits, is specified in `docs/GIT_TASK_INTAKE.md`. Both author refs are read without editing their worktrees. A proposal is reviewed for its specification before it can enter READY, and is never a proof result. Explicit per-job Git permission profiles affect only new automated workers; existing Claude/Codex sessions and global permissions remain unchanged.
