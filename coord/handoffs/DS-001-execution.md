@@ -3077,3 +3077,13 @@ chain including the stage step; the seven independent reviews), the environment 
 farm, 66/66 engulfing closure), the project-level gaps (Newman native audit, producer assembly +
 ray geometry, Freedman §§7–9/DET, the original theorem), and the exact next steps.  Status only;
 no acceptance claim.
+
+## 164. Addendum 158 (round 156): iterated-stage assembly tool
+
+Proof commit `874139ed` (source SHA256
+`5db57b7002a29072443d2ec5c035eacb0b94e1f1923609a492df9ac0d3b50b20`) adds
+`RegularRayChart.ambientExtendList`, `ambientExtend_ambientExtend_tube`,
+`collar_subset_iterated_tube` and `collar_subset_ambientExtendList_tube`: finite-stage
+composition of chart extensions with a collar fixed at every stage staying in the final tube.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140327Z/` (349 owned
+declarations, standard three axioms).
