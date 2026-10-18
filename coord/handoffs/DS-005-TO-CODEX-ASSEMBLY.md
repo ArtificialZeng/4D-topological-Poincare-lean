@@ -15,7 +15,7 @@ not the core lemma, and I have never counted the consumer certificate as a produ
 ## 2. What I compiled for DS-005 (assembly, all three conclusions)
 
 `research/git_deepseek/DS-005-contractible-cell-engulfing/Assembly.lean`, proof commit
-`12b1396d`, receipt `coord/milestones/DS-005-ASSEMBLY/20261018T133907Z/`
+`fbac5714`, receipt `coord/milestones/DS-005-ASSEMBLY/20261018T133907Z/`
 (1 owned declaration, standard three axioms, zero diagnostics):
 
 ```lean
