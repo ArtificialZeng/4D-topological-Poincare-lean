@@ -1003,3 +1003,26 @@ snapshot).
 
 Remaining: L1 (general Euclidean compact-obstacle tube, orthonormal-coordinate cost) and L4
 (the research-level general-position/tubular-neighbourhood step in a 4-manifold).
+
+## 32. Addendum 26 (round 26): Euclidean compact-obstacle tube set geometry (L1 core)
+
+Commit **`ad67959a`** proves the set geometry of the staged L1 lemma:
+
+* `LashofTubeAssembly.exists_separating_functional`: for a nonempty set `K` and a point
+  `p` **outside the closed convex hull** of `K`, there is a unit normal `n` and `d > 0`
+  with `d ≤ ⟪x - p, n⟫_ℝ` for all `x ∈ K`. The proof takes the nearest point `q` of the
+  closed convex hull (projection theorem), sets `n = ‖q-p‖⁻¹ • (q-p)`, and uses the
+  variational inequality. The hypothesis is sharp: a half-space through a point inside the
+  convex hull cannot avoid the obstacle.
+* `halfspace_contains_ball` and `halfspace_disjoint_obstacle`: a ball around `p` lies in
+  the half-space and is disjoint from an obstacle beyond its boundary.
+* `exists_halfspace_tube_avoiding`: combined statement — a closed half-space containing the
+  ball around `p` and disjoint from `K`.
+
+This completes the **set geometry** of L1; for a full `TubeFamilyData` entry only the
+half-space coordinate `e : T ≃ₜ H^k` remains (an orthonormal basis with first axis `n`).
+
+Verification: official Lean 4.35.0, exit 0; **210** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `b6e9f8dd31b3766884d0b233bd1751b8966f506c9e564bc9ec9f82469f5baecb`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104956Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

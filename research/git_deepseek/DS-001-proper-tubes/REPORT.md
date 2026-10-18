@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Euclidean compact-obstacle tube geometry (commit `PLACEHOLDER9`).**  The set geometry of L1 is now
+**Euclidean compact-obstacle tube geometry (commit `ad67959a`).**  The set geometry of L1 is now
 compiled: `exists_separating_functional` (for `p` outside the closed convex hull of a nonempty
 set, a unit normal `n` and `d > 0` with `d ≤ ⟪x - p, n⟫` on the set, via the nearest point of
 the closed convex hull and the variational inequality — the hypothesis is sharp, as a half-space
