@@ -1,0 +1,44 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-UNCLASP",
+  "owner": "claude",
+  "candidate_sha": "8c9deab115013258ba7398e2245bb27aa2508c6b",
+  "base_sha": "ece9a4bc584aa9356e525b9227aafc2bf134e91d",
+  "contract": {
+    "theorem_statement": "-- PL cutoffs\ndef cut (r s t : ℝ) : ℝ := max 0 (min 1 ((s - |t|) / (s - r)))      -- 1 for |t| ≤ r, 0 for |t| ≥ s\ndef rcut (r s t : ℝ) : ℝ := 1 - cut r s t\ntheorem continuous_comp_toReal_sub (hf : Continuous f) (c : Real.Angle) (hδ : δ < π) (h0 : ∀ t, δ ≤ |t| → f t = 0) :\n    Continuous fun θ : Real.Angle => f (θ - c).toReal\n\n-- parameters (radians): aPar = π/4, θ₁r = -π/8, θ₂r = -3π/16, bPar = π/4, ρmax = 3π/32, θ₀r = 57π/64; c₁ : ℂ := -1/4\n\n-- the moves\ndef cutY (y₁ : ℝ) : ℝ := cut (1/8) (1/4) y₁\ndef cutΘ (θ : Real.Angle) : ℝ := cut (π/64) (π/32) (θ - θ₂r).toReal\ndef twistA (q : Real.Angle × ℝ) : ℝ := π / 2 * cutΘ q.1 * cutY q.2\ndef twistB (r : ℝ) : ℝ := cut (3/4) (7/8) r\ndef unclaspTwist : Ambient ≃ₜ Ambient := fibreTwist twistA continuous_twistA twistB continuous_twistB   -- the lift\ndef shearρ (y : ℝ × ℂ) : ℝ := ρmax * cutY y.1 * rcut (1/16) (3/16) ‖y.2 - c₁‖ * twistB ‖y.2‖\ndef unclaspShear : Ambient ≃ₜ Ambient := circleShear shearρ continuous_shearρ                          -- the twist\ndef θ₀ : Real.Angle := θ₀r;  def R₁ : ℝ := 127 * π / 128;  def R₂ : ℝ := 7 / 8\ndef unclaspShrink (k : ℕ) : Ambient ≃ₜ Ambient := boxShrinkIter θ₀ R₁_pos R₁_lt_pi R₂_pos (l := 1/2) … k\ndef unclaspMove (k : ℕ) : Ambient ≃ₜ Ambient := (unclaspTwist.trans unclaspShear).trans (unclaspShrink k)\n\n-- the standard clasped loop (fibre coordinates (y₁, y₂, y₃); all pieces axis-parallel, y₃ = 0)\ndef pt (t y₁ y₂ y₃ : ℝ) : Ambient := ((t : Real.Angle), y₁, (y₂ : ℂ) + (y₃ : ℂ) * Complex.I)\ndef strandP := (fun t => pt t (1/2) (-1/4) 0) '' Icc bPar (2π - aPar);   strandQ (y₁ = -1/2)\ndef hook1LegP/Q := (fun t => pt t (±1/2) (-1/4) 0) '' Icc (-aPar) θ₁r;   hook1Bar := (fun s => pt θ₁r s (-1/4) 0) '' Icc (-1/2) (1/2)\ndef hook2LegU/D := (fun t => pt t 0 (±1/2) 0) '' Icc θ₂r bPar;           hook2Bar := (fun s => pt θ₂r 0 s 0) '' Icc (-1/2) (1/2)\ndef connP1 := (fun s => pt bPar (1/2) s 0) '' Icc (-1/4) (1/2);   connP2 := (fun s => pt bPar s (1/2) 0) '' Icc 0 (1/2)\ndef connQ1 := (fun s => pt bPar (-1/2) s 0) '' Icc (-1/2) (-1/4); connQ2 := (fun s => pt bPar s (-1/2) 0) '' Icc (-1/2) 0\ndef whiteheadLoop : Set Ambient := strandP ∪ strandQ ∪ hook1LegP ∪ hook1LegQ ∪ hook1Bar ∪ hook2LegU ∪ hook2LegD ∪ hook2Bar ∪ connP1 ∪ connP2 ∪ connQ1 ∪ connQ2\ntheorem isCompact_whiteheadLoop : IsCompact whiteheadLoop\ntheorem whiteheadLoop_subset : whiteheadLoop ⊆ solidTorus (1 / 2)\n\n-- the moved loop misses the arc (θ₁, θ₂ + ρmax)\ndef Good (q : Ambient) : Prop := (∃ u : ℝ, |u| ≤ 63 * π / 64 ∧ q.1 = ((u + θ₀r : ℝ) : Real.Angle)) ∧ ‖q.2‖ ≤ 1 / 2\ntheorem whiteheadLoop_good (hp : p ∈ whiteheadLoop) : Good (unclaspShear (unclaspTwist p))\ntheorem boxNorm_le_of_good (hq : Good q) : boxNorm θ₀ R₁ R₂ q ≤ 126 / 127\n\n-- main theorems\ntheorem exists_unclaspMove_le_quarter : ∃ k : ℕ, ∀ p ∈ whiteheadLoop, boxNorm θ₀ R₁ R₂ (unclaspMove k p) ≤ 1 / 4\ntheorem unclaspMove_apply_of_notMem (k) (hp : p ∉ solidTorus (7 / 8)) : unclaspMove k p = p\ntheorem unclaspMove_mem_solidTorus (k) (hp : p ∈ solidTorus r) : unclaspMove k p ∈ solidTorus r\ndef whiteheadTube (r : ℝ) : Set Ambient := ⋃ x ∈ whiteheadLoop, closedBall x r\ntheorem whiteheadLoop_subset_tube (hr : 0 ≤ r) : whiteheadLoop ⊆ whiteheadTube r\ntheorem whiteheadTube_subset_solidTorus (hr : r ≤ 1 / 2) : whiteheadTube r ⊆ solidTorus 1\ntheorem exists_unclasp_tube :\n    ∃ (k : ℕ) (r₀ : ℝ), 0 < r₀ ∧ whiteheadTube r₀ ⊆ solidTorus 1 ∧\n      ∀ p ∈ whiteheadTube r₀, boxNorm θ₀ R₁ R₂ (unclaspMove k p) ≤ 1 / 2\n",
+    "mathematical_source": "Freedman 1982, Theorem 7.4 proof (p. 423: h = T∘L, 'the lift shears in the fourth coordinate to exchange self-clasping … with clasping' of two levels, 'the twist places each T_{i+1} in a fixed rod … tapered continuously … to the identity near ∂T_i', Diagram 7.4), Addendum B (pp. 423–424: 4-dimensional solid tori, 'T_{i+1} ⊂ interior T_i are now null isotopic … so T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'), Addendum D (p. 424: the §6 decomposition, 'each S¹ × D³ being null homotopic in its containing S¹ × D³. The discussion of Addendum B applies'). Explicit realisation on the standard model Ambient = S¹×ℝ×ℂ: whiteheadLoop is a rectilinear closed curve in solidTorus (1/2) of winding number 0 whose two hooks are clasped (the crossbar of hook 2 at θ₂ = −3π/16 pierces the rectangle spanned by hook 1 in the plane y₂ = −1/4 exactly once, at (θ₂, 0, −1/4, 0)). The lift unclaspTwist is a fibreTwist rotating the (y₂, y₃)-plane by π/2 near (θ₂, y₁ = 0) (compactly supported, explicit inverse): the crossbar of hook 2 moves onto the y₃-axis, off the plane of hook 1. The twist unclaspShear is a circleShear by 3π/32 on the fibre neighbourhood of the moved hook (zero at hook 1's fibre point c₁ = −1/4 and for |y₁| ≥ 1/4), so hook 2 lands in θ ≥ θ₂ + 3π/32 = θ₁ + π/32 and the moved loop misses the open arc (θ₁, θ₂ + 3π/32) (whiteheadLoop_good: every moved point is θ₀ + u with |u| ≤ 63π/64, θ₀ = 57π/64 the antipode of the arc's centre, and fibre norm ≤ 1/2). In the box {‖θ−θ₀‖ < 127π/128, ‖y‖ < 7/8} ⊆ solidTorus 1 every moved point has box norm ≤ 126/127 < 1, so boxShrinkIter k (CL-003-MOVETOOLS) brings the loop into {boxNorm ≤ 1/4}. unclaspMove k is the identity outside solidTorus (7/8) and preserves every solid torus. exists_unclasp_tube: by compactness (IsCompact.exists_cthickening_subset_open) some closed r₀-tube around the loop lies in solidTorus 1 and is carried into the half-box {boxNorm ≤ 1/2} — the hypothesis of shrinksInside_of_boxCharts_of_move (CL-003-BOXCHART) for the identity box chart, i.e. Addendum B's 'may be shrunk small inside T_i' for the standard clasped tube, with no general-position, isotopy-extension or tubular-neighbourhood theorem. Not claimed: the tube is a solid torus; the self-similar sequence (next task). The clasp is documented, not formalised as a linking statement.",
+    "dependencies": [
+      "CL-003-MOVETOOLS",
+      "CL-003-BOXSHRINK-2",
+      "CL-003-TWISTS"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-UNCLASP/",
+      "coord/tasks/CL-003-UNCLASP.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+        "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298"
+      },
+      {
+        "path": "research/git_claude/shrinking/BoxShrink.lean",
+        "sha256": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569"
+      },
+      {
+        "path": "research/git_claude/shrinking/MoveTools.lean",
+        "sha256": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea"
+      },
+      {
+        "path": "research/git_claude/shrinking/Unclasp.lean",
+        "sha256": "6b9d63c4b8a31ab17a55ff93fcae5a676d855adbfb3a6e1d6222252c151f4be5"
+      },
+      {
+        "path": "coord/milestones/CL-003-UNCLASP/20261018T124849Z/AllOwned.lean",
+        "sha256": "f2ed660e147c0eebf3f724966ea6e0fdf3d3d0400fdffacbb2b3e94bfa7964cb"
+      }
+    ]
+  }
+}
