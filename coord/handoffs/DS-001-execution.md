@@ -2492,3 +2492,13 @@ closed half-space tube, and reducing to `positiveShear` at `c = 0`.  This suppli
 collar condition of Codex's elbow plan.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123214Z/` (208 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 19 filed.
+
+## 111. Addendum 105 (round 107): the elbow transition (shear preserves the tube)
+
+Proof commit **`ec92d203`** (source SHA256 `fe75a336...`) adds
+`positiveShearAt_preserves_tube`: precomposing an ambient chart with the buffered shear keeps it
+an open embedding with the same tube (the shear permutes the half-space), while the axis is
+sheared with the collar `{x₁ ≤ c}` fixed pointwise.  This is the model-side elbow/transition
+mechanism, complementary to Codex's ambient elbow straightening.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123316Z/` (209 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 20 filed.
