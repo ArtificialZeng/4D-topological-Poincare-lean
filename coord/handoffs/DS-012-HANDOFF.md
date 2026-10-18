@@ -234,3 +234,28 @@ original centers in `M` through the merged `CX-ORIGINAL-CENTER-COMPRESSION` is t
 composition step (not yet done); DS-015 itself is SUBMITTED (used as a checkpointed proof reference);
 and no acceptance is claimed.  **Also note**: the `radial_family_joint_bank` and other banks contain a
 stale `AmbientRadial.olean`; my objects directory must come FIRST in `LEAN_PATH`.
+
+## THE FULL ORIGINAL-CENTER CHAIN (round 110) — compression + radialization + charts, compiled
+
+`Chain.lean` (audited, receipt `DS-012-CHAIN-ALL/20261018T183712Z`, 3 owned declarations, standard
+three axioms; environment `coord/handoffs/DS-012-chain-environment.json`):
+
+```
+DSCenterChain.original_centers_to_charts (hu : IsOpenEmbedding u) (f : ι → M) (hf) (hLF)
+    (hbad : {i | f i ∉ cell}.Finite) :
+    ∃ H_M : M ≃ₜ M, ∃ q : ι → P0,
+      (∀ i, u (q i) = H_M (f i)) ∧ (∀ i, ‖q i‖ < 5/16) ∧ Function.Injective q ∧
+      LocallyFinite (fun i => {q i}) ∧
+      ∃ H : P0 ≃ₜ P0, ∃ T : ι → RegularRayChart ({u 0}ᶜ) 3,
+        (∀ i, (T i).center = punctureMap u hu (H (q i))) ∧
+        LocallyFinite (fun i => (T i).tube) ∧ (∀ i j, i ≠ j → Disjoint (T i).tube (T j).tube)
+```
+
+for `M` a metric charted contractible Hausdorff space, `u` the ORIGINAL open chart, and `cell` the
+small punctured chart cell.  This is the complete consumer chain in one theorem: the merged
+`CX-ORIGINAL-CENTER-COMPRESSION` places the original centers in the cell, the coordinates avoid the
+puncture and lie inside the bound, my DS-012 radialization separates the whole positive rays, and the
+merged `CX-PUNCTURE-CLOSED-MARGIN` transport produces the whole proper ray chart family on the
+original manifold with locally finite pairwise disjoint tubes.  Inputs are honest: the finite bad set
+is the compression's own requirement, no Countable/Nonempty assumption beyond `[Countable ι]`, no
+supplied charts or movers, and the conclusion is the actual family (not a restatement).
