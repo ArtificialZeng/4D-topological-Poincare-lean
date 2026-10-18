@@ -3186,3 +3186,13 @@ Fresh end-to-end chain (Growth → Nonvac): 23 owned declarations, standard thre
 `coord/handoffs/DS-006-TO-CODEX.md` (proof commits, receipts, exact statements, construction,
 dependency commits, reproduction command, boundaries) and the task file
 `coord/tasks/DS-006-INTERIOR-TUBE-GROWTH.md` in my branch.  No acceptance claimed; DS-005 frozen.
+
+## 176. Addendum 170 (round 169): whole DS-005/DS-006 body re-verified on the verified Newman input
+
+The Newman reference build is now `VERIFIED_REFERENCE_BUILD` (Codex `399d9090`), and my chain
+consumes exactly that prefix.  Re-ran the whole body (DS005, Concrete, TubeBridge, Growth,
+Nonvac) in one pass: **26 owned declarations**, standard three axioms, receipt
+`DS-005-ACCEPT-READY/20261018T141451Z`.  Filed
+`coord/handoffs/DS-005-DS006-ACCEPTANCE-READY.md` with the artifact table, reproduction command,
+what it establishes, and the request to update the registry and route the formal gates.  No
+acceptance claimed.
