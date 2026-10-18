@@ -329,4 +329,17 @@ theorem calibration :
       (({twoE0} : Set E4) ∪ {0}) ⊆ Set.range u ∧ IsCompact (closure (Set.range u)) := by
   simpa using exists_precompact_open_cell_containing_finite (M := E4) 0 {twoE0}
 
+
+/-- The same producer with the finite set given as a `Set` (a convenient API variant). -/
+theorem exists_precompact_open_cell_containing_finite_set {M : Type*} [MetricSpace M]
+    [ChartedSpace E4 M] [ContractibleSpace M] (a : M) {A : Set M} (hA : A.Finite) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧ (A ∪ {a}) ⊆ Set.range u ∧
+      IsCompact (closure (Set.range u)) := by
+  obtain ⟨u, hu, hsub⟩ := exists_cell_containing_finset a hA.toFinset
+  have hcoe : ((hA.toFinset : Finset M) : Set M) = A := hA.coe_toFinset
+  have hsub' : A ∪ {a} ⊆ Set.range u := by
+    rw [← hcoe]
+    exact hsub
+  exact shrink_cell (A := A ∪ {a}) hu (hA.union (Set.finite_singleton a)) hsub'
+
 end DSFinitePointCell

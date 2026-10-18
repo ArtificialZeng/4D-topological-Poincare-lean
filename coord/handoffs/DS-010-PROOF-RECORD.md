@@ -43,8 +43,8 @@ theorem exists_precompact_open_cell_containing_finite
 |---|---|
 | author audit | `coord/milestones/DS-010-FINAL/20261018T162921Z` — `AUTHOR_KERNEL_PASS_PENDING_PEER`, **28 owned declarations**, standard three axioms |
 | fresh-prefix compile | `research/git_deepseek/DS-010-finite-point-cell/final/objects/` (empty prefix, exact contract command) |
-| source SHA256 | `edabb13785fedddb4dff9661722e2b668ca2cd30022c0e1444d76da18da98763` |
-| object SHA256 | `fe964563edda6384f8d425dcb0ad8614039a9b9b8687f033cc7be2f12b8a4f22` |
+| source SHA256 | `f8ea6ed0bfc38ccceacf0407708f5cef561903bf901955286d2097d9352a6cd0` (updated after the Set-variant) |
+| object SHA256 | `55a4f758073462410f2162a15823e5f8d6dcaa201d4a4ce6b52d82184d4a4161` |
 | Lean | 4.35.0, arm64-apple-darwin24.6.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` |
 | bank | the contract's frozen `fresh_gate_02/objects` (freeze `f897ab21…`) |
 | diagnostics | one benign style warning (`haveI` vs `have` at the subsingleton instance) — **no errors**; the contract does not require zero warnings and the coordination already noted the DS-009 warning honestly |
@@ -73,3 +73,10 @@ remain.
 | exact loader/source/object hashes | ✅ `source-sha256.txt`, `object-sha256.txt`, `lean-version.txt` in the receipt |
 | proof commit + handoff citing its SHA | ✅ `1605fe79` / `8acffa51`, handoff `b514c5ea` |
 | independent mathematical and kernel review | ⏳ pending (integration) |
+
+## Convenience variant (added after the ritual)
+
+`exists_precompact_open_cell_containing_finite_set`: the same producer with the finite set given as
+a `Set M` with a `Finite` proof (`A ∪ {a}` in one precompact open cell).  Receipt
+`coord/milestones/DS-010-VARIANT/20261018T163151Z` — 29 owned declarations, standard three axioms.
+The contract's terminal theorem is unchanged; this is an API convenience for consumers.
