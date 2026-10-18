@@ -1,0 +1,193 @@
+test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_existing_lease_can_drain_after_pause (test_orchestrator_hardening.HardeningTests) ... ok
+test_fake_migration_pointer_is_not_registration_authority (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_label_only_dependency_cannot_unlock_ready (test_orchestrator_hardening.HardeningTests) ... test_lean_child_environment_has_no_api_provider_or_git_overrides (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_ordinary_registration_still_accepts_unaccepted_tasks (test_orchestrator_hardening.HardeningTests) ... ok
+test_pause_arriving_during_kernel_gate_blocks_same_tick_dispatch (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_pause_before_launch_prevents_new_lease (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_registration_is_deep_copied_and_approval_is_boolean (test_orchestrator_hardening.HardeningTests) ... FAIL
+test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) ... test_shared_prepare_entry_blocks_desktop_claim (test_orchestrator_hardening.HardeningTests) ... FAIL
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) (state='MERGED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 52, in test_advanced_registration_never_claims_acceptance
+    self.e.add_task(task("T" + state, state))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) (state='VERIFIED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 52, in test_advanced_registration_never_claims_acceptance
+    self.e.add_task(task("T" + state, state))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) (state='PEER_REVIEWED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 52, in test_advanced_registration_never_claims_acceptance
+    self.e.add_task(task("T" + state, state))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) (state='IN_PROGRESS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 52, in test_advanced_registration_never_claims_acceptance
+    self.e.add_task(task("T" + state, state))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests) (state='CLAIMED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 52, in test_advanced_registration_never_claims_acceptance
+    self.e.add_task(task("T" + state, state))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_advanced_registration_never_claims_acceptance (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 53, in test_advanced_registration_never_claims_acceptance
+    self.assertEqual(self.e.state["tasks"], {})
+AssertionError: {'TMERGED': {'id': 'TMERGED', 'owner': 'co[1568 chars] []}} != {}
+Diff is 2629 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fake_migration_pointer_is_not_registration_authority (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 98, in test_fake_migration_pointer_is_not_registration_authority
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_label_only_dependency_cannot_unlock_ready (test_orchestrator_hardening.HardeningTests) (state='VERIFIED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 69, in test_label_only_dependency_cannot_unlock_ready
+    self.assertFalse(core.ready(value, {"A": dict(task("A"), state=state)}))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_label_only_dependency_cannot_unlock_ready (test_orchestrator_hardening.HardeningTests) (state='MERGED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 69, in test_label_only_dependency_cannot_unlock_ready
+    self.assertFalse(core.ready(value, {"A": dict(task("A"), state=state)}))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_lean_child_environment_has_no_api_provider_or_git_overrides (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 110, in test_lean_child_environment_has_no_api_provider_or_git_overrides
+    self.assertFalse(key in clean, "Sensitive child key inherited: " + key)
+AssertionError: True is not false : Sensitive child key inherited: OPENAI_API_KEY
+
+======================================================================
+FAIL: test_pause_arriving_during_kernel_gate_blocks_same_tick_dispatch (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 155, in test_pause_arriving_during_kernel_gate_blocks_same_tick_dispatch
+    spawn.assert_not_called()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'Popen' to not have been called. Called 1 times.
+Calls: [call(['/Library/Developer/CommandLineTools/usr/bin/python3', '/private/var/folders/yw/tg4r4crs1cxfkchhk83bq8qm0000gp/T/orchestrator-hardening-cmddocge/tools/orchestrate.py', '--config', '/private/var/folders/yw/tg4r4crs1cxfkchhk83bq8qm0000gp/T/orchestrator-hardening-cmddocge/config.json', 'run-job', 'NEXT-proof-62fc196805'], stdin=-3, stdout=<_io.TextIOWrapper name='/private/var/folders/yw/tg4r4crs1cxfkchhk83bq8qm0000gp/T/orchestrator-hardening-cmddocge/git-common/proof-orchestrator/jobs/NEXT-proof-62fc196805/runner.log' mode='w' encoding='UTF-8'>, stderr=<_io.TextIOWrapper name='/private/var/folders/yw/tg4r4crs1cxfkchhk83bq8qm0000gp/T/orchestrator-hardening-cmddocge/git-common/proof-orchestrator/jobs/NEXT-proof-62fc196805/runner.log' mode='w' encoding='UTF-8'>, start_new_session=True)].
+
+======================================================================
+FAIL: test_pause_before_launch_prevents_new_lease (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 127, in test_pause_before_launch_prevents_new_lease
+    self.assertFalse(self.e.launch(t, "proof", "codex"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_registration_is_deep_copied_and_approval_is_boolean (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 76, in test_registration_is_deep_copied_and_approval_is_boolean
+    self.assertEqual(self.e.state["tasks"]["COPY"]["dependencies"], [])
+AssertionError: Lists differ: ['forged'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'forged'
+
+- ['forged']
++ []
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='validation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='union_validation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='acceptance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='acceptance_receipt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='integration_sha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_registration_rejects_injected_gate_fields (test_orchestrator_hardening.HardeningTests) (field='migration')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 62, in test_registration_rejects_injected_gate_fields
+    self.e.add_task(value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_shared_prepare_entry_blocks_desktop_claim (test_orchestrator_hardening.HardeningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/tests/test_orchestrator_hardening.py", line 136, in test_shared_prepare_entry_blocks_desktop_claim
+    self.e.prepare_worktree("codex", task(), "review")
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.016s
+
+FAILED (failures=21)
