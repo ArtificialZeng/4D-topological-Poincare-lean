@@ -1,0 +1,7 @@
+# Reused mathematical arguments and provenance
+
+The reference AmbientPointMove header credits Copyright (c) 2026 DifferentialGeometry contributors, Authors: DifferentialGeometry contributors, under the Apache 2.0 license as described in that repository's LICENSE. The open/reachable-orbit argument in `exists_move_in_open` is an attributed adaptation of its `exists_isPLHomeomorphOn_map_point_eqOn_compl`; no PL conclusion or heavy reference import is claimed. The final local generators are the explicit Lipschitz bumps proved in this source.
+
+The actual imported `DifferentialGeometry.Topology.Engulfing.smallPerturbationHomeomorph` is the original complete reference body, not rewritten here. Its source SHA is `eecd131da9973188a4c4f5ca3b026671708c24e9226a29ab2784e4d8a7029e4a`, and its accepted independent core-peer object SHA is `674b969c59f87319c29a1eee23cb78f6e699b8a288993acf05bf2c010ec1458d`. The final actual ledger preserves that physical identity through the frozen centered bank.
+
+The finite-complement path-connectedness argument is the existing Mathlib theorem credited in its source to Sébastien Gouëzel (2023, Apache 2.0); its proof is not reproduced here. Mathlib's actual ball map, metric inequalities, dimension formula and finite/compact APIs are reused under their original attribution. Read-only CompactSupportExtension supplies a possible subsequent chart transport; it was not imported in this proof.
