@@ -49,3 +49,33 @@ not a dummy theorem or evidence that Freedman has been formalized.
 
 The original theorem remains incomplete. Active Desktop work remains reserved
 until formal handoff even after an independent CLI recovery task passes.
+
+## Subsequent formal Desktop handoff
+
+The reservation was released only after the owner's exact commit
+`bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb`,
+`coord/handoffs/CLAUDE-CHECKPOINT-20261018.md`, declared the checkpoint, end of
+automatic Desktop claiming and CLI handoff. Integration preserved that file
+byte-for-byte in `2a2326ea`; the shared reservation records its source hash.
+No Desktop process was terminated, session operated, or permission removed.
+Further CL-003 specification commits are observed through Git and still require
+exact-SHA review; they are not evidence of completed mathematics.
+
+The isolated Claude proof is `4ab1d7eed7e157b008d4bf826742e43f7a72bd95`,
+with handoff `4e1ffd68fbfc75ce646e55f7251ac32a779b39b1`. Actual author compile
+checks all 9 owned declarations. Codex CLI independently returned semantic PASS
+for that exact proof after recovering a timed-out streaming connection via HTTP.
+The separate candidate/assembled kernel gates determine final integration.
+The initial Claude commit inherited the global human Git author; its actual
+authorship was the Claude Opus 5.5 CLI. History is preserved. Future worker
+environments explicitly set machine author/committer identity.
+
+## End-to-end recovery accepted
+
+RECOVERY-PULLBACK reached MERGED on 2026-10-18T05:03:41Z. Integration proof
+commit: `b44a3b473d02760acc33e3a078551d810a8b6910`. Both candidate and assembled
+tree passed the fresh official Lean 4.35.0 compile and all-9-owned axiom/safety
+gate. Independent exact-SHA semantic reviewer was Codex CLI gpt-6.1-sol/max;
+author was Claude CLI Opus 5.5/high with first-party Claude Max OAuth. This is
+an L1 lemma, not original-theorem completion or a full inherited-cache rebuild.
+Normal scheduling may resume with the stated role budgets and Desktop handoff.
