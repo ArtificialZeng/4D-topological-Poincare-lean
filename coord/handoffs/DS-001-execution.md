@@ -3219,3 +3219,12 @@ My own `#print axioms` on the two DS-006 theorems reports exactly
 exactly the contract statement.  Recorded in `coord/handoffs/DS-006-TO-CODEX.md`.  (A two-step
 iteration draft was attempted and dropped before commit — the composition's support argument
 needs the proper-map preimage and union-image handling; not committed, not claimed.)
+
+## 180. Addendum 174 (round 173): two-step iteration attempt stopped (blockers recorded)
+
+Attempted the optional two-step growth composition (nested collars, targets inside the inner
+collar, `H = H₁.trans H₂`, support via `Homeomorph.preimage_closure` + proper preimage).  The
+design is sound but three mechanical errors remained (a Membership/instance mis-inference in the
+fixing step, a no-goals in the image step, an application mismatch at the subtype point); the
+file was removed rather than committed uncompiled, and the blockers recorded in the DS-006
+handoff for a future attempt.  The DS-006 contract itself is unaffected and remains complete.

@@ -97,3 +97,22 @@ DS-005 literal construction along the homeomorphism `e`.
 
 The growth theorem (the contract's core) is committed at `a39d2080`; no acceptance claimed and
 DS-005 is frozen/untouched.
+
+## Attempt: two-step growth iteration (not compiled; blockers recorded)
+
+Optional extension beyond the contract: compose two growth steps with nested collars `C₂ ⊆ C₁`
+and both target images inside the inner collar.  The design is: `H₁` from
+`growth(r, C₁, K₁)`, then `H₂` from `growth(r.ambientExtend H₁, C₂, K₂)` (the inner collar is in
+the new chart's interior because `H₁` fixes it), and the composition `H = H₁.trans H₂`.  The
+final tube is `H₂ '' T₁`; target 1 is fixed by `H₂` (it lies in `C₂`), target 2's original image
+lies in `C₂` so `H₁` fixes it.  The support argument: `{H ≠ id} ⊆ {H₁ ≠ id} ∪ H₁ ⁻¹' {H₂ ≠ id}`,
+whose closure is contained in `closure {H₁ ≠ id} ∪ H₁ ⁻¹' closure {H₂ ≠ id}`
+(`Homeomorph.preimage_closure`), compact by `IsCompact.union` and
+`IsProperMap.isCompact_preimage H₁.isProperMap`.
+
+Not compiled in this round.  Exact remaining errors (from the driver receipts):
+`Membership M (RegularRayChart M 3)` synthesized where a `x ∈ C₂` membership was expected in the
+fixing step (a binder/instance mis-inference); a "no goals" at the composition's image step; and
+an application mismatch in applying the second engulfing conclusion at a subtype point.  The
+file was removed rather than committed uncompiled.  Nothing about the contract is affected; this
+is a future extension for the countable assembly.
