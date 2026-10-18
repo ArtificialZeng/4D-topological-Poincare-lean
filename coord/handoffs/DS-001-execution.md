@@ -2761,3 +2761,19 @@ project-level environment task).  Recorded in `coord/handoffs/DS-001-ENGULFING-B
 with the scripts, logs and source copies as evidence; no reference file was modified.  The
 DS-001 formal layer is unaffected (326 declarations, `protection: protected_chart_extension`
 compiled against the interface; geometric gap still `RayStraighteningExists`).
+
+## 135. Addendum 129 (round 131): engulfing — public-import closure, resolution behavior, repaired mistake
+
+Refined the engulfing build analysis.  (1) Recomputing the Mathlib closure with `public import`
+awareness gives 1831 modules with only **5 missing** (`TotallyBounded`, `Caratheodory`, `Radon`,
+`LocallyConvex/AbsConvex`, `Topology/Semicontinuity/Michael`); `TotallyBounded` and
+`Caratheodory` were built into my objects dir successfully.  (2) Lean's import resolution in
+this setup stops at the first `LEAN_PATH` entry, so pinned and newly built oleans cannot be
+mixed by ordering alone (a merged cache or a package env is needed).  (3) **Mistake**: I ran
+`lake env lean` inside the read-only reference Mathlib package; lake began materializing network
+dependencies into that package.  I stopped, verified the pinned cache (`…/mathlib/.lake/build`,
+Oct 16) and the parent `formal/.lake/packages` (Oct 16) were untouched, and removed exactly the
+two directories lake had created (`.lake/config`, `.lake/packages`), restoring the package.
+No reference source file was modified; recorded transparently in the engulfing report.  Refined
+conclusion: environment-blocked, requiring a dedicated offline environment-with-provenance
+task; DS-001's 326-declaration formal layer is unaffected.
