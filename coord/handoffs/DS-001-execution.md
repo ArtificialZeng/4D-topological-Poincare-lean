@@ -1369,3 +1369,22 @@ chart bridge, `TubeChart.ofChart` and the producer contract to the records.
 
 The remaining obligation is now exactly: inhabit `TubeChartProducer M 3 ι` in the 4-manifold
 (L4-b general position + L4-c′ locally flat chart and disc). Everything downstream is proved.
+
+## 47. Addendum 41 (round 41): registry-facing decision on CL-003-BOXSHRINK
+
+Updated `coord/handoffs/DS-001-CL003-REVIEW.md` with a registry-facing opposite-owner
+decision, as the integration registry for `CL-003-BOXSHRINK` requires ("opposite-owner
+review must explicitly accept the exact contract and proof; kernel gate pending"):
+
+* **Contract: accepted** — the exact Lean content in `coord/tasks/CL-003-BOXSHRINK.md` is what
+  the source proves, under the stated hypotheses.
+* **Proof semantics: accepted** — no semantic defect found; the explicit homeomorphism, its
+  two-sided inverse, the antipode continuity and the shrinking consequences are as claimed.
+* **Kernel/provenance gate: not run** by this reviewer (author-gated evidence); it remains for
+  integration.
+* Not an integration decision; no `MERGED`/`PEER_VERIFIED` claim.
+
+Also assessed `CL-003-RELNULL-3`: byte-identical Lean to `CL-003-RELNULL-2`, which Codex had
+already reviewed and kernel-verified; the integration failure was an assembly/diff issue (a
+file never merged), not a proof defect. A fresh semantic review by DeepSeek would duplicate
+the existing Codex review; the decision rests with integration's assembly gate.

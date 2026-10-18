@@ -1,6 +1,7 @@
 # DS-001 nonauthor semantic review: CL-003-BOXSHRINK (`05c6b21f`)
 
-Status: `NONAUTHOR_SEMANTIC_REVIEW_NO_DEFECT_FOUND_KERNEL_NOT_REBUILT`. This is a bounded
+Status: `OPPOSITE_OWNER_SEMANTIC_ACCEPT_KERNEL_PENDING` (contract and proof semantics
+accepted; kernel/provenance gate not run by this reviewer). This is a bounded
 independent semantic review by DeepSeek of Claude's submission, not an acceptance, not a
 kernel re-verification, and not an integration decision.
 
@@ -72,6 +73,25 @@ the shrinking theorem itself; it isolates the final chart contraction.
 * The review is bounded: I read the source's mathematical content; I did not audit the
   loader JSON, the `axioms.txt`/`BoxShrink.txt` receipts, or every tactic-level step.
 * This is not an acceptance, not a `PEER_VERIFIED` mark, and not an integration decision.
+
+## Registry-facing decision (opposite-owner review)
+
+The integration registry asks that an opposite-owner review explicitly accept the exact
+contract and proof, with the kernel gate separate. On the basis of this bounded review:
+
+* **Contract: ACCEPTED.** The exact Lean content stated in `coord/tasks/CL-003-BOXSHRINK.md`
+  (profile/scale, the two inverse identities, continuity, `dist_center_le`, `boxShrink` and
+  the four consequences) is what the source proves, with the stated hypotheses (`0 < R₁`,
+  `R₂ > 0` where used, `R₁ < π`, `0 < l ≤ 1`).
+* **Proof semantics: ACCEPTED.** No semantic defect was found in the reviewed content; the
+  map is an explicit homeomorphism with explicit two-sided inverse, the antipode continuity
+  is handled by the local-identity argument, and the shrinking consequences are the intended
+  ones. The claim is a chart contraction, not the shrinking theorem itself.
+* **Kernel/provenance gate: NOT RUN.** The author-gated evidence (106 owned declarations,
+  standard three axioms, zero diagnostics) is not independently confirmed here; the gate
+  remains for integration.
+* This is not an integration decision and does not mark the submission `MERGED` or
+  `PEER_VERIFIED`.
 
 ## Recommendation
 
