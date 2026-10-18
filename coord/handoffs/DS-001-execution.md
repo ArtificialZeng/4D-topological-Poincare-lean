@@ -671,3 +671,32 @@ Verification: official Lean 4.35.0, exit 0; **94** owned declarations, all with 
 `InteriorMatching e`, plus frontier points mapping into the `< 1/4` collar). The model-input
 side is now fully discharged; this geometric producer is the only remaining input to the
 conditional p. 309 assembly and is the critical path.
+
+## 20. Addendum 14 (round 14): full p. 309 reduction from an explicit tube datum
+
+Commit **`f54f4620`** adds:
+
+* `LashofTubeAssembly.TubeFamilyData M k ι`, the exact **p. 308 producer contract**:
+  a locally finite pairwise disjoint family `T : ι → Set M` of closed tubes, prescribed
+  discs `D i ⊆ T i`, tube homeomorphisms `e i : T i ≃ₜ ↥(HalfSpace k)`, disc matching
+  `e i '' (T i ∩ D i) = modelDisc k`, interior matching `InteriorMatching (e i)`, and
+  boundary points mapping into the `p.1 < 1/4` collar;
+* `LashofTubeAssembly.lashof_p309_reduction`: from this datum plus the model-push
+  properties (concretely `exists_halfspace_push_strict`) one obtains the global isotopy
+  `Ψ : C(I × M, M)` with `Ψ 0 = id`, each slice an open embedding, and
+  `Disjoint (range (Ψ 1)) (⋃ i, D i)`.
+
+This is the **whole p. 309 step as one conditional theorem**. The proof applies
+`exists_tube_push_of_model_push` to each tube (choice over `ι`) and feeds the resulting
+per-tube pushes to `exists_simultaneous_isotopy`.
+
+Verification: official Lean 4.35.0, exit 0; **120** owned declarations (including the
+structure projections), all with only `propext, Classical.choice, Quot.sound`; source SHA256
+`f395064c6f3df6f2dac0d5b62c189dec7494a9aeca83c3c5a924a36a6b060d3a`; receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T102808Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (not covered by the `1e4f32c1` review).
+
+**The only remaining input is an inhabitant of `TubeFamilyData`** — the p. 308 geometric
+construction. Next small target: a compiled non-vacuity instance (one slab tube
+`T = {s ≤ 0}` with the flipping half-space coordinate `(s,x) ↦ (-s,x)`, disc
+`closedBall((-1,0),1/8)`), which requires constructing the subtype homeomorphism for the
+slab; the two-tube Euclidean instance already exercises the consumer but not this datum.

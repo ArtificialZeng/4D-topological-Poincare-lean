@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Full p. 309 reduction (commit `PLACEHOLDER`).** The exact producer contract is now a Lean
+**Full p. 309 reduction (commit `f54f4620`).** The exact producer contract is now a Lean
 structure, `TubeFamilyData`: a locally finite pairwise disjoint family of closed tubes with
 prescribed discs, tube homeomorphisms `e i : T i ≃ₜ H^k`, disc matching
 `e i '' (T i ∩ D i) = modelDisc`, interior matching and boundary-collar matching. The theorem
