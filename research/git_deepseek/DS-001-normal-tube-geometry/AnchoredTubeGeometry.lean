@@ -545,6 +545,108 @@ theorem toHomeomorphismCompanion (F : RayTubeChartFamily M k ι) :
 
 end RayTubeChartFamily
 
+/-- **The minimal single-ray producer contract** (GPT-6's `RegularRayChart`): an open embedding
+of the ambient model `ℝ × ℝ^k` into `M` whose restriction to the closed half-space is
+**proper**, together with the ray-axis condition.  From it the ambient chart, the closedness of
+the tube (via properness, not a relative-closedness assumption), the tube coordinate and the
+center facts are all derived.  This is stronger than `T ≃ₜ H`: it supplies the ambient chart the
+consumer needs. -/
+structure RegularRayChart (M : Type*) [TopologicalSpace M] (k : ℕ) where
+  ray : Set.Ici (0 : ℝ) → M
+  F : ℝ × EuclideanSpace ℝ (Fin k) → M
+  openEmbedding : Topology.IsOpenEmbedding F
+  properHalf : IsProperMap (fun x : ↥(HalfSpace k) => F x.1)
+  axis : ∀ (t : ℝ) (ht : 0 ≤ t), F (1 + t, 0) = ray ⟨t, ht⟩
+
+namespace RegularRayChart
+
+variable {M : Type*} [TopologicalSpace M] {k : ℕ}
+
+/-- The ambient chart domain. -/
+def chartDomain (r : RegularRayChart M k) : Set M := Set.range r.F
+
+/-- The closed tube: the image of the closed half-space under the ambient embedding. -/
+def tube (r : RegularRayChart M k) : Set M :=
+  Set.range (fun x : ↥(HalfSpace k) => r.F x.1)
+
+/-- The ambient chart domain is open. -/
+theorem chartDomain_open (r : RegularRayChart M k) : IsOpen (chartDomain r) :=
+  r.openEmbedding.isOpen_range
+
+/-- The tube is closed in the original `M`, derived from properness of the half-restriction. -/
+theorem tube_closed (r : RegularRayChart M k) : IsClosed (tube r) :=
+  r.properHalf.isClosedMap.isClosed_range
+
+/-- The ambient chart: the inverse of the embedding onto its range. -/
+noncomputable def chartHomeomorph (r : RegularRayChart M k) : ↥(chartDomain r) ≃ₜ
+    ℝ × EuclideanSpace ℝ (Fin k) :=
+  (r.openEmbedding.toIsEmbedding.toHomeomorph).symm
+
+/-- The tube coordinate: the half-space read through the ambient chart. -/
+noncomputable def tubeHomeomorph (r : RegularRayChart M k) : ↥(tube r) ≃ₜ ↥(HalfSpace k) :=
+  (Topology.IsEmbedding.toHomeomorph
+    (r.openEmbedding.toIsEmbedding.comp (Topology.IsEmbedding.subtypeVal))).symm
+
+/-- The tube lies in the ambient chart domain. -/
+theorem tube_subset_chartDomain (r : RegularRayChart M k) : tube r ⊆ chartDomain r := by
+  rintro x ⟨y, rfl⟩
+  exact ⟨y.1, rfl⟩
+
+/-- The ambient chart sends the image of a model point back to that point. -/
+theorem chartHomeomorph_apply (r : RegularRayChart M k) (y : ℝ × EuclideanSpace ℝ (Fin k))
+    (hy : r.F y ∈ chartDomain r) :
+    (r.chartHomeomorph ⟨r.F y, hy⟩ : ℝ × EuclideanSpace ℝ (Fin k)) = y := by
+  have h := Topology.IsEmbedding.toHomeomorph_symm_apply (f := r.F)
+    r.openEmbedding.toIsEmbedding (x := y)
+  rw [show (⟨r.F y, hy⟩ : ↥(chartDomain r)) = ⟨r.F y, ⟨y, rfl⟩⟩ from Subtype.ext rfl]
+  exact h
+
+/-- The original center: the image of the model point `(1,0)`. -/
+def center (r : RegularRayChart M k) : M := r.F (1, 0)
+
+theorem center_mem_chartDomain (r : RegularRayChart M k) : r.center ∈ chartDomain r :=
+  ⟨(1, 0), rfl⟩
+
+theorem center_eq_ray_zero (r : RegularRayChart M k) :
+    r.center = r.ray ⟨0, by simp⟩ := by
+  simpa [center] using r.axis 0 (le_refl 0)
+
+theorem chartHomeomorph_center (r : RegularRayChart M k) :
+    (r.chartHomeomorph ⟨r.center, r.center_mem_chartDomain⟩ :
+      ℝ × EuclideanSpace ℝ (Fin k)) = (1, 0) :=
+  r.chartHomeomorph_apply (1, 0) r.center_mem_chartDomain
+
+/-- The per-tube chart object of the frozen consumer, with the half-space as the tube and the
+center normalized to `(1,0)`. -/
+noncomputable def toRayTubeChart (r : RegularRayChart M k) : RayTubeChart M k where
+  U := chartDomain r
+  hUopen := r.chartDomain_open
+  φ := r.chartHomeomorph
+  T := tube r
+  hTU := r.tube_subset_chartDomain
+  hTclosed := r.tube_closed
+  hT := by
+    rintro ⟨x, hx⟩
+    obtain ⟨y, rfl⟩ := hx
+    have h := r.chartHomeomorph_apply y.1 (r.tube_subset_chartDomain ⟨y, rfl⟩)
+    show (r.chartHomeomorph ⟨r.F y.1, r.tube_subset_chartDomain ⟨y, rfl⟩⟩ :
+      ℝ × EuclideanSpace ℝ (Fin k)) ∈ HalfSpace k
+    rw [h]
+    exact y.2
+  hcov := by
+    rintro ⟨x, hx⟩ hy
+    obtain ⟨z, rfl⟩ := hx
+    have hz : z ∈ HalfSpace k := by
+      have h := r.chartHomeomorph_apply z ⟨z, rfl⟩
+      rw [← h]
+      exact hy
+    exact ⟨⟨z, hz⟩, rfl⟩
+  p := r.center
+  hpU := r.center_mem_chartDomain
+  hcenter := r.chartHomeomorph_center
+
+end RegularRayChart
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

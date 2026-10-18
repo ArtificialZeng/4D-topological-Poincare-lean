@@ -84,6 +84,15 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Adopted minimal contract (GPT-6 guidance).**  `RegularRayChart M k`: an open embedding
+`F : ℝ × ℝ^k → M` whose restriction to the closed half-space is **proper**, plus the ray-axis
+condition `F (1+t, 0) = ray t`.  From it this scope now derives: the chart domain is open; the
+tube (the image of the half-space) is **closed in the original `M`** via
+`IsProperMap.isClosedMap` (no relative-closedness assumption); the ambient chart and the tube
+coordinate; the center is `F (1,0) = ray 0` with chart value `(1,0)`; and the conversion to
+`RayTubeChart` (hence to the frozen consumer data).  This is stronger than `T ≃ₜ H` because it
+supplies the ambient chart the consumer needs.
+
 **(c) New, this scope: the exact producer interface and the local-to-global tube theorem.**
 
 The producer target is now pinned in Lean as `RayTubeChart` (per tube: open chart domain `U`,
