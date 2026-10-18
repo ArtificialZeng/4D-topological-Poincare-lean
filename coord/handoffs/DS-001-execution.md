@@ -1622,3 +1622,23 @@ homeomorphisms.
 Records updated to proof HEAD `1802b405` (source SHA256
 `5ba25952e2a1ab90034ca5b489b09da32ad134be41afac9350f0053f77658a0f`, **442** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112431Z/`).
+
+## 60. Addendum 54 (round 54): bump push properties (part 2)
+
+Commit **`4c4efaae`** adds the next block of the ambient-isotopy strengthening:
+
+* `bumpL_of_mem`, `bumpR_of_mem`: the clamp values on the middle intervals
+  (`(s-1/4)/(5/8)` and `(2-s)/(7/8)`);
+* `bumpφ_of_mem_left`, `bumpφ_of_mem_right`: the taper formulas for the profile;
+* `bumpPush_mapsTo_halfSpace`, `bumpPush_mapsTo_interior`: for `0 ≤ t ≤ 1` the bump push maps
+  the closed half-space into itself and the open half-space into itself (segment bounds
+  `7/15·(s-1/4)+1/4`, `13/24`, `133/168`).
+
+Remaining for the strengthening: strict monotonicity and surjectivity of each slice
+(`s ↦ s + bumpφ t s` on `[0, ∞)`), then the per-tube/global homeomorphism upgrade. The
+existing p. 309 chain still uses the old axial compression; the strengthening is not connected
+yet.
+
+Records updated to proof HEAD `4c4efaae` (source SHA256
+`57abbca3e54a0f30860e01e2fab520703569fa58e848a913d2032e86f1226059`, **448** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112523Z/`).

@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Bump push properties (commit `PLACEHOLDER24`).**  The middle-interval clamp values
+**Bump push properties (commit `4c4efaae`).**  The middle-interval clamp values
 (`bumpL_of_mem`, `bumpR_of_mem`), the taper formulas
 (`bumpφ_of_mem_left/right`), and the half-space and interior preservation of the bump push
 (`bumpPush_mapsTo_halfSpace`, `bumpPush_mapsTo_interior`, for `0 ≤ t ≤ 1`) are compiled. The
