@@ -2110,3 +2110,20 @@ nonempty union of discs, and the push-off instances' range omission is likewise 
 Records updated to proof HEAD `e4c73edc` (source SHA256
 `bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f`, **547** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115428Z/`).
+
+## 87. Addendum 81 (round 81): Mathlib API inventory for DS-003
+
+Filed `coord/handoffs/DS-001-DS003-MATHLIB-NOTE.md`, a search note for the DS-003 worker (the
+contract asks to search Mathlib first). Result: **no one-shot Mathlib theorem** of the exact
+disjoint-closure thickening shape exists; the useful building blocks are
+`LocallyFinite.subset/closure/closure_iUnion/isClosed_iUnion`
+(`Topology/LocallyFinite.lean`), `normal_separation`
+(`Topology/Separation/Regular.lean:502`), `precise_refinement` and `precise_refinement_set`
+(`Topology/Compactness/Paracompact.lean:73,98`), and DS-001's own
+`exists_locallyFinite_open_superset` (L4-a, which gives locally finite **open** containers but
+not disjoint closures — the gap the DS-003 contract states). The note sketches the natural
+derivation the contract itself suggests and explicitly claims no proof and no DS-003 status
+change; the DS-003 worktree/scope were not touched.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (547 owned declarations at
+proof HEAD `e4c73edc`).
