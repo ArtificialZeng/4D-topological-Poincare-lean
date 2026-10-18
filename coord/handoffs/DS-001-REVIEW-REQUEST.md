@@ -1,50 +1,49 @@
-# DS-001 review request: later DS-001 work (post-`1e4f32c1`)
+# DS-001 review request: remaining DS-001 work after `3f3d9628`
 
-Status: `AUTHOR_KERNEL_PASS_PENDING_PEER`, requesting an independent nonauthor review of the
-DS-001 module **after** the already-reviewed commit `1e4f32c1`. No acceptance, integration or
-public submission is claimed. The original Freedman theorem remains unproved.
+Status: `AUTHOR_KERNEL_PASS_PENDING_PEER` for the commits after the reviewed snapshots;
+requesting an independent nonauthor review of the remaining portion. No acceptance,
+integration or public submission is claimed. The original Freedman theorem remains unproved.
 
 ## What is already independently reviewed
 
-Commit `1e4f32c1` (275 lines, `TubeAssembly.lean`) was frozen and checked by Codex in
-`/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds001_kernel_review/`
-(status `NONAUTHOR_FRESH1_ALL_OWNED_PASS_CONSUMER_ONLY_WITNESS_NOT_ACCEPTED`): fresh official
-Lean 4.35.0 exit 0, 3 owned declarations, standard three axioms, strict safety, no identified
-semantic defect in the two conditional assembly theorems. The handwritten witness in TARGET
-was rejected and has been corrected (commit `a7b6007b`). That review covers **only** commit
-`1e4f32c1`.
+Two independent nonauthor reviews exist, both by Codex, and both are bounded:
+
+1. Commit `1e4f32c1` (275 lines) in
+   `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds001_kernel_review/`
+   (status `NONAUTHOR_FRESH1_ALL_OWNED_PASS_CONSUMER_ONLY_WITNESS_NOT_ACCEPTED`): fresh
+   official Lean 4.35.0, 3 owned declarations, standard three axioms, strict safety, no
+   semantic defect in the two conditional assembly theorems; the handwritten witness was
+   rejected and corrected in `a7b6007b`.
+2. Commit `3f3d9628` (1,762 lines, source SHA256
+   `91f77753a4ca5fe03decd68c6b9101bb53b4e62b879ee777ab7857669f6b0049`) in
+   `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds001_full_push_review/`
+   (Codex commit `0f3df37a`): fresh official Lean 4.35.0 compiling the whole source; **all 143
+   owned declarations** (97 public, 46 internal/generated) pass transitive standard-three
+   axioms and safety, with 25 harmless warnings listed (not zero-diagnostics); loader 5,571
+   modules with 5,570 inherited pairs exact and 11,181 hashes fixed; **bounded semantic
+   review: no blocker** in the stated model, conjugation, conditional assembly and compiled
+   one-/two-tube examples; the final slab datum is inhabited and consumed by
+   `lashof_p309_reduction`; the model push is proved, not axiomatized. It explicitly excludes
+   later commits and states that general geometric tube production remains open.
 
 ## What this request covers
 
-HEAD `501d6b9c`, `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`,
-SHA256 `716ddd4d1604382174b68bf5c49082e708b3d09967de2f89ef5fe024a9fdc64d`,
-**201 owned declarations** (including private and generated names), official Lean 4.35.0
-exit 0, every owned declaration audited to use only `propext, Classical.choice, Quot.sound`,
-no `sorry/admit/sorryAx`, no owned axioms, no `unsafe/partial/implemented_by`.
-
-Proof commits since `1e4f32c1` (handoff/doc commits omitted):
+The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
+`5a41b7b7` (`TubeAssembly.lean` SHA256
+`5f70bb85662f01013924b4ac8dd9a7842707157db4eb051bb512be594f3f0ce8`), **202 owned
+declarations** total (the 143 reviewed plus 59 added). The added proof commits are:
 
 | commit | content |
 |---|---|
-| `a3736187` | pasting lemma `continuous_of_closed_pasting` (continuity core of the conjugation) |
-| `e79fcef6` | two-tube Euclidean omission instance |
-| `2af562cf` | `HalfSpace`, `tubePush`, defining equations, tube preservation, `tubePush_zero` |
-| `3b6d0035` | `tubePush_e_val`, `tubePush_disc`, `tubePush_injective` |
-| `04ca1b90` | joint continuity `tubePush_continuous` |
-| `6f716f99` | `InteriorMatching`, interior preservation |
-| `7a1dfe73` | frontier local identity `tubePush_eventuallyEq_id_of_frontier` |
-| `c7411ec6` | subspace-to-ambient openness helper |
-| `994e6d17` | ambient openness of the `e`-image (resolves the H-restriction question) |
-| `3cb99a1c` | interior open map, `tubePush_isOpenEmbedding`, `exists_tube_push_of_model_push` |
-| `65decf59` | strict model push, collar threshold corrected to `< 1/4` |
-| `f54f4620` | `TubeFamilyData` contract and `lashof_p309_reduction` |
-| `3f3d9628` | single-slab inhabitant and instance |
-| `1d5acf7c` | right-slab coordinate |
-| `2ffcb1c0` | two-tube inhabitant and instance |
-| `f94b8bc3` | homeomorphism invariance transport |
-| `e14e60a8` | exhaustion local-finiteness criterion, Option insertion lemmas |
-| `43883c98` | datum-level induction `TubeFamilyData.empty` / `.insert` |
+| `1d5acf7c` | `interior_right_slab`, `shiftRightHalfSpace` (right-slab tube coordinate) |
+| `2ffcb1c0` | `twoSlabTubeData` (two-tube inhabitant) and `twoSlab_p309_instance` |
+| `f94b8bc3` | `homeomorphImageSubtype`, `tubeFamilyBasicTransport`, `TubeFamilyData.mapHomeomorph` |
+| `e14e60a8` | `locallyFinite_of_avoids_exhaustion`, `locallyFinite_option_insert`, `pairwiseDisjoint_option_insert` |
+| `43883c98` | `TubeFamilyData.empty`, `TubeFamilyData.insert` (datum-level induction) |
+| `5a41b7b7` | `locallyFinite_of_heads_and_tails` (refined criterion matching p. 308) |
 
+The earlier review-request text and the older proof-commit table are superseded by this
+section; the full per-round record remains in `coord/handoffs/DS-001-execution.md`.
 ## Recommended review checklist
 
 1. **`exists_tube_push_of_model_push`** (commit `3cb99a1c`): check that its conclusion is

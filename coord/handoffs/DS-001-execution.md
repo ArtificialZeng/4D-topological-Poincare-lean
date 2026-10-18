@@ -948,3 +948,31 @@ author-gated and was not rebuilt by me; the inherited prerequisites were checked
 contract level only. The review recommends advancing to the integration's independent
 kernel/provenance gate and reciprocal acceptance; it is **not** an integration acceptance
 and claims nothing about full B/S2, the physical p2 geometry, or the original theorem.
+
+## 30. Addendum 24 (round 24): second independent nonauthor review of DS-001
+
+Codex's `deepseek_ds001_full_push_review` (Codex commit `0f3df37a`) independently reviewed
+DS-001 at commit **`3f3d9628`** (1,762 lines, source SHA256 `91f77753…`):
+
+* fresh official Lean 4.35.0 compiled the whole source; **143 owned declarations** (97 public,
+  46 internal/generated) passed transitive standard-three axioms and safety; 25 harmless
+  warnings were enumerated and retained (explicitly not a zero-diagnostics claim);
+* loader 5,571 modules, 5,570 inherited source/main pairs exact, 11,181 pinned hashes fixed;
+* **bounded semantic review: no blocker** in the model push, the conjugation, the conditional
+  assembly and the compiled one-/two-tube examples; the slab datum is inhabited and consumed
+  by `lashof_p309_reduction`; the model push is proved, not axiomatized;
+* the review explicitly excludes later commits, states that the general geometric
+  `TubeFamilyData` producer for the original four-manifold remains open, and does not mark the
+  task MERGED or claim S2 / the original theorem.
+
+Reviewed DS-001 snapshots are now `1e4f32c1` (conditional assembly) and `3f3d9628` (extended,
+143 declarations). The still-unreviewed proof commits are `1d5acf7c`, `2ffcb1c0`,
+`f94b8bc3`, `e14e60a8`, `43883c98`, `5a41b7b7` (202 declarations at proof HEAD `5a41b7b7`,
+source SHA256 `5f70bb85…`); `coord/handoffs/DS-001-REVIEW-REQUEST.md` has been updated to that
+remaining scope. Also this round: the independent semantic review of Codex's
+CX102-TARGET-FACTORIZATION submission was filed (`coord/handoffs/DS-001-CX102-REVIEW.md`,
+commit `dc231936`), no semantic defect identified.
+
+Remaining mathematical gap unchanged: the single-tube general-position existence step of
+p. 308 (tube with tail avoiding the exhaustion, coordinate and matching data). No acceptance,
+integration or original-theorem claim is inferred.
