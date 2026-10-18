@@ -156,3 +156,45 @@ coord/milestones/DS-001-PROPER-TUBES/20261018T094529Z/{verification.json,declara
 
 No file outside the permitted scope was written. No other worktree was touched, no branch was
 merged, nothing was pushed.
+
+## 7. Addendum: continuation after the first handoff (same session)
+
+Two further proof commits, both on `agent/deepseek`:
+
+- **`1266b4f9`** — *proves the p. 309 model push.*
+  `LashofTubeAssembly.exists_halfspace_push (k : ℕ)`:
+  ```lean
+  ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+      (ℝ × EuclideanSpace ℝ (Fin k)),
+    Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+    (∀ t, IsOpenEmbedding (Φ t)) ∧
+    (∀ t p, p.1 ≤ 1 / 4 → Φ t p = p) ∧
+    Disjoint (range (Φ 1)) (modelDisc k)
+  ```
+  The proof is the axial compression `Φ t (s,x) = (pushφ (1/4) t s, x)` with
+  `pushφ ε t s = s` for `s ≤ ε` and `((1-t)s²+2tεs-tε²)/s` for `s > ε`: strictly increasing,
+  identity on the collar, and at `t = 1` equal to `2ε - ε²/s < 2ε`, so the image is the
+  smaller half-space `{s < 1/2}` and misses `modelDisc` (all of whose points have `s ≥ 7/8`).
+  The reusable lemma `isOpenMap_of_strictMono` (continuous strictly monotone real functions
+  are open maps, via IVT) is included. This removes TARGET §2.1 from the open targets.
+- **`9d3df538`** — *compiles a non-vacuous Euclidean instance of the consumer.*
+  `LashofTubeAssembly.euclidean_omission_instance (k : ℕ)` feeds the model push through
+  `exists_simultaneous_isotopy` on `ℝ × ℝ^k` with the tube equal to the whole space and the
+  genuine closed disc `modelDisc k`, producing an isotopy through open embeddings whose
+  time-one image misses the disc. It is a real omission (not an empty index or empty disc),
+  but the single-tube choice does not exercise the multi-tube local-finiteness patching.
+
+Verification of the extended module (both commits): official Lean 4.35.0, exit code **0**;
+**28** owned declarations (including generated/private names), all with only
+`propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`sorryAx`/owned axiom/unsafe
+bypass. Current source SHA256
+`50b25dff0958a35f3cc6336e1d3446fbf9733ea2eca6e9b2c9a5dbf1d04ac26e`; receipts
+`coord/milestones/DS-001-PROPER-TUBES/20261018T095832Z/` (model push) and
+`.../20261018T095939Z/` (instance). Status remains `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Updated remaining chain to p. 309:** p. 308 tube producer (missing) → tube homeomorphism
+with boundary matching (TARGET §2.2, missing) → conjugation (TARGET §2.3, missing) →
+model push (proved) + assembly (proved). The next natural targets are (a) the two-tube
+Euclidean instance (`T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}`) that exercises local finiteness, and
+(b) the conjugation from a supplied tube homeomorphism, which would turn the whole p. 309
+step into a theorem conditional only on the p. 308 tube data.
