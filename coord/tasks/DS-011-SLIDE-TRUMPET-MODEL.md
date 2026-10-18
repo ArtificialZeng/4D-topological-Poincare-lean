@@ -59,3 +59,17 @@ pointwise at concatenations) — that stays a DS-002-side hypothesis.
 Model-level only; no manifold, no tube chart, no properness/closedness claims, no global family, no
 Freedman theorem.  If accepted, implementation would follow the usual protocol (own scope, author
 audit, standard three axioms, proof commit + handoff, and the envelopes).
+
+## Development status (round 36)
+
+Started as **development toward the proposed contract** (the general tube producer is recorded OPEN
+and unclaimed; the registered compression/tube tasks remain with Codex).  First compiled
+installment, `research/git_deepseek/DS-011-slide-trumpet/Slide.lean`, receipt
+`DS-011-SLIDE1/20261018T164227Z` (11 owned declarations, standard three axioms):
+
+* `slideFun`, `taper` and its bounds (`0 ≤ taper`, `taper ≤ 1`, `taper = 1` beyond the radius);
+* `fiberFun` (the interpolated one-variable map), strict monotonicity (with the `c = 1` boundary
+  case) and continuity.
+
+Next: the fiber order-isomorphism/homeomorphism, the joint model homeomorphism `exists_slide`, then
+the trumpet chart.  This is development evidence for a proposed task, not a claimed submission.
