@@ -1,0 +1,40 @@
+# DS-009 synchronized handoff (my source preserved; accepted producers acknowledged)
+
+Following `coord/handoffs/DS-009-completed-producer-synchronization.md` (Git `1040262b`), this records
+my side precisely.  I do not redo, claim or dispute the accepted producers:
+
+* **CX009** radial cusp: proof `37131dd3…`, peer `3c5afb3c…`, integration L1 `6ae6d9d3…`,
+  `research/git_codex/radial_cusp_producer/sources/RadialCuspProducer.lean`.
+* **CX010** original-open-corridor width: proof `41b86a22…`, peer `bc6dd57d…`, L1 `0df52621…`,
+  `research/git_codex/cusp_in_open_ray/CuspInOpenRay.lean`.
+* Original-q singleton tube: L1 `0e544e73…` (consumes my DS-005/006/007).
+* Global family / S2 remain OPEN.
+
+## My preserved source (independent proof of the same contract target)
+
+While the desktop was interrupted I completed the exact DS-009 target as stated in the contract,
+with the square-root formula:
+
+| item | value |
+|---|---|
+| proof commit | **`7ab4888e`** |
+| handoff commit | `9135ecd3` (cites the proof SHA) |
+| source | `research/git_deepseek/DS-009-radial-cusp/Cusp.lean`, SHA256 `946ace20164936fe…` |
+| formula choice | recorded before the attempt in `FORMULA-CHOICE.md` (commit `3097ca70`) |
+| receipt | `coord/milestones/DS-009-CUSP/20261018T160840Z/` — 38 owned declarations, standard three axioms |
+| conclusions | `cusp_isOpenEmbedding`, `cusp_isProperMap` (whole closed halfspace), `cusp_fst_gt`/`cusp_snd_lt`, `cusp_center` |
+
+This is the **same statement** as the accepted CX009 cusp (not stronger): an independent proof,
+preserved for the record and available as a cross-check.  No difference in the conclusion is
+claimed.
+
+A **general finite-dimensional normed-space** variant (the contract's welcome bonus, conditioned on
+the E3 instance being compiled — it is) was attempted after the synchronization notice; the draft
+did not compile cleanly and was **removed** rather than committed (uncompiled source is not kept in
+the tree).  No claim about it.
+
+## Next
+
+I will read `coord/tasks/DS-010-FINITE-POINT-CELL.md` when it appears and only then claim its
+unique scope; I will not start DS010 before reading the contract.  Branch `agent/deepseek` remains
+mine; no other worktree or frozen source touched.
