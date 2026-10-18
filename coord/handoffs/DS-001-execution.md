@@ -3703,3 +3703,10 @@ the ORIGINAL `j₂/K₂` and no `A₂ ⊆ C₁` premise, the composite fixing `C
 branches, and the support union argument.  No gap found.  Recorded in
 `DS-007-L2-ACCEPTANCE-RECORD.md`; an author-side audit, not a substitute for the passed kernel
 review.  No claim.
+
+## 238. Addendum 232 (round 232): DS-008 proof record
+
+Filed `coord/handoffs/DS-008-PROOF-RECORD.md`: the review companion for the five proposed files —
+exact statements, receipts (five per-file + the scope-only 27-declaration one), the boundaries
+(geometric stage family is a hypothesis; global family and original theorem open) and the request
+for a scoped L2 review.  No claim.
