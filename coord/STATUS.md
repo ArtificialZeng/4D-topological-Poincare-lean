@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T18:38:05.722982+00:00
+Updated: 2026-10-18T18:40:18.734141+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -168,9 +168,9 @@ External reservation DS-015-GENERIC-PUNCTURED-FAMILY: SUBMITTED — Exact stoppe
 External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
 External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
 External reservation CX-PUNCTURE-CLOSED-MARGIN: MERGED — Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2.
-External reservation DS-016-PUSHOFF-CONJUGATION: SUBMITTED — 
+External reservation DS-016-PUSHOFF-CONJUGATION: PEER_REVIEWED — 
 External reservation DS-017-RAY-TRANSPORT-REVIEW: SUBMITTED — 
-External reservation DS-018-ORIGINAL-CHART-COMPRESSION: SUBMITTED — 
+External reservation DS-018-ORIGINAL-CHART-COMPRESSION: PEER_REVIEWED — 
 External reservation DS-019-END-NORMALIZATION: IN_PROGRESS — 
 External reservation DS-020-POINT-END-AND-COUNTABILITY: IN_PROGRESS — 
 External reservation DS-021-WHOLE-HOLE-REVIEW: IN_PROGRESS — 
