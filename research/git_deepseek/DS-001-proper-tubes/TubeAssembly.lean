@@ -2750,6 +2750,54 @@ noncomputable def singleTubeChart
   hint := (singleTubeData hn hk p r).hint ()
   hfront := (singleTubeData hn hk p r).hfront ()
 
+/-- **End-to-end p. 309 theorem from per-tube charts.**  Given a χ-indexed family of
+`TubeChart`s that is pairwise disjoint and locally finite, the simultaneous isotopy of p. 309
+exists: a continuous isotopy through open embeddings, starting at the identity, whose time-one
+image misses the union of the prescribed discs.  The model push is the compiled strict
+half-space push.  The only remaining geometric input is therefore the production of such a
+chart family (disjointness and local finiteness included). -/
+theorem lashof_p309_from_tube_charts
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (charts : ι → TubeChart M k)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (charts i).T (charts j).T)
+    (hlf : LocallyFinite fun i => (charts i).T) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (charts i).D) := by
+  let data : TubeFamilyData M k ι :=
+    { T := fun i => (charts i).T
+      D := fun i => (charts i).D
+      hclosed := fun i => (charts i).hclosed
+      hdisj := hdisj
+      hlf := hlf
+      hDsub := fun i => (charts i).hDsub
+      e := fun i => (charts i).e
+      hdisc := fun i => (charts i).hdisc
+      hint := fun i => (charts i).hint
+      hfront := fun i => (charts i).hfront }
+  obtain ⟨Φ, hcont, h0, hemb, hfix, hmap, hint, hdisc⟩ := exists_halfspace_push_strict k
+  exact lashof_p309_reduction data Φ hcont hmap hfix hemb h0 hint hdisc
+
+/-- **Concrete Euclidean instance of the end-to-end theorem.**  For the L1 half-space tube
+through `p` with normal `n`, the p. 309 simultaneous isotopy exists and omits the tube's
+prescribed disc.  This exhibits the whole chain on a real geometric instance. -/
+theorem euclidean_p309_instance
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    ∃ Ψ : C(unitInterval × E, E),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (singleTubeChart hn hk p r).D := by
+  have h := lashof_p309_from_tube_charts (fun _ : Unit => singleTubeChart hn hk p r)
+    (by
+      intro i j hij
+      exact absurd (Subsingleton.elim i j) hij)
+    (by
+      intro x
+      exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩)
+  simpa [iUnion_const] using h
+
 end EuclideanGeometry
 
 end Conjugation

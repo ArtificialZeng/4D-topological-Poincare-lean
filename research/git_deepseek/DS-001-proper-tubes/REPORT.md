@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**End-to-end p. 309 from charts (commit `PLACEHOLDER15`).**  The whole p. 309 assembly is now one
+theorem: `lashof_p309_from_tube_charts` takes a family of `TubeChart`s that is pairwise
+disjoint and locally finite and produces the simultaneous isotopy through open embeddings,
+starting at the identity, whose time-one image misses the union of the prescribed discs. It
+uses the compiled strict model push `exists_halfspace_push_strict` and the reviewed
+`lashof_p309_reduction`; no push hypotheses remain. `euclidean_p309_instance` instantiates it
+on the L1 half-space tube, so the chain is non-vacuous on a real geometric instance. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/` (305 owned declarations, same axiom
+result).
+
 **Per-tube chart interface (commit `0e3601e7`).**  The tube-coordinate side of L4 is now an
 explicit interface: `TubeChart M k` bundles a closed tube, a prescribed disc, a half-space
 coordinate `T ≃ₜ ↥(HalfSpace k)` and the disc/interior/frontier matching.
