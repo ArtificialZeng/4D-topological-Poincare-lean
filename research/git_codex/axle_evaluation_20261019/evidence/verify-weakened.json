@@ -1,0 +1,49 @@
+{
+  "operation": "verify_proof",
+  "elapsed_seconds": 3.2173671670025215,
+  "authentication": "anonymous/no key",
+  "response": {
+    "okay": false,
+    "content": "import Mathlib.Tactic\ntheorem axletest (h : False) : False := h\n\n",
+    "lean_messages": {
+      "errors": [],
+      "warnings": [],
+      "infos": []
+    },
+    "tool_messages": {
+      "errors": [
+        "Theorem 'axletest' does not match expected signature: expected type False, got False → False"
+      ],
+      "warnings": [
+        "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+      ],
+      "infos": []
+    },
+    "failed_declarations": [
+      "axletest"
+    ],
+    "negation": null,
+    "timings": {
+      "candidate_ms": 4,
+      "declarations_ms": 1,
+      "formal_statement_ms": 2696,
+      "total_ms": 2701
+    },
+    "info": {
+      "request_id": "945bc884-71b0-4873-b539-5a0e4fd70219",
+      "environment": "lean-4.35.0",
+      "total_request_time_ms": 2893,
+      "queue_time_ms": 2,
+      "execution_time_ms": 2891,
+      "cached_response": false,
+      "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+      "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+      "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+      "environment_wait_time_us": 8,
+      "environment_total_time_us": 2889352,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

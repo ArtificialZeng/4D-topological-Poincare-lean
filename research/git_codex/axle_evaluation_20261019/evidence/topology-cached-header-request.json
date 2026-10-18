@@ -1,0 +1,7 @@
+{
+  "content": "import Mathlib\nset_option autoImplicit false\nopen Set Topology\n\n/-- A closed embedding preserves locally finite families of arbitrary sets. -/\ntheorem locallyFinite_image_closedEmbedding {X Y ι : Type*}\n    [TopologicalSpace X] [TopologicalSpace Y] {g : X → Y}\n    (hg : IsClosedEmbedding g) (A : ι → Set X) (hA : LocallyFinite A) :\n    LocallyFinite (fun i => g '' A i) := by\n  intro y\n  by_cases hy : y ∈ range g\n  · obtain ⟨x, rfl⟩ := hy\n    obtain ⟨U, hxU, hfin⟩ := hA x\n    obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.mp hxU\n    refine ⟨(g '' Vᶜ)ᶜ, (hg.isClosedMap _ hV.isClosed_compl).isOpen_compl.mem_nhds ?_,\n      hfin.subset ?_⟩\n    · rintro ⟨z, hz, hzx⟩\n      exact hz (hg.injective hzx ▸ hxV)\n    · rintro i ⟨z, ⟨x', hxA, rfl⟩, hz⟩\n      refine ⟨x', hxA, hVU ?_⟩\n      by_contra h\n      exact hz ⟨x', h, rfl⟩\n  · refine ⟨(range g)ᶜ, hg.isClosed_range.isOpen_compl.mem_nhds hy, ?_⟩\n    apply Set.finite_empty.subset\n    rintro i ⟨z, ⟨x, hx, rfl⟩, hz⟩\n    exact (hz (mem_range_self x)).elim\n\n#print axioms locallyFinite_image_closedEmbedding\n",
+  "environment": "lean-4.35.0",
+  "ignore_imports": false,
+  "timeout_seconds": 30,
+  "theorems_only": false
+}
