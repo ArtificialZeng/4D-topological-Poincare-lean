@@ -50,6 +50,25 @@ class SchedulerTests(unittest.TestCase):
         self.e.state['tasks']['T']=task(owner='claude',state='SUBMITTED')
         with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
             self.e.tick();self.assertEqual(launch.call_args.args[1:],('review','codex'))
+    def test_milestone_policy_does_not_launch_routine_review(self):
+        self.e.state['validation_cadence']={'mode':'milestone_based'}
+        self.e.state['tasks']['T']=task(owner='claude',state='SUBMITTED')
+        with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
+            self.e.tick();launch.assert_not_called()
+    def test_milestone_request_still_launches_opposite_review(self):
+        self.e.state['validation_cadence']={'mode':'milestone_based'}
+        t=task(owner='claude',state='SUBMITTED');t['milestone_review_requested']=True
+        self.e.state['tasks']['T']=t
+        with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
+            self.e.tick();self.assertEqual(launch.call_args.args[1:],('review','codex'))
+    def test_submitted_review_does_not_block_next_author_task(self):
+        self.e.state['validation_cadence']={'mode':'milestone_based'}
+        self.e.state['tasks']['OLD']=task('OLD',owner='codex',state='SUBMITTED')
+        self.e.state['tasks']['NEXT']=task('NEXT')
+        with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
+            self.e.tick();self.assertEqual(launch.call_count,1)
+            self.assertEqual(launch.call_args.args[0]['id'],'NEXT')
+            self.assertEqual(launch.call_args.args[1:],('proof','codex'))
     def test_pause_blocks_new_jobs(self):
         self.e.state['tasks']['T']=task();self.e.state['enabled']=False
         with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
