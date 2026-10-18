@@ -4349,6 +4349,25 @@ theorem lashof_p309_homeomorphism_companion_from_tube_charts
       hfront := fun i => (charts i).hfront }
   exact lashof_p309_homeomorphism_companion data
 
+/-- Non-vacuity of the chart-interface companion on the L1 Euclidean tube. -/
+theorem euclidean_p309_homeomorphism_companion_instance
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    ∃ Ψ : C(unitInterval × E, E),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (singleTubeChart hn hk p r).D)
+        (singleTubeChart hn hk p r).D := by
+  have h := lashof_p309_homeomorphism_companion_from_tube_charts
+    (fun _ : Unit => singleTubeChart hn hk p r)
+    (by
+      intro i j hij
+      exact absurd (Subsingleton.elim i j) hij)
+    (by
+      intro x
+      exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩)
+  simpa [iUnion_const] using h
+
 end EuclideanGeometry
 
 end Conjugation

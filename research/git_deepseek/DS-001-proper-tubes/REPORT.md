@@ -577,6 +577,13 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Chart-interface companion instance (commit `PLACEHOLDER36`).**
+`euclidean_p309_homeomorphism_companion_instance` instantiates
+`lashof_p309_homeomorphism_companion_from_tube_charts` on the L1 Euclidean chart, so the
+chart-interface companion is exercised on a genuine chart (mirroring `euclidean_p309_instance`
+for the push-off form). Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/`
+(543 owned declarations, same axiom result).
+
 **Companion at the chart interface (commit `94206094`).**
 `lashof_p309_homeomorphism_companion_from_tube_charts` states the companion on the same
 `TubeChart` family (and the same disjointness/local-finiteness hypotheses) as
