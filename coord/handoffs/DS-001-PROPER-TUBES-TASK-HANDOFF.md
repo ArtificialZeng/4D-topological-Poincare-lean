@@ -7,10 +7,13 @@ HEAD `e4c73edc`) and is **superseded** by the record below.
 
 ## Exactly what is proved now
 
+**Proof commit: `1f1cc671`** (the last commit touching the module).
+
 Module `research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean`
-(namespace `LashofTubeAssembly`), **352 owned declarations**, receipt
-`coord/milestones/DS-001-FINAL/20261018T142528Z/` (official Lean 4.35, standard three axioms,
-zero diagnostics).  It contains the formal layer the tube producer needs:
+(namespace `LashofTubeAssembly`), source SHA256
+`d14e663190bbd8806f51db0084d62218e8121c5f16bff2d68320315698e0db3a`, **352 owned declarations**,
+receipt `coord/milestones/DS-001-FINAL/20261018T142528Z/` (official Lean 4.35, standard three
+axioms, zero diagnostics).  It contains the formal layer the tube producer needs:
 
 * the ray/tube interfaces (`RegularRayChart` with `ray`, `F`, open embedding, proper half-space,
   axis; `tube`), the closed-unit-interval parametrization, and the open-embedding producer from a

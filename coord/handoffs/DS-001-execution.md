@@ -3672,3 +3672,10 @@ finite-n/composition/countable/monotonicity extensions.  Documentation accuracy 
 Every cited receipt (seven directories including the scope-only one) and all five proposal files
 exist; the scope-only verification passes (27 owned declarations, standard three axioms).  Recorded
 in the DS-008 proposal; ready for ingestion.  No claim.
+
+## 234. Addendum 228 (round 228): DS-001 handoff cites the proof commit
+
+Per `docs/COLLABORATION.md` rule 5, the DS-001 task handoff now cites the **proof commit
+`1f1cc671`** and the module's source SHA256 `d14e6631…` explicitly, alongside the receipt
+`DS-001-FINAL/20261018T142528Z` (352 declarations, standard three axioms).  This commit is the
+second handoff commit referring to the actual proof commit, as the protocol requires.
