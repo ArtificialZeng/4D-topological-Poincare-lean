@@ -1,0 +1,44 @@
+# DS-011 (proposed) — compiled estate
+
+Status: **proposal only** (registry: not registered; the general tube producer is OPEN and unclaimed;
+the registered compression/tube tasks belong to Codex).  Everything below is model-/manifold-level
+mathematics compiled in `research/git_deepseek/DS-011-slide-trumpet/`, each file audited with
+`tools/lean_check.py` and the standard three axioms (`propext, Classical.choice, Quot.sound`), no
+`sorry`/`admit`/owned axiom.
+
+## Files and receipts
+
+| file | decls | receipt |
+|---|---|---|
+| `Slide.lean` — the axial slide | 22 | `DS-011-SLIDE3/20261018T164606Z` |
+| `Trumpet.lean` — `trumpetModel : Umodel r ≃ₜ Model` | 20 | `DS-011-TRUMPET-FINAL/20261018T165221Z` |
+| `Transplant.lean` — `exists_transplant` (any chart domain) | 3 | `DS-011-TRANSPLANT-GEN/20261018T170025Z` |
+| `RayChart.lean` — the chart interface | 37 | `DS-011-RAYCHART6/20261018T170923Z` |
+| `Ramp.lean` — `exists_ramp : ∃ f : ℝ ≃o ℝ` | 33 | `DS-011-RAMP-FINAL/20261018T170623Z` |
+
+## Interfaces
+
+* `exists_slide : ∃ σ : Model ≃ₜ Model, (support ⊆ Icc a b × closedBall 0 r) ∧
+  (∀ x, x ∈ Icc a b → σ x.1 = f x.1)` — the model slide along the axis.
+* `trumpetModel (hr : ContinuousOn r (Ioi (-2))) (hpos : ∀ s > -2, 0 < r s) :
+  Umodel r ≃ₜ Model` — the cone chart.
+* `exists_transplant (hu : IsOpenEmbedding u) (h : X ≃ₜ X) (hK : IsCompact K)
+  (hsupp : ∀ z ∉ K, h z = z) : ∃ H : M ≃ₜ M, (∀ z, H (u z) = u (h z)) ∧
+  ∀ y ∉ u '' K, H y = y`.
+* `RayChart γ I` (open `U`, chart `φ : U ≃ₜ Model`, ray membership, straightness
+  `φ ⟨γ s,_⟩ = (s,0)`); `pre` (the image of `φ.symm '' A`), `isCompact_pre`, `restrict`, `of_comp`
+  (a chart transformed by an ambient homeomorphism fixing the ray points).
+* `exists_ramp (hmd : mm < dd) (hde : dd < e) (hmm : mm < bb) (hbb : bb < e) :
+  ∃ f : ℝ ≃o ℝ, (identity on (-∞,mm] and [e,∞)) ∧ f dd = bb`.
+
+## Remaining assembly (`extend_one` and the countable induction)
+
+`extend_one` = `exists_ramp` + `exists_slide` + `exists_transplant` + `of_comp`; the boundary
+analysis (why naive chart pasting fails, and why the compactly supported ramp is needed) is recorded
+in `coord/tasks/DS-011-SLIDE-TRUMPET-MODEL.md`.  The interval bookkeeping (`dd < d`, `max c 0 < m`,
+`m < b`) and the countable induction over a proper ray are **not** done.
+
+**Known integration detail**: the files each declare their own `E3`/`Model`/`E4` abbreviations in the
+`DSTubeModel` namespace, so they must be compiled as separate modules; importing them together would
+need a shared base module (attempted; the auditor compiles files independently, so the duplication
+was kept).
