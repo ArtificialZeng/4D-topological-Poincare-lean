@@ -577,6 +577,18 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Model-input interface closed (commit `153d6ac`).** The conjugation's fixed-collar threshold was
+`< 1/2`, but the concrete axial compression only fixes `p.1 ≤ 1/4`; the threshold is now
+`< 1/4` throughout the conjugation lemmas, which is exactly what the model push supplies.
+Two new lemmas close the model-input side:
+`pushφ_pos` (the axial compression strictly preserves `{p.1 > 0}`) and
+`exists_halfspace_push_strict`, which exposes joint continuity, `Φ 0 = id`, slice open
+embeddings, the `< 1/4` collar, `H`-preservation, strict interior preservation and
+time-one disc omission — exactly the hypotheses of
+`exists_tube_push_of_model_push`. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102714Z/` (94 owned declarations, same axiom
+result).
+
 **The conjugation is complete (commits `994e6d17`, `3cb99a1c`).**
 `isOpen_tubePush_image_interior` proves the interior open-map (the `e`-image of an open
 `S ⊆ interior T` is ambient-open, `Φ t` of it is ambient-open, and `e.symm` brings it back

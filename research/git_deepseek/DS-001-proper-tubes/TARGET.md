@@ -232,7 +232,8 @@ for this item is the subtype plumbing of the conjugated map and its injectivity/
 With `exists_halfspace_push` now proved, the only unproved input to this conjugation is the
 tube homeomorphism `e` together with the boundary matching `hfront` (from §2.2) and the disc
 matching `hdisc`. The conjugation itself is now compiled as
-`LashofTubeAssembly.exists_tube_push_of_model_push`, whose conclusion has exactly the
+`LashofTubeAssembly.exists_tube_push_of_model_push` (with the concrete model input supplied by
+`LashofTubeAssembly.exists_halfspace_push_strict`), whose conclusion has exactly the
 per-tube hypotheses of `exists_simultaneous_isotopy` (`Continuous (uncurry F)`,
 `∀ t, IsOpenEmbedding (F t)`, `F 0 = id`, identity outside `T`, preservation of `T`, and
 `Disjoint (range (F 1)) D`). The conjugation's model data are now partly formalized:

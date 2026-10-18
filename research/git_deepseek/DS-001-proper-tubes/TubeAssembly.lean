@@ -381,6 +381,26 @@ lemma pushφ_nonneg {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t
     have h1 : 0 ≤ (1 - t) * s := mul_nonneg (by linarith) hs
     nlinarith
 
+lemma pushφ_pos {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 0 < s) : 0 < pushφ ε t s := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    exact hs
+  · have hspos : 0 < s := hε.trans hse
+    rw [pushφ_of_gt hse hspos.ne']
+    by_cases ht : t = 0
+    · subst ht
+      simpa using hs
+    · have htpos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm ht)
+      have h1 : 0 ≤ (1 - t) * s := mul_nonneg (by linarith) hs.le
+      have h2 : t * ε ^ 2 / s < t * ε := by
+        rw [div_lt_iff₀ hspos]
+        have hfac : 0 < t * ε * (s - ε) :=
+          mul_pos (mul_pos htpos hε) (sub_pos.mpr hse)
+        nlinarith
+      have htε : 0 < t * ε := mul_pos htpos hε
+      nlinarith
+
 lemma pushφ_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushφ ε 1 s < 2 * ε := by
   rcases le_or_gt s ε with hse | hse
   · rw [pushφ_of_le hse]
@@ -482,6 +502,53 @@ theorem exists_halfspace_push (k : ℕ) :
     rw [pushφ_of_le hp]
   · -- the time-one image misses the disc
     rw [Set.disjoint_left]
+    intro q hqmem hqdisc
+    obtain ⟨p, rfl⟩ := hqmem
+    have h1 : pushφ (1 / 4) (1 : ℝ) p.1 < 2 * (1 / 4) := pushφ_one_lt hε p.1
+    have h2 : (7 / 8 : ℝ) ≤ pushφ (1 / 4) (1 : ℝ) p.1 := by
+      have h := modelDisc_first_ge hqdisc
+      simpa using h
+    norm_num at h1 h2
+    linarith
+
+/-- The concrete axial compression with the exact hypotheses used by the conjugation:
+joint continuity, time-zero identity, slice open embeddings, the `< 1/4` fixed collar,
+preservation of the half-space, strict preservation of its interior, and time-one omission
+of the genuine disc. -/
+theorem exists_halfspace_push_strict (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 < 1 / 4 → Φ t p = p) ∧
+      (∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1) ∧
+      (∀ t p, 0 < p.1 → 0 < (Φ t p).1) ∧
+      Disjoint (range (Φ 1)) (modelDisc k) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  refine ⟨fun t p => (pushφ (1 / 4) (t : ℝ) p.1, p.2), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · apply Continuous.prodMk
+    · have h0 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+      have h1 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          p.2.1) := continuous_fst.comp continuous_snd
+      have hpair : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          ((p.1 : ℝ), p.2.1)) := h0.prodMk h1
+      exact (continuous_pushφ hε).comp hpair
+    · exact continuous_snd.comp continuous_snd
+  · funext p
+    change (pushφ (1 / 4) (0 : ℝ) p.1, p.2) = p
+    rw [pushφ_zero hε.le]
+  · intro t
+    exact IsOpenEmbedding.prodMap
+      (isOpenEmbedding_pushφ hε t.2.1 t.2.2) IsOpenEmbedding.id
+  · intro t p hp
+    change (pushφ (1 / 4) (t : ℝ) p.1, p.2) = p
+    rw [pushφ_of_le hp.le]
+  · intro t p hp
+    exact pushφ_nonneg hε t.2.1 t.2.2 hp
+  · intro t p hp
+    exact pushφ_pos hε t.2.1 t.2.2 hp
+  · rw [Set.disjoint_left]
     intro q hqmem hqdisc
     obtain ⟨p, rfl⟩ := hqmem
     have h1 : pushφ (1 / 4) (1 : ℝ) p.1 < 2 * (1 / 4) := pushφ_one_lt hε p.1
@@ -1150,9 +1217,9 @@ lemma tubePush_continuous
     (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
     (hΦcont : Continuous (Function.uncurry Φ))
     (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
-    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
     (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
-      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2) :
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4) :
     Continuous (Function.uncurry (tubePush e Φ hΦmap)) := by
   classical
   let F : unitInterval × M → M := Function.uncurry (tubePush e Φ hΦmap)
@@ -1201,7 +1268,7 @@ lemma tubePush_continuous
         rw [hT.closure_eq]
         exact ⟨hqT, hq⟩
       have hmem : ((e ⟨q.2, hqT⟩ : ↥(HalfSpace k)) :
-          ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2 :=
+          ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4 :=
         hfixfront ⟨q.2, hqT⟩ hfront
       have hfix := hΦfix q.1 (e ⟨q.2, hqT⟩) hmem
       rw [tubePush_of_mem e Φ hΦmap q.1 hqT]
@@ -1258,9 +1325,9 @@ lemma tubePush_eventuallyEq_id_of_frontier
     (e : T ≃ₜ ↥(HalfSpace k))
     (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
     (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
-    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
     (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
-      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
     (t : unitInterval) {x : M} (hx : x ∈ frontier T) :
     ∀ᶠ y in 𝓝 x, tubePush e Φ hΦmap t y = y := by
   have hxT : x ∈ T := by
@@ -1269,13 +1336,13 @@ lemma tubePush_eventuallyEq_id_of_frontier
     rw [hT.closure_eq] at h
     exact h.1
   have hA : IsOpen {p : ↥(HalfSpace k) |
-      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)} := by
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)} := by
     have hcont : Continuous (fun p : ↥(HalfSpace k) =>
         ((p : ℝ × EuclideanSpace ℝ (Fin k)).1)) :=
       continuous_fst.comp continuous_subtype_val
     exact isOpen_lt hcont continuous_const
   have hS : IsOpen (e ⁻¹' {p : ↥(HalfSpace k) |
-      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)} : Set T) := hA.preimage e.continuous
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)} : Set T) := hA.preimage e.continuous
   obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hS
   have hxW : x ∈ W := by
     have h1 : (⟨x, hxT⟩ : T) ∈ Subtype.val ⁻¹' W := by
@@ -1286,7 +1353,7 @@ lemma tubePush_eventuallyEq_id_of_frontier
   intro y hyW
   by_cases hyT : y ∈ T
   · have hyA : ((e ⟨y, hyT⟩ : ↥(HalfSpace k)) :
-        ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2 := by
+        ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4 := by
       have h1 : (⟨y, hyT⟩ : T) ∈ Subtype.val ⁻¹' W := hyW
       rw [hWU] at h1
       exact h1
@@ -1421,9 +1488,9 @@ theorem tubePush_isOpenEmbedding
     (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
     (hΦcont : Continuous (Function.uncurry Φ))
     (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
-    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
     (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
-      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
     (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
     (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
     (hint : InteriorMatching e) (t : unitInterval) :
@@ -1476,9 +1543,9 @@ theorem exists_tube_push_of_model_push
     (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
     (hΦcont : Continuous (Function.uncurry Φ))
     (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
-    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
     (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
-      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
     (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
     (hΦ0 : Φ 0 = id)
     (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)

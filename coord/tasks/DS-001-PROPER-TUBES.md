@@ -128,3 +128,16 @@ ambient-open, so no `Φ_H` openness is needed. The conditional p. 309 chain is c
 end-to-end; the only remaining input is the p. 308 geometric producer. This new theorem and
 the open-embedding lemma are **not** covered by the earlier nonauthor review (which froze
 commit `1e4f32c1`); they are `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 13 update: model-input interface closed
+
+The conjugation's stated collar threshold (`< 1/2`) did not match the concrete axial
+compression (fixed on `p.1 ≤ 1/4`); it was a real interface mismatch and is corrected to
+`< 1/4` in all conjugation lemmas. New:
+`LashofTubeAssembly.pushφ_pos` (strict interior preservation of the axial compression) and
+`LashofTubeAssembly.exists_halfspace_push_strict`, which exposes exactly the hypotheses of
+`exists_tube_push_of_model_push`: joint continuity, `Φ 0 = id`, slice open embeddings, the
+`< 1/4` collar, `H`-preservation, `0 < p.1 → 0 < (Φ t p).1`, and `range (Φ 1) ∩ modelDisc = ∅`.
+94 owned declarations, standard three axioms, receipt `.../20261018T102714Z/`.
+Remaining: the p.308 tube data (closed tubes, `e`, disc/interior matching); this is the
+critical path. New results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.
