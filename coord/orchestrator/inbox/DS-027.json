@@ -3,7 +3,7 @@
  "version": 1,
  "task_id": "DS-027",
  "owner": "deepseek",
- "candidate_sha": "df01f2f6125e20a8988c711fe91a4d1da1bfd357",
+ "candidate_sha": "a6d01709c21be5e247d655dfccab72c5b94c5dde",
  "base_sha": "b5eec7249081e487de4133882a63f8ce56ef7b80",
  "contract": {
   "theorem_statement": "DS027.ds026_instantiation \u2014 on the original derived cell (C = (derivedNeighborhoodCell R s).space, A = lowerTrace R s) with the actual DS026 isotopy data, the pulled-back FormalRepresentative G : FormalRepresentative (P \u00d7 I) E Q C with G.domain = F.domain, the time-zero agreement UniformlyAgree (G.reparam atZero) F, and the relative agreement UniformlyAgree (restrictRepresentative hAX G) ((restrictRepresentative hAX F).reparam forgetTime); the actual endpoint shell inclusion is retained by the caller.",
@@ -53,8 +53,9 @@
     "Quot.sound"
    ],
    "sorries": 0,
-   "rebuild": "all twelve DS-027 modules plus the five DS-025/026 dependencies rebuilt in a fresh directory from the committed sources alone: zero errors, terminal standard three axioms"
+   "rebuild": "all twelve DS-027 modules plus the five DS-025/026 dependencies rebuilt in a fresh directory from the committed sources alone: zero errors, terminal standard three axioms",
+   "final_assembly": "DS-027-FINAL-ASSEMBLY: ds027_final takes the original DS026 inputs and calls DS026.topCellShellIsotopy itself"
   },
-  "notes": "The construction moves BOTH physical tangent coordinates; the common spatial domain is exactly F.domain (the packet's key simplification); no new geometric premise, no reproof of DS025/026 or of the Codex d/SSet laws. No S2, B, DET or Poincare claim."
+  "notes": "The construction moves BOTH physical tangent coordinates; the common spatial domain is exactly F.domain (the packet's key simplification); no new geometric premise, no reproof of DS025/026 or of the Codex d/SSet laws. No S2, B, DET or Poincare claim. Final-consumer correction a6d01709: the original-input assembly is FinalAssembly.lean; the earlier Instantiation.lean is the helper."
  }
 }
