@@ -437,6 +437,114 @@ theorem exists_corridor_controlled_tube_family
   exact ⟨U, hUo, hSU, hUcl, hUdisj, hUlf,
     fun T hTU => tubeFamily_disjoint_and_locallyFinite_of_corridors U T hUlf hTU hUdisj⟩
 
+/-- **The exact geometric output for one normal tube.**  An open chart domain `U` around the
+ray, a chart `φ : U ≃ₜ ℝ × ℝ^k` whose half-space preimage is the closed tube `T` (closed in
+the original `M`), plus the original center `p`, in `U`, normalized to `(1,0)`.  This is the
+per-tube contract that the locally flat ray data must supply; all downstream structure
+(`TubeChart`, the consumer isotopies, the anchored disc lemmas) is derived from it. -/
+structure RayTubeChart (M : Type*) [TopologicalSpace M] (k : ℕ) where
+  U : Set M
+  hUopen : IsOpen U
+  φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))
+  T : Set M
+  hTU : T ⊆ U
+  hTclosed : IsClosed T
+  hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k
+  hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T
+  p : M
+  hpU : p ∈ U
+  hcenter : φ ⟨p, hpU⟩ = (1, 0)
+
+namespace RayTubeChart
+
+variable {M : Type*} [TopologicalSpace M] {k : ℕ}
+
+/-- The single-tube thin geometric output (the `FlatChartFamily` with `Unit` index). -/
+noncomputable def toFlatChartFamily (C : RayTubeChart M k) : FlatChartFamily M k Unit where
+  U := fun _ => C.U
+  hUopen := fun _ => C.hUopen
+  φ := fun _ => C.φ
+  T := fun _ => C.T
+  hTU := fun _ => C.hTU
+  hTclosed := fun _ => C.hTclosed
+  hT := fun _ => C.hT
+  hcov := fun _ => C.hcov
+  hdisj := by
+    intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+  hUlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+
+/-- The anchored single-tube output. -/
+noncomputable def toAnchoredFlatChartFamily (C : RayTubeChart M k) :
+    AnchoredFlatChartFamily M k Unit :=
+  { C.toFlatChartFamily with
+    p := fun _ => C.p
+    hpU := fun _ => C.hpU
+    hcenter := fun _ => C.hcenter }
+
+/-- The consumer contract of the single tube. -/
+noncomputable def toChartFamilyData (C : RayTubeChart M k) : ChartFamilyData M k Unit :=
+  C.toAnchoredFlatChartFamily.toChartFamilyData
+
+/-- The per-tube chart object consumed by the p. 309 chain. -/
+noncomputable def toTubeChart (C : RayTubeChart M k) : TubeChart M k :=
+  C.toChartFamilyData.toProducer.chart ()
+
+/-- The original center lies in the tube. -/
+theorem center_mem_tube (C : RayTubeChart M k) : C.p ∈ C.T :=
+  AnchoredFlatChartFamily.center_mem_tube C.toAnchoredFlatChartFamily ()
+
+/-- The original center lies in the derived disc. -/
+theorem center_mem_D (C : RayTubeChart M k) :
+    C.p ∈ C.toChartFamilyData.D () :=
+  AnchoredFlatChartFamily.center_mem_D C.toAnchoredFlatChartFamily ()
+
+/-- The original center is an interior point of the derived disc. -/
+theorem center_mem_interior_D (C : RayTubeChart M k) :
+    C.p ∈ interior (C.toChartFamilyData.D ()) :=
+  AnchoredFlatChartFamily.center_mem_interior_D C.toAnchoredFlatChartFamily ()
+
+end RayTubeChart
+
+/-- **A family of per-tube charts with the disjointness/local-finiteness data.**  This is the
+exact producer target: DS-002's rays supply the charts, and DS-003's corridors supply the
+disjointness and local finiteness (see `exists_corridor_controlled_tube_family`). -/
+structure RayTubeChartFamily (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  chart : ι → RayTubeChart M k
+  hdisj : ∀ i j, i ≠ j → Disjoint (chart i).T (chart j).T
+  hlf : LocallyFinite fun i => (chart i).T
+
+namespace RayTubeChartFamily
+
+variable {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+
+/-- The consumer producer object. -/
+noncomputable def toProducer (F : RayTubeChartFamily M k ι) : TubeChartProducer M k ι where
+  chart := fun i => (F.chart i).toTubeChart
+  hdisj := F.hdisj
+  hlf := F.hlf
+
+/-- The p. 309 push-off isotopy from a family of per-tube charts. -/
+theorem toGlobalIsotopy (F : RayTubeChartFamily M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (F.chart i).toTubeChart.D) :=
+  F.toProducer.toGlobalIsotopy
+
+/-- The ambient-isotopy companion from the same family. -/
+theorem toHomeomorphismCompanion (F : RayTubeChartFamily M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (F.chart i).toTubeChart.D))
+        (⋃ i, (F.chart i).toTubeChart.D) :=
+  F.toProducer.toHomeomorphismCompanion
+
+end RayTubeChartFamily
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

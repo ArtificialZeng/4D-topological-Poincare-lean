@@ -84,7 +84,20 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
-**(c) New, this scope: the local-to-global tube theorem.**
+**(c) New, this scope: the exact producer interface and the local-to-global tube theorem.**
+
+The producer target is now pinned in Lean as `RayTubeChart` (per tube: open chart domain `U`,
+chart `φ : U ≃ₜ ℝ × ℝ^k` with the closed tube `T` as the half-space preimage, plus the
+original center `p ∈ U` normalized to `(1,0)`) and `RayTubeChartFamily` (a family of such
+charts with pairwise disjoint tubes and local finiteness).  Everything downstream is derived:
+`toChartFamilyData`, `toTubeChart`, the center lemmas (`center_mem_tube`, `center_mem_D`,
+`center_mem_interior_D`), and both consumers (`toGlobalIsotopy`, `toHomeomorphismCompanion`).
+The disjointness and local finiteness can be supplied by DS-003's corridors via
+`exists_corridor_controlled_tube_family`.  So the **remaining geometric input is exactly a
+`RayTubeChartFamily`** (equivalently, the per-tube charts); the interface and the consumers are
+compiled.
+
+**The local-to-global tube theorem**
 
 The actual new mathematics is: given the ray/corridor input (b), produce the anchored closed
 normal tubes of (1) — i.e., a **controlled finite chart/tube extension and countable
