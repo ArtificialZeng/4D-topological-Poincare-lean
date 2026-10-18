@@ -1,0 +1,13 @@
+# CX110 handoff — genuine combined target
+
+AUTHOR VERIFIED, pending independent review. Sole scope: this directory. No Git mutation or old-source change.
+
+Main consumer: import `ActualCapMeridianFilling`; namespace `Poincare4D.CassonCapFreeBoundary`; call `exists_actual_cap_meridian_filling sign k q`. It produces an actual continuous disk in the original open free solid torus whose WHOLE boundary is the SAME original `cap sign k q (0, normalRadius • θ)`, via the literal `capCoCore` definition. `cap_free_boundary_iff` and the whole free-face closed embedding are in `CapFreeBoundary`. Both one-kink signs have explicit specialization.
+
+Mathematical review should check intrinsic boundary preservation; the parent/block co-core disjointness argument; small normal contraction using actual compact separation; the three separate-face boundary homotopies (no interior nozero claim); exact two native product-degree coordinates; zero degree through actual winding isomorphism to nullhomotopy; actual disk extension and radius restoration; final same-cap substitution.
+
+Formal gate session6882 DONE0: fresh six own + eight unchanged original native references, all 321 compiled declarations std3/safe, zero source diagnostics. The 179 reference declarations are external proofs reused, not new original mathematics. Separate minimal-import audit reuses those same exact objects and has 6893 mathematical headers (14 new, 6879 exact accepted860 old source/main pairs); no unconfirmed mathematical dependency. The larger primary inspector has 721 extra official Lean/Std current snapshots only; those are not historical-proof acceptance claims.
+
+For peer fresh14 use SOURCE_FREEZE's exact eight reference source paths/order then six own paths/order. The own `evidence/objects` prefix contains only these14 fresh objects. `evidence/loader-overlay` combines future links to these target objects and read-only old native DG families to avoid Lean4.35 partial-namespace shadowing; no development/author target object is a prerequisite. A peer must create its own empty target objects and its own loader links. Other native/package paths are in `evidence/environment.json`. All source/object selections are bound in evidence, primary and minimal readers. The verifier can be adapted with AUTHOR as the immutable source root and the peer directory as output root; it should not edit this author directory.
+
+REPORT/PROOF_NOTES give the remaining scope: no Whitehead identification, relative smooth slice/framing certification, Cantor design, shrinking, Thm5.1, Casson standardness or original theorem. The actual generator filling is delivered; full design geometry remains a separate problem.
