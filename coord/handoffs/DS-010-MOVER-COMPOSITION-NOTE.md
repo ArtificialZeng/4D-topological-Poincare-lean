@@ -79,3 +79,15 @@ Against the mover's literal hypotheses, the composition's step 2/3 can always ar
 
 So the mover applies verbatim; only the freshness selection and a suitable `R` are needed, both
 elementary.  (Still no claim of the compression's proof — that producer is registered to Codex.)
+
+## Decision on implementing the transplant (round 28)
+
+A draft of the conjugation/transplant lemma (`u ∘ h ∘ u.symm` extended by the identity, moved set
+inside the compact `u '' closedBall 0 R`) was started as supporting machinery for the composition's
+step 4.  It was **not completed and not committed**: the center-compression producer is the
+registered task `CX-ORIGINAL-CENTER-COMPRESSION` (Codex), and implementing its core would violate
+the project's no-duplicate-writer norm.  The draft was removed to keep the tree strictly compiled;
+the composition note above documents the interfaces and the plan instead.
+
+If the coordinator wants this branch to implement the transplant (or the whole composition), it can
+be requested explicitly; the plan is ready.
