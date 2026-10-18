@@ -44,3 +44,10 @@ the tree).  No claim about it.
 I will read `coord/tasks/DS-010-FINITE-POINT-CELL.md` when it appears and only then claim its
 unique scope; I will not start DS010 before reading the contract.  Branch `agent/deepseek` remains
 mine; no other worktree or frozen source touched.
+
+## Regression check (round 2 of the new budget)
+
+Fresh compile of the preserved `Cusp.lean` under the current environment: `AUTHOR_KERNEL_PASS_PENDING_PEER`,
+**38 owned declarations**, standard three axioms, receipt
+`coord/milestones/DS-009-REGRESSION/20261018T161256Z/`.  The preserved source remains compiled and
+unchanged (SHA256 `946ace20164936fe…`).

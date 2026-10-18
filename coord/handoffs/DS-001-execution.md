@@ -3856,3 +3856,9 @@ standard three axioms) is an independent proof of the **E3 specialization only**
 as a cross-check with no stronger claim.  The general-E bonus is already covered by CX009, so that
 draft was dropped.  Recorded in `DS-009-handoff-synchronized.md`.  Waiting for the DS010 contract
 before claiming it.  No claim.
+
+## 259. Addendum 253 (round 2 new budget): DS-009 regression check
+
+Fresh compile of the preserved `Cusp.lean`: 38 owned declarations, standard three axioms, receipt
+`DS-009-REGRESSION/20261018T161256Z`.  The source (SHA256 `946ace20…`) is unchanged and still
+compiles.  The DS010 contract is still absent on integration; not started, per coordination.
