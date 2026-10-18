@@ -92,3 +92,23 @@ This supersedes older frontier labels above. Full original p3 cubical contract i
 Original p1 package is now actually MERGED 7c2ae9d49162f5605d08748538dea378fbedfe98 after real Claude review plus candidate and assembled Lean/axiom checks. The parser failure was diagnosed and the existing review recovered without new model calls. Claude flat-cell/star-like bridge is actually MERGED4073b124378ed434298672a94bc475bebbe433d0; its former block was only evidence-worktree retention capacity. Capacity was raised from32 to48 with over4TB free, without deletion, new billing, extra concurrency or any gate bypass.
 
 Next genuine consumers: actual simplex/horn-to-cube/front pair, arbitrary-Hausdorff-target p1, literal p0, and whole-horn transport. The actual germ quotient/relative restriction fibration, general-source locally finite assembly, open immersion/S2 and original Poincare remain unproved. No percentage increase is inferred from these administrative integrations.
+
+
+## 2026-10-18 — accepted finite engulfing and bounded producer dispatch
+
+The joint DS005 finite1-spine engulfing module is scoped L2 accepted at
+`412ac977eca023b05ca65dc065add2c17c7473d3`: DeepSeek's original public
+statement has no hconn/hnewman/H input, keeps the original data and three
+conclusions, and its actual finite-edge instance produces H≠identity.
+Codex's compact-core input was independently accepted atc111af0b; Newman
+is reused from unchanged reference sources after actual build1cac4d0f.
+Independent peer fresh5/all45 and integration fresh4/all40 pass strict
+standard-three-axiom checking. These counts are audit scope, not completion.
+
+Next disjoint geometric inputs: Codex actualpuncture initial proper tube
+seed; DeepSeek actualoldinterior cell and newtube containment (DS006), with
+independent Codex reviews. Claude retains the separate shrinking programme;
+its CONTRACT and STAGEWISE packages also passed actual native integration
+gates at4a5ab315 andf11030fb. Full Casson/DET/recognition/Poincare remain open.
+See coord/handoffs/DS-005-L2-and-next-disjoint-producers.md and the exact
+L2 milestone for attribution, diagnostics and acceptance boundaries.
