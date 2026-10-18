@@ -195,3 +195,26 @@ not `rfl`).  The next attempt should avoid the `set` and use the lemmas with exp
 arguments throughout, or use `Topology.IsEmbedding.invFun`-style API.
 
 No uncompiled source is kept; the model layer (slide + trumpet) is compiled and committed.
+
+## Transplant: abandoned (round 44) — precise obstruction
+
+After five attempts the transplant implementation is **abandoned for this session**; the
+mathematical plan in the previous section stands.  The precise obstruction is Lean-level, not
+mathematical:
+
+1. the chart-inverse API (`Topology.IsOpenEmbedding.toOpenPartialHomeomorph_{apply,source,target}`,
+   and `PartialHomeomorph.left_inv/right_inv`) takes the **point implicit and the membership proof
+   explicit** (`left_inv (hx : x ∈ source)`), and with a `set` binding the lemmas do not rewrite;
+2. the conjugation's inverse proof needs to unfold `F` inside `G`'s test; `simp only [F, dif_pos hy]`
+   leaves a nested `if` that is not reduced (the outer test is `F y ∈ range u`, not `y ∈ range u`),
+   and the `dif_*` forms are deprecated in favour of `if_pos`/`if_neg`/`dite_eq_*`;
+3. the open-cover continuity needs `ContinuousAt.congr` with the `EqOn.eventuallyEq_of_mem`
+   direction reversed (`f =ᶠ g` with `f` the known-continuous map), and `ContinuousOn.congr` takes
+   `EqOn g f s` for the goal `ContinuousOn g s`.
+
+The next attempt should: (a) avoid `set` and pass `u hu` explicitly; (b) state the two maps as
+`if_pos`/`if_neg`-rewritten *local definitions* with their unfolding lemmas proved once; (c) use
+`ContinuousAt.congr` with the correct `EventuallyEq` direction.
+
+No uncompiled source is kept.  The model layer (slide + trumpet, 42 declarations) remains compiled
+and committed; the registry's general tube producer remains open.
