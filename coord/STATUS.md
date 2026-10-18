@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T11:20:18.723580+00:00
+Updated: 2026-10-18T11:21:18.266099+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -117,9 +117,9 @@ External reservation CX109-DERIVED-CELL: HANDED_OFF — Exact author and interna
 External reservation CX109-ORDERED-STAGES: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
 External reservation CX109-LOCAL-FORMAL: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
 External reservation CX109-LF-RAYS: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
-External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: AWAITING_HANDOFF — Source-faithful Lashof derivative d from actual RegularFamily to genuine tangent formal representative/germ; comparison lifting must retain relative formal homotopy. No arbitrary formal/old-family compatibility claim; geometry_replacement author.
+External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
 External reservation CX110-CAP-FREE-BOUNDARY: AWAITING_HANDOFF — Actual corrected cap free boundary and original-solid-torus meridian filling; Freedman pp394–395,423–424. No boundary-radius invariance/Whitehead pattern assumed. supported_avoidance author; preserves core geometry open status.
-External reservation CX111-POINT-GERM-INVERSE: AWAITING_HANDOFF — Lashof p300 representative-level reverse point-germ identity: arbitrary actual F produces G and one common V, with both original F and selected dG source membership and exact fixed-base values; compactT2 parameters and compatible metric source. Not moving-base formal homotopy or full S2; geometry_replacement author.
+External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
 External reservation CX112-DIFFERENTIAL-NATURALITY: AWAITING_HANDOFF — Actual tangent formal representative parameter pullback and differential common-source naturality for simplicial faces/homotopies; no disc restriction homotopy equivalence or S2 claim; root author.
 External reservation CX113-DISK-POINT-COMPRESSION: AWAITING_HANDOFF — Actual disk-to-point regular-family compression/homotopy with same original domains, parameters and common zero-neighborhood agreement, Lashof pp298-299; geometry_replacement author. No mapping-space equivalence or S2 claim.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
