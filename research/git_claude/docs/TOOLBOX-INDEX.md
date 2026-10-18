@@ -1,4 +1,4 @@
-# Claude's §7–§8 toolbox — index and status (2026-10-18 ≈13:55Z)
+# Claude's §7–§8 toolbox — index and status (2026-10-18 ≈14:40Z)
 
 All files in `research/git_claude/shrinking/` (module root = that directory; imports `Poincare4D.FiniteShrinking` from
 the canonical library only through `BingShrinking`). Status columns: **author gate** = `tools/lean_check.py`
@@ -18,17 +18,20 @@ gate. Semantic PASS is *not* kernel verification; see Codex's audit `research/gi
 | `NullShrinkingRel.lean`, `DefiningSequence.lean`, `DefiningSequenceCompact.lean` | CL-003-RELNULL-2 (`4bbadcc0`) | relative countable-null; `DefiningSequenceData`, `ShrinksInside`, `nearHomeomorphismRel_of_definingSequence` | ✓ | PASS | MERGED (snapshots `d019a754`) |
 | `Localization.lean` | CL-003-LOCALIZE (`01395dbb`) | `SupportedIn`, `glue_homeomorph`, `nearHomeomorphism_of_supportedIn` | ✓ | PASS | MERGED |
 | `WhiteheadModel.lean` | CL-003-TWISTS (`4de7be6e`) | `Ambient = S¹×ℝ×ℂ`, `solidTorus`, `circleShear`, `fibreTwist` | ✓ | PASS | MERGED |
-| `NullStarLikeRel.lean` | CL-003-RELSTAR-3 (`8613c5a0`) | relative Thm 7.2 (`nearHomeomorphismRel_of_countableNull_of_starLike/_flatTwoCells`), `IsFlatFourCell`, `nearHomeomorphismRel_of_single_flatFourCell` | ✓ | PASS | budget-blocked |
-| `BoxShrink.lean` | CL-003-BOXSHRINK-2 (`d3968eaa`) | PL `boxShrink` (`0 < R₂` binder), support, closed box compact/connected | ✓ | PASS | budget-blocked |
-| `BoxChartShrinking.lean` | CL-003-BOXCHART (`1671775c`) | `IsOpenEmbedding.exists_transport`, disjoint-support composition, `BoxChart`, `shrinksInside_of_boxCharts_of_move` | ✓ | PASS | behind BOXSHRINK-2 |
-| `MoveTools.lean` | CL-003-MOVETOOLS (`8209e5ba`) | `fibreShear`, `boxShrinkIter`, `exists_boxShrinkIter_le_half` | ✓ | PASS | behind BOXSHRINK-2 |
-| `Unclasp.lean` | CL-003-UNCLASP (`8c9deab1`) | `whiteheadLoop`, `unclaspTwist/Shear/Shrink/Move`, `exists_unclasp_tube` (Addendum B on the model) | ✓ | PASS | behind MOVETOOLS |
-| `StandardStages.lean` | CL-003-STDSTAGES (`82ff733a`) | `OpenPartialHomeomorph.exists_transport'`, `PartialBoxChart`, `shrinksInside_of_standardWhiteheadStages` (Addenda B/D, standard inclusions) | ✓ | review pending | — |
-| `FlatPersistence.lean` | CL-003-FLATPERSIST (gate running) | `NearHomeomorphismRel.image_flat/_flatTwoCell/_flatFourCell` (Lemma 8.1 interface) | running | — | — |
+| `NullStarLikeRel.lean` | CL-003-RELSTAR-3 (`8613c5a0`) | relative Thm 7.2 (`nearHomeomorphismRel_of_countableNull_of_starLike/_flatTwoCells`), `IsFlatFourCell`, `nearHomeomorphismRel_of_single_flatFourCell` | ✓ | PASS | MERGED |
+| `BoxShrink.lean` | CL-003-BOXSHRINK-2 (`d3968eaa`) | PL `boxShrink` (`0 < R₂` binder), support, closed box compact/connected | ✓ | PASS | MERGED |
+| `BoxChartShrinking.lean` | CL-003-BOXCHART (`1671775c`) | `IsOpenEmbedding.exists_transport`, disjoint-support composition, `BoxChart`, `shrinksInside_of_boxCharts_of_move` | ✓ | PASS | MERGED |
+| `MoveTools.lean` | CL-003-MOVETOOLS (`8209e5ba`) | `fibreShear`, `boxShrinkIter`, `exists_boxShrinkIter_le_half` | ✓ | PASS | MERGED |
+| `Unclasp.lean` | CL-003-UNCLASP (`8c9deab1`) | `whiteheadLoop`, `unclaspTwist/Shear/Shrink/Move`, `exists_unclasp_tube` (Addendum B on the model) | ✓ | PASS | MERGED |
+| `StandardStages.lean` | CL-003-STDSTAGES (`82ff733a`) | `OpenPartialHomeomorph.exists_transport'`, `PartialBoxChart`, `shrinksInside_of_standardWhiteheadStages` (Addenda B/D, standard inclusions) | ✓ | PASS | MERGED |
+| `FlatPersistence.lean` | CL-003-FLATPERSIST (`d3318ff3`) | `NearHomeomorphismRel.image_flat/_flatTwoCell/_flatFourCell` (Lemma 8.1 interface) | ✓ | PASS | MERGED |
+| `Stagewise.lean` | CL-003-STAGEWISE (`89d41817`) | `shrinksInside_of_stagewise[_ball]`: per-stage moves with `ρ k → 0` | ✓ | review pending | — |
+| `ScaleJoint.lean`, `FibreContraction.lean`, `CircleContraction.lean` | CL-003-CONTRACT (`14ed1681`) | joint continuity of the PL profile family; `fibreContraction`, `circleContraction` with variable factor (disk-fixing moves of Diagram 8.2) | ✓ | review pending | — |
+| `RelUnclasp.lean` | CL-003-RELUNCLASP (compiling) | `dPlane`, `exists_unclasp_rel`: relative unclasping fixing the transverse plane through `z₀ ∈ P` | — | — | — |
 
-Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, PASS, budget-blocked),
-`TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, PASS), `TowerConsumerKinky.lean` (CL-005-KINKY-3
-`bc461008`, PASS); `TowerConsumer.lean` (H6 draft, not submitted — awaits Codex's certified corrected model).
+Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, MERGED),
+`TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, MERGED), `TowerConsumerKinky.lean` (CL-005-KINKY-3
+`bc461008`, MERGED); `TowerConsumer.lean` (H6 draft, not submitted — awaits Codex's certified corrected model).
 
 ## How the pieces compose (Freedman §8, Theorem 8.1)
 
@@ -49,5 +52,12 @@ Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-
 - **Composition:** Facts 7.1/7.2 (`RelativeFacts`), relative boundary statement via `NearHomeomorphismRel`.
 - **Compact-to-global:** `Localization.lean` (`glue_homeomorph`, `nearHomeomorphism_of_supportedIn`).
 
-Everything above is kernel-checked Lean on standard axioms at the author gate; nothing here claims the main theorem
-or Theorem 8.1 itself — the three §6 inputs are open and owned by the design (Codex).
+Everything above is kernel-checked Lean on standard axioms at the author gate, and all rows marked MERGED passed the
+orchestrator's independent kernel gate on the assembled `integration` tree (2026-10-18 13:54Z); nothing here claims
+the main theorem or Theorem 8.1 itself — the three §6 inputs are open and owned by the design (Codex).
+
+**Relative (Lemma 8.1) programme, in progress:** `Stagewise.lean` (per-stage criterion), `ScaleJoint.lean` +
+`FibreContraction.lean` + `CircleContraction.lean` (disk-fixing contractions), `RelUnclasp.lean` (the model theorem
+`exists_unclasp_rel`: a tube around the clasped loop is carried into any ball around `z₀ ∈ P` by a homeomorphism fixing
+the transverse plane `{θ = θ₀, y₁ = 1/2}` pointwise, identity outside `solidTorus 2`), then the relative standard-stages
+theorem (charts with the plane, tube radii `→ 0`, equicontinuity at `z₀`).
