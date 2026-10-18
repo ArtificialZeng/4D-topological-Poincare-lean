@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "test_count": 4,
+  "exit_code": 0,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_orchestrator_hardening.HardeningTests.test_dependency_recovery_reuses_exact_opposite_peer_review_and_runs_fresh_gate",
+    "tests.test_orchestrator_hardening.HardeningTests.test_dependency_recovery_cannot_reuse_review_after_candidate_changes",
+    "tests.test_orchestrator_hardening.HardeningTests.test_registration_rejects_injected_gate_fields",
+    "tests.test_orchestrator_hardening.HardeningTests.test_advanced_registration_never_claims_acceptance"
+  ],
+  "at": "2026-10-18T04:20:31.844185+00:00",
+  "source_sha256": {
+    "tools/proof_orchestrator/core.py": "1484f27a3dd558e94d74faef4ca519e358220fb66254fa17dcac433d891d5902",
+    "tests/test_orchestrator_hardening.py": "2f25216ddc5b81719ae93f186960952417af5321de3f7d057d1f793d5ff074b6"
+  },
+  "scope": "Additional patch after historical 94+20 full-suite freeze; actual same-SHA peer review reuse after prerequisites close, no mathematical acceptance or live CLI probe."
+}

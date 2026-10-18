@@ -214,6 +214,55 @@ class HardeningTests(unittest.TestCase):
             self.e.add_task(value)
         self.assertEqual(self.e.state["tasks"], {})
 
+    def test_dependency_recovery_reuses_exact_opposite_peer_review_and_runs_fresh_gate(self):
+        value = task('WAIT', 'PEER_REVIEWED')
+        value.update(candidate_sha='a' * 40, base_sha='b' * 40, dependencies=['UPSTREAM'],
+                     review={'status': 'PASS', 'candidate_sha': 'a' * 40, 'owner': 'codex',
+                             'reviewer': 'claude', 'semantic_checked': True})
+        original_review = copy.deepcopy(value['review'])
+        self.e.state['tasks']['WAIT'] = value
+        with patch.object(self.e, 'ready', return_value=False), \
+             patch.object(validation, 'run_lean_gate') as gate:
+            self.e.validate_and_merge(value)
+            gate.assert_not_called()
+        self.assertEqual(value['state'], 'BLOCKED')
+        self.assertTrue(value['auto_unblock'])
+        seen = []
+        def fresh_gate(*args):
+            seen.append((value['state'], args[1]))
+            return {'status': 'FAIL', 'errors': ['Synthetic stop after entering the real fresh-gate path']}
+        with patch.object(self.e, 'preflight'), patch.object(self.e, 'complete_jobs'), \
+             patch.object(self.e, 'save'), patch.object(self.e, 'ready', return_value=True), \
+             patch.object(validation, 'run_lean_gate', side_effect=fresh_gate) as gate, \
+             patch.object(validation, 'validate_candidate', return_value={'status': 'FAIL'}), \
+             patch.object(self.e, 'launch') as launch:
+            self.e.tick()
+            gate.assert_called_once()
+            launch.assert_not_called()
+        self.assertEqual(seen, [('PEER_REVIEWED', 'a' * 40)])
+        self.assertEqual(value['review'], original_review)
+        self.assertNotIn('auto_unblock', value)
+        self.assertEqual(value['state'], 'RETRYABLE_ERROR')  # Synthetic gate failure is never acceptance.
+
+    def test_dependency_recovery_cannot_reuse_review_after_candidate_changes(self):
+        value = task('CHANGED', 'BLOCKED')
+        value.update(candidate_sha='b' * 40, base_sha='c' * 40, dependencies=['UPSTREAM'],
+                     auto_unblock=True,
+                     review={'status': 'PASS', 'candidate_sha': 'a' * 40, 'owner': 'codex',
+                             'reviewer': 'claude', 'semantic_checked': True})
+        self.e.state['tasks']['CHANGED'] = value
+        with patch.object(self.e, 'preflight'), patch.object(self.e, 'complete_jobs'), \
+             patch.object(self.e, 'save'), patch.object(self.e, 'ready', return_value=True), \
+             patch.object(self.e, 'worker_available', return_value=True), \
+             patch.object(validation, 'run_lean_gate') as gate, \
+             patch.object(self.e, 'launch', return_value=False) as launch:
+            self.e.tick()
+            gate.assert_not_called()
+            launch.assert_called_once_with(value, 'review', 'claude')
+        self.assertEqual(value['state'], 'SUBMITTED')
+        self.assertEqual(value['candidate_sha'], 'b' * 40)
+        self.assertNotIn('auto_unblock', value)
+
     def test_lean_child_environment_has_no_api_provider_or_git_overrides(self):
         keys = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN",
                 "CLAUDE_CODE_OAUTH_TOKEN", "OPENAI_BASE_URL", "ANTHROPIC_BASE_URL",
