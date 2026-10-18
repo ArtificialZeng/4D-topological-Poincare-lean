@@ -2446,3 +2446,14 @@ the abstract closed-cover form and the ambient-model specialization; the geometr
 the correction homeomorphism and the collision-free attachment.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122900Z/` (171 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 15 filed.
+
+## 107. Addendum 101 (round 103): end-to-end model instance
+
+Proof commit **`8653b85b`** (source SHA256 `d94e0628...`) instantiates the whole conditional
+chain in the model case `M = ℝ × ℝ^k`: `modelRegularRayChart` (identity chart, axis ray,
+half-space tube, center `(1,0)`), `modelRayStraighteningExists`, `modelRayTubeChartFamily`, and
+both conclusions (`model_p309_pushoff`, `model_p309_companion`).  This shows the compiled chain
+(RegularRayChart ⇒ RayStraighteningExists ⇒ family ⇒ both p.309 conclusions) is non-vacuous
+end-to-end; the general-case geometric existence is exactly the open `RayStraighteningExists`.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123001Z/` (180 owned
+declarations, standard three axioms, zero diagnostics).  Handoff 16 filed.
