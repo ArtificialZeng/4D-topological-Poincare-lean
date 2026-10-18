@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T14:58:12.037979+00:00
+Updated: 2026-10-18T14:59:03.504995+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -71,10 +71,10 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-CONTRACT | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-STAGEWISE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELSTAGES | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-003-RELUNCLASP | claude | VERIFIED | Unrelated scoped verification artifacts committed/hash-indexed; reuse exact existing candidate and opposite-peer receipts, then actual union gate. |
+| CL-003-RELUNCLASP | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-ASSEMBLY81 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 0. Milestones: 29.
+Active jobs: 0. Milestones: 30.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
