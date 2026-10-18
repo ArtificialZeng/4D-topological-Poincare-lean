@@ -80,3 +80,11 @@ scope-only `DS-008-SCOPE/20261018T150040Z`), and all the proposal files (five at
 `research/git_deepseek/DS-007-retained-new-target-growth/`; the scope-only fresh verification
 passes with 27 owned declarations and the standard three axioms.  The proposal is internally
 consistent and ready for the integration's ingestion.
+
+## Integration registration (round 254)
+
+The registry now reads: `DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and conditional
+countable assembly preserved; independent review queued, not proof of geometric separated-support
+producer.`  The proposal has been ingested and registered; the independent review is queued, and
+the registry correctly records the boundary (this is **not** a proof of the geometric
+separated-support producer).  No acceptance is claimed; the review is the gate.

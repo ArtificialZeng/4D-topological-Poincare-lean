@@ -3837,3 +3837,10 @@ sorry/admit/axiom/unsafe/partial/implemented_by: zero occurrences.  Recorded in
 All key commits (DS-001 `1f1cc671`, DS-006 `a39d2080`/`b3f010ee`, DS-007 `7af09143`/`09f4a73f`)
 are ancestors of HEAD; the five accepted sources still hash to their recorded prefixes; the branch
 is at 636 commits with a clean tree.  Recorded in `DS-007-L2-ACCEPTANCE-RECORD.md`.  No claim.
+
+## 257. Addendum 251 (round 254): DS-008 registered PROPOSED
+
+The integration registry now records `DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED` — "Finite-n and
+conditional countable assembly preserved; independent review queued, not proof of geometric
+separated-support producer."  The proposal was ingested; the review is queued; the boundary is
+correctly recorded.  No acceptance claim.
