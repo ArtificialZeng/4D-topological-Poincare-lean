@@ -4202,6 +4202,107 @@ theorem exists_simultaneous_homeomorphism_isotopy
     exact (Set.disjoint_left.mp (hDmiss i)) ⟨x, hxD, hz.symm⟩ hDi
   exact ⟨⟨Ψf, hcont⟩, hzero, fun t => ⟨hinj t, hsurj t⟩, hdisplace⟩
 
+
+/-- A point of a prescribed disc, read in the tube coordinate, lands in the model disc. -/
+lemma disc_mem_modelDisc_of_chart
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {T D : Set M}
+    (e : T ≃ₜ ↥(HalfSpace k)) (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k)
+    {x : M} (hxT : x ∈ T) (hxD : x ∈ D) :
+    ((e ⟨x, hxT⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k := by
+  rw [← hdisc]
+  exact ⟨e ⟨x, hxT⟩, ⟨⟨x, hxT⟩, hxD, rfl⟩, rfl⟩
+
+/-- The bump push, conjugated by a tube coordinate, moves the prescribed disc off itself. -/
+lemma tubePush_disc_disjoint_bump
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (data : TubeFamilyData M k ι) (i : ι) :
+    Disjoint (tubePush (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+      (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 '' data.D i) (data.D i) := by
+  classical
+  rw [Set.disjoint_left]
+  intro z hz1 hz2
+  obtain ⟨x, hxD, rfl⟩ := hz1
+  have hxT : x ∈ data.T i := data.hDsub i hxD
+  have hzT : tubePush (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+      (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 x ∈ data.T i :=
+    tubePush_mapsTo (data.e i) _ _ 1 hxT
+  have hxM : ((data.e i ⟨x, hxT⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+      modelDisc k :=
+    disc_mem_modelDisc_of_chart (data.e i) (data.hdisc i) hxT hxD
+  have hzM : ((data.e i ⟨tubePush (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+      (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 x, hzT⟩ :
+        ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k :=
+    disc_mem_modelDisc_of_chart (data.e i) (data.hdisc i) hzT hz2
+  have heq : ((data.e i ⟨tubePush (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+      (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 x, hzT⟩ :
+        ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) =
+      bumpPush k ((1 : unitInterval) : ℝ)
+        ((data.e i ⟨x, hxT⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) := by
+    have hsub : (⟨tubePush (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+        (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 x, hzT⟩ :
+          ↥(data.T i)) =
+        (data.e i).symm ⟨bumpPush k ((1 : unitInterval) : ℝ)
+          ((data.e i ⟨x, hxT⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)),
+          bumpPush_mapsTo_halfSpace (k := k) (t := ((1 : unitInterval) : ℝ))
+            (p := ((data.e i ⟨x, hxT⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)))
+            (by norm_num) (by norm_num) (data.e i ⟨x, hxT⟩).2⟩ := by
+      apply Subtype.ext
+      exact tubePush_of_mem (data.e i) (fun t p => bumpPush k (t : ℝ) p)
+        (fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp) 1 hxT
+    rw [hsub, Homeomorph.apply_symm_apply]
+  rw [heq] at hzM
+  rw [show ((1 : unitInterval) : ℝ) = 1 from rfl] at hzM
+  exact Set.disjoint_left.mp (disjoint_bumpPush_modelDisc k) ⟨_, hxM, rfl⟩ hzM
+
+/-- **End-to-end ambient-isotopy companion.**  A `TubeFamilyData` (the same data consumed by
+the push-off theorem) yields an isotopy through **homeomorphisms** whose time-one image of the
+union of discs is disjoint from the union, using the bump push as the model push.  This is the
+companion to `lashof_p309_from_tube_charts`: that theorem gives the source's range-omission by
+open embeddings; this one gives in-place displacement by bijections (the two conclusions are
+different and cannot replace each other, see the handoff §4b). -/
+theorem lashof_p309_homeomorphism_companion
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (data : TubeFamilyData M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, data.D i)) (⋃ i, data.D i) := by
+  classical
+  let Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+      (ℝ × EuclideanSpace ℝ (Fin k)) := fun t p => bumpPush k (t : ℝ) p
+  have hΦcont : Continuous (Function.uncurry Φ) := by
+    have hg : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+        ((q.1 : ℝ), q.2)) :=
+      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    exact (continuous_bumpPush k).comp hg
+  have hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1 :=
+    fun t p hp => bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp
+  have hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p :=
+    fun t p hp => bumpPush_fixes_collar (le_of_lt hp)
+  have hΦbij : ∀ t, Function.Bijective (Φ t) :=
+    fun t => bumpPush_bijective t.2.1 t.2.2
+  have hΦH : ∀ t p, Φ t p ∈ HalfSpace k ↔ p ∈ HalfSpace k :=
+    fun t p => bumpPush_mem_halfSpace_iff t.2.1 t.2.2 p
+  have hΦ0 : Φ 0 = id := by
+    funext p
+    show bumpPush k ((0 : unitInterval) : ℝ) p = p
+    rw [show ((0 : unitInterval) : ℝ) = 0 from rfl]
+    exact congrFun (bumpPush_zero_eq_id k) p
+  refine exists_simultaneous_homeomorphism_isotopy data.T data.D
+    (fun i => tubePush (data.e i) Φ hΦmap) data.hclosed data.hdisj data.hlf data.hDsub ?_ ?_ ?_ ?_ ?_ ?_
+  · intro i
+    exact tubePush_continuous (data.hclosed i) (data.e i) Φ hΦcont hΦmap hΦfix (data.hfront i)
+  · intro i t
+    exact tubePush_bijective (data.e i) Φ hΦmap hΦbij hΦH t
+  · intro i
+    exact tubePush_zero (data.e i) Φ hΦmap hΦ0
+  · intro i t x hx
+    exact tubePush_of_not_mem (data.e i) Φ hΦmap t hx
+  · intro i t x hx
+    exact tubePush_mapsTo (data.e i) Φ hΦmap t hx
+  · intro i
+    exact tubePush_disc_disjoint_bump data i
+
 end EuclideanGeometry
 
 end Conjugation

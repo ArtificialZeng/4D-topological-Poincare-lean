@@ -577,6 +577,18 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Ambient-isotopy companion, end-to-end (commit `PLACEHOLDER33`).**  `tubePush_disc_disjoint_bump`: the
+bump push conjugated by a tube coordinate moves each prescribed disc off itself (the
+`modelDisc` image displacement transported along the coordinate, using the chart membership
+`disc_mem_modelDisc_of_chart`). `lashof_p309_homeomorphism_companion`: the **same
+`TubeFamilyData`** consumed by the push-off theorem yields an isotopy through
+**homeomorphisms** whose time-one image of the union of discs is disjoint from the union. The
+two conclusions are different and neither replaces the other: the source's p. 309
+range-omission needs non-surjective open embeddings, while this companion gives in-place disc
+displacement by bijections. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T114908Z/` (539 owned declarations, same axiom
+result).
+
 **Ambient-isotopy companion, global assembly (commit `7b6cf8cf`).**
 `exists_simultaneous_homeomorphism_isotopy`: for pairwise disjoint closed tubes with locally
 finite family, bijective per-tube pushes that fix the complement, map the tube into itself and
