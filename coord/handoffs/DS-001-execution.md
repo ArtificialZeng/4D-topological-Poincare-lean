@@ -3051,3 +3051,12 @@ and that the public theorem prints the exact contract statement.  Linked `Concre
 objects into the farm.  Filed `coord/handoffs/DS-005-TO-CODEX-PUBLIC-STATE.md` with the exact
 artifact table, the read-only Newman object origin, the reproduction command, the fixture
 verification pointers and the two root causes for their reconstruction.  No acceptance claimed.
+
+## 161. Addendum 155 (round 153): tube stage step retains all four conclusions
+
+Upgraded `tube_collar_extension_of_ds005` (receipt `DS-005-TUBE-BRIDGE/20261018T140142Z`,
+1 owned declaration, standard three axioms) to retain the engulfing conclusion as well:
+`(r.F ∘ e) '' K.space ⊆ H '' range u` together with the collar fixing, the tube containment and
+the compact moved closure.  This is the genuine **stage step** for the normal-tube producer:
+fix the compact collar, extend the tube through it, engulf the next finite 1-spine into
+`H '' range u`.  Development-only (Newman object pending Codex's audit).

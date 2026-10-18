@@ -85,3 +85,21 @@ fixed pointwise, the extended chart's tube still contains it, and the moved clos
 So the **relative-extension step of the normal-tube producer is available via the DS-005
 producer for compact collars** (same development-only caveat: the Newman object is Codex's
 pending-audit build; the full producer's geometric gap `RayStraighteningExists` remains open).
+
+## Stage step upgraded: all four conclusions retained (proof commit `66278c14`)
+
+`tube_collar_extension_of_ds005` now retains **all** the DS-005 conclusions together with the
+tube containment:
+
+```lean
+∃ H : M ≃ₜ M,
+  (∀ x ∈ C, H x = x) ∧
+  C ⊆ (r.ambientExtend H).tube ∧
+  (r.F ∘ ⇑e) '' K.space ⊆ ⇑H '' Set.range u ∧
+  IsCompact (closure {x : M | H x ≠ x})
+```
+
+So this is a genuine **stage step** for the normal-tube producer: fix the compact collar, extend
+the chart's tube through it, engulf the next finite 1-spine into `H '' range u`, with compact
+moved closure.  Receipt `coord/milestones/DS-005-TUBE-BRIDGE/20261018T140142Z/` (1 owned
+declaration, standard three axioms).  The same development-only caveat applies.
