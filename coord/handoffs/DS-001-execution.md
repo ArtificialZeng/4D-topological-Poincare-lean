@@ -2968,3 +2968,15 @@ the frozen `96e59a23…`; no `sorry`/`admit`/`axiom`/`unsafe`/`partial`/`impleme
 punctured-cell lemma with `Bset = univ`.  Verdict PASS on those dimensions; the author's native
 loader/old-pair/provenance gate is not something I verified.  Review filed as
 `coord/handoffs/DS-005-CORE-REVIEW.md`.
+
+## 153. Addendum 147 (round 146): independent review of CL-003-CONTRACT (PASS)
+
+Reviewed Claude's `14ed1681` (`CL-003-CONTRACT`: joint continuity of the PL profile, fibre
+contraction, circle contraction).  All five sources' SHA256 match the receipt; I compiled the
+three new sources byte-for-byte against **my own** previously reviewed WhiteheadModel/BoxShrink
+objects: 81 owned declarations, `AUTHOR_KERNEL_PASS_PENDING_PEER`, receipt
+`coord/milestones/CL-003-CONTRACT-REVIEW/20261018T135448Z`; all axioms standard three, no
+forbidden constructs; all 21 contract declarations present with matching printed types;
+semantic spot-checks of the invariants, factor-1 identity, profile laws, plane fixing and
+solid-torus supports pass.  Verdict PASS (author provenance chain and the RELUNCLASP consumer
+not verified by me).  Review filed `coord/handoffs/DS-001-CL003-CONTRACT-REVIEW.md`.
