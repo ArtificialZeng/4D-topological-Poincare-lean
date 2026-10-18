@@ -183,3 +183,16 @@ input for the "H cannot be the identity" demonstration).
 The `Fin 2` calibration itself is still in progress: the subtype literal with the conditional
 coefficient `(if i = 0 then 3 else 1) / 32 • e0` needs its nonvanishing proof restructured
 (`smul_eq_zero` + `split_ifs`); no `sorry` is committed.
+
+### Infinite collinear family (round 81)
+
+Compiled (receipt `DS-012-INF2/20261018T174603Z`, 48 declarations): `qInf n = (1/(16(n+1))) • e0` in
+`P0`, its value and **norm** `‖qInf n‖ = 1/(16(n+1))`, and **injectivity** (the coefficient equality
+forces `n = m`).  The subtype literal again needs the parenthesized coefficient
+`((1 : ℝ) / (16 * (n + 1))) • e0`.
+
+The **local finiteness** of the singleton family in `P0` is the remaining piece: at `x ≠ 0` with
+`r = ‖x‖ > 0`, the open set `{y : P0 | ‖y‖ > r/2}` is a neighbourhood of `x` meeting only the `q n`
+with `1/(16(n+1)) > r/2`, which forces `n < 2/r` and hence lies in the finite set
+`{n | n < ⌈2/r⌉₊}`.  The arithmetic (`lt_div_iff₀`, `one_div_mul_cancel`, `nlinarith`) is verified in
+isolation; the in-file wiring of the neighbourhood membership and the set rewrite is the next step.

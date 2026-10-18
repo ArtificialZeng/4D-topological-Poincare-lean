@@ -696,4 +696,36 @@ theorem calibration_fin2 :
   rw [hq_ray 0, hq_ray 1] at hdisj
   exact Set.disjoint_left.mp hdisj ⟨1, one_pos, by rw [one_smul]⟩ ⟨1, one_pos, by rw [one_smul]⟩
 
+
+/-- The infinite collinear family `q n = e0/(16(n+1))` in `P0`. -/
+def qInf (n : ℕ) : P0 :=
+  ⟨((1 : ℝ) / (16 * (n + 1))) • e0, by
+    simp only [mem_compl_iff, mem_singleton_iff]
+    intro hzero
+    rcases smul_eq_zero.mp hzero with hc | hc
+    · have : (1 : ℝ) / (16 * (n + 1)) ≠ 0 := by positivity
+      exact this hc
+    · exact e0_ne_zero hc⟩
+
+theorem qInf_val (n : ℕ) : (qInf n : E4) = ((1 : ℝ) / (16 * (n + 1))) • e0 := rfl
+
+theorem qInf_norm (n : ℕ) : ‖(qInf n : E4)‖ = 1 / (16 * (n + 1)) := by
+  rw [qInf_val, norm_smul, Real.norm_eq_abs, e0_norm, mul_one, abs_of_pos (by positivity)]
+
+theorem qInf_inj : Function.Injective qInf := by
+  intro m n h
+  have hval : ((1 : ℝ) / (16 * (m + 1))) • e0 = ((1 : ℝ) / (16 * (n + 1))) • e0 := congrArg Subtype.val h
+  have hcoef : (1 / (16 * (m + 1)) : ℝ) = 1 / (16 * (n + 1)) := by
+    by_contra hc
+    have hzero : ((1 / (16 * (m + 1)) : ℝ) - 1 / (16 * (n + 1))) • e0 = 0 := by
+      rw [sub_smul, hval, sub_self]
+    rcases smul_eq_zero.mp hzero with h1 | h1
+    · exact hc (sub_eq_zero.mp h1)
+    · exact e0_ne_zero h1
+  have h1 : (16 : ℝ) * (m + 1) = 16 * (n + 1) := by
+    field_simp at hcoef
+    linarith
+  have h2 : (m : ℝ) + 1 = (n : ℝ) + 1 := by linarith
+  exact Nat.cast_injective (by linarith : (m : ℝ) = (n : ℝ))
+
 end DSTubeModel
