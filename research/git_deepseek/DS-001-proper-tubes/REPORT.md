@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Per-tube chart interface (commit `PLACEHOLDER14`).**  The tube-coordinate side of L4 is now an
+explicit interface: `TubeChart M k` bundles a closed tube, a prescribed disc, a half-space
+coordinate `T ≃ₜ ↥(HalfSpace k)` and the disc/interior/frontier matching.
+`TubeChart.toTubeFamilyData` packages one chart into a single-tube `TubeFamilyData`
+generically (the only non-structural fields being closedness and the trivial locally finite
+family over `Unit`), and `singleTubeChart` gives the Euclidean inhabitant directly from L1's
+`singleTubeData`. A manifold producer of locally flat product charts can therefore target
+`TubeChart` with no further packaging work. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110218Z/` (302 owned declarations, same axiom
+result).
+
 **L4-a: closed-to-open locally finite expansion (commit `70761f00`).**  The topological half of
 the p. 308 tube local finiteness is compiled: `exists_locallyFinite_open_superset` says that a
 pairwise disjoint locally finite family of closed sets in a paracompact space has a locally

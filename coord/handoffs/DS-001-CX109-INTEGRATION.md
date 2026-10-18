@@ -45,11 +45,12 @@ Starting from the ray family `r` produced above, a tube producer must add:
 2. **Pairwise disjointness.** The rays produced are not disjoint; a small perturbation /
    general-position step in dimension 4 is needed (the tubes are 3-dimensional, the ray
    1-dimensional), together with disjoint **normal tubes**.
-3. **Tube coordinate and matching.** For each tube, a homeomorphism `T i ≃ₜ H^k` matching
-   a prescribed disc to `modelDisc`, the interior to the positive half-space and the boundary
-   to the collar. L1 (`singleTubeData`, compiled in `TubeAssembly.lean`) provides this once a
-   half-space chart is available; the manifold case needs the local flatness + product
-   structure to supply the chart.
+3. **Tube coordinate and matching.** Now an explicit **per-tube interface**: the structure
+   `LashofTubeAssembly.TubeChart M k` bundles a closed tube, a prescribed disc, a half-space
+   coordinate `T ≃ₜ H^k` and the disc/interior/frontier matching; `TubeChart.toTubeFamilyData`
+   packages it into a single-tube `TubeFamilyData` generically, and `singleTubeChart` is the
+   Euclidean inhabitant (from L1). A producer of locally flat product charts can therefore
+   target `TubeChart` directly and needs no further DS-001-side work per tube.
 4. **Tube local finiteness.** The producer-side route is *corridors*: choose for each `i` an
    open corridor `U i ⊇ range (r i)` with `{U i}` locally finite, then place `T i` inside
    `U i`; Mathlib's `LocallyFinite.subset` gives local finiteness of the tubes immediately.

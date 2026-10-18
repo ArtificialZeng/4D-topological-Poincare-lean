@@ -2699,6 +2699,57 @@ theorem exists_locallyFinite_open_superset
       exact (hUsub k hxk) hxIn
     rwa [hki] at hxk
 
+/-- **Per-tube chart contract.**  A closed tube in a manifold, a prescribed disc, a half-space
+coordinate and the three matching properties.  This is exactly the per-tube output a p. 308
+producer must supply; the packaging into `TubeFamilyData` is then generic
+(`TubeChart.toTubeFamilyData`). -/
+structure TubeChart (M : Type*) [TopologicalSpace M] (k : ℕ) where
+  /-- the closed tube -/
+  T : Set M
+  /-- the prescribed disc -/
+  D : Set M
+  hclosed : IsClosed T
+  hDsub : D ⊆ T
+  /-- the half-space coordinate -/
+  e : ↥T ≃ₜ ↥(HalfSpace k)
+  hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k
+  hint : InteriorMatching e
+  hfront : ∀ y : ↥T, (y : M) ∈ frontier T →
+    ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4
+
+/-- The single-tube `TubeFamilyData` assembled from a `TubeChart`. -/
+noncomputable def TubeChart.toTubeFamilyData
+    {M : Type*} [TopologicalSpace M] {k : ℕ} (C : TubeChart M k) :
+    TubeFamilyData M k Unit where
+  T := fun _ => C.T
+  D := fun _ => C.D
+  hclosed := fun _ => C.hclosed
+  hdisj := by
+    intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  hDsub := fun _ => C.hDsub
+  e := fun _ => C.e
+  hdisc := fun _ => C.hdisc
+  hint := fun _ => C.hint
+  hfront := fun _ y hy => C.hfront y hy
+
+/-- The Euclidean compact-obstacle tube as a `TubeChart`. -/
+noncomputable def singleTubeChart
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    TubeChart E k where
+  T := (singleTubeData hn hk p r).T ()
+  D := (singleTubeData hn hk p r).D ()
+  hclosed := (singleTubeData hn hk p r).hclosed ()
+  hDsub := (singleTubeData hn hk p r).hDsub ()
+  e := (singleTubeData hn hk p r).e ()
+  hdisc := (singleTubeData hn hk p r).hdisc ()
+  hint := (singleTubeData hn hk p r).hint ()
+  hfront := (singleTubeData hn hk p r).hfront ()
+
 end EuclideanGeometry
 
 end Conjugation
