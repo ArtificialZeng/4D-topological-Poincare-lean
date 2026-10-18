@@ -89,6 +89,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Iterated-stage assembly tool compiled.**  `RegularRayChart.ambientExtendList` (finite lists of
+ambient homeomorphisms), `ambientExtend_ambientExtend_tube` (the iterated tube is the double
+image) and `collar_subset_ambientExtendList_tube`: a collar fixed pointwise by **every**
+homeomorphism of a finite list stays inside the tube of the iterated extension — the
+finite-stage assembly tool for the normal-tube producer.
+
 **Engulfing producer integrated (external file).**  In
 `research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean` (compiled against the
 merged-farm environment), `exists_engulfing_extended_ray_chart` uses the repository's

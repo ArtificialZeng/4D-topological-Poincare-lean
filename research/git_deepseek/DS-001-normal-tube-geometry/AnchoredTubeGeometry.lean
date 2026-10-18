@@ -2374,6 +2374,40 @@ theorem exists_family_rechartAmbient_of_regular
   exact ⟨F, fun i => by rw [hF i, RegularRayChart.ambientExtend_tube]⟩
 
 
+/-- The tube of the iterated ambient extension is the double image. -/
+theorem RegularRayChart.ambientExtend_ambientExtend_tube (r : RegularRayChart M k) (H₁ H₂ : M ≃ₜ M) :
+    ((r.ambientExtend H₁).ambientExtend H₂).tube = H₂ '' (H₁ '' r.tube) := by
+  rw [ambientExtend_tube, ambientExtend_tube]
+
+/-- A collar fixed by both homeomorphisms stays inside the tube after two extensions. -/
+theorem RegularRayChart.collar_subset_iterated_tube (r : RegularRayChart M k) (H₁ H₂ : M ≃ₜ M)
+    {C : Set M} (hCtube : C ⊆ r.tube) (hfix₁ : ∀ x ∈ C, H₁ x = x)
+    (hfix₂ : ∀ x ∈ C, H₂ x = x) :
+    C ⊆ ((r.ambientExtend H₁).ambientExtend H₂).tube := by
+  rw [ambientExtend_ambientExtend_tube]
+  intro x hx
+  exact ⟨H₁ x, ⟨x, hCtube hx, rfl⟩, by rw [hfix₁ x hx, hfix₂ x hx]⟩
+
+/-- Iterated ambient extension of a regular ray chart by a finite list of homeomorphisms. -/
+noncomputable def RegularRayChart.ambientExtendList (r : RegularRayChart M k) :
+    List (M ≃ₜ M) → RegularRayChart M k
+  | [] => r
+  | H :: Hs => (r.ambientExtendList Hs).ambientExtend H
+
+/-- A collar fixed pointwise by every homeomorphism of the list stays inside the tube of the
+iterated extension — the finite-stage assembly tool for the normal-tube producer. -/
+theorem RegularRayChart.collar_subset_ambientExtendList_tube (r : RegularRayChart M k)
+    (Hs : List (M ≃ₜ M)) {C : Set M} (hC : C ⊆ r.tube)
+    (hfix : ∀ H ∈ Hs, ∀ x ∈ C, H x = x) :
+    C ⊆ (r.ambientExtendList Hs).tube := by
+  induction Hs with
+  | nil => exact hC
+  | cons H Hs ih =>
+    rw [RegularRayChart.ambientExtendList]
+    exact (r.ambientExtendList Hs).collar_subset_ambientExtend_tube H
+      (hfix H (by simp))
+      (ih (fun K hK => hfix K (List.mem_cons_of_mem H hK)))
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
