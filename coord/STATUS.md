@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T12:17:23.324038+00:00
+Updated: 2026-10-18T12:18:58.135829+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -118,7 +118,7 @@ External reservation CX109-ORDERED-STAGES: HANDED_OFF — Exact author and inter
 External reservation CX109-LOCAL-FORMAL: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
 External reservation CX109-LF-RAYS: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
 External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
-External reservation CX110-CAP-FREE-BOUNDARY: AWAITING_HANDOFF — Actual corrected cap free boundary and original-solid-torus meridian filling; Freedman pp394–395,423–424. No boundary-radius invariance/Whitehead pattern assumed. supported_avoidance author; preserves core geometry open status.
+External reservation CX110-CAP-FREE-BOUNDARY: HANDED_OFF — Actual SAME cap full boundary and original OpenFreeFace continuous meridian filling, fresh14/all321 author+nonauthor Codex PASS; not embedded disk, Whitehead, design or Casson standardness.
 External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
 External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual differential parameter naturality proof and internal nonauthor gate handed off; no reciprocal integration acceptance or S2 claim.
 External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
