@@ -3069,3 +3069,11 @@ Verified, from their committed worktree files, that all **108** source copies in
 supports the input side of the build my DS-005 public theorem consumes; it does not verify their
 compiled objects or their pending native audit.  Filed
 `coord/handoffs/DS-005-CODEX-NEWMAN-SOURCES-VERIFIED.md`; no acceptance claimed.
+
+## 163. Addendum 157 (round 155): consolidated roadmap/status handoff
+
+Wrote `coord/handoffs/DS-001-ROADMAP-STATUS.md`: my lanes (DS-001 336 declarations; DS-005
+chain including the stage step; the seven independent reviews), the environment tools (merged
+farm, 66/66 engulfing closure), the project-level gaps (Newman native audit, producer assembly +
+ray geometry, Freedman §§7–9/DET, the original theorem), and the exact next steps.  Status only;
+no acceptance claim.
