@@ -1125,3 +1125,31 @@ not yet in the DS-001 driver environment, so the bridge is at statement level fo
 No new Lean this round. The DS-001 mathematical state is unchanged: L1 complete, the p.309
 chain conditional, and L4 (the manifold general-position/thickening step) the remaining
 mathematical gap.
+
+## 37. Addendum 31 (round 31): corridor criterion and L4 refinement
+
+Commit **`1ba7cde8`** adds `LashofTubeAssembly.locallyFinite_of_subset`: if every tube
+`T i` is contained in a corridor `S i` and the corridor family is locally finite, then the
+tube family is locally finite.
+
+**L4 refinement (recorded in `coord/handoffs/DS-001-CX109-INTEGRATION.md`).** The remaining
+p. 308 geometry now splits into three independent tasks:
+
+1. **Topological expansion** (no dimension): the CX109 producer gives proper rays with
+   locally finite images, and `IsProperMap.isClosedMap` makes the ray images closed; expanding
+   a locally finite family of closed sets to a locally finite family of open neighbourhoods
+   (corridors) is standard collectionwise normality. It is **not** currently in Mathlib and
+   should be a separate producer task.
+2. **General position** (dimension 4): perturb the rays inside the corridors to be embedded,
+   locally flat and pairwise disjoint, and choose normal tubes.
+3. **Tube coordinate/matching** (dimension-free topology): the Euclidean version is L1
+   (compiled); the manifold version follows from a locally flat product chart.
+
+With (1)–(3), `TubeFamilyData` is inhabited and the compiled `lashof_p309_reduction`
+finishes p. 309. The corridor criterion is the tool that makes the tube local finiteness
+automatic once the corridors exist.
+
+Verification: official Lean 4.35.0, exit 0; **265** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `c96ef98bec8e420e43328a8e1ab8c8dd558639afeab16fd8537935153fe9eb6b`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T105848Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
