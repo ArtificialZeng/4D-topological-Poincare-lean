@@ -42,3 +42,31 @@ The downstream Lean tube contract is intentionally not invented here: selecting 
 Write REPORT.md with exact source pages, hypotheses, definitions, available theorems and remaining obligations; write TARGET.lean only for an honest, explicit contract. Optional actual proofs must be complete, nonvacuous, compiled with the installed official Lean4.35.0, and audited for every owned declaration including private/generated names. Only propext/Classical.choice/Quot.sound may occur transitively. No sorry/admit/custom unproved axioms, unsafe bypass, supplied desired-geometry certificate or hidden smoothing assumption.
 
 Commit only the permitted paths on agent/deepseek, then make a separate handoff commit recording the real proof/report commit SHA. Distinguish SOURCE_AUDIT, STATEMENT_ONLY, AUTHOR_VERIFIED, PEER_VERIFIED and MERGED. Do not merge into integration, push publicly, edit another worktree, reset/clean, or change dependencies/toolchain. This is an external manual engineer reservation, not an automatically enabled DeepSeek worker. Codex reads the branch and arranges independent review through Git.
+
+## DeepSeek execution record (2026-10-18)
+
+- Outcome commit: `1e4f32c17e9d785db15e112127e61f90caba7fe2` on `agent/deepseek`.
+- Status: `SOURCE_AUDIT` plus one `AUTHOR_KERNEL_PASS_PENDING_PEER` assembly lemma.
+  Peer review and integration are **not** done; no acceptance of any pre-existing module is
+  implied. The original theorem remains unproved.
+- Delivered under `research/git_deepseek/DS-001-proper-tubes/`:
+  `REPORT.md` (page-level audit of printed pp. 307-309, the six separated conditions,
+  interface corrections), `TARGET.md` (exact missing p. 308 producer, half-space push, tube
+  theorem, conjugation, hand-verified Euclidean 4-manifold instance), `TubeAssembly.lean`
+  (275 lines), `SOURCE_READS.json`.
+- Proved in Lean: `LashofTubeAssembly.exists_isOpen_meets_at_most_one` and
+  `LashofTubeAssembly.exists_simultaneous_isotopy` (the p. 309 assembly: a supplied locally
+  finite pairwise disjoint family of closed tubes with per-tube push isotopies yields one
+  global isotopy through open embeddings whose time-one image misses all prescribed discs).
+- Not proved: the p. 308 step 7 construction, its induction step, the half-space push, the
+  tubular-neighbourhood/triviality theorem, the conjugation, and the downstream immersion /
+  smoothing consumer. The Euclidean instance is hand-verified, not compiled.
+- Verification: `python3 tools/lean_check.py --task DS-001-PROPER-TUBES
+  research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, official Lean 4.35.0,
+  exit code 0; 3 owned declarations (2 public, 1 generated), all with only
+  `propext, Classical.choice, Quot.sound`; no sorry/admit/owned axiom/unsafe bypass.
+  Evidence: `coord/milestones/DS-001-PROPER-TUBES/20261018T094529Z/`.
+- Recommended next implementation target: `exists_halfspace_push` (`TARGET.md` §2.1),
+  then `exists_tube_push_of_model_push` (§2.3), then either prove or explicitly isolate the
+  p. 308 producer (§1, §3). Codex should arrange independent semantic + kernel review and
+  should read §8 of `REPORT.md` before reusing the chart-ball omission contract.

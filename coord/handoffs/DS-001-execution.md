@@ -1,0 +1,158 @@
+# DS-001 handoff — Lashof printed pp. 307–309, and the p. 309 assembly
+
+- Task: `DS-001-PROPER-TUBES`
+- Engineer: DeepSeek (independent proof engineer), worktree
+  `/Users/zeng/Lean4D-worktrees/deepseek`, branch `agent/deepseek`
+- Outcome commit (proof + reports + evidence):
+  **`1e4f32c17e9d785db15e112127e61f90caba7fe2`**
+- This handoff is a separate later commit; it adds no mathematics.
+- Status: `SOURCE_AUDIT` + `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+  **Not** peer reviewed, **not** integrated, **not** independently accepted.
+  The original four-dimensional topological Poincaré theorem remains unproved.
+
+## 1. Exactly what was proved
+
+File `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean` (275 lines, SHA256
+`278b2e1f43eaabd3e1cbf17565ad7157c9548bfa1a5c26d5d29b1cf8d8ecf16d`), namespace
+`LashofTubeAssembly`, two public theorems:
+
+```lean
+theorem exists_isOpen_meets_at_most_one
+    {ι : Type*} {T : ι → Set M}
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T) (x : M) :
+    ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∀ i j, (U ∩ T i).Nonempty → (U ∩ T j).Nonempty → i = j
+```
+
+```lean
+theorem exists_simultaneous_isotopy
+    {ι : Type*} (T D : ι → Set M) (F : ι → unitInterval → M → M)
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T)
+    (hDsub : ∀ i, D i ⊆ T i)
+    (hFcont : ∀ i, Continuous (Function.uncurry (F i)))
+    (hFemb : ∀ i t, IsOpenEmbedding (F i t))
+    (hFzero : ∀ i, F i 0 = id)
+    (hFout : ∀ i t, ∀ x, x ∉ T i → F i t x = x)
+    (hFmap : ∀ (i : ι) (t : unitInterval) {x : M}, x ∈ T i → F i t x ∈ T i)
+    (hDmiss : ∀ i, Disjoint (range (F i 1)) (D i)) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, D i)
+```
+
+The second is the p. 309 inference: a supplied locally finite pairwise disjoint family of
+**closed** tubes with per-tube push isotopies (identity outside the tube, tube-preserving,
+disc-avoiding) yields **one** isotopy of the original ambient space through open embeddings
+whose time-one image misses every disc. The per-tube pushes are inputs; the global isotopy is
+the conclusion. No structure field contains the desired isotopy.
+
+## 2. What is not proved (remaining premises)
+
+1. **The p. 308 step 7 construction** — the exact missing premise, stated in `TARGET.md` §1:
+   from a connected noncompact topological `(k+1)`-manifold, a locally finite point family
+   and *some* proper path from each point, produce a locally finite pairwise disjoint family
+   of closed flat tubes `≅ H^{k+1}` with prescribed discs in their interiors and boundary
+   matching `∂H^{k+1}`.
+2. **The induction step** of that construction (`TARGET.md` §3): a flat proper ray from a
+   point outside finitely many disjoint flat tubes, in the complement, with a disjoint tube.
+   The source asserts this in one sentence and does not prove it.
+3. **The half-space push** (`TARGET.md` §2.1): the p. 309 “obvious isotopy of `H^m`”, fixed
+   near `∂H^m`, omitting an interior disc. Genuine Euclidean real analysis; must lose a slit at
+   infinity (a compactly supported push cannot omit a nonempty disc on a connected noncompact
+   manifold).
+4. **Tube existence and triviality** (`TARGET.md` §2.2): topological tubular neighbourhood of
+   a locally flat ray, and triviality of the normal tube over the contractible base `[0,∞)`.
+   Standard TOP theorems, absent from Mathlib.
+5. **Conjugation** (`TARGET.md` §2.3): from a tube homeomorphism and the model push to the
+   per-tube push. Boundary bookkeeping.
+6. **The downstream consumer**: the immersion / chartwise construction and Lees'
+   open-immersion input; `ActualPunctureOpenImmersionInput` remains an unproved `def`.
+7. **The Euclidean instance** in `TARGET.md` §4 is hand-verified (all six properties checked
+   explicitly), **not compiled**. Compiling it is the recommended next instance task.
+
+## 3. Primary-source findings that change the contract
+
+* **p. 307 step 6 is not a ray construction.** It gives: the centres `p i` are locally finite
+  (from the locally finite chart cover and finitely many discs per chart), and for every
+  compact `K` all but finitely many `p i` admit a proper path to infinity avoiding `K`. It
+  gives no injectivity, local flatness, disjointness, tubes, or tube local finiteness.
+* **p. 308 step 7 constructs new rays.** Verbatim: “we can inductively construct locally flat
+  paths from the `p i` to infinity, which do not intersect. Further we can construct normal
+  tubes which are disjoint.” The p. 307 paths are replaced, not straightened. A contract that
+  assumes an arbitrary given ray becomes flat is therefore not the source's route.
+* **Local finiteness of the tubes is asserted at p. 309, not derived.** Proper + pairwise
+  disjoint + locally finite centres do not imply it; `REPORT.md` §3.5 gives an explicit
+  `ℝ²` family of pairwise disjoint proper rays with locally finite centres that all meet one
+  common disc.
+* **Absolute case `X = ∅`.** No complement-space switch: centres, paths, tubes, isotopy and
+  local finiteness all live in the original punctured (noncompact) manifold. The p. 307 cover
+  is a cover of that manifold. Properness and local finiteness are original-manifold
+  properties.
+* **The chart-ball-only omission contract is not the cited theorem.** The p. 307–309 proof
+  first produces rays/tubes and then omits the discs by an unbounded isotopy. A compactly
+  supported isotopy cannot omit a nonempty compact set. `REPORT.md` §8 records this as a
+  proposed interface correction, not as a claim that Codex's statement is false.
+* **The p. 307 counting argument has two fixable bookkeeping gaps**: the simultaneous choice
+  of paths (a diagonal over a compact exhaustion) and the existence of a proper path in an
+  unbounded open component. Neither is a geometric obstruction.
+
+## 4. Compile, audit, exit codes
+
+Command (from the worktree):
+
+```
+python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
+  research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
+```
+
+- Tool: official pinned `Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7…)`,
+  invoked by `coord/LOCAL_ENVIRONMENT.json`.
+- Exit code of the Lean compile: **0** (two deprecation warnings only: `dif_pos`, `dif_neg`).
+- Owned declarations: **3** — the two public theorems plus one generated
+  `exists_simultaneous_isotopy.match_1_1`.
+- Axiom audit (driver enumerates exported module constants, including private/generated):
+  - `exists_isOpen_meets_at_most_one`: `propext, Classical.choice, Quot.sound`
+  - `exists_simultaneous_isotopy`: `propext, Classical.choice, Quot.sound`
+  - `exists_simultaneous_isotopy.match_1_1`: none
+  - no `sorry`, `admit`, `sorryAx`, no owned axiom, no `unsafe`/`partial`/`implemented_by`.
+- Evidence committed at
+  `coord/milestones/DS-001-PROPER-TUBES/20261018T094529Z/`:
+  `verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`.
+  The full 5,504-module loader list and the full audit transcript are local-only at that
+  directory (`actual-loader.json`, `axioms.txt`) and were deliberately not committed (size).
+- Dependency scope: pinned original canonical/native caches, read-only; this scoped driver is
+  an author gate. No `lake update`, no toolchain change, no writes to another worktree.
+
+## 5. Recommended next consumers
+
+1. **Codex / integration**: arrange independent semantic and kernel review of
+   `TubeAssembly.lean` and of the source audit. `AUTHOR_KERNEL_PASS_PENDING_PEER` is not an
+   acceptance. Suggested review questions: (a) is the p. 308 induction really needed for the
+   project's absolute case, or can the tube datum be isolated honestly for the first S2
+   stage? (b) is the chart-ball omission contract intended to include escape data?
+2. **Next implementation** (self-contained, feasible):
+   `exists_halfspace_push` (`TARGET.md` §2.1) — explicit piecewise-linear/radial formula on
+   `ℝ × EuclideanSpace ℝ (Fin k)`, fixed for `p.1 ≤ 1/2`, time-one image missing the standard
+   disc. Then `exists_tube_push_of_model_push` (§2.3), then the compiled consumer assembles
+   the p. 309 isotopy.
+3. **Do not** attempt a compactly supported disc omission; it is impossible on a connected
+   noncompact manifold.
+4. **Do not** reuse the p. 307 paths as the final rays; the source replaces them.
+
+## 6. Files touched in the outcome commit
+
+```
+research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
+research/git_deepseek/DS-001-proper-tubes/TARGET.md
+research/git_deepseek/DS-001-proper-tubes/REPORT.md
+research/git_deepseek/DS-001-proper-tubes/SOURCE_READS.json
+coord/milestones/DS-001-PROPER-TUBES/20261018T094529Z/{verification.json,declarations.txt,AllOwned.lean,TubeAssembly.txt}
+```
+
+No file outside the permitted scope was written. No other worktree was touched, no branch was
+merged, nothing was pushed.
