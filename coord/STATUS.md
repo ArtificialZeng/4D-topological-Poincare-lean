@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T13:05:16.361087+00:00
+Updated: 2026-10-18T13:07:28.041219+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -67,6 +67,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-MOVETOOLS | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-UNCLASP | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-STDSTAGES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-FLATPERSIST | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 1. Milestones: 17.
 
