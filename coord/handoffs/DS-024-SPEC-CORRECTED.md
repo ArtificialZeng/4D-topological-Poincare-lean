@@ -191,3 +191,26 @@ budget) and no fully formal no-go (needs `convex_closedBall`/sphere connectednes
 object bank).  The `DS024.RegularFamily` mirror must be replaced by the project's
 `LashofHandleContract.RegularFamily` on import (identical fields; `comap` and `exists_domain_and_old_values`
 should transfer by `convert`/`rfl`, not yet checked).
+
+## Feasibility note on the comparison lifting (round 117)
+
+The bank **does** contain the homotopy API:
+`Mathlib.Topology.Homotopy.Basic` (`Homotopy`, `HomotopyEquiv`, refl/symm/trans/comp) and
+`DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance`.  What it does **not** contain is
+fibration theory: no `IsFibration`/`SerreFibration`, no homotopy lifting property, no comparison
+lifting.
+
+Two observations that may make the needed instance much smaller than the general Phillips lemma:
+
+1. **The microbundle in the actual consumer is trivial**: `ActualPunctureLocalRegular` obtains
+   `(actualPunctureTangent p).IsTrivial` from `actualPunctureTangent_isTrivial h p` and pulls it back
+   along `snd`.  For a **trivial** microbundle the fibration is a product projection, and Phillips'
+   square reduces to an elementary product homotopy-lifting statement, which the existing
+   `Homotopy`/`HomotopyEquiv` API can express.
+2. The handle extension only needs the lifting over the **model** handle (a product
+   `D^k × E^{4-k}`-type domain inside one chart), so the fibres are Euclidean and the vertical maps
+   are the derived handle maps, not arbitrary fibrations.
+
+So the precise request to the integrator is: *either* the general Phillips comparison lifting as its
+own task, *or* the **trivial-microbundle instance** (which is what the actual consumer uses), stated
+over the existing homotopy API.  I am not assuming either inside the step.
