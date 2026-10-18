@@ -3654,3 +3654,9 @@ Both source commits from the acceptance JSON (`7af09143`, `09f4a73f`) are ancest
 five accepted source files hash byte-identically to the proof record's entries (`cf0817a6`,
 `a75804b0`, `1558dc2a`, `bbb6c5b5`, `6051a131`), and none of the unaccepted extras altered them.
 Recorded in `DS-007-L2-ACCEPTANCE-RECORD.md`.  No new claim.
+
+## 231. Addendum 225 (round 225): DS-008 scope verified fresh
+
+Fresh verification of exactly the five DS-008 proposal files: 27 owned declarations
+(`DS-008-SCOPE/20261018T150040Z`, standard three axioms, frozen bank).  Recorded in the DS-008
+task proposal.  No claim.
