@@ -82102,6 +82102,11 @@
       "job": "RECOVERY-PULLBACK-proof-48d247fe96",
       "agent": "claude",
       "job_kind": "proof"
+    },
+    {
+      "at": "2026-10-18T04:52:53.378929+00:00",
+      "kind": "desktop_git_handoff_received",
+      "commit": "bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb"
     }
   ],
   "milestones": [
@@ -82179,7 +82184,7 @@
       "claude": 1
     }
   },
-  "updated_at": "2026-10-18T04:51:09.768252+00:00",
+  "updated_at": "2026-10-18T04:52:53.378934+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -82264,7 +82269,7 @@
     "claude-desktop-current": {
       "owner": "claude",
       "transport": "desktop-existing",
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CL-003",
         "CL-004",
@@ -82281,9 +82286,13 @@
       "branch": "agent/claude",
       "observed_head": "2859900bf5d4b387d04a714fff90378dccb310d5",
       "observation": "Clean tree snapshot; human explicitly confirms active work. Not a completion/lease acknowledgement.",
-      "reason": "Desktop current shrinking-theory/next modules preserved until its own explicit Git handoff; no automatic timeout release.",
+      "reason": "Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.",
       "reported_active_by_user": true,
-      "at": "2026-10-18T04:50:58.452068+00:00"
+      "at": "2026-10-18T04:50:58.452068+00:00",
+      "handoff_commit": "bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb",
+      "handoff_path": "coord/handoffs/CLAUDE-CHECKPOINT-20261018.md",
+      "handoff_sha256": "821882ed7aaaeedea3979279674ce4d2a244227fc41b91fc0a613a49363f24b6",
+      "handoff_received_at": "2026-10-18T04:52:53.378582+00:00"
     }
   },
   "recovery": {

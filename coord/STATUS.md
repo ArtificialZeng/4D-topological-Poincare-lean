@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:51:09.955031+00:00
+Updated: 2026-10-18T04:52:53.422980+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -29,5 +29,5 @@ Full historical dependency caches are inherited, not freshly rebuilt by the scop
 CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
 
 Human escalation reports:
-External reservation claude-desktop-current: AWAITING_HANDOFF — Desktop current shrinking-theory/next modules preserved until its own explicit Git handoff; no automatic timeout release.
+External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
 - None.
