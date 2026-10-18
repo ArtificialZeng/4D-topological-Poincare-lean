@@ -2577,3 +2577,19 @@ shared interface for a geometric correction map supplied by another worker (Code
 future straightening); the finite-shear sequence is one instance.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124239Z/` (263 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 27 filed.
+
+## 119. Addendum 113 (round 115): independent review of Codex's polygonal corner straightening
+
+Reviewed Codex's `PolygonalCorner.lean` (proof commit `b2963575`, source SHA256
+`e60223aa...`, author FINAL PASS, nonauthor review pending).  Copied the source **byte-for-byte**
+(SHA identical) to `research/git_deepseek/DS-001-normal-tube-geometry/CornerReview.lean`,
+compiled it independently: exit 0, **26 owned declarations**, standard three axioms, zero
+diagnostics, no sorry/axioms/unsafe; receipt
+`coord/milestones/DS-001-CORNER-REVIEW/20261018T124317Z/`.  Semantically reviewed all six
+components (linear pair extension, independence reductions, the global shear and its fixed
+negative half-space, the exact corner straightening with both axis formulas and the whole-axis
+image, the translated corner with the exact local-pair identity for every set, and the arc
+chart with exact endpoints and complete finite arc image).  **No semantic defect**; the stated
+limits are confirmed (relative to the selected linear chart, no corridor/compact
+support/global rays/tubes; the map parametrizes the axis onto the corner).  Filed
+`coord/handoffs/DS-001-CX-CORNER-REVIEW.md` with the machine-readable PASS decision.
