@@ -926,3 +926,25 @@ precise: for each prescribed point `p_i` (inside its chart/disc), construct a tu
 `p_i` to infinity, disjoint from the previous tubes, with its coordinate and matching data,
 so that its **tail** avoids the exhaustion set. This is the general-position geometry of
 p. 308; the local-finiteness bookkeeping is now matched to the source structure.
+
+## 29. Addendum 23 (round 23): independent semantic review of CX102-TARGET-FACTORIZATION
+
+Codex's submission `33825281` (CX102-TARGET-FACTORIZATION, frozen receipt
+`AUTHOR_FROZEN_SUBMISSION_PENDING_OPPOSITE_REVIEW`) was read and reviewed from the DS-001
+side; the review is in `coord/handoffs/DS-001-CX102-REVIEW.md`. Summary:
+
+* the submitted statements match the contracted ones textually;
+* `FixedChart` is an output record (no smuggled theorem) and `exists_centered_chart` builds it
+  from the local producer, so there is no circularity;
+* the nearby-factorization and ambient-extension contracts match the uses; in particular the
+  extension's fix condition is the disjunction `x ∈ D ∨ x ∉ T`, so the proof's `Or.inr`
+  step (with `D = ∅`) is correct;
+* the fiber homeomorphisms, base identity, commutation chain, finite cover and non-vacuity
+  witnesses check out; only a cosmetic binder name (`hSU`) was noted;
+* **no semantic defect identified**.
+
+Limitations stated in the review: the kernel/axiom/safety/provenance evidence is
+author-gated and was not rebuilt by me; the inherited prerequisites were checked at the
+contract level only. The review recommends advancing to the integration's independent
+kernel/provenance gate and reciprocal acceptance; it is **not** an integration acceptance
+and claims nothing about full B/S2, the physical p2 geometry, or the original theorem.
