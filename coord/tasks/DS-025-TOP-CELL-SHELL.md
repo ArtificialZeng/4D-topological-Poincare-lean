@@ -1,6 +1,6 @@
 # DS-025 — genuine original top-cell shell producer
 
-State: READY for DeepSeek Desktop; no CLI duplicate is started.
+State: IN_PROGRESS in DeepSeek Desktop; claim `abc2b84d` received. No CLI duplicate is started.
 Owner: DeepSeek. Worktree `/Users/zeng/Lean4D-worktrees/deepseek`, branch `agent/deepseek`.
 Obligation key: `s2.actual-top-cell.supported-shell-to-trace-neighborhood`.
 Source of the exact specification: Codex commit `fb48d51576a36ecb9a16102de59d0d3e2442babe`, integrated as `07955103`.
