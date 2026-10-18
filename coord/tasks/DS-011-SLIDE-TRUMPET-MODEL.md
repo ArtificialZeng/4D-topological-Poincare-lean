@@ -88,3 +88,20 @@ the trumpet chart.  This is development evidence for a proposed task, not a clai
 
 Next: assemble the joint model homeomorphism `exists_slide` (properness and closed-map route) and
 then the trumpet chart.
+
+## Third installment (round 38): `exists_slide` COMPILED
+
+Receipt `DS-011-SLIDE3/20261018T164606Z` (22 owned declarations, standard three axioms):
+
+* `continuous_fiberFun_joint`: joint continuity of the interpolation;
+* **`exists_slide`**: for `f : ℝ ≃o ℝ` fixing `Icc a b` pointwise outside, the tapered map
+  `slideFun f r` is a **homeomorphism of the model** with
+  * `⇑σ = slideFun f r`, `σ (s,0) = (f s, 0)` on the axis,
+  * `σ p = p` for every `p ∉ Icc a b ×ˢ closedBall 0 r` (support inside that set).
+
+  Proof: injectivity from the fiber strict monotonicity; surjectivity via `fiberHomeo`; joint
+  continuity; **properness** (closed + bounded preimages, with the explicit `My`/`Mz`/`max |a| |b|`
+  bound); the closed map gives the inverse continuity, and the `Homeomorph` is assembled with the
+  `Equiv.ofBijective` and the open-image argument.
+
+Next: the trumpet chart (`Umodel r ≃ₜ Model`, the half-space preimage, and `trumpet (0,0) = (1,0)`).

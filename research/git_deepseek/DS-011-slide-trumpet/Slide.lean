@@ -145,3 +145,185 @@ theorem fiberHomeo_apply (f : ℝ ≃o ℝ) (c : ℝ) (hc0 : 0 ≤ c) (hc1 : c �
     fiberHomeo f c hc0 hc1 x = fiberFun f c x := rfl
 
 end DSTubeModel
+
+namespace DSTubeModel
+
+/-- Pointwise form of the slide: fiber at `‖p.2‖`. -/
+theorem slideFun_eq (f : ℝ → ℝ) (r : ℝ) (p : Model) :
+    slideFun f r p = (fiberFun f (taper r ‖p.2‖) p.1, p.2) := by
+  unfold slideFun fiberFun taper
+  rfl
+
+/-- Joint continuity of the interpolated map. -/
+theorem continuous_fiberFun_joint {f : ℝ → ℝ} (hf : Continuous f) :
+    Continuous (fun q : ℝ × ℝ => fiberFun f q.1 q.2) := by
+  unfold fiberFun
+  exact ((continuous_const.sub continuous_fst).mul (hf.comp continuous_snd)).add
+    (continuous_fst.mul continuous_snd)
+
+/-- The slide is a homeomorphism of the model when `f` is a real order isomorphism fixing the axis
+outside `[a,b]`; it moves nothing outside `[a,b] × closedBall 0 r`. -/
+theorem exists_slide (f : ℝ ≃o ℝ) {a b r : ℝ} (hr : 0 < r)
+    (hf : ∀ s ∉ Set.Icc a b, f s = s) :
+    ∃ σ : Model ≃ₜ Model, ⇑σ = slideFun f r ∧ (∀ s, σ (s, 0) = (f s, 0)) ∧
+      ∀ p ∉ Set.Icc a b ×ˢ Metric.closedBall (0 : E3) r, σ p = p := by
+  classical
+  have hc_mem : ∀ t : ℝ, 0 ≤ t → 0 ≤ taper r t ∧ taper r t ≤ 1 :=
+    fun t ht => ⟨taper_nonneg hr ht, taper_le_one r t⟩
+  have htaper_cont : Continuous fun p : Model => taper r ‖p.2‖ := by
+    unfold taper
+    fun_prop
+  -- injectivity
+  have hinj : Function.Injective (slideFun f r) := by
+    intro p q hpq
+    have hpq' := hpq
+    rw [slideFun_eq f r p, slideFun_eq f r q] at hpq'
+    have hpair := (Prod.mk.injEq _ _ _ _).mp hpq'
+    have h2 : p.2 = q.2 := hpair.2
+    have h1 : fiberFun f (taper r ‖p.2‖) p.1 = fiberFun f (taper r ‖q.2‖) q.1 := hpair.1
+    rw [h2] at h1
+    have hx : p.1 = q.1 :=
+      (fiberFun_strictMono (hc_mem ‖q.2‖ (norm_nonneg q.2)).1 (hc_mem ‖q.2‖ (norm_nonneg q.2)).2 f.strictMono).injective h1
+    exact Prod.ext hx h2
+  -- surjectivity
+  have hsurj : Function.Surjective (slideFun f r) := by
+    rintro ⟨y, z⟩
+    refine ⟨((fiberHomeo f (taper r ‖z‖) (hc_mem ‖z‖ (norm_nonneg z)).1 (hc_mem ‖z‖ (norm_nonneg z)).2).symm y, z), ?_⟩
+    rw [slideFun_eq]
+    exact Prod.ext ((fiberHomeo f (taper r ‖z‖) (hc_mem ‖z‖ (norm_nonneg z)).1 (hc_mem ‖z‖ (norm_nonneg z)).2).apply_symm_apply y) rfl
+  -- continuity
+  have hcont : Continuous (slideFun f r) := by
+    have hjoint : Continuous fun p : Model => fiberFun f (taper r ‖p.2‖) p.1 :=
+      (continuous_fiberFun_joint f.continuous).comp
+        (htaper_cont.prodMk continuous_fst)
+    have hpair : Continuous fun p : Model => (fiberFun f (taper r ‖p.2‖) p.1, p.2) :=
+      hjoint.prodMk continuous_snd
+    rw [show slideFun f r = fun p : Model => (fiberFun f (taper r ‖p.2‖) p.1, p.2) from
+      funext (fun p => slideFun_eq f r p)]
+    exact hpair
+  -- properness: the preimage of a compact set is closed and bounded
+  have hproper : IsProperMap (slideFun f r) := by
+    rw [isProperMap_iff_isCompact_preimage]
+    refine ⟨hcont, ?_⟩
+    intro K hK
+    have hclosed : IsClosed ((slideFun f r) ⁻¹' K) := hK.isClosed.preimage hcont
+    obtain ⟨My, hMy⟩ : ∃ My, ∀ y ∈ Prod.fst '' K, |y| ≤ My := by
+      obtain ⟨R₁, hR₁⟩ :=
+        (isBounded_iff_subset_closedBall (0 : ℝ)).mp (hK.image continuous_fst).isBounded
+      exact ⟨R₁, fun y hy => by simpa [Real.dist_eq, dist_zero_right] using hR₁ hy⟩
+    obtain ⟨Mz, hMz⟩ : ∃ Mz, ∀ z ∈ Prod.snd '' K, ‖z‖ ≤ Mz := by
+      obtain ⟨R₂, hR₂⟩ :=
+        (isBounded_iff_subset_closedBall (0 : E3)).mp (hK.image continuous_snd).isBounded
+      exact ⟨R₂, fun z hz => by simpa [dist_zero_right] using hR₂ hz⟩
+    have hbdd : Bornology.IsBounded ((slideFun f r) ⁻¹' K) := by
+      rw [isBounded_iff_subset_closedBall (0 : Model)]
+      refine ⟨max (max My (max |a| |b|)) Mz + 1, ?_⟩
+      intro p hp
+      rw [mem_closedBall_zero_iff, Prod.norm_def, max_le_iff]
+      have hpK : slideFun f r p ∈ K := hp
+      have hy : |(slideFun f r p).1| ≤ My :=
+        hMy _ ⟨slideFun f r p, hpK, rfl⟩
+      have hz : ‖(slideFun f r p).2‖ ≤ Mz :=
+        hMz _ ⟨slideFun f r p, hpK, rfl⟩
+      have hy' : |fiberFun f (taper r ‖p.2‖) p.1| ≤ My := by
+        rwa [slideFun_eq] at hy
+      have hz' : ‖p.2‖ ≤ Mz := by rwa [slideFun_eq] at hz
+      constructor
+      · -- first coordinate
+        by_cases hin : p.1 ∈ Set.Icc a b
+        · have hab : |p.1| ≤ max |a| |b| := by
+            rw [abs_le]
+            constructor
+            · have hA : |a| ≤ max |a| |b| := le_max_left _ _
+              linarith [neg_abs_le a, hin.1, hA]
+            · have hB : |b| ≤ max |a| |b| := le_max_right _ _
+              linarith [le_abs_self b, hin.2, hB]
+          calc ‖p.1‖ = |p.1| := Real.norm_eq_abs p.1
+            _ ≤ max |a| |b| := hab
+            _ ≤ max (max My (max |a| |b|)) Mz + 1 := by
+                have := le_max_right My (max |a| |b|)
+                have := le_max_left (max My (max |a| |b|)) Mz
+                linarith
+        · have hfix : f p.1 = p.1 := hf p.1 hin
+          have hff : fiberFun f (taper r ‖p.2‖) p.1 = p.1 := by
+            unfold fiberFun
+            rw [hfix]
+            ring
+          have hple : |p.1| ≤ My := by rwa [hff] at hy'
+          calc ‖p.1‖ = |p.1| := Real.norm_eq_abs p.1
+            _ ≤ My := hple
+            _ ≤ max (max My (max |a| |b|)) Mz + 1 := by
+                have := le_max_left My (max |a| |b|)
+                have := le_max_left (max My (max |a| |b|)) Mz
+                linarith
+      · calc ‖p.2‖ ≤ Mz := hz'
+          _ ≤ max (max My (max |a| |b|)) Mz + 1 := by
+              have := le_max_right (max My (max |a| |b|)) Mz
+              linarith
+    exact isCompact_iff_isClosed_bounded.mpr ⟨hclosed, hbdd⟩
+  -- a proper map is closed
+  have hclosedmap : IsClosedMap (slideFun f r) := hproper.isClosedMap
+  -- the equivalence and the continuity of its inverse
+  set e : Model ≃ Model := Equiv.ofBijective (slideFun f r) ⟨hinj, hsurj⟩ with he
+  have he_apply : ∀ p, e p = slideFun f r p := fun p => rfl
+  have hinv_cont : Continuous e.symm := by
+    rw [continuous_def]
+    intro U hU
+    have hpre : e.symm ⁻¹' U = slideFun f r '' U := by
+      ext y
+      constructor
+      · intro hy
+        have h := e.apply_symm_apply y
+        rw [he_apply (e.symm y)] at h
+        exact ⟨e.symm y, hy, h⟩
+      · rintro ⟨x, hx, rfl⟩
+        show e.symm (e x) ∈ U
+        rw [e.symm_apply_apply]
+        exact hx
+    rw [hpre]
+    have hopen_image : slideFun f r '' U = (slideFun f r '' Uᶜ)ᶜ := by
+      ext y
+      constructor
+      · intro hy hc
+        obtain ⟨x, hx, hxe⟩ := hy
+        obtain ⟨x', hx', hxe'⟩ := hc
+        have hxx : x' = x := hinj (hxe'.trans hxe.symm)
+        subst hxx
+        exact hx' hx
+      · intro hy
+        obtain ⟨x, hx⟩ := hsurj y
+        refine ⟨x, ?_, hx⟩
+        by_contra hxU
+        exact hy ⟨x, hxU, hx⟩
+    rw [hopen_image]
+    exact (hclosedmap Uᶜ hU.isClosed_compl).isOpen_compl
+  refine ⟨Homeomorph.mk e hcont hinv_cont, ?_, ?_, ?_⟩
+  · funext p
+    exact he_apply p
+  · intro s
+    show slideFun f r (s, 0) = (f s, 0)
+    rw [slideFun_eq]
+    simp only [norm_zero, taper, zero_div, min_eq_right zero_le_one, fiberFun]
+    norm_num
+  · intro p hp
+    show slideFun f r p = p
+    rw [slideFun_eq f r p]
+    by_cases h1 : p.1 ∈ Set.Icc a b
+    · have h2 : p.2 ∉ Metric.closedBall (0 : E3) r := by
+        intro h2
+        exact hp ⟨h1, h2⟩
+      have hz : r ≤ ‖p.2‖ := by
+        by_contra h
+        push_neg at h
+        exact h2 (mem_closedBall_zero_iff.mpr (le_of_lt h))
+      rw [taper_eq_one hr hz]
+      simp only [fiberFun]
+      norm_num
+    · have hfix : f p.1 = p.1 := hf p.1 h1
+      have : fiberFun f (taper r ‖p.2‖) p.1 = p.1 := by
+        unfold fiberFun
+        rw [hfix]
+        ring
+      simp only [this]
+
+end DSTubeModel
