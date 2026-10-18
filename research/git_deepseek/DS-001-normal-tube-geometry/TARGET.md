@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Relative extension interface compiled.**  `relativeFramedTubeExtension` names GPT-6's
+interface in its abstract, Lean-checkable form: closed cover `X = K₀ ∪ A` of a compact space,
+continuous injective pieces agreeing on the attachment overlap and collision-free (images
+meeting only along the overlap) extend to one closed embedding.  This is
+`exists_closedEmbedding_paste` under the producer-plan name; the geometric correction
+homeomorphism is what must supply the overlap agreement, and the ambient-model specialization
+is a coercion-only wrapper for when that data is available.
+
 **Finite assembly core compiled.**  `exists_closedEmbedding_paste`: on a closed cover
 `X = A ∪ B` of a **compact** space, continuous injective pieces `f : A → M`, `g : B → M` that
 agree on `A ∩ B` and whose images meet **only** along the overlap paste to a **closed

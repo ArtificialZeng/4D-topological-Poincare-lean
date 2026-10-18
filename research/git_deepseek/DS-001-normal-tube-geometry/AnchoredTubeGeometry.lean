@@ -909,6 +909,29 @@ theorem exists_closedEmbedding_paste
   exact ⟨F, Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap hcont hinj hclosed,
     hF_A, hF_B⟩
 
+/-- **Relative framed tube extension** (GPT-6's `relativeFramedTubeExtension` interface,
+abstract form).  On a closed cover `X = K₀ ∪ A` of a compact space, continuous injective pieces
+`f` on `K₀` and `g` on `A` that agree on the attachment overlap and are collision-free
+(their images meet only along the overlap) extend to one closed embedding of `X` into `M`.
+The geometric correction homeomorphism is what must supply the overlap agreement; the
+collision-free condition is the attachment condition.  This is
+`exists_closedEmbedding_paste` under the producer-plan name; the ambient-model specialization
+(concentric compact pieces in `ℝ × ℝ^k`) is a coercion-only wrapper to be added when the
+geometric correction data is available. -/
+theorem relativeFramedTubeExtension
+    {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [T2Space M] [CompactSpace X]
+    {K₀ A : Set X} (hK₀ : IsClosed K₀) (hA : IsClosed A) (hcover : K₀ ∪ A = univ)
+    (f : ↥K₀ → M) (g : ↥A → M)
+    (hf : Continuous f) (hfi : Function.Injective f)
+    (hg : Continuous g) (hgi : Function.Injective g)
+    (hmatch : ∀ x : ↥(K₀ ∩ A), f ⟨x.1, x.2.1⟩ = g ⟨x.1, x.2.2⟩)
+    (hno : ∀ (x : ↥K₀) (y : ↥A), f x = g y → (x.1 : X) = y.1) :
+    ∃ F : X → M,
+      Topology.IsClosedEmbedding F ∧
+      (∀ x (hx : x ∈ K₀), F x = f ⟨x, hx⟩) ∧
+      (∀ y (hy : y ∈ A), F y = g ⟨y, hy⟩) :=
+  exists_closedEmbedding_paste hK₀ hA hcover f g hf hfi hg hgi hmatch hno
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
