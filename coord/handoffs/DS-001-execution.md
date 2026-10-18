@@ -3615,3 +3615,15 @@ countable composition side.
 DS-007 receipt.  Filed `coord/handoffs/DS-001-FINAL-ESTATE.md`: DS-001 352, DS-005 L2 accepted +
 regression, DS-006 27 audited/frozen, DS-007 37 unreviewed, 10 independent review PASSes, the
 not-identity-satisfiable analysis, and the open items.  No new claim.
+
+## 227. Addendum 221 (round 220): DS-007 L2 accepted; DS-006 MERGED
+
+The integration milestone `DS-007-RETAINED-NEW-TARGET-GROWTH/L2_ACCEPTED.json` records a scoped
+L2 acceptance (Codex reviewer, union receipt `DS-006-007-UNION/20261018T144710Z`, all owned 31,
+peer fresh5 8, source commits `7af09143` + `09f4a73f`), with exactly the properties the correction
+demanded (both ORIGINAL targets, no second-target-in-protected-set premise, protected set built
+after the first engulfing, two concrete non-identity edges).  The registry also shows
+`DS-006-INTERIOR-TUBE-GROWTH: MERGED`.  The acceptance scope is the **two-step**; my finite-n,
+composition core, countable assembly and monotonicity are explicitly **not included** and remain
+unreviewed extras.  `global_tube_family_accepted: false`, `full_original_theorem_proved: false`.
+Recorded in `coord/handoffs/DS-007-L2-ACCEPTANCE-RECORD.md`.
