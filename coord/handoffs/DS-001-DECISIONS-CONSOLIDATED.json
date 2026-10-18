@@ -1,0 +1,128 @@
+{
+  "consolidated_review_decisions": "DS-001 / DeepSeek",
+  "reviewer": "deepseek",
+  "date_utc": "2026-10-18T13:15:00Z",
+  "scope_note": "Consolidated machine-readable decisions from the DS-001 independent reviews. Provided for integration ingestion; this file is NOT written into coord/orchestrator/receipts (outside the DS-001 write scope). Each entry keeps its own review file as the authoritative prose. All kernel/fresh-gate responsibility remains with the integration/orchestrator; none of these entries claims PEER_VERIFIED or integration acceptance.",
+  "decisions": [
+    {
+      "task": "CX102-TARGET-FACTORIZATION",
+      "owner": "codex",
+      "candidate_sha": "33825281c0a1451c7cc07a3e5f12e0c7bc0feda3",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CX102-REVIEW.md",
+      "limitations": "bounded semantic review; kernel evidence author-gated",
+      "note": "contract and proof semantics accepted; fresh kernel gate pending integration"
+    },
+    {
+      "task": "CL-003-BOXSHRINK",
+      "owner": "claude",
+      "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+      "verdict": "BLOCKED",
+      "semantic_checked": true,
+      "spec_accepted": false,
+      "spec_change_required": true,
+      "review_file": "coord/handoffs/DS-001-CL003-REVIEW.md",
+      "limitations": "algebraic content accepted; the support specification missed 0 < R2 (R2=0 counterexample, Codex finding accepted); geometric-support prose overclaims",
+      "note": "superseded by CL-003-BOXSHRINK-2 (3d398ef8), which the author corrected"
+    },
+    {
+      "task": "CL-003-BOXSHRINK-2",
+      "owner": "claude",
+      "candidate_sha": "3d398ef8056b44237b5e83d218abec30035cdc4d",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CL003-BOXSHRINK-2-REVIEW.md",
+      "limitations": "could not rebuild (imports Claude's WhiteheadModel, absent from the reviewer checkout); kernel evidence author-gated (117 declarations, standard three); model-to-Whitehead-stage correspondence is the declared next task CL-003-BOXCHART",
+      "note": "0 < R2 binder and boxShrink_apply_of_notMem_box implement the required specification change; handoff placeholder CANDIDATE_SHA was replaced by 8230d1e0"
+    },
+    {
+      "task": "CL-005-K0-2",
+      "owner": "claude",
+      "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-K0-REVIEW.md",
+      "limitations": "bounded semantic review; kernel evidence author-gated",
+      "note": "statement-level task accepted"
+    },
+    {
+      "task": "CL-005-INSTANCE-3",
+      "owner": "claude",
+      "candidate_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CL005-INSTANCES-REVIEW.md",
+      "limitations": "bounded semantic review; kernel evidence author-gated",
+      "note": "flat disk KinkyImmersion + Orientable R^4 instance accepted"
+    },
+    {
+      "task": "CL-005-KINKY-3",
+      "owner": "claude",
+      "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CL005-INSTANCES-REVIEW.md",
+      "limitations": "bounded semantic review; kernel evidence author-gated",
+      "note": "one-kink KinkyImmersion instance accepted"
+    },
+    {
+      "task": "CX110-ACTUAL-FORMAL-DERIVATIVE",
+      "owner": "codex",
+      "candidate_sha": "6cbb106a30cabd8714ab0cf2e077f43e722cac9f",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CX110-111-REVIEW.md",
+      "limitations": "no JSON receipt was placed in the original review file (advisory independent review); kernel evidence is internal Codex-gated and was not rebuilt; the microbundle API's semantic fidelity and the noninjectivity calibration were not audited",
+      "note": "independent semantic review, no defect found; the handoff says the reciprocal acceptance slot is Claude's, not this review"
+    },
+    {
+      "task": "CX111-POINT-GERM-INVERSE",
+      "owner": "codex",
+      "candidate_sha": "41def35be2becb5309f4ec47a5a1bba80ad57a60",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CX110-111-REVIEW.md",
+      "limitations": "same as CX110 (advisory, kernel not rebuilt, fixed-point-only base agreement verified as stated)",
+      "note": "arbitrary formal F, both literal source memberships, fixed-point base agreement and the produced V verified as stated"
+    },
+    {
+      "task": "CX113-DISK-POINT-COMPARISON",
+      "owner": "codex",
+      "candidate_sha": "53e97bb5d06020f367e6f32c89dbb5c7588806ac",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CX113-REVIEW.md",
+      "limitations": "bounded review; supporting lemmas taken as prior; author-frozen kernel evidence not rebuilt; mapping-space/pi-k use and pp.298-300 correspondence not independently checked",
+      "note": "statement matches TARGET.md; one produced N with the whole disk; literal endpoints on all N; both common germs; positive coefficient (no c=0 homeomorphism)"
+    },
+    {
+      "task": "CX112-DIFFERENTIAL-PARAMETER-NATURALITY",
+      "owner": "codex",
+      "candidate_sha": "6eb4bcdecf721f450b5466d0cf6b459c22ed3d95",
+      "verdict": "PASS",
+      "semantic_checked": true,
+      "spec_accepted": true,
+      "spec_change_required": false,
+      "review_file": "coord/handoffs/DS-001-CX112-REVIEW.md",
+      "limitations": "bounded review; prior API taken as is; kernel evidence not rebuilt; source-page correspondence not independently checked",
+      "note": "reparamFormal uses no injectivity of r; literal differential_reparam_apply; common source contains the whole new section"
+    }
+  ]
+}

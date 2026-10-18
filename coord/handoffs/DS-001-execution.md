@@ -2069,3 +2069,19 @@ consumer to the same inhabitant.
 Records updated to proof HEAD `162a4b78` (source SHA256
 `85e25cd693886b69b4b45fce9d990270d1c1edf36bf89b13417c4728d7ae1e4f`, **545** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115258Z/`).
+
+## 84. Addendum 78 (round 78): consolidated machine-readable review decisions
+
+Filed `coord/handoffs/DS-001-DECISIONS-CONSOLIDATED.json`: one valid-JSON file with all ten
+independent-review decisions filed by DS-001 so far (CX102 PASS, CL-003-BOXSHRINK BLOCKED /
+superseded, CL-003-BOXSHRINK-2 PASS, CL-005-K0-2 PASS, CL-005-INSTANCE-3 PASS,
+CL-005-KINKY-3 PASS, CX110 PASS-advisory, CX111 PASS-advisory, CX113 PASS, CX112 PASS), each
+with the candidate SHA, verdict, spec flags, the authoritative review file, limitations and
+kernel-gate note. The file is explicitly for integration ingestion and is not written into
+`coord/orchestrator/receipts/` (outside the DS-001 write scope); it claims no
+`PEER_VERIFIED` or integration acceptance. This should let the integration clear the pending
+review backlog (the registry still shows CX102 as SUBMITTED and several CL items as
+NEEDS_HUMAN) without re-reading each handoff.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (545 owned declarations at
+proof HEAD `162a4b78`).
