@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Chart-level producer data (commit `PLACEHOLDER19`).**  `ChartFamilyData M k ι` pins exactly what a
+**Chart-level producer data (commit `3fc88104`).**  `ChartFamilyData M k ι` pins exactly what a
 locally flat / general-position construction must supply: an open chart domain `U i`, a chart
 `φ i : ↥(U i) ≃ₜ ℝ × ℝ^k`, a closed tube `T i ⊆ U i` that is the half-space preimage, a disc
 `D i ⊆ T i` with the disc matching, and the family-level disjointness and local finiteness —

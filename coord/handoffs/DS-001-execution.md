@@ -1388,3 +1388,32 @@ Also assessed `CL-003-RELNULL-3`: byte-identical Lean to `CL-003-RELNULL-2`, whi
 already reviewed and kernel-verified; the integration failure was an assembly/diff issue (a
 file never merged), not a proof defect. A fresh semantic review by DeepSeek would duplicate
 the existing Codex review; the decision rests with integration's assembly gate.
+
+## 48. Addendum 42 (round 42): chart-level producer data
+
+Commit **`3fc88104`** pins the remaining producer obligation at the chart level:
+
+```lean
+structure LashofTubeAssembly.ChartFamilyData (M : Type*) [TopologicalSpace M] (k : ℕ)
+    (ι : Type*) where
+  U : ι → Set M
+  hUopen : ∀ i, IsOpen (U i)
+  φ : ∀ i, ↥(U i) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))
+  T : ι → Set M
+  hTU : ∀ i, T i ⊆ U i
+  hTclosed : ∀ i, IsClosed (T i)
+  hT : ∀ i, ∀ x : ↥(T i), φ i ⟨x.1, hTU i x.2⟩ ∈ HalfSpace k
+  hcov : ∀ i, ∀ y : ↥(U i), φ i y ∈ HalfSpace k → (y : M) ∈ T i
+  D : ι → Set M
+  hDsub : ∀ i, D i ⊆ T i
+  hdisc : ∀ i, (halfspaceCoordinateOfChart (φ i) (hTU i) (hT i) (hcov i)) '' (↑D i) = modelDisc k
+  hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
+  hlf : LocallyFinite T
+```
+
+with `ChartFamilyData.toProducer : ChartFamilyData M k ι → TubeChartProducer M k ι`
+(interior matching and boundary collar automatic). The remaining obligation is exactly to
+produce `ChartFamilyData M 3 ι` in the 4-manifold. Records (`DS-001-REVIEW-REQUEST.md`,
+`DS-001-FINAL-HANDOFF.md`) updated to proof HEAD `3fc88104` (source SHA256
+`3e2a07944ed31b0b25f2b6b7329052845651ae779258a5f3f98e3930b329af32`, 369 owned declarations,
+receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111304Z/`).

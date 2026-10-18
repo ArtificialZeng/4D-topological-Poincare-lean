@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`6dd9ca4f`**, source SHA256
-**`60fd17047eacb674f6245d3c7864b9740008a36bd56c177307b47d76a8607bd1`**, **340 owned
+`LashofTubeAssembly`, proof HEAD **`3fc88104`**, source SHA256
+**`3e2a07944ed31b0b25f2b6b7329052845651ae779258a5f3f98e3930b329af32`**, **369 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -63,6 +63,9 @@ declarations**.
 * `TubeChartProducer`, `TubeChartProducer.toGlobalIsotopy`, `euclideanTubeChartProducer`: the
   remaining producer obligation as a first-class Lean type, with its consumer and a
   non-vacuous inhabitant.
+* `ChartFamilyData`, `ChartFamilyData.toProducer`: the producer input pinned at the chart
+  level (open chart domains, charts, closed half-space tubes, discs with matching, family
+  disjointness and local finiteness), converted mechanically to the consumer contract.
 
 ### 1.3 Bookkeeping, transport and induction (pending review)
 
@@ -83,10 +86,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**340 owned declarations** (public, private and generated), all transitive axioms exactly
+**369 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111304Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
@@ -100,8 +103,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
 ## 4. Unresolved obligations (the remaining gap, stated exactly)
 
 The only missing input to the proved chain is an inhabitant of
-`TubeChartProducer M 3 ι` in the 4-manifold (a pairwise disjoint, locally finite family of
-`TubeChart`s). Concretely (see `GAP.md` and
+`ChartFamilyData M 3 ι` in the 4-manifold (equivalently of `TubeChartProducer M 3 ι`), i.e. a
+pairwise disjoint, locally finite family of chart-level half-space tubes with discs. Concretely (see `GAP.md` and
 `coord/handoffs/DS-001-CX109-INTEGRATION.md`):
 
 1. **L4-b (general position, dimension 4).** From the CX109 proper continuous rays (proper,

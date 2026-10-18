@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`6dd9ca4f` (`TubeAssembly.lean` SHA256
-`60fd17047eacb674f6245d3c7864b9740008a36bd56c177307b47d76a8607bd1`), **340 owned
-declarations** total (the 143 reviewed plus 197 added). The added proof commits are:
+`3fc88104` (`TubeAssembly.lean` SHA256
+`3e2a07944ed31b0b25f2b6b7329052845651ae779258a5f3f98e3930b329af32`), **369 owned
+declarations** total (the 143 reviewed plus 226 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -52,6 +52,7 @@ declarations** total (the 143 reviewed plus 197 added). The added proof commits 
 | `2c0fda14` | `halfspaceCoordinateOfChart` (chart-to-coordinate bridge for L4-c′) |
 | `9b96a6c6` | `mem_interior_of_chart_iff`, `TubeChart.ofChart` (full per-tube chart with automatic interior matching and boundary collar) |
 | `6dd9ca4f` | `TubeChartProducer`, `TubeChartProducer.toGlobalIsotopy`, `euclideanTubeChartProducer` (producer contract as a first-class type) |
+| `3fc88104` | `ChartFamilyData`, `ChartFamilyData.toProducer` (chart-level producer data) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -111,8 +112,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 340 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T111304Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 369 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
