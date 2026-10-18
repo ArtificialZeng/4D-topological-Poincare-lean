@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Ambient-model specialization compiled.**  `relativeFramedTubeExtension_of_model`: for
+consecutive compact model pieces `K₀, A ⊆ ℝ × ℝ^k` with compact union, continuous injective
+pieces agreeing on the attachment overlap and collision-free extend to one closed embedding of
+`K₀ ∪ A`.  This is the form the geometric stage extension will instantiate; the previous
+round's deferral is resolved.
+
 **Compact escape ⇒ properness compiled.**  `CompactEscape F` (the half-restriction's
 preimages of compact sets are bounded in the model) plus continuity gives
 `IsProperMap (fun x : ↥H => F x.1)` when the target is Hausdorff and compactly coherent

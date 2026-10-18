@@ -1057,6 +1057,73 @@ theorem isProperMap_of_compactEscape
       (Continuous.subtype_mk continuous_subtype_val (fun x => x.2.2))
   exact hcompact.of_isClosed_subset hclosed hsub
 
+/-- **Ambient-model specialization of the relative extension**: consecutive compact model
+pieces `K₀, A` in `ℝ × ℝ^k` (with compact union), continuous injective pieces agreeing on the
+attachment overlap and collision-free, extend to one closed embedding of `K₀ ∪ A`. -/
+theorem relativeFramedTubeExtension_of_model
+    {M : Type*} [TopologicalSpace M] [T2Space M] {k : ℕ}
+    {K₀ A : Set (ℝ × EuclideanSpace ℝ (Fin k))}
+    (hK₀ : IsClosed K₀) (hA : IsClosed A) (hcompact : IsCompact (K₀ ∪ A))
+    (f : ↥K₀ → M) (g : ↥A → M)
+    (hf : Continuous f) (hfi : Function.Injective f)
+    (hg : Continuous g) (hgi : Function.Injective g)
+    (hmatch : ∀ x : ↥(K₀ ∩ A), f ⟨x.1, x.2.1⟩ = g ⟨x.1, x.2.2⟩)
+    (hno : ∀ (x : ↥K₀) (y : ↥A), f x = g y → (x.1 : ℝ × EuclideanSpace ℝ (Fin k)) = y.1) :
+    ∃ F : ↥(K₀ ∪ A) → M,
+      Topology.IsClosedEmbedding F ∧
+      (∀ x : ↥K₀, F ⟨x.1, Set.mem_union_left _ x.2⟩ = f x) ∧
+      (∀ y : ↥A, F ⟨y.1, Set.mem_union_right _ y.2⟩ = g y) := by
+  let U : Set (ℝ × EuclideanSpace ℝ (Fin k)) := K₀ ∪ A
+  have hUcomp : CompactSpace ↥U := isCompact_iff_compactSpace.mp hcompact
+  let K₀' : Set ↥U := {x | (x.1 : ℝ × EuclideanSpace ℝ (Fin k)) ∈ K₀}
+  let A' : Set ↥U := {x | (x.1 : ℝ × EuclideanSpace ℝ (Fin k)) ∈ A}
+  have hK₀' : IsClosed K₀' := hK₀.preimage continuous_subtype_val
+  have hA' : IsClosed A' := hA.preimage continuous_subtype_val
+  have hcover : K₀' ∪ A' = univ := by
+    ext x
+    constructor
+    · rintro _; exact Set.mem_univ x
+    · intro _
+      have hx : (x.1 : ℝ × EuclideanSpace ℝ (Fin k)) ∈ K₀ ∪ A := x.2
+      rcases hx with h | h
+      · exact Or.inl h
+      · exact Or.inr h
+  let f' : ↥K₀' → M := fun x => f ⟨x.1.1, x.2⟩
+  let g' : ↥A' → M := fun x => g ⟨x.1.1, x.2⟩
+  have hinner₀ : Continuous (fun x : ↥K₀' => (⟨x.1.1, x.2⟩ : ↥K₀)) :=
+    Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) (fun x => x.2)
+  have hinner₁ : Continuous (fun x : ↥A' => (⟨x.1.1, x.2⟩ : ↥A)) :=
+    Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) (fun x => x.2)
+  have hf' : Continuous f' := hf.comp hinner₀
+  have hg' : Continuous g' := hg.comp hinner₁
+  have hfi' : Function.Injective f' := by
+    intro x y hxy
+    have h1 : (⟨x.1.1, x.2⟩ : ↥K₀) = ⟨y.1.1, y.2⟩ := hfi hxy
+    have h2 : x.1.1 = y.1.1 :=
+      congrArg (fun z : ↥K₀ => (z : ℝ × EuclideanSpace ℝ (Fin k))) h1
+    exact Subtype.ext (Subtype.ext h2)
+  have hgi' : Function.Injective g' := by
+    intro x y hxy
+    have h1 : (⟨x.1.1, x.2⟩ : ↥A) = ⟨y.1.1, y.2⟩ := hgi hxy
+    have h2 : x.1.1 = y.1.1 :=
+      congrArg (fun z : ↥A => (z : ℝ × EuclideanSpace ℝ (Fin k))) h1
+    exact Subtype.ext (Subtype.ext h2)
+  have hmatch' : ∀ x : ↥(K₀' ∩ A'), f' ⟨x.1, x.2.1⟩ = g' ⟨x.1, x.2.2⟩ := by
+    intro x
+    exact hmatch ⟨x.1.1, ⟨x.2.1, x.2.2⟩⟩
+  have hno' : ∀ (x : ↥K₀') (y : ↥A'), f' x = g' y → (x.1 : ↥U) = y.1 := by
+    intro x y hxy
+    exact Subtype.ext (hno ⟨x.1.1, x.2⟩ ⟨y.1.1, y.2⟩ hxy)
+  obtain ⟨F, hF, hFA, hFB⟩ :=
+    exists_closedEmbedding_paste hK₀' hA' hcover f' g' hf' hfi' hg' hgi' hmatch' hno'
+  refine ⟨F, hF, ?_, ?_⟩
+  · intro x
+    have h := hFA ⟨x.1, Or.inl x.2⟩ x.2
+    simpa [f'] using h
+  · intro y
+    have h := hFB ⟨y.1, Or.inr y.2⟩ y.2
+    simpa [g'] using h
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
