@@ -105,3 +105,21 @@ Receipt `DS-011-SLIDE3/20261018T164606Z` (22 owned declarations, standard three 
   `Equiv.ofBijective` and the open-image argument.
 
 Next: the trumpet chart (`Umodel r ≃ₜ Model`, the half-space preimage, and `trumpet (0,0) = (1,0)`).
+
+## Trumpet design finding (round 39)
+
+The natural chart `(s, x) ↦ (log (s + 2), unitBall (x / (2 r s)))` maps the cone into
+`ℝ × ball 0 1` — **not** onto the model — because the unit ball is bounded.  The cone's transverse
+coordinate must be unbounded.  Two correct routes:
+
+1. compose through `ℝ × ball`: `Umodel r ≃ ℝ × ball` (the chart above) then
+   `(Homeomorph.prodCongr (refl ℝ) Homeomorph.unitBall).symm : ℝ × ball ≃ ℝ × E3` — the design
+   used in the draft; the open piece is the subtype round-trip algebra
+   (`unitBall.symm (unitBall ·)` and `2 r s • (x / (2 r s)) = x`);
+2. the plan's explicit doubling formulas `z = x/(2r(s) − ‖x‖)`, `u = s + 1 − ‖z‖`,
+   `v = max u 0 + L·min u 0/(L + min u 0)` with `L = 1 + ‖z‖`, which reach all of `E3` and put the
+   tube exactly on `{v ≥ 0}`.
+
+The draft with the first route was **not committed** (it still had a `sorry` at the subtype
+round-trip); no uncompiled or `sorry`-containing source is kept.  The executed slide half
+(`exists_slide`, receipt `DS-011-SLIDE3`, 22 declarations) is unaffected.
