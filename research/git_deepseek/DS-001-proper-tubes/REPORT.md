@@ -543,6 +543,14 @@ injectivity, joint continuity on `I × T` (the fixed-time continuity core is alr
 `coord/milestones/DS-001-PROPER-TUBES/20261018T101009Z/` (78 owned declarations, same axiom
 result).
 
+Two further pieces are now proved: `tubePush_disc` (the time-one image misses the prescribed
+disc; it uses `e '' (T ∩ D) = modelDisc` and `range (Φ 1) ∩ modelDisc = ∅`) and
+`tubePush_injective` (injectivity at each time, from the closed tube separating inside from
+outside and injectivity of `Φ t`), together with the value lemma `tubePush_e_val`.
+Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T101206Z/` (81 owned declarations,
+same axiom result). Remaining: joint continuity on `I × T` and the open-embedding step
+(which needs the interior/boundary matching hypotheses recorded in handoff addendum 5).
+
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
 (`TARGET.md` §2.3: definitions, tube preservation and initial condition proved; continuity

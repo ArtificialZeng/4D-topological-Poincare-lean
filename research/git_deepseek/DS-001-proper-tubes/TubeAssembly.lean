@@ -1050,6 +1050,99 @@ lemma tubePush_zero
   · rw [tubePush_of_not_mem e Φ hΦmap 0 hx]
     rfl
 
+lemma tubePush_disc
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T D : Set M} (hD : D ⊆ T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    Disjoint (range (tubePush e Φ hΦmap 1)) D := by
+  rw [Set.disjoint_left]
+  rintro y ⟨x, rfl⟩ hyD
+  by_cases hx : x ∈ T
+  · let P : ↥(HalfSpace k) :=
+      ⟨Φ 1 (e ⟨x, hx⟩), hΦmap 1 (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩
+    have hval : tubePush e Φ hΦmap 1 x = ((e.symm P : T) : M) := by
+      rw [tubePush_of_mem e Φ hΦmap 1 hx]
+    have hyT : tubePush e Φ hΦmap 1 x ∈ T := tubePush_mapsTo e Φ hΦmap 1 hx
+    have hyT' : ((e.symm P : T) : M) ∈ T := (e.symm P).2
+    have hmemD : (⟨tubePush e Φ hΦmap 1 x, hyT⟩ : T) ∈ Subtype.val ⁻¹' D := hyD
+    have hmodel : ((e ⟨tubePush e Φ hΦmap 1 x, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k := by
+      rw [← hdisc]
+      exact ⟨e ⟨tubePush e Φ hΦmap 1 x, hyT⟩,
+        ⟨⟨tubePush e Φ hΦmap 1 x, hyT⟩, hmemD, rfl⟩, rfl⟩
+    have heq : ((e ⟨tubePush e Φ hΦmap 1 x, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) = Φ 1 (e ⟨x, hx⟩) := by
+      have hsub : (⟨tubePush e Φ hΦmap 1 x, hyT⟩ : T) =
+          ⟨((e.symm P : T) : M), hyT'⟩ := Subtype.ext hval
+      rw [hsub]
+      have hsub2 : (⟨((e.symm P : T) : M), hyT'⟩ : T) = e.symm P := Subtype.ext rfl
+      rw [hsub2]
+      exact congrArg Subtype.val (e.apply_symm_apply P)
+    rw [heq] at hmodel
+    exact (Set.disjoint_left.mp hΦdisc) ⟨e ⟨x, hx⟩, rfl⟩ hmodel
+  · rw [tubePush_of_not_mem e Φ hΦmap 1 hx] at hyD
+    exact hx (hD hyD)
+
+lemma tubePush_e_val
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∈ T) :
+    ((e ⟨tubePush e Φ hΦmap t x, tubePush_mapsTo e Φ hΦmap t hx⟩ : ↥(HalfSpace k)) :
+      ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨x, hx⟩) := by
+  let P : ↥(HalfSpace k) :=
+    ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩
+  have hval : tubePush e Φ hΦmap t x = ((e.symm P : T) : M) := by
+    rw [tubePush_of_mem e Φ hΦmap t hx]
+  have hyT : tubePush e Φ hΦmap t x ∈ T := tubePush_mapsTo e Φ hΦmap t hx
+  have hsub : (⟨tubePush e Φ hΦmap t x, hyT⟩ : T) =
+      ⟨((e.symm P : T) : M), (e.symm P).2⟩ := Subtype.ext hval
+  rw [hsub]
+  have hsub2 : (⟨((e.symm P : T) : M), (e.symm P).2⟩ : T) = e.symm P := Subtype.ext rfl
+  rw [hsub2]
+  exact congrArg Subtype.val (e.apply_symm_apply P)
+
+lemma tubePush_injective
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦinj : ∀ t, Function.Injective (Φ t))
+    (t : unitInterval) :
+    Function.Injective (tubePush e Φ hΦmap t) := by
+  intro x y hxy
+  by_cases hx : x ∈ T
+  · by_cases hy : y ∈ T
+    · have hpx : tubePush e Φ hΦmap t x ∈ T := tubePush_mapsTo e Φ hΦmap t hx
+      have hpy : tubePush e Φ hΦmap t y ∈ T := tubePush_mapsTo e Φ hΦmap t hy
+      have hvalx : ((e ⟨tubePush e Φ hΦmap t x, hpx⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨x, hx⟩) :=
+        tubePush_e_val e Φ hΦmap t hx
+      have hvaly : ((e ⟨tubePush e Φ hΦmap t y, hpy⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨y, hy⟩) :=
+        tubePush_e_val e Φ hΦmap t hy
+      have hsub : (⟨tubePush e Φ hΦmap t x, hpx⟩ : T) =
+          ⟨tubePush e Φ hΦmap t y, hpy⟩ := Subtype.ext hxy
+      have hPeq : Φ t (e ⟨x, hx⟩) = Φ t (e ⟨y, hy⟩) := by
+        rw [← hvalx, ← hvaly, hsub]
+      have heq : e ⟨x, hx⟩ = e ⟨y, hy⟩ := Subtype.ext (hΦinj t hPeq)
+      exact congrArg Subtype.val (e.injective heq)
+    · rw [tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+      exfalso
+      exact hy (hxy ▸ tubePush_mapsTo e Φ hΦmap t hx)
+  · by_cases hy : y ∈ T
+    · rw [tubePush_of_not_mem e Φ hΦmap t hx] at hxy
+      exfalso
+      exact hx (hxy.symm ▸ tubePush_mapsTo e Φ hΦmap t hy)
+    · rw [tubePush_of_not_mem e Φ hΦmap t hx,
+          tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+      exact hxy
+
 end Conjugation
 
 end LashofTubeAssembly
