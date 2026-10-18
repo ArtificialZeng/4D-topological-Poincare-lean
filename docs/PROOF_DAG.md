@@ -228,3 +228,7 @@ JSON 没有递归展开外部 Mathlib/reference 的 import 图，也没有声称
 ## Closed formal horn dependencies — 2026-10-19
 
 Actual formal spatial germs → finite closed face assembly → whole-horn extension → Kan and closed-X restriction fibration are now proved at `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe`. M metrizable for restriction; K arbitrary. Source freeze and scoped semantic/kernel evidence: `coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json`. Horizontal differential homotopy equivalences and full original theorem remain open.
+
+### Actual Euclidean point comparison — 2026-10-18T22:08:44.760903+00:00
+
+L2 `CX-EUCLIDEAN-POINT-EQUIVALENCE`, proof `2a52830632a6a007a3a130267b8f6c261fbaa35e`, integration `c00fbcd440c907c997b195c5ae63b4f79cef446a`. Actual inverse + parameter naturality + original Δ[1] contraction + proved canonical normalization + actual formal Kan ⇒ genuine two-sided simplicial homotopy inverse for E→E germs at {0}. Official Lean4.35 terminal + ℝ4 instance exit0/std3. General manifold target Q and full cell/trace comparison remain separate, unclosed dependencies; full original theorem incomplete.
