@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:156:75: error: unsolved goals
+E : Type u_1
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+M : Type u_2
+Q : Type u_3
+P : Type u_4
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X : Set M
+F0 F1 : FormalRepresentative (P × ↑unitInterval) M Q X
+hjoin : reparam (germ F0) (DS028.atTime 1) = reparam (germ F1) (DS028.atTime 0)
+G : FormalRepresentative (P × ↑unitInterval) M Q X
+hl : reparam (germ G) (halfInclusion false) = reparam (germ F0) DS028.doubleLeft
+hr : reparam (germ G) (halfInclusion true) = reparam (germ F1) DS028.doubleRight
+⊢ reparam (reparam (germ F0) DS028.doubleLeft) DS028.atZeroLeft =
+    reparam (reparam (germ F0) DS028.doubleLeft) DS028.atZeroLeft
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:155:8: error: Type mismatch
+  Eq.symm (reparam_comp ?m.375 ?m.376 ?m.377)
+has type
+  @reparam ?m.358 ?m.359 ?m.360 ?m.361 ?m.362 ?m.364 ?m.365 ?m.366 ?m.367 ?m.369 ?m.370 ?m.371 ?m.372 ?m.373 ?m.374
+      ?m.375 (ContinuousMap.comp ?m.376 ?m.377) =
+    reparam (reparam ?m.375 ?m.376) ?m.377
+but is expected to have type
+  @reparam E inst✝⁷ inst✝⁶ inst✝⁵ (P × ↑unitInterval) P M Q instTopologicalSpaceProd inst✝² inst✝⁴ inst✝³ inst✝¹ inst✝ X
+      (germ G) (DS028.atTime 0) =
+    reparam (reparam (germ G) (halfInclusion false)) DS028.atZeroLeft
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:163:76: error: unsolved goals
+E : Type u_1
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+M : Type u_2
+Q : Type u_3
+P : Type u_4
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X : Set M
+F0 F1 : FormalRepresentative (P × ↑unitInterval) M Q X
+hjoin : reparam (germ F0) (DS028.atTime 1) = reparam (germ F1) (DS028.atTime 0)
+G : FormalRepresentative (P × ↑unitInterval) M Q X
+hl : reparam (germ G) (halfInclusion false) = reparam (germ F0) DS028.doubleLeft
+hr : reparam (germ G) (halfInclusion true) = reparam (germ F1) DS028.doubleRight
+⊢ reparam (reparam (germ F1) DS028.doubleRight) DS028.atOneRight =
+    reparam (reparam (germ F1) DS028.doubleRight) DS028.atOneRight
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:162:8: error: Type mismatch
+  Eq.symm (reparam_comp ?m.593 ?m.594 ?m.595)
+has type
+  @reparam ?m.576 ?m.577 ?m.578 ?m.579 ?m.580 ?m.582 ?m.583 ?m.584 ?m.585 ?m.587 ?m.588 ?m.589 ?m.590 ?m.591 ?m.592
+      ?m.593 (ContinuousMap.comp ?m.594 ?m.595) =
+    reparam (reparam ?m.593 ?m.594) ?m.595
+but is expected to have type
+  @reparam E inst✝⁷ inst✝⁶ inst✝⁵ (P × ↑unitInterval) P M Q instTopologicalSpaceProd inst✝² inst✝⁴ inst✝³ inst✝¹ inst✝ X
+      (germ G) (DS028.atTime 1) =
+    reparam (reparam (germ G) (halfInclusion true)) DS028.atOneRight
+'LashofFormalPathConcat.exists_representative_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.exists_concat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.concat_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.concat_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.reverse_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.reverse_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.exists_join_of_common_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
