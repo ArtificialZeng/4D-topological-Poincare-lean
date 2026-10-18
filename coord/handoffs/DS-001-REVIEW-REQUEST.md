@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`697858da` (`TubeAssembly.lean` SHA256
-`81d9e1a26aac3852d22b1d95fa792eec04650d81f6b360b3ca51d2323eb8ba53`), **416 owned
-declarations** total (the 143 reviewed plus 273 added). The added proof commits are:
+`1802b405` (`TubeAssembly.lean` SHA256
+`5ba25952e2a1ab90034ca5b489b09da32ad134be41afac9350f0053f77658a0f`), **442 owned
+declarations** total (the 143 reviewed plus 299 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -56,6 +56,7 @@ declarations** total (the 143 reviewed plus 273 added). The added proof commits 
 | `d617e627` | `euclideanChartFamilyData`, `euclidean_p309_via_chartFamily` (Euclidean inhabitant of the chart-level data and its end-to-end instance) |
 | `86ce4865` | `twoSlabChartFamilyData`, `twoSlab_p309_via_chartFamily` (two-tube inhabitant of the chart-level data and its end-to-end instance) |
 | `697858da` | `halfspaceCoordinateOfChart_apply`, `TubeChart.ofChart_T/_D/_e`, `ChartFamilyData.toProducer_chart` (computation rules for the chart interface) |
+| `1802b405` | `bumpL`, `bumpR`, `bumpφ`, `bumpPush` and `disjoint_bumpPush_modelDisc` (bump push core for the ambient-isotopy strengthening; each-slice homeomorphism still open) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -115,8 +116,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T112020Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 416 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T112431Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 442 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

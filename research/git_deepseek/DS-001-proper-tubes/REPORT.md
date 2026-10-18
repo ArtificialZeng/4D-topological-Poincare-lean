@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Bump push for the ambient-isotopy strengthening (commit `PLACEHOLDER23`).**  The first part of the
+**Bump push for the ambient-isotopy strengthening (commit `1802b405`).**  The first part of the
 strengthening replacing the (non-surjective) axial compression is compiled: the taper clamps
 `bumpL`/`bumpR`, the profile `bumpφ` (`-t/3` on the disc interval `[7/8, 9/8]`, linear tapers,
 zero on `[0, 1/4]` and `[2, ∞)`), their continuity and values, the bounds

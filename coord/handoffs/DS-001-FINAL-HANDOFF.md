@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`697858da`**, source SHA256
-**`81d9e1a26aac3852d22b1d95fa792eec04650d81f6b360b3ca51d2323eb8ba53`**, **416 owned
+`LashofTubeAssembly`, proof HEAD **`1802b405`**, source SHA256
+**`5ba25952e2a1ab90034ca5b489b09da32ad134be41afac9350f0053f77658a0f`**, **442 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -91,10 +91,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**416 owned declarations** (public, private and generated), all transitive axioms exactly
+**442 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T112020Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112431Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
@@ -142,8 +142,12 @@ This is sufficient for the disc-omission conclusion (the time-one image misses t
 for the reviewed snapshot's stated contract, but consumers that need a genuine ambient
 isotopy must not rely on the current theorem.
 
-A concrete strengthening exists and is not implemented: replace the axial compression by a
-compactly supported **bump push** `s ↦ s + φ t s` with `φ = 0` on `[0, 1/4]`, `φ = -δ t` on
+A concrete strengthening is **under way**: the bump push core is compiled (taper clamps
+`bumpL`/`bumpR`, profile `bumpφ` equal to `-t/3` on the disc interval with linear tapers and
+zero on `[0, 1/4]` and `[2, ∞)`, the push `bumpPush`, collar fix, `bumpPush 0 = id`, and
+`disjoint_bumpPush_modelDisc`); the strict monotonicity/surjectivity of each slice is the next
+step. The plan: replace the axial compression by
+a compactly supported **bump push** `s ↦ s + φ t s` with `φ = 0` on `[0, 1/4]`, `φ = -δ t` on
 the disc interval `[7/8, 9/8]`, linear tapers in between and back to `0` at `2`, and
 `δ = 1/3`. Then `s + φ t s` is continuous, strictly increasing (slopes `1 - 8/15` and
 `1 + 8/21` on the tapers), fixes `[0, 1/4]`, maps `[0, ∞)` onto `[0, ∞)` (so each slice is a

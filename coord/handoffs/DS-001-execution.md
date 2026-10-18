@@ -1600,3 +1600,25 @@ fixes [0,1/4], maps [0,∞) onto [0,∞), preserves the open half-space, and mov
 (image first-coordinate range [13/24,19/24] disjoint from [7/8,9/8]). The per-tube pushes and
 the locally finite global pasting would then be homeomorphisms. **Not implemented**; recorded
 as the next strengthening obligation. No new Lean this round.
+
+## 59. Addendum 53 (round 53): bump push core (ambient-isotopy strengthening, part 1)
+
+Commit **`1802b405`** starts the strengthening from open embeddings to homeomorphisms:
+
+* `bumpL`/`bumpR`: taper clamps (`0`/`1` on the outer/inner intervals, linear between), with
+  continuity and their exact values at the breakpoints;
+* `bumpφ t s = -(t/3) * bumpL s * bumpR s`: `0` on `[0, 1/4]` and `[2, ∞)`, `-t/3` on the disc
+  interval `[7/8, 9/8]`, joint continuity, and the bounds `-t/3 ≤ bumpφ t s ≤ 0` for `t ≥ 0`;
+* `bumpPush k t p = (p.1 + bumpφ t p.1, p.2)`: joint continuity, collar fix (`p.1 ≤ 1/4`),
+  `bumpPush k 0 = id`;
+* `disjoint_bumpPush_modelDisc`: at `t = 1` the model disc is moved off itself (the image
+  first-coordinate lies in `[13/24, 19/24]`, disjoint from `[7/8, 9/8]`).
+
+Remaining for the strengthening: strict monotonicity of `s + bumpφ t s` on `[0, ∞)` (slopes
+`7/15` and `29/21` on the tapers) and surjectivity onto `[0, ∞)` (each slice a homeomorphism of
+the half-space), then the per-tube conjugation and the globally finite pasting as
+homeomorphisms.
+
+Records updated to proof HEAD `1802b405` (source SHA256
+`5ba25952e2a1ab90034ca5b489b09da32ad134be41afac9350f0053f77658a0f`, **442** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112431Z/`).
