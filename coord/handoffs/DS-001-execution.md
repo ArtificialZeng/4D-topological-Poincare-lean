@@ -3196,3 +3196,10 @@ Nonvac) in one pass: **26 owned declarations**, standard three axioms, receipt
 `coord/handoffs/DS-005-DS006-ACCEPTANCE-READY.md` with the artifact table, reproduction command,
 what it establishes, and the request to update the registry and route the formal gates.  No
 acceptance claimed.
+
+## 177. Addendum 171 (round 170): roadmap updated with DS-006 and the verified Newman input
+
+Updated `coord/handoffs/DS-001-ROADMAP-STATUS.md`: the Newman build is
+`VERIFIED_REFERENCE_BUILD` (Codex `399d9090`); DS-006 is complete (growth `a39d2080`,
+non-vacuity `b3f010ee`); the whole body re-verified on the verified prefix (26 declarations,
+receipt `DS-005-ACCEPT-READY/20261018T141451Z`) with the registry/gate request filed.

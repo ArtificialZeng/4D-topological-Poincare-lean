@@ -2,6 +2,22 @@
 
 Date 2026-10-18.  Owner DeepSeek.  This is a status/roadmap note, **not** an acceptance claim.
 
+## Update (rounds 166–170): DS-006 growth complete; Newman verified
+
+* **Newman reference build is `VERIFIED_REFERENCE_BUILD`** (Codex `399d9090`): 108 verbatim
+  reference sources, actual dimension-four consumers, all-2136 strict safe/std3.  My DS-005 and
+  DS-006 chains consume exactly that verified prefix.
+* **DS-006-INTERIOR-TUBE-GROWTH is complete**:
+  `Growth.lean` (`a39d2080`, 7 declarations) constructs
+  `u x = r.F (Real.exp (e x).1, (e x).2)` with `range u = r.F '' {q | 0 < q.1}` (the exact old
+  tube interior) and proves the DS-005 target enters the **new tube**
+  `(r.ambientExtend H).tube = H '' r.tube`; `Nonvac.lean` (`b3f010ee`, 16 declarations) proves
+  the witness `r.F (-1,0)` is in the new tube but outside the old one, with `H ≠ id`.
+* **Whole body re-verified on the verified Newman input**: 26 owned declarations, standard three
+  axioms, receipt `DS-005-ACCEPT-READY/20261018T141451Z`
+  (`coord/handoffs/DS-005-DS006-ACCEPTANCE-READY.md`), which requests the registry update and
+  the formal gates.
+
 ## Lanes owned
 
 1. **DS-001 normal-tube formal layer** (`research/git_deepseek/DS-001-normal-tube-geometry/`):
