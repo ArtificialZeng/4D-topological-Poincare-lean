@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T12:28:35.673691+00:00
+Updated: 2026-10-18T12:28:55.514527+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -61,6 +61,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-INSTANCE-3 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-K0-2 | claude | BLOCKED | Verification resource budget reached |
 | CL-005-KINKY-3 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-003-BOXCHART | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-BOXSHRINK-2 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-RELSTAR-3 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 17.
 

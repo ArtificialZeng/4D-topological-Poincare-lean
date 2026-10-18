@@ -872388,6 +872388,207 @@
       },
       "updated_at": "2026-10-18T11:24:34.850042+00:00",
       "auto_unblock": true
+    },
+    "CL-003-BOXCHART": {
+      "id": "CL-003-BOXCHART",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "namespace Poincare4D.BingShrinking\n-- Z X : Type*, [TopologicalSpace Z] [TopologicalSpace X] [T2Space X] [Nonempty Z], e : Z → X, he : IsOpenEmbedding e\ndef transportFun (he : IsOpenEmbedding e) (h : Z → Z) (x : X) : X        -- e (h (e⁻¹ x)) on range e, x elsewhere\ntheorem transportFun_apply_e (z : Z) : transportFun he h (e z) = e (h z)\ntheorem transportFun_apply_of_notMem (hx : x ∉ range e) : transportFun he h x = x\ntheorem transportFun_apply_of_notMem_image (hid : ∀ z, z ∉ K → h z = z) (hx : x ∉ e '' K) : transportFun he h x = x\ntheorem continuous_transportFun (hh : Continuous h) (hK : IsCompact K) (hid : ∀ z, z ∉ K → h z = z) :\n    Continuous (transportFun he h)\ntheorem Homeomorph.symm_apply_of_notMem (h : Z ≃ₜ Z) (hid : ∀ z, z ∉ K → h z = z) (hz : z ∉ K) : h.symm z = z\ntheorem Topology.IsOpenEmbedding.exists_transport (he : IsOpenEmbedding e) (h : Z ≃ₜ Z) (hK : IsCompact K)\n    (hid : ∀ z, z ∉ K → h z = z) :\n    ∃ H : X ≃ₜ X, (∀ z, H (e z) = e (h z)) ∧ ∀ x, x ∉ e '' K → H x = x\n\n-- X : Type*, [TopologicalSpace X]\ntheorem exists_homeomorph_of_pairwise_disjoint_supports {n : ℕ} (B : Fin n → Set X) (H : Fin n → X ≃ₜ X)\n    (hB : Pairwise fun k k' => Disjoint (B k) (B k')) (hmaps : ∀ k, ∀ x ∈ B k, H k x ∈ B k)\n    (hid : ∀ k, ∀ x, x ∉ B k → H k x = x) :\n    ∃ G : X ≃ₜ X, (∀ k, ∀ x ∈ B k, G x = H k x) ∧ ∀ x, (∀ k, x ∉ B k) → G x = x\n\nstructure BoxChart (X : Type*) [TopologicalSpace X] where\n  e : Ambient → X\n  isOpenEmbedding : IsOpenEmbedding e\n  θ₀ : Real.Angle\n  R₁ R₂ : ℝ\n  hR₁ : 0 < R₁\n  hR₁π : R₁ < π\n  hR₂ : 0 < R₂\n\nnamespace BoxChart  -- X : Type*, [MetricSpace X], c : BoxChart X\ndef modelBox (r : ℝ) : Set Ambient := {p | boxNorm c.θ₀ c.R₁ c.R₂ p ≤ r}\ndef closedBox : Set X := c.e '' c.modelBox 1\ndef halfBox : Set X := c.e '' c.modelBox (1 / 2)\ntheorem halfBox_subset_closedBox : c.halfBox ⊆ c.closedBox\ntheorem isCompact_closedBox : IsCompact c.closedBox\ntheorem isConnected_closedBox : IsConnected c.closedBox\ntheorem exists_shrink (hε : 0 < ε) :\n    ∃ H : X ≃ₜ X, (∀ x, x ∉ c.closedBox → H x = x) ∧ (∀ x ∈ c.closedBox, H x ∈ c.closedBox) ∧\n      ∀ x ∈ c.halfBox, ∀ x' ∈ c.halfBox, dist (H x) (H x') < ε\nend BoxChart\n\n/-- box-chart criterion with a preliminary move `g` (Freedman's isotopy of Addendum B) -/\ntheorem shrinksInside_of_boxCharts_of_move {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hT : ∀ i, ∃ (g : X ≃ₜ X) (n : ℕ) (c : Fin n → BoxChart X),\n      (∀ x ∈ A, g x = x) ∧ (∀ x, x ∉ T i → g x = x) ∧ (∀ x ∈ T i, g x ∈ connectedComponentIn (T i) x) ∧\n      (∀ k, (c k).closedBox ⊆ T i) ∧ (∀ k, Disjoint (c k).closedBox A) ∧\n      (Pairwise fun k k' => Disjoint (c k).closedBox (c k').closedBox) ∧\n      ∀ x ∈ T (i + 1), ∃ k, g '' connectedComponentIn (T (i + 1)) x ⊆ (c k).halfBox) :\n    ShrinksInside T A\n\n/-- box-chart criterion, no preliminary move (`g = id`) -/\ntheorem shrinksInside_of_boxCharts {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hT : ∀ i, ∃ (n : ℕ) (c : Fin n → BoxChart X),\n      (∀ k, (c k).closedBox ⊆ T i) ∧ (∀ k, Disjoint (c k).closedBox A) ∧\n      (Pairwise fun k k' => Disjoint (c k).closedBox (c k').closedBox) ∧\n      ∀ x ∈ T (i + 1), ∃ k, connectedComponentIn (T (i + 1)) x ⊆ (c k).halfBox) :\n    ShrinksInside T A\n",
+      "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms h = T∘L, 'lift' then 'twist', supported in T_i × R and tapered to the identity near ∂T_i), Addendum B (p. 423–424: after thickening, the defining sequence consists of 4-dimensional solid tori with T_{i+1} ⊂ interior T_i null isotopic — 'homotopy implies isotopy for 1-complexes in 4-manifolds' — 'so T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'), Addendum D (p. 424: the §6 decomposition has a defining sequence of disjoint unions of 4-dimensional solid tori, each null homotopic in its containing one; 'the discussion of Addendum B applies'). This file is the formal shape of 'may be shrunk small inside T_i, now the BSC applies': (1) IsOpenEmbedding.exists_transport carries a compactly supported homeomorphism of the standard model along a chart (open embedding into a Hausdorff space) — e∘h∘e⁻¹ on range e, identity elsewhere, continuity on the open cover {range e, (e '' K)ᶜ}; (2) finitely many disjointly supported homeomorphisms compose (induction on Fin n); (3) BoxChart X = open embedding of Ambient = S¹×ℝ×ℂ plus a box with 0 < R₁ < π, 0 < R₂, closedBox/halfBox its images; BoxChart.exists_shrink transports boxShrink with l below the Heine–Cantor modulus of e on the compact closed box, giving a homeomorphism supported in closedBox, preserving it, making halfBox ε-small; (4) shrinksInside_of_boxCharts_of_move: if for each stage i a homeomorphism g supported in T i (identity on A, moving points of T i within their components — the end of Addendum B's isotopy) carries each component of T (i+1) into the half-box of one of finitely many pairwise disjoint box charts whose closed boxes lie in T i and miss A, then ShrinksInside T A (DefiningSequence, CL-003-RELNULL-2), hence NearHomeomorphismRel through nearHomeomorphismRel_of_definingSequence; shrinksInside_of_boxCharts is the case g = id. The geometric content of Addendum B (constructing g for a null-isotopic 4-dimensional solid torus) is NOT proved here; it is the isolated input for the next task (CL-003-UNCLASP on the standard model, explicit lift-and-twist homeomorphisms). Finiteness of the chart family per stage is essential (infinitely many disjoint boxes give a possibly discontinuous combined map). No compactness of X is needed here.",
+      "dependencies": [
+        "CL-003-BOXSHRINK-2",
+        "CL-003-RELNULL-2",
+        "CL-003-TWISTS"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-BOXCHART/",
+        "coord/tasks/CL-003-BOXCHART.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "research/git_claude/shrinking/RelativeBing.lean",
+        "research/git_claude/shrinking/DefiningSequence.lean",
+        "research/git_claude/shrinking/BoxChartShrinking.lean",
+        "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean"
+      ],
+      "candidate_sha": "1671775c27610b152263db8bf3247efbebfe0959",
+      "base_sha": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "b6a96c0686443c550e1c3fadbd684af59e70363b21712f8d0cb751dc4a568ef3",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+          "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+          "research/git_claude/shrinking/BoxChartShrinking.lean": "896556d2b64c3099938b54398451829396a03db5296f90371ed41ac0aef86d12",
+          "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean": "5aba220fe9358a8c7dca9edc6a62938222180a03752a06beb70d1dd554a69252"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+          "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+          "research/git_claude/shrinking/BoxChartShrinking.lean": "8b6d1fbb4a662f4ac214e1210add9d667d2861f1",
+          "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean": "e07835173e6c4283ebb5f21127a1ba7a9ecfe87f"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+        "path": "coord/orchestrator/inbox/CL-003-BOXCHART.json",
+        "inbox_blob": "8061ed4ae14fd354bba4ec5dab0fd032bd85d83a",
+        "receipt_key": "3623b7adb1979618d0c3d30017c6f892205218058459d24f9c4a53bbe604edf5"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-003-BOXSHRINK-2": {
+      "id": "CL-003-BOXSHRINK-2",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def profile (l r : ℝ) : ℝ                 -- l·r on [0, 1/2], linear from (1/2, l/2) to (1, 1), r beyond\ndef scale (l r : ℝ) : ℝ                   -- profile l r / r, in a form continuous on ℝ\ndef profileInv (l r : ℝ) : ℝ\ndef scaleInv (l r : ℝ) : ℝ\ntheorem scale_mul {r : ℝ} (hr : 0 ≤ r) : scale l r * r = profile l r\ntheorem profile_le_self (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) : profile l r ≤ r\ntheorem scaleInv_profile_mul_scale (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scaleInv l (profile l r) * scale l r = 1\ntheorem scale_profileInv_mul_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scale l (profileInv l r) * scaleInv l r = 1\ntheorem continuous_scale : Continuous (scale l)\ntheorem continuous_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) : Continuous (scaleInv l)\n\ntheorem norm_angle_eq_abs_toReal (φ : Real.Angle) : ‖φ‖ = |φ.toReal|\ntheorem continuousAt_toReal {θ : Real.Angle} (h : θ ≠ π) : ContinuousAt Real.Angle.toReal θ\n\nvariable (θ₀ : Real.Angle) {R₁ R₂ : ℝ}\ndef lift (p : Ambient) : ℝ := (p.1 - θ₀).toReal\ndef boxNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (‖p.2‖ / R₂)\ntheorem dist_center_le (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (p : Ambient) :\n    dist p (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * boxNorm θ₀ R₁ R₂ p\ndef boxMap (l : ℝ) (p : Ambient) : Ambient      -- (θ₀ + ↑(scale l (boxNorm p) * lift p), scale l (boxNorm p) • p.2)\ndef boxMapInv (l : ℝ) (p : Ambient) : Ambient   -- the same with scaleInv\n\n/-- the box shrink; `0 < R₂` is a binder: it is part of the specification (geometric support), not of the formulas -/\ndef boxShrink (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient\n-- below `hR₁ : 0 < R₁`, `hR₁π : R₁ < π`, `hR₂ : 0 < R₂`, `hl : 0 < l`, `hl1 : l ≤ 1`, `p : Ambient`\ntheorem boxShrink_apply (p) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = boxMap θ₀ R₁ R₂ l p\ntheorem boxShrink_apply_of_notMem_box (h : ¬ (‖p.1 - θ₀‖ < R₁ ∧ ‖p.2‖ < R₂)) :\n    boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = p\ntheorem boxShrink_apply_of_one_le (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = p\ntheorem boxNorm_boxShrink (p) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) = profile l (boxNorm θ₀ R₁ R₂ p)\ntheorem boxNorm_boxShrink_le_one (hp : boxNorm θ₀ R₁ R₂ p ≤ 1) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) ≤ 1\ntheorem boxNorm_boxShrink_le_of_le_half (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) ≤ l / 2\ntheorem norm_snd_boxShrink_le (p) : ‖(boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p).2‖ ≤ ‖p.2‖\ntheorem boxShrink_mem_solidTorus (hp : p ∈ solidTorus r) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p ∈ solidTorus r\ntheorem dist_boxShrink_center_le (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    dist (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * (l / 2)\n\ntheorem isCompact_closedBox (hR₂ : 0 < R₂) : IsCompact {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1}\ntheorem closedBox_eq_prod (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) :\n    {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1} = {φ : Real.Angle | ‖φ - θ₀‖ ≤ R₁} ×ˢ closedBall (0 : ℝ × ℂ) R₂\ntheorem closedArc_eq_image (hR₁π : R₁ < π) :\n    {φ : Real.Angle | ‖φ - θ₀‖ ≤ R₁} = (fun t : ℝ => θ₀ + (t : Real.Angle)) '' Icc (-R₁) R₁\ntheorem isConnected_closedBox (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) :\n    IsConnected {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1}\n",
+      "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms 'tapered continuously … to the identity near ∂T_i') and Addendum B (p. 424: 'T_{i+1} may be shrunk small inside T_i'): the final move of every shrinking is a radial contraction inside a chart (standard, not a numbered statement). Resubmission of CL-003-BOXSHRINK (05c6b21f, NEEDS_HUMAN) after Codex's specification review, accepted: the geometric support claim needs R₂ > 0 (counterexample θ₀=0, R₁=1, R₂=0, l=1/2, p=(0,(1,0)): x/0=0 makes boxNorm p = 0 and boxShrink p ≠ p although the box is empty). Fix: 0 < R₂ is a binder of boxShrink (hR₁ hR₁π hR₂ hl hl1), and the support is stated geometrically — boxShrink_apply_of_notMem_box: identity outside the open box {‖θ−θ₀‖ < R₁ ∧ ‖y‖ < R₂}. Standard Whitehead model programme on Ambient = S¹×ℝ×ℂ: boxShrink scales towards (θ₀, 0) by the piecewise-linear factor scale l (boxNorm p) — l on the inner half-box, linearly tapered to 1 at the box boundary, 1 outside — with explicit PL inverse; the circle coordinate is handled by the lift Real.Angle.toReal, continuous away from π (AddCircle.continuousAt_equivIoc); at the antipode the box norm exceeds 1 and the map is locally the identity. Consequences: identity outside the box, closed box {boxNorm ≤ 1} mapped into itself, inner half-box carried into the box of norm l/2 (image diameter ≤ l·max R₁ R₂), fibre norm never increased (solid tori preserved); the closed box is compact and connected (product of a closed arc of length 2R₁ < 2π with a closed ball). Consumer: CL-003-BOXCHART (transport along an open embedding; finitely many disjoint box charts per stage ⇒ ShrinksInside), then CL-003-UNCLASP. No Whitehead curve is involved.",
+      "dependencies": [
+        "CL-003-TWISTS"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-BOXSHRINK-2/",
+        "coord/tasks/CL-003-BOXSHRINK-2.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean"
+      ],
+      "candidate_sha": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "base_sha": "f123baf6950b28087061b40a26c4d7c337036950",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "46f1e5c032d5cc23c962eccd2d8b1884dc74ff6a70559d83d91464f2ee6a3088",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+          "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean": "883e2d8250dfa2d7a91a1ff18d74b3cb97854c59"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+        "path": "coord/orchestrator/inbox/CL-003-BOXSHRINK-2.json",
+        "inbox_blob": "89d86b12d828040eaaf4801d6cb9105bb3bfa09e",
+        "receipt_key": "dd854d7180d33975a0c2ce4a54e1608a253c3b54ebe735c2fa819a65c0d9bf41"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-003-RELSTAR-3": {
+      "id": "CL-003-RELSTAR-3",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\ntheorem FibreLocallyShrinkable.rel_of_disjoint {π : X → Y} {y : Y} (h : FibreLocallyShrinkable π y)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y}) A) : FibreLocallyShrinkableRel π y A\n\ntheorem fibreLocallyShrinkableRel_of_subsingleton (π : X → Y) (y : Y) (hs : (π ⁻¹' {y}).Subsingleton)\n    (A : Set X) : FibreLocallyShrinkableRel π y A\n\n/-- image of the closed unit ball under an open embedding of ℝ⁴ (type III element `D' × D'`, p. 426) -/\ndef IsFlatFourCell {X : Type*} [TopologicalSpace X] (C : Set X) : Prop := IsFlatCellOf (univ : Set E4) C\ntheorem IsFlatFourCell.nonempty_starLikeChart {X : Type*} [TopologicalSpace X] {C : Set X}\n    (hC : IsFlatFourCell C) : Nonempty (StarLikeChart C)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\n/-- Theorem 7.2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_starLike\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y})))\n    {A : Set X} (hA : IsClosed A) (hdisj : ∀ y, (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_starLike (hsurj : Surjective π) (hnull …) (hstar …)\n    {A : Set X} (hA : IsClosed A) (hdisj …) : NearHomeomorphismRel π A\n\n/-- §8 Step 2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_flatTwoCells (hnull …)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) {A : Set X} (hA) (hdisj …) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_flatTwoCells (hsurj) (hnull …) (hflat …) {A} (hA) (hdisj …) :\n    NearHomeomorphismRel π A\n\n/-- the type III element, relative to the attaching region -/\ntheorem nearHomeomorphismRel_of_single_flatFourCell (hsurj : Surjective π) {y₀ : Y}\n    (hcell : IsFlatFourCell (π ⁻¹' {y₀})) (hsing : ∀ y, y ≠ y₀ → (π ⁻¹' {y}).Subsingleton)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y₀}) A) : NearHomeomorphismRel π A\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-003-RELSTAR (06fc9d31; Codex PASS), dependency re-pointed to CL-003-RELNULL-2. Freedman 1982 §8 pp. 426–431 (Step 2 p. 427: 'apply Theorem 7.2 to conclude that α₂ is ABH'; Step 3 p. 431: 'apply Theorem 7.2 to approximate α₃ … type II elements were countable null'; p. 431: 'we have really proved the analogous relative boundary statement'; p. 426: the type III element D'×D' is a smooth 4-cell whose collapse is ABH 'since its only nondegenerate preimage is cellular'), Theorem 7.2 p. 417, Lemma 7.1 pp. 418–419. Theorem 7.2 in relative form (compact, constant ε): if every nondegenerate fibre of a countable-null decomposition is star-like equivalent and disjoint from the closed set A, the quotient map is approximable by homeomorphisms agreeing with it on A. Proof: Lemma 7.1's local shrinking homeomorphism is supported in any prescribed neighbourhood U of the fibre, so U ∩ Aᶜ makes it the identity on A (FibreLocallyShrinkable.rel_of_disjoint); singleton fibres, including points of A, use the identity; then the relative countable-null induction (CL-003-RELNULL-2) and the relative Bing criterion (CL-003-RELATIVE). Flat 2-cell version (§8 Step 2 producer). IsFlatFourCell = IsFlatCellOf univ: flat 4-cells are star-like equivalent via the polar chart (CL-004-STARCELL), giving the type III element relative to the attaching region (nearHomeomorphismRel_of_single_flatFourCell; LargeFiberValues ⊆ {y₀} since all other fibres are points). Not proved: the geometric inputs hstar for the Q_i (Theorem 7.4 Addenda C/E, mapping cylinders), hflat for the α₁(d_i) (Lemma 8.1 and §6 nullity/flatness), and Step 1's ShrinksInside. Consumers: the Theorem 8.1 assembly (Steps 2, 3, type III), together with nearHomeomorphismRel_of_definingSequence (Step 1) and NearHomeomorphismRel.comp (Fact 7.1). Assembly resubmission of CL-003-RELSTAR-2 (8b69178a, Codex PASS): RELSTAR-2 depended on CL-003-RELNULL-3, which became redundant when integration assembled CL-003-RELNULL-2 as file snapshots (d019a754); this candidate depends on the MERGED RELNULL-2 and adds only NullStarLikeRel.lean, byte-identical.",
+      "dependencies": [
+        "CL-003-STARLIKE",
+        "CL-004-STARCELL",
+        "CL-004-FLATSHRINK",
+        "CL-003-RELATIVE",
+        "CL-003-RELNULL-2"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-RELSTAR-3/",
+        "coord/tasks/CL-003-RELSTAR-3.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "research/git_claude/shrinking/RelativeBing.lean",
+        "research/git_claude/shrinking/NullShrinkingRel.lean",
+        "research/git_claude/shrinking/MetricCone.lean",
+        "research/git_claude/shrinking/StarLike.lean",
+        "research/git_claude/shrinking/StarLikeChart.lean",
+        "research/git_claude/shrinking/RadialPL.lean",
+        "research/git_claude/shrinking/StarLikeLevels.lean",
+        "research/git_claude/shrinking/StarLikeShrinking.lean",
+        "research/git_claude/shrinking/ConePolar.lean",
+        "research/git_claude/shrinking/FlatCellStar.lean",
+        "research/git_claude/shrinking/FlatCellShrinking.lean",
+        "research/git_claude/shrinking/NullStarLikeRel.lean",
+        "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean"
+      ],
+      "candidate_sha": "8613c5a0eb8c3149c9d2a581632d484376c376de",
+      "base_sha": "1671775c27610b152263db8bf3247efbebfe0959",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "11aa37eae364d9764de710fe22d0a2c7a4cb7c996562f2612cfc7740a7363635",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+          "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+          "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+          "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+          "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+          "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+          "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+          "research/git_claude/shrinking/NullStarLikeRel.lean": "894ab9ca26368f2c9f05a8187843af44b549c18e378cb95c4ed4dc853e4484a2",
+          "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean": "9a36ccd6d19130a693ac18a1d164b46881154ee5f6375ee69cefbc49c0a52e1f"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+          "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+          "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+          "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+          "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+          "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+          "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+          "research/git_claude/shrinking/NullStarLikeRel.lean": "2ee7c2836a17a2ca2c0e2c9e9277b77ac44c6e54",
+          "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean": "919b362bbe49373120197014884c8e6233184ca5"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+        "path": "coord/orchestrator/inbox/CL-003-RELSTAR-3.json",
+        "inbox_blob": "c64ccccd2684fef0399170bee3df37a35c87d4e3",
+        "receipt_key": "565c16465140b44e0fdcb5145f5785ccf00dd503a2aacf172c0703698f4c3ea3"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -874793,6 +874994,48 @@
       "at": "2026-10-18T12:28:35.209016+00:00",
       "kind": "hard_geometric_takeover_started",
       "task": "CX-POLYGONAL-CORNER-STRAIGHTENING"
+    },
+    {
+      "at": "2026-10-18T12:28:49.387628+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-BOXCHART"
+    },
+    {
+      "at": "2026-10-18T12:28:49.388122+00:00",
+      "kind": "git_intake",
+      "receipt": "3623b7adb1979618d0c3d30017c6f892205218058459d24f9c4a53bbe604edf5",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-BOXCHART",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T12:28:50.653430+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-BOXSHRINK-2"
+    },
+    {
+      "at": "2026-10-18T12:28:50.653498+00:00",
+      "kind": "git_intake",
+      "receipt": "dd854d7180d33975a0c2ce4a54e1608a253c3b54ebe735c2fa819a65c0d9bf41",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-BOXSHRINK-2",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T12:28:53.594022+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-RELSTAR-3"
+    },
+    {
+      "at": "2026-10-18T12:28:53.594113+00:00",
+      "kind": "git_intake",
+      "receipt": "565c16465140b44e0fdcb5145f5785ccf00dd503a2aacf172c0703698f4c3ea3",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-RELSTAR-3",
+      "reason": null
     }
   ],
   "milestones": [
@@ -875286,7 +875529,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:28:35.209019+00:00",
+  "updated_at": "2026-10-18T12:28:53.771692+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876219,6 +876462,115 @@
       "status": "REJECTED",
       "reason": "candidate changes outside allowed scope",
       "duplicate_seen": true
+    },
+    "3623b7adb1979618d0c3d30017c6f892205218058459d24f9c4a53bbe604edf5": {
+      "at": "2026-10-18T12:28:49.388108+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "path": "coord/orchestrator/inbox/CL-003-BOXCHART.json",
+      "inbox_blob": "8061ed4ae14fd354bba4ec5dab0fd032bd85d83a",
+      "task_id": "CL-003-BOXCHART",
+      "status": "SUBMITTED",
+      "candidate_sha": "1671775c27610b152263db8bf3247efbebfe0959",
+      "base_sha": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "contract_sha256": "b6a96c0686443c550e1c3fadbd684af59e70363b21712f8d0cb751dc4a568ef3",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+        "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+        "research/git_claude/shrinking/BoxChartShrinking.lean": "896556d2b64c3099938b54398451829396a03db5296f90371ed41ac0aef86d12",
+        "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean": "5aba220fe9358a8c7dca9edc6a62938222180a03752a06beb70d1dd554a69252"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+        "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+        "research/git_claude/shrinking/BoxChartShrinking.lean": "8b6d1fbb4a662f4ac214e1210add9d667d2861f1",
+        "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean": "e07835173e6c4283ebb5f21127a1ba7a9ecfe87f"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "dd854d7180d33975a0c2ce4a54e1608a253c3b54ebe735c2fa819a65c0d9bf41": {
+      "at": "2026-10-18T12:28:50.653486+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "path": "coord/orchestrator/inbox/CL-003-BOXSHRINK-2.json",
+      "inbox_blob": "89d86b12d828040eaaf4801d6cb9105bb3bfa09e",
+      "task_id": "CL-003-BOXSHRINK-2",
+      "status": "SUBMITTED",
+      "candidate_sha": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "base_sha": "f123baf6950b28087061b40a26c4d7c337036950",
+      "contract_sha256": "46f1e5c032d5cc23c962eccd2d8b1884dc74ff6a70559d83d91464f2ee6a3088",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+        "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+        "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean": "883e2d8250dfa2d7a91a1ff18d74b3cb97854c59"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "565c16465140b44e0fdcb5145f5785ccf00dd503a2aacf172c0703698f4c3ea3": {
+      "at": "2026-10-18T12:28:53.594091+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "path": "coord/orchestrator/inbox/CL-003-RELSTAR-3.json",
+      "inbox_blob": "c64ccccd2684fef0399170bee3df37a35c87d4e3",
+      "task_id": "CL-003-RELSTAR-3",
+      "status": "SUBMITTED",
+      "candidate_sha": "8613c5a0eb8c3149c9d2a581632d484376c376de",
+      "base_sha": "1671775c27610b152263db8bf3247efbebfe0959",
+      "contract_sha256": "11aa37eae364d9764de710fe22d0a2c7a4cb7c996562f2612cfc7740a7363635",
+      "source_sha256": {
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+        "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+        "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+        "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+        "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+        "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+        "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+        "research/git_claude/shrinking/NullStarLikeRel.lean": "894ab9ca26368f2c9f05a8187843af44b549c18e378cb95c4ed4dc853e4484a2",
+        "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean": "9a36ccd6d19130a693ac18a1d164b46881154ee5f6375ee69cefbc49c0a52e1f"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+        "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+        "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+        "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+        "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+        "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+        "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+        "research/git_claude/shrinking/NullStarLikeRel.lean": "2ee7c2836a17a2ca2c0e2c9e9277b77ac44c6e54",
+        "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean": "919b362bbe49373120197014884c8e6233184ca5"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
