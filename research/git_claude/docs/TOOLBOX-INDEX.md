@@ -25,9 +25,10 @@ gate. Semantic PASS is *not* kernel verification; see Codex's audit `research/gi
 | `Unclasp.lean` | CL-003-UNCLASP (`8c9deab1`) | `whiteheadLoop`, `unclaspTwist/Shear/Shrink/Move`, `exists_unclasp_tube` (Addendum B on the model) | ✓ | PASS | MERGED |
 | `StandardStages.lean` | CL-003-STDSTAGES (`82ff733a`) | `OpenPartialHomeomorph.exists_transport'`, `PartialBoxChart`, `shrinksInside_of_standardWhiteheadStages` (Addenda B/D, standard inclusions) | ✓ | PASS | MERGED |
 | `FlatPersistence.lean` | CL-003-FLATPERSIST (`d3318ff3`) | `NearHomeomorphismRel.image_flat/_flatTwoCell/_flatFourCell` (Lemma 8.1 interface) | ✓ | PASS | MERGED |
-| `Stagewise.lean` | CL-003-STAGEWISE (`89d41817`) | `shrinksInside_of_stagewise[_ball]`: per-stage moves with `ρ k → 0` | ✓ | review pending | — |
-| `ScaleJoint.lean`, `FibreContraction.lean`, `CircleContraction.lean` | CL-003-CONTRACT (`14ed1681`) | joint continuity of the PL profile family; `fibreContraction`, `circleContraction` with variable factor (disk-fixing moves of Diagram 8.2) | ✓ | review pending | — |
-| `RelUnclasp.lean` | CL-003-RELUNCLASP (compiling) | `dPlane`, `exists_unclasp_rel`: relative unclasping fixing the transverse plane through `z₀ ∈ P` | — | — | — |
+| `Stagewise.lean` | CL-003-STAGEWISE (`89d41817`) | `shrinksInside_of_stagewise[_ball]`: per-stage moves with `ρ k → 0` | ✓ | PASS | pending |
+| `ScaleJoint.lean`, `FibreContraction.lean`, `CircleContraction.lean` | CL-003-CONTRACT (`14ed1681`) | joint continuity of the PL profile family; `fibreContraction`, `circleContraction` with variable factor (disk-fixing moves of Diagram 8.2) | ✓ | PASS | kernel VERIFIED |
+| `RelUnclasp.lean` | CL-003-RELUNCLASP (`e6a216da`) | `dPlane`, `exists_unclasp_rel`: relative unclasping fixing the transverse plane through `z₀ ∈ P` (Diagram 8.2 on the model) | ✓ | review pending | — |
+| `RelStandardStages.lean` | CL-003-RELSTAGES (`710e1736`) | `shrinksInside_rel_of_standardWhiteheadStages`: Lemma 8.1's shrinking for standard inclusions (charted plane fixed, radii → 0, equicontinuity) | ✓ | review pending | — |
 
 Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, MERGED),
 `TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, MERGED), `TowerConsumerKinky.lean` (CL-005-KINKY-3
