@@ -3178,3 +3178,11 @@ injectivity), and `growth_nonidentity` — the produced H fixes the compact inte
 concrete edge-complex target into the **new tube**, has compact moved closure, the witness
 `r.F (-1,0)` is in the new tube but outside the old one, and `H ≠ id`.  The DS-006 contract
 (growth + non-vacuity) is now fully compiled.
+
+## 175. Addendum 169 (round 168): DS-006 chain verified + proof record filed
+
+Fresh end-to-end chain (Growth → Nonvac): 23 owned declarations, standard three axioms, receipt
+`DS-006-CHAIN-VERIFY/20261018T141410Z`.  Filed the proof record
+`coord/handoffs/DS-006-TO-CODEX.md` (proof commits, receipts, exact statements, construction,
+dependency commits, reproduction command, boundaries) and the task file
+`coord/tasks/DS-006-INTERIOR-TUBE-GROWTH.md` in my branch.  No acceptance claimed; DS-005 frozen.
