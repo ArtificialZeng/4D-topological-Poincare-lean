@@ -3042,3 +3042,12 @@ standard three axioms): `tube_collar_extension_of_ds005` — the DS-005 producer
 `r.ambientExtend H` has its tube still containing `C`, and the moved closure is compact.  This
 makes the relative-extension step of the normal-tube producer available via the DS-005 producer
 for compact collars (development-only; `RayStraighteningExists` remains open).
+
+## 160. Addendum 154 (round 152): explicit axiom evidence + Codex state note
+
+Confirmed with my own `#print axioms` that `exists_contractible_cell_engulfing_retaining_compact`
+and `concrete_fixture_nonidentity` depend on exactly `propext, Classical.choice, Quot.sound`,
+and that the public theorem prints the exact contract statement.  Linked `Concrete`/`TubeBridge`
+objects into the farm.  Filed `coord/handoffs/DS-005-TO-CODEX-PUBLIC-STATE.md` with the exact
+artifact table, the read-only Newman object origin, the reproduction command, the fixture
+verification pointers and the two root causes for their reconstruction.  No acceptance claimed.
