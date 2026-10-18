@@ -872839,8 +872839,8 @@
     "CL-003-STDSTAGES": {
       "id": "CL-003-STDSTAGES",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "-- Z X : Type*, [TopologicalSpace Z] [TopologicalSpace X] [T2Space X]\ntheorem OpenPartialHomeomorph.exists_transport' (e : OpenPartialHomeomorph Z X) (h : Z ≃ₜ Z) {K : Set Z}\n    (hK : IsCompact K) (hKs : K ⊆ e.source) (hid : ∀ z, z ∉ K → h z = z) (hinv : ∀ z ∈ K, h z ∈ K) :\n    ∃ H : X ≃ₜ X, (∀ z ∈ e.source, H (e z) = e (h z)) ∧ ∀ x, x ∉ e '' K → H x = x\n\nstructure PartialBoxChart (X : Type*) [TopologicalSpace X] where\n  e : OpenPartialHomeomorph Ambient X\n  θ₀ : Real.Angle;  R₁ R₂ : ℝ;  hR₁ : 0 < R₁;  hR₁π : R₁ < π;  hR₂ : 0 < R₂\n  box_subset : {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1} ⊆ e.source\nnamespace PartialBoxChart  -- X : Type*, [MetricSpace X], c : PartialBoxChart X\ndef modelBox (r : ℝ) : Set Ambient := {p | boxNorm c.θ₀ c.R₁ c.R₂ p ≤ r}\ndef closedBox : Set X := c.e '' c.modelBox 1;   def halfBox : Set X := c.e '' c.modelBox (1 / 2)\ntheorem halfBox_subset_closedBox, isCompact_closedBox, isConnected_closedBox\ntheorem exists_shrink (hε : 0 < ε) : ∃ H : X ≃ₜ X, (∀ x, x ∉ c.closedBox → H x = x) ∧\n    (∀ x ∈ c.closedBox, H x ∈ c.closedBox) ∧ ∀ x ∈ c.halfBox, ∀ x' ∈ c.halfBox, dist (H x) (H x') < ε\nend PartialBoxChart\n\ntheorem shrinksInside_of_partialBoxCharts_of_move {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hT : ∀ i, ∃ (g : X ≃ₜ X) (n : ℕ) (c : Fin n → PartialBoxChart X),\n      (∀ x ∈ A, g x = x) ∧ (∀ x, x ∉ T i → g x = x) ∧ (∀ x ∈ T i, g x ∈ connectedComponentIn (T i) x) ∧\n      (∀ k, (c k).closedBox ⊆ T i) ∧ (∀ k, Disjoint (c k).closedBox A) ∧\n      (Pairwise fun k k' => Disjoint (c k).closedBox (c k').closedBox) ∧\n      ∀ x ∈ T (i + 1), ∃ k, g '' connectedComponentIn (T (i + 1)) x ⊆ (c k).halfBox) :\n    ShrinksInside T A\n\nnamespace Whitehead\ndef unclaspK : ℕ;  def unclaspRadius : ℝ            -- chosen from `exists_unclasp_tube`\ntheorem unclaspRadius_spec : 0 < unclaspRadius ∧ whiteheadTube unclaspRadius ⊆ solidTorus 1 ∧\n    ∀ p ∈ whiteheadTube unclaspRadius, boxNorm θ₀ R₁ R₂ (unclaspMove unclaspK p) ≤ 1 / 2\ndef standardTube : Set Ambient := whiteheadTube unclaspRadius      -- the standard clasped tube\ntheorem standardTube_subset : standardTube ⊆ solidTorus 1\ntheorem whiteheadLoop_subset_standardTube : whiteheadLoop ⊆ standardTube\ntheorem boxNorm_unclaspMove_le_half (hp : p ∈ standardTube) : boxNorm θ₀ R₁ R₂ (unclaspMove unclaspK p) ≤ 1 / 2\ntheorem solidTorus_mono (h : r ≤ r') : solidTorus r ⊆ solidTorus r'\ntheorem closedBox_subset_solidTorus (hp : boxNorm θ₀ R₁ R₂ p ≤ 1) : p ∈ solidTorus (7 / 8)\ndef standardChart (φ : OpenPartialHomeomorph Ambient X) (hφ : solidTorus 1 ⊆ φ.source) : PartialBoxChart X\nend Whitehead\n\n/-- Addenda B and D for standard inclusions -/\ntheorem shrinksInside_of_standardWhiteheadStages {X : Type*} [MetricSpace X] {T : ℕ → Set X}\n    (hT : ∀ i, ∃ (n : ℕ) (φ : Fin n → OpenPartialHomeomorph Ambient X),\n      (∀ k, solidTorus 1 ⊆ (φ k).source) ∧ (∀ k, φ k '' solidTorus 1 ⊆ T i) ∧\n      (Pairwise fun k k' => Disjoint (φ k '' solidTorus 1) (φ k' '' solidTorus 1)) ∧\n      ∀ x ∈ T (i + 1), ∃ k, connectedComponentIn (T (i + 1)) x ⊆ φ k '' standardTube) :\n    ShrinksInside T ∅\n",
       "mathematical_source": "Freedman 1982 Theorem 7.4 Addendum D (p. 424: 'S has a defining sequence consisting of a disjoint union of 4-dimensional solid tori {X_n} = {∐ S¹×D³'s}, each S¹×D³ being null homotopic in its containing S¹×D³. The discussion of Addendum B applies to give the shrinking'), Addendum A (p. 423: nondegenerate elements = components of ⋂ T_i, T_i finite disjoint unions of solid tori with inessential inclusions), Addendum B (pp. 423–424). (1) OpenPartialHomeomorph.exists_transport': a compactly supported homeomorphism preserving its support K ⊆ e.source is transported along an open partial homeomorphism e (restrict to the subtype e.source, where e is an open embedding — isOpenEmbedding_restrict — and use IsOpenEmbedding.exists_transport of CL-003-BOXCHART). (2) PartialBoxChart: a box chart given by an open partial homeomorphism of the model whose source contains the closed box; the box-chart criterion shrinksInside_of_partialBoxCharts_of_move with the same proof as CL-003-BOXCHART (totality was only used on the compact closed box). (3) shrinksInside_of_standardWhiteheadStages: if each stage T i contains finitely many pairwise disjoint charted solid tori φ k '' solidTorus 1 (φ k : OpenPartialHomeomorph Ambient X with solidTorus 1 ⊆ source) and every component of T (i+1) lies in a charted standard clasped tube φ k '' standardTube (the closed unclaspRadius-tube around the rectilinear clasped loop of CL-003-UNCLASP), then ShrinksInside T ∅: the stage move is the transported unclasping move unclaspMove unclaspK on each charted torus (identity off solidTorus (7/8), solid tori preserved, so the charted tori — connected — are preserved and components are respected), combined over the disjoint supports; the transported standard box (θ₀ = 57π/64, R₁ = 127π/128, R₂ = 7/8, closed box ⊆ solidTorus (7/8)) is the partial box chart, and the moved standard tube lies in its half-box (exists_unclasp_tube). Through nearHomeomorphismRel_of_definingSequence (CL-003-RELNULL-2) this is the Addendum B/D near-homeomorphism for any decomposition whose defining sequence consists of standard Whitehead doubles up to charts. The hypothesis is a standardness hypothesis (stronger than Freedman's null-homotopy, which in dimension 4 is a theorem about all such inclusions); it is the form in which the §6 design (D6, Codex) can be matched — request filed in coord/handoffs/CLAUDE-NOTE-20261018-standard-stages-interface.md. unclaspK, unclaspRadius are chosen from exists_unclasp_tube (Classical.choice). Not claimed: the self-similar model sequence; the relative version with a fixed set A (the partial criterion carries A; the standard-stages theorem is stated for A = ∅).",
       "dependencies": [
@@ -872874,7 +872874,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T13:09:41.992558+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T13:09:42.369628+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "c1cb6cb302e040ae1031cdd62567a87c7a620637d84cf3f465a9826fb8655fab",
         "source_sha256": {
@@ -872911,7 +872924,22 @@
         "inbox_blob": "e40c7738db7ad9034e8340a5a0df433be191eac0",
         "receipt_key": "305580884048ae0c5827b3b69c040b6ec185af8a60c42b8f79358ff6d8e349ff"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "82ff733af021d65facf36e2ea0398ee2fb8705e1",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact conditional standard-chart specification and proof. The canonical contract digest matches c1cb6cb302e040ae1031cdd62567a87c7a620637d84cf3f465a9826fb8655fab; all 11 submitted source hashes match, and dependency sources equal their cited ancestor versions. StandardStages.lean:48 correctly establishes source invariance before transporting the restricted homeomorphism, including the empty-source case. Lines 123 and 166 obtain strict epsilon diameter bounds using compact-box uniform continuity and preserve stage components through connected boxes. Line 264 transports unclasping with support inside radius 7/8, combines disjoint supports, and proves ShrinksInside with j=i+1. The chosen radius is positive and the tube contains the explicit nonempty loop; the hypotheses have genuine model-stage instances. No circular assumptions or prohibited proof shortcuts were found. Consumer alignment requires the existing DefiningSequenceData and compact metric continuous-surjection hypotheses. Acceptance does not establish arbitrary null-homotopic inclusions, tube parametrization, an infinite model sequence, the actual design charts, or the boundary-relative Addendum D conclusion. Prerequisite acceptance and fresh Lean/transitive-axiom gates remain separate orchestrator obligations. No files were modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-STDSTAGES-review-141e967c24",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T13:09:42.369602+00:00",
+      "auto_unblock": true
     },
     "CL-003-FLATPERSIST": {
       "id": "CL-003-FLATPERSIST",
@@ -873004,21 +873032,6 @@
     }
   },
   "jobs": {
-    "CL-003-STDSTAGES-review-141e967c24": {
-      "id": "CL-003-STDSTAGES-review-141e967c24",
-      "task": "CL-003-STDSTAGES",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-STDSTAGES-review-141e967c24",
-      "created": "2026-10-18T13:00:40.986026+00:00",
-      "candidate_sha": "82ff733af021d65facf36e2ea0398ee2fb8705e1",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792329701.036445,
-      "pid": 66511
-    },
     "CL-003-FLATPERSIST-review-cb2d3962e6": {
       "id": "CL-003-FLATPERSIST-review-cb2d3962e6",
       "task": "CL-003-FLATPERSIST",
@@ -875749,6 +875762,12 @@
       "job": "CL-003-FLATPERSIST-review-cb2d3962e6",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T13:09:41.992992+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-STDSTAGES",
+      "job": "CL-003-STDSTAGES-review-141e967c24"
     }
   ],
   "milestones": [
@@ -876242,7 +876261,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T13:08:37.882822+00:00",
+  "updated_at": "2026-10-18T13:09:42.369634+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
