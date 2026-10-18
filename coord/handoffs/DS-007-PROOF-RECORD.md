@@ -237,3 +237,19 @@ for every `n ≥ 1`, the concrete edges `stageEdge e k` (vertices `e.symm (-(2k+
 new interior by `exists_retained_growth_stages`, and the resulting homeomorphism is **not the
 identity**: the first edge contains `r.F (-1,0)`, which lies outside the old tube.  No membership
 or distinctness premise is added.
+
+## Definitive full-chain receipt (all eight files, 15 declarations)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined → FiniteN → FiniteNNonvac
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **15 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-FULL4/20261018T144447Z/`.
+
+The DS-007 scope now contains: the DS-006 fixed second-vertex specialization; the generalized
+one-step (arbitrary original `j`, interior conclusion); the retained-new-target two-step
+(increasing `C₁ = C ∪ A₁`, no `A₂ ⊆ C₁` premise); single- and two-target concrete non-vacuities
+with `H ≠ id`; the genuine-movement witness; the finite-n `exists_retained_growth_stages`; and its
+non-vacuity for every `n ≥ 1`.  All unreviewed pending Codex's independent semantic/kernel review;
+DS-006 sources byte-identical to the frozen bank; historical drafts preserved.

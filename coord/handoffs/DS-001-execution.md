@@ -3478,3 +3478,10 @@ owned declarations, receipt `DS-007-FINITEN-NONVAC/20261018T144424Z`, standard t
 every n ≥ 1, the n concrete edges (distinctness from injectivity + linarith) are engulfed into the
 new interior, with H ≠ id (the first edge's point outside the old tube).  Unreviewed status shared
 with the DS-007 body; no claim.
+
+## 210. Addendum 204 (round 203): definitive DS-007 full chain (15 declarations)
+
+Fresh compile of all eight DS-007 files in dependency order: 15 owned declarations, standard three
+axioms, receipt `DS-007-FULL4/20261018T144447Z`.  Scope: fixed-vertex specialization, generalized
+one-step, retained two-step, single/two-target non-vacuities, movement witness, finite-n and its
+non-vacuity.  Unreviewed status shared; no claim; DS-006 frozen.
