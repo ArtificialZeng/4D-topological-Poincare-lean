@@ -84,3 +84,11 @@ The next mathematical producer under bounded development is a genuine `D²×D²`
 ## Current proof progress — 2026-10-18T06:52:20.215310+00:00
 
 See coord/milestones/PROGRESS-20261018-0653.md for the scope-weighted estimate and exact Claude/Codex attribution. CX-001 is now actually merged (7e87b0c5). The original p1 contract has a fresh20/all371 package under bounded opposite Fable review; arbitrary-target factorization has fresh3/all37. Genuine p2 initial and whole-time special-data extension are committed (c9b7acc4), with exact audit/review boundaries in the new handoff. Full p2, B, S2, Casson/DET and final product remain unproved. Default Claude remains Opus5.5/high; the single critical review uses a separately logged immutable Fable profile, same OAuth and locks. Original theorem incomplete/unsubmitted.
+
+## Verified advancement — 2026-10-18, original p3 cubical contract
+
+This supersedes older frontier labels above. Full original p3 cubical contract is now internally verified: proof d7f388660f75e37149611e5bcb1cfbe5636b5f1e, nonauthor review c5e9891327016cb23158d14aad31fac45f4abc7c, handoff c4bef611e9857a3083148f7f6b7cf2186e1e0e14. Actual D³×D¹, every original k/U/f/g, whole core/front and same common attaching germ; no hmodel input. Independent fresh8/all58 and all physical prerequisite gates pass. Reciprocal Claude acceptance/canonical promotion and old dependency status remain distinct.
+
+Original p1 package is now actually MERGED 7c2ae9d49162f5605d08748538dea378fbedfe98 after real Claude review plus candidate and assembled Lean/axiom checks. The parser failure was diagnosed and the existing review recovered without new model calls. Claude flat-cell/star-like bridge is actually MERGED4073b124378ed434298672a94bc475bebbe433d0; its former block was only evidence-worktree retention capacity. Capacity was raised from32 to48 with over4TB free, without deletion, new billing, extra concurrency or any gate bypass.
+
+Next genuine consumers: actual simplex/horn-to-cube/front pair, arbitrary-Hausdorff-target p1, literal p0, and whole-horn transport. The actual germ quotient/relative restriction fibration, general-source locally finite assembly, open immersion/S2 and original Poincare remain unproved. No percentage increase is inferred from these administrative integrations.
