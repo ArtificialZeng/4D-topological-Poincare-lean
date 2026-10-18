@@ -1,0 +1,9 @@
+# Exact DS006 inherited-reference rebuild
+
+The bounded target is genuine source-to-object evidence for precisely the 277 reference modules in the immutable `puncture_centered_tube_peer/UNRESOLVED277.json` (SHA256 `005026574c49c3f3736e2a0b6d1d2af11060c41cc86b676d55e919bd7494c2bc`): 243 Mathlib and 34 DifferentialGeometry modules. No new geometric theorem is authored by this batch.
+
+Each original source must compile unchanged with official Lean 4.35.0 into its own initially absent slot of a private merged namespace. Every other module is an exact read-only family alias from the frozen centered-tube peer ledger. All source import headers are parsed by the official Lean parser and compared, including import flags, with the old object headers before computing the source-directed schedule. At most two independent Lean compilations run simultaneously.
+
+The final audit reads every target module's stored native `ModuleData.constants`, including private and generated declarations. Every occurrence must be kernel-safe and use only `propext`, `Classical.choice`, `Quot.sound`. Shared generated names must have matching full ConstantInfo and literal raw type/value; otherwise the audit stops. The actual loader, source/main pairs, compiler-family files (including `.ir.sig` when present), and before/after hashes are recorded. No mathematical-target or prior reference object is a fallback for a fresh target.
+
+The existing centered-tube author and peer freezes remain unchanged, including their explicit pending-provenance status. Successful rebuilding here supplies a new usable reference prefix; it does not retroactively change an old receipt, independently accept the downstream centered tube, or establish the original global theorem. Original reference authors retain all mathematical credit.
