@@ -1,0 +1,38 @@
+import PolygonalCorner
+import Lean
+open LashofPolygonalCorner
+
+-- A genuinely bent pair, with a nonidentity ambient witness.
+theorem standard_corner_nontrivial :
+    ∃ H : E4 ≃ₜ E4, H 0 = 0 ∧ H (-e0) = e0 ∧ H e0 = e1 ∧
+      H '' axis = ray e0 ∪ ray e1 ∧ H ≠ Homeomorph.refl E4 := by
+  obtain ⟨B,H,hB0,hB1,h0,hn,hp,hi,hfix⟩ :=
+    exists_corner_straightening e0 e1 standard_pair_independent
+  have hn1 : H (-e0) = e0 := by simpa using hn (-1) (by norm_num)
+  have hp1 : H e0 = e1 := by simpa using hp 1 (by norm_num)
+  refine ⟨H,h0,hn1,hp1,hi,?_⟩
+  intro heq
+  have h := congrArg (fun x : E4 => x 0) hn1
+  norm_num [heq,e0] at h
+
+-- The finite arc has ORIGINAL nonzero vertex and two distinct original ends.
+theorem translated_standard_arc :
+    ∃ H : E4 ≃ₜ E4, H 0 = e0+e1 ∧
+      H ((-1 : ℝ) • e0) = (e0+e1)+e0 ∧ H e0 = (e0+e1)+e1 ∧
+      H '' ((fun t : ℝ => t • e0) '' Set.Icc (-1 : ℝ) 1) =
+        cornerArc ((e0+e1)+e0) (e0+e1) ((e0+e1)+e1) := by
+  apply exists_corner_arc_chart
+  simpa using standard_pair_independent
+
+-- Calibration terms themselves also get strict native safety/axiom inspection.
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for n in #[`standard_corner_nontrivial, `translated_standard_arc] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Unsafe calibration {n}"
+  let axs ← collectAxioms n
+  unless axs.all allowed.contains do throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"
