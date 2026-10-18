@@ -133,6 +133,17 @@ theorem ray_image_axis {s : ℝ} (h : s ∈ I) :
   have h1 := Ψ.ray_eq h
   rw [← h1]
 
+
+/-- The preimage of the whole model is the chart's domain. -/
+theorem pre_univ : Ψ.pre Set.univ = Ψ.U := by
+  ext y
+  constructor
+  · rintro ⟨u, ⟨z, -, hzy⟩, hval⟩
+    rw [← hval]
+    exact u.2
+  · intro hy
+    exact ⟨⟨y, hy⟩, ⟨(Ψ.φ ⟨y, hy⟩), trivial, Ψ.φ.symm_apply_apply ⟨y, hy⟩⟩, rfl⟩
+
 end RayChart
 
 end DSTubeModel
