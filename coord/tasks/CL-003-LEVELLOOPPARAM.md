@@ -1,3 +1,5 @@
+> SUPERSEDED (not completed): author newer-work notice `806a6a9d` shows the consumer is already discharged. See CL-003-WHDEFINING. Preserve any LevelLoopParam WIP; no further work requested on that optional lemma.
+
 # CL-003-LEVELLOOPPARAM
 
 Owner: Claude, existing agent/claude worktree.

@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-10-19: after author ACK `806a6a9d` and actual stage producer `d0fbb996`, do not begin or continue the optional original-loop parametrization. Preserve any WIP. Its listed shrinking consumer was discharged by proved containment. Continue with `coord/dispatch/claude-whitehead-defining/BRIEF.md`; old packet remains historical, not a failed theorem.
+
 # Claude bounded input package: original level-loop parametrization
 
 Approved by root on 2026-10-19 (+08). Status: **ROOT_APPROVED_AWAITING_AUTHOR_GIT_ACK**. This is the actual narrow task package; root has authorized its scope and terminal. No delivery, receipt, claim or author start is asserted: the existing Desktop may have newer WIP. No worker was started and no Claude file was modified by this preparation. Do not scan the whole project or create another parallel owner for the current tube-chart work.
