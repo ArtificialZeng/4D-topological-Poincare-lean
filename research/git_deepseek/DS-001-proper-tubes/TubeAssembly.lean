@@ -1339,6 +1339,167 @@ lemma isOpen_image_e_of_isOpen
   rintro p ⟨y, hyS, rfl⟩
   exact (hint y).mp (hSint hyS)
 
+/-- The conjugated push is an open map when restricted to `interior T`. This is the interior
+half of the open-embedding proof for `tubePush`. -/
+lemma isOpen_tubePush_image_interior
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    ∀ U : Set M, IsOpen U → IsOpen (tubePush e Φ hΦmap t '' (U ∩ interior T)) := by
+  intro U hU
+  let S : Set M := U ∩ interior T
+  have hSopen : IsOpen S := hU.inter isOpen_interior
+  have hSint : S ⊆ interior T := fun x hx => hx.2
+  have hST : S ⊆ T := fun x hx => interior_subset (hSint hx)
+  let W : Set ↥(HalfSpace k) := e '' (Subtype.val ⁻¹' S)
+  have hWopen : IsOpen W := e.isOpenMap _ (hSopen.preimage continuous_subtype_val)
+  let E : Set (ℝ × EuclideanSpace ℝ (Fin k)) := Subtype.val '' W
+  have hEopen : IsOpen E := isOpen_image_e_of_isOpen e hint hSopen hSint
+  let B : Set (ℝ × EuclideanSpace ℝ (Fin k)) := Φ t '' E
+  have hBopen : IsOpen B := (hΦemb t).isOpenMap E hEopen
+  have hBpos : B ⊆ {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1} := by
+    rintro p ⟨q, hq, rfl⟩
+    rcases hq with ⟨p', hp', rfl⟩
+    rcases hp' with ⟨y, hyS, rfl⟩
+    exact hΦint t _ ((hint y).mp (hSint hyS))
+  let C : Set T := e.symm '' (Subtype.val ⁻¹' B)
+  have hCopen : IsOpen C :=
+    e.symm.isOpenMap _ (hBopen.preimage continuous_subtype_val)
+  have hCsub : C ⊆ Subtype.val ⁻¹' interior T := by
+    rintro w ⟨q, hq, rfl⟩
+    exact (hint (e.symm q)).mpr (by
+      have h : (e (e.symm q) : ↥(HalfSpace k)) = q := e.apply_symm_apply q
+      rw [h]
+      exact hBpos hq)
+  have hDopen : IsOpen (Subtype.val '' C) :=
+    isOpen_subtypeVal_image_of_subset_open (T := T) isOpen_interior interior_subset hCopen hCsub
+  -- the interior map as a composition T -> H -> H -> T
+  let fH : ↥(HalfSpace k) → ↥(HalfSpace k) := fun p => ⟨Φ t p, hΦmap t p p.2⟩
+  let G : T → T := fun y => e.symm (fH (e y))
+  have hWB : Subtype.val ⁻¹' B = fH '' W := by
+    ext p
+    constructor
+    · intro hp
+      rcases hp with ⟨x, hxE, hxΦ⟩
+      rcases hxE with ⟨p', hp'W, rfl⟩
+      rcases hp'W with ⟨y, hyS, rfl⟩
+      exact ⟨e y, ⟨y, hyS, rfl⟩, by
+        apply Subtype.ext
+        exact hxΦ⟩
+    · rintro ⟨w, hw, rfl⟩
+      exact ⟨(w : ℝ × EuclideanSpace ℝ (Fin k)), ⟨w, hw, rfl⟩, rfl⟩
+  have hC_eq : C = G '' (Subtype.val ⁻¹' S) := by
+    have hC' : C = e.symm '' (fH '' W) := by
+      rw [show C = e.symm '' (Subtype.val ⁻¹' B) from rfl, hWB]
+    rw [hC']
+    rw [← Set.image_comp, ← Set.image_comp]
+    rfl
+  have hF_eq : tubePush e Φ hΦmap t '' S = Subtype.val '' (G '' (Subtype.val ⁻¹' S)) := by
+    ext z
+    constructor
+    · rintro ⟨x, hxS, rfl⟩
+      refine ⟨G ⟨x, interior_subset (hSint hxS)⟩,
+        ⟨⟨x, interior_subset (hSint hxS)⟩, hxS, rfl⟩, ?_⟩
+      rw [tubePush_of_mem e Φ hΦmap t (interior_subset (hSint hxS))]
+    · rintro ⟨y, hyG, rfl⟩
+      rcases hyG with ⟨y', hy'S, rfl⟩
+      refine ⟨(y' : M), hy'S, ?_⟩
+      rw [tubePush_of_mem e Φ hΦmap t (interior_subset (hSint hy'S))]
+  have hfinal : Subtype.val '' C = tubePush e Φ hΦmap t '' S := by
+    rw [hC_eq, hF_eq]
+  rwa [hfinal] at hDopen
+
+/-- The conjugated push is an open embedding of the ambient space at each time. -/
+theorem tubePush_isOpenEmbedding
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    IsOpenEmbedding (tubePush e Φ hΦmap t) := by
+  refine IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+  · exact (tubePush_continuous hT e Φ hΦcont hΦmap hΦfix hfixfront).comp
+      (continuous_const.prodMk continuous_id)
+  · exact tubePush_injective e Φ hΦmap (fun s => (hΦemb s).injective) t
+  · intro U hU
+    rw [isOpen_iff_forall_mem_open]
+    rintro y ⟨x, hxU, rfl⟩
+    by_cases hxInt : x ∈ interior T
+    · have hIm := isOpen_tubePush_image_interior e Φ hΦmap hΦemb hΦint hint t U hU
+      have hyIm : tubePush e Φ hΦmap t x ∈
+          tubePush e Φ hΦmap t '' (U ∩ interior T) := ⟨x, ⟨hxU, hxInt⟩, rfl⟩
+      obtain ⟨W, hWsub, hWopen, hWy⟩ := isOpen_iff_forall_mem_open.mp hIm _ hyIm
+      exact ⟨W, fun z hz => Set.image_mono Set.inter_subset_left (hWsub hz), hWopen, hWy⟩
+    · by_cases hxT : x ∈ T
+      · have hfront : x ∈ frontier T := by
+          change x ∈ closure T \ interior T
+          rw [hT.closure_eq]
+          exact ⟨hxT, hxInt⟩
+        have hev := tubePush_eventuallyEq_id_of_frontier hT e Φ hΦmap hΦfix hfixfront t hfront
+        obtain ⟨W, hWmem, hW⟩ := eventually_iff_exists_mem.mp hev
+        obtain ⟨O, hOsub, hOopen, hxO⟩ := mem_nhds_iff.mp hWmem
+        refine ⟨O ∩ U, ?_, hOopen.inter hU, ?_⟩
+        · rintro z ⟨hzO, hzU⟩
+          exact ⟨z, hzU, hW z (hOsub hzO)⟩
+        · refine ⟨?_, ?_⟩
+          · rw [hW x (hOsub hxO)]; exact hxO
+          · rw [hW x (hOsub hxO)]; exact hxU
+      · refine ⟨(Tᶜ : Set M) ∩ U, ?_, hT.isOpen_compl.inter hU, ?_⟩
+        · rintro z ⟨hzT, hzU⟩
+          exact ⟨z, hzU, tubePush_of_not_mem e Φ hΦmap t hzT⟩
+        · refine ⟨?_, ?_⟩
+          · rw [tubePush_of_not_mem e Φ hΦmap t hxT]; exact hxT
+          · rw [tubePush_of_not_mem e Φ hΦmap t hxT]; exact hxU
+
+/-- **The conjugation step of Lashof p. 309.** Given a closed tube `T` with a homeomorphism
+`e` to the half-space model, a disc `D ⊆ T` matching `modelDisc`, interior/boundary matching,
+and a model push fixing a neighbourhood of the boundary and compressing `H` into itself, the
+conjugated push is a self-map of the ambient space with exactly the hypotheses consumed by
+`exists_simultaneous_isotopy`. -/
+theorem exists_tube_push_of_model_push
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T D : Set M} (hT : IsClosed T) (hD : D ⊆ T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k)
+    (hint : InteriorMatching e)
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦ0 : Φ 0 = id)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    ∃ F : unitInterval → M → M,
+      Continuous (Function.uncurry F) ∧
+      (∀ t, IsOpenEmbedding (F t)) ∧
+      F 0 = id ∧
+      (∀ t x, x ∉ T → F t x = x) ∧
+      (∀ t {x}, x ∈ T → F t x ∈ T) ∧
+      Disjoint (range (F 1)) D := by
+  refine ⟨tubePush e Φ hΦmap,
+    tubePush_continuous hT e Φ hΦcont hΦmap hΦfix hfixfront,
+    fun t => tubePush_isOpenEmbedding hT e Φ hΦcont hΦmap hΦfix hfixfront hΦemb hΦint hint t,
+    tubePush_zero e Φ hΦmap hΦ0, ?_, ?_,
+    tubePush_disc hD e Φ hΦmap hdisc hΦdisc⟩
+  · intro t x hx
+    exact tubePush_of_not_mem e Φ hΦmap t hx
+  · intro t x hx
+    exact tubePush_mapsTo e Φ hΦmap t hx
+
 end Conjugation
 
 end LashofTubeAssembly

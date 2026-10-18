@@ -114,3 +114,17 @@ directly, which is exactly what the compiled consumer expects.
 
 No integration ingestion of DS-001 is recorded yet; the integration registry still shows
 `AWAITING_HANDOFF`. Do not infer acceptance from this task file.
+
+## Round 12 update: conjugation complete (conditional)
+
+`LashofTubeAssembly.exists_tube_push_of_model_push` is now compiled (92 owned declarations,
+standard three axioms, receipt `.../20261018T102535Z/`). It produces the per-tube push with
+exactly the hypotheses of `exists_simultaneous_isotopy`, from the tube data
+(`T` closed, `e : T ≃ₜ H^k`, `e '' (T ∩ D) = modelDisc`, `InteriorMatching e`, and the model
+push with `Φ 0 = id`, open embeddings, `Φ t` fixing `{p.1 < 1/2}`, mapping `H` into `H`,
+`Φ t (interior H) ⊆ interior H`, and `range (Φ 1) ∩ modelDisc = ∅`). The earlier reported
+"H-restriction gap" is resolved: the `e`-image of an open subset of `interior T` is
+ambient-open, so no `Φ_H` openness is needed. The conditional p. 309 chain is closed
+end-to-end; the only remaining input is the p. 308 geometric producer. This new theorem and
+the open-embedding lemma are **not** covered by the earlier nonauthor review (which froze
+commit `1e4f32c1`); they are `AUTHOR_KERNEL_PASS_PENDING_PEER`.

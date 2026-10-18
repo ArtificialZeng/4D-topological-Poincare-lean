@@ -577,6 +577,20 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**The conjugation is complete (commits `994e6d17`, `TBD`).**
+`isOpen_tubePush_image_interior` proves the interior open-map (the `e`-image of an open
+`S ⊆ interior T` is ambient-open, `Φ t` of it is ambient-open, and `e.symm` brings it back
+open in `T` and inside `interior T`); `tubePush_isOpenEmbedding` assembles continuity,
+injectivity, the interior open-map and the frontier local identity into
+`IsOpenEmbedding (tubePush e Φ hΦmap t)`; and `exists_tube_push_of_model_push` packages the
+time-zero identity, outside identity, tube preservation and whole-image disc omission into
+exactly the per-tube hypotheses of `exists_simultaneous_isotopy`. The conditional p. 309
+chain is therefore closed end-to-end: the only remaining input is the p. 308 geometric
+producer (closed locally finite disjoint tubes, tube homeomorphisms `e` with disc and
+interior matching, and the model push). Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102535Z/` (92 owned declarations, same axiom
+result).
+
 **Correction to the previous paragraph's gap.** The `H`-restriction of `Φ t` is *not* needed:
 the `e`-image `E` of an open `S ⊆ interior T` is not merely open in `↥H`, it is **ambient
 open**, because it is contained in the ambient-open `{p | 0 < p.1}` and the helper converts
