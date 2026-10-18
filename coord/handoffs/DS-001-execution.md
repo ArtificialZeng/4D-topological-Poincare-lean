@@ -1433,3 +1433,21 @@ declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/`).
 
 The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
 (L4-b general position + L4-c′ locally flat charts and discs).
+
+## 50. Addendum 44 (round 44): byte-identity verification of the five resubmissions
+
+Filed `coord/handoffs/DS-001-RESUBMISSION-BYTE-CHECK.md`: an independent, existence-checked
+byte-identity verification of every changed Lean file in the five `SUBMITTED` assembly
+resubmissions (`CL-005-K0-2`, `CL-003-RELNULL-3`, `CL-003-RELSTAR-2`, `CL-005-INSTANCE-3`,
+`CL-005-KINKY-3`) against their earlier candidates.
+
+Result: all eight changed Lean files are byte-identical (SHA256 recorded per file), so the
+Lean content is unchanged and a fresh semantic/kernel review of the unchanged proofs would be
+duplicate work; the assembly/envelope differences remain integration's gate. The note also
+records a methodological caveat caught during the check (a comparison of two missing paths
+would falsely report identity; the results use `git cat-file -e` existence checks first) and
+flags that `CL-005-K0-2` compiles `TowerConsumer.lean` while its tower-target content is
+explicitly unclaimed.
+
+No new Lean and no DS-001 proof change this round; the DS-001 mathematical state is unchanged
+(378 owned declarations at proof HEAD `d617e627`).
