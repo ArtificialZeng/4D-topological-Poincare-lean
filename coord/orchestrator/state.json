@@ -81625,7 +81625,7 @@
     "CX-101-SPATIAL": {
       "id": "CX-101-SPATIAL",
       "owner": "codex",
-      "state": "BLOCKED",
+      "state": "PEER_REVIEWED",
       "spec_approved": true,
       "candidate_sha": "c54011de3cc7d4d36695d9efddeb6f0606f5bede",
       "base_sha": "9d59f30a04adb728dd823a4d139c7237c39a4b11",
@@ -81646,7 +81646,7 @@
         "coord/milestones/CX-101-SOURCE-TRANSPORT/20261018T035239Z/SourceTransportAudit.lean",
         "coord/milestones/CX-101-SPATIAL/20261018T035556Z/SpatialCompressionAudit.lean"
       ],
-      "next_step": "Integration conflict preserved in isolated probe",
+      "next_step": "Fresh candidate and assembled gates after exact-metadata idempotency fix; no mathematical or review change.",
       "author_check": {
         "all_owned": 55,
         "status": "PASS_PENDING_PEER",
@@ -81672,6 +81672,12 @@
           "to": "BLOCKED",
           "reason": "Integration conflict preserved in isolated probe",
           "at": "2026-10-18T05:14:19.594474+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "PEER_REVIEWED",
+          "reason": "Exact existing Claude review retained; identical prepublished contract collision fixed. Require fresh candidate and assembled kernel gates.",
+          "at": "2026-10-18T05:24:27.273125+00:00"
         }
       ],
       "review": {
@@ -81690,7 +81696,7 @@
         "status": "PASS",
         "owner": "codex"
       },
-      "updated_at": "2026-10-18T05:14:19.594414+00:00",
+      "updated_at": "2026-10-18T05:24:27.272845+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -156719,6 +156725,12 @@
       "kind": "pre_model_runner_restarted",
       "job": "CHECK-INITIAL-PATCH-diagnostic-fd7938ba52",
       "pid": 46140
+    },
+    {
+      "at": "2026-10-18T05:24:27.273130+00:00",
+      "kind": "integration_retry_after_metadata_fix",
+      "task": "CX-101-SPATIAL",
+      "candidate": "c54011de3cc7d4d36695d9efddeb6f0606f5bede"
     }
   ],
   "milestones": [
@@ -156819,7 +156831,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:24:26.929419+00:00",
+  "updated_at": "2026-10-18T05:24:27.273133+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
