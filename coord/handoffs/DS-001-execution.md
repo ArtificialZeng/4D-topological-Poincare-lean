@@ -2410,3 +2410,16 @@ declarations, standard three axioms, zero diagnostics).  Handoff 12 filed.
 
 Step 3 now has both routes compiled; step 4's interface/finite assembly is done, with the
 geometric correction map and `RayStraighteningExists` as the open frontier.
+
+## 104. Addendum 98 (round 100): non-vacuity check; external state
+
+Proof commit **`ae26b4fc`** (source SHA256 `eb29060a...`): a non-vacuity check for the compact
+pasting / relative extension interface (two disjoint one-point closed pieces covering a
+two-point compact space, genuine continuous injective pieces into ℝ), confirming the interface
+is not vacuous.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122735Z/`
+(167 owned declarations, standard three axioms, zero diagnostics).  Handoff 13 filed.
+
+External state: DS-002's whole-segment avoidance repaired (`7141b94f`) and independently
+validated (`08fba8ca`); DS-004 embedded polygonal arc assigned to worker3 (not my scope; not
+touched).  The teachers' git handoff still has no reply; the two asks remain.  The DS-001
+geometric frontier is unchanged (`RayStraighteningExists`).
