@@ -1,0 +1,20 @@
+# Actual normalized formal extension
+
+The two new sources compile with official Lean 4.35.0: `build/extension-04.json` and `build/point-01.json`, exit 0 and zero diagnostics. Their five and three terminal transitive axiom queries respectively report exactly `propext`, `Classical.choice`, `Quot.sound`. `SOURCE_FREEZE.json` binds exact source/main/receipt hashes. No old source was rebuilt or re-audited; private objects are `build/objects`, exact environment `build/environment.json`.
+
+Namespace `LashofNormalizedFormalExtension`:
+
+- `extensionRepresentative K F` actually constructs a representative near ANY original spatial subset K from the original representative near zero. Its spatial domain is the whole original E. Its base is `F.base(a,0)` and the actual total-space map is `(a,x;y) ↦ (a,0;0,y−x)`.
+- Its exact open source requires BOTH `y−x ∈ F.domain` and that the mapped physical pair belongs to the original `F.map.source`. The whole diagonal is in this source, by original zero-domain membership and the original section equation. Fibre injectivity uses original fibre injectivity at `(a,0)` and cancellation of translation by the same original x.
+- `extensionRepresentative_agrees K` turns the original point `UniformlyAgree` into a genuine whole-space uniform agreement source: take `difference ∈ originalCommonW` and pull back the original whole-section agreement source. There is no compactness assumption on P, no new germ relation, no moving-base equality premise, and no desired extension assumption.
+- `extension K F` is the actual `Quotient.map` on the existing formal germs. `extension_reparam K F a` proves arbitrary continuous-parameter naturality. `restrict_extension hLK F` proves spatial restriction retains the same actual normalized construction.
+- `extensionMap K` is the actual map of the existing formal simplicial sets; all simplex-category arrows, including degeneracies, use the proved continuous-parameter naturality.
+- `extension_agrees_contraction_endpoint R hR` constructs one actual whole-section open source identifying the extension at the point with time one of the original ambient contraction of a convex representative. It uses the exact original `shiftedPoint_one` formula and BOTH actual source memberships.
+- `extension_point_eq_normalized F` identifies the result with the EXISTING `LashofPointSimplicialContraction.normalizedGerm F`. The auxiliary small ball is used solely for this POINT-germ identity.
+- `restrict_extension_eq_normalized h0K F` and `extension_restriction K h0K` give the point-side composite. The latter states exactly `extensionMap K ≫ formal.restriction h0K = existing normalizer`, with `h0K : {0} ⊆ K`.
+
+Minimal assumptions for the extension and its naturality: a topological additive group E, arbitrary topological parameter P, and a same-model charted target Q with its original topology. The point-normalizer identification uses the existing real normed-source contraction interface, but still no compactness or Hausdorff premise on P, no finite-dimensional premise, and no common target chart. Target and source tangent data stay original.
+
+The extension-01/02/03 development failures are preserved. They concerned explicit subtype annotations, elementary cancellation API, and transparency when exposing whole-source witnesses; no hypothesis was strengthened to force the result. Only extension-04 and point-01 accept the final sources; failed queries are not acceptance evidence.
+
+Remaining whole-disk obligation: the disk-side composite of restriction and this extension needs a contraction on a convex representative domain containing the WHOLE original closed disk. This delivery does not substitute a point-only ball for such a domain, does not yet claim the two-sided whole-disk simplicial homotopy inverse, and does not prove global S2/DET/unconditional Poincaré. Root was notified of the exact ready extensionMap and point-side normalizer API for its separate whole-disk contraction assembly. This is author evidence, not independent acceptance.

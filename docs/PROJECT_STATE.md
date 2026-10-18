@@ -215,3 +215,7 @@ L2 `CX-MANIFOLD-TARGET-POINT-EQUIVALENCE`, proof `46403fa87e6075e8daffe590761050
 - Official Lean 4.35 and one scoped nonauthor semantic check passed, terminal axioms standard three. See the two new L2 records.
 - Claude concrete Whitehead defining-sequence data `cd036f85` and ramified design extension `8006ff3c` remain author-compiled candidates with explicit collapse/branch fibre hypotheses. Actual quotient task acknowledged `75668549`; not counted as supplied yet.
 - Full-cell/trace comparison, global S2, actual Casson/DET and W product remain unclosed; original topological Poincare formalization remains incomplete.
+
+## Formal compact-convex restriction closed — 2026-10-19
+
+Accepted L2 `CX-FORMAL-COMPACT-CONVEX-EQUIVALENCE`: proof `56c034be`, integration `feefce3790075a0bcc76710872bc1928acc3d97f`. Actual original formal germs over all compact convex K containing zero are simplicially homotopy equivalent to the original center germs, using a constructed normalized extension and both real SSet homotopies. Official435 and independent cross-review passed. This discharges the formal disk→point half; the regular disk→point strict boundary lifting and whole attaching trace remain open. Full Freedman theorem remains incomplete.
