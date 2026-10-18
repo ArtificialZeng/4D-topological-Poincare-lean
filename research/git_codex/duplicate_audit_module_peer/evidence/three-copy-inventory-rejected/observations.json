@@ -1,0 +1,316 @@
+{
+  "expected_outcome": "all three aliases genuinely compiled/audited; both negative validations FAIL",
+  "uses_fake_compiler_for_structural_receipt_test": true,
+  "wrong_sha_result": {
+    "status": "FAIL",
+    "ok": false,
+    "candidate_sha": "90f5c0c268d1100f8fac091eb4ccf4d49140f914",
+    "base_sha": "01f7928d1c7099dcb4e100828efb454a1c753a46",
+    "changed_paths": [
+      "coord/milestones/CX-TEST/first/AllOwned.lean",
+      "coord/milestones/CX-TEST/new-note.txt",
+      "coord/milestones/CX-TEST/second/AllOwned.lean",
+      "coord/milestones/CX-TEST/third/AllOwned.lean",
+      "proofs/Proof.lean"
+    ],
+    "errors": [
+      "Kernel receipt is for a different SHA"
+    ]
+  },
+  "omitted_third_source_result": {
+    "status": "FAIL",
+    "ok": false,
+    "candidate_sha": "46ce6ca2ec4df9c067734807328b1c40d32fb5ca",
+    "base_sha": "01f7928d1c7099dcb4e100828efb454a1c753a46",
+    "changed_paths": [
+      "coord/milestones/CX-TEST/first/AllOwned.lean",
+      "coord/milestones/CX-TEST/second/AllOwned.lean",
+      "coord/milestones/CX-TEST/third/AllOwned.lean",
+      "proofs/Proof.lean"
+    ],
+    "errors": [
+      "Changed Lean source omitted from whole-source gate"
+    ]
+  },
+  "forged_receipt_test_payload": {
+    "schema": "proof-orchestrator/lean-gate/v1",
+    "status": "PASS",
+    "candidate_sha": "46ce6ca2ec4df9c067734807328b1c40d32fb5ca",
+    "errors": [],
+    "task": "CX-TEST",
+    "owner": "codex",
+    "base_sha": "01f7928d1c7099dcb4e100828efb454a1c753a46",
+    "sources": [
+      {
+        "path": "proofs/Proof.lean",
+        "module": "Proof",
+        "sha256": "7e1c1e8a8bb01de2ba6182ace9eb9f914f0fbabfc46fbc30676d58de65345dea"
+      },
+      {
+        "path": "coord/milestones/CX-TEST/first/AllOwned.lean",
+        "module": "AllOwned",
+        "sha256": "7cabd04df15bc86be534e420eb47b3db613c0d61ebf360d85e81dfea3a33e170"
+      },
+      {
+        "path": "coord/milestones/CX-TEST/second/AllOwned.lean",
+        "module": "AllOwned",
+        "sha256": "7cabd04df15bc86be534e420eb47b3db613c0d61ebf360d85e81dfea3a33e170"
+      }
+    ],
+    "source_plan": [
+      {
+        "source": "proofs/Proof.lean",
+        "module": "Proof",
+        "object": "objects/Proof.olean",
+        "log": "Proof.txt"
+      },
+      {
+        "source": "coord/milestones/CX-TEST/first/AllOwned.lean",
+        "module": "AllOwned",
+        "object": "objects/AllOwned.olean",
+        "log": "AllOwned.txt",
+        "zero_audit": "zero-owned-0001"
+      },
+      {
+        "source": "coord/milestones/CX-TEST/second/AllOwned.lean",
+        "module": "AllOwned",
+        "object": "duplicate-objects/0002/AllOwned.olean",
+        "log": "compile-0002-AllOwned.txt",
+        "zero_audit": "zero-owned-0002"
+      }
+    ],
+    "source_sha256": {
+      "proofs/Proof.lean": "7e1c1e8a8bb01de2ba6182ace9eb9f914f0fbabfc46fbc30676d58de65345dea",
+      "coord/milestones/CX-TEST/first/AllOwned.lean": "7cabd04df15bc86be534e420eb47b3db613c0d61ebf360d85e81dfea3a33e170",
+      "coord/milestones/CX-TEST/second/AllOwned.lean": "7cabd04df15bc86be534e420eb47b3db613c0d61ebf360d85e81dfea3a33e170"
+    },
+    "worktree": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree",
+    "objects": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/objects",
+    "outputs_isolated": true,
+    "source_compiled_from_candidate_worktree": true,
+    "changed_paths": [
+      "coord/milestones/CX-TEST/first/AllOwned.lean",
+      "coord/milestones/CX-TEST/second/AllOwned.lean",
+      "coord/milestones/CX-TEST/third/AllOwned.lean",
+      "proofs/Proof.lean"
+    ],
+    "trusted_environment_sha256": "9fe52fa5fd325b81281c223dbf81e1688758bcbc134cfecae5b9b03a9c746762",
+    "child_environment_policy": "OS allowlist plus constructed LEAN_PATH/Git controls; no inherited API/provider/token variables",
+    "tool": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+    "tool_sha256": "a2df285727bbf676f967a86047b0b415dfc61102ec07ed3a8178f2ff5db1634c",
+    "gate_timeout_seconds": 30,
+    "timeout_scope": "One monotonic deadline for the whole gate, including all source compilations and native audit",
+    "dependency_scope": "Inherited accepted native/research caches; no recursive rebuild or full dependency hash lock; not L3.",
+    "tool_version": "Lean (version 4.35.0, fixture-only)",
+    "kernel": {
+      "status": "PASS",
+      "exit_code": 0,
+      "runs": [
+        {
+          "module": "Proof",
+          "command": [
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/proofs",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/proofs/Proof.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/objects/Proof.olean"
+          ],
+          "exit_code": 0,
+          "log": "Proof.txt",
+          "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "module": "AllOwned",
+          "command": [
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/coord/milestones/CX-TEST/first",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/coord/milestones/CX-TEST/first/AllOwned.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/objects/AllOwned.olean"
+          ],
+          "exit_code": 0,
+          "log": "AllOwned.txt",
+          "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "module": "AllOwned",
+          "command": [
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/coord/milestones/CX-TEST/second",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/worktree/coord/milestones/CX-TEST/second/AllOwned.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/duplicate-objects/0002/AllOwned.olean"
+          ],
+          "exit_code": 0,
+          "log": "compile-0002-AllOwned.txt",
+          "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "zero_owned_audits": [
+      {
+        "source": "coord/milestones/CX-TEST/first/AllOwned.lean",
+        "module": "AllOwned",
+        "object": "objects/AllOwned.olean",
+        "log": "AllOwned.txt",
+        "zero_audit": "zero-owned-0001",
+        "command": [
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+          "--stdin"
+        ],
+        "exit_code": 0
+      },
+      {
+        "source": "coord/milestones/CX-TEST/second/AllOwned.lean",
+        "module": "AllOwned",
+        "object": "duplicate-objects/0002/AllOwned.olean",
+        "log": "compile-0002-AllOwned.txt",
+        "zero_audit": "zero-owned-0002",
+        "command": [
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/bin/lean",
+          "--stdin"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "axioms": {
+      "status": "PASS",
+      "exit_code": 0,
+      "all_owned": true,
+      "safety_checked": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modules": [
+        "Proof",
+        "AllOwned"
+      ],
+      "count": 3,
+      "declarations": [
+        {
+          "module": "Proof",
+          "name": "Proof.proof",
+          "internal": false,
+          "private": false,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "module": "Proof",
+          "name": "_private.Proof.0.helper",
+          "internal": true,
+          "private": true,
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        {
+          "module": "Proof",
+          "name": "Proof.proof._eq_1",
+          "internal": true,
+          "private": false,
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "actual_loader": [
+      [
+        "Init",
+        "/fixture/toolchain/Init.olean"
+      ],
+      [
+        "Proof",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/objects/Proof.olean"
+      ],
+      [
+        "AllOwned",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/objects/AllOwned.olean"
+      ]
+    ],
+    "worktree_head_after": "46ce6ca2ec4df9c067734807328b1c40d32fb5ca",
+    "gate_elapsed_seconds": 2.1266007090000003,
+    "artifacts": [
+      {
+        "path": "AllOwned.lean",
+        "sha256": "b905f33379bf51796a4150af1504de42e2e3737027cacd3a0e55a73b8b7aceb0"
+      },
+      {
+        "path": "AllOwned.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "Proof.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "axioms.txt",
+        "sha256": "395c4aef35500e2f33afb35d3cf58632504ae799c630928a1d91b25da17a5843"
+      },
+      {
+        "path": "compile-0002-AllOwned.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "compile-0003-AllOwned.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zero-owned-0001.lean",
+        "sha256": "00c59bd0e2c64d5929fcf6abf706e6f546cf5e121e99557afc107aa4ab21c26a"
+      },
+      {
+        "path": "zero-owned-0001.txt",
+        "sha256": "571e5c2fbe4b3021575aac6083173bc2b42aad322399bdca06e194f6109e4b69"
+      },
+      {
+        "path": "zero-owned-0002.lean",
+        "sha256": "00c59bd0e2c64d5929fcf6abf706e6f546cf5e121e99557afc107aa4ab21c26a"
+      },
+      {
+        "path": "zero-owned-0002.txt",
+        "sha256": "09ccdeb7bca67d269a29c97a5d06852fe8ba366297c58c7d92d042314ab847ea"
+      },
+      {
+        "path": "zero-owned-0003.lean",
+        "sha256": "00c59bd0e2c64d5929fcf6abf706e6f546cf5e121e99557afc107aa4ab21c26a"
+      },
+      {
+        "path": "zero-owned-0003.txt",
+        "sha256": "a1a8d18da9a140076ad2c16d277ee9b96b098d990636792487abd76ff5ce76a5"
+      },
+      {
+        "path": "objects/AllOwned.olean",
+        "sha256": "7de518507f8d525894b517d904e4bad68d93463c7a9ca283b55d66c7f9a2746c"
+      },
+      {
+        "path": "objects/Proof.olean",
+        "sha256": "4f533c0c901e1a75e049e610f9240b69c0f08c785ce4828f6d8f736a5bc86312"
+      },
+      {
+        "path": "duplicate-objects/0002/AllOwned.olean",
+        "sha256": "7de518507f8d525894b517d904e4bad68d93463c7a9ca283b55d66c7f9a2746c"
+      },
+      {
+        "path": "duplicate-objects/0003/AllOwned.olean",
+        "sha256": "7de518507f8d525894b517d904e4bad68d93463c7a9ca283b55d66c7f9a2746c"
+      }
+    ],
+    "worktree_retained": true,
+    "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n/receipt.json",
+    "receipt_sha256": "3666fc42179b296629560415dd856492b373ff580cd8b0539aec68101f487406"
+  },
+  "original_runtime": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/duplicate_audit_module_peer/evidence/temporary-test-fixtures/proof-validation-test-m78kl7x7/repo/.git/proof-orchestrator/CX-TEST-ibiy562n",
+  "retained_copy_is_archival_not_reusable_receipt": true,
+  "production_checkout_git_operations": false
+}
