@@ -1,0 +1,16 @@
+--- baseline/tools/proof_orchestrator/core.py
++++ codex/tools/proof_orchestrator/core.py
+@@ -86,7 +86,12 @@
+     if not isinstance(receipt, dict): return False
+     payload = _read_bound(receipt.get('receipt_path', ''), receipt.get('receipt_sha256'), runtime)
+     claimed = {k:v for k,v in receipt.items() if k not in {'receipt_path', 'receipt_sha256'}}
+-    return (payload == claimed and payload.get('schema') == 'proof-orchestrator/lean-gate/v1'
++    schema_ok = (payload.get('schema') == 'proof-orchestrator/lean-gate/v1'
++                 or (payload.get('schema') == 'proof-orchestrator/lean-gate/v2'
++                     and payload.get('backend') == 'git_blob_snapshot'
++                     and payload.get('source_compiled_from_git_snapshot') is True
++                     and payload.get('snapshot_verified_after') is True))
++    return (payload == claimed and schema_ok
+             and payload.get('status') == 'PASS' and payload.get('candidate_sha') == candidate
+             and payload.get('base_sha') == base and payload.get('kernel', {}).get('status') == 'PASS'
+             and payload.get('axioms', {}).get('all_owned') is True
