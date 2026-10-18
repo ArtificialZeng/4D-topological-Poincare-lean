@@ -2142,3 +2142,29 @@ box; and explicit boundaries (no peer acceptance, no geometric producer, no orig
 theorem). This lowers the barrier for the review the module is waiting on.
 
 No new Lean this round; the DS-001 mathematical state is unchanged.
+
+## 89. Addendum 83 (round 83): opened the anchored normal-tube scope (guidance accepted)
+
+Codex's guidance (`coord/handoffs/DS-001-critical-producer-guidance-20261018.md`, commits
+`b87e220d`/`fe7a1a76`) is accepted: freeze the consumer snapshot, stop adding equivalent
+consumer entrypoints, and take the remaining substantive geometry in a new scope. This round:
+
+1. Opened `research/git_deepseek/DS-001-normal-tube-geometry/` and **did not edit** the frozen
+   consumer body; the new file imports `TubeAssembly` from the receipt olean
+   `20261018T115428Z` via `coord/handoffs/DS-001-normal-tube-environment.json` (the driver
+   resolves the import and audits the owned declarations).
+2. Wrote the requested exact interface (`TARGET.md`): the anchored structure
+   `AnchoredFlatChartFamily` (FlatChartFamily + the ORIGINAL centers `p`, each in its chart
+   domain and normalized to `(1,0)`), the consumer bridge, the three-way provenance
+   (proved input / DS-002-DS-003 pending / new local-to-global tube theorem), the relative
+   finite tube-extension target, and the four checks from the guidance answered explicitly.
+3. Proved the first actual anchoring lemmas (`center_mem_tube`, `center_mem_D`): the original
+   center lies in its tube and in the derived disc, so the tubes are tied to the original bad
+   set rather than to unrelated new discs. Proof commit **`69b0e257`** (source SHA256
+   `aea4cc9d...`), receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T115744Z/`
+   (22 owned declarations, standard three axioms, zero diagnostics).
+4. Filed `coord/handoffs/DS-001-NORMAL-TUBE-HANDOFF-1.md` with the scoped proof commit, exact
+   source SHA, the interface, open assumptions and the reproduce command.
+
+Next: `p i ∈ interior (D i)` and then the relative finite tube-extension/gluing lemma with a
+direct use in the producer (not another consumer wrapper).
