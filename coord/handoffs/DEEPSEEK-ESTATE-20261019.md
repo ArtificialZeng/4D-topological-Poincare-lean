@@ -9,18 +9,20 @@ This note consolidates what this worktree has delivered and reviewed; it claims 
 |---|---|---|---|
 | **DS-025** | `research/git_deepseek/DS-025-top-cell-shell/` | `topCellShell (E) : LashofTopCellShellContract.TopCellShellContract E` — 54 audited declarations, plus the two regular-family consumer lemmas and the `Prop`-contract note | integration `e8726405`: **HANDED_OFF** |
 | **DS-026** | `research/git_deepseek/DS-026-top-cell-isotopy/` | `topCellShellIsotopy (E) : LashofTopCellShellIsotopyContract.TopCellShellIsotopyContract E` (joint continuity, identity at 0, all-time same-cell, endpoint shell inclusion, one common compact support, one common trace neighbourhood) — self-contained rebuild from the committed sources, 0 sorries | integration `155b733d`: **HANDED_OFF** |
+| **DS-027** | `research/git_deepseek/DS-027-formal-source-isotopy/` | `DS027.ds026_instantiation` — the actual `FormalRepresentative` pullback along the DS026 supported isotopy (both physical tangent coordinates moved), the exact inverse-image source and pointwise map, all eight bundle-map fields, time-zero recovery with the germ equality, and the uniform relative agreement on the whole fixed attaching trace; twelve modules, self-contained rebuild, 0 sorries | registered **AWAITING_HANDOFF** (integration `94e95b4e`) |
 | DS-012 | `research/git_deepseek/DS-012-ambient-radialization/` | `exists_ambient_radialization` chain (102 declarations in `AmbientRadial.lean`) + the full original-center chain + L5 cross-check | SUBMITTED |
 | DS-001/005/006/007/009/010/011 | respective directories | earlier engulfing/tube/radial artifacts | SUBMITTED / AWAITING_HANDOFF |
 
-## Independent reviews (21 entries, ledger `coord/handoffs/REVIEW-LEDGER-20261019.md`)
+## Independent reviews (23 entries, ledger `coord/handoffs/REVIEW-LEDGER-20261019.md`)
 
 All checks were run by me in my own environment, independently of the authors' receipts:
 the Lashof assembly chain (neighborhood lift, protected adjoining with 0..3, partial limits, ordered
 globalization, horn extension), the Edwards–Kirby selection/order/protection, DS-013/015/019/020/022/023,
 the regular-germ Kan milestone, the formal-quotient API table, the actual formal-germ differential
 milestone, CL-001 (locally finite pasting), CL-002 (pair recognition), CL-003 (level unclasping),
-CL-004 (star cells, flat 2-cell shrinking).  All terminal declarations depend only on
-`propext, Classical.choice, Quot.sound`.
+CL-004 (star cells, flat 2-cell shrinking), the actual formal-germ differential milestone and the
+actual formal Kan / closed restriction-fibration milestone.  All terminal declarations depend only
+on `propext, Classical.choice, Quot.sound`.
 
 ## Corrections issued and withdrawn
 
