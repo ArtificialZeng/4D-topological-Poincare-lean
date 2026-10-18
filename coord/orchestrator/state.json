@@ -1467452,7 +1467452,7 @@
     "CL-003-RELSTAGES": {
       "id": "CL-003-RELSTAGES",
       "owner": "claude",
-      "state": "BLOCKED",
+      "state": "VERIFIED",
       "spec_approved": true,
       "theorem_statement": "theorem Whitehead.whiteheadTube_mono (h : r ≤ r') : whiteheadTube r ⊆ whiteheadTube r'\n\ntheorem shrinksInside_rel_of_standardWhiteheadStages {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hnest : ∀ k, T (k + 1) ⊆ T k) {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝 0))\n    {n : ℕ → ℕ} (φ : ∀ k, Fin (n k) → OpenPartialHomeomorph Ambient X)\n    (hsrc : ∀ k m, solidTorus 2 ⊆ (φ k m).source)\n    (hsub : ∀ k m, φ k m '' solidTorus 2 ⊆ T k)\n    (hdisj : ∀ k, Pairwise fun m m' => Disjoint (φ k m '' solidTorus 2) (φ k m' '' solidTorus 2))\n    (hA : ∀ k m, A ∩ φ k m '' solidTorus 2 ⊆ φ k m '' (dPlane ∩ solidTorus 2))\n    (hcomp : ∀ k, ∀ x ∈ T (k + 1), ∃ m, connectedComponentIn (T (k + 1)) x ⊆ φ k m '' whiteheadTube (r k))\n    (hequi : ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ ∀ k m, φ k m '' ball z₀ s ⊆ ball (φ k m z₀) ε) :\n    ShrinksInside T A\n",
       "mathematical_source": "Freedman 1982 Lemma 8.1 (p. 427) with Diagram 8.2 (p. 428), via the Addendum to Theorem 7.1 (relative BSC): 'α_{1/3} is approximable by homeomorphisms of pairs, which agree with α_{1/3} on d and near ∂d' once the shrinking homeomorphisms are 'the identity on d and near boundary d'. Design-facing relative criterion: nested stages T, each T k containing finitely many pairwise disjoint charted copies φ k m '' solidTorus 2 of the model torus (φ k m : OpenPartialHomeomorph Ambient X with solidTorus 2 ⊆ source), the fixed set A inside each charted torus contained in the charted transverse plane dPlane ∩ solidTorus 2, the components of T (k+1) contained in charted standard clasped tubes whiteheadTube (r k) with r k → 0, and the charts equicontinuous at the base point z₀; conclusion ShrinksInside T A. Proof: for (i, ε) take s from equicontinuity (ε/2), the relative unclasping g and radius r₀ for s (exists_unclasp_rel, CL-003-RELUNCLASP), a stage k ≥ i with r k ≤ min r₀ (1/2); transport g along each chart of stage k (exists_transport', support solidTorus 2) and combine over the disjoint charted tori (exists_homeomorph_of_pairwise_disjoint_supports); the combined homeomorphism fixes A (inside a charted torus A lies in the charted plane which g fixes pointwise), is the identity outside T i, respects the components of T i (connected invariant charted tori), and carries each component of T (k+1) into the chart image of the model ball of radius s about z₀, hence into an ε/2-ball of X. The thinning radii are what make the relative smallness possible (a component meeting d in a disk of radius r cannot be made smaller than 2r while d is fixed); equicontinuity is the metric control transferring model smallness to X (holds e.g. for charts that are restrictions of finitely many maps composed with contractions). Consumer: Step 2 of §8 (α₁ ABH rel d_i → flatness persistence CL-003-FLATPERSIST → Theorem 7.2 CL-003-RELSTAR-3). Not claimed: the §6 design's chart data (D6/D8).",
@@ -1498318,8 +1498318,8 @@
         "receipt_sha256": "7647960dbf57a623b91edf148a6ebf3aca2d0f3197f711192b7402de426cc778"
       },
       "acceptance": {
-        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-RELSTAGES-11a5f7d3e7ba423bb5642eba91c63c81.json",
-        "sha256": "f2acdcbda44e767917f7db1742fc39296a64036c70f6b1b5b584cbae405d6023"
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-RELSTAGES-ea68b883c9584da8bd9518cc65f4d2ae.json",
+        "sha256": "32b4dd4fa0c0615da381122ecb252df2b525e0bf3711537aedc09069e1fa5644"
       },
       "merge_probe": {
         "status": "FAIL",
@@ -1498331,6 +1498331,10 @@
         "integration_updated": false,
         "requires_union_gate": true,
         "integration_head": "432742dac6c8a159229c4ae4147a8fea40bafa30"
+      },
+      "migration": {
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/migrations/CL-003-RELSTAGES-resume-20261018T150643Z.json",
+        "sha256": "bafd2d2e48d480285b2403d358d002bde2af7e247c750f2cf66296cdeaf20fb8"
       }
     },
     "CL-003-RELUNCLASP": {
@@ -1548834,6 +1548838,11 @@
       "kind": "verified",
       "task": "CL-003-RELSTAGES",
       "candidate_sha": "710e17369cc47b2dcf1ebf0ba7cf21f69c23348e"
+    },
+    {
+      "at": "2026-10-18T15:06:51.590784+00:00",
+      "kind": "task_acceptance_migrated",
+      "task": "CL-003-RELSTAGES"
     }
   ],
   "milestones": [
@@ -1549638,7 +1549647,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T15:04:06.892626+00:00",
+  "updated_at": "2026-10-18T15:06:51.591193+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
