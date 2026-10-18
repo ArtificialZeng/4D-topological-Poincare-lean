@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:38:41.380159+00:00
+Updated: 2026-10-18T07:44:45.777176+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -33,10 +33,10 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | BLOCKED | Integration administration should preserve the original artifacts, recover this existing review using the verified literal prefix and exact SHA/reviewer checks, then resume independent fresh compilation, all-owned auditing and assembled-tree verification. Handle parser repair under a separate infrastructure scope. Automatic proof retry is inappropriate: the required administrative recovery lies outside this diagnostic's write scope. No new model call or theorem change is needed. |
+| CX101-CLOSED-PACKAGE | codex | PEER_REVIEWED | Exact-SHA real Claude PASS restored after independent completed parser diagnosis; Lean and union gates still required |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-004-STARCELL | claude | BLOCKED | Assembled integration kernel gate failed |
+| CL-004-STARCELL | claude | PEER_REVIEWED | Existing Codex semantic PASS retained; bounded evidence capacity restored; rerun actual candidate/union gates without bypass |
 | DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-RELATIVE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
