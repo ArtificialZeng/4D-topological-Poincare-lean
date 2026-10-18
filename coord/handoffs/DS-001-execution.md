@@ -3794,3 +3794,10 @@ reader from misreading the naive audit.
 After adding `Pipeline.lean`, the DS-008 task file and proof record still said "five files" in two
 places each; corrected to "six files" (28 declarations), with the round-227 integrity check's "five"
 noted as historical.  Documentation consistency only.
+
+## 250. Addendum 244 (round 243): countable pipeline + seven-file scope
+
+`CountablePipeline.lean` (`countable_retained_growth_p309`, 1 owned declaration, receipt
+`DS-007-COUNTABLE-PIPELINE/20261018T150822Z`): the general assembly followed by the p.309 consumer.
+DS-008 proposal extended to seven files; seven-file scope verification: **29 owned declarations**,
+receipt `DS-008-SCOPE3/20261018T150832Z`, standard three axioms.  No claim.

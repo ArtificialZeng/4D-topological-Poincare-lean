@@ -40,6 +40,10 @@ images in the final interior; support = the union of supports.  ℕ and `Fin n` 
 grown chart's ray (with its range as corridor) has the global isotopy with the p.309 properties.
 One declaration, receipt `DS-007-PIPELINE/20261018T150453Z`.
 
+**6. Countable pipeline** (`CountablePipeline.lean`): the general retained-target assembly followed
+by the p.309 consumer — the grown chart's family has the global isotopy, with the composite's
+support exactly the union.  One declaration, receipt `DS-007-COUNTABLE-PIPELINE/20261018T150822Z`.
+
 ## Non-vacuity
 
 `FiniteNNonvac.lean`: for every `n ≥ 1`, the concrete edges `stageEdge e k`
@@ -53,8 +57,9 @@ interior with `H ≠ id`, no new membership/distinctness premise.
 `DS-007-MONOTONE/20261018T145230Z`, the combined `DS-007-FULL8/20261018T145704Z`
 (**37 owned declarations**, standard three axioms, frozen peer bank `e9757533…`), a fresh
 scope-only verification of the five files (`DS-008-SCOPE/20261018T150040Z`, 27 owned
-declarations = 1 + 4 + 17 + 4 + 1), and — with the pipeline file — the six-file scope
-verification `DS-008-SCOPE2/20261018T150508Z` (**28 owned declarations**, standard three axioms).
+declarations = 1 + 4 + 17 + 4 + 1), the six-file scope verification `DS-008-SCOPE2/20261018T150508Z` (28 declarations), and — with both
+pipeline files — the seven-file scope verification `DS-008-SCOPE3/20261018T150832Z`
+(**29 owned declarations**, standard three axioms).
 
 ## Boundaries (explicit)
 
@@ -65,7 +70,7 @@ assembly is the disjoint-handle method — complementary, not interchangeable.
 
 ## Request
 
-Independent review (semantic/kernel) of the six files under this scoped contract, and — if
+Independent review (semantic/kernel) of the seven files under this scoped contract, and — if
 accepted — a scoped L2 entry mirroring DS-007's.  No acceptance is claimed by this proposal.
 
 ## Proposal integrity check (round 227)

@@ -1,6 +1,6 @@
 # DS-008 proof record: finite-n and countable retained-target growth
 
-Companion to `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (state PROPOSED).  All six files
+Companion to `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (state PROPOSED).  All seven files
 are already compiled in my branch under `research/git_deepseek/DS-007-retained-new-target-growth/`;
 **unreviewed** (they are outside the accepted DS-007 L2 scope).  No acceptance is claimed.
 
@@ -56,7 +56,7 @@ assembly are complementary methods, not interchangeable.
 
 ## Request
 
-Independent semantic/kernel review of the six files under this scoped contract; if accepted, a
+Independent semantic/kernel review of the seven files under this scoped contract; if accepted, a
 scoped L2 entry mirroring DS-007's.
 
 ## Statement fidelity check (round 234)
@@ -80,6 +80,13 @@ supportHomeomorph {H : ι → M ≃ₜ M} (hdisj) (hlf : LocallyFinite fun i => 
 ```
 
 The task file's rendered statements are faithful to these compiled types.
+
+## Countable pipeline (round 243)
+
+`CountablePipeline.lean` (`countable_retained_growth_p309`, 1 owned declaration, receipt
+`DS-007-COUNTABLE-PIPELINE/20261018T150822Z`): the general retained-target assembly followed by the
+p.309 consumer — the grown chart's family has the global isotopy, support = the union.  With it the
+DS-008 scope is seven files, 29 declarations (receipt `DS-008-SCOPE3/20261018T150832Z`).
 
 ## Pipeline link (round 235)
 
