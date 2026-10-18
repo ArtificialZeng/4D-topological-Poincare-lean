@@ -1837,6 +1837,52 @@ theorem RegularRayChart.shearSeqChart_ray_apply (r : RegularRayChart M k) (c : �
     simp
   rw [hpair]
 
+/-- **Target-side gauge fixing the tube**: an ambient homeomorphism that fixes the tube
+pointwise produces another `RegularRayChart` with the **same tube**, the same model coordinates
+on the whole half-space, and the transformed ray.  This is the dual of `compHom` (which acts on
+the model side) and lets collar/transition adjustments be made in the ambient space without
+changing the tube chart data. -/
+theorem RegularRayChart.targetHom (r : RegularRayChart M k) (H : M ≃ₜ M)
+    (hH : ∀ x ∈ r.tube, H x = x) :
+    ∃ r' : RegularRayChart M k,
+      r'.F = H ∘ r.F ∧ r'.tube = r.tube ∧
+      (∀ x : ↥(HalfSpace k), r'.F x.1 = r.F x.1) := by
+  have hfix : ∀ x : ↥(HalfSpace k), H (r.F x.1) = r.F x.1 := by
+    intro x
+    exact hH (r.F x.1) ⟨x, rfl⟩
+  refine ⟨{ ray := fun t => H (r.ray t)
+            F := H ∘ r.F
+            openEmbedding := ?_
+            properHalf := ?_
+            axis := ?_ }, rfl, ?_, ?_⟩
+  · refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact H.continuous.comp r.openEmbedding.continuous
+    · exact H.injective.comp r.openEmbedding.injective
+    · exact H.isOpenMap.comp r.openEmbedding.isOpenMap
+  · show IsProperMap (fun x : ↥(HalfSpace k) => H (r.F x.1))
+    exact H.isProperMap.comp r.properHalf
+  · intro t ht
+    show H (r.F (1 + (t : ℝ), 0)) = H (r.ray ⟨t, ht⟩)
+    rw [r.axis t ht]
+  · show Set.range (fun x : ↥(HalfSpace k) => (H ∘ r.F) x.1) = r.tube
+    rw [show Set.range (fun x : ↥(HalfSpace k) => (H ∘ r.F) x.1) =
+        H '' r.tube from ?_]
+    · ext y
+      constructor
+      · rintro ⟨x, hx, rfl⟩
+        rwa [hH x hx]
+      · intro hy
+        exact ⟨y, hy, hH y hy⟩
+    · ext y
+      constructor
+      · rintro ⟨x, rfl⟩
+        exact ⟨r.F x.1, ⟨x, rfl⟩, rfl⟩
+      · rintro ⟨z, hz, rfl⟩
+        obtain ⟨x, rfl⟩ := hz
+        exact ⟨x, rfl⟩
+  · intro x
+    exact hfix x
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

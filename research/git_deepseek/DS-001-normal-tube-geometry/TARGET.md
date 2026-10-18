@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Target-side gauge compiled.**  `RegularRayChart.targetHom`: an ambient homeomorphism that
+fixes the tube pointwise produces another `RegularRayChart` with the **same tube**, the same
+model coordinates on the whole half-space, and the transformed ray.  This is the dual of
+`compHom` (which acts on the model side) and gives the ambient gauge freedom for
+collar/transition adjustments without changing the tube chart data.
+
 **Explicit polygonal ray formula compiled.**  `RegularRayChart.shearSeqChart_ray_apply`: the ray
 of the shear-sequence chart at parameter `t` is the original chart at the **explicit model point**
 `(1 + t, - Σ_j max 0 (1 + t - c_j) • v_j)`.  This is the concrete axis formula the producer
