@@ -16,7 +16,7 @@
   worktree when a Codex CLI orchestrator starts driving Claude; the local scheduled worker then skips, so there is no
   duplicate worker.
 
-## Local scheduled worker (created 2026-10-18 at the user's request)
+## Local scheduled worker (created 2026-10-18; **DISABLED the same day** after the Claude CLI OAuth login — the Codex orchestrator with `auto/claude` is now the primary automation; the task is kept only as a manual fallback)
 - Claude Desktop scheduled task `poincare4d-claude-worker`, cron `15 */2 * * *` (local time), prompt stored at
   `~/.claude/scheduled-tasks/poincare4d-claude-worker/SKILL.md`. Each run: guards → merge `integration` → review new
   Codex handoffs (`coord/handoffs/CX-*.md` without `coord/reviews/CX-*-claude-review.md`) → pick a READY `CL-*` task
