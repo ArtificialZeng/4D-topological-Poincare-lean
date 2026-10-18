@@ -1,0 +1,278 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:55: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:38: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∈ range u
+⊢ (if y ∈ range u then u (h (χ y)) else y) = u (h (χ y))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:69:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:4: error: unsolved goals
+case pos
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∈ range u
+hFy : F y = u (h (χ y))
+h1 : u (h (χ y)) ∈ range u
+h2 : χ (u (h (χ y))) = h (χ y)
+⊢ (if u (h (χ y)) ∈ range u then y else u (h (χ y))) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:71:45: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:71:28: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∉ range u
+⊢ (if y ∈ range u then u (h (χ y)) else y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:73:20: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:71:4: error: unsolved goals
+case neg
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∉ range u
+hFy : F y = y
+⊢ (if y ∈ range u then u (h.symm (χ y)) else y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:77:60: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:77:43: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+y : M
+hy : y ∈ range u
+⊢ (if y ∈ range u then u (h.symm (χ y)) else y) = u (h.symm (χ y))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:81:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:77:4: error: unsolved goals
+case pos
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+y : M
+hy : y ∈ range u
+hGy : G y = u (h.symm (χ y))
+h1 : u (h.symm (χ y)) ∈ range u
+h2 : χ (u (h.symm (χ y))) = h.symm (χ y)
+⊢ (if u (h.symm (χ y)) ∈ range u then y else u (h.symm (χ y))) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:83:45: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:83:28: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+y : M
+hy : y ∉ range u
+⊢ (if y ∈ range u then u (h.symm (χ y)) else y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:85:20: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:83:4: error: unsolved goals
+case neg
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+y : M
+hy : y ∉ range u
+hGy : G y = y
+⊢ (if y ∈ range u then u (h (χ y)) else y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:90:42: error: Type mismatch
+  subset_univ ?m.538
+has type
+  ?m.538 ⊆ univ
+but is expected to have type
+  u '' K ⊆ u '' univ
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:55: warning: This simp argument is unused:
+  dif_pos hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:69:20: warning: This simp argument is unused:
+  dif_pos h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:71:45: warning: This simp argument is unused:
+  dif_neg hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:73:20: warning: This simp argument is unused:
+  dif_neg hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:77:60: warning: This simp argument is unused:
+  dif_pos hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:81:20: warning: This simp argument is unused:
+  dif_pos h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:83:45: warning: This simp argument is unused:
+  dif_neg hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:85:20: warning: This simp argument is unused:
+  dif_neg hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

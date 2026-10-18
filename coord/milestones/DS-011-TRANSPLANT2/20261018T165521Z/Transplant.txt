@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:38: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∈ range u
+⊢ (if y ∈ range u then u (h (χ y)) else y) = u (h (χ y))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:65:4: error: unsolved goals
+case pos
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∈ range u
+hFy : F y = u (h (χ y))
+⊢ G (F y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:62:41: error: unsolved goals
+case neg
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+y : M
+hy : y ∉ range u
+⊢ G (F y) = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:29:83: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+⊢ ∃ H, (∀ (z : E4), H (u z) = u (h z)) ∧ ∀ y ∉ u '' K, H y = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:66:8: error: unexpected identifier; expected command
