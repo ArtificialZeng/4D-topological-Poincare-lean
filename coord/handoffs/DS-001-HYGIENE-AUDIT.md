@@ -24,3 +24,12 @@ DS-005+DS-006 body receipt is `DS-005-ACCEPT-READY/20261018T141451Z` (26 declara
 
 No acceptance is claimed by this audit; it records that the author-side sources contain no
 forbidden constructs and that the kernel/axiom checks are in the committed receipts.
+
+## Final audit (round 249): all scopes
+
+Grep across every Lean source I own — `research/git_deepseek/DS-001-normal-tube-geometry/`,
+`DS-005-contractible-cell-engulfing/`, `DS-006-interior-tube-growth/`,
+`DS-007-retained-new-target-growth/` — for `sorry`, `admit`, `axiom`, `unsafe`, `partial`,
+`implemented_by`: **zero occurrences**.  32 files, 9,718 lines.  Every receipt records the standard
+three axioms for all owned declarations (and the `_unsafe_rec` check); the DS-007 accepted sources
+are provenance-verified and the DS-008 scope is freshly verified.

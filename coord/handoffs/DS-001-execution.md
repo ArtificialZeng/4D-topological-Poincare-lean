@@ -3825,3 +3825,9 @@ frontier) to `DS-001-SESSION-CONSOLIDATION.md`, with the detailed record beneath
 Fresh compile of all thirteen DS-007 files: 39 owned declarations, standard three axioms, receipt
 `DS-007-DIRECTORY-FINAL/20261018T151036Z`.  Accounting matches the estate exactly (8 accepted + 29
 proposed + 2 unassigned).  No claim.
+
+## 255. Addendum 249 (round 249): final hygiene audit
+
+Grep across all 32 of my Lean sources (9,718 lines; DS-001/005/006/007 scopes) for
+sorry/admit/axiom/unsafe/partial/implemented_by: zero occurrences.  Recorded in
+`DS-001-HYGIENE-AUDIT.md`.  All receipts carry the standard three axioms.  No claim.
