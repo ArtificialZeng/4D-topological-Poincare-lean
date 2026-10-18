@@ -1,17 +1,23 @@
-# CX-COMPARISON-KAN — actual Kan comparison lift
+# CX-COMPARISON-KAN — abstract exact comparison CLOSED
 
-Owner: Codex. State: IN_PROGRESS, original comparison not proved.
-Write scope: research/git_codex/comparison_lifting/ only. DeepSeek DS-024 owns the separate finite chart geometry. No competing implementation of that geometry is assigned here.
+Owner: Codex. Status: MERGED for the abstract theorem only; concrete germ application remains OPEN.
+Proof commit: `7beba8d1834d14a35d3833746fcd84542ba671d6`; independent semantic review: `7a1f08c8f259547df2cdb0908f07049d5cf28561`.
+Integration proof commit: `1da62f41`; integration review: `c4cec4ff`.
 
-Target: the typed equations in SourceContract.md §2 for actual Kan complexes, with the chosen h₂ preserved exactly. Source: Lashof, Aarhus notes, printed pp294–296 and unnumbered lemma p306. The paper uses degeneracies and Kan fibrations; ordinary topological Hurewicz lifting is not a supplied substitute.
+The terminal declaration is `LashofComparison.exists_comparison_of_homotopy_equivalences`
+in `research/git_codex/comparison_lifting/GeneralComparison.lean`.
+For arbitrary original simplicial K it produces f1 with f1 ≫ p = f2 and a genuine
+h1 whose underlying map satisfies h1.h ≫ q = h2.h for the original h2.
+See SourceContract §2 for the exact typed square and Lashof printed p306 source.
 
-Inputs: two restriction Kan fibrations, two horizontal homotopy equivalences, a commuting square, old actual datum f₂, new formal datum φ₁ and actual old comparison h₂. Outputs: f₁ extending f₂, h₁ from d₁f₁ to φ₁ with pB h₁ = h₂. No desired extension certificate may be introduced as an assumption.
+Actual official Lean4.35 terminal compilation: build-general/run-06.json, EXIT0,
+zero diagnostics, transitive axioms exactly propext/Classical.choice/Quot.sound.
+Independent semantic review GENERAL_REVIEW is PASS. No redundant second build.
 
-Subtasks:
-- Codex root: ComparisonGroupoid.lean, categorical comparison using ordinary vertical isomorphism lifting and horizontal essential surjectivity/full faithfulness; compiled candidate, not the full target.
-- Codex supported_avoidance: KanPathLifting.lean, genuine 2-simplex lifting with prescribed boundary and projection. Reuse Mathlib horn lifts instead of duplicating them.
-- Source/API notes are reference checks, not completed proof nodes.
-
-Remaining after these subtasks: connect actual Kan homotopy/groupoid data, recover precise selected simplex representative, establish the germ-complex interfaces for the concrete local handle pair. A groupoid equality alone does not close this target.
-
-Validation: author actual official Lean 4.35 compilation and terminal axiom query; independent mathematical review at the closed comparison milestone. Build receipts are local under groupoid-build/ and path-build/. Git SHA will be recorded in the handoff after commit. No public push.
+Do not reassign this theorem, point comparison, Kan edge/groupoid lifting,
+single-edge representation, or mapping-space homotopy conversion.
+Next Codex obligation is the ACTUAL regular/formal germ application on genuine
+handle pairs, its real derivative equivalences and restriction Kan inputs, and
+common-spatial-neighborhood representative extraction. It is not already solved.
+DeepSeek's independent geometry is DS-025, not the superseded DS024 skeleton.
+Full S2 and original Poincare theorem remain unproved in Lean.

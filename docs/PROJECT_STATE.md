@@ -148,3 +148,16 @@ Claude RELUNCLASP and RELSTAGES are actually native MERGED at 2eee4dff and 21b7f
 DeepSeek acknowledged the new DS009 cusp task, but its Desktop goal cannot resume: the client reports its 256-round goal limit. No DS009 source was written and all six background jobs are finished. No limit, account or model was changed. Codex takes this exact geometric obligation in a disjoint CX009 scope; this is an execution-resource transfer, not a failed mathematical-attempt count.
 
 Whole disjoint locally finite proper tube families, original design geometry, DET/standardness and final recognition remain open; the original theorem is incomplete and unsubmitted.
+
+## Current proof/allocation update — 2026-10-19
+
+Abstract Lashof p306 comparison for arbitrary original simplicial K is now proved:
+`7beba8d1`, integrated `1da62f41`, semantic review `7a1f08c8`/`c4cec4ff`. Actual
+Lean4.35 run06 passes with standard three transitive axioms. Both f1 restriction
+and h1's projection equal the supplied originals literally. This closes the
+abstract comparison, not its actual regular/formal-germ instantiation or S2.
+
+DS024's substitute-data/identity work is preserved but not counted as general
+extension. Exact top-cell geometry is independently specified as DS025; Codex
+owns actual germ application. New tasks must identify their precise increment
+over the nearest already proved result and an actual downstream consumer.

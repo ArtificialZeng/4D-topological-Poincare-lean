@@ -1,5 +1,11 @@
 # CX-COMPARISON-KAN — actual Kan comparison lift
 
+Current status, 2026-10-19: the abstract target is now proved for arbitrary K
+by GeneralComparison.lean (proof 7beba8d1, independent semantic review 7a1f08c8,
+actual official435 run06 EXIT0/std3). The historical subtask snapshot below is
+superseded as a completion status. Actual germ application remains OPEN.
+
+
 Owner: Codex. State: IN_PROGRESS, original comparison not proved.
 Write scope: research/git_codex/comparison_lifting/ only. DeepSeek DS-024 owns the separate finite chart geometry. No competing implementation of that geometry is assigned here.
 

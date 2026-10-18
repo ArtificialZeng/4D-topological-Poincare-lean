@@ -87,3 +87,19 @@ the authorized native `cua_repl` interface, identified itself as Codex, linked
 cleared, the turn count advanced 398 to 399, and generation started. No permission,
 account, model or Claude session was modified. Mathematical acceptance is still
 based on Git/proof evidence, not the delivery indicator.
+
+## Reconciled next allocation after the exact comparison milestone
+
+The earlier broad missing-finite-geometry sentence is sharpened by the integrated
+`FiniteHandleConsumer.md`: selection, ordering, real charts and finite consumers
+already exist. Do not reassign them. DeepSeek confirmed the boundary in `1303e090`;
+its two new identity results are calibration only and its reviews are not new
+proof nodes. The native coordination message was queued successfully, and the
+later Git acknowledgement confirms receipt; no permissions/session/model changed.
+
+Abstract arbitrary-K exact comparison is now closed by `7beba8d1`, integrated
+`1da62f41`, reviewed `7a1f08c8`/`c4cec4ff`. Root retains the concrete germ application.
+DS025 is the new independent, elaborated top-cell shell task. Its delta is explicit
+and it uses genuine existing charts/radial primitives. `ce0de718` step3 confuses a
+closed-pair homeomorphism with an open chart; the DS025 contract corrects this
+before proof development. This is a concrete signature issue, not an old-library audit.
