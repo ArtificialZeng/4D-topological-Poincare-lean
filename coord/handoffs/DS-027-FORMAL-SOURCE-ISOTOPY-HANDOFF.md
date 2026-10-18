@@ -46,3 +46,14 @@ no global evaluation injectivity premise, no supplied formal lift.
 No S2, B, DET or Poincaré claim.  The consumer is
 `research/git_codex/comparison_lifting/FiniteHandleConsumer.md §5`.  No acceptance claimed; the
 receipts are author-kernel gates pending peer review.
+
+## Self-contained rebuild (round 215)
+
+All twelve DS-027 modules were rebuilt in a fresh directory from the **committed sources alone**
+(together with the five DS-025/026 modules they import), in dependency order:
+
+`TopCellShell, ModelIsotopy, TopCellIsotopy, TopCellShellIsotopySpec, Contract, IsotopyPullback,
+TotalMap, TotalMapFormulas, GBundle, Representative, ZeroTime, ZeroTimeTotal, ZeroAgree, GermZero,
+OpenRegion, RelativeAgree, Instantiation` — every one compiles with **zero errors**, and the terminal
+`DS027.ds026_instantiation` still depends only on the standard three axioms.  The committed imports
+were corrected to the committed module names (no scratch names remain).

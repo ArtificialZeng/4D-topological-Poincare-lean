@@ -1,4 +1,4 @@
-import Lmap
+import TotalMap
 
 noncomputable section
 open Set Function
