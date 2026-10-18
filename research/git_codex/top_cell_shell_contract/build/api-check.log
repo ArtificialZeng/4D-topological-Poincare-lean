@@ -1,0 +1,40 @@
+LashofTopCellShellContract.TopCellShellContract.{u_1} (E : Type u_1) [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] : Prop
+EdwardsKirbyExpandedDerivedChart.exists_all_index_open_chart.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E) [Finite ↑K.faces] {s : Finset E}
+  (hs : s ∈ K.faces) {k : ℕ} (hdim : Module.finrank ℝ E = 4)
+  (hK : DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldWithBoundary 4 K)
+  (hsB : s ∉ (DifferentialGeometry.Topology.PiecewiseLinear.boundaryComplex 4 K).faces) (hcard : s.card = k + 1)
+  (hk : k ≤ 4) :
+  ∃ c,
+    c.source = Set.univ ∧
+      c.target =
+          DifferentialGeometry.Topology.PiecewiseLinear.openStar
+            (DifferentialGeometry.Topology.PiecewiseLinear.barycentricSubdivision K) (Finset.centroid ℝ s id) ∧
+        (∀ (p : EdwardsKirbyExpandedDerivedChart.CoordinateProduct k),
+            ↑c p ∈ (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell K s).space ↔
+              ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1) ∧
+          (∀ (p : EdwardsKirbyExpandedDerivedChart.CoordinateProduct k),
+              ↑c p ∈ EdwardsKirbyDerivedHandlePair.lowerTrace K s ↔ ‖p.1‖ = 1 ∧ ‖p.2‖ ≤ 1) ∧
+            ↑c '' {p | ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1} =
+                (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell K s).space ∧
+              (∀ (p : EdwardsKirbyExpandedDerivedChart.CoordinateProduct k),
+                  ‖p.1‖ ≤ 1 →
+                    (↑c p ∈
+                        ⋃ t ∈ {t | t ∈ K.faces ∧ t.card < s.card},
+                          (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell K t).space ↔
+                      ↑c p ∈ EdwardsKirbyDerivedHandlePair.lowerTrace K s)) ∧
+                ∀ (p : EdwardsKirbyExpandedDerivedChart.CoordinateProduct k),
+                  ∀ t ∈ K.faces,
+                    t.card = s.card →
+                      t ≠ s → ↑c p ∉ (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell K t).space
+EdwardsKirbyExpandedDerivedChart.exists_four_round_pair.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E) [Finite ↑K.faces]
+  (hK : DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldWithBoundary 4 K) {s : Finset E}
+  (hs : s ∈ K.faces) (hsB : s ∉ (DifferentialGeometry.Topology.PiecewiseLinear.boundaryComplex 4 K).faces)
+  (hcard : s.card = 5) :
+  ∃ H,
+    ∀ (p : ↑(EdwardsKirbyExpandedDerivedChart.RoundDisk 4) × ↑(EdwardsKirbyExpandedDerivedChart.RoundDisk 0)),
+      ↑(H p) ∈ EdwardsKirbyDerivedHandlePair.lowerTrace K s ↔ ↑p.1 ∈ Metric.sphere 0 1
+EdwardsKirbyDerivedHandlePair.lowerTrace.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) : Set E
