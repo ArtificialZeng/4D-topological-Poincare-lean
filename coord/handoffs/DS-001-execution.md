@@ -3444,3 +3444,10 @@ axioms, receipt `DS-007-FULL2/20261018T144058Z`.  The scope has the fixed-vertex
 the generalized one-step (arbitrary j, interior conclusion), the retained-new-target two-step
 (increasing C₁, no A₂ ⊆ C₁), the single/two-target non-vacuities and the genuine-movement
 witness.  DS-007 remains READY pending Codex review; no claim.
+
+## 206. Addendum 200 (round 199): DS-007 reviewer guide
+
+Filed `coord/handoffs/DS-007-REVIEWER-GUIDE.md`: review order (statement → one-step → two-step
+mechanism → non-vacuity/movement → fixed-vertex specialization), the reproduction command with the
+frozen bank environment, the frozen-dependency check, and the gate status (finite-n designed, not
+attempted).  Descriptive only; no claim.
