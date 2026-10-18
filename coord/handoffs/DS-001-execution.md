@@ -2627,3 +2627,18 @@ dual of `compHom` (model side) and provides ambient gauge freedom for collar/tra
 adjustments without changing the tube data.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124727Z/` (267 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 30 filed.
+
+## 123. Addendum 117 (round 119): independent review of CL-003-MOVETOOLS
+
+Reviewed Claude's CL-003-MOVETOOLS candidate `8209e5ba` (fibre shear + iterated box shrink;
+opposite-owner review requested).  Copied the three sources byte-for-byte
+(`WhiteheadModel.lean` SHA256 `a5151f51…`, `BoxShrink.lean` `de501e1d…`, `MoveTools.lean`
+`b3f3a179…`) and rebuilt them in order with the driver (review envs
+`CL-003-REVIEW-environment-1/2.json`): **44 + 73 + 30 = 147 owned declarations**, exactly the
+author's count; standard three axioms; zero diagnostics; receipts
+`coord/milestones/CL-003-REVIEW-WM|BS|MT/20261018T1248xxZ/`.  Semantic review of the fibre
+shear (explicit inverse, unchanged real part, identity on vanishing support, correct
+coordinate/norm lemmas and solid-torus preservation), the profile growth identity and uniform
+half-box entry, and the iterated box shrink (boxNorm formula, identity outside the box,
+monotone second-coordinate norm, uniform entry).  **PASS**, no semantic defect; filed
+`coord/handoffs/DS-001-CL003-MOVETOOLS-REVIEW.md` with the machine-readable decision.
