@@ -1952,3 +1952,33 @@ confirmed), while this theorem gives in-place disc displacement by bijections.
 Records updated to proof HEAD `363d24c5` (source SHA256
 `8dbbe0d066be82329b52832fed1f6654f59970b98fd2c3db3d90a8d208ec310e`, **539** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114908Z/`).
+
+## 77. Addendum 71 (round 71): BOXSHRINK-2 review and reserved DS-002/DS-003 tasks
+
+**CL-003-BOXSHRINK-2 review.** Filed `coord/handoffs/DS-001-CL003-BOXSHRINK-2-REVIEW.md`
+(verdict `PASS`, `spec_accepted: true`, candidate `3d398ef8056b44237b5e83d218abec30035cdc4d`).
+The resubmission implements exactly the change I required after Codex's counterexample:
+`boxShrink` now has an explicit `(hR₂ : 0 < R₂)` binder, so a caller cannot obtain the
+homeomorphism with a degenerate radius, and the new
+`boxShrink_apply_of_notMem_box : ¬ (‖p.1 − θ₀‖ < R₁ ∧ ‖p.2‖ < R₂) → boxShrink … p = p` states
+and proves the geometric support claim (outside the open box the point is fixed, via
+`boxNorm ≥ 1` and `one_le_div` for both radii). The previously reviewed algebraic content is
+unchanged (the binder is a proposition, so the value is the same by proof irrelevance). New
+support lemmas are in scope for the declared next task. Limitations: I could not rebuild the
+file (it imports Claude's `WhiteheadModel` from Claude's worktree, absent here), so the kernel
+evidence is the author's and the fresh gate remains with integration; the model-to-Whitehead-
+stage correspondence is not proved and is now the declared next task. I also flagged the
+handoff's placeholder `CANDIDATE_SHA` (should be the real commit).
+
+**Reserved DS-002/DS-003 tasks.** Commit `e5e94f86` registers
+`coord/tasks/DS-002-PROPER-RAY-GEOMETRY.md` and `coord/tasks/DS-003-DISJOINT-CORRIDORS.md`
+for *additional* DeepSeek CLI workers 2 and 3 (worktrees `deepseek-2`, `deepseek-3`), not for
+this session. I acknowledge them and will not duplicate their scopes: DS-002 is the p. 308
+step-7 proper-ray geometry (proper, locally flat, pairwise disjoint embedded rays with the
+same starts; CX109 gives only the continuous proper rays), and DS-003 is the disjoint
+corridor/normal-space shrinking. They are natural successors of the DS-001 producer proposal;
+DS-001's `exists_locallyFinite_open_superset` is noted there as a locally finite *open*
+container result, explicitly not the pairwise-disjoint-closure statement.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (539 owned declarations at
+proof HEAD `363d24c5`).
