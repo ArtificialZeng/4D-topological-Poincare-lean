@@ -1,0 +1,64 @@
+# DS-010 × accepted mover: the center-compression composition, with exact interfaces
+
+Registry: `CX-ORIGINAL-CENTER-COMPRESSION: IN_PROGRESS — … final producer waits actual DS010 +
+bounded mover and semantic/kernel checks.`  Both inputs now exist.  This note records their exact
+interfaces and the composition, so the compression can be assembled without re-deriving either.
+
+## Input 1 — actual DS-010 (this branch)
+
+```lean
+theorem DSFinitePointCell.exists_precompact_open_cell_containing_finite
+    {M : Type*} [MetricSpace M] [ChartedSpace E4 M] [ContractibleSpace M]
+    (a : M) (S : Finset M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧
+      ((S : Set M) ∪ {a}) ⊆ Set.range u ∧ IsCompact (closure (Set.range u))
+```
+
+(plus the `Set`-finite variant).  Proof commit `1605fe79`, variant `e21dcf80`, audit 29 declarations,
+source `f8ea6ed0…`; envelope `coord/orchestrator/inbox/DS-010.json`.
+
+## Input 2 — accepted mover (integration `782f2cbc`, review `4eb1699f`)
+
+`research/git_codex/bounded_finite_point_move/development/attempt-04/BoundedFinitePointMove.lean`:
+
+```lean
+theorem exists_point_move (o : E4) {R : ℝ} {F : Set E4} (hF : F.Finite)
+    {p q : E4} (hp : p ∈ ball o R \ F) (hq : q ∈ ball o R \ F) :
+    ∃ h : E4 ≃ₜ E4, h p = q ∧ EqOn h id F ∧
+      IsCompact (closure {x | h x ≠ x}) ∧ closure {x | h x ≠ x} ⊆ ball o R
+
+theorem exists_finite_point_move (n : ℕ) (o : E4) {R : ℝ} {F : Set E4} (hF : F.Finite)
+    (a b : Fin n → E4) (ha : Injective a) (hb : Injective b) (hfresh : ∀ i j, a i ≠ b j)
+    (haBall : ∀ i, a i ∈ ball o R \ F) (hbBall : ∀ i, b i ∈ ball o R \ F) :
+    ∃ h : E4 ≃ₜ E4, (∀ i, h (a i) = b i) ∧ EqOn h id F ∧
+      IsCompact (closure {x | h x ≠ x}) ∧ closure {x | h x ≠ x} ⊆ ball o R
+```
+
+## Composition (the plan the compression's final producer can follow)
+
+Data per the consumer target: metric E4-charted contractible `P`; injective `b : ι → P` with locally
+finite singleton images; nonempty open end `E`; `{i | b i ∉ E}` finite.
+
+1. **Cell** (DS-010): let `S := Finset.univ` of the finite outside set (plus the chosen anchor `a₀`,
+   e.g. a point of `E`); obtain `u` with `S ∪ {a₀} ⊆ range u` and `closure (range u)` compact.
+2. **Coordinates**: on `range u`, `u.symm` is defined; the outside centres give `a i := u.symm (b i)`
+   ∈ E4 and the target positions `w i := u.symm (e i)` for chosen points `e i ∈ E ∩ range u` near
+   the anchor (possible since `E` is open and `range u` contains `a₀`; finitely many choices).
+3. **Mover** (accepted): take `o := 0`, `R` with all `a i, w i ∈ ball 0 R` and
+   `F := {u.symm (points already in E)} ∪ {u.symm a₀}`; apply `exists_finite_point_move` to move
+   `a i → w i` with support inside `ball 0 R`.
+4. **Transport**: `H := u ∘ h ∘ u.symm` extended by the identity off `range u` (the standard
+   open-embedding conjugation, as in DS-001's `ambientExtend`/`transplant` machinery) is a
+   homeomorphism of `P` with compact support contained in `u '' closedBall 0 R` (compact), fixing the
+   points already in `E` and moving every outside centre into `E`.
+5. **Conclusion**: `IsCompact (closure {x | H x ≠ x})` and `∀ i, H (b i) ∈ E` — the compression
+   target, with `H ≠ id` when at least one centre was outside `E`.
+
+The mover's hypotheses (`p, q ∈ ball o R \ F`, `a i ≠ b j` freshness, injectivity) are exactly what
+step 2/3 can arrange because the `w i` are chosen fresh and inside `ball 0 R`.
+
+## Status
+
+Input 1 is author-complete awaiting ingestion/review; input 2 is accepted.  This note claims **no**
+proof of the compression (it is the registered `CX-ORIGINAL-CENTER-COMPRESSION` producer) — it only
+records that the two accepted/submitted interfaces fit, with the exact statements.
