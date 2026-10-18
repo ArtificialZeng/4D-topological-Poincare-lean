@@ -3,10 +3,10 @@
  "version": 1,
  "task_id": "DS-012",
  "owner": "deepseek",
- "candidate_sha": "2ac0f0ac944d72ef139271ec47df6d6807dfce04",
- "base_sha": "989ab8c4d8228fbc58f06ed624290ed87f18ac75",
+ "candidate_sha": "ff7f3cf67bf9ed236501edab6010e9bbc74db784",
+ "base_sha": "d2e6d6f2552afe90dc7794f8ee83643bd3374aa2",
  "contract": {
-  "theorem_statement": "theorem exists_ambient_radialization_gen (R : \u211d) (hR : 0 < R) {\u03b9 : Type*} [Countable \u03b9] (q : \u03b9 \u2192 P0) (hinj : Function.Injective q) (hLF : LocallyFinite (fun i => ({q i} : Set P0))) (hbound : \u2200 i, \u2016(q i : E4)\u2016 < R) : \u2203 H : P0 \u2243\u209c P0, (\u2200 x : P0, R \u2264 \u2016(x : E4)\u2016 \u2192 H x = x) \u2227 (\u2200 i, \u2016(H (q i) : E4)\u2016 < R) \u2227 (\u2200 i j, i \u2260 j \u2192 Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) \u2227 (\u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 {i | \u03b5 \u2264 \u2016(H (q i) : E4)\u2016}.Finite)  -- plus the 5/16 specialization exists_ambient_radialization_core and the two calibrations",
+  "theorem_statement": "exists_ambient_radialization_core (5/16) + exists_ambient_radialization_gen (R) with the four conclusions; AmbientRadialization structure; calibrations calibration_fin2, calibration_infinite, calibration_general; coherence core_from_gen; consumer composition with DS-015 (DSCompose.end_to_end, end_to_end_unit_ball); whole original family (DSCompose.whole_original_family); full original-center chain (DSCenterChain.original_centers_to_charts)",
   "mathematical_source": "coord/tasks/DS-012-AMBIENT-RADIALIZATION.md (integration 4ba190db)",
   "dependencies": [
    "DS003-corridors",
@@ -21,11 +21,15 @@
   "sources": [
    {
     "path": "research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
-    "sha256": "872e0435453897ec9569e8f1576fae7ecd52c00eb2ae1ac2a0fec24746e5e02d"
+    "sha256": "7170fb0290715c482afd98a670baec85e1ee839884241216d91c94c5caf5c10a"
    },
    {
-    "path": "coord/milestones/DS-012-COHER/20261018T175555Z/AllOwned.lean",
-    "sha256": "776c3cb0f527efb55aeaadf52aa6d57e8aa34919fe9d28d453a30e0d8e5a2bf0"
+    "path": "research/git_deepseek/DS-012-ambient-radialization/Chain.lean",
+    "sha256": "402a2b1be10c952614e1db7faa08d2d4361bae0a6cfcfea8b6a7dfafd538143a"
+   },
+   {
+    "path": "coord/milestones/DS-012-CHAIN-ALL/20261018T183712Z/AllOwned.lean",
+    "sha256": "25cb4519d1597ce44a2ff75bfe22c74ae50b89e1da97ae289d0a6097ba9ee149"
    }
   ]
  }
