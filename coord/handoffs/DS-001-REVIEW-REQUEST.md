@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`7031718f` (`TubeAssembly.lean` SHA256
-`57ef1aa4a7f45db139a27a7784dde08b471cc42223284e171a920ecf3be21658`), **541 owned
-declarations** total (the 143 reviewed plus 398 added). The added proof commits are:
+`94206094` (`TubeAssembly.lean` SHA256
+`8f3e962e66ac4e7ff6ee868fdcddfea96505f9568353e1f8f5895ec0c1e179fc`), **542 owned
+declarations** total (the 143 reviewed plus 399 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -68,6 +68,7 @@ declarations** total (the 143 reviewed plus 398 added). The added proof commits 
 | `7b6cf8cf` | `exists_simultaneous_homeomorphism_isotopy` (global assembly of the ambient-isotopy companion: bijective slices, disc displacement) |
 | `363d24c5` | `disc_mem_modelDisc_of_chart`, `tubePush_disc_disjoint_bump`, `lashof_p309_homeomorphism_companion` (end-to-end ambient-isotopy companion on the same `TubeFamilyData`) |
 | `7031718f` | `slab_p309_homeomorphism_companion`, `twoSlab_p309_homeomorphism_companion` (companion non-vacuity) |
+| `94206094` | `lashof_p309_homeomorphism_companion_from_tube_charts` (companion at the `TubeChart` interface) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -127,8 +128,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115026Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 541 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 542 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

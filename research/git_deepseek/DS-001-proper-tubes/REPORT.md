@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Companion at the chart interface (commit `PLACEHOLDER35`).**
+**Companion at the chart interface (commit `94206094`).**
 `lashof_p309_homeomorphism_companion_from_tube_charts` states the companion on the same
 `TubeChart` family (and the same disjointness/local-finiteness hypotheses) as
 `lashof_p309_from_tube_charts`, so a consumer of the chart data can choose either the

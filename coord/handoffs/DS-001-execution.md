@@ -2019,3 +2019,17 @@ pp. 298–300 correspondence was not independently re-checked. Not an integratio
 
 No new Lean this round; the DS-001 mathematical state is unchanged (541 owned declarations at
 proof HEAD `7031718f`).
+
+## 80. Addendum 74 (round 74): companion at the TubeChart interface
+
+Commit **`94206094`** adds `lashof_p309_homeomorphism_companion_from_tube_charts`: the
+companion stated on the **same** `TubeChart` family (same disjointness and local-finiteness
+hypotheses) as `lashof_p309_from_tube_charts`. The proof assembles the `TubeFamilyData` from
+the chart fields and applies the end-to-end companion. Consumers of the chart data can now
+choose either conclusion — push-off (open embeddings, whole-range omission) or companion
+(homeomorphisms, in-place disc displacement) — from the same input; the two conclusions are
+distinct and neither replaces the other (§4b).
+
+Records updated to proof HEAD `94206094` (source SHA256
+`8f3e962e66ac4e7ff6ee868fdcddfea96505f9568353e1f8f5895ec0c1e179fc`, **542** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/`).
