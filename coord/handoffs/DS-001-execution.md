@@ -1885,3 +1885,24 @@ Limitations recorded: supporting lemmas taken as prior; author-frozen kernel evi
 rebuilt; mapping-space/πk use and the pp. 298–300 source correspondence not independently
 checked; not an integration acceptance. A schema-conformant JSON decision (`PASS`,
 `spec_accepted: true`) is included for integration ingestion. No new Lean this round.
+
+## 74. Addendum 68 (round 68): per-tube homeomorphism upgrade
+
+Commit **`6cde4ff8`** proves `tubePush_bijective`: for any model push `Φ` that is bijective at
+every time and preserves the half-space exactly (the packaged bump push
+`exists_halfspace_homeomorph_push` qualifies), the per-tube push `tubePush` is **bijective**.
+Injectivity splits on membership in the tube (both in: the homeomorphism and the model-push
+injectivity invert; both out: identity; mixed: the image of an in-tube point stays in the tube
+while the out-of-tube point stays out). Surjectivity takes, for an in-tube target, the
+model-push preimage of its chart image (which lies in the half-space by the exact-preservation
+hypothesis) and, for an out-of-tube target, the point itself. Two proof details had to respect
+that `tubePush` is defined with a classical `if` and therefore does not unfold
+definitionally: membership transfer uses the unfolded form already present in the hypothesis
+equalities, and the contradictions use `absurd` at the injectivity goal.
+
+This is the per-tube half of the ambient-isotopy companion (an isotopy through homeomorphisms
+moving the discs off themselves); the global assembly is next.
+
+Records updated to proof HEAD `6cde4ff8` (source SHA256
+`d1453535461e4c5c09cac7db88b4f85a644a5d07266e966c38a4ef256723f702`, **534** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114317Z/`).

@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Per-tube homeomorphism upgrade (commit `PLACEHOLDER31`).**  `tubePush_bijective`: for any model push
+**Per-tube homeomorphism upgrade (commit `6cde4ff8`).**  `tubePush_bijective`: for any model push
 that is bijective and preserves the half-space exactly (the bump push qualifies), the per-tube
 push `tubePush` is **bijective**. This is the per-tube half of the ambient-isotopy companion
 (an isotopy through homeomorphisms moving the discs off themselves); the global assembly

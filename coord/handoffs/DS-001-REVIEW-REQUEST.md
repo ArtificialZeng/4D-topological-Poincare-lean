@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`b5357adc` (`TubeAssembly.lean` SHA256
-`b150100760f40b24c30f00b4af65e249f913249f2029ba5ba4cecb13ad50e856`), **533 owned
-declarations** total (the 143 reviewed plus 390 added). The added proof commits are:
+`6cde4ff8` (`TubeAssembly.lean` SHA256
+`d1453535461e4c5c09cac7db88b4f85a644a5d07266e966c38a4ef256723f702`), **534 owned
+declarations** total (the 143 reviewed plus 391 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -64,6 +64,7 @@ declarations** total (the 143 reviewed plus 390 added). The added proof commits 
 | `6128717f` | `FlatChartFamily`, `FlatChartFamily.toChartFamilyData`, `FlatChartFamily.toGlobalIsotopy` (chart-level geometric output and its bridge; formal part of the producer proposal) |
 | `910b8426` | `euclideanFlatChartFamily`, `twoSlabFlatChartFamily` (inhabitants of the chart-level output) |
 | `b5357adc` | `exists_halfspace_homeomorph_push` (packaged alternative model push / disc displacement; not a reduction consumer) |
+| `6cde4ff8` | `tubePush_bijective` (per-tube homeomorphism upgrade for bijective model pushes) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -123,8 +124,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T113859Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 533 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T114317Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 534 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
