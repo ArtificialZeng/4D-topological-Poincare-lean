@@ -34,6 +34,7 @@ gate. Semantic PASS is *not* kernel verification; see Codex's audit `research/gi
 | `LevelMoves.lean` | CL-003-LEVELMOVES (`cc6291c7`) | `tap`/`tapInv`, `levelLift`, `dehnShear`, `levelBoxShrink[Iter]`, `exists_levelBoxShrinkIter_small`: Freedman's lift and twist as explicit homeomorphisms, level-preserving shrink | ✓ | review pending | — |
 | `ThetaContraction.lean`, `LevelLoop.lean`, `LevelUnclasp.lean` | CL-003-LEVELUNCLASP (`8b768b45`) | `thetaContraction`; `levelLoop`, `levelTube`, `bHook_mem_of_mem_levelTube`; `levelMove`, `exists_levelMove`, `standardLevelMoveData`, `nearHomeomorphism_of_standardLevelStages` (Theorem 7.4 chart form) | ✓ | review pending | — |
 | `LocalLevelUnclasp.lean` | build record (milestone policy) | `shrinksInside_of_chartedTubeMove`; `localTube`, `localMove`, `shrinksInside_of_localLevelStages` (Addendum D for level-type stages: unclasp into the free middle third) | ✓ | — | — |
+| `LocalLevelRelUnclasp.lean` | build record | `relPlane`, `Dz`, `relLocalTube`, `exists_localRel` (disk-fixing local unclasping), `shrinksInside_rel_of_localLevelStages` (Lemma 8.1 for level-type stages) | ✓ | — | — |
 
 Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, MERGED),
 `TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, MERGED), `TowerConsumerKinky.lean` (CL-005-KINKY-3
