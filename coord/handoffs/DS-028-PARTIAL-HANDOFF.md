@@ -238,3 +238,10 @@ laws and the germ-level terminal.  The `Rleft` skeleton with its six field goals
 scratch for the next worker.
 
 No mathematical obstruction.  No acceptance claimed; no `d` homotopy equivalence or S2 claim.
+
+## Self-contained rebuild (round 252)
+
+The six DS-028 modules were rebuilt in a fresh directory from the **committed sources alone**
+(`TimeMaps, Pieces, LiftedCover, Reindex, Transport, Projection`) against the recorded
+formal_closed_pasting environment: **zero errors**, in dependency order.  The partial delivery is
+therefore self-contained and reproducible, and its imports all point at the committed module names.
