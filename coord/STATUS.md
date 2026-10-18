@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:38:38.208555+00:00
+Updated: 2026-10-18T10:39:44.271943+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -54,9 +54,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 | CL-003-LOCALIZE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELSTAR | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-003-TWISTS | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-003-TWISTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 
-Active jobs: 0. Milestones: 15.
+Active jobs: 0. Milestones: 16.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
