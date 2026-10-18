@@ -15,6 +15,8 @@ contract) — not a from-source rebuild, and not acceptance.  Integration owns t
 | 7 | DS-023 relative point realization | `ae8ff0b2` | `eef9d313…` | `exists_relative_point_realization` — std3 | clean; relative realization shape matches | `REVIEW-DS023-20261019.md` |
 | 8 | `LashofDerivedCellAdjoining` horn extension (the actual consumer) | — | `394917e6…` | `exists_original_horn_extension`, `protected_horn_adjoining` — std3 | clean; the real derived-cell extension producer, supersedes the conditional `CubicalIndexOneHandleInput` for this setting | `REVIEW-HORN-EXTENSION-20261019.md` |
 | 9 | `LashofOrderedGlobalization` ordered globalization (the actual consumer) | — | `b1846297…` | `exists_global_of_ordered_protected_adjoining`, `exists_global_of_ordered_compact_cores`, `one_nonempty_core_example` — std3 | clean; ordered stage-to-global with explicit per-stage data | `REVIEW-ORDERED-GLOBALIZATION-20261019.md` |
+| 10 | `LashofChartHandleAssembly` protected handle adjoining | — | `5b243c1c…` | `protected_adjoining`, `index_zero`..`index_three` — std3 | clean; the middle of the assembly chain, with the 0..3 per-index instances | `REVIEW-PROTECTED-ADJOINING-20261019.md` |
+| 11 | `LashofSpatialPasting` partial stage globalization | — | `79b4feb7…` | the four partial-limit declarations — std3 | clean; the partial-limit dependency of the ordered globalization | `REVIEW-PARTIAL-STAGE-20261019.md` |
 
 ## Notes for the integrator
 
