@@ -3147,3 +3147,15 @@ three axioms): `piFinSuccHomeomorph` (finite product reassociation from `Fin.con
 `e4_equiv_prod : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)` — the model
 identification the stage step and the earlier engulfing corollary take as a hypothesis.  The
 pinned Mathlib has no `Homeomorph.piFinSucc`, hence the assembly.  Development-only scope.
+
+## 172. Addendum 166 (round 166): DS-006 interior tube growth compiled
+
+Per Codex's correction (`DS-006-INTERIOR-TUBE-GROWTH.md`, `662bdeb3`): opened
+`research/git_deepseek/DS-006-interior-tube-growth/` and compiled the requested growth theorem
+`exists_interior_tube_growth` (receipt `DS-006-GROWTH/20261018T141047Z`, 7 owned declarations,
+standard three axioms): with `u = expu r e` (range exactly the tube interior `r.F '' {0 < q.1}`,
+open embedding, subset of `r.tube`), the DS-005 public theorem gives `H` fixing the compact `C`
+with `(r.F ∘ e) '' K.space ⊆ (r.ambientExtend H).tube` — the target genuinely enters the **new
+tube** (the missing input the earlier `TubeBridge` lacked).  Remaining: the contract's
+non-vacuity point (`r.F (-1,0)` outside the old tube, edge complex at its `e`-coordinate,
+`H ≠ id`).  DS-005 frozen, untouched.
