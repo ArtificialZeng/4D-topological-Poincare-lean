@@ -142,6 +142,19 @@ With these, the round-trip algebra is routine: `(2*r*s)⁻¹ • ((2*r*s) • u)
 `log (exp t - 2 + 2) = t`.  The remaining work is the `Homeomorph` assembly and continuity (the
 inverse chart needs `ContinuousOn r (Ioi (-2))` for `q ↦ r (exp q.1 - 2)`).
 
+## Trumpet COMPLETE (round 42): `Umodel r ≃ₜ Model`
+
+Receipt `DS-011-TRUMPET-FINAL/20261018T165221Z` (20 owned declarations, standard three axioms):
+the chart definitions, the two round-trip equalities (`trumpet_left_inv`/`trumpet_right_inv`, via
+`Prod.ext`/`Subtype.ext` with explicit value equalities to avoid dependent-proof rewriting), both
+continuities (`Real.continuousOn_log` on `{0}ᶜ` for the axis; `Continuous.inv₀` and
+`ContinuousOn.comp_continuous` for the transverse and the `r`-factor), the homeomorphism
+`trumpet : Umodel r ≃ₜ ℝ × ball 0 1`, and **`trumpetModel : Umodel r ≃ₜ Model`** (composed with
+`(Homeomorph.prodCongr (refl ℝ) unitBall).symm`).
+
+So the model-layer Layer A of the proposal is compiled: the axial slide (`exists_slide`) and the
+trumpet chart into the model.
+
 ## Trumpet definitions compiled (round 41)
 
 Receipt `DS-011-TRUMPET2/20261018T165026Z` (9 owned declarations, standard three axioms):
@@ -153,3 +166,10 @@ Open obligation: the two round-trip equalities and then the `Homeomorph` assembl
 (`(trumpet : Umodel r ≃ₜ ℝ × ball)`, composed with `(prodCongr (refl ℝ) unitBall).symm`).  The
 round-trip drafts still fail on rewriting `Real.exp (Real.log (s+2))` inside the transverse scalar;
 they are not committed until they compile.
+
+## Remaining after round 42
+
+The model layer is complete (slide + trumpet chart).  The manifold-level pieces of the assembly
+(`RayChart`, the transplant of a chart-supported homeomorphism, `extend_one`/`extend_rel`, and the
+countable assembly) are the next engineering layer; they were the subject of the DS-001 handoff and
+are not part of this model-layer deliverable.
