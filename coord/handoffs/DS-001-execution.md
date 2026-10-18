@@ -1545,3 +1545,18 @@ matters; not an integration acceptance. Status line set to
 
 No new Lean this round; the DS-001 mathematical state is unchanged (411 owned declarations at
 proof HEAD `86ce4865`).
+
+## 56. Addendum 50 (round 50): computation rules for the chart interface
+
+Commit **`697858da`** adds the definitional (`rfl`) computation rules that let consumers
+reduce the chart interface to its data: `halfspaceCoordinateOfChart_apply` (the coordinate is
+the chart restricted to the tube), `TubeChart.ofChart_T`, `TubeChart.ofChart_D`,
+`TubeChart.ofChart_e`, and `ChartFamilyData.toProducer_chart`. All are `@[simp]` lemmas.
+
+Records (`DS-001-REVIEW-REQUEST.md`, `DS-001-FINAL-HANDOFF.md`) updated to proof HEAD
+`697858da` (source SHA256
+`81d9e1a26aac3852d22b1d95fa792eec04650d81f6b360b3ca51d2323eb8ba53`, **416** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112020Z/`).
+
+The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
+(L4-b general position + L4-c′ locally flat charts and discs).

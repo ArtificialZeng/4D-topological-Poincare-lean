@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Computation rules for the chart interface (commit `PLACEHOLDER22`).**  Consumers can now compute the
+**Computation rules for the chart interface (commit `697858da`).**  Consumers can now compute the
 chart data: `halfspaceCoordinateOfChart_apply` (the coordinate is the chart restricted to the
 tube), `TubeChart.ofChart_T`/`_D`/`_e` (the tube, disc and coordinate of a chart built by
 `TubeChart.ofChart` are exactly the supplied data) and `ChartFamilyData.toProducer_chart`.
