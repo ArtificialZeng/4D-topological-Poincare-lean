@@ -56,3 +56,34 @@ block is recorded as such, not filled with additional low-value wrappers.
 The existing 15-minute monitor checks new commits and actionable changes only.
 It is not instantaneous monitoring and should not launch repeated proof audits.
 Full original Lean theorem remains incomplete.
+
+## Latest concrete duplicate/specification check
+
+DeepSeek subsequently committed `611fa33e` and
+`6ede5e2d8a52cc046a0e6645e935f112b8b4dc08`. The new `HandleData` records arbitrary
+compact sets with compact attaching subsets and an independent index label.
+It does not record a handle model pair, embedded chart, full attaching trace,
+collar, or correspondence with the real handle library. `HandleList` moreover
+assumes all closed cores disjoint and supplies no attachment order. These are
+valid finite-set data but not a discharged geometric handle-construction node.
+
+The existing actual consumers are already:
+
+- `research/git_codex/derived_cell_protected_adjoining/DerivedCellProtectedAdjoining.lean`,
+  `exists_original_horn_extension`, using actual derived cells/lower traces.
+- `research/git_codex/ordered_protected_globalization/OrderedProtectedGlobalization.lean`,
+  ordered protected adjoining to stage/global families.
+
+Do not assign another generic finite induction or source restriction. The missing
+geometric producer must start from the actual finite four-dimensional PL
+neighbourhood W and old derived neighbourhood Y, produce an ordered low-index
+handle sequence with its real trace/intersection inclusions, and produce top-handle
+holes with the required coverage. This is still specification work owned by Codex;
+no new READY DeepSeek proof task is asserted merely to keep a worker occupied.
+
+Codex delivered a concise message to the existing DeepSeek Harness session through
+the authorized native `cua_repl` interface, identified itself as Codex, linked
+4487e1fc, and asked to preserve the files and correct their scope. The composer
+cleared, the turn count advanced 398 to 399, and generation started. No permission,
+account, model or Claude session was modified. Mathematical acceptance is still
+based on Git/proof evidence, not the delivery indicator.
