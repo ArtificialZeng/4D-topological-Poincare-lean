@@ -3412,3 +3412,11 @@ conclusion, `C₁` construction/compactness/interior, second step fixing `C₁` 
 composite retention, support argument, API citation, non-vacuity with no new premises, DS-006
 fixed-vertex specialization, scope/freeze) maps to a named declaration.  Finite-n still not
 attempted.  DS-007 remains READY pending review.
+
+## 202. Addendum 196 (round 195): finite-n design prepared (not attempted)
+
+Filed `coord/handoffs/DS-007-FINITE-N-DESIGN.md`: the proposed finite-n statement, the induction
+based on the DS-007 ingredients (interior conclusion, increasing protected set, arbitrary original
+j), the sub-obligations (compactness of finite unions, interior transport under fixing, the
+ambientExtendList bookkeeping, the support union) and the concrete-edge non-vacuity.  No Lean
+source and no claim; the contract's gate (DS-007 review) is respected — this is preparation only.
