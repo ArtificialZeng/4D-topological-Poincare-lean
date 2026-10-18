@@ -76,3 +76,41 @@ Commit only the permitted paths on agent/deepseek, then make a separate handoff 
   `exists_tube_push_of_model_push` (`TARGET.md` §2.3); then either prove or explicitly
   isolate the p. 308 producer (§1, §3). Codex should arrange independent semantic + kernel
   review and should read §8 of `REPORT.md` before reusing the chart-ball omission contract.
+
+## Current state (round 10) and independent nonauthor review
+
+**Independent review of the early assembly.** Codex froze and independently checked commit
+`1e4f32c17e9d785db15e112127e61f90caba7fe2` (the 275-line `TubeAssembly.lean` containing the
+two conditional assembly lemmas) in
+`/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds001_kernel_review/`
+(`REPORT.md`, `FINAL_REVIEW_FREEZE.json`, `evidence/verification.json`). Result:
+`NONAUTHOR_FRESH1_ALL_OWNED_PASS_CONSUMER_ONLY_WITNESS_NOT_ACCEPTED`:
+* fresh official Lean 4.35.0 compile exit 0; 3 owned declarations (2 public, 1 generated);
+  only `propext, Classical.choice, Quot.sound`; strict safety (no owned axiom/unsafe/partial/
+  implemented_by); two retained `dif_pos`/`dif_neg` deprecation warnings;
+* the two conditional theorems have **no identified semantic defect**;
+* the handwritten nonempty witness in TARGET was **rejected**: the old formula
+  `F t (x,y) = (x/2 + t/4, y)` has `F 0 (x,y) = (x/2, y)`, not the identity. This is correct
+  and has been fixed in `TARGET.md` §4 to `F t (x,y) = ((1 - t/2) x + t/4, y)`; the compiled
+  witnesses (`euclidean_omission_instance`, `exists_two_tube_euclidean_omission`) are
+  unaffected and remain the primary non-vacuity evidence;
+* this review covers **only** commit `1e4f32c1` and **not** the later conjugation lemmas
+  (commits `a3736187` through `7a1dfe73`). The geometry (p. 308 producer, tube homeomorphism,
+  local flatness, ambient local finiteness) remains open, and the review explicitly infers no
+  DS task completion, integration or public submission.
+
+**Local state at HEAD `105a85e9`** (all `AUTHOR_KERNEL_PASS_PENDING_PEER` unless the above
+review applies): 87 owned declarations, official Lean 4.35.0 exit 0, standard three axioms.
+Proved since the reviewed commit: the p. 309 model push (`exists_halfspace_push`), the
+single-tube and two-tube compiled Euclidean omission instances, and the conjugation
+infrastructure (`HalfSpace`, `tubePush`, `tubePush_of_mem`, `tubePush_of_not_mem`,
+`tubePush_mapsTo`, `tubePush_zero`, `tubePush_e_val`, `tubePush_disc`, `tubePush_injective`,
+`tubePush_continuous`, `InteriorMatching`, `tubePush_mapsTo_interior`,
+`tubePush_eventuallyEq_id_of_frontier`, `continuous_of_closed_pasting`). The only remaining
+conjugation piece is the interior open-map / open-embedding step, which is **not** on the
+critical path: the p. 308 producer can supply the per-tube push (including open embedding)
+directly, which is exactly what the compiled consumer expects.
+**Critical path remains the p. 308 step-7 tube producer / its induction-step geometry.**
+
+No integration ingestion of DS-001 is recorded yet; the integration registry still shows
+`AWAITING_HANDOFF`. Do not infer acceptance from this task file.

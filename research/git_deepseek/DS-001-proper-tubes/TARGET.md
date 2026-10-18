@@ -290,45 +290,45 @@ through open embeddings whose time-one image misses both genuine closed discs
 `exists_isOpen_meets_at_most_one` (closed, disjoint, locally finite tubes with nontrivial
 pushes).
 
-The following `Ioo 0 1 × E₃` model is a hand-verified, *not compiled* two-region illustration
-of the same conclusion:
+The following `Ioo 0 1 × E₃` model is a hand-verified, *not compiled* two-region
+illustration of the same conclusion.
+
+**Correction (from the independent review of commit `1e4f32c1`,
+Codex `research/git_codex/deepseek_ds001_kernel_review/`).** The earlier version of this
+paragraph used `F t (x,y) = (x/2 + t/4, y)`, whose time-zero map is `(x/2, y)`, **not** the
+identity. The formula below is the corrected one. The compiled witness
+`euclidean_omission_instance` is unaffected and is the primary non-vacuity witness; this
+hand-verified illustration is retained only as an additional multi-region sketch.
 
 Let `E₃ = EuclideanSpace ℝ (Fin 3)` and `M = Ioo 0 1 × E₃` (an open subset of `ℝ⁴`,
 homeomorphic to `ℝ⁴`, hence a genuine topological `4`-manifold). Put
 
 * one tube `T = univ` (a single tube; local finiteness and disjointness are then trivial),
 * the disc `D = Icc (1/8) (1/4) × closedBall (0 : E₃) 1`, a closed subset of `M`,
-* `F t (x, y) = (x / 2 + t / 4, y)`.
+* `F t (x, y) = ((1 - t / 2) * x + t / 4, y)`.
 
 Then:
 
-1. `F t (M) ⊆ M`, because `x / 2 + t / 4 ∈ (t/4, 1/2 + t/4) ⊆ (0, 3/4) ⊂ (0, 1)`.
-2. `F` is continuous in `(t, x, y)` and `F 0 = id`.
-3. Each `F t` is injective (`x ↦ x/2 + t/4` is injective, `y` is unchanged).
-4. Each `F t` is an open embedding: it is the restriction to the open set `M` of the
-   homeomorphism `(x, y) ↦ (x/2 + t/4, y)` of `ℝ × E₃`, and its image
-   `(t/4, 1/2 + t/4) × E₃` is open in `M`.
+1. `F t (M) ⊆ M`, because `(1 - t/2) x + t/4 ∈ (t/4, 1 - t/4) ⊆ (0, 1)` for
+   `x ∈ (0,1)` and `t ∈ [0,1]`.
+2. `F` is continuous in `(t, x, y)` and `F 0 = id` (the coefficient is `1` and the constant
+   is `0` at `t = 0`).
+3. Each `F t` is injective (the coefficient `1 - t/2 ≥ 1/2` is nonzero, `y` is unchanged).
+4. Each `F t` is an open embedding: it is the restriction to the open set `M` of the affine
+   homeomorphism `(x, y) ↦ ((1 - t/2) x + t/4, y)` of `ℝ × E₃`, and its image
+   `(t/4, 1 - t/4) × E₃` is open in `M`.
 5. `F t = id` outside `T` is vacuous and `F t (T) ⊆ T`.
 6. `F 1 (M) = (1/4, 3/4) × E₃` and `(1/4, 3/4) ∩ [1/8, 1/4] = ∅`, so
    `Disjoint (range (F 1)) D`.
 
 So `exists_simultaneous_isotopy` applies and yields an isotopy of `Ioo 0 1 × E₃ ≅ ℝ⁴`,
 through open embeddings, from the identity to a map whose image misses the genuine closed
-`4`-dimensional set `D`. This is a real omission, not an empty-index or empty-disc witness.
-Its honest limitation: with `T = univ` it does not exercise the local-finiteness/disjointness
-patching; that is the job of the multi-tube instance, which needs the slit push of §2.1.
+`4`-dimensional set `D`. Its honest limitation: with `T = univ` it does not exercise the
+local-finiteness/disjointness patching; that is the job of the compiled two-tube instance
+`exists_two_tube_euclidean_omission`.
 
-Exact Lean statement to compile next (single tube, product model):
-
-```lean
-example :
-    ∃ Ψ : C(unitInterval × (Ioo (0 : ℝ) 1 × EuclideanSpace ℝ (Fin 3)),
-        Ioo (0 : ℝ) 1 × EuclideanSpace ℝ (Fin 3)),
-      (∀ x, Ψ (0, x) = x) ∧
-      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
-      Disjoint (range fun x => Ψ (1, x))
-        (Icc (1 / 8 : ℝ) (1 / 4) ×ˢ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)
-```
+The compiled primary witness is `LashofTubeAssembly.euclidean_omission_instance` (see above);
+the multi-tube compiled witness is `LashofTubeAssembly.exists_two_tube_euclidean_omission`.
 
 ---
 
