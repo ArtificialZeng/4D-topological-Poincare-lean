@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T09:48:21.090434+00:00
+Updated: 2026-10-18T09:48:32.705541+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,7 +10,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-005-K0 |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CL-005-INSTANCE-2 |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | CL-005-KINKY-2 |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
@@ -53,7 +53,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-KINKY-2 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-005-K0 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 2. Milestones: 14.
+Active jobs: 3. Milestones: 14.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
