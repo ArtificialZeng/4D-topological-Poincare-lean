@@ -84,6 +84,10 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Multi-tube end-to-end conclusions compiled.**  `modelTwoTube_pushoff` and
+`modelTwoTube_companion` instantiate **both p. 309 conclusions** for the two-tube model family,
+completing the multi-tube non-vacuity check end-to-end.
+
 **Multi-tube model family compiled.**  `modelMirrorRayTubeChart` (the reflected chart with the
 opposite closed tube `{x₁ ≤ -1}`, centered at `(-2,0)`) and `modelTwoTubeFamily`: a genuine
 `RayTubeChartFamily` over `Fin 2` with **two disjoint closed tubes** (`{x₁ ≥ 0}` and

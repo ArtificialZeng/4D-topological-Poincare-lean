@@ -2000,6 +2000,24 @@ noncomputable def modelTwoTubeFamily (k : ℕ) :
     · exact absurd rfl hij
   hlf := locallyFinite_of_finite _
 
+/-- **The two-tube family's push-off conclusion** (end-to-end multi-tube instance). -/
+theorem modelTwoTube_pushoff (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (⋃ i, ((modelTwoTubeFamily k).chart i).toTubeChart.D) :=
+  (modelTwoTubeFamily k).toGlobalIsotopy
+
+/-- **The two-tube family's companion conclusion**. -/
+theorem modelTwoTube_companion (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, ((modelTwoTubeFamily k).chart i).toTubeChart.D))
+        (⋃ i, ((modelTwoTubeFamily k).chart i).toTubeChart.D) :=
+  (modelTwoTubeFamily k).toHomeomorphismCompanion
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
