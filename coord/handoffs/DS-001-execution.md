@@ -3666,3 +3666,9 @@ task proposal.  No claim.
 `DS-007-REVIEWER-GUIDE.md` now records the L2 acceptance (union receipt, source commits, accepted
 scope = the two-step) and points to the separate DS-008 proposal for the 27-declaration
 finite-n/composition/countable/monotonicity extensions.  Documentation accuracy only.
+
+## 233. Addendum 227 (round 227): DS-008 proposal integrity checked
+
+Every cited receipt (seven directories including the scope-only one) and all five proposal files
+exist; the scope-only verification passes (27 owned declarations, standard three axioms).  Recorded
+in the DS-008 proposal; ready for ingestion.  No claim.
