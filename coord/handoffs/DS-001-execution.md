@@ -3105,3 +3105,13 @@ standard three axioms, receipt `coord/milestones/DS-005-CHAIN-VERIFY/20261018T14
 a reproducibility check of the committed deliverables (public theorem + concrete instance +
 stage step), not an acceptance; the only external object remains Codex's pending-audit
 `NewmanTheorem`.
+
+## 167. Addendum 161 (round 160): general straightening non-vacuity
+
+Proof commit `1f1cc671` (source SHA256
+`d14e663190bbd8806f51db0084d62218e8121c5f16bff2d68320315698e0db3a`) adds
+`rayStraighteningExists_of_chart` (any chart witnesses the straightening hypothesis for its own
+ray with its range as corridor) and `modelBentProduce_range` (bent-ray producer with the
+non-universal range as corridor).  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140624Z/` (352 owned declarations,
+standard three axioms).
