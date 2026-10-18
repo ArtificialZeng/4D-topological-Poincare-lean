@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T08:03:45.917210+00:00
+Updated: 2026-10-18T08:03:57.366453+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -69,9 +69,13 @@ External reservation CX102-ORIGINAL-RESTORATION: HANDED_OFF — Actual internal 
 External reservation CX102-FINITE-CHARTS: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
 External reservation CX102-FIXED-CHART-EXTENSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
 External reservation CX102-FINITE-GRID-ASSEMBLY: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
-External reservation CX103-GEOMETRY: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
-External reservation CX103-COMPRESSION: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
-External reservation CX103-INITIAL-STAGES: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
-External reservation CX103-MODEL-COMPRESSION: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
-External reservation CX103-LIFTING: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
+External reservation CX103-GEOMETRY: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-INITIAL-STAGES: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-MODEL-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-LIFTING: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX104-HORN-PAIR: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-GENERIC-INDEX-ONE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-ZERO-HANDLE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-HORN-HANDLE-TRANSPORT: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
 - None.
