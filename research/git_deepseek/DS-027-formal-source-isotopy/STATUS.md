@@ -100,7 +100,9 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   `Lmap_eq_parameterTotal : Lmap … z = parameterTotal forgetTime F.domain z` (both are P-totals):
   the values are `((p, Ht t x), (Ht t x, Ht t y))` versus `((p, x), (m, y))` with `m = x` from the
   pullback property, so on the `O`-region the equality is `hfixO` plus `rebasePoint_val`.  The
-  remaining work is the dependent rewrite (`rw [hx']` fails because the coordinate occurs in the
+  remaining work was the dependent rewrite; it is now **DONE**: `Lmap_eq_parameterTotal` is proved
+  (receipt `DS-027-OPENREGION`, 3 declarations), with the pair equality built before the subtype
+  packaging.  The earlier note below describes the pre-fix state.  The remaining work (`rw [hx']` fails because the coordinate occurs in the
   subtype proof), for which the standard fix is to build the equality by `Subtype.ext` and prove
   the pair equality with the `O`-values substituted **before** the `Subtype` packaging (e.g. via
   `Prod.ext` on the raw pairs and `dif`-free rewriting), not by rewriting inside the packed term;
