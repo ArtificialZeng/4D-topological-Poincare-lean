@@ -872485,7 +872485,7 @@
     "CL-003-BOXSHRINK-2": {
       "id": "CL-003-BOXSHRINK-2",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "def profile (l r : ℝ) : ℝ                 -- l·r on [0, 1/2], linear from (1/2, l/2) to (1, 1), r beyond\ndef scale (l r : ℝ) : ℝ                   -- profile l r / r, in a form continuous on ℝ\ndef profileInv (l r : ℝ) : ℝ\ndef scaleInv (l r : ℝ) : ℝ\ntheorem scale_mul {r : ℝ} (hr : 0 ≤ r) : scale l r * r = profile l r\ntheorem profile_le_self (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) : profile l r ≤ r\ntheorem scaleInv_profile_mul_scale (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scaleInv l (profile l r) * scale l r = 1\ntheorem scale_profileInv_mul_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scale l (profileInv l r) * scaleInv l r = 1\ntheorem continuous_scale : Continuous (scale l)\ntheorem continuous_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) : Continuous (scaleInv l)\n\ntheorem norm_angle_eq_abs_toReal (φ : Real.Angle) : ‖φ‖ = |φ.toReal|\ntheorem continuousAt_toReal {θ : Real.Angle} (h : θ ≠ π) : ContinuousAt Real.Angle.toReal θ\n\nvariable (θ₀ : Real.Angle) {R₁ R₂ : ℝ}\ndef lift (p : Ambient) : ℝ := (p.1 - θ₀).toReal\ndef boxNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (‖p.2‖ / R₂)\ntheorem dist_center_le (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (p : Ambient) :\n    dist p (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * boxNorm θ₀ R₁ R₂ p\ndef boxMap (l : ℝ) (p : Ambient) : Ambient      -- (θ₀ + ↑(scale l (boxNorm p) * lift p), scale l (boxNorm p) • p.2)\ndef boxMapInv (l : ℝ) (p : Ambient) : Ambient   -- the same with scaleInv\n\n/-- the box shrink; `0 < R₂` is a binder: it is part of the specification (geometric support), not of the formulas -/\ndef boxShrink (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient\n-- below `hR₁ : 0 < R₁`, `hR₁π : R₁ < π`, `hR₂ : 0 < R₂`, `hl : 0 < l`, `hl1 : l ≤ 1`, `p : Ambient`\ntheorem boxShrink_apply (p) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = boxMap θ₀ R₁ R₂ l p\ntheorem boxShrink_apply_of_notMem_box (h : ¬ (‖p.1 - θ₀‖ < R₁ ∧ ‖p.2‖ < R₂)) :\n    boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = p\ntheorem boxShrink_apply_of_one_le (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p = p\ntheorem boxNorm_boxShrink (p) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) = profile l (boxNorm θ₀ R₁ R₂ p)\ntheorem boxNorm_boxShrink_le_one (hp : boxNorm θ₀ R₁ R₂ p ≤ 1) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) ≤ 1\ntheorem boxNorm_boxShrink_le_of_le_half (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) ≤ l / 2\ntheorem norm_snd_boxShrink_le (p) : ‖(boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p).2‖ ≤ ‖p.2‖\ntheorem boxShrink_mem_solidTorus (hp : p ∈ solidTorus r) : boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p ∈ solidTorus r\ntheorem dist_boxShrink_center_le (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    dist (boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1 p) (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * (l / 2)\n\ntheorem isCompact_closedBox (hR₂ : 0 < R₂) : IsCompact {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1}\ntheorem closedBox_eq_prod (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) :\n    {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1} = {φ : Real.Angle | ‖φ - θ₀‖ ≤ R₁} ×ˢ closedBall (0 : ℝ × ℂ) R₂\ntheorem closedArc_eq_image (hR₁π : R₁ < π) :\n    {φ : Real.Angle | ‖φ - θ₀‖ ≤ R₁} = (fun t : ℝ => θ₀ + (t : Real.Angle)) '' Icc (-R₁) R₁\ntheorem isConnected_closedBox (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) :\n    IsConnected {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1}\n",
       "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms 'tapered continuously … to the identity near ∂T_i') and Addendum B (p. 424: 'T_{i+1} may be shrunk small inside T_i'): the final move of every shrinking is a radial contraction inside a chart (standard, not a numbered statement). Resubmission of CL-003-BOXSHRINK (05c6b21f, NEEDS_HUMAN) after Codex's specification review, accepted: the geometric support claim needs R₂ > 0 (counterexample θ₀=0, R₁=1, R₂=0, l=1/2, p=(0,(1,0)): x/0=0 makes boxNorm p = 0 and boxShrink p ≠ p although the box is empty). Fix: 0 < R₂ is a binder of boxShrink (hR₁ hR₁π hR₂ hl hl1), and the support is stated geometrically — boxShrink_apply_of_notMem_box: identity outside the open box {‖θ−θ₀‖ < R₁ ∧ ‖y‖ < R₂}. Standard Whitehead model programme on Ambient = S¹×ℝ×ℂ: boxShrink scales towards (θ₀, 0) by the piecewise-linear factor scale l (boxNorm p) — l on the inner half-box, linearly tapered to 1 at the box boundary, 1 outside — with explicit PL inverse; the circle coordinate is handled by the lift Real.Angle.toReal, continuous away from π (AddCircle.continuousAt_equivIoc); at the antipode the box norm exceeds 1 and the map is locally the identity. Consequences: identity outside the box, closed box {boxNorm ≤ 1} mapped into itself, inner half-box carried into the box of norm l/2 (image diameter ≤ l·max R₁ R₂), fibre norm never increased (solid tori preserved); the closed box is compact and connected (product of a closed arc of length 2R₁ < 2π with a closed ball). Consumer: CL-003-BOXCHART (transport along an open embedding; finitely many disjoint box charts per stage ⇒ ShrinksInside), then CL-003-UNCLASP. No Whitehead curve is involved.",
@@ -872531,6 +872531,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T13:27:27.599939+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Assembled integration kernel gate failed",
+          "at": "2026-10-18T13:27:30.210767+00:00"
         }
       ],
       "intake": {
@@ -872553,7 +872559,7 @@
         "inbox_blob": "89d86b12d828040eaaf4801d6cb9105bb3bfa09e",
         "receipt_key": "dd854d7180d33975a0c2ce4a54e1608a253c3b54ebe735c2fa819a65c0d9bf41"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Assembled integration kernel gate failed",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
@@ -872567,7 +872573,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T13:27:27.599920+00:00",
+      "updated_at": "2026-10-18T13:27:30.210739+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v2",
         "status": "PASS",
@@ -892058,6 +892064,14 @@
       "acceptance": {
         "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-BOXSHRINK-2-6ca63d7a533d47d6af6bf6c8b585891b.json",
         "sha256": "78c928ac98d0fc72ae1783ebf16da11cfcd4d33971cf4de778f0ac9828261989"
+      },
+      "union_validation": {
+        "schema": "proof-orchestrator/lean-gate/v1",
+        "status": "FAIL",
+        "candidate_sha": "aa6fcfaa580b013371738b2c65c6c158f3e6278c",
+        "errors": [
+          "Missing tracked source: coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean"
+        ]
       }
     },
     "CL-003-RELSTAR-3": {
@@ -895830,7 +895844,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T13:27:27.606233+00:00",
+  "updated_at": "2026-10-18T13:27:30.210800+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
