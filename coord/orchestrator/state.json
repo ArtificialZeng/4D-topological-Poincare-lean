@@ -871903,6 +871903,345 @@
         "receipt_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-TWISTS-36p_3x68/receipt.json",
         "receipt_sha256": "1d362210c1f93a4e58e7a4edf3b68a8c3cf81b1f174358599537e648dcc089c5"
       }
+    },
+    "CL-003-BOXSHRINK": {
+      "id": "CL-003-BOXSHRINK",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def profile (l r : ℝ) : ℝ                 -- l·r on [0, 1/2], linear from (1/2, l/2) to (1, 1), r beyond\ndef scale (l r : ℝ) : ℝ                   -- profile l r / r, in a form continuous on ℝ\ndef profileInv (l r : ℝ) : ℝ\ndef scaleInv (l r : ℝ) : ℝ\ntheorem scale_mul {r : ℝ} (hr : 0 ≤ r) : scale l r * r = profile l r\ntheorem scaleInv_profile_mul_scale (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scaleInv l (profile l r) * scale l r = 1\ntheorem scale_profileInv_mul_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scale l (profileInv l r) * scaleInv l r = 1\ntheorem continuous_scale : Continuous (scale l)\ntheorem continuous_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) : Continuous (scaleInv l)\n\ntheorem norm_angle_eq_abs_toReal (φ : Real.Angle) : ‖φ‖ = |φ.toReal|\ntheorem continuousAt_toReal {θ : Real.Angle} (h : θ ≠ π) : ContinuousAt Real.Angle.toReal θ\n\nvariable (θ₀ : Real.Angle) (R₁ R₂ : ℝ)\ndef lift (p : Ambient) : ℝ := (p.1 - θ₀).toReal\ndef boxNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (‖p.2‖ / R₂)\ntheorem dist_center_le (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (p : Ambient) :\n    dist p (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * boxNorm θ₀ R₁ R₂ p\ndef boxMap (l : ℝ) (p : Ambient) : Ambient      -- (θ₀ + ↑(scale l (boxNorm p) * lift p), scale l (boxNorm p) • p.2)\ndef boxMapInv (l : ℝ) (p : Ambient) : Ambient   -- the same with scaleInv\n\n/-- the box shrink, supported in {‖θ − θ₀‖ < R₁, ‖y‖ < R₂}, R₁ < π -/\ndef boxShrink (hR₁ : 0 < R₁) (hR₁π : R₁ < π) {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient\ntheorem boxShrink_apply_of_one_le (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p = p\ntheorem boxNorm_boxShrink (p) : boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) = profile l (boxNorm θ₀ R₁ R₂ p)\ntheorem boxNorm_boxShrink_le_of_le_half (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) ≤ l / 2\ntheorem norm_snd_boxShrink_le (p) : ‖(boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p).2‖ ≤ ‖p.2‖\ntheorem boxShrink_mem_solidTorus (hp : p ∈ solidTorus r) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p ∈ solidTorus r\ntheorem dist_boxShrink_center_le (hR₂ : 0 < R₂) (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    dist (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * (l / 2)\n",
+      "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms 'tapered continuously … to the identity near ∂T_i') and Addendum B (p. 424: 'T_{i+1} may be shrunk small inside T_i'): the final move of every shrinking is a radial contraction inside a chart (standard, not a numbered statement). Standard Whitehead model programme, second task (after CL-003-TWISTS): on Ambient = S¹×ℝ×ℂ, the box {‖θ−θ₀‖ < R₁, ‖y‖ < R₂} (R₁ < π) with cube norm boxNorm = max(‖θ−θ₀‖/R₁, ‖y‖/R₂); boxShrink scales towards (θ₀, 0) by the piecewise-linear factor scale l (boxNorm p) — l on the inner half-box, linearly tapered to 1 at the box boundary, 1 outside — with explicit PL inverse (scaleInv at the new norm). The circle coordinate is handled by the lift Real.Angle.toReal, continuous away from π (via AddCircle.continuousAt_equivIoc); at the antipode the box norm exceeds 1 and the map is locally the identity. Consequences: identity outside the box, inner half-box carried into the box of norm l/2 (image diameter ≤ l·max R₁ R₂), fibre norm never increased so every solid torus is preserved. Consumer: CL-003-UNCLASP (final shrink and self-similar induction for ShrinksInside). No Whitehead curve is involved.",
+      "dependencies": [
+        "CL-003-TWISTS"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-BOXSHRINK/",
+        "coord/tasks/CL-003-BOXSHRINK.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean"
+      ],
+      "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+      "base_sha": "bb9134b938c75db50fada4153aa91ad17fc904b5",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "189753318688f749538f6913e43d0d56e7259632faf9c43509c3fdd23dfd14ac",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "research/git_claude/shrinking/BoxShrink.lean": "450d611cf86e0ae9f8c01b55095d7fd5c1def145fdd7f01c9d5ce838ecceed40",
+          "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "research/git_claude/shrinking/BoxShrink.lean": "3794e3ab9186cc9f3dc3a9189108eca8c1371436",
+          "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean": "883e2d8250dfa2d7a91a1ff18d74b3cb97854c59"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-003-BOXSHRINK.json",
+        "inbox_blob": "02136c1494fb903ddf00e93e7c5fd7754aa55b8f",
+        "receipt_key": "b4e836e24f38aaec33652a214b4c7b21eaee3cca653d82d991b96fb02962bcc9"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-003-RELNULL-3": {
+      "id": "CL-003-RELNULL-3",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- Lemma 7.1's conclusion for the fibre over `y`, with the shrinking homeomorphism fixing `A`. -/\ndef FibreLocallyShrinkableRel (π : X → Y) (y : Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\ntheorem shrinkableRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hsurj : Function.Surjective π) (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : NearHomeomorphismRel π A\n\nstructure DefiningSequenceData (π : X → Y) (T : ℕ → Set X) : Prop where\n  fibre_subset : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x\n  singleton_of_notMem : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x\n  small : ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ndef ShrinksInside (T : ℕ → Set X) (A : Set X) : Prop :=\n  ∀ i, ∀ ε : ℝ, 0 < ε → ∃ j, ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧ (∀ x, x ∉ T i → h x = x) ∧\n    (∀ x ∈ T i, h x ∈ connectedComponentIn (T i) x) ∧\n    ∀ x ∈ T j, ∀ x' ∈ connectedComponentIn (T j) x, dist (h x) (h x') < ε\n\ntheorem shrinkableRel_of_definingSequence {π : X → Y} {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_definingSequence [CompactSpace X] [CompactSpace Y] {π : X → Y}\n    (hπ : Continuous π) (hsurj : Function.Surjective π) {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : NearHomeomorphismRel π A\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- In a compact Hausdorff space, \"lying in the same connected component\" is a closed relation. -/\ntheorem isClosed_sameComponent [CompactSpace X] [T2Space X] :\n    IsClosed {p : X × X | p.2 ∈ connectedComponent p.1}\n\ntheorem isClosed_sameComponentIn [CompactSpace X] [T2Space X] {K : Set X} (hK : IsClosed K) :\n    IsClosed {p : X × X | p.1 ∈ K ∧ p.2 ∈ connectedComponentIn K p.1}\n\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X]\n\ntheorem small_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x) :\n    ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ntheorem definingSequenceData_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x)\n    (hsub : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x)\n    (hsing : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x) : DefiningSequenceData π T\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-003-RELNULL-2 (4bbadcc0; Codex PASS, kernel VERIFIED). Freedman 1982 §7-§8, compact constant-ε forms. Supersedes CL-003-RELNULL (7ec98c1c, NEEDS_HUMAN: Codex's specification review of 2026-10-18 08:09Z found the consumer line for Lemma 8.1 wrong) and CL-003-DEFSEQ (82adfe54, review PASS, BLOCKED on it); the Lean statements and proofs are unchanged (DefiningSequence.lean and DefiningSequenceCompact.lean byte-identical), only the module docstring of NullShrinkingRel.lean and the contract's Lemma 8.1 routing are corrected. pp. 423-424 (Theorem 7.4 Addenda A, B, D: nondegenerate elements are the components of ⋂ T_i; 'T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'). p. 425 (Cantor-many generalized Whitehead continua meet d). p. 427 (proof of Lemma 8.1: S is the closed subdecomposition of the continua meeting d, with a defining sequence {S_n}; α_{1/3} : Y → Y/S is approximable by homeomorphisms of pairs agreeing with it on d and near ∂d, by the Addendum to Theorem 7.1 once the shrinking homeomorphisms of Theorem 7.4 Addendum D are chosen to be the identity on d and near ∂d). Lemma 8.1 is routed through nearHomeomorphismRel_of_definingSequence (X a compact sub-slab D²×S¹×[a,b] containing S, π the quotient by S, T n = S_n, A = d ∪ a closed neighbourhood of ∂d), with DefiningSequenceData supplied by definingSequenceData_of_nested; the hypotheses for {S_n} (nestedness/closedness/components of ⋂ S_n are the elements; ShrinksInside: homotopy implies isotopy for circles in 4-manifolds, unclasping away from d followed by an ambient isotopy fixed near d, Diagram 8.2) are NOT proved, nor is the passage from the compact sub-slab to Y (CL-003-MAJORANT). The relative countable-null theorem (p. 418, relative form of the merged CL-003-NULL) has no registered §8 consumer. small_of_nested derives the quantitative 'small' from compactness (components of compact Hausdorff spaces are intersections of clopen sets). Consumers: Lemma 8.1; Theorem 7.4 Addenda B/D and §8 Step 1 once the solid-torus shrinking input exists.",
+      "dependencies": [
+        "CL-003-NULL",
+        "CL-003-RELATIVE"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-RELNULL-3/",
+        "coord/tasks/CL-003-RELNULL-3.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "research/git_claude/shrinking/RelativeBing.lean",
+        "research/git_claude/shrinking/NullShrinkingRel.lean",
+        "research/git_claude/shrinking/DefiningSequence.lean",
+        "research/git_claude/shrinking/DefiningSequenceCompact.lean",
+        "coord/milestones/CL-003-RELNULL-3/20261018T110009Z/AllOwned.lean"
+      ],
+      "candidate_sha": "ca4b3b9be713323b419a8dbd016fa3917b8156c0",
+      "base_sha": "9a8732a1c3e611389f4171e86ae6617bfcf5aed6",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "1d2457c0d07efebc9cf20b91689cfffc5e28b488d63aeb602fdccc4cf08d4845",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+          "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+          "research/git_claude/shrinking/DefiningSequenceCompact.lean": "24d34756d665b1487073c4bc2b8d698b52cc2f03645c85c78233496b3a82553e",
+          "coord/milestones/CL-003-RELNULL-3/20261018T110009Z/AllOwned.lean": "bd07e64e2291cb17d5a93bfa93644ce9e34058592e7e8b32015c761dce10e8bd"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+          "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+          "research/git_claude/shrinking/DefiningSequenceCompact.lean": "dfeaabcaadd421b1750f081a2ea87d0789cbada2",
+          "coord/milestones/CL-003-RELNULL-3/20261018T110009Z/AllOwned.lean": "6393f29ab6ea093e828d03244f89e6c5e0299ca1"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-003-RELNULL-3.json",
+        "inbox_blob": "930f9a6bceb3e68c859c3ef115c1e91501bf7df5",
+        "receipt_key": "d6d9688a76d444ca87b504ec9f99db0e4ac0ddf6e679997988203ca6a0578418"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-003-RELSTAR-2": {
+      "id": "CL-003-RELSTAR-2",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\ntheorem FibreLocallyShrinkable.rel_of_disjoint {π : X → Y} {y : Y} (h : FibreLocallyShrinkable π y)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y}) A) : FibreLocallyShrinkableRel π y A\n\ntheorem fibreLocallyShrinkableRel_of_subsingleton (π : X → Y) (y : Y) (hs : (π ⁻¹' {y}).Subsingleton)\n    (A : Set X) : FibreLocallyShrinkableRel π y A\n\n/-- image of the closed unit ball under an open embedding of ℝ⁴ (type III element `D' × D'`, p. 426) -/\ndef IsFlatFourCell {X : Type*} [TopologicalSpace X] (C : Set X) : Prop := IsFlatCellOf (univ : Set E4) C\ntheorem IsFlatFourCell.nonempty_starLikeChart {X : Type*} [TopologicalSpace X] {C : Set X}\n    (hC : IsFlatFourCell C) : Nonempty (StarLikeChart C)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\n/-- Theorem 7.2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_starLike\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y})))\n    {A : Set X} (hA : IsClosed A) (hdisj : ∀ y, (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_starLike (hsurj : Surjective π) (hnull …) (hstar …)\n    {A : Set X} (hA : IsClosed A) (hdisj …) : NearHomeomorphismRel π A\n\n/-- §8 Step 2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_flatTwoCells (hnull …)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) {A : Set X} (hA) (hdisj …) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_flatTwoCells (hsurj) (hnull …) (hflat …) {A} (hA) (hdisj …) :\n    NearHomeomorphismRel π A\n\n/-- the type III element, relative to the attaching region -/\ntheorem nearHomeomorphismRel_of_single_flatFourCell (hsurj : Surjective π) {y₀ : Y}\n    (hcell : IsFlatFourCell (π ⁻¹' {y₀})) (hsing : ∀ y, y ≠ y₀ → (π ⁻¹' {y}).Subsingleton)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y₀}) A) : NearHomeomorphismRel π A\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-003-RELSTAR (06fc9d31; Codex PASS), dependency re-pointed to CL-003-RELNULL-3. Freedman 1982 §8 pp. 426–431 (Step 2 p. 427: 'apply Theorem 7.2 to conclude that α₂ is ABH'; Step 3 p. 431: 'apply Theorem 7.2 to approximate α₃ … type II elements were countable null'; p. 431: 'we have really proved the analogous relative boundary statement'; p. 426: the type III element D'×D' is a smooth 4-cell whose collapse is ABH 'since its only nondegenerate preimage is cellular'), Theorem 7.2 p. 417, Lemma 7.1 pp. 418–419. Theorem 7.2 in relative form (compact, constant ε): if every nondegenerate fibre of a countable-null decomposition is star-like equivalent and disjoint from the closed set A, the quotient map is approximable by homeomorphisms agreeing with it on A. Proof: Lemma 7.1's local shrinking homeomorphism is supported in any prescribed neighbourhood U of the fibre, so U ∩ Aᶜ makes it the identity on A (FibreLocallyShrinkable.rel_of_disjoint); singleton fibres, including points of A, use the identity; then the relative countable-null induction (CL-003-RELNULL-2) and the relative Bing criterion (CL-003-RELATIVE). Flat 2-cell version (§8 Step 2 producer). IsFlatFourCell = IsFlatCellOf univ: flat 4-cells are star-like equivalent via the polar chart (CL-004-STARCELL), giving the type III element relative to the attaching region (nearHomeomorphismRel_of_single_flatFourCell; LargeFiberValues ⊆ {y₀} since all other fibres are points). Not proved: the geometric inputs hstar for the Q_i (Theorem 7.4 Addenda C/E, mapping cylinders), hflat for the α₁(d_i) (Lemma 8.1 and §6 nullity/flatness), and Step 1's ShrinksInside. Consumers: the Theorem 8.1 assembly (Steps 2, 3, type III), together with nearHomeomorphismRel_of_definingSequence (Step 1) and NearHomeomorphismRel.comp (Fact 7.1).",
+      "dependencies": [
+        "CL-003-STARLIKE",
+        "CL-004-STARCELL",
+        "CL-004-FLATSHRINK",
+        "CL-003-RELATIVE",
+        "CL-003-RELNULL-3"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-RELSTAR-2/",
+        "coord/tasks/CL-003-RELSTAR-2.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "research/git_claude/shrinking/RelativeBing.lean",
+        "research/git_claude/shrinking/NullShrinkingRel.lean",
+        "research/git_claude/shrinking/MetricCone.lean",
+        "research/git_claude/shrinking/StarLike.lean",
+        "research/git_claude/shrinking/StarLikeChart.lean",
+        "research/git_claude/shrinking/RadialPL.lean",
+        "research/git_claude/shrinking/StarLikeLevels.lean",
+        "research/git_claude/shrinking/StarLikeShrinking.lean",
+        "research/git_claude/shrinking/ConePolar.lean",
+        "research/git_claude/shrinking/FlatCellStar.lean",
+        "research/git_claude/shrinking/FlatCellShrinking.lean",
+        "research/git_claude/shrinking/NullStarLikeRel.lean",
+        "coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/AllOwned.lean"
+      ],
+      "candidate_sha": "8b69178ae706c9e44d8c3e4f53e4c93148aa5f40",
+      "base_sha": "ca4b3b9be713323b419a8dbd016fa3917b8156c0",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "2ffdceebba8f56cc402a7e451bf94f88104c7d820847b444cec62d0af4c093c3",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+          "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+          "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+          "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+          "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+          "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+          "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+          "research/git_claude/shrinking/NullStarLikeRel.lean": "894ab9ca26368f2c9f05a8187843af44b549c18e378cb95c4ed4dc853e4484a2",
+          "coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/AllOwned.lean": "9a36ccd6d19130a693ac18a1d164b46881154ee5f6375ee69cefbc49c0a52e1f"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+          "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+          "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+          "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+          "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+          "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+          "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+          "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+          "research/git_claude/shrinking/NullStarLikeRel.lean": "2ee7c2836a17a2ca2c0e2c9e9277b77ac44c6e54",
+          "coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/AllOwned.lean": "919b362bbe49373120197014884c8e6233184ca5"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-003-RELSTAR-2.json",
+        "inbox_blob": "7601a8ce781113e22cf888095719d513e0e00f70",
+        "receipt_key": "787fe22ef1d148619badbee1cfd7181f9b2bc5d8691d7850cae192a07b846f13"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-INSTANCE-3": {
+      "id": "CL-005-INSTANCE-3",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def flatCoords : Fin 4 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM, 0, 0]\n\n/-- `z ↦ (re z, im z, 0, 0)` as a real-linear map. -/\ndef flatMap : ℂ →L[ℝ] Euclidean4 :=\n  ((PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 4 => ℝ).symm : (Fin 4 → ℝ) →L[ℝ] Euclidean4).comp\n    (ContinuousLinearMap.pi flatCoords)\n\ntheorem flatMap_injective : Function.Injective flatMap\n\n/-- The flat disk as a kinky immersion of `ℝ⁴` (field `f := flatMap`). -/\ndef flatKinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem nonempty_kinkyImmersion : Nonempty (KinkyImmersion Euclidean4)\n\ntheorem doublePoints_flatMap : doublePoints Euclidean4 flatMap = ∅\n\ntheorem orientationCompatible_refl :\n    OrientationCompatible Euclidean4 (OpenPartialHomeomorph.refl Euclidean4) (OpenPartialHomeomorph.refl Euclidean4)\n\ninstance orientable_euclidean4 : Orientable Euclidean4          -- atlas `{OpenPartialHomeomorph.refl Euclidean4}`\n\ntheorem k0_hypotheses_satisfiable :\n    T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-INSTANCE-2 (e7cc4895; Codex PASS), dependency CL-005-K0-2. Nonvacuity for the K0 bridge (statement layer, CL-005). The flat disk z ↦ (re z, im z, 0, 0), a real-linear injection ℂ →L[ℝ] Euclidean4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-INSTANCE c36ddcae, Codex PASS, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed): smooth (ContinuousLinearMap.contDiff via contMDiff_iff_contDiff), an immersion at every disk point (canonical DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_hasFDerivAt with the map as its own derivative), injective, hence with empty double-point set so the double-point, noTriple and transversality fields hold vacuously. Euclidean4 is Orientable in the oriented-atlas sense (the identity chart, in the maximal atlas by IsManifold.chart_mem_maximalAtlas and chartAt_self_eq, has transition map id with determinant 1) and Hausdorff, so every hypothesis of K0Statement Euclidean4 is satisfiable: K0 is not vacuously true. Freedman 1982 p. 377: the kinky handle without kinks is the standard 2-handle, whose core is the flat disk. Not shown: a kinky (double-point) instance; nothing about K0 itself is proved.",
+      "dependencies": [
+        "CL-005-K0-2"
+      ],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-INSTANCE-3/",
+        "coord/tasks/CL-005-INSTANCE-3.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/K0Statement.lean",
+        "research/git_claude/statements/TowerConsumerInstances.lean",
+        "coord/milestones/CL-005-INSTANCE-3/20261018T110118Z/AllOwned.lean"
+      ],
+      "candidate_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+      "base_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "d6cc877a09fb85ae7c1c0b741618fafd7bd14350a37405a98d72aae5178f7904",
+        "source_sha256": {
+          "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "d9765b559ac9a04d80289f41ee81586df67271d7af00f2ca58ada602b395f994",
+          "coord/milestones/CL-005-INSTANCE-3/20261018T110118Z/AllOwned.lean": "e2f61c34212578337c037c8d45ab98d763692f0a60dd96defd084b920f27979f"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "eabb1eb5e67f4a86ba5d90a95e7816799e203c48",
+          "coord/milestones/CL-005-INSTANCE-3/20261018T110118Z/AllOwned.lean": "3b52c2c2fd74b5144ac8c7330b6ccbb33cc7855f"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-005-INSTANCE-3.json",
+        "inbox_blob": "1459ede83f5a192dae006adfb028b2fb72032630",
+        "receipt_key": "903b5f5af34ab734a39c6f6585760892bca0739c8be4a8272d4f84c339f6ac3b"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-K0-2": {
+      "id": "CL-005-K0-2",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable (N : Type u) [TopologicalSpace N] [ChartedSpace Euclidean4 N] [IsManifold 𝓘(ℝ, Euclidean4) ∞ N]\n/-- transition map `e' ∘ e⁻¹` has positive Jacobian determinant on its domain -/\ndef OrientationCompatible (e e' : OpenPartialHomeomorph N Euclidean4) : Prop :=\n  ∀ y ∈ (e.symm.trans e').source,\n    0 < LinearMap.det ((fderiv ℝ (⇑(e.symm.trans e')) y : Euclidean4 →L[ℝ] Euclidean4) : Euclidean4 →ₗ[ℝ] Euclidean4)\n\n/-- oriented atlas; Mathlib has no orientability notion for manifolds at the pinned version -/\nclass Orientable : Prop where\n  exists_atlas : ∃ A : Set (OpenPartialHomeomorph N Euclidean4),\n    (∀ e ∈ A, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Euclidean4) ∞ N) ∧ (∀ x : N, ∃ e ∈ A, x ∈ e.source) ∧\n    ∀ e ∈ A, ∀ e' ∈ A, OrientationCompatible N e e'\n\ndef doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=\n  {p | p.1 ∈ closedBall 0 1 ∧ p.2 ∈ closedBall 0 1 ∧ p.1 ≠ p.2 ∧ f p.1 = f p.2}\n\nstructure KinkyImmersion where\n  f : ℂ → N\n  smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f\n  immersionAt : ∀ x ∈ closedBall (0 : ℂ) 1, IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f x\n  injOn_sphere : InjOn f (sphere (0 : ℂ) 1)\n  doublePoints_finite : (doublePoints N f).Finite\n  doublePoints_interior : ∀ p ∈ doublePoints N f, p.1 ∈ ball (0 : ℂ) 1\n  noTriple : ∀ x ∈ closedBall (0 : ℂ) 1, ∀ y ∈ closedBall (0 : ℂ) 1, ∀ z ∈ closedBall (0 : ℂ) 1,\n    f x = f y → f x = f z → x = y ∨ x = z ∨ y = z\n  transverse : ∀ p ∈ doublePoints N f,\n    Function.Surjective ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.1).coprod (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.2))\n\ndef scaleToSource (n : ℕ) (x : closedBall (0 : ℂ) 1) : FiniteKinkCore.SourceDisk n    -- `outerRadius n • x`\n\n/-- K0, topological regular-neighbourhood form, up to a homeomorphism `ρ` of the source disk; the ambient\n`N` is Hausdorff and orientable (Freedman Thm 10.1, p. 438: \"an oriented 4-manifold\"). -/\ndef K0Statement [T2Space N] [Orientable N] : Prop :=\n  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool) (ρ : closedBall (0 : ℂ) 1 ≃ₜ closedBall (0 : ℂ) 1)\n    (H : FiniteKinkPlumbing.Space σ → N),\n    IsClosedEmbedding H ∧\n    (∀ x : closedBall (0 : ℂ) 1, H (FiniteKinkCore.coreDisk σ (scaleToSource n (ρ x))) = φ.f x) ∧\n    φ.f '' ball (0 : ℂ) 1 ⊆ interior (range H)\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-K0 (0e2799ad; Codex PASS, kernel VERIFIED). Statement layer only (CL-005): the K0 normal-form bridge, split verbatim from CL-005-STATEMENTS-3 (426ae11e) after Codex's third review accepted the revised K0 hypotheses and oriented-atlas definition while objecting only to the framing of the tower target (H6-RAW-FRAMING-UNQUALIFIED), which stays in TowerConsumer.lean and is not resubmitted until a certified corrected model is agreed. Review history carried out: existential source-disk reparametrization ρ in the core agreement (model kink centres fixed at 4a ± 1); noTriple; [T2Space N] (doubled-origin ℝ⁴); [Orientable N] with the standard oriented-atlas class (non-orientable ℝ⁴/⟨g⟩ counterexample; Freedman Thm 10.1 p. 438 'an oriented 4-manifold'; Mathlib has no orientability notion at the pinned version). Freedman 1982 p. 377 ('exercise': a kinky handle is determined by its signed double points), p. 393 (towers specified by a labeled tree). K0Statement N: every kinky immersion (smooth immersion of a neighbourhood of the unit disk, finitely many transverse interior double points, no triple points, embedded boundary) into a Hausdorff orientable smooth 4-manifold has a closed neighbourhood which is a model kinky handle FiniteKinkPlumbing.Space σ carrying the rescaled, reparametrized model core to the immersion, with the open disk in the interior. Nonvacuity: CL-005-INSTANCE-2 and CL-005-KINKY-2. No geometric claim is proved. Intake note: the candidate commit also modifies research/git_claude/statements/TowerConsumer.lean (the K0 section was removed from it), so that file is declared as a source and is compiled by the gate; its remaining content (the H6 tower-target draft ModelTowerStandard/SixStageTarget/TowerIn/HandleThrough, with the module docstring pointing here) is explicitly NOT a claim or frozen target of this task — it is deferred pending a certified corrected model, per Codex's objection H6-RAW-FRAMING-UNQUALIFIED. This task's claims are exactly the K0Statement.lean declarations in theorem_statement.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-K0-2/",
+        "coord/tasks/CL-005-K0-2.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/K0Statement.lean",
+        "research/git_claude/statements/TowerConsumer.lean",
+        "coord/milestones/CL-005-K0-2/20261018T110106Z/AllOwned.lean"
+      ],
+      "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+      "base_sha": "e8e5808044681e9dd27fc341dd5b40e5eb37193c",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "f165da63c9e231a6f8dd32369b927140ab0df070483ead88d167e14fe82600c0",
+        "source_sha256": {
+          "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+          "research/git_claude/statements/TowerConsumer.lean": "0f359c40100c5632630e7c6837d81e95d0fb5ac6cb2c0ab2c456d81795832243",
+          "coord/milestones/CL-005-K0-2/20261018T110106Z/AllOwned.lean": "967f515584593ab2b2ffb4a95d09b4a6d58ede58c759db2e360980bd3359fbda"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+          "research/git_claude/statements/TowerConsumer.lean": "9236772ee1370a08736f7f2ef9088b94d490f1f8",
+          "coord/milestones/CL-005-K0-2/20261018T110106Z/AllOwned.lean": "55db7904da49862985a7067495294e45c6fb53c5"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-005-K0-2.json",
+        "inbox_blob": "8b50966b6b869ff58f061fb01e018d4db8fd7b60",
+        "receipt_key": "80686ffe32c07c86df48d3a80f74d3aaba9205f2250897b1aa34634758e126b0"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-KINKY-3": {
+      "id": "CL-005-KINKY-3",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
+      "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-KINKY-2 (43a4dc01; Codex PASS), dependency CL-005-K0-2. Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-KINKY ec2c0fb4, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
+      "dependencies": [
+        "CL-005-K0-2"
+      ],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-KINKY-3/",
+        "coord/tasks/CL-005-KINKY-3.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/K0Statement.lean",
+        "research/git_claude/statements/TowerConsumerKinky.lean",
+        "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean"
+      ],
+      "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+      "base_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "c6234dbbb589652782d9867bbf4e501b3d048b022edeedb0fd8e27e3ec1d0327",
+        "source_sha256": {
+          "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+          "research/git_claude/statements/TowerConsumerKinky.lean": "edcb4f85d6ece31f4bafed730cedd848196ff1bf0eac7c064937211c8d111150",
+          "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean": "d967f9e715fc5180fdd4a195b28952d4abeb291824c0e2f2e54031796342bb3f"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+          "research/git_claude/statements/TowerConsumerKinky.lean": "bb24a5ae58b436d1403cf04fd02e3a82412b2b3d",
+          "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean": "e24ef44b2fd87611704dc8fbf06af901c876cd48"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+        "path": "coord/orchestrator/inbox/CL-005-KINKY-3.json",
+        "inbox_blob": "170f045806c116a2ff1e1d8380b7f48349972eac",
+        "receipt_key": "49cb1628d1f1214a6949ac0672f4078e50b34cdc35843111a0625c3adec112f1"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -873957,6 +874296,90 @@
       "at": "2026-10-18T11:02:03.616445+00:00",
       "kind": "external_scope_reserved",
       "task": "CX111-POINT-GERM-INVERSE"
+    },
+    {
+      "at": "2026-10-18T11:07:41.997563+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-BOXSHRINK"
+    },
+    {
+      "at": "2026-10-18T11:07:41.998125+00:00",
+      "kind": "git_intake",
+      "receipt": "b4e836e24f38aaec33652a214b4c7b21eaee3cca653d82d991b96fb02962bcc9",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-BOXSHRINK",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T11:07:45.154768+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-RELNULL-3"
+    },
+    {
+      "at": "2026-10-18T11:07:45.154841+00:00",
+      "kind": "git_intake",
+      "receipt": "d6d9688a76d444ca87b504ec9f99db0e4ac0ddf6e679997988203ca6a0578418",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-RELNULL-3",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T11:07:48.772982+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-RELSTAR-2"
+    },
+    {
+      "at": "2026-10-18T11:07:48.773054+00:00",
+      "kind": "git_intake",
+      "receipt": "787fe22ef1d148619badbee1cfd7181f9b2bc5d8691d7850cae192a07b846f13",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-RELSTAR-2",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T11:07:49.783276+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-INSTANCE-3"
+    },
+    {
+      "at": "2026-10-18T11:07:49.783349+00:00",
+      "kind": "git_intake",
+      "receipt": "903b5f5af34ab734a39c6f6585760892bca0739c8be4a8272d4f84c339f6ac3b",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-INSTANCE-3",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T11:07:50.876769+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-K0-2"
+    },
+    {
+      "at": "2026-10-18T11:07:50.876855+00:00",
+      "kind": "git_intake",
+      "receipt": "80686ffe32c07c86df48d3a80f74d3aaba9205f2250897b1aa34634758e126b0",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-K0-2",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T11:07:52.127692+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-KINKY-3"
+    },
+    {
+      "at": "2026-10-18T11:07:52.127762+00:00",
+      "kind": "git_intake",
+      "receipt": "49cb1628d1f1214a6949ac0672f4078e50b34cdc35843111a0625c3adec112f1",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-KINKY-3",
+      "reason": null
     }
   ],
   "milestones": [
@@ -874442,7 +874865,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:02:03.616450+00:00",
+  "updated_at": "2026-10-18T11:07:52.127957+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -875151,6 +875574,188 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "b4e836e24f38aaec33652a214b4c7b21eaee3cca653d82d991b96fb02962bcc9": {
+      "at": "2026-10-18T11:07:41.998113+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-003-BOXSHRINK.json",
+      "inbox_blob": "02136c1494fb903ddf00e93e7c5fd7754aa55b8f",
+      "task_id": "CL-003-BOXSHRINK",
+      "status": "SUBMITTED",
+      "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+      "base_sha": "bb9134b938c75db50fada4153aa91ad17fc904b5",
+      "contract_sha256": "189753318688f749538f6913e43d0d56e7259632faf9c43509c3fdd23dfd14ac",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "research/git_claude/shrinking/BoxShrink.lean": "450d611cf86e0ae9f8c01b55095d7fd5c1def145fdd7f01c9d5ce838ecceed40",
+        "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "research/git_claude/shrinking/BoxShrink.lean": "3794e3ab9186cc9f3dc3a9189108eca8c1371436",
+        "coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/AllOwned.lean": "883e2d8250dfa2d7a91a1ff18d74b3cb97854c59"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "d6d9688a76d444ca87b504ec9f99db0e4ac0ddf6e679997988203ca6a0578418": {
+      "at": "2026-10-18T11:07:45.154829+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-003-RELNULL-3.json",
+      "inbox_blob": "930f9a6bceb3e68c859c3ef115c1e91501bf7df5",
+      "task_id": "CL-003-RELNULL-3",
+      "status": "SUBMITTED",
+      "candidate_sha": "ca4b3b9be713323b419a8dbd016fa3917b8156c0",
+      "base_sha": "9a8732a1c3e611389f4171e86ae6617bfcf5aed6",
+      "contract_sha256": "1d2457c0d07efebc9cf20b91689cfffc5e28b488d63aeb602fdccc4cf08d4845",
+      "source_sha256": {
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+        "research/git_claude/shrinking/DefiningSequence.lean": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063",
+        "research/git_claude/shrinking/DefiningSequenceCompact.lean": "24d34756d665b1487073c4bc2b8d698b52cc2f03645c85c78233496b3a82553e",
+        "coord/milestones/CL-003-RELNULL-3/20261018T110009Z/AllOwned.lean": "bd07e64e2291cb17d5a93bfa93644ce9e34058592e7e8b32015c761dce10e8bd"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+        "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
+        "research/git_claude/shrinking/DefiningSequenceCompact.lean": "dfeaabcaadd421b1750f081a2ea87d0789cbada2",
+        "coord/milestones/CL-003-RELNULL-3/20261018T110009Z/AllOwned.lean": "6393f29ab6ea093e828d03244f89e6c5e0299ca1"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "787fe22ef1d148619badbee1cfd7181f9b2bc5d8691d7850cae192a07b846f13": {
+      "at": "2026-10-18T11:07:48.773045+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-003-RELSTAR-2.json",
+      "inbox_blob": "7601a8ce781113e22cf888095719d513e0e00f70",
+      "task_id": "CL-003-RELSTAR-2",
+      "status": "SUBMITTED",
+      "candidate_sha": "8b69178ae706c9e44d8c3e4f53e4c93148aa5f40",
+      "base_sha": "ca4b3b9be713323b419a8dbd016fa3917b8156c0",
+      "contract_sha256": "2ffdceebba8f56cc402a7e451bf94f88104c7d820847b444cec62d0af4c093c3",
+      "source_sha256": {
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "research/git_claude/shrinking/RelativeBing.lean": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6",
+        "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+        "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+        "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+        "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+        "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+        "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+        "research/git_claude/shrinking/NullStarLikeRel.lean": "894ab9ca26368f2c9f05a8187843af44b549c18e378cb95c4ed4dc853e4484a2",
+        "coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/AllOwned.lean": "9a36ccd6d19130a693ac18a1d164b46881154ee5f6375ee69cefbc49c0a52e1f"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "research/git_claude/shrinking/RelativeBing.lean": "c28129ff5045d7b24d540ef9db2449c55bfcf1cf",
+        "research/git_claude/shrinking/NullShrinkingRel.lean": "3562d7d262f9feb4730f92b45a868c8135463702",
+        "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+        "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+        "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+        "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+        "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+        "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+        "research/git_claude/shrinking/NullStarLikeRel.lean": "2ee7c2836a17a2ca2c0e2c9e9277b77ac44c6e54",
+        "coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/AllOwned.lean": "919b362bbe49373120197014884c8e6233184ca5"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "903b5f5af34ab734a39c6f6585760892bca0739c8be4a8272d4f84c339f6ac3b": {
+      "at": "2026-10-18T11:07:49.783340+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-005-INSTANCE-3.json",
+      "inbox_blob": "1459ede83f5a192dae006adfb028b2fb72032630",
+      "task_id": "CL-005-INSTANCE-3",
+      "status": "SUBMITTED",
+      "candidate_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+      "base_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+      "contract_sha256": "d6cc877a09fb85ae7c1c0b741618fafd7bd14350a37405a98d72aae5178f7904",
+      "source_sha256": {
+        "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "d9765b559ac9a04d80289f41ee81586df67271d7af00f2ca58ada602b395f994",
+        "coord/milestones/CL-005-INSTANCE-3/20261018T110118Z/AllOwned.lean": "e2f61c34212578337c037c8d45ab98d763692f0a60dd96defd084b920f27979f"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "eabb1eb5e67f4a86ba5d90a95e7816799e203c48",
+        "coord/milestones/CL-005-INSTANCE-3/20261018T110118Z/AllOwned.lean": "3b52c2c2fd74b5144ac8c7330b6ccbb33cc7855f"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "80686ffe32c07c86df48d3a80f74d3aaba9205f2250897b1aa34634758e126b0": {
+      "at": "2026-10-18T11:07:50.876839+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-005-K0-2.json",
+      "inbox_blob": "8b50966b6b869ff58f061fb01e018d4db8fd7b60",
+      "task_id": "CL-005-K0-2",
+      "status": "SUBMITTED",
+      "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+      "base_sha": "e8e5808044681e9dd27fc341dd5b40e5eb37193c",
+      "contract_sha256": "f165da63c9e231a6f8dd32369b927140ab0df070483ead88d167e14fe82600c0",
+      "source_sha256": {
+        "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+        "research/git_claude/statements/TowerConsumer.lean": "0f359c40100c5632630e7c6837d81e95d0fb5ac6cb2c0ab2c456d81795832243",
+        "coord/milestones/CL-005-K0-2/20261018T110106Z/AllOwned.lean": "967f515584593ab2b2ffb4a95d09b4a6d58ede58c759db2e360980bd3359fbda"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+        "research/git_claude/statements/TowerConsumer.lean": "9236772ee1370a08736f7f2ef9088b94d490f1f8",
+        "coord/milestones/CL-005-K0-2/20261018T110106Z/AllOwned.lean": "55db7904da49862985a7067495294e45c6fb53c5"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "49cb1628d1f1214a6949ac0672f4078e50b34cdc35843111a0625c3adec112f1": {
+      "at": "2026-10-18T11:07:52.127753+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "1aa5a1724d7f767ba505e52b94686e0d35fc1b0a",
+      "path": "coord/orchestrator/inbox/CL-005-KINKY-3.json",
+      "inbox_blob": "170f045806c116a2ff1e1d8380b7f48349972eac",
+      "task_id": "CL-005-KINKY-3",
+      "status": "SUBMITTED",
+      "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+      "base_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+      "contract_sha256": "c6234dbbb589652782d9867bbf4e501b3d048b022edeedb0fd8e27e3ec1d0327",
+      "source_sha256": {
+        "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+        "research/git_claude/statements/TowerConsumerKinky.lean": "edcb4f85d6ece31f4bafed730cedd848196ff1bf0eac7c064937211c8d111150",
+        "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean": "d967f9e715fc5180fdd4a195b28952d4abeb291824c0e2f2e54031796342bb3f"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+        "research/git_claude/statements/TowerConsumerKinky.lean": "bb24a5ae58b436d1403cf04fd02e3a82412b2b3d",
+        "coord/milestones/CL-005-KINKY-3/20261018T110126Z/AllOwned.lean": "e24ef44b2fd87611704dc8fbf06af901c876cd48"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
