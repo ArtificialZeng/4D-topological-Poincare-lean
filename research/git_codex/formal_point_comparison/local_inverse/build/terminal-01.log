@@ -1,0 +1,14 @@
+@exists_regular_point_inverse : ∀ {E : Type u_1} {A : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace A] [inst_4 : CompactSpace A]
+  [inst_5 : T2Space A] (F : FormalRepresentative A E E {0}),
+  ∃ g W,
+    ∃ (_ : 0 ∈ W) (_ : W ≤ F.domain) (_ : W ≤ g.domain),
+      (∀ (a : A), g.family.eval (a, ⟨0, ⋯⟩) = F.base (a, ⟨0, ⋯⟩)) ∧
+        ∀ (a : A) (y : ↥W),
+          originFibrePoint F.domain ⋯ a ↑y ∈ F.map.source ∧
+            originFibrePoint g.domain ⋯ a ↑y ∈ (ambientDifferential g.domain g.family).source ∧
+              (ambientDifferential g.domain g.family).toFun (originFibrePoint g.domain ⋯ a ↑y) =
+                F.map.toFun (originFibrePoint F.domain ⋯ a ↑y)
+'LashofFormalPointLocalInverse.intrinsicRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPointLocalInverse.openImageHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPointLocalInverse.exists_regular_point_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
