@@ -1616,6 +1616,42 @@ theorem RegularRayChart.shearSeqChart_tube (r : RegularRayChart M k) (c : ℕ �
   rw [h1, Set.image_comp, shearSeq_image_HalfSpace k c v n]
   exact Set.image_eq_range r.F (HalfSpace k)
 
+/-- **The model chart with a two-bend polygonal ray** (same tube as the straight model chart). -/
+noncomputable def modelBentRayChart (k : ℕ) [NeZero k] :
+    RegularRayChart (ℝ × EuclideanSpace ℝ (Fin k)) k :=
+  (modelRegularRayChart k).shearSeqChart (fun _ => 1)
+    (fun _ => EuclideanSpace.single (0 : Fin k) 1) 2
+
+/-- The bent-ray model chart has the closed half-space as its tube. -/
+theorem modelBentRayChart_tube (k : ℕ) [NeZero k] :
+    (modelBentRayChart k).tube = HalfSpace k := by
+  rw [modelBentRayChart, RegularRayChart.shearSeqChart_tube]
+  ext p
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact x.2
+  · intro hp
+    exact ⟨⟨p, hp⟩, rfl⟩
+
+/-- The reserved geometric hypothesis holds for the bent-ray model chart. -/
+theorem modelBentRayStraighteningExists (k : ℕ) [NeZero k] :
+    RayStraighteningExists (ℝ × EuclideanSpace ℝ (Fin k)) k Unit
+      (fun _ => (modelBentRayChart k).ray) (fun _ => univ) := by
+  intro i
+  exact ⟨modelBentRayChart k, rfl, fun _ _ => Set.mem_univ _⟩
+
+/-- **End-to-end bent-ray model instance**: the conditional producer applies to the polygonal
+(bent) ray, yielding a `RayTubeChartFamily` with the tube inside the corridor. -/
+theorem modelBentRayTubeChartFamily (k : ℕ) [NeZero k] :
+    ∃ F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit,
+      ∀ i, (F.chart i).T ⊆ (fun _ => univ : Unit → Set (ℝ × EuclideanSpace ℝ (Fin k))) i := by
+  refine produce_rayTubeChartFamily (fun _ => (modelBentRayChart k).ray) (fun _ => univ)
+    ?_ ?_ (modelBentRayStraighteningExists k)
+  · intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  · intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

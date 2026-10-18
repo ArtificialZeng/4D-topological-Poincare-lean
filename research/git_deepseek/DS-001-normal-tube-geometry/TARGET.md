@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Bent-ray end-to-end model instance compiled.**  `modelBentRayChart` (for `k ≥ 1`): the model
+chart composed with a two-bend shear sequence, a `RegularRayChart` with the **same half-space
+tube** but a genuinely polygonal ray (`modelBentRayChart_tube`); the reserved hypothesis holds
+for it (`modelBentRayStraighteningExists`), and the conditional producer applies end-to-end
+(`modelBentRayTubeChartFamily`).  So the chain is non-vacuous for bent rays, not only straight
+axes.
+
 **Polygonal ray chart compiled.**  `RegularRayChart.shearSeqChart`: for any ambient chart and
 any finite shear sequence, the composite is again a `RegularRayChart` (same open-embedding and
 properness properties), whose ray is the **polygonal axis** and whose **tube is the same** as
