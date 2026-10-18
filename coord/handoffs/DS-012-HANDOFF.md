@@ -202,3 +202,35 @@ both the ambient radialization `H` and the whole proper ray chart family with ce
 This is the first end-to-end validation of the DS-012 consumer chain against another worker's
 checkpointed output.  (DS-015 itself is SUBMITTED, not accepted; this composition uses its
 checkpointed source as a proof-development reference, not as an accepted dependency.)
+
+## THE WHOLE ORIGINAL-CENTER FAMILY (round 105) — the registry's open item, constructed
+
+`WholeOriginalFamily.lean` (audited, receipt `DS-012-WHOLE-FAMILY/20261018T182622Z`, 1 owned
+declaration, standard three axioms; environment `coord/handoffs/DS-012-whole-family-environment.json`):
+
+```
+DSCompose.whole_original_family {M} [TopologicalSpace M] [T2Space M]
+    {u : E4 → M} (hu : Topology.IsOpenEmbedding u) {ι} [Countable ι] (q : ι → P0)
+    (hinj) (hLF) (hbound) :
+    ∃ H : P0 ≃ₜ P0, ∃ T : ι → RegularRayChart ({u 0}ᶜ : Set M) 3,
+      (∀ i, (T i).center = punctureMap u hu (H (q i))) ∧
+      LocallyFinite (fun i => (T i).tube) ∧
+      (∀ i j, i ≠ j → Disjoint (T i).tube (T j).tube)
+```
+
+i.e. from the original centers (in the punctured chart model, injective, locally finite, inside the
+bound) and the **same original open chart u**, one obtains a genuine ambient radialization `H` and a
+**locally finite pairwise disjoint family of whole proper ray charts on the ORIGINAL manifold**, with
+centers the transported radialized centers.  This is exactly the "global original-center family" that
+every registry entry listed as open, built from the merged producers:
+
+* my DS-012 radialization (four conclusions) + the DS-015 checkpointed chart producer (its exact
+  two hypotheses are my conclusions — `Composition.lean`),
+* the merged `CX-PUNCTURE-CLOSED-MARGIN` transport (`transportRegularRayChart`,
+  `transport_family_geometry`) through the original chart `u`.
+
+Caveats (honest): the input `q` is the centers already in the chart model — the passage from the
+original centers in `M` through the merged `CX-ORIGINAL-CENTER-COMPRESSION` is the remaining
+composition step (not yet done); DS-015 itself is SUBMITTED (used as a checkpointed proof reference);
+and no acceptance is claimed.  **Also note**: the `radial_family_joint_bank` and other banks contain a
+stale `AmbientRadial.olean`; my objects directory must come FIRST in `LEAN_PATH`.
