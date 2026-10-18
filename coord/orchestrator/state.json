@@ -874733,6 +874733,13 @@
       "owner": "claude",
       "task": "CL-003-BOXCHART",
       "reason": "candidate changes outside allowed scope"
+    },
+    {
+      "at": "2026-10-18T12:12:56.216966+00:00",
+      "kind": "deepseek_bounded_followup_end",
+      "global_ray_proved": false,
+      "local_point_peer_pass": true,
+      "segment_repair_scope": "research/git_codex/deepseek_ds002_segment_repair/"
     }
   ],
   "milestones": [
@@ -875226,7 +875233,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:11:58.125590+00:00",
+  "updated_at": "2026-10-18T12:12:56.217229+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876882,10 +876889,13 @@
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-2",
       "branch": "agent/deepseek-2",
       "reason": "Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.",
-      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS002-run-002/state.json",
-      "process_id": 42767,
-      "session_id": "session-46b57903-d116-4964-8703-1be8ca8c9280",
-      "observed_worker_state": "RUNNING"
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS002-run-003/state.json",
+      "process_id": 44968,
+      "session_id": "session-5f3f09eb-fadf-4896-8fbe-349d9221e0be",
+      "observed_worker_state": "STOPPED_OR_FAILED",
+      "local_point_proof": "172499ab4c7e725609bfb1a9fcd9ba58ff7fb0a6",
+      "local_point_codex_peer": "d1f670f1921a2d23b47a4201828e6d08dcbde798",
+      "whole_segment_status": "DRAFT_COMPILE_ERRORS_PRESERVED; isolated Codex repair proposed"
     },
     "DS-003-DISJOINT-CORRIDORS": {
       "status": "AWAITING_HANDOFF",
@@ -876907,6 +876917,17 @@
       "handoff_commit": "b3e876fd",
       "author_status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
       "peer_scope": "research/git_codex/deepseek_ds003_peer/"
+    },
+    "DS-002-SEGMENT-REPAIR": {
+      "owner": "codex",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "DS-002-SEGMENT-REPAIR"
+      ],
+      "allowed_paths": [
+        "research/git_codex/deepseek_ds002_segment_repair/"
+      ],
+      "reason": "Repair an immutable copied DeepSeek whole-segment draft in Codex worktree after bounded DeepSeek workers terminated; preserve original tree/draft. Joint attribution. No global ray producer credit."
     }
   },
   "recovery": {
