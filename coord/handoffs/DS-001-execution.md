@@ -3686,3 +3686,11 @@ Fresh verification of all scopes: DS-001 352 (`DS-001-ESTATE-FINAL`), DS-006 Gro
 (`DS-001-ESTATE-006` — the earlier "27" wrongly included the historical Twostep/Stages extras), and
 the accepted DS-007 five files **8** (`DS-001-ESTATE-007`).  `DS-001-FINAL-ESTATE.md` corrected
 accordingly (DS-007 = 37 total, 8 accepted + 29 unreviewed extras).  No claim.
+
+## 236. Addendum 230 (round 230): stale DS-001 documents marked superseded
+
+Added explicit "SUPERSEDED (clean-room rebuild)" headers to `DS-001-REVIEW-REQUEST.md`,
+`DS-001-REVIEWER-GUIDE.md` and `DS-001-FINAL-HANDOFF.md`, each pointing to the authoritative
+`DS-001-PROPER-TUBES-TASK-HANDOFF.md` (clean-room 352 declarations, proof commit `1f1cc671`,
+receipt `DS-001-FINAL/20261018T142528Z`) and the estate summary.  The old text is retained as
+historical evidence.

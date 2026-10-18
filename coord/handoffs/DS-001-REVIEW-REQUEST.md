@@ -1,3 +1,9 @@
+> **SUPERSEDED (clean-room rebuild).** This document describes the pre-clean-room build
+> (`TubeAssembly.lean`, 547 declarations, HEAD `e4c73edc`). The current authoritative record is
+> `coord/handoffs/DS-001-PROPER-TUBES-TASK-HANDOFF.md` (clean-room `AnchoredTubeGeometry.lean`, 352 declarations, proof commit `1f1cc671`,
+> receipt `DS-001-FINAL/20261018T142528Z`), with the estate summary in
+> `coord/handoffs/DS-001-FINAL-ESTATE.md`. The text below is retained as historical evidence.
+
 # DS-001 review request: remaining DS-001 work after `3f3d9628`
 
 Status: `AUTHOR_KERNEL_PASS_PENDING_PEER` for the commits after the reviewed snapshots;
