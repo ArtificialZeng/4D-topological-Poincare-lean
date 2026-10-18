@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T12:31:33.438089+00:00
+Updated: 2026-10-18T12:35:35.155799+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -129,7 +129,7 @@ External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative
 External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
 External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corridor theorem integrated after independent Codex semantic/kernel verification and another actual integration compilation; ray flatness and normal tubes remain open.
 External reservation DS-002-SEGMENT-REPAIR: MERGED — Exact original theorem unchanged; independent actual fresh1/all22 and semantic PASS. Integration compilation pending.
-External reservation DS-004-EMBEDDED-POLYGONAL-ARC: IN_PROGRESS — Independent exact path assembly; old worker terminal. Original DS001 active scope remains protected. Bounded takeover policy applies.
+External reservation DS-004-EMBEDDED-POLYGONAL-ARC: SUBMITTED — Independent exact path assembly; old worker terminal. Original DS001 active scope remains protected. Bounded takeover policy applies.
 External reservation CX-POLYGONAL-CORNER-STRAIGHTENING: IN_PROGRESS — Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
