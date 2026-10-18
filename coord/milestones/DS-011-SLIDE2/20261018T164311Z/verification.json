@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/Slide.lean",
+      "sha256": "89474ebb6e3bc67a79f429c67bdda869215377609f18270d110ce75bde6e893c",
+      "module": "Slide"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Slide",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-SLIDE2/20261018T164311Z/objects/Slide.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:87:28: error: Application type mismatch: The argument\n  h2\nhas type\n  Tendsto (fun x => c * x) atTop atTop\nbut is expected to have type\n  Tendsto ?m.139 ?m.140 (nhds ?m.142)\nin the application\n  Tendsto.add ?m.143 h2\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:90:8: error: Type mismatch: After simplification, term\n  hftop\n has type\n  Tendsto f atTop atTop\nbut is expected to have type\n  Tendsto (fiberFun f 0) atTop atTop\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:92:6: error: Type mismatch: After simplification, term\n  tendsto_id\n has type\n  Tendsto id ?m.169 ?m.169\nbut is expected to have type\n  Tendsto (fiberFun f 1) atTop atTop\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:99:28: error: Application type mismatch: The argument\n  h2\nhas type\n  Tendsto (fun x => c * x) atBot atBot\nbut is expected to have type\n  Tendsto ?m.276 ?m.277 (nhds ?m.279)\nin the application\n  Tendsto.add ?m.280 h2\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:102:8: error: Type mismatch: After simplification, term\n  hbot\n has type\n  Tendsto f atBot atBot\nbut is expected to have type\n  Tendsto (fiberFun f 0) atBot atBot\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:104:6: error: Type mismatch: After simplification, term\n  tendsto_id\n has type\n  Tendsto id ?m.306 ?m.306\nbut is expected to have type\n  Tendsto (fiberFun f 1) atBot atBot\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:120:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:124:47: error: Application type mismatch: The argument\n  Continuous.continuousOn (fiberFun_continuous hf_cont c)\nhas type\n  ContinuousOn (fiberFun (\u21d1f) c) ?m.161\nbut is expected to have type\n  Continuous ?m.154\nin the application\n  intermediate_value_univ a b (Continuous.continuousOn (fiberFun_continuous hf_cont c))\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:126:12: error: Tactic `assumption` failed\n\nf : \u211d \u2243o \u211d\nc : \u211d\nhc0 : 0 \u2264 c\nhc1 : c \u2264 1\ny : \u211d\nhf_cont : Continuous \u21d1f\nhtop : Tendsto (fiberFun (\u21d1f) c) atTop atTop\nhbot : Tendsto (fiberFun (\u21d1f) c) atBot atBot\nb : \u211d\nhb : y < fiberFun (\u21d1f) c b\na : \u211d\nha : fiberFun (\u21d1f) c a < y\nhle : a \u2264 b\nx : \u211d\n\u22a2 fiberFun (\u21d1f) c x = y\n"
+    }
+  ]
+}

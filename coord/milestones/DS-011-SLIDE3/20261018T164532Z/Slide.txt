@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:130:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:296:21: error: Application type mismatch: The argument
+  hxU
+has type
+  slideFun (⇑f) r x ∉ slideFun (⇑f) r '' U
+but is expected to have type
+  x ∈ Uᶜ
+in the application
+  And.intro hxU
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:308:11: error: Tactic `rcases` failed: `hp : p ∈ Icc a b ×ˢ closedBall 0 r → False` is not an inductive datatype

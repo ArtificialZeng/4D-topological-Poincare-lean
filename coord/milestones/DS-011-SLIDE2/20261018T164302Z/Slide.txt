@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:87:14: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.114
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:93:8: error: Type mismatch
+  tendsto_const_nhds
+has type
+  Tendsto (fun x => ?m.172) ?m.173 (nhds ?m.172)
+but is expected to have type
+  Tendsto (fun x => 0) atTop atTop
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:94:24: error: Application type mismatch: The argument
+  h2
+has type
+  Tendsto (fun x => c * x) atTop atTop
+but is expected to have type
+  Tendsto ?m.181 ?m.182 (nhds ?m.184)
+in the application
+  Tendsto.add ?m.185 h2
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:102:8: error: Type mismatch
+  tendsto_const_nhds
+has type
+  Tendsto (fun x => ?m.268) ?m.269 (nhds ?m.268)
+but is expected to have type
+  Tendsto (fun x => 0) atBot atBot
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:108:8: error: Type mismatch
+  tendsto_const_nhds
+has type
+  Tendsto (fun x => ?m.323) ?m.324 (nhds ?m.323)
+but is expected to have type
+  Tendsto (fun x => 0) atBot atBot
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:109:24: error: Application type mismatch: The argument
+  h2
+has type
+  Tendsto (fun x => c * x) atBot atBot
+but is expected to have type
+  Tendsto ?m.332 ?m.333 (nhds ?m.335)
+in the application
+  Tendsto.add ?m.336 h2
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:126:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:130:47: error: Application type mismatch: The argument
+  Continuous.continuousOn (fiberFun_continuous hf_cont c)
+has type
+  ContinuousOn (fiberFun (⇑f) c) ?m.161
+but is expected to have type
+  Continuous ?m.154
+in the application
+  intermediate_value_univ a b (Continuous.continuousOn (fiberFun_continuous hf_cont c))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:132:12: error: Tactic `assumption` failed
+
+f : ℝ ≃o ℝ
+c : ℝ
+hc0 : 0 ≤ c
+hc1 : c ≤ 1
+y : ℝ
+hf_cont : Continuous ⇑f
+htop : Tendsto (fiberFun (⇑f) c) atTop atTop
+hbot : Tendsto (fiberFun (⇑f) c) atBot atBot
+b : ℝ
+hb : y < fiberFun (⇑f) c b
+a : ℝ
+ha : fiberFun (⇑f) c a < y
+hle : a ≤ b
+x : ℝ
+⊢ fiberFun (⇑f) c x = y

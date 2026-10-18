@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:105:12: error: Ambiguous term
+  tendsto_atTop
+Possible interpretations:
+  Filter.tendsto_atTop : Tendsto ?m.42 ?m.43 atTop ↔ ∀ (b : ?m.40), ∀ᶠ (a : ?m.39) in ?m.43, b ≤ ?m.42 a
+  
+  Metric.tendsto_atTop : Tendsto ?m.44 atTop (nhds ?m.45) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (?m.44 n) ?m.45 < ε
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:106:10: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Slide.lean:130:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
