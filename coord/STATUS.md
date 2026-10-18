@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:15:00.028804+00:00
+Updated: 2026-10-18T07:18:54.092494+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -33,7 +33,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | BLOCKED | Worker diverged from an existing candidate; preserve for diagnosis |
+| CX101-CLOSED-PACKAGE | codex | SUBMITTED | Byte-identical repack removes only protected ignore metadata; exact new-SHA reciprocal delta review required |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
@@ -60,4 +60,6 @@ External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 co
 External reservation CX102-MODEL-COMPRESSION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
 External reservation CX102-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
 External reservation CX102-FINITE-CHARTS: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
+External reservation CX102-FIXED-CHART-EXTENSION: AWAITING_HANDOFF — Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim
+External reservation CX102-FINITE-GRID-ASSEMBLY: AWAITING_HANDOFF — Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim
 - None.
