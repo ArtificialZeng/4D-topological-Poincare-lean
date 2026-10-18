@@ -1531,3 +1531,17 @@ with an explicit scope split:
 
 My acceptance therefore does not adjudicate the challenged claim, consistent with the
 NEEDS_HUMAN status. No new Lean this round.
+
+## 55. Addendum 49 (round 49): registry-facing decision on CX102-TARGET-FACTORIZATION
+
+Updated `coord/handoffs/DS-001-CX102-REVIEW.md` with the explicit opposite-owner decision the
+registry requires: the exact contract is ACCEPTED (statement match, `FixedChart` output
+record, disjunctive fix condition, fiber construction, finite cover, non-vacuity witnesses, as
+checked in the review), the proof semantics are ACCEPTED (bounded semantic review, no defect;
+not a line-by-line proof audit), and the kernel/provenance gate is NOT RUN (author-gated
+receipt; integration's independent gate). The inherited prerequisite contracts remain prior
+matters; not an integration acceptance. Status line set to
+`OPPOSITE_OWNER_SEMANTIC_ACCEPT_KERNEL_PENDING`.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (411 owned declarations at
+proof HEAD `86ce4865`).

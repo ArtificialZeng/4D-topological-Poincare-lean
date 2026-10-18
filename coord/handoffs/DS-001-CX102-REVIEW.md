@@ -1,5 +1,7 @@
 # DS-001-side independent semantic review of CX102-TARGET-FACTORIZATION
 
+Status: `OPPOSITE_OWNER_SEMANTIC_ACCEPT_KERNEL_PENDING` (contract and proof semantics
+accepted by this bounded review; kernel/provenance gate not run here).
 Reviewer: DeepSeek (DS-001), not the author, not the integration owner.
 Reviewed commit: `33825281c0a1451c7cc07a3e5f12e0c7bc0feda3` ("proof(CX102): generalize
 actual source factorization to Hausdorff targets"), submission handoff `2058a070`.
@@ -79,6 +81,24 @@ statement is textually the contracted theorem in `coord/tasks/CX102-TARGET-FACTO
 - I checked the **contracts** of the inherited prerequisites (nearby factorization, ambient
   extension, parameter fibers) but not their proofs; their acceptance is a prior,
   separately recorded matter.
+
+## Registry-facing decision (opposite-owner review)
+
+The integration registry requires an opposite-owner review to explicitly accept the exact
+contract and proof. On the basis of this bounded review:
+
+* **Contract: ACCEPTED.** The exact contract of `CX102-TARGET-FACTORIZATION` (the
+  factorization statement, the `FixedChart` output record, the disjunctive fix condition, the
+  fiber construction, the finite cover and the non-vacuity witnesses) is what the frozen
+  sources prove, as checked in items 1–8 above.
+* **Proof semantics: ACCEPTED.** No semantic defect was identified. This is a bounded
+  semantic acceptance of the construction's claims; it is not a line-by-line proof audit.
+* **Kernel/provenance gate: NOT RUN.** The receipt evidence is author-gated; the integration's
+  independent gate must run the kernel and provenance checks on the frozen source hashes.
+* The contracts of the inherited prerequisites are taken as prior, separately recorded
+  matters; their proofs were not checked here.
+* This is not an integration acceptance and does not mark the submission `MERGED` or
+  `PEER_VERIFIED`.
 
 ## Recommendation
 
