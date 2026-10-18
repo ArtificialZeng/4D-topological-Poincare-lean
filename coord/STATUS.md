@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:28:54.272417+00:00
+Updated: 2026-10-18T07:30:04.700959+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -13,7 +13,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-004-STARCELL |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
-| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | CX101-CLOSED-PACKAGE |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
@@ -33,12 +33,13 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | SUBMITTED | Byte-identical repack removes only protected ignore metadata; exact new-SHA reciprocal delta review required |
+| CX101-CLOSED-PACKAGE | codex | BLOCKED | Retry limit reached; diagnostic queued |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-004-STARCELL | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| DIAG-CX101-CLOSED-PACKAGE | codex | READY | One bounded diagnostic; no mathematical acceptance or milestone |
 
-Active jobs: 2. Milestones: 9.
+Active jobs: 1. Milestones: 9.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
