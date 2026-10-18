@@ -19,7 +19,70 @@ open scoped Topology
 open LashofTubeAssembly.AnchoredFlatChartFamily
 open SupportComposition
 
+
 namespace DSInteriorGrowth
+
+variable {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+  [ContractibleSpace M]
+
+/-- **General index form**: the retained-target assembly for an arbitrary index type (the proof
+never uses countability). -/
+theorem exists_retained_growth_of_index (ι : Type*) (r : RegularRayChart M 3)
+    (C : Set M)
+    (H : ι → M ≃ₜ M)
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun n => support (H n))
+    (j : ι → EuclideanSpace ℝ (Fin 4) → M)
+    (K : ι → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4)))
+    (hengulf : ∀ n, j n '' (K n).space ⊆ H n '' (r.F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1}))
+    (hsep : ∀ n i, i ≠ n → ∀ y ∈ j n '' (K n).space, y ∉ support (H i))
+    (hfixC : ∀ n x, x ∈ C → H n x = x) :
+    ∃ G : M ≃ₜ M,
+      (∀ x ∈ C, G x = x) ∧
+      (⋃ n, j n '' (K n).space) ⊆ (r.ambientExtend G).F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1} ∧
+      support G = ⋃ n, support (H n) := by
+  let G : M ≃ₜ M := supportHomeomorph hdisj hlf
+  have hfixG : ∀ x ∈ C, G x = x := supportHomeomorph_apply_of_forall_fixed hdisj hlf hfixC
+  have hsupp : support G = ⋃ n, support (H n) := support_supportHomeomorph hdisj hlf
+  refine ⟨G, hfixG, ?_, hsupp⟩
+  intro y hy
+  obtain ⟨n, hyn⟩ := Set.mem_iUnion.mp hy
+  obtain ⟨z, hz, hzy⟩ := hengulf n hyn
+  obtain ⟨q, hq, hqz⟩ := hz
+  by_cases hmem : r.F q ∈ support (H n)
+  · refine ⟨q, hq, ?_⟩
+    have hval : H n (r.F q) = y := by
+      rw [hqz]
+      exact hzy
+    have hchart : (r.ambientExtend G).F q = G (r.F q) := rfl
+    have hGapply : G (r.F q) = H n (r.F q) := supportHomeomorph_apply hdisj hlf hmem
+    rw [hchart, hGapply, hval]
+  · have hfixq : H n (r.F q) = r.F q := not_not.mp hmem
+    have hval : H n (r.F q) = y := by
+      rw [hqz]
+      exact hzy
+    have hyz : y = H n (r.F q) := hval.symm
+    have hyfix : H n y = y := by
+      calc H n y = H n (H n (r.F q)) := congrArg (H n) hyz
+        _ = H n (r.F q) := congrArg (H n) hfixq
+        _ = y := hval
+    have hnot : ∀ i, y ∉ support (H i) := by
+      intro i hi
+      by_cases hin : i = n
+      · subst hin
+        exact hi hyfix
+      · exact hsep n i hin y hyn hi
+    refine ⟨q, hq, ?_⟩
+    have hry : r.F q = y := hfixq.symm.trans hyz.symm
+    have hnot' : ∀ i, r.F q ∉ support (H i) := fun i => by
+      rw [hry]
+      exact hnot i
+    have hchart : (r.ambientExtend G).F q = G (r.F q) := rfl
+    have hGapply : G (r.F q) = r.F q := supportHomeomorph_apply_of_notMem hdisj hlf hnot'
+    rw [hchart, hGapply]
+    exact hfixq.symm.trans hval
+
+
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [ContractibleSpace M]

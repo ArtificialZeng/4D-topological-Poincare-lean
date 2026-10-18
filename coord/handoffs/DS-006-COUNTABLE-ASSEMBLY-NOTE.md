@@ -118,3 +118,11 @@ inside its own handle** (`support (H n) ⊆ D n`), the handles are pairwise disj
 lies in its own handle (`j n '' K n.space ⊆ D n`), then the separation hypothesis is automatic and
 the countable retained-target conclusion follows.  So the geometric handle structure is a
 sufficient form of the escaping hypothesis.
+
+## General-index form (round 215)
+
+`exists_retained_growth_of_index` (same file, receipt `DS-007-COUNTABLE/20261018T145456Z`, 3 owned
+declarations): the retained-target assembly holds for an **arbitrary index type** — the proof never
+uses countability, only the pairwise-disjoint locally-finite support structure.  The ℕ (countable)
+and `Fin n` (finite handles) forms are instances; the contract's finite-n theorem is the
+nested-collar method, complementary to this disjoint-handle method.

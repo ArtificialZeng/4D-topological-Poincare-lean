@@ -3579,3 +3579,10 @@ interior conclusion, retained two-step with increasing C₁, non-vacuities, move
 finite-n, the 17-declaration composition core, the countable assembly and its handle form,
 monotonicity), the DS-005 regression and the tenth review PASS (ASSEMBLY81) to the session
 consolidation.  No claim.
+
+## 222. Addendum 216 (round 215): general-index retained-target assembly
+
+`exists_retained_growth_of_index` (3 owned declarations in the countable file, receipt
+`DS-007-COUNTABLE/20261018T145456Z`, standard three axioms): the assembly holds for an arbitrary
+index type — the proof uses only the disjoint locally-finite support structure, so ℕ and `Fin n`
+are instances.  Complements the nested-collar finite-n theorem with the disjoint-handle method.
