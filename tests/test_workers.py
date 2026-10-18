@@ -64,21 +64,42 @@ class CommandTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve()
+        self.common = self.root / "common.git"
+        self.gitdir = self.common / "worktrees" / "worker"
+        self.gitdir.mkdir(parents=True)
+        (self.common / "objects").mkdir()
+        (self.root / ".git").write_text("gitdir: " + str(self.gitdir))
+        (self.gitdir / "commondir").write_text("../..")
+        (self.gitdir / "gitdir").write_text(str(self.root / ".git"))
+        (self.gitdir / "HEAD").write_text("ref: refs/heads/auto/test\n")
         self.prompt = self.root / "prompt.txt"
         self.prompt.write_text("Prove the allocated lemma; do not use GUI.")
 
     def command(self, agent, mode="proof", **extra):
-        spec = {"model": "gpt-example" if agent == "codex" else "fable", "worktree": str(self.root)}
+        spec = {"model": "gpt-example" if agent == "codex" else "fable", "worktree": str(self.root),
+                "git_common_dir": str(self.common), "branch": "auto/test"}
         spec.update(extra)
         return workers.build_command(agent, {"agents": {agent: spec}}, self.prompt,
                                      self.root / "answer.json", mode)
 
     def test_codex_sandbox_explicit_model_json_and_prompt_literal(self):
-        for mode, sandbox in (("proof", "workspace-write"), ("review", "read-only")):
+        for mode in ("proof", "review"):
             cmd = self.command("codex", mode)
             self.assertIn("--json", cmd)
-            self.assertEqual(cmd[cmd.index("--sandbox") + 1], sandbox)
+            if mode == "proof":
+                self.assertNotIn("--sandbox", cmd)
+                self.assertIn('default_permissions="proof-git"', cmd)
+                self.assertIn('permissions.proof-git.extends=":workspace"', cmd)
+                self.assertIn('permissions.proof-git.network.enabled=false', cmd)
+                grants = [x for x in cmd if x.startswith("permissions.proof-git.filesystem=")]
+                self.assertEqual(len(grants), 1)
+                self.assertIn(json.dumps(str(self.common)) + '="read"', grants[0])
+                self.assertTrue(any('/refs/heads/auto/test.lock' in x for x in grants))
+                self.assertFalse(any('/config"="write"' in x or '/hooks"="write"' in x for x in grants))
+            else:
+                self.assertEqual(cmd[cmd.index("--sandbox") + 1], "read-only")
+                self.assertFalse(any(x.startswith("permissions.proof-git") for x in cmd))
             self.assertEqual(cmd[cmd.index("--model") + 1], "gpt-example")
             self.assertEqual(cmd[-2], "--")
             self.assertEqual(cmd[-1], self.prompt.read_text())
@@ -86,6 +107,25 @@ class CommandTests(unittest.TestCase):
         cmd = self.command("codex", "diagnostic", reasoning_effort="max")
         self.assertEqual(cmd[cmd.index("--sandbox") + 1], "read-only")
         self.assertIn('model_reasoning_effort="max"', cmd)
+
+    def test_codex_git_profile_rejects_wrong_repository_branch_and_backlink(self):
+        for extra in ({"git_common_dir": ""}, {"branch": "other"}, {"branch": "../escape"}):
+            with self.assertRaises(ValueError):
+                self.command("codex", **extra)
+        (self.gitdir / "gitdir").write_text(str(self.root / "elsewhere"))
+        with self.assertRaises(ValueError):
+            self.command("codex")
+
+    def test_detached_smoke_profile_has_no_branch_write_grant(self):
+        (self.gitdir / "HEAD").write_text("a" * 40)
+        args = workers.codex_git_profile_args(self.root, self.common, None)
+        self.assertFalse(any('/refs/heads/' in x for x in args))
+
+    def test_git_metadata_symlink_cannot_expand_the_trusted_scope(self):
+        (self.common / "objects").rmdir()
+        (self.common / "objects").symlink_to(self.root)
+        with self.assertRaises(ValueError):
+            self.command("codex")
 
     def test_claude_fable_dontask_granular_tools_no_bypass(self):
         cmd = self.command("claude")
@@ -99,9 +139,13 @@ class CommandTests(unittest.TestCase):
         self.assertNotIn("Bash(*)", rules)
         self.assertIn("Bash(git add *)", rules)
         self.assertIn("Bash(git commit *)", rules)
+        self.assertIn("Bash(git -c user.name=Claude-proof-engineer -c user.email=claude@local.invalid commit *)", rules)
         self.assertIn("Bash(git push *)", cmd[cmd.index("--disallowedTools") + 1])
         self.assertNotIn("Edit", self.command("claude", "review")[
             self.command("claude", "review").index("--tools") + 1])
+        with self.assertRaises(ValueError):
+            self.command("claude", "review", allowed_tools=[
+                "Bash(git -c user.name=Claude-proof-engineer -c user.email=claude@local.invalid commit *)"])
 
     def test_reject_unrestricted_permissions_model_fallback_and_empty_prompt(self):
         for rules in (["Bash"], ["Bash(*)"], ["Edit"], ["*"]):

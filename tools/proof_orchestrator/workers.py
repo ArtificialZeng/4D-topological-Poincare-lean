@@ -60,6 +60,57 @@ def _settings(agent, config):
     return result
 
 
+def codex_git_profile_args(worktree, trusted_common_dir, expected_branch):
+    """Invocation-only least-privilege Git profile; no configuration is written.
+
+    ``expected_branch=None`` is reserved for an explicitly detached smoke tree.
+    Production proof commands require their configured branch.
+    """
+    worktree = Path(worktree).resolve(strict=True)
+    common = Path(trusted_common_dir).resolve(strict=True)
+    pointer = worktree / ".git"
+    raw = pointer.read_text().strip()
+    if not raw.startswith("gitdir: "):
+        raise ValueError("Proof workers require a linked Git worktree")
+    gitdir = (worktree / raw[8:]).resolve(strict=True)
+    if gitdir.parent != common / "worktrees":
+        raise ValueError("Worker Git directory is outside the trusted repository")
+    actual_common = (gitdir / (gitdir / "commondir").read_text().strip()).resolve(strict=True)
+    if actual_common != common:
+        raise ValueError("Worker common Git directory mismatch")
+    if Path((gitdir / "gitdir").read_text().strip()).resolve() != pointer:
+        raise ValueError("Worker Git backlink mismatch")
+    head = (gitdir / "HEAD").read_text().strip()
+    if expected_branch is None:
+        if not re.fullmatch(r"[0-9a-f]{40,64}", head):
+            raise ValueError("Smoke worktree must be detached")
+    elif (not isinstance(expected_branch, str)
+          or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", expected_branch)
+          or any(x in expected_branch for x in ("..", "//", "/."))
+          or expected_branch.endswith(("/", ".", ".lock"))
+          or head != "ref: refs/heads/" + expected_branch):
+        raise ValueError("Worker branch mismatch or invalid branch")
+    grants = {common: "read", gitdir: "read", common / "objects": "write"}
+    for name in ("index", "HEAD", "COMMIT_EDITMSG", "logs/HEAD"):
+        grants[gitdir / name] = "write"
+        grants[gitdir / (name + ".lock")] = "write"
+    if expected_branch is not None:
+        for name in ("refs/heads/" + expected_branch, "logs/refs/heads/" + expected_branch):
+            grants[common / name] = "write"
+            grants[common / (name + ".lock")] = "write"
+    args = ["-c", 'default_permissions="proof-git"',
+            "-c", 'permissions.proof-git.extends=":workspace"',
+            "-c", "permissions.proof-git.network.enabled=false"]
+    for path in grants:
+        if not path.resolve().is_relative_to(common):
+            raise ValueError("Git metadata symlink escapes the trusted repository")
+    # One inline TOML table avoids dotted-key parsing of dots in absolute paths.
+    filesystem = ",".join(json.dumps(str(path)) + "=" + json.dumps(access)
+                          for path, access in grants.items())
+    args += ["-c", "permissions.proof-git.filesystem={" + filesystem + "}"]
+    return args
+
+
 def _kill_group(proc, sig):
     try:
         os.killpg(proc.pid, sig)
@@ -262,8 +313,13 @@ def build_command(agent, config, prompt_path, output_path, mode="proof"):
     if agent == "codex":
         command = [binary, "--ask-for-approval", "never", "exec", "--ignore-user-config",
                 "--json", "--model", model,
-                "--sandbox", "workspace-write" if mode == "proof" else "read-only",
                 "--cd", str(worktree), "--output-last-message", output]
+        if mode == "proof":
+            if not settings.get("git_common_dir") or not settings.get("branch"):
+                raise ValueError("Codex proof requires trusted git_common_dir and branch")
+            command += codex_git_profile_args(worktree, settings["git_common_dir"], settings["branch"])
+        else:
+            command += ["--sandbox", "read-only"]
         effort = settings.get("reasoning_effort")
         if effort:
             if effort not in ("minimal", "low", "medium", "high", "xhigh", "max"):
@@ -277,6 +333,8 @@ def build_command(agent, config, prompt_path, output_path, mode="proof"):
     write_rules = ["Edit(/" + str(worktree) + "/**)", "Write(/" + str(worktree) + "/**)",
                    "Bash(python3 tools/lean_check.py *)", "Bash(lean *)", "Bash(lake env lean *)",
                    "Bash(git add *)", "Bash(git commit *)"]
+    write_rules += ['Bash(git -c user.name=Claude-proof-engineer '
+                    '-c user.email=claude@local.invalid commit *)']
     rules = settings.get("allowed_tools", read_rules + (write_rules if mode == "proof" else []))
     if not isinstance(rules, (list, tuple)) or not rules:
         raise ValueError("Claude requires an explicit nonempty tool allowlist")
@@ -287,7 +345,7 @@ def build_command(agent, config, prompt_path, output_path, mode="proof"):
         if rule.startswith("Bash(") and re.search(r"\bgit\s+(?:push|reset|clean)\b", rule):
             raise ValueError("Remote push and destructive Git commands are not allowed")
         if mode != "proof" and (rule.startswith(("Edit", "Write"))
-                                or re.search(r"\bgit\s+(?:add|commit)\b", rule)):
+                                or re.search(r"\bgit\b[^)\r\n]*\b(?:add|commit)\b", rule)):
             raise ValueError("Read-only modes do not allow write tools")
     tools = "Read,Glob,Grep,Bash" + (",Edit,Write" if mode == "proof" else "")
     command = [binary, "-p", "--model", model, "--permission-mode", "dontAsk",
