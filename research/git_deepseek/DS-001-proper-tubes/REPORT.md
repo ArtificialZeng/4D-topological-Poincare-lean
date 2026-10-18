@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Bump push properties (commit `PLACEHOLDER24`).**  The middle-interval clamp values
+(`bumpL_of_mem`, `bumpR_of_mem`), the taper formulas
+(`bumpφ_of_mem_left/right`), and the half-space and interior preservation of the bump push
+(`bumpPush_mapsTo_halfSpace`, `bumpPush_mapsTo_interior`, for `0 ≤ t ≤ 1`) are compiled. The
+remaining model-push property for the homeomorphism strengthening is the strict
+monotonicity/surjectivity of each slice. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112523Z/` (448 owned declarations, same axiom
+result).
+
 **Bump push for the ambient-isotopy strengthening (commit `1802b405`).**  The first part of the
 strengthening replacing the (non-surjective) axial compression is compiled: the taper clamps
 `bumpL`/`bumpR`, the profile `bumpφ` (`-t/3` on the disc interval `[7/8, 9/8]`, linear tapers,

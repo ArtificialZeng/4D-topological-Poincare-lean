@@ -3473,6 +3473,110 @@ theorem disjoint_bumpPush_modelDisc (k : ℕ) :
   rw [h3] at hq2''
   nlinarith [hq2'', hsq, sq_nonneg ‖p.2‖]
 
+lemma bumpL_of_mem {s : ℝ} (h1 : 1 / 4 ≤ s) (h2 : s ≤ 7 / 8) :
+    bumpL s = (s - 1 / 4) / (5 / 8) := by
+  have h0 : (0 : ℝ) ≤ (s - 1 / 4) / (5 / 8) := by
+    apply div_nonneg <;> norm_num <;> linarith
+  have h3 : (s - 1 / 4) / (5 / 8 : ℝ) ≤ 1 := by
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 5 / 8)]
+    linarith
+  unfold bumpL
+  rw [min_eq_left h3, max_eq_right h0]
+
+lemma bumpR_of_mem {s : ℝ} (h1 : 9 / 8 ≤ s) (h2 : s ≤ 2) :
+    bumpR s = (2 - s) / (7 / 8) := by
+  have h0 : (0 : ℝ) ≤ (2 - s) / (7 / 8) := by
+    apply div_nonneg <;> norm_num <;> linarith
+  have h3 : (2 - s) / (7 / 8 : ℝ) ≤ 1 := by
+    rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 7 / 8)]
+    linarith
+  unfold bumpR
+  rw [min_eq_left h3, max_eq_right h0]
+
+lemma bumpφ_of_mem_left {t s : ℝ} (h1 : 1 / 4 ≤ s) (h2 : s ≤ 7 / 8) :
+    bumpφ t s = -(t / 3) * ((s - 1 / 4) / (5 / 8)) := by
+  unfold bumpφ
+  rw [bumpL_of_mem h1 h2, bumpR_of_le_nine_eighths (by linarith)]
+  ring
+
+lemma bumpφ_of_mem_right {t s : ℝ} (h1 : 9 / 8 ≤ s) (h2 : s ≤ 2) :
+    bumpφ t s = -(t / 3) * ((2 - s) / (7 / 8)) := by
+  unfold bumpφ
+  rw [bumpL_of_seven_eighths_le (by linarith), bumpR_of_mem h1 h2]
+  ring
+
+/-- The bump push preserves the closed half-space for `0 ≤ t ≤ 1`. -/
+theorem bumpPush_mapsTo_halfSpace {k : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : 0 ≤ p.1) :
+    0 ≤ (bumpPush k t p).1 := by
+  have hval : (bumpPush k t p).1 = p.1 + bumpφ t p.1 := rfl
+  rw [hval]
+  by_cases h1 : p.1 ≤ 1 / 4
+  · rw [bumpφ_of_le_quarter h1]; linarith
+  · push_neg at h1
+    by_cases h2 : p.1 ≤ 7 / 8
+    · rw [bumpφ_of_mem_left h1.le h2]
+      have hb : -(t / 3) * ((p.1 - 1 / 4) / (5 / 8)) ≥ -(8 / 15) * (p.1 - 1 / 4) := by
+        have h3 : (t / 3) * ((p.1 - 1 / 4) / (5 / 8)) ≤ (1 / 3) * ((p.1 - 1 / 4) / (5 / 8)) := by
+          apply mul_le_mul_of_nonneg_right _ (by positivity)
+          linarith
+        have h4 : (1 / 3) * ((p.1 - 1 / 4) / (5 / 8)) = (8 / 15) * (p.1 - 1 / 4) := by ring
+        linarith [h3, h4]
+      nlinarith [hb, h1.le]
+    · push_neg at h2
+      by_cases h3 : p.1 ≤ 9 / 8
+      · rw [bumpφ_of_plateau h2.le h3]
+        linarith
+      · push_neg at h3
+        by_cases h4 : p.1 ≤ 2
+        · rw [bumpφ_of_mem_right h3.le h4]
+          have hb : -(t / 3) * ((2 - p.1) / (7 / 8)) ≥ -(8 / 21) * (2 - p.1) := by
+            have h5 : (t / 3) * ((2 - p.1) / (7 / 8)) ≤ (1 / 3) * ((2 - p.1) / (7 / 8)) := by
+              apply mul_le_mul_of_nonneg_right _ (by positivity)
+              linarith
+            have h6 : (1 / 3) * ((2 - p.1) / (7 / 8)) = (8 / 21) * (2 - p.1) := by ring
+            linarith [h5, h6]
+          nlinarith [hb, h3.le]
+        · push_neg at h4
+          rw [bumpφ_of_two_le h4.le]
+          linarith
+
+/-- The bump push preserves the open half-space for `0 ≤ t ≤ 1`. -/
+theorem bumpPush_mapsTo_interior {k : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : 0 < p.1) :
+    0 < (bumpPush k t p).1 := by
+  have hval : (bumpPush k t p).1 = p.1 + bumpφ t p.1 := rfl
+  rw [hval]
+  by_cases h1 : p.1 ≤ 1 / 4
+  · rw [bumpφ_of_le_quarter h1]; linarith
+  · push_neg at h1
+    by_cases h2 : p.1 ≤ 7 / 8
+    · rw [bumpφ_of_mem_left h1.le h2]
+      have hb : -(t / 3) * ((p.1 - 1 / 4) / (5 / 8)) ≥ -(8 / 15) * (p.1 - 1 / 4) := by
+        have h3 : (t / 3) * ((p.1 - 1 / 4) / (5 / 8)) ≤ (1 / 3) * ((p.1 - 1 / 4) / (5 / 8)) := by
+          apply mul_le_mul_of_nonneg_right _ (by positivity)
+          linarith
+        have h4 : (1 / 3) * ((p.1 - 1 / 4) / (5 / 8)) = (8 / 15) * (p.1 - 1 / 4) := by ring
+        linarith [h3, h4]
+      nlinarith [hb, h1.le]
+    · push_neg at h2
+      by_cases h3 : p.1 ≤ 9 / 8
+      · rw [bumpφ_of_plateau h2.le h3]
+        linarith
+      · push_neg at h3
+        by_cases h4 : p.1 ≤ 2
+        · rw [bumpφ_of_mem_right h3.le h4]
+          have hb : -(t / 3) * ((2 - p.1) / (7 / 8)) ≥ -(8 / 21) * (2 - p.1) := by
+            have h5 : (t / 3) * ((2 - p.1) / (7 / 8)) ≤ (1 / 3) * ((2 - p.1) / (7 / 8)) := by
+              apply mul_le_mul_of_nonneg_right _ (by positivity)
+              linarith
+            have h6 : (1 / 3) * ((2 - p.1) / (7 / 8)) = (8 / 21) * (2 - p.1) := by ring
+            linarith [h5, h6]
+          nlinarith [hb, h3.le]
+        · push_neg at h4
+          rw [bumpφ_of_two_le h4.le]
+          linarith
+
 end EuclideanGeometry
 
 end Conjugation
