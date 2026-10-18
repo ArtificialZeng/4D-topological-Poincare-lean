@@ -196,3 +196,24 @@ The **local finiteness** of the singleton family in `P0` is the remaining piece:
 with `1/(16(n+1)) > r/2`, which forces `n < 2/r` and hence lies in the finite set
 `{n | n < ⌈2/r⌉₊}`.  The arithmetic (`lt_div_iff₀`, `one_div_mul_cancel`, `nlinarith`) is verified in
 isolation; the in-file wiring of the neighbourhood membership and the set rewrite is the next step.
+
+### Arbitrary-bound `R` generalization: the scaling reduction plan (round 84)
+
+The delivered core is the exact `5/16` specialization (the contract marks arbitrary `R` as
+"preferred").  The uniform generalization is by **scaling reduction**, avoiding a re-run of the
+construction:
+
+1. `scaleFun c hc x = ⟨c • x, _⟩` and `scale c hc : P0 ≃ₜ P0` (the inverse scales by `c⁻¹`);
+2. `‖scale c hc x‖ = c * ‖x‖` and **`posRay (scale c hc x) = posRay x`** for `c > 0` (positive
+   scaling preserves the whole ray);
+3. `LocallyFinite.image_homeomorph`: a homeomorphism carries a locally finite family to a locally
+   finite family (injective image + open map);
+4. with `c := (5/16)/R`, apply the core to `q' := scale c hc ∘ q` (the hypotheses transfer: injective,
+   locally finite, and `‖q' i‖ = c‖q i‖ < 5/16`), then set `H := scale c hc ⁻¹ ∘ H' ∘ scale c hc`;
+   the four conclusions transfer because scaling preserves rays, norms up to `c`, and the bound
+   `R ↔ 5/16`.
+
+The Lean wiring of `scaleFun`'s continuity (`Continuous.subtype_mk` with the subtype's nonvanishing
+membership proof) and of `LocallyFinite.image_homeomorph`'s neighbourhood is *not* yet in the file;
+the block was reverted to keep the compiled state intact (`DS-012-SCALE-REG/20261018T174821Z`, 51
+declarations).  No `sorry` committed.
