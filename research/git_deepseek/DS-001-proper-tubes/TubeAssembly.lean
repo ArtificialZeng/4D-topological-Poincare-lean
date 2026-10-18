@@ -3577,6 +3577,119 @@ theorem bumpPush_mapsTo_interior {k : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t �
           rw [bumpφ_of_two_le h4.le]
           linarith
 
+/-- The product profile `bumpL * bumpR`: `(8/5)(s-1/4)` on the left taper, `1` on the
+plateau, `(8/7)(2-s)` on the right taper, and `0` outside. -/
+noncomputable def bumpP (s : ℝ) : ℝ := bumpL s * bumpR s
+
+lemma bumpP_of_le_quarter {s : ℝ} (hs : s ≤ 1 / 4) : bumpP s = 0 := by
+  unfold bumpP
+  rw [bumpL_of_le_quarter hs]
+  ring
+
+lemma bumpP_of_mem_left {s : ℝ} (h1 : 1 / 4 ≤ s) (h2 : s ≤ 7 / 8) :
+    bumpP s = (8 / 5) * (s - 1 / 4) := by
+  unfold bumpP
+  rw [bumpL_of_mem h1 h2, bumpR_of_le_nine_eighths (by linarith)]
+  field_simp
+
+lemma bumpP_of_plateau {s : ℝ} (h1 : 7 / 8 ≤ s) (h2 : s ≤ 9 / 8) : bumpP s = 1 := by
+  unfold bumpP
+  rw [bumpL_of_seven_eighths_le h1, bumpR_of_le_nine_eighths h2]
+  ring
+
+lemma bumpP_of_mem_right {s : ℝ} (h1 : 9 / 8 ≤ s) (h2 : s ≤ 2) :
+    bumpP s = (8 / 7) * (2 - s) := by
+  unfold bumpP
+  rw [bumpL_of_seven_eighths_le (by linarith), bumpR_of_mem h1 h2]
+  field_simp
+
+lemma bumpP_of_two_le {s : ℝ} (hs : 2 ≤ s) : bumpP s = 0 := by
+  unfold bumpP
+  rw [bumpR_of_two_le hs]
+  ring
+
+/-- The one-sided increase bound for `bumpP`: `P s' - P s ≤ (8/5)(s' - s)` for `s ≤ s'`. -/
+theorem bumpP_sub_le {s s' : ℝ} (hs : s ≤ s') :
+    bumpP s' - bumpP s ≤ (8 / 5) * (s' - s) := by
+  by_cases hA : s' ≤ 1 / 4
+  · rw [bumpP_of_le_quarter hA, bumpP_of_le_quarter (le_trans hs hA)]
+    nlinarith
+  · push_neg at hA
+    by_cases hB : s' ≤ 7 / 8
+    · rw [bumpP_of_mem_left hA.le hB]
+      by_cases hsA : s ≤ 1 / 4
+      · rw [bumpP_of_le_quarter hsA]
+        nlinarith
+      · push_neg at hsA
+        rw [bumpP_of_mem_left hsA.le (le_trans hs hB)]
+        nlinarith
+    · push_neg at hB
+      by_cases hC : s' ≤ 9 / 8
+      · rw [bumpP_of_plateau hB.le hC]
+        by_cases hsB : s ≤ 7 / 8
+        · by_cases hsA : s ≤ 1 / 4
+          · rw [bumpP_of_le_quarter hsA]
+            nlinarith
+          · push_neg at hsA
+            rw [bumpP_of_mem_left hsA.le hsB]
+            nlinarith
+        · push_neg at hsB
+          rw [bumpP_of_plateau hsB.le (le_trans hs hC)]
+          nlinarith
+      · push_neg at hC
+        by_cases hD : s' ≤ 2
+        · rw [bumpP_of_mem_right hC.le hD]
+          by_cases hsC : s ≤ 9 / 8
+          · by_cases hsB : s ≤ 7 / 8
+            · by_cases hsA : s ≤ 1 / 4
+              · rw [bumpP_of_le_quarter hsA]
+                nlinarith
+              · push_neg at hsA
+                rw [bumpP_of_mem_left hsA.le hsB]
+                nlinarith
+            · push_neg at hsB
+              rw [bumpP_of_plateau hsB.le hsC]
+              nlinarith
+          · push_neg at hsC
+            rw [bumpP_of_mem_right hsC.le (le_trans hs hD)]
+            nlinarith
+        · push_neg at hD
+          rw [bumpP_of_two_le hD.le]
+          by_cases hsD : s ≤ 2
+          · have hnonneg : 0 ≤ bumpP s := by
+              unfold bumpP
+              exact mul_nonneg (bumpL_mem s).1 (bumpR_mem s).1
+            nlinarith
+          · push_neg at hsD
+            rw [bumpP_of_two_le (le_of_lt hsD)]
+            nlinarith
+
+/-- Strict monotonicity of the bump push slice `s ↦ s + bumpφ t s` for `0 ≤ t ≤ 1`. -/
+theorem bumpF_lt {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) {s s' : ℝ} (hs : s ≤ s')
+    (hlt : s < s') :
+    s + bumpφ t s < s' + bumpφ t s' := by
+  have hP := bumpP_sub_le hs
+  have hdiff : bumpφ t s' - bumpφ t s = -(t / 3) * (bumpP s' - bumpP s) := by
+    unfold bumpφ bumpP
+    ring
+  have hbound : (t / 3) * (bumpP s' - bumpP s) ≤ (8 / 15) * (s' - s) := by
+    have h1 : (0 : ℝ) ≤ t / 3 := by positivity
+    have h2 : (t / 3) * (bumpP s' - bumpP s) ≤ (t / 3) * ((8 / 5) * (s' - s)) :=
+      mul_le_mul_of_nonneg_left hP h1
+    have h3 : (t / 3) * ((8 / 5) * (s' - s)) ≤ (8 / 15) * (s' - s) := by
+      have h4 : (0 : ℝ) ≤ s' - s := sub_nonneg.mpr hs
+      nlinarith [ht1, h4]
+    exact h2.trans h3
+  have hpos : (0 : ℝ) < s' - s := sub_pos.mpr hlt
+  have hmain : (0 : ℝ) < (s' - s) - (t / 3) * (bumpP s' - bumpP s) := by
+    nlinarith [hbound, hpos]
+  nlinarith [hmain, hdiff]
+
+/-- Strict monotonicity of the bump push slice (all of `ℝ`). -/
+theorem bumpF_strictMono {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono fun s => s + bumpφ t s :=
+  fun _ _ h => bumpF_lt ht0 ht1 h.le h
+
 end EuclideanGeometry
 
 end Conjugation

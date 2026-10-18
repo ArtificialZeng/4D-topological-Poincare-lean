@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Bump push strict monotonicity (commit `PLACEHOLDER26`).**  The analytical core of the
+ambient-isotopy strengthening is compiled: the product profile `bumpP = bumpL * bumpR` with
+its cell formulas, the one-sided increase bound `bumpP s' - bumpP s ≤ (8/5)(s' - s)` for
+`s ≤ s'` (a finite cell analysis), the strict monotonicity `bumpF_lt` of the slice
+`s ↦ s + bumpφ t s` for `0 ≤ t ≤ 1` (via `bumpP_sub_le`: the slice grows at least
+`(7/15)(s' - s)`), and the `StrictMono` wrapper `bumpF_strictMono`. What remains for the
+homeomorphism is the surjectivity of each slice onto `[0, ∞)` (IVT) and the half-space /
+per-tube / global assembly. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112951Z/` (473 owned declarations, same axiom
+result).
+
 **Bump push properties (commit `4c4efaae`).**  The middle-interval clamp values
 (`bumpL_of_mem`, `bumpR_of_mem`), the taper formulas
 (`bumpφ_of_mem_left/right`), and the half-space and interior preservation of the bump push
