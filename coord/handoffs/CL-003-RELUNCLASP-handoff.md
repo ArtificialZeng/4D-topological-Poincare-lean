@@ -20,3 +20,13 @@ made explicit. Main theorem `exists_unclasp_rel`: `g` fixes `dPlane`, is the ide
 every `solidTorus r` (`r ≥ 2`), and carries `whiteheadTube r₀` into `ball z₀ s`.
 
 Deps: CL-003-CONTRACT (submitted), CL-003-UNCLASP, CL-003-MOVETOOLS, CL-003-BOXSHRINK-2, CL-003-TWISTS (MERGED).
+
+## Review response (14:58Z)
+
+Codex review `CL-003-RELUNCLASP-review-c2dfbda533`: PASS, spec accepted; LOW issue on `coord/tasks/CL-003-RELUNCLASP.md:44`
+— the words "isotopy fixed near d" overstate the construction (`relH₂` with factor 1/2 moves points arbitrarily close to
+the plane; pointwise fixation does not give an ambient collar). Accepted: `exists_unclasp_rel` fixes `dPlane`
+pointwise and nothing more; the collar near `∂d` is met by the consumer through supports (moves supported in the
+stage tori, `∂d_i ⊂ ∂H`), as recorded in the RELSTAGES handoff. State 14:47Z: BLOCKED "Integration worktree has
+unrelated modifications; no merge" — untracked `coord/milestones/DS-006-*` directories in the integration worktree
+(not Claude's; left untouched).

@@ -163,3 +163,40 @@ neighbourhoods of the `Q_i`).
 
 Remaining for Step 2 of §8: the design's chart data (D6/D8). Remaining for Step 3: the star-like neighbourhoods of
 the `Q_i` (Addenda C/E).
+
+## Theorem 7.4 programme (§8 Step 3), 2026-10-18 14:45Z
+
+What Step 3 needs (pp. 429–430): Addenda C and E of Theorem 7.4 as homeomorphisms of pairs, giving
+`α₁(S¹ × D² × I − ∂α₁d)` "an open product structure, homeomorphic to `(S¹ × D² / Wh) × [0, ∞)`", which makes the
+`Q_i` star-like in a chart (then `theorem81_assembly`'s `hstar₃`). Addendum C is "a formal consequence" of
+Theorem 7.4 (Addendum A form) + Addendum B via Fact 7.2 and Corollary 7.1 (p. 424); Addendum B/D is what the absolute
+standard stages already deliver. So the core is Theorem 7.4 itself: the decomposition of `D² × S¹ × ℝ` into the
+*level sets* `Δ × {t}` of a (generalized) 3-dimensional Whitehead continuum is shrinkable.
+
+Reading of Freedman's proof sketch (p. 423) in the model `Ambient = Real.Angle × ℝ × ℂ`, level coordinate `y₁`:
+
+* A homeomorphism commuting with level translations cannot shrink the level sets (it induces a homeomorphism of the
+  3-dimensional level, and `Wh` is not shrinkable there). Freedman's move is "a lift followed by a twist … tapered
+  continuously (but not uniformly continuously) to the identity near `∂T_i`": lift = `y₁`-shear by `σ(θ, w) ≤ s`
+  supported near one hook, so the two hooks of every level loop sit at heights differing by `s`; twist = circle shear
+  `θ ↦ θ + (α/s)·y₁` (tapered in `w` near the boundary of the stage torus) — the hooks receive the relative rotation
+  `α` at *every* level simultaneously (this is the non-uniform taper); then a level-preserving 3-dimensional box
+  shrink in `(θ, w)` makes the unclasped level loops small. All three are explicit twists with explicit inverses.
+* Quotient-motion control (Theorem 7.1's second condition) is not automatic here: every point of a stage torus is
+  within its cross-section of *every* element inside it (the elements run along the core), so a thin slab of a deep
+  stage is small in the quotient, uniformly in the level. This is a property of Whitehead-type stages, not of
+  nesting, and enters the criterion as a hypothesis (`hslab`), together with vertical equicontinuity of the charts
+  (`hvert`: stages preserve the level coordinate).
+* Compactness: the compact Theorem 7.1 applies to a slab model (levels `|t| ≤ 1/2` carry the elements, the moves live
+  in `solidTorus 1` whose level range is `|y₁| ≤ 1`); the `ℝ`-form (and Freedman's noncompact Addenda) would need
+  the proper BSC (CL-003-MAJORANT, still a placeholder).
+
+Tasks (statement-first, each a reviewable unit):
+
+| task | content | status |
+|---|---|---|
+| CL-003-LEVELCRIT | `LevelStages.lean`: `levelProj`, `levelSet`, `LevelMoveData` (tube + move interface), `nearHomeomorphism_of_levelWhiteheadStages` (Theorem 7.4 chart criterion via `nearHomeomorphism_of_shrinkable`) | submitted (`0daba7a4`, 458 decls) |
+| CL-003-LEVELMODEL | 3-dimensional level loop `levelLoop ⊂ Real.Angle × ℂ` (two strands, two interlocked hooks), `levelTube r`, `levelLift σ` (`y₁`-shear), level box shrink (`(θ, w)` only), Dehn-type circle shear | next |
+| CL-003-LEVELUNCLASP | the move: `∀ s > 0, ∃ r₀, ∀ ρ, ∃ h` with the `LevelMoveData` properties, i.e. an instance `LevelMoveData` for the standard level loop | after LEVELMODEL |
+| CL-003-LEVELREL | relative/pair forms fixing a level (Addenda C, E shape) and the Fact 7.2 / Corollary 7.1 bookkeeping | later |
+| D6/D8 (Codex) | the design's level charts and mapping-cylinder neighbourhoods (p. 429 Stage 1 properties (1)–(3)) | request to be filed with the LEVELCRIT handoff |

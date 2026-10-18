@@ -27,9 +27,10 @@ gate. Semantic PASS is *not* kernel verification; see Codex's audit `research/gi
 | `FlatPersistence.lean` | CL-003-FLATPERSIST (`d3318ff3`) | `NearHomeomorphismRel.image_flat/_flatTwoCell/_flatFourCell` (Lemma 8.1 interface) | ✓ | PASS | MERGED |
 | `Stagewise.lean` | CL-003-STAGEWISE (`89d41817`) | `shrinksInside_of_stagewise[_ball]`: per-stage moves with `ρ k → 0` | ✓ | PASS | MERGED |
 | `ScaleJoint.lean`, `FibreContraction.lean`, `CircleContraction.lean` | CL-003-CONTRACT (`14ed1681`) | joint continuity of the PL profile family; `fibreContraction`, `circleContraction` with variable factor (disk-fixing moves of Diagram 8.2) | ✓ | PASS | MERGED |
-| `RelUnclasp.lean` | CL-003-RELUNCLASP (`e6a216da`) | `dPlane`, `exists_unclasp_rel`: relative unclasping fixing the transverse plane through `z₀ ∈ P` (Diagram 8.2 on the model) | ✓ | review pending | — |
-| `RelStandardStages.lean` | CL-003-RELSTAGES (`710e1736`) | `shrinksInside_rel_of_standardWhiteheadStages`: Lemma 8.1's shrinking for standard inclusions (charted plane fixed, radii → 0, equicontinuity) | ✓ | review pending | — |
+| `RelUnclasp.lean` | CL-003-RELUNCLASP (`e6a216da`) | `dPlane`, `exists_unclasp_rel`: relative unclasping fixing the transverse plane through `z₀ ∈ P` (Diagram 8.2 on the model) | ✓ | PASS (merge blocked: integration worktree dirty) | — |
+| `RelStandardStages.lean` | CL-003-RELSTAGES (`710e1736`) | `shrinksInside_rel_of_standardWhiteheadStages`: Lemma 8.1's shrinking for standard inclusions (charted plane fixed, radii → 0, equicontinuity) | ✓ | PASS (blocked on RELUNCLASP) | — |
 | `Theorem81Assembly.lean` | CL-003-ASSEMBLY81 (`7efa3630`) | `NullFamily`, `largeFiberValues_finite_of_nullFamily` (Step 2 glue), `nearHomeomorphismRel_comp₃`, `theorem81_assembly` (Theorem 8.1's formal shape; all geometric inputs as hypotheses) | ✓ | review pending | — |
+| `LevelStages.lean` | CL-003-LEVELCRIT (`0daba7a4`) | `levelSet`, `LevelMoveData`, `nearHomeomorphism_of_levelWhiteheadStages`: Theorem 7.4's chart criterion (level sets of a 3-dim Whitehead continuum; Theorem 7.1 directly, `hvert` + `hslab`) | ✓ | review pending | — |
 
 Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, MERGED),
 `TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, MERGED), `TowerConsumerKinky.lean` (CL-005-KINKY-3
