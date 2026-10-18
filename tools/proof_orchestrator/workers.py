@@ -110,6 +110,7 @@ def _execute(argv, cwd, timeout_seconds, env, files=None, limit=MAX_OUTPUT_BYTES
                 count = min(len(data), max(0, limit - info["saved"]))
                 if files and count:
                     files[key.data].write(data[:count])
+                    files[key.data].flush()  # Make bounded progress visible before CLI exit.
                 info["saved"] += count
             # A detached grandchild is outside our process group. Do not let an
             # inherited pipe from it defeat the caller's wall-clock bound.

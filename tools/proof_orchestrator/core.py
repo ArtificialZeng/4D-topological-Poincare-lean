@@ -160,6 +160,8 @@ class Engine:
         self.state['tasks'][t['id']]=t;self.event('task_registered',task=t['id'])
     def preflight(self):
         if git(self.root,'branch','--show-current')!='integration': raise RuntimeError('Scheduler must own integration worktree')
+        locations=[Path(c['worktree']).resolve() for c in self.cfg['agents'].values()]
+        if self.root in locations or len(set(locations))!=len(locations): raise RuntimeError('Worker directories must be distinct and separate from integration')
         for agent,c in self.cfg['agents'].items():
             w=Path(c['worktree'])
             if not w.exists(): raise RuntimeError('Missing dedicated automatic worktree '+str(w))
@@ -236,6 +238,8 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         atomic(out/'job.json',job)
         # Persist the lease before spawning. A crash cannot silently lose an active job.
         self.state['jobs'][jobid]=job
+        day=now()[:10]; bucket=self.state['daily_calls'].setdefault(day,{})
+        bucket[a]=bucket.get(a,0)+1
         if kind in {'proof','diagnostic'}:
             transition(t,'CLAIMED','Automatic isolated worker lease acquired')
             transition(t,'IN_PROGRESS','Bounded worker lease persisted before spawn')
@@ -245,8 +249,6 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         with (out/'runner.log').open('w') as f:
             p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=f,stderr=f,start_new_session=True)
         job['pid']=p.pid;self.state['jobs'][jobid]=job
-        day=now()[:10]; bucket=self.state['daily_calls'].setdefault(day,{})
-        bucket[a]=bucket.get(a,0)+1
         self.event('job_started',task=t['id'],job=jobid,agent=a,job_kind=kind)
         return True
     def failure(self,t,kind,reason,classification='error'):
@@ -317,6 +319,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                     if not SHA.fullmatch(sha) or not SHA.fullmatch(base): raise ValueError('Missing exact committed proof SHA')
                     if git(j['cwd'],'rev-parse',sha)!=sha: raise ValueError('Unknown candidate')
                     t['candidate_sha']=sha;t['base_sha']=base
+                    t['sources']=[p for p in git(j['cwd'],'diff','--name-only',base,sha,'--').splitlines() if p.endswith('.lean')]
                     t.pop('review',None);t.pop('validation',None)
                     transition(t,'SUBMITTED','Committed proof submitted for opposite-agent semantic review')
                 self.event('job_completed',task=t['id'],job=jid)

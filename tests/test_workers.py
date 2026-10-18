@@ -145,6 +145,29 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(value["stdout_bytes"], 200000)
         self.assertTrue(value["stderr_truncated"])
 
+    def test_log_is_visible_before_process_exit(self):
+        import threading
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = {}
+            def run():
+                result.update(workers.run_bounded(
+                    [sys.executable, "-c", "import time;print('started',flush=True);time.sleep(1)"],
+                    tmp, root / "log", 4))
+            thread = threading.Thread(target=run)
+            thread.start()
+            try:
+                log = root / "log/stdout.log"
+                deadline = time.monotonic() + 0.8
+                while time.monotonic() < deadline and (not log.exists() or not log.read_bytes()):
+                    time.sleep(0.01)
+                self.assertEqual(log.read_bytes(), b"started\n")
+                self.assertTrue(thread.is_alive(), "The assertion must observe a running process")
+            finally:
+                thread.join(timeout=5)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual(result["classification"], "success")
+
     def test_timeout_kills_process_group_including_child(self):
         code = ("import subprocess,sys,time; "
                 "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);"

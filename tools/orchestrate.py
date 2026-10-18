@@ -61,12 +61,17 @@ def main():
         elif a.command=='tick': e.tick()
         elif a.command=='desktop-claim':
             # Explicit external pull transport; never starts or operates Desktop.
+            e.preflight()
             if e.busy('claude'): print(json.dumps({'status':'BUSY'}));return
+            if len(e.state['jobs'])>=e.cfg['max_concurrency']: print(json.dumps({'status':'BUSY'}));return
             if not e.state['enabled'] or not e.quota_ok('claude'): print(json.dumps({'status':'NO_TASK'}));return
             import uuid
             for t in e.state['tasks'].values():
                 kind='review' if t['state']=='SUBMITTED' and t['owner']=='codex' else 'proof' if t['state']=='READY' and t['owner']=='claude' else None
                 if not kind: continue
+                from proof_orchestrator.core import ready,overlaps
+                if kind=='proof' and not ready(t,e.state['tasks']): continue
+                if kind=='proof' and any(j['kind']=='proof' and overlaps(t['allowed_paths'],e.state['tasks'][j['task']]['allowed_paths']) for j in e.state['jobs'].values()): continue
                 w=e.prepare_worktree('claude',t,kind);jid=t['id']+'-desktop-'+uuid.uuid4().hex[:10]
                 out=e.runtime/'jobs'/jid;out.mkdir(parents=True)
                 job={'id':jid,'task':t['id'],'kind':kind,'agent':'claude','cwd':str(w),'out':str(out),
