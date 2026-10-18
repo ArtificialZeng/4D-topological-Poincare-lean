@@ -259,3 +259,34 @@ merged `CX-PUNCTURE-CLOSED-MARGIN` transport produces the whole proper ray chart
 original manifold with locally finite pairwise disjoint tubes.  Inputs are honest: the finite bad set
 is the compression's own requirement, no Countable/Nonempty assumption beyond `[Countable ι]`, no
 supplied charts or movers, and the conclusion is the actual family (not a restatement).
+
+## Next consumer identified (round 111): the whole-hole push-off
+
+Codex's frozen `WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff` (under
+`codex/research/git_codex/whole_original_holes_pushoff/`) consumes exactly:
+
+```
+(u) (hu) (R : ℝ) (hR : 0 < R) (q : ι → P0) (hbound : ∀ i, ‖q i‖ < R)
+(c : ι → OpenPartialHomeomorph E4 ({u 0}ᶜ)) (hc : ∀ i, closedBall 0 2 ⊆ (c i).source)
+(hsep : Pairwise (fun i j => Disjoint (c i '' closedBall 0 2) (c j '' closedBall 0 2)))
+(hLF : LocallyFinite (fun i => c i '' closedBall 0 2))
+(hcenter : ∀ i, c i 0 = PunctureClosedMargin.punctureMap u hu (q i))
+: ∃ Ψ : C(I × ({u 0}ᶜ), ({u 0}ᶜ)), Ψ (0,·) = id ∧ (∀ t, IsOpenEmbedding (Ψ (t,·))) ∧
+  Disjoint (range (Ψ (1,·))) (⋃ i, c i '' closedBall 0 1)
+```
+
+My `original_centers_to_charts` supplies `q`, `hbound`, the radialization and the **whole proper ray
+chart family** `T`, whose centers are exactly `punctureMap u hu (H (q i))` — the same form as
+`hcenter`.  The missing bridge is the conversion of each `RegularRayChart` `T i` into an
+`OpenPartialHomeomorph E4 ({u 0}ᶜ)` chart `c i` with:
+
+* `c i 0 = (T i).center` (the chart's origin at the axis point `F (1, 0)`),
+* `closedBall 0 2 ⊆ (c i).source` (a uniform model ball inside the chart source, via the fixed
+  linear identification `E4 ≃ ℝ × EuclideanSpace ℝ (Fin 3)` and the ray chart's domain),
+* `c i '' closedBall 0 2` pairwise disjoint and locally finite (from the chart family's disjointness
+  and local finiteness of the whole domains).
+
+Then the push-off applies verbatim, giving the actual isotopy of the punctured manifold whose
+endpoint range avoids the SAME original closed unit chart balls — the "SAME-original-hole push-off"
+that the current integration dispatch (DS-019/020/021) is assembling from the other side.  This
+bridge is the next composition task on this trunk.
