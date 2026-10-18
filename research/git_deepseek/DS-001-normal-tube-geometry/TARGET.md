@@ -89,6 +89,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Ambient chart extension compiled.**  `RegularRayChart.ambientExtend`: composing a regular ray
+chart with **any** ambient homeomorphism of `M` gives another regular ray chart with the
+transformed tube (`ambientExtend_tube`: the new tube is `H '' r.tube`), agreeing with the
+original wherever `H` is the identity (`ambientExtend_apply_of_fixed`).  This is the outside-in
+dual of `compHom`/`targetHom`; in particular the engulfing producer's fixed-collar
+homeomorphism (see `research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean`)
+extends a chart's tube while preserving the collar.
+
 **Family-to-anchored bridge compiled.**  `RayTubeChartFamily.toAnchoredFlatChartFamily` (given
 local finiteness of the chart domains): every `RayTubeChart` carries the center data, so a tube
 family is also an `AnchoredFlatChartFamily`, and the anchored center lemmas

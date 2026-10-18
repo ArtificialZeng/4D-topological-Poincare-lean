@@ -2257,6 +2257,47 @@ theorem modelTwoTube_center_interior (k : ℕ) :
         (locallyFinite_of_finite _)).toChartFamilyData).D 0) :=
   (modelTwoTubeFamily k).center_mem_interior_D (locallyFinite_of_finite _) 0
 
+/-- **Ambient extension of a regular ray chart**: composing a `RegularRayChart` with any
+ambient homeomorphism of `M` gives another regular ray chart with the transformed tube.  This is
+the outside-in dual of `compHom`/`targetHom`: a producer's ambient correction (e.g. the
+engulfing homeomorphism fixing a collar) extends the chart and its tube, and where the
+homeomorphism fixes a set the chart agrees with the original there. -/
+noncomputable def RegularRayChart.ambientExtend (r : RegularRayChart M k) (H : M ≃ₜ M) :
+    RegularRayChart M k where
+  ray := fun t => H (r.ray t)
+  F := H ∘ r.F
+  openEmbedding := by
+    refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact H.continuous.comp r.openEmbedding.continuous
+    · exact H.injective.comp r.openEmbedding.injective
+    · exact H.isOpenMap.comp r.openEmbedding.isOpenMap
+  properHalf := by
+    show IsProperMap (fun x : ↥(HalfSpace k) => H (r.F x.1))
+    exact H.isProperMap.comp r.properHalf
+  axis := by
+    intro t ht
+    show H (r.F (1 + (t : ℝ), 0)) = H (r.ray ⟨t, ht⟩)
+    rw [r.axis t ht]
+
+/-- The tube of the ambient extension is the image of the original tube. -/
+theorem RegularRayChart.ambientExtend_tube (r : RegularRayChart M k) (H : M ≃ₜ M) :
+    (r.ambientExtend H).tube = H '' r.tube := by
+  show Set.range (fun x : ↥(HalfSpace k) => H (r.F x.1)) = H '' r.tube
+  rw [show Set.range (fun x : ↥(HalfSpace k) => H (r.F x.1)) =
+      (fun p : ℝ × EuclideanSpace ℝ (Fin k) => H (r.F p)) '' HalfSpace k from
+    (Set.image_eq_range (fun p => H (r.F p)) (HalfSpace k)).symm]
+  rw [show (fun p : ℝ × EuclideanSpace ℝ (Fin k) => H (r.F p)) '' HalfSpace k =
+      H '' (r.F '' HalfSpace k) from
+    (Set.image_image H r.F (HalfSpace k)).symm]
+  rw [show r.F '' HalfSpace k = r.tube from Set.image_eq_range r.F (HalfSpace k)]
+
+/-- Where the ambient homeomorphism fixes a set, the extended chart agrees with the original. -/
+theorem RegularRayChart.ambientExtend_apply_of_fixed (r : RegularRayChart M k) (H : M ≃ₜ M)
+    {x : ↥(HalfSpace k)} (hx : r.F x.1 ∈ {y | H y = y}) :
+    (r.ambientExtend H).F x.1 = r.F x.1 := by
+  show H (r.F x.1) = r.F x.1
+  exact hx
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
