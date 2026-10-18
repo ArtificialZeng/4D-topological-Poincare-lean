@@ -1713,6 +1713,15 @@ theorem shearSeq_deviation_bound (k : ℕ) (c : ℕ → ℝ)
         intro j hj
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_max_left _ _)]
 
+/-- If the deviation bound is below `r`, the polygonal axis stays within the transverse radius
+`r` of the original axis. -/
+theorem shearSeq_deviation_lt (k : ℕ) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) {r : ℝ}
+    (h : ∑ j ∈ Finset.range n, max 0 (p.1 - c j) * ‖v j‖ < r) :
+    ‖(shearSeq k c v n p).2 - p.2‖ < r :=
+  lt_of_le_of_lt (shearSeq_deviation_bound k c v n p) h
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
