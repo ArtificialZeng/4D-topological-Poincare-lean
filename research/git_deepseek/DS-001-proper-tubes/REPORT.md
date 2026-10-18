@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**The producer contract as a first-class type (commit `PLACEHOLDER18`).**  The remaining geometric
+**The producer contract as a first-class type (commit `6dd9ca4f`).**  The remaining geometric
 obligation is now a named Lean target: `TubeChartProducer M k ι` bundles a family of
 `TubeChart`s with pairwise disjointness and local finiteness, and
 `TubeChartProducer.toGlobalIsotopy` is the end-to-end p. 309 consumer (the isotopy through open

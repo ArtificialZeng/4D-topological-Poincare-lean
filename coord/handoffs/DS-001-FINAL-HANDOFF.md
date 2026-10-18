@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`f8ff524a`**, source SHA256
-**`6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`**, **305 owned
+`LashofTubeAssembly`, proof HEAD **`6dd9ca4f`**, source SHA256
+**`60fd17047eacb674f6245d3c7864b9740008a36bd56c177307b47d76a8607bd1`**, **340 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -57,6 +57,12 @@ declarations**.
 * `lashof_p309_from_tube_charts`: **the end-to-end theorem** — a pairwise disjoint, locally
   finite family of `TubeChart`s yields the p. 309 isotopy, with no push hypotheses.
   `euclidean_p309_instance` instantiates it on the L1 tube (non-vacuity).
+* `halfspaceCoordinateOfChart`, `mem_interior_of_chart_iff`, `TubeChart.ofChart`: the
+  chart-to-coordinate bridge and the full per-tube chart with **automatic** interior matching
+  and boundary collar (L4-c′ constructive side).
+* `TubeChartProducer`, `TubeChartProducer.toGlobalIsotopy`, `euclideanTubeChartProducer`: the
+  remaining producer obligation as a first-class Lean type, with its consumer and a
+  non-vacuous inhabitant.
 
 ### 1.3 Bookkeeping, transport and induction (pending review)
 
@@ -77,10 +83,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**305 owned declarations** (public, private and generated), all transitive axioms exactly
+**340 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
@@ -93,8 +99,9 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
 
 ## 4. Unresolved obligations (the remaining gap, stated exactly)
 
-The only missing input to the proved chain is a **producer of a pairwise disjoint, locally
-finite family of `TubeChart`s in a 4-manifold**. Concretely (see `GAP.md` and
+The only missing input to the proved chain is an inhabitant of
+`TubeChartProducer M 3 ι` in the 4-manifold (a pairwise disjoint, locally finite family of
+`TubeChart`s). Concretely (see `GAP.md` and
 `coord/handoffs/DS-001-CX109-INTEGRATION.md`):
 
 1. **L4-b (general position, dimension 4).** From the CX109 proper continuous rays (proper,

@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`f8ff524a` (`TubeAssembly.lean` SHA256
-`6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`), **305 owned
-declarations** total (the 143 reviewed plus 162 added). The added proof commits are:
+`6dd9ca4f` (`TubeAssembly.lean` SHA256
+`60fd17047eacb674f6245d3c7864b9740008a36bd56c177307b47d76a8607bd1`), **340 owned
+declarations** total (the 143 reviewed plus 197 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -49,6 +49,9 @@ declarations** total (the 143 reviewed plus 162 added). The added proof commits 
 | `70761f00` | `exists_locallyFinite_open_superset` (L4-a closed-to-open expansion); removes the duplicate corridor lemma (Mathlib `LocallyFinite.subset` is the corridor criterion) |
 | `0e3601e7` | `TubeChart` structure, `TubeChart.toTubeFamilyData`, `singleTubeChart` (per-tube interface) |
 | `f8ff524a` | `lashof_p309_from_tube_charts` (end-to-end p. 309), `euclidean_p309_instance` (concrete instance) |
+| `2c0fda14` | `halfspaceCoordinateOfChart` (chart-to-coordinate bridge for L4-c′) |
+| `9b96a6c6` | `mem_interior_of_chart_iff`, `TubeChart.ofChart` (full per-tube chart with automatic interior matching and boundary collar) |
+| `6dd9ca4f` | `TubeChartProducer`, `TubeChartProducer.toGlobalIsotopy`, `euclideanTubeChartProducer` (producer contract as a first-class type) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -108,8 +111,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 305 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 340 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
