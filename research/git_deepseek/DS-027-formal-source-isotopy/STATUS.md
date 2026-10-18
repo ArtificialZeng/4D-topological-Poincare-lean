@@ -59,7 +59,36 @@ same file) fed by F's own fibre injectivity at `Jmap b`.  The probe `Probe9` con
 (F.map.source ∩ FamilyBundle.projection ⁻¹' {b})`, so the field is the right lemma; the call's
 subgoal order is what remains to be fixed.  No mathematical content is missing.
 
-## Concrete obstacle reached (round 200)
+## CORE COMPLETE (receipt `DS-027-CORE`, 6 declarations, standard three axioms)
+
+`GBundle.lean` + `Representative.lean`:
+
+```lean
+def Gbundle … : BundleMapRepresentative (FamilyBundle (P × I) M F.domain)
+    (tangentMicrobundle (E := E) (M := Q)) (F.base.comp (Jmap …))
+  -- all eight fields, including fibre_injective
+
+def Gdef … : FormalRepresentative (E := E) (P × unitInterval) M Q X
+  -- domain = F.domain, contains = F.contains, base = F.base.comp Jmap, map = Gbundle
+
+theorem Gdef_source_eq … : (Gdef …).map.source = (Lmap …) ⁻¹' F.map.source
+theorem Gdef_toFun_eq … : (Gdef …).map.toFun z = F.map.toFun (Lmap … z)
+theorem Gdef_domain … : domain = F.domain ∧ contains = F.contains
+```
+
+The elaboration obstacle is **resolved**: the field proof uses the `intro`-style from Codex's
+`RebaseRepresentative` together with the explicit `show`-typed fibre membership, and
+`Lmap_injective_on_fibre` is stated in the same file.
+
+## Remaining
+
+* time-zero: `UniformlyAgree ((Gdef …).reparam atZero) F` and the germ equality;
+* relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
+  ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
+  `totalInclusion` witness;
+* the actual DS026 instantiation retaining the endpoint shell inclusion.
+
+## Historical: concrete obstacle reached (round 200)
 
 The construction is written end to end except `BundleMapRepresentative.fibre_injective` for the
 pulled-back map.  The mathematical content is complete: `Lmap_injective_on_fibre` (proved) gives
