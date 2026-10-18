@@ -248,3 +248,15 @@ close.  New findings:
 
 The file was removed again (no uncompiled source kept).  The model layer (42 declarations) stands;
 the general tube producer remains open in the registry.
+
+## RayChart layer (round 47)
+
+`RayChart.lean` compiles (receipt `DS-011-RAYCHART/20261018T165957Z`, 29 owned declarations,
+standard three axioms): the `RayChart γ I` structure (open domain `U`, chart `φ : U ≃ₜ Model`, the
+ray's membership on `I`, and the straightness `φ ⟨γ s, _⟩ = (s, 0)`), its preimage `pre`, the
+straight-point coordinates, the ray/inverse identity, and the membership lemma
+`γ s ∈ Ψ.pre A ↔ (s, 0) ∈ A` (the preimage membership must be unfolded with `Set.mem_preimage`
+before rewriting, because the chart's application is under the preimage).
+
+Next in the assembly: the one-step extension `extend_one` using the slide (`exists_slide`), its
+transplant (`exists_transplant`) and the two charts' agreement on the overlap.
