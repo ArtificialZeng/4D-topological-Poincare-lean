@@ -4,7 +4,7 @@ Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 20
 
 | item | value |
 |---|---|
-| commit (candidate) | `CANDIDATE_SHA` |
+| commit (candidate) | `e3af02be47cd5396deb489d002f76ec95d846522` |
 | base | `8230d1e010b020a0153e3ad82ebac3988feb183e` |
 | contract | `coord/tasks/CL-003-BOXCHART.md` |
 | inbox envelope | `coord/orchestrator/inbox/CL-003-BOXCHART.json` (`proof_submission`, deps `CL-003-BOXSHRINK-2` (submitted), `CL-003-RELNULL-2` (MERGED), `CL-003-TWISTS` (MERGED)) |

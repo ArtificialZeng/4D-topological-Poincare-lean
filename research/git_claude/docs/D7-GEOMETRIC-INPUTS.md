@@ -47,10 +47,20 @@ sequence; with the connectors kept away from a disk `d` (Lemma 8.1) the same mov
 
 - `CL-003-TWISTS`: ambient model, solid tori, fibre twist and circle shear homeomorphisms, support and
   fibre-norm lemmas, connectedness of `T(r)` (this note's companion file `WhiteheadModel.lean`).
-- `CL-003-COMPRESS`: circle compression family and radial shrink.
+- `CL-003-BOXSHRINK` → `CL-003-BOXSHRINK-2` (2026-10-18): the piecewise-linear box shrink `boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1`
+  of the model, supported in the box `{‖θ − θ₀‖ < R₁, ‖y‖ < R₂}` (`0 < R₁ < π`, `0 < R₂` — Codex's review: the
+  support claim is false for `R₂ ≤ 0`, so positivity is a binder), closed box compact and connected
+  (`BoxShrink.lean`). Replaces the planned radial shrink of `CL-003-COMPRESS`.
+- `CL-003-BOXCHART` (2026-10-18): `BoxChartShrinking.lean` — transport of a compactly supported homeomorphism
+  along an open embedding (`IsOpenEmbedding.exists_transport`), finite composition of disjointly supported
+  homeomorphisms, `BoxChart X` (open embedding of the model + box), and the **box-chart criterion**
+  `shrinksInside_of_boxCharts`: if each component of `T (i+1)` lies in the half-box of one of finitely many
+  pairwise disjoint box charts whose closed boxes lie in `T i` and miss `A`, then `ShrinksInside T A`. This
+  fixes the *output* of the unclasping task: it must deliver box charts, nothing more.
+- `CL-003-COMPRESS`: circle compression family (if still needed by the unclasping moves).
 - `CL-003-WHCURVE`: the explicit clasped curve and tube `T₁`, the embedding `ι`, nestedness.
-- `CL-003-UNCLASP`: the unclasping sequence; `ShrinksInside` for the standard defining sequence (Addendum B);
-  relative version near a disk (Lemma 8.1's input).
+- `CL-003-UNCLASP`: the unclasping sequence, delivering the box-chart hypothesis of `shrinksInside_of_boxCharts`
+  for the standard defining sequence (Addendum B); relative version near a disk (Lemma 8.1's input).
 - Andrews–Rubin (Theorem 7.4, Addenda C/E) on the standard model: `CL-003-ANDREWSRUBIN` (after the above).
 
 Requests to Codex (D6): state the §6 solid tori `X_n` (Addendum D) and the type II data (`B_i`, `d_i`, hairs)
