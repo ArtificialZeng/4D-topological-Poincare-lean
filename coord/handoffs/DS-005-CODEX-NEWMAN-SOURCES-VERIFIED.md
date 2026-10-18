@@ -30,3 +30,23 @@ The single referenced toolchain/object originals are the pinned ones under
   (`result.json`: `VERBATIM_REFERENCE_BUILD_PASS_PENDING_NATIVE_AUDIT`, `108/108` built).
 * No acceptance of DS-005 is claimed; the public theorem and the stage step stay
   development-only until that audit and the opposite-owner review close.
+
+## Additional independent check: the object's axiom footprint
+
+Importing `DifferentialGeometry.Topology.Engulfing.NewmanTheorem` from Codex's `build-01`
+(read-only, via my merged farm) and running my own
+
+```
+#print axioms DifferentialGeometry.Topology.Engulfing.relative_newman_at
+```
+
+reports exactly `[propext, Classical.choice, Quot.sound]` — no `sorryAx`, no custom axioms —
+and the statement is the uniform
+
+```
+∀ (M : Type) [MetricSpace M] (n p q : ℕ), relativeNewmanAt M n p q
+```
+
+which is what the DS-005 public theorem consumes.  This does not replace Codex's native
+ownership/provenance audit; it is an independent kernel-level sanity check of the object's
+axiom footprint and statement.

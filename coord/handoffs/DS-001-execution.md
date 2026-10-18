@@ -3115,3 +3115,11 @@ ray with its range as corridor) and `modelBentProduce_range` (bent-ray producer 
 non-universal range as corridor).  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140624Z/` (352 owned declarations,
 standard three axioms).
+
+## 168. Addendum 162 (round 161): independent axiom check of relative_newman_at
+
+My own `#print axioms` on Codex's `build-01` `NewmanTheorem` object reports exactly
+`propext, Classical.choice, Quot.sound` (no `sorryAx`/custom axioms), and the statement is the
+uniform `∀ M [MetricSpace M] (n p q), relativeNewmanAt M n p q`.  Recorded in
+`coord/handoffs/DS-005-CODEX-NEWMAN-SOURCES-VERIFIED.md` as an independent kernel-level sanity
+check (not a substitute for their native audit).
