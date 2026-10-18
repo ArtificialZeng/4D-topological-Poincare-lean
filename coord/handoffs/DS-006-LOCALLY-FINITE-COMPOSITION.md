@@ -70,3 +70,29 @@ The finite-list agreement lemmas (`composeList_apply_of_forall_notMem`,
 `composeList_apply_of_mem`, `pointwiseCompose_eq_composeList`) and the continuity proof's
 local-finiteness extraction are unchanged and drafted; these three points are the last blockers.
 The DS-007 main deliverables are unaffected and complete (15 declarations).
+
+## COMPILED (round 205): the general locally-finite disjoint-support composition
+
+`research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean`
+(receipt `coord/milestones/DS-007-LF/20261018T144716Z/`, **14 owned declarations**, standard three
+axioms), importing the frozen DS-006 `Support` core:
+
+```lean
+theorem exists_supportHomeomorph {H : ι → M ≃ₜ M}
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun i => support (H i)) :
+    ∃ G : M ≃ₜ M, ∀ i x, x ∈ support (H i) → G x = H i x
+```
+
+(`supportHomeomorph` is the packaged homeomorphism; `supportHomeomorph_apply` gives the
+agreement.)  Proof route: `composeList` (a `List.foldr`, so **no compiler `_f` auxiliary** — the
+structural-recursion version failed the axiom audit with `composeList._f`); the two pointwise
+list lemmas (A: outside all listed supports the composition is the identity; B: on the support of
+a listed unique index it is that move); `pointwiseCompose_eq_composeList` on a neighborhood meeting
+finitely many supports; continuity by local finiteness; the inverse is the inverse family's
+pointwise composition (supports equal by `support_symm`); `left_inv`/`right_inv` pointwise.
+
+The three previously recorded blockers are resolved: the subset application is `hU hy.1`
+(implicit point), the local-finiteness's finite set uses the `support ∩ t` order (so the
+membership tuple is `⟨y, hy.2, hU hy.1⟩`), and the inverse proofs rewrite the inner composition
+through a **named** `pointwiseCompose_of_mem` before the outer one.

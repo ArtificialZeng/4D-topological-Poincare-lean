@@ -3494,3 +3494,13 @@ recorded: the `mem_nhds_iff` subset is a two-argument function (`hU y hy.1`); th
 `rw [pointwiseComposeInv]` + family-explicit `pointwiseCompose_of_mem` rather than a `show`
 pattern; and the left/right inverse must rewrite the inner composition via a named hypothesis.
 DS-007 main deliverables (15 declarations) unaffected.
+
+## 212. Addendum 206 (round 205): general locally-finite composition compiled
+
+`LocallyFiniteComposition.lean` in the DS-007 scope (14 owned declarations, receipt
+`DS-007-LF/20261018T144716Z`, standard three axioms): the general lemma
+"pairwise-disjoint supports + locally finite ⇒ the pointwise composition is a homeomorphism
+agreeing with each move on its support".  The `List.foldr` definition of `composeList` avoided the
+compiler `_f` auxiliary that failed the first axiom audit.  This is the formal core for the
+countable tube assembly with escaping supports (the finite version is used in CL-003).  DS-006
+`Support` core imported frozen; no claim beyond the lemma itself.
