@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Two-tube inhabitant of the chart-level data (commit `PLACEHOLDER21`).**  The two disjoint half-space
+tubes `{s ≤ 0}` and `{s ≥ 1}` are compiled as `ChartFamilyData (ℝ × ℝ^k) k Bool`
+(`twoSlabChartFamilyData`), with the flip chart `(-s, x)` and the shift chart `(s - 1, x)`,
+the two discs, closedness, disc containment and matching, pairwise disjointness and (finite
+index) local finiteness all proved. `twoSlab_p309_via_chartFamily` runs the chart-level path
+on it, so the contract is non-vacuous with **more than one tube**. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111733Z/` (411 owned declarations, same axiom
+result).
+
 **Euclidean inhabitant of the chart-level data (commit `d617e627`).**  `euclideanChartFamilyData`
 is the L1 tube as `ChartFamilyData E k Unit` (open domain `univ`, global chart, closed
 half-space tube, the coordinate-preimage disc, all family fields proved), and

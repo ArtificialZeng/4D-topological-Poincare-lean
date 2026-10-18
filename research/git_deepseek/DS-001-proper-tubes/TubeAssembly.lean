@@ -3080,6 +3080,188 @@ theorem euclidean_p309_via_chartFamily
         (⋃ i, (euclideanChartFamilyData hn hk p r).D i) :=
   (euclideanChartFamilyData hn hk p r).toProducer.toGlobalIsotopy
 
+def flipSlabChart (k : ℕ) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  Homeomorph.prodCongr (Homeomorph.neg ℝ) (Homeomorph.refl (EuclideanSpace ℝ (Fin k)))
+
+def shiftSlabChart (k : ℕ) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  Homeomorph.prodCongr (Homeomorph.addRight (-1 : ℝ)) (Homeomorph.refl (EuclideanSpace ℝ (Fin k)))
+
+@[simp] lemma flipSlabChart_apply (k : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    flipSlabChart k p = (-p.1, p.2) := rfl
+@[simp] lemma flipSlabChart_symm_apply (k : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    (flipSlabChart k).symm p = (-p.1, p.2) := rfl
+@[simp] lemma shiftSlabChart_apply (k : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    shiftSlabChart k p = (p.1 - 1, p.2) := rfl
+@[simp] lemma shiftSlabChart_symm_apply (k : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    (shiftSlabChart k).symm p = (p.1 + 1, p.2) := by
+  ext <;> simp [shiftSlabChart, Homeomorph.prodCongr, Homeomorph.addRight]
+
+def twoSlabChartPhi (k : ℕ) : Bool → (↥(Set.univ : Set (ℝ × EuclideanSpace ℝ (Fin k))) ≃ₜ
+    (ℝ × EuclideanSpace ℝ (Fin k))) := fun b => match b with
+  | false => (Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (flipSlabChart k)
+  | true => (Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (shiftSlabChart k)
+
+def twoSlabChartT (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => match b with
+  | false => {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0}
+  | true => {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1}
+
+def twoSlabChartD (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => match b with
+  | false => {p : ℝ × EuclideanSpace ℝ (Fin k) | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  | true => {p : ℝ × EuclideanSpace ℝ (Fin k) | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+
+lemma twoSlabChartT_false (k : ℕ) :
+    twoSlabChartT k false = {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} := rfl
+lemma twoSlabChartT_true (k : ℕ) :
+    twoSlabChartT k true = {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} := rfl
+lemma twoSlabChartD_false (k : ℕ) :
+    twoSlabChartD k false =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+lemma twoSlabChartD_true (k : ℕ) :
+    twoSlabChartD k true =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+
+def twoSlabChartPhi_apply_false (k : ℕ) (x : ℝ × EuclideanSpace ℝ (Fin k)) :
+    twoSlabChartPhi k false ⟨x, Set.mem_univ x⟩ = (-x.1, x.2) := rfl
+def twoSlabChartPhi_apply_true (k : ℕ) (x : ℝ × EuclideanSpace ℝ (Fin k)) :
+    twoSlabChartPhi k true ⟨x, Set.mem_univ x⟩ = (x.1 - 1, x.2) := rfl
+
+/-- The two-slab family (disjoint half-space tubes `{s ≤ 0}` and `{s ≥ 1}`) as chart-level
+producer data: a **two-tube** non-vacuous inhabitant of `ChartFamilyData`, with the family
+disjointness and (finite-index) local finiteness proved. -/
+noncomputable def twoSlabChartFamilyData (k : ℕ) :
+    ChartFamilyData (ℝ × EuclideanSpace ℝ (Fin k)) k Bool where
+  U := fun _ => Set.univ
+  hUopen := fun _ => isOpen_univ
+  φ := twoSlabChartPhi k
+  T := twoSlabChartT k
+  hTU := fun _ => Set.subset_univ _
+  hTclosed := by
+    intro b
+    cases b
+    · exact isClosed_le continuous_fst continuous_const
+    · exact isClosed_le continuous_const continuous_fst
+  hT := by
+    intro b x
+    cases b
+    · show (0 : ℝ) ≤ (-x.1.1)
+      have hx0 : (x.1).1 ≤ 0 := by simpa only [twoSlabChartT, Set.mem_setOf_eq] using x.2
+      exact neg_nonneg.mpr hx0
+    · show (0 : ℝ) ≤ (x.1.1 - 1)
+      have hx1 : (1 : ℝ) ≤ (x.1).1 := by simpa only [twoSlabChartT, Set.mem_setOf_eq] using x.2
+      linarith
+  hcov := by
+    intro b y hy
+    cases b
+    · show y.1.1 ≤ 0
+      have : (0 : ℝ) ≤ (-y.1.1) := hy
+      linarith
+    · show 1 ≤ y.1.1
+      have : (0 : ℝ) ≤ (y.1.1 - 1) := hy
+      linarith
+  D := twoSlabChartD k
+  hDsub := by
+    intro b x hx
+    cases b
+    · show x.1 ≤ 0
+      by_contra h
+      have hx0 : 0 < x.1 := lt_of_not_ge h
+      have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+      have hxraw : (x.1 + 1) ^ 2 + ‖x.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+        simpa only [twoSlabChartD, Set.mem_setOf_eq] using hx
+      have hx' : (x.1 + 1) ^ 2 + ‖x.2‖ ^ 2 ≤ 1 / 64 := by
+        rw [h64] at hxraw; exact hxraw
+      have h1 : 1 < (x.1 + 1) ^ 2 := by nlinarith
+      have h2 : 0 ≤ ‖x.2‖ ^ 2 := sq_nonneg _
+      nlinarith [hx', h1, h2]
+    · show 1 ≤ x.1
+      by_contra h
+      have hx1 : x.1 < 1 := lt_of_not_ge h
+      have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+      have hxraw : (x.1 - 2) ^ 2 + ‖x.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+        simpa only [twoSlabChartD, Set.mem_setOf_eq] using hx
+      have hx' : (x.1 - 2) ^ 2 + ‖x.2‖ ^ 2 ≤ 1 / 64 := by
+        rw [h64] at hxraw; exact hxraw
+      have h1 : 1 < (x.1 - 2) ^ 2 := by nlinarith
+      have h2 : 0 ≤ ‖x.2‖ ^ 2 := sq_nonneg _
+      nlinarith [hx', h1, h2]
+  hdisc := by
+    intro b
+    cases b
+    · ext m
+      constructor
+      · rintro ⟨q, ⟨y, hyD, hyq⟩, hqm⟩
+        rw [← hqm, ← hyq]
+        change ((-y.1.1 - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2)
+        have hsq : (-y.1.1 - 1) ^ 2 = (y.1.1 + 1) ^ 2 := by ring
+        rw [hsq]
+        exact hyD
+      · intro hm
+        have hmH : (0 : ℝ) ≤ m.1 := by
+          have := modelDisc_first_ge hm
+          linarith
+        let y : ↥(twoSlabChartT k false) := ⟨(-m.1, m.2), by
+          show (-m.1) ≤ 0
+          linarith⟩
+        refine ⟨halfspaceCoordinateOfChart _ _ _ _ y, ⟨y, ?_, rfl⟩, ?_⟩
+        · change ((-m.1) + 1) ^ 2 + ‖m.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+          have hsq : (-m.1 + 1) ^ 2 = (m.1 - 1) ^ 2 := by ring
+          rw [hsq]
+          exact hm
+        · change (-(-m.1), m.2) = m
+          simp
+    · ext m
+      constructor
+      · rintro ⟨q, ⟨y, hyD, hyq⟩, hqm⟩
+        rw [← hqm, ← hyq]
+        change ((y.1.1 - 1) - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+        have hsq : ((y.1.1 - 1) - 1) ^ 2 = (y.1.1 - 2) ^ 2 := by ring
+        rw [hsq]
+        exact hyD
+      · intro hm
+        have hmH : (0 : ℝ) ≤ m.1 := by
+          have := modelDisc_first_ge hm
+          linarith
+        let y : ↥(twoSlabChartT k true) := ⟨(m.1 + 1, m.2), by
+          show 1 ≤ m.1 + 1
+          linarith⟩
+        refine ⟨halfspaceCoordinateOfChart _ _ _ _ y, ⟨y, ?_, rfl⟩, ?_⟩
+        · change ((m.1 + 1) - 2) ^ 2 + ‖m.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+          have hsq : ((m.1 + 1) - 2) ^ 2 = (m.1 - 1) ^ 2 := by ring
+          rw [hsq]
+          exact hm
+        · change ((m.1 + 1) - 1, m.2) = m
+          simp
+  hdisj := by
+    intro i j hij
+    cases i <;> cases j
+    · exact absurd rfl hij
+    · rw [Set.disjoint_left]
+      intro x hxi hxj
+      have h1 : x.1 ≤ 0 := hxi
+      have h2 : 1 ≤ x.1 := hxj
+      linarith
+    · rw [Set.disjoint_left]
+      intro x hxi hxj
+      have h1 : 1 ≤ x.1 := hxi
+      have h2 : x.1 ≤ 0 := hxj
+      linarith
+    · exact absurd rfl hij
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+
+/-- The p. 309 isotopy for the **two-tube** Euclidean family, through the chart-level path. -/
+theorem twoSlab_p309_via_chartFamily (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (⋃ i, (twoSlabChartFamilyData k).D i) :=
+  (twoSlabChartFamilyData k).toProducer.toGlobalIsotopy
+
 end EuclideanGeometry
 
 end Conjugation
