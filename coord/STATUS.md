@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T21:55:01.495240+00:00
+Updated: 2026-10-18T22:02:02.028736+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -187,7 +187,7 @@ External reservation DS-025-DESKTOP: HANDED_OFF —
 External reservation CLAUDE-LEVEL-TUBE-DESKTOP: AWAITING_HANDOFF — Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.
 External reservation CX-REGULAR-GERM-KAN: HANDED_OFF — 
 External reservation CX-FORMAL-SPATIAL-GERMS: HANDED_OFF — 
-External reservation CL-003-LEVELLOOPPARAM: SUPERSEDED — Actual stage consumer discharged without optional parametrization; superseded after author newer-work notice.
+External reservation CL-003-LEVELLOOPPARAM: SUPERSEDED — Author completed optional original-loop parametrization before seeing supersession; preserve usable candidate, avoid duplicate work.
 External reservation DS-026-DESKTOP: HANDED_OFF — Root-approved exact continuation of completed DS025; reserved to existing DeepSeek, no duplicate CLI.
 External reservation DS-027-DESKTOP: HANDED_OFF — 
 External reservation CL-003-WHDEFINING: AWAITING_HANDOFF — 
