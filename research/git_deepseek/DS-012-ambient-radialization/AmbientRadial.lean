@@ -251,4 +251,49 @@ theorem isClosed_iUnion_of_locallyFinite {S : ι → Set P0} (hS : ∀ i, IsClos
     (hLF : LocallyFinite S) : IsClosed (⋃ i, S i) :=
   hLF.isClosed_iUnion hS
 
+
+
+
+
+/-- A homeomorphism fixing the complement of a set preserves that set. -/
+theorem image_eq_of_fixes_compl {g : P0 ≃ₜ P0} {B : Set P0}
+    (hfix : ∀ x, x ∉ B → g x = x) : g '' B = B := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    by_contra hc
+    have h2 : g (g x) = g x := hfix (g x) hc
+    have h3 : g x = x := g.injective h2
+    exact hc (h3.symm ▸ hx)
+  · intro hy
+    refine ⟨g.symm y, ?_, g.apply_symm_apply y⟩
+    by_contra hc
+    have h2 : g (g.symm y) = g.symm y := hfix (g.symm y) hc
+    rw [g.apply_symm_apply] at h2
+    exact hc (h2 ▸ hy)
+
+/-- Around a point of one member of a locally finite family of pairwise disjoint closed sets, the
+union of all the *other* members is closed and avoids the point; hence its complement is a
+neighbourhood of the point. -/
+theorem mem_nhds_compl_iUnion {S : ι → Set P0} (hLF : LocallyFinite S)
+    (hS : ∀ i, IsClosed (S i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j)) (x : P0) (i : ι) (hi : x ∈ S i) :
+    ((⋃ j ∈ {j : ι | j ≠ i}, S j)ᶜ) ∈ nhds x := by
+  have hsub : LocallyFinite (fun j : {j : ι // j ≠ i} => S ↑j) :=
+    hLF.comp_injective (fun a b hab => Subtype.ext hab)
+  have hclosed : IsClosed (⋃ j ∈ {j : ι | j ≠ i}, S j) := by
+    rw [Set.biUnion_eq_iUnion]
+    exact hsub.isClosed_iUnion (fun j => hS _)
+  have hxnot : x ∉ ⋃ j ∈ {j : ι | j ≠ i}, S j := by
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    rintro ⟨j, hj, hxj⟩
+    exact hj (by
+      by_contra hji
+      exact Set.disjoint_left.mp (hdisj j i hji) hxj hi)
+  exact hclosed.isOpen_compl.mem_nhds hxnot
+
 end DSTubeModel
+
+
+
+

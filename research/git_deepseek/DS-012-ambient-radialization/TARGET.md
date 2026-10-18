@@ -108,7 +108,10 @@ Round 71 refined the recipe: the support invariance is a general lemma
 (`g '' B = B` from `∀ x ∉ B, g x = x`, by injectivity), the membership of images both ways is
 `mem_image`/`mem_symm` (via `Set.mem_image_of_mem` + the invariance rewrite), and the "other
 supports avoid a neighbourhood" step needs the subtype-indexed family with
-`LocallyFinite.comp_injective (Subtype.val_injective)`.  Remaining: the two inclusions of `hinv_cl`
+`LocallyFinite.comp_injective (Subtype.val_injective)`.  Two of the ingredients now compile (receipt `DS-012-STEP6C/20261018T173022Z`):
+`image_eq_of_fixes_compl` (a homeomorphism fixing a set's complement preserves the set) and
+`mem_nhds_compl_iUnion` (around a point of one member of a locally finite pairwise disjoint closed
+family, the union of the others is closed and avoids the point).  Remaining: the two inclusions of `hinv_cl`
 (the rewritten `hmem : h i x ∈ B i` then yields the closure membership) and the `huniq_near`
 statement's membership form; the continuity skeleton (`ContinuousWithinAt.union` on `S` and `Sᶜ`) is
 in place.
