@@ -874708,6 +874708,15 @@
       "owner": "claude",
       "task": "CL-003-BOXSHRINK-2",
       "reason": "candidate changes outside allowed scope"
+    },
+    {
+      "at": "2026-10-18T11:55:24.060829+00:00",
+      "kind": "deepseek_producer_guidance",
+      "source_commit": "b87e220dbe0a58b9160854faa30f6c8ad69f5630",
+      "bounded_workers_started": [
+        "DS-002-PROPER-RAY-GEOMETRY",
+        "DS-003-DISJOINT-CORRIDORS"
+      ]
     }
   ],
   "milestones": [
@@ -875201,7 +875210,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:50:44.862124+00:00",
+  "updated_at": "2026-10-18T11:55:24.061115+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876670,12 +876679,15 @@
       "branch": "agent/deepseek",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
       "allowed_paths": [
-        "research/git_deepseek/DS-001-proper-tubes/"
+        "research/git_deepseek/DS-001-proper-tubes/",
+        "research/git_deepseek/DS-001-normal-tube-geometry/"
       ],
       "reason": "DeepSeek active owner; extended exact snapshot fresh1/all143 and bounded semantics checked; whole-range proper-ray producer and total-regularity consumer available by Git; general tube producer still open; no duplicate writer",
       "updated_at": "2026-10-18T10:22:27.588579+00:00",
       "reviewed_snapshot": "3f3d96280a2ce384b9b159e5ef4f86ec01188da5",
-      "review_commit": "0f3df37adb44fa5bd8bc50772705c4dab31a35af"
+      "review_commit": "0f3df37adb44fa5bd8bc50772705c4dab31a35af",
+      "guidance_path": "coord/handoffs/DS-001-critical-producer-guidance-20261018.md",
+      "guidance_source_commit": "b87e220dbe0a58b9160854faa30f6c8ad69f5630"
     },
     "CX108-PARTIAL-STAGES": {
       "owner": "codex",
@@ -876838,7 +876850,11 @@
       ],
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-2",
       "branch": "agent/deepseek-2",
-      "reason": "User-authorized separate bounded dsh proof worker; headless read-only probe passed. Independent scope; author/peer/integration acceptance remain separate."
+      "reason": "Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.",
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS002-run-001/state.json",
+      "process_id": 37891,
+      "session_id": "session-1c9fcb27-d2bd-485d-ae42-dd9889e53c5d",
+      "observed_worker_state": "RUNNING"
     },
     "DS-003-DISJOINT-CORRIDORS": {
       "status": "AWAITING_HANDOFF",
@@ -876851,7 +876867,11 @@
       ],
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-3",
       "branch": "agent/deepseek-3",
-      "reason": "User-authorized separate bounded dsh proof worker; headless read-only probe passed. Independent scope; author/peer/integration acceptance remain separate."
+      "reason": "Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.",
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS003-run-001/state.json",
+      "process_id": 37892,
+      "session_id": "session-1dab37c4-eaf6-4748-b194-b7544b359cf3",
+      "observed_worker_state": "RUNNING"
     }
   },
   "recovery": {
