@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T13:42:40.696322+00:00
+Updated: 2026-10-18T13:43:03.252163+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -64,7 +64,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-BOXCHART | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-BOXSHRINK-2 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELSTAR-3 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003-MOVETOOLS | claude | BLOCKED | Verification resource budget reached |
+| CL-003-MOVETOOLS | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 | CL-003-UNCLASP | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-STDSTAGES | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-FLATPERSIST | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
