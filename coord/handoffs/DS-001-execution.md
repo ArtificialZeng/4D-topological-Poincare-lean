@@ -3748,3 +3748,10 @@ and the RELUNCLASP merge.  No claim.
 
 Added a quick-lookup table of the key SHAs/receipts (DS-001, DS-006, DS-007, DS-008, pipeline,
 reviews) to the session consolidation.  No claim.
+
+## 245. Addendum 239 (round 238): semantic audit of the DS-008 key theorems
+
+Author-side adversarial read of `exists_retained_growth_of_index` (the two containment cases and why
+separation is necessary) and `supportHomeomorph` (left/right inverse, continuity via local
+finiteness).  No gap found; recorded in `DS-008-PROOF-RECORD.md`.  The independent review remains
+the gate.  No claim.

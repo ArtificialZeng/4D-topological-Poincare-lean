@@ -89,3 +89,27 @@ range as corridor has the DS-001 p.309 global isotopy (identity at time 0, open 
 time, time-1 image disjoint from the produced discs).  This is the §5 formal pipeline link between
 the accepted growth and the DS-001 consumer layer.  (It does not change the P309 boundary noted by
 Codex: the consumer's discs are the producer's, not the task's original discs.)
+
+## Semantic audit (round 238, author-side)
+
+Adversarial read of the two most novel statements:
+
+**`exists_retained_growth_of_index`** — for `y ∈ j n '' K n.space`, the engulfing gives
+`y = H n z` with `z ∈ r.F '' {0 < q.1}`.
+* If `z ∈ support (H n)`: the disjointness makes `n` the unique stage whose support contains `z`,
+  so the pointwise composite `G` satisfies `G z = H n z = y`, hence `y ∈ G '' (r.F '' S)` — the
+  final interior.
+* Otherwise `H n z = z`, so `y = z` lies in the old interior; `y ∉ support (H n)` by the case, and
+  `y ∉ support (H i)` for `i ≠ n` by the separation hypothesis; hence `G y = y` and `y` is its own
+  witness in the final interior.
+  (This is exactly why *some* separation/protection/handle hypothesis is necessary: without it a
+  target point that is already in the old interior could be moved away by another stage.)
+
+**`supportHomeomorph`** — `left_inv`: on a support `H i x` again lies in the same support (its image
+cannot be fixed without contradicting injectivity), so the inverse composite at `H i x` is
+`(H i).symm (H i x) = x`; outside all supports both composites are the identity by the two
+characterizations.  `right_inv` is symmetric with the inverse family (supports equal by
+`support_symm`).  Continuity: on a neighborhood meeting finitely many supports the composite equals
+the finite `composeList`, which is a homeomorphism.  No gap found.
+
+Author-side only; the independent review is the gate.
