@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Shear group law compiled.**  `positiveShear_zero` (the zero shear is the identity),
+`positiveShear_comp` (shears compose additively in their vector parameter) and
+`positiveShear_ne_self_of_pos` (a nonzero shear moves every point of the open positive part)
+make the shears a vector-parameter family: transitions can be composed and undone, the
+incoming collar stays pointwise fixed, and the positive part really moves.
+
 **Transition/collar map compiled (Codex takeover response).**  `positiveShear`: the ambient
 model homeomorphism `(x₁, x₂) ↦ (x₁, x₂ - (max 0 x₁) • v)` (with `positiveShearInv`,
 `positiveShearHomeomorph`), which fixes the **entire incoming negative half-space**

@@ -1278,6 +1278,32 @@ theorem positiveShear_image_HalfSpace (k : ℕ) (v : EuclideanSpace ℝ (Fin k))
     · simpa [positiveShearInv, HalfSpace] using hq
     · simp [positiveShear, positiveShearInv]
 
+/-- The zero shear is the identity. -/
+theorem positiveShear_zero (k : ℕ) :
+    positiveShear k (0 : EuclideanSpace ℝ (Fin k)) = id := by
+  funext p
+  simp [positiveShear]
+
+/-- Shears compose additively in their vector parameter. -/
+theorem positiveShear_comp (k : ℕ) (v w : EuclideanSpace ℝ (Fin k)) :
+    positiveShear k v ∘ positiveShear k w = positiveShear k (v + w) := by
+  funext p
+  simp only [Function.comp_apply, positiveShear, Prod.mk.injEq, true_and]
+  rw [smul_add, sub_sub, sub_eq_add_neg, sub_eq_add_neg]
+  abel
+
+/-- A nonzero shear moves every point of the open positive part. -/
+theorem positiveShear_ne_self_of_pos (k : ℕ) (v : EuclideanSpace ℝ (Fin k))
+    (hv : v ≠ 0) {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : 0 < p.1) :
+    positiveShear k v p ≠ p := by
+  intro h
+  have h2 : p.2 - (max 0 p.1) • v = p.2 := congrArg Prod.snd h
+  have hm : max 0 p.1 = p.1 := max_eq_right hp.le
+  rw [hm] at h2
+  have h3 : p.1 • v = 0 := by
+    simpa using (sub_eq_self.mp h2)
+  exact hv ((smul_eq_zero.mp h3).resolve_left (ne_of_gt hp))
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
