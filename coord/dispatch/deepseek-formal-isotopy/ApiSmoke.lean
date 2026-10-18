@@ -1,0 +1,9 @@
+import FormalReparam
+import Mathlib.Topology.UnitInterval
+
+#check LashofFormalSpatialGerms.FormalRepresentative
+#check LashofFormalSpatialGerms.FamilyTotal
+#check LashofFormalSpatialGerms.UniformlyAgree
+#check LashofFormalSpatialGerms.restrictRepresentative
+#check LashofFormalSpatialGerms.FormalRepresentative.reparam
+#check LashofFormalSpatialGerms.germ_eq_iff
