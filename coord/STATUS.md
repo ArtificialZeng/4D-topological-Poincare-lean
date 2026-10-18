@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T13:11:09.192147+00:00
+Updated: 2026-10-18T13:14:22.894127+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -11,7 +11,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
-| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CL-003-FLATPERSIST |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
@@ -67,9 +67,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-MOVETOOLS | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-UNCLASP | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-003-STDSTAGES | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-003-FLATPERSIST | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-FLATPERSIST | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 
-Active jobs: 1. Milestones: 17.
+Active jobs: 0. Milestones: 17.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.

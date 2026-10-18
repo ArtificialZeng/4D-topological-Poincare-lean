@@ -872944,8 +872944,8 @@
     "CL-003-FLATPERSIST": {
       "id": "CL-003-FLATPERSIST",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "-- E : Type, [NormedAddCommGroup E]; X Y : Type*, [TopologicalSpace X] [TopologicalSpace Y]\ntheorem IsFlatCellOf.image_homeomorph {W : Set E} {C : Set X} (hC : IsFlatCellOf W C) (e : X ≃ₜ Y) :\n    IsFlatCellOf W (e '' C)\n\n-- X Y : Type*, [MetricSpace X] [MetricSpace Y]\ntheorem NearHomeomorphismRel.image_flat {π : X → Y} {A : Set X} (hπ : NearHomeomorphismRel π A) {W : Set E}\n    (hA : IsFlatCellOf W A) : IsFlatCellOf W (π '' A)\ntheorem NearHomeomorphismRel.image_flatTwoCell (hπ : NearHomeomorphismRel π A) (hA : IsFlatTwoCell A) : IsFlatTwoCell (π '' A)\ntheorem NearHomeomorphismRel.image_flatFourCell (hπ : NearHomeomorphismRel π A) (hA : IsFlatFourCell A) : IsFlatFourCell (π '' A)\n",
       "mathematical_source": "Freedman 1982 p. 425 ('the Bing Shrinking Criterion has a straightforward generalization to pairs of spaces. In §8 this will be exploited to establish that certain flat disks (the d_i of §6) stay flat under a decomposition map (π)'), Lemma 8.1 and Step 2 (pp. 427–429: Theorem 7.2 applied to the flat disks α₁(d_i); α_{1/3} is approximable by homeomorphisms of pairs agreeing with it on d). Toolbox form: IsFlatCellOf (CL-004-STARCELL) is transported by homeomorphisms (compose the chart with the homeomorphism), and NearHomeomorphismRel π A (CL-003-RELATIVE: homeomorphisms approximating π and agreeing with π on A) yields a homeomorphism e with π '' A = e '' A; hence π '' A is a flat cell (two-cell, four-cell) whenever A is. This is the only use of Lemma 8.1 in §8; the geometric input — that α₁ is ABH rel the disks (relative shrinking of the type I elements with the hairs, Diagram 8.2) — is a design input (D6/D8), not proved here.",
       "dependencies": [
@@ -872981,7 +872981,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T13:14:20.803545+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T13:14:21.221905+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "dcd9ef93fb1fd74645ba7dc1104f17880bce5c52a7a1fbefa89b3513a21dbbd9",
         "source_sha256": {
@@ -873028,26 +873041,31 @@
         "inbox_blob": "aeff0e4ac5b3eaa927c9b5e128a5f0c5a1588d07",
         "receipt_key": "2650f8c3ba5d61a52021801202ac572f43883f7bcb269ee2462c0d6c28173e2f"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "d3318ff3fca58ea37fc9b01e5a7926b1a753c123",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact four-theorem specification as conditional flatness transport. Chart composition preserves open embeddings; hπ at ε=1 supplies a homeomorphism agreeing on A, hence identical images. The two/four-cell specializations match the consumer predicates. Identity on a standard disk witnesses nonvacuity. All 16 source bindings and the canonical contract digest match. Actual α₁ geometry and full boundary-neighborhood agreement remain unproved. CL-003-RELSTAR-3 verification remains blocked by its resource limit; fresh Lean acceptance is reserved for the orchestrator.",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "research/git_claude/shrinking/FlatPersistence.lean:16",
+            "reason": "The documentation's 'only use' claim is too strong: Freedman p.429, Step 3 Stage 2, also reuses the preserved flatness. This does not affect the conditional theorem specification or proofs."
+          }
+        ],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-FLATPERSIST-review-cb2d3962e6",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T13:14:21.221879+00:00",
+      "auto_unblock": true
     }
   },
-  "jobs": {
-    "CL-003-FLATPERSIST-review-cb2d3962e6": {
-      "id": "CL-003-FLATPERSIST-review-cb2d3962e6",
-      "task": "CL-003-FLATPERSIST",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-2",
-      "worker_branch": "auto/codex-2",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-FLATPERSIST-review-cb2d3962e6",
-      "created": "2026-10-18T13:07:30.641309+00:00",
-      "candidate_sha": "d3318ff3fca58ea37fc9b01e5a7926b1a753c123",
-      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
-      "deadline": 1792330110.694125,
-      "pid": 68596
-    }
-  },
+  "jobs": {},
   "workers": {
     "codex": {
       "status": "AVAILABLE",
@@ -875776,6 +875794,12 @@
       "milestone_commit": "f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea",
       "source_sha256": "25fcf7da8d7b2bfb716138f91bb4415614f7b5e1810787fb461f6f2e5567be7c",
       "native_opposite_engineer_task_acceptance": false
+    },
+    {
+      "at": "2026-10-18T13:14:20.847714+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-FLATPERSIST",
+      "job": "CL-003-FLATPERSIST-review-cb2d3962e6"
     }
   ],
   "milestones": [
@@ -876269,7 +876293,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T13:11:08.731977+00:00",
+  "updated_at": "2026-10-18T13:14:21.221913+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
