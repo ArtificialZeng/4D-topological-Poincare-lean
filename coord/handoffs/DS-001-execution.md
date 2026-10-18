@@ -3015,3 +3015,12 @@ standard three axioms): contractible `M`, compact `B ⊆ range u`, finite `K` wi
 hconn/hnewman/H input.  Proof = Codex core + `relative_newman_at (n4,p1,q2)` + my assembly.
 **Development-only**: the NewmanTheorem object is Codex's pending-audit build; no acceptance
 claimed.  Handoff `coord/handoffs/DS-005-PUBLIC-DEV-HANDOFF.md`.
+
+## 157. Addendum 151 (round 150): DS-005 end-to-end concrete instance compiled
+
+`Concrete.lean` (1 owned declaration, receipt `coord/milestones/DS-005-CONCRETE/20261018T135936Z`,
+standard three axioms) instantiates the public DS-005 theorem at the calibration's concrete
+data (M = E4, u = unit-ball embedding, j = id, B = {0}, K = edgeComplex) and combines it with
+`calibration_nonidentity`: there is an H satisfying all three retained conclusions and
+H ≠ identity — the non-vacuity of the theorem is now exhibited end to end.  Development-only
+(Newman object pending Codex's native audit); no acceptance claimed.

@@ -42,3 +42,24 @@ conclusions.
 * The non-vacuity calibration is separate and complete: `Calibration.lean` (36 declarations,
   receipt `DS-005-CALIBRATION/20261018T135817Z`) shows the actual edge complex from `2e0` to
   `3e0` forces any `H` with the engulfing inclusion to be non-identity.
+
+## End-to-end concrete instance compiled (same round)
+
+`research/git_deepseek/DS-005-contractible-cell-engulfing/Concrete.lean`, proof commit
+`804ecf4f`, receipt `coord/milestones/DS-005-CONCRETE/20261018T135936Z/`
+(1 owned declaration, standard three axioms):
+
+```lean
+theorem concrete_fixture_nonidentity :
+    ∃ H : E4 ≃ₜ E4,
+      (∀ x ∈ B, H x = x) ∧
+      id '' edgeComplex.space ⊆ H '' Set.range u ∧
+      IsCompact (closure {x : E4 | H x ≠ x}) ∧
+      H ≠ Homeomorph.refl E4
+```
+
+This instantiates the public DS-005 theorem at the calibration's concrete data
+(`M = E4`, `u = Subtype.val ∘ Homeomorph.unitBall`, `j = id`, `B = {0}`, `K = edgeComplex`) and
+composes with `calibration_nonidentity`: the produced homeomorphism satisfies **all three**
+retained conclusions *and* is not the identity.  Same development-only caveat as the public
+theorem (Newman object pending Codex's native audit); no acceptance claimed.
