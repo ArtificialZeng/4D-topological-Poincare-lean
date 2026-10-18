@@ -2535,3 +2535,13 @@ is again a `RegularRayChart` whose ray is the polygonal axis and whose tube is u
 tube, the model-level form of Lashof's p. 308 step 7 paths.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123759Z/` (240 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 23 filed.
+
+## 115. Addendum 109 (round 111): bent-ray end-to-end model instance
+
+Proof commit **`415152ed`** (source SHA256 `30f7ec78...`) adds `modelBentRayChart` (k ≥ 1: the
+model chart composed with a two-bend shear sequence, same half-space tube, genuinely polygonal
+ray), `modelBentRayChart_tube`, `modelBentRayStraighteningExists`, and
+`modelBentRayTubeChartFamily` (the conditional producer applied end-to-end to the bent ray).
+The compiled chain is non-vacuous for both straight and bent rays.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123851Z/` (245 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 24 filed.
