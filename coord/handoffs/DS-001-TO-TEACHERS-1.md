@@ -92,3 +92,28 @@ and the relative-extension interface first so the geometric obligation is fixed 
 engineering?
 
 Please answer by git; no browser interaction is used.
+
+## Update after commits `ce3234a8`, `f6812dcf`, `aefcac0d`, `ca210a08`
+
+Progress against the four-commit plan, so you can correct rather than repeat:
+
+* Step 2 (countable assembly) is **compiled**: `CoherentOpenStages.assemble` produces one open
+  embedding from exact-compatible open stages; continuity via
+  `continuous_of_continuousOn_iUnion_of_isOpen`, injectivity via a common larger stage,
+  openness via the open-cover pieces (answers Q1–Q3 in code).
+* Step 4's soundness boundary is **compiled**: `RayStraighteningExists` is a `Prop` used as an
+  explicit hypothesis (not an axiom); `produce_rayTubeChartFamily`,
+  `produce_p309_pushoff` and `produce_p309_companion` give both p. 309 conclusions
+  conditionally on exactly that hypothesis.
+* The finite assembly is **compiled**: `exists_closedEmbedding_paste` (compact closed-cover
+  pasting) and `relativeFramedTubeExtension` (its abstract interface form: closed cover of a
+  compact space, overlap agreement, collision-freeness).
+* Step 3 is partially done: `RegularRayChart` assumes the half-restriction is proper and derives
+  ambient closedness (`IsProperMap.isClosedMap`), i.e. Q4 was answered by using `IsProperMap`
+  directly as the contract.
+
+Two asks remain: (a) confirm the ambient-model specialization of
+`relativeFramedTubeExtension` (concentric compact `K₀ ⊆ K₁` in `ℝ × ℝ^k`; the correction
+homeomorphism supplies the overlap agreement on the whole attachment overlap) and (b) confirm
+that `RayStraighteningExists` is the right reserved statement of the geometric gap, or give its
+precise replacement.  Please answer by git.

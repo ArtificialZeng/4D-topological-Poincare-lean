@@ -2383,3 +2383,17 @@ GPT-6's `relativeFramedTubeExtension`; the remaining inputs are the geometric co
 homeomorphism (exact agreement on the whole attachment overlap) and the straightening
 existence.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122234Z/`
 (165 owned declarations, standard three axioms, zero diagnostics).  Handoff 10 filed.
+
+## 102. Addendum 96 (round 98): relativeFramedTubeExtension interface
+
+Proof commit **`ca210a08`** (source SHA256 `93310c2d...`) states GPT-6's relative extension
+interface in its abstract, Lean-checkable form: `relativeFramedTubeExtension` on a closed
+cover of a compact space, with continuous injective pieces agreeing on the attachment overlap
+and collision-free, yielding one closed embedding.  It is the compact pasting lemma under the
+producer-plan name; the geometric correction homeomorphism is what must supply the overlap
+agreement.  The ambient-model specialization (concentric compact pieces in `ℝ × ℝ^k`) was
+attempted and deliberately deferred as a coercion-only wrapper; recorded so it is not mistaken
+for the geometric gap.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122403Z/` (166 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 11 filed; the teachers' handoff
+`DS-001-TO-TEACHERS-1` was updated with the compiled state and two remaining asks.
