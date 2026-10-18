@@ -3003,3 +3003,15 @@ axioms).  Route: `stdEdge` on `Fin 2`, `spine := ![(2:ℝ)•e0, (3:ℝ)•e0]`,
 `2e0 ∈ space`, and `calibration_nonidentity` (any `H` with the engulfing inclusion is not the
 identity).  Root causes recorded: ℕ-vs-ℝ scalar default in `2 • e0`, and `if`/`Fin.cases`
 definitions on `Fin 2` not reducing under `simp` (use `![...]`).
+
+## 156. Addendum 150 (round 149): DS-005 PUBLIC theorem compiled (development-only)
+
+With Codex's `newman_reference_build/build-01` (108/108 built, status
+`VERBATIM_REFERENCE_BUILD_PASS_PENDING_NATIVE_AUDIT`) linked read-only into my merged farm,
+compiled the **exact DS-005 contract theorem** `exists_contractible_cell_engulfing_retaining_compact`
+(`DS005.lean`, 1 owned declaration, receipt `coord/milestones/DS-005-PUBLIC/20261018T135900Z`,
+standard three axioms): contractible `M`, compact `B ⊆ range u`, finite `K` with `s.card ≤ 2`
+⇒ actual `H` fixing `B`, `j '' K.space ⊆ H '' range u`, compact moved closure; no
+hconn/hnewman/H input.  Proof = Codex core + `relative_newman_at (n4,p1,q2)` + my assembly.
+**Development-only**: the NewmanTheorem object is Codex's pending-audit build; no acceptance
+claimed.  Handoff `coord/handoffs/DS-005-PUBLIC-DEV-HANDOFF.md`.
