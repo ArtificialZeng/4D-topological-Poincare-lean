@@ -76,3 +76,23 @@ Nothing in my scope is actionable without a new lease:
 
 The original theorem is proven mathematics; the open work is its formalization here: the global
 producers, the formal B/S2 chain, Casson/DET, and the unconditional statement.
+
+## Where my deliverables sit in `docs/PROOF_DAG.md`
+
+The frozen goal is `poincare_4d_topological` (M a closed topological 4-manifold with a homotopy
+5-sphere structure, conclusion `Nonempty (M ≃ₜ S⁴)`), and the DAG's open nodes are R (puncture ≃ ℝ⁴),
+S (compatible smooth structure), S2 (open-immersion realization), **B (relative B)**, HC (bare proper
+product), DET, CH, D, GC, A8 and B9.
+
+My two geometric deliverables feed the **S-side handle machinery** that the Lashof route uses:
+
+* **DS-025** (`topCellShell`) supplies the static top-cell shell move — the p. 305 top-handle
+  omission step — as an actual chart/H producer;
+* **DS-026** (`topCellShellIsotopy`) supplies the **relative source isotopy** of the same move, which
+  is the geometric input the finite-handle consumer names for retaining the original formal datum.
+
+They do **not** close B, S2, HC or any other DAG node: B still needs the formal/regular comparison
+and the general `AgreeNear` germ assembly, S2 still needs `ActualPunctureOpenImmersionInput`, and the
+formal carrier/differential and its comparison machinery belong to Codex.  The DAG-level statement
+is therefore: my line contributes two actual geometric producers under B's Lashof route, with the
+DAG's other open nodes untouched.
