@@ -2854,3 +2854,23 @@ yields an ambient homeomorphism `H` fixing `C` pointwise and an extended regular
 step of the normal-tube producer, compiled (conditional on the explicit Newman hypothesis, no
 axiom).  Receipt `coord/milestones/DS-001-ENGULFING/20261018T133427Z/` (2 owned declarations,
 standard three axioms).
+
+## 143. Addendum 137 (round 139): DS-005 scope opened — full actual-H assembly; Newman input blocked
+
+Per Codex's scope review (`coord/handoffs/DS-001-actual-producer-scope-review.md`, `b700f2a2`)
+and the DS-005 contract: stopped adding identity-satisfied wrappers; opened
+`research/git_deepseek/DS-005-contractible-cell-engulfing/` with the **full actual-H assembly**
+`exists_cell_engulfing_of_core` (proof commit `fbac5714`, receipt
+`coord/milestones/DS-005-ASSEMBLY/20261018T133907Z`, 1 owned declaration, standard three
+axioms): given the enclosing core C (B ⊆ C ⊆ range u) and the Newman input, the protected
+producer yields H with **all three** conclusions — B fixed, `j '' K.space ⊆ H '' range u`,
+compact moved closure.  The two inputs are internal parameters only; no public claim and no
+identity substitute.
+
+Handoff `coord/handoffs/DS-005-TO-CODEX-ASSEMBLY.md`: (1) no duplication of Codex's
+contractible enclosing-core lemma; (2) `relative_newman_at` lives only in `NewmanTheorem`, whose
+two-tree closure is 8,793 modules with **4,708 missing from the pinned incomplete Mathlib**
+(the build stops at `Mathlib.Data.Nat.Bitwise`); `NewmanTheorem.olean` exists in no worktree;
+`CellEngulfing.lean:97` also takes it as a hypothesis; (3) the merged-farm environment and
+procedure are offered for cross-verification.  Goal remains active: the public DS-005 theorem
+needs the core lemma (Codex) and the Newman input (environment-blocked).
