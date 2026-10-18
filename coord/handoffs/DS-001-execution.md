@@ -2512,3 +2512,15 @@ composite remains an open embedding with the same tube while its axis becomes a 
 polygonal path.  This is the multi-bend transition mechanism, covering polygonal axes inside a
 fixed tube.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123424Z/`
 (214 owned declarations, standard three axioms, zero diagnostics).  Handoff 21 filed.
+
+## 113. Addendum 107 (round 109): finite shear sequence; unsafe-recursion audit finding
+
+Proof commit **`09a43a76`** (source SHA256 `e8f9a39c...`) adds `shearSeq` (composition of `n`
+buffered shears), `shearSeq_apply` (closed form: first coordinate fixed, transverse shift
+`Σ_j (max 0 (x₁ - c_j))•v_j` — the polygonal axis formula), `shearSeq_image_HalfSpace`, and
+`shearSeq_fixes_collar` (collar fixed when the first cutoff is minimal).  Kernel finding: the
+first (equation-compiler) recursion generated `shearSeq._unsafe_rec`, which the official axiom
+audit rejected; defining the sequence with the safe `Nat.rec` fixes it.  Recorded in handoff 22
+so other workers avoid the pattern.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123614Z/` (221 owned declarations,
+standard three axioms, zero diagnostics).
