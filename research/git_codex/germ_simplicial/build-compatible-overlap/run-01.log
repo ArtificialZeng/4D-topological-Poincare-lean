@@ -1,0 +1,9 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/germ_simplicial/CompatibleFaceOverlap.lean:29:2: error: Type mismatch
+  Eq.symm (Fin.succAbove_succAbove_succAbove_predAbove a b k)
+has type
+  a.succAbove (b.succAbove k) = (a.succAbove b).succAbove ((b.predAbove a).succAbove k)
+but is expected to have type
+  ↑((SimplexCategory.Hom.toOrderHom (SimplexCategory.δ b ≫ SimplexCategory.δ a)) k) =
+    ↑((SimplexCategory.Hom.toOrderHom (SimplexCategory.δ (b.predAbove a) ≫ SimplexCategory.δ (a.succAbove b))) k)
+'SSet.stdSimplex_δ_comp_δ_succAbove' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SSet.horn.IsCompatible.δ_comp_face_succAbove' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
