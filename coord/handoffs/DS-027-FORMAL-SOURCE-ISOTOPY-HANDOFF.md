@@ -77,3 +77,32 @@ were corrected to the committed module names (no scratch names remain).
 Nothing in the packet is left as an assumption: every existential (the common spatial domain, the
 open witness of the relative agreement) is proved, and the only hypotheses are the packet's own
 inputs.
+
+## CORRECTION (root observation, round 234) — final assembly added
+
+Root correctly observed that the earlier `ds026_instantiation` still **took** `Ht`, `K`, `O` and the
+derived hypotheses as inputs and never called the actual DS026 theorem; its output had no
+`Ht 1 '' (C \ c '' closedBall 0 ρ) ⊆ V`, and the fidelity-matrix row claiming the endpoint shell
+inclusion was retained was too strong.  The matrix text above is preserved as history; this section
+corrects it.
+
+**`DS027.ds027_final`** (`FinalAssembly.lean`, receipt `DS-027-FINAL-ASSEMBLY`, one declaration,
+standard three axioms) is the corrected terminal:
+
+* inputs: exactly the original DS026 hypotheses (`h4`, `R`, `[Finite R.faces]`, `hR`, `s`, `hs`,
+  `hsB`, `hcard`, `V`, `htrace`, `ρ`, `hρ`, `hρhalf`) plus the formal datum
+  `F : FormalRepresentative (E := E) P E Q (derivedNeighborhoodCell R s).space`;
+* the proof **calls `DS026.topCellShellIsotopy E`** itself and selects the actual `c`, `Ht`, `K`, `O`
+  from its output;
+* it returns **those same `c` and `Ht`** together with the **whole original geometric output**,
+  including `Ht 1 '' (cell \ c '' closedBall 0 ρ) ⊆ V`, `c.source = univ`, the closed-ball/sphere
+  chart equations, the `2ρ` containment, both joint continuities, `Ht 0 = refl`, all-time cell
+  preservation, `K` compact inside the cell interior with uniform exterior fixation, and the open
+  `O` containing the whole `lowerTrace` and fixed at every time;
+* plus `∃ hAX, ∃ G`, with `G.domain = F.domain`, the time-zero `UniformlyAgree` (via the earlier
+  helper `Gdef`/`Gdef_reparam_zero_agree`) and the **full original lower-trace relative agreement**
+  (via `Gdef_relative_agree`).
+
+The earlier `ds026_instantiation` remains in `Instantiation.lean` as the reusable **helper** (it is
+what root called it); the new terminal is the contract-level assembly.  No DS026 hypothesis is
+changed, no desired isotopy is assumed as input, and no regular realization is claimed.
