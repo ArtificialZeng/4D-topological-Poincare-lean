@@ -28,6 +28,12 @@ No arbitrary open cell `u`, fitted inclusion, `hconn`, `hnewman` or `H` premise.
   `b3f010ee`, receipt `DS-006-NONVAC/20261018T141343Z` (16 declarations).
 * Fresh end-to-end chain: receipt `DS-006-CHAIN-VERIFY/20261018T141410Z` (23 declarations,
   standard three axioms, zero diagnostics).
+* Optional **two-step iteration** (beyond the contract, the composition mechanism for the
+  countable assembly): `Twostep.lean` — `exists_interior_tube_growth_twostep_targets`
+  (containment, `29c96988`) and `exists_interior_tube_growth_twostep` (with compact support,
+  `fa00b524`), receipt `DS-006-TWOSTEP/20261018T141938Z` (2 declarations): with nested collars
+  `C₂ ⊆ C₁` and both target images inside `C₂`, one homeomorphism fixes `C₂` and puts **both**
+  targets into the doubly grown tube, with compact moved closure.
 * Author kernel gate: PASS.  Independent semantic/kernel review, immutable source/object
   binding and integration: **pending**; no acceptance claimed.
 

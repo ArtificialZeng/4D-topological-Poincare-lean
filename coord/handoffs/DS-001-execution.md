@@ -3279,3 +3279,10 @@ next-stage components in charted standard tubes with r → 0, equicontinuity ⇒
 the proof structure uses the transported `exists_unclasp_rel` plus the disjoint-support gluing.
 Verdict PASS; author provenance and the merged dependencies' peer status not verified.  Review
 filed `coord/handoffs/DS-001-CL003-RELSTAGES-REVIEW.md`.
+
+## 186. Addendum 180 (round 179): DS-006 task file records the two-step iteration
+
+Updated `coord/tasks/DS-006-INTERIOR-TUBE-GROWTH.md`: added the two-step iteration results
+(`Twostep.lean`, containment `29c96988` and compact-support `fa00b524`, receipt
+`DS-006-TWOSTEP/20261018T141938Z`) as the composition mechanism beyond the contract.  No
+acceptance claim; DS-006 verification remains Codex's.
