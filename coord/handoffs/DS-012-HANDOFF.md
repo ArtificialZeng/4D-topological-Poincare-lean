@@ -143,3 +143,12 @@ top-level envelope keys, 40-hex `candidate_sha`/`base_sha` (ancestors of this br
 
 No further mechanical step is available to this session; the handoff commit (this update) and the
 inbox file are the deliverables for the integrator.
+
+## Final state (round 98)
+
+Proof commit `2ac0f0ac944d72ef139271ec47df6d6807dfce04` (98 owned declarations, receipt
+`coord/milestones/DS-012-COHER/20261018T175555Z`): the `5/16` core, the arbitrary-`R` general
+theorem (with its own nonempty calibration `calibration_general`), the consumer structure
+`AmbientRadialization` with `exists_ambient_radialization`, the two contract calibrations, and the
+**coherence theorem `core_from_gen`** (the general theorem specializes to the core statement — no
+statement drift between the two deliverables).  The submission entry is synced to this commit.
