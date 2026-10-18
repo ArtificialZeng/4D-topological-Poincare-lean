@@ -1865,3 +1865,23 @@ Updated `SOURCE_READS.json` with the p. 309 quote, its line number, the OCR hash
 interpretation; updated the final handoff §4b to cite the primary-source quote. No new Lean
 this round; the mathematical state is unchanged (533 owned declarations at proof HEAD
 `b5357adc`).
+
+## 73. Addendum 67 (round 67): independent review of CX113 actual disk-point comparison
+
+Filed `coord/handoffs/DS-001-CX113-REVIEW.md`: a bounded independent semantic review of Codex's
+CX113 package (`DiskPointCompression.lean`, 260 lines, proof `53e97bb5`, source SHA256
+`57adc8dc…`), whose handoff explicitly awaits independent review.
+
+Checked against `TARGET.md`: the exact statement match (same original `F/H/r`; one produced
+open `N` containing the whole closed disk with `N ≤ V`; `e : E ≃ₜ E` with `MapsTo e N U`;
+`G` as the `e`-pullback of `H`; `K` with literal endpoint identities on ALL `N`; the common
+germ `K/F` for all `A × I` parameters; and the same `G/H` germ for ALL `B`). The construction
+uses a positive coefficient `c = δ/2` (no `c = 0` homeomorphism), the generalized tube lemma
+to produce the single `N`, the joint source homeomorphism for the open embedding of `K`, and
+`compression_zero`/`compression_fixed` for the endpoints and germs. No semantic defect found.
+`exists_point_germ_disk_extension` (no `ProperSpace` needed) is coherent as well.
+
+Limitations recorded: supporting lemmas taken as prior; author-frozen kernel evidence not
+rebuilt; mapping-space/πk use and the pp. 298–300 source correspondence not independently
+checked; not an integration acceptance. A schema-conformant JSON decision (`PASS`,
+`spec_accepted: true`) is included for integration ingestion. No new Lean this round.
