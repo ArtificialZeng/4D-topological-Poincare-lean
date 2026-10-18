@@ -48,3 +48,21 @@ an unconditional producer. The original theorem remains incomplete.
 ## Observed transfer and successful guidance, 2026-10-18
 
 DS007 corrected the retained-original-target obligation after one precise guidance and was independently accepted with DS006 at integration 34e0b5a28e0d20956785f1448c238920a8e1006f. This is a success, not a stagnant round. DS009 could not resume because the desktop client reported its 256-round ceiling; no DS009 source existed. Its exact local cusp obligation moved to a disjoint Codex scope as CX009 and is now accepted at 6ae6d9d3203ef49dca89b1f6d7366fcdae2c28fa. The runtime interruption counts as zero mathematical failed attempts. All previous DeepSeek drafts and credit remain. Next CX010 removes the remaining width-selection input for actual open corridors; global family obligations are still open.
+
+## Latest allocation policy — user instruction 2026-10-19
+
+Codex now owns global task decomposition, priorities, dispatch and integration.
+This supersedes earlier independent subtree/priority selection. Each engineer
+retains mathematical implementation freedom and the duty to report an invalid
+specification. Dispatch one bounded exact task with fixed dependency SHAs, a
+small source allowlist, isolated write scope, build command, consumer and
+handoff criterion. No whole-repository census, broad historical re-reading or
+unassigned new branch of mathematics is required. Expand reading only for a
+concrete referenced API or compiler error.
+
+Preserve active author WIP; a task packet is not evidence that the Desktop
+session has read it. Do not start an overlapping CLI task before a real handoff.
+No change to Desktop session permissions, accounts, paid API authorization,
+mathematical acceptance criteria or private-repository publication policy.
+Author-compiled fixed-SHA candidates remain immediately usable; use one
+coordinated independent check at a substantive milestone.

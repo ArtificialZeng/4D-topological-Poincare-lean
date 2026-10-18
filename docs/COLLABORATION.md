@@ -61,3 +61,21 @@ acceptance. Existing workers and their writable directories are not reconfigured
 ## User-directed validation cadence — 2026-10-19
 
 [Milestone validation](MILESTONE_VALIDATION.md) now supersedes the per-module repeated author/peer/root gates described above. Author-compiled candidates may be used immediately in development, with their status and residual premises explicit. Concentrate independent semantic and transitive-axiom review on substantive closed dependency chains, integration milestones and final delivery; do not repeatedly recompile/hash unchanged libraries. This applies equally to Codex, Claude and DeepSeek.
+
+## Latest allocation policy — user instruction 2026-10-19
+
+Codex now owns global task decomposition, priorities, dispatch and integration.
+This supersedes earlier independent subtree/priority selection. Each engineer
+retains mathematical implementation freedom and the duty to report an invalid
+specification. Dispatch one bounded exact task with fixed dependency SHAs, a
+small source allowlist, isolated write scope, build command, consumer and
+handoff criterion. No whole-repository census, broad historical re-reading or
+unassigned new branch of mathematics is required. Expand reading only for a
+concrete referenced API or compiler error.
+
+Preserve active author WIP; a task packet is not evidence that the Desktop
+session has read it. Do not start an overlapping CLI task before a real handoff.
+No change to Desktop session permissions, accounts, paid API authorization,
+mathematical acceptance criteria or private-repository publication policy.
+Author-compiled fixed-SHA candidates remain immediately usable; use one
+coordinated independent check at a substantive milestone.
