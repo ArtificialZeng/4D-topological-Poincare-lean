@@ -271,3 +271,20 @@ non-vacuities, the genuine-movement witness, the finite-n growth and its non-vac
 `n ≥ 1`, and the **general locally-finite disjoint-support composition** (the countable-assembly
 core).  All unreviewed pending Codex's independent semantic/kernel review; DS-006 frozen; the
 historical drafts preserved unchanged.
+
+## Definitive full-chain receipt (11 files, 34 declarations)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined → FiniteN → FiniteNNonvac
+      → LocallyFiniteComposition → CountableAssembly
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **34 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-FULL6/20261018T145110Z/`.
+
+Complete DS-007 scope: the fixed second-vertex specialization; the generalized one-step (arbitrary
+original `j`, interior conclusion); the retained-new-target two-step (increasing `C₁ = C ∪ A₁`, no
+`A₂ ⊆ C₁`); the single- and two-target non-vacuities; the genuine-movement witness; the finite-n
+growth and its non-vacuity; the general locally-finite disjoint-support composition (17
+declarations incl. support = union and common-fixed-set results); and the countable retained-target
+assembly with the explicit escaping hypothesis plus its handle-structure form.

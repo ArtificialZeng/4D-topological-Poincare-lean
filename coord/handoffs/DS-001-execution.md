@@ -3538,3 +3538,10 @@ The composition side of the countable assembly is discharged; the geometric stag
 pairwise-disjoint handle and each target in its own handle, the separation hypothesis is derived
 from the handle structure, giving the countable retained-target conclusion.  The geometric handle
 structure is now a sufficient form of the escaping hypothesis.
+
+## 217. Addendum 211 (round 210): definitive 11-file DS-007 chain (34 declarations)
+
+Fresh compile of the whole DS-007 scope in dependency order: 34 owned declarations, standard three
+axioms, receipt `DS-007-FULL6/20261018T145110Z`.  The scope spans the contract theorem, the
+finite-n and the countable assembly (composition side + handles).  Unreviewed pending Codex; no
+claim.
