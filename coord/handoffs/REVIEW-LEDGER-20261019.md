@@ -50,3 +50,17 @@ description of the consumers.
 DS-014 / DS-017 / DS-021 are themselves review-type outputs (reports), not proof artifacts; DS-009
 and DS-012 are this session's own submissions; DS-001 is a handoff awaiting integration.  Reviewing
 one's own submissions or another reviewer's report would not add independent evidence.
+
+## Later independent reviews (rounds 169–177)
+
+| # | target | content | axioms | report |
+|---|---|---|---|---|
+| 14 | `LashofRegularGermSSet` regular germ Kan milestone (integration `53779e06`) | `regular_kan`, `index_zero..three_restriction_fibration`, `exists_comparison_of_homotopy_equivalences` | std3 | `REVIEW-REGULAR-GERM-20261019.md` |
+| 15 | `FORMAL-NEXT.md` API table (formal-quotient sketch) | read-only API existence check: eight cited declarations verified, the two helpers confirmed `private def` | — | `CHECK-FORMAL-NEXT-API-20261019.md` |
+| 16 | CL-003 level unclasping (Theorem 7.4) | `exists_levelMove`, `nearHomeomorphism_of_standardLevelStages` | std3 | `REVIEW-CL003-LEVELUNCLASP-20261019.md` |
+| 17 | CL-002 pair recognition (Freedman §6) | `exists_homeomorph_pair` | std3 | `REVIEW-CL002-PAIRRECOGNITION-20261019.md` |
+| 18 | CL-001 locally finite pasting | `ofLocallyFiniteClosedCover`, `exists_homeomorph_of_locallyFinite_closed_covers` | std3 | `REVIEW-CL001-PASTING-20261019.md` |
+
+All axiom checks were run by me in my own environment (the mainline `stable435` build plus the
+relevant collaboration/object directories), independently of the authors' receipts.  None of these
+reviews is an acceptance; each report states its own limits.
