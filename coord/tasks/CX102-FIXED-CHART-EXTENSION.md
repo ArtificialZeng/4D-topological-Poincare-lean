@@ -1,0 +1,7 @@
+# CX102-FIXED-CHART-EXTENSION
+
+Owner root, proposed independent development; consumers for the actual p2 model-window producer. Exact full Lean statements in the two sources. Extend any current whole core-neighbourhood front matching the SAME original g in a preselected source-ambient chart, without reselecting that chart or assuming a new zero-vertex identity. Target Q is arbitrary topological; source remains actual Space=Plane×Plane. Output contains whole core, restricts original source, preserves every prescribed front point and same attaching germ. Second theorem preserves the complete incoming lower-face union via the actual proved front-to-lower-face homeomorphism.
+
+Sources: Lashof Aarhus1970 pp313–317 and the frozen p1 FixedFactorizationChartExtension/FixedChartIncomingExtension proof pattern, adapted to true p2 source; old parameter topology is reused. Actual model self-compression, not an extension certificate, supplies the coordinate change; all later maps, conjugation, initial normalization, whole-front restoration and final common germ are proved.
+
+Dependencies: TwoHandleModelSelfCompression (ongoing independent producer), TwoHandleGermTransport (ongoing), actual p2 normalized extension (root authored + independent fresh3/all42), existing CubicalIncomingFaces and original RegularFamily pullbacks. No current completion claim while producers are pending. New exact-source fresh/all-owned/physical-loader/hash gate and nonauthor review required before formal acceptance. Git SHA pending.
