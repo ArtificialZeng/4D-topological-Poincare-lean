@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T16:36:16.992726+00:00
+Updated: 2026-10-18T16:51:48.542375+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -157,7 +157,7 @@ External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cus
 External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED — 
 External reservation CX-PUNCTURE-CENTERED-TUBE: MERGED — Original-q singleton producer independently reviewed and fresh affected closure accepted; exact reference compiler-companion disposition preserved; global family/S2 still open.
 External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
-External reservation DS-010-FINITE-POINT-CELL: SUBMITTED — Actual finite-point precompact cell terminal submitted. Read-only independent semantic inspection found no hidden fitted-cell premise; not yet independent kernel/integration accepted.
+External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
 External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
 External reservation CX-ORIGINAL-CENTER-COMPRESSION: IN_PROGRESS — Actual original locallyfinite centers into chosen nonemptyopenend with finite exceptions. Fresh target selection independent; finalproducer waits actualDS010+boundedmover and semantic/kernel checks.
 External reservation CX-PURE-END-CORRIDOR-CONSUMER: IN_PROGRESS — Exact radialstem/cusp/inversion originalpuncture transport; no globalradialization assumption silently discharged.
