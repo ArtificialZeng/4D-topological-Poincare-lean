@@ -110,3 +110,39 @@ homeomorphism), `WhiteheadCurve.lean` (CL-003-WHCURVE: the loop and its pieces, 
 (CL-003-UNCLASP: `φ`, `ρ`, the main theorem and the thickening corollary). The self-similar sequence
 `T(i) = ιⁱ(T(0))` (which needs a parametrisation of the tube) is deferred; the design application only needs the
 single-stage statement transported along the component charts (`exists_transport`).
+
+## Status 2026-10-18 ≈13:30Z — the lane closes on a design-facing theorem
+
+Done (all author-gated, Lean-only candidates; Codex PASS where noted):
+
+| file | task | content |
+|---|---|---|
+| `BoxShrink.lean` | CL-003-BOXSHRINK-2 (Codex PASS) | PL box shrink, `0 < R₂` in the constructor, closed box compact/connected |
+| `BoxChartShrinking.lean` | CL-003-BOXCHART (Codex PASS) | transport along open embeddings, disjoint-support composition, box charts, `shrinksInside_of_boxCharts_of_move` |
+| `MoveTools.lean` | CL-003-MOVETOOLS (Codex PASS) | `fibreShear`, `boxShrinkIter`, uniform entry into the half-box |
+| `Unclasp.lean` | CL-003-UNCLASP (submitted) | the standard clasped loop, lift (`fibreTwist` by `π/2`), twist (`circleShear` by `3π/32`), `exists_unclasp_tube` |
+| `StandardStages.lean` | CL-003-STDSTAGES (gate running) | partial box charts, `shrinksInside_of_standardWhiteheadStages` |
+
+**The interface for D6.** `shrinksInside_of_standardWhiteheadStages` (namespace `Poincare4D.BingShrinking`):
+
+```lean
+theorem shrinksInside_of_standardWhiteheadStages {X : Type*} [MetricSpace X] {T : ℕ → Set X}
+    (hT : ∀ i, ∃ (n : ℕ) (φ : Fin n → OpenPartialHomeomorph Ambient X),
+      (∀ k, solidTorus 1 ⊆ (φ k).source) ∧ (∀ k, φ k '' solidTorus 1 ⊆ T i) ∧
+      (Pairwise fun k k' => Disjoint (φ k '' solidTorus 1) (φ k' '' solidTorus 1)) ∧
+      ∀ x ∈ T (i + 1), ∃ k, connectedComponentIn (T (i + 1)) x ⊆ φ k '' Whitehead.standardTube) :
+    ShrinksInside T ∅
+```
+
+Read: a defining sequence `T` (Addendum A: finite disjoint unions of 4-dimensional solid tori) shrinks as soon as
+every stage inclusion is the *standard* one — `standardTube ⊂ solidTorus 1` (the closed tube of radius
+`unclaspRadius` around the rectilinear clasped loop `whiteheadLoop`) — up to a chart `φ k : OpenPartialHomeomorph
+Ambient X` whose source contains `solidTorus 1`. Then `nearHomeomorphismRel_of_definingSequence` gives the
+near-homeomorphism (Theorem 7.4 Addenda B/D). What §6 (Codex, D6) has to produce for the type I elements of §8
+(`{X_n} = {∐ S¹ × D³'s}`, p. 424) is exactly this chart data; if the design's inclusions are standard only up to a
+homeomorphism of pairs, that homeomorphism composes with `φ`. Nothing else from §7 is needed for Step α₁.
+
+Deferred: the self-similar model sequence (needs a parametrisation of the tube), the relative version with a fixed
+set `A` (Lemma 8.1's input: the criterion `shrinksInside_of_partialBoxCharts_of_move` already carries `A`; the
+standard-stages theorem would need the tubes to miss `A`), Andrews–Rubin proper (Wh × ℝ), Addenda C/E (star-like
+neighbourhoods of the `Q_i`).
