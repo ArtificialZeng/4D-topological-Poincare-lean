@@ -752,7 +752,12 @@ def run_job(engine,jid):
     with (engine.runtime/(slot+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         current=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
-        if current!=active or (out/'result.json').exists():
+        # launch records the runner PID after spawning; that bookkeeping field
+        # may legitimately appear between the two reads. All lease identity,
+        # task, path, branch and deadline fields must remain exactly unchanged.
+        without_pid=lambda lease: {k:v for k,v in lease.items() if k!='pid'}
+        if (not current or without_pid(current)!=without_pid(active)
+                or (out/'result.json').exists()):
             raise ValueError('CLI lease completed or changed before lifetime lock')
         capability=capability_probe(j['agent'],cfg)
         if not capability.get('available'):

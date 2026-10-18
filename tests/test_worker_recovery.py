@@ -59,6 +59,19 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(json.loads((self.out/'result.json').read_text())['classification'],
                              'local_probe_error')
             run.assert_not_called()
+    def test_runner_pid_publication_does_not_invalidate_live_lease(self):
+        log=self.out/'stdout.log';log.write_text('{"outcome":"BLOCKED","reason":"fixture"}')
+        def publish_pid(*_):
+            state=json.loads(self.e.statepath.read_text())
+            state['jobs']['J']['pid']=12345
+            self.e.statepath.write_text(json.dumps(state))
+        with patch.object(core.fcntl,'flock',side_effect=publish_pid), \
+             patch.object(workers,'capability_probe',return_value={'available':True}), \
+             patch.object(workers,'build_command',return_value=['fake']), \
+             patch.object(workers,'run_bounded',return_value={'exit_code':0,
+                 'classification':'success','stdout_path':str(log)}) as run:
+            core.run_job(self.e,'J')
+            run.assert_called_once()
 
 
 if __name__=='__main__':unittest.main()

@@ -633,8 +633,26 @@ def probe_cherry_pick(repo, candidate_sha, base_sha, config):
         result["integration_head"] = head
         run, worktree = _isolated(repo, head, config, "merge-probe")
         result.update(worktree=str(worktree), worktree_retained=True)
-        patch = _git(repo, "diff", "--binary", "--full-index", "--no-renames",
-                     "--no-ext-diff", "--no-textconv", base_sha, candidate_sha, "--").stdout
+        changed = [p.decode('utf-8') for p in _git(repo, 'diff', '--name-only', '-z',
+                    '--no-renames', base_sha, candidate_sha, '--').stdout.split(b'\0') if p]
+        duplicates = []
+        for path in changed:
+            _relative(path)
+            # Contracts may already have been published verbatim for peer review.
+            # Only identical newly-added plain Markdown metadata is idempotent;
+            # proof files, modified contracts and real conflicts still fail closed.
+            entry = _tree_entry(repo, candidate_sha, path)
+            if (path.startswith('coord/tasks/') and path.endswith('.md')
+                    and _tree_entry(repo, base_sha, path) is None
+                    and entry and entry[:2] == ('100644', 'blob')
+                    and _tree_entry(repo, head, path) == entry):
+                duplicates.append({'path': path, 'blob': entry[2]})
+        omitted = {d['path'] for d in duplicates}
+        remaining = [p for p in changed if p not in omitted]
+        _require(bool(remaining), 'No unapplied candidate content')
+        result['already_present_identical_contracts'] = duplicates
+        patch = _git(repo, '--literal-pathspecs', "diff", "--binary", "--full-index", "--no-renames",
+                     "--no-ext-diff", "--no-textconv", base_sha, candidate_sha, "--", *remaining).stdout
         _require(bool(patch), "Empty candidate patch")
         (run / "candidate.patch").write_bytes(patch)
         _git(worktree, "apply", "--check", "--index", "-", data=patch)
