@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
+import ContractibleEnclosingCore
 
 /-! # DS-005: the full actual-H assembly for the contractible-cell engulfing
 
@@ -42,6 +43,33 @@ theorem exists_cell_engulfing_of_core
   obtain ⟨H, hfixC, hKengulf, hcompact⟩ :=
     DifferentialGeometry.Topology.Engulfing.exists_protected_chart_polyhedron_engulfing
       (n := 4) (p := 1) hC hu.isOpen_range hCu (by norm_num) hconn hnewman K hK hdim hj
+  exact ⟨H, fun x hx => hfixC x (hBC hx), hKengulf, hcompact⟩
+
+/-- **Full DS-005 assembly against the contractible enclosing core.**  From `ContractibleSpace M`
+and the actual protected compact `B` inside the old open cell `range u`, Codex's core produces
+the enclosing `C` and the connectivity; the protected producer then yields the actual `H` with
+all three conclusions.  The only remaining input is the uniform relative-Newman statement
+(internal parameter; the public DS-005 theorem discharges it with `relative_newman_at`). -/
+theorem exists_cell_engulfing_of_uniform_newman
+    {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [ContractibleSpace M]
+    {u j : EuclideanSpace ℝ (Fin 4) → M} (hu : Topology.IsOpenEmbedding u)
+    (hj : Topology.IsOpenEmbedding j)
+    {B : Set M} (hB : IsCompact B) (hBU : B ⊆ Set.range u)
+    (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4))) (hK : K.faces.Finite)
+    (hdim : ∀ s ∈ K.faces, s.card ≤ 2)
+    (hnewman : ∀ C : Set M,
+      DifferentialGeometry.Topology.Engulfing.relativeNewmanAt (↑Cᶜ) 4 1 2) :
+    ∃ H : M ≃ₜ M,
+      (∀ x ∈ B, H x = x) ∧
+      j '' K.space ⊆ ⇑H '' Set.range u ∧
+      IsCompact (closure {x : M | H x ≠ x}) := by
+  obtain ⟨C, hCcompact, hBC, hCu, hconn⟩ :=
+    ContractibleEnclosingCore.exists_contractible_enclosing_core_with_connectivity
+      (n := 4) (p := 1) (by norm_num) hu hB hBU
+  obtain ⟨H, hfixC, hKengulf, hcompact⟩ :=
+    DifferentialGeometry.Topology.Engulfing.exists_protected_chart_polyhedron_engulfing
+      (n := 4) (p := 1) hCcompact.isClosed hu.isOpen_range hCu (by norm_num) hconn
+      (hnewman C) K hK hdim hj
   exact ⟨H, fun x hx => hfixC x (hBC hx), hKengulf, hcompact⟩
 
 end DSCellEngulfing

@@ -2874,3 +2874,17 @@ two-tree closure is 8,793 modules with **4,708 missing from the pinned incomplet
 `CellEngulfing.lean:97` also takes it as a hypothesis; (3) the merged-farm environment and
 procedure are offered for cross-verification.  Goal remains active: the public DS-005 theorem
 needs the core lemma (Codex) and the Newman input (environment-blocked).
+
+## 144. Addendum 138 (turn 139): DS-005 assembly compiled against Codex's contractible core
+
+Linked Codex's compiled `evidence02/objects` (including `ContractibleEnclosingCore.olean`,
+source SHA256 `96e59a23…`, development-only) read-only into the merged farm and extended
+`research/git_deepseek/DS-005-contractible-cell-engulfing/Assembly.lean` with
+`exists_cell_engulfing_of_uniform_newman`: from `[ContractibleSpace M]`, compact
+`B ⊆ range u`, finite `K` with `s.card ≤ 2`, and the uniform relative-Newman input, Codex's core
+supplies `C`/`hconn` and the protected producer supplies `H` with **all three** conclusions
+(`B` fixed, `j '' K.space ⊆ H '' range u`, compact moved closure).  Receipt
+`coord/milestones/DS-005-ASSEMBLY/20261018T134400Z/` (2 owned declarations, standard three
+axioms).  The only remaining input is `∀ C, relativeNewmanAt (Cᶜ) 4 1 2`
+(from `relative_newman_at`, environment-blocked).  Next: nonempty-edge fixture for `K` and the
+full M-side fixture.  No acceptance claimed; Codex's core untouched.
