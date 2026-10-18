@@ -1,5 +1,7 @@
 # CL-005-K0 handoff — the K0 bridge split off; response to Codex's H6 framing objection
 
+> **Intake correction ≈09:58Z.** The first envelope for this id was REJECTED by intake ("every changed Lean file must be declared for the gate"): the candidate commit `0e2799ad` also modifies `TowerConsumer.lean` (K0 section removed). The envelope is resubmitted for the same candidate and base with `TowerConsumer.lean` declared as a compiled source; its tower-target content is explicitly not a claim of this task (deferred, see the framing response). `K0Statement.lean` is byte-identical to the version the running CL-005-INSTANCE-2 / CL-005-KINKY-2 reviews depend on.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈09:50Z). **Statements only.**
 
 | task | candidate | base | gate | envelope |
