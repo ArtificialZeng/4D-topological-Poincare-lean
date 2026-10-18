@@ -1,0 +1,62 @@
+import RegularRayHomeomorphTransport
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`RegularRayHomeomorphTransport]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let m := env.header.moduleNames[idx]!
+  if targets.contains m then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{m}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if targets.contains env.header.moduleNames[i.toNat]! then indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Native declaration coverage mismatch"
+ liftIO <| IO.println s!"COVERAGE\t{stored.size}\t{indexed.size}"
+open Set Topology LashofTubeAssembly.AnchoredFlatChartFamily
+open RegularRayChart
+#check RegularRayChart.mapHomeomorph
+#check RegularRayChart.mapHomeomorph_center
+#check RegularRayChart.mapHomeomorph_chartDomain
+#check RegularRayChart.mapHomeomorph_symm_center_of_eq
+#check RegularRayChart.locallyFinite_mapHomeomorph_chartDomain
+#check RegularRayChart.disjoint_mapHomeomorph_chartDomain
+#check RegularRayHomeomorphTransport.mapHomeomorph_symm_unit_margin
+#print axioms RegularRayHomeomorphTransport.mapHomeomorph_symm_unit_margin
+example {M : Type*} [TopologicalSpace M] (r : RegularRayChart M 3) :
+ r.mapHomeomorph (Homeomorph.refl M) = r := mapHomeomorph_refl r
+example (k : ℕ) :
+ ((modelRegularRayChart k).mapHomeomorph
+  (Homeomorph.addRight ((2:ℝ),(0:EuclideanSpace ℝ (Fin k))))).center ≠
+  (modelRegularRayChart k).center := translated_model_center_ne_original k
+example {M : Type*} [TopologicalSpace M] {ι : Type*} (H : M ≃ₜ M)
+ (q : ι → M) (r : ι → RegularRayChart M 3)
+ (hr : ∀ i, (r i).center = H (q i))
+ (hLF : LocallyFinite (fun i => (r i).chartDomain))
+ (hd : ∀ i j, i ≠ j → Disjoint (r i).chartDomain (r j).chartDomain) :
+ (∀ i, ((r i).mapHomeomorph H.symm).center = q i) ∧
+ LocallyFinite (fun i => ((r i).mapHomeomorph H.symm).chartDomain) ∧
+ (∀ i j, i ≠ j → Disjoint ((r i).mapHomeomorph H.symm).chartDomain
+    ((r j).mapHomeomorph H.symm).chartDomain) :=
+ ⟨fun i => mapHomeomorph_symm_center_of_eq (r i) H (q i) (hr i),
+ locallyFinite_mapHomeomorph_chartDomain r H.symm hLF,
+ disjoint_mapHomeomorph_chartDomain r H.symm hd⟩
+open RegularRayHomeomorphTransport in
+example {ι : Type*} (r : ι → RegularRayChart P0 3) (H : P0 ≃ₜ P0)
+ (hf : ∀ x : P0, 5/16 ≤ ‖(x:E4)‖ → H x=x)
+ (hb : ∀ i x, ‖((r i).F x:E4)‖≤1) :
+ ∀ i x, ‖(((r i).mapHomeomorph H.symm).F x:E4)‖≤1 :=
+ mapHomeomorph_symm_unit_margin r H hf hb
