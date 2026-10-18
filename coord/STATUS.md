@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:36:45.022790+00:00
+Updated: 2026-10-18T07:37:13.929804+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -36,7 +36,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX101-CLOSED-PACKAGE | codex | BLOCKED | Retry limit reached; diagnostic queued |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-004-STARCELL | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-004-STARCELL | claude | BLOCKED | Assembled integration kernel gate failed |
 | DIAG-CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 
 Active jobs: 1. Milestones: 9.

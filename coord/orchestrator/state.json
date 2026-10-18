@@ -446011,7 +446011,7 @@
     "CL-004-STARCELL": {
       "id": "CL-004-STARCELL",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [Nontrivial E]\nabbrev Dir (E : Type) [NormedAddCommGroup E] : Type := sphere (0 : E) 1\n\n/-- Polar coordinates `(z, t) ↦ t⁺ • z` as a homeomorphism `Cone (sphere 0 1) ≃ₜ E`. -/\ndef polarHomeomorph : Cone (Dir E) ≃ₜ E\n\n/-- `1` on directions in `W`, `0` elsewhere; upper semicontinuous for closed `W`. -/\ndef coneRadius (W : Set E) (z : Dir E) : ℝ\ntheorem coneRadius_usc {W : Set E} (hW : IsClosed W) : UpperSemicontinuous (coneRadius W)\n\ntheorem polar_image_closedStar_coneRadius {W : Set E} (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) :\n    polar '' closedStar (coneRadius W) = W ∩ closedBall (0 : E) 1\n\n/-- The standard cell of a closed cone is \"star-like\"-equivalent in `E`. -/\ndef standardCellChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) : StarLikeChart (W ∩ closedBall (0 : E) 1)\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- A flat `W`-cell: the image of the standard cell under an open embedding of `E`. -/\ndef IsFlatCellOf (W : Set E) (C : Set X) : Prop :=\n  ∃ φ : E → X, IsOpenEmbedding φ ∧ φ '' (W ∩ closedBall (0 : E) 1) = C\n\ntheorem IsFlatCellOf.nonempty_starLikeChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) {C : Set X} (hC : IsFlatCellOf W C) :\n    Nonempty (StarLikeChart C)\n\nabbrev E4 : Type := EuclideanSpace ℝ (Fin 4)\ndef plane : Set E4 := {x | x 2 = 0 ∧ x 3 = 0}\ndef IsFlatTwoCell (C : Set X) : Prop := IsFlatCellOf plane C\n\n/-- Flat 2-cells in a space with an `ℝ⁴`-chart are \"star-like\"-equivalent. -/\ntheorem IsFlatTwoCell.nonempty_starLikeChart {C : Set X} (hC : IsFlatTwoCell C) :\n    Nonempty (StarLikeChart C)\n",
       "mathematical_source": "Freedman 1982 §7 p. 417, Remark after Theorem 7.2 (the cone over S^{n-1} is R^n: 'Replacing the metric space Z by S^n in the definition below would recover the usual notion'), and §8 p. 428 (Theorem 7.2 applied to null families of flat 2-cells). Flatness = image of the standard cell W ∩ closedBall 0 1 under an open embedding of the whole model space E (the collared convention of the canonical HasFlatCellNeighborhoods); no equivalence with general tameness is claimed. Consumers: CL-004 §8 Step 2 via shrinkable_of_countableNull_of_starLike (CL-003-STARLIKE) with IsFlatTwoCell.nonempty_starLikeChart.",
@@ -446048,6 +446048,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T07:36:44.051596+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Assembled integration kernel gate failed",
+          "at": "2026-10-18T07:37:12.919033+00:00"
         }
       ],
       "intake": {
@@ -446076,7 +446082,7 @@
         "inbox_blob": "dd0a2513c78686e2c94eb04696521b4679dab45e",
         "receipt_key": "78a6e3676c1898ea2523a2e48eb78b557841da8a4988a61d718427f8faef677f"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Assembled integration kernel gate failed",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "53a228d4195c6f0b3c0727eb7ed0d5e011821ac5",
@@ -446096,7 +446102,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T07:36:44.051570+00:00",
+      "updated_at": "2026-10-18T07:37:12.919006+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -467911,6 +467917,14 @@
       "acceptance": {
         "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-004-STARCELL-16edf329f3ee467180d1896d38da26ca.json",
         "sha256": "366480b992914bf54110bd0a89acb661527b2bc0a4fe4f322d27924e05722894"
+      },
+      "union_validation": {
+        "schema": "proof-orchestrator/lean-gate/v1",
+        "status": "FAIL",
+        "candidate_sha": "44e21d1f82c951f1948c56dcc40dc9244551b231",
+        "errors": [
+          "Resource budget: retained verification worktree limit reached; preserve all evidence"
+        ]
       }
     },
     "DIAG-CX101-CLOSED-PACKAGE": {
@@ -469377,7 +469391,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T07:36:44.115439+00:00",
+  "updated_at": "2026-10-18T07:37:12.919155+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
