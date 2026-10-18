@@ -156045,8 +156045,15 @@
       "created": "2026-10-18T05:14:21.984172+00:00",
       "candidate_sha": "41d36531cb04d9ea60978fd9f4761e921e773585",
       "start_head": "36c19dc2aca48f334bbfe4ac05e185327f394946",
-      "deadline": 1792301722.0360188,
-      "pid": 41913
+      "deadline": 1792302326.707235,
+      "startup_recovery_count": 1,
+      "startup_recovery": {
+        "at": "2026-10-18T05:24:26.707043+00:00",
+        "reason": "Known pre-model PID-publication race fixed by 09ddc30c; no model call or source writes occurred",
+        "previous_pid": 41913,
+        "previous_deadline": 1792301722.0360188,
+        "runner_log_sha256": "aa526c3b8a4e7b76f3109e5492f14c9f57d560b3d7e6d963b839827598bd1541"
+      }
     },
     "CHECK-SEAM-diagnostic-00d4560531": {
       "id": "CHECK-SEAM-diagnostic-00d4560531",
@@ -156060,8 +156067,15 @@
       "created": "2026-10-18T05:15:42.932611+00:00",
       "candidate_sha": null,
       "start_head": "0a1e2e253ee1d91e99c77b40dcbe3a9259ad0005",
-      "deadline": 1792301802.9778051,
-      "pid": 42259
+      "deadline": 1792302326.707786,
+      "startup_recovery_count": 1,
+      "startup_recovery": {
+        "at": "2026-10-18T05:24:26.707781+00:00",
+        "reason": "Known pre-model PID-publication race fixed by 09ddc30c; no model call or source writes occurred",
+        "previous_pid": 42259,
+        "previous_deadline": 1792301802.9778051,
+        "runner_log_sha256": "65a1f407e1466e104ed66748be4f627e9c6bb7bdaf49dbaf5ba14e8d40de0cd6"
+      }
     },
     "CHECK-INITIAL-PATCH-diagnostic-fd7938ba52": {
       "id": "CHECK-INITIAL-PATCH-diagnostic-fd7938ba52",
@@ -156075,8 +156089,15 @@
       "created": "2026-10-18T05:17:57.799397+00:00",
       "candidate_sha": null,
       "start_head": "553c3c0eb4367a2e53e1a8c41853dab9534ca931",
-      "deadline": 1792301937.809815,
-      "pid": 42764
+      "deadline": 1792302326.70812,
+      "startup_recovery_count": 1,
+      "startup_recovery": {
+        "at": "2026-10-18T05:24:26.708116+00:00",
+        "reason": "Known pre-model PID-publication race fixed by 09ddc30c; no model call or source writes occurred",
+        "previous_pid": 42764,
+        "previous_deadline": 1792301937.809815,
+        "runner_log_sha256": "65a1f407e1466e104ed66748be4f627e9c6bb7bdaf49dbaf5ba14e8d40de0cd6"
+      }
     }
   },
   "workers": {
@@ -156656,6 +156677,27 @@
       "job": "CHECK-INITIAL-PATCH-diagnostic-fd7938ba52",
       "agent": "codex",
       "job_kind": "diagnostic"
+    },
+    {
+      "at": "2026-10-18T05:24:26.707681+00:00",
+      "kind": "pre_model_startup_recovery",
+      "job": "CL-003-review-a26fae223d",
+      "task": "CL-003",
+      "count": 1
+    },
+    {
+      "at": "2026-10-18T05:24:26.708029+00:00",
+      "kind": "pre_model_startup_recovery",
+      "job": "CHECK-SEAM-diagnostic-00d4560531",
+      "task": "CHECK-SEAM",
+      "count": 1
+    },
+    {
+      "at": "2026-10-18T05:24:26.708330+00:00",
+      "kind": "pre_model_startup_recovery",
+      "job": "CHECK-INITIAL-PATCH-diagnostic-fd7938ba52",
+      "task": "CHECK-INITIAL-PATCH",
+      "count": 1
     }
   ],
   "milestones": [
@@ -156756,7 +156798,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:17:58.017696+00:00",
+  "updated_at": "2026-10-18T05:24:26.708333+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
