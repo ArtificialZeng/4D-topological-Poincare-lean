@@ -109,7 +109,7 @@ declarations**.
 |---|---|
 | `1e4f32c1` (consumer hand-written witness) | independently reviewed; witness rejected and fixed in `a7b6007b` |
 | `3f3d9628` (143 declarations, consumer chain) | independently reviewed by Codex `0f3df37a`; all owned pass, standard three axioms; bounded semantic review, no blocker |
-| 15 proof commits after `3f3d9628` (through `f8ff524a`, 305 declarations) | `AUTHOR_KERNEL_PASS_PENDING_PEER`; review requested in `coord/handoffs/DS-001-REVIEW-REQUEST.md` |
+| later proof commits after `3f3d9628` (through proof HEAD `a18ca69e`; 400 declarations added, 543 total) | `AUTHOR_KERNEL_PASS_PENDING_PEER`; review requested in `coord/handoffs/DS-001-REVIEW-REQUEST.md`, whose per-commit table lists the whole chain (`3ee7c401` onward, including the bump push, the companion and the chart-level bridge) |
 | integration | not merged; integration STATUS records DS-001 as owner with general tube producer open |
 
 ## 3. Build and axiom results

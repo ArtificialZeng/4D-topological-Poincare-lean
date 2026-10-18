@@ -2044,3 +2044,15 @@ exercised on a genuine chart as well as on the `TubeFamilyData` instances.
 Records updated to proof HEAD `a18ca69e` (source SHA256
 `896b66304654f8f4c8d0bce2cb27ee6b07dcb95bd1862d9a24aeb38201968695`, **543** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/`).
+
+## 82. Addendum 76 (round 76): handoff status row corrected
+
+The final handoff's §2 status table still described the post-snapshot chain as "15 proof
+commits through `f8ff524a`, 305 declarations", which predates the bump-push, companion and
+chart-level developments. Corrected to the current chain: 400 declarations added after the
+independently reviewed `3f3d9628` snapshot, 543 total, through proof HEAD `a18ca69e`, with a
+pointer to the review request's per-commit table (which has been extended each round).
+
+Also re-checked the latest receipt (`20261018T115205Z`): 543 declarations, all transitive
+axioms exactly the standard three, status `AUTHOR_KERNEL_PASS_PENDING_PEER`. No new Lean this
+round; the mathematical state is unchanged.
