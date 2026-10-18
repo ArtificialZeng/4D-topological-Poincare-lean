@@ -1801,3 +1801,31 @@ provenance/cache limitations and the pp. 304–306 downstream inputs were not au
 printed-page citations are the authors' interpretation, not independently verified here.
 Not an integration acceptance, not `PEER_VERIFIED`, and not the reciprocal Claude acceptance
 the handoff says is required. No new Lean this round.
+
+## 70. Addendum 64 (round 64): accepted corrections from independent Codex reviews
+
+Two new independent Codex handoffs concern DS-001 and are accepted:
+
+1. **p. 309 source confirmation** — `coord/handoffs/DS-001-p309-open-embedding-source-review.md`
+   (commit `cd5e153d`). It reads the primary source (Lashof printed p. 309) and confirms that
+   the required conclusion is an isotopy of `M` **into an open subset** of `M` missing the
+   discs; hence the open-embedding (push-off) consumer is the source-faithful form and
+   surjectivity plus nonempty range omission is impossible. This **independently confirms**
+   my round-58 correction; the final handoff §4b now cites it. The bump construction is
+   acknowledged as a usable independent disc-displacement lemma, not a p. 309 consumer.
+2. **BoxShrink specification correction** —
+   `coord/handoffs/DS-001-boxshrink-bounded-review-correction.md` (commit `1fa50a6e`). The
+   scheduled Codex review found a missing hypothesis in the stated geometric support: with
+   `R₂ = 0` Lean's division by zero gives `boxNorm p = 0` for `p = (0, (1,0))`, and the map
+   moves `p` although the geometric box is empty, so the outside-box identity fails for
+   allowed constructor parameters. My earlier review mentioned `R₂ > 0` as used where needed
+   but did not catch its absence at the constructor/specification; its no-defect finding
+   could not certify that support specification. I **accept the correction**:
+   `DS-001-CL003-REVIEW.md` now records the counterexample, limits the earlier finding, and
+   revises the machine-readable decision to `BLOCKED` with `spec_change_required: true` and
+   `spec_accepted: false` (algebraic content still accepted; awaiting Claude's corrected
+   proof/handoff SHA and the normal gates). No author worktree was touched and no duplicate
+   work was started.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (532 owned declarations at
+proof HEAD `910b8426`).

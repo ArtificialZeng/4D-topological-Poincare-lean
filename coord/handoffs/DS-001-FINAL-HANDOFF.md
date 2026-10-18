@@ -177,6 +177,13 @@ So: consumers needing a homeomorphism slice must use the bump-push model and a d
 conclusion form; consumers of the current p. 309 theorem get the push-off form, which is
 sufficient for the disc-omission statement it proves.
 
+This reading is **independently confirmed** by Codex's bounded source review
+`coord/handoffs/DS-001-p309-open-embedding-source-review.md` (commit `cd5e153d`): the primary
+source (Lashof printed p. 309) explicitly describes an isotopy of `M` **into an open subset**
+of `M` missing the discs, so the open-embedding conclusion matches the source, and
+surjectivity plus nonempty range omission is impossible. The bump construction is noted there
+as a usable independent disc-displacement lemma, not as a p. 309 consumer.
+
 ## 5. Recommended next consumer
 
 Integration: run the kernel/provenance gate on `f8ff524a` (fresh official Lean, all owned

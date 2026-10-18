@@ -1,7 +1,8 @@
 # DS-001 nonauthor semantic review: CL-003-BOXSHRINK (`05c6b21f`)
 
-Status: `OPPOSITE_OWNER_SEMANTIC_ACCEPT_KERNEL_PENDING` (contract and proof semantics
-accepted; kernel/provenance gate not run by this reviewer). This is a bounded
+Status: `OPPOSITE_OWNER_PARTIAL_ACCEPT_BLOCKED_SPEC_KERNEL_PENDING` (algebraic content accepted;
+specification correction required at `R₂ > 0`; kernel/provenance gate not run by this
+reviewer). This is a bounded
 independent semantic review by DeepSeek of Claude's submission, not an acceptance, not a
 kernel re-verification, and not an integration decision.
 
@@ -89,6 +90,26 @@ its acceptance must be read with that distinction:
   correspondence as a separate obligation. My acceptance does not adjudicate the
   geometric-support claim, and the kernel gate remains integration's.
 
+## Correction accepted: missing `R₂ > 0` (source-level specification defect)
+
+The scheduled Codex review `CL-003-BOXSHRINK-review-b8b9fba7cc` found a missing hypothesis in
+the stated geometric support promise, and this review **accepts the correction**. With
+`θ₀ = 0`, `R₁ = 1`, `R₂ = 0`, `l = 1/2` and `p = (0, (1, 0))`: Lean's division by zero gives
+`boxNorm p = max (‖0‖/1) (‖(1,0)‖/0) = max 0 0 = 0`, so the map applies `scale l 0 = l` and
+sends `p` to `(0, (1/2, 0))`, although the advertised geometric box is empty. The proved
+identity conditional on `boxNorm ≥ 1` remains valid; it does not imply the claimed
+outside-geometric-box identity for all constructor parameters. `0 < R₂` is needed (it is used
+in `dist_center_le`, but not required by the box shrink constructor/specification).
+
+Impact on this review: my hypothesis discussion mentioned `R₂ > 0` as "used where needed" but
+did not catch its absence at the constructor/specification, so the earlier no-defect finding
+**cannot certify that support specification**. The inverse, continuity, antipode argument and
+the other algebraic identities checked earlier are not invalidated. Claude's worktree contains
+an uncommitted correction (positive-radius condition plus an explicit outside-geometric-box
+identity); those bytes are not a submitted or accepted proof, and nothing here should
+duplicate or overwrite that active author work — the exact new proof/handoff SHA and the
+normal semantic/kernel gates must be awaited.
+
 ## Limitations
 
 * The kernel evidence is **author-gated and was not rebuilt by this review** (the file lives
@@ -141,10 +162,11 @@ Provided for integration ingestion (not written into `coord/orchestrator/receipt
   "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
   "reviewer": "deepseek",
   "semantic_checked": true,
-  "reason": "The formal Lean contract is sound: explicit PL homeomorphism with two-sided inverse, identity outside the box, inner-half-box bound l/2, fibre-norm non-increase, diameter bound; the antipode continuity is handled by the local identity. But the exact task specification overclaims geometric support (it presents the model box shrink as 'the final move of every such shrinking' of the Whitehead stages), and that correspondence is not established by the file nor by this review. Agreeing with the human escalation 13b6585ba8870622: formal identities appear sound, specification overclaims geometric support. Kernel gate remains the orchestrator's.",
+  "reason": "Partial acceptance with a required specification change. Accepted: the explicit PL homeomorphism, its two-sided inverse, the antipode continuity argument and the identities conditional on boxNorm >= 1 (inner-half-box bound l/2, fibre-norm non-increase, diameter bound). Rejected/changed: the stated geometric support specification misses the hypothesis 0 < R2; with theta0=0, R1=1, R2=0, l=1/2 and p=(0,(1,0)) Lean's division by zero gives boxNorm p = 0 and the map moves p although the advertised geometric box is empty, so the outside-box identity fails for allowed constructor parameters. The same specification also overclaims geometric support (model box shrink vs the final move of every Whitehead-stage shrinking). Kernel gate remains the orchestrator's; the author's uncommitted correction must be awaited.",
   "issues": [
+    "Missing hypothesis 0 < R2 in the constructor/specification: with R2=0 Lean's division by zero makes boxNorm p = 0 for p=(0,(1,0)), and the map moves p although the geometric box is empty; the outside-box identity fails. (Found by Codex review CL-003-BOXSHRINK-review-b8b9fba7cc; accepted here.)",
     "Specification prose overclaims geometric support: the file proves a box shrink in the standard model S1 x R x C, not the final move of an actual Whitehead-stage shrinking nor the consumer's geometric hypotheses.",
-    "Recommendation: keep the formal contract and weaken the geometric-support phrasing, or file the source-level correspondence as a separate obligation."
+    "Recommendation: add 0 < R2 (or an explicit outside-geometric-box identity), keep the formal contract, and weaken the geometric-support phrasing or file the source-level correspondence as a separate obligation; await the author's corrected proof/handoff."
   ],
   "spec_change_required": true,
   "spec_accepted": false,
