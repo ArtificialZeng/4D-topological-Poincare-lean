@@ -1205,6 +1205,79 @@ theorem model_p309_companion (k : ℕ) :
   · intro i j hij
     exact absurd (Subsingleton.elim i j) hij
 
+/-- **The positive-part shear** of the ambient model: translate the transverse coordinate by
+`-(max 0 x₁) • v`.  It is the identity on the incoming negative half-space `{x₁ ≤ 0}` and a
+nondegenerate shear on the positive part.  This is the concrete transition/collar map for the
+ambient elbow/transition construction (Codex's "positive-part shear preserves an entire
+incoming negative halfspace"). -/
+def positiveShear (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun p => (p.1, p.2 - (max 0 p.1) • v)
+
+/-- The inverse shear. -/
+def positiveShearInv (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun p => (p.1, p.2 + (max 0 p.1) • v)
+
+theorem continuous_positiveShear (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    Continuous (positiveShear k v) := by
+  apply Continuous.prodMk
+  · exact continuous_fst
+  · exact continuous_snd.sub ((continuous_const.max continuous_fst).smul continuous_const)
+
+theorem continuous_positiveShearInv (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    Continuous (positiveShearInv k v) := by
+  apply Continuous.prodMk
+  · exact continuous_fst
+  · exact continuous_snd.add ((continuous_const.max continuous_fst).smul continuous_const)
+
+/-- The positive-part shear is a homeomorphism of the ambient model. -/
+noncomputable def positiveShearHomeomorph (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) where
+  toFun := positiveShear k v
+  invFun := positiveShearInv k v
+  left_inv := by
+    intro p
+    simp only [positiveShear, positiveShearInv, Prod.mk.injEq, true_and]
+    rw [sub_add_cancel]
+  right_inv := by
+    intro p
+    simp only [positiveShear, positiveShearInv, Prod.mk.injEq, true_and]
+    rw [add_sub_cancel_right]
+  continuous_toFun := continuous_positiveShear k v
+  continuous_invFun := continuous_positiveShearInv k v
+
+/-- The shear fixes the entire incoming negative half-space pointwise. -/
+theorem positiveShear_fixes_nonpos (k : ℕ) (v : EuclideanSpace ℝ (Fin k))
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ 0) :
+    positiveShear k v p = p := by
+  simp only [positiveShear, Prod.mk.injEq, true_and]
+  rw [max_eq_left hp, zero_smul, sub_zero]
+
+/-- The shear preserves the incoming negative half-space as a set. -/
+theorem positiveShear_image_nonpos (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    positiveShear k v '' {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} := by
+  ext q
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    simpa [positiveShear] using hp
+  · intro hq
+    refine ⟨q, hq, ?_⟩
+    exact positiveShear_fixes_nonpos k v hq
+
+/-- The shear preserves the closed half-space tube. -/
+theorem positiveShear_image_HalfSpace (k : ℕ) (v : EuclideanSpace ℝ (Fin k)) :
+    positiveShear k v '' HalfSpace k = HalfSpace k := by
+  ext q
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    simpa [positiveShear, HalfSpace] using hp
+  · intro hq
+    refine ⟨positiveShearInv k v q, ?_, ?_⟩
+    · simpa [positiveShearInv, HalfSpace] using hq
+    · simp [positiveShear, positiveShearInv]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

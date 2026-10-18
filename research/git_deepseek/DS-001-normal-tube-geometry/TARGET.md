@@ -84,6 +84,15 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Transition/collar map compiled (Codex takeover response).**  `positiveShear`: the ambient
+model homeomorphism `(x₁, x₂) ↦ (x₁, x₂ - (max 0 x₁) • v)` (with `positiveShearInv`,
+`positiveShearHomeomorph`), which fixes the **entire incoming negative half-space**
+`{x₁ ≤ 0}` pointwise (`positiveShear_fixes_nonpos`) and preserves the closed half-space tube
+(`positiveShear_image_HalfSpace`) and the negative half-space (`positiveShear_image_nonpos`).
+This is the concrete transition/collar map for the ambient elbow/transition construction (the
+positive-part shear that preserves an incoming negative half-space), not another generic
+wrapper.
+
 **End-to-end model instance compiled (non-vacuity of the whole chain).**  In the model case
 `M = ℝ × ℝ^k`, the identity ambient chart with the axis ray is a `RegularRayChart`; the
 reserved hypothesis `RayStraighteningExists` holds; the conditional producer yields a
