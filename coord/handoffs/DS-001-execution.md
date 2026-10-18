@@ -591,3 +591,53 @@ Option (a) is a property of the model push, not of the conclusion, so it is legi
 it must be proved for `pushφ` before being used, not merely assumed. This is the precise
 remaining obligation; the conjugation remains off the critical path (the p. 308 producer can
 supply the per-tube push directly).
+
+## 18. Addendum 12 (round 12): conjugation complete
+
+Commit **`3cb99a1c`** completes the conjugation chain:
+
+* `isOpen_tubePush_image_interior`: the conjugated push is an open map on `interior T`.
+  The `e`-image of an open `S ⊆ interior T` is ambient-open (`isOpen_image_e_of_isOpen`;
+  this **resolves the “H-restriction gap” of addendum 11** — no openness of `Φ_H` is
+  needed), `Φ t` of it is ambient-open by `hΦemb`, and `e.symm` brings it back open in
+  `T` and inside `interior T`. The element chase identifies this set with `F '' S`.
+* `tubePush_isOpenEmbedding`: at each time the conjugated push is an open embedding
+  (continuity + injectivity + the interior open map + the frontier local identity).
+* `exists_tube_push_of_model_push`: the per-tube push satisfies **exactly** the hypotheses
+  of `exists_simultaneous_isotopy`:
+  `Continuous (Function.uncurry F)`, `∀ t, IsOpenEmbedding (F t)`, `F 0 = id`,
+  `∀ t x, x ∉ T → F t x = x`, `∀ t {x}, x ∈ T → F t x ∈ T`, `Disjoint (range (F 1)) D`.
+
+Inputs: `T` closed; `e : T ≃ₜ ↥(HalfSpace k)`; `hD : D ⊆ T`;
+`e '' (T ∩ D) = modelDisc`; `InteriorMatching e`; and the model push with
+`hΦcont`, `hΦmap : 0 ≤ p.1 → 0 ≤ (Φ t p).1`, `hΦfix : p.1 < 1/2 → Φ t p = p`,
+`hfixfront`, `hΦemb`, `hΦ0 : Φ 0 = id`, `hΦint : 0 < p.1 → 0 < (Φ t p).1`, and
+`hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)`.
+
+Verification: official Lean 4.35.0, exit 0; **92** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `c5dc7be2c15f092cb86b15e59f299ef18e670de194bed7215a8b3dc4df6ccb2c`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102535Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (this is **not** covered by the earlier nonauthor review,
+which froze `1e4f32c1`).
+
+**Conditional p. 309 chain, now closed end-to-end:**
+
+```
+p.308 geometric producer (MISSING)
+  → exists_tube_push_of_model_push (PROVED, 3cb99a1c)
+  → exists_simultaneous_isotopy (PROVED, independently reviewed at 1e4f32c1)
+  → global isotopy through open embeddings omitting the union of discs.
+```
+
+**Remaining honest obligations.**
+
+1. The p. 308 producer: locally finite, pairwise disjoint closed tubes with tube
+   homeomorphisms `e`, disc matching, interior matching and the model push data. This is
+   the real geometric gap and the critical path.
+2. For the concrete axial compression, `exists_halfspace_push` supplies `hΦcont`,
+   `hΦ0`, `hΦemb`, the `≤ 1/4` fixed region and `hΦdisc`; the new theorem additionally
+   needs `hΦint : 0 < p.1 → 0 < (pushφ ε t p).1` and the `< 1/2` restatement of the fixed
+   region (both true for the compression, the first by the formula, the second because
+   `≤ 1/4 < 1/2`). These are small concrete lemmas, not new mathematics.
+3. No peer review, integration or public submission of the new theorem; the original
+   Freedman theorem remains unproved.

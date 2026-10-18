@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**The conjugation is complete (commits `994e6d17`, `TBD`).**
+**The conjugation is complete (commits `994e6d17`, `3cb99a1c`).**
 `isOpen_tubePush_image_interior` proves the interior open-map (the `e`-image of an open
 `S ⊆ interior T` is ambient-open, `Φ t` of it is ambient-open, and `e.symm` brings it back
 open in `T` and inside `interior T`); `tubePush_isOpenEmbedding` assembles continuity,
