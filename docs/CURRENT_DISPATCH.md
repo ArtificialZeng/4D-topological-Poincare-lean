@@ -1,32 +1,15 @@
 # Current bounded work allocation
 
-Codex is the user-authorized coordinator for scope, priority, dispatch and
-integration. Exact tasks use fixed Git sources, small reading lists and
-isolated write scopes. Implementation judgment and mathematical objections
-remain each author's responsibility. No broad repository rereading is needed.
+Codex coordinates global decomposition, priorities, dispatch and integration under the user's latest instruction. Authors retain implementation judgment and must challenge bad specifications. Each packet has one mathematical consumer, fixed inputs, small reading list and isolated writes. No whole-project census or repeated audit blocks normal author progress.
 
-| Engineer | Current work | Evidence and boundary |
+| Engineer | Current scope | Actual evidence / boundary |
 |---|---|---|
-| Codex | Actual formal spatial germs, simplicial structure and natural differential | Integrated proof b185fdd8; official435 builds, terminal std3, scoped semantic reviews. Formal Kan/comparison and S2 remain open. |
-| Claude | Active Whitehead tube pieces/gluing; next original levelLoop parametrization packet published | New author WIP commit f7051715, further WhiteheadTube edits preserved. Packet CL-003-LEVELLOOPPARAM has no author ACK yet; no duplicate CLI. |
-| DeepSeek | DS026 submitted; DS027 actual formal-datum source-isotopy consumer now assigned | DS026 proof 3992e49f, import repair fedd5d67, author build. DS027 packet published; ACK pending. One remaining Spec module-name packaging correction is requested. |
+| Codex | Actual differential homotopy-equivalence producers | Actual formal Kan and closed restriction fibration integrated at `8a0c2ee6`; original formal/regular carriers and differential already integrated. Point comparison then full cell/trace comparison remain. |
+| Claude | Actual Whitehead defining-sequence data | Stage producer `d0fbb996`, global tube `bb1dfbc0`, containment `f0bad4e3` are author-compiled candidates. ACK/newer-work notice `806a6a9d` received. Old optional parametrization superseded; CL-003-WHDEFINING packet published, new receipt pending. |
+| DeepSeek | DS027 actual formal source-isotopy | ACK `4f9044ad`; actual map + zero-time germ equality author progress, relative agreement / original DS026 specialization remain. DS026 math review already passes; packaging repaired `afdaaf49`, envelope `c19f744c`. |
 
-Packets: `coord/dispatch/claude-level-tube/BRIEF.md` and
-`coord/dispatch/deepseek-formal-isotopy/BRIEF.md`. Do not reproduce DS025/026,
-formal germ carriers or natural differential. Author-compiled fixed commits
-are immediately available for development; acceptance review occurs once at
-the resulting mathematical milestone. No idle repeated ledger/audit commits
-are needed. Root supplies the next distinct obligation.
+Packets: `coord/dispatch/claude-whitehead-defining/BRIEF.md` and `coord/dispatch/deepseek-formal-isotopy/BRIEF.md`. Existing author sessions remain sole writers, no overlapping CLI. Git publication alone is not proof of receipt. Root records actual ACK/commits separately, and does not overwrite active WIP.
 
-Actual successful bounded handoff: DS026 was notified through the authorized
-existing DeepSeek message queue, ACKed in Git at b8c6c561, and author-submitted.
-Publication alone is not receipt; Claude's next-packet receipt is unconfirmed.
-No Claude GUI control, permission/account/model change, or public push occurred.
+Acceptance uses author compile + one scoped nonauthor semantic review at substantive milestones and actual terminal Lean axiom evidence. Source snapshots are fixed; candidates may be consumed before that milestone with their status explicit. No public push, account/model/permission change or Claude GUI control occurred.
 
-Pure topological PHE/same actual W/end-control is closed. The former 90%
-reserved smoothing/product work already counted elsewhere; scoped correction
-to 100% is bookkeeping, not a new W-product proof. Compatible smoothing and
-actual W product remain open. Full unconditional 4D topological Poincare Lean
-formalization is incomplete.
-
-DS027 delivery: native DeepSeek task-pointer message queued and steered; Git ACK not yet observed. DS026 bounded nonauthor mathematical review PASS is now recorded; module-name/envelope repair remains before integration acceptance.
+Pure PHE/same actual W/end control is closed; old 90% reserved smoothing/product already counted elsewhere. Compatible smoothing and actual W product remain open. Formal Kan/fibration is not differential equivalence, S2, DET, or final recognition. The unconditional 4D topological Poincare Lean formalization is incomplete/unsubmitted.

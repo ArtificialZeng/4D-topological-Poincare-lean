@@ -224,3 +224,7 @@ JSON 没有递归展开外部 Mathlib/reference 的 import 图，也没有声称
 ## 9. 当前资源分配补充
 
 最新用户指令由 Codex 继续承担主控集成及更多实质证明，实现多个互不冲突的 Codex 模块并行。上文主线是数学接口分工，不再表示 50/50 工作量配额；Claude 的研究设计独立性保留。日常 Claude CLI 使用已实测的 Opus 5.5，Fable 5.1 仅用于关键几何/路线争议及高价值检查，不按时间自动复核。正式成果仍须 Git 提交、精确陈述、实际 kernel/axiom 证据及非作者审查。
+
+## Closed formal horn dependencies — 2026-10-19
+
+Actual formal spatial germs → finite closed face assembly → whole-horn extension → Kan and closed-X restriction fibration are now proved at `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe`. M metrizable for restriction; K arbitrary. Source freeze and scoped semantic/kernel evidence: `coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json`. Horizontal differential homotopy equivalences and full original theorem remain open.

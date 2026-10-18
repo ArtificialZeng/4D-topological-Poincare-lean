@@ -195,3 +195,7 @@ review reuses author compilation and discloses older-prerequisite authorship.
 Formal Kan/fibrations and horizontal homotopy equivalences remain open, so
 this is not full B/S2. DeepSeek DS026 author candidate 3992e49f separately
 produces original shell ambient isotopy; milestone acceptance remains pending.
+
+## Actual formal Kan/fibration milestone — 2026-10-19
+
+Actual formal spatial germs → finite closed face assembly → whole-horn extension → Kan and closed-X restriction fibration are now proved at `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe`. M metrizable for restriction; K arbitrary. Source freeze and scoped semantic/kernel evidence: `coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json`. Horizontal differential homotopy equivalences and full original theorem remain open.
