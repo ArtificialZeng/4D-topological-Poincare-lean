@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Remaining-gap staging note and axis-aligned tube geometry (commit `PLACEHOLDER8`).**  `GAP.md`
+**Remaining-gap staging note and axis-aligned tube geometry (commit `2524c946`).**  `GAP.md`
 isolates the single remaining mathematical obligation (the p. 308 single-tube existence with
 tail-avoidance), records why the obvious shortcuts fail (no global chart; a tube starting in
 `K n` cannot avoid `K n`; at most two disjoint half-space slabs; local finiteness is asserted,

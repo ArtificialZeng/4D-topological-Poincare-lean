@@ -976,3 +976,30 @@ commit `dc231936`), no semantic defect identified.
 Remaining mathematical gap unchanged: the single-tube general-position existence step of
 p. 308 (tube with tail avoiding the exhaustion, coordinate and matching data). No acceptance,
 integration or original-theorem claim is inferred.
+
+## 31. Addendum 25 (round 25): remaining-gap staging note and axis-aligned geometry
+
+Commit **`2524c946`** adds:
+
+* `research/git_deepseek/DS-001-proper-tubes/GAP.md`, a precise staging of the single
+  remaining obligation: the p. 308 single-tube existence with tail avoidance. It records why
+  the shortcuts fail (no global chart since a chart-local tube is not closed in the ambient
+  manifold; a tube starting in `K n` cannot avoid `K n`; at most two disjoint half-space
+  slabs in the slab model; local finiteness is asserted in the source, not automatic), stages
+  the work as L1 (Euclidean compact obstacle via the nearest-point/supporting-hyperplane
+  argument and orthonormal coordinates), L2 (axis-aligned version), L3 (tube data ⇒ contract
+  entry), L4 (general-position proper ray/tube in a 4-manifold), and anchors the literature
+  (Lashof pp. 307–309, 313–314).
+* Two compiled elementary lemmas: `ball_subset_slab` (a ball lies in a slab when centre plus
+  radius stays below the boundary) and `slab_disjoint_of_subset` (a slab avoids an obstacle
+  lying strictly beyond it). These are L2 and, with the compiled slab data and half-space
+  coordinates, give the axis-aligned Euclidean tube geometry.
+
+Verification: official Lean 4.35.0, exit 0; **204** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `befb0fe92557e9bf3013466e883016402894dda6e18be88162a847fef64d1b90`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104714Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (the two new lemmas are after the reviewed `3f3d9628`
+snapshot).
+
+Remaining: L1 (general Euclidean compact-obstacle tube, orthonormal-coordinate cost) and L4
+(the research-level general-position/tubular-neighbourhood step in a 4-manifold).
