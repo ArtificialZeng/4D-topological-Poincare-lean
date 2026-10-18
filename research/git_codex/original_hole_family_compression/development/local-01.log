@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_hole_family_compression/LocalOriginalBallCompression.lean:102:15: error: Application type mismatch: The argument
+  x
+has type
+  M
+of sort `Type u_1` but is expected to have type
+  E4
+of sort `Type` in the application
+  hvalue x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_hole_family_compression/LocalOriginalBallCompression.lean:102:53: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+c : OpenPartialHomeomorph E4 M
+hc : closedBall 0 2 ⊆ c.source
+W : Set M
+hW : IsOpen[inst✝¹] W
+hcenter : ↑c 0 ∈ W
+h0 : 0 ∈ c.source
+r : ℝ
+hr : r > 0
+hball : ball 0 r ⊆ c.source ∩ ↑c ⁻¹' W
+ε : ℝ := min (r / 2) (1 / 2)
+hε : 0 < ε
+hε1 : ε < 1
+hεr : ε < r
+e : E4 ≃ₜ E4
+he0 : ∀ (x : E4), ‖x‖ ≤ ε / 2 → e x = x
+hesmall : MapsTo (⇑e) (closedBall 0 1) (ball 0 ε)
+heout : ∀ (x : E4), 3 / 2 ≤ ‖x‖ → e x = x
+efix : ∀ x ∉ c.source, e x = x
+hinv : ∀ (x : E4), x ∈ c.source ↔ e x ∈ c.source
+es : ↑c.source ≃ₜ ↑c.source := e.subtype hinv
+j : ↑c.source → M := fun x => ↑c ↑x
+hj : IsOpenEmbedding j
+K : Set ↑c.source := Subtype.val ⁻¹' closedBall 0 (3 / 2)
+hKimage : Subtype.val '' K = closedBall 0 (3 / 2)
+hK : IsCompact K
+hKfix : ∀ x ∉ K, es x = x
+H : M ≃ₜ M
+hH : ∀ (y : ↑c.source), H (j y) = j (es y)
+hHout : ∀ x ∉ j '' K, H x = x
+right✝ : ∀ (s : Set ↑c.source), ⇑H '' j '' s = j '' ⇑es '' s
+hvalue : ∀ x ∈ c.source, H (↑c x) = ↑c (e x)
+hout : ∀ x ∉ ↑c '' ball 0 2, H x = x
+x : M
+hx : x ∈ ↑c '' closedBall 0 1
+⊢ ?m.728 ≤ 2

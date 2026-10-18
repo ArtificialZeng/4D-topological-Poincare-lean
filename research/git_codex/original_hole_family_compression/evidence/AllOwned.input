@@ -1,0 +1,57 @@
+import OriginalHoleFamilyCompression
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`DifferentialGeometry.Topology.ClosedBall.RadialCompression, `LocalOriginalBallCompression, `OriginalHoleFamilyCompression]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let m := env.header.moduleNames[idx]!
+  if targets.contains m then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{m}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if targets.contains env.header.moduleNames[i.toNat]! then indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Native declaration coverage mismatch"
+ liftIO <| IO.println s!"COVERAGE\t{stored.size}\t{indexed.size}"
+open Set Metric Topology OriginalHoleFamilyCompression
+#check exists_local_original_ball_compression
+#check exists_locallyFinite_original_ball_compression
+#print axioms exists_locallyFinite_original_ball_compression
+example {M ι : Type*} [TopologicalSpace M] [T2Space M]
+ (c : ι → OpenPartialHomeomorph E4 M)
+ (hc : ∀ i, closedBall (0:E4) 2 ⊆ (c i).source)
+ (hsep : Pairwise (fun i j => Disjoint (c i '' closedBall (0:E4) 2) (c j '' closedBall (0:E4) 2)))
+ (hLF : LocallyFinite (fun i => c i '' closedBall (0:E4) 2))
+ (W : ι → Set M) (hW : ∀ i, IsOpen (W i)) (hcenter : ∀ i, c i 0 ∈ W i) :
+ ∃ H : M ≃ₜ M, (∀ i, H '' (c i '' closedBall (0:E4) 1) ⊆ W i) ∧
+ (∀ i, H (c i 0)=c i 0) ∧ (∀ i, H '' (c i '' closedBall (0:E4) 2)=c i '' closedBall (0:E4) 2) ∧
+ (∀ x, x ∉ ⋃ i, c i '' closedBall (0:E4) 2 → H x=x) :=
+ exists_locallyFinite_original_ball_compression c hc hsep hLF W hW hcenter
+example {M : Type*} [TopologicalSpace M] [T2Space M] : ∃ H : M ≃ₜ M, ∀ x, H x=x := by
+ obtain ⟨H, _, _, _, he⟩ := exists_locallyFinite_original_ball_compression
+  (M:=M) (ι:=Empty) (fun i => i.elim) (fun i => i.elim) (fun i => i.elim)
+  (locallyFinite_of_finite _) (fun i => i.elim) (fun i => i.elim) (fun i => i.elim)
+ exact ⟨H, fun x => he x (by simp)⟩
+example : ∃ H : E4 ≃ₜ E4, H 0=0 ∧ H ≠ Homeomorph.refl E4 := by
+ obtain ⟨H, hs, hc, _⟩ := singleton_whole_ball_calibration
+ refine ⟨H, hc, ?_⟩
+ intro h
+ let x : E4 := EuclideanSpace.single 0 (1:ℝ)
+ have hn : ‖x‖ = 1 := by simp [x]
+ have hx : x ∈ closedBall (0:E4) 1 := by rw [mem_closedBall_zero_iff, hn]
+ have hb := hs (mem_image_of_mem H hx)
+ have hbad : (1:ℝ) < 1/4 := by simpa [h, hn] using hb
+ norm_num at hbad
