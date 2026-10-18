@@ -475,3 +475,49 @@ Verification: official Lean 4.35.0, exit 0; **86** owned declarations, all with 
 Then `IsOpenMap F` follows by the pointwise criterion, and `IsOpenEmbedding` from
 `IsOpenEmbedding.of_continuous_injective_isOpenMap` with `tubePush_continuous` and
 `tubePush_injective`.
+
+## 15. Addendum 9 (round 9): frontier local identity
+
+Commit **`7a1dfe73`** proves
+
+```lean
+lemma LashofTubeAssembly.tubePush_eventuallyEq_id_of_frontier
+    ... (hx : x ∈ frontier T) (t) :
+    ∀ᶠ y in 𝓝 x, tubePush e Φ hΦmap t y = y
+```
+
+At a frontier point the conjugated push is *locally* the identity, not merely pointwise. The
+proof pulls back the open fixed region `{p : ↥H | p.1 < 1/2}` under `e`: since `e` is
+continuous, the preimage is open in `T`, hence (by `isOpen_induced_iff`) is `W ∩ T` for an
+ambient open `W`; on `W` the map is the identity — frontier points are fixed by
+`hfixfront`/`hΦfix`, points outside `T` by definition. This is the frontier half of the
+open-embedding proof.
+
+Verification: official Lean 4.35.0, exit 0; **87** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256 `eb861c9aabfd653dcfff5012e365e38bdc35de299fef69b223254e284c70962f`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101719Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**The single remaining conjugation piece is the interior open-map.** For `S = U ∩ interior T`
+(open, contained in `T`), show `F '' S` is open in `M`. The chain is:
+1. `E := Subtype.val '' (e '' (Subtype.val ⁻¹' S))` is ambient-open (the `e`-image is open in
+   `H` and contained in `interior H`, which is ambient-open) and `E ⊆ interior H`;
+2. `Φ t '' E` is ambient-open (`hΦemb`) and contained in `interior H` (`hΦint`), hence
+   open in `H`;
+3. `e.symm` of it lies in `T`, is open in `T` and contained in `interior T`
+   (`InteriorMatching`), hence its ambient coercion is open;
+4. this ambient set equals `F '' S` (element chase through `e`, `Φ t`, `e.symm`).
+The bookkeeping is the only obstacle; one convenient packaging is a restricted homeomorphism
+`intHomeomorph : ↥(interior T) ≃ₜ ↥(interior H)` built from `e` and `InteriorMatching`, then
+`F` on `interior T` is `intHomeomorph.symm ∘ (Φ t restricted) ∘ intHomeomorph`, a composition
+of a homeomorphism and an open embedding. After that, `IsOpenMap F` follows pointwise using
+`tubePush_eventuallyEq_id_of_frontier` (frontier), `Tᶜ` (outside) and the interior open-map,
+and `IsOpenEmbedding` from `IsOpenEmbedding.of_continuous_injective_isOpenMap`.
+
+**Alternative route worth considering for the project.** The abstract conjugation is a
+convenience: the actual p. 308 geometric construction produces the tube together with its
+per-tube push, and that push is an open embedding of `M` by its geometric nature (a
+self-embedding of the tube fixed on the boundary). If the producer supplies the per-tube
+push directly — as the compiled consumer `exists_simultaneous_isotopy` expects — then the
+conjugation is not on the critical path at all. The critical path remains the p. 308 tube
+producer.
