@@ -3096,3 +3096,12 @@ Proof commit `cd42e0d2` (source SHA256
 with the universal corridor, giving a tube family — non-vacuity beyond the straight ray.
 Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140423Z/` (350 owned
 declarations, standard three axioms).
+
+## 166. Addendum 160 (round 159): fresh DS-005 chain verification
+
+Recompiled the committed DS-005 chain (`DS005.lean → Concrete.lean → TubeBridge.lean`) from
+scratch in dependency order against the exact development environment: 3 owned declarations,
+standard three axioms, receipt `coord/milestones/DS-005-CHAIN-VERIFY/20261018T140521Z`.  This is
+a reproducibility check of the committed deliverables (public theorem + concrete instance +
+stage step), not an acceptance; the only external object remains Codex's pending-audit
+`NewmanTheorem`.
