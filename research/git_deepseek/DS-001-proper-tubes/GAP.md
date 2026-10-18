@@ -99,6 +99,15 @@ compiled (`bumpPush`, `bumpPushHalfSpaceHomeomorph`), but it serves an ambient-i
 conclusion of a different form (image of the discs vs union of tubes), not this one. The
 earlier "limitation" framing is corrected in `DS-001-FINAL-HANDOFF.md` §4b.
 
+## Task proposal
+
+The remaining producer obligation is written as an actionable task proposal in
+`coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md` (specification only; the integration may
+register it). It states the exact target (`ChartFamilyData M 3 ι`), the already-compiled
+consumer, the required geometric inputs (CX109 proper rays, general position, locally flat
+product charts, discs), the compiled non-vacuity shapes, and a bounded decomposition whose
+first two steps are formal.
+
 ## What is already compiled and usable
 
 - `TubeFamilyData` (contract), `lashof_p309_reduction` (whole p. 309), `exists_tube_push_of_model_push`

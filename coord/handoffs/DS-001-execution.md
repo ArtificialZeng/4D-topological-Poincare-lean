@@ -1714,3 +1714,19 @@ The compiled bump-push homeomorphism development (`bumpPush`, `bumpPushHalfSpace
 etc.) remains a self-contained model family for an ambient-isotopy conclusion of the
 alternative form; it is **not connected** to `lashof_p309_reduction`, whose hypothesis it
 cannot satisfy. No new Lean this round.
+
+## 65. Addendum 59 (round 59): task proposal for the chart-family producer
+
+Filed `coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md` (specification only, no Lean
+claimed): the remaining DS-001 obligation as an actionable task proposal. It states the exact
+target (`ChartFamilyData M 3 ι` in the compiled namespace, with the consumer
+`ChartFamilyData.toProducer` and `TubeChartProducer.toGlobalIsotopy`), the required geometric
+inputs (CX109 proper rays, general position/disjointness, locally flat product charts, discs),
+the already-compiled non-vacuity shapes (`euclideanChartFamilyData`,
+`twoSlabChartFamilyData`), and a bounded decomposition whose steps 1–2 (thin interface and the
+bookkeeping bridge to `ChartFamilyData`) are formal while steps 3–4 (general position and
+product charts) are the research-level core. The proposal explicitly does not claim the
+geometric steps and is not a proof result; it is for the integration to register and dispatch.
+
+`GAP.md` now points to the proposal. No new Lean this round; the DS-001 mathematical state is
+unchanged (484 owned declarations at proof HEAD `61975b68`).
