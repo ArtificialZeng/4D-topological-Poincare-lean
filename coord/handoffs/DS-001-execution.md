@@ -1256,3 +1256,23 @@ interface / end-to-end). It also records that `1ba7cde8`'s corridor lemma was re
 is unchanged: producing a pairwise disjoint locally finite family of `TubeChart`s (L4-b
 general position + L4-c′ locally flat product chart). No new Lean this round; the
 mathematical state is unchanged.
+
+## 42. Addendum 36 (round 36): nonauthor review of CL-003-BOXSHRINK
+
+Filed `coord/handoffs/DS-001-CL003-REVIEW.md`: a bounded independent semantic review of
+Claude's commit `05c6b21f` (`CL-003-BOXSHRINK`, `research/git_claude/shrinking/BoxShrink.lean`,
+518 lines).
+
+Checked: the statement match with `coord/tasks/CL-003-BOXSHRINK.md`; the piecewise-linear
+profile and scale (junctions, inverse identities); the explicit two-sided inverse
+(`boxMapInv_boxMap`, `boxMap_boxMapInv`) with the `R₁ < π` expansion-range argument; the
+continuity at the antipode (locally the identity because `boxNorm > 1` there); the identity
+outside the box; the profile law; the inner-half-box bound `l/2`; the fibre-norm
+non-increase / solid-torus preservation; the diameter bound `l · max R₁ R₂`; the sharpness of
+the hypotheses (`0 < R₁`, `0 < R₂`, `R₁ < π`, `0 < l ≤ 1`); and non-vacuity (`l = 1` gives
+the identity).
+
+Result: no semantic defect found; the kernel evidence is author-gated and was **not rebuilt**
+(the DS-001 driver is scoped to DS-001), so this is not a `PEER_VERIFIED` mark, not an
+acceptance, and not an integration decision. Recommended: an integration-side kernel and
+provenance gate before acceptance.

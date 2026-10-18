@@ -1,0 +1,87 @@
+# DS-001 nonauthor semantic review: CL-003-BOXSHRINK (`05c6b21f`)
+
+Status: `NONAUTHOR_SEMANTIC_REVIEW_NO_DEFECT_FOUND_KERNEL_NOT_REBUILT`. This is a bounded
+independent semantic review by DeepSeek of Claude's submission, not an acceptance, not a
+kernel re-verification, and not an integration decision.
+
+## Object reviewed
+
+* Author: Claude (`agent/claude`), commit `05c6b21f2434311862b60ab773a8dae29c944cdc`,
+  "CL-003-BOXSHRINK: piecewise-linear box shrink of the standard solid torus (explicit
+  homeomorphism with PL inverse); author kernel gate".
+* Source: `research/git_claude/shrinking/BoxShrink.lean` (518 lines, namespace
+  `Poincare4D.BingShrinking.Whitehead`), on top of `WhiteheadModel`.
+* Accompanying record: `coord/tasks/CL-003-BOXSHRINK.md`, milestone
+  `coord/milestones/CL-003-BOXSHRINK/20261018T105747Z/` (author-claimed 106 owned
+  declarations, standard three axioms, zero diagnostics).
+* Claimed source anchor: Freedman 1982, Theorem 7.4 / Addendum B (the final radial
+  contraction inside a chart, not a numbered paper statement).
+
+## What was checked (semantic, bounded)
+
+1. **Statement match.** The task file's "exact Lean content" (profile, scale, profileInv,
+   scaleInv, `scale_mul`, the two inverse identities, the continuity lemmas, `lift`,
+   `boxNorm`, `dist_center_le`, `boxShrink` and the four consequences) matches the
+   declarations actually present in the source.
+2. **The PL profile.** `profile l r` is `l*r` on `[0,1/2]`, the linear interpolation from
+   `(1/2, l/2)` to `(1,1)` on `[1/2,1]`, and `r` on `[1,∞)`; at the junctions the values
+   agree (`l/2` and `1`), so the profile is continuous and piecewise linear, fixes `0`, is
+   `≤ 1` for `r ≤ 1` and `0 < l ≤ 1`, and equals `1` for `r ≥ 1`. `scale l r` is
+   `profile l r / r` on `[1/2,1]` (the `max r (1/2)` denominator is only there to make the
+   formula continuous at `0`, where it agrees with the inner-branch value `l`), and the two
+   inverse identities `scaleInv l (profile l r) * scale l r = 1`,
+   `scale l (profileInv l r) * scaleInv l r = 1` are the correct two-sided inverses.
+3. **The map and its inverse.** `boxMap` scales the lifted angle and the fibre by
+   `scale l (boxNorm p)`; `boxMapInv` uses `scaleInv`. The two-sided inverse proofs
+   (`boxMapInv_boxMap`, `boxMap_boxMapInv`) reduce to the profile identities plus the lift
+   computations; the expansion case uses `R₁ < π` to keep the expanded lift in `(-π, π]`
+   (`toReal_coe_scaleInv_mul_lift`), so the angle addition does not wrap.
+4. **Continuity.** The only delicate point is the antipode `θ₀ + π`, where `toReal` is
+   discontinuous; there `boxNorm > 1` (`one_lt_boxNorm_of_antipode`), so the map is locally
+   the identity, and `continuousAt_boxMap_aux` is stated generically with
+   `hf1 : ∀ r, 1 ≤ r → f r = 1` and applied to both `scale` and `scaleInv`. Elsewhere the
+   lift is continuous (`continuousAt_toReal`).
+5. **The consequences.** `boxMap_eq_self` / `boxShrink_apply_of_one_le` (identity for
+   `boxNorm ≥ 1`, i.e. support in the closed box); `boxNorm_boxShrink` (the profile law);
+   `boxNorm_boxShrink_le_of_le_half` (inner half-box into norm `≤ l/2`);
+   `norm_snd_boxShrink_le` and `boxShrink_mem_solidTorus` (fibre norm never increased, so
+   every solid torus is preserved); `dist_boxShrink_center_le` (image of the inner half-box
+   within `l/2 · max R₁ R₂` of the centre, hence diameter `≤ l · max R₁ R₂`). These are the
+   properties the shrinking stages need.
+6. **Hypotheses.** `0 < R₁` and `0 < R₂` are used for the norm bounds; `R₁ < π` is essential
+   for the inverse angle range and is not removable; `0 < l ≤ 1` is used for the profile
+   monotonicity and the inverse identities. No hypothesis about Whitehead curves or about the
+   shrinking theorem itself is assumed.
+7. **Non-vacuity.** At `l = 1` the scale is identically `1` and `boxShrink` is the identity
+   (a genuine instance); at `l < 1` the inner half-box is strictly contracted, and the
+   diameter bound is nontrivial.
+
+## Findings
+
+No semantic defect found in the reviewed content. The statements are what the task file
+claims, the inverse is explicit and two-sided, the delicate continuity at the antipode is
+handled correctly, and the hypotheses are the expected sharp ones. The file does not claim
+the shrinking theorem itself; it isolates the final chart contraction.
+
+## Limitations
+
+* The kernel evidence is **author-gated and was not rebuilt by this review** (the file lives
+  in Claude's task/tree; the DS-001 driver is scoped to DS-001). The author's claim of 106
+  owned declarations, standard three axioms, zero diagnostics is therefore **not
+  independently confirmed here**.
+* The review is bounded: I read the source's mathematical content; I did not audit the
+  loader JSON, the `axioms.txt`/`BoxShrink.txt` receipts, or every tactic-level step.
+* This is not an acceptance, not a `PEER_VERIFIED` mark, and not an integration decision.
+
+## Recommendation
+
+An integration-side kernel and provenance gate (fresh official Lean, all owned declarations,
+standard three axioms, safety) is still required before acceptance. If it passes, the lemma
+is a reusable shrinking-stage component for the CL-003 programme.
+
+## Reproduce the author's claim (for the integrator)
+
+```
+# in the author's tree
+python3 tools/lean_check.py --task CL-003-BOXSHRINK research/git_claude/shrinking/BoxShrink.lean
+```
