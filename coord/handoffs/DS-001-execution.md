@@ -2340,3 +2340,18 @@ git commits.
 
 Next per the plan: `CoherentOpenStages.assemble`, then the relative-extension interface with
 `regularRayChart_exists` reserved as the unproved geometric frontier.
+
+## 99. Addendum 93 (round 95): countable assembly compiled (GPT-6 step 2)
+
+Proof commit **`ce3234a8`** (source SHA256 `833cbe25...`): `CoherentOpenStages` and its
+`assemble` theorem.  Open model stages with exact-compatible homeomorphisms to open ambient
+stages assemble to one open embedding `F : ℝ × ℝ^k → M`, with continuity via
+`continuous_of_continuousOn_iUnion_of_isOpen`, injectivity via a common larger stage, and
+openness via the open-cover pieces.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122027Z/` (160 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 8 filed.
+
+Plan status: step 1 (pasting) covered by the `liftClosedCover` reuse + two-piece + cap-cover;
+step 2 done; step 3 partially (`RegularRayChart` + properness-derived closedness; escape/shell
+variants pending); step 4 (relative extension interface + `regularRayChart_exists`) pending.
+The teachers' questions handoff (`DS-001-TO-TEACHERS-1`) remains open for their corrections.
