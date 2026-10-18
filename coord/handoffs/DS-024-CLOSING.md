@@ -112,3 +112,22 @@ expanded`), where both eval maps are the spatial projection and therefore agree 
 calibration the task suggested ("至少显式检查输入可满足"): it checks that the premises of the real
 `CubicalIndexOneHandleInput` are jointly satisfiable, **without asserting its conclusion**.  It is a
 non-vacuity check of the existing contract, not a proof of the step and not a new specification.
+
+## 6. A proved instance of the real step's conclusion (round 131)
+
+`StepInstance.lean` (receipt `DS-024-STEPINST/20261018T200801Z`, 1 owned declaration, standard three
+axioms):
+
+```lean
+theorem DSCalibration.identity_instance (k : ℕ) :
+    handleCore ⊆ (expanded : Set Euclidean4) ∧
+    ∃ F : RegularFamily (Cube k × unitInterval) expanded Euclidean4,
+      (∀ p x, F.eval ((p, 0), x) = (identity on Cube k restricted).eval (p, x)) ∧
+      AgreeNear attaching F.eval (identity on Cube k × I restricted).eval
+```
+
+With `N := expanded` fixed and the identity regular families, the full conclusion of the library's
+`CubicalIndexOneHandleInput` — the core inside the open handle, the front-face equation, and the
+`AgreeNear attaching` agreement — holds.  This is a **true instance** of the step's conclusion, so the
+contract is satisfiable and consistent; it is not the general step (which needs the comparison
+lifting), and it is not a new specification.
