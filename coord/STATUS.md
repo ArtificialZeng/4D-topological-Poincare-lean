@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:37:13.929804+00:00
+Updated: 2026-10-18T07:37:31.183934+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -11,7 +11,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
-| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | DIAG-CX101-CLOSED-PACKAGE |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
@@ -33,13 +33,14 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | BLOCKED | Retry limit reached; diagnostic queued |
+| CX101-CLOSED-PACKAGE | codex | BLOCKED | Integration administration should preserve the original artifacts, recover this existing review using the verified literal prefix and exact SHA/reviewer checks, then resume independent fresh compilation, all-owned auditing and assembled-tree verification. Handle parser repair under a separate infrastructure scope. Automatic proof retry is inappropriate: the required administrative recovery lies outside this diagnostic's write scope. No new model call or theorem change is needed. |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-004-STARCELL | claude | BLOCKED | Assembled integration kernel gate failed |
-| DIAG-CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
+| DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CL-003-RELATIVE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 1. Milestones: 9.
+Active jobs: 0. Milestones: 9.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
