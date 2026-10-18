@@ -1580276,6 +1580276,18 @@
       "worker_slot": "deepseek-5",
       "day": "2026-10-18",
       "daily_calls": 2
+    },
+    {
+      "at": "2026-10-18T19:36:13.048733+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-a810330419d045c7862f35b1d9a03bdc",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-18T19:36:13.048735+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-023",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'"
     }
   ],
   "milestones": [
@@ -1581111,7 +1581123,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-18T19:27:23.879284+00:00",
+  "updated_at": "2026-10-18T19:36:13.048737+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1584449,7 +1584461,7 @@
     "DS-023": {
       "id": "DS-023",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY",
       "task_ids": [
         "DS-023"
@@ -1584472,7 +1584484,7 @@
       "contract_commit": "39be26b70e3eaf33ead8e5be5de45362d0270a0c",
       "prompt_path": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS-023-run-001.txt",
       "ready_for_commit_path": "research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json",
-      "next_step": "Development pull claim development-pull-a810330419d045c7862f35b1d9a03bdc",
+      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'",
       "proof_accepted": false,
       "runtime_bounds": {
         "seconds": 1200,
@@ -1584498,15 +1584510,22 @@
           "candidate_sha": "41def35be2becb5309f4ec47a5a1bba80ad57a60"
         }
       ],
-      "updated_at": "2026-10-18T19:27:22.055832+00:00",
+      "updated_at": "2026-10-18T19:36:13.048726+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-a810330419d045c7862f35b1d9a03bdc",
           "at": "2026-10-18T19:27:22.055834+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'",
+          "at": "2026-10-18T19:36:13.048730+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "DS-024-DESKTOP": {
       "id": "DS-024",
@@ -1584554,7 +1584573,7 @@
       "reason": "Explicit development pull claim"
     },
     "development-pull-a810330419d045c7862f35b1d9a03bdc": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-023"
@@ -1584575,7 +1584594,8 @@
         }
       ],
       "claimed_at": "2026-10-18T19:27:22.055823+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'",
+      "released_at": "2026-10-18T19:36:13.048708+00:00"
     }
   },
   "recovery": {
