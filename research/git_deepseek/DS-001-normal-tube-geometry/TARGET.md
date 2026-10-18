@@ -84,8 +84,15 @@ normal tubes of (1) — i.e., a **controlled finite chart/tube extension and cou
 compatible assembly**, with the ambient coordinates agreeing on overlaps and the whole tube
 closed in the original `M`, without adding a global smooth/PL atlas.
 
-The first concrete target is the **relative finite tube-extension lemma**, stated without
-assuming the final ray theorem:
+The **local-to-local gluing tool is now compiled**: `homeomorph_of_closed_cover_exact_overlap`
+— if `X = T₁ ∪ T₂` and `Y = R₁ ∪ R₂` are closed covers, `f : T₁ ≃ₜ R₁`, `g : T₂ ≃ₜ R₂` agree on
+`C = T₁ ∩ T₂`, and map `C` **exactly onto** `R₁ ∩ R₂`, then the pasted map `X → Y` is a
+homeomorphism.  The exact-overlap condition is necessary: the naive "agree on the intersection"
+version is false (two half-lines charted onto `[0, ∞)` agreeing at `0` paste to `|x|`).  The
+proof uses closed-cover pasting for continuity, an injectivity argument through the overlap,
+and the closed-map characterization of homeomorphisms.  This is the tool the finite
+tube-extension will use; the remaining geometric content is the relative finite
+tube-extension lemma, stated without assuming the final ray theorem:
 
 ```lean
 -- In the half-space model (or in an ambient chart), for a proper embedded ray segment
@@ -104,7 +111,8 @@ a closed noncompact half-space tube.
 
 * Compiled in this scope: the anchored structure, `center_mem_tube`, `center_mem_D`,
   `center_mem_interior_D` (so the original centers are interior points of the derived discs,
-  Codex's check 1 satisfied at the disc level), and `toChartFamilyData`.
+  Codex's check 1 satisfied at the disc level), `toChartFamilyData`, and the exact-overlap
+  closed-cover gluing lemma `homeomorph_of_closed_cover_exact_overlap`.
 * Not proved here: the relative finite tube-extension lemma; the countable compatible
   assembly; the actual 4-manifold inhabitant.
 * The imported snapshot is author-checked pending independent review; this scope's new

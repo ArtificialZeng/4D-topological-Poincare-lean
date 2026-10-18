@@ -150,6 +150,162 @@ theorem center_mem_interior_D (A : AnchoredFlatChartFamily M k ι) (i : ι) :
     rwa [he] at hgoal
   exact mem_interior.mpr ⟨W, hWD, hWopen, hpW⟩
 
+/-- **Closed-cover gluing of homeomorphisms with exact overlap.**  Let `X = T₁ ∪ T₂` with
+`T₁, T₂` closed and `Y = R₁ ∪ R₂` with `R₁, R₂` closed.  If `f : T₁ ≃ₜ R₁` and `g : T₂ ≃ₜ R₂`
+agree on `C = T₁ ∩ T₂` and map `C` **exactly onto** `R₁ ∩ R₂`, then the pasted map `X → Y` is a
+homeomorphism.
+
+This is the correct replacement for the naive "agree on the intersection" gluing (which is
+false: two half-lines charted onto `[0, ∞)` agreeing at `0` paste to `|x|`).  The exact-overlap
+condition is what the tube assembly must supply: the two chart pieces overlap in a collar and
+their coordinates agree there. -/
+theorem homeomorph_of_closed_cover_exact_overlap
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {T₁ T₂ : Set X} {R₁ R₂ : Set Y}
+    (hT₁ : IsClosed T₁) (hT₂ : IsClosed T₂) (hTX : T₁ ∪ T₂ = univ)
+    (hR₁ : IsClosed R₁) (hR₂ : IsClosed R₂) (hRY : R₁ ∪ R₂ = univ)
+    (f : ↥T₁ ≃ₜ ↥R₁) (g : ↥T₂ ≃ₜ ↥R₂)
+    (hagree : ∀ c : ↥(T₁ ∩ T₂), (f ⟨c.1, c.2.1⟩ : Y) = (g ⟨c.1, c.2.2⟩ : Y))
+    (hmap₁ : (fun c : ↥(T₁ ∩ T₂) => (f ⟨c.1, c.2.1⟩ : Y)) '' univ = R₁ ∩ R₂)
+    (hmap₂ : (fun c : ↥(T₁ ∩ T₂) => (g ⟨c.1, c.2.2⟩ : Y)) '' univ = R₁ ∩ R₂) :
+    ∃ Φ : X ≃ₜ Y,
+      (∀ x (hx : x ∈ T₁), (Φ x : Y) = (f ⟨x, hx⟩ : Y)) ∧
+      (∀ x (hx : x ∈ T₂), (Φ x : Y) = (g ⟨x, hx⟩ : Y)) := by
+  classical
+  have hT₂mem : ∀ x : X, x ∉ T₁ → x ∈ T₂ := by
+    intro x hx
+    have h : x ∈ T₁ ∪ T₂ := by rw [hTX]; exact Set.mem_univ x
+    rcases h with h | h
+    · exact absurd h hx
+    · exact h
+  let Φ : X → Y := fun x => if hx : x ∈ T₁ then (f ⟨x, hx⟩ : Y) else (g ⟨x, hT₂mem x hx⟩ : Y)
+  have hΦ₁ : ∀ x (hx : x ∈ T₁), Φ x = (f ⟨x, hx⟩ : Y) := by
+    intro x hx; simp only [Φ]; exact dif_pos hx
+  have hΦ₂ : ∀ x (hx : x ∈ T₂), Φ x = (g ⟨x, hx⟩ : Y) := by
+    intro x hx
+    by_cases hx₁ : x ∈ T₁
+    · have hmem : x ∈ T₁ ∩ T₂ := ⟨hx₁, hx⟩
+      rw [hΦ₁ x hx₁]
+      exact hagree ⟨x, hmem⟩
+    · simp only [Φ]; exact dif_neg hx₁
+  have hcont : Continuous Φ := by
+    have h1 : ContinuousOn Φ T₁ := by
+      rw [continuousOn_iff_continuous_restrict]
+      change Continuous (fun x : ↥T₁ => Φ x.1)
+      have hfun : (fun x : ↥T₁ => Φ x.1) = fun x : ↥T₁ => (f x : Y) := by
+        funext x
+        simpa using hΦ₁ x.1 x.2
+      rw [hfun]
+      exact continuous_subtype_val.comp f.continuous
+    have h2 : ContinuousOn Φ T₂ := by
+      rw [continuousOn_iff_continuous_restrict]
+      change Continuous (fun x : ↥T₂ => Φ x.1)
+      have hfun : (fun x : ↥T₂ => Φ x.1) = fun x : ↥T₂ => (g x : Y) := by
+        funext x
+        simpa using hΦ₂ x.1 x.2
+      rw [hfun]
+      exact continuous_subtype_val.comp g.continuous
+    have h := ContinuousOn.union_of_isClosed h1 h2 hT₁ hT₂
+    rwa [hTX, continuousOn_univ] at h
+  have hinj : Function.Injective Φ := by
+    intro x y hxy
+    by_cases hx : x ∈ T₁
+    · by_cases hy : y ∈ T₁
+      · have h1 : (f ⟨x, hx⟩ : Y) = (f ⟨y, hy⟩ : Y) := by
+          rw [← hΦ₁ x hx, ← hΦ₁ y hy]; exact hxy
+        have hsub : (⟨x, hx⟩ : ↥T₁) = ⟨y, hy⟩ := by
+          apply f.injective
+          exact Subtype.ext h1
+        exact congrArg Subtype.val hsub
+      · have hy₂ : y ∈ T₂ := hT₂mem y hy
+        have hfg : (f ⟨x, hx⟩ : Y) = (g ⟨y, hy₂⟩ : Y) := by
+          rw [← hΦ₁ x hx, ← hΦ₂ y hy₂]; exact hxy
+        have hxm : (f ⟨x, hx⟩ : Y) ∈ R₁ ∩ R₂ :=
+          ⟨(f ⟨x, hx⟩).2, Eq.mp (congrArg (fun z : Y => z ∈ R₂) hfg.symm) (g ⟨y, hy₂⟩).2⟩
+        have hpre : (f ⟨x, hx⟩ : Y) ∈
+            (fun c : ↥(T₁ ∩ T₂) => (f ⟨c.1, c.2.1⟩ : Y)) '' univ := by
+          rw [hmap₁]; exact hxm
+        obtain ⟨c, -, hc⟩ := hpre
+        have hceq : (⟨c.1, c.2.1⟩ : ↥T₁) = ⟨x, hx⟩ := by
+          apply f.injective
+          exact Subtype.ext hc
+        have hxeq : x = c.1 := (congrArg Subtype.val hceq).symm
+        have hxT₂ : x ∈ T₂ := Eq.mpr (congrArg (fun z => z ∈ T₂) hxeq) c.2.2
+        have hxC : x ∈ T₁ ∩ T₂ := ⟨hx, hxT₂⟩
+        have hgx : (g ⟨x, hxT₂⟩ : Y) = (f ⟨x, hx⟩ : Y) := (hagree ⟨x, hxC⟩).symm
+        have hgy : (g ⟨y, hy₂⟩ : Y) = (g ⟨x, hxT₂⟩ : Y) := hfg.symm.trans hgx.symm
+        have hyx : y = x := congrArg Subtype.val (g.injective (Subtype.ext hgy))
+        exact hyx.symm
+    · have hx₂ : x ∈ T₂ := hT₂mem x hx
+      by_cases hy : y ∈ T₁
+      · have hfg : (g ⟨x, hx₂⟩ : Y) = (f ⟨y, hy⟩ : Y) := by
+          rw [← hΦ₂ x hx₂, ← hΦ₁ y hy]; exact hxy
+        have hxm : (g ⟨x, hx₂⟩ : Y) ∈ R₁ ∩ R₂ :=
+          ⟨Eq.mp (congrArg (fun z : Y => z ∈ R₁) hfg.symm) (f ⟨y, hy⟩).2, (g ⟨x, hx₂⟩).2⟩
+        have hpre : (g ⟨x, hx₂⟩ : Y) ∈
+            (fun c : ↥(T₁ ∩ T₂) => (g ⟨c.1, c.2.2⟩ : Y)) '' univ := by
+          rw [hmap₂]; exact hxm
+        obtain ⟨c, -, hc⟩ := hpre
+        have hceq : (⟨c.1, c.2.2⟩ : ↥T₂) = ⟨x, hx₂⟩ := by
+          apply g.injective
+          exact Subtype.ext hc
+        have hxeq : x = c.1 := (congrArg Subtype.val hceq).symm
+        have hxT₁ : x ∈ T₁ := Eq.mpr (congrArg (fun z => z ∈ T₁) hxeq) c.2.1
+        exact absurd hxT₁ hx
+      · have hy₂ : y ∈ T₂ := hT₂mem y hy
+        have h1 : (g ⟨x, hx₂⟩ : Y) = (g ⟨y, hy₂⟩ : Y) := by
+          rw [← hΦ₂ x hx₂, ← hΦ₂ y hy₂]; exact hxy
+        have hsub : (⟨x, hx₂⟩ : ↥T₂) = ⟨y, hy₂⟩ := by
+          apply g.injective
+          exact Subtype.ext h1
+        exact congrArg Subtype.val hsub
+  have hclosedmap : IsClosedMap Φ := by
+    intro C hC
+    have h1 : IsClosed ((fun x : ↥T₁ => (f x : Y)) '' (Subtype.val ⁻¹' C : Set ↥T₁)) := by
+      have hc₁ : IsClosed (f '' (Subtype.val ⁻¹' C : Set ↥T₁)) :=
+        f.isClosedMap _ (hC.preimage continuous_subtype_val)
+      have h := hR₁.isClosedEmbedding_subtypeVal.isClosedMap _ hc₁
+      simpa only [Set.image_image] using h
+    have h2 : IsClosed ((fun x : ↥T₂ => (g x : Y)) '' (Subtype.val ⁻¹' C : Set ↥T₂)) := by
+      have hc₂ : IsClosed (g '' (Subtype.val ⁻¹' C : Set ↥T₂)) :=
+        g.isClosedMap _ (hC.preimage continuous_subtype_val)
+      have h := hR₂.isClosedEmbedding_subtypeVal.isClosedMap _ hc₂
+      simpa only [Set.image_image] using h
+    have himg : Φ '' C = (fun x : ↥T₁ => (f x : Y)) '' (Subtype.val ⁻¹' C) ∪
+        (fun x : ↥T₂ => (g x : Y)) '' (Subtype.val ⁻¹' C) := by
+      ext y; constructor
+      · rintro ⟨x, hxC, rfl⟩
+        by_cases hx : x ∈ T₁
+        · left; exact ⟨⟨x, hx⟩, hxC, (hΦ₁ x hx).symm⟩
+        · right; exact ⟨⟨x, hT₂mem x hx⟩, hxC, (hΦ₂ x (hT₂mem x hx)).symm⟩
+      · rintro (⟨a, haC, ha⟩ | ⟨a, haC, ha⟩)
+        · exact ⟨a.1, haC, (hΦ₁ a.1 a.2).trans ha⟩
+        · exact ⟨a.1, haC, (hΦ₂ a.1 a.2).trans ha⟩
+    rw [himg]
+    exact h1.union h2
+  have hsurj : Function.Surjective Φ := by
+    intro y
+    by_cases hy : y ∈ R₁
+    · obtain ⟨x, hx⟩ := f.surjective ⟨y, hy⟩
+      refine ⟨x.1, ?_⟩
+      rw [hΦ₁ x.1 x.2]
+      exact congrArg Subtype.val hx
+    · have hy₂ : y ∈ R₂ := by
+        have h : y ∈ R₁ ∪ R₂ := by rw [hRY]; exact Set.mem_univ y
+        rcases h with h | h
+        · exact absurd h hy
+        · exact h
+      obtain ⟨x, hx⟩ := g.surjective ⟨y, hy₂⟩
+      refine ⟨x.1, ?_⟩
+      rw [hΦ₂ x.1 x.2]
+      exact congrArg Subtype.val hx
+  have hiso : IsHomeomorph Φ :=
+    isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
+      ⟨hcont, hclosedmap, hinj, hsurj⟩
+  refine ⟨hiso.homeomorph Φ, ?_, ?_⟩
+  · intro x hx; exact hΦ₁ x hx
+  · intro x hx; exact hΦ₂ x hx
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
