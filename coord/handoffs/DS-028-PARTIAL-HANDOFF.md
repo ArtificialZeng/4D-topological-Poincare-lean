@@ -248,14 +248,14 @@ therefore self-contained and reproducible, and its imports all point at the comm
 
 ## CORRECTION (integration 71b92d94, round 255) — the adapter was already there
 
-The parameter-type adapter is 
-() with ,
- and ; the overlap source is
-.  The instantiation is , /,
-, /, .
+The parameter-type adapter is `LashofFormalHornAssembly.closedParameterRepresentative`
+(`formal_horn_assembly/ClosedParameterRepresentatives.lean:97`) with `closedParameterBase`,
+`closedParameterTotal` and `closedParameterTotal_section`; the overlap source is
+`exists_ambient_parameter_source`.  The instantiation is `H = P × I`, `C = leftHalf`/`rightHalf`,
+`a = the identity on the half`, `R = H0`/`H1`, `V = the common W`.
 
-Consequently  and  are **not** needed;  and
- are retained only as WIP history.  The parenthetical that the closed half inclusion
+Consequently `transportBMR` and `reindexBMR` are **not** needed; `Transport.lean` and
+`Reindex.lean` are retained only as WIP history.  The parenthetical that the closed half inclusion
 must be an open embedding in the full parameter space is **withdrawn**: it is false and
 unnecessary — the induced topology and the closed-parameter adapter suffice, as the reuse note
 states.  The remaining work is exactly the pasting application and the endpoint laws.
