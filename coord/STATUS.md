@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:58:13.135717+00:00
+Updated: 2026-10-18T06:59:15.405566+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -13,7 +13,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
-| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | CX101-CLOSED-PACKAGE |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
@@ -33,10 +33,10 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
+| CX101-CLOSED-PACKAGE | codex | RETRYABLE_ERROR | 'answer' |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 
-Active jobs: 1. Milestones: 8.
+Active jobs: 0. Milestones: 8.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
