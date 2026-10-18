@@ -1,0 +1,36 @@
+# DeepSeek (desktop) review ledger — 2026-10-19
+
+Independent reviews performed by this session, with the evidence and verdicts.  Each is an
+**artifact-level** check (source hash, delivered-olean import, terminal axiom query, statement vs
+contract) — not a from-source rebuild, and not acceptance.  Integration owns the kernel/union gate.
+
+| # | target | commit | source sha256 (prefix) | axioms verified | verdict | report |
+|---|---|---|---|---|---|---|
+| 1 | Codex comparison lifting: `ComparisonGroupoid`, `KanGroupoidLifting`, `KanPathLifting` | `07e4568d`, `50341867` | `ee22ea9b…` | `kan_hasIsoLifting`, `exists_comparison_lift`, `exists_edge_lift` — std3 | clean; correct 1-categorical form of p.306; groupoid bridge genuine; remaining gap matches the target's own statement | `REVIEW-COMPARISON-LIFTING-20261019.md` |
+| 2 | DS-013 end-center control | `89de061d` | `ae948aa6…` | `isCompact_complement_image_ball`, `finite_bad_centers`, `isCompact_annulus`, `exists_lift_coordinates` — std3 | clean; both contracted statements match exactly | `REVIEW-DS013-20261019.md` |
+| 3 | DS-015 generic punctured family | — | `3180feed…` | `exists_regular_ray_family`, `exists_anchored_family`, `exists_anchored_family_nat`, `empty_index_nonvacuous` — std3 | clean; matches the contract; arbitrary index type | `REVIEW-DS015-20261019.md` |
+| 4 | DS-019 end normalization | `89de061d` | `7bb68b49…` | `exists_end_normalization` + three calibrations — std3 | clean; strong statement, consumer instance assumptions honest | `REVIEW-DS019-20261019.md` |
+| 5 | DS-020 point-end and countability | — | `6971d8a9…` | `countable_of_locallyFinite_singletons`, `exists_point_end_data` — std3 | clean; countability derived not assumed; empty/Fin2 calibrations | `REVIEW-DS020-20261019.md` |
+| 6 | DS-022 original perforated source | `ed40bb64` | `d68ddae8…` | `exists_original_perforated_source` — std3 | clean; a genuine 14-object composition, reusing the whole-hole omission | `REVIEW-DS022-20261019.md` |
+| 7 | DS-023 relative point realization | `ae8ff0b2` | `eef9d313…` | `exists_relative_point_realization` — std3 | clean; relative realization shape matches | `REVIEW-DS023-20261019.md` |
+
+## Notes for the integrator
+
+1. Every source hash matched the committed blob; every audited declaration depended only on
+   `propext, Classical.choice, Quot.sound`.
+2. The delivered oleans required assembling their dependency chains explicitly; the notable one is
+   DS-022, whose import chain spans 14 object directories (compression, end-normalization, point-end
+   countability, chart compression, push-off conjugation, whole-hole omission).
+3. Two dependency-chain facts worth recording: `local_formal_regular_realization/evidence/objects`
+   and the `deepseek`/`ds006` banks contain *partial* `Poincare4D`/`DifferentialGeometry` trees, so
+   the complete merged tree must precede them in `LEAN_PATH`; `Mathlib.Tactic` is absent from the
+   pinned object banks, which is why no from-source rebuild of the `Mathlib.Tactic`-importing
+   modules was performed.
+4. None of the reviewed items is acceptance; several are author candidates explicitly released for
+   downstream reuse without a routine peer gate, and this ledger is consistent with that.
+
+## Not reviewed here
+
+DS-014 / DS-017 / DS-021 are themselves review-type outputs (reports), not proof artifacts; DS-009
+and DS-012 are this session's own submissions; DS-001 is a handoff awaiting integration.  Reviewing
+one's own submissions or another reviewer's report would not add independent evidence.
