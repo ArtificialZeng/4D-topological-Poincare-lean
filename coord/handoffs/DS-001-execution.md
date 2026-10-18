@@ -1929,3 +1929,26 @@ end-to-end companion statement.
 Records updated to proof HEAD `7b6cf8cf` (source SHA256
 `4899c51333055e4bcd3ca27ee3c569c012bada48d234bc71360861539ddb9dfd`, **536** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114439Z/`).
+
+## 76. Addendum 70 (round 70): ambient-isotopy companion end-to-end
+
+Commit **`363d24c5`** completes the companion on the same `TubeFamilyData` consumed by the
+push-off theorem:
+
+* `disc_mem_modelDisc_of_chart`: a point of a prescribed disc, read in the tube coordinate,
+  lands in the model disc (the compiled elaboration of `hdisc`'s coerced image requires the
+  three-part `Set.mem_image` witness form).
+* `tubePush_disc_disjoint_bump`: the bump push conjugated by a tube coordinate moves the
+  prescribed disc off itself (pointwise: the chart image of a disc point is in `modelDisc`;
+  the image under the push is `Φ 1` of it, and `disjoint_bumpPush_modelDisc` contradicts the
+  image being again in `modelDisc`).
+* `lashof_p309_homeomorphism_companion`: `TubeFamilyData M k ι` yields an isotopy through
+  **homeomorphisms** whose time-one image of the union of discs is disjoint from the union.
+
+This is the companion, not a replacement, for `lashof_p309_from_tube_charts`: the source's
+p. 309 range omission needs non-surjective open embeddings (handoff §4b, independently
+confirmed), while this theorem gives in-place disc displacement by bijections.
+
+Records updated to proof HEAD `363d24c5` (source SHA256
+`8dbbe0d066be82329b52832fed1f6654f59970b98fd2c3db3d90a8d208ec310e`, **539** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114908Z/`).

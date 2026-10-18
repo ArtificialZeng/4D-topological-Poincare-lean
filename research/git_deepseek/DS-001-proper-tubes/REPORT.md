@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Ambient-isotopy companion, end-to-end (commit `PLACEHOLDER33`).**  `tubePush_disc_disjoint_bump`: the
+**Ambient-isotopy companion, end-to-end (commit `363d24c5`).**  `tubePush_disc_disjoint_bump`: the
 bump push conjugated by a tube coordinate moves each prescribed disc off itself (the
 `modelDisc` image displacement transported along the coordinate, using the chart membership
 `disc_mem_modelDisc_of_chart`). `lashof_p309_homeomorphism_companion`: the **same

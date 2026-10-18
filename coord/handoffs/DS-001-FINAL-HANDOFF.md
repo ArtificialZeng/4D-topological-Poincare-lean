@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`7b6cf8cf`**, source SHA256
-**`4899c51333055e4bcd3ca27ee3c569c012bada48d234bc71360861539ddb9dfd`**, **536 owned
+`LashofTubeAssembly`, proof HEAD **`363d24c5`**, source SHA256
+**`8dbbe0d066be82329b52832fed1f6654f59970b98fd2c3db3d90a8d208ec310e`**, **539 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -85,8 +85,9 @@ declarations**.
   `exists_halfspace_homeomorph_push` with `Disjoint (Φ 1 '' modelDisc) modelDisc`, and
   `tubePush_bijective` for the per-tube upgrade, and
   `exists_simultaneous_homeomorphism_isotopy` for the global bijective-slice assembly with the
-  disc-displacement conclusion) is a **self-contained** model-push family with genuinely
-  surjective slices. It is **not connected** to
+  disc-displacement conclusion, and `lashof_p309_homeomorphism_companion` for the end-to-end
+  statement on the same `TubeFamilyData`) is a **self-contained** model-push family with
+  genuinely surjective slices. It is **not connected** to
   `lashof_p309_reduction`: that reduction's hypothesis `hΦdisc` and conclusion are
   incompatible with surjective slices (see §4b), so the bump push serves an ambient-isotopy
   conclusion of a different form, not the push-off form proved here.
@@ -113,10 +114,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**536 owned declarations** (public, private and generated), all transitive axioms exactly
+**539 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T114439Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T114908Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
