@@ -3894,3 +3894,9 @@ hypotheses on `S`/`a`).  No submission before that.
 Added `cusp_E3_bundle` to `Cusp.lean` — the four requested outputs in one conjunctive theorem (the
 same shape as CX009's `cusp_E3`), for direct statement-level comparison.  39 owned declarations,
 standard three axioms, receipt `DS-009-BUNDLE/20261018T161410Z`.  DS-010 contract still absent.
+
+## 263. Addendum 257 (round 18): estate includes DS-009/DS-010
+
+`DS-001-FINAL-ESTATE.md` now records DS-009 (SUBMITTED, 38 declarations + bundle; no duplicate
+credit vs CX009) and DS-010 (author-complete, 29 declarations, terminal theorem + calibration +
+ritual, awaiting independent review).  No acceptance claim.
