@@ -57,3 +57,23 @@ TotalMap, TotalMapFormulas, GBundle, Representative, ZeroTime, ZeroTimeTotal, Ze
 OpenRegion, RelativeAgree, Instantiation` — every one compiles with **zero errors**, and the terminal
 `DS027.ds026_instantiation` still depends only on the standard three axioms.  The committed imports
 were corrected to the committed module names (no scratch names remain).
+
+## Packet-to-deliverable fidelity matrix
+
+| packet requirement (`coord/dispatch/deepseek-formal-isotopy/NEXT-CANDIDATE.md`) | deliverable |
+|---|---|
+| "First prove the actual domain statement `∀ t x, x ∈ F.domain → Ht t x ∈ F.domain` … the common spatial domain is exactly W = F.domain" | `DS027.domain_invariance` (receipt `DS-027-PART1`) |
+| `J : C((P × I) × U, P × U)`, `J ((p,t),x) = (p, ⟨Ht t x, …⟩)` | `DS027.Jmap` (same receipt) |
+| `L : C(FamilyTotal (P×I) M U, FamilyTotal P M U)`, `L (((p,t),x),(x,y)) = ((p,Ht t x),(Ht t x,Ht t y))`, both physical coordinates move, with the section and projection formulas | `DS027.Lmap`, `DS027.Lmap_section`, `DS027.Lmap_projection` (receipts `DS-027-TOTALMAP`, `DS-027-FORMULAS`) |
+| "Construct a real `G : FormalRepresentative (P × I) M Q X` with `G.domain=U`, `G.contains=F.contains`, `G.base=F.base.comp J`" | `DS027.Gdef` (receipt `DS-027-CORE`) |
+| "exactly `G.map.source = L ⁻¹' F.map.source`, `G.map.toFun = F.map.toFun ∘ L`" | `DS027.Gdef_source_eq`, `DS027.Gdef_toFun_eq` (same receipt) |
+| "All `BundleMapRepresentative` fields must be proved … fibre injectivity … F's `fibre_injective` followed by `(Ht t).injective`" | `DS027.Gbundle` (same receipt; the fibre proof uses `Lmap_injective_on_fibre` built from F's field and `(Ht t).injective`) |
+| "At time zero … `UniformlyAgree (G.reparam atZero) F` … and equality of their existing `germ`s" | `DS027.Gdef_reparam_zero_agree`, `DS027.Gdef_reparam_zero_germ` (receipts `DS-027-ZEROAGREE`, `DS-027-GERM0`) |
+| "Additional relative input: `A ⊆ X`, `O : Opens M`, `A ⊆ O`, `∀ t x, x∈O → Ht t x=x` … prove `UniformlyAgree (restrictRepresentative hAX G) ((restrictRepresentative hAX F).reparam forgetTime)` … use the single spatial open `U∩O` … requires its physical second coordinate `y∈O`" | `DS027.Gdef_relative_agree` (receipt `DS-027-RELATIVE`), with `S` requiring **both** physical coordinates in `O` and `S`'s openness proved |
+| "Apply the construction above and prove the relative conclusion with the actual `A ⊆ C`. Retain the same `c/Ht` endpoint shell inclusion" | `DS027.ds026_instantiation` (receipt `DS-027-INSTANTIATION`): the caller passes the DS026 data unchanged, including the endpoint shell inclusion |
+| "Do not redo `d`/SSet laws" | no such declaration is restated; the Codex modules are imported |
+| "No g is needed for the first target" | no `g` appears in any statement |
+
+Nothing in the packet is left as an assumption: every existential (the common spatial domain, the
+open witness of the relative agreement) is proved, and the only hypotheses are the packet's own
+inputs.
