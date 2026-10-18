@@ -14,7 +14,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CX102-REVIEW.md",
       "limitations": "bounded semantic review; kernel evidence author-gated",
-      "note": "contract and proof semantics accepted; fresh kernel gate pending integration"
+      "note": "contract and proof semantics accepted; fresh kernel gate pending integration",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CL-003-BOXSHRINK",
@@ -26,7 +28,9 @@
       "spec_change_required": true,
       "review_file": "coord/handoffs/DS-001-CL003-REVIEW.md",
       "limitations": "algebraic content accepted; the support specification missed 0 < R2 (R2=0 counterexample, Codex finding accepted); geometric-support prose overclaims",
-      "note": "superseded by CL-003-BOXSHRINK-2 (3d398ef8), which the author corrected"
+      "note": "superseded by CL-003-BOXSHRINK-2 (3d398ef8), which the author corrected",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CL-003-BOXSHRINK-2",
@@ -38,7 +42,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CL003-BOXSHRINK-2-REVIEW.md",
       "limitations": "could not rebuild (imports Claude's WhiteheadModel, absent from the reviewer checkout); kernel evidence author-gated (117 declarations, standard three); model-to-Whitehead-stage correspondence is the declared next task CL-003-BOXCHART",
-      "note": "0 < R2 binder and boxShrink_apply_of_notMem_box implement the required specification change; handoff placeholder CANDIDATE_SHA was replaced by 8230d1e0"
+      "note": "0 < R2 binder and boxShrink_apply_of_notMem_box implement the required specification change; handoff placeholder CANDIDATE_SHA was replaced by 8230d1e0",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CL-005-K0-2",
@@ -50,7 +56,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-K0-REVIEW.md",
       "limitations": "bounded semantic review; kernel evidence author-gated",
-      "note": "statement-level task accepted"
+      "note": "statement-level task accepted",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CL-005-INSTANCE-3",
@@ -62,7 +70,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CL005-INSTANCES-REVIEW.md",
       "limitations": "bounded semantic review; kernel evidence author-gated",
-      "note": "flat disk KinkyImmersion + Orientable R^4 instance accepted"
+      "note": "flat disk KinkyImmersion + Orientable R^4 instance accepted",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CL-005-KINKY-3",
@@ -74,7 +84,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CL005-INSTANCES-REVIEW.md",
       "limitations": "bounded semantic review; kernel evidence author-gated",
-      "note": "one-kink KinkyImmersion instance accepted"
+      "note": "one-kink KinkyImmersion instance accepted",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CX110-ACTUAL-FORMAL-DERIVATIVE",
@@ -86,7 +98,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CX110-111-REVIEW.md",
       "limitations": "no JSON receipt was placed in the original review file (advisory independent review); kernel evidence is internal Codex-gated and was not rebuilt; the microbundle API's semantic fidelity and the noninjectivity calibration were not audited",
-      "note": "independent semantic review, no defect found; the handoff says the reciprocal acceptance slot is Claude's, not this review"
+      "note": "independent semantic review, no defect found; the handoff says the reciprocal acceptance slot is Claude's, not this review",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CX111-POINT-GERM-INVERSE",
@@ -98,7 +112,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CX110-111-REVIEW.md",
       "limitations": "same as CX110 (advisory, kernel not rebuilt, fixed-point-only base agreement verified as stated)",
-      "note": "arbitrary formal F, both literal source memberships, fixed-point base agreement and the produced V verified as stated"
+      "note": "arbitrary formal F, both literal source memberships, fixed-point base agreement and the produced V verified as stated",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CX113-DISK-POINT-COMPARISON",
@@ -110,7 +126,9 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CX113-REVIEW.md",
       "limitations": "bounded review; supporting lemmas taken as prior; author-frozen kernel evidence not rebuilt; mapping-space/pi-k use and pp.298-300 correspondence not independently checked",
-      "note": "statement matches TARGET.md; one produced N with the whole disk; literal endpoints on all N; both common germs; positive coefficient (no c=0 homeomorphism)"
+      "note": "statement matches TARGET.md; one produced N with the whole disk; literal endpoints on all N; both common germs; positive coefficient (no c=0 homeomorphism)",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     },
     {
       "task": "CX112-DIFFERENTIAL-PARAMETER-NATURALITY",
@@ -122,7 +140,15 @@
       "spec_change_required": false,
       "review_file": "coord/handoffs/DS-001-CX112-REVIEW.md",
       "limitations": "bounded review; prior API taken as is; kernel evidence not rebuilt; source-page correspondence not independently checked",
-      "note": "reparamFormal uses no injectivity of r; literal differential_reparam_apply; common source contains the whole new section"
+      "note": "reparamFormal uses no injectivity of r; literal differential_reparam_apply; common source contains the whole new section",
+      "sha_verified": true,
+      "sha_object_type": "commit"
     }
-  ]
+  ],
+  "sha_verification": {
+    "method": "git cat-file -t <sha> for each candidate, then git log -1 --format='%h %s' checked against the task subject",
+    "result": "all 10 candidate SHAs resolve to commits with the expected subjects",
+    "verified_by": "deepseek",
+    "date_utc": "2026-10-18T13:20:00Z"
+  }
 }

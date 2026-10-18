@@ -2085,3 +2085,16 @@ NEEDS_HUMAN) without re-reading each handoff.
 
 No new Lean this round; the DS-001 mathematical state is unchanged (545 owned declarations at
 proof HEAD `162a4b78`).
+
+## 85. Addendum 79 (round 79): candidate SHA verification for the consolidated decisions
+
+Verified every candidate SHA in `coord/handoffs/DS-001-DECISIONS-CONSOLIDATED.json` with
+`git cat-file -t` and `git log -1`: all ten resolve to real commits with the expected
+subjects (CX102 `33825281`, BOXSHRINK `05c6b21f`, BOXSHRINK-2 `3d398ef8`, K0-2 `d0f91194`,
+INSTANCE-3 `53b8680c`, KINKY-3 `bc461008`, CX110 `6cbb106a`, CX111 `41def35b`, CX113
+`53e97bb5`, CX112 `6eb4bcde`). The JSON now records the verification method, result and date,
+and each decision carries `sha_verified: true` / `sha_object_type: "commit"`, so the
+integration can ingest the decisions without re-checking the hashes.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (545 owned declarations at
+proof HEAD `162a4b78`).
