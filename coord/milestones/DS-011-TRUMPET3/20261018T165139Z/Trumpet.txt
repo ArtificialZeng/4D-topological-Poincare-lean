@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:102:4: error: Type mismatch
+  Continuous.add (Continuous.comp continuous_subtype_val continuous_fst) continuous_const
+has type
+  Continuous (Subtype.val ∘ Prod.fst + fun x => ?m.74)
+but is expected to have type
+  Continuous fun p => (↑p).1 + 2
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:109:48: error: Application type mismatch: The argument
+  hposarg
+has type
+  ∀ (p : ↑(Umodel r)), (↑p).1 + 2 ∈ Ioi 0
+but is expected to have type
+  ∀ (x : ↑(Umodel r)), (↑x).1 + 2 ∈ {0}ᶜ
+in the application
+  ContinuousOn.comp_continuous Real.continuousOn_log haxis hposarg
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:111:23: error: Application type mismatch: The argument
+  Continuous.comp continuous_subtype_val continuous_fst
+has type
+  Continuous (Subtype.val ∘ Prod.fst)
+but is expected to have type
+  Continuous fun p => (↑p).1
+in the application
+  ContinuousOn.comp_continuous hr (Continuous.comp continuous_subtype_val continuous_fst)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:119:17: error: Application type mismatch: The argument
+  Continuous.comp continuous_subtype_val continuous_snd
+has type
+  Continuous (Subtype.val ∘ Prod.snd)
+but is expected to have type
+  Continuous fun p => (↑p).2
+in the application
+  Continuous.smul hscalar (Continuous.comp continuous_subtype_val continuous_snd)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:121:33: error(lean.unknownIdentifier): Unknown identifier `normalized_mem_ball`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:122:43: error(lean.unknownIdentifier): Unknown identifier `normalized_mem_ball`

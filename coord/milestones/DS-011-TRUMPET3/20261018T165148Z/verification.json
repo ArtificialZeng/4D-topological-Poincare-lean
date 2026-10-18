@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean",
+      "sha256": "ac96c01dd8e5b90f352698b0c485e796d118ec5fc988c71b9fcaf386a481887a",
+      "module": "Trumpet"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Trumpet",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-TRUMPET3/20261018T165148Z/objects/Trumpet.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:113:48: error: Application type mismatch: The argument\n  hposarg\nhas type\n  \u2200 (p : \u2191(Umodel r)), (\u2191p).1 + 2 \u2208 Ioi 0\nbut is expected to have type\n  \u2200 (x : \u2191(Umodel r)), (\u2191x).1 + 2 \u2208 {0}\u1d9c\nin the application\n  ContinuousOn.comp_continuous Real.continuousOn_log haxis hposarg\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:144:17: error: Application type mismatch: The argument\n  Continuous.comp continuous_snd continuous_subtype_val\nhas type\n  Continuous (Prod.snd \u2218 Subtype.val)\nbut is expected to have type\n  Continuous fun q => \u2191q.2\nin the application\n  Continuous.smul hscalar (Continuous.comp continuous_snd continuous_subtype_val)\n"
+    }
+  ]
+}
