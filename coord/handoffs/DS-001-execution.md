@@ -3451,3 +3451,10 @@ Filed `coord/handoffs/DS-007-REVIEWER-GUIDE.md`: review order (statement → one
 mechanism → non-vacuity/movement → fixed-vertex specialization), the reproduction command with the
 frozen bank environment, the frozen-dependency check, and the gate status (finite-n designed, not
 attempted).  Descriptive only; no claim.
+
+## 207. Addendum 201 (round 200): DS-005 regression re-check
+
+Recompiled the accepted DS-005 files (DS005, Concrete, TubeBridge) under the current environment:
+3 owned declarations, standard three axioms, receipt `DS-005-REGRESSION/20261018T144202Z`.  The
+L2-accepted sources are unchanged and still compile.  DS-007 remains READY pending Codex review;
+finite-n still gated (no authorization yet); no claim.

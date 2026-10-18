@@ -38,3 +38,10 @@ edits (the acceptance is tied to the exact commits above).
   non-vacuity `b3f010ee`, two-step iteration (containment `29c96988`, strengthened with compact
   support `fa00b524`); awaiting Codex's independent verification per its contract.
 * DS-001 formal layer (352 declarations) and its geometric frontier; reviews.
+
+## Regression re-check (round 200)
+
+Recompiled the accepted files (`DS005.lean`, `Concrete.lean`, `TubeBridge.lean`) under the
+current environment: `AUTHOR_KERNEL_PASS_PENDING_PEER`, 3 owned declarations, standard three
+axioms, receipt `coord/milestones/DS-005-REGRESSION/20261018T144202Z/`.  The L2-accepted sources
+(exact proof `804ecf4f`, concrete `9e60041b`, bridge `9eb13b85`) remain compiled and unchanged.
