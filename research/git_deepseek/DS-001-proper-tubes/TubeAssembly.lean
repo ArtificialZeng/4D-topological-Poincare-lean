@@ -3916,6 +3916,68 @@ noncomputable def twoSlabFlatChartFamily (k : ℕ) :
   hdisj := (twoSlabChartFamilyData k).hdisj
   hUlf := (twoSlabChartFamilyData k).hUlf
 
+/-- **The bump-push model family, packaged.**  A model push `Φ` of the ambient product with:
+joint continuity, `Φ 0 = id`, bijective (hence open-embedding) slices, the collar
+`p.1 < 1/4` fixed, the closed and open half-spaces preserved exactly, and the time-one image
+of the model disc disjoint from the model disc.  This is an **alternative** model push: its
+slices are homeomorphisms (unlike the axial compression), so it cannot satisfy the
+push-off conclusion of `lashof_p309_reduction`; it is a self-contained disc-displacement
+lemma. -/
+theorem exists_halfspace_homeomorph_push (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, Function.Bijective (Φ t)) ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 < 1 / 4 → Φ t p = p) ∧
+      (∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1) ∧
+      (∀ t p, 0 < p.1 → 0 < (Φ t p).1) ∧
+      (∀ t p, Φ t p ∈ HalfSpace k ↔ p ∈ HalfSpace k) ∧
+      Disjoint (Φ 1 '' modelDisc k) (modelDisc k) := by
+  refine ⟨fun t p => bumpPush k (t : ℝ) p, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- joint continuity
+    have hg : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+        ((q.1 : ℝ), q.2)) :=
+      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    exact continuous_bumpPush k |>.comp hg
+  · -- Φ 0 = id
+    funext p
+    show bumpPush k ((0 : unitInterval) : ℝ) p = p
+    rw [show ((0 : unitInterval) : ℝ) = 0 from rfl]
+    exact congrFun (bumpPush_zero_eq_id k) p
+  · -- bijective
+    intro t
+    exact bumpPush_bijective t.2.1 t.2.2
+  · -- open embedding
+    intro t
+    have hEq : bumpPush k (t : ℝ) = bumpPushHomeomorph k t.2.1 t.2.2 := by
+      funext p
+      exact (bumpPushHomeomorph_apply k t.2.1 t.2.2 p).symm
+    show IsOpenEmbedding (bumpPush k (t : ℝ))
+    rw [hEq]
+    exact (bumpPushHomeomorph k t.2.1 t.2.2).isOpenEmbedding
+  · -- collar
+    intro t p hp
+    exact bumpPush_fixes_collar (le_of_lt hp)
+  · -- closed half-space
+    intro t p hp
+    exact bumpPush_mapsTo_halfSpace t.2.1 t.2.2 hp
+  · -- open half-space
+    intro t p hp
+    exact bumpPush_mapsTo_interior t.2.1 t.2.2 hp
+  · -- exact half-space
+    intro t p
+    exact bumpPush_mem_halfSpace_iff t.2.1 t.2.2 p
+  · -- disc displacement
+    have h1 : ((1 : unitInterval) : ℝ) = 1 := rfl
+    have hfun : (fun p : ℝ × EuclideanSpace ℝ (Fin k) =>
+        bumpPush k ((1 : unitInterval) : ℝ) p) = bumpPush k 1 := by
+      rw [h1]
+    show Disjoint ((fun p : ℝ × EuclideanSpace ℝ (Fin k) =>
+        bumpPush k ((1 : unitInterval) : ℝ) p) '' modelDisc k) (modelDisc k)
+    rw [hfun]
+    exact disjoint_bumpPush_modelDisc k
+
 end EuclideanGeometry
 
 end Conjugation

@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Packaged alternative model push (commit `PLACEHOLDER30`).**  The bump-push development is packaged as
+`exists_halfspace_homeomorph_push`: a family `Φ` with joint continuity, `Φ 0 = id`, bijective
+(hence open-embedding) slices, the collar `p.1 < 1/4` fixed, the closed and open half-spaces
+preserved exactly, and `Disjoint (Φ 1 '' modelDisc k) (modelDisc k)`. This is the
+disc-displacement lemma suggested by Codex's p. 309 source review; it is **not** a
+`lashof_p309_reduction` consumer (that conclusion needs non-surjective range omission).
+Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113859Z/` (533 owned declarations,
+same axiom result).
+
 **Inhabitants of the chart-level output (commit `910b8426`).**  The thin geometric structure is
 non-vacuous: `euclideanFlatChartFamily` (the L1 tube) and `twoSlabFlatChartFamily` (the two
 disjoint half-space tubes) are `FlatChartFamily` inhabitants inherited from the corresponding
