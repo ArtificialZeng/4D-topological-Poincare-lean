@@ -245,3 +245,17 @@ The six DS-028 modules were rebuilt in a fresh directory from the **committed so
 (`TimeMaps, Pieces, LiftedCover, Reindex, Transport, Projection`) against the recorded
 formal_closed_pasting environment: **zero errors**, in dependency order.  The partial delivery is
 therefore self-contained and reproducible, and its imports all point at the committed module names.
+
+## CORRECTION (integration 71b92d94, round 255) — the adapter was already there
+
+The parameter-type adapter is 
+() with ,
+ and ; the overlap source is
+.  The instantiation is , /,
+, /, .
+
+Consequently  and  are **not** needed;  and
+ are retained only as WIP history.  The parenthetical that the closed half inclusion
+must be an open embedding in the full parameter space is **withdrawn**: it is false and
+unnecessary — the induced topology and the closed-parameter adapter suffice, as the reuse note
+states.  The remaining work is exactly the pasting application and the endpoint laws.
