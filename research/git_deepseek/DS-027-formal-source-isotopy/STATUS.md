@@ -17,10 +17,21 @@ The domain statement is the packet's key simplification: inside `C` use `hC`/`hC
 new premise and no compact-parameter tube lemma.  `Jmap` moves only the spatial point
 (`((p,t),x) ↦ (p, Ht t x)`).
 
+## Plus (receipt `DS-027-TOTALMAP`, 5 declarations, standard three axioms)
+
+`TotalMap.lean`:
+
+```lean
+def Lmap ... : C(FamilyTotal (P × unitInterval) M F.domain, FamilyTotal P M F.domain)
+-- value: (((p, Ht t x), (Ht t x, Ht t y)), rfl)
+```
+
+the total-space map moving **both** physical tangent coordinates, with its continuity proved
+componentwise (`z.val.1.1.1`, `z.val.1.1.2`, `z.val.1.2.val`, `z.val.2.2`).
+
 ## Remaining
 
-* `L : FamilyTotal (P×I) M U → FamilyTotal P M U` moving **both** physical tangent coordinates, with
-  the section and projection formulas;
+* the section and projection formulas for `Lmap`;
 * `G : FormalRepresentative (P×I) M Q X` with `domain = U`, `contains = F.contains`,
   `base = F.base.comp Jmap`, `map = {source := L ⁻¹' F.map.source, toFun := F.map.toFun ∘ L, …}` and
   all eight `BundleMapRepresentative` fields (open source, section membership, continuityOn,
