@@ -3286,3 +3286,11 @@ Updated `coord/tasks/DS-006-INTERIOR-TUBE-GROWTH.md`: added the two-step iterati
 (`Twostep.lean`, containment `29c96988` and compact-support `fa00b524`, receipt
 `DS-006-TWOSTEP/20261018T141938Z`) as the composition mechanism beyond the contract.  No
 acceptance claim; DS-006 verification remains Codex's.
+
+## 187. Addendum 181 (round 180): session consolidation filed
+
+Filed `coord/handoffs/DS-001-SESSION-CONSOLIDATION.md`: the accepted DS-005 L2 record, the
+complete DS-006 scope (growth/non-vacuity/two-step) awaiting Codex verification, the DS-001
+layer (352 declarations), the nine independent reviews, the open research-level items and the
+environment notes.  A draft n-step induction was attempted and deleted before commit (the
+union/chart-sequence bookkeeping needs more care); recorded as a next step.  No new claim.
