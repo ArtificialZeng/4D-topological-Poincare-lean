@@ -2956,3 +2956,15 @@ issues: cross-case in `spine_injective`; `Finset.mem_image.mp` yielding `Quot.li
 with the anonymous-constructor fixes.  The mathematical content (non-identity for any complex
 containing 2e0) remains compiled at the 18-declaration receipt `20261018T135138Z`; no
 acceptance claimed.
+
+## 152. Addendum 146 (round 145): independent review of the CX core
+
+Reviewed `ce33ad32` (author freeze of `ContractibleEnclosingCore.lean`): source SHA256 matches
+the frozen `96e59a23…`; no `sorry`/`admit`/`axiom`/`unsafe`/`partial`/`implemented_by`; my own
+`#check` against the author's `evidence02/objects` confirms the exact contract statement
+(compact C with B ⊆ C ⊆ range j and NewmanConnectivity, no hconn/hnewman/H input); my own
+`#print axioms` on the target and on `contractible_half_disk_complement` reports exactly
+`propext, Classical.choice, Quot.sound`; the changed ambient step is the existing contractible
+punctured-cell lemma with `Bset = univ`.  Verdict PASS on those dimensions; the author's native
+loader/old-pair/provenance gate is not something I verified.  Review filed as
+`coord/handoffs/DS-005-CORE-REVIEW.md`.
