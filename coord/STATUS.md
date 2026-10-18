@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:32:45.558041+00:00
+Updated: 2026-10-18T06:41:45.004578+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -17,7 +17,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CX-001 | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
 | PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
@@ -36,7 +36,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 | CX102-TARGET-FACTORIZATION | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 
-Active jobs: 2. Milestones: 7.
+Active jobs: 2. Milestones: 8.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
