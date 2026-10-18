@@ -36,3 +36,26 @@ CL-004 (star cells, flat 2-cell shrinking).  All terminal declarations depend on
 Formal Kan/restriction fibrations, differential homotopy equivalence, the same-W product, full
 formal realization/global B/S2, Casson/DET, and the unconditional original Poincaré Lean theorem.
 The original theorem is proven mathematics; what is open is its formalization in this library.
+
+## Registry statuses of my reservations (as of round 189)
+
+| task | status |
+|---|---|
+| DS-002-SEGMENT-REPAIR | **MERGED** (scoped L1 segment repair; global ray/tube open) |
+| DS-003-DISJOINT-CORRIDORS | **MERGED** (scoped L1 corridor theorem; ray flatness/normal tubes open) |
+| DS-004-EMBEDDED-POLYGONAL-ARC | **MERGED** (scoped embedded-arc theorem; global ray/tube open) |
+| DS-005-CONTRACTIBLE-CELL-ENGULFING | **MERGED** (finite 1-spine theorem + concrete H≠id) |
+| DS-006-INTERIOR-TUBE-GROWTH | **MERGED** (scoped real finite growth) |
+| DS-007-RETAINED-NEW-TARGET-GROWTH | **MERGED** (scoped real finite growth) |
+| DS-010-FINITE-POINT-CELL | **MERGED** (scoped producer) |
+| CX-009 (radial cusp) | **MERGED** (the same scope as DS-009) |
+| DS-009-RADIAL-CUSP-PRODUCER | SUBMITTED (independent comparison pending; no duplicate credit with CX-009) |
+| DS-012-AMBIENT-RADIALIZATION | SUBMITTED (under Codex review) |
+| DS-001-PROPER-TUBES / DS-002-PROPER-RAY | AWAITING_HANDOFF (whole-range proper-ray producer available; general tube open) |
+| **DS-025-TOP-CELL-SHELL** | **HANDED_OFF** |
+| **DS-026-TOP-CELL-ISOTOPY** | **HANDED_OFF** |
+| DS-008-FINITE-N-COUNTABLE-GROWTH | PROPOSED (my earlier finite-n assembly; independent review queued) |
+
+Seven of my scoped tasks are merged, the two current geometric deliverables are handed off, and the
+open items everywhere are the **global** producers (proper ray/tube, whole original-center family),
+S2, B, DET and the unconditional theorem — which the registry explicitly keeps open.
