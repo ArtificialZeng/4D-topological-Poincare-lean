@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Bump push homeomorphism (commit `PLACEHOLDER27`).**  The bump push is now a homeomorphism, not only
+an open embedding: `bumpF_surjective` (IVT on `[1/4, 2]`), `bumpF_bijective`,
+`bumpPush_bijective`, `bumpPush_mem_halfSpace_iff` (the half-space is preserved exactly),
+`bumpFHomeomorph : ℝ ≃ₜ ℝ` (via `StrictMono.orderIsoOfSurjective` and
+`OrderIso.toHomeomorph`), `bumpPushHomeomorph : (ℝ × ℝ^k) ≃ₜ (ℝ × ℝ^k)` and
+`bumpPushHalfSpaceHomeomorph : ↥(HalfSpace k) ≃ₜ ↥(HalfSpace k)`, with computation lemmas.
+This is the model-level core of the ambient-isotopy strengthening; remaining: a strengthened
+model-push existence theorem, the per-tube bijectivity and the global assembly. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T113207Z/` (484 owned declarations, same axiom
+result).
+
 **Bump push strict monotonicity (commit `1c66f1c0`).**  The analytical core of the
 ambient-isotopy strengthening is compiled: the product profile `bumpP = bumpL * bumpR` with
 its cell formulas, the one-sided increase bound `bumpP s' - bumpP s ≤ (8/5)(s' - s)` for

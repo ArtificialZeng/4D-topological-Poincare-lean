@@ -3690,6 +3690,112 @@ theorem bumpF_strictMono {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     StrictMono fun s => s + bumpφ t s :=
   fun _ _ h => bumpF_lt ht0 ht1 h.le h
 
+/-- The bump push slice is surjective onto `ℝ` for `0 ≤ t ≤ 1` (IVT on `[1/4, 2]`). -/
+theorem bumpF_surjective {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    Function.Surjective fun s => s + bumpφ t s := by
+  intro u
+  by_cases h1 : u ≤ 1 / 4
+  · refine ⟨u, ?_⟩
+    show u + bumpφ t u = u
+    rw [show bumpφ t u = 0 from bumpφ_of_le_quarter h1]
+    ring
+  · push_neg at h1
+    by_cases h2 : 2 ≤ u
+    · refine ⟨u, ?_⟩
+      show u + bumpφ t u = u
+      rw [show bumpφ t u = 0 from bumpφ_of_two_le h2]
+      ring
+    · push_neg at h2
+      have hcont : ContinuousOn (fun s => s + bumpφ t s) (Set.Icc (1 / 4) 2) := by
+        apply Continuous.continuousOn
+        exact continuous_id.add
+          (continuous_bumpφ.comp (continuous_const.prodMk continuous_id))
+      have hmem : u ∈ Set.Icc ((fun s => s + bumpφ t s) (1 / 4))
+          ((fun s => s + bumpφ t s) 2) := by
+        constructor
+        · show (1 / 4 : ℝ) + bumpφ t (1 / 4) ≤ u
+          have h : (1 / 4 : ℝ) + bumpφ t (1 / 4) = 1 / 4 := by
+            rw [bumpφ_of_le_quarter le_rfl]; ring
+          rw [h]
+          exact h1.le
+        · show u ≤ (2 : ℝ) + bumpφ t 2
+          have h : (2 : ℝ) + bumpφ t 2 = 2 := by
+            rw [bumpφ_of_two_le le_rfl]; ring
+          rw [h]
+          exact h2.le
+      obtain ⟨s, -, hfs⟩ := intermediate_value_Icc (by norm_num) hcont hmem
+      exact ⟨s, hfs⟩
+
+/-- The bump push slice is bijective on `ℝ` for `0 ≤ t ≤ 1`. -/
+theorem bumpF_bijective {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    Function.Bijective fun s => s + bumpφ t s :=
+  ⟨(bumpF_strictMono ht0 ht1).injective, bumpF_surjective ht0 ht1⟩
+
+/-- The bump push is bijective on the ambient product for `0 ≤ t ≤ 1`. -/
+theorem bumpPush_bijective {k : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    Function.Bijective (bumpPush k t) := by
+  constructor
+  · intro p q h
+    have h1 : p.1 + bumpφ t p.1 = q.1 + bumpφ t q.1 := congrArg Prod.fst h
+    have h2 : p.2 = q.2 := by
+      have := congrArg (fun r => r.2) h
+      simpa [bumpPush] using this
+    have h3 : p.1 = q.1 := (bumpF_strictMono ht0 ht1).injective h1
+    exact Prod.ext h3 h2
+  · intro q
+    obtain ⟨s, hs⟩ := bumpF_surjective ht0 ht1 q.1
+    exact ⟨(s, q.2), Prod.ext hs rfl⟩
+
+/-- The bump push preserves the half-space exactly (for `0 ≤ t ≤ 1`). -/
+theorem bumpPush_mem_halfSpace_iff {k : ℕ} {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    bumpPush k t p ∈ HalfSpace k ↔ p ∈ HalfSpace k := by
+  constructor
+  · intro h
+    by_contra hp
+    have hp' : ¬ (0 : ℝ) ≤ p.1 := hp
+    have hp2 : p.1 < 0 := not_le.mp hp'
+    have hquarter : p.1 ≤ 1 / 4 := by linarith
+    have hval : (bumpPush k t p).1 = p.1 := by
+      show p.1 + bumpφ t p.1 = p.1
+      rw [show bumpφ t p.1 = 0 from bumpφ_of_le_quarter hquarter]
+      ring
+    have hcoord : (0 : ℝ) ≤ (bumpPush k t p).1 := h
+    have hnonneg : (0 : ℝ) ≤ p.1 := by
+      rw [hval] at hcoord
+      exact hcoord
+    linarith
+  · exact bumpPush_mapsTo_halfSpace ht0 ht1
+
+/-- The bump push slice, as a homeomorphism of `ℝ` (strictly monotone and surjective). -/
+noncomputable def bumpFHomeomorph {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : ℝ ≃ₜ ℝ :=
+  ((bumpF_strictMono ht0 ht1).orderIsoOfSurjective
+    (fun s => s + bumpφ t s) (bumpF_surjective ht0 ht1)).toHomeomorph
+
+lemma bumpFHomeomorph_apply {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (s : ℝ) :
+    bumpFHomeomorph ht0 ht1 s = s + bumpφ t s := rfl
+
+/-- The bump push, as a homeomorphism of the ambient product. -/
+noncomputable def bumpPushHomeomorph (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  Homeomorph.prodCongr (bumpFHomeomorph ht0 ht1)
+    (Homeomorph.refl (EuclideanSpace ℝ (Fin k)))
+
+lemma bumpPushHomeomorph_apply (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    bumpPushHomeomorph k ht0 ht1 p = bumpPush k t p := rfl
+
+/-- The bump push, as a homeomorphism of the half-space. -/
+noncomputable def bumpPushHalfSpaceHomeomorph (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ↥(HalfSpace k) ≃ₜ ↥(HalfSpace k) :=
+  (bumpPushHomeomorph k ht0 ht1).subtype
+    (fun p => (bumpPush_mem_halfSpace_iff ht0 ht1 p).symm)
+
+lemma bumpPushHalfSpaceHomeomorph_apply (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    (p : ↥(HalfSpace k)) :
+    ((bumpPushHalfSpaceHomeomorph k ht0 ht1 p : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k))
+      = bumpPush k t (p : ℝ × EuclideanSpace ℝ (Fin k)) := rfl
+
 end EuclideanGeometry
 
 end Conjugation
