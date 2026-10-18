@@ -170,3 +170,35 @@ So the composition is: original `q` (injective, locally finite, inside the bound
 `R` (DS-012) → apply DS-015 to the image family `i ↦ R.H (q i)`, whose chart centers are the
 radialized centers and whose ranges are pairwise disjoint/whole and locally finite.  Receipt
 `DS-012-BRIDGE/20261018T181915Z` (100 declarations).
+
+## End-to-end composition with DS-015 (validated, round 103)
+
+DS-015's checkpointed source (`research/git_deepseek/DS-015-generic-punctured-family/sources/
+GenericPuncturedRayFamily.lean` on `agent/deepseek-6`) has the main theorem
+
+```
+GenericPuncturedRayFamily.exists_regular_ray_family (q : ι → P)
+    (hfinite : ∀ ε > 0, {i | ε ≤ ‖q i‖}.Finite)
+    (hsep : ∀ i j, i ≠ j → ∀ a > 0, q i ≠ a • q j) :
+    ∃ R : ι → LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart P 3,
+      (∀ i, (R i).center = q i) ∧ (ranges inside 3‖q i‖) ∧ (pairwise disjoint whole ranges) ∧
+      LocallyFinite (fun i => range (R i).F)
+```
+
+whose two hypotheses are **exactly** my `AmbientRadialization.generic_hypotheses`.  The compiled
+composition `Composition.lean` (this scope, audited with the combined environment
+`coord/handoffs/DS-012-composition-environment.json`, receipt
+`DS-012-COMPOSE/20261018T182305Z`, 1 owned declaration, standard three axioms) proves:
+
+```
+DSCompose.end_to_end (q) (hinj) (hLF) (hbound) :
+    ∃ H : P0 ≃ₜ P0, ∃ R : ι → RegularRayChart P0 3,
+      (∀ i, (R i).center = H (q i)) ∧ (ranges inside 3‖H (q i)‖) ∧
+      (pairwise disjoint whole ranges) ∧ LocallyFinite (fun i => range (R i).F)
+```
+
+so from the ORIGINAL injective locally finite in-bound centers one obtains, by a single construction,
+both the ambient radialization `H` and the whole proper ray chart family with centers `H (q i)`.
+This is the first end-to-end validation of the DS-012 consumer chain against another worker's
+checkpointed output.  (DS-015 itself is SUBMITTED, not accepted; this composition uses its
+checkpointed source as a proof-development reference, not as an accepted dependency.)
