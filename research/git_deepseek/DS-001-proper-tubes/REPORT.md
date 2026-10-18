@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Chart-to-coordinate bridge (commit `PLACEHOLDER16`).**  The constructive bridge for L4-c′ is
+**Chart-to-coordinate bridge (commit `2c0fda14`).**  The constructive bridge for L4-c′ is
 compiled: `halfspaceCoordinateOfChart` takes a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set
 `U ⊆ M` and a tube `T ⊆ U` that is exactly the half-space preimage
 (`T = U ∩ φ⁻¹(HalfSpace k)`, expressed as the two implications), and returns the coordinate

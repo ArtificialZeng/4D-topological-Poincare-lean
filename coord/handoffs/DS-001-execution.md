@@ -1289,3 +1289,28 @@ remaining gap is stated exactly: a producer of a pairwise disjoint locally finit
 `TubeChart`s (L4-b general position + L4-c′ locally flat product chart, plus the
 paracompactness instantiation), after which `lashof_p309_from_tube_charts` applies with no
 further DS-001-side work. No new Lean this round.
+
+## 44. Addendum 38 (round 38): chart-to-coordinate bridge for L4-c′
+
+Commit **`2c0fda14`** adds the constructive bridge between a local chart and the tube
+coordinate:
+
+```lean
+noncomputable def LashofTubeAssembly.halfspaceCoordinateOfChart
+    {M} [TopologicalSpace M] {k} {U : Set M}
+    (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))) {T : Set M} (hTU : T ⊆ U)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T) :
+    ↥T ≃ₜ ↥(HalfSpace k)
+```
+
+The hypotheses state exactly that the tube is the half-space preimage in the chart
+(`T = U ∩ φ⁻¹(HalfSpace k)`); the construction corestricts `φ` to `T` and uses `φ.symm` for the
+inverse with `fun_prop` for continuity. A producer with a locally flat chart can therefore
+obtain `TubeChart.e` directly; the remaining input is the locally flat chart itself with the
+disc and the matching data.
+
+Verification: official Lean 4.35.0, exit 0; **315** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `da0a8622e4e51bae8a31c76252140b6e73240b954ba63225a8e6c0bcb9ccbad6`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110848Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
