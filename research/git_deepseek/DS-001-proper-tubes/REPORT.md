@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Inhabitants of the chart-level output (commit `PLACEHOLDER29`).**  The thin geometric structure is
+**Inhabitants of the chart-level output (commit `910b8426`).**  The thin geometric structure is
 non-vacuous: `euclideanFlatChartFamily` (the L1 tube) and `twoSlabFlatChartFamily` (the two
 disjoint half-space tubes) are `FlatChartFamily` inhabitants inherited from the corresponding
 `ChartFamilyData`s, so the bridge `FlatChartFamily.toChartFamilyData` and the end-to-end

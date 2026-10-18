@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`6128717f`**, source SHA256
-**`71793edb41dc5736a65473a9de8e0717b36f3d82cc90e36bcdbe235a91835ef1`**, **514 owned
+`LashofTubeAssembly`, proof HEAD **`910b8426`**, source SHA256
+**`49f9ad0a8e3d30f04e98b7a51548cbb1e0ed34c907d92044aa71c481f1734dfc`**, **532 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -91,10 +91,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**514 owned declarations** (public, private and generated), all transitive axioms exactly
+**532 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T113535Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T113621Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
@@ -110,8 +110,9 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
 The only missing input to the proved chain is an inhabitant of
 `FlatChartFamily M 3 ι` in the 4-manifold (whose bridge to `ChartFamilyData` and the p. 309
 isotopy are compiled, `FlatChartFamily.toChartFamilyData` / `.toGlobalIsotopy`), i.e. a
-pairwise disjoint, locally finite chart-level family of half-space tubes; see the task
-proposal `coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md`. Concretely (see `GAP.md` and
+pairwise disjoint, locally finite chart-level family of half-space tubes; the structure is
+non-vacuous (`euclideanFlatChartFamily`, `twoSlabFlatChartFamily`). See the task proposal
+`coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md`. Concretely (see `GAP.md` and
 `coord/handoffs/DS-001-CX109-INTEGRATION.md`):
 
 1. **L4-b (general position, dimension 4).** From the CX109 proper continuous rays (proper,

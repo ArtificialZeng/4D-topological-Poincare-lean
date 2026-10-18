@@ -1749,3 +1749,17 @@ The remaining obligation is exactly the research-level geometry (proposal steps 
 product charts. Records updated to proof HEAD `6128717f` (source SHA256
 `71793edb41dc5736a65473a9de8e0717b36f3d82cc90e36bcdbe235a91835ef1`, **514** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113535Z/`).
+
+## 67. Addendum 61 (round 61): inhabitants of the chart-level output
+
+Commit **`910b8426`** shows `FlatChartFamily` is non-vacuous: `euclideanFlatChartFamily` (L1
+tube) and `twoSlabFlatChartFamily` (two disjoint half-space tubes) inherit all fields from the
+corresponding `ChartFamilyData`s, so the bridge `FlatChartFamily.toChartFamilyData` and the
+end-to-end `FlatChartFamily.toGlobalIsotopy` are exercised on one- and two-tube families.
+
+Records updated to proof HEAD `910b8426` (source SHA256
+`49f9ad0a8e3d30f04e98b7a51548cbb1e0ed34c907d92044aa71c481f1734dfc`, **532** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113621Z/`).
+
+The remaining obligation is unchanged: inhabit `FlatChartFamily M 3 ι` in the 4-manifold
+(proposal steps 3–4: general position and locally flat product charts).
