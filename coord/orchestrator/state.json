@@ -872675,8 +872675,8 @@
     "CL-003-MOVETOOLS": {
       "id": "CL-003-MOVETOOLS",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "/-- `(θ, y₁, w) ↦ (θ, y₁, w + i · φ (θ, y₁, Re w))` -/\ndef fibreShear (φ : Real.Angle × ℝ × ℝ → ℝ) (hφ : Continuous φ) : Ambient ≃ₜ Ambient\ntheorem fibreShear_apply (p) : fibreShear φ hφ p = (p.1, p.2.1, p.2.2 + (φ (p.1, p.2.1, p.2.2.re) : ℂ) * Complex.I)\ntheorem fibreShear_fst, fibreShear_snd_fst, fibreShear_re (unchanged coordinates)\ntheorem fibreShear_im (p) : (fibreShear φ hφ p).2.2.im = p.2.2.im + φ (p.1, p.2.1, p.2.2.re)\ntheorem fibreShear_apply_of_eq_zero (h : φ (p.1, p.2.1, p.2.2.re) = 0) : fibreShear φ hφ p = p\ntheorem norm_snd_fibreShear_le (p) : ‖(fibreShear φ hφ p).2‖ ≤ ‖p.2‖ + |φ (p.1, p.2.1, p.2.2.re)|\ntheorem fibreShear_mem_solidTorus (h : ‖p.2‖ + |φ (p.1, p.2.1, p.2.2.re)| ≤ r) : fibreShear φ hφ p ∈ solidTorus r\n\n-- profile iteration (l : ℝ)\ntheorem profile_nonneg (hl : 0 ≤ l) (hr : 0 ≤ r) : 0 ≤ profile l r\ntheorem one_sub_profile (h : 1 / 2 < r) (h1 : r ≤ 1) : 1 - profile l r = (2 - l) * (1 - r)\ntheorem iterate_profile_nonneg, iterate_profile_antitone, iterate_profile_le_one\ntheorem one_sub_iterate_profile (hl : 0 ≤ l) (hl1 : l ≤ 1) (hr : 0 ≤ r) (hr1 : r ≤ 1) (k)\n    (hk : ∀ j < k, 1 / 2 < (profile l)^[j] r) : 1 - (profile l)^[k] r = (2 - l) ^ k * (1 - r)\ntheorem exists_iterate_profile_le_half (hl : 0 < l) (hl1 : l < 1) (hr₀ : r₀ < 1) :\n    ∃ k : ℕ, ∀ r, 0 ≤ r → r ≤ r₀ → (profile l)^[k] r ≤ 1 / 2\n\n-- iterated box shrink (θ₀ : Real.Angle) {R₁ R₂ : ℝ} (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) {l} (hl : 0 < l) (hl1 : l ≤ 1)\ndef boxShrinkIter (k : ℕ) : Ambient ≃ₜ Ambient      -- Nat.rec, `trans` with `boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1`\ntheorem boxShrinkIter_zero, boxShrinkIter_succ_apply\ntheorem boxNorm_boxShrinkIter (k) (p) : boxNorm θ₀ R₁ R₂ (boxShrinkIter … k p) = (profile l)^[k] (boxNorm θ₀ R₁ R₂ p)\ntheorem boxShrinkIter_apply_of_one_le (k) (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrinkIter … k p = p\ntheorem boxShrinkIter_apply_of_notMem_box (k) (h : ¬ (‖p.1 - θ₀‖ < R₁ ∧ ‖p.2‖ < R₂)) : boxShrinkIter … k p = p\ntheorem norm_snd_boxShrinkIter_le, boxShrinkIter_mem_solidTorus\ntheorem exists_boxShrinkIter_le_half (hl1 : l < 1) (hr₀ : r₀ < 1) :\n    ∃ k : ℕ, ∀ p, boxNorm θ₀ R₁ R₂ p ≤ r₀ → boxNorm θ₀ R₁ R₂ (boxShrinkIter θ₀ hR₁ hR₁π hR₂ hl hl1.le k p) ≤ 1 / 2\n",
       "mathematical_source": "Freedman 1982, proof of Theorem 7.4 (p. 423): the shrinking homeomorphism is 'a composition h = T∘L, a lift followed by a twist. The lift shears in the fourth coordinate … the twist … is tapered continuously … to the identity near ∂T_i'; the radial contraction inside a chart is the standard last step of Bing shrinking. Tools on the standard model Ambient = S¹×ℝ×ℂ: fibreShear φ (translation of y₃ = Im w by a continuous function of (θ, y₁, y₂), explicit inverse, identity where φ = 0, fibre norm grows by ≤ |φ|) and boxShrinkIter k (k-fold box shrink of BoxShrink; identity outside the open box; solid tori preserved). Key elementary fact: on [1/2, 1] the PL profile satisfies 1 − profile l r = (2 − l)(1 − r), so for l < 1 the distance to the box boundary grows geometrically while the iterates stay above 1/2, and the iterates never increase; hence exists_boxShrinkIter_le_half: one k, depending only on r₀ < 1, carries every point of box norm ≤ r₀ into the inner half-box. Consumer: CL-003-UNCLASP (the unclasping move of the standard clasped loop = lift ∘ twist ∘ boxShrinkIter k). No Whitehead curve is involved here.",
       "dependencies": [
@@ -872699,7 +872699,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T12:54:41.597171+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T12:54:42.061904+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "8e4cdc41c9f6f9f8ef93c38a98be59bce83c749206bb511f01af1553f568b5fb",
         "source_sha256": {
@@ -872722,7 +872735,22 @@
         "inbox_blob": "a6fa0fe79d79d04b3048106c7778255bad73ec7d",
         "receipt_key": "4a1d4a8e455cbae98c7163872e81d8325d9744e82bfadd868293cba9ee93a052"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact submitted specification. git show inspection confirmed all four source hashes and exact dependency blobs. The shear inverse works because its arguments remain unchanged; coordinate and max-norm estimates are correct. Uniform half-box entry follows from geometric growth of boundary distance and nonincreasing iterates, retaining l < 1, positive radii and angular radius < π. UNCLASP uses this interface nonvacuously with l = 1/2 and r₀ = 126/127. Freedman pp. 423–424 supports the stated model-tool scope; full Whitehead shrinking is not established here. No hidden assumptions, circular hypotheses or prohibited proof shortcuts found. Fresh Lean validation and pending BOXSHRINK-2 acceptance remain separate orchestrator obligations. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-MOVETOOLS-review-1a116583d3",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T12:54:42.061784+00:00",
+      "auto_unblock": true
     },
     "CL-003-UNCLASP": {
       "id": "CL-003-UNCLASP",
@@ -872782,21 +872810,6 @@
     }
   },
   "jobs": {
-    "CL-003-MOVETOOLS-review-1a116583d3": {
-      "id": "CL-003-MOVETOOLS-review-1a116583d3",
-      "task": "CL-003-MOVETOOLS",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-MOVETOOLS-review-1a116583d3",
-      "created": "2026-10-18T12:47:45.996887+00:00",
-      "candidate_sha": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792328926.045373,
-      "pid": 61148
-    },
     "CL-003-UNCLASP-review-f416e467e6": {
       "id": "CL-003-UNCLASP-review-f416e467e6",
       "task": "CL-003-UNCLASP",
@@ -875434,6 +875447,12 @@
       "job": "CL-003-UNCLASP-review-f416e467e6",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T12:54:41.598146+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-MOVETOOLS",
+      "job": "CL-003-MOVETOOLS-review-1a116583d3"
     }
   ],
   "milestones": [
@@ -875927,7 +875946,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:51:52.813843+00:00",
+  "updated_at": "2026-10-18T12:54:42.061913+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
