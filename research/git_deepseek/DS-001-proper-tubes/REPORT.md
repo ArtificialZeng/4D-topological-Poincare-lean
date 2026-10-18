@@ -624,6 +624,15 @@ half-space tube, the coordinate-preimage disc, all family fields proved), and
 `coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/` (378 owned declarations, same axiom
 result).
 
+**Weakened producer requirement (commit `PLACEHOLDER25`).**  `ChartFamilyData` no longer asks for the
+tube family's local finiteness: it asks for **local finiteness of the chart domains** `U`, and
+`ChartFamilyData.toProducer` derives the tube local finiteness from `T i ⊆ U i` by Mathlib's
+`LocallyFinite.subset`. Both inhabitants (Euclidean and two-slab) are updated. This reduces
+the producer's burden to a locally finite family of charts, which is what a locally flat /
+general-position construction naturally supplies. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112732Z/` (450 owned declarations, same axiom
+result).
+
 **Chart-level producer data (commit `3fc88104`).**  `ChartFamilyData M k ι` pins exactly what a
 locally flat / general-position construction must supply: an open chart domain `U i`, a chart
 `φ i : ↥(U i) ≃ₜ ℝ × ℝ^k`, a closed tube `T i ⊆ U i` that is the half-space preimage, a disc

@@ -2981,7 +2981,7 @@ structure ChartFamilyData (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*
   hdisc : ∀ i, (halfspaceCoordinateOfChart (φ i) (hTU i) (hT i) (hcov i)) ''
     (Subtype.val ⁻¹' D i) = modelDisc k
   hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
-  hlf : LocallyFinite T
+  hUlf : LocallyFinite U
 
 /-- Chart-level producer data yields a `TubeChartProducer` (and hence, by
 `TubeChartProducer.toGlobalIsotopy`, the p. 309 isotopy). -/
@@ -2992,7 +2992,7 @@ noncomputable def ChartFamilyData.toProducer
     TubeChart.ofChart (F.hUopen i) (F.φ i) (F.hTU i) (F.hTclosed i) (F.hT i) (F.hcov i)
       (F.D i) (F.hDsub i) (F.hdisc i)
   hdisj := F.hdisj
-  hlf := F.hlf
+  hlf := F.hUlf.subset F.hTU
 
 /-- The Euclidean L1 tube as chart-level producer data (non-vacuity of `ChartFamilyData`). -/
 noncomputable def euclideanChartFamilyData
@@ -3029,7 +3029,7 @@ noncomputable def euclideanChartFamilyData
       hDsub := ?_
       hdisc := ?_
       hdisj := ?_
-      hlf := ?_ }
+      hUlf := ?_ }
   · intro _ x hx
     have h1 : (0 : ℝ) ≤ ((halfspaceCoordinateAmbient hn hk p r) x).1 := by
       have := modelDisc_first_ge hx
@@ -3248,7 +3248,7 @@ noncomputable def twoSlabChartFamilyData (k : ℕ) :
       have h2 : x.1 ≤ 0 := hxj
       linarith
     · exact absurd rfl hij
-  hlf := by
+  hUlf := by
     intro x
     exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
 
