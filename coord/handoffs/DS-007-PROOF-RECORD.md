@@ -288,3 +288,12 @@ original `j`, interior conclusion); the retained-new-target two-step (increasing
 growth and its non-vacuity; the general locally-finite disjoint-support composition (17
 declarations incl. support = union and common-fixed-set results); and the countable retained-target
 assembly with the explicit escaping hypothesis plus its handle-structure form.
+
+## Growth monotonicity (round 212)
+
+`Monotone.lean` (`interior_subset_ambientExtend_interior`, 1 owned declaration, receipt
+`DS-007-MONOTONE/20261018T145230Z`): if a move's support is disjoint from the old interior
+`r.F '' {q | 0 < q.1}`, then the old interior is contained in the new chart's interior — the tube
+grows monotonically.  (The iterated form needs the hypothesis relative to each *intermediate*
+interior, so it is deliberately not stated.)  This is the natural invariant for chaining growth
+steps whose moves avoid the established tube.

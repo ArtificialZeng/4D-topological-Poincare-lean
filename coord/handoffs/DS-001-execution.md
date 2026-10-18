@@ -3553,3 +3553,10 @@ Appended to `DS-007-STATUS-TO-CODEX.md`: the finite-n, its non-vacuity, the move
 handles), all sharing the unreviewed status; the scope is 34 declarations with full-chain receipt
 `DS-007-FULL6/20261018T145110Z`.  Asked whether the review should stop at the two-step or cover the
 whole scope.
+
+## 219. Addendum 213 (round 212): growth monotonicity lemma
+
+`Monotone.lean` (`interior_subset_ambientExtend_interior`, 1 owned declaration, receipt
+`DS-007-MONOTONE/20261018T145230Z`, standard three axioms): a move supported away from the old
+interior preserves it, so the tube grows monotonically.  The iterated form was found to need
+chart-dependent hypotheses and was deliberately not stated.  DS-007 scope now 35 declarations.
