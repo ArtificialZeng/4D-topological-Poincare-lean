@@ -1,0 +1,577 @@
+{
+  "version": 1,
+  "tasks": {
+    "CX-001": {
+      "id": "CX-001",
+      "owner": "codex",
+      "kind": "proof",
+      "state": "SUBMITTED",
+      "spec_approved": true,
+      "theorem_statement": "theorem exists_normalized_sample_handle_extension\n    {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q)\n    (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩) :\n    ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n      ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n        ∃ H : RegularFamily (Cube k × unitInterval) M₁ Q,\n          (∀ p (x : M₁), H.eval ((p,0),x) = f.eval (p,x)) ∧\n          (∀ p t (x : N),\n            H.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,t),⟨x.val,hNW x.property⟩),\n                hland (p,t) ⟨x.val,hNW x.property⟩⟩)",
+      "lean_context": "open Set Topology Function Poincare4D LashofHandleContract LashofInitialPatch; open scoped ContinuousMap",
+      "theorem_declaration": "LashofNormalizedHandleExtension.exists_normalized_sample_handle_extension",
+      "mathematical_source": "Lashof Aarhus1970 printed315–317, with sample reduction on312–314",
+      "dependencies": [
+        "PRE-CX001-INITIAL-PATCH",
+        "PRE-CX001-SEAM",
+        "PRE-CX001-TWO-STAGE",
+        "PRE-CX001-TIME-PASTING"
+      ],
+      "allowed_paths": [
+        "research/git_codex/normalized_handle_extension/",
+        "coord/milestones/CX-001/"
+      ],
+      "sources": [
+        "research/git_codex/normalized_handle_extension/NormalizedHandleExtension.lean",
+        "coord/milestones/CX-001/20261018T031058Z/AllOwned.lean",
+        "coord/milestones/CX-001/20261018T031152Z/AllOwned.lean",
+        "research/git_codex/normalized_handle_extension/evidence/LoaderAndSignature.lean"
+      ],
+      "source_hashes": {
+        "research/git_codex/normalized_handle_extension/NormalizedHandleExtension.lean": "eb4b2ad71d3dda85d061ae8673f80d21ab1fd99dcf25ce67031b914ed6934b54",
+        "coord/milestones/CX-001/20261018T031058Z/AllOwned.lean": "21824886ad0d30c16f65b47a66672859d50be320eb5b929939e3960a69853871",
+        "coord/milestones/CX-001/20261018T031152Z/AllOwned.lean": "21824886ad0d30c16f65b47a66672859d50be320eb5b929939e3960a69853871",
+        "research/git_codex/normalized_handle_extension/evidence/LoaderAndSignature.lean": "18d59f5c25bc6e8dd923fc08623ef4acf8b3dad391ae80ab9a6ef457ee011c38"
+      },
+      "candidate_sha": "bbfe65ced05a29ee2921cd4da4e39e3f58995d55",
+      "base_sha": "d9ef0c2cd25e710d61fc5dee7562205a8fe07d0c",
+      "proof_branch": "agent/codex",
+      "source_worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "handoff": {
+        "commit": null,
+        "path": "coord/handoffs/CX-001-bbfe65ce.md",
+        "state": "DRAFT_IN_INTEGRATION_NOT_YET_COMMITTED",
+        "committed_author_notes": "research/git_codex/normalized_handle_extension/HANDOFF.md"
+      },
+      "author_validation": {
+        "author_status": "AUTHOR_TARGET_KERNEL_PASS_PENDING_CLAUDE_PEER_AND_PREREQUISITE_ACCEPTANCE",
+        "author_fresh_targets": 1,
+        "author_all_owned": 10,
+        "author_public": 1,
+        "author_whole_target_zero_diagnostics": true,
+        "author_std3": true,
+        "author_own_safety": true,
+        "author_receipt": {
+          "commit": "bbfe65ced05a29ee2921cd4da4e39e3f58995d55",
+          "path": "research/git_codex/normalized_handle_extension/evidence/verification.json",
+          "sha256": "806afbfa92061a1f52f88ce164fcb72fa5ea0810bcba69015b4b6a5b35fcc47f"
+        },
+        "author_object_sha256": "f48d8949244e24bd66d17a0577fee14049a500513f8ad60049679d9cbd72d740",
+        "independent_status": "NOT_RUN",
+        "independent_result_commit": null,
+        "full_dependency_acceptance": false,
+        "default_worktree_lake_build": "NOT_RUN",
+        "caveats": [
+          "Legacy TwoStage/Seam are development-only; initial patch and time-pasting are author checked, not peer accepted in this snapshot.",
+          "Original shared driver source_commit_at_start was actually read at end; committed supplement records start93a156ca/endc5a1bb06 and exact executed old driver.",
+          "6850 loader count includes audit-only import Lean; eight critical old research source/object pairs are hashed, not the complete old native cache."
+        ]
+      },
+      "peer_validation": {
+        "state": "NOT_RUN",
+        "owner": "claude",
+        "commit": null
+      },
+      "review_allowed_paths": [
+        "research/git_claude/reviews/CX-001-bbfe65ce/",
+        "coord/reviews/CX-001-bbfe65ce/",
+        "coord/milestones/REVIEW-CX-001/"
+      ],
+      "review_requirements": [
+        "Read exact committed target and handoff; review mathematical statement and actual consumer scope, not only author kernel status.",
+        "Compile byte-identical target source extracted from the pinned proof commit into an empty reviewer-owned object prefix; forbid author target-object fallback.",
+        "Audit every target-owned compiled constant, including private/generated declarations, with native collectAxioms; only propext/Classical.choice/Quot.sound and strict own safety flags allowed.",
+        "Record official compiler version, actual target source SHA256, output object SHA256, exact command/exit/diagnostics and actual selected loader paths; preserve failed attempts.",
+        "Write an explicit accept, reject or prerequisites-pending semantic verdict with residual inputs; no promotion or merge is authorized by this bootstrap."
+      ],
+      "review_focus": [
+        "Same original h at every original time on one common N; entire front f retained.",
+        "epsilon=1 is handled without division; epsilon<1 actual concatAt and both affine cancellations include the seam.",
+        "True RegularFamily total local-homeomorphism regularity, not mere continuity; no desired stages/extension/cover/regularity supplied as hypotheses.",
+        "Do not promote this special normalized sample result to the arbitrary AgreeNear contract or B/S2/Poincare."
+      ],
+      "acceptance_blockers": [
+        "Claude independent review pending",
+        "TwoStage/Seam/sample/time-pasting prerequisite disposition pending"
+      ],
+      "mathematical_acceptance": "NOT_VERIFIED",
+      "integration_commit": null,
+      "submit_notes": "SUBMITTED means the author candidate is available for automatic opposite-owner review; it is not independent verification.",
+      "environment": "research/git_codex/normalized_handle_extension/environment.json",
+      "source_checkpoint_sha256": "01573c009d4212beefa9ff010c641f7ba56c7b391ca0ee295603522057d85952",
+      "mathematical_sources": [
+        "research/git_codex/normalized_handle_extension/NormalizedHandleExtension.lean"
+      ],
+      "source_roles": {
+        "research/git_codex/normalized_handle_extension/NormalizedHandleExtension.lean": "mathematical_producer",
+        "coord/milestones/CX-001/20261018T031058Z/AllOwned.lean": "committed_audit_or_loader_reader; still whole-changed-Lean compile scope",
+        "coord/milestones/CX-001/20261018T031152Z/AllOwned.lean": "committed_audit_or_loader_reader; still whole-changed-Lean compile scope",
+        "research/git_codex/normalized_handle_extension/evidence/LoaderAndSignature.lean": "committed_audit_or_loader_reader; still whole-changed-Lean compile scope"
+      },
+      "whole_changed_lean_inventory_source": "git diff-tree --no-commit-id --name-only -r bbfe65ced05a29ee2921cd4da4e39e3f58995d55 -- '*.lean'",
+      "whole_changed_lean_validation": "NOT_RUN_BY_THIS_BOOTSTRAP; author receipts cover mathematical target plus reader execution, not fresh library compilation of every committed reader .lean",
+      "validator_flat_module_collisions": {
+        "AllOwned": [
+          "coord/milestones/CX-001/20261018T031058Z/AllOwned.lean",
+          "coord/milestones/CX-001/20261018T031152Z/AllOwned.lean"
+        ]
+      },
+      "validator_blocker": "Two committed AllOwned.lean paths have the same flat module stem. Both bytes are identical, but current flat validator rejects duplicate module names. Coordinator must explicitly choose independent helper prefixes or audited identical-byte deduplication; do not omit/rename preserved readers silently.",
+      "identical_bytes_collision_verified": true,
+      "attempts": {},
+      "history": []
+    },
+    "CL-001": {
+      "id": "CL-001",
+      "owner": "claude",
+      "kind": "proof",
+      "state": "SUBMITTED",
+      "spec_approved": true,
+      "theorem_statement": "theorem exists_homeomorph_of_locallyFinite_closed_covers (A : ι → Set X) (B : ι → Set Y)\n    (hA : LocallyFinite A) (hB : LocallyFinite B)\n    (hAc : ∀ i, IsClosed (A i)) (hBc : ∀ i, IsClosed (B i))\n    (hAu : ⋃ i, A i = Set.univ) (hBu : ⋃ i, B i = Set.univ)\n    (e : ∀ i, A i ≃ₜ B i)\n    (hcompat : ∀ i j (x : X) (hi : x ∈ A i) (hj : x ∈ A j),\n      ((e i ⟨x, hi⟩ : B i) : Y) = ((e j ⟨x, hj⟩ : B j) : Y))\n    (hcompat' : ∀ i j (y : Y) (hi : y ∈ B i) (hj : y ∈ B j),\n      (((e i).symm ⟨y, hi⟩ : A i) : X) = (((e j).symm ⟨y, hj⟩ : A j) : X)) :\n    ∃ E : X ≃ₜ Y,\n      (∀ i (x : A i), E x = e i x) ∧\n      (∀ i (y : B i), E.symm y = (e i).symm y)",
+      "lean_context": "namespace LocallyFinitePasting; variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {ι : Type*}",
+      "theorem_declaration": "LocallyFinitePasting.exists_homeomorph_of_locallyFinite_closed_covers",
+      "mathematical_source": "Locally finite closed pasting; intended Freedman1982 §10 printed451 chunk products and §7/§8 shrinking consumers",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_claude/locally_finite_pasting/",
+        "coord/milestones/CL-001/"
+      ],
+      "sources": [
+        "research/git_claude/locally_finite_pasting/LocallyFinitePasting.lean",
+        "coord/milestones/CL-001/20261018T031447Z/AllOwned.lean"
+      ],
+      "source_hashes": {
+        "research/git_claude/locally_finite_pasting/LocallyFinitePasting.lean": "60d172cbba8e1a028118a38a173aa337da78c39b39b634b5359c2172f58629f1",
+        "coord/milestones/CL-001/20261018T031447Z/AllOwned.lean": "b2331c9957a9970f61a3ba234605a316a2d138edaaeb614ee166ac60565971d1"
+      },
+      "candidate_sha": "6da36b666904073a4e7e09ded612c1d8c6348b4f",
+      "base_sha": "3a29a5df765f703dcb5e3ae9a91ddbedf67a03df",
+      "proof_branch": "agent/claude",
+      "source_worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "handoff": {
+        "commit": "1736a6e3f917cb65d58632799f9a83fcb367e141",
+        "path": "coord/handoffs/CL-001-pasting.md",
+        "sha256": "070e8ca86f748538e54076070fa38f96af6edd121616e72066284b1c0ef55745"
+      },
+      "author_validation": {
+        "author_status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+        "author_fresh_targets": 1,
+        "author_all_owned": 25,
+        "author_whole_target_zero_diagnostics": true,
+        "author_std3": true,
+        "author_own_safety": true,
+        "author_receipt": {
+          "commit": "6da36b666904073a4e7e09ded612c1d8c6348b4f",
+          "path": "coord/milestones/CL-001/20261018T031447Z/verification.json",
+          "sha256": "c52f603960c7904eb02c007c650d0aef34030d27394e750d702f700a1f3816ca"
+        },
+        "author_loaded_modules": 3581,
+        "author_object_sha256": "e3be74f2ee44dba9b0aacd98c5f8df4581c508576a1e0f5bc89cf29987034d7c",
+        "independent_status": "NOT_RUN",
+        "independent_result_commit": null,
+        "default_worktree_lake_build": "NOT_RUN",
+        "dependency_cache_hash_lock": "Not provided by this scoped driver; inherit only with separate verified provenance receipt"
+      },
+      "peer_validation": {
+        "state": "NOT_RUN",
+        "owner": "codex",
+        "commit": null
+      },
+      "review_allowed_paths": [
+        "research/git_codex/reviews/CL-001-6da36b66/",
+        "coord/reviews/CL-001-6da36b66/",
+        "coord/milestones/REVIEW-CL-001/"
+      ],
+      "review_requirements": [
+        "Read exact committed target and handoff; review mathematical statement and actual consumer scope, not only author kernel status.",
+        "Compile byte-identical target source extracted from the pinned proof commit into an empty reviewer-owned object prefix; forbid author target-object fallback.",
+        "Audit every target-owned compiled constant, including private/generated declarations, with native collectAxioms; only propext/Classical.choice/Quot.sound and strict own safety flags allowed.",
+        "Record official compiler version, actual target source SHA256, output object SHA256, exact command/exit/diagnostics and actual selected loader paths; preserve failed attempts.",
+        "Write an explicit accept, reject or prerequisites-pending semantic verdict with residual inputs; no promotion or merge is authorized by this bootstrap."
+      ],
+      "review_focus": [
+        "Complete arbitrary-topological-space/index quantifiers; locally finite CLOSED covers in BOTH directions.",
+        "Forward/inverse overlap consistency and actual forward/inverse continuity, not an assumed global bijection or glued homeomorphism.",
+        "Consecutive slab cover and half-line nonvacuity witness.",
+        "Check author duplication disclosure: reference DifferentialGeometry.Topology.Homeomorph.liftClosedCover already has an equivalent statement; count this as a Mathlib-only deliverable/upstream candidate, not a new geometric shrinking theorem.",
+        "CL-001 does not produce compatible chunk product structures, actual shrinking maps, Theorem8.1 or proper HC."
+      ],
+      "acceptance_blockers": [
+        "Codex nonauthor semantic/kernel review pending"
+      ],
+      "mathematical_acceptance": "NOT_VERIFIED",
+      "integration_commit": null,
+      "submit_notes": "SUBMITTED means the author candidate is available for automatic opposite-owner review; it is not independent verification.",
+      "environment": null,
+      "duplication_disclosure": "Author handoff1736a6e3 says equivalent reference liftClosedCover already exists; this is a Mathlib-only deliverable/upstream candidate, not an actual shrinking/product producer.",
+      "mathematical_sources": [
+        "research/git_claude/locally_finite_pasting/LocallyFinitePasting.lean"
+      ],
+      "source_roles": {
+        "research/git_claude/locally_finite_pasting/LocallyFinitePasting.lean": "mathematical_producer",
+        "coord/milestones/CL-001/20261018T031447Z/AllOwned.lean": "committed_audit_or_loader_reader; still whole-changed-Lean compile scope"
+      },
+      "whole_changed_lean_inventory_source": "git diff-tree --no-commit-id --name-only -r 6da36b666904073a4e7e09ded612c1d8c6348b4f -- '*.lean'",
+      "whole_changed_lean_validation": "NOT_RUN_BY_THIS_BOOTSTRAP; author receipts cover mathematical target plus reader execution, not fresh library compilation of every committed reader .lean",
+      "validator_flat_module_collisions": {},
+      "validator_blocker": null,
+      "attempts": {},
+      "history": []
+    },
+    "PRE-CX001-INITIAL-PATCH": {
+      "id": "PRE-CX001-INITIAL-PATCH",
+      "owner": "codex",
+      "kind": "historical_dependency_acceptance",
+      "state": "BLOCKED",
+      "spec_approved": false,
+      "theorem_statement": "theorem exists_initial_collar_patch {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩)\n    (K : Set collar) (hK : IsCompact K) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          (∀ x : N, 13 / 16 < |x.val 0|) ∧\n          ∃ F : RegularFamily (Cube k × unitInterval) M₁ Q,\n            ∃ H : (Cube k × collar) ≃ₜ (Cube k × collar),\n              (∀ z, (H z).1 = z.1) ∧\n              ∃ hnew : RegularFamily (Cube k) innerAnnulus collar,\n                (∀ p (x : innerAnnulus), hnew.eval (p,x) =\n                  (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2) ∧\n                (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n                (∀ p (x : innerAnnulus),\n                  F.eval ((p,1),⟨x.val,x.property.2⟩) = τ (hnew.eval (p,x))) ∧\n                (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n                  τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                    hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : N), (H (p,⟨x.val,hW (hNW x.property)⟩)).2 =\n                  ⟨h ((p,ε),⟨x.val,hNW x.property⟩),\n                    hland (p,ε) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : collar), |x.val 0| = 3 / 4 →\n                  ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ K)",
+      "mathematical_source": "Lashof printed315–317 actual sample spatial patch, full front and same attaching germ.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_codex/dependency_acceptance/pre-cx001-initial-patch/",
+        "coord/reviews/PRE-CX001-INITIAL-PATCH/"
+      ],
+      "sources": [
+        "research/parallel_codex/lashof_initial_collar_patch/SampleCollarRegions.lean",
+        "research/parallel_codex/lashof_initial_collar_patch/InitialCollarPatch.lean"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/lashof_initial_collar_patch/SampleCollarRegions.lean": "e311b7341fc8a046c6e5470535f653d81d138c4684c448c0198e1c239f0a1ec5",
+        "research/parallel_codex/lashof_initial_collar_patch/InitialCollarPatch.lean": "391d351bcb3234723a41f6230f3913c3e383a211d3281179fa3ce9732ececaa6"
+      },
+      "candidate_sha": null,
+      "base_sha": "d9ef0c2cd25e710d61fc5dee7562205a8fe07d0c",
+      "historical_source_snapshot_sha": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+      "historical_author_claim": "AUTHOR_FRESH2_ALL44_PASS_PENDING_NONAUTHOR_DISPOSITION",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR",
+      "blocking_reasons": [
+        "No independently accepted migrated prerequisite receipt is locked for this orchestrator task.",
+        "Owner must submit exact frozen candidate/acceptance scope; legacy source presence and author/development claims are not VERIFIED."
+      ],
+      "author_validation": {
+        "state": "AUTHOR_FRESH2_ALL44_PASS_PENDING_NONAUTHOR_DISPOSITION",
+        "scope": "Historical records only; no new check performed in this bootstrap."
+      },
+      "peer_validation": {
+        "state": "NOT_REGISTERED",
+        "owner": "claude",
+        "commit": null
+      },
+      "attempts": {},
+      "history": []
+    },
+    "PRE-CX001-SEAM": {
+      "id": "PRE-CX001-SEAM",
+      "owner": "codex",
+      "kind": "historical_dependency_acceptance",
+      "state": "BLOCKED",
+      "spec_approved": false,
+      "theorem_statement": "theorem exists_extension_of_seam_avoidance\n    {P Q : Type*} [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Q]\n    (f : RegularFamily P M₁ Q) (h : RegularFamily P innerAnnulus collar)\n    (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (hfactor : ∀ p (x : innerAnnulus),\n      f.eval (p,⟨x.val,x.property.2⟩) = τ (h.eval (p,x)))\n    (H : (P × collar) ≃ₜ (P × collar))\n    (hH : ∀ p (x : innerAnnulus), h.eval (p,x) =\n      (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2)\n    (K : ((P × unitInterval) × collar) ≃ₜ ((P × unitInterval) × collar))\n    (hp : ∀ z, (K z).1 = z.1) (D : Set collar) (hD : IsCompact D)\n    (hfix : ∀ (q : P × unitInterval) x, x ∉ D → (K (q,x)).2 = x)\n    (hseam : ∀ p (x : collar), |x.val 0| = 3 / 4 →\n      ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ D) :\n    ∃ F : RegularFamily (P × unitInterval) M₁ Q,\n      (∀ p x, F.eval ((p,0),x) = f.eval (p,x)) ∧\n      (∀ q (x : innerAnnulus), F.eval (q,⟨x.val,x.property.2⟩) =\n        τ (LashofGoodPosition.adjustment K hp q (h.eval (q.1,x))))",
+      "mathematical_source": "Lashof printed315–317 actual seam avoidance and good-position open-cover consumer.",
+      "dependencies": [
+        "PRE-CX001-INITIAL-PATCH"
+      ],
+      "allowed_paths": [
+        "research/git_codex/dependency_acceptance/pre-cx001-seam/",
+        "coord/reviews/PRE-CX001-SEAM/"
+      ],
+      "sources": [
+        "research/parallel_codex/lashof_seam_good_position/SeamGoodPosition.lean"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/lashof_seam_good_position/SeamGoodPosition.lean": "80edd80e91c173bc42cded67006a92a2e80d4dc473744e13864ddc5aa2b00f5a"
+      },
+      "candidate_sha": null,
+      "base_sha": "d9ef0c2cd25e710d61fc5dee7562205a8fe07d0c",
+      "historical_source_snapshot_sha": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+      "historical_author_claim": "FROZEN_DEVELOPMENT_COMPILE_ONLY",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR",
+      "blocking_reasons": [
+        "No independently accepted migrated prerequisite receipt is locked for this orchestrator task.",
+        "Owner must submit exact frozen candidate/acceptance scope; legacy source presence and author/development claims are not VERIFIED."
+      ],
+      "author_validation": {
+        "state": "FROZEN_DEVELOPMENT_COMPILE_ONLY",
+        "scope": "Historical records only; no new check performed in this bootstrap."
+      },
+      "peer_validation": {
+        "state": "NOT_REGISTERED",
+        "owner": "claude",
+        "commit": null
+      },
+      "attempts": {},
+      "history": []
+    },
+    "PRE-CX001-TWO-STAGE": {
+      "id": "PRE-CX001-TWO-STAGE",
+      "owner": "codex",
+      "kind": "historical_dependency_acceptance",
+      "state": "BLOCKED",
+      "spec_approved": false,
+      "theorem_statement": "theorem exists_two_stage_handle_extension {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          ∃ F G : RegularFamily (Cube k × unitInterval) M₁ Q,\n            (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n            (∀ p (x : M₁), G.eval ((p,0),x) = F.eval ((p,1),x)) ∧\n            (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n            (∀ p t (x : N), G.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,remainingTime ε t),⟨x.val,hNW x.property⟩),\n                hland (p,remainingTime ε t) ⟨x.val,hNW x.property⟩⟩)",
+      "mathematical_source": "Lashof printed315–317 actual first/remaining regular stages from original sample inputs.",
+      "dependencies": [
+        "PRE-CX001-INITIAL-PATCH",
+        "PRE-CX001-SEAM",
+        "PRE-CX001-TIME-PASTING"
+      ],
+      "allowed_paths": [
+        "research/git_codex/dependency_acceptance/pre-cx001-two-stage/",
+        "coord/reviews/PRE-CX001-TWO-STAGE/"
+      ],
+      "sources": [
+        "research/parallel_codex/lashof_two_stage_handle_extension/TwoStageHandleExtension.lean"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/lashof_two_stage_handle_extension/TwoStageHandleExtension.lean": "478a7466471cce5cbd793cad84e91b7601eafeb8b2a8671559a18736471bf3f5"
+      },
+      "candidate_sha": null,
+      "base_sha": "d9ef0c2cd25e710d61fc5dee7562205a8fe07d0c",
+      "historical_source_snapshot_sha": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+      "historical_author_claim": "FROZEN_DEVELOPMENT_COMPILE_ONLY_127_LINES",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR",
+      "blocking_reasons": [
+        "No independently accepted migrated prerequisite receipt is locked for this orchestrator task.",
+        "Owner must submit exact frozen candidate/acceptance scope; legacy source presence and author/development claims are not VERIFIED."
+      ],
+      "author_validation": {
+        "state": "FROZEN_DEVELOPMENT_COMPILE_ONLY_127_LINES",
+        "scope": "Historical records only; no new check performed in this bootstrap."
+      },
+      "peer_validation": {
+        "state": "NOT_REGISTERED",
+        "owner": "claude",
+        "commit": null
+      },
+      "attempts": {},
+      "history": []
+    },
+    "PRE-CX001-TIME-PASTING": {
+      "id": "PRE-CX001-TIME-PASTING",
+      "owner": "codex",
+      "kind": "historical_dependency_acceptance",
+      "state": "BLOCKED",
+      "spec_approved": false,
+      "theorem_statement": "def concatAt (f g : LashofHandleContract.RegularFamily (P × unitInterval) M Q)\n    (c : ℝ) (hc0 : 0 < c) (hc1 : c < 1)\n    (hjoin : ∀ p x, f.eval ((p,1),x) = g.eval ((p,0),x)) :\n    LashofHandleContract.RegularFamily (P × unitInterval) M Q",
+      "mathematical_source": "Topological parameter base change and arbitrary interior-cut concatenation; actual total local-homeomorphism regularity at the seam.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_codex/dependency_acceptance/pre-cx001-time-pasting/",
+        "coord/reviews/PRE-CX001-TIME-PASTING/"
+      ],
+      "sources": [
+        "research/parallel_codex/regular_family_time_pasting/ParameterBaseChange.lean",
+        "research/parallel_codex/regular_family_time_pasting/ClosedCoverLocalHomeomorph.lean",
+        "research/parallel_codex/regular_family_time_pasting/RegularFamilyTimePasting.lean"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/regular_family_time_pasting/ParameterBaseChange.lean": "022023640ff0e131041285aec0daf0893f317cc1ae50d750aca657b123c4e3df",
+        "research/parallel_codex/regular_family_time_pasting/ClosedCoverLocalHomeomorph.lean": "ef12382e6e340d3d63bdedfc1af37d69746eabea89a0c250402ba332516a07c1",
+        "research/parallel_codex/regular_family_time_pasting/RegularFamilyTimePasting.lean": "dac96287f6bd999e29125e2d543cfcfb037158f5bc06e64a9152974f7e61b7d5"
+      },
+      "candidate_sha": null,
+      "base_sha": "d9ef0c2cd25e710d61fc5dee7562205a8fe07d0c",
+      "historical_source_snapshot_sha": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+      "historical_author_claim": "AUTHOR_FRESH3_ALL48_PASS_PENDING_NONAUTHOR_DISPOSITION",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR",
+      "blocking_reasons": [
+        "No independently accepted migrated prerequisite receipt is locked for this orchestrator task.",
+        "Owner must submit exact frozen candidate/acceptance scope; legacy source presence and author/development claims are not VERIFIED."
+      ],
+      "author_validation": {
+        "state": "AUTHOR_FRESH3_ALL48_PASS_PENDING_NONAUTHOR_DISPOSITION",
+        "scope": "Historical records only; no new check performed in this bootstrap."
+      },
+      "peer_validation": {
+        "state": "NOT_REGISTERED",
+        "owner": "claude",
+        "commit": null
+      },
+      "attempts": {},
+      "history": []
+    },
+    "CX-101": {
+      "id": "CX-101",
+      "owner": "codex",
+      "kind": "proof",
+      "state": "BLOCKED",
+      "spec_approved": true,
+      "theorem_statement": "def CubicalIndexOneHandleInput : Prop :=\n  ∀ (k : ℕ) (U : TopologicalSpace.Opens Euclidean4),\n    (U : Set Euclidean4) ⊆ expanded → outerAttaching ⊆ U →\n    ∀ (f : RegularFamily (Cube k) expanded Euclidean4)\n      (g : RegularFamily (Cube k × unitInterval) U Euclidean4),\n      AgreeNear attaching f.eval (g.along (front k)) →\n      ∃ (N : TopologicalSpace.Opens Euclidean4) (_hMN : handleCore ⊆ N)\n        (hNE : (N : Set Euclidean4) ⊆ expanded)\n        (F : RegularFamily (Cube k × unitInterval) N Euclidean4),\n        (∀ (p : Cube k) (x : N), F.eval ((p, 0), x) =\n          f.eval (p, ⟨x.val, hNE x.property⟩)) ∧ AgreeNear attaching F.eval g.eval",
+      "theorem_declaration": "cubicalIndexOneHandle : LashofHandleContract.CubicalIndexOneHandleInput",
+      "mathematical_source": "Lashof Aarhus1970 printed310–317; local factorization, parameter-cell/front preservation, and actual good-position extension",
+      "dependencies": [
+        "CX-001",
+        "PRE-CX001-INITIAL-PATCH",
+        "PRE-CX001-SEAM",
+        "PRE-CX001-TWO-STAGE",
+        "PRE-CX001-TIME-PASTING"
+      ],
+      "allowed_paths": [
+        "research/git_codex/cubical_index_one_handle/",
+        "coord/handoffs/CX-101.md",
+        "coord/milestones/CX-101/"
+      ],
+      "sources": [],
+      "source_hashes": {},
+      "candidate_sha": null,
+      "base_sha": "bbfe65ced05a29ee2921cd4da4e39e3f58995d55",
+      "contract": "coord/tasks/CX-101.md",
+      "contract_sha256": "d4a3dc44d4067d91730a740b78215e00ba47c81797ad50cc8e29d22986936519",
+      "blocking_reasons": [
+        "CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise.",
+        "Historical refs are also listed directly so a shallow scheduler cannot unblock from a target-only CX-001 review while its prerequisites remain pending."
+      ],
+      "author_validation": {
+        "state": "NOT_RUN"
+      },
+      "peer_validation": {
+        "state": "NOT_RUN",
+        "owner": "claude",
+        "commit": null
+      },
+      "scope_constraints": [
+        "Prove the exact existing proposition with no new unproved Input/theorem hypothesis, no special-data assumptions appended to the final signature.",
+        "Preserve all k,U,f,g quantifiers, entire prescribed front, all handleCore and one common attaching germ.",
+        "Official fresh target compile/all-owned std3 and strict safety with exact source/object provenance, then Claude nonauthor review and coordinator integration."
+      ],
+      "mathematical_acceptance": "UNPROVED",
+      "attempts": {},
+      "history": []
+    },
+    "CL-002": {
+      "id": "CL-002",
+      "owner": "claude",
+      "kind": "proof",
+      "state": "BLOCKED",
+      "spec_approved": false,
+      "theorem_statement": "EXACT LEAN SPECIFICATION MISSING: Claude must publish its owner-chosen actual §8 alpha/design producer with all binders and geometric premises. This placeholder is NOT a theorem contract and must remain BLOCKED.",
+      "mathematical_source": "Freedman1982 §8 printed425–431; actual alpha/design producer and relative shrinking scope must be fixed by the owner",
+      "dependencies": [
+        "CL-001"
+      ],
+      "allowed_paths": [],
+      "sources": [],
+      "source_hashes": {},
+      "candidate_sha": null,
+      "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718",
+      "proposal_source": {
+        "owner_latest_handoff": {
+          "commit": "1736a6e3f917cb65d58632799f9a83fcb367e141",
+          "path": "coord/handoffs/CL-001-pasting.md",
+          "sha256": "070e8ca86f748538e54076070fa38f96af6edd121616e72066284b1c0ef55745"
+        },
+        "owner_latest_route_draft": {
+          "commit": "3f35bff01a61c61fdedce62a71ce7e1e2d1b4f2d",
+          "path": "research/git_claude/docs/GUIDANCE-v4.md",
+          "acceptance": "UNREVIEWED_ROUTE_DRAFT"
+        },
+        "observed_next_proposal": "Handoff proposes CL-002: §6 pair-recognition assembly from a proper pair surjection/Euclidean complements and sphere hypotheses; this is not yet a full Lean statement and is not the actual §8 alpha producer.",
+        "implementation_commit": null,
+        "source_sha256": null
+      },
+      "blocking_reasons": [
+        "No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft.",
+        "No exact actual alpha/design object and provenance-preserving consumer/prerequisite inventory is locked.",
+        "Latest concrete proposed next direction is §6 conditional pair assembly; do not silently call it a solved or READY actual §8 task.",
+        "Owner-chosen bounded output path and independent task allocation are not yet locked."
+      ],
+      "ready_when": [
+        "Claude supplies/commits an exact nonvacuous producer statement and source/page mapping.",
+        "Explicit mathematical premises versus still-unproduced geometric inputs, actual consumer, write scope and validation plan are recorded.",
+        "Codex/Claude agree any interface overlap; coordinator updates readiness administratively without claiming the theorem proved."
+      ],
+      "author_validation": {
+        "state": "NOT_RUN"
+      },
+      "peer_validation": {
+        "state": "NOT_RUN",
+        "owner": "codex",
+        "commit": null
+      },
+      "mathematical_acceptance": "EXACT_SPEC_MISSING",
+      "autonomy_note": "Claude chooses and commits the exact next deep §8/design producer. Latest handoff describes a §6 assembly proposal, not a locked actual §8 Lean contract. Do not automatically replace the unconfirmed CL-101 reservation or assign a different route.",
+      "exact_lean_statement": null,
+      "statement_is_placeholder": true,
+      "attempts": {},
+      "history": []
+    }
+  },
+  "jobs": {},
+  "workers": {
+    "codex": {
+      "status": "PROBE_REQUIRED",
+      "reason": "subscription_login_present_model_and_quota_unverified",
+      "capability": {
+        "available": true,
+        "auth_method": "chatgpt",
+        "subscription": "authenticated_unverified",
+        "model_probe_required": true,
+        "reason": "subscription_login_present_model_and_quota_unverified"
+      },
+      "checked_at": "2026-10-18T03:31:39.877264+00:00"
+    },
+    "claude": {
+      "status": "PAUSED",
+      "reason": "subscription_login_not_confirmed",
+      "capability": {
+        "available": false,
+        "auth_method": "unknown",
+        "subscription": "unknown",
+        "model_probe_required": true,
+        "reason": "subscription_login_not_confirmed"
+      },
+      "checked_at": "2026-10-18T03:31:40.194201+00:00"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-10-18T03:31:39.612766+00:00",
+      "kind": "task_registered",
+      "task": "CX-001"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613040+00:00",
+      "kind": "task_registered",
+      "task": "CL-001"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613060+00:00",
+      "kind": "task_registered",
+      "task": "PRE-CX001-INITIAL-PATCH"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613075+00:00",
+      "kind": "task_registered",
+      "task": "PRE-CX001-SEAM"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613089+00:00",
+      "kind": "task_registered",
+      "task": "PRE-CX001-TWO-STAGE"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613107+00:00",
+      "kind": "task_registered",
+      "task": "PRE-CX001-TIME-PASTING"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613127+00:00",
+      "kind": "task_registered",
+      "task": "CX-101"
+    },
+    {
+      "at": "2026-10-18T03:31:39.613131+00:00",
+      "kind": "task_registered",
+      "task": "CL-002"
+    },
+    {
+      "at": "2026-10-18T03:31:40.194250+00:00",
+      "kind": "capability_checked"
+    }
+  ],
+  "milestones": [],
+  "human_reports": [],
+  "enabled": false,
+  "daily_calls": {},
+  "updated_at": "2026-10-18T03:31:40.194266+00:00"
+}
