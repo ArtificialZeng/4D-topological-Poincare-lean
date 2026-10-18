@@ -81,4 +81,21 @@ theorem singleVertexComplex_space (v : E4) : (singleVertexComplex v).space = {v}
     simpa using hx
 
 
+@[simp] theorem singleVertexPre_faces (v : E4) : (singleVertexPre v).faces = {{v}} := rfl
+
+theorem singleVertexComplex_faces_finite (v : E4) :
+    (singleVertexComplex v).faces.Finite := by
+  change (singleVertexPre v).faces.Finite
+  rw [singleVertexPre_faces]
+  exact Set.finite_singleton _
+
+theorem singleVertexComplex_dim (v : E4) :
+    ∀ s ∈ (singleVertexComplex v).faces, s.card ≤ 2 := by
+  change ∀ s ∈ (singleVertexPre v).faces, s.card ≤ 2
+  rw [singleVertexPre_faces]
+  intro s hs
+  rw [Set.mem_singleton_iff] at hs
+  subst hs
+  simp
+
 end DSFinitePointCell

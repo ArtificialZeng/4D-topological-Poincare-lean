@@ -31,7 +31,8 @@ they remain useful (they are not needed by the current proof).
 
 ## Plan (from the contract and the consumer review)
 
-1. ~~`singleVertexComplex_space`~~ done; `faces_finite`; `card ≤ 2`.
+1. ~~`singleVertexComplex_space`~~ done; ~~`faces_finite`~~ done; ~~`card ≤ 2`~~ done (receipt
+   `DS-010-CORE3`).
 2. `chartCellAt (x : M)`: an open embedding `E4 → M` through `x` (the chart at `x` composed with a
    small ball parametrisation; this is the base cell of the induction).
 3. **Singleton-target induction via DS-005**: for `S : Finset M`, repeatedly add one point `s`:
@@ -47,3 +48,12 @@ they remain useful (they are not needed by the current proof).
 
 No acceptance claim; the terminal theorem is not yet proved.  Next commits continue the plan in
 order.
+
+## Round 8 update: finiteness and dimension of the 0-simplex
+
+`singleVertexPre_faces` (faces = `{{v}}`), `singleVertexComplex_faces_finite` and
+`singleVertexComplex_dim` (`card ≤ 2`) compiled; receipt
+`coord/milestones/DS-010-CORE3/20261018T162347Z`, **13 owned declarations**, standard three axioms.
+The DS-005 induction hypothesis `hK : K.faces.Finite` and `hdim` are thus discharged for the
+single-vertex complex.  Next: `chartCellAt` (base cell through an arbitrary point) and the
+singleton-target induction.
