@@ -54,3 +54,11 @@ is not extended here.
 - [ ] step 6 locally finite pasting
 - [ ] step 7 the four conclusions
 - [ ] calibrations (`Fin 2`, then the infinite collinear family)
+
+## Progress
+
+- [x] step 1 neighborhoods — `exists_neighborhoods` (receipt `DS-012-STEP1/20261018T172258Z`, 12
+  declarations): DS003's `exists_locallyFinite_disjoint_open_thickenings` applied to the singleton
+  family in `P0` with the bound set; needs `[ParacompactSpace P0]`, which comes from the `EMetricSpace`
+  instance (`import Mathlib.Topology.EMetricSpace.Paracompact`) — the earlier probe failed only for
+  want of that import.
