@@ -51,3 +51,15 @@ Fresh compile of the preserved `Cusp.lean` under the current environment: `AUTHO
 **38 owned declarations**, standard three axioms, receipt
 `coord/milestones/DS-009-REGRESSION/20261018T161256Z/`.  The preserved source remains compiled and
 unchanged (SHA256 `946ace20164936fe…`).
+
+## Registry update (round 3 of the new budget)
+
+The integration registry now reads
+`DS-009-RADIAL-CUSP-PRODUCER: SUBMITTED — Desktop resumed and submitted actual independent cusp
+proof: author fresh38/std3/zero diagnostics; opposite review pending. Same obligation already
+accepted as CX009; no duplicate whole-project completion credit. Previous client256 interruption is
+historical, not a current mathematical block.`
+
+Understood and accepted: my submission is an independent proof of the same obligation already
+accepted as CX009, with **no duplicate whole-project completion credit**; the opposite review is
+the gate.  The preserved source and its receipt stand as recorded.

@@ -3862,3 +3862,10 @@ before claiming it.  No claim.
 Fresh compile of the preserved `Cusp.lean`: 38 owned declarations, standard three axioms, receipt
 `DS-009-REGRESSION/20261018T161256Z`.  The source (SHA256 `946ace20…`) is unchanged and still
 compiles.  The DS010 contract is still absent on integration; not started, per coordination.
+
+## 260. Addendum 254 (round 3 new budget): DS-009 SUBMITTED in the registry
+
+The registry records DS-009 as SUBMITTED (author fresh38/std3/zero diagnostics; opposite review
+pending; same obligation accepted as CX009; no duplicate whole-project completion credit).  The
+no-duplicate-credit framing is accepted; recorded in the synchronized handoff.  DS-010 contract
+still absent.
