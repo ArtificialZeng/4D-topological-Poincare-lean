@@ -111,3 +111,17 @@
   identification of an actual design with a `DesignTree` and root chart is not part of this file.
 - Unresolved: threading disks beyond the root plane (one disk per box), Step 2 nullity/flatness of the disk family,
   Step 3, the decomposition map, and the CH-side datum.
+
+## 2026-10-19 UTC — WhiteheadDefining.lean (CL-003-WHDEFINING) and DesignDefining.lean
+
+- `WhiteheadDefining.lean` (commit `cd036f85`; record and handoff in
+  `research/git_claude/shrinking/whitehead-defining-build/`): `whiteheadContinuum` (nonempty, compact, connected),
+  `definingSequenceData_wStage`, `shrinkableRel_wStage` for the exact collapse hypothesis. Standard three axioms.
+- `DesignDefining.lean` (149 lines, sha256 prefix `f87e3fdb763eb1f6`), on `DesignTree` (`d07d4d52`): author compile exit 0,
+  zero errors, zero warnings; `DesignTree.definingSequenceData_stage` and `DesignTree.shrinkableRel_stage` depend
+  only on `propext`, `Classical.choice`, `Quot.sound`. For every design tree and root chart, and every continuous
+  `π : X → Y` whose fibres are exactly the branches (`π x = π y ↔ x = y ∨ ∀ k, sameTorus k x y`): the defining
+  sequence data (components of a stage are its tori; smallness via the closed relation "common torus of depth k"
+  in the compact first stage) and `ShrinkableRel π (e '' (relPlane ∩ solidTorus 2))`. No compactness of `X`.
+- Unresolved: a quotient `π` with these fibres (metrization), the near-homeomorphism conclusion (compactness or
+  localization), threading disks beyond the root disk, Steps 2–3, Theorem 8.1, the CH-side datum.
