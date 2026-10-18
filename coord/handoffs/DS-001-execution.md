@@ -2223,3 +2223,24 @@ declarations, standard three axioms, zero diagnostics). Handoff 4 filed at
 
 No browser use. Next: the geometric collar overlap data from DS-002's ray charts, then the
 countable assembly.
+
+## 93. Addendum 87 (round 89): locally finite cover gluing (assembly tool)
+
+Proof commit **`284b48e1`** (source SHA256 `ca2757d3...`) adds
+`homeomorph_of_locallyFinite_cover_glue`: for locally finite closed covers `T` of `X` and `R`
+of `Y`, charts `φ i : T i ≃ₜ R i` that agree pairwise on intersections and map each overlap
+exactly onto the target overlap, the pasted map is a homeomorphism. This is the assembly tool
+for the countable normal-tube construction (locally finite pieces with collar overlaps);
+together with the two-piece lemma and the cap-cover instantiation it gives the full
+topological gluing layer. Proof: locally finite closed-cover continuity, the pairwise overlap
+injectivity argument, surjectivity from the target cover, and closedness via locally finite
+unions of closed images.
+
+During the implementation I accidentally replaced the two-piece lemma's closed-map block with
+the new one; the repair is in the same commit and the final compile audits all 29 owned
+declarations. Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121200Z/` (29 owned declarations,
+standard three axioms, zero diagnostics). Handoff 5 filed.
+
+Next: instantiate the assembly with the ray chart pieces (collar-overlap data is the
+remaining geometric input from DS-002), then the 4-manifold inhabitant.
