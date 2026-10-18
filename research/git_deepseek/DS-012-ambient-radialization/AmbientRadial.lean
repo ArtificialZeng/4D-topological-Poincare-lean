@@ -983,7 +983,26 @@ theorem exists_ambient_radialization (q : ι → P0) (hinj : Function.Injective 
   obtain ⟨H, h1, h2, h3, h4⟩ := exists_ambient_radialization_core q hinj hLF hbound
   exact ⟨{ H := H, fixed := h1, inside := h2, rays := h3, finite := h4 }⟩
 
+
+/-- **A nonempty instance of the general theorem**: at the bound `1/2`, the infinite collinear family
+satisfies the hypotheses, so the arbitrary-`R` producer is not vacuous. -/
+theorem calibration_general :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, (1/2 : ℝ) ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ n, ‖(H (qInf n) : E4)‖ < 1/2) ∧
+      (∀ m n, m ≠ n → Disjoint (posRay (H (qInf m) : E4)) (posRay (H (qInf n) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {n : ℕ | ε ≤ ‖(H (qInf n) : E4)‖}.Finite) := by
+  refine exists_ambient_radialization_gen (1/2) (by norm_num) qInf qInf_inj qInf_locallyFinite ?_
+  intro n
+  rw [qInf_norm]
+  have hn : (0:ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  rw [div_lt_iff₀ (by positivity)]
+  have : (1/2 : ℝ) * (16 * ((n : ℝ) + 1)) = 8 * ((n : ℝ) + 1) := by ring
+  rw [this]
+  nlinarith
+
 end DSTubeModel
+
 
 
 
