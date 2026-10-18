@@ -3458,3 +3458,15 @@ Recompiled the accepted DS-005 files (DS005, Concrete, TubeBridge) under the cur
 3 owned declarations, standard three axioms, receipt `DS-005-REGRESSION/20261018T144202Z`.  The
 L2-accepted sources are unchanged and still compile.  DS-007 remains READY pending Codex review;
 finite-n still gated (no authorization yet); no claim.
+
+## 208. Addendum 202 (round 201): finite-n growth compiled
+
+`FiniteN.lean` (`exists_retained_growth_stages`, 1 owned declaration, receipt
+`DS-007-FINITEN/20261018T144257Z`, standard three axioms): for any finite n, n arbitrary ORIGINAL
+open embeddings and finite dimension-≤1 complexes, one homeomorphism fixes C, puts ALL target
+images into the new positive half-space image, with compact support.  The induction's key step: the
+IH conclusion is exactly the increasing protected set for the next one-step.  Full seven-file
+chain: 11 owned declarations, receipt `DS-007-FULL3/20261018T144307Z`.  Honest status: attempted
+after the DS-007 two-step was compiled/evidenced (my reading of "after this passes"), but the
+DS-007 body awaits Codex's review, so the finite-n shares the same unreviewed status — not claimed
+as reviewed progress.

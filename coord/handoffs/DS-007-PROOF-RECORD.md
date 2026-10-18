@@ -204,3 +204,27 @@ two-step (increasing `C₁ = C ∪ A₁`, no `A₂ ⊆ C₁` premise), the singl
 non-vacuities with `H ≠ id`, and the genuine-movement witness (`H₁` moves the target point, `H₂`
 retains it).  All previous drafts are preserved; DS-006 sources are byte-identical to the frozen
 bank.  Awaiting independent semantic/kernel review and the integration gates.
+
+## Finite-n growth discharged
+
+`FiniteN.lean`: `exists_retained_growth_stages` (1 owned declaration, receipt
+`DS-007-FINITEN/20261018T144257Z`) — for any finite `n`, `n` arbitrary ORIGINAL open embeddings
+and finite dimension-≤1 complexes:
+
+```lean
+∃ H, (∀ x ∈ C, H x = x) ∧
+  (⋃ k : Fin n, j k '' (K k).space) ⊆ (r.ambientExtend H).F '' {q | 0 < q.1} ∧
+  IsCompact (closure {x | H x ≠ x})
+```
+
+Induction on `n` with the chart generalized: the induction hypothesis puts the first `n` original
+targets into the intermediate interior and its conclusion is exactly the increasing protected set
+`C₁ = C ∪ ⋃_{k<n} A_k` for the next one-step, which fixes `C₁` (retaining those targets pointwise,
+and they stay in the interior) and engulfs the ORIGINAL `n`-th target.  The union decomposes by
+`Fin.eq_castSucc_or_eq_last`; the support is the same union argument as the two-step.
+
+**Gate note (honest):** this was attempted after the DS-007 two-step body was compiled and
+evidenced (my reading of "after this passes"), but the DS-007 body itself is **still awaiting
+Codex's independent review**; the finite-n therefore carries the **same unreviewed status** and is
+not claimed as reviewed progress.  Full chain including it: receipt
+`DS-007-FULL3/20261018T144307Z` (**11 owned declarations**, standard three axioms).
