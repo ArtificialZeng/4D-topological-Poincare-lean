@@ -1579943,6 +1579943,36 @@
       "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-003/state.json",
       "mathematical_failure_claimed": false,
       "automatic_retry": false
+    },
+    {
+      "at": "2026-10-18T18:12:23.847249+00:00",
+      "kind": "bounded_worker_intake_committed",
+      "task": "DS-013-END-CENTER-CONTROL",
+      "candidate": "359ebedd13dcad5de64bf2c0e036f31c9b8ed863",
+      "handoff": "2ebaf6c8f9992029c6e37ede2749bb1bc3d594db",
+      "proof_author": "DeepSeek",
+      "administrative_committer": "Codex",
+      "proof_accepted": false
+    },
+    {
+      "at": "2026-10-18T18:12:24.086118+00:00",
+      "kind": "bounded_worker_intake_committed",
+      "task": "DS-014-PUNCTURED-FAMILY-REVIEW",
+      "candidate": "640ca89fd17d1cae32d753ff6684de4c525f2b60",
+      "handoff": "084b0aef7efae5a46228edddc6e58d34e99ea5c3",
+      "proof_author": "DeepSeek",
+      "administrative_committer": "Codex",
+      "proof_accepted": false
+    },
+    {
+      "at": "2026-10-18T18:12:24.436971+00:00",
+      "kind": "bounded_worker_intake_committed",
+      "task": "DS-015-GENERIC-PUNCTURED-FAMILY",
+      "candidate": "334f6c3462f8101a2e79a6ba2f8d5299c5fdb7cb",
+      "handoff": "588c1e0aed77f35f7a3524ce1630f14fa5ab1b1e",
+      "proof_author": "DeepSeek",
+      "administrative_committer": "Codex",
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1580777,7 +1580807,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T18:08:44.477076+00:00",
+  "updated_at": "2026-10-18T18:12:24.436997+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1583407,8 +1583437,8 @@
     "DS-013-END-CENTER-CONTROL": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "RETRYABLE_ERROR",
-      "status": "RETRYABLE_ERROR",
+      "state": "SUBMITTED",
+      "status": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1583430,10 +1583460,10 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Freeze existing final evidence and create scoped intake; independent review or integration remains separate.",
+      "next_step": "Consume exact candidate and peer evidence; no duplicate writer or automatic retry.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-003b/state.json",
-      "reason": "Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.",
+      "reason": "Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.",
       "process_id": 28806,
       "runner_pid": 28805,
       "model": "deepseek-flash",
@@ -1583444,13 +1583474,15 @@
       "runtime_exit_code": 130,
       "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS013-run003.txt",
       "resume_prompt_sha256": "296ceda9767938607ab0472c1c7f82766226cb68b36dcf17f48b18aea4450265",
-      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-001/state.json"
+      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-001/state.json",
+      "candidate_sha": "359ebedd13dcad5de64bf2c0e036f31c9b8ed863",
+      "handoff_sha": "2ebaf6c8f9992029c6e37ede2749bb1bc3d594db"
     },
     "DS-014-PUNCTURED-FAMILY-REVIEW": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "RETRYABLE_ERROR",
-      "status": "RETRYABLE_ERROR",
+      "state": "SUBMITTED",
+      "status": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-5",
       "branch": "agent/deepseek-5",
@@ -1583473,10 +1583505,10 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Freeze existing final evidence and create scoped intake; independent review or integration remains separate.",
+      "next_step": "Consume exact candidate and peer evidence; no duplicate writer or automatic retry.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-003/state.json",
-      "reason": "Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.",
+      "reason": "Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.",
       "process_id": 29153,
       "runner_pid": 29152,
       "model": "deepseek-flash",
@@ -1583487,13 +1583519,15 @@
       "runtime_exit_code": 130,
       "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS014-run003.txt",
       "resume_prompt_sha256": "2c709c9e6c666d67237c38ea3d0b2779cace8eefc71f35ae688823d0a3712b12",
-      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-001/state.json"
+      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-001/state.json",
+      "candidate_sha": "640ca89fd17d1cae32d753ff6684de4c525f2b60",
+      "handoff_sha": "084b0aef7efae5a46228edddc6e58d34e99ea5c3"
     },
     "DS-015-GENERIC-PUNCTURED-FAMILY": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "RETRYABLE_ERROR",
-      "status": "RETRYABLE_ERROR",
+      "state": "SUBMITTED",
+      "status": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-6",
       "branch": "agent/deepseek-6",
@@ -1583516,10 +1583550,10 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Root finalizes concrete checkpoints; DS015 now independently reviewed in Codex-owned scope.",
+      "next_step": "Consume exact candidate and peer evidence; no duplicate writer or automatic retry.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS015-run-002/state.json",
-      "reason": "Actual run002 terminal STEP_LIMIT41. Checkpoints preserved. Budget termination is not mathematical failure; no automatic restart.",
+      "reason": "Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.",
       "process_id": 21699,
       "runner_pid": 21697,
       "model": "deepseek-flash",
@@ -1583530,7 +1583564,9 @@
       "runtime_exit_code": 130,
       "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS015-run002.txt",
       "resume_prompt_sha256": "3663c369d9d923f95a1cc5f30b8f8d676673d49199a691ec64215db1b7cf4239",
-      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS015-run-001/state.json"
+      "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS015-run-001/state.json",
+      "candidate_sha": "334f6c3462f8101a2e79a6ba2f8d5299c5fdb7cb",
+      "handoff_sha": "588c1e0aed77f35f7a3524ce1630f14fa5ab1b1e"
     },
     "DS-012-AMBIENT-RADIALIZATION": {
       "owner": "deepseek",

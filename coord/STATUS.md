@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T18:08:45.318386+00:00
+Updated: 2026-10-18T18:12:25.261502+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -162,9 +162,9 @@ External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer 
 External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
 External reservation CX-ORIGINAL-CENTER-COMPRESSION: MERGED — Original metric contractible E4-manifold M, injective LF original centers f, nonempty open E, finite actual bad indices produce actual H on original M, compact whole moved closure, all centers in same E and every good center fixed. No fitted u/mover input; not isotopy, whole-hole/tube or S2.
 External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
-External reservation DS-013-END-CENTER-CONTROL: RETRYABLE_ERROR — Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.
-External reservation DS-014-PUNCTURED-FAMILY-REVIEW: RETRYABLE_ERROR — Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.
-External reservation DS-015-GENERIC-PUNCTURED-FAMILY: RETRYABLE_ERROR — Actual run002 terminal STEP_LIMIT41. Checkpoints preserved. Budget termination is not mathematical failure; no automatic restart.
+External reservation DS-013-END-CENTER-CONTROL: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-014-PUNCTURED-FAMILY-REVIEW: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-015-GENERIC-PUNCTURED-FAMILY: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
 External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
 External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
 External reservation CX-PUNCTURE-CLOSED-MARGIN: MERGED — Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2.
