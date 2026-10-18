@@ -81972,6 +81972,10 @@
       "at": "2026-10-18T04:50:58.198982+00:00",
       "kind": "task_registered",
       "task": "RECOVERY-PULLBACK"
+    },
+    {
+      "at": "2026-10-18T04:50:58.452393+00:00",
+      "kind": "desktop_work_preserved_and_recovery_registered"
     }
   ],
   "milestones": [
@@ -82037,7 +82041,9 @@
       "subject": "Claude fable CLI request rejected (HTTP403)",
       "detail": "The subscription-only probe detects Max login, but the real fable/max request returns 403 Request not allowed, zero generated tokens. Worker paused. No account switch, API billing fallback, GUI or permission change. The account holder/Claude must resolve supported CLI entitlement before this worker can run.",
       "at": "2026-10-18T04:18:57.953524+00:00",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "resolution": "Fresh Max OAuth tools-disabled firstParty probes now PASS for fable 5.1 and opus 5.5; migration still gated.",
+      "resolved_at": "2026-10-18T04:50:58.452387+00:00"
     }
   ],
   "enabled": false,
@@ -82046,7 +82052,7 @@
       "codex": 2
     }
   },
-  "updated_at": "2026-10-18T04:50:58.199249+00:00",
+  "updated_at": "2026-10-18T04:50:58.452397+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -82088,6 +82094,42 @@
       "task_id": "CL-002",
       "candidate_sha": "00a3f838c80b667a492080a0bf77524dfea34693",
       "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718"
+    }
+  },
+  "external_reservations": {
+    "claude-desktop-current": {
+      "owner": "claude",
+      "transport": "desktop-existing",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CL-003",
+        "CL-004",
+        "CL-005"
+      ],
+      "allowed_paths": [
+        "research/git_claude/",
+        "research/parallel_codex/",
+        "coord/tasks/CL-003.md",
+        "coord/tasks/CL-004.md",
+        "coord/tasks/CL-005.md"
+      ],
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "observed_head": "2859900bf5d4b387d04a714fff90378dccb310d5",
+      "observation": "Clean tree snapshot; human explicitly confirms active work. Not a completion/lease acknowledgement.",
+      "reason": "Desktop current shrinking-theory/next modules preserved until its own explicit Git handoff; no automatic timeout release.",
+      "reported_active_by_user": true,
+      "at": "2026-10-18T04:50:58.452068+00:00"
+    }
+  },
+  "recovery": {
+    "20261018": {
+      "mode": "ISOLATED_END_TO_END_PENDING",
+      "task": "RECOVERY-PULLBACK",
+      "foreground_fable": "PASS",
+      "launchd_fable": "PASS",
+      "launchd_opus_5_5": "PASS",
+      "normal_dispatch": false
     }
   }
 }

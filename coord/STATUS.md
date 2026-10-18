@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:50:58.245862+00:00
+Updated: 2026-10-18T04:50:58.494776+00:00
 Scheduler enabled: False. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -28,4 +28,5 @@ Full historical dependency caches are inherited, not freshly rebuilt by the scop
 CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
 
 Human escalation reports:
-- E: Claude fable CLI request rejected (HTTP403) — The subscription-only probe detects Max login, but the real fable/max request returns 403 Request not allowed, zero generated tokens. Worker paused. No account switch, API billing fallback, GUI or permission change. The account holder/Claude must resolve supported CLI entitlement before this worker can run.
+External reservation claude-desktop-current: AWAITING_HANDOFF — Desktop current shrinking-theory/next modules preserved until its own explicit Git handoff; no automatic timeout release.
+- None.
