@@ -577,6 +577,19 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Chart-level geometric output and its bridge (commit `PLACEHOLDER28`).**  `FlatChartFamily M k ι` is
+the thin structure a p. 308 producer supplies: per tube an open chart domain, a chart onto the
+half-space, a closed tube that is the half-space preimage, plus family disjointness and local
+finiteness of the chart domains (no discs, no matching data). `FlatChartFamily.toChartFamilyData`
+builds the consumer contract (the disc is the coordinate preimage of `modelDisc`; the `hdisc`
+proof is the surjectivity of the coordinate on the half-space), and
+`FlatChartFamily.toGlobalIsotopy` gives the p. 309 isotopy end to end. Together with the
+earlier interface this completes the formal part of the producer proposal
+(`coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md`, steps 1–2); only the research-level
+geometry (general position and locally flat product charts) remains. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T113535Z/` (514 owned declarations, same axiom
+result).
+
 **Bump push homeomorphism (commit `61975b68`).**  The bump push is now a homeomorphism, not only
 an open embedding: `bumpF_surjective` (IVT on `[1/4, 2]`), `bumpF_bijective`,
 `bumpPush_bijective`, `bumpPush_mem_halfSpace_iff` (the half-space is preserved exactly),

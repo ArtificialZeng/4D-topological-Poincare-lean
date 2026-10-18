@@ -3796,6 +3796,94 @@ lemma bumpPushHalfSpaceHomeomorph_apply (k : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1
     ((bumpPushHalfSpaceHomeomorph k ht0 ht1 p : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k))
       = bumpPush k t (p : ℝ × EuclideanSpace ℝ (Fin k)) := rfl
 
+/-- **Chart-level geometric output of a p. 308 producer.**  Per tube: an open chart domain, a
+chart onto the half-space, a closed tube that is the half-space preimage, plus the family
+disjointness and the local finiteness of the chart domains.  The discs are not stored: they are
+the coordinate preimage of `modelDisc` (definitionally correct for `ChartFamilyData`).  Interior
+matching and boundary collar are automatic downstream. -/
+structure FlatChartFamily (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  U : ι → Set M
+  hUopen : ∀ i, IsOpen (U i)
+  φ : ∀ i, ↥(U i) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))
+  T : ι → Set M
+  hTU : ∀ i, T i ⊆ U i
+  hTclosed : ∀ i, IsClosed (T i)
+  hT : ∀ i, ∀ x : ↥(T i), φ i ⟨x.1, hTU i x.2⟩ ∈ HalfSpace k
+  hcov : ∀ i, ∀ y : ↥(U i), φ i y ∈ HalfSpace k → (y : M) ∈ T i
+  hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
+  hUlf : LocallyFinite U
+
+/-- The model disc lies in the closed half-space. -/
+lemma modelDisc_subset_halfSpace (k : ℕ) : modelDisc k ⊆ HalfSpace k := by
+  intro p hp
+  have h := modelDisc_first_ge hp
+  show (0 : ℝ) ≤ p.1
+  linarith
+
+/-- Chart-level geometric data yields `ChartFamilyData` (and hence, by
+`ChartFamilyData.toProducer` and `TubeChartProducer.toGlobalIsotopy`, the p. 309 isotopy). -/
+noncomputable def FlatChartFamily.toChartFamilyData
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : FlatChartFamily M k ι) :
+    ChartFamilyData M k ι where
+  U := F.U
+  hUopen := F.hUopen
+  φ := F.φ
+  T := F.T
+  hTU := F.hTU
+  hTclosed := F.hTclosed
+  hT := F.hT
+  hcov := F.hcov
+  D := fun i => {x : M | ∃ hx : x ∈ F.T i,
+    ((halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)) ⟨x, hx⟩ :
+      ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k}
+  hDsub := by
+    intro i x hx
+    obtain ⟨hxT, -⟩ := hx
+    exact hxT
+  hdisc := by
+    intro i
+    ext m
+    constructor
+    · rintro ⟨q, ⟨y, hyD, hyq⟩, hqm⟩
+      have hyD' : ∃ hx : (y : M) ∈ F.T i,
+          ((halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)) ⟨y.1, hx⟩ :
+            ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k := hyD
+      obtain ⟨hyT, hy⟩ := hyD'
+      rw [← hqm, ← hyq]
+      change ((halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)) y :
+        ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k
+      have hsub : y = ⟨y.1, hyT⟩ := Subtype.ext rfl
+      rw [hsub]
+      exact hy
+    · intro hm
+      have hmH : m ∈ HalfSpace k := modelDisc_subset_halfSpace k hm
+      let y : ↥(F.T i) :=
+        (halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)).symm ⟨m, hmH⟩
+      have hyval : y = (halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)).symm
+          ⟨m, hmH⟩ := Subtype.ext rfl
+      refine ⟨(halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)) y,
+        ⟨y, ?_, rfl⟩, ?_⟩
+      · refine ⟨y.2, ?_⟩
+        change ((halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i))
+          ⟨y.1, y.2⟩ : ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k
+        have hsub : (⟨y.1, y.2⟩ : ↥(F.T i)) = y := Subtype.ext rfl
+        rw [hsub, hyval, Homeomorph.apply_symm_apply]
+        exact hm
+      · change ((halfspaceCoordinateOfChart (F.φ i) (F.hTU i) (F.hT i) (F.hcov i)) y :
+          ℝ × EuclideanSpace ℝ (Fin k)) = m
+        rw [hyval, Homeomorph.apply_symm_apply]
+  hdisj := F.hdisj
+  hUlf := F.hUlf
+
+/-- End-to-end p. 309 from chart-level geometric output. -/
+theorem FlatChartFamily.toGlobalIsotopy
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : FlatChartFamily M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, F.toChartFamilyData.D i) :=
+  F.toChartFamilyData.toProducer.toGlobalIsotopy
+
 end EuclideanGeometry
 
 end Conjugation
