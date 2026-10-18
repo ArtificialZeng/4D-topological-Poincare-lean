@@ -298,37 +298,57 @@ off as a separate producer task, recorded in
 `coord/handoffs/DS-001-CX109-INTEGRATION.md`. 265 owned declarations, standard three axioms,
 receipt `.../20261018T105848Z/`. New result remains `AUTHOR_KERNEL_PASS_PENDING_PEER`.
 
-## New scope (rounds 82–124): `DS-001-NORMAL-TUBE-GEOMETRY`
+## New scope (rounds 82–161): `DS-001-NORMAL-TUBE-GEOMETRY`
 
 The substantive producer work moved to a **new source** so the consumer body stays frozen:
 `research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean`, author status
-`AUTHOR_KERNEL_PASS_PENDING_PEER`, **287 owned declarations**, proof HEAD `12894159`, source
-SHA256 `79dd6a74…`, receipts under `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/` (stamps
-`20261018T115428Z` … `20261018T125134Z`), standard three axioms, zero diagnostics.  Layer map
-and review order in `coord/handoffs/DS-001-REVIEWER-GUIDE.md` (new-scope addendum); round
-log in `coord/handoffs/DS-001-execution.md`; handoffs 6–32.
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **352 owned declarations**, proof HEAD through `1f1cc671`,
+source SHA256 `d14e663190bbd8806f51db0084d62218e8121c5f16bff2d68320315698e0db3a`, receipts
+under `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/` (latest `20261018T140624Z`), standard
+three axioms, zero diagnostics.  Layer map and review order in
+`coord/handoffs/DS-001-REVIEWER-GUIDE.md` (new-scope addendum); round log in
+`coord/handoffs/DS-001-execution.md`; handoffs 6–45.
 
 What is compiled: the per-tube and family contracts (`RayTubeChart`, `RayTubeChartFamily`,
 `RegularRayChart`) with the anchored center/disc lemmas and both p.309 consumers; the
 topological gluing layer (reusing `Homeomorph.liftClosedCover`, plus the compact closed-cover
 pasting and the relative-extension interfaces, abstract and ambient-model); the countable
-assembly `CoherentOpenStages.assemble`; the closedness routes (properness via
-`IsProperMap`/`CompactEscape`, and shell local finiteness); the corridor interface with DS-003;
-the conditional producer with the reserved `Prop` `RayStraighteningExists`; model instances
-(straight, bent, two-tube) as non-vacuity checks; and the model-side transition/collar family
-(buffered finite shears, polygonal ray charts, preassigned-collar matching, deviation bounds,
-generic tube-preserving transfers, protected chart extension).
+assembly `CoherentOpenStages.assemble` (continuous/injective/isOpenMap/open embedding); the
+closedness routes; the corridor interface with DS-003; the conditional producer with the
+reserved `Prop` `RayStraighteningExists` (with the model, bent-ray and general chart-witness
+non-vacuity); model instances (straight, bent, two-tube, bent two-tube, two-bent); the
+model-side transition/collar family; the chart transfers (`compHom`, `targetHom`, `rechart`,
+`ambientExtend`) and collar lemmas; the locally finite image lemma; the family-level ambient
+transfer; the **iterated-stage assembly tool** (`ambientExtendList`,
+`collar_subset_ambientExtendList_tube`).
 
-Independent reviews filed by this engineer: DS-003 corridors (`DS-001-DS003-REVIEW.md`), Codex
-polygonal corner (`DS-001-CX-CORNER-REVIEW.md`), CL-003-MOVETOOLS
-(`DS-001-CL003-MOVETOOLS-REVIEW.md`), CL-003-UNCLASP (`DS-001-CL003-UNCLASP-REVIEW.md`).
+## DS-005 chain (rounds 137–161): contractible-cell engulfing
+
+Separate scope `research/git_deepseek/DS-005-contractible-cell-engulfing/`, all
+**development-only** pending Codex's native Newman audit (the public theorem consumes Codex's
+`newman_reference_build/build-01` `NewmanTheorem` object; its sources are byte-verbatim by my
+independent check and its `relative_newman_at` carries exactly the standard three axioms):
+
+* assembly retaining all three conclusions (`Assembly.lean`, `e19d591c`);
+* original-cell non-vacuity calibration (36 declarations, `Calibration.lean`, `9e8bf615`);
+* public contract theorem `exists_contractible_cell_engulfing_retaining_compact` (`DS005.lean`,
+  `804ecf4f`, no hconn/hnewman/H input);
+* end-to-end concrete instance with `H ≠ id` (`Concrete.lean`, `9e60041b`);
+* compact-collar **stage step** with all four conclusions (`TubeBridge.lean`, `9eb13b85`);
+* fresh end-to-end chain verification (receipt `DS-005-CHAIN-VERIFY/20261018T140521Z`);
+* amended task file `coord/tasks/DS-005-CONTRACTIBLE-CELL-ENGULFING.md`.
+
+Independent reviews filed by this engineer: DS-003 corridors, Codex polygonal corner,
+CL-003-MOVETOOLS (merged), CL-003-UNCLASP (merged), CL-003-CONTRACT (verified), CL-003-STAGEWISE
+(peer-reviewed), and the CX contractible-core review; plus the byte-verbatim check of Codex's
+Newman build sources.
 
 **Open frontier**: the general tube construction around a new arbitrary locally flat ray of
 `M`, with preassigned-collar matching, corridor subordination, no new collisions and global
 escape (the closedness/assembly layers are ready; the correction/straightening existence is the
 missing geometric theorem, isolated as `RayStraighteningExists`).  The protected-polyhedron
-engulfing input located in Codex's reuse audit is **not built** in the pinned cache (the
-`Engulfing/` subtree is source-only among 27,430 modules without oleans), so making it
-importable is a dedicated build task with its own provenance and axiom audit.  The frozen
-consumer body's post-`3f3d9628` commits remain author-checked pending independent review.  No
-integration, no peer acceptance of this scope, and **the original theorem remains unproved**.
+engulfing input **is now importable** (66/66 closure built in the merged farm; see
+`coord/handoffs/DS-001-ENGULFING-BUILD-REPORT.md`), and it powers the DS-005 chain and the
+compact-collar stage step.  The frozen consumer body's post-`3f3d9628` commits remain
+author-checked pending independent review.  No integration, no peer acceptance of the new
+scope, and **the original theorem remains unproved**.

@@ -3123,3 +3123,11 @@ My own `#print axioms` on Codex's `build-01` `NewmanTheorem` object reports exac
 uniform `∀ M [MetricSpace M] (n p q), relativeNewmanAt M n p q`.  Recorded in
 `coord/handoffs/DS-005-CODEX-NEWMAN-SOURCES-VERIFIED.md` as an independent kernel-level sanity
 check (not a substitute for their native audit).
+
+## 169. Addendum 163 (round 162): DS-001 task file updated to the current state
+
+Rewrote the DS-001 task's new-scope section: 352 owned declarations (latest `1f1cc671`, source
+SHA256 `d14e6631…`, receipt `20261018T140624Z`), the added layer tools (ambientExtend,
+iterated-stage assembly, general non-vacuity), the corrected engulfing status (66/66 importable
+via the merged farm), the DS-005 chain summary (development-only, pending Codex's Newman audit),
+the seven independent reviews, and the open frontier.  No acceptance claim.
