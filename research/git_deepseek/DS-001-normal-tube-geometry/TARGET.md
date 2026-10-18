@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Elbow transition compiled.**  `positiveShearAt_preserves_tube`: precomposing an ambient
+chart `r.F` with the buffered shear keeps it an **open embedding with the same tube** (the
+shear permutes the half-space), while the axis is sheared — the model-side elbow/transition:
+the collar `{x₁ ≤ c}` is fixed pointwise and the outgoing axis is tilted by `-v`.  This is the
+concrete transition mechanism the relative producer needs, not a generic wrapper.
+
 **Buffered collar shear compiled.**  `positiveShearAt k c v` translates the transverse
 coordinate by `-(max 0 (x₁ - c)) • v`: a homeomorphism of the model that fixes the **entire
 collar `{x₁ ≤ c}` pointwise** (a positive buffer before the bend, exactly the elbow

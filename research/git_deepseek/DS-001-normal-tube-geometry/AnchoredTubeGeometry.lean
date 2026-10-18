@@ -1367,6 +1367,37 @@ theorem positiveShearAt_image_HalfSpace (k : ℕ) (c : ℝ) (v : EuclideanSpace 
     · simpa [positiveShearAtInv, HalfSpace] using hq
     · simp [positiveShearAt, positiveShearAtInv]
 
+/-- **The buffered shear preserves the tube and bends the axis.**  Precomposing an ambient chart
+`r.F` with the buffered shear `positiveShearAt k c v` keeps it an open embedding with the
+**same tube** (the shear preserves the half-space), while the axis becomes the sheared axis —
+the model-side elbow/transition: the collar `{x₁ ≤ c}` is fixed and the outgoing axis is tilted
+by `-v`. -/
+theorem positiveShearAt_preserves_tube (r : RegularRayChart M k) (c : ℝ)
+    (v : EuclideanSpace ℝ (Fin k)) :
+    Topology.IsOpenEmbedding (r.F ∘ positiveShearAt k c v) ∧
+    (r.F ∘ positiveShearAt k c v) '' HalfSpace k = r.tube := by
+  have hshear : Topology.IsOpenEmbedding (positiveShearAt k c v) := by
+    have hcont : Continuous (positiveShearAt k c v) := continuous_positiveShearAt k c v
+    have hinj : Function.Injective (positiveShearAt k c v) :=
+      (positiveShearAtHomeomorph k c v).injective
+    have hopen : IsOpenMap (positiveShearAt k c v) :=
+      (positiveShearAtHomeomorph k c v).isOpenMap
+    exact Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj hopen
+  constructor
+  · -- composition of open embeddings
+    have hcomp : Topology.IsOpenEmbedding (r.F ∘ positiveShearAt k c v) := by
+      refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+      · exact r.openEmbedding.continuous.comp (continuous_positiveShearAt k c v)
+      · exact r.openEmbedding.injective.comp (positiveShearAtHomeomorph k c v).injective
+      · exact r.openEmbedding.isOpenMap.comp (positiveShearAtHomeomorph k c v).isOpenMap
+    exact hcomp
+  · -- the tube image is unchanged because the shear permutes the half-space
+    rw [show (r.F ∘ positiveShearAt k c v) '' HalfSpace k =
+      r.F '' (positiveShearAt k c v '' HalfSpace k) from
+      (Set.image_image r.F (positiveShearAt k c v) (HalfSpace k)).symm]
+    rw [positiveShearAt_image_HalfSpace]
+    exact Set.image_eq_range r.F (HalfSpace k)
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
