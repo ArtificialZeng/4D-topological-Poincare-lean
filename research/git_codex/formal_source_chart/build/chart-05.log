@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:211:56: error: Application type mismatch: The argument
+  Eq.symm z.property
+has type
+  tangentMicrobundle.projection (↑z).2 = (spatialProjection P (sourceDomain e.symm (sourceDomain e U))) (↑z).1
+but is expected to have type
+  ↑(↑z).1.2 = (↑((totalInclusion ⋯) z)).2.1
+in the application
+  Eq.trans (OpenPartialHomeomorph.right_inv e (↑z).1.2.property.left) (Eq.symm z.property)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:221:8: error: unsolved goals
+case h
+E : Type u_1
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+P : Type u_2
+Q : Type u_4
+N M : Type u
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hY : Y ⊆ e.target
+hXY : MapsTo (↑e) X Y
+hYX : MapsTo (↑e.symm) Y X
+F : FormalRepresentative P M Q Y
+R : FormalRepresentative P N Q X := pullbackRepresentativeTo e hX hXY F
+S : FormalRepresentative P M Q Y := pullbackRepresentativeTo e.symm hY hYX R
+hSF : S.domain ≤ F.domain
+T : Set ↑(FamilyTotal P M S.domain) := admissible e.symm R.domain ∩ ⇑(totalInclusion hSF) ⁻¹' F.map.source
+hT : IsOpen[instTopologicalSpaceSubtype] T
+ht : ∀ (b : P × ↥S.domain), (FamilyBundle P M S.domain).sectionMap b ∈ T
+z : ↑(FamilyTotal P M S.domain)
+hz : z ∈ T
+hc : sourceTotal e F.domain (sourceTotal e.symm (sourceDomain e F.domain) z) = (totalInclusion ⋯) z
+hsource : z ∈ S.map.source
+⊢ F.map.toFun ((totalInclusion ⋯) z) = F.map.toFun ((totalInclusion hSF) z)
+'LashofFormalSourceChart.pullbackRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackRepresentativeTo_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullback_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackTo_symm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackMapTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.sourceIsoTo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.sourceIso' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
