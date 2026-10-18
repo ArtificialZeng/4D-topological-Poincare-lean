@@ -3139,3 +3139,11 @@ Rewrote the reviewer guide's verification section and boundaries: 352 owned decl
 addendum (ambientExtend/collar/iterated-stage/locally-finite-image/family transfer/non-vacuity),
 the DS-005 stage step (development-only), the corrected engulfing status (66/66 importable), and
 the remaining open frontier.
+
+## 171. Addendum 165 (round 165): model identification E4 ≃ₜ ℝ × ℝ³ compiled
+
+`ModelEquiv.lean` (receipt `coord/milestones/DS-005-MODELEQUIV/20261018T140906Z`, standard
+three axioms): `piFinSuccHomeomorph` (finite product reassociation from `Fin.consEquiv`) and
+`e4_equiv_prod : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)` — the model
+identification the stage step and the earlier engulfing corollary take as a hypothesis.  The
+pinned Mathlib has no `Homeomorph.piFinSucc`, hence the assembly.  Development-only scope.

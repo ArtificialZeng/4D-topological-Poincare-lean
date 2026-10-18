@@ -103,3 +103,16 @@ So this is a genuine **stage step** for the normal-tube producer: fix the compac
 the chart's tube through it, engulf the next finite 1-spine into `H '' range u`, with compact
 moved closure.  Receipt `coord/milestones/DS-005-TUBE-BRIDGE/20261018T140142Z/` (1 owned
 declaration, standard three axioms).  The same development-only caveat applies.
+
+## Model identification `E4 ≃ₜ ℝ × ℝ³` compiled (same round)
+
+`research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean`, proof commit
+`933b5f24`, receipt `coord/milestones/DS-005-MODELEQUIV/20261018T140906Z/`:
+
+* `piFinSuccHomeomorph (n) : (Fin (n+1) → ℝ) ≃ₜ ℝ × (Fin n → ℝ)` (assembled from
+  `Fin.consEquiv`; the pinned Mathlib has no `Homeomorph.piFinSucc`);
+* **`e4_equiv_prod : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)`**, the model
+  identification taken as a hypothesis by the stage step and the earlier engulfing corollary.
+
+With this, the stage step can be instantiated concretely; the same development-only caveat
+applies (Newman object pending Codex's audit).
