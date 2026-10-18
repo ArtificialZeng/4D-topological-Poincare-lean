@@ -2802,3 +2802,15 @@ pinned Mathlib.  Final resolution: the engulfing **producer** is importable (66/
 the audited `exists_collar_fixing_chart_extension` compiles against it, but the **Newman input
 `hnewman` remains an explicit hypothesis** — matching the reference producer's own statement
 (no axiom introduced).  Log/evidence: `all_build.txt`, `build_all.py`; report updated.
+
+## 138. Addendum 132 (round 134): ambient chart extension
+
+Proof commit `d2cfbe32` (source SHA256
+`5eef96b842d1bc69f127fe5336fe512355f4717f6de4bde9a76b955a92a9a003`) adds
+`RegularRayChart.ambientExtend` (any ambient homeomorphism extends a regular ray chart),
+`ambientExtend_tube` (new tube = `H '' r.tube`) and `ambientExtend_apply_of_fixed` (agreement
+where H is the identity).  Together with `compHom` and `targetHom` this closes the three
+chart-transfer directions; it composes with the engulfing producer's fixed-collar
+homeomorphism to extend a tube while preserving the collar.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T132922Z/` (332 owned declarations,
+standard three axioms, zero diagnostics).
