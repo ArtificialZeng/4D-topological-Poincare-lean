@@ -1,0 +1,93 @@
+# DS-001 remaining gap: the p. 308 single-tube existence step
+
+Status: specification/audit note, not a proof. Everything cited as proved here is compiled in
+`TubeAssembly.lean` (202 owned declarations, standard three axioms). This note isolates the
+one remaining mathematical obligation and stages it.
+
+## The gap in one sentence
+
+At each stage of Lashof's p. 308 induction, produce **one** new tube: a closed set
+`T ≅ H^k` containing a prescribed disc around a point `pᵢ`, disjoint from the current family,
+with a half-space coordinate `e` matching disc, interior and boundary, and with its **tail**
+avoiding the exhaustion set. Everything else (contract, conjugation, assembly, reduction,
+transport, induction bookkeeping, local-finiteness criteria) is proved.
+
+## Why the obvious shortcuts fail (recorded audit findings)
+
+1. **No global chart.** A tube lying inside one chart's source is closed only in the chart
+   target, not in the ambient manifold; the contract requires `T` closed in `M`. Hence the
+   tube must escape every chart, i.e. it is a global (proper) object.
+2. **No fixed exhaustion avoidance for the whole tube.** A tube starts at `pᵢ`; if
+   `pᵢ ∈ K n`, the tube meets `K n`. If a compact set separates `pᵢ` from infinity, *every*
+   tube from `pᵢ` meets it. The applicable criterion is therefore the heads/tails one
+   (`locallyFinite_of_heads_and_tails`, compiled): locally finite heads (the discs) plus
+   tails avoiding the exhaustion.
+3. **Slab models are too rigid.** In `ℝ × ℝ^k`, disjoint closed *half-space* tubes are at
+   most two (opposite parallel slabs). The real tubes are thin neighbourhoods of rays in
+   different directions. The compiled two-slab inhabitant is a model test, not the general
+   construction.
+4. **Local flatness and disjointness are genuine geometry.** The source asserts local
+   finiteness of the tube family; it does not follow from pairwise disjointness alone
+   (`parallel-ray` counterexample in `REPORT.md` §8).
+
+## Staged sub-lemmas (proposed exact Lean statements)
+
+### L1. Euclidean compact-obstacle tube (tractable)
+
+For compact `K` and `p ∉ K`, there is a half-space tube through `p` (with a normal pointing
+away from `K`) containing a small ball around `p` and disjoint from `K`. Proof route:
+nearest point `q` of `conv K` to `p` (projection theorem for closed convex sets), normal
+`n = (q - p)/‖q - p‖`, distance `d = ‖q - p‖ > 0`; the supporting-hyperplane inequality gives
+`(x - p)·n ≥ d` for `x ∈ K`; take `T = {x | (x - p)·n ≤ d/2}` and `D = closedBall p (d/4)`.
+The coordinate `e : T ≃ₜ H^k` is the affine orthonormal coordinate with first axis `n`
+(this is where the orthonormal-basis API cost sits).
+
+### L2. Axis-aligned Voronoi step (proved)
+
+The two elementary facts are now **compiled** (commit with the GAP note):
+`ball_subset_slab` (a ball lies in a slab when its centre plus radius stays below the
+boundary) and `slab_disjoint_of_subset` (a slab avoids an obstacle lying strictly beyond it).
+Together with the compiled slab data and half-space coordinates they give the axis-aligned
+version of L1. The general L1 still needs the rotation, hence the orthonormal-basis cost.
+
+### L3. Proper product tube ⇒ contract entry
+
+If `T` is closed, `e : T ≃ₜ H^k` with `InteriorMatching e`, a disc `D ⊆ T` with
+`e '' (T ∩ D) = modelDisc`, and boundary collar, then `(T, D, e)` is a `TubeFamilyData`
+entry. This is **already the contract**; the content of L3 is producing `(T, e)`.
+
+### L4. General-position existence (research-level)
+
+In the original four-manifold: a proper ray/tube from `pᵢ` to infinity, disjoint from a
+locally finite family of closed tubes, with a product neighbourhood (normal disc bundle), and
+with tail avoiding the exhaustion. Dimension four is used because the tubes are
+three-dimensional and a one-dimensional ray can be pushed off them; the properness/tail
+behaviour is the hard part. Candidate ingredients: a proper ray (CX107 producer), a
+general-position perturbation lemma for compact families of tubes, and the topological
+tubular-neighbourhood theorem for a locally flat proper ray.
+
+## What is already compiled and usable
+
+- `TubeFamilyData` (contract), `lashof_p309_reduction` (whole p. 309), `exists_tube_push_of_model_push`
+  (conjugation), `exists_simultaneous_isotopy` (assembly, independently reviewed);
+- `TubeFamilyData.insert` / `.empty` (datum-level induction);
+- `locallyFinite_of_heads_and_tails` (the applicable local-finiteness criterion);
+- `TubeFamilyData.mapHomeomorph` (transport to homeomorphic models);
+- `slabTubeData`, `twoSlabTubeData`, `slab_p309_instance`, `twoSlab_p309_instance`
+  (compiled non-vacuity through the whole chain);
+- `flipLeftHalfSpace`, `shiftRightHalfSpace`, `interior_slab`, `interior_right_slab`;
+- `ball_subset_slab`, `slab_disjoint_of_subset` (axis-aligned Euclidean tube geometry).
+
+## Literature anchors
+
+Lashof, Aarhus 1970, printed pp. 307–309 (steps 6–7: locally finite chart cover and counting;
+inductive construction of locally flat disjoint paths and normal tubes; p. 309 uses “only a
+finite number of tubes meet any compact set”); printed pp. 313–314 case 2 for the later local
+factorization. The dimension-four general-position and topological tubular-neighbourhood
+inputs are standard but not yet formalized in this project.
+
+## Bottom line
+
+The p. 308 geometry is the only remaining mathematical input to the conditional p. 309 chain.
+L1/L2 are realistic near-term Lean targets; L4 is the research-level core and should be
+attacked only with a dedicated general-position/tubular-neighbourhood effort.

@@ -2273,6 +2273,28 @@ lemma locallyFinite_of_heads_and_tails
   · exact hHM ⟨y, hyH, hyV⟩
   · exact hyKc hyKn
 
+/-- A ball lying in a slab, when its centre plus radius stays below the slab boundary. -/
+theorem ball_subset_slab {k : ℕ} {p : ℝ × EuclideanSpace ℝ (Fin k)} {ρ c : ℝ}
+    (h : p.1 + ρ ≤ c) : Metric.ball p ρ ⊆ {x : ℝ × EuclideanSpace ℝ (Fin k) | x.1 ≤ c} := by
+  intro x hx
+  have hxdist : dist x p < ρ := Metric.mem_ball.mp hx
+  have hcoord : dist x.1 p.1 ≤ dist x p := by
+    rw [Prod.dist_eq]
+    exact le_max_left _ _
+  have hlt : x.1 < p.1 + ρ := by
+    have habs : |x.1 - p.1| < ρ := lt_of_le_of_lt (by simpa [Real.dist_eq] using hcoord) hxdist
+    rw [abs_lt] at habs
+    linarith [habs.2]
+  show x.1 ≤ c
+  linarith
+
+/-- A slab avoids an obstacle that lies strictly beyond its boundary. -/
+theorem slab_disjoint_of_subset {k : ℕ} {K : Set (ℝ × EuclideanSpace ℝ (Fin k))} {c : ℝ}
+    (h : ∀ x ∈ K, c < x.1) : Disjoint {x : ℝ × EuclideanSpace ℝ (Fin k) | x.1 ≤ c} K := by
+  rw [Set.disjoint_left]
+  intro x hx1 hx2
+  exact absurd (h x hx2) (not_lt.mpr hx1)
+
 end Conjugation
 
 end LashofTubeAssembly

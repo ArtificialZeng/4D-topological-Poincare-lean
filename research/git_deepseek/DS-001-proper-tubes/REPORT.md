@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Remaining-gap staging note and axis-aligned tube geometry (commit `PLACEHOLDER8`).**  `GAP.md`
+isolates the single remaining mathematical obligation (the p. 308 single-tube existence with
+tail-avoidance), records why the obvious shortcuts fail (no global chart; a tube starting in
+`K n` cannot avoid `K n`; at most two disjoint half-space slabs; local finiteness is asserted,
+not automatic), stages the work as L1–L4 with exact statements, and anchors the literature.
+Two elementary axis-aligned facts are compiled: `ball_subset_slab` and
+`slab_disjoint_of_subset`. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104714Z/` (204 owned declarations, same axiom
+result).
+
 **Refined local-finiteness criterion (commit `5a41b7b7`).**  A subtlety in the previous
 exhaustion criterion: a tube starting at a prescribed point `p_i` cannot avoid an exhaustion
 set `K n` that contains `p_i`, so `locallyFinite_of_avoids_exhaustion` is not directly
