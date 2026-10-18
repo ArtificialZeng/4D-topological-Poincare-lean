@@ -872051,8 +872051,8 @@
     "CL-003-RELSTAR-2": {
       "id": "CL-003-RELSTAR-2",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\ntheorem FibreLocallyShrinkable.rel_of_disjoint {π : X → Y} {y : Y} (h : FibreLocallyShrinkable π y)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y}) A) : FibreLocallyShrinkableRel π y A\n\ntheorem fibreLocallyShrinkableRel_of_subsingleton (π : X → Y) (y : Y) (hs : (π ⁻¹' {y}).Subsingleton)\n    (A : Set X) : FibreLocallyShrinkableRel π y A\n\n/-- image of the closed unit ball under an open embedding of ℝ⁴ (type III element `D' × D'`, p. 426) -/\ndef IsFlatFourCell {X : Type*} [TopologicalSpace X] (C : Set X) : Prop := IsFlatCellOf (univ : Set E4) C\ntheorem IsFlatFourCell.nonempty_starLikeChart {X : Type*} [TopologicalSpace X] {C : Set X}\n    (hC : IsFlatFourCell C) : Nonempty (StarLikeChart C)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\n/-- Theorem 7.2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_starLike\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y})))\n    {A : Set X} (hA : IsClosed A) (hdisj : ∀ y, (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_starLike (hsurj : Surjective π) (hnull …) (hstar …)\n    {A : Set X} (hA : IsClosed A) (hdisj …) : NearHomeomorphismRel π A\n\n/-- §8 Step 2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_flatTwoCells (hnull …)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) {A : Set X} (hA) (hdisj …) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_flatTwoCells (hsurj) (hnull …) (hflat …) {A} (hA) (hdisj …) :\n    NearHomeomorphismRel π A\n\n/-- the type III element, relative to the attaching region -/\ntheorem nearHomeomorphismRel_of_single_flatFourCell (hsurj : Surjective π) {y₀ : Y}\n    (hcell : IsFlatFourCell (π ⁻¹' {y₀})) (hsing : ∀ y, y ≠ y₀ → (π ⁻¹' {y}).Subsingleton)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y₀}) A) : NearHomeomorphismRel π A\n",
       "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-003-RELSTAR (06fc9d31; Codex PASS), dependency re-pointed to CL-003-RELNULL-3. Freedman 1982 §8 pp. 426–431 (Step 2 p. 427: 'apply Theorem 7.2 to conclude that α₂ is ABH'; Step 3 p. 431: 'apply Theorem 7.2 to approximate α₃ … type II elements were countable null'; p. 431: 'we have really proved the analogous relative boundary statement'; p. 426: the type III element D'×D' is a smooth 4-cell whose collapse is ABH 'since its only nondegenerate preimage is cellular'), Theorem 7.2 p. 417, Lemma 7.1 pp. 418–419. Theorem 7.2 in relative form (compact, constant ε): if every nondegenerate fibre of a countable-null decomposition is star-like equivalent and disjoint from the closed set A, the quotient map is approximable by homeomorphisms agreeing with it on A. Proof: Lemma 7.1's local shrinking homeomorphism is supported in any prescribed neighbourhood U of the fibre, so U ∩ Aᶜ makes it the identity on A (FibreLocallyShrinkable.rel_of_disjoint); singleton fibres, including points of A, use the identity; then the relative countable-null induction (CL-003-RELNULL-2) and the relative Bing criterion (CL-003-RELATIVE). Flat 2-cell version (§8 Step 2 producer). IsFlatFourCell = IsFlatCellOf univ: flat 4-cells are star-like equivalent via the polar chart (CL-004-STARCELL), giving the type III element relative to the attaching region (nearHomeomorphismRel_of_single_flatFourCell; LargeFiberValues ⊆ {y₀} since all other fibres are points). Not proved: the geometric inputs hstar for the Q_i (Theorem 7.4 Addenda C/E, mapping cylinders), hflat for the α₁(d_i) (Lemma 8.1 and §6 nullity/flatness), and Step 1's ShrinksInside. Consumers: the Theorem 8.1 assembly (Steps 2, 3, type III), together with nearHomeomorphismRel_of_definingSequence (Step 1) and NearHomeomorphismRel.comp (Fact 7.1).",
       "dependencies": [
@@ -872089,7 +872089,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T11:17:53.259912+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T11:17:54.221217+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "2ffdceebba8f56cc402a7e451bf94f88104c7d820847b444cec62d0af4c093c3",
         "source_sha256": {
@@ -872134,7 +872147,22 @@
         "inbox_blob": "7601a8ce781113e22cf888095719d513e0e00f70",
         "receipt_key": "787fe22ef1d148619badbee1cfd7181f9b2bc5d8691d7850cae192a07b846f13"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "8b69178ae706c9e44d8c3e4f53e4c93148aa5f40",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact compact, constant-ε specification. Read the immutable contract and proof using git show; all 15 bound source hashes and the contract hash match intake. NullStarLikeRel.lean:35–43 correctly restricts support to U ∩ Aᶜ; singleton and empty fibres use identity. The relative finite induction preserves pointwise fixation, and RelativeBing produces genuine homeomorphisms agreeing with π on every point of A. IsFlatFourCell denotes an actual Euclidean closed-ball image; its polar-chart reduction is valid. Lines 124–141 correctly derive finite-large-fibre nullity and the remaining hypotheses from the single exceptional fibre. Identity maps and quotients collapsing an interior flat ball establish nonvacuity. Four prerequisites have matching accepted provenance; the exact RELNULL-3 induction was independently inspected, while its acceptance remains a separate dependency gate. Consumer alignment remains conditional: applying these compact results to Freedman's noncompact §8 maps still requires a verified compactification or proper-transfer bridge, alongside the stated geometric inputs. This accepts the scoped toolbox, not full Theorem 7.2 or Theorem 8.1. Fresh Lean and transitive axiom/safety gates remain with the orchestrator; author compilation was not treated as peer acceptance. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-RELSTAR-2-review-2800dd407b",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T11:17:54.221144+00:00",
+      "auto_unblock": true
     },
     "CL-005-INSTANCE-3": {
       "id": "CL-005-INSTANCE-3",
@@ -872280,21 +872308,6 @@
     }
   },
   "jobs": {
-    "CL-003-RELSTAR-2-review-2800dd407b": {
-      "id": "CL-003-RELSTAR-2-review-2800dd407b",
-      "task": "CL-003-RELSTAR-2",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-3",
-      "worker_branch": "auto/codex-3",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-3",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-RELSTAR-2-review-2800dd407b",
-      "created": "2026-10-18T11:08:06.593363+00:00",
-      "candidate_sha": "8b69178ae706c9e44d8c3e4f53e4c93148aa5f40",
-      "start_head": "2058a0707ea566a0bb7af78b706983e2cb43c385",
-      "deadline": 1792322946.637842,
-      "pid": 20305
-    },
     "CL-005-INSTANCE-3-review-183f3d8995": {
       "id": "CL-005-INSTANCE-3-review-183f3d8995",
       "task": "CL-005-INSTANCE-3",
@@ -874558,6 +874571,12 @@
       "kind": "external_reservation_created",
       "reservation": "CX113-DISK-POINT-COMPRESSION",
       "owner": "codex"
+    },
+    {
+      "at": "2026-10-18T11:17:53.261201+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-RELSTAR-2",
+      "job": "CL-003-RELSTAR-2-review-2800dd407b"
     }
   ],
   "milestones": [
@@ -875051,7 +875070,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:16:52.305822+00:00",
+  "updated_at": "2026-10-18T11:17:54.221232+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
