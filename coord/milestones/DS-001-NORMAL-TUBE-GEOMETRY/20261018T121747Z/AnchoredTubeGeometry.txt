@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:234:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:241:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:244:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:252:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:588:41: error(lean.unknownIdentifier): Unknown identifier `Topology.isEmbedding_subtype_val`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:600:2: error: Type mismatch
+  congrArg Subtype.val h
+has type
+  Eq.{u_3 + 1} ↑(⋯.toHomeomorph ↑y) ↑⟨r.F ↑y, ⋯⟩
+but is expected to have type
+  Eq.{1} (⋯.toHomeomorph.symm ⟨r.F ↑y, ⋯⟩) ↑y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:599:30: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chartHomeomorph]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:609:25: error: Application type mismatch: The argument
+  le_refl 0
+has type
+  0 ≤ 0
+but is expected to have type
+  0 ∈ Ici 0
+in the application
+  ⟨0, ⋯⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:618:2: error: Type mismatch
+  congrArg Subtype.val h
+has type
+  Eq.{u_3 + 1} ↑(⋯.toHomeomorph (1, 0)) ↑⟨r.F (1, 0), ⋯⟩
+but is expected to have type
+  Eq.{1} (⋯.toHomeomorph.symm ⟨r.F (1, 0), ⋯⟩) (1, 0)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:632:4: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (fun x => r.F ↑x) y = ↑x
+
+M✝ : Type u_1
+inst✝¹ : TopologicalSpace M✝
+k✝ : ℕ
+ι : Type u_2
+M : Type u_3
+inst✝ : TopologicalSpace M
+k : ℕ
+r : RegularRayChart M k
+x : ↑r.tube
+y : ↑(HalfSpace k)
+hy : (fun x => r.F ↑x) y = ↑x
+⊢ r.chartHomeomorph ⟨↑x, ⋯⟩ ∈ HalfSpace k
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:640:79: error: Application type mismatch: The argument
+  y
+has type
+  ↑r.chartDomain
+of sort `Type u_3` but is expected to have type
+  ℝ × EuclideanSpace ℝ (Fin k)
+of sort `Type` in the application
+  Homeomorph.symm_apply_apply r.openEmbedding.toHomeomorph y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:634:10: error: unsolved goals
+M✝ : Type u_1
+inst✝¹ : TopologicalSpace M✝
+k✝ : ℕ
+ι : Type u_2
+M : Type u_3
+inst✝ : TopologicalSpace M
+k : ℕ
+r : RegularRayChart M k
+y : ↑r.chartDomain
+hy : r.chartHomeomorph y ∈ HalfSpace k
+h : r.chartHomeomorph ⟨r.F ↑⟨r.chartHomeomorph y, hy⟩, ⋯⟩ = ↑⟨r.chartHomeomorph y, hy⟩
+hy' : y = ⟨r.F (r.chartHomeomorph y), ⋯⟩
+⊢ ↑⟨r.F (r.chartHomeomorph y), ⋯⟩ ∈ r.tube

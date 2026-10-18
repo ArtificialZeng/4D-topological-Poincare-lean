@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+      "sha256": "491aaaa64446825a4119d6d24f7e73f53c8c161a3d7d937a5c3ef1c22c8f5c40",
+      "module": "Calibration"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Calibration",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-005-CALIBRATION/20261018T134656Z/objects/Calibration.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:25:2: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [e0]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:44:12: error: Type mismatch\n  Homeomorph.unitBall (Homeomorph.unitBall.symm \u27e8x, hx\u27e9)\nhas type\n  \u2191(ball (0 : E4) 1)\nbut is expected to have type\n  \u2191(ball (0 : \u2115) 1)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  @Membership.mem ?m.11 (Set ?m.11) instMembership {?m.13} ?m.12\nin the target expression\n  @Membership.mem E4 (Set E4) instMembership B x\n\nx : E4\nhx : x \u2208 B\n\u22a2 x \u2208 ball 0 1\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:68:35: warning: This simp argument is unused:\n  PiLp.single_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp [e0, EuclideanSpace.single] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+    }
+  ]
+}

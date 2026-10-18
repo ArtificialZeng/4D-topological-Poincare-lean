@@ -1,0 +1,160 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:26:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:69:35: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e0, EuclideanSpace.single] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:83:23: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:92:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:133:29: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:133:46: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:133:48: warning: Variable name `hts` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hts
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:152:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:151:2: error: unsolved goals
+case mp.«0»
+s' : Finset (Fin 2)
+hxs : spine ((fun i => i) ⟨0, ⋯⟩) ∈ ↑(Finset.image spine s')
+⊢ 2 • e0 = 2 • e0 ∨ 2 • e0 = 3 • e0
+
+case mp.«1»
+s' : Finset (Fin 2)
+hxs : spine ((fun i => i) ⟨1, ⋯⟩) ∈ ↑(Finset.image spine s')
+⊢ 3 • e0 = 2 • e0 ∨ 3 • e0 = 3 • e0
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:162:6: error: unsolved goals
+case mpr.inl.refine_2
+⊢ 2 • e0 = 2 • e0
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:165:6: error: unsolved goals
+case mpr.inr.refine_2
+⊢ 3 • e0 = 3 • e0
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:152:31: warning: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.mem_iUnion, edgeMap, PreAbstractSimplicialComplex.map, Set.mem_image] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:171:4: error: Type mismatch
+  affineIndependent_pair_of_ne (Ne.symm three_e0_ne_two_e0)
+has type
+  AffineIndependent ℝ fun x => ↑x
+but is expected to have type
+  AffineIndependent ℝ Subtype.val
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:176:72: error: Application type mismatch: The argument
+  s
+has type
+  Finset (Finset (Fin 2))
+but is expected to have type
+  Finset (Fin 2)
+in the application
+  Finset.image spine s
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:182:67: error(lean.invalidField): Invalid field notation: Type of
+  s
+is not known; cannot resolve field `image`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AntisymmRel.image`
+  • `CovBy.image`
+  • `Disjoint.image`
+  • `Equiv.image`
+  • `Finset.image`
+  • `Homeomorph.image`
+  • `InfClosed.image`
+  • `IsAntichain.image`
+  • `IsChain.image`
+  • `IsCofinal.image`
+  • `IsCompact.image`
+  • `IsConnected.image`
+  • `IsDiscrete.image`
+  • `IsIrreducible.image`
+  • `IsLindelof.image`
+  • `IsLocallyClosed.image`
+  • `IsLowerSet.image`
+  • `IsMaxAntichain.image`
+  • `IsMaxChain.image`
+  • `IsPathConnected.image`
+  • `IsPreconnected.image`
+  • `IsPreirreducible.image`
+  • `IsSeqCompact.image`
+  • `IsSigmaCompact.image`
+  • `IsStrongAntichain.image`
+  • `IsSublattice.image`
+  • `IsUpperSet.image`
+  • `LinearIndepOn.image`
+  • `QuasispectrumRestricts.image`
+  • `image`
+  • `SetRel.image`
+  • `SpectrumRestricts.image`
+  • `StableUnderGeneralization.image`
+  • `StableUnderSpecialization.image`
+  • `SupClosed.image`
+  • `TotallyBounded.image`
+  • `UniformEquiv.image`
+  • `WCovBy.image`
+  • `Bornology.IsBounded.image`
+  • `Bornology.IsVonNBounded.image`
+  • `Convexity.IsConvexSet.image`
+  • `Convexity.IsStarConvexSet.image`
+  • `Equiv.Set.image`
+  • `Finset.Nonempty.image`
+  • `Finset.SupIndep.image`
+  • `Function.Embedding.image`
+  • `Countable.image`
+  • `Finite.image`
+  • `Infinite.image`
+  • `InjOn.image`
+  • `Nonempty.image`
+  • `Nontrivial.image`
+  • `Pairwise.image`
+  • `Subsingleton.image`
+  • `TopologicalSpace.IsSeparable.image`
+  • `Lean.Doc.Inline.image`
+  • `Lean.Doc.Parser.image`
+  • `Lean.Doc.Syntax.image`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:174:63: error: unsolved goals
+hsub : edgeComplex.faces ⊆ ↑(Finset.image (fun s => Finset.image spine sorry) Finset.univ.powerset)
+⊢ edgeComplex.faces.Finite
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:196:60: error: Application type mismatch: The argument
+  Finset.mem_singleton_self ?m.96
+has type
+  ?m.96 ∈ {?m.96}
+but is expected to have type
+  ?m.94 ∈ ?m.93
+in the application
+  subset_convexHull ℝ ?m.93 (Finset.mem_singleton_self ?m.96)

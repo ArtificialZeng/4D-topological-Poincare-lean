@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:234:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:241:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:244:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:252:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:703:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:710:6: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:869:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:876:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:879:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:885:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:950:6: error: Type mismatch
+  Continuous.subtype_mk continuous_subtype_val fun x => x.property
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun x => ⟨↑x, ⋯⟩
+but is expected to have type
+  Continuous fun x => ⟨↑↑x, ⋯⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:954:6: error: Type mismatch
+  Continuous.subtype_mk continuous_subtype_val fun x => x.property
+has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun x => ⟨↑x, ⋯⟩
+but is expected to have type
+  Continuous fun x => ⟨↑↑x, ⋯⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:959:68: error: Application type mismatch: The argument
+  h1
+has type
+  ⟨↑↑x, ⋯⟩ = ⟨↑↑y, ⋯⟩
+but is expected to have type
+  ↑x = ↑y
+in the application
+  congrArg Subtype.val h1
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:964:68: error: Application type mismatch: The argument
+  h1
+has type
+  ⟨↑↑x, ⋯⟩ = ⟨↑↑y, ⋯⟩
+but is expected to have type
+  ↑x = ↑y
+in the application
+  congrArg Subtype.val h1
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:976:43: error: Application type mismatch: The argument
+  x.property
+has type
+  ↑x ∈ K₀
+of sort `Prop` but is expected to have type
+  Set ?m.544
+of sort `Type ?u.327` in the application
+  mem_union_left x.property
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:979:44: error: Application type mismatch: The argument
+  y.property
+has type
+  ↑y ∈ A
+of sort `Prop` but is expected to have type
+  Set ?m.564
+of sort `Type ?u.334` in the application
+  mem_union_right y.property

@@ -1,0 +1,287 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:228:24: error: Tactic `cases` failed: major premise type is not an inductive type
+  X → Prop
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+case mp
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+S : Bool → Set X := fun b => if b = true then T₂ else T₁
+R : Bool → Set Y := fun b => if b = true then R₂ else R₁
+e : (b : Bool) → ↑(S b) ≃ₜ ↑(R b) :=
+  fun b =>
+    match b with
+    | false => f
+    | true => g
+x : X
+b : Set X
+hb : (b ∈ range fun b => S b) ∧ x ∈ b
+⊢ x ∈ T₁ ∪ T₂
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:230:17: error: Application type mismatch: The argument
+  false
+has type
+  Bool
+of sort `Type` but is expected to have type
+  Set X
+of sort `Type u_3` in the application
+  Exists.intro false
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:231:17: error: Application type mismatch: The argument
+  true
+has type
+  Bool
+of sort `Type` but is expected to have type
+  Set X
+of sort `Type u_3` in the application
+  Exists.intro true
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:236:24: error: Tactic `cases` failed: major premise type is not an inductive type
+  Y → Prop
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+case mp
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+S : Bool → Set X := fun b => if b = true then T₂ else T₁
+R : Bool → Set Y := fun b => if b = true then R₂ else R₁
+e : (b : Bool) → ↑(S b) ≃ₜ ↑(R b) :=
+  fun b =>
+    match b with
+    | false => f
+    | true => g
+hScov : ⋃ b, S b = univ
+y : Y
+b : Set Y
+hb : (b ∈ range fun b => R b) ∧ y ∈ b
+⊢ y ∈ R₁ ∪ R₂
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:238:17: error: Application type mismatch: The argument
+  false
+has type
+  Bool
+of sort `Type` but is expected to have type
+  Set Y
+of sort `Type u_4` in the application
+  Exists.intro false
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:239:17: error: Application type mismatch: The argument
+  true
+has type
+  Bool
+of sort `Type` but is expected to have type
+  Set Y
+of sort `Type u_4` in the application
+  Exists.intro true
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:260:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (fun x => ↑((e false) ⟨↑x, ⋯⟩)) '' univ = R false ∩ R false
+Error: Application type mismatch: The argument
+  x.property
+has type
+  ↑x ∈ _a
+but is expected to have type
+  ↑x ∈ S false ∧ ↑x ∈ S false
+in the application
+  And.left x.property
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case false.false
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+S : Bool → Set X := fun b => if b = true then T₂ else T₁
+R : Bool → Set Y := fun b => if b = true then R₂ else R₁
+e : (b : Bool) → ↑(S b) ≃ₜ ↑(R b) :=
+  fun b =>
+    match b with
+    | false => f
+    | true => g
+hScov : ⋃ b, S b = univ
+hRcov : ⋃ b, R b = univ
+hSclosed : ∀ (b : Bool), IsClosed[inst✝¹] (S b)
+hRclosed : ∀ (b : Bool), IsClosed[inst✝] (R b)
+hSlf : LocallyFinite S
+hRlf : LocallyFinite R
+hagree' : ∀ (i j : Bool) (x : ↑(S i ∩ S j)), ↑((e i) ⟨↑x, ⋯⟩) = ↑((e j) ⟨↑x, ⋯⟩)
+⊢ (fun x => ↑((e false) ⟨↑x, ⋯⟩)) '' univ = R false ∩ R false
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.property
+  has type
+    ↑x ∈ S false ∩ S false
+  but is expected to have type
+    ↑x ∈ S false ∧ ↑x ∈ S false
+  in the application
+    x.property.left
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:267:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (fun x => ↑((e true) ⟨↑x, ⋯⟩)) '' univ = R true ∩ R false
+Error: Application type mismatch: The argument
+  x.property
+has type
+  ↑x ∈ _a
+but is expected to have type
+  ↑x ∈ S true ∧ ↑x ∈ S false
+in the application
+  And.left x.property
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case true.false
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+S : Bool → Set X := fun b => if b = true then T₂ else T₁
+R : Bool → Set Y := fun b => if b = true then R₂ else R₁
+e : (b : Bool) → ↑(S b) ≃ₜ ↑(R b) :=
+  fun b =>
+    match b with
+    | false => f
+    | true => g
+hScov : ⋃ b, S b = univ
+hRcov : ⋃ b, R b = univ
+hSclosed : ∀ (b : Bool), IsClosed[inst✝¹] (S b)
+hRclosed : ∀ (b : Bool), IsClosed[inst✝] (R b)
+hSlf : LocallyFinite S
+hRlf : LocallyFinite R
+hagree' : ∀ (i j : Bool) (x : ↑(S i ∩ S j)), ↑((e i) ⟨↑x, ⋯⟩) = ↑((e j) ⟨↑x, ⋯⟩)
+⊢ (fun x => ↑((e true) ⟨↑x, ⋯⟩)) '' univ = R true ∩ R false
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.property
+  has type
+    ↑x ∈ S true ∩ S false
+  but is expected to have type
+    ↑x ∈ S true ∧ ↑x ∈ S false
+  in the application
+    x.property.left
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:269:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (fun x => ↑((e true) ⟨↑x, ⋯⟩)) '' univ = R true ∩ R true
+Error: Application type mismatch: The argument
+  x.property
+has type
+  ↑x ∈ _a
+but is expected to have type
+  ↑x ∈ S true ∧ ↑x ∈ S true
+in the application
+  And.left x.property
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case true.true
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+S : Bool → Set X := fun b => if b = true then T₂ else T₁
+R : Bool → Set Y := fun b => if b = true then R₂ else R₁
+e : (b : Bool) → ↑(S b) ≃ₜ ↑(R b) :=
+  fun b =>
+    match b with
+    | false => f
+    | true => g
+hScov : ⋃ b, S b = univ
+hRcov : ⋃ b, R b = univ
+hSclosed : ∀ (b : Bool), IsClosed[inst✝¹] (S b)
+hRclosed : ∀ (b : Bool), IsClosed[inst✝] (R b)
+hSlf : LocallyFinite S
+hRlf : LocallyFinite R
+hagree' : ∀ (i j : Bool) (x : ↑(S i ∩ S j)), ↑((e i) ⟨↑x, ⋯⟩) = ↑((e j) ⟨↑x, ⋯⟩)
+⊢ (fun x => ↑((e true) ⟨↑x, ⋯⟩)) '' univ = R true ∩ R true
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.property
+  has type
+    ↑x ∈ S true ∩ S true
+  but is expected to have type
+    ↑x ∈ S true ∧ ↑x ∈ S true
+  in the application
+    x.property.left
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:273:61: error: Application type mismatch: The argument
+  R
+has type
+  Bool → Set Y
+of sort `Type u_4` but is expected to have type
+  LocallyFinite ?m.614
+of sort `Prop` in the application
+  homeomorph_of_locallyFinite_cover_glue ?m.617 R
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:331:55: error: unexpected token '/--'; expected 'lemma'

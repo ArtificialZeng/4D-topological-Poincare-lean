@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:26:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:69:35: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e0, EuclideanSpace.single] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:84:23: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:93:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:117:6: error: Type mismatch
+  affineIndependent_pair_of_ne (Ne.symm three_e0_ne_two_e0)
+has type
+  AffineIndependent ℝ fun (x : ↑{(2 : ℝ) • e0, 3 • e0}) => ↑x
+but is expected to have type
+  AffineIndependent ℝ fun (x : ↑{(2 : ℕ) • e0, 3 • e0}) => ↑x
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:121:35: error: Invalid projection: Index `2` is invalid for this structure; the only valid index is 1
+
+Note: The expression
+  x
+has type
+  WithLp 2 ((i : Fin 4) → (fun x => ℝ) i)
+which has only 1 field
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:122:8: error: Type mismatch: After simplification, term
+  hmem
+ has type
+  x = (2 : ℝ) • e0 ∨ x = 3 • e0
+but is expected to have type
+  x = (2 : ℕ) • e0 ∨ x = 3 • e0
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:157:16: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:167:29: error: Type mismatch
+  {2 • e0}
+has type
+  Finset E4
+but is expected to have type
+  Set ?m.85
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:173:63: error: Type mismatch
+  id
+has type
+  ?m.19 → ?m.19
+but is expected to have type
+  E4 ≃ₜ E4
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:174:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+H : E4 ≃ₜ E4
+hincl : id '' edgeComplex.space ⊆ ⇑H '' range u
+⊢ sorry

@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+      "sha256": "eebfa531d4b4e9b6aa63b40134286f1001ed8d44c121f23e960e784ca7518c9c",
+      "module": "AnchoredTubeGeometry"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AnchoredTubeGeometry",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122107Z/objects/AnchoredTubeGeometry.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:234:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:241:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:244:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead\n\nHint: Replace the deprecated name:\n  continuousOn_iff_continuous_r\u0335d\u0332o\u0332m\u0332R\u0332estrict\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:252:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead\n\nHint: Replace the deprecated name:\n  continuousOn_iff_continuous_r\u0335d\u0332o\u0332m\u0332R\u0332estrict\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:703:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:710:6: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead\n\nHint: Replace the deprecated name:\n  continuousOn_iff_continuous_r\u0335d\u0332o\u0332m\u0332R\u0332estrict\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:790:43: error: Application type mismatch: The argument\n  hx\nhas type\n  x \u2208 (R i).tube\nbut is expected to have type\n  x \u2208 range (R i).F\nin the application\n  hRsub i hx\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:791:43: error: Application type mismatch: The argument\n  hx\nhas type\n  x \u2208 (R j).tube\nbut is expected to have type\n  x \u2208 range (R j).F\nin the application\n  hRsub j hx\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:792:62: error: Application type mismatch: The argument\n  hRsub\nhas type\n  \u2200 (i : \u03b9), range (R i).F \u2286 C i\nbut is expected to have type\n  \u2200 (i : \u03b9), (R i).tube \u2286 C i\nin the application\n  LocallyFinite.subset hClf hRsub\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:799:4: error: Type mismatch\n  hRsub i\nhas type\n  range (R i).F \u2286 C i\nbut is expected to have type\n  ({ chart := chart, hdisj := \u22ef, hlf := hlf }.chart i).T \u2286 C i\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:813:2: error: Type mismatch\n  RayTubeChartFamily.toGlobalIsotopy F\nhas type\n  \u2203 \u03a8,\n    (\u2200 (x : M), \u03a8 (0, x) = x) \u2227\n      (\u2200 (t : \u2191unitInterval), IsOpenEmbedding fun x => \u03a8 (t, x)) \u2227\n        Disjoint (range fun x => \u03a8 (1, x)) (\u22c3 i, (F.chart i).toTubeChart.D)\nbut is expected to have type\n  \u2203 \u03a8,\n    (\u2200 (x : M), \u03a8 (0, x) = x) \u2227\n      (\u2200 (t : \u2191unitInterval), IsOpenEmbedding fun x => \u03a8 (t, x)) \u2227\n        Disjoint (range fun x => \u03a8 (1, x)) (\u22c3 i, (\u22ef.choose.chart i).T)\n"
+    }
+  ]
+}

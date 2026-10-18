@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:88:4: error: linarith failed to find a contradiction
+k : ℕ
+z : ℝ × EuclideanSpace ℝ (Fin k)
+hz : z ∈ Metric.ball (1, 0) (1 / 16)
+hd : max (dist z.1 (1, 0).1) (dist z.2 (1, 0).2) < 1 / 16
+h1 : |z.1 - 1| < 1 / 16
+h2 : ‖z.2‖ < 1 / 16
+a✝ : (1 / 16) ^ 2 ≤ (z.1 - 1) ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:135:10: error: unexpected token ':'; expected ']'
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:112:10: error(lean.invalidField): Invalid field `hint`: The environment does not contain `LashofTubeAssembly.AnchoredFlatChartFamily.hint`, so it is not possible to project the field `hint` from an expression
+  A
+of type `AnchoredFlatChartFamily M k ι`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:135:8: error(lean.unknownIdentifier): Unknown identifier `hb`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:98:50: error: unsolved goals
+M : Type u_1
+inst✝ : TopologicalSpace M
+k : ℕ
+ι : Type u_2
+A : AnchoredFlatChartFamily M k ι
+i : ι
+e : ↑(A.T i) ≃ₜ ↑(HalfSpace k) := halfspaceCoordinateOfChart (A.φ i) ⋯ ⋯ ⋯
+he : e = halfspaceCoordinateOfChart (A.φ i) ⋯ ⋯ ⋯
+hpT : A.p i ∈ A.T i
+hcoord : e ⟨A.p i, hpT⟩ = ⟨(1, 0), ⋯⟩
+hpint : A.p i ∈ interior (A.T i)
+g : ↑(interior (A.T i)) → ℝ × EuclideanSpace ℝ (Fin k) := fun x => ↑(e ⟨↑x, ⋯⟩)
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+V : Set ↑(interior (A.T i)) := g ⁻¹' Metric.ball (1, 0) (1 / 16)
+hVopen : IsOpen[instTopologicalSpaceSubtype] V
+W : Set M := (fun x => ↑x) '' V
+hWopen : IsOpen[inst✝] W
+hpW : A.p i ∈ W
+⊢ A.p i ∈ interior (A.toChartFamilyData.D i)

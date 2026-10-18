@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:26:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:69:35: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e0, EuclideanSpace.single] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:83:23: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hpa]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:92:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:142:6: error: Type mismatch
+  Finset.mem_powerset.mp (Finset.mem_erase.mp hs).right hx
+has type
+  x ∈ {(2 : ℝ) • e0, 3 • e0}
+but is expected to have type
+  x ∈ {(2 : ℕ) • e0, 3 • e0}
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:144:41: error: Application type mismatch: The argument
+  hsub
+has type
+  ↑s ⊆ {(2 : ℕ) • e0, 3 • e0}
+but is expected to have type
+  ↑s ⊆ {(2 : ℝ) • e0, 3 • e0}
+in the application
+  AffineIndependent.mono (affineIndependent_pair_of_ne (Ne.symm three_e0_ne_two_e0)) hsub
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:153:8: error: Type mismatch
+  Finset.mem_powerset.mp (Finset.mem_erase.mp hs).right hx1
+has type
+  x ∈ insert (2 • e0) (@singleton E4 (Finset E4) Finset.instSingleton (3 • e0))
+but is expected to have type
+  x ∈ insert (2 • e0) (@singleton E4 (Set E4) instSingletonSet (3 • e0))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:154:8: error: Type mismatch
+  Finset.mem_powerset.mp (Finset.mem_erase.mp ht).right hx2
+has type
+  x ∈ insert (2 • e0) (@singleton E4 (Finset E4) Finset.instSingleton (3 • e0))
+but is expected to have type
+  x ∈ insert (2 • e0) (@singleton E4 (Set E4) instSingletonSet (3 • e0))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:166:16: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:174:12: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_empty`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:181:60: error: Application type mismatch: The argument
+  Finset.mem_singleton_self ?m.151
+has type
+  ?m.151 ∈ {?m.151}
+but is expected to have type
+  ?m.149 ∈ ?m.148
+in the application
+  subset_convexHull ℝ ?m.148 (Finset.mem_singleton_self ?m.151)

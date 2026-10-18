@@ -1,0 +1,116 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:183:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:190:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:193:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:201:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:233:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑⟨x, hx⟩
+in the target expression
+  x ∈ T₂
+
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hT₂mem : ∀ x ∉ T₁, x ∈ T₂
+Φ : X → Y := fun x => if hx : x ∈ T₁ then ↑(f ⟨x, hx⟩) else ↑(g ⟨x, ⋯⟩)
+hΦ₁ : ∀ (x : X) (hx : x ∈ T₁), Φ x = ↑(f ⟨x, hx⟩)
+hΦ₂ : ∀ (x : X) (hx : x ∈ T₂), Φ x = ↑(g ⟨x, hx⟩)
+hcont : Continuous[inst✝¹, inst✝] Φ
+x y : X
+hxy : Φ x = Φ y
+hx : x ∈ T₁
+hy : y ∉ T₁
+hy₂ : y ∈ T₂
+hfg : ↑(f ⟨x, hx⟩) = ↑(g ⟨y, hy₂⟩)
+hxm : ↑(f ⟨x, hx⟩) ∈ R₁ ∩ R₂
+c : ↑(T₁ ∩ T₂)
+hc : (fun c => ↑(f ⟨↑c, ⋯⟩)) c = ↑(f ⟨x, hx⟩)
+hceq : ⟨↑c, ⋯⟩ = ⟨x, hx⟩
+⊢ x ∈ T₂
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:242:38: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ T₁
+but is expected to have type
+  y ∉ T₁
+in the application
+  hT₂mem y hy
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:255:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑⟨x, hx₂⟩
+in the target expression
+  x ∈ T₁
+
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hT₂mem : ∀ x ∉ T₁, x ∈ T₂
+Φ : X → Y := fun x => if hx : x ∈ T₁ then ↑(f ⟨x, hx⟩) else ↑(g ⟨x, ⋯⟩)
+hΦ₁ : ∀ (x : X) (hx : x ∈ T₁), Φ x = ↑(f ⟨x, hx⟩)
+hΦ₂ : ∀ (x : X) (hx : x ∈ T₂), Φ x = ↑(g ⟨x, hx⟩)
+hcont : Continuous[inst✝¹, inst✝] Φ
+x y : X
+hxy : Φ x = Φ y
+hx : x ∉ T₁
+hx₂ : x ∈ T₂
+hy : y ∈ T₁
+hy₂ : y ∈ T₂
+hfg : ↑(g ⟨x, hx₂⟩) = ↑(f ⟨y, hy⟩)
+hxm : ↑(g ⟨x, hx₂⟩) ∈ R₁ ∩ R₂
+c : ↑(T₁ ∩ T₂)
+hc : (fun c => ↑(g ⟨↑c, ⋯⟩)) c = ↑(g ⟨x, hx₂⟩)
+hceq : ⟨↑c, ⋯⟩ = ⟨x, hx₂⟩
+⊢ x ∈ T₁
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:274:6: error: Type mismatch
+  IsClosedEmbedding.isClosedMap (IsClosed.isClosedEmbedding_subtypeVal hR₁) (⇑f '' Subtype.val ⁻¹' C) hc₁
+has type
+  IsClosed[inst✝] (image.{u_4, u_4} Subtype.val (⇑f '' Subtype.val ⁻¹' C))
+but is expected to have type
+  IsClosed[inst✝] (image.{u_3, u_4} (fun x => ↑(f x)) (Subtype.val ⁻¹' C))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:278:6: error: Type mismatch
+  IsClosedEmbedding.isClosedMap (IsClosed.isClosedEmbedding_subtypeVal hR₂) (⇑g '' Subtype.val ⁻¹' C) hc₂
+has type
+  IsClosed[inst✝] (image.{u_4, u_4} Subtype.val (⇑g '' Subtype.val ⁻¹' C))
+but is expected to have type
+  IsClosed[inst✝] (image.{u_3, u_4} (fun x => ↑(g x)) (Subtype.val ⁻¹' C))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:293:32: error(lean.unknownIdentifier): Unknown identifier `hsurj`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:294:40: error(lean.unknownIdentifier): Unknown identifier `hopen`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:294:53: error(lean.unknownIdentifier): Unknown identifier `hsurj`

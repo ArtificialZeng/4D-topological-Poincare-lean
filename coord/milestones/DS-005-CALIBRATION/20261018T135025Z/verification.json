@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+      "sha256": "d45c6211c4e851d406e9c29eb01d3a497207d4156e51ffa6702a4205743275d5",
+      "module": "Calibration"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Calibration",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-005-CALIBRATION/20261018T135025Z/objects/Calibration.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:26:2: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [e0]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:69:35: warning: This simp argument is unused:\n  PiLp.single_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp [e0, EuclideanSpace.single] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:84:23: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [hpa]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:93:2: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:116:11: error: don't know how to synthesize implicit argument `t`\n  @AffineIndependent.mono \u211d E4 E4 Real.instRing (WithLp.instAddCommGroup 2 ((i : Fin 4) \u2192 (fun x => \u211d) i))\n    (WithLp.instModule 2 \u211d ((i : Fin 4) \u2192 (fun x => \u211d) i)) (AddGroup.instAddTorsor E4) \u2191s ?m.61 ?m.62 ?m.63\ncontext:\ns : Finset E4\nhs : s \u2208 {s | s.Nonempty \u2227 \u2200 x \u2208 s, x = 2 \u2022 e0 \u2228 x = 3 \u2022 e0}\n\u22a2 Set E4\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:114:11: error: unsolved goals\ns : Finset E4\nhs : s \u2208 {s | s.Nonempty \u2227 \u2200 x \u2208 s, x = 2 \u2022 e0 \u2228 x = 3 \u2022 e0}\n\u22a2 AffineIndependent \u211d Subtype.val\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:126:65: error: Invalid argument name `t` for function `AffineIndependent.convexHull_inter`\n\nHint: Perhaps you meant one of the following parameter names:\n  \u2022 `E`: t\u0335E\u0332\n  \u2022 `t\u2081`: t\u2081\u0332\n  \u2022 `t\u2082`: t\u2082\u0332\n  \u2022 `hs`: t\u0335h\u0332s\u0332\n  \u2022 `ht\u2081`: h\u0332t\u2081\u0332\n  \u2022 `ht\u2082`: h\u0332t\u2082\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:123:29: error: unsolved goals\ns t : Finset E4\nhs : s \u2208 {s | s.Nonempty \u2227 \u2200 x \u2208 s, x = 2 \u2022 e0 \u2228 x = 3 \u2022 e0}\nht : t \u2208 {s | s.Nonempty \u2227 \u2200 x \u2208 s, x = 2 \u2022 e0 \u2228 x = 3 \u2022 e0}\n\u22a2 (convexHull \u211d) \u2191s \u2229 (convexHull \u211d) \u2191t = (convexHull \u211d) (\u2191s \u2229 \u2191t)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:157:16: error: `simp` made no progress\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:167:64: error: `simp` made no progress\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:167:29: error: Type mismatch\n  {2 \u2022 e0}\nhas type\n  Finset E4\nbut is expected to have type\n  Set ?m.83\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:173:63: error: Type mismatch\n  id\nhas type\n  ?m.19 \u2192 ?m.19\nbut is expected to have type\n  E4 \u2243\u209c E4\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:174:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nH : E4 \u2243\u209c E4\nhincl : id '' edgeComplex.space \u2286 \u21d1H '' range u\n\u22a2 sorry\n"
+    }
+  ]
+}

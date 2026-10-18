@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+      "sha256": "dbfb7ed8404061b4de840f819ce3c20f1d0954ab47d2fda17a87470004ed8663",
+      "module": "Calibration"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Calibration",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-005-CALIBRATION/20261018T135033Z/objects/Calibration.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:26:2: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [e0]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:69:35: warning: This simp argument is unused:\n  PiLp.single_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp [e0, EuclideanSpace.single] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:84:23: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [hpa]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:93:2: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:117:6: error: Type mismatch\n  affineIndependent_pair_of_ne (Ne.symm three_e0_ne_two_e0)\nhas type\n  AffineIndependent \u211d fun (x : \u2191{(2 : \u211d) \u2022 e0, 3 \u2022 e0}) => \u2191x\nbut is expected to have type\n  AffineIndependent \u211d fun (x : \u2191{(2 : \u2115) \u2022 e0, 3 \u2022 e0}) => \u2191x\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:121:35: error: Invalid projection: Index `2` is invalid for this structure; the only valid index is 1\n\nNote: The expression\n  x\nhas type\n  WithLp 2 ((i : Fin 4) \u2192 (fun x => \u211d) i)\nwhich has only 1 field\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:122:8: error: Type mismatch: After simplification, term\n  hmem\n has type\n  x = (2 : \u211d) \u2022 e0 \u2228 x = 3 \u2022 e0\nbut is expected to have type\n  x = (2 : \u2115) \u2022 e0 \u2228 x = 3 \u2022 e0\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:157:16: error: `simp` made no progress\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:167:29: error: Type mismatch\n  {2 \u2022 e0}\nhas type\n  Finset E4\nbut is expected to have type\n  Set ?m.85\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:173:63: error: Type mismatch\n  id\nhas type\n  ?m.19 \u2192 ?m.19\nbut is expected to have type\n  E4 \u2243\u209c E4\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean:174:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nH : E4 \u2243\u209c E4\nhincl : id '' edgeComplex.space \u2286 \u21d1H '' range u\n\u22a2 sorry\n"
+    }
+  ]
+}
