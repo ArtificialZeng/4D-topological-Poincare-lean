@@ -56,6 +56,23 @@ declarations above do not duplicate those; they are the model/manifold machinery
 into tube charts.  DS-011 is still a *proposal* in my branch (not registered by integration); no
 duplicate writer on any registered task.
 
+## Slide + transplant + chart combined (round 64)
+
+`SlideChart.lean` (self-contained: the slide, the transplant and the ray-chart interface) compiles
+with 64 declarations, receipt `DS-011-SLIDECHART1/20261018T171520Z`.  New:
+
+**`RayChart.transplant_slide_ray`**: for a chart `Ψ` on `I`, a reparametrisation `f` (an order
+isomorphism of `ℝ` fixing `Icc a b`'s complement), and `r > 0`, there is an ambient homeomorphism
+`H : M ≃ₜ M` with
+
+* `∀ s ∈ I, f s ∈ I → H (γ s) = γ (f s)` — the transplanted slide **carries the ray by `f`**;
+* `∀ s ∈ I, (s,0) ∉ Icc a b × closedBall 0 r → H (γ s) = γ s` — and fixes the ray outside the
+  slide's support.
+
+This is the transport lemma at the heart of the one-step extension: `H` is the ambient homeomorphism
+that moves the already-straight part of the ray into the next chart's coordinates, with compact
+support (`isCompact_Icc.prod (isCompact_closedBall 0 r)`).
+
 ## Full regression (round 61)
 
 All six modules recompiled from a clean state: Slide 22, Trumpet 20, Transplant 3, RayChart 40,
