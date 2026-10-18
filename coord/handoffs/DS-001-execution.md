@@ -3694,3 +3694,12 @@ Added explicit "SUPERSEDED (clean-room rebuild)" headers to `DS-001-REVIEW-REQUE
 `DS-001-PROPER-TUBES-TASK-HANDOFF.md` (clean-room 352 declarations, proof commit `1f1cc671`,
 receipt `DS-001-FINAL/20261018T142528Z`) and the estate summary.  The old text is retained as
 historical evidence.
+
+## 237. Addendum 231 (round 231): adversarial self-audit of the accepted TwoStep
+
+Line-by-line re-read of the accepted `TwoStep.lean` against its statement: hypothesis matching,
+`C₁` compactness/interior containment (with the definitional chart equality), the second step with
+the ORIGINAL `j₂/K₂` and no `A₂ ⊆ C₁` premise, the composite fixing `C` and both containment
+branches, and the support union argument.  No gap found.  Recorded in
+`DS-007-L2-ACCEPTANCE-RECORD.md`; an author-side audit, not a substitute for the passed kernel
+review.  No claim.

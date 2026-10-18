@@ -72,3 +72,28 @@ to the hashes in the DS-007 proof record:
 current files hash identically — the accepted proof is exactly the recorded one, and none of the
 **unaccepted extras** (`FiniteN`, `LocallyFiniteComposition`, `CountableAssembly`, `Monotone`,
 `Refined`) altered the accepted files.
+
+## Adversarial self-audit of the accepted proof (round 231)
+
+I re-read the accepted `TwoStep.lean` line by line against its statement:
+
+* **Step 1 application**: `exists_one_step_growth r e hC hCint j₁ hj₁ K₁ hK₁ hd₁` — hypotheses
+  match exactly; output `H₁` fixes `C`, engulfs `j₁ '' K₁.space` into `H₁ '' (r.F '' S)`, compact
+  support.
+* **`C₁ = C ∪ j₁ '' K₁.space`**: compact (`hC.union` of the image of the compact complex space under
+  a continuous map); inside the new interior — for `x ∈ C` the witness `q` from `hCint` gives
+  `H₁ (r.F q) = H₁ x = x` (`hfix₁`), and for `x ∈ A₁` it is `hK₁eng`; the `show` step is the
+  definitional equality `(r.ambientExtend H₁).F q = H₁ (r.F q)`.
+* **Step 2**: applied to the *updated* chart with the *increasing* `C₁`, the ORIGINAL `j₂, K₂`; no
+  premise relates `A₂` to `C₁`.
+* **Composite `H = H₁.trans H₂`**: fixes `C` (H₁ fixes, H₂ fixes `C₁ ⊇ C`); the final chart's `F`
+  is definitionally the twice-extended `F` (`hchart : … := rfl`); target 1: `y ∈ C₁` so `H₂ y = y`
+  and `y` is in the first interior, hence in `H₂ '' (first interior)`; target 2: exactly step 2's
+  conclusion.
+* **Support**: `{H ≠ id} ⊆ {H₁ ≠ id} ∪ H₁ ⁻¹' {H₂ ≠ id}`; closure monotonicity +
+  `closure_union` + `Homeomorph.preimage_closure`; the union of the compact `hcomp₁` and the proper
+  preimage of `hcomp₂` is compact, and the closure is a closed subset of it.
+
+No gap found: every hypothesis is used, the chart equalities are definitional, and the support
+argument is the standard two-factor union.  (This is an author-side audit, not a substitute for
+the independent kernel review that already passed.)
