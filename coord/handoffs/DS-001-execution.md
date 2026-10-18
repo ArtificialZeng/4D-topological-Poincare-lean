@@ -2642,3 +2642,13 @@ coordinate/norm lemmas and solid-torus preservation), the profile growth identit
 half-box entry, and the iterated box shrink (boxNorm formula, identity outside the box,
 monotone second-coordinate norm, uniform entry).  **PASS**, no semantic defect; filed
 `coord/handoffs/DS-001-CL003-MOVETOOLS-REVIEW.md` with the machine-readable decision.
+
+## 124. Addendum 118 (round 120): reviewer guide for the new normal-tube scope
+
+Appended to `coord/handoffs/DS-001-REVIEWER-GUIDE.md` a full addendum for the
+267-declaration `DS-001-NORMAL-TUBE-GEOMETRY` source: the layer map (object interfaces and
+consumer contracts; assembly and gluing; closedness/properness; the conditional producer and
+the reserved `RayStraighteningExists`; the straight and bent model instances; the
+transition/collar family), the exact verification command with the expected count (267) and
+axioms, the review order, and the explicit out-of-scope boundaries (the general tube producer,
+the unbuilt engulfing subtree, the original theorem).  Commit `db51e405`.
