@@ -555,3 +555,39 @@ Exact result: **`NONAUTHOR_FRESH1_ALL_OWNED_PASS_CONSUMER_ONLY_WITNESS_NOT_ACCEP
 
 Status wording: the two conditional assembly lemmas are independently kernel- and
 semantically checked at `1e4f32c1` (nonauthor, consumer-only); the rest of DS-001 is not.
+
+## 17. Addendum 11 (round 11): subspace-to-ambient openness helper
+
+Commit **`c7411ec6`** proves
+
+```lean
+lemma LashofTubeAssembly.isOpen_subtypeVal_image_of_subset_open
+    {M} [TopologicalSpace M] {T O : Set M} (hO : IsOpen O) (hOT : O ⊆ T)
+    {A : Set T} (hA : IsOpen A) (hsub : A ⊆ Subtype.val ⁻¹' O) :
+    IsOpen (Subtype.val '' A)
+```
+
+This is the missing bookkeeping tool for the interior open-map: “open in `T` and contained
+in `interior T`” is not open in `M` automatically because `T` is closed; the lemma shows
+that containment in an ambient open `O ⊆ T` repairs this. Verified: official Lean 4.35.0,
+exit 0; **88** owned declarations, standard three axioms; source SHA256 `6ca6d4c94d5ea1fdfbe8582cdc82229cfadd50f5fb15c05261cd1862fa302e58`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**The interior open-map, and the honest gap in the abstraction.** The remaining step is to
+show `F '' (U ∩ interior T)` open. The set chain is
+`E := e '' (val ⁻¹' S)`, `B := Φ t '' E`, `C := e.symm '' (val ⁻¹' B)`, `D := val '' C = F '' S`;
+openness of `E`, `B`, `D` uses the helper plus `hΦemb` and `InteriorMatching`. The subtle
+point is `B`: `Φ t` is an open embedding of the *ambient* space, but `E ⊆ ↥H`, and
+“`Φ t '' E` open in `↥H`” requires the restriction
+`Φ_H t : ↥H → ↥H`, `p ↦ ⟨Φ t p, hΦmap …⟩` to be an open map. This is **true for the axial
+compression** (it is `H ∩ {s < 2ε}`, open in `H`), but it is **not derivable** from
+`hΦmap` alone: an open embedding of the ambient that maps `H` into `H` need not have
+relatively open image in `H`. So the abstract conjugation needs either
+(a) an explicit model-input property `IsOpenMap Φ_H`, **discharged** for the concrete
+`pushφ` (the honest route), or
+(b) a stronger boundary hypothesis on `e` that forces it.
+Option (a) is a property of the model push, not of the conclusion, so it is legitimate — but
+it must be proved for `pushφ` before being used, not merely assumed. This is the precise
+remaining obligation; the conjugation remains off the critical path (the p. 308 producer can
+supply the per-tube push directly).
