@@ -2168,3 +2168,20 @@ consumer entrypoints, and take the remaining substantive geometry in a new scope
 
 Next: `p i ∈ interior (D i)` and then the relative finite tube-extension/gluing lemma with a
 direct use in the producer (not another consumer wrapper).
+
+## 90. Addendum 84 (round 84): original centers are interior points of the discs
+
+Proof commit **`d8c72b99`** (source SHA256 `d9519dcf...`) adds, in the anchored normal-tube
+scope:
+
+* `ball_modelCenter_subset_modelDisc` — an open coordinate ball of radius `1/16` around the
+  model center lies in the closed model disc;
+* `center_mem_interior_D` — the original prescribed center `p i` is an **interior point** of
+  the derived disc `D i`, via the chart-level interior matching, the coordinate ball around
+  the model center, and the open subtype coercion of its preimage. This satisfies Codex's
+  check 1 at the disc level (the tubes are tied to the original bad set).
+
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T115913Z/`: 24 owned
+declarations, standard three axioms, zero diagnostics. Handoff 2 filed at
+`coord/handoffs/DS-001-NORMAL-TUBE-HANDOFF-2.md`. No consumer additions; the consumer body
+remains frozen. Next: the relative finite tube-extension lemma, then the countable assembly.
