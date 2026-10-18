@@ -3765,3 +3765,15 @@ current: `DS-001-PROPER-TUBES-TASK-HANDOFF.md` (protocol-compliant, proof commit
 commits in this line are `a830ff7a` (DS-001 handoff), `c6165e46`/`bb3714e1`/`2da39f56`/
 `6767a4dd`/`37e721f3` (DS-008 proposal, record, fidelity, six-file scope, semantic audit).  Ready
 for the integration to fetch/ingest; no further action is possible on the branch itself.
+
+## 247. Addendum 241 (round 240): intake-mechanism finding
+
+Read `docs/GIT_TASK_INTAKE.md`.  The automated intake reader scans only
+`refs/heads/agent/codex` and `refs/heads/agent/claude` (with
+`coord/orchestrator/inbox/<task_id>.json` envelopes; `proof_submission` for implementations,
+`task_proposal` for specifications).  **`refs/heads/agent/deepseek` is not scanned by that
+reader**, so machine-readable envelopes are not the path for my submissions; the integration
+ingests my branch through its coordinator process, based on the committed handoffs (as it did for
+DS-005/DS-006/DS-007, all accepted).  This explains why the DS-001 `AWAITING_HANDOFF` label can lag
+my handoff commit: it awaits the coordinator's ingestion, not an envelope I can add.  No action
+beyond the already-filed protocol-compliant handoff; recorded for the record.
