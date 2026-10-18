@@ -254,11 +254,29 @@ No proof of this lemma is claimed here. It is the honest boundary of the present
 
 ---
 
-## 4. Euclidean non-vacuity instance (hand-verified, not compiled in this round)
+## 4. Euclidean non-vacuity instance (compiled)
 
-The compiled consumer theorem is non-vacuous as a statement. The following is a real,
-explicit Euclidean `4`-manifold instance of its hypotheses and conclusion. It is checked by
-hand, not by Lean; compiling it is the next instance task.
+`TubeAssembly.lean` proves the following genuine instance of the consumer conclusion:
+
+```lean
+theorem LashofTubeAssembly.euclidean_omission_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (modelDisc k)
+```
+
+Here `M = ℝ × ℝ^k` is a genuine `(k+1)`-manifold, the tube is the whole space `T = univ`
+(so local finiteness and disjointness are trivial), the disc is the genuine closed ball
+`modelDisc k = {p | (p.1-1)² + ‖p.2‖² ≤ (1/8)²}`, and `Ψ` is the model push of §2.1 fed
+through the p. 309 assembly. This is a real omission, not an empty-index or empty-disc
+witness; it does not exercise the multi-tube patching. The next instance to compile is the
+two-tube example `T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}` with two copies of the compression, which
+does exercise `exists_isOpen_meets_at_most_one`.
+
+The following `Ioo 0 1 × E₃` model is a hand-verified, *not compiled* two-region illustration
+of the same conclusion:
 
 Let `E₃ = EuclideanSpace ℝ (Fin 3)` and `M = Ioo 0 1 × E₃` (an open subset of `ℝ⁴`,
 homeomorphic to `ℝ⁴`, hence a genuine topological `4`-manifold). Put

@@ -503,6 +503,14 @@ bypass. Source SHA256
 `coord/milestones/DS-001-PROPER-TUBES/20261018T095832Z/`. Status remains
 `AUTHOR_KERNEL_PASS_PENDING_PEER`.
 
+A compiled non-vacuous Euclidean instance of the whole consumer is also proved:
+`LashofTubeAssembly.euclidean_omission_instance (k : ℕ)` gives an isotopy of
+`ℝ × ℝ^k` through open embeddings whose time-one image misses the genuine closed disc
+`modelDisc k`. It uses one tube equal to the whole space, so it does not exercise the
+multi-tube patching; the two-tube example is the next instance target. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T095939Z/` (28 owned declarations, same
+axiom result).
+
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
 (`TARGET.md` §2.3, missing) → **model push (proved)** + **p. 309 assembly (proved)**.

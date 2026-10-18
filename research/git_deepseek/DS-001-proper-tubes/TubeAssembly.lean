@@ -493,4 +493,33 @@ theorem exists_halfspace_push (k : ℕ) :
 
 end ModelPush
 
+/-- **Compiled non-vacuous Euclidean instance of the p. 309 consumer.**
+In `ℝ × ℝ^k` (a genuine `(k+1)`-manifold), with one tube equal to the whole space and the
+genuine closed disc `modelDisc k`, the model push and the assembly produce an isotopy through
+open embeddings whose time-one image misses the disc.  This is a real omission, not an empty
+index or empty disc; the single-tube choice does not exercise the local-finiteness patching,
+which is the subject of `exists_simultaneous_isotopy`. -/
+theorem euclidean_omission_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (modelDisc k) := by
+  obtain ⟨Φ, hcont, hzero, hemb, _hfix, hmiss⟩ := exists_halfspace_push k
+  have hinst := exists_simultaneous_isotopy
+    (fun _ : Unit => (univ : Set (ℝ × EuclideanSpace ℝ (Fin k))))
+    (fun _ : Unit => modelDisc k)
+    (fun _ : Unit => Φ)
+    (fun _ => isClosed_univ)
+    (fun i j hij => absurd (Subsingleton.elim i j) hij)
+    (locallyFinite_of_finite _)
+    (fun _ => subset_univ _)
+    (fun _ => hcont)
+    (fun _ t => hemb t)
+    (fun _ => hzero)
+    (fun _ _ x hx => absurd (mem_univ x) hx)
+    (fun _ _ _ _ => mem_univ _)
+    (fun _ => hmiss)
+  simpa using hinst
+
 end LashofTubeAssembly
