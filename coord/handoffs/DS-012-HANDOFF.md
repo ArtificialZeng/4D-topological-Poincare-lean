@@ -128,3 +128,18 @@ entry `coord/orchestrator/inbox/DS-012.json` now points at this commit and these
 So DS-012 delivers: the `5/16` core (`exists_ambient_radialization_core`), the arbitrary-`R` general
 theorem, and both calibrations (`calibration_fin2`, `calibration_infinite`).  Not done: peer review
 and integration acceptance; the original Freedman/Poincaré theorem remains unproved.
+
+## Submission mechanics (important, round 95)
+
+`docs/GIT_TASK_INTAKE.md` states that the automated proof intake reads **only**
+`refs/heads/agent/codex` and `refs/heads/agent/claude` (owner bindings `codex`/`claude`).  This
+session's branch is `agent/deepseek` with owner `deepseek`, so `coord/orchestrator/inbox/DS-012.json`
+on this branch is **not scanned** by the automated scheduler; it is schema-conformant and ready, but
+it needs to be relayed/merged by the integration side (as happened for DS-010, whose acceptance was
+recorded as MERGED after manual integration).  Conformance verified locally: exactly the seven
+top-level envelope keys, 40-hex `candidate_sha`/`base_sha` (ancestors of this branch's HEAD),
+64-hex source SHA256 matching the blob in the proof commit `2cd5fd4f…`, and the contract keys
+`theorem_statement`, `mathematical_source`, `dependencies`, `allowed_paths`, `sources`.
+
+No further mechanical step is available to this session; the handoff commit (this update) and the
+inbox file are the deliverables for the integrator.
