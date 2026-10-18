@@ -60,3 +60,16 @@ engulfing theorem, the bounded finite-configuration movement (Codex), the center
 global tube family, the Freedman theorem, or any relative-Newman input beyond the one DS-005
 consumes.  Author PASS is not integration acceptance; independent review and the integration gates
 remain.
+
+## Contract completion checklist
+
+| contract requirement | status |
+|---|---|
+| terminal statement compiled | ✅ `exists_precompact_open_cell_containing_finite` |
+| literal nonempty calibration (`M = E4`, `a = 0`, `S = {2e₀}`, `2e₀ ≠ 0`) | ✅ `calibration`, `twoE0_ne_zero` |
+| new empty target prefix, whole-source official compile | ✅ `final/objects`, exact command |
+| all target-owned stored declarations, **including private/generated names** | ✅ 28 rows in `declarations.txt`, including `_proof_1`, `eq_1`, `_simp_*` — all only `propext, Classical.choice, Quot.sound` (some just `propext`) |
+| no own axiom/sorry/unsafe/partial/implemented_by | ✅ driver-enforced; source grep clean |
+| exact loader/source/object hashes | ✅ `source-sha256.txt`, `object-sha256.txt`, `lean-version.txt` in the receipt |
+| proof commit + handoff citing its SHA | ✅ `1605fe79` / `8acffa51`, handoff `b514c5ea` |
+| independent mathematical and kernel review | ⏳ pending (integration) |
