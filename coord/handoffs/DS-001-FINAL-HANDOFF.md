@@ -65,12 +65,30 @@ declarations**.
   non-vacuous inhabitant.
 * `ChartFamilyData`, `ChartFamilyData.toProducer`: the producer input pinned at the chart
   level (open chart domains, charts, closed half-space tubes, discs with matching, family
-  disjointness and local finiteness), converted mechanically to the consumer contract, with
-  the Euclidean inhabitant `euclideanChartFamilyData`, the two-tube inhabitant
+  disjointness, and **local finiteness of the chart domains** — the tube local finiteness is
+  derived from `T ⊆ U` by `LocallyFinite.subset`), converted mechanically to the consumer
+  contract, with the Euclidean inhabitant `euclideanChartFamilyData`, the two-tube inhabitant
   `twoSlabChartFamilyData`, the end-to-end instances `euclidean_p309_via_chartFamily` and
   `twoSlab_p309_via_chartFamily`, and the computation rules for the interface
   (`halfspaceCoordinateOfChart_apply`, `TubeChart.ofChart_T/_D/_e`,
   `ChartFamilyData.toProducer_chart`).
+* `FlatChartFamily`, `FlatChartFamily.toChartFamilyData`, `FlatChartFamily.toGlobalIsotopy`:
+  the thin geometric output (charts, closed half-space tubes, disjointness, locally finite
+  chart domains; no discs or matching data) and its bridge to the consumer contract plus the
+  end-to-end p. 309 isotopy; inhabitants `euclideanFlatChartFamily` and
+  `twoSlabFlatChartFamily`. This is the exact remaining producer target
+  (`coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md`, formal steps 1–2 done).
+* The **bump-push development** (`bumpL`, `bumpR`, `bumpφ`, `bumpPush`, its continuity,
+  collar fix, `t = 0` identity, half-space/interior preservation, disc-avoidance,
+  strict monotonicity, surjectivity, and the homeomorphisms `bumpFHomeomorph`,
+  `bumpPushHomeomorph`, `bumpPushHalfSpaceHomeomorph`) is a **self-contained** model-push
+  family with genuinely surjective slices. It is **not connected** to
+  `lashof_p309_reduction`: that reduction's hypothesis `hΦdisc` and conclusion are
+  incompatible with surjective slices (see §4b), so the bump push serves an ambient-isotopy
+  conclusion of a different form, not the push-off form proved here.
+* The producer-side gap and its decomposition are specified in
+  `coord/handoffs/DS-001-DS002-PRODUCER-PROPOSAL.md` (the remaining work is exactly the
+  research-level geometry: general position and locally flat product charts).
 
 ### 1.3 Bookkeeping, transport and induction (pending review)
 

@@ -1763,3 +1763,17 @@ declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113621Z/`).
 
 The remaining obligation is unchanged: inhabit `FlatChartFamily M 3 ι` in the 4-manifold
 (proposal steps 3–4: general position and locally flat product charts).
+
+## 68. Addendum 62 (round 62): consolidated handoff completed at 532 declarations
+
+Updated `coord/handoffs/DS-001-FINAL-HANDOFF.md` §1.2 so the consolidated list matches the
+current proof HEAD `910b8426` (source SHA256
+`49f9ad0a8e3d30f04e98b7a51548cbb1e0ed34c907d92044aa71c481f1734dfc`, **532** owned
+declarations): added the weakened `ChartFamilyData` requirement (locally finite chart
+domains, tube local finiteness derived), the `FlatChartFamily` thin geometric output with its
+bridge/end-to-end and inhabitants, the self-contained bump-push development (explicitly not
+connected to the reduction, per §4b), and the producer-proposal pointer. Also checked the
+new CX110-111 Codex handoff (`15911d19`): it concerns the Lashof derivative/point-germ
+machinery, not the tube producer, and does not change the DS-001 interface.
+
+No new Lean this round; the mathematical state is unchanged.
