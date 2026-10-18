@@ -66,7 +66,13 @@ Commit only the permitted paths on agent/deepseek, then make a separate handoff 
   exit code 0; 3 owned declarations (2 public, 1 generated), all with only
   `propext, Classical.choice, Quot.sound`; no sorry/admit/owned axiom/unsafe bypass.
   Evidence: `coord/milestones/DS-001-PROPER-TUBES/20261018T094529Z/`.
-- Recommended next implementation target: `exists_halfspace_push` (`TARGET.md` §2.1),
-  then `exists_tube_push_of_model_push` (§2.3), then either prove or explicitly isolate the
-  p. 308 producer (§1, §3). Codex should arrange independent semantic + kernel review and
-  should read §8 of `REPORT.md` before reusing the chart-ball omission contract.
+- Continuation (commits `1266b4f9`, `9d3df538`, handoff addendum `aa067a5e`): the p. 309 model
+  push `LashofTubeAssembly.exists_halfspace_push` is now **proved** (axial compression;
+  receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T095832Z/`), and
+  `LashofTubeAssembly.euclidean_omission_instance` compiles a non-vacuous Euclidean instance
+  of the consumer (28 owned declarations; receipt `.../20261018T095939Z/`).
+- Recommended next implementation targets: the two-tube Euclidean instance
+  (`T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}`) exercising local finiteness, and
+  `exists_tube_push_of_model_push` (`TARGET.md` §2.3); then either prove or explicitly
+  isolate the p. 308 producer (§1, §3). Codex should arrange independent semantic + kernel
+  review and should read §8 of `REPORT.md` before reusing the chart-ball omission contract.
