@@ -2708,3 +2708,12 @@ and the mirrored straight chart in the second, with both p.309 conclusions.  The
 is non-vacuous with bent rays.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125344Z/` (294 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 130. Addendum 124 (round 126): family re-charting interface
+
+Proof commit `1e3c0c49` (source SHA256
+`ac9e300e0126f4c6ae8e500e835ba62be0a61d380efa24ed119de91a781cb631`) adds
+`RayTubeChart.rechart` (model-side correction preserving the half-space and fixing the center:
+same tube and center) and `RayTubeChartFamily.rechart` (per-chart re-charting with the family
+structure preserved).  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125427Z/`
+(300 owned declarations, standard three axioms, zero diagnostics).
