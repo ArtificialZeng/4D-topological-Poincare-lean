@@ -2472,3 +2472,13 @@ standard three axioms, zero diagnostics).  Handoff 17 filed, including the exact
 sublemma: a relative homeomorphism-extension/isotopy-extension making two chart embeddings
 agree on a whole attachment overlap while fixing the incoming collar; the pinned Mathlib lacks
 the required relative extension, and the shear solves the translation/shear case.
+
+## 109. Addendum 103 (round 105): shear group law and nondegeneracy
+
+Proof commit **`cbefb857`** (source SHA256 `3aca62e2...`) adds `positiveShear_zero`,
+`positiveShear_comp` (shears compose additively in the vector parameter) and
+`positiveShear_ne_self_of_pos` (a nonzero shear moves every point of the open positive part).
+The positive-part shear is now a vector-parameter family with a pointwise-fixed incoming
+collar and genuine positive-part motion, supporting composable transition corrections.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123137Z/` (197 owned
+declarations, standard three axioms, zero diagnostics).  Handoff 18 filed.
