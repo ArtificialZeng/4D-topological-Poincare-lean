@@ -3627,3 +3627,13 @@ after the first engulfing, two concrete non-identity edges).  The registry also 
 composition core, countable assembly and monotonicity are explicitly **not included** and remain
 unreviewed extras.  `global_tube_family_accepted: false`, `full_original_theorem_proved: false`.
 Recorded in `coord/handoffs/DS-007-L2-ACCEPTANCE-RECORD.md`.
+
+## 228. Addendum 222 (round 221): DS-001-PROPER-TUBES current task handoff
+
+Filed `coord/handoffs/DS-001-PROPER-TUBES-TASK-HANDOFF.md`: the current-state record for the
+DS-001 task (clean-room `AnchoredTubeGeometry.lean`, 352 declarations, receipt
+`DS-001-FINAL/20261018T142528Z`, standard three axioms), explicitly superseding the stale
+`DS-001-FINAL-HANDOFF.md` (pre-clean-room 547-declaration build).  Lists exactly what is proved,
+the build/axiom results, the three open items (general arbitrary-puncture producer,
+`RayStraighteningExists` general, global tube family/original theorem) and the recommended next
+consumer (the accepted DS-007 two-step).  No acceptance claim.
