@@ -499,8 +499,8 @@
   "jobs": {},
   "workers": {
     "codex": {
-      "status": "PROBE_REQUIRED",
-      "reason": "subscription_login_present_model_and_quota_unverified",
+      "status": "AVAILABLE",
+      "reason": "Authenticated model probe passed",
       "capability": {
         "available": true,
         "auth_method": "chatgpt",
@@ -508,7 +508,21 @@
         "model_probe_required": true,
         "reason": "subscription_login_present_model_and_quota_unverified"
       },
-      "checked_at": "2026-10-18T03:31:39.877264+00:00"
+      "checked_at": "2026-10-18T03:31:39.877264+00:00",
+      "model_receipt": {
+        "agent": "codex",
+        "status": "PASS",
+        "auth_method": "subscription",
+        "auth_status_observed": "Logged in using ChatGPT",
+        "model": "gpt-6.1-sol",
+        "probe_effort": "low",
+        "production_effort": "max",
+        "transcript_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/codex-capability.stdout",
+        "transcript_sha256": "7b8d84cb987546c7989fcb92dce46bbe5f883820e2e9d8ce807446a8515359ed",
+        "result": "completed model turn with exact CAPABILITY_OK; transient websocket timeouts recovered via HTTPS",
+        "process_exit_code": "not retained by first probe launcher; completion event verified",
+        "api_credentials_used": false
+      }
     },
     "claude": {
       "status": "PAUSED",
@@ -567,11 +581,16 @@
     {
       "at": "2026-10-18T03:31:40.194250+00:00",
       "kind": "capability_checked"
+    },
+    {
+      "at": "2026-10-18T03:32:00.397992+00:00",
+      "kind": "worker_enabled",
+      "agent": "codex"
     }
   ],
   "milestones": [],
   "human_reports": [],
   "enabled": false,
   "daily_calls": {},
-  "updated_at": "2026-10-18T03:31:40.194266+00:00"
+  "updated_at": "2026-10-18T03:32:00.398145+00:00"
 }

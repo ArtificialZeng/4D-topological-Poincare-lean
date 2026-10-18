@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T03:31:40.196026+00:00
+Updated: 2026-10-18T03:32:00.398949+00:00
 Scheduler enabled: False. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | PROBE_REQUIRED | subscription_login_present_model_and_quota_unverified |
+| codex | AVAILABLE | Authenticated model probe passed |
 | claude | PAUSED | subscription_login_not_confirmed |
 
 | Task | Owner | State | Next step |
