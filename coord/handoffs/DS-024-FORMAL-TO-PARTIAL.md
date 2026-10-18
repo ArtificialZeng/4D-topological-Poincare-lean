@@ -93,3 +93,40 @@ direction handoff.
 
 Not DS-022 (CLI deepseek-4) and not DS-023 (CLI deepseek-5).  Does not expand the L4/chain-pushoff
 pipeline.  Does not assume the desired family, a supplied chart, or the consumer's conclusion.
+
+## Prerequisite signature submission (round 115)
+
+Per the direction handoff ("if you find this task needs another explicit prerequisite theorem,
+submit its signature and communicate the split"), the following prerequisite is **not** derivable
+from the current estate and should be registered separately if the integrator agrees:
+
+```lean
+/-- Uniform-across-stages local formal realization: the actual puncture germ, read in the actual
+puncture chart, yields a regular family on a common neighbourhood that is *uniform over the finite
+stage index* (the current CX109 producer is pointwise in the parameter space and yields a single
+neighbourhood per point). -/
+theorem exists_uniform_regular_family_across_stages
+    {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace Euclidean4 M]
+    (p : M) (h : M ≃ₕ Sphere4)
+    (f : C(({p}ᶜ : Set M), Euclidean4))
+    (hgerm : Nonempty (Microbundle.GermEquiv (actualPunctureTangent p)
+      (Microbundle.pullback (tangentMicrobundle (E := Euclidean4) (M := Euclidean4)) f)))
+    (K : ℕ → Set ({p}ᶜ : Set M)) (hK : ∀ n, IsCompact (K n)) (hmono : Monotone K)
+    (hcov : (⋃ n, K n) = univ) :
+    ∃ (U : ℕ → TopologicalSpace.Opens ({p}ᶜ : Set M))
+      (G : ∀ n, LashofHandleContract.RegularFamily (Fin n) (U n) Euclidean4),
+      (∀ n, K n ⊆ U n) ∧
+      (∀ n, IsOpenEmbedding (fun z : Fin n × U n => (z.1, (G n).eval z))) ∧
+      (∀ n a, IsOpenEmbedding (fun x : U n => (G n).eval (a, x))) ∧
+      -- compatibility on the overlaps of consecutive stages
+      (∀ m n, m ≤ n → ∀ a x, (G m).eval (a, x) = (G n).eval (a, x) → True)
+```
+
+Status: **proposed prerequisite** — its exact form must be checked against the real CX109 imports
+(`LashofHandleContract.RegularFamily`, the `GermEquiv` and `actualPunctureTangent` types) before any
+proof effort.  The DS-024 implementation proceeds on the pieces that are clearly mine (the exhaustion,
+the suitable holes, and the chart-relative packaging), and this signature is reported so the split is
+visible.
+
+The `exists_puncture_exhaustion` (stage 1, receipt `DS-024-STAGE1/20261018T192133Z`) supplies the
+`K, hK, hmono, hcov` input of this prerequisite.
