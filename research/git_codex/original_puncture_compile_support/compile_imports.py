@@ -1,0 +1,8 @@
+from pathlib import Path
+import subprocess,os,json,time
+W=Path(__file__).resolve().parent;C=W.parent;L=Path('/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182');T=L/'toolchains/lean-4.35.0-darwin_aarch64/bin/lean'
+prefixes=[W/'objects',Path('/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-020-point-end-countability/objects'),Path('/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-019-end-normalization/evidence/objects'),C/'ds018_original_chart_compression_peer/evidence_02/objects',C/'whole_original_holes_pushoff/formal_01/evidence/objects',Path('/Users/zeng/Lean4D-worktrees/integration/.lake/collaboration/CX-ORIGINAL-CENTER-COMPRESSION-INTEGRATION/20261018T174438Z/objects'),C/'deepseek_ds010_peer/evidence/objects',C/'centered_fresh_reference_gate/fresh_gate_02/objects']
+env=os.environ.copy();env['LEAN_PATH']=os.pathsep.join(map(str,prefixes));command=[str(T),'-DautoImplicit=false','-DmaxHeartbeats=8000000','--root='+str(W),str(W/'Imports.lean'),'-o',str(W/'objects/Imports.olean')]
+start=time.monotonic();p=subprocess.run(command,cwd=W,env=env,text=True,capture_output=True,timeout=600);log=p.stdout+p.stderr;(W/'logs/imports-01.log').write_text(log)
+(W/'environment.json').write_text(json.dumps({'tool':str(T),'LEAN_PATH':env['LEAN_PATH'],'prefixes':list(map(str,prefixes)),'purpose':'single actual original-puncture consumer compilation support; not independent review','command':command,'exit_code':p.returncode,'seconds':time.monotonic()-start},indent=2)+'\n')
+print('EXIT',p.returncode,'seconds',time.monotonic()-start);print(log[-6000:])

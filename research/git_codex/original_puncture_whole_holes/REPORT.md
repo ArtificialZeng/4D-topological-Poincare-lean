@@ -1,0 +1,13 @@
+# Original puncture whole-hole push-off — actual normal build PASS
+
+Implemented `OriginalPunctureWholeHoles.exists_original_puncture_whole_holes_pushoff` in `OriginalPunctureWholeHoles.lean` (81 lines, SHA256 `bf1943506e9cd882785a3fdc188531b8b1a45cf8cbfa54c468dd137691211e68`).
+
+Its only inputs are the original compact metric E4-charted M, original p, contractibility of the original puncture, and original partial charts c with closed radius2 balls in their sources and disjoint locally finite original radius2 carriers. It returns an actual Ψ:C(I×P,P), identity at0, open-embedding time slices, and endpoint full range disjoint from the SAME original union of c_i''closedBall1. It has no Countable, end chart, coordinate family, H/A/F, finite-bad-set or normalized-center premise.
+
+The proof derives center injectivity/LF from the original carriers, invokes DS020 to produce u at p and Countableι, and transparently substitutes u0=p. The charted structure on the puncture is inherited from the actual open subset; the original subtype metric/topology remain intact. DS019 produces H and radius1 coordinates. DS018 transports the literal original charts with exact whole-ball images, source, separation and LF preserved. The DS019 and PunctureClosedMargin puncture maps are identified pointwise by Subtype.ext. The bounded-end whole-hole producer supplies F, and DS016 conjugation by the same H restores endpoint omission of the original whole holes. Every Ψ/A/H used by this chain is produced internally.
+
+First normal target build: **exit0**, 2.456 seconds, using the actual union entry prepared by `original_puncture_compile_support`. Full command, LEAN_PATH, source/object hashes and source snapshot are in `build-01/run.json`; raw output in `build-01/compile.log`. There are two retained letI-style linter hints, no errors, and no disabled linter. The object is `objects/OriginalPunctureWholeHoles.olean`, SHA256 `7f27f0682cb6de854a77a4a3aefbcc93bb1b02dab1dd01fb7264061ada1f6ce7`.
+
+This follows the current production workflow: normal source build only, no all-owned/native audit, no old reference rebuild, no repeated compile for warning cosmetics, and no new acceptance/freeze machinery. DS019/DS020 are the supplied authored modules; DS018 has peer evidence; the bounded whole-hole source has its actual author fresh8 build. Their milestone review/administrative status is not upgraded here. No shared source/cache, Git, policy or registry was changed.
+
+The stated original-puncture omission node is proved under its explicit hypotheses. This does not assert the full relative Lashof theorem, S2, or final four-dimensional recognition/Poincaré theorem. Milestone validation is deferred as instructed.
