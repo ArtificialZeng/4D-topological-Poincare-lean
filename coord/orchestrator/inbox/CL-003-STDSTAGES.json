@@ -1,0 +1,71 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-STDSTAGES",
+  "owner": "claude",
+  "candidate_sha": "82ff733af021d65facf36e2ea0398ee2fb8705e1",
+  "base_sha": "95b7057a01aed2d7c95992012c10af2133bceb9f",
+  "contract": {
+    "theorem_statement": "-- Z X : Type*, [TopologicalSpace Z] [TopologicalSpace X] [T2Space X]\ntheorem OpenPartialHomeomorph.exists_transport' (e : OpenPartialHomeomorph Z X) (h : Z ≃ₜ Z) {K : Set Z}\n    (hK : IsCompact K) (hKs : K ⊆ e.source) (hid : ∀ z, z ∉ K → h z = z) (hinv : ∀ z ∈ K, h z ∈ K) :\n    ∃ H : X ≃ₜ X, (∀ z ∈ e.source, H (e z) = e (h z)) ∧ ∀ x, x ∉ e '' K → H x = x\n\nstructure PartialBoxChart (X : Type*) [TopologicalSpace X] where\n  e : OpenPartialHomeomorph Ambient X\n  θ₀ : Real.Angle;  R₁ R₂ : ℝ;  hR₁ : 0 < R₁;  hR₁π : R₁ < π;  hR₂ : 0 < R₂\n  box_subset : {p : Ambient | boxNorm θ₀ R₁ R₂ p ≤ 1} ⊆ e.source\nnamespace PartialBoxChart  -- X : Type*, [MetricSpace X], c : PartialBoxChart X\ndef modelBox (r : ℝ) : Set Ambient := {p | boxNorm c.θ₀ c.R₁ c.R₂ p ≤ r}\ndef closedBox : Set X := c.e '' c.modelBox 1;   def halfBox : Set X := c.e '' c.modelBox (1 / 2)\ntheorem halfBox_subset_closedBox, isCompact_closedBox, isConnected_closedBox\ntheorem exists_shrink (hε : 0 < ε) : ∃ H : X ≃ₜ X, (∀ x, x ∉ c.closedBox → H x = x) ∧\n    (∀ x ∈ c.closedBox, H x ∈ c.closedBox) ∧ ∀ x ∈ c.halfBox, ∀ x' ∈ c.halfBox, dist (H x) (H x') < ε\nend PartialBoxChart\n\ntheorem shrinksInside_of_partialBoxCharts_of_move {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hT : ∀ i, ∃ (g : X ≃ₜ X) (n : ℕ) (c : Fin n → PartialBoxChart X),\n      (∀ x ∈ A, g x = x) ∧ (∀ x, x ∉ T i → g x = x) ∧ (∀ x ∈ T i, g x ∈ connectedComponentIn (T i) x) ∧\n      (∀ k, (c k).closedBox ⊆ T i) ∧ (∀ k, Disjoint (c k).closedBox A) ∧\n      (Pairwise fun k k' => Disjoint (c k).closedBox (c k').closedBox) ∧\n      ∀ x ∈ T (i + 1), ∃ k, g '' connectedComponentIn (T (i + 1)) x ⊆ (c k).halfBox) :\n    ShrinksInside T A\n\nnamespace Whitehead\ndef unclaspK : ℕ;  def unclaspRadius : ℝ            -- chosen from `exists_unclasp_tube`\ntheorem unclaspRadius_spec : 0 < unclaspRadius ∧ whiteheadTube unclaspRadius ⊆ solidTorus 1 ∧\n    ∀ p ∈ whiteheadTube unclaspRadius, boxNorm θ₀ R₁ R₂ (unclaspMove unclaspK p) ≤ 1 / 2\ndef standardTube : Set Ambient := whiteheadTube unclaspRadius      -- the standard clasped tube\ntheorem standardTube_subset : standardTube ⊆ solidTorus 1\ntheorem whiteheadLoop_subset_standardTube : whiteheadLoop ⊆ standardTube\ntheorem boxNorm_unclaspMove_le_half (hp : p ∈ standardTube) : boxNorm θ₀ R₁ R₂ (unclaspMove unclaspK p) ≤ 1 / 2\ntheorem solidTorus_mono (h : r ≤ r') : solidTorus r ⊆ solidTorus r'\ntheorem closedBox_subset_solidTorus (hp : boxNorm θ₀ R₁ R₂ p ≤ 1) : p ∈ solidTorus (7 / 8)\ndef standardChart (φ : OpenPartialHomeomorph Ambient X) (hφ : solidTorus 1 ⊆ φ.source) : PartialBoxChart X\nend Whitehead\n\n/-- Addenda B and D for standard inclusions -/\ntheorem shrinksInside_of_standardWhiteheadStages {X : Type*} [MetricSpace X] {T : ℕ → Set X}\n    (hT : ∀ i, ∃ (n : ℕ) (φ : Fin n → OpenPartialHomeomorph Ambient X),\n      (∀ k, solidTorus 1 ⊆ (φ k).source) ∧ (∀ k, φ k '' solidTorus 1 ⊆ T i) ∧\n      (Pairwise fun k k' => Disjoint (φ k '' solidTorus 1) (φ k' '' solidTorus 1)) ∧\n      ∀ x ∈ T (i + 1), ∃ k, connectedComponentIn (T (i + 1)) x ⊆ φ k '' standardTube) :\n    ShrinksInside T ∅\n",
+    "mathematical_source": "Freedman 1982 Theorem 7.4 Addendum D (p. 424: 'S has a defining sequence consisting of a disjoint union of 4-dimensional solid tori {X_n} = {∐ S¹×D³'s}, each S¹×D³ being null homotopic in its containing S¹×D³. The discussion of Addendum B applies to give the shrinking'), Addendum A (p. 423: nondegenerate elements = components of ⋂ T_i, T_i finite disjoint unions of solid tori with inessential inclusions), Addendum B (pp. 423–424). (1) OpenPartialHomeomorph.exists_transport': a compactly supported homeomorphism preserving its support K ⊆ e.source is transported along an open partial homeomorphism e (restrict to the subtype e.source, where e is an open embedding — isOpenEmbedding_restrict — and use IsOpenEmbedding.exists_transport of CL-003-BOXCHART). (2) PartialBoxChart: a box chart given by an open partial homeomorphism of the model whose source contains the closed box; the box-chart criterion shrinksInside_of_partialBoxCharts_of_move with the same proof as CL-003-BOXCHART (totality was only used on the compact closed box). (3) shrinksInside_of_standardWhiteheadStages: if each stage T i contains finitely many pairwise disjoint charted solid tori φ k '' solidTorus 1 (φ k : OpenPartialHomeomorph Ambient X with solidTorus 1 ⊆ source) and every component of T (i+1) lies in a charted standard clasped tube φ k '' standardTube (the closed unclaspRadius-tube around the rectilinear clasped loop of CL-003-UNCLASP), then ShrinksInside T ∅: the stage move is the transported unclasping move unclaspMove unclaspK on each charted torus (identity off solidTorus (7/8), solid tori preserved, so the charted tori — connected — are preserved and components are respected), combined over the disjoint supports; the transported standard box (θ₀ = 57π/64, R₁ = 127π/128, R₂ = 7/8, closed box ⊆ solidTorus (7/8)) is the partial box chart, and the moved standard tube lies in its half-box (exists_unclasp_tube). Through nearHomeomorphismRel_of_definingSequence (CL-003-RELNULL-2) this is the Addendum B/D near-homeomorphism for any decomposition whose defining sequence consists of standard Whitehead doubles up to charts. The hypothesis is a standardness hypothesis (stronger than Freedman's null-homotopy, which in dimension 4 is a theorem about all such inclusions); it is the form in which the §6 design (D6, Codex) can be matched — request filed in coord/handoffs/CLAUDE-NOTE-20261018-standard-stages-interface.md. unclaspK, unclaspRadius are chosen from exists_unclasp_tube (Classical.choice). Not claimed: the self-similar model sequence; the relative version with a fixed set A (the partial criterion carries A; the standard-stages theorem is stated for A = ∅).",
+    "dependencies": [
+      "CL-003-BOXCHART",
+      "CL-003-UNCLASP",
+      "CL-003-MOVETOOLS",
+      "CL-003-BOXSHRINK-2",
+      "CL-003-RELNULL-2",
+      "CL-003-TWISTS"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-STDSTAGES/",
+      "coord/tasks/CL-003-STDSTAGES.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+        "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298"
+      },
+      {
+        "path": "research/git_claude/shrinking/BoxShrink.lean",
+        "sha256": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569"
+      },
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinking.lean",
+        "sha256": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "research/git_claude/shrinking/DefiningSequence.lean",
+        "sha256": "5fec9577bc17e5ec6c636586f5ad4dfc02487dd82fa2303a9148e83b043d4063"
+      },
+      {
+        "path": "research/git_claude/shrinking/BoxChartShrinking.lean",
+        "sha256": "896556d2b64c3099938b54398451829396a03db5296f90371ed41ac0aef86d12"
+      },
+      {
+        "path": "research/git_claude/shrinking/MoveTools.lean",
+        "sha256": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea"
+      },
+      {
+        "path": "research/git_claude/shrinking/Unclasp.lean",
+        "sha256": "6b9d63c4b8a31ab17a55ff93fcae5a676d855adbfb3a6e1d6222252c151f4be5"
+      },
+      {
+        "path": "research/git_claude/shrinking/StandardStages.lean",
+        "sha256": "c1bf3b15ed2f62cfb393fcf5af9998bb33449644bc32a5e32dd6799866575347"
+      },
+      {
+        "path": "coord/milestones/CL-003-STDSTAGES/20261018T125849Z/AllOwned.lean",
+        "sha256": "60341141b6c57faf0abf8d2e124c94ce9431038ec9662d6650b84a3fb945820b"
+      }
+    ]
+  }
+}
