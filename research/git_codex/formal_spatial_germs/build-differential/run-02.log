@@ -1,0 +1,101 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:51:40: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:59:2: error: Tactic `rfl` failed: The left-hand side
+  if hy : (↑((FamilyBundle P M U).sectionMap b)).2.2 ∈ U then
+    ⟨((↑((FamilyBundle P M U).sectionMap b)).1, (↑((FamilyBundle P M U).sectionMap b)).1.2,
+        ⟨(↑((FamilyBundle P M U).sectionMap b)).2.2, hy⟩),
+      ⋯⟩
+  else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑((FamilyBundle P M U).sectionMap b)).1
+is not definitionally equal to the right-hand side
+  (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap b
+
+E : Type u_1
+P : Type u_2
+M : Type u_3
+inst✝⁵ : TopologicalSpace E
+inst✝⁴ : AddCommGroup E
+inst✝³ : IsTopologicalAddGroup E
+inst✝² : TopologicalSpace P
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace E M
+U : TopologicalSpace.Opens M
+b : P × ↥U
+⊢ (if hy : (↑((FamilyBundle P M U).sectionMap b)).2.2 ∈ U then
+      ⟨((↑((FamilyBundle P M U).sectionMap b)).1, (↑((FamilyBundle P M U).sectionMap b)).1.2,
+          ⟨(↑((FamilyBundle P M U).sectionMap b)).2.2, hy⟩),
+        ⋯⟩
+    else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑((FamilyBundle P M U).sectionMap b)).1) =
+    (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:58:27: warning: This simp argument is unused:
+  dite_eq_left b.2.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:69:17: error: Application type mismatch: The argument
+  hb
+has type
+  (↑(if hy : (↑z).2.2 ∈ U then ⟨((↑z).1, (↑z).1.2, ⟨(↑z).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑z).1)).1 =
+    (↑(if hy : (↑w).2.2 ∈ U then ⟨((↑w).1, (↑w).1.2, ⟨(↑w).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑w).1)).1
+but is expected to have type
+  (↑z).1 = (↑w).1
+in the application
+  Prod.ext hb
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:70:75: error: Application type mismatch: The argument
+  w.property
+has type
+  ↑w ∈ FamilyTotal P M U
+but is expected to have type
+  ↑(↑(if hy : (↑w).2.2 ∈ U then ⟨((↑w).1, (↑w).1.2, ⟨(↑w).2.2, hy⟩), ⋯⟩
+            else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑w).1)).1.2 =
+    ?m.110
+in the application
+  Eq.trans (congrArg (fun b => ↑b.2) hb) w.property
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:64:27: warning: This simp argument is unused:
+  dite_eq_left hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint, dite_eq_left hw] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:64:43: warning: This simp argument is unused:
+  dite_eq_left hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint, dite_eq_left hz] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:107:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  tangentMicrobundle.projection
+      (D.toFun
+        (if hy : (↑z).2.2 ∈ U then ⟨((↑z).1, (↑z).1.2, ⟨(↑z).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑z).1)) =
+    g.eval
+      ((tangentMicrobundle.pullback ContinuousMap.snd).projection
+        (if hy : (↑z).2.2 ∈ U then ⟨((↑z).1, (↑z).1.2, ⟨(↑z).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑z).1))
+but is expected to have type
+  (D.toFun
+        (if hy : (↑z).2.2 ∈ U then ⟨((↑z).1, (↑z).1.2, ⟨(↑z).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑z).1)).1 =
+    g.eval (↑z).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:112:6: error: Type mismatch: After simplification, term
+  hz.right
+ has type
+  z ∈ ⇑(FamilyBundle P M U).projection ⁻¹' {b}
+but is expected to have type
+  (↑(if hy : (↑z).2.2 ∈ U then ⟨((↑z).1, (↑z).1.2, ⟨(↑z).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑z).1)).1 =
+    b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:114:6: error: Type mismatch: After simplification, term
+  hw.right
+ has type
+  w ∈ ⇑(FamilyBundle P M U).projection ⁻¹' {b}
+but is expected to have type
+  (↑(if hy : (↑w).2.2 ∈ U then ⟨((↑w).1, (↑w).1.2, ⟨(↑w).2.2, hy⟩), ⋯⟩
+        else (tangentMicrobundle.pullback ContinuousMap.snd).sectionMap (↑w).1)).1 =
+    b
