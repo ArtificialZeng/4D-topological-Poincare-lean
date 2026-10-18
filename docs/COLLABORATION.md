@@ -48,3 +48,12 @@ rounds without a justified new route. Preserve drafts and joint attribution,
 independent review and exact task scopes. Active Desktop work is not forcibly
 stopped or overwritten. Claude keeps independent design authority and its
 current hard proof responsibilities; no duplicate assignments or GUI control.
+
+## Shared optional Lean assistance
+
+Codex, Claude and DeepSeek may use the tested AXLE standalone-snippet assistant
+under [AXLE.md](AXLE.md) when proof states, signature comparison or bounded
+terminal-tactic repair help. Read that common policy rather than creating
+different per-agent defaults. Its cloud result never replaces local kernel,
+all-owned provenance/axiom checks, independent mathematical review or Git
+acceptance. Existing workers and their writable directories are not reconfigured.

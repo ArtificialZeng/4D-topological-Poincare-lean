@@ -1,0 +1,100 @@
+{
+  "status": "DIAGNOSTICS_ONLY_NOT_ACCEPTANCE",
+  "helper_ok": false,
+  "proof_accepted": false,
+  "local_final_gate_required": true,
+  "endpoint": "https://axle.axiommath.ai",
+  "environment": "lean-4.35.0",
+  "authentication": "anonymous/api_key=''",
+  "retries": 0,
+  "max_concurrency": 1,
+  "timeout_seconds": 60,
+  "request_timeout_seconds": 30,
+  "source": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/axle_evaluation_20261019/fixtures/LocallyFiniteCachedHeader.lean",
+    "sha256": "95ff7bd884e8b2914f95ea7b0a5fc54ff680c5c82d4a9613c690dbbad7ce453b",
+    "bytes": 1117,
+    "imports": [
+      "Mathlib"
+    ]
+  },
+  "statement": null,
+  "http_status": 200,
+  "transport_exit_code": 0,
+  "raw_response_sha256": "5078a9f9fd2b703a6fde5c0ed962cf14fb90f0597dcc165263c893bd4b387575",
+  "states_by_line": [
+    {
+      "line": 9,
+      "proof_state": "X : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\n⊢ LocallyFinite fun i => g '' A i"
+    },
+    {
+      "line": 10,
+      "proof_state": "X : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+    },
+    {
+      "line": 11,
+      "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∈ Set.range g\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite\n\ncase neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+    },
+    {
+      "line": 12,
+      "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+    },
+    {
+      "line": 13,
+      "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+    },
+    {
+      "line": 14,
+      "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+    },
+    {
+      "line": 15,
+      "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ g x ∈ (g '' Vᶜ)ᶜ\n\ncase pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ {i | ((fun i => g '' A i) i ∩ (g '' Vᶜ)ᶜ).Nonempty} ⊆ {i | (A i ∩ U).Nonempty}"
+    },
+    {
+      "line": 16,
+      "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ g x ∈ (g '' Vᶜ)ᶜ\n\ncase pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ {i | ((fun i => g '' A i) i ∩ (g '' Vᶜ)ᶜ).Nonempty} ⊆ {i | (A i ∩ U).Nonempty}"
+    },
+    {
+      "line": 17,
+      "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\nz : X\nhz : z ∈ Vᶜ\nhzx : g z = g x\n⊢ False"
+    },
+    {
+      "line": 18,
+      "proof_state": "no goals"
+    },
+    {
+      "line": 19,
+      "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\n⊢ i ∈ {i | (A i ∩ U).Nonempty}"
+    },
+    {
+      "line": 20,
+      "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\n⊢ x' ∈ V"
+    },
+    {
+      "line": 21,
+      "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\nh : x' ∉ V\n⊢ False"
+    },
+    {
+      "line": 22,
+      "proof_state": "no goals"
+    },
+    {
+      "line": 23,
+      "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ {i | ((fun i => g '' A i) i ∩ (Set.range g)ᶜ).Nonempty}.Finite"
+    },
+    {
+      "line": 24,
+      "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ {i | ((fun i => g '' A i) i ∩ (Set.range g)ᶜ).Nonempty} ⊆ ∅"
+    },
+    {
+      "line": 25,
+      "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\ni : ι\nx : X\nhx : x ∈ A i\nhz : g x ∈ (Set.range g)ᶜ\n⊢ i ∈ ∅"
+    },
+    {
+      "line": 26,
+      "proof_state": "no goals"
+    }
+  ],
+  "elapsed_seconds": 1.3451327910000002
+}
