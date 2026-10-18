@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:39:00.202423+00:00
+Updated: 2026-10-18T05:42:17.425383+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -32,6 +32,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-INITIAL-PATCH | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| PRE-CX001-BUNDLE | codex | READY | Preserve frozen sources; create one byte-identical revalidation package and actual fresh all-owned audit for one bundled opposite-engineer review. Do not change acceptance of the four prior tasks until that review and machine gates succeed. |
 
 Active jobs: 0. Milestones: 6.
 
@@ -42,4 +43,8 @@ CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d48191
 Human escalation reports:
 External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
 External reservation claude-cl003-new-compact-submission: HANDED_OFF — Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.
+External reservation CX101-GRID-INCOMING: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; nonauthor Codex review now PASS; reciprocal acceptance separate.
+External reservation CX101-INCOMING-EXTENSION: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; root nonauthor fresh review in progress.
+External reservation CX101-FIXED-COVER: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.
+External reservation CX101-SUBORDINATE-GRID: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.
 - None.
