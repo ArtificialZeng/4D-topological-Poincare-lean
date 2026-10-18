@@ -179,11 +179,19 @@ conclusion form; consumers of the current p. 309 theorem get the push-off form, 
 sufficient for the disc-omission statement it proves.
 
 This reading is **independently confirmed** by Codex's bounded source review
-`coord/handoffs/DS-001-p309-open-embedding-source-review.md` (commit `cd5e153d`): the primary
-source (Lashof printed p. 309) explicitly describes an isotopy of `M` **into an open subset**
-of `M` missing the discs, so the open-embedding conclusion matches the source, and
-surjectivity plus nonempty range omission is impossible. The bump construction is noted there
-as a usable independent disc-displacement lemma, not as a p. 309 consumer.
+`coord/handoffs/DS-001-p309-open-embedding-source-review.md` (commit `cd5e153d`) and by a
+direct re-read of the local primary text
+(`research/parallel_codex/open_smoothing_source/sources/lashof_aarhus1970_pp282_355.txt`,
+SHA256 `f3e37c26…`, line 861, OCR of printed p. 309):
+
+> "This gives the desired isotopy φ_t of M **into an open subset of** M missing [the discs]."
+
+So the open-embedding conclusion matches the source, and surjectivity plus nonempty range
+omission is impossible. The same source passage (item 7, lines 851–853) says the normal tube
+"is homeomorphic to the half-space H^m, and contains a small disc about the point in its
+interior" — which supports the `modelDisc` convention (a ball in the interior of the
+half-space, not the transverse start disc). The bump construction is an independent
+disc-displacement lemma, not a p. 309 consumer.
 
 ## 5. Recommended next consumer
 

@@ -1843,3 +1843,25 @@ non-surjective range omission (see §4b and `coord/handoffs/DS-001-p309-open-emb
 Records updated to proof HEAD `b5357adc` (source SHA256
 `b150100760f40b24c30f00b4af65e249f913249f2029ba5ba4cecb13ad50e856`, **533** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113859Z/`).
+
+## 72. Addendum 66 (round 66): primary-source verification of the p. 309 conclusion
+
+Re-read the local primary text (`research/parallel_codex/open_smoothing_source/sources/
+lashof_aarhus1970_pp282_355.txt`, SHA256 `f3e37c26…`) and verified directly the sentence at
+line 861 (OCR of printed p. 309): "This gives the desired isotopy φ_t of M **into an open
+subset of** M missing [the discs]." This confirms, from the primary text rather than only
+from Codex's review (`cd5e153d`), that the p. 309 conclusion is an isotopy into an open subset
+with range omission — the push-off form formalized by `lashof_p309_reduction` — and that a
+surjective endpoint cannot omit a nonempty disc.
+
+Also verified item 7 (lines 845–853): "we can inductively construct locally flat paths from
+the p_i to infinity, which do not intersect. Further we can construct normal tubes which are
+disjoint. The normal tube is trivial and hence homeomorphic to the half-space H^m, and
+contains a small disc about the point in its interior." This supports the `modelDisc`
+convention (a ball in the interior of the half-space, not the transverse start disc) and the
+geometric inputs listed in the producer proposal.
+
+Updated `SOURCE_READS.json` with the p. 309 quote, its line number, the OCR hash and the
+interpretation; updated the final handoff §4b to cite the primary-source quote. No new Lean
+this round; the mathematical state is unchanged (533 owned declarations at proof HEAD
+`b5357adc`).
