@@ -7,9 +7,12 @@ from pathlib import Path
 ap=argparse.ArgumentParser();ap.add_argument('--task',required=True);ap.add_argument('--environment');ap.add_argument('sources',nargs='+');a=ap.parse_args()
 r=Path(__file__).resolve().parents[1];cfg=json.loads((r/'coord/LOCAL_ENVIRONMENT.json').read_text());old=Path(cfg['legacy_root'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*',a.task), 'Task ID must be one safe path component'
 stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-out=r/'.lake/collaboration'/a.task/stamp;obj=out/'objects';obj.mkdir(parents=True,exist_ok=False)
-evidence=r/'coord/milestones'/a.task/stamp;evidence.mkdir(parents=True,exist_ok=False)
+out=(r/'.lake/collaboration'/a.task/stamp).resolve();obj=out/'objects'
+evidence=(r/'coord/milestones'/a.task/stamp).resolve()
+assert out.is_relative_to(r) and evidence.is_relative_to(r), 'Output path escapes owning worktree'
+obj.mkdir(parents=True,exist_ok=False);evidence.mkdir(parents=True,exist_ok=False)
 if a.environment:
  ecfg=json.loads((r/a.environment).read_text());paths=ecfg['LEAN_PATH'].split(':');dependency_scope=ecfg.get('scope','Caller supplied dependency environment; independently review its provenance.')
 else:
@@ -43,6 +46,8 @@ audit=''.join('import '+m+'\n' for m in mods)+'import Lean\nopen Lean Elab Comma
 (evidence/'AllOwned.lean').write_text(audit)
 pr=subprocess.run([tool,'--stdin'],input=audit,cwd=r,env=env,text=True,capture_output=True);log=pr.stdout+pr.stderr;(evidence/'axioms.txt').write_text(log)
 lines=[l for l in log.splitlines() if l.startswith('DECL\t')]
+for rec in sources:
+ assert sha(r/rec['path'])==rec['sha256'], 'Source changed during batch audit'
 status='AUTHOR_KERNEL_PASS_PENDING_PEER' if pr.returncode==0 and lines else 'AXIOM_AUDIT_FAILED'
 report={'status':status,'task':a.task,'worktree':str(r),'branch':subprocess.check_output(['git','branch','--show-current'],cwd=r,text=True).strip(),'source_commit_at_start':subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip(),'tool_version':version,'tool_sha256':sha(tool),'sources':sources,'runs':runs,'all_owned_count':len(lines),'axiom_audit_exit':pr.returncode,'allowed_axioms':['propext','Classical.choice','Quot.sound'],'dependency_scope':dependency_scope,'objects':str(obj),'source_compiled_from_own_worktree':True,'outputs_isolated':True,'peer_review_complete':False,'full_original_theorem_proved':False}
 (evidence/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'status':status,'all_owned':len(lines),'evidence':str(evidence)},ensure_ascii=False));sys.exit(0 if status.startswith('AUTHOR_KERNEL_PASS') else 1)
