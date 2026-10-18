@@ -1997,3 +1997,25 @@ review flagged (the review's verdict stands).
 Records updated to proof HEAD `7031718f` (source SHA256
 `57ef1aa4a7f45db139a27a7784dde08b471cc42223284e171a920ecf3be21658`, **541** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115026Z/`).
+
+## 79. Addendum 73 (round 73): independent review of CX112 parameter naturality
+
+Filed `coord/handoffs/DS-001-CX112-REVIEW.md` (verdict `PASS`, spec accepted, candidate
+`6eb4bcde`; 93-line source, internal review `1863b117`). Checked:
+
+* `parameterPoint` changes only the parameter and retains the spatial base point, so the
+  pullback property and continuity transport;
+* `reparamFormal` builds the representative of `f ∘ (r × id)` from an arbitrary `F`
+  (source preimage, section/map/projection transport), and its `fibre_injective` compares the
+  pushed-forward points in the fibre over `(r b.1, b.2)` using `F.fibre_injective` there —
+  **no injectivity of `r`** is used, matching the claim;
+* `differential_reparam_apply` is literal (`rfl`) on every tangent point;
+* `exists_common_parameter_differential_source` produces one open set containing the entire
+  new section, inside both sources, with pointwise agreement.
+
+No semantic defect found. Limitations: prior API taken as is (the `differential` construction
+was reviewed separately), the author's kernel evidence was not rebuilt, and the printed
+pp. 298–300 correspondence was not independently re-checked. Not an integration acceptance.
+
+No new Lean this round; the DS-001 mathematical state is unchanged (541 owned declarations at
+proof HEAD `7031718f`).
