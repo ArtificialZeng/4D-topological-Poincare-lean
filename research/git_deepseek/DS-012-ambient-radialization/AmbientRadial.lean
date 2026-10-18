@@ -178,5 +178,72 @@ theorem exists_radial_selection (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
     have heij : e i ≠ e j := fun h => hij (he h)
     exact hq'disj (e i) (e j) heij
 
+
+/-- A homeomorphism of `E4` fixing the origin restricts to the punctured space. -/
+theorem exists_punctured (h : E4 ≃ₜ E4) (h0 : h 0 = 0) :
+    ∃ h' : P0 ≃ₜ P0, ∀ x : P0, ((h' x : E4)) = h (x : E4) := by
+  have hne : ∀ x : E4, x ≠ 0 → h x ≠ 0 := by
+    intro x hx hh
+    exact hx (h.injective (hh.trans h0.symm))
+  have hne' : ∀ x : E4, x ≠ 0 → h.symm x ≠ 0 := by
+    intro x hx hh
+    apply hx
+    calc x = h (h.symm x) := (h.apply_symm_apply x).symm
+      _ = h 0 := by rw [hh]
+      _ = 0 := h0
+  let f : P0 → P0 := fun x => ⟨h (x : E4), hne (x : E4) x.2⟩
+  let g : P0 → P0 := fun x => ⟨h.symm (x : E4), hne' (x : E4) x.2⟩
+  have hf : Continuous f :=
+    Continuous.subtype_mk (h.continuous.comp continuous_subtype_val)
+      (fun x => hne (x : E4) x.2)
+  have hg : Continuous g :=
+    Continuous.subtype_mk (h.symm.continuous.comp continuous_subtype_val)
+      (fun x => hne' (x : E4) x.2)
+  have hfg : Function.LeftInverse g f := by
+    intro x
+    apply Subtype.ext
+    show h.symm (h (x : E4)) = (x : E4)
+    exact h.symm_apply_apply (x : E4)
+  have hgf : Function.RightInverse g f := by
+    intro x
+    apply Subtype.ext
+    show h (h.symm (x : E4)) = (x : E4)
+    exact h.apply_symm_apply (x : E4)
+  refine ⟨Homeomorph.mk (Equiv.mk f g hfg hgf) hf hg, ?_⟩
+  intro x
+  rfl
+
+/-- **Step 4**: for each center, an actual homeomorphism of `P0` moving it to the selected point,
+fixing everything outside the center's ball. -/
+theorem exists_moves (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
+    (hBc : ∀ i, IsPreconnected (B i)) (q : ι → P0) (hq : ∀ i, (q i : E4) ∈ B i)
+    (b : ι → E4) (hb : ∀ i, b i ∈ B i) (hb0 : ∀ i, b i ≠ 0)
+    (h0 : ∀ i, (0 : E4) ∉ B i) :
+    ∃ h : ι → (P0 ≃ₜ P0),
+      (∀ i, (h i) (q i) = (⟨b i, by simpa using hb0 i⟩ : P0)) ∧
+      (∀ i (x : P0), (x : E4) ∉ B i → (h i) x = x) := by
+  classical
+  have key : ∀ i, ∃ h' : P0 ≃ₜ P0,
+      h' (q i) = (⟨b i, by simpa using hb0 i⟩ : P0) ∧
+      (∀ x : P0, (x : E4) ∉ B i → h' x = x) := by
+    intro i
+    obtain ⟨H, hHfix, hHmove⟩ :=
+      BoundedFinitePointMove.exists_move_in_open (hB i) (hBc i) (hq i) (hb i)
+    have hH0 : H 0 = 0 := by
+      have h0not : (0 : E4) ∉ B i := h0 i
+      exact hHfix (by simpa using h0not)
+    obtain ⟨H', hH'⟩ := exists_punctured H hH0
+    refine ⟨H', ?_, ?_⟩
+    · apply Subtype.ext
+      rw [hH']
+      exact hHmove
+    · intro x hx
+      apply Subtype.ext
+      rw [hH']
+      exact hHfix (by simpa using hx)
+  choose h hprop using key
+  exact ⟨h, fun i => (hprop i).1, fun i => (hprop i).2⟩
+
 end DSTubeModel
+
 

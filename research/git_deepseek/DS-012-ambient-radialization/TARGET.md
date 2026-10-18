@@ -49,8 +49,8 @@ is not extended here.
 - [ ] step 1 neighborhoods
 - [x] step 2 small balls (avoid 0, inside the bound) — `exists_ball` (receipt `DS-012-STEP2/20261018T172345Z`)
 - [x] step 3 radial selection (with the `e : ι ↪ ℕ` injection) — `exists_radial_selection` (receipt `DS-012-STEP3/20261018T172419Z`)
-- [ ] step 4 local point moves
-- [ ] step 5 restriction to `P0`
+- [x] step 4 local point moves — `exists_moves` (receipt `DS-012-STEP4/20261018T172459Z`)
+- [x] step 5 restriction to `P0` — `exists_punctured`
 - [ ] step 6 locally finite pasting
 - [ ] step 7 the four conclusions
 - [ ] calibrations (`Fin 2`, then the infinite collinear family)
