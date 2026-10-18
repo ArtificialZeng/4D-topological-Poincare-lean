@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T13:55:55.769074+00:00
+Updated: 2026-10-18T13:57:02.784365+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -137,11 +137,13 @@ External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corri
 External reservation DS-002-SEGMENT-REPAIR: MERGED — Scoped L1 bcd2acb1 accepted with actual integration fresh1/all22; original global ray/tube remains open. Separate native opposite-owner task acceptance not inferred.
 External reservation DS-004-EMBEDDED-POLYGONAL-ARC: MERGED — Scoped actual embedded-arc theorem accepted. Globalray/tube producer still OPEN.
 External reservation CX-POLYGONAL-CORNER-STRAIGHTENING: MERGED — Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition.
-External reservation CX-SUPPORTED-CORNER-SHEAR: IN_PROGRESS — Scoped L1 f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea; independent fresh2/all72 and actual integration fresh1/all53 passed. Native opposite-engineer and global tube theorem remain separate.
-External reservation CX-CORRIDOR-SUPPORTED-CORNER: None — Actual original open corridor support producer from independently reviewed corner and author-frozen compact shear (peer pending); no global tube claim
-External reservation ORCH-GIT-BLOB-SNAPSHOT: None — Opt-in immutable sparse Git source gate and separate-index assembly; preserve v1 receipts and all64 retained worktrees. Independent code review/tests/actual candidate+union required before activation
-External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: None — Exact actual core-fixing1-spine engulfing proposal from existing contractible chart-complement lemma, after active DS001 dependency build. Not autoREADY or a new assumed tube certificate.
-External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: None — 
+External reservation CX-SUPPORTED-CORNER-SHEAR: MERGED — Scoped L1 f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea; independent fresh2/all72 and actual integration fresh1/all53 passed. Native opposite-engineer and global tube theorem remain separate.
+External reservation CX-CORRIDOR-SUPPORTED-CORNER: MERGED — Scoped actual corridor theorem with internal nonauthor semantic/kernel and fresh integration acceptance; general tubes remain open.
+External reservation ORCH-GIT-BLOB-SNAPSHOT: ACTIVE_TESTED — Independent code/tests PASS; ten exact Claude candidate+union gates actually MERGED; old64 worktrees/evidence unchanged. Finite32 snapshot slots now full; 1GiB cap remains. No model calls used for recovery.
+External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: IN_PROGRESS — DeepSeek e19d591c retains all three outputs and consumes actual compact core. Only uniform Newman input remains, being built by Codex. No unconditional public target accepted.
+External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED — 
+External reservation CX-DS005-EDGE-FIXTURE: IN_PROGRESS — DeepSeek explicitly stopped three failed API routes at71385e8e. Preserve/reuse its unitball and nonidentity proofs; isolated Codex actual finite-edge construction.
+External reservation CX-NEWMAN-REFERENCE-BUILD: IN_PROGRESS — Exact pinned reference build108 missing/unbound source modules, private cache, no source rewrites or downloads. Supplies DS005 real relative_newman_at; not a new Codex theorem.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
