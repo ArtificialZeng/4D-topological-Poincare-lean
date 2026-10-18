@@ -448,10 +448,74 @@ theorem exists_paste (U : ι → Set P0) (hU : ∀ i, IsOpen (U i))
       (continuous_iff_continuousAt.mpr hcontGAt),
     fun i x hx => hF_apply x i hx, fun x hx => hF_out x hx⟩
 
+
+/-- **Step 7 (core)**: the ambient radialization, with the bound-fixing, the inside-bound and the
+disjoint-ray conclusions. -/
+theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injective q)
+    (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, (q i) ∈ boundSet) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q i) : E4)‖ < bound) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) := by
+  classical
+  -- step 1: separated locally finite neighborhoods inside the bound
+  obtain ⟨U, hU, hqU, hcl, hUdisj, hLFU⟩ := exists_neighborhoods q hinj hLF hbound
+  -- step 2: a small ball around each center (avoiding the origin, inside the neighborhood and bound)
+  have hball : ∀ i, ∃ ε : ℝ, 0 < ε ∧ (∀ z : E4, z ∈ ball (q i : E4) ε → z ≠ 0) ∧
+      (∀ z : E4, z ∈ ball (q i : E4) ε → ‖z‖ < bound) ∧
+      (∀ z : P0, (z : E4) ∈ ball (q i : E4) ε → z ∈ U i) := by
+    intro i
+    obtain ⟨ε, hε, hne, hU', hb⟩ := exists_ball (q i) (U i) (hU i) (hqU i) (hcl i)
+    refine ⟨ε, hε, ?_, ?_, ?_⟩
+    · intro z hz
+      exact hne z (ball_subset_closedBall hz)
+    · intro z hz
+      exact hb z (ball_subset_closedBall hz)
+    · intro z hz
+      have hz' : (z : E4) ∈ closedBall (q i : E4) ε := ball_subset_closedBall hz
+      have := hU' (z : E4) z.2 hz'
+      simpa using this
+  choose ε hε0 hεne hεb hεU using hball
+  -- step 3: the radial selection
+  have hBopen : ∀ i, IsOpen (ball (q i : E4) (ε i)) := fun i => isOpen_ball
+  have hBne : ∀ i, (ball (q i : E4) (ε i)).Nonempty := fun i => ⟨_, mem_ball_self (hε0 i)⟩
+  have hB0 : ∀ i, (0 : E4) ∉ ball (q i : E4) (ε i) := fun i hz => hεne i 0 hz rfl
+  obtain ⟨b, hbB, hb0, hbdisj⟩ := exists_radial_selection
+    (fun i => ball (q i : E4) (ε i)) hBopen hBne hB0
+  -- steps 4-5: the local moves
+  have hBpc : ∀ i, IsPreconnected (ball (q i : E4) (ε i)) := fun i => (convex_ball _ _).isPreconnected
+  obtain ⟨h, hhq, hhfix⟩ := exists_moves (fun i => ball (q i : E4) (ε i)) hBopen hBpc q
+    (fun i => mem_ball_self (hε0 i)) b hbB hb0 hB0
+  -- step 6: the pasting
+  obtain ⟨H, hHsupp, hHout⟩ := exists_paste U hU hUdisj hLFU
+    (fun i => {x : P0 | (x : E4) ∈ ball (q i : E4) (ε i)})
+    (fun i z hz => hεU i z hz) h
+    (fun i z hz => hhfix i z hz)
+  refine ⟨H, ?_, ?_, ?_⟩
+  · -- the bound exterior is fixed
+    intro x hx
+    apply hHout
+    intro hxS
+    -- `x ∈ S ⊆ boundSet` contradicts `bound ≤ ‖x‖`
+    have hx' : x ∈ ⋃ i, closure (U i) := hxS
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx'
+    exact absurd (hcl i hi) (not_lt.mpr hx)
+  · -- the centers stay inside the bound
+    intro i
+    have hqmem : q i ∈ closure (U i) := subset_closure (hqU i)
+    have hEq : (H (q i) : E4) = b i := by
+      have h1 : H (q i) = h i (q i) := hHsupp i (q i) hqmem
+      rw [h1, hhq i]
+    rw [hEq]
+    exact hεb i (b i) (hbB i)
+  · -- the radial images are pairwise disjoint
+    intro i j hij
+    have hqmem : q i ∈ closure (U i) := subset_closure (hqU i)
+    have hqmemj : q j ∈ closure (U j) := subset_closure (hqU j)
+    have h1 : H (q i) = h i (q i) := hHsupp i (q i) hqmem
+    have h2 : H (q j) = h j (q j) := hHsupp j (q j) hqmemj
+    rw [h1, h2, hhq i, hhq j]
+    exact hbdisj i j hij
+
 end DSTubeModel
-
-
-
-
-
-
