@@ -31,7 +31,7 @@ componentwise (`z.val.1.1.1`, `z.val.1.1.2`, `z.val.1.2.val`, `z.val.2.2`).
 
 ## Remaining
 
-* the section and projection formulas for `Lmap`;
+* ~~the section and projection formulas for `Lmap`~~ **DONE** as `Lmap_section` and `Lmap_projection` (receipt `DS-027-FORMULAS`, commit with this note);
 * `G : FormalRepresentative (P×I) M Q X` with `domain = U`, `contains = F.contains`,
   `base = F.base.comp Jmap`, `map = {source := L ⁻¹' F.map.source, toFun := F.map.toFun ∘ L, …}` and
   all eight `BundleMapRepresentative` fields (open source, section membership, continuityOn,
