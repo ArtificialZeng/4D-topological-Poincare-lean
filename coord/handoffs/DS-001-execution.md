@@ -3716,3 +3716,9 @@ for a scoped L2 review.  No claim.
 The registry records `CL-003-RELUNCLASP: MERGED — Conflict-free exact assembled tree passed kernel
 gate and fast-forwarded`.  The candidate I reviewed (`e6a216da`, PASS, 89 declarations) has passed
 the integration kernel gate.  Recorded in my review file.  No new claim.
+
+## 240. Addendum 234 (round 234): DS-008 statement fidelity checked
+
+Printed the compiled statements and compared them to the DS-008 task file's written versions —
+they match (finite-n, non-vacuity, supportHomeomorph).  Recorded in `DS-008-PROOF-RECORD.md`.
+No claim.

@@ -58,3 +58,25 @@ assembly are complementary methods, not interchangeable.
 
 Independent semantic/kernel review of the five files under this scoped contract; if accepted, a
 scoped L2 entry mirroring DS-007's.
+
+## Statement fidelity check (round 234)
+
+I printed the compiled statements and compared them to the ones written in
+`coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md`: they match.
+
+```
+exists_retained_growth_stages (n) (r) (e) (C) (hC) (hCint)
+  (j : Fin n → E4 → M) (hj) (K) (hK) (hd) :
+  ∃ H, (∀ x ∈ C, H x = x) ∧
+    ⋃ k, j k '' (K k).space ⊆ (r.ambientExtend H).F '' {q | 0 < q.1} ∧
+    IsCompact (closure {x | H x ≠ x})
+
+exists_retained_growth_stages_nonidentity (n) (hn : 0 < n) (r) (e) :
+  ∃ H, ⋃ k, (r.F ∘ ⇑e) '' (stageEdge e ↑k).space ⊆
+      (r.ambientExtend H).F '' {q | 0 < q.1} ∧
+    IsCompact (closure {x | H x ≠ x}) ∧ H ≠ Homeomorph.refl M
+
+supportHomeomorph {H : ι → M ≃ₜ M} (hdisj) (hlf : LocallyFinite fun i => support (H i)) : M ≃ₜ M
+```
+
+The task file's rendered statements are faithful to these compiled types.
