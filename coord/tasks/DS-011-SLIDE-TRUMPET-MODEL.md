@@ -123,3 +123,21 @@ coordinate must be unbounded.  Two correct routes:
 The draft with the first route was **not committed** (it still had a `sorry` at the subtype
 round-trip); no uncompiled or `sorry`-containing source is kept.  The executed slide half
 (`exists_slide`, receipt `DS-011-SLIDE3`, 22 declarations) is unaffected.
+
+## Trumpet implementation findings (round 40)
+
+Two concrete API/parsing facts for the eventual trumpet implementation (both hit while drafting;
+the draft was removed, no `sorry` and no uncompiled source kept):
+
+1. **`EuclideanSpace ℝ (Fin 3)` has no `Div` instance**: `x / c` for a vector `x` does not
+   elaborate.  Use the scalar inverse instead: `(c)⁻¹ • x` (with `div_eq_inv_mul` to rewrite any
+   available division form).
+2. **`•` binds tighter than `*`**: `2 * r s • u` parses as `2 * (r s • u)` and then fails with a
+   missing `HMul ℕ E3 E3`; write `(2 * r s) • u`.
+3. Subtype projections on `↥(ball 0 1)` values are fragile when the value is produced inline; bind
+   it with `let w : ↥(ball (0:E3) 1) := Homeomorph.unitBall.symm q.2` and use `(w : E3)`/`w.2`.
+
+With these, the round-trip algebra is routine: `(2*r*s)⁻¹ • ((2*r*s) • u) = u` via `smul_smul` and
+`inv_mul_cancel₀`, `unitBall (unitBall.symm w) = w` via `Homeomorph.apply_symm_apply`, and
+`log (exp t - 2 + 2) = t`.  The remaining work is the `Homeomorph` assembly and continuity (the
+inverse chart needs `ContinuousOn r (Ioi (-2))` for `q ↦ r (exp q.1 - 2)`).
