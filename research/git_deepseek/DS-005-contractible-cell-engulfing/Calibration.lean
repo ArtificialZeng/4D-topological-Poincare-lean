@@ -124,5 +124,80 @@ theorem any_H_ne_id_of_face {K : Geometry.SimplicialComplex ℝ E4}
   refine any_H_ne_id_of_mem ?_ H hincl
   refine Set.mem_iUnion.mpr ⟨s, Set.mem_iUnion.mpr ⟨hs, ?_⟩⟩
   exact subset_convexHull ℝ (↑s : Set E4) h2
+/-! ## Part 2 (concrete): the finite edge complex with vertices `2e0` and `3e0` -/
+
+/-- The standard abstract 1-simplex: the nonempty subsets of `Fin 2`. -/
+def stdEdge : PreAbstractSimplicialComplex (Fin 2) where
+  faces := {s | s.Nonempty}
+  isRelLowerSet_faces := fun s hs => ⟨hs, fun t hts ht => ht⟩
+
+/-- The two spine vertices `2e0` and `3e0`. -/
+noncomputable def spine : Fin 2 → E4 := ![(2 : ℝ) • e0, (3 : ℝ) • e0]
+
+theorem spine_injective : Function.Injective spine := by
+  intro i j h
+  fin_cases i <;> fin_cases j <;> simp [spine] at h ⊢
+  · exact absurd h.symm three_e0_ne_two_e0
+  · exact absurd h three_e0_ne_two_e0
+
+/-- The abstract edge complex on the spine vertices. -/
+noncomputable def edgeMap : PreAbstractSimplicialComplex E4 := stdEdge.map spine
+
+theorem edgeMap_union :
+    (⋃ s ∈ edgeMap.faces, (s : Set E4)) = ({(2 : ℝ) • e0, (3 : ℝ) • e0} : Set E4) := by
+  ext x
+  constructor
+  · intro hx
+    simp only [Set.mem_iUnion, Set.mem_image] at hx
+    obtain ⟨s, ⟨s', -, heq⟩, hxs⟩ := hx
+    subst heq
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hxs
+    fin_cases i <;> simp [spine]
+  · intro hx
+    rcases hx with rfl | rfl
+    · refine Set.mem_iUnion.mpr ⟨{(2 : ℝ) • e0}, Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
+      · exact ⟨{(0 : Fin 2)}, Finset.singleton_nonempty 0, by ext y; simp [spine]⟩
+      · exact Finset.mem_coe.mpr (Finset.mem_singleton_self ((2 : ℝ) • e0))
+    · refine Set.mem_iUnion.mpr ⟨{(3 : ℝ) • e0}, Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
+      · exact ⟨{(1 : Fin 2)}, Finset.singleton_nonempty 1, by ext y; simp [spine]⟩
+      · exact Finset.mem_coe.mpr (Finset.mem_singleton_self ((3 : ℝ) • e0))
+
+theorem stdEdge_faces_finite : stdEdge.faces.Finite :=
+  Set.Finite.subset
+    (Finset.finite_toSet (Finset.univ.powerset : Finset (Finset (Fin 2))))
+    (fun s _ => Finset.mem_powerset.mpr (Finset.subset_univ _))
+
+/-- The actual finite edge complex with vertices `2e0` and `3e0`. -/
+noncomputable def edgeComplex : Geometry.SimplicialComplex ℝ E4 :=
+  Geometry.SimplicialComplex.ofAffineIndependent (𝕜 := ℝ) edgeMap (by
+    rw [edgeMap_union]
+    simpa using affineIndependent_pair_of_ne (a := (2 : ℝ) • e0) (b := (3 : ℝ) • e0)
+      (Ne.symm three_e0_ne_two_e0))
+
+theorem edgeComplex_faces_finite : edgeComplex.faces.Finite := by
+  have h := stdEdge_faces_finite.image (fun s => s.image spine)
+  change ((fun s => s.image spine) '' stdEdge.faces).Finite
+  exact h
+
+theorem edgeComplex_card_le_two : ∀ s ∈ edgeComplex.faces, s.card ≤ 2 := by
+  intro s hs
+  obtain ⟨s', -, heq⟩ := hs
+  subst heq
+  calc (s'.image spine).card ≤ s'.card := Finset.card_image_le
+    _ ≤ (Finset.univ : Finset (Fin 2)).card := Finset.card_le_card (Finset.subset_univ _)
+    _ = 2 := by simp
+
+theorem two_e0_mem_edgeComplex_space : (2 : ℝ) • e0 ∈ edgeComplex.space := by
+  have hface : ({(2 : ℝ) • e0} : Finset E4) ∈ edgeComplex.faces :=
+    ⟨{(0 : Fin 2)}, Finset.singleton_nonempty 0, by ext y; simp [spine]⟩
+  refine Set.mem_iUnion.mpr ⟨{(2 : ℝ) • e0}, Set.mem_iUnion.mpr ⟨hface, ?_⟩⟩
+  show (2 : ℝ) • e0 ∈ convexHull ℝ (↑({(2 : ℝ) • e0} : Finset E4) : Set E4)
+  exact subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self ((2 : ℝ) • e0)))
+
+/-- **The calibration conclusion for the actual finite edge complex**: any `H` satisfying the
+retained engulfing inclusion is not the identity. -/
+theorem calibration_nonidentity (H : E4 ≃ₜ E4)
+    (hincl : id '' edgeComplex.space ⊆ H '' Set.range u) : H ≠ Homeomorph.refl E4 :=
+  any_H_ne_id_of_mem two_e0_mem_edgeComplex_space H hincl
 
 end DSCalibration

@@ -165,3 +165,26 @@ The remaining structure is small (5 short lemmas + the pair-independence applica
 mathematical content is already compiled; this is purely API plumbing.  I will not spend more
 rounds on it unless the concrete fixture is required for acceptance of the final DS-005 file;
 the non-identity conclusion is compiled for any complex containing `2e0`.
+
+## DONE: the concrete edge complex and the non-identity calibration are compiled
+
+`research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean`, proof commit
+`5584533c`, receipt
+`coord/milestones/DS-005-CALIBRATION/20261018T135817Z/` (36 owned declarations, standard three
+axioms, zero diagnostics).  The completed calibration:
+
+* `u := Subtype.val ∘ Homeomorph.unitBall` is an open embedding with range the open unit ball;
+  `B = {0}` is compact and inside; `2e0 ∉ range u`; `3e0 ≠ 2e0` (part 1);
+* the actual finite edge complex: `stdEdge` (the nonempty subsets of `Fin 2`),
+  `spine := ![(2:ℝ)•e0, (3:ℝ)•e0]`, `edgeMap := stdEdge.map spine`, and
+  `edgeComplex := SimplicialComplex.ofAffineIndependent edgeMap` with
+  `edgeMap_union` (`⋃ faces = {2e0, 3e0}`), `edgeComplex_faces_finite`,
+  `edgeComplex_card_le_two` (`s.card ≤ 2`), and `two_e0_mem_edgeComplex_space`
+  (`2e0 ∈ edgeComplex.space`, via the singleton face `{(0:Fin 2)}.image spine = {2e0}`);
+* `calibration_nonidentity`: for the **actual** edge complex, every `H` satisfying the retained
+  engulfing inclusion `id '' edgeComplex.space ⊆ H '' range u` is **not** the identity
+  (`H ≠ Homeomorph.refl E4`).
+
+Root causes found on the way (recorded for the project): the `2 • e0` literals default to
+**ℕ-smul** unless the scalar is written `(2 : ℝ) • e0`, and `if`-based definitions on `Fin 2`
+do not reduce under `simp`; the vector notation `![a, b]` gives the needed simp behaviour.

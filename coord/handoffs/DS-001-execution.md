@@ -2992,3 +2992,14 @@ proof's key steps (k ≥ i with ρ k < ε via Tendsto, nestedness, `connectedCom
 match the documented argument.  Verdict PASS (author provenance chain, the `T ≡ ∅` instance
 formalization and the future consumer not verified).  Review filed
 `coord/handoffs/DS-001-CL003-STAGEWISE-REVIEW.md`.
+
+## 155. Addendum 149 (round 148): DS-005 concrete fixture compiled — calibration COMPLETE
+
+The concrete edge complex and the non-identity calibration are now compiled:
+`research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean` (36 owned
+declarations, receipt `coord/milestones/DS-005-CALIBRATION/20261018T135817Z`, standard three
+axioms).  Route: `stdEdge` on `Fin 2`, `spine := ![(2:ℝ)•e0, (3:ℝ)•e0]`, `edgeMap := map spine`,
+`edgeComplex := ofAffineIndependent`, with `edgeMap_union`, faces finite, `card ≤ 2`,
+`2e0 ∈ space`, and `calibration_nonidentity` (any `H` with the engulfing inclusion is not the
+identity).  Root causes recorded: ℕ-vs-ℝ scalar default in `2 • e0`, and `if`/`Fin.cases`
+definitions on `Fin 2` not reducing under `simp` (use `![...]`).
