@@ -412,3 +412,17 @@ Receipt `DS-011-RAYCHART7/20261018T171043Z` (40 declarations, standard three axi
 
 With these, `exists_transplant` can be applied to the chart's open embedding, and the transplanted
 slide fixes the ray points whose axis preimages lie outside the (compact) support.
+
+## Extend module: transplant + chart, and the ray-fixing lemma (round 60)
+
+`Extend.lean` is a self-contained module combining `exists_transplant` and the `RayChart` interface
+(43 declarations, receipt `DS-011-EXTEND1/20261018T171140Z`, standard three axioms).  New:
+
+**`RayChart.exists_transplant_chart`**: for a chart `Ψ` on `I`, a compact `K ⊆ Model` and a model
+homeomorphism `σ` fixing `K`'s complement, the transplanted slide `H` satisfies
+`H (u z) = u (σ z)` (with `u := fun p => (Ψ.φ.symm p : M)`) and **fixes the ray points whose axis
+preimage is outside `K`**: `(s,0) ∉ K → H (γ s) = γ s`.
+
+With this, `Ψ.of_comp H` applies on the parameters outside `K`'s axis intersection, and the ramp
+(`exists_ramp`) supplies `σ` with compact support.  The remaining bookkeeping for the *longer*
+interval (combining with a second chart `φ`) is the next step.
