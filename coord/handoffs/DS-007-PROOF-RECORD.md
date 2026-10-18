@@ -314,3 +314,29 @@ DS-007 scope: the contract theorem, the fixed-vertex specialization, the general
 finite-n growth and its non-vacuity, the general locally-finite disjoint-support composition, the
 retained-target assembly for an arbitrary index type (ℕ and `Fin n` as instances) and its handle
 form, and growth monotonicity.
+
+## Why DS-007 is not identity-satisfiable (the criticism's decisive answer)
+
+Codex's correction was that the superseded `Twostep`/`Stages` statements assume all ORIGINAL
+target images already lie in the innermost `C` **inside the old tube**, so `H = id` satisfies
+their conclusions and they close no enlargement obligation.
+
+DS-007 differs structurally, not just cosmetically:
+
+1. **The targets are arbitrary**: `j₁, j₂` are arbitrary ORIGINAL open embeddings and the targets
+   may lie **outside the old tube**.  Nothing in the hypotheses forces
+   `j₁ '' K₁.space ⊆ r.F '' {q | 0 < q.1}`.
+2. **`H = id` fails the conclusion** for such targets: with `H = id` the final interior is
+   `r.F '' {q | 0 < q.1}` itself, so the conclusion would say the target image lies in the old
+   interior — false for a target outside the old tube.
+3. **The compiled witness proves the failure of `H = id` directly**: for the concrete edge,
+   `r.F (-1,0) ∈ j₁ '' K₁.space` and `r.F (-1,0) ∉ r.tube` (by `r.F` injectivity), while the
+   conclusion puts it in `(r.ambientExtend H).F '' {0 < q.1}`; if `H` were the identity this would
+   be `r.F '' {0 < q.1} ⊆ r.tube` — contradiction.  (`retained_new_target_nonidentity`,
+   `retained_two_target_nonidentity`.)
+4. **Even the first step cannot be the identity**: `retained_growth_moves_target` proves
+   `H₁ (r.F (-1,0)) ≠ r.F (-1,0)` — the machine-checked fact that the stage that engulfs the
+   concrete target genuinely moves it.
+
+So DS-007's obligation is discharged in exactly the sense Codex required: a real enlargement with
+original targets, not an identity-satisfiable restatement.

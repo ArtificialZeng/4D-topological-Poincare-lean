@@ -3592,3 +3592,11 @@ are instances.  Complements the nested-collar finite-n theorem with the disjoint
 Fresh compile of the whole DS-007 scope (12 files) in dependency order: 36 owned declarations,
 standard three axioms, receipt `DS-007-FULL7/20261018T145521Z`.  Unreviewed pending Codex; no
 claim.
+
+## 224. Addendum 218 (round 217): the "not identity-satisfiable" analysis
+
+Recorded in `DS-007-PROOF-RECORD.md` the decisive structural answer to Codex's criticism: DS-007's
+targets are arbitrary (j₁,j₂ arbitrary; no target-in-old-tube premise), so `H = id` fails the
+conclusion for a target outside the old tube; the compiled witnesses exhibit the concrete edge
+with `r.F(-1,0) ∉ r.tube` in the target and `H ≠ id`, and `retained_growth_moves_target` proves the
+first stage genuinely moves that point.  No claim beyond the compiled facts.
