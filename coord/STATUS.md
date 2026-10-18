@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T03:39:00.774026+00:00
+Updated: 2026-10-18T03:42:57.778694+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,14 +10,14 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | SUBMITTED |  |
+| CX-001 | codex | SUBMITTED | Await opposite-agent review; acceptance prerequisites remain explicit |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| PRE-CX001-INITIAL-PATCH | codex | BLOCKED |  |
-| PRE-CX001-SEAM | codex | BLOCKED |  |
-| PRE-CX001-TWO-STAGE | codex | BLOCKED |  |
-| PRE-CX001-TIME-PASTING | codex | BLOCKED |  |
-| CX-101 | codex | BLOCKED |  |
-| CL-002 | claude | BLOCKED |  |
+| PRE-CX001-INITIAL-PATCH | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
+| PRE-CX001-SEAM | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
+| PRE-CX001-TWO-STAGE | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
+| PRE-CX001-TIME-PASTING | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
+| CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
+| CL-002 | claude | BLOCKED | No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft. |
 
 Active jobs: 0. Milestones: 1.
 
