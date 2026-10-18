@@ -2814,3 +2814,12 @@ chart-transfer directions; it composes with the engulfing producer's fixed-colla
 homeomorphism to extend a tube while preserving the collar.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T132922Z/` (332 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 139. Addendum 133 (round 135): collar-preservation corollaries
+
+Proof commit `f5651d5f` (source SHA256
+`163b5aa05ac21b2a92859937a98333db4f4f4912c0bfe98bdf280a70c453156d`) adds
+`ambientExtend_agrees_on_collar` and `collar_subset_ambientExtend_tube`, making the
+collar-extension interface concrete (the extended tube contains the protected collar).
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133012Z/` (334 owned
+declarations, standard three axioms, zero diagnostics).
