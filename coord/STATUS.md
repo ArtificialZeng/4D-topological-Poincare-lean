@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:49:10.543318+00:00
+Updated: 2026-10-18T05:55:25.074439+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -48,4 +48,6 @@ External reservation CX101-INCOMING-EXTENSION: HANDED_OFF — Frozen author proo
 External reservation CX101-FIXED-COVER: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
 External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
 External reservation CX101-MODEL-ASSEMBLY: AWAITING_HANDOFF — Actual exclusive finite-grid model extension implementation; no overlapping automatic claims.
+External reservation CX101-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Conditional adapter frozen; code commit and independent review pending.
+External reservation CX101-ORIGINAL-BINDING: AWAITING_HANDOFF — Actual original-contract binding awaits model producer freeze; no overlapping automatic author.
 - None.
