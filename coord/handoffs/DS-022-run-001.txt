@@ -1,0 +1,201 @@
+Codex dispatch under the shared Git task contract. Implement the exact bounded proof below. Use only your leased worktree/scope. Produce READY_FOR_COMMIT.json once actual source compilation succeeds; the trusted host commits the exact listed source/report/log files after you exit. Do not attempt repeated Git permission changes. Do not expand this into a full-library audit.
+
+# DS-022 — SAME original holes: open complement and regular source transfer
+
+Owner: DeepSeek. Proposed worker `/Users/zeng/Lean4D-worktrees/deepseek-4`,
+branch `agent/deepseek-4`. This is a task document, not a worker launch.
+ONLY writable scope:
+`research/git_deepseek/DS-022-perforated-source-transfer/`.
+Read existing worktree instructions; do not touch DS019 or another active scope.
+
+## Exact bounded target
+
+Implement `OriginalPerforatedSource.lean`, namespace `DSOriginalPerforatedSource`.
+Use E4=EuclideanSpace ℝ(Fin4), original compact metric E4-charted M, p:M,
+P=({p}ᶜ:Set M), `[ContractibleSpace P]`, arbitrary ι, ORIGINAL partial charts
+`c:ι→OpenPartialHomeomorph E4 P`, and exactly:
+
+```lean
+(hc : ∀ i, Metric.closedBall (0:E4) 2 ⊆ (c i).source)
+(hsep : Pairwise (fun i j => Disjoint
+  (c i '' Metric.closedBall (0:E4) 2)
+  (c j '' Metric.closedBall (0:E4) 2)))
+(hLF : LocallyFinite (fun i => c i '' Metric.closedBall (0:E4) 2))
+```
+
+No Countable, fitted chart, q, normalization, H, ray family, Ψ, or newly
+selected holes are terminal premises. Define the SAME original holes
+`B := ⋃ i, c i '' closedBall (0:E4) 1` and genuinely prove B closed. Then
+produce the literal `U:Opens P` with `(U:Set P)=Bᶜ`, a real jointly regular
+family ψ and endpoint j:
+
+```lean
+∃ (U : TopologicalSpace.Opens P)
+    (ψ : LashofHandleContract.RegularFamily unitInterval P P)
+    (j : C(P,U)),
+  (U : Set P) = (⋃ i, c i '' Metric.closedBall (0:E4) 1)ᶜ ∧
+  (∀ x, ψ.eval (0,x) = x) ∧
+  (∀ t, Topology.IsOpenEmbedding (fun x => ψ.eval (t,x))) ∧
+  Topology.IsOpenEmbedding j ∧
+  (∀ x, (j x : P) = ψ.eval (1,x))
+```
+
+Produce the actual consumer, for arbitrary parameter A and topological target
+Q: given `F:RegularFamily A U Q`, define a genuine `G:RegularFamily A P Q`
+with EXACT formula `G.eval(a,x)=F.eval(a,j x)`. Also give the direct existence
+consequence: an actual local homeomorphism U→E4 yields one on the ORIGINAL P.
+The partial F/g remains an explicit unresolved geometric input; do NOT claim
+this task constructs it, full B/S2, or the original Poincare theorem.
+
+Keep c_i and B literally unchanged throughout. In particular do not derive
+new balls from a scaled ray-chart split. That was the duplicated DS012 branch
+continuation, not this target. The uniform radius-two carriers are original
+input geometry; radius-one holes may not be shrunk/replaced.
+
+## Existing proofs to consume
+
+1. Root producer commit **`2da3633f`**:
+   `C/research/git_codex/original_puncture_whole_holes/OriginalPunctureWholeHoles.lean`,
+   where C=`/Users/zeng/Lean4D-worktrees/codex`.
+   `OriginalPunctureWholeHoles.exists_original_puncture_whole_holes_pushoff`
+   ACTUALLY produces Ψ with initial identity, slice open embeddings and full
+   endpoint range avoiding the SAME B from precisely the original inputs above.
+   First ordinary whole-source build EXIT0; source
+   `bf1943506e9cd882785a3fdc188531b8b1a45cf8cbfa54c468dd137691211e68`.
+   Do not redo DS012/015/018/019/020, compression or conjugation.
+2. `C/research/git_codex/parametric_manifold_embedding/ParametricManifoldEmbedding.lean`,
+   `ParametricManifoldEmbedding.regular_omission_of_slice_embeddings` already
+   turns the actual joint Ψ and slice injectivity into TOTAL regularity. Derive
+   the puncture ChartedSpace from its actual open-subtype topology, without
+   replacing its metric/topology. This is the same tool used by localformal
+   commit **`e3b300a4127b5e690d89c05bbc769667b4e4f183`**; do not recopy the
+   manifold openness proof.
+3. `LashofSourceTransport.precomposeOpen` is the existing actual open-source
+   precomposition proof. Read its short original in
+   `C/research/git_codex/cubical_index_one_handle/FlatSourceOpenTransport.lean`.
+   If this exact flat module is absent from the selected bank, one local
+   unchanged source compile is permissible; keep only ONE LashofHandleContract
+   identity. A small directly attributed composition helper in the new file
+   is also enough; no new general library/framework is requested.
+
+For B closed: each closed unit ball is compact and contained in c_i.source,
+so its actual c_i image is compact/closed in T2 P. Its family is LF by inclusion
+in the original radius-two carrier family. Apply the existing LF closed-union
+lemma. Then the endpoint j into U is produced by Ψ avoidance, and open embedding
+into U follows from the actual endpoint embedding and U's open inclusion.
+No assumption that U is open or that j preserves U may be added instead.
+
+An optional short `OriginalPerforatedFrontRecovery.lean` may specialize the
+existing `LashofSpatialHornRecovery.exists_original_front_after_omission` to
+this produced ψ. Keep the input actual original f and partial filler F explicit;
+do not repeat concatAt/regular-family time-pasting. This optional extra is not
+required if its legacy import closure would delay the substantive main target.
+
+## Actual build environment and known namespace issue
+
+Official Lean4.35:
+
+```sh
+TASK=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer
+LEAN=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean
+BASE=/Users/zeng/Lean4D-worktrees/codex/research/git_codex
+export LEAN_PATH="$TASK/objects:$TASK/overlay:$BASE/original_puncture_whole_holes/objects:$BASE/original_puncture_compile_support/objects:$BASE/original_puncture_compile_support/overlay:$BASE/local_formal_regular_realization/evidence/accepted-objects"
+mkdir -p "$TASK/objects" "$TASK/overlay"
+"$LEAN" -DautoImplicit=false -DmaxHeartbeats=8000000 \
+  --root="$TASK" "$TASK/OriginalPerforatedSource.lean" \
+  -o "$TASK/objects/OriginalPerforatedSource.olean" \
+  -i "$TASK/objects/OriginalPerforatedSource.ilean"
+```
+
+The FIRST THREE foreign prefixes above are the actual successful root whole-hole
+support environment (`original_puncture_compile_support/environment.json` plus
+root object's prefix); do not rerun that build or call its script (it writes
+outside your lease). It supports the original Ψ and complement/j stage now.
+
+Important real import smoke: appending the legacy formal accepted prefix then
+importing `ParametricManifoldEmbedding` hit a namespace-shadowing miss for
+`DifferentialGeometry.Topology.Homology.Spheres.HomotopySphereCompactness`.
+Reversing the two broad namespace providers instead missed
+`DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.SmallPerturbation`.
+Thus the displayed *combined* formal entry needs a small local namespace union;
+it is NOT falsely advertised as already passing. These are object lookup
+failures, not reasons to rebuild/review either library.
+
+In your own `$TASK/overlay`, retain the root support's existing readonly DG
+namespace and add the actually missing needed DG module families from the
+legacy accepted prefix/native provider. Use symlinks only, with main and
+available `.olean.private/.olean.server/.ir/.ir.sig/.ilean` from the SAME
+provider as that main. Preserve all old providers. The source/provider map in
+`local_formal_regular_realization/evidence/accepted-objects` supplies the real
+HomotopySphereCompactness object; the root support supplies SmallPerturbation.
+Do not add a new native object from a guessed version, silently switch the
+entire DG provider, or rebuild hundreds of references. Read the successful
+union approach described in `original_puncture_compile_support/README.md`;
+borrow its method only, not its outside-scope output paths. No all-old census
+or hashes. If a genuinely missing source must be compiled locally, do the
+smallest actual dependency, record the exact error and source, then continue.
+Do not spend >8 steps on support plumbing: retain a concrete import blocker
+and move to a remaining independent complement/j lemma inside this scope.
+
+## Run / delivery protocol
+
+One run **20 minutes / 40 steps**. Spend the proof budget on the actual target;
+reserve the last 8 steps for ordinary complete-source compile and a concise
+HANDOFF with exact source, theorem, command/LEAN_PATH, exit/diagnostics and
+remaining premises. No sorry/admit/custom unproved axiom or unsafe/partial proof
+shortcut. Do NOT run independent review, all-owned census, full-library hash
+collection, new freeze machinery or a model/worker recursion. Milestone review
+is coordinated later; author successful compilation permits downstream work.
+
+On success write the scope-root `READY_FOR_COMMIT.json` in the host protocol:
+
+```json
+{
+  "source_files": {
+    "research/git_deepseek/DS-022-perforated-source-transfer/OriginalPerforatedSource.lean": "ACTUAL_SHA256"
+  },
+  "files": [
+    "research/git_deepseek/DS-022-perforated-source-transfer/OriginalPerforatedSource.lean",
+    "research/git_deepseek/DS-022-perforated-source-transfer/HANDOFF.md",
+    "research/git_deepseek/DS-022-perforated-source-transfer/build/compile.log",
+    "research/git_deepseek/DS-022-perforated-source-transfer/build/command.json"
+  ],
+  "build": {
+    "command": ["ACTUAL_LEAN_EXECUTABLE", "ACTUAL_ARGV_ITEMS"],
+    "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer",
+    "exit_code": 0,
+    "finished_at": "ACTUAL_ISO_TIMESTAMP",
+    "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer/build/compile.log",
+    "log_sha256": "ACTUAL_LOG_SHA256"
+  },
+  "next_step": "Exact completed target and next independent task/premise, with no acceptance claim"
+}
+```
+
+Replace every placeholder with actual values and list every finished Lean
+source in source_files. List only source/small report/log/command records, no
+objects or copied libraries. The host wrapper will commit exact paths, record
+author candidate and release the slot. You may stop this run after successful
+proof/compile/receipt; no review wait or manual-commit loop is required. If Git
+metadata access is denied, do NOT retry config/permissions/Git: this receipt is
+the handoff. If time remains but the full target is genuinely blocked, complete
+an independent local complement/endpoint lemma and report the exact residual;
+do not fabricate exit0 or a completed target.
+
+## Prompt to give dsh verbatim
+
+Read local AGENTS and docs/MILESTONE_VALIDATION.md. Implement DS-022 in the
+sole leased scope now. The goal is SAME ORIGINAL closed holes → actual open
+complement U, total-regular original source deformation and endpoint j:P→U,
+then actual partial-family precomposition. Consume root producer2da3633f;
+do not redo center/ray/compression/conjugation, invent new holes, supply Ψ as
+an input, or claim S2. Start the complement and j proof against the actual
+whole support union immediately. Use the existing parametric manifold and
+source-open transport tools; repair only the documented actually needed DG
+lookup modules in a readonly local alias union. At most20min/40steps. Run only
+ordinary target compile and record a short genuine log/command. No all-owned,
+library hash or independent gate. Write the exact READY_FOR_COMMIT host JSON
+and stop successfully; host handles submission and next dispatch. If blocked,
+retain the error and prove a remaining independent local lemma, not repeated
+metadata. Do not modify caches/other scopes/worktrees/registry, invoke GUI,
+change permissions/auth/model, or recursively launch workers.

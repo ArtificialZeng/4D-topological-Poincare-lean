@@ -100,6 +100,8 @@ def _kernel_binding(receipt, candidate, base, runtime):
 def _accepted(task, runtime):
     """Read an acceptance issued by the trusted gate path, never a state label."""
     if runtime is None or task.get('state') not in {'VERIFIED', 'MERGED'}: return False
+    if task.get('development_holds',{}).get(task.get('id'),{}).get(task.get('candidate_sha')):
+        return False
     candidate, base = task.get('candidate_sha', ''), task.get('base_sha', '')
     if not isinstance(candidate, str) or not SHA.fullmatch(candidate) or not isinstance(base, str) or not SHA.fullmatch(base):
         return False
@@ -218,6 +220,19 @@ class Engine:
         self.changed=False
     def ready(self, task):
         return ready(task, self.state['tasks'], self.runtime)
+    def development_ready(self, task):
+        """Development may use exact author-compiled candidates; acceptance stays strict."""
+        if self.state.get('validation_cadence', {}).get('mode') != 'milestone_based':
+            return self.ready(task)
+        from .fast_lane import development_ready
+        return development_ready(self, task)
+    def review_due(self, task):
+        if self.state.get('validation_cadence', {}).get('mode') != 'milestone_based':
+            return True
+        return (task.get('proposal_only') is True
+                or task.get('submission_kind') == 'task_proposal'
+                or task.get('milestone_review_requested') is True
+                or bool(task.get('concrete_correctness_concern')))
     def claiming_allowed(self):
         """Durable stop intent wins even while the scheduler lock is occupied."""
         if (self.runtime/'pause-request').exists():
@@ -384,7 +399,7 @@ class Engine:
             return any(reaches(d,target,seen) for d in self.state['tasks'].get(current,{}).get('dependencies',[]))
         if any(reaches(d,t['id'],set()) for d in t['dependencies']): raise ValueError('Cyclic proof dependency')
         t['attempts']={};t['history']=[];t.setdefault('spec_approved',False)
-        if t['state']=='READY' and not self.ready(t): raise ValueError('unverified dependencies')
+        if t['state']=='READY' and not self.development_ready(t): raise ValueError('unavailable development dependencies')
         self.state['tasks'][t['id']]=t;self.event('task_registered',task=t['id'])
     def preflight(self):
         if git(self.root,'branch','--show-current')!='integration': raise RuntimeError('Scheduler must own integration worktree')
@@ -409,6 +424,8 @@ class Engine:
     def busy(self,a): return any(j.get('agent')==a for j in self.state['jobs'].values())
     def free_slot(self,a):
         occupied={j.get('worker_slot',j.get('agent')) for j in self.state['jobs'].values()}
+        occupied.update(v.get('worker_slot') for v in self.state.get('external_reservations',{}).values()
+                        if v.get('status')=='AWAITING_HANDOFF' and v.get('pull_claim'))
         return next((s for s in worker_slots(self.cfg,a) if s not in occupied),None)
     def task_dispatch_allowed(self,t):
         """Recovery allowlist and observed Desktop reservations fail closed.
@@ -543,6 +560,23 @@ class Engine:
         if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
         w=Path(worker_slots(self.cfg,a)[worker_slot or a]['worktree'])
         dirty=git(w,'status','--porcelain')
+        # A development successor can build on this worker's own committed
+        # candidates. Do not force it to wait for their integration, or merge
+        # over preserved unrelated evidence from a previous task.
+        if kind=='proof' and self.state.get('validation_cadence',{}).get('mode')=='milestone_based':
+            cfg=worker_slots(self.cfg,a)[worker_slot or a]
+            common=Path(git(w,'rev-parse','--git-common-dir'))
+            common=(w/common).resolve() if not common.is_absolute() else common.resolve()
+            if (not cfg['branch'].startswith('auto/') or common!=self.common
+                or git(w,'branch','--show-current')!=cfg['branch']):
+                raise RuntimeError('Development continuation needs its configured isolated automatic branch')
+            paths=set(git(w,'diff','--name-only','HEAD','--').splitlines())
+            paths.update(git(w,'ls-files','--others','--exclude-standard').splitlines())
+            if any(overlaps([p],task['allowed_paths']) for p in paths):
+                if not (task.get('attempts',{}).get('proof',0)>0 and paths
+                        and all(overlaps([p],task['allowed_paths']) for p in paths)):
+                    raise RuntimeError('Uncommitted target-scope work preserved; resolve ownership before dispatch')
+            return w
         if dirty:
             if kind in {'review','diagnostic'}: return w  # read only; immutable review still uses git show
             paths=set(git(w,'diff','--name-only','HEAD','--').splitlines())
@@ -575,6 +609,20 @@ class Engine:
                 'recorded outcome, never proof. Do not dump full coord/orchestrator/state.json or kernel receipts; '
                 'parse JSON and select only id/state/owner/paths/SHA/next_step for the relevant task, then '
                 'read any specific bound artifact separately. Return one final JSON object, no markdown.\n')
+        if kind == 'proof' and self.state.get('validation_cadence', {}).get('mode') == 'milestone_based':
+            from .fast_lane import dependency_pins
+            common += ('Milestone validation policy: compile your actual target once; fix actual errors. '
+                       'Do not run routine independent/all-library/native provenance audits. '
+                       'Commit scoped proof and concise successful build evidence. Pending review does '
+                       'not prohibit subsequent development. Do not call it final acceptance. '
+                       'Use these immutable dependency snapshots (read-only Git/source imports); '
+                       'do not modify foreign worktrees or assume they are already merged: '
+                       + json.dumps(dependency_pins(self, t), ensure_ascii=False) + '\n'
+                       + 'Include author_compile in the final JSON: {candidate_sha, base_sha, '
+                         'sources:{repo_relative_lean_path:sha256}, dependency_pins:[{task_id,candidate_sha}], '
+                         'build:{command:[argv],cwd:absolute,exit_code:0,finished_at:ISO_time,'
+                         'log_path:absolute,log_sha256:sha256}}. This records your actual successful '
+                         'build; do not run a second build or all-library audit for this record.\n')
         if kind=='diagnostic':
             return common+'''Read the failed task and its Git evidence. Do not edit files or change its theorem.
 Return {"outcome":"DIAGNOSED", "reason":"root cause with evidence", "next_step":"bounded repair or independent alternative",
@@ -605,7 +653,7 @@ If spec_approved is false, set spec_accepted true only after independently accep
 Task:\n'''+json.dumps(t,ensure_ascii=False)
         return common+'''Implement the precise task below within allowed_paths only. Read other branch handoffs
 first; do not duplicate their in-progress files. You own mathematical design within the agreed contract.
-Run actual Lean and all-owned audit via tools/lean_check.py. Commit only scoped code/evidence with your
+Run actual Lean; apply the validation cadence above (milestone policy defers routine all-owned audits). Commit only scoped code/evidence with your
 own machine attribution, then a handoff referring to proof SHA. No integration edits. If permissions
 prevent commit or tools, report it; do not bypass them. A spec change must be proposed, not silently used.
 Return {"outcome":"SUBMITTED or BLOCKED", "candidate_sha":"40hex if submitted",
@@ -634,6 +682,9 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
              'cwd':str(w),'out':str(out),'created':now(),
              'candidate_sha':t.get('candidate_sha'),'start_head':git(w,'rev-parse','HEAD'),
              'deadline':time.time()+self.cfg['worker_timeout_seconds']+60}
+        if kind=='proof' and self.state.get('validation_cadence',{}).get('mode')=='milestone_based':
+            from .fast_lane import dependency_pins
+            job['dependency_pins']=dependency_pins(self,t)
         if not self.claiming_allowed(): return False
         atomic(out/'job.json',job)
         # Persist the lease before spawning. A crash cannot silently lose an active job.
@@ -699,7 +750,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                         self.report(answer.get('category','C'),parent['id'],answer.get('reason',''))
                     else:
                         parent['next_step']=answer.get('next_step','Review diagnostic findings')
-                        if answer.get('safe_to_retry_same_spec') is True and not parent.get('diagnostic_retry_used') and self.ready(parent):
+                        if answer.get('safe_to_retry_same_spec') is True and not parent.get('diagnostic_retry_used') and self.development_ready(parent):
                             parent['diagnostic_retry_used']=True;parent['attempts']['proof']=0
                             transition(parent,'READY','One independently diagnosed repair round under the unchanged contract')
                     atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
@@ -707,9 +758,17 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                     if answer.get('candidate_sha')!=j['candidate_sha'] or answer.get('reviewer')!=j['agent']: raise ValueError('Wrong review identity/SHA')
                     if j['agent']==t['owner'] or j['agent'] not in {'codex','claude'}: raise ValueError('Owner cannot approve own task')
                     if answer.get('spec_change_required'):
+                        if self.state.get('validation_cadence',{}).get('mode')=='milestone_based':
+                            from .fast_lane import quarantine
+                            if t.get('development_candidates'):
+                                quarantine(self,t['id'],j['candidate_sha'],answer.get('reason','Specification dispute'),'DISPUTED')
                         transition(t,'NEEDS_HUMAN','Major theorem specification challenged by peer')
                         self.report('B',t['id'],answer.get('reason','Specification dispute'));continue
                     if answer.get('verdict')!='PASS' or answer.get('semantic_checked') is not True:
+                        if (answer.get('verdict')=='FAIL' and answer.get('semantic_checked') is True
+                            and t.get('development_candidates')):
+                            from .fast_lane import quarantine
+                            quarantine(self,t['id'],j['candidate_sha'],answer.get('reason','Concrete semantic failure'),'DISPUTED')
                         self.failure(t,'proof','Peer review: '+answer.get('reason','not accepted'))
                         t['peer_feedback']=answer;continue
                     if t.get('spec_approved') is not True:
@@ -722,7 +781,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                         t['candidate_sha']=None;t['base_sha']=None;t['spec_review']=copy.deepcopy(answer)
                         t.pop('source_receipts',None)
                         atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
-                        available=self.ready(t)
+                        available=self.development_ready(t)
                         if not available: t['auto_unblock']=True
                         transition(t,'READY' if available else 'BLOCKED','Task specification accepted; no proof or kernel result claimed')
                         self.event('task_specification_accepted',task=t['id']);continue
@@ -756,9 +815,22 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                         t.pop('auto_unblock',None)
                     t.pop('review',None);t.pop('validation',None)
                     transition(t,'SUBMITTED','Committed proof submitted for opposite-agent semantic review')
+                    if self.state.get('validation_cadence',{}).get('mode')=='milestone_based':
+                        evidence=answer.get('author_compile')
+                        if isinstance(evidence,dict):
+                            from .fast_lane import record_author_compiled
+                            if (evidence.get('candidate_sha')!=sha or evidence.get('base_sha')!=base
+                                or evidence.get('dependency_pins')!=j.get('dependency_pins',[])):
+                                raise ValueError('Author build must bind this job and its dependency snapshots')
+                            record_author_compiled(self,t['id'],evidence)
+                        else:
+                            t['next_step']='Supply concise exact-commit successful author_compile record; no repeated review required'
                 self.event('job_completed',task=t['id'],job=jid)
             except (ValueError,KeyError) as ex: self.failure(t,j['kind'],str(ex))
     def validate_and_merge(self,t):
+        if t.get('development_holds',{}).get(t.get('id'),{}).get(t.get('candidate_sha')):
+            if t['state']!='BLOCKED': transition(t,'BLOCKED','Exact candidate is disputed/quarantined')
+            self.changed=True;return
         if t.get('submission_kind')=='task_proposal' or t.get('proposal_only') is True:
             transition(t,'BLOCKED','A specification proposal is not a proof and cannot enter the kernel/merge gate')
             self.changed=True;return
@@ -823,9 +895,9 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         for t in list(self.state['tasks'].values()):
             if t['state']=='RETRYABLE_ERROR' and time.time()>=t.get('retry_after',0):
                 target='SUBMITTED' if t.get('retry_stage')=='review' else 'READY'
-                if target=='READY' and not self.ready(t): target='BLOCKED'
+                if target=='READY' and not self.development_ready(t): target='BLOCKED'
                 transition(t,target,'Bounded retry backoff elapsed');self.changed=True
-            if t['state']=='BLOCKED' and t.get('auto_unblock') and self.ready(t):
+            if t['state']=='BLOCKED' and t.get('auto_unblock') and (self.ready(t) if t.get('candidate_sha') else self.development_ready(t)):
                 candidate=t.get('candidate_sha');review=t.get('review')
                 target='SUBMITTED' if candidate else 'READY'
                 if (isinstance(candidate,str) and SHA.fullmatch(candidate) and isinstance(review,dict)
@@ -840,8 +912,8 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         for t in list(self.state['tasks'].values()):
             if not self.task_dispatch_allowed(t): continue
             if any(j['task']==t['id'] for j in self.state['jobs'].values()): continue
-            if t['state']=='SUBMITTED': a='claude' if t['owner']=='codex' else 'codex';kind='review'
-            elif t['state']=='READY' and self.ready(t): a=t['owner'];kind='diagnostic' if t.get('diagnostic_only') else 'proof'
+            if t['state']=='SUBMITTED' and self.review_due(t): a='claude' if t['owner']=='codex' else 'codex';kind='review'
+            elif t['state']=='READY' and self.development_ready(t): a=t['owner'];kind='diagnostic' if t.get('diagnostic_only') else 'proof'
             else: continue
             if not self.worker_available(a): continue
             try: self.launch(t,kind,a)

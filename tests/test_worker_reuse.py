@@ -69,6 +69,22 @@ class WorkerReuseTests(unittest.TestCase):
     def head(self, path):
         return self.git(path, "rev-parse", "HEAD")
 
+    def test_development_continuation_preserves_history_and_unrelated_wip(self):
+        self.engine.state['validation_cadence']={'mode':'milestone_based'}
+        old=self.worker/'old-evidence.txt';old.write_text('retain me\n')
+        before=self.head(self.worker)
+        self.assertEqual(self.engine.prepare_worktree('codex',self.new,'proof'),self.worker)
+        self.assertEqual(self.head(self.worker),before)
+        self.assertEqual(old.read_text(),'retain me\n')
+
+    def test_development_continuation_does_not_take_over_dirty_target(self):
+        self.engine.state['validation_cadence']={'mode':'milestone_based'}
+        target=self.worker/'research/git_codex/NEW/Proof.lean'
+        target.parent.mkdir(parents=True);target.write_text('existing unfinished source\n')
+        with self.assertRaisesRegex(RuntimeError,'Uncommitted target-scope'):
+            self.engine.prepare_worktree('codex',self.new,'proof')
+        self.assertEqual(target.read_text(),'existing unfinished source\n')
+
     def commit(self, path, files):
         for name, text in files.items():
             p = path / name
