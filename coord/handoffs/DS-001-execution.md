@@ -896,3 +896,33 @@ The integration STATUS now reads: “External DeepSeek actively continuing its o
 earlier exact conditional assembly independently reviewed; later pushes/conjugation require
 their own review; reserve against duplicate writers.” No acceptance, integration or public
 submission is inferred; status remains `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## 28. Addendum 22 (round 22): refined local-finiteness criterion (heads and tails)
+
+Commit **`5a41b7b7`** adds `LashofTubeAssembly.locallyFinite_of_heads_and_tails` and records
+a real subtlety in the previous criterion.
+
+**The subtlety.** `locallyFinite_of_avoids_exhaustion` (addendum 19) requires the **whole**
+tube to avoid the exhaustion set `K n`. But a tube starts at a prescribed point `p_i`, and if
+`p_i ∈ K n` the tube meets `K n`; moreover, if a compact set separates `p_i` from infinity,
+*every* tube from `p_i` meets it. So the earlier criterion is not directly applicable to the
+p. 308 construction.
+
+**The refined criterion.** The source's structure is heads plus tails: the prescribed discs
+form a locally finite family (they lie in the locally finite chart cover), while each tube's
+tail avoids the exhaustion set. `locallyFinite_of_heads_and_tails` proves: if
+`T n ⊆ H n ∪ (K n)ᶜ`, the heads `H` are locally finite, and `K` is a covering exhaustion
+(`K n ⊆ interior (K (n+1))`), then `T` is locally finite. A point in `K N` gets the
+neighbourhood `V ∩ interior (K (N+1))` with `V` from the heads' local finiteness; for
+`n ≥ N+1` the tail cannot meet it and the head meets only finitely many.
+
+Verification: official Lean 4.35.0, exit 0; **202** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `5f70bb85662f01013924b4ac8dd9a7842707157db4eb051bb512be594f3f0ce8`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104224Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining: the single-tube geometric existence step.** The honest obligation is now more
+precise: for each prescribed point `p_i` (inside its chart/disc), construct a tube from
+`p_i` to infinity, disjoint from the previous tubes, with its coordinate and matching data,
+so that its **tail** avoids the exhaustion set. This is the general-position geometry of
+p. 308; the local-finiteness bookkeeping is now matched to the source structure.

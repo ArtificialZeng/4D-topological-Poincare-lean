@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Refined local-finiteness criterion (commit `PLACEHOLDER7`).**  A subtlety in the previous
+**Refined local-finiteness criterion (commit `5a41b7b7`).**  A subtlety in the previous
 exhaustion criterion: a tube starting at a prescribed point `p_i` cannot avoid an exhaustion
 set `K n` that contains `p_i`, so `locallyFinite_of_avoids_exhaustion` is not directly
 applicable.  The source's actual structure is heads plus tails: the prescribed discs are

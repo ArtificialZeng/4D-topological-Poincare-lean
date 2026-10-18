@@ -365,7 +365,10 @@ transported to any homeomorphic ambient space. The induction bookkeeping is also
 `locallyFinite_of_avoids_exhaustion` (choosing the n-th tube outside the n-th exhaustion set
 gives local finiteness) and `locallyFinite_option_insert`/`pairwiseDisjoint_option_insert`
 (adding one tube preserves the invariant). The remaining geometric input is the existence of
-each new tube with its coordinate and matching data. The datum-level induction is formalized:
+each new tube with its coordinate and matching data. For local finiteness,
+`locallyFinite_of_heads_and_tails` matches the source structure: the prescribed discs are
+locally finite heads, and each tube's tail avoids the exhaustion set (a tube cannot avoid an
+exhaustion set containing its own starting point). The datum-level induction is formalized:
 `TubeFamilyData.empty` (base) and `TubeFamilyData.insert` (step), so the p. 308 construction is
 exactly an iteration of "produce one new tube".
 
