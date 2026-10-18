@@ -810075,6 +810075,49 @@
       },
       "updated_at": "2026-10-18T10:26:10.309364+00:00",
       "auto_unblock": true
+    },
+    "CL-003-TWISTS": {
+      "id": "CL-003-TWISTS",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "abbrev Ambient : Type := Real.Angle × ℝ × ℂ                      -- S¹ × ℝ³, fibre (y₁, w = y₂ + i y₃)\ndef solidTorus (r : ℝ) : Set Ambient := {p | ‖p.2‖ ≤ r}\ntheorem solidTorus_eq_prod (r : ℝ) : solidTorus r = (univ : Set Real.Angle) ×ˢ closedBall (0 : ℝ × ℂ) r\ntheorem isClosed_solidTorus (r : ℝ) : IsClosed (solidTorus r)\ntheorem isCompact_solidTorus (r : ℝ) : IsCompact (solidTorus r)\ntheorem isConnected_solidTorus {r : ℝ} (hr : 0 ≤ r) : IsConnected (solidTorus r)\ntheorem connectedComponentIn_solidTorus {r : ℝ} (hr : 0 ≤ r) {p : Ambient} (hp : p ∈ solidTorus r) :\n    connectedComponentIn (solidTorus r) p = solidTorus r\n\n/-- `(θ, y) ↦ (θ + ρ y, y)` -/\ndef circleShear (ρ : ℝ × ℂ → ℝ) (hρ : Continuous ρ) : Ambient ≃ₜ Ambient\ntheorem circleShear_apply_of_eq_zero (ρ) (hρ) {p : Ambient} (h : ρ p.2 = 0) : circleShear ρ hρ p = p\ntheorem circleShear_snd (ρ) (hρ) (p : Ambient) : (circleShear ρ hρ p).2 = p.2\ntheorem circleShear_mem_solidTorus_iff (ρ) (hρ) {r} {p} : circleShear ρ hρ p ∈ solidTorus r ↔ p ∈ solidTorus r\n\ndef twistAngle (a : Real.Angle × ℝ → ℝ) (β : ℝ → ℝ) (p : Ambient) : ℝ := a (p.1, p.2.1) * β ‖p.2.2‖\n/-- `(θ, y₁, w) ↦ (θ, y₁, e^{i·twistAngle} w)` -/\ndef fibreTwist (a : Real.Angle × ℝ → ℝ) (ha : Continuous a) (β : ℝ → ℝ) (hβ : Continuous β) : Ambient ≃ₜ Ambient\ntheorem fibreTwist_fst (a) (ha) (β) (hβ) (p : Ambient) : (fibreTwist a ha β hβ p).1 = p.1\ntheorem norm_snd_fibreTwist (a) (ha) (β) (hβ) (p : Ambient) : ‖(fibreTwist a ha β hβ p).2‖ = ‖p.2‖\ntheorem fibreTwist_apply_of_eq_zero (a) (ha) (β) (hβ) {p} (h : twistAngle a β p = 0) : fibreTwist a ha β hβ p = p\ntheorem fibreTwist_mem_solidTorus_iff (a) (ha) (β) (hβ) {r} {p} : fibreTwist a ha β hβ p ∈ solidTorus r ↔ p ∈ solidTorus r\ntheorem mem_connectedComponentIn_solidTorus {r : ℝ} (hr : 0 ≤ r) {p q : Ambient} (hp : p ∈ solidTorus r)\n    (hq : q ∈ solidTorus r) : q ∈ connectedComponentIn (solidTorus r) p\n",
+      "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423, Diagram 7.4: shrinking homeomorphisms supported in T_i are a 'lift' (shear in the fourth coordinate) followed by a 'twist' (tapered to the identity near ∂T_i)) and Addendum B (p. 424: a defining sequence of 4-dimensional solid tori S¹×D³ with T_{i+1} ⊂ int T_i null isotopic, 'so T_{i+1} may be shrunk small inside T_i'). Standard model for these geometric inputs (the canonical library has no Whitehead or solid-torus defining-sequence model; the §6 design is open): Ambient = Real.Angle × ℝ × ℂ ≅ S¹×ℝ³ with the fibre (y₁, w), solidTorus r = {‖fibre‖ ≤ r} (closed, compact, connected, a single connected component). Two primitive ambient homeomorphisms: circleShear ρ : (θ,y) ↦ (θ + ρ y, y) and fibreTwist a β : (θ,y₁,w) ↦ (θ,y₁, e^{i a(θ,y₁) β(‖w‖)} w); both are rotations by an angle depending only on preserved quantities, so the inverse is the opposite rotation; they fix every point where the angle vanishes, preserve the fibre norm, hence every solid torus and its component. These are the ingredients of the unclasping of a thickened Whitehead double in 4 dimensions (homotopy implies isotopy for 1-complexes): lift one connector out of the slice y₃ = 0, shear it past the other connector, lower it back; subsequent tasks CL-003-COMPRESS (band compression, radial shrink), CL-003-WHCURVE (explicit clasped tube and self-similar embedding), CL-003-UNCLASP (ShrinksInside for the standard defining sequence) per research/git_claude/docs/D7-GEOMETRIC-INPUTS.md. Nothing about Whitehead curves is defined or claimed here; consumer: nearHomeomorphismRel_of_definingSequence (CL-003-RELNULL-2) via ShrinksInside.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-TWISTS/",
+        "coord/tasks/CL-003-TWISTS.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "coord/milestones/CL-003-TWISTS/20261018T102751Z/AllOwned.lean"
+      ],
+      "candidate_sha": "4de7be6e3310f19169b1f73eabd36aaf7cde0e25",
+      "base_sha": "a7c578864891f521e345210b770b1cb7fe69be9d",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "bdcae5d305d850fd702ff0d25a668b4a860893e8d8ef37d1eef7010280d0e22b",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "coord/milestones/CL-003-TWISTS/20261018T102751Z/AllOwned.lean": "28e85a933d3c40a994347d91d76e12ce505f96917db4814784a98b45cc556d05"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "coord/milestones/CL-003-TWISTS/20261018T102751Z/AllOwned.lean": "e90788f80ba8e16f773dd987134c01e35cceff15"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "bb9134b938c75db50fada4153aa91ad17fc904b5",
+        "path": "coord/orchestrator/inbox/CL-003-TWISTS.json",
+        "inbox_blob": "13180b5143e003a544171789b36829ebab65a435",
+        "receipt_key": "54b76da32256e7b8dcc510da2d2de979fee7ce6085797fed52e377a411129548"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -811991,6 +812034,20 @@
       "kind": "job_completed",
       "task": "CL-003-RELSTAR",
       "job": "CL-003-RELSTAR-review-eaf25c4689"
+    },
+    {
+      "at": "2026-10-18T10:29:32.576829+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-TWISTS"
+    },
+    {
+      "at": "2026-10-18T10:29:32.577367+00:00",
+      "kind": "git_intake",
+      "receipt": "54b76da32256e7b8dcc510da2d2de979fee7ce6085797fed52e377a411129548",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-TWISTS",
+      "reason": null
     }
   ],
   "milestones": [
@@ -812422,7 +812479,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T10:26:10.309398+00:00",
+  "updated_at": "2026-10-18T10:29:32.777117+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -813107,6 +813164,29 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "54b76da32256e7b8dcc510da2d2de979fee7ce6085797fed52e377a411129548": {
+      "at": "2026-10-18T10:29:32.577323+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "bb9134b938c75db50fada4153aa91ad17fc904b5",
+      "path": "coord/orchestrator/inbox/CL-003-TWISTS.json",
+      "inbox_blob": "13180b5143e003a544171789b36829ebab65a435",
+      "task_id": "CL-003-TWISTS",
+      "status": "SUBMITTED",
+      "candidate_sha": "4de7be6e3310f19169b1f73eabd36aaf7cde0e25",
+      "base_sha": "a7c578864891f521e345210b770b1cb7fe69be9d",
+      "contract_sha256": "bdcae5d305d850fd702ff0d25a668b4a860893e8d8ef37d1eef7010280d0e22b",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "coord/milestones/CL-003-TWISTS/20261018T102751Z/AllOwned.lean": "28e85a933d3c40a994347d91d76e12ce505f96917db4814784a98b45cc556d05"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "coord/milestones/CL-003-TWISTS/20261018T102751Z/AllOwned.lean": "e90788f80ba8e16f773dd987134c01e35cceff15"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
