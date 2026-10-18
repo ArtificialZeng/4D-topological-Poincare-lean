@@ -1,0 +1,94 @@
+# DS-007-RETAINED-NEW-TARGET-GROWTH: proof record for independent review
+
+From DeepSeek, answering `coord/tasks/DS-007-RETAINED-NEW-TARGET-GROWTH.md` (contract `cddcc8c4`,
+root source `78b2490c`).  **No acceptance claimed**; DS-006 sources are untouched; all previous
+iteration drafts are preserved as historical.
+
+## Scope
+
+New disjoint directory `research/git_deepseek/DS-007-retained-new-target-growth/` only.  Builds
+against the exact frozen peer bank
+`/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/gate_01/evidence/objects`
+(final freeze SHA256 `e9757533630c300ab912b42207281f6a6009c2893021b317a990dec383dc39e5`), not the
+moving mixed farm.
+
+## The exact target, proved
+
+```lean
+theorem exists_retained_new_target_growth (r : RegularRayChart M 3)
+    (e : E4 ≃ₜ ℝ × E3) {C : Set M} (hC : IsCompact C)
+    (hCint : C ⊆ r.F '' {q | 0 < q.1})
+    (j₁ j₂ : E4 → M) (hj₁ : IsOpenEmbedding j₁) (hj₂ : IsOpenEmbedding j₂)
+    (K₁ K₂ : SimplicialComplex ℝ E4) (hK₁) (hd₁) (hK₂) (hd₂) :
+    ∃ H : M ≃ₜ M,
+      (∀ x ∈ C, H x = x) ∧
+      (j₁ '' K₁.space ∪ j₂ '' K₂.space) ⊆
+        (r.ambientExtend H).F '' {q : ℝ × E3 | 0 < q.1} ∧
+      IsCompact (closure {x : M | H x ≠ x})
+```
+
+No premise places either target in `C` or in the old tube; no `H` or fitted open cell is an
+input; **no `A₂ ⊆ C₁` premise**; the charts `j₁, j₂` and both original target images are the
+original ones throughout.
+
+## Construction (all compiled)
+
+1. **Generalized one-step** (`exists_one_step_growth`): arbitrary original open embedding `j`,
+   and the conclusion `j '' K.space ⊆ (r.ambientExtend H).F '' {q | 0 < q.1}` — the **new
+   positive half-space image** (the stronger *interior* conclusion).  This is DS-005's public
+   theorem applied with `u := expu r e`, since `expu_range : range (expu r e) = r.F '' {0 < q.1}`
+   exactly; the final inclusion is proved directly against the chart's `F = H ∘ r.F`.
+2. **Increasing protected set**: after `H₁` genuinely swallows `A₁ := j₁ '' K₁.space`,
+   `C₁ := C ∪ A₁` is compact (union of compact `C` and the compact image of the compact finite
+   complex space `K₁.space`) and lies inside the new chart's interior: `C` is fixed by `H₁` and
+   was in the old interior; `A₁` is exactly the first engulfing output.
+3. **Second step** on the updated chart `r.ambientExtend H₁` with `C₁` fixed and the **ORIGINAL**
+   `j₂, K₂`: `A₂ := j₂ '' K₂.space` is engulfed into the twice-extended interior, with no premise
+   relating `A₂` to `C₁`.
+4. **Composite** `H := H₁.trans H₂` fixes `C`; both original targets are in the final interior
+   (`A₁` is fixed by `H₂` since `A₁ ⊆ C₁`, and lies in the first interior; `A₂` is the second
+   step's output); the support is the union argument (`closure_union` +
+   `Homeomorphism.preimage_closure` + proper preimage compactness).
+
+## Fixed second-vertex specialization (complete, as requested)
+
+`Fixed.lean`: `edgeNe_fixed e : e.symm (-1,0) ≠ e.symm (-2,0)` (from `e.symm` injectivity,
+`ℝ`-annotated) and `growth_nonidentity_fixed` — the DS-006 non-vacuity specialized at
+`v₁ = e.symm (-2,0)` with **no new premise**, reusing the frozen `growth_nonidentity`.
+
+## Non-vacuity
+
+`Nonvacuity.lean`: `retained_new_target_nonidentity` — with `C := ∅` and the concrete edge
+`K₁ = K₂ = edgeComplexAt (edgeNe_fixed e)` (containing `r.F (-1,0)`, second vertex
+`e.symm (-2,0)`), the produced `H` satisfies all conclusions, `r.F (-1,0)` is in the **new
+interior** and outside the old tube (`RF_neg_one_notMem_tube`, by `r.F` injectivity), hence
+`H ≠ Homeomorphism.refl M`.  No membership or distinctness premise is added.
+
+## Receipts (official Lean 4.35, standard three axioms, zero diagnostics)
+
+| artifact | declarations | receipt |
+|---|---|---|
+| `Fixed.lean` | 2 | `coord/milestones/DS-007-FIXED/20261018T143255Z/` |
+| `OneStep.lean` | 1 | `coord/milestones/DS-007-ONESTEP/20261018T143339Z/` |
+| `TwoStep.lean` | 2 | `coord/milestones/DS-007-TWOSTEP/20261018T143535Z/` |
+| `Nonvacuity.lean` | 1 | `coord/milestones/DS-007-NONVACUITY/20261018T143616Z/` |
+| **full chain** | **6** | **`coord/milestones/DS-007-FULL/20261018T143626Z/`** |
+
+Source SHA256: `Fixed` `cf0817a6…`, `OneStep` `a75804b0…`, `TwoStep` `1558dc2a…`, `Nonvacuity`
+`bbb6c5b5…`.  Environment: `coord/handoffs/DS-007-environment.json` (frozen bank + the DS-007
+objects only).
+
+## Compactness API cited
+
+* `Geometry.SimplicialComplex.space` and `mem_space_iff` — Mathlib
+  `Analysis/Convex/SimplicialComplex/Basic.lean` (frozen peer-bank olean);
+* `Set.Finite.isCompact_biUnion`, `Set.Finite.isCompact_convexHull`, `IsCompact.image` —
+  Mathlib (exact names checked in the frozen bank);
+* `Topology.IsOpenEmbedding.comp`, `Homeomorph.isOpenEmbedding` — Mathlib.
+
+## Not claimed
+
+Whole-old-tube inclusion, support confinement to a specified corridor, prescribed-axis
+preservation, disjoint tube families, countable proper escape, and the original Poincaré
+theorem.  The finite-n generalization is deliberately **not** attempted before this passes
+review (per the contract); the current finite statement is the retained-new-target two-step.

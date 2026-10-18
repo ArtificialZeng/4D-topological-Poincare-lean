@@ -3360,3 +3360,15 @@ package) was attempted and removed before commit; the compiled core (6 declarati
 `DS-006-SUPPORT/20261018T142959Z`) stands.  The precise remaining blockers are recorded in
 `DS-006-LOCALLY-FINITE-COMPOSITION.md` (LocallyFinite.congr name; the inverse-family membership
 transport; a leftover line).  No claim about the finished lemma.
+
+## 196. Addendum 190 (round 189): DS-007 retained-new-target growth implemented
+
+Answered contract `cddcc8c4` in the new disjoint directory
+`research/git_deepseek/DS-007-retained-new-target-growth/` against the frozen peer bank
+(`e9757533…`).  Compiled: the fixed second-vertex specialization (2 decls), the generalized
+one-step with arbitrary original `j` and the **interior** conclusion (1), the two-step with the
+increasing protected set `C₁ = C ∪ A₁` and no `A₂ ⊆ C₁` premise (2), and the concrete-edge
+non-vacuity deriving `H ≠ id` (1) — full chain 6 declarations, standard three axioms, receipt
+`DS-007-FULL/20261018T143626Z`.  The corrected understanding: DS-005 + `expu_range` give the
+interior conclusion directly, which is what makes the genuine enlargement work.  Proof record:
+`coord/handoffs/DS-007-PROOF-RECORD.md`.  No acceptance claimed; DS-006 frozen.
