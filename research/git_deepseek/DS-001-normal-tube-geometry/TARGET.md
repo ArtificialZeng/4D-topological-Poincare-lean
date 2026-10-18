@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Bent multi-tube instance compiled.**  `modelTwoTubeBentFamily` (for `k ≥ 1`): a two-tube
+family with a **genuinely bent** ray in the first tube (the two-bend shear chart) and the
+mirrored straight chart in the second (`{x₁ ≤ -1}`), with both p. 309 conclusions
+(`modelTwoTubeBent_pushoff`, `modelTwoTubeBent_companion`).  So the multi-tube path is
+non-vacuous with bent rays, not only straight ones.
+
 **Multi-tube end-to-end conclusions compiled.**  `modelTwoTube_pushoff` and
 `modelTwoTube_companion` instantiate **both p. 309 conclusions** for the two-tube model family,
 completing the multi-tube non-vacuity check end-to-end.

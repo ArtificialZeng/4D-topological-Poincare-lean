@@ -2018,6 +2018,52 @@ theorem modelTwoTube_companion (k : ℕ) :
         (⋃ i, ((modelTwoTubeFamily k).chart i).toTubeChart.D) :=
   (modelTwoTubeFamily k).toHomeomorphismCompanion
 
+/-- **A two-tube family with a bent ray**: the bent-ray chart (polygonal axis, tube the closed
+half-space) and the mirrored chart (tube `{x₁ ≤ -1}`).  This combines the genuinely bent-ray
+instance with the multi-tube setting. -/
+noncomputable def modelTwoTubeBentFamily (k : ℕ) [NeZero k] :
+    RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k (Fin 2) where
+  chart := fun i => if i = 0 then (modelBentRayChart k).toRayTubeChart
+    else modelMirrorRayTubeChart k
+  hdisj := by
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact absurd rfl hij
+    · show Disjoint ((modelBentRayChart k).toRayTubeChart.T) (modelMirrorRayTubeChart k).T
+      rw [show (modelBentRayChart k).toRayTubeChart.T = HalfSpace k from modelBentRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx
+      change x.1 ≤ -1 at hx'
+      linarith
+    · show Disjoint (modelMirrorRayTubeChart k).T ((modelBentRayChart k).toRayTubeChart.T)
+      rw [show (modelBentRayChart k).toRayTubeChart.T = HalfSpace k from modelBentRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      change x.1 ≤ -1 at hx
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx'
+      linarith
+    · exact absurd rfl hij
+  hlf := locallyFinite_of_finite _
+
+/-- The bent two-tube family's push-off conclusion. -/
+theorem modelTwoTubeBent_pushoff (k : ℕ) [NeZero k] :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (⋃ i, ((modelTwoTubeBentFamily k).chart i).toTubeChart.D) :=
+  (modelTwoTubeBentFamily k).toGlobalIsotopy
+
+/-- The bent two-tube family's companion conclusion. -/
+theorem modelTwoTubeBent_companion (k : ℕ) [NeZero k] :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, ((modelTwoTubeBentFamily k).chart i).toTubeChart.D))
+        (⋃ i, ((modelTwoTubeBentFamily k).chart i).toTubeChart.D) :=
+  (modelTwoTubeBentFamily k).toHomeomorphismCompanion
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
