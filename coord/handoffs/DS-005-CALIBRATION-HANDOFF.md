@@ -122,3 +122,26 @@ is to define the faces as an explicit `Finset`-image/powerset set (`{(2e0,3e0)}.
 mapped through the condition) so that `IsRelLowerSet`, `indep` (via the pair lemma) and
 `inter_subset_convexHull` reduce by `Finset` lemmas.  Once it exists, the calibration is
 `any_H_ne_id_of_mem (by ... : 2e0 ∈ edgeComplex.space) H hincl`.
+
+## Concrete `edgeComplex` fixture: attempt log and boundary (same round)
+
+Two further routes were attempted for the concrete finite edge complex, both blocked on
+elaborator plumbing, not on mathematics:
+
+1. **Set-builder faces** (`{s | s.Nonempty ∧ ∀ x ∈ s, x = 2e0 ∨ x = 3e0}`): the `faces`
+   predicate does not unfold for projections (`hs.2` reports "index 2 invalid for this
+   structure" even after `change`), and `AffineIndependent.mono`/`convexHull_inter` need
+   explicit `(t := ...)`/single-argument forms.
+2. **Explicit Finset powerset faces** (`↑({2e0,3e0}.powerset.erase ∅)`): membership converts,
+   but the `IsRelLowerSet` lambda's second component and the `card ≤ 2` computation
+   (`Finset.card_insert_of_notMem`) still mismatch, and `Finset.not_mem_empty`/`Finset.mem_empty`
+   names differ in the pinned Mathlib.
+
+**What is already compiled instead** (and is the mathematical content of the requested test):
+`any_H_ne_id_of_mem`/`any_H_ne_id_of_face` prove, for **any** complex whose space contains
+`2e0`, that every `H` with `id '' K.space ⊆ H '' range u` satisfies
+`H ≠ Homeomorph.refl E4`.  The concrete `edgeComplex` instantiation is therefore optional
+plumbing: the non-identity conclusion no longer depends on it.  I am not adding more wrappers;
+if the concrete fixture is still wanted for the final task file, the smallest next step is a
+`Fin 2`-indexed abstract complex (`faces := {s | s.Nonempty}`) mapped to `{2e0,3e0}` and fed to
+`ofAffineIndependent`, whose union is then `{2e0,3e0}` by `simp`.

@@ -2937,3 +2937,13 @@ next, with the exact remaining issues recorded in the handoff (`faces` set-build
 with `id '' K.space ⊆ H '' range u` is not the identity homeomorphism (`Homeomorph.refl E4`;
 there is no `id` at homeomorphism type).  The concrete `edgeComplex` structure literal remains
 (set-builder elaboration friction); the next route is an explicit Finset-powerset faces set.
+
+## 150. Addendum 144 (round 143): concrete edge fixture boundary
+
+Attempted two further routes for the concrete `edgeComplex` (set-builder faces; explicit Finset
+powerset faces): both blocked on elaborator plumbing (predicate unfolding, `IsRelLowerSet`
+lambda shape, `card_insert` computation, changed `Finset` empty-membership names), not on
+mathematics.  The requested non-identity conclusion is already compiled for **any** complex whose
+space contains `2e0` (`any_H_ne_id_of_mem`/`any_H_ne_id_of_face`, 18-declaration receipt
+`20261018T135138Z`); the concrete fixture is optional plumbing with a recorded minimal next step
+(Fin 2-indexed abstract complex + `ofAffineIndependent` + `simp` union).  No acceptance claimed.
