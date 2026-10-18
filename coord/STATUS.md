@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:42:36.159847+00:00
+Updated: 2026-10-18T05:49:10.543318+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -43,8 +43,9 @@ CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d48191
 Human escalation reports:
 External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
 External reservation claude-cl003-new-compact-submission: HANDED_OFF — Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.
-External reservation CX101-GRID-INCOMING: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; nonauthor Codex review now PASS; reciprocal acceptance separate.
-External reservation CX101-INCOMING-EXTENSION: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; root nonauthor fresh review in progress.
-External reservation CX101-FIXED-COVER: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.
-External reservation CX101-SUBORDINATE-GRID: AWAITING_HANDOFF — Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.
+External reservation CX101-GRID-INCOMING: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-INCOMING-EXTENSION: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-FIXED-COVER: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-MODEL-ASSEMBLY: AWAITING_HANDOFF — Actual exclusive finite-grid model extension implementation; no overlapping automatic claims.
 - None.

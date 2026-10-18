@@ -277069,11 +277069,11 @@
       "status": "AVAILABLE",
       "reason": "Authenticated model probe passed",
       "capability": {
-        "available": false,
-        "auth_method": "unknown",
-        "subscription": "unknown",
+        "available": true,
+        "auth_method": "claude_subscription",
+        "subscription": "max",
         "model_probe_required": true,
-        "reason": "subscription_login_not_confirmed"
+        "reason": "subscription_login_present_model_and_quota_unverified"
       },
       "checked_at": "2026-10-18T04:18:57.952955+00:00",
       "model_receipt": {
@@ -277122,7 +277122,8 @@
         ],
         "transcript_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/recovery-probes/background-opus-20261018/run/stdout.log",
         "transcript_sha256": "81951ad5ca3ea793ec0ef2bfd7815c45a3be6c113ea8fcba9333a93152fa3313"
-      }
+      },
+      "capability_observed_at": "2026-10-18T04:48:43.651934+00:00"
     }
   },
   "events": [
@@ -277780,6 +277781,24 @@
       "job": "PRE-CX001-BUNDLE-proof-5a372c33c1",
       "agent": "codex",
       "job_kind": "proof"
+    },
+    {
+      "at": "2026-10-18T05:49:10.318648+00:00",
+      "kind": "worker_capability_reconciled_from_real_model_receipt",
+      "agent": "claude",
+      "previous": {
+        "available": false,
+        "auth_method": "unknown",
+        "subscription": "unknown",
+        "model_probe_required": true,
+        "reason": "subscription_login_not_confirmed"
+      },
+      "observed_at": "2026-10-18T04:48:43.651934+00:00"
+    },
+    {
+      "at": "2026-10-18T05:49:10.394144+00:00",
+      "kind": "codex_producer_commits_handed_off",
+      "proof_sha": "2d8abc9b1c63e889fbca6ce9317aebfaa63825f7"
     }
   ],
   "milestones": [
@@ -277952,7 +277971,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:42:35.167708+00:00",
+  "updated_at": "2026-10-18T05:49:10.394191+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -278124,7 +278143,7 @@
       "source_commit": "acac36c1a1b4d36fc4bcbfbee13e86e10f2c8163"
     },
     "CX101-GRID-INCOMING": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "owner": "codex",
       "transport": "manual_codex_subagent",
       "task_ids": [
@@ -278133,11 +278152,12 @@
       "allowed_paths": [
         "research/git_codex/cubical_grid_incoming/"
       ],
-      "reason": "Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; nonauthor Codex review now PASS; reciprocal acceptance separate.",
-      "at": "2026-10-18T05:42:17.146226+00:00"
+      "reason": "Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.",
+      "at": "2026-10-18T05:42:17.146226+00:00",
+      "proof_sha": "2d8abc9b1c63e889fbca6ce9317aebfaa63825f7"
     },
     "CX101-INCOMING-EXTENSION": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "owner": "codex",
       "transport": "manual_codex_subagent",
       "task_ids": [
@@ -278146,11 +278166,12 @@
       "allowed_paths": [
         "research/git_codex/fixed_chart_incoming_extension/"
       ],
-      "reason": "Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; root nonauthor fresh review in progress.",
-      "at": "2026-10-18T05:42:17.146755+00:00"
+      "reason": "Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.",
+      "at": "2026-10-18T05:42:17.146755+00:00",
+      "proof_sha": "2d8abc9b1c63e889fbca6ce9317aebfaa63825f7"
     },
     "CX101-FIXED-COVER": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "owner": "codex",
       "transport": "manual_codex_subagent",
       "task_ids": [
@@ -278159,11 +278180,12 @@
       "allowed_paths": [
         "research/git_codex/finite_fixed_factorization_cover/"
       ],
-      "reason": "Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.",
-      "at": "2026-10-18T05:42:17.146937+00:00"
+      "reason": "Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.",
+      "at": "2026-10-18T05:42:17.146937+00:00",
+      "proof_sha": "2d8abc9b1c63e889fbca6ce9317aebfaa63825f7"
     },
     "CX101-SUBORDINATE-GRID": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "owner": "codex",
       "transport": "manual_codex_subagent",
       "task_ids": [
@@ -278172,8 +278194,22 @@
       "allowed_paths": [
         "research/git_codex/subordinate_cubical_grid/"
       ],
-      "reason": "Independent active Codex proof/evidence task; automatic duplicate assignment prohibited. Author PASS; independent Codex review in progress.",
-      "at": "2026-10-18T05:42:17.147212+00:00"
+      "reason": "Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.",
+      "at": "2026-10-18T05:42:17.147212+00:00",
+      "proof_sha": "2d8abc9b1c63e889fbca6ce9317aebfaa63825f7"
+    },
+    "CX101-MODEL-ASSEMBLY": {
+      "status": "AWAITING_HANDOFF",
+      "owner": "codex",
+      "transport": "manual_codex_subagent",
+      "task_ids": [
+        "CX101-MODEL-ASSEMBLY"
+      ],
+      "allowed_paths": [
+        "research/git_codex/finite_grid_handle_assembly/"
+      ],
+      "reason": "Actual exclusive finite-grid model extension implementation; no overlapping automatic claims.",
+      "at": "2026-10-18T05:49:10.318427+00:00"
     }
   },
   "recovery": {
