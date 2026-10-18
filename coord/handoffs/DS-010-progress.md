@@ -73,3 +73,19 @@ author audit **14 owned declarations**, standard three axioms, receipt
 
 Next: the singleton-target induction over `Finset` using DS-005, then the bounded-ball shrink and
 the terminal theorem with the calibration.
+
+## Round 10 update: singleton-target induction compiled
+
+`chartCellAtZero` (cell with `u 0 = x`, via translation) and
+`exists_cell_containing_finset` (the **Finset induction**) are proved: official compile, author
+audit **18 owned declarations**, standard three axioms, receipt
+`coord/milestones/DS-010-INDUCTION/20261018T162659Z`.
+
+Step (insert `s` into `S`): with the inductive cell `u` containing `S ∪ {a}`, apply DS-005 with
+`B := S ∪ {a}` (compact, fixed), `j := chartCellAtZero s` and `K := singleVertexComplex 0`; the
+engulfing gives `{s} ⊆ H '' range u`, and `H ∘ u` is the new cell (old points fixed by `H`, the new
+point supplied by the engulfing).  The witness construction uses `u`-preimages of the engulfed
+points, with `H` fixing the old ones.
+
+Remaining: the bounded-ball shrink (`u ∘ ball parametrisation`, closure inside the compact
+`u '' closedBall 0 R`) and the terminal theorem with the `M = E4, a = 0, S = {2e₀}` calibration.

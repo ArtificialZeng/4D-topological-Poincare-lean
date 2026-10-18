@@ -158,4 +158,66 @@ theorem chartCellAt {M : Type*} [MetricSpace M] [ChartedSpace E4 M] (x : M) :
   refine ⟨0, ?_⟩
   simp [u, b, Homeomorph.coe_unitBall_apply_zero, φ.left_inv hx_src]
 
+
+/-- A chart cell through a point with the parametrisation sending `0` to the point. -/
+theorem chartCellAtZero {M : Type*} [MetricSpace M] [ChartedSpace E4 M] (x : M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧ u 0 = x := by
+  obtain ⟨u, hu, z₀, hz⟩ := chartCellAt x
+  refine ⟨u ∘ (⇑(Homeomorph.addLeft z₀)), ?_, ?_⟩
+  · exact hu.comp (Homeomorph.addLeft z₀).isOpenEmbedding
+  · simp [hz]
+
+/-- **The singleton-target induction**: one cell through any finite set and an anchor. -/
+theorem exists_cell_containing_finset {M : Type*} [MetricSpace M] [ChartedSpace E4 M]
+    [ContractibleSpace M] (a : M) (S : Finset M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧ ((S : Set M) ∪ {a}) ⊆ Set.range u := by
+  classical
+  induction S using Finset.induction with
+  | empty =>
+      obtain ⟨u, hu, hu0⟩ := chartCellAtZero a
+      refine ⟨u, hu, ?_⟩
+      intro y hy
+      rcases hy with hy | hy
+      · exact absurd hy (by simp)
+      · rw [Set.mem_singleton_iff] at hy
+        subst hy
+        exact ⟨0, hu0⟩
+  | insert s S hs ih =>
+      obtain ⟨u, hu, hsub⟩ := ih
+      obtain ⟨j, hj, hj0⟩ := chartCellAtZero s
+      let K : Geometry.SimplicialComplex ℝ E4 := singleVertexComplex 0
+      have hK : K.faces.Finite := singleVertexComplex_faces_finite 0
+      have hdim : ∀ t ∈ K.faces, t.card ≤ 2 := singleVertexComplex_dim 0
+      have hKspace : K.space = {0} := singleVertexComplex_space 0
+      let B : Set M := (S : Set M) ∪ {a}
+      have hB : IsCompact B := (S.finite_toSet.union (Set.finite_singleton a)).isCompact
+      have hBU : B ⊆ Set.range u := hsub
+      obtain ⟨H, hHfix, hHengulf, -⟩ :=
+        DSCellEngulfing.exists_contractible_cell_engulfing_retaining_compact
+          (u := u) (j := j) hu hj hB hBU K hK hdim
+      have hs_in : s ∈ H '' Set.range u := by
+        have hmem : j 0 ∈ j '' K.space := by
+          refine ⟨0, ?_, rfl⟩
+          rw [hKspace]
+          exact Set.mem_singleton_iff.mpr rfl
+        have := hHengulf hmem
+        simpa [hj0] using this
+      refine ⟨⇑H ∘ u, H.isOpenEmbedding.comp hu, ?_⟩
+      intro y hy
+      rw [Finset.coe_insert] at hy
+      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+      rcases hy with (hy | hy) | hy
+      · -- the new point s
+        subst hy
+        obtain ⟨z, hzr, hz⟩ := hs_in
+        obtain ⟨x, hx⟩ := hzr
+        exact ⟨x, by rw [Function.comp_apply, hx]; exact hz⟩
+      · -- an old point of S
+        obtain ⟨x, hx⟩ := hsub (Or.inl hy)
+        exact ⟨x, by rw [Function.comp_apply, hx]; exact hHfix y (Or.inl hy)⟩
+      · -- the anchor a
+        rw [hy]
+        obtain ⟨x, hx⟩ := hsub (Or.inr (Set.mem_singleton_iff.mpr rfl))
+        exact ⟨x, by rw [Function.comp_apply, hx]; exact hHfix a (Or.inr rfl)⟩
+
 end DSFinitePointCell
