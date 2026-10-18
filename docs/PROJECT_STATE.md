@@ -23,7 +23,7 @@ Official pinned Lean: 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`;
 | Two-stage extension | Same original special data produce two regular stages, development compile only | Fresh/all-owned and peer review; then whole-time consumer, arbitrary-germ/full B |
 | Proper handles | Actual shared-critical-value finite full-face adjunction onto entire original upper; peer/root accepted | Distinct-value iteration, boundary-critical crossing, infinite proper assembly/cancellation |
 | Casson | Finite cancellation/infinite corrected quotient/zero-framing/source normalization have actual accepted subresults | Whole retained-torus and generator-compatible ambient recognition; design and controlled towers |
-| Smoothing | Microbundle and bundle foundations, C producer, conditional S reductions | Genuine Kister–Mazur and/or remaining route inputs; general relative handle lifting and open immersion/S2 |
+| Smoothing | Actual puncture tangent-germ triviality and formal seed proved (Milnor route), C producer, conditional realization consumer | General relative handle lifting and actual open immersion/S2; tangent triviality is already discharged on the current route |
 | DET and standardness | Local geometric and shrinking tools | Full §§5–8 geometry/shrinking, arbitrary Casson standardness, disk embedding and final §10 consumer |
 
 Detailed source provenance remains in `research/critical-path.json`, `research/parallel_codex/PROGRESS.json` and root receipts. Some old fields there are stale (e.g. C still labelled open, old framing statuses); the exact frozen signatures/receipts and this reconciled state take priority. Preserve historical records rather than silently rewriting their meaning.
