@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Two-tube inhabitant of the chart-level data (commit `PLACEHOLDER21`).**  The two disjoint half-space
+**Two-tube inhabitant of the chart-level data (commit `86ce4865`).**  The two disjoint half-space
 tubes `{s ≤ 0}` and `{s ≥ 1}` are compiled as `ChartFamilyData (ℝ × ℝ^k) k Bool`
 (`twoSlabChartFamilyData`), with the flip chart `(-s, x)` and the shift chart `(s - 1, x)`,
 the two discs, closedness, disc containment and matching, pairwise disjointness and (finite

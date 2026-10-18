@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`d617e627` (`TubeAssembly.lean` SHA256
-`61a92648ed3f657d9a88e353e2bfd2b84483a7c31d7634b7b72226d915e181cf`), **378 owned
-declarations** total (the 143 reviewed plus 235 added). The added proof commits are:
+`86ce4865` (`TubeAssembly.lean` SHA256
+`076bae3cb9f6621d90192b240aaaff1595ef43977452c58cd5e2cf51913df35f`), **411 owned
+declarations** total (the 143 reviewed plus 268 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -54,6 +54,7 @@ declarations** total (the 143 reviewed plus 235 added). The added proof commits 
 | `6dd9ca4f` | `TubeChartProducer`, `TubeChartProducer.toGlobalIsotopy`, `euclideanTubeChartProducer` (producer contract as a first-class type) |
 | `3fc88104` | `ChartFamilyData`, `ChartFamilyData.toProducer` (chart-level producer data) |
 | `d617e627` | `euclideanChartFamilyData`, `euclidean_p309_via_chartFamily` (Euclidean inhabitant of the chart-level data and its end-to-end instance) |
+| `86ce4865` | `twoSlabChartFamilyData`, `twoSlab_p309_via_chartFamily` (two-tube inhabitant of the chart-level data and its end-to-end instance) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -113,8 +114,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 378 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T111733Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 411 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

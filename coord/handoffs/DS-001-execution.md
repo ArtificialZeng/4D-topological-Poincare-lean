@@ -1451,3 +1451,20 @@ explicitly unclaimed.
 
 No new Lean and no DS-001 proof change this round; the DS-001 mathematical state is unchanged
 (378 owned declarations at proof HEAD `d617e627`).
+
+## 51. Addendum 45 (round 45): two-tube inhabitant of the chart-level data
+
+Commit **`86ce4865`** adds `twoSlabChartFamilyData : ChartFamilyData (ℝ × ℝ^k) k Bool`: the
+two disjoint half-space tubes `{s ≤ 0}` and `{s ≥ 1}`, with the flip chart `(-s, x)` and the
+shift chart `(s - 1, x)`, both discs, closedness, disc containment and matching, pairwise
+disjointness (`{s ≤ 0} ∩ {s ≥ 1} = ∅`) and (finite index) local finiteness proved, plus
+`twoSlab_p309_via_chartFamily`, the chart-level path on it. The chart-level producer contract
+is therefore non-vacuous with **more than one tube**.
+
+Records (`DS-001-REVIEW-REQUEST.md`, `DS-001-FINAL-HANDOFF.md`) updated to proof HEAD
+`86ce4865` (source SHA256
+`076bae3cb9f6621d90192b240aaaff1595ef43977452c58cd5e2cf51913df35f`, **411** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111733Z/`).
+
+The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
+(L4-b general position + L4-c′ locally flat charts and discs).
