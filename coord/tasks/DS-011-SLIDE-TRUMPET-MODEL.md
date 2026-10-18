@@ -323,3 +323,17 @@ Receipt `DS-011-RAMP7/20261018T170346Z` (21 declarations, standard three axioms)
 With `pl_continuous` the ramp's surjectivity is the identity outside `[mm, e]` plus the intermediate
 value theorem inside; the remaining piece for `∃ f : ℝ ≃o ℝ` is strict monotonicity (positive
 slopes), then `StrictMono.orderIsoOfSurjective`.
+
+## Ramp: surjectivity and piece formulas (round 53)
+
+Receipt `DS-011-RAMP9/20261018T170439Z` (31 declarations, standard three axioms):
+
+* **`pl_surjective`**: identity outside `[mm, e]`, the intermediate value theorem on `[mm, e]`
+  (`intermediate_value_Icc` with `pl_continuous`);
+* **`pl_of_mem_Icc₁`** (`mm ≤ x ≤ dd`: the middle-left line) and **`pl_of_mem_Icc₂`**
+  (`dd ≤ x ≤ e`: the middle-right line), both with the boundary case handled (at `x = mm` the first
+  piece applies; at `x = dd` the middle-left formula already gives `bb`).
+
+Now only **strict monotonicity** remains for `∃ f : ℝ ≃o ℝ`: case analysis with the four branch
+formulas (`pl_of_le_mm`, `pl_of_mem_Icc₁`, `pl_of_mem_Icc₂`, `pl_of_e_le`) and the positive slopes
+`mm < bb`, `bb < e`.

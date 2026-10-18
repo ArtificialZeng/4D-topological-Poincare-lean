@@ -122,4 +122,51 @@ theorem pl_continuous {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e) :
   unfold plClosed
   fun_prop
 
+
+/-- The ramp is surjective (identity outside, the intermediate value theorem inside). -/
+theorem pl_surjective {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e)
+    (hmm : mm < bb) (hbb : bb < e) :
+    Function.Surjective (pl mm e dd bb) := by
+  intro y
+  by_cases hy1 : y ≤ mm
+  · exact ⟨y, pl_of_le_mm hy1⟩
+  · by_cases hy2 : e ≤ y
+    · exact ⟨y, pl_of_e_le hmd hde hy2⟩
+    · push_neg at hy1 hy2
+      have hle1 : pl mm e dd bb mm ≤ y := by
+        rw [pl_of_le_mm le_rfl]
+        linarith
+      have hle2 : y ≤ pl mm e dd bb e := by
+        rw [pl_of_e_le hmd hde le_rfl]
+        linarith
+      have hcont : ContinuousOn (pl mm e dd bb) (Icc mm e) :=
+        (pl_continuous hmd hde).continuousOn
+      obtain ⟨x, hx, hxy⟩ :=
+        intermediate_value_Icc (le_of_lt (lt_trans hmd hde)) hcont ⟨hle1, hle2⟩
+      exact ⟨x, hxy⟩
+
+
+/-- The middle-left linear piece. -/
+theorem pl_of_mem_Icc₁ {mm e dd bb x : ℝ} (hmd : mm < dd) (h1 : mm ≤ x) (h2 : x ≤ dd) :
+    pl mm e dd bb x = mm + (bb - mm) * (x - mm) / (dd - mm) := by
+  rcases eq_or_lt_of_le h1 with rfl | hlt
+  · rw [pl_of_le_mm le_rfl]
+    field_simp
+    ring
+  · have h1' : ¬ x ≤ mm := not_le.mpr hlt
+    simp only [pl, if_neg h1', if_pos h2]
+
+/-- The middle-right linear piece. -/
+theorem pl_of_mem_Icc₂ {mm e dd bb x : ℝ} (hmd : mm < dd) (hde : dd < e)
+    (h1 : dd ≤ x) (h2 : x ≤ e) :
+    pl mm e dd bb x = bb + (e - bb) * (x - dd) / (e - dd) := by
+  rcases eq_or_lt_of_le h1 with rfl | hlt
+  · -- x = dd: the middle-left formula at dd equals bb
+    rw [pl_of_mem_Icc₁ hmd (le_of_lt hmd) le_rfl]
+    field_simp
+    ring
+  · have h1' : ¬ x ≤ mm := by linarith
+    have h2' : ¬ x ≤ dd := not_le.mpr hlt
+    simp only [pl, if_neg h1', if_neg h2', if_pos h2]
+
 end DSTubeModel
