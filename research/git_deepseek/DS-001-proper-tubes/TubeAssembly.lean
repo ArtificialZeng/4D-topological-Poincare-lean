@@ -2994,6 +2994,92 @@ noncomputable def ChartFamilyData.toProducer
   hdisj := F.hdisj
   hlf := F.hlf
 
+/-- The Euclidean L1 tube as chart-level producer data (non-vacuity of `ChartFamilyData`). -/
+noncomputable def euclideanChartFamilyData
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    ChartFamilyData E k Unit := by
+  let φ : ↥(Set.univ : Set E) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) :=
+    (Homeomorph.Set.univ E).trans (halfspaceCoordinateAmbient hn hk p r)
+  let T : Set E := {x : E | ⟪x - p, n⟫_ℝ ≤ r}
+  have hTU : T ⊆ Set.univ := fun _ _ => Set.mem_univ _
+  have hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k := by
+    intro x
+    change (halfspaceCoordinateAmbient hn hk p r) x.1 ∈ HalfSpace k
+    exact (halfspaceCoordinateAmbient_mem hn hk p r x.1).mp x.2
+  have hcov : ∀ y : ↥(Set.univ : Set E), φ y ∈ HalfSpace k → (y : E) ∈ T := by
+    intro y hy
+    change (halfspaceCoordinateAmbient hn hk p r) y.1 ∈ HalfSpace k at hy
+    exact (halfspaceCoordinateAmbient_mem hn hk p r y.1).mpr hy
+  let e := halfspaceCoordinateOfChart φ hTU hT hcov
+  have hTclosed : IsClosed T := by
+    have hcont : Continuous (fun x : E => ⟪x - p, n⟫_ℝ) :=
+      continuous_inner.comp ((continuous_id.sub continuous_const).prodMk continuous_const)
+    exact isClosed_le hcont continuous_const
+  refine
+    { U := fun _ => Set.univ
+      hUopen := fun _ => isOpen_univ
+      φ := fun _ => φ
+      T := fun _ => T
+      hTU := fun _ => hTU
+      hTclosed := fun _ => hTclosed
+      hT := fun _ => hT
+      hcov := fun _ => hcov
+      D := fun _ => (halfspaceCoordinateAmbient hn hk p r) ⁻¹' modelDisc k
+      hDsub := ?_
+      hdisc := ?_
+      hdisj := ?_
+      hlf := ?_ }
+  · intro _ x hx
+    have h1 : (0 : ℝ) ≤ ((halfspaceCoordinateAmbient hn hk p r) x).1 := by
+      have := modelDisc_first_ge hx
+      linarith
+    exact (halfspaceCoordinateAmbient_mem hn hk p r x).mpr h1
+  · intro _
+    ext m
+    constructor
+    · rintro ⟨q, ⟨y, hyD, hyq⟩, hqm⟩
+      rw [← hqm, ← hyq]
+      change ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k
+      change (halfspaceCoordinateAmbient hn hk p r) y.1 ∈ modelDisc k
+      exact hyD
+    · intro hm
+      have hmH : (halfspaceCoordinateAmbient hn hk p r).symm m ∈ T := by
+        have h1 : (0 : ℝ) ≤ m.1 := by
+          have := modelDisc_first_ge hm
+          linarith
+        exact (halfspaceCoordinateAmbient_mem hn hk p r _).mpr (by
+          rw [(halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m]
+          exact h1)
+      let y : ↥T := ⟨(halfspaceCoordinateAmbient hn hk p r).symm m, hmH⟩
+      refine ⟨e y, ⟨y, ?_, rfl⟩, ?_⟩
+      · change (halfspaceCoordinateAmbient hn hk p r) y.1 ∈ modelDisc k
+        change (halfspaceCoordinateAmbient hn hk p r)
+          ((halfspaceCoordinateAmbient hn hk p r).symm m) ∈ modelDisc k
+        rw [(halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m]
+        exact hm
+      · change ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) = m
+        change ((halfspaceCoordinateAmbient hn hk p r) y.1) = m
+        change ((halfspaceCoordinateAmbient hn hk p r)
+          ((halfspaceCoordinateAmbient hn hk p r).symm m)) = m
+        exact (halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m
+  · intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+  · intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+
+/-- The p. 309 isotopy obtained through the **chart-level** path from the Euclidean L1 data:
+`ChartFamilyData → TubeChartProducer → toGlobalIsotopy`. -/
+theorem euclidean_p309_via_chartFamily
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    ∃ Ψ : C(unitInterval × E, E),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (⋃ i, (euclideanChartFamilyData hn hk p r).D i) :=
+  (euclideanChartFamilyData hn hk p r).toProducer.toGlobalIsotopy
+
 end EuclideanGeometry
 
 end Conjugation
