@@ -3777,3 +3777,14 @@ ingests my branch through its coordinator process, based on the committed handof
 DS-005/DS-006/DS-007, all accepted).  This explains why the DS-001 `AWAITING_HANDOFF` label can lag
 my handoff commit: it awaits the coordinator's ingestion, not an envelope I can add.  No action
 beyond the already-filed protocol-compliant handoff; recorded for the record.
+
+## 248. Addendum 242 (round 241): receipt-hash audit clarification
+
+I ran a naive audit comparing every historical receipt's recorded source hash against the *current*
+file: 62 of 517 distinct (path, hash) pairs match, 455 differ.  This is **expected and not
+corruption**: each receipt records the file *as it was at that receipt's time* (the files evolved
+across rounds), so older receipts naturally carry older hashes.  The correct invariants — verified
+at each final receipt — are that the current files match their **latest** receipts (e.g. DS-001
+`d14e6631…` matches `DS-001-FINAL`, the DS-007 accepted five match `7af09143`/`09f4a73f`, the
+DS-008 six-file scope matches `DS-008-SCOPE2`).  No action needed; recorded to prevent a future
+reader from misreading the naive audit.
