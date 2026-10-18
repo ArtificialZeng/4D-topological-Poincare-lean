@@ -1001,7 +1001,21 @@ theorem calibration_general :
   rw [this]
   nlinarith
 
+
+/-- **Coherence**: the arbitrary-`R` theorem at `R = 5/16` specializes to the core statement, so the
+two deliverables agree (no statement drift between them). -/
+theorem core_from_gen (q : ι → P0) (hinj : Function.Injective q)
+    (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, (q i) ∈ boundSet) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q i) : E4)‖ < bound) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite) :=
+  exists_ambient_radialization_gen bound bound_pos q hinj hLF hbound
+
 end DSTubeModel
+
 
 
 
