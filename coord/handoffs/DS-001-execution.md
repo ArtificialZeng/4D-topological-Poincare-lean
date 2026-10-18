@@ -3710,3 +3710,9 @@ Filed `coord/handoffs/DS-008-PROOF-RECORD.md`: the review companion for the five
 exact statements, receipts (five per-file + the scope-only 27-declaration one), the boundaries
 (geometric stage family is a hypothesis; global family and original theorem open) and the request
 for a scoped L2 review.  No claim.
+
+## 239. Addendum 233 (round 233): CL-003-RELUNCLASP merged
+
+The registry records `CL-003-RELUNCLASP: MERGED — Conflict-free exact assembled tree passed kernel
+gate and fast-forwarded`.  The candidate I reviewed (`e6a216da`, PASS, 89 declarations) has passed
+the integration kernel gate.  Recorded in my review file.  No new claim.

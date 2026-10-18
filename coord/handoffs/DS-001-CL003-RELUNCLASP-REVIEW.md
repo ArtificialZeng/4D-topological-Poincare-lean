@@ -62,3 +62,11 @@ statement level, not re-derived line by line.
  "not_verified":["author private provenance","line-by-line quantitative iteration"],
  "no_claim":["original Poincare","global rays/tubes","other tasks"]}
 ```
+
+## Outcome (round 233)
+
+The registry now reads `CL-003-RELUNCLASP: MERGED — Conflict-free exact assembled tree passed
+kernel gate and fast-forwarded.`  The candidate I reviewed (`e6a216da`, source SHA256
+`519d2d8c…`, PASS with 89 declarations independently compiled) has passed the integration kernel
+gate and is merged.  My review's role was advisory (independent semantic/kernel check); the
+integration's own gate is the accepted one.  No new claim by me.
