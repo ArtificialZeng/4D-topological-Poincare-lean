@@ -41,7 +41,7 @@ every datum (Addendum A).
 
 | step | content | toolbox | status |
 |---|---|---|---|
-| Step 1 | `α₁ : Y → Y/Wh` ABH (Addendum D) | absolute: `nearHomeomorphism_of_standardLevelStages` (LEVELUNCLASP) with design charts | criterion ready; design charts missing |
+| Step 1 | `α₁ : Y → Y/Wh` ABH (Addendum D) | `shrinksInside_of_localLevelStages` (local unclasping into the free middle third, `LocalLevelUnclasp.lean`) + `nearHomeomorphismRel_of_definingSequence`; alternatively the global `nearHomeomorphism_of_standardLevelStages` | model move done; design charts missing |
 | Lemma 8.1 | `α₁` ABH rel each `d`, so `α₁ d` is flat | `nearHomeomorphismRel_of_definingSequence` + `NearHomeomorphismRel.image_flatTwoCell` (FLATPERSIST); needs a **disk-fixing level-type move** (unclasp into the free middle third, contract towards the disk) | open: new local move, analogue of `RelUnclasp` for level-type stages |
 | Step 2 | `α₂` (images of disks): Theorem 7.2, null + flat | `theorem81_assembly` hypotheses `hnull₂`, `hflat₂`, `largeFiberValues_finite_of_nullFamily` | ready given Lemma 8.1 and nullity of the disks |
 | Step 3 | `α₃` (`Q_i`): star-like neighbourhoods via the mapping cylinder `M(S³ → d)`, Addendum C/E product structures, Corollary 7.1 transport (Stages 1–4) | `theorem81_assembly` `hstar₃`; Addenda C/E from the level move (Theorem 7.4) | open |
