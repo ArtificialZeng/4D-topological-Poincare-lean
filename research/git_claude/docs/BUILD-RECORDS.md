@@ -75,3 +75,19 @@
 - Unresolved: this is the unramified single-level (one Whitehead continuum) case. Open: the Cantor-level ramified
   datum (`2^k` charts per stage), threading disks in standard position, Step 3 (Addenda C/E), the CH-side datum, and
   the defining-sequence data for the quotient map. Not a theorem about Freedman's actual design or `CH_Q`.
+
+## 2026-10-19 UTC — WhiteheadChartStages.lean (one charted standard Whitehead decomposition: Step 1 and Lemma 8.1)
+
+- Source: `research/git_claude/shrinking/WhiteheadChartStages.lean` (177 lines, sha256 prefix `e3c1888c8710facd`). Dependencies:
+  WhiteheadStages (`d0fbb996`), DefiningSequenceCompact, DefiningSequence (merged library).
+- Command: author compile (`leancheck.sh`): exit 0, zero errors, zero warnings. `#print axioms`:
+  `shrinksInside_rel_chartStage`, `shrinksInside_chartStage₀`, `nearHomeomorphismRel_of_chartStage`,
+  `nearHomeomorphism_of_chartStage₀` depend only on `propext`, `Classical.choice`, `Quot.sound`.
+- Theorems: for any metric `X` and chart `e : Ambient ⇀ X` with `solidTorus 2 ⊆ e.source`:
+  `shrinksInside_rel_chartStage : ShrinksInside (chartStage e) (e '' (relPlane ∩ solidTorus 2))`; with
+  `solidTorus 1 ⊆ e.source`: `shrinksInside_chartStage₀ : ShrinksInside (chartStage₀ e) ∅`. For compact metric
+  `X`, `Y` and a continuous surjection `f` whose nondegenerate fibres are the components of `⋂ chartStage e k`
+  (hypotheses of `definingSequenceData_of_nested`): `nearHomeomorphismRel_of_chartStage` (relative to the plane
+  disk) and `nearHomeomorphism_of_chartStage₀`.
+- Unresolved: the decomposition map `f` is a hypothesis (its fibre conditions are to be discharged by its
+  constructor); the full design (Cantor levels, ramification, ± clasps) and the threading-disk family are next.
