@@ -51,8 +51,11 @@ def safe_relative(p):
     v=Path(p)
     return bool(p) and not v.is_absolute() and '..' not in v.parts and '.git' not in v.parts
 def overlaps(a,b):
-    return any(x.rstrip('/')==y.rstrip('/') or x.startswith(y.rstrip('/')+'/') or
-               y.startswith(x.rstrip('/')+'/') for x in a for y in b)
+    def normalized(p):
+        p=p.rstrip('/')
+        return p[:-3].rstrip('/') if p.endswith('/**') else p
+    return any(x==y or x.startswith(y+'/') or y.startswith(x+'/')
+               for x in map(normalized,a) for y in map(normalized,b))
 def transition(task,target,reason):
     old=task['state']
     if target not in EDGES.get(old,set()): raise ValueError(f'illegal state transition {old} -> {target}')
@@ -304,6 +307,8 @@ class Engine:
                'Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.',
                'CLI logs (local only): '+str(self.runtime),
                '','Human escalation reports:']
+        for ident,lease in self.state.get('external_reservations',{}).items():
+            rows.append(f"External reservation {ident}: {lease.get('status')} — {lease.get('reason','')}")
         rows += [f"- {r['category']}: {r['subject']} — {r['detail']}" for r in self.state['human_reports'] if r['status']=='OPEN'] or ['- None.']
         (self.root/'coord/STATUS.md').write_text('\n'.join(rows)+'\n')
     def _task_schema(self,t,registration=True):
@@ -366,6 +371,19 @@ class Engine:
     def worker_available(self,a):
         return self.state['workers'].get(a,{}).get('status')=='AVAILABLE'
     def busy(self,a): return any(j.get('agent')==a for j in self.state['jobs'].values())
+    def task_dispatch_allowed(self,t):
+        """Recovery allowlist and observed Desktop reservations fail closed.
+
+        An external reservation is not an invented Desktop claim or proof.
+        It conservatively excludes tasks/files until a formal Git handoff.
+        """
+        recovery=self.cfg.get('recovery_task_ids')
+        if recovery is not None and t['id'] not in recovery: return False
+        for lease in self.state.get('external_reservations',{}).values():
+            if lease.get('status')!='AWAITING_HANDOFF': continue
+            if t['id'] in lease.get('task_ids',[]): return False
+            if overlaps(t['allowed_paths'],lease.get('allowed_paths',[])): return False
+        return True
     def quota_ok(self,a):
         day=now()[:10]; return self.state['daily_calls'].get(day,{}).get(a,0)<self.cfg['daily_calls_per_worker']
     def prepare_worktree(self,a,task,kind):
@@ -437,6 +455,7 @@ such as AllOwned.lean AFTER the new proof modules that they import. Do not use a
 Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,ensure_ascii=False)
     def launch(self,t,kind,a):
         if not self.claiming_allowed(): return False
+        if not self.task_dispatch_allowed(t): return False
         if self.busy(a) or not self.quota_ok(a): return False
         if len(self.state['jobs'])>=self.cfg['max_concurrency']: return False
         for j in self.state['jobs'].values():
@@ -497,7 +516,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
             r=json.loads(result.read_text());t=self.state['tasks'][j['task']]
             del self.state['jobs'][jid];self.changed=True
             cls=r.get('classification','error')
-            if cls in {'auth','quota','permission','model','authentication','authentication_required','quota_exhausted','permission_denied','model_unavailable'}:
+            if cls in {'auth','quota','permission','model','authentication','authentication_required','quota_exhausted','permission_denied','model_unavailable','billing_required'}:
                 self.state['workers'][j['agent']]['status']='PAUSED'
                 self.state['workers'][j['agent']]['reason']=cls
                 self.failure(t,j['kind'],'Worker paused: '+cls,cls);continue
@@ -653,6 +672,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         self.save()
         if not self.claiming_allowed(): self.save();return
         for t in list(self.state['tasks'].values()):
+            if not self.task_dispatch_allowed(t): continue
             if any(j['task']==t['id'] for j in self.state['jobs'].values()): continue
             if t['state']=='SUBMITTED': a='claude' if t['owner']=='codex' else 'codex';kind='review'
             elif t['state']=='READY' and self.ready(t): a=t['owner'];kind='diagnostic' if t.get('diagnostic_only') else 'proof'
@@ -672,9 +692,19 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         ingest(self)
 
 def run_job(engine,jid):
-    from .workers import build_command,run_bounded,capability_probe
+    from .workers import build_command,run_bounded,capability_probe,worker_environment
     if not ID.fullmatch(jid): raise ValueError('unsafe job id')
     out=engine.runtime/'jobs'/jid;j=json.loads((out/'job.json').read_text())
+    # Jobs are published atomically before spawn. A Desktop lease, expired job,
+    # or already completed transcript cannot be replayed as a CLI invocation.
+    active=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
+    if (not active or any(active.get(k)!=j.get(k) for k in
+            ('id','task','agent','kind','cwd','out','candidate_sha','start_head','transport'))
+            or j.get('transport','cli')!='cli' or (out/'result.json').exists()
+            or j.get('deadline',0)<=time.time()
+            or Path(j['out']).resolve()!=out.resolve()
+            or Path(j['cwd']).resolve()!=Path(engine.cfg['agents'][j['agent']]['worktree']).resolve()):
+        raise ValueError('No live matching CLI lease; Desktop and finished jobs cannot be replayed')
     # A lifetime lock, distinct from scheduler transitions, survives scheduler restarts.
     with (engine.runtime/(j['agent']+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -685,7 +715,9 @@ def run_job(engine,jid):
             return
         final=out/'final.json'
         argv=build_command(j['agent'],engine.cfg,out/'prompt.txt',final,mode=j['kind'])
-        r=run_bounded(argv,j['cwd'],out,engine.cfg['worker_timeout_seconds'])
+        r=run_bounded(argv,j['cwd'],out,engine.cfg['worker_timeout_seconds'],
+                      env=worker_environment(j['agent'],engine.cfg))
+        r['authentication']=capability
         try:
             raw=final.read_text() if final.exists() else Path(r.get('stdout_path',out/'stdout.log')).read_text()
             r['answer']=parse_answer(raw)

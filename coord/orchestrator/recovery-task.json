@@ -1,0 +1,22 @@
+{
+  "id": "RECOVERY-PULLBACK",
+  "owner": "claude",
+  "state": "READY",
+  "spec_approved": true,
+  "dependencies": [],
+  "theorem_statement": "Canonical RegularFamily pullback along arbitrary continuous r, definitionally f.along r; exact pullback_eval and AgreeNear preservation as in the hash-bound contract. No added parameter assumptions.",
+  "exact_lean_statement": "variable {P P' M Q : Type*} [TopologicalSpace P] [TopologicalSpace P']\n  [TopologicalSpace M] [TopologicalSpace Q]\n\ndef pullback (f : LashofHandleContract.RegularFamily P M Q) (r : C(P', P)) :\n    LashofHandleContract.RegularFamily P' M Q\n\n@[simp] theorem pullback_eval\n    (f : LashofHandleContract.RegularFamily P M Q) (r : C(P', P)) (p : P') (x : M) :\n    (pullback f r).eval (p, x) = f.eval (r p, x)\n\n-- For arbitrary spaces E and Q, the SAME common open attaching germ is retained.\ntheorem agreeNear_pullback\n    {P P' E Q : Type*} [TopologicalSpace P] [TopologicalSpace P']\n    [TopologicalSpace E] [TopologicalSpace Q]\n    {A : Set E} {U V : TopologicalSpace.Opens E}\n    (f : LashofHandleContract.RegularFamily P U Q)\n    (g : LashofHandleContract.RegularFamily P V Q)\n    (hfg : LashofHandleContract.AgreeNear A f.eval g.eval) (r : C(P', P)) :\n    LashofHandleContract.AgreeNear A (pullback f r).eval (pullback g r).eval\n",
+  "mathematical_source": "Lashof Aarhus 1970 pp.310–311 (regular families); elementary pullback topology; existing attributed flat ParameterBaseChange proof ported to canonical identities.",
+  "allowed_paths": [
+    "research/cli_recovery/parameter_pullback/",
+    "coord/milestones/RECOVERY-PULLBACK/",
+    "coord/handoffs/RECOVERY-PULLBACK.md"
+  ],
+  "sources": [
+    "research/cli_recovery/parameter_pullback/CanonicalParameterPullback.lean"
+  ],
+  "contract": "coord/tasks/RECOVERY-PULLBACK.md",
+  "contract_sha256": "4ec15d82559ec1a03ab5af9e143efb8b6b836dda263eae03e50fd095874616c0",
+  "milestone_level": "L1",
+  "next_step": "Independent Claude CLI proof; Codex has checked this isolated specification. Claude may report disagreement without changing the target."
+}

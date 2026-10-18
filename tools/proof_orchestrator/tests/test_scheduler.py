@@ -28,6 +28,21 @@ class SchedulerTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.e.add_task(task())
         x=task('C',state='BLOCKED');x['dependencies']=['C']
         with self.assertRaises(ValueError): self.e.add_task(x)
+    def test_recovery_allowlist_and_external_desktop_reservation(self):
+        self.e.cfg['recovery_task_ids']=['ISOLATED']
+        self.assertFalse(self.e.task_dispatch_allowed(task('OLD')))
+        self.assertTrue(self.e.task_dispatch_allowed(task('ISOLATED')))
+        self.e.state['external_reservations']={'desktop':{
+            'status':'AWAITING_HANDOFF','task_ids':['ISOLATED'],'allowed_paths':[]}}
+        self.assertFalse(self.e.task_dispatch_allowed(task('ISOLATED')))
+        self.e.state['external_reservations']['desktop']['task_ids']=[]
+        self.e.state['external_reservations']['desktop']['allowed_paths']=['research/fixture/']
+        self.assertFalse(self.e.task_dispatch_allowed(task('ISOLATED')))
+        self.e.state['external_reservations']['desktop']['allowed_paths']=['research/fixture/**']
+        child=task('ISOLATED');child['allowed_paths']=['research/fixture/sub/Proof.lean']
+        self.assertFalse(self.e.task_dispatch_allowed(child))
+        self.e.state['external_reservations']['desktop']['status']='HANDED_OFF'
+        self.assertTrue(self.e.task_dispatch_allowed(task('ISOLATED')))
     def test_idle_tick_never_calls_model(self):
         with patch.object(self.e,'preflight'),patch.object(self.e,'save'),patch.object(self.e,'launch') as launch:
             self.e.tick();launch.assert_not_called()

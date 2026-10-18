@@ -85,11 +85,14 @@ def main():
         elif a.command=='desktop-claim':
             # Explicit external pull transport; never starts or operates Desktop.
             e.preflight()
+            if e.cfg.get('desktop_auto_claims_enabled',True) is False:
+                print(json.dumps({'status':'NO_TASK','reason':'CLI is the automatic transport; existing Desktop work awaits its own handoff'}));return
             if e.busy('claude'): print(json.dumps({'status':'BUSY'}));return
             if len(e.state['jobs'])>=e.cfg['max_concurrency']: print(json.dumps({'status':'BUSY'}));return
             if not e.claiming_allowed() or not e.quota_ok('claude'): print(json.dumps({'status':'NO_TASK'}));return
             import uuid
             for t in e.state['tasks'].values():
+                if not e.task_dispatch_allowed(t): continue
                 kind='review' if t['state']=='SUBMITTED' and t['owner']=='codex' else 'proof' if t['state']=='READY' and t['owner']=='claude' else None
                 if not kind: continue
                 from proof_orchestrator.core import overlaps

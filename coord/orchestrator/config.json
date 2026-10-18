@@ -15,7 +15,16 @@
       "effort": "max",
       "worktree": "/Users/zeng/Lean4D-worktrees/auto-claude",
       "branch": "auto/claude",
-      "transport": "cli_when_subscription_authenticated_otherwise_desktop_pull"
+      "transport": "cli",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:7897",
+        "HTTPS_PROXY": "http://127.0.0.1:7897",
+        "http_proxy": "http://127.0.0.1:7897",
+        "https_proxy": "http://127.0.0.1:7897",
+        "ALL_PROXY": "",
+        "all_proxy": ""
+      },
+      "require_explicit_proxy": true
     }
   },
   "max_concurrency": 2,
@@ -29,5 +38,9 @@
   "desktop_notifications": true,
   "no_api_billing": true,
   "no_public_push": true,
-  "poll_seconds": 60
+  "poll_seconds": 60,
+  "desktop_auto_claims_enabled": false,
+  "recovery_task_ids": [
+    "RECOVERY-PULLBACK"
+  ]
 }
