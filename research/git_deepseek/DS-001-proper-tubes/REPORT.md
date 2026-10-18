@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Full p. 309 reduction (commit `PLACEHOLDER`).** The exact producer contract is now a Lean
+structure, `TubeFamilyData`: a locally finite pairwise disjoint family of closed tubes with
+prescribed discs, tube homeomorphisms `e i : T i ≃ₜ H^k`, disc matching
+`e i '' (T i ∩ D i) = modelDisc`, interior matching and boundary-collar matching. The theorem
+`lashof_p309_reduction` consumes exactly this datum plus the (proved) model-push properties
+and produces the global isotopy through open embeddings whose time-one image misses
+`⋃ i, D i`. This is the whole p. 309 step as one conditional theorem: the only remaining
+input is an inhabitant of `TubeFamilyData`, i.e., the p. 308 geometry. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102808Z/` (120 owned declarations including
+structure projections, same axiom result).
+
 **Model-input interface closed (commit `65decf59`).** The conjugation's fixed-collar threshold was
 `< 1/2`, but the concrete axial compression only fixes `p.1 ≤ 1/4`; the threshold is now
 `< 1/4` throughout the conjugation lemmas, which is exactly what the model push supplies.

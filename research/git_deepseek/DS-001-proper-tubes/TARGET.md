@@ -341,7 +341,19 @@ the multi-tube compiled witness is `LashofTubeAssembly.exists_two_tube_euclidean
 
 ---
 
-## 5. Interface rules for the next implementer
+## 5. The p. 309 reduction as one conditional theorem
+
+`LashofTubeAssembly.TubeFamilyData M k ι` is the exact p. 308 producer contract: a locally
+finite pairwise disjoint family of closed tubes `T i`, prescribed discs `D i ⊆ T i`, tube
+homeomorphisms `e i : T i ≃ₜ H^k` with `e i '' (T i ∩ D i) = modelDisc k`,
+`InteriorMatching (e i)`, and boundary points mapping into the `p.1 < 1/4` collar. The
+compiled theorem `LashofTubeAssembly.lashof_p309_reduction` takes this datum and the model
+push (concretely `exists_halfspace_push_strict`) and returns the global isotopy through open
+embeddings whose time-one image misses `⋃ i, D i`. So the entire conditional p. 309 step is
+one Lean theorem; the only remaining input is an inhabitant of `TubeFamilyData`, which is
+exactly the p. 308 geometric construction.
+
+## 6. Interface rules for the next implementer
 
 1. **Do not put the isotopy in the producer.** `exists_locally_finite_disjoint_flat_tubes`
    ends at tubes/discs/homeomorphisms. The isotopy is produced only by

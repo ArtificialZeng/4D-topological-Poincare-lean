@@ -1567,6 +1567,62 @@ theorem exists_tube_push_of_model_push
   · intro t x hx
     exact tubePush_mapsTo e Φ hΦmap t hx
 
+/-- The geometric datum produced by Lashof's p. 308 step 7: a locally finite, pairwise
+disjoint family of closed tubes, each with a prescribed disc and a half-space tube coordinate
+matching the disc, the interior, and the boundary collar. This is the **only** missing input
+to the p. 309 assembly. -/
+structure TubeFamilyData (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  /-- the closed tubes -/
+  T : ι → Set M
+  /-- the prescribed compact discs -/
+  D : ι → Set M
+  hclosed : ∀ i, IsClosed (T i)
+  hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
+  hlf : LocallyFinite T
+  hDsub : ∀ i, D i ⊆ T i
+  /-- the tube coordinates to the half-space model -/
+  e : ∀ i, T i ≃ₜ ↥(HalfSpace k)
+  hdisc : ∀ i, e i '' (Subtype.val ⁻¹' D i) = modelDisc k
+  hint : ∀ i, InteriorMatching (e i)
+  hfront : ∀ i, ∀ y : T i, (y : M) ∈ frontier (T i) →
+    ((e i y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4
+
+/-- **Full p. 309 reduction.** Given Lashof's p. 308 tube datum and a model push with the
+standard properties (concretely supplied by `exists_halfspace_push_strict`), there is a
+global isotopy through open embeddings whose time-one image misses the union of the
+prescribed discs. -/
+theorem lashof_p309_reduction
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (data : TubeFamilyData M k ι)
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦ0 : Φ 0 = id)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, data.D i) := by
+  have hper : ∀ i, ∃ F : unitInterval → M → M,
+      Continuous (Function.uncurry F) ∧
+      (∀ t, IsOpenEmbedding (F t)) ∧
+      F 0 = id ∧
+      (∀ t x, x ∉ data.T i → F t x = x) ∧
+      (∀ t {x}, x ∈ data.T i → F t x ∈ data.T i) ∧
+      Disjoint (range (F 1)) (data.D i) :=
+    fun i => exists_tube_push_of_model_push (data.hclosed i) (data.hDsub i) (data.e i)
+      (data.hdisc i) (data.hint i) Φ hΦcont hΦmap hΦfix (data.hfront i)
+      hΦemb hΦ0 hΦint hΦdisc
+  choose F hF using hper
+  exact exists_simultaneous_isotopy data.T data.D F data.hclosed data.hdisj data.hlf data.hDsub
+    (fun i => (hF i).1) (fun i t => (hF i).2.1 t) (fun i => (hF i).2.2.1)
+    (fun i t x hx => (hF i).2.2.2.1 t x hx)
+    (fun i t x hx => (hF i).2.2.2.2.1 t hx)
+    (fun i => (hF i).2.2.2.2.2)
+
 end Conjugation
 
 end LashofTubeAssembly

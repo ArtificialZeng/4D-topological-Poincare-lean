@@ -141,3 +141,16 @@ compression (fixed on `p.1 ≤ 1/4`); it was a real interface mismatch and is co
 94 owned declarations, standard three axioms, receipt `.../20261018T102714Z/`.
 Remaining: the p.308 tube data (closed tubes, `e`, disc/interior matching); this is the
 critical path. New results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 14 update: full p.309 reduction as one conditional theorem
+
+`LashofTubeAssembly.TubeFamilyData M k ι` now formalizes the exact p. 308 producer contract
+(closed locally finite disjoint tubes, discs, tube homeomorphisms to `H^k`, disc matching,
+interior matching, boundary-collar matching). `LashofTubeAssembly.lashof_p309_reduction`
+consumes it plus the (proved) model-push properties and yields the global isotopy through
+open embeddings omitting `⋃ i, D i`. 120 owned declarations (including structure
+projections), standard three axioms, receipt `.../20261018T102808Z/`. The only remaining
+input is an inhabitant of `TubeFamilyData` — the p. 308 geometry. A compiled non-vacuity
+instance (e.g. one slab tube with the flipping half-space coordinate) is the next small
+target; it requires constructing the subtype homeomorphism for a slab. New results remain
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
