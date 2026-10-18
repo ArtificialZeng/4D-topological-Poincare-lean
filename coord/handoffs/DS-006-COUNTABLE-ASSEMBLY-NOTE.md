@@ -76,3 +76,36 @@ What remains for the countable tube assembly (still open, and outside the DS-007
 
 So the note's earlier "candidate route (a)" is now half-done: the general composition lemma exists;
 the geometric escaping hypothesis is the remaining gap.
+
+## COMPILED (round 208): the countable retained-target assembly (composition side)
+
+`research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean`
+(`exists_countable_retained_growth`, 1 owned declaration, receipt
+`coord/milestones/DS-007-COUNTABLE/20261018T145017Z`, standard three axioms):
+
+```lean
+theorem exists_countable_retained_growth (r : RegularRayChart M 3) (C : Set M)
+    (H : ℕ → M ≃ₜ M)
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun n => support (H n))
+    (j : ℕ → E4 → M) (K : ℕ → SimplicialComplex ℝ E4)
+    (hengulf : ∀ n, j n '' (K n).space ⊆ H n '' (r.F '' {q | 0 < q.1}))
+    (hsep : ∀ n i, i ≠ n → ∀ y ∈ j n '' (K n).space, y ∉ support (H i))
+    (hfixC : ∀ n x, x ∈ C → H n x = x) :
+    ∃ G : M ≃ₜ M,
+      (∀ x ∈ C, G x = x) ∧
+      (⋃ n, j n '' (K n).space) ⊆ (r.ambientExtend G).F '' {q | 0 < q.1} ∧
+      support G = ⋃ n, support (H n)
+```
+
+So the countable assembly's **composition side is discharged**: countably many stages with
+pairwise-disjoint locally finite supports, each engulfing its ORIGINAL target into the old chart's
+interior, with the targets separated from the other stages' supports (the handle structure), give
+one homeomorphism fixing `C` and retaining **all** target images in the final interior.  The
+`hsep` hypothesis is needed (without it the statement is false: a target already in the old
+interior could be moved by another stage whose support covers it).
+
+What remains for the *geometric* countable assembly: producing such a stage family from the
+tube geometry (disjoint handles / escaping supports).  That is the explicit remaining gap; no
+compact-support conclusion is claimed (the union of infinitely many supports need not have compact
+closure).

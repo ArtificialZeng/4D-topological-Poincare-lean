@@ -3520,3 +3520,13 @@ No claim beyond the compiled declarations.
 `supportHomeomorph_apply_of_forall_fixed`; 17 owned declarations, receipt
 `DS-007-LF/20261018T144832Z`, standard three axioms).  These are the countable assembly's
 structural interface.  No claim beyond the declarations.
+
+## 215. Addendum 209 (round 208): countable retained-target assembly compiled
+
+`CountableAssembly.lean` (`exists_countable_retained_growth`, 1 owned declaration, receipt
+`DS-007-COUNTABLE/20261018T145017Z`, standard three axioms): countably many stage moves with
+pairwise-disjoint locally finite supports, each engulfing its original target into the old chart's
+interior and separated from the other stages' supports, compose to a homeomorphism fixing C and
+retaining ALL target images in the final interior, with support = the union of the stage supports.
+The composition side of the countable assembly is discharged; the geometric stage production
+(disjoint handles / escaping supports) is the explicit remaining gap.
