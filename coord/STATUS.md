@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:50:58.742372+00:00
+Updated: 2026-10-18T04:50:59.373850+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -20,6 +20,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX-101-SPATIAL | codex | SUBMITTED | Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified. |
 | RECOVERY-PULLBACK | claude | READY | Independent Claude CLI proof; Codex has checked this isolated specification. Claude may report disagreement without changing the target. |
+| CL-003 | claude | SUBMITTED | Opposite-owner specification review only; no implementation or kernel acceptance yet |
 
 Active jobs: 0. Milestones: 2.
 
