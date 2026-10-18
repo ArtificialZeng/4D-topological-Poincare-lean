@@ -308,3 +308,50 @@ bypass. Source SHA256
   injective + local homeomorphism gives `IsOpenEmbedding`.
 The remaining work is subtype plumbing and the local-homeomorphism/open-map step, not new
 mathematics.
+
+## 11. Addendum 5 (round 5): conjugation basics
+
+Commit **`2af562cf`** adds the conjugation definitions and their pointwise properties:
+
+```lean
+def LashofTubeAssembly.HalfSpace (k : ℕ) : Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  {p | 0 ≤ p.1}
+
+noncomputable def LashofTubeAssembly.tubePush
+    {M} [TopologicalSpace M] {k} {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1) (t : unitInterval) (x : M) : M
+```
+
+with `tubePush_of_mem`, `tubePush_of_not_mem`, `tubePush_mapsTo` (the push preserves the
+tube) and `tubePush_zero` (time zero is the identity, from `Φ 0 = id`).
+
+Verification: official Lean 4.35.0, exit 0; **78** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256 `e7bc2fd67fb64cb06bc482a74184f92164905cf06b76adca7ed2b568d6c4d99c`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101009Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining for the full conjugation, with the exact obstructions found.**
+
+1. *Disc avoidance.* Attempted and removed: the clean proof needs
+   `(e ⟨tubePush ..., hyT⟩ : ℝ × ℝ^k) ∈ modelDisc k`, which requires coercing the subtype
+   point to the ambient product, and the `hΦmap` proof argument has type
+   `↑(e ⟨x,hx⟩) ∈ HalfSpace k` rather than `0 ≤ (↑(e ⟨x,hx⟩)).1`; both are definitional
+   but need explicit `show`/`Subtype.ext` handling. The mathematical proof is: if
+   `y = F 1 x ∈ D ⊆ T`, then `e y = Φ 1 (e x) ∈ e '' (T ∩ D) = modelDisc`, contradicting
+   `range (Φ 1) ∩ modelDisc = ∅`; if `x ∉ T` then `y = x ∉ D`.
+2. *Injectivity.* Closed tube separates inside/outside; inside use injectivity of `Φ t`;
+   outside identity.
+3. *Joint continuity.* Use the two closed sets `I × T` and `I × (interior T)ᶜ` covering
+   `I × M`: on the first `F` is the continuous conjugate, on the second it is the identity
+   (frontier points are fixed by the hypothesis `e '' frontier T ⊆ {p.1 < 1/2}` and
+   `hΦfix`). Apply `ContinuousOn.union_of_isClosed`. This is the product analogue of
+   `continuous_of_closed_pasting` and does not require the pasting lemma at the product
+   frontier (which would fail at the time endpoints).
+4. *Open embedding.* Requires more than the current hypotheses: for `x ∈ interior T`, the
+   image of a neighbourhood must be open in `M`, which needs `e '' interior T = interior H`
+   (or at least `F t (interior T) ⊆ interior T`) and `Φ t (interior H) ⊆ interior H`
+   (true for the axial compression, but not derivable from `hΦmap` alone). These extra
+   interior/boundary matching hypotheses must be added to the conjugation contract; they are
+   true for the actual tube data but are genuine assumptions in the abstract setting. This is
+   the only place where the abstract conjugation is weaker than the geometric situation.
