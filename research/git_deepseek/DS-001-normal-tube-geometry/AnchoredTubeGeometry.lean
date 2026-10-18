@@ -1883,6 +1883,24 @@ theorem RegularRayChart.targetHom (r : RegularRayChart M k) (H : M ≃ₜ M)
   · intro x
     exact hfix x
 
+/-- **The family constructor from given regular ray charts**: if the geometric producer supplies
+a `RegularRayChart` per tube with pairwise disjoint tubes and local finiteness, the
+`RayTubeChartFamily` (and hence both p. 309 conclusions) follows directly.  This is the
+convenience API for the geometry worker; `produce_rayTubeChartFamily` remains the version from
+the reserved straightening hypothesis. -/
+theorem exists_rayTubeChartFamily_of_regular
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (R : ι → RegularRayChart M k)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (R i).tube (R j).tube)
+    (hlf : LocallyFinite fun i => (R i).tube) :
+    ∃ F : RayTubeChartFamily M k ι, ∀ i, (F.chart i).T = (R i).tube := by
+  refine ⟨⟨fun i => (R i).toRayTubeChart, ?_, ?_⟩, fun i => rfl⟩
+  · intro i j hij
+    change Disjoint (RegularRayChart.tube (R i)) (RegularRayChart.tube (R j))
+    exact hdisj i j hij
+  · change LocallyFinite fun i => RegularRayChart.tube (R i)
+    exact hlf
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Family constructor from given charts compiled.**  `exists_rayTubeChartFamily_of_regular`: if
+the geometric producer supplies a `RegularRayChart` per tube with pairwise disjoint tubes and
+local finiteness, the `RayTubeChartFamily` (hence both p. 309 conclusions) follows directly.
+This is the convenience API for the geometry worker; `produce_rayTubeChartFamily` remains the
+version from the reserved straightening hypothesis.
+
 **Target-side gauge compiled.**  `RegularRayChart.targetHom`: an ambient homeomorphism that
 fixes the tube pointwise produces another `RegularRayChart` with the **same tube**, the same
 model coordinates on the whole half-space, and the transformed ray.  This is the dual of
