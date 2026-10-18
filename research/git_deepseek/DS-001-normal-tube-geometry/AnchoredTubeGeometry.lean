@@ -2117,6 +2117,93 @@ noncomputable def RayTubeChartFamily.rechart (F : RayTubeChartFamily M k ι)
     exact F.hdisj i j hij
   hlf := F.hlf
 
+/-- **The mirrored bent chart**: the bent chart's ambient map composed with the reflection, a
+genuinely bent chart whose tube is the opposite closed half-space `{x₁ ≤ -1}`. -/
+noncomputable def modelMirrorBentChart (k : ℕ) [NeZero k] :
+    RegularRayChart (ℝ × EuclideanSpace ℝ (Fin k)) k where
+  ray := fun t => modelMirrorFun k ((modelBentRayChart k).F (1 + (t : ℝ), 0))
+  F := fun p => modelMirrorFun k ((modelBentRayChart k).F p)
+  openEmbedding := by
+    refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact (modelMirrorHomeomorph k).continuous.comp (modelBentRayChart k).openEmbedding.continuous
+    · exact (modelMirrorHomeomorph k).injective.comp (modelBentRayChart k).openEmbedding.injective
+    · exact (modelMirrorHomeomorph k).isOpenMap.comp (modelBentRayChart k).openEmbedding.isOpenMap
+  properHalf := by
+    show IsProperMap (fun x : ↥(HalfSpace k) =>
+      modelMirrorFun k ((modelBentRayChart k).F (x.1)))
+    have hcomp : IsProperMap ((modelMirrorHomeomorph k) ∘
+        fun x : ↥(HalfSpace k) => (modelBentRayChart k).F (x.1)) :=
+      (modelMirrorHomeomorph k).isProperMap.comp (modelBentRayChart k).properHalf
+    convert hcomp using 2
+    rfl
+  axis := by
+    intro t ht
+    rfl
+
+/-- The reflection is an involution. -/
+theorem modelMirrorFun_involutive (k : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    modelMirrorFun k (modelMirrorFun k p) = p := by
+  simp only [modelMirrorFun, Prod.mk.injEq, true_and]
+  ring
+
+/-- The mirrored bent chart's tube lies in the opposite closed half-space. -/
+theorem modelMirrorBentChart_tube_subset (k : ℕ) [NeZero k] :
+    (modelMirrorBentChart k).tube ⊆ {q | q.1 ≤ -1} := by
+  rintro q ⟨x, rfl⟩
+  have hx : (modelBentRayChart k).F x.1 ∈ HalfSpace k := by
+    have hm : (modelBentRayChart k).F x.1 ∈ (modelBentRayChart k).tube := ⟨x, rfl⟩
+    rwa [modelBentRayChart_tube k] at hm
+  change (modelMirrorFun k ((modelBentRayChart k).F x.1)).1 ≤ -1
+  simp only [modelMirrorFun, HalfSpace, Set.mem_setOf_eq] at hx ⊢
+  linarith
+
+/-- **A two-family with two genuinely bent rays**: the two-bend shear chart (tube `{x₁ ≥ 0}`)
+and its mirrored version (tube `{x₁ ≤ -1}`). -/
+noncomputable def modelTwoBentFamily (k : ℕ) [NeZero k] :
+    RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k (Fin 2) where
+  chart := fun i => if i = 0 then (modelBentRayChart k).toRayTubeChart
+    else (modelMirrorBentChart k).toRayTubeChart
+  hdisj := by
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact absurd rfl hij
+    · show Disjoint ((modelBentRayChart k).toRayTubeChart.T)
+        ((modelMirrorBentChart k).toRayTubeChart.T)
+      rw [show (modelBentRayChart k).toRayTubeChart.T = HalfSpace k from modelBentRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx
+      have hx'' : x.1 ≤ -1 := modelMirrorBentChart_tube_subset k hx'
+      linarith
+    · show Disjoint ((modelMirrorBentChart k).toRayTubeChart.T)
+        ((modelBentRayChart k).toRayTubeChart.T)
+      rw [show (modelBentRayChart k).toRayTubeChart.T = HalfSpace k from modelBentRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx'
+      have hx'' : x.1 ≤ -1 := modelMirrorBentChart_tube_subset k hx
+      linarith
+    · exact absurd rfl hij
+  hlf := locallyFinite_of_finite _
+
+/-- The two-bent family's push-off conclusion. -/
+theorem modelTwoBent_pushoff (k : ℕ) [NeZero k] :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (⋃ i, ((modelTwoBentFamily k).chart i).toTubeChart.D) :=
+  (modelTwoBentFamily k).toGlobalIsotopy
+
+/-- The two-bent family's companion conclusion. -/
+theorem modelTwoBent_companion (k : ℕ) [NeZero k] :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, ((modelTwoBentFamily k).chart i).toTubeChart.D))
+        (⋃ i, ((modelTwoBentFamily k).chart i).toTubeChart.D) :=
+  (modelTwoBentFamily k).toHomeomorphismCompanion
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

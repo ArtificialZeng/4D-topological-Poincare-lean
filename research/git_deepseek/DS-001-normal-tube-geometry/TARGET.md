@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Two-bent family compiled.**  `modelMirrorBentChart` (the reflection composed with the bent
+chart: a genuinely bent chart whose tube lies in `{x₁ ≤ -1}`) and `modelTwoBentFamily`: a
+two-tube family with **two genuinely bent rays** in disjoint closed tubes, plus both p. 309
+conclusions (`modelTwoBent_pushoff`, `modelTwoBent_companion`).  The multi-tube path is
+non-vacuous with bent rays on both tubes.
+
 **Family re-charting compiled.**  `RayTubeChart.rechart`: composing the chart with a model
 homeomorphism that preserves the closed half-space and fixes the center gives another
 `RayTubeChart` with the same tube and center; `RayTubeChartFamily.rechart` does this per chart,
