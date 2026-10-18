@@ -50,3 +50,40 @@ the `UniformlyAgree` witness used in step 2).
 ## Limits
 
 No `d` homotopy equivalence or S2 claim from path concatenation alone.  No acceptance claimed.
+
+## Deeper finding on the pasting step (round 240)
+
+While wiring the pasting, a structural point surfaced that the packet's suggested route does not
+state explicitly: `glue_finite_closed_representatives` takes the closed cover `C : ι → Set A` of the
+**bundle's own base** `A`, and each piece's representative `R j` acts on
+`PullbackTotal ξ (Subtype.val : C(C j, A))` — i.e. its total is the family total over `A`'s spatial
+domain `W`, tagged by points of `C j`.
+
+The pieces as defined here (`leftPiece F0'`, `rightPiece F1'`) are representatives over the
+**parameter types `↥leftHalf` and `↥rightHalf`**, whose totals are
+`PullbackTotal (FamilyBundle ↥leftHalf M W) …` — a **different type** from the pasting's
+`PullbackTotal (FamilyBundle (P × I) M W) …`.
+
+`reindexBMR` handles the base change **within a fixed parameter type**, so it does not by itself
+transport a piece across this parameter-type change.  The missing piece is therefore a **bundle
+transport** identifying `FamilyBundle ↥leftHalf M W` with the restriction of
+`FamilyBundle (P × I) M W` to `liftLeft W` (and likewise on the right), i.e. a homeomorphism of the
+totals over the identity of `W`, together with the induced map on `BundleMapRepresentative`.
+
+This is bookkeeping over the compiled interfaces (the parameter inclusion `↥leftHalf → P × I` is an
+open embedding onto `liftLeft`), not new geometry: the section, projection and fibre-injectivity
+fields transport along it.  It was not completed within this session's remaining budget; the exact
+statement needed is
+`transportBMR : BundleMapRepresentative (FamilyBundle ↥leftHalf M W) η f →
+  BundleMapRepresentative (pullback (FamilyBundle (P × I) M W) (subLeft)) η (f' )`
+with `subLeft : C(↥(liftLeft W), (P × I) × W)` the inclusion and `f'` the piece's base read through
+the inclusion.
+
+## Status at handoff
+
+* **62 declarations** compiled and audited across four receipts, standard three axioms, no sorry:
+  the time maps (23), the pieces and endpoint compositions (20), the lifted closed cover (10), and
+  the bundle-map reindexing (9);
+* the pasting application, the time-reversal endpoint laws and the germ-level terminal remain, with
+  the transport lemma above as the immediate next step;
+* no mathematical obstruction was identified; the remaining work is bookkeeping of parameter types.
