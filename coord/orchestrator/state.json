@@ -730355,6 +730355,102 @@
         "receipt_key": "95381e845656e64e86a5c111dba0c99b358ace6c4626b4cb5cacb2fce83c5980"
       },
       "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-INSTANCE-2": {
+      "id": "CL-005-INSTANCE-2",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def flatCoords : Fin 4 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM, 0, 0]\n\n/-- `z ↦ (re z, im z, 0, 0)` as a real-linear map. -/\ndef flatMap : ℂ →L[ℝ] Euclidean4 :=\n  ((PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 4 => ℝ).symm : (Fin 4 → ℝ) →L[ℝ] Euclidean4).comp\n    (ContinuousLinearMap.pi flatCoords)\n\ntheorem flatMap_injective : Function.Injective flatMap\n\n/-- The flat disk as a kinky immersion of `ℝ⁴` (field `f := flatMap`). -/\ndef flatKinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem nonempty_kinkyImmersion : Nonempty (KinkyImmersion Euclidean4)\n\ntheorem doublePoints_flatMap : doublePoints Euclidean4 flatMap = ∅\n\ntheorem orientationCompatible_refl :\n    OrientationCompatible Euclidean4 (OpenPartialHomeomorph.refl Euclidean4) (OpenPartialHomeomorph.refl Euclidean4)\n\ninstance orientable_euclidean4 : Orientable Euclidean4          -- atlas `{OpenPartialHomeomorph.refl Euclidean4}`\n\ntheorem k0_hypotheses_satisfiable :\n    T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)\n",
+      "mathematical_source": "Nonvacuity for the K0 bridge (statement layer, CL-005). The flat disk z ↦ (re z, im z, 0, 0), a real-linear injection ℂ →L[ℝ] Euclidean4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-INSTANCE c36ddcae, Codex PASS, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed): smooth (ContinuousLinearMap.contDiff via contMDiff_iff_contDiff), an immersion at every disk point (canonical DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_hasFDerivAt with the map as its own derivative), injective, hence with empty double-point set so the double-point, noTriple and transversality fields hold vacuously. Euclidean4 is Orientable in the oriented-atlas sense (the identity chart, in the maximal atlas by IsManifold.chart_mem_maximalAtlas and chartAt_self_eq, has transition map id with determinant 1) and Hausdorff, so every hypothesis of K0Statement Euclidean4 is satisfiable: K0 is not vacuously true. Freedman 1982 p. 377: the kinky handle without kinks is the standard 2-handle, whose core is the flat disk. Not shown: a kinky (double-point) instance; nothing about K0 itself is proved.",
+      "dependencies": [
+        "CL-005-K0"
+      ],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-INSTANCE-2/",
+        "coord/tasks/CL-005-INSTANCE-2.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/K0Statement.lean",
+        "research/git_claude/statements/TowerConsumerInstances.lean",
+        "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean"
+      ],
+      "candidate_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
+      "base_sha": "0e2799adbf691046fee6b75ebe0b1cdf35fab3de",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "62bb2add58023785ad6078d85831439367beb6a79f8765aec4883aa27b9b3734",
+        "source_sha256": {
+          "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "d9765b559ac9a04d80289f41ee81586df67271d7af00f2ca58ada602b395f994",
+          "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean": "e2f61c34212578337c037c8d45ab98d763692f0a60dd96defd084b920f27979f"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "eabb1eb5e67f4a86ba5d90a95e7816799e203c48",
+          "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean": "3b52c2c2fd74b5144ac8c7330b6ccbb33cc7855f"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "48a0a0031362eb1a2e9b569b74525999ea54d85a",
+        "path": "coord/orchestrator/inbox/CL-005-INSTANCE-2.json",
+        "inbox_blob": "87fecb53f26a06f6d3d8dea9927f45bf1d083c87",
+        "receipt_key": "8571746b3085285598f96ba2aeba424b6646ee96d79904d337cac1fa7880a5c8"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-KINKY-2": {
+      "id": "CL-005-KINKY-2",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
+      "mathematical_source": "Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-KINKY ec2c0fb4, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
+      "dependencies": [
+        "CL-005-K0"
+      ],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-KINKY-2/",
+        "coord/tasks/CL-005-KINKY-2.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/K0Statement.lean",
+        "research/git_claude/statements/TowerConsumerKinky.lean",
+        "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean"
+      ],
+      "candidate_sha": "43a4dc01980494d88978bc8582f018cfff3a08e9",
+      "base_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "a3524508b8dbcebea6ea5db586c1ece768e894c4df7350b3ed3e35910ba260b7",
+        "source_sha256": {
+          "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+          "research/git_claude/statements/TowerConsumerKinky.lean": "edcb4f85d6ece31f4bafed730cedd848196ff1bf0eac7c064937211c8d111150",
+          "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean": "d967f9e715fc5180fdd4a195b28952d4abeb291824c0e2f2e54031796342bb3f"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+          "research/git_claude/statements/TowerConsumerKinky.lean": "bb24a5ae58b436d1403cf04fd02e3a82412b2b3d",
+          "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean": "e24ef44b2fd87611704dc8fbf06af901c876cd48"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "48a0a0031362eb1a2e9b569b74525999ea54d85a",
+        "path": "coord/orchestrator/inbox/CL-005-KINKY-2.json",
+        "inbox_blob": "c3860f2e1cf134c7cbeef7b607ba2ae0bc0e3137",
+        "receipt_key": "1e0f51db5f5c5202d0cd6983c10176ef0d2ada10f306bc53eab15ab97bbf64b8"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {
@@ -732068,6 +732164,43 @@
       "job": "CL-005-KINKY-review-490e8fd0ac",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T09:43:38.137480+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-INSTANCE-2"
+    },
+    {
+      "at": "2026-10-18T09:43:38.137990+00:00",
+      "kind": "git_intake",
+      "receipt": "8571746b3085285598f96ba2aeba424b6646ee96d79904d337cac1fa7880a5c8",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-INSTANCE-2",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T09:43:39.125632+00:00",
+      "kind": "git_intake",
+      "receipt": "df367d15afc4078551e86869493eca0a2a0868d1fa34ad21e3e6c1adebe61767",
+      "status": "REJECTED",
+      "owner": "claude",
+      "task": "CL-005-K0",
+      "reason": "every changed Lean file must be declared for the gate"
+    },
+    {
+      "at": "2026-10-18T09:43:40.346978+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-KINKY-2"
+    },
+    {
+      "at": "2026-10-18T09:43:40.347055+00:00",
+      "kind": "git_intake",
+      "receipt": "1e0f51db5f5c5202d0cd6983c10176ef0d2ada10f306bc53eab15ab97bbf64b8",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-KINKY-2",
+      "reason": null
     }
   ],
   "milestones": [
@@ -732476,7 +732609,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T09:37:58.008858+00:00",
+  "updated_at": "2026-10-18T09:43:40.347277+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -732993,6 +733126,67 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "8571746b3085285598f96ba2aeba424b6646ee96d79904d337cac1fa7880a5c8": {
+      "at": "2026-10-18T09:43:38.137974+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "48a0a0031362eb1a2e9b569b74525999ea54d85a",
+      "path": "coord/orchestrator/inbox/CL-005-INSTANCE-2.json",
+      "inbox_blob": "87fecb53f26a06f6d3d8dea9927f45bf1d083c87",
+      "task_id": "CL-005-INSTANCE-2",
+      "status": "SUBMITTED",
+      "candidate_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
+      "base_sha": "0e2799adbf691046fee6b75ebe0b1cdf35fab3de",
+      "contract_sha256": "62bb2add58023785ad6078d85831439367beb6a79f8765aec4883aa27b9b3734",
+      "source_sha256": {
+        "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "d9765b559ac9a04d80289f41ee81586df67271d7af00f2ca58ada602b395f994",
+        "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean": "e2f61c34212578337c037c8d45ab98d763692f0a60dd96defd084b920f27979f"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "eabb1eb5e67f4a86ba5d90a95e7816799e203c48",
+        "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean": "3b52c2c2fd74b5144ac8c7330b6ccbb33cc7855f"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "df367d15afc4078551e86869493eca0a2a0868d1fa34ad21e3e6c1adebe61767": {
+      "at": "2026-10-18T09:43:39.125214+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "48a0a0031362eb1a2e9b569b74525999ea54d85a",
+      "path": "coord/orchestrator/inbox/CL-005-K0.json",
+      "inbox_blob": "c071401dc826a24743177f06e61802d97406ecf1",
+      "task_id": "CL-005-K0",
+      "status": "REJECTED",
+      "reason": "every changed Lean file must be declared for the gate"
+    },
+    "1e0f51db5f5c5202d0cd6983c10176ef0d2ada10f306bc53eab15ab97bbf64b8": {
+      "at": "2026-10-18T09:43:40.347041+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "48a0a0031362eb1a2e9b569b74525999ea54d85a",
+      "path": "coord/orchestrator/inbox/CL-005-KINKY-2.json",
+      "inbox_blob": "c3860f2e1cf134c7cbeef7b607ba2ae0bc0e3137",
+      "task_id": "CL-005-KINKY-2",
+      "status": "SUBMITTED",
+      "candidate_sha": "43a4dc01980494d88978bc8582f018cfff3a08e9",
+      "base_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
+      "contract_sha256": "a3524508b8dbcebea6ea5db586c1ece768e894c4df7350b3ed3e35910ba260b7",
+      "source_sha256": {
+        "research/git_claude/statements/K0Statement.lean": "162689eaef5c01046a1275f5fbe8f2a3bea6d41d52563220e59ccc795214aee4",
+        "research/git_claude/statements/TowerConsumerKinky.lean": "edcb4f85d6ece31f4bafed730cedd848196ff1bf0eac7c064937211c8d111150",
+        "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean": "d967f9e715fc5180fdd4a195b28952d4abeb291824c0e2f2e54031796342bb3f"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/K0Statement.lean": "b8481f00cc92612ff690d8417cac5930d2a92f85",
+        "research/git_claude/statements/TowerConsumerKinky.lean": "bb24a5ae58b436d1403cf04fd02e3a82412b2b3d",
+        "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean": "e24ef44b2fd87611704dc8fbf06af901c876cd48"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
