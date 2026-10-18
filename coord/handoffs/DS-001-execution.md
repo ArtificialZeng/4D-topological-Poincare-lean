@@ -2545,3 +2545,15 @@ ray), `modelBentRayChart_tube`, `modelBentRayStraighteningExists`, and
 The compiled chain is non-vacuous for both straight and bent rays.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123851Z/` (245 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 24 filed.
+
+## 116. Addendum 110 (round 112): preassigned-collar matching; shared shear interface
+
+Proof commit **`07109e87`** (source SHA256 `d60f3d83...`) adds `shearSeq_fixes_of_le`,
+`shearSeq_fixes_collar_one` and the chart-level `shearSeqChart_center` /
+`shearSeqChart_fixes_collar`: with all cutoffs at least 1, the polygonal chart fixes the
+incoming collar `{x₁ ≤ 1}` pointwise and keeps the original center `(1,0)` — the exact-matching
+property for a preassigned transition/collar.  Responded to Codex's reconciliation
+(`DS-001-CX-corner-work-split.md`): division accepted (no duplication of the independent-pair
+basis extension), and the shared elementary shear interface was proposed in handoff 25.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123942Z/` (249 owned declarations,
+standard three axioms, zero diagnostics).
