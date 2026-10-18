@@ -836,7 +836,133 @@ theorem scaleE4_apply (c : ℝ) (hc : c ≠ 0) (x : E4) : scaleE4 c hc x = c •
 theorem scaleE4_zero (c : ℝ) (hc : c ≠ 0) : scaleE4 c hc 0 = (0 : E4) := by
   rw [scaleE4_apply, smul_zero]
 
+
+/-- The positive scaling of `P0` (the scaling of `E4` fixing the origin, restricted). -/
+def scaleP0 (c : ℝ) (hc : 0 < c) : P0 ≃ₜ P0 :=
+  Classical.choose (exists_punctured (scaleE4 c (ne_of_gt hc)) (scaleE4_zero c (ne_of_gt hc)))
+
+theorem scaleP0_val (c : ℝ) (hc : 0 < c) (x : P0) :
+    ((scaleP0 c hc x : P0) : E4) = scaleE4 c (ne_of_gt hc) (x : E4) :=
+  Classical.choose_spec (exists_punctured (scaleE4 c (ne_of_gt hc))
+    (scaleE4_zero c (ne_of_gt hc))) x
+
+theorem scaleP0_val' (c : ℝ) (hc : 0 < c) (x : P0) :
+    ((scaleP0 c hc x : P0) : E4) = c • (x : E4) := by
+  rw [scaleP0_val, scaleE4_apply]
+
+theorem scaleP0_norm (c : ℝ) (hc : 0 < c) (x : P0) :
+    ‖(scaleP0 c hc x : E4)‖ = c * ‖(x : E4)‖ := by
+  rw [scaleP0_val', norm_smul, Real.norm_eq_abs, abs_of_pos hc]
+
+theorem scaleP0_posRay (c : ℝ) (hc : 0 < c) (x : P0) :
+    posRay (scaleP0 c hc x : E4) = posRay (x : E4) := by
+  rw [scaleP0_val']
+  exact posRay_smul hc _
+
+theorem scaleP0_inj (c : ℝ) (hc : 0 < c) : Function.Injective (scaleP0 c hc) :=
+  (scaleP0 c hc).injective
+
+
+/-- **The general ambient radialization at an arbitrary positive bound `R`**, by scaling reduction
+from the `5/16` core. -/
+theorem exists_ambient_radialization_gen (R : ℝ) (hR : 0 < R) (q : ι → P0)
+    (hinj : Function.Injective q) (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, ‖(q i : E4)‖ < R) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, R ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q i) : E4)‖ < R) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite) := by
+  classical
+  set c : ℝ := bound / R with hcdef
+  have hc : 0 < c := div_pos bound_pos hR
+  have hcne : c ≠ 0 := ne_of_gt hc
+  have hcR : c * R = bound := by
+    rw [hcdef]; field_simp
+  -- the scaled family
+  set q' : ι → P0 := fun i => scaleP0 c hc (q i) with hq'def
+  have hinj' : Function.Injective q' := fun i j h => hinj (scaleP0_inj c hc h)
+  have hLF' : LocallyFinite (fun i => ({q' i} : Set P0)) := by
+    have h := LocallyFinite.image_homeomorph hLF (scaleP0 c hc)
+    simpa [q', Set.image_singleton] using h
+  have hbound' : ∀ i, ‖(q' i : E4)‖ < bound := by
+    intro i
+    have h1 : ‖(q' i : E4)‖ = c * ‖(q i : E4)‖ := by
+      rw [hq'def]; exact scaleP0_norm c hc (q i)
+    rw [h1, ← hcR]
+    have := hbound i
+    nlinarith
+  obtain ⟨H', h1', h2', h3', h4'⟩ := exists_ambient_radialization_core q' hinj' hLF' hbound'
+  -- the conjugate of `H'` by the scaling
+  refine ⟨(scaleP0 c hc).trans (H'.trans (scaleP0 c hc).symm), ?_, ?_, ?_, ?_⟩
+  · -- the bound exterior is fixed
+    intro x hx
+    show (scaleP0 c hc).symm (H' (scaleP0 c hc x)) = x
+    have hSx : bound ≤ ‖(scaleP0 c hc x : E4)‖ := by
+      rw [scaleP0_norm, ← hcR]
+      nlinarith
+    rw [h1' _ hSx]
+    exact (scaleP0 c hc).symm_apply_apply x
+  · -- the centers stay inside the bound
+    intro i
+    show ‖((scaleP0 c hc).symm (H' (scaleP0 c hc (q i))) : E4)‖ < R
+    have hq'eq : scaleP0 c hc (q i) = q' i := rfl
+    rw [hq'eq]
+    have hSinv : ((scaleP0 c hc).symm (H' (q' i)) : E4) = c⁻¹ • (H' (q' i) : E4) := by
+      have h := scaleP0_val' c hc ((scaleP0 c hc).symm (H' (q' i)))
+      rw [(scaleP0 c hc).apply_symm_apply] at h
+      calc ((scaleP0 c hc).symm (H' (q' i)) : E4)
+          = c⁻¹ • (c • ((scaleP0 c hc).symm (H' (q' i)) : E4)) := by
+            rw [smul_smul, inv_mul_cancel₀ hcne, one_smul]
+        _ = c⁻¹ • (H' (q' i) : E4) := by rw [h]
+    rw [hSinv, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hc), inv_mul_lt_iff₀ hc]
+    rw [hcR]
+    exact h2' i
+  · -- the radial images are pairwise disjoint
+    intro i j hij
+    have hray : ∀ k : ι, posRay ((scaleP0 c hc).symm (H' (q' k)) : E4) = posRay (H' (q' k) : E4) := by
+      intro k
+      have hSinv : ((scaleP0 c hc).symm (H' (q' k)) : E4) = c⁻¹ • (H' (q' k) : E4) := by
+        have h := scaleP0_val' c hc ((scaleP0 c hc).symm (H' (q' k)))
+        rw [(scaleP0 c hc).apply_symm_apply] at h
+        calc ((scaleP0 c hc).symm (H' (q' k)) : E4)
+            = c⁻¹ • (c • ((scaleP0 c hc).symm (H' (q' k)) : E4)) := by
+              rw [smul_smul, inv_mul_cancel₀ hcne, one_smul]
+          _ = c⁻¹ • (H' (q' k) : E4) := by rw [h]
+      rw [hSinv]
+      exact posRay_smul (inv_pos.mpr hc) _
+    show Disjoint (posRay ((scaleP0 c hc).symm (H' (scaleP0 c hc (q i))) : E4))
+      (posRay ((scaleP0 c hc).symm (H' (scaleP0 c hc (q j))) : E4))
+    have hi : scaleP0 c hc (q i) = q' i := rfl
+    have hj : scaleP0 c hc (q j) = q' j := rfl
+    rw [hi, hj, hray i, hray j]
+    exact h3' i j hij
+  · -- finitely many images outside any `ε`-ball
+    intro ε hε'
+    have hfin := h4' (c * ε) (by positivity)
+    have hset : {i | ε ≤ ‖((scaleP0 c hc).symm (H' (scaleP0 c hc (q i))) : E4)‖} ⊆
+        {i | c * ε ≤ ‖(H' (q' i) : E4)‖} := by
+      intro i hi
+      have hi' : ε ≤ ‖((scaleP0 c hc).symm (H' (scaleP0 c hc (q i))) : E4)‖ := hi
+      have hSinv : ((scaleP0 c hc).symm (H' (q' i)) : E4) = c⁻¹ • (H' (q' i) : E4) := by
+        have h := scaleP0_val' c hc ((scaleP0 c hc).symm (H' (q' i)))
+        rw [(scaleP0 c hc).apply_symm_apply] at h
+        calc ((scaleP0 c hc).symm (H' (q' i)) : E4)
+            = c⁻¹ • (c • ((scaleP0 c hc).symm (H' (q' i)) : E4)) := by
+              rw [smul_smul, inv_mul_cancel₀ hcne, one_smul]
+          _ = c⁻¹ • (H' (q' i) : E4) := by rw [h]
+      have hq'eq : scaleP0 c hc (q i) = q' i := rfl
+      rw [hq'eq, hSinv, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hc)] at hi'
+      have hmul : c * ε ≤ ‖(H' (q' i) : E4)‖ := by
+        have h1 : c * ε ≤ c * (c⁻¹ * ‖(H' (q' i) : E4)‖) := by
+          exact mul_le_mul_of_nonneg_left hi' (le_of_lt hc)
+        rwa [← mul_assoc, mul_inv_cancel₀ hcne, one_mul] at h1
+      exact hmul
+    exact hfin.subset hset
+
 end DSTubeModel
+
+
 
 
 

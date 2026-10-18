@@ -221,5 +221,9 @@ Wired and compiled (receipt `DS-012-GEN1/20261018T175014Z`, 58 declarations):
 * `scaleE4 c hc := Homeomorph.smul (Units.mk0 c hc)` (the `Homeomorph.smul` takes a **unit**, not a
   nonzero scalar), with `scaleE4_apply = c • x` and `scaleE4_zero`.
 
-Remaining: the `P0` scaling via `exists_punctured` (the scaling fixes the origin), its norm/ray
-properties, and the general theorem `exists_ambient_radialization_gen (R)`.  No `sorry` committed.
+**COMPLETE (receipt `DS-012-GEN3/20261018T175133Z`, 75 declarations)**: `scaleP0` (via
+`exists_punctured` on `scaleE4`, which fixes the origin), `scaleP0_norm`, `scaleP0_posRay`, and
+**`exists_ambient_radialization_gen (R : ℝ) (hR : 0 < R)`** with all four conclusions — the
+arbitrary positive bound required by the contract's preference, by scaling reduction with
+`c := (5/16)/R` (the conjugate `S ∘ H' ∘ S⁻¹` structure is `S.trans (H'.trans S.symm)`; the inverse
+scaling satisfies `(S⁻¹ y : E4) = c⁻¹ • y`).
