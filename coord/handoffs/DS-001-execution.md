@@ -3159,3 +3159,12 @@ with `(r.F ∘ e) '' K.space ⊆ (r.ambientExtend H).tube` — the target genuin
 tube** (the missing input the earlier `TubeBridge` lacked).  Remaining: the contract's
 non-vacuity point (`r.F (-1,0)` outside the old tube, edge complex at its `e`-coordinate,
 `H ≠ id`).  DS-005 frozen, untouched.
+
+## 173. Addendum 167 (round 167): DS-006 non-vacuity blocker recorded
+
+The DS-006 growth theorem is compiled (`a39d2080`).  The contract's non-vacuity witness hit
+Finset/Set projection friction after several attempts (overloaded `Set.mem_iUnion.mpr` for
+variable vertices; `ofAffineIndependent` faces not reducing to the abstract's faces without
+`change`; `obtain` type inference on the faces membership).  Recorded the exact blocker and the
+planned fix in `coord/handoffs/DS-006-HANDOFF-1.md`; no uncompiled source committed, DS-005
+frozen.

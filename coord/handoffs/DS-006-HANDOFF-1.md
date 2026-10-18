@@ -53,3 +53,29 @@ reusable `affineIndependent_pair_of_ne`), take `v₀ := e.symm (-1, 0)`, and pro
 `r.F (-1,0) ∉ r.tube` by injectivity.
 
 No acceptance claimed; DS-005 remains frozen and untouched.
+
+## Non-vacuity: exact blocker (after several compile attempts)
+
+The growth theorem itself is compiled; the remaining contract item is the non-vacuity witness.
+Attempted: a generic edge complex `edgeComplexAt v₀ v₁` over `stdEdge.map ![v₀, v₁]`, with
+`v₀ := e.symm (-1, 0)`, the DS-005 pair-independence lemma reused, and
+`r.F (-1,0) ∉ r.tube` by injectivity.
+
+Blockers hit (all Finset/Set coercion/projection friction, not mathematics):
+
+1. `Set.mem_iUnion.mpr` for the union `⋃ s ∈ faces, ↑s` reports "overloaded" when the vertex
+   type is a variable (the DS-005 literal-vertex version compiles);
+2. `ofAffineIndependent`'s `indep` goal: the `mono` subset route needs the union over
+   `(edgeComplexAt h).faces` to reduce to `(edgeMapAt v₀ v₁).faces`; without that, the
+   application mismatches (the same shape compiled for the literal `2e0/3e0` vertices);
+3. `obtain ⟨s', _, heq⟩ := hs` on the `faces` membership leaves `s'`'s type unknown (an
+   invalid field notation error) unless a `change` first unfolds the structure's `faces`.
+
+Planned fix (next attempt): state `change s ∈ (edgeMapAt v₀ v₁).faces at hs` in the finiteness
+and card proofs, use the forward-only `edgeMapAt_union_subset` + `AffineIndependent.mono` (which
+avoids the overloaded `mem_iUnion.mpr` direction — already drafted), and, if the variable-vertex
+version still resists, specialize the non-vacuity to a concrete vertex by transporting the
+DS-005 literal construction along the homeomorphism `e`.
+
+The growth theorem (the contract's core) is committed at `a39d2080`; no acceptance claimed and
+DS-005 is frozen/untouched.
