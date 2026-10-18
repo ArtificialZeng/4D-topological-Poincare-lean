@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:00:53.882222+00:00
+Updated: 2026-10-18T10:00:58.739446+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,7 +10,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003-LOCALIZE |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
@@ -54,7 +54,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 | CL-003-LOCALIZE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 0. Milestones: 14.
+Active jobs: 1. Milestones: 14.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
