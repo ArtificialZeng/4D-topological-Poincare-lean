@@ -355,3 +355,40 @@ Verification: official Lean 4.35.0, exit 0; **78** owned declarations, all with 
    interior/boundary matching hypotheses must be added to the conjugation contract; they are
    true for the actual tube data but are genuine assumptions in the abstract setting. This is
    the only place where the abstract conjugation is weaker than the geometric situation.
+
+## 12. Addendum 6 (round 6): conjugation disc avoidance and injectivity
+
+Commit **`3b6d0035`** adds three lemmas:
+
+- `tubePush_e_val`: reading the conjugated push through `e` gives exactly
+  `Φ t (e x)`, i.e.
+  `((e ⟨tubePush e Φ hΦmap t x, _⟩ : H) : ℝ × ℝ^k) = Φ t (e x)`;
+- `tubePush_disc`: `Disjoint (range (tubePush e Φ hΦmap 1)) D`, using
+  `e '' (T ∩ D) = modelDisc` and `range (Φ 1) ∩ modelDisc = ∅`;
+- `tubePush_injective`: each `tubePush e Φ hΦmap t` is injective (the closed tube separates
+  inside from outside; inside, injectivity of `Φ t`).
+
+The dependent-rewrite obstruction from addendum 5 is solved uniformly by comparing subtype
+points with `Subtype.ext` of the *value* equality (never rewriting `tubePush` under its
+dependent membership proof), and by the explicit packaging `P = ⟨Φ t (e x), hΦmap …⟩`.
+
+Verification: official Lean 4.35.0, exit 0; **81** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256 `841cb857369e038a15246524208b7866eb0c081f7d0a3635fe9a39c4f3d021bf`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101206Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining for the full conjugation.**
+
+1. *Joint continuity.* Define `G : I × T → M`, `G (t, y) = e.symm (Φ t (e y))`
+   (continuous by composing `e`, the uncurried `Φ`, the subtype packaging and `e.symm`).
+   Prove `ContinuousOn F (univ ×ˢ T)` by `continuousOn_iff_continuous_domRestrict` and
+   `funext` + `tubePush_of_mem`. Prove `ContinuousOn F (univ ×ˢ (interior T)ᶜ)` by
+   `ContinuousOn.congr` with the identity (frontier points are fixed by
+   `hfixfront` + `hΦfix`). The two sets are closed and cover `I × M`; conclude with
+   `ContinuousOn.union_of_isClosed` and `continuousOn_univ`.
+2. *Open embedding.* `IsOpenEmbedding (F t)` from continuity, `tubePush_injective`, and
+   `IsOpenMap`: on `Tᶜ` and near `frontier T` the map is locally the identity; on
+   `interior T` it is locally the conjugate of the open embedding `Φ t`. The image is open
+   in `M` because it is open in `T` and contained in `interior T`; this uses the extra
+   hypotheses `e '' interior T = interior H` and `Φ t (interior H) ⊆ interior H` (true for
+   the axial compression, recorded in TARGET §2.3).
