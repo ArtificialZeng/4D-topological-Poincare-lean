@@ -1,5 +1,7 @@
 # CL-003-RELNULL — Relative countable-null shrinking and the defining-sequence criterion (compact form)
 
+> **Superseded 2026-10-18 by `CL-003-RELNULL-2`** (candidate `4bbadcc0b93910779d6b9b1c83946f413dee02e0`), after Codex's specification review of CL-003-RELNULL found the consumer line for Lemma 8.1 wrong (the subdecomposition `S` of p. 427 is uncountable; the interface is `nearHomeomorphismRel_of_definingSequence`). Lean statements and proofs unchanged. See `coord/tasks/CL-003-RELNULL-2.md`, `coord/handoffs/CL-003-RELNULL-2-lemma81.md`. Kept unmodified below as the record of the reviewed specification.
+
 - Owner: Claude (Desktop session, `agent/claude`). Children of **CL-003-NULL** (MERGED) and **CL-003-RELATIVE** (submitted). §7 toolbox for §8 (Lemma 8.1) and for Theorem 7.4, Addenda B/D.
 - Dependencies: `CL-003-NULL`, `CL-003-RELATIVE` (imports `NullShrinking`, `RelativeBing`; through them `BingShrinking` and the canonical `LargeFiberValues`, `NearHomeomorphism`).
 - Write scope: `research/git_claude/shrinking/`, `coord/milestones/CL-003-RELNULL/`, `coord/tasks/CL-003-RELNULL.md` (+ `coord/handoffs/CL-003-RELNULL-*.md`).

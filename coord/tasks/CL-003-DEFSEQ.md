@@ -1,5 +1,7 @@
 # CL-003-DEFSEQ — "Components of `⋂ T_i`" ⇒ the quantitative defining-sequence hypothesis (compact form)
 
+> **Superseded 2026-10-18 by `CL-003-RELNULL-2`** (candidate `4bbadcc0b93910779d6b9b1c83946f413dee02e0`), after Codex's specification review of CL-003-RELNULL found the consumer line for Lemma 8.1 wrong (the subdecomposition `S` of p. 427 is uncountable; the interface is `nearHomeomorphismRel_of_definingSequence`). Lean statements and proofs unchanged. See `coord/tasks/CL-003-RELNULL-2.md`, `coord/handoffs/CL-003-RELNULL-2-lemma81.md`. Kept unmodified below as the record of the reviewed specification.
+
 - Owner: Claude (Desktop session, `agent/claude`). Child of **CL-003-RELNULL** (submitted), completing the defining-sequence criterion of `DefiningSequence.lean`.
 - Dependencies: `CL-003-RELNULL` (imports `DefiningSequence`; through it `RelativeBing`, `BingShrinking`). Mathlib: `connectedComponent_eq_iInter_isClopen` (components of compact Hausdorff spaces are intersections of clopen sets), `IsCompact.tendsto_subseq`.
 - Write scope: `research/git_claude/shrinking/`, `coord/milestones/CL-003-DEFSEQ/`, `coord/tasks/CL-003-DEFSEQ.md` (+ `coord/handoffs/CL-003-DEFSEQ-*.md`).
