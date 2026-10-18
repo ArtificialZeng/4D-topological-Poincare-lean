@@ -8,6 +8,8 @@ import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic
 
 /-!
@@ -41,7 +43,7 @@ this assembly.  Local finiteness of the tube family is used essentially, in
 
 noncomputable section
 open Set Topology Function Filter
-open scoped Topology
+open scoped Topology InnerProductSpace
 
 namespace LashofTubeAssembly
 
@@ -2294,6 +2296,97 @@ theorem slab_disjoint_of_subset {k : ℕ} {K : Set (ℝ × EuclideanSpace ℝ (F
   rw [Set.disjoint_left]
   intro x hx1 hx2
   exact absurd (h x hx2) (not_lt.mpr hx1)
+
+section EuclideanGeometry
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- **Separating functional for a compact obstacle.**  If `p` is outside the closed convex
+hull of a nonempty set `K`, there is a unit normal `n` and `d > 0` with
+`d ≤ ⟪x - p, n⟫` for every `x ∈ K`.  Proof: take the nearest point `q` of the closed convex
+hull and use the variational inequality.  (If `p` is *inside* the convex hull, no such
+half-space exists; the hypothesis is sharp.) -/
+theorem exists_separating_functional
+    {K : Set E} (hKne : K.Nonempty) {p : E} (hp : p ∉ closedConvexHull ℝ K) :
+    ∃ n : E, ‖n‖ = 1 ∧ ∃ d : ℝ, 0 < d ∧ ∀ x ∈ K, d ≤ ⟪x - p, n⟫_ℝ := by
+  have hCne : (closedConvexHull ℝ K).Nonempty := hKne.mono ((closedConvexHull ℝ).le_closure K)
+  have hCconv : Convex ℝ (closedConvexHull ℝ K) := convex_closedConvexHull
+  have hCclosed : IsClosed (closedConvexHull ℝ K) := isClosed_closedConvexHull
+  obtain ⟨q, hqC, hqmin⟩ :=
+    exists_norm_eq_iInf_of_complete_convex hCne hCclosed.isComplete hCconv p
+  have hpq : p ≠ q := fun h => hp (h ▸ hqC)
+  have hdpos : 0 < ‖p - q‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hpq)
+  have hqp : (0 : ℝ) < ‖q - p‖ := by rw [norm_sub_rev]; exact hdpos
+  refine ⟨(‖q - p‖)⁻¹ • (q - p), ?_, ‖q - p‖ / 2, by linarith, ?_⟩
+  · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hqp.ne']
+  · intro x hx
+    have hxC : x ∈ closedConvexHull ℝ K := (closedConvexHull ℝ).le_closure K hx
+    have hvar : ⟪p - q, x - q⟫_ℝ ≤ 0 :=
+      (norm_eq_iInf_iff_real_inner_le_zero hCconv hqC).mp hqmin x hxC
+    have hinner : ⟪x - p, q - p⟫_ℝ = ⟪x - q, q - p⟫_ℝ + ‖q - p‖ ^ 2 := by
+      rw [show x - p = (x - q) + (q - p) by abel]
+      rw [inner_add_left, real_inner_self_eq_norm_sq]
+    have hnonneg : 0 ≤ ⟪x - q, q - p⟫_ℝ := by
+      rw [real_inner_comm] at hvar
+      rw [show q - p = -(p - q) by abel, inner_neg_right]
+      linarith
+    have hnormpos : 0 < ‖q - p‖ := by rwa [norm_sub_rev]
+    have hdecomp : ⟪x - p, (‖q - p‖)⁻¹ • (q - p)⟫_ℝ =
+        (‖q - p‖)⁻¹ * ⟪x - p, q - p⟫_ℝ := by
+      rw [inner_smul_right]
+    have hsplit : (‖q - p‖)⁻¹ * (⟪x - q, q - p⟫_ℝ + ‖q - p‖ ^ 2) =
+        (‖q - p‖)⁻¹ * ⟪x - q, q - p⟫_ℝ + ‖q - p‖ := by
+      rw [mul_add]
+      congr 1
+      have hne : ‖q - p‖ ≠ 0 := hnormpos.ne'
+      field_simp
+    rw [hdecomp, hinner, hsplit]
+    have h1 : 0 ≤ (‖q - p‖)⁻¹ * ⟪x - q, q - p⟫_ℝ :=
+      mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) hnonneg
+    linarith
+
+omit [CompleteSpace E] in
+/-- A ball is contained in a half-space bounded by a unit normal. -/
+theorem halfspace_contains_ball {p n : E} (hn : ‖n‖ = 1) {r : ℝ} :
+    Metric.ball p r ⊆ {x : E | ⟪x - p, n⟫_ℝ ≤ r} := by
+  intro x hx
+  have hdist : ‖x - p‖ < r := by
+    rw [← dist_eq_norm]
+    exact Metric.mem_ball.mp hx
+  calc ⟪x - p, n⟫_ℝ ≤ ‖x - p‖ * ‖n‖ := real_inner_le_norm _ _
+    _ = ‖x - p‖ := by rw [hn, mul_one]
+    _ ≤ r := le_of_lt hdist
+
+omit [CompleteSpace E] in
+/-- A ball is disjoint from an obstacle lying strictly beyond a half-space boundary. -/
+theorem halfspace_disjoint_obstacle {K : Set E} {p n : E} {d r : ℝ} (hn : ‖n‖ = 1)
+    (hr : r < d) (hK : ∀ x ∈ K, d ≤ ⟪x - p, n⟫_ℝ) :
+    Disjoint (Metric.ball p r) K := by
+  rw [Set.disjoint_left]
+  intro x hxball hxK
+  have hdist : ‖x - p‖ < r := by
+    rw [← dist_eq_norm]
+    exact Metric.mem_ball.mp hxball
+  have hle : ⟪x - p, n⟫_ℝ ≤ ‖x - p‖ := by
+    calc ⟪x - p, n⟫_ℝ ≤ ‖x - p‖ * ‖n‖ := real_inner_le_norm _ _
+      _ = ‖x - p‖ := by rw [hn, mul_one]
+  linarith [hK x hxK]
+
+/-- **Euclidean compact-obstacle tube, set geometry.**  If `p` is outside the closed convex
+hull of a nonempty `K`, there is a unit normal `n` and radius `r > 0` such that the closed
+half-space `{⟪x - p, n⟫ ≤ r}` contains the ball around `p` of radius `r` and is disjoint from
+`K`.  The half-space is the tube `T`; the missing ingredient for the full `TubeFamilyData`
+entry is only its homeomorphism to `H^k`. -/
+theorem exists_halfspace_tube_avoiding
+    {K : Set E} (hKne : K.Nonempty) {p : E} (hp : p ∉ closedConvexHull ℝ K) :
+    ∃ n : E, ‖n‖ = 1 ∧ ∃ r : ℝ, 0 < r ∧
+      Metric.ball p r ⊆ {x : E | ⟪x - p, n⟫_ℝ ≤ r} ∧
+      Disjoint (Metric.ball p r) K := by
+  obtain ⟨n, hn, d, hd, hK⟩ := exists_separating_functional hKne hp
+  refine ⟨n, hn, d / 2, by linarith, halfspace_contains_ball hn, ?_⟩
+  exact halfspace_disjoint_obstacle hn (by linarith) hK
+
+end EuclideanGeometry
 
 end Conjugation
 

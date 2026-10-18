@@ -32,15 +32,17 @@ transport, induction bookkeeping, local-finiteness criteria) is proved.
 
 ## Staged sub-lemmas (proposed exact Lean statements)
 
-### L1. Euclidean compact-obstacle tube (tractable)
+### L1. Euclidean compact-obstacle tube (set geometry proved, coordinate open)
 
-For compact `K` and `p ∉ K`, there is a half-space tube through `p` (with a normal pointing
-away from `K`) containing a small ball around `p` and disjoint from `K`. Proof route:
-nearest point `q` of `conv K` to `p` (projection theorem for closed convex sets), normal
-`n = (q - p)/‖q - p‖`, distance `d = ‖q - p‖ > 0`; the supporting-hyperplane inequality gives
-`(x - p)·n ≥ d` for `x ∈ K`; take `T = {x | (x - p)·n ≤ d/2}` and `D = closedBall p (d/4)`.
-The coordinate `e : T ≃ₜ H^k` is the affine orthonormal coordinate with first axis `n`
-(this is where the orthonormal-basis API cost sits).
+For `p` outside the **closed convex hull** of a nonempty `K` (the sharp hypothesis: if `p` is
+inside the hull, no half-space through it avoids `K`), there is a half-space tube containing a
+ball around `p` and disjoint from `K`.  Compiled (commits with the GAP note):
+`exists_separating_functional` (nearest point of the closed convex hull via the projection
+theorem, unit normal `n = (q - p)/‖q - p‖`, `d = ‖q - p‖/2` with `d ≤ ⟪x - p, n⟫` on `K`),
+`halfspace_contains_ball`, `halfspace_disjoint_obstacle`, and the combined
+`exists_halfspace_tube_avoiding` (the half-space `{⟪x - p, n⟫ ≤ r}` contains `B(p, r)` and
+avoids `K`).  What remains for a full `TubeFamilyData` entry is only the half-space coordinate
+`e : T ≃ₜ H^k` (orthonormal basis with first axis `n`), not the set geometry.
 
 ### L2. Axis-aligned Voronoi step (proved)
 
@@ -76,7 +78,9 @@ tubular-neighbourhood theorem for a locally flat proper ray.
 - `slabTubeData`, `twoSlabTubeData`, `slab_p309_instance`, `twoSlab_p309_instance`
   (compiled non-vacuity through the whole chain);
 - `flipLeftHalfSpace`, `shiftRightHalfSpace`, `interior_slab`, `interior_right_slab`;
-- `ball_subset_slab`, `slab_disjoint_of_subset` (axis-aligned Euclidean tube geometry).
+- `ball_subset_slab`, `slab_disjoint_of_subset` (axis-aligned Euclidean tube geometry);
+- `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`,
+  `exists_halfspace_tube_avoiding` (Euclidean compact-obstacle tube set geometry).
 
 ## Literature anchors
 
