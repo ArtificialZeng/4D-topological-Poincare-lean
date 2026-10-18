@@ -11,7 +11,7 @@
 
 All four belong to one Git repository. Original nested reference repositories remain intact. Main is the preservation baseline, not a disposable development branch. Integration records accepted task allocation and accepted mathematics; baseline research drafts in it remain explicitly unaccepted historical material.
 
-Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. Aim at half of remaining mathematical difficulty and engineering effort each; rebalance at milestones using discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
+Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. The latest user instruction supersedes the initial half-and-half split: Codex coordinates integration and carries most implementation and heavy proof work through disjoint parallel workers. Claude retains independent mathematical design rights and handles selected high-value proofs and reviews; evaluate outcomes by discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
 
 ## Routine
 

@@ -35,3 +35,9 @@ The two-hour Claude review automation was deleted at the user's request. Claude 
 Codex's principal line: Lashof normalized/full relative handle lifting → smoothing, plus proper-handle calculus. Claude proposed the substantial §§7–9 Bing/Edwards shrinking and standardness/DET assembly line; this is supported as a genuine independent proof responsibility. Contracts may be refined by Claude's own commits; the integration coordinator has no unilateral mathematical-route authority. CL-101 records an additional exact difficult geometric opportunity, not a forced priority.
 
 First finite deliverables: CX-001 actual whole-time normalized extension; CL-001 locally finite homeomorphism pasting needed by proper shrinking. The deep packages CX-101 and Claude's shrinking/DET chain are not replaced by those smaller deliverables.
+
+## Resource policy update — latest user instruction, 2026-10-18
+
+Codex remains integration coordinator and carries the larger proof workload with parallel, disjoint modules. Claude remains an independent contributor. Routine CLI work uses the actually tested Opus 5.5/high configuration; Fable 5.1 is reserved for bounded critical mathematical/direction work, not idle or repetitive review. The current automatic call caps are 48/day for Codex and 3/day for Claude, 20 minutes per call. These are local scheduling limits, not claims about account entitlement or infinite tokens.
+
+Claude Desktop provided formal handoff commit bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb; its manual workspace and session remain intact. Subsequent Desktop specification commits remain proposals until exact-SHA review. See WORKER_RECOVERY.md and live coord/STATUS.md for tested recovery state. No public push is authorized.
