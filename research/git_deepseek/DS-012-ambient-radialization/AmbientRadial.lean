@@ -128,4 +128,55 @@ theorem exists_ball (q : P0) (U : Set P0) (hU : IsOpen U) (hq : q ∈ U)
         _ = ‖(q : E4)‖ + dist z (q : E4) := by rw [dist_eq_norm]
     linarith
 
+
+/-- **Step 3**: choose one nonzero point in each available open ball, with pairwise disjoint whole
+positive rays.  The countable index set is injected into `ℕ`, unused `ℕ`-indices get `univ`, and the
+accepted radial selection runs on `ℕ`. -/
+theorem exists_radial_selection (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
+    (hne : ∀ i, (B i).Nonempty) (h0 : ∀ i, (0 : E4) ∉ B i) :
+    ∃ b : ι → E4, (∀ i, b i ∈ B i) ∧ (∀ i, b i ≠ 0) ∧
+      ∀ i j, i ≠ j → Disjoint (posRay (b i)) (posRay (b j)) := by
+  classical
+  obtain ⟨e, he⟩ := Countable.exists_injective_nat ι
+  -- the ℕ-indexed family: the prescribed ball at used indices, `univ` elsewhere
+  set U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else Set.univ
+    with hU'
+  have hU'_open : ∀ n, IsOpen (U' n) := by
+    intro n
+    by_cases h : ∃ i, e i = n
+    · have hU'n : U' n = B (Classical.choose h) := by
+        rw [hU']; exact dif_pos h
+      rw [hU'n]; exact hB _
+    · have hU'n : U' n = Set.univ := by
+        rw [hU']; exact dif_neg h
+      rw [hU'n]; exact isOpen_univ
+  have hU'_ne : ∀ n, (U' n).Nonempty := by
+    intro n
+    by_cases h : ∃ i, e i = n
+    · have hU'n : U' n = B (Classical.choose h) := by
+        rw [hU']; exact dif_pos h
+      rw [hU'n]; exact hne _
+    · have hU'n : U' n = Set.univ := by
+        rw [hU']; exact dif_neg h
+      rw [hU'n]; exact Set.univ_nonempty
+  obtain ⟨q', hq'U, hq'0, hq'disj⟩ :=
+    CountableRadialSelection.exists_disjoint_positive_stems U' hU'_open hU'_ne
+  refine ⟨fun i => q' (e i), ?_, ?_, ?_⟩
+  · -- the selected point at a used index lies in the prescribed ball
+    intro i
+    have hex : ∃ j, e j = e i := ⟨i, rfl⟩
+    have hU'eq : U' (e i) = B (Classical.choose hex) := by
+      rw [hU']
+      exact dif_pos hex
+    have hch : Classical.choose hex = i := he (Classical.choose_spec hex)
+    have hmem : q' (e i) ∈ B (Classical.choose hex) := by
+      rw [← hU'eq]; exact hq'U (e i)
+    rwa [hch] at hmem
+  · intro i
+    exact hq'0 (e i)
+  · intro i j hij
+    have heij : e i ≠ e j := fun h => hij (he h)
+    exact hq'disj (e i) (e j) heij
+
 end DSTubeModel
+

@@ -48,7 +48,7 @@ is not extended here.
 
 - [ ] step 1 neighborhoods
 - [x] step 2 small balls (avoid 0, inside the bound) — `exists_ball` (receipt `DS-012-STEP2/20261018T172345Z`)
-- [ ] step 3 radial selection (with the `e : ι ↪ ℕ` injection)
+- [x] step 3 radial selection (with the `e : ι ↪ ℕ` injection) — `exists_radial_selection` (receipt `DS-012-STEP3/20261018T172419Z`)
 - [ ] step 4 local point moves
 - [ ] step 5 restriction to `P0`
 - [ ] step 6 locally finite pasting
