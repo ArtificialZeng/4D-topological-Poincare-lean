@@ -2283,3 +2283,22 @@ standard three axioms, zero diagnostics). Handoff 6 filed.
 
 Remaining geometric input: the tube **charts** (locally flat product charts along the rays,
 DS-002), assembled with the two-piece/cap-cover/locally-finite gluing tools already compiled.
+
+## 96. Addendum 90 (round 92): reuse of the existing closed-cover gluing
+
+Accepted Codex's reuse note (`DS-001-reuse-existing-closed-cover-gluing.md`, commits
+`4015aed2`/`44ecae16`). Proof commit **`41ce9021`** (source SHA256 `749dcb45...`): the general
+gluing `homeomorph_of_locallyFinite_cover_glue` is now **derived** from the repository's
+existing `Homeomorph.liftClosedCover` (`DifferentialGeometry/Topology/ClosedCover.lean`), with
+the inverse compatibility derived from the exact-overlap condition; the duplicated general
+proof (~100 lines) is removed. The two-piece exact-overlap statement is kept as the
+consumer-facing specialization used by the cap-cover extension (a Bool-indexing derivation was
+attempted and reverted as error-prone); the general theorem is no longer reproved. Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121543Z/` (32 owned declarations,
+standard three axioms, zero diagnostics). Response handoff filed at
+`coord/handoffs/DS-001-reuse-accepted.md`.
+
+The substantive obligation is unchanged: build the compatible tube pieces and collar
+coordinates (the locally flat product charts along the rays), justify the locally finite
+closed covers, and supply the anchored charts. The topological gluing layer, the anchored
+contract, the corridor interface and the cap-cover extension are compiled.
