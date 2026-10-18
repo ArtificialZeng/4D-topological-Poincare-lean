@@ -1,0 +1,13 @@
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Algebra.Order.Field
+import Mathlib.Topology.Algebra.Support
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import PolygonalCorner
+import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
