@@ -42,7 +42,11 @@ theorem, unit normal `n = (q - p)/‖q - p‖`, `d = ‖q - p‖/2` with `d ≤ 
 `halfspace_contains_ball`, `halfspace_disjoint_obstacle`, and the combined
 `exists_halfspace_tube_avoiding` (the half-space `{⟪x - p, n⟫ ≤ r}` contains `B(p, r)` and
 avoids `K`).  What remains for a full `TubeFamilyData` entry is only the half-space coordinate
-`e : T ≃ₜ H^k` (orthonormal basis with first axis `n`), not the set geometry.
+`e : T ≃ₜ H^k`, not the set geometry. Its first half is compiled:
+`orthonormalSplitHomeomorph` gives the orthogonal decomposition `E ≃ₜ ℝ × (ℝ ∙ n)ᗮ`
+(`x ↦ (⟪n, x⟫, x - ⟪n, x⟫ • n)`). Remaining: a homeomorphism `(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` (dimension
+count plus finite-dimensional linear homeomorphism) and the alignment with the standard
+half-space model.
 
 ### L2. Axis-aligned Voronoi step (proved)
 
@@ -80,7 +84,8 @@ tubular-neighbourhood theorem for a locally flat proper ray.
 - `flipLeftHalfSpace`, `shiftRightHalfSpace`, `interior_slab`, `interior_right_slab`;
 - `ball_subset_slab`, `slab_disjoint_of_subset` (axis-aligned Euclidean tube geometry);
 - `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`,
-  `exists_halfspace_tube_avoiding` (Euclidean compact-obstacle tube set geometry).
+  `exists_halfspace_tube_avoiding` (Euclidean compact-obstacle tube set geometry);
+- `orthonormalSplitHomeomorph` (orthogonal decomposition along a unit vector).
 
 ## Literature anchors
 

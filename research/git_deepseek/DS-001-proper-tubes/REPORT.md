@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Orthogonal decomposition homeomorphism (commit `PLACEHOLDER10`).**  The first half of the L1
+half-space coordinate is compiled: `orthonormalSplitHomeomorph` gives
+`E ≃ₜ ℝ × (ℝ ∙ n)ᗮ` for a unit vector `n`, by `x ↦ (⟪n, x⟫, x - ⟪n, x⟫ • n)` with the inverse
+`(s, v) ↦ v + s • n` (a homeomorphism, not an isometry, because the product carries the sup
+norm). The remaining half of L1's coordinate is a homeomorphism `(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` and the
+alignment with the standard half-space model. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T105221Z/` (219 owned declarations, same axiom
+result).
+
 **Euclidean compact-obstacle tube geometry (commit `ad67959a`).**  The set geometry of L1 is now
 compiled: `exists_separating_functional` (for `p` outside the closed convex hull of a nonempty
 set, a unit normal `n` and `d > 0` with `d ≤ ⟪x - p, n⟫` on the set, via the nearest point of

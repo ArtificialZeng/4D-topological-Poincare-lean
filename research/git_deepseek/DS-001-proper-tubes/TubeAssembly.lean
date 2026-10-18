@@ -9,6 +9,7 @@ import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic
 
@@ -2385,6 +2386,48 @@ theorem exists_halfspace_tube_avoiding
   obtain ⟨n, hn, d, hd, hK⟩ := exists_separating_functional hKne hp
   refine ⟨n, hn, d / 2, by linarith, halfspace_contains_ball hn, ?_⟩
   exact halfspace_disjoint_obstacle hn (by linarith) hK
+
+/-- **Orthogonal decomposition along a unit vector.**  Every vector splits as
+`x = ⟪n, x⟫ • n + (x - ⟪n, x⟫ • n)` with the second summand orthogonal to `n`; this is a
+homeomorphism `E ≃ₜ ℝ × (ℝ ∙ n)ᗮ` (not an isometry, because the product carries the sup
+norm).  It is the first half of the half-space coordinate needed for L1. -/
+noncomputable def orthonormalSplitHomeomorph
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : E} (hn : ‖n‖ = 1) :
+    E ≃ₜ ℝ × ((ℝ ∙ n)ᗮ : Submodule ℝ E) where
+  toFun x := (⟪n, x⟫_ℝ, ⟨x - ⟪n, x⟫_ℝ • n, by
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+    simp only [inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, hn]
+    ring⟩)
+  invFun q := (q.2 : E) + q.1 • n
+  left_inv x := by
+    simp only
+    abel
+  right_inv q := by
+    have hq : ⟪n, (q.2 : E)⟫_ℝ = 0 :=
+      Submodule.mem_orthogonal_singleton_iff_inner_right.mp q.2.2
+    have hinner : ⟪n, (q.2 : E) + q.1 • n⟫_ℝ = q.1 := by
+      rw [inner_add_right, hq, inner_smul_right, real_inner_self_eq_norm_sq, hn]
+      ring
+    apply Prod.ext
+    · exact hinner
+    · apply Subtype.ext
+      change ((q.2 : E) + q.1 • n) - ⟪n, (q.2 : E) + q.1 • n⟫_ℝ • n = (q.2 : E)
+      rw [hinner]
+      abel
+  continuous_toFun := by
+    have h1 : Continuous (fun x : E => ⟪n, x⟫_ℝ) :=
+      continuous_inner.comp (continuous_const.prodMk continuous_id)
+    refine Continuous.prodMk h1 ?_
+    exact Continuous.subtype_mk (continuous_id.sub (h1.smul continuous_const)) (fun x => by
+      change x - ⟪n, x⟫_ℝ • n ∈ (ℝ ∙ n)ᗮ
+      rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+      simp only [inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, hn]
+      ring)
+  continuous_invFun := by
+    apply Continuous.add
+    · exact continuous_subtype_val.comp continuous_snd
+    · exact continuous_fst.smul continuous_const
 
 end EuclideanGeometry
 
