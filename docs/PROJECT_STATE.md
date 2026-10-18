@@ -134,3 +134,17 @@ The combined original-center singleton producer is underway. Locally finite
 disjoint families and proper countable assembly remain OPEN. Claude's exact
 relative unclasping has opposite semantic and candidate-kernel PASS; its
 assembled integration gate remains separate. Original Poincare is incomplete.
+
+## Verified dispatch and original-puncture delta, 2026-10-18 15:20 UTC
+
+DeepSeek's actual DS006/DS007 finite tube growth is accepted at 34e0b5a2. One precise guidance round led to the genuine original-target proof; status-only commits and conditional countable wrappers do not count as further geometric closure.
+
+Codex's primitive original-puncture escape seed is now scoped L1 accepted: original T2/charted M,p produce the actual open F and whole-halfspace properness. Author 46e966c1, independent peer fa08a00d, actual integration fresh1/all65 with 4,858 loaded modules and 34,072 unchanged controls. This primitive route has no unresolved old source/main pairs.
+
+The subsequent arbitrary-original-q tube and omitted-neighborhood theorem is authored at 33457e09 and passes its source/kernel test. Its independent review found 277 historical inherited source/main pairs lacking a fresh production receipt; genuine recompilation is now assigned to a separate Codex scope. Keep that stronger consumer acceptance pending; preserve earlier historical cache-reuse acceptance records unchanged.
+
+Claude RELUNCLASP and RELSTAGES are actually native MERGED at 2eee4dff and 21b7fa72, respectively, after exact-SHA opposite review and both candidate/assembled kernel gates. Their supplied actual design hypotheses remain open. Claude ASSEMBLY81 and LEVELCRIT are new submissions, not accepted actual Freedman alpha producers.
+
+DeepSeek acknowledged the new DS009 cusp task, but its Desktop goal cannot resume: the client reports its 256-round goal limit. No DS009 source was written and all six background jobs are finished. No limit, account or model was changed. Codex takes this exact geometric obligation in a disjoint CX009 scope; this is an execution-resource transfer, not a failed mathematical-attempt count.
+
+Whole disjoint locally finite proper tube families, original design geometry, DET/standardness and final recognition remain open; the original theorem is incomplete and unsubmitted.
