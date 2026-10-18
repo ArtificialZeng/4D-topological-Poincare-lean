@@ -48,13 +48,11 @@ Dedicated automatic branches `auto/codex` and `auto/claude` are additional workt
 They do not replace `agent/codex`, `agent/claude`, `integration` or the preservation `main`. A dirty or
 diverged automatic worktree is preserved and diagnosed, never reset/cleaned. Two simultaneous jobs max,
 one per engineer, overlapping write scopes prohibited. Maximum 20 minutes per CLI invocation, two
-attempts per stage, 5-minute retry backoff, 12 calls per worker per UTC day. A repeated failure creates
+attempts per stage, 5-minute retry backoff, aggregate role caps of 48 Codex calls and 3 Claude calls per UTC day. A repeated failure creates
 one bounded diagnostic task, not an infinite proof retry loop. Context/token use is recorded by the CLI;
 wall time and invocation counts are hard limits, not a fabricated universal token-budget guarantee.
 
-The Codex adapter uses explicit `gpt-6.1-sol`/max and restricted workspace permissions. Proof jobs use an invocation-only permission profile extending the built-in workspace profile, with explicit access only to this worker’s Git index/HEAD/log, its own branch ref/log and common object storage. Repository config, hooks, other branch refs and other worktrees remain protected. Review and diagnostic jobs remain read-only. No global user configuration is changed. The actual zero-model macOS sandbox smoke test exercised both permitted and denied writes. Claude requests
-`fable`/max only after a genuine subscription-auth/model probe succeeds; the alias is not proof of the
-resolved 5.1 version. No model fallback, account switch, public push or API billing is authorized.
+The Codex adapter uses explicit `gpt-6.1-sol`/max and restricted workspace permissions. Proof jobs use an invocation-only permission profile extending the built-in workspace profile, with explicit access only to this worker’s Git index/HEAD/log, its own branch ref/log and common object storage. Repository config, hooks, other branch refs and other worktrees remain protected. Review and diagnostic jobs remain read-only. No global user configuration is changed. The actual zero-model macOS sandbox smoke test exercised both permitted and denied writes. Claude normally requests `claude-opus-5-5`/high. Fable is reserved for explicitly selected critical work. Both aliases were resolved by actual subscription-auth model probes; a login flag alone is not model access. No model fallback, account switch, public push or API billing is authorized.
 API credentials/provider overrides are removed from model-child environments, never changed globally. Lean validation uses a separate environment allowlist and one overall deadline per gate, so a Lean `run_cmd` does not inherit provider credentials.
 Auth/quota/permission/model errors pause the relevant worker. No skipped permission checks or full-access
 bypass flags. Model access cannot be established from a Desktop subscription alone.
