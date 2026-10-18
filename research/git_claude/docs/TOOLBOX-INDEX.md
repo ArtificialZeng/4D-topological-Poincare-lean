@@ -32,6 +32,7 @@ gate. Semantic PASS is *not* kernel verification; see Codex's audit `research/gi
 | `Theorem81Assembly.lean` | CL-003-ASSEMBLY81 (`7efa3630`) | `NullFamily`, `largeFiberValues_finite_of_nullFamily` (Step 2 glue), `nearHomeomorphismRel_comp₃`, `theorem81_assembly` (Theorem 8.1's formal shape; all geometric inputs as hypotheses) | ✓ | review pending | — |
 | `LevelStages.lean` | CL-003-LEVELCRIT (`0daba7a4`) | `levelSet`, `LevelMoveData`, `nearHomeomorphism_of_levelWhiteheadStages`: Theorem 7.4's chart criterion (level sets of a 3-dim Whitehead continuum; Theorem 7.1 directly, `hvert` + `hslab`) | ✓ | review pending | — |
 | `LevelMoves.lean` | CL-003-LEVELMOVES (`cc6291c7`) | `tap`/`tapInv`, `levelLift`, `dehnShear`, `levelBoxShrink[Iter]`, `exists_levelBoxShrinkIter_small`: Freedman's lift and twist as explicit homeomorphisms, level-preserving shrink | ✓ | review pending | — |
+| `ThetaContraction.lean`, `LevelLoop.lean`, `LevelUnclasp.lean` | CL-003-LEVELUNCLASP (`8b768b45`) | `thetaContraction`; `levelLoop`, `levelTube`, `bHook_mem_of_mem_levelTube`; `levelMove`, `exists_levelMove`, `standardLevelMoveData`, `nearHomeomorphism_of_standardLevelStages` (Theorem 7.4 chart form) | ✓ | review pending | — |
 
 Statement layer (`research/git_claude/statements/`): `K0Statement.lean` (CL-005-K0-2 `d0f91194`, MERGED),
 `TowerConsumerInstances.lean` (CL-005-INSTANCE-3 `53b8680c`, MERGED), `TowerConsumerKinky.lean` (CL-005-KINKY-3

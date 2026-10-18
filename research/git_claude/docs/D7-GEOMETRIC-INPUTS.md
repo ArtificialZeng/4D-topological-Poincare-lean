@@ -197,7 +197,14 @@ Tasks (statement-first, each a reviewable unit):
 |---|---|---|
 | CL-003-LEVELCRIT | `LevelStages.lean`: `levelProj`, `levelSet`, `LevelMoveData` (tube + move interface), `nearHomeomorphism_of_levelWhiteheadStages` (Theorem 7.4 chart criterion via `nearHomeomorphism_of_shrinkable`) | submitted (`0daba7a4`, 458 decls) |
 | CL-003-LEVELMOVES | `LevelMoves.lean`: `tap`/`tapInv`, `levelLift` (tapered `y₁`-shear), `dehnShear` (circle shear, angle linear in `y₁`), `levelBoxShrink[Iter]` | submitted (`cc6291c7`, 538 decls) |
-| CL-003-LEVELMODEL | 3-dimensional level loop `levelLoop ⊂ Real.Angle × ℂ` (two strands, two interlocked hooks), `levelTube r`, the bump at one hook, the `Good` lemma (lift + twist put every level set of the tube into the open box) | next |
+| CL-003-LEVELUNCLASP (replaces the planned LEVELMODEL + LEVELUNCLASP) | `ThetaContraction.lean` (tapered circle-only contraction), `LevelLoop.lean` (loop, tube, hook bump with values 0/1 on the 1/64-tube), `LevelUnclasp.lean` (move `W^j ∘ T ∘ L ∘ C^k`, `exists_levelMove`, instances, `nearHomeomorphism_of_standardLevelStages`) | submitted (`8b768b45`, 817 decls) |
 | CL-003-LEVELUNCLASP | the move: `∀ s > 0, ∃ r₀, ∀ ρ, ∃ h` with the `LevelMoveData` properties, i.e. an instance `LevelMoveData` for the standard level loop | after LEVELMODEL |
 | CL-003-LEVELREL | relative/pair forms fixing a level (Addenda C, E shape) and the Fact 7.2 / Corollary 7.1 bookkeeping | later |
 | D6/D8 (Codex) | the design's level charts and mapping-cylinder neighbourhoods (p. 429 Stage 1 properties (1)–(3)) | request to be filed with the LEVELCRIT handoff |
+
+Design correction found while building the instance (19:02Z): the level-independent `levelBoxShrink` (LEVELMOVES) cannot
+be used, since a move must be compactly supported in the level direction for the chart transport; the compression is
+the tapered `thetaContraction` instead. And the twist alone leaves each lifted curve in a sector as wide as the clasp
+region; the compression `C^k` before the lift is what makes the final arc length `σ · 3/2 = (1/2)^k · 3/2` arbitrary.
+The bump is defined in the compressed coordinates (hook bump on the compressed clasp arc, exact linear ramp elsewhere),
+so the twist cancels the ramp exactly and the tube radius can stay fixed at `1/64`.
