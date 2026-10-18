@@ -1,0 +1,110 @@
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	Init	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	Init	true	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension	false	true	false
+MODULE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	4
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	Init	false	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	Init	true	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff	false	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension	false	true	false
+SOURCE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	Init	false	true	false
+SOURCE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	Init	true	true	false
+SOURCE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	DifferentialGeometry.Topology.Homology.Punctures.DiskExcision	false	true	false
+SOURCE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic	false	true	false
+MODULE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	4
+NATIVE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	Init	false	true	false
+NATIVE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	Init	true	true	false
+NATIVE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	DifferentialGeometry.Topology.Homology.Punctures.DiskExcision	false	true	false
+NATIVE	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	Init	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	Init	true	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	false	true	false
+MODULE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	4
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	Init	false	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	Init	true	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff	false	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	Init	false	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	Init	true	true	false
+SOURCE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	false	true	false
+MODULE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	3
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	Init	false	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	Init	true	true	false
+NATIVE	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement	false	true	false
+SOURCE	ContractibleEnclosingCore	Init	false	true	false
+SOURCE	ContractibleEnclosingCore	Init	true	true	false
+SOURCE	ContractibleEnclosingCore	DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem	false	true	false
+SOURCE	ContractibleEnclosingCore	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	false	true	false
+MODULE	ContractibleEnclosingCore	4
+NATIVE	ContractibleEnclosingCore	Init	false	true	false
+NATIVE	ContractibleEnclosingCore	Init	true	true	false
+NATIVE	ContractibleEnclosingCore	DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem	false	true	false
+NATIVE	ContractibleEnclosingCore	DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity	false	true	false
+SOURCE	Assembly	Init	false	true	false
+SOURCE	Assembly	Init	true	true	false
+SOURCE	Assembly	DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron	false	true	false
+SOURCE	Assembly	ContractibleEnclosingCore	false	true	false
+MODULE	Assembly	4
+NATIVE	Assembly	Init	false	true	false
+NATIVE	Assembly	Init	true	true	false
+NATIVE	Assembly	DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron	false	true	false
+NATIVE	Assembly	ContractibleEnclosingCore	false	true	false
+SOURCE	DS005	Init	false	true	false
+SOURCE	DS005	Init	true	true	false
+SOURCE	DS005	ContractibleEnclosingCore	false	true	false
+SOURCE	DS005	DifferentialGeometry.Topology.Engulfing.NewmanTheorem	false	true	false
+SOURCE	DS005	Assembly	false	true	false
+MODULE	DS005	5
+NATIVE	DS005	Init	false	true	false
+NATIVE	DS005	Init	true	true	false
+NATIVE	DS005	ContractibleEnclosingCore	false	true	false
+NATIVE	DS005	DifferentialGeometry.Topology.Engulfing.NewmanTheorem	false	true	false
+NATIVE	DS005	Assembly	false	true	false
+SOURCE	Growth	Init	false	true	false
+SOURCE	Growth	Init	true	true	false
+SOURCE	Growth	DS005	false	true	false
+SOURCE	Growth	AnchoredTubeGeometry	false	true	false
+SOURCE	Growth	Mathlib.Analysis.SpecialFunctions.Log.Basic	false	true	false
+MODULE	Growth	5
+NATIVE	Growth	Init	false	true	false
+NATIVE	Growth	Init	true	true	false
+NATIVE	Growth	DS005	false	true	false
+NATIVE	Growth	AnchoredTubeGeometry	false	true	false
+NATIVE	Growth	Mathlib.Analysis.SpecialFunctions.Log.Basic	false	true	false
+SOURCE	Nonvac	Init	false	true	false
+SOURCE	Nonvac	Init	true	true	false
+SOURCE	Nonvac	Growth	false	true	false
+SOURCE	Nonvac	Calibration	false	true	false
+MODULE	Nonvac	4
+NATIVE	Nonvac	Init	false	true	false
+NATIVE	Nonvac	Init	true	true	false
+NATIVE	Nonvac	Growth	false	true	false
+NATIVE	Nonvac	Calibration	false	true	false
+SOURCE	Fixed	Init	false	true	false
+SOURCE	Fixed	Init	true	true	false
+SOURCE	Fixed	Nonvac	false	true	false
+MODULE	Fixed	3
+NATIVE	Fixed	Init	false	true	false
+NATIVE	Fixed	Init	true	true	false
+NATIVE	Fixed	Nonvac	false	true	false
+SOURCE	OneStep	Init	false	true	false
+SOURCE	OneStep	Init	true	true	false
+SOURCE	OneStep	Fixed	false	true	false
+MODULE	OneStep	3
+NATIVE	OneStep	Init	false	true	false
+NATIVE	OneStep	Init	true	true	false
+NATIVE	OneStep	Fixed	false	true	false
+SOURCE	PunctureCenteredTube	Init	false	true	false
+SOURCE	PunctureCenteredTube	Init	true	true	false
+SOURCE	PunctureCenteredTube	PunctureRaySeedPrimitive	false	true	false
+SOURCE	PunctureCenteredTube	OneStep	false	true	false
+SOURCE	PunctureCenteredTube	AnchoredTubeRecenter	false	true	false
+SOURCE	PunctureCenteredTube	Mathlib.Topology.Metrizable.Uniformity	false	true	false
+MODULE	PunctureCenteredTube	6
+NATIVE	PunctureCenteredTube	Init	false	true	false
+NATIVE	PunctureCenteredTube	Init	true	true	false
+NATIVE	PunctureCenteredTube	PunctureRaySeedPrimitive	false	true	false
+NATIVE	PunctureCenteredTube	OneStep	false	true	false
+NATIVE	PunctureCenteredTube	AnchoredTubeRecenter	false	true	false
+NATIVE	PunctureCenteredTube	Mathlib.Topology.Metrizable.Uniformity	false	true	false
