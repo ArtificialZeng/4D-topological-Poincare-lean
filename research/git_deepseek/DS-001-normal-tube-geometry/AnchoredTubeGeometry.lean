@@ -1652,6 +1652,45 @@ theorem modelBentRayTubeChartFamily (k : ℕ) [NeZero k] :
   · intro i j hij
     exact absurd (Subsingleton.elim i j) hij
 
+/-- The finite shear sequence fixes a point whose first coordinate lies below every cutoff. -/
+theorem shearSeq_fixes_of_le (k : ℕ) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ)
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : ∀ j, p.1 ≤ c j) :
+    shearSeq k c v n p = p := by
+  have h := shearSeq_apply k c v n p
+  refine Prod.ext h.1 ?_
+  rw [h.2]
+  have hzero : ∀ j ∈ Finset.range n, (max 0 (p.1 - c j)) • v j = 0 := by
+    intro j hj
+    rw [max_eq_left (sub_nonpos.mpr (hp j)), zero_smul]
+  rw [Finset.sum_eq_zero hzero, sub_zero]
+
+/-- **Preassigned-collar preservation**: if every cutoff is at least `1`, the finite shear
+sequence fixes the incoming collar `{x₁ ≤ 1}` pointwise (in particular the center `(1,0)`).
+This is the exact-matching property for a preassigned transition/collar: the correction acts
+only beyond the center. -/
+theorem shearSeq_fixes_collar_one (k : ℕ) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (hc : ∀ j, 1 ≤ c j) (n : ℕ)
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ 1) :
+    shearSeq k c v n p = p :=
+  shearSeq_fixes_of_le k c v n (fun j => le_trans hp (hc j))
+
+/-- **The polygonal chart fixes the original center** when all cutoffs are at least `1`. -/
+theorem RegularRayChart.shearSeqChart_center (r : RegularRayChart M k) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) (hc : ∀ j, 1 ≤ c j) :
+    (r.shearSeqChart c v n).F (1, 0) = r.F (1, 0) := by
+  show r.F (shearSeq k c v n (1, 0)) = r.F (1, 0)
+  rw [shearSeq_fixes_collar_one k c v hc n (le_refl (1 : ℝ))]
+
+/-- **The polygonal chart fixes the incoming collar of the original chart** pointwise when all
+cutoffs are at least `1`. -/
+theorem RegularRayChart.shearSeqChart_fixes_collar (r : RegularRayChart M k) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) (hc : ∀ j, 1 ≤ c j)
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ 1) :
+    (r.shearSeqChart c v n).F p = r.F p := by
+  show r.F (shearSeq k c v n p) = r.F p
+  rw [shearSeq_fixes_collar_one k c v hc n hp]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

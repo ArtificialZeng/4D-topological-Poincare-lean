@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Preassigned-collar matching compiled.**  If every cutoff is at least `1`, the finite shear
+sequence fixes the incoming collar `{x₁ ≤ 1}` pointwise (`shearSeq_fixes_collar_one`,
+`shearSeq_fixes_of_le`), so the polygonal chart keeps the original center
+(`shearSeqChart_center`: `F (1,0)` unchanged) and fixes the original incoming collar
+pointwise (`shearSeqChart_fixes_collar`).  This is the exact-matching property for a
+preassigned transition/collar: the correction acts only beyond the center.
+
 **Bent-ray end-to-end model instance compiled.**  `modelBentRayChart` (for `k ≥ 1`): the model
 chart composed with a two-bend shear sequence, a `RegularRayChart` with the **same half-space
 tube** but a genuinely polygonal ray (`modelBentRayChart_tube`); the reserved hypothesis holds
