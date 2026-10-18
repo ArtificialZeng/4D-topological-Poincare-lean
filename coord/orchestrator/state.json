@@ -1579919,6 +1579919,30 @@
       "task": "DS-014-PUNCTURED-FAMILY-REVIEW",
       "run": "003",
       "pid": 29153
+    },
+    {
+      "at": "2026-10-18T18:08:44.476857+00:00",
+      "kind": "scoped_mathematical_acceptance",
+      "task": "CX-PUNCTURE-CLOSED-MARGIN",
+      "integration_sha": "23fba8817fe33fa908373da57596d48ea0bd678f",
+      "milestone": "coord/milestones/CX-PUNCTURE-MARGIN-INTEGRATION/L1_ACCEPTED.json",
+      "full_original_theorem_proved": false
+    },
+    {
+      "at": "2026-10-18T18:08:44.477010+00:00",
+      "kind": "bounded_worker_terminal_reconciled",
+      "task": "DS-013-END-CENTER-CONTROL",
+      "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-003b/state.json",
+      "mathematical_failure_claimed": false,
+      "automatic_retry": false
+    },
+    {
+      "at": "2026-10-18T18:08:44.477074+00:00",
+      "kind": "bounded_worker_terminal_reconciled",
+      "task": "DS-014-PUNCTURED-FAMILY-REVIEW",
+      "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-003/state.json",
+      "mathematical_failure_claimed": false,
+      "automatic_retry": false
     }
   ],
   "milestones": [
@@ -1580753,7 +1580777,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T18:01:21.373285+00:00",
+  "updated_at": "2026-10-18T18:08:44.477076+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1583383,8 +1583407,8 @@
     "DS-013-END-CENTER-CONTROL": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "IN_PROGRESS",
-      "status": "IN_PROGRESS",
+      "state": "RETRYABLE_ERROR",
+      "status": "RETRYABLE_ERROR",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1583406,16 +1583430,16 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Root finalizes concrete checkpoints; DS015 now independently reviewed in Codex-owned scope.",
+      "next_step": "Freeze existing final evidence and create scoped intake; independent review or integration remains separate.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-003b/state.json",
-      "reason": "Actual run003b live; run003 preflight directory preserved after local cap rejection. Prepared final gate and handoff only.",
+      "reason": "Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.",
       "process_id": 28806,
       "runner_pid": 28805,
       "model": "deepseek-flash",
       "reasoning": "max",
-      "session_id": "session-443adaa1-1258-4c5a-b1c3-f150617c9a47",
-      "observed_worker_state": "RUNNING",
+      "session_id": "session-94445b6d-323b-4675-8ce5-c4414217271a",
+      "observed_worker_state": "STOPPED_OR_FAILED",
       "observed_stop_reason": "STEP_LIMIT",
       "runtime_exit_code": 130,
       "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS013-run003.txt",
@@ -1583425,8 +1583449,8 @@
     "DS-014-PUNCTURED-FAMILY-REVIEW": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "IN_PROGRESS",
-      "status": "IN_PROGRESS",
+      "state": "RETRYABLE_ERROR",
+      "status": "RETRYABLE_ERROR",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-5",
       "branch": "agent/deepseek-5",
@@ -1583449,16 +1583473,16 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Root finalizes concrete checkpoints; DS015 now independently reviewed in Codex-owned scope.",
+      "next_step": "Freeze existing final evidence and create scoped intake; independent review or integration remains separate.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS014-run-003/state.json",
-      "reason": "Final bounded report/commit closure; mathematical and provenance checks already completed, including serialization mismatch resolved in run002step38.",
+      "reason": "Bounded run ended at step limit; actual proof/review receipts and final reports preserved. Root intake and administrative Git handoff next, no automatic replay.",
       "process_id": 29153,
       "runner_pid": 29152,
       "model": "deepseek-flash",
       "reasoning": "max",
-      "session_id": "session-cc02077c-aa0c-4cf1-b968-eee1b6e03375",
-      "observed_worker_state": "RUNNING",
+      "session_id": "session-c38c93f8-f906-439c-9f9a-593b7496aa1d",
+      "observed_worker_state": "STOPPED_OR_FAILED",
       "observed_stop_reason": "STEP_LIMIT",
       "runtime_exit_code": 130,
       "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS014-run003.txt",
@@ -1583541,6 +1583565,17 @@
       "integration_sha": "9c1515346a27dee8647e5ce1a3f70cddd82c1921",
       "milestone": "coord/milestones/CX-COUNTABLE-RADIAL-INTEGRATION/L1_ACCEPTED.json",
       "reason": "Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem."
+    },
+    "CX-PUNCTURE-CLOSED-MARGIN": {
+      "owner": "codex",
+      "state": "MERGED",
+      "status": "MERGED",
+      "proof_accepted": true,
+      "proof_commit": "26d814e13910d0c1e407fb25194ce72c84d06dfd",
+      "peer_commit": "11ee5d0a55ee2cd7afa679103f197bfedef98da4",
+      "integration_sha": "23fba8817fe33fa908373da57596d48ea0bd678f",
+      "milestone": "coord/milestones/CX-PUNCTURE-MARGIN-INTEGRATION/L1_ACCEPTED.json",
+      "reason": "Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2."
     }
   },
   "recovery": {
