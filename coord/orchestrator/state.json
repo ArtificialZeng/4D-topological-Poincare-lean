@@ -874782,6 +874782,17 @@
       "kind": "external_worker_started",
       "task": "DS-004-EMBEDDED-POLYGONAL-ARC",
       "pid": 51628
+    },
+    {
+      "at": "2026-10-18T12:28:35.208802+00:00",
+      "kind": "manual_scoped_l1_accepted",
+      "task": "DS-002-SEGMENT-REPAIR",
+      "commit": "bcd2acb1205b3a44b137953bb1c33c49c5448bfc"
+    },
+    {
+      "at": "2026-10-18T12:28:35.209016+00:00",
+      "kind": "hard_geometric_takeover_started",
+      "task": "CX-POLYGONAL-CORNER-STRAIGHTENING"
     }
   ],
   "milestones": [
@@ -875275,7 +875286,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:26:17.775306+00:00",
+  "updated_at": "2026-10-18T12:28:35.209019+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876952,7 +876963,7 @@
       "observed_worker_state": "STOPPED_OR_FAILED",
       "local_point_proof": "172499ab4c7e725609bfb1a9fcd9ba58ff7fb0a6",
       "local_point_codex_peer": "d1f670f1921a2d23b47a4201828e6d08dcbde798",
-      "whole_segment_status": "SCOPED_PROOF_PEER_PASS; integration compile pending; GLOBAL_PRODUCER_OPEN"
+      "whole_segment_status": "SCOPED_L1_MERGED; GLOBAL_PRODUCER_OPEN"
     },
     "DS-003-DISJOINT-CORRIDORS": {
       "status": "MERGED",
@@ -876980,7 +876991,7 @@
     },
     "DS-002-SEGMENT-REPAIR": {
       "owner": "codex",
-      "status": "PEER_REVIEWED",
+      "status": "MERGED",
       "task_ids": [
         "DS-002-SEGMENT-REPAIR"
       ],
@@ -876990,7 +877001,9 @@
       "reason": "Exact original theorem unchanged; independent actual fresh1/all22 and semantic PASS. Integration compilation pending.",
       "proof_commit": "ca5c997a80a931f44fae8ee629ecb382692d98ec",
       "peer_commit": "ffd1bc43f3fa332f9c322b8d2f027659e8255052",
-      "peer_integration_commit": "08fba8ca7c30633323fe2c6a0a526f3443e6c321"
+      "peer_integration_commit": "08fba8ca7c30633323fe2c6a0a526f3443e6c321",
+      "integration_commit": "bcd2acb1205b3a44b137953bb1c33c49c5448bfc",
+      "milestone_path": "coord/milestones/DS-002-SEGMENT-REPAIR/L1_ACCEPTED.json"
     },
     "DS-004-EMBEDDED-POLYGONAL-ARC": {
       "owner": "deepseek",
@@ -877008,6 +877021,19 @@
       "process_id": 51628,
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS004-run-001/state.json",
       "observed_worker_state": "RUNNING"
+    },
+    "CX-POLYGONAL-CORNER-STRAIGHTENING": {
+      "owner": "codex",
+      "status": "IN_PROGRESS",
+      "task_ids": [
+        "CX-POLYGONAL-CORNER-STRAIGHTENING"
+      ],
+      "allowed_paths": [
+        "research/git_codex/polygonal_corner_straightening/"
+      ],
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "reason": "Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition."
     }
   },
   "recovery": {
