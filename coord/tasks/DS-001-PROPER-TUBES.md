@@ -177,3 +177,15 @@ inhabitant in `ℝ × ℝ^k`; that inhabitant is the next small target. 155 owne
 standard three axioms, receipt `.../20261018T103356Z/`. Mathlib's
 `LocallyFinite.finite_nonempty_inter_compact` already supplies the p.309
 "only finitely many tubes meet a compact set" fact.
+
+## Round 17 update: compiled two-tube inhabitant and instance
+
+`twoSlabTubeData` is a compiled two-tube inhabitant of `TubeFamilyData` in `ℝ × ℝ^k`:
+disjoint closed tubes `{p.1 ≤ 0}` and `{p.1 ≥ 1}`, the flipping and shifted half-space
+coordinates, genuine discs `(p.1+1)²+‖p.2‖² ≤ 1/64` and `(p.1-2)²+‖p.2‖² ≤ 1/64`, and all
+fields proved (multi-index local finiteness, pairwise disjointness, disc/interior/boundary
+matching). `twoSlab_p309_instance` runs `lashof_p309_reduction` on it, giving a global isotopy
+omitting the union of both discs. 168 owned declarations, standard three axioms, receipt
+`.../20261018T103515Z/`. The remaining mathematical input is the *general* multi-tube p.308
+construction in a 4-manifold (not the Euclidean slab model). New results remain
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.

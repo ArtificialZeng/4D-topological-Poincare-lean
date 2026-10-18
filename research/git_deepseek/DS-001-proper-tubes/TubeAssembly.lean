@@ -1810,6 +1810,168 @@ noncomputable def shiftRightHalfSpace (k : ℕ) :
         show (1 : ℝ) ≤ q.1.1 + 1
         linarith)
 
+/-- **A compiled two-tube inhabitant of `TubeFamilyData`.**  In `ℝ × ℝ^k`, the disjoint closed
+tubes `{p.1 ≤ 0}` and `{p.1 ≥ 1}`, with the flipping and shifted half-space coordinates and
+the genuine discs `(p.1+1)² + ‖p.2‖² ≤ 1/64` and `(p.1-2)² + ‖p.2‖² ≤ 1/64`. -/
+noncomputable def twoSlabTubeData (k : ℕ) :
+    TubeFamilyData (ℝ × EuclideanSpace ℝ (Fin k)) k Bool where
+  T := fun b => match b with
+    | false => {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0}
+    | true => {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1}
+  D := fun b => match b with
+    | false => {p : ℝ × EuclideanSpace ℝ (Fin k) |
+        (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+    | true => {p : ℝ × EuclideanSpace ℝ (Fin k) |
+        (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  hclosed := by
+    intro b
+    cases b
+    · exact isClosed_le continuous_fst continuous_const
+    · exact isClosed_le continuous_const continuous_fst
+  hdisj := by
+    intro i j hij
+    cases i <;> cases j
+    · exact absurd rfl hij
+    · rw [Set.disjoint_left]
+      intro x hxi hxj
+      have hxi' : x.1 ≤ 0 := hxi
+      have hxj' : 1 ≤ x.1 := hxj
+      linarith
+    · rw [Set.disjoint_left]
+      intro x hxi hxj
+      have hxi' : 1 ≤ x.1 := hxi
+      have hxj' : x.1 ≤ 0 := hxj
+      linarith
+    · exact absurd rfl hij
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  hDsub := by
+    intro b p hp
+    cases b
+    · by_contra h
+      have hp0 : 0 < p.1 := lt_of_not_ge h
+      have hp' : (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ 1 / 64 := by
+        have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+        rw [h64] at hp
+        exact hp
+      have h1 : 1 < (p.1 + 1) ^ 2 := by nlinarith
+      have h2 : 0 ≤ ‖p.2‖ ^ 2 := sq_nonneg _
+      nlinarith [hp', h1, h2]
+    · by_contra h
+      have hp1 : p.1 < 1 := lt_of_not_ge h
+      have hp' : (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ 1 / 64 := by
+        have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+        rw [h64] at hp
+        exact hp
+      have h1 : 1 < (p.1 - 2) ^ 2 := by nlinarith
+      have h2 : 0 ≤ ‖p.2‖ ^ 2 := sq_nonneg _
+      nlinarith [hp', h1, h2]
+  e := fun b => match b with
+    | false => flipLeftHalfSpace k
+    | true => shiftRightHalfSpace k
+  hdisc := by
+    intro b
+    cases b
+    · ext z
+      constructor
+      · rintro ⟨q, ⟨y, hpD, hqy⟩, hqz⟩
+        rw [← hqz, ← hqy]
+        change (((-y.1.1) - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2)
+        have hneg : ((-y.1.1) - 1) = -(y.1.1 + 1) := by ring
+        rw [hneg, neg_sq]
+        exact hpD
+      · intro hz
+        have hz1 : (7 / 8 : ℝ) ≤ z.1 := modelDisc_first_ge hz
+        let y : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} :=
+          ⟨(-z.1, z.2), by show -z.1 ≤ 0; linarith⟩
+        refine ⟨flipLeftHalfSpace k y, ?_, ?_⟩
+        · refine ⟨y, ?_, rfl⟩
+          change ((-z.1) + 1) ^ 2 + ‖z.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+          have hneg : ((-z.1) + 1) = -(z.1 - 1) := by ring
+          rw [hneg, neg_sq]
+          exact hz
+        · rw [show (flipLeftHalfSpace k y : ℝ × EuclideanSpace ℝ (Fin k)) = (-(-z.1), z.2) from rfl]
+          simp
+    · ext z
+      constructor
+      · rintro ⟨q, ⟨y, hpD, hqy⟩, hqz⟩
+        rw [← hqz, ← hqy]
+        change (((y.1.1 - 1) - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2)
+        have hsub : y.1.1 - 1 - 1 = y.1.1 - 2 := by ring
+        rw [hsub]
+        exact hpD
+      · intro hz
+        have hz1 : (7 / 8 : ℝ) ≤ z.1 := modelDisc_first_ge hz
+        let y : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} :=
+          ⟨(z.1 + 1, z.2), by show 1 ≤ z.1 + 1; linarith⟩
+        refine ⟨shiftRightHalfSpace k y, ?_, ?_⟩
+        · refine ⟨y, ?_, rfl⟩
+          change ((z.1 + 1) - 2) ^ 2 + ‖z.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+          have hsub : (z.1 + 1) - 2 = z.1 - 1 := by ring
+          rw [hsub]
+          exact hz
+        · rw [show (shiftRightHalfSpace k y : ℝ × EuclideanSpace ℝ (Fin k)) = ((z.1 + 1) - 1, z.2) from rfl]
+          simp
+  hint := by
+    intro b
+    cases b
+    · intro p
+      rw [interior_slab k]
+      change (p.1.1 < 0) ↔ ((0 : ℝ) < -p.1.1)
+      constructor <;> intro h <;> linarith
+    · intro p
+      rw [interior_right_slab k]
+      change (1 < p.1.1) ↔ ((0 : ℝ) < p.1.1 - 1)
+      constructor <;> intro h <;> linarith
+  hfront := by
+    intro b y hy
+    cases b
+    · have hy' : (y : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+          frontier {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} := hy
+      rw [frontier, (isClosed_le continuous_fst continuous_const).closure_eq,
+        interior_slab k] at hy'
+      have hy0 : (y : ℝ × EuclideanSpace ℝ (Fin k)).1 = 0 :=
+        le_antisymm hy'.1 (le_of_not_gt hy'.2)
+      change (-(y : ℝ × EuclideanSpace ℝ (Fin k)).1) < 1 / 4
+      rw [hy0]
+      norm_num
+    · have hy' : (y : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+          frontier {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} := hy
+      rw [frontier, (isClosed_le continuous_const continuous_fst).closure_eq,
+        interior_right_slab k] at hy'
+      have hy1 : (y : ℝ × EuclideanSpace ℝ (Fin k)).1 = 1 :=
+        le_antisymm (le_of_not_gt hy'.2) hy'.1
+      change (y : ℝ × EuclideanSpace ℝ (Fin k)).1 - 1 < 1 / 4
+      rw [hy1]
+      norm_num
+
+/-- **Compiled two-tube p. 309 instance.**  The two-tube slab datum and the strict model push
+yield a global isotopy through open embeddings whose time-one image misses the union of the
+two genuine discs. -/
+theorem twoSlab_p309_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        (({p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) ∪
+         {p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) := by
+  obtain ⟨Φ, hcont, hzero, hemb, hfix, hmap, hint, hdisc⟩ := exists_halfspace_push_strict k
+  obtain ⟨Ψ, h0, hemb', hmiss⟩ :=
+    lashof_p309_reduction (twoSlabTubeData k) Φ hcont hmap hfix hemb hzero hint hdisc
+  have hunion : (⋃ i : Bool, (twoSlabTubeData k).D i) =
+      (({p : ℝ × EuclideanSpace ℝ (Fin k) |
+          (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) ∪
+       {p : ℝ × EuclideanSpace ℝ (Fin k) |
+          (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) := by
+    ext p
+    simp [twoSlabTubeData]
+  rw [hunion] at hmiss
+  exact ⟨Ψ, h0, hemb', hmiss⟩
+
 end Conjugation
 
 end LashofTubeAssembly

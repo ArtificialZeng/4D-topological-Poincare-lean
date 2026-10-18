@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Two-tube inhabitant and instance (commit `PLACEHOLDER3`).** `twoSlabTubeData` is a compiled
+two-tube inhabitant of `TubeFamilyData` in `ℝ × ℝ^k`: the disjoint closed tubes
+`{p.1 ≤ 0}` and `{p.1 ≥ 1}`, with the flipping and shifted half-space coordinates, genuine
+discs `(p.1+1)² + ‖p.2‖² ≤ 1/64` and `(p.1-2)² + ‖p.2‖² ≤ 1/64`, and all fields proved
+(including multi-index local finiteness and pairwise disjointness). `twoSlab_p309_instance`
+runs the reduction on it, yielding a global isotopy whose time-one image misses the union of
+**both** discs. This is the first non-vacuous test of the multi-tube interface (union over the
+index type, disjointness, local finiteness) through the whole chain. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103515Z/` (168 owned declarations, same axiom
+result).
+
 **Right-slab tube coordinate (commit `1d5acf7c`).** The producer-side pieces are extended for the
 second slab: `interior_right_slab` (`interior {p.1 ≥ 1} = {p.1 > 1}`) and
 `shiftRightHalfSpace`, the homeomorphism `↥{p.1 ≥ 1} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (s-1,x)`.
