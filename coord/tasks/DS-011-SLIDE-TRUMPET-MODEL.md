@@ -267,3 +267,21 @@ transplant (`exists_transplant`) and the two charts' agreement on the overlap.
 [Nonempty X]`) instead of `E4`, so it applies to the `Model = ℝ × E3`-valued ray charts.  Receipt
 `DS-011-TRANSPLANT-GEN/20261018T170025Z` (3 declarations, standard three axioms).  The proof only
 used the topology of the domain and the chart's inverse API, so nothing else needed generalizing.
+
+## Ramp foundation (round 49)
+
+`Ramp.lean` compiles (receipt `DS-011-RAMP2/20261018T170118Z`, 15 declarations, standard three
+axioms): the `IsRay` interface (continuous, closedly embedded half-line), the piecewise-linear ramp
+`pl mm e dd bb` with its unfolding lemmas and `pl_at_dd` (the prescribed value at the breakpoint).
+
+Remaining for a full `∃ f : ℝ ≃o ℝ` (identity off `(mm, e)`, strictly increasing, `f dd = bb`):
+
+1. `pl = id` on `(-∞, mm]` and `[e, ∞)` (the first is `pl_of_le_m'`; the second needs the
+   `¬ x ≤ e` case);
+2. **continuity** at the breakpoints: the three linear pieces match at `mm`, `dd`, `e` under the
+   slope conditions `mm < bb`, `bb < e`, `mm < dd < e`;
+3. **strict monotonicity** (positive slopes `(bb-mm)/(dd-mm)`, `(e-bb)/(e-dd)`);
+4. **surjectivity** (limits at `±∞`), then `StrictMono.orderIsoOfSurjective`.
+
+These are elementary but case-heavy; the interface (`IsRay`, `pl`) is delivered and the rest is the
+next step.  No `sorry` is committed.

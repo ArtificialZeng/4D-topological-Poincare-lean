@@ -1,0 +1,56 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+/-!
+# DS-011 (proposed): the reparametrisation ramp
+
+A compactly supported order isomorphism of `ℝ`: identity outside `[mm, e]`, strictly increasing, and
+sending a prescribed `dd ∈ (mm, e)` to a prescribed `bb ∈ (mm, e)`.  It is the reparametrisation
+used by the one-step ray-chart extension to move the already-straight part of the ray into the next
+chart.  Also defines the `IsRay` interface.
+-/
+
+open Set Metric
+
+noncomputable section
+
+namespace DSTubeModel
+
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
+
+abbrev Model := ℝ × E3
+
+variable {M : Type*} [TopologicalSpace M]
+
+/-- A ray in `M`: a continuous properly embedded half-line. -/
+structure IsRay (γ : ℝ → M) : Prop where
+  cont : Continuous γ
+  closedEmb : Topology.IsClosedEmbedding ((Set.Ici (0:ℝ)).restrict γ)
+
+/-- The piecewise-linear ramp with the breakpoints `mm < dd < e` and the prescribed
+`bb = pl mm e dd bb dd`. -/
+def pl (mm e dd bb : ℝ) (x : ℝ) : ℝ :=
+  if x ≤ mm then x
+  else if x ≤ dd then mm + (bb - mm) * (x - mm) / (dd - mm)
+  else if x ≤ e then bb + (e - bb) * (x - dd) / (e - dd)
+  else x
+
+theorem pl_of_le_mm {mm e dd bb x : ℝ} (h : x ≤ mm) : pl mm e dd bb x = x := by
+  simp only [pl, if_pos h]
+
+theorem pl_of_le_e {mm e dd bb x : ℝ} (h : x ≤ e) :
+    pl mm e dd bb x = if x ≤ mm then x
+      else if x ≤ dd then mm + (bb - mm) * (x - mm) / (dd - mm)
+      else bb + (e - bb) * (x - dd) / (e - dd) := by
+  simp only [pl, if_pos h]
+
+
+theorem pl_at_dd {mm e dd bb : ℝ} (hmd : mm < dd) :
+    pl mm e dd bb dd = bb := by
+  have h1 : ¬ dd ≤ mm := not_le.mpr hmd
+  have h2 : dd ≤ dd := le_rfl
+  simp only [pl, if_neg h1, if_pos h2]
+  field_simp
+  ring
+
+end DSTubeModel
