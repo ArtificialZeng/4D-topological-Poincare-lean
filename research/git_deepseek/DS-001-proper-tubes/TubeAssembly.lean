@@ -1252,6 +1252,52 @@ lemma tubePush_mapsTo_interior
   rw [hP]
   exact hΦint t (e ⟨x, hxT⟩) ((hint ⟨x, hxT⟩).mp hx)
 
+lemma tubePush_eventuallyEq_id_of_frontier
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)
+    (t : unitInterval) {x : M} (hx : x ∈ frontier T) :
+    ∀ᶠ y in 𝓝 x, tubePush e Φ hΦmap t y = y := by
+  have hxT : x ∈ T := by
+    have h := hx
+    change x ∈ closure T \ interior T at h
+    rw [hT.closure_eq] at h
+    exact h.1
+  have hA : IsOpen {p : ↥(HalfSpace k) |
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)} := by
+    have hcont : Continuous (fun p : ↥(HalfSpace k) =>
+        ((p : ℝ × EuclideanSpace ℝ (Fin k)).1)) :=
+      continuous_fst.comp continuous_subtype_val
+    exact isOpen_lt hcont continuous_const
+  have hS : IsOpen (e ⁻¹' {p : ↥(HalfSpace k) |
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2)} : Set T) := hA.preimage e.continuous
+  obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hS
+  have hxW : x ∈ W := by
+    have h1 : (⟨x, hxT⟩ : T) ∈ Subtype.val ⁻¹' W := by
+      rw [hWU]
+      exact hfixfront ⟨x, hxT⟩ hx
+    exact h1
+  refine eventually_of_mem (hW.mem_nhds hxW) ?_
+  intro y hyW
+  by_cases hyT : y ∈ T
+  · have hyA : ((e ⟨y, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2 := by
+      have h1 : (⟨y, hyT⟩ : T) ∈ Subtype.val ⁻¹' W := hyW
+      rw [hWU] at h1
+      exact h1
+    have hfix := hΦfix t (e ⟨y, hyT⟩) hyA
+    rw [tubePush_of_mem e Φ hΦmap t hyT]
+    have hP : (⟨Φ t (e ⟨y, hyT⟩),
+        hΦmap t (e ⟨y, hyT⟩) (e ⟨y, hyT⟩).2⟩ : ↥(HalfSpace k)) = e ⟨y, hyT⟩ :=
+      Subtype.ext hfix
+    rw [hP, e.symm_apply_apply]
+  · rw [tubePush_of_not_mem e Φ hΦmap t hyT]
+
 end Conjugation
 
 end LashofTubeAssembly

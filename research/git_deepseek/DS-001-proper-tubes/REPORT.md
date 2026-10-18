@@ -563,9 +563,13 @@ Interior preservation is also proved: under the interior/boundary matching
 `Φ t (interior H) ⊆ interior H`, the conjugated push maps `interior T` into itself
 (`tubePush_mapsTo_interior`). Remaining for the conjugation: the open-embedding step, now
 reduced to the open-map property of the conjugated push on `interior T` (the conjugate of
-`Φ t` restricted to `interior H`) plus the pointwise argument at the frontier. Receipt
-`coord/milestones/DS-001-PROPER-TUBES/20261018T101535Z/` (86 owned declarations, same axiom
-result).
+`Φ t` restricted to `interior H`) plus the pointwise argument at the frontier. The frontier
+half is now also proved: `tubePush_eventuallyEq_id_of_frontier` shows that at a frontier point
+the conjugated push is *locally* the identity (not merely pointwise), by pulling back the
+open fixed region `{p.1 < 1/2}` under `e`. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101719Z/` (87 owned declarations, same axiom
+result). What remains for the open embedding is exactly the interior open-map: the conjugate
+of `Φ t` on `interior T` is open.
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
