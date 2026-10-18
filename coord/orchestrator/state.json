@@ -1579890,6 +1579890,14 @@
       "stop_reason": "STEP_LIMIT",
       "exit_code": 130,
       "proof_accepted": false
+    },
+    {
+      "at": "2026-10-18T17:58:17.321332+00:00",
+      "kind": "bounded_continuation_prepared",
+      "task": "DS-013-END-CENTER-CONTROL",
+      "run": "003",
+      "prior_terminal_reason": "STEP_LIMIT",
+      "new_scope": false
     }
   ],
   "milestones": [
@@ -1580724,7 +1580732,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T17:56:40.906116+00:00",
+  "updated_at": "2026-10-18T17:58:17.321690+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1583354,8 +1583362,8 @@
     "DS-013-END-CENTER-CONTROL": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "state": "RETRYABLE_ERROR",
-      "status": "RETRYABLE_ERROR",
+      "state": "CLAIMED",
+      "status": "CLAIMED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1583372,15 +1583380,15 @@
       "contract_sha256": "a13f810b8b1e348ba4f271d8dfee279d43ec194fc249b54822ad71678c28e7af",
       "runtime_bounds": {
         "seconds": 1200,
-        "steps": 40,
-        "output_tokens": 80000,
+        "steps": 80,
+        "output_tokens": 50000,
         "request_tokens": 24000,
         "automatic_retry": false
       },
       "next_step": "Root finalizes concrete checkpoints; DS015 now independently reviewed in Codex-owned scope.",
       "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-002/state.json",
-      "reason": "Actual run002 terminal STEP_LIMIT41. Checkpoints preserved. Budget termination is not mathematical failure; no automatic restart.",
+      "reason": "Run003 explicitly authorized by root after terminal run002 audit: source repaired; execute prepared final gate then close handoff. No new proof scope.",
       "process_id": 21679,
       "runner_pid": 21677,
       "model": "deepseek-flash",
@@ -1583389,8 +1583397,8 @@
       "observed_worker_state": "STOPPED_OR_FAILED",
       "observed_stop_reason": "STEP_LIMIT",
       "runtime_exit_code": 130,
-      "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS013-run002.txt",
-      "resume_prompt_sha256": "cfe5ab4e64435c3022b584d7049492460549c74b9e810b5a7df53446f6442dd2",
+      "resume_prompt": "/Users/zeng/Lean4D-worktrees/integration/coord/handoffs/DS013-run003.txt",
+      "resume_prompt_sha256": "ea93bbe166f32623655d621354628b7f9b4a956b478f8b0261570b6cbd0d096a",
       "prior_runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS013-run-001/state.json"
     },
     "DS-014-PUNCTURED-FAMILY-REVIEW": {
