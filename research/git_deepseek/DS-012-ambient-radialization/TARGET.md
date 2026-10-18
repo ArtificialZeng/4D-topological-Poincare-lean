@@ -151,3 +151,23 @@ either prove compactness in `P0` via a shortest explicit `IsCompact.elim_finite_
 (the annulus is covered by finitely many pieces of a locally finite closed cover), or transfer the
 local finiteness to `E4` first (`LocallyFinite` of the closed supports as `E4`-sets, which is the
 needed input and is definitional through the subtype inclusion).
+
+### Fourth conclusion: the engine attempt (round 77)
+
+The formulated engine is:
+
+```
+theorem finite_of_isCompact_of_locallyFinite {S : ι → Set P0} (hLF : LocallyFinite S)
+    {K : Set E4} (hK : IsCompact K) (hK0 : ∀ x ∈ K, x ≠ 0) :
+    {i | (S i ∩ (Subtype.val ⁻¹' K)).Nonempty}.Finite
+```
+
+with the ball-cover proof: for each `x ∈ K`, local finiteness at `⟨x, _⟩` gives a `P0`-open `O ⊆`
+(finitely many members), a `P0`-ball inside it, hence the `E4`-ball `ball x r` whose `P0`-part still
+meets only finitely many members; `K` compact gives a finite subcover of those balls, and every member
+meeting `K` meets one of them.
+
+This avoids the `Subtype.isCompact_iff` heartbeat blow-up.  Two mechanical details remain:
+`mem_nhds_iff.mp hO`'s component order (`⟨t, t ⊆ s, IsOpen t, x ∈ t⟩`) and the subtype-literal
+`⟨x, by simpa using hxP⟩` elaborating without ambiguity.  Compiled state re-verified at 26
+declarations (receipt `DS-012-ENGINE-REG/20261018T174041Z`); no `sorry` committed.
