@@ -37,3 +37,38 @@ the original centers with `(Ψ ∘ H_M)⁻¹`.
   bundled `P0 ≃ₜ ({u 0}ᶜ)` chart homeomorphism.
 * `IsClosed.image` and `Metric.isCompact_closedBall` are not the right names in this bank;
   `isCompact_closedBall` and `IsCompact.of_isClosed_subset` are available.
+
+## Correction (round 108): the CompactSupportExtension route does NOT apply
+
+Probing the interface in the pinned bank showed that both extension lemmas require a **compact**
+moved closure in the model:
+
+```
+exists_homeomorph_extension_of_isOpenEmbedding ... {K : Set Y} (hK : IsCompact K) ...
+exists_homeomorph_extension_of_compact_moved_closure ... (he : IsCompact (closure {y | e y ≠ y}))
+```
+
+and `extendHomeomorphOpen` instead needs `K` **closed inside the open `U`**, which forces the
+homeomorphism to be supported away from the boundary.  The DS-012 contract explicitly forbids adding
+a global compact-support requirement to `H`, and a radialization whose centers approach the origin
+(e.g. `qInf n = e0/(16(n+1))`, the contract's own calibration) genuinely has moved points
+approaching `0`, so `closure {x : P0 | H x ≠ x}` fails to be compact in `P0` (its `E4`-closure
+contains `0 ∉ P0`, hence it is not closed in `E4` and not contained in any compact subset of `P0`).
+This is precisely why the register's consumer chain uses the **closed-margin transport**
+(`CX-PUNCTURE-CLOSED-MARGIN`, merged) rather than a compact-support extension — the composition I
+already built (`whole_original_family`) is the correct architecture, and the `H⁻¹` restoration is a
+consumer step.
+
+Useful by-product, proved and ready for reuse (see the test in this round's log): the subtype open
+embedding
+
+```
+theorem isOpenEmbedding_subtype_val : Topology.IsOpenEmbedding (fun x : P0 => (x : E4)) where
+  eq_induced := rfl
+  injective := fun a b h => Subtype.ext h
+  isOpen_range := by rw [Subtype.range_val]; exact isOpen_compl_singleton
+```
+
+compiles in the bank, and so does its composition `hu.comp isOpenEmbedding_subtype_val`; the missing
+Mathlib names here are `IsClosed.image`/`Metric.isCompact_closedBall`, while `isCompact_closedBall`
+and `IsCompact.of_isClosed_subset` are available.
