@@ -2717,3 +2717,12 @@ Proof commit `1e3c0c49` (source SHA256
 same tube and center) and `RayTubeChartFamily.rechart` (per-chart re-charting with the family
 structure preserved).  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125427Z/`
 (300 owned declarations, standard three axioms, zero diagnostics).
+
+## 131. Addendum 125 (round 127): two-bent family
+
+Proof commit `9ce6c480` (source SHA256
+`30a22e21603a5de85716174b618e7299a8b32098e16d399b92d44b0f47189e0b`) adds
+`modelMirrorBentChart` (reflection ∘ bent chart, tube in `{x₁ ≤ -1}`) and `modelTwoBentFamily`
+(two genuinely bent rays in disjoint tubes) with both p.309 conclusions.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125541Z/` (312 owned declarations,
+standard three axioms, zero diagnostics).
