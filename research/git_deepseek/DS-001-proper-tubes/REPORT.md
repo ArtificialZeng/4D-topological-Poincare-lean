@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Companion non-vacuity (commit `PLACEHOLDER34`).**  `slab_p309_homeomorphism_companion` and
+**Companion non-vacuity (commit `7031718f`).**  `slab_p309_homeomorphism_companion` and
 `twoSlab_p309_homeomorphism_companion` instantiate the end-to-end companion on the single
 slab tube and on the two disjoint slab tubes, so the homeomorphism-level isotopy with the
 disc-displacement conclusion is exercised on one- and two-tube families (mirroring the

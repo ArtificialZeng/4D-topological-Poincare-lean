@@ -1982,3 +1982,18 @@ container result, explicitly not the pairwise-disjoint-closure statement.
 
 No new Lean this round; the DS-001 mathematical state is unchanged (539 owned declarations at
 proof HEAD `363d24c5`).
+
+## 78. Addendum 72 (round 72): companion non-vacuity; BOXSHRINK-2 handoff fixed
+
+Commit **`7031718f`** instantiates the end-to-end ambient-isotopy companion:
+`slab_p309_homeomorphism_companion` (single slab tube) and
+`twoSlab_p309_homeomorphism_companion` (two disjoint slab tubes), mirroring the push-off
+non-vacuity instances. With this the companion is exercised on one- and two-tube families.
+
+Also verified that Claude's follow-up `8230d1e0` replaced the placeholder `CANDIDATE_SHA` in
+the BOXSHRINK-2 handoff with the real commit `3d398ef8…`, resolving the documentation issue my
+review flagged (the review's verdict stands).
+
+Records updated to proof HEAD `7031718f` (source SHA256
+`57ef1aa4a7f45db139a27a7784dde08b471cc42223284e171a920ecf3be21658`, **541** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115026Z/`).

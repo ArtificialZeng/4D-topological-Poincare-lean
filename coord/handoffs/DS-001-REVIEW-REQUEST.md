@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`363d24c5` (`TubeAssembly.lean` SHA256
-`8dbbe0d066be82329b52832fed1f6654f59970b98fd2c3db3d90a8d208ec310e`), **539 owned
-declarations** total (the 143 reviewed plus 396 added). The added proof commits are:
+`7031718f` (`TubeAssembly.lean` SHA256
+`57ef1aa4a7f45db139a27a7784dde08b471cc42223284e171a920ecf3be21658`), **541 owned
+declarations** total (the 143 reviewed plus 398 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -67,6 +67,7 @@ declarations** total (the 143 reviewed plus 396 added). The added proof commits 
 | `6cde4ff8` | `tubePush_bijective` (per-tube homeomorphism upgrade for bijective model pushes) |
 | `7b6cf8cf` | `exists_simultaneous_homeomorphism_isotopy` (global assembly of the ambient-isotopy companion: bijective slices, disc displacement) |
 | `363d24c5` | `disc_mem_modelDisc_of_chart`, `tubePush_disc_disjoint_bump`, `lashof_p309_homeomorphism_companion` (end-to-end ambient-isotopy companion on the same `TubeFamilyData`) |
+| `7031718f` | `slab_p309_homeomorphism_companion`, `twoSlab_p309_homeomorphism_companion` (companion non-vacuity) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -126,8 +127,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T114908Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 539 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115026Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 541 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
