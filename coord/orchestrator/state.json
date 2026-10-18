@@ -730539,7 +730539,7 @@
     "CL-005-K0": {
       "id": "CL-005-K0",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "variable (N : Type u) [TopologicalSpace N] [ChartedSpace Euclidean4 N] [IsManifold 𝓘(ℝ, Euclidean4) ∞ N]\n/-- transition map `e' ∘ e⁻¹` has positive Jacobian determinant on its domain -/\ndef OrientationCompatible (e e' : OpenPartialHomeomorph N Euclidean4) : Prop :=\n  ∀ y ∈ (e.symm.trans e').source,\n    0 < LinearMap.det ((fderiv ℝ (⇑(e.symm.trans e')) y : Euclidean4 →L[ℝ] Euclidean4) : Euclidean4 →ₗ[ℝ] Euclidean4)\n\n/-- oriented atlas; Mathlib has no orientability notion for manifolds at the pinned version -/\nclass Orientable : Prop where\n  exists_atlas : ∃ A : Set (OpenPartialHomeomorph N Euclidean4),\n    (∀ e ∈ A, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Euclidean4) ∞ N) ∧ (∀ x : N, ∃ e ∈ A, x ∈ e.source) ∧\n    ∀ e ∈ A, ∀ e' ∈ A, OrientationCompatible N e e'\n\ndef doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=\n  {p | p.1 ∈ closedBall 0 1 ∧ p.2 ∈ closedBall 0 1 ∧ p.1 ≠ p.2 ∧ f p.1 = f p.2}\n\nstructure KinkyImmersion where\n  f : ℂ → N\n  smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f\n  immersionAt : ∀ x ∈ closedBall (0 : ℂ) 1, IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f x\n  injOn_sphere : InjOn f (sphere (0 : ℂ) 1)\n  doublePoints_finite : (doublePoints N f).Finite\n  doublePoints_interior : ∀ p ∈ doublePoints N f, p.1 ∈ ball (0 : ℂ) 1\n  noTriple : ∀ x ∈ closedBall (0 : ℂ) 1, ∀ y ∈ closedBall (0 : ℂ) 1, ∀ z ∈ closedBall (0 : ℂ) 1,\n    f x = f y → f x = f z → x = y ∨ x = z ∨ y = z\n  transverse : ∀ p ∈ doublePoints N f,\n    Function.Surjective ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.1).coprod (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.2))\n\ndef scaleToSource (n : ℕ) (x : closedBall (0 : ℂ) 1) : FiniteKinkCore.SourceDisk n    -- `outerRadius n • x`\n\n/-- K0, topological regular-neighbourhood form, up to a homeomorphism `ρ` of the source disk; the ambient\n`N` is Hausdorff and orientable (Freedman Thm 10.1, p. 438: \"an oriented 4-manifold\"). -/\ndef K0Statement [T2Space N] [Orientable N] : Prop :=\n  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool) (ρ : closedBall (0 : ℂ) 1 ≃ₜ closedBall (0 : ℂ) 1)\n    (H : FiniteKinkPlumbing.Space σ → N),\n    IsClosedEmbedding H ∧\n    (∀ x : closedBall (0 : ℂ) 1, H (FiniteKinkCore.coreDisk σ (scaleToSource n (ρ x))) = φ.f x) ∧\n    φ.f '' ball (0 : ℂ) 1 ⊆ interior (range H)\n",
       "mathematical_source": "Statement layer only (CL-005): the K0 normal-form bridge, split verbatim from CL-005-STATEMENTS-3 (426ae11e) after Codex's third review accepted the revised K0 hypotheses and oriented-atlas definition while objecting only to the framing of the tower target (H6-RAW-FRAMING-UNQUALIFIED), which stays in TowerConsumer.lean and is not resubmitted until a certified corrected model is agreed. Review history carried out: existential source-disk reparametrization ρ in the core agreement (model kink centres fixed at 4a ± 1); noTriple; [T2Space N] (doubled-origin ℝ⁴); [Orientable N] with the standard oriented-atlas class (non-orientable ℝ⁴/⟨g⟩ counterexample; Freedman Thm 10.1 p. 438 'an oriented 4-manifold'; Mathlib has no orientability notion at the pinned version). Freedman 1982 p. 377 ('exercise': a kinky handle is determined by its signed double points), p. 393 (towers specified by a labeled tree). K0Statement N: every kinky immersion (smooth immersion of a neighbourhood of the unit disk, finitely many transverse interior double points, no triple points, embedded boundary) into a Hausdorff orientable smooth 4-manifold has a closed neighbourhood which is a model kinky handle FiniteKinkPlumbing.Space σ carrying the rescaled, reparametrized model core to the immersion, with the open disk in the interior. Nonvacuity: CL-005-INSTANCE-2 and CL-005-KINKY-2. No geometric claim is proved. Intake note: the candidate commit also modifies research/git_claude/statements/TowerConsumer.lean (the K0 section was removed from it), so that file is declared as a source and is compiled by the gate; its remaining content (the H6 tower-target draft ModelTowerStandard/SixStageTarget/TowerIn/HandleThrough, with the module docstring pointing here) is explicitly NOT a claim or frozen target of this task — it is deferred pending a certified corrected model, per Codex's objection H6-RAW-FRAMING-UNQUALIFIED. This task's claims are exactly the K0Statement.lean declarations in theorem_statement.",
@@ -730571,6 +730571,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T09:58:13.415676+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Integration conflict preserved in isolated probe",
+          "at": "2026-10-18T09:58:29.437020+00:00"
         }
       ],
       "intake": {
@@ -730593,7 +730599,7 @@
         "inbox_blob": "6c3030d81bb62c79398f26cb0bc2c01d04cde5c1",
         "receipt_key": "e4cf8d2e719874112874dbe035f7d3070de622ec4d5fdad140f7a5277d49dfcc"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Integration conflict preserved in isolated probe",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "0e2799adbf691046fee6b75ebe0b1cdf35fab3de",
@@ -730607,7 +730613,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T09:58:13.415634+00:00",
+      "updated_at": "2026-10-18T09:58:29.436975+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -762190,6 +762196,20 @@
       "acceptance": {
         "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-005-K0-dbd7364bbc8d4b3ca895658a4a2a6d1c.json",
         "sha256": "d22f15390514fdd8a5f17a05ecd08fb816274aee4aa0fe5a915cc5809ef91c20"
+      },
+      "merge_probe": {
+        "status": "FAIL",
+        "candidate_sha": "0e2799adbf691046fee6b75ebe0b1cdf35fab3de",
+        "base_sha": "88fa74e7ebba03d8c46587f5205b422edb920dca",
+        "errors": [
+          "git apply failed: error: research/git_claude/statements/TowerConsumer.lean: does not exist in index"
+        ],
+        "integration_updated": false,
+        "requires_union_gate": true,
+        "integration_head": "82e907ee957ce7a0e9eb5dfb339eead5751d64d8",
+        "worktree": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/merge-probe-5luyzvf5/worktree",
+        "worktree_retained": true,
+        "already_present_identical_contracts": []
       }
     }
   },
@@ -764428,7 +764448,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T09:58:13.417121+00:00",
+  "updated_at": "2026-10-18T09:58:29.437177+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",

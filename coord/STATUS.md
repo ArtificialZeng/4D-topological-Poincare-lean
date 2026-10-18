@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T09:58:14.839181+00:00
+Updated: 2026-10-18T09:58:30.656812+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -51,7 +51,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-KINKY | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-INSTANCE-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-KINKY-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-005-K0 | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 
 Active jobs: 0. Milestones: 14.
 
