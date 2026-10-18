@@ -1,0 +1,56 @@
+# DS-012 ambient radialization — target
+
+Scope: `research/git_deepseek/DS-012-ambient-radialization/` only.  This is a specification +
+actual Lean construction, not an axiom and not another slide/trumpet project.
+
+## Exact target
+
+`E4 = EuclideanSpace ℝ (Fin 4)`, `P0 = ({0}ᶜ : Set E4)`, `ι` arbitrary with `[Countable ι]`,
+original `q : ι → P0`.  Inputs:
+
+* `Function.Injective q`;
+* `LocallyFinite (fun i => ({q i} : Set P0))`;
+* `∀ i, ‖(q i : E4)‖ < 5/16`.
+
+Output: an actual `H : P0 ≃ₜ P0` with
+
+* `∀ x : P0, 5/16 ≤ ‖(x : E4)‖ → H x = x`;
+* `∀ i, ‖(H (q i) : E4)‖ < 5/16`;
+* `∀ i j, i ≠ j → Disjoint (posRay (H (q i))) (posRay (H (q j)))` where
+  `posRay x = {y : E4 | ∃ t : ℝ, 0 < t ∧ y = t • x}`;
+* `∀ ε > 0, {i | ε ≤ ‖(H (q i) : E4)‖}.Finite`.
+
+The core theorem takes an arbitrary positive bound `R` in place of `5/16` (specialization at `5/16`).
+
+## Calibration
+
+`q n = (16*(n+1))⁻¹ • e0` in `P0` (collinear): prove the singleton family is locally finite in
+`P0`, all centers are in the bound, and that the produced `H` is not the identity on them (its
+outputs are radially separated).  A `Fin 2` version precedes the infinite one.
+
+## Dependency map (exact reused producers)
+
+| step | producer | source |
+|---|---|---|
+| 1 | `DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings` | `DS003CorridorsReview` (DS-001-DS003-REVIEW receipt `20261018T121304Z`) |
+| 2 | elementary metric shrinking (own lemma) | — |
+| 3 | `CountableRadialSelection.exists_disjoint_positive_stems` | source `c6951702`, peer FINAL `bdcaa870` |
+| 4 | `BoundedFinitePointMove.exists_move_in_open` | accepted `782f2cbc`, frozen peer objects |
+| 5 | restrict to `P0` (fixes `0`) | own lemma |
+| 6 | `Homeomorph.ofLocallyFiniteClosedCover` | `LocallyFinitePasting` (CL-001 merged) |
+| 7 | finite superlevels from LF + compact annuli | own lemma |
+
+`DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension` is available if a chart-supported
+transplant is needed; DS-011's independent slide/trumpet/transplant work stays credited separately and
+is not extended here.
+
+## Status
+
+- [ ] step 1 neighborhoods
+- [ ] step 2 small balls (avoid 0, inside the bound)
+- [ ] step 3 radial selection (with the `e : ι ↪ ℕ` injection)
+- [ ] step 4 local point moves
+- [ ] step 5 restriction to `P0`
+- [ ] step 6 locally finite pasting
+- [ ] step 7 the four conclusions
+- [ ] calibrations (`Fin 2`, then the infinite collinear family)
