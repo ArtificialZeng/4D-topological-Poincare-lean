@@ -2185,3 +2185,25 @@ Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T115913Z/`: 24 own
 declarations, standard three axioms, zero diagnostics. Handoff 2 filed at
 `coord/handoffs/DS-001-NORMAL-TUBE-HANDOFF-2.md`. No consumer additions; the consumer body
 remains frozen. Next: the relative finite tube-extension lemma, then the countable assembly.
+
+## 91. Addendum 85 (round 86): exact-overlap gluing lemma (browser use cancelled)
+
+Browser use was cancelled at the user's request after Chrome's remote-debugging consent
+dialog kept popping up. Diagnosis: the persistent connections were from Codex's own
+`chrome-devtools-mcp --autoConnect` processes (children of the Codex app-server PID 973), not
+from this session; all my Python pollers were stopped and verified to be gone. No further
+browser use.
+
+Local progress in the anchored normal-tube scope, proof commit **`87eaa97f`** (source SHA256
+`2660441e...`): `homeomorph_of_closed_cover_exact_overlap`. For closed covers `X = T₁ ∪ T₂`,
+`Y = R₁ ∪ R₂` and homeomorphisms `f : T₁ ≃ₜ R₁`, `g : T₂ ≃ₜ R₂` that agree on `C = T₁ ∩ T₂`
+and map `C` exactly onto `R₁ ∩ R₂`, the pasted map is a homeomorphism. I also recorded why
+the exact-overlap hypothesis is necessary: the naive agreement-only version is false (two
+half-lines charted onto `[0,∞)` agreeing at `0` paste to `|x|`). Proof: closed-cover pasting,
+the overlap injectivity argument, and the closed-map characterization of homeomorphisms.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T120904Z/` (25 owned
+declarations, standard three axioms, zero diagnostics). Handoff 3 filed at
+`coord/handoffs/DS-001-NORMAL-TUBE-HANDOFF-3.md`.
+
+Next: the relative finite tube-extension lemma using this gluing tool, then the countable
+assembly.
