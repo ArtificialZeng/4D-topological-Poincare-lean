@@ -1,0 +1,3 @@
+# CX105-ALL-LOCAL-HORNS
+
+Owner root. One actual interface HornExtensionOn retains original U/f/g, whole source core, whole simplex horn, same attaching germ; prove it for EACH existing literal p0,p1,p2,p3 physical model in n4 and arbitrary Hausdorff target Q using actual completed cubical producers. No expected extension/hmodel theorem argument in these four terminal proofs. Dependency statuses remain explicit. Consumer is spatial local-handle lifting needed by full B, not the general-source locally finite extension, Kan package, or S2. Source Lashof pp312–317, p<n=4. Actual full source compile/all-owned and nonauthor peer required. No old source editing or new generic geometric framework beyond the local lifting property.
