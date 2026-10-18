@@ -1,3 +1,5 @@
+> Historical next-step note. Update 2026-10-19: actual formal Kan and closed restriction fibration are integrated at 8a0c2ee6; actual two-sided point differential homotopy equivalence, source E at {0} with arbitrary same-model target Q, is integrated at d9a5ab86. Do not implement those producers again. See coord/handoffs/CX-MANIFOLD-TARGET-POINT-EQUIVALENCE.md and docs/CURRENT_DISPATCH.md. Full spatial disk/cell/trace comparison and global S2 remain pending. The original dated reasoning below is preserved.
+
 # Next actual differential-comparison obligation
 
 Specification only; no new proof, carrier, equivalence assumption, compilation,
