@@ -1,0 +1,42 @@
+# command: /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean -DautoImplicit=false dev/Signatures.lean
+# source_sha256: 25c5cd3f811d5153535e83f6b9396efde073a07ed1bf2c35b40bee82b081dc32
+# started_utc: 2026-10-18T18:24:31Z
+PushOffConjugation.conjugate.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X) (F : C(↑unitInterval × X, X)) :
+  C(↑unitInterval × X, X)
+PushOffConjugation.conjugate_apply.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X) (F : C(↑unitInterval × X, X))
+  (t : ↑unitInterval) (x : X) : (conjugate G F) (t, x) = G.symm (F (t, G x))
+PushOffConjugation.conjugate_zero.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X) (F : C(↑unitInterval × X, X))
+  (hF0 : ∀ (x : X), F (0, x) = x) (x : X) : (conjugate G F) (0, x) = x
+PushOffConjugation.conjugate_starts_at_id.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) (hF0 : ∀ (x : X), F (0, x) = x) : (fun x => (conjugate G F) (0, x)) = id
+PushOffConjugation.conjugate_isOpenEmbedding_slice.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) (hF : ∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => F (t, x))
+  (t : ↑unitInterval) : Topology.IsOpenEmbedding fun x => (conjugate G F) (t, x)
+PushOffConjugation.conjugate_bijective_slice.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) (hF : ∀ (t : ↑unitInterval), Function.Bijective fun x => F (t, x)) (t : ↑unitInterval) :
+  Function.Bijective fun x => (conjugate G F) (t, x)
+PushOffConjugation.range_conjugate_one.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) : (Set.range fun x => (conjugate G F) (1, x)) = ⇑G.symm '' Set.range fun x => F (1, x)
+PushOffConjugation.conjugate_avoids_original.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) (hF0 : ∀ (x : X), F (0, x) = x)
+  (hF : ∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => F (t, x)) (B D : Set X) (hGB : ⇑G '' B ⊆ D)
+  (hFD : Disjoint (Set.range fun x => F (1, x)) D) :
+  (fun x => (conjugate G F) (0, x)) = id ∧
+    (∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => (conjugate G F) (t, x)) ∧
+      Disjoint (Set.range fun x => (conjugate G F) (1, x)) B
+PushOffConjugation.conjugate_companion_avoids_original.{u_1} {X : Type u_1} [TopologicalSpace X] (G : X ≃ₜ X)
+  (F : C(↑unitInterval × X, X)) (hF : ∀ (t : ↑unitInterval), Function.Bijective fun x => F (t, x)) (D B : Set X)
+  (hFD : Disjoint ((fun x => F (1, x)) '' D) D) (hGB : ⇑G '' B ⊆ D) :
+  Disjoint ((fun x => (conjugate G F) (1, x)) '' B) B
+PushOffConjugation.calibration_translation :
+  (conjugate (translation 2) translationFlow) (1, -3 / 2) = -5 / 2 ∧
+    -3 / 2 ∈ Set.Icc (-3 / 2) (-1) ∧
+      -5 / 2 ∉ Set.Icc (-3 / 2) (-1) ∧
+        (Set.Icc (1 / 2) 1).Nonempty ∧
+          Disjoint ((fun x => (conjugate (translation 2) translationFlow) (1, x)) '' Set.Icc (-3 / 2) (-1))
+            (Set.Icc (-3 / 2) (-1))
+'PushOffConjugation.conjugate_avoids_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushOffConjugation.conjugate_companion_avoids_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushOffConjugation.calibration_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+# lean_exit_code: 0
+# finished_utc: 2026-10-18T18:24:34Z
