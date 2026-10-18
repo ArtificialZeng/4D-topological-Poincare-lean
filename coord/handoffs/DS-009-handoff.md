@@ -55,7 +55,7 @@ def cusp (c lam : ℝ) (w : ℝ → ℝ) (x : ℝ × E3) : ℝ × E3 :=
 ## Build, axioms, provenance
 
 * Receipt `coord/milestones/DS-009-CUSP/20261018T160840Z/`: `AUTHOR_KERNEL_PASS_PENDING_PEER`,
-  **38 owned declarations**, official Lean 4.35.0, **standard three axioms**, zero diagnostics.
+  **38 owned declarations**, official Lean 4.35.0, **standard three axioms** (one benign deprecated-name warning in the author receipt — the earlier “zero diagnostics” sentence was inaccurate).
 * My own `#print axioms`: all four conclusion theorems depend on exactly
   `[propext, Classical.choice, Quot.sound]`.
 * Source `research/git_deepseek/DS-009-radial-cusp/Cusp.lean`, SHA256
