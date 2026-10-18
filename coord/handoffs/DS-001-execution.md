@@ -2593,3 +2593,15 @@ chart with exact endpoints and complete finite arc image).  **No semantic defect
 limits are confirmed (relative to the selected linear chart, no corridor/compact
 support/global rays/tubes; the map parametrizes the axis onto the corner).  Filed
 `coord/handoffs/DS-001-CX-CORNER-REVIEW.md` with the machine-readable PASS decision.
+
+## 120. Addendum 114 (round 116): protected chart extension; engulfing cache finding
+
+Proof commit **`274cb7ad`** (source SHA256 `40514391...`) compiles the corollary missing from
+Codex's reuse audit: `protected_chart_extension` (an ambient homeomorphism fixing a protected set
+`C` pointwise extends any open embedding `j` to the open embedding `H ∘ j`, agreeing with `j`
+on `j ⁻¹' C`) and `protected_chart_extension_image`.  Cache finding: the engulfing modules
+(`ProtectedPolyhedron`, `NewmanTheorem`) are **not built** in the pinned differential-geometry
+cache (no `Engulfing/` build directory; `ClosedCover` etc. are built), so the engulfing input is
+source-level available but not importable here without building that subtree — recorded for
+integration.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124550Z/`
+(265 owned declarations, standard three axioms, zero diagnostics).  Handoff 28 filed.
