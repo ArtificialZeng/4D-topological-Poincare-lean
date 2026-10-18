@@ -2962,6 +2962,38 @@ noncomputable def euclideanTubeChartProducer
     intro x
     exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
 
+/-- **Chart-level producer data.**  Exactly what a locally flat / general-position construction
+supplies: for each tube, an open chart domain `U i`, a chart `φ i : ↥(U i) ≃ₜ ℝ × ℝ^k`, a
+closed tube `T i ⊆ U i` that is the half-space preimage, a disc `D i ⊆ T i` with the disc
+matching, and the family-level disjointness and local finiteness.  Nothing about the interior
+matching or the boundary collar is asked: those are automatic (`TubeChart.ofChart`). -/
+structure ChartFamilyData (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  U : ι → Set M
+  hUopen : ∀ i, IsOpen (U i)
+  φ : ∀ i, ↥(U i) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))
+  T : ι → Set M
+  hTU : ∀ i, T i ⊆ U i
+  hTclosed : ∀ i, IsClosed (T i)
+  hT : ∀ i, ∀ x : ↥(T i), φ i ⟨x.1, hTU i x.2⟩ ∈ HalfSpace k
+  hcov : ∀ i, ∀ y : ↥(U i), φ i y ∈ HalfSpace k → (y : M) ∈ T i
+  D : ι → Set M
+  hDsub : ∀ i, D i ⊆ T i
+  hdisc : ∀ i, (halfspaceCoordinateOfChart (φ i) (hTU i) (hT i) (hcov i)) ''
+    (Subtype.val ⁻¹' D i) = modelDisc k
+  hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
+  hlf : LocallyFinite T
+
+/-- Chart-level producer data yields a `TubeChartProducer` (and hence, by
+`TubeChartProducer.toGlobalIsotopy`, the p. 309 isotopy). -/
+noncomputable def ChartFamilyData.toProducer
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : ChartFamilyData M k ι) :
+    TubeChartProducer M k ι where
+  chart i :=
+    TubeChart.ofChart (F.hUopen i) (F.φ i) (F.hTU i) (F.hTclosed i) (F.hT i) (F.hcov i)
+      (F.D i) (F.hDsub i) (F.hdisc i)
+  hdisj := F.hdisj
+  hlf := F.hlf
+
 end EuclideanGeometry
 
 end Conjugation
