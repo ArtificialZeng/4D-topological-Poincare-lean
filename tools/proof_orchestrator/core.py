@@ -170,7 +170,8 @@ def parse_answer(raw):
         if x.startswith('```'): x='\n'.join(x.splitlines()[1:-1])
         try:
             d=json.loads(x)
-            if isinstance(d,dict): return d
+            if isinstance(d,dict) and any(k in d for k in ('verdict','candidate_sha','outcome')):
+                return d
         except ValueError: pass
     raise ValueError('No structured final result; ordinary prose cannot pass a gate')
 
