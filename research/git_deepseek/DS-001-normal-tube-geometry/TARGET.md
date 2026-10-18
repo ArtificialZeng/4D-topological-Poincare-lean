@@ -89,6 +89,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Family-level ambient transfer compiled.**  `exists_family_rechartAmbient_of_regular`:
+conjugating a family of regular ray charts by **one** ambient homeomorphism gives a
+`RayTubeChartFamily` whose tubes are the images of the original tubes (disjointness by
+injectivity, local finiteness by the image lemma).  This closes the family-level loop for the
+producer's ambient corrections: the engulfing producer's fixed-collar homeomorphism can act on a
+whole tube family at once.
+
 **Locally finite image lemma compiled.**  `LocallyFinite.image_homeomorph`: a locally finite
 family of sets pushes forward under a homeomorphism (`{i | (e '' f i ∩ e '' W).Nonempty}` has the
 same index set as `{i | (f i ∩ W).Nonempty}` up to the homeomorphism), the tool needed for the

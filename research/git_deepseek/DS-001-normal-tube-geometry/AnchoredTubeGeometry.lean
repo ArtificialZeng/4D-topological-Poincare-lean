@@ -2342,6 +2342,38 @@ theorem LocallyFinite.image_homeomorph {X Y ι : Type*} [TopologicalSpace X] [To
 
 
 
+/-- **Family-level ambient transfer**: conjugating a family of regular ray charts by one
+ambient homeomorphism gives a `RayTubeChartFamily` whose tubes are the images of the original
+tubes.  The disjointness transfers by injectivity and the local finiteness by
+`LocallyFinite.image_homeomorph`. -/
+theorem exists_family_rechartAmbient_of_regular
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (R : ι → RegularRayChart M k)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (R i).tube (R j).tube)
+    (hlf : LocallyFinite fun i => (R i).tube)
+    (H : M ≃ₜ M) :
+    ∃ F : RayTubeChartFamily M k ι, ∀ i, (F.chart i).T = H '' (R i).tube := by
+  have hd : ∀ i j, i ≠ j → Disjoint ((R i).ambientExtend H).tube ((R j).ambientExtend H).tube := by
+    intro i j hij
+    rw [show ((R i).ambientExtend H).tube = H '' (R i).tube from
+        RegularRayChart.ambientExtend_tube (R i) H,
+      show ((R j).ambientExtend H).tube = H '' (R j).tube from
+        RegularRayChart.ambientExtend_tube (R j) H]
+    rw [Set.disjoint_left]
+    intro x hx hx'
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, hb, hba⟩ := hx'
+    have hab : a = b := H.injective hba.symm
+    subst hab
+    exact (Set.disjoint_left.mp (hdisj i j hij)) ha hb
+  have hl : LocallyFinite fun i => ((R i).ambientExtend H).tube := by
+    rw [show (fun i => ((R i).ambientExtend H).tube) = (fun i => H '' (R i).tube) from by
+      funext i; exact RegularRayChart.ambientExtend_tube (R i) H]
+    exact LocallyFinite.image_homeomorph hlf H
+  obtain ⟨F, hF⟩ := exists_rayTubeChartFamily_of_regular (fun i => (R i).ambientExtend H) hd hl
+  exact ⟨F, fun i => by rw [hF i, RegularRayChart.ambientExtend_tube]⟩
+
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
