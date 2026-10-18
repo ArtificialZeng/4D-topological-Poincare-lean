@@ -1,0 +1,66 @@
+{
+ "schema": "proof_submission",
+ "version": 1,
+ "task_id": "DS-028",
+ "owner": "deepseek",
+ "candidate_sha": "7a968ac02d4da5008cf41d354b214f64627622c4",
+ "base_sha": "b5eec7249081e487de4133882a63f8ce56ef7b80",
+ "contract": {
+  "theorem_statement": "exists_formal_path_concat \u2014 for two actual formal germs over P x I with agreeing endpoint germs (reparam H0 (atTime 1) = reparam H1 (atTime 0)), produce a single actual FormalGerm with the outer endpoint laws, plus precomposition by time reversal. NOT YET PROVED: this envelope records a partial delivery (the ingredients and the transport), with the remaining chain in coord/handoffs/DS-028-PARTIAL-HANDOFF.md.",
+  "mathematical_source": "coord/dispatch/deepseek-formal-concat/ (integration 5fc1471c)",
+  "dependencies": [
+   "the actual finite closed-cover BMR pasting (8a0c2ee6/2d7ba6eb)",
+   "UniformlyAgree/reparam laws"
+  ],
+  "allowed_paths": [
+   "research/git_deepseek/DS-028-formal-path-concat/",
+   "coord/handoffs/DS-028-*",
+   "coord/milestones/DS-028-*"
+  ],
+  "sources": [
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/TimeMaps.lean",
+    "sha256": "594e49a042aa36cc9535f158df7ebaa7f5b18a6b78ed2abc5eaa2ae243827ce9"
+   },
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/Pieces.lean",
+    "sha256": "73f7a6981159c2f67d59b45ef5b1edec695f46c634c756116b79db937050362c"
+   },
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/LiftedCover.lean",
+    "sha256": "0dd3c43f4aae777938f860a864969d75f24f412e742f31b24ffc440616dff757"
+   },
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/Reindex.lean",
+    "sha256": "2e960c34bca52dee3bcf27d75b3f16776bdf2ededa740f4757e2f94af20875e2"
+   },
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/Transport.lean",
+    "sha256": "ae52c3d9ac3f3d6cb5af4b68b7873643935ceb0c2ada7a2d6faa9283da0295bb"
+   },
+   {
+    "path": "research/git_deepseek/DS-028-formal-path-concat/Projection.lean",
+    "sha256": "b365475843b74e21878ea66453b17e5085663fc506e7666ef210e674e7664553"
+   }
+  ],
+  "environment": "coord/handoffs/DS-028-environment.json",
+  "evidence": {
+   "receipts": [
+    "DS-028-TIMEMAPS (23)",
+    "DS-028-PIECES (20)",
+    "DS-028-LIFTEDCOVER (10)",
+    "DS-028-REINDEX (9)",
+    "DS-028-TRANSPORT (13)",
+    "DS-028-PROJECTION (3)"
+   ],
+   "terminal_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sorries": 0,
+   "rebuild": "the six modules rebuild in a fresh directory from the committed sources alone, zero errors"
+  },
+  "notes": "PARTIAL: the terminal exists_formal_path_concat is not yet proved. Proved: the time maps, the pieces with the four endpoint compositions, the lifted closed cover, the bundle-map reindexing, the parameter transport and the half-parameter projection. Remaining: Rleft/Rright, the pasting application, the time-reversal endpoint laws and the germ-level terminal."
+ }
+}
