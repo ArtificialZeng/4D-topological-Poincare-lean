@@ -1580045,6 +1580045,16 @@
           "peer_final_sha256": "d7bbae4ddad4f63aa056e0be8cabb08519aa1414fa3fffbbf575a792dc7bd5fb"
         }
       ]
+    },
+    {
+      "at": "2026-10-18T18:48:11.484392+00:00",
+      "kind": "USER_MILESTONE_VALIDATION_POLICY_APPLIED",
+      "policy_commit": "a987c4e8149a50cd8994133ad265e94bdd3ecba4",
+      "stopped_review_tasks": [
+        "DS019-20 independent review",
+        "whole original hole per-module review"
+      ],
+      "replacement": "Actual original-puncture whole-hole producer and required compilation support"
     }
   ],
   "milestones": [
@@ -1580879,7 +1580889,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T18:40:17.915974+00:00",
+  "updated_at": "2026-10-18T18:48:11.484647+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1583800,8 +1583810,8 @@
     "DS-019-END-NORMALIZATION": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "status": "IN_PROGRESS",
-      "state": "IN_PROGRESS",
+      "status": "SUBMITTED",
+      "state": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1583823,19 +1583833,21 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Launch bounded explicit CLI proof/review; no self-acceptance.",
+      "next_step": "Use actual compiled source in original-puncture whole-hole consumer; no routine repeat review.",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS019-run-001/state.json",
       "process_id": 46676,
       "runner_pid": 46670,
-      "observed_worker_state": "RUNNING",
+      "observed_worker_state": "STOPPED_AT_STEP_LIMIT",
       "exec_session_id": 64044,
-      "session_id": "session-5d0df69c-14b9-4c62-bf4d-c19cbf00b62f"
+      "session_id": "session-5d0df69c-14b9-4c62-bf4d-c19cbf00b62f",
+      "author_compile_observed": true,
+      "review_deferred_to_milestone": true
     },
     "DS-020-POINT-END-AND-COUNTABILITY": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "status": "IN_PROGRESS",
-      "state": "IN_PROGRESS",
+      "status": "SUBMITTED",
+      "state": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-5",
       "branch": "agent/deepseek-5",
@@ -1583857,19 +1583869,21 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Launch bounded explicit CLI proof/review; no self-acceptance.",
+      "next_step": "Use actual compiled source in original-puncture whole-hole consumer; no routine repeat review.",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS020-run-001/state.json",
       "process_id": 46677,
       "runner_pid": 46671,
-      "observed_worker_state": "RUNNING",
+      "observed_worker_state": "STOPPED_AT_STEP_LIMIT",
       "exec_session_id": 23549,
-      "session_id": "session-e33fb358-cd61-460f-bec9-facd2c349f1a"
+      "session_id": "session-e33fb358-cd61-460f-bec9-facd2c349f1a",
+      "author_compile_observed": true,
+      "review_deferred_to_milestone": true
     },
     "DS-021-WHOLE-HOLE-REVIEW": {
       "owner": "deepseek",
       "execution_environment": "isolated_bounded_cli",
-      "status": "IN_PROGRESS",
-      "state": "IN_PROGRESS",
+      "status": "SUBMITTED",
+      "state": "SUBMITTED",
       "proof_accepted": false,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-6",
       "branch": "agent/deepseek-6",
@@ -1583891,13 +1583905,15 @@
         "request_tokens": 24000,
         "automatic_retry": false
       },
-      "next_step": "Launch bounded explicit CLI proof/review; no self-acceptance.",
+      "next_step": "Preserve preparation; no additional per-module review. Author compiled whole-hole result feeds actual next proof.",
       "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS021-run-001/state.json",
       "process_id": 46678,
       "runner_pid": 46672,
-      "observed_worker_state": "RUNNING",
+      "observed_worker_state": "STOPPED_AT_STEP_LIMIT",
       "exec_session_id": 71300,
-      "session_id": "session-e7c6982f-d743-48b6-91e8-a3c1a1a4872a"
+      "session_id": "session-e7c6982f-d743-48b6-91e8-a3c1a1a4872a",
+      "review_complete": false,
+      "review_deferred_to_milestone": true
     }
   },
   "recovery": {
@@ -1583909,5 +1583925,13 @@
       "launchd_opus_5_5": "PASS",
       "normal_dispatch": false
     }
+  },
+  "validation_cadence": {
+    "mode": "milestone_based",
+    "user_directed": true,
+    "policy_commit": "a987c4e8149a50cd8994133ad265e94bdd3ecba4",
+    "author_compiled_candidates_usable_in_development": true,
+    "routine_repeated_independent_module_gates": false,
+    "final_original_theorem_semantic_and_axiom_audit_required": true
   }
 }
