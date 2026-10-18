@@ -872,3 +872,27 @@ source SHA256 `716ddd4d1604382174b68bf5c49082e708b3d09967de2f89ef5fe024a9fdc64d`
 **Remaining: the single-tube geometric existence step** (the general-position content of
 p. 308). Everything around it — interface, conjugation, assembly, reduction, transport,
 exhaustion criterion, insertion, base case — is proved and compiled.
+
+## 27. Addendum 21 (round 21): consolidated review request
+
+Commit **`6861c251`** files `coord/handoffs/DS-001-REVIEW-REQUEST.md`, a consolidated request
+for independent nonauthor review of the work **after** the already-reviewed `1e4f32c1`:
+
+* scope: HEAD `501d6b9c`, `TubeAssembly.lean` SHA256
+  `716ddd4d1604382174b68bf5c49082e708b3d09967de2f89ef5fe024a9fdc64d`, **201** owned
+  declarations, official Lean 4.35.0 exit 0, standard three axioms, strict safety;
+* the 18 proof commits since `1e4f32c1`, each with its content summary;
+* a recommended semantic/kernel checklist: the conjugation theorem's statement/hypotheses
+  (no circular assumption), the open-embedding proof, the `TubeFamilyData` contract and
+  reduction, the slab/two-slab non-vacuity instances, the homeomorphism transport, the
+  exhaustion criterion and the datum-level induction;
+* the reproduction command and the fresh receipt
+  `coord/milestones/DS-001-PROPER-TUBES/20261018T104122Z/`;
+* an explicit scope statement: the module proves **nothing** about the existence of the tube
+  family in a general 4-manifold; the remaining gap is the single-tube general-position
+  existence step of p. 308.
+
+The integration STATUS now reads: “External DeepSeek actively continuing its own source;
+earlier exact conditional assembly independently reviewed; later pushes/conjugation require
+their own review; reserve against duplicate writers.” No acceptance, integration or public
+submission is inferred; status remains `AUTHOR_KERNEL_PASS_PENDING_PEER`.
