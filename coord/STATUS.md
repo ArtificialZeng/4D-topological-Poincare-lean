@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:13:03.834613+00:00
+Updated: 2026-10-18T06:19:49.092513+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -33,7 +33,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | BLOCKED | Worker branch diverged; diagnostic integration required, no reset |
+| CX101-CLOSED-PACKAGE | codex | READY | Dispatch on clean ancestor-only spare codex-2; preserve diverged first worker until reviewed lifecycle repair |
 
 Active jobs: 0. Milestones: 7.
 
@@ -48,9 +48,11 @@ External reservation CX101-GRID-INCOMING: HANDED_OFF — Frozen author proof com
 External reservation CX101-INCOMING-EXTENSION: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
 External reservation CX101-FIXED-COVER: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
 External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
-External reservation CX101-MODEL-ASSEMBLY: AWAITING_HANDOFF — Actual exclusive finite-grid model extension implementation; no overlapping automatic claims.
-External reservation CX101-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Conditional adapter frozen; code commit and independent review pending.
-External reservation CX101-ORIGINAL-BINDING: AWAITING_HANDOFF — Actual original-contract binding awaits model producer freeze; no overlapping automatic author.
+External reservation CX101-MODEL-ASSEMBLY: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-RESTORATION: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-BINDING: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
 External reservation ORCH-AUDIT-ALIASES: AWAITING_HANDOFF — Narrow compile-every-source zero-owner audit-alias support; online integration code unchanged until independent software review/tests.
-External reservation CX101-AFTER-CONSUMER: AWAITING_HANDOFF — Bounded exact downstream-source/contract selection after actual p1 implementation, no additional proof claim.
+External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
+External reservation ORCH-WORKER-REUSE: AWAITING_HANDOFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
+External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
 - None.
