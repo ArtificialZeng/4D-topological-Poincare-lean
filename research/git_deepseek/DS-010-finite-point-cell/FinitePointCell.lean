@@ -4,12 +4,12 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # DS-010: a relatively compact open Euclidean cell through finitely many original points
 
-The terminal target (contract `coord/tasks/DS-010-FINITE-POINT-CELL.md`):
+Terminal target (contract `coord/tasks/DS-010-FINITE-POINT-CELL.md`):
 
 `∃ u : E4 → M, IsOpenEmbedding u ∧ (S ∪ {a}) ⊆ range u ∧ IsCompact (closure (range u))`
 
-Development so far: the single-vertex (0-dimensional) simplicial complex used by the
-singleton-target induction through `DSCellEngulfing.exists_contractible_cell_engulfing_retaining_compact`.
+Compiled so far: the 0-dimensional simplicial complex at a single vertex together with its exact
+space (`{v}`), the object DS-005 needs for the singleton-target induction.
 -/
 
 open Set Metric
@@ -20,41 +20,65 @@ namespace DSFinitePointCell
 
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 
-def stdVertex : PreAbstractSimplicialComplex (Fin 1) where
-  faces := {s | s.Nonempty}
-  isRelLowerSet_faces := fun s hs => ⟨hs, fun t hts ht => ht⟩
 
-noncomputable def vertexMap (v : E4) : PreAbstractSimplicialComplex E4 :=
-  stdVertex.map (fun _ => v)
-
-theorem vertexMap_union (v : E4) :
-    (⋃ s ∈ (vertexMap v).faces, (s : Set E4)) = {v} := by
-  ext x
-  constructor
-  · intro hx
-    simp only [Set.mem_iUnion, Set.mem_image] at hx
-    obtain ⟨s, ⟨s', -, heq⟩, hxs⟩ := hx
-    subst heq
-    obtain ⟨k, -, hk⟩ := Finset.mem_image.mp hxs
+def singleVertexPre (v : E4) : PreAbstractSimplicialComplex E4 where
+  faces := {{v}}
+  isRelLowerSet_faces := by
+    intro a ha
+    have ha' : a = {v} := Set.mem_singleton_iff.mp ha
+    subst ha'
+    refine ⟨Finset.singleton_nonempty v, ?_⟩
+    intro b hb hbn
     rw [Set.mem_singleton_iff]
-    rw [← hk]
-  · intro hx
-    rw [Set.mem_singleton_iff] at hx
-    rw [hx]
-    refine Set.mem_iUnion.mpr ⟨{v}, Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
-    · exact ⟨Finset.univ, Finset.univ_nonempty, by ext y; simp⟩
-    · exact Finset.mem_coe.mpr (Finset.mem_singleton_self v)
+    rcases Finset.subset_singleton_iff.1 hb with rfl | rfl
+    · exact absurd hbn (by simp)
+    · rfl
 
-/-- The 0-dimensional complex at a single vertex. -/
+example (v : E4) (a : ↥(⋃ s ∈ (singleVertexPre v).faces, (s : Set E4))) : (a : E4) = v := by
+  have h := a.2
+  simp only [singleVertexPre, Set.mem_iUnion, Set.mem_singleton_iff] at h
+  obtain ⟨s, hs, has⟩ := h
+  subst hs
+  simpa using has
+
 noncomputable def singleVertexComplex (v : E4) : Geometry.SimplicialComplex ℝ E4 :=
-  Geometry.SimplicialComplex.ofAffineIndependent (𝕜 := ℝ) (vertexMap v) (by
-    haveI : Subsingleton ↥(⋃ s ∈ (vertexMap v).faces, (s : Set E4)) := by
-      rw [vertexMap_union]
-      infer_instance
+  Geometry.SimplicialComplex.ofAffineIndependent (𝕜 := ℝ) (singleVertexPre v) (by
+    haveI : Subsingleton ↥(⋃ s ∈ (singleVertexPre v).faces, (s : Set E4)) :=
+      ⟨fun a b => Subtype.ext (by
+        have ha : (a : E4) = v := by
+          have h := a.2
+          simp only [singleVertexPre, Set.mem_iUnion, Set.mem_singleton_iff] at h
+          obtain ⟨s, hs, has⟩ := h
+          subst hs
+          simpa using has
+        have hb : (b : E4) = v := by
+          have h := b.2
+          simp only [singleVertexPre, Set.mem_iUnion, Set.mem_singleton_iff] at h
+          obtain ⟨s, hs, has⟩ := h
+          subst hs
+          simpa using has
+        rw [ha, hb])⟩
     exact affineIndependent_of_subsingleton ℝ _)
 
-/-! The `space` lemma for the single-vertex complex is being proved next (the vertex belongs to
-the face `{v}` and `convexHull {v} = {v}`); it is not stated in this commit to keep the source
-strictly compiled. -/
+theorem face_mem (v : E4) : ({v} : Finset E4) ∈ (singleVertexComplex v).faces := by
+  change ({v} : Finset E4) ∈ (singleVertexPre v).faces
+  simp [singleVertexPre]
+
+theorem singleVertexComplex_space (v : E4) : (singleVertexComplex v).space = {v} := by
+  ext x
+  rw [Geometry.SimplicialComplex.mem_space_iff]
+  constructor
+  · rintro ⟨s, hs, hxs⟩
+    have hs' : s = {v} := by
+      change s ∈ (singleVertexPre v).faces at hs
+      simpa [singleVertexPre] using hs
+    subst hs'
+    simp only [Finset.coe_singleton, convexHull_singleton] at hxs
+    simpa using hxs
+  · intro hx
+    refine ⟨{v}, face_mem v, ?_⟩
+    simp only [Finset.coe_singleton, convexHull_singleton]
+    simpa using hx
+
 
 end DSFinitePointCell

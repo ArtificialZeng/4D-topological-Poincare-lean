@@ -21,9 +21,17 @@ new point; the 0-simplex at the point is exactly it.  The `space` lemma
 (`(singleVertexComplex v).space = {v}`) is the immediate next step (the face `{v}` has convex hull
 `{v}`); it is deliberately **not** stated in this commit so the source stays strictly compiled.
 
+## Round 7 update: `space` lemma compiled
+
+`singleVertexComplex_space` is proved and compiled (the direct `singleVertexPre` route: faces
+`{{v}}`, the subsingleton union, the face membership and `convexHull {v} = {v}`), receipt
+`coord/milestones/DS-010-CORE2/20261018T162247Z`, **10 owned declarations**, standard three axioms.
+The earlier `map`-based draft was replaced; the `stdVertex`/`vertexMap` definitions are kept only if
+they remain useful (they are not needed by the current proof).
+
 ## Plan (from the contract and the consumer review)
 
-1. `singleVertexComplex_space`; `faces_finite`; `card ≤ 2`.
+1. ~~`singleVertexComplex_space`~~ done; `faces_finite`; `card ≤ 2`.
 2. `chartCellAt (x : M)`: an open embedding `E4 → M` through `x` (the chart at `x` composed with a
    small ball parametrisation; this is the base cell of the induction).
 3. **Singleton-target induction via DS-005**: for `S : Finset M`, repeatedly add one point `s`:
