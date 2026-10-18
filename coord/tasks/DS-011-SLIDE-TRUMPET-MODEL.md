@@ -218,3 +218,21 @@ The next attempt should: (a) avoid `set` and pass `u hu` explicitly; (b) state t
 
 No uncompiled source is kept.  The model layer (slide + trumpet, 42 declarations) remains compiled
 and committed; the registry's general tube producer remains open.
+
+## Retry (round 45) and its additional findings
+
+A retry with the subtype-level design (and the three recorded fixes) got much further — the chart
+inverse lemmas, the two total maps, both inverse equalities and most of the continuity are in place —
+but the two `EqOn F id (u '' K)ᶜ` branches and the final `ContinuousAt.congr` lines still do not
+close.  New findings:
+
+4. `ContinuousOn.continuousAt` takes the **nhds membership** (`s ∈ nhds x`), not the point
+   membership: use `h.continuousAt (hS.mem_nhds hx)`;
+5. rewriting with a universally quantified unfolding lemma needs the point argument:
+   `rw [hF_apply y, if_pos hy]` (bare `hF_apply` is not a rewrite rule);
+6. the remaining `EqOn` branch needs the case where `χ y = y`-style equalities are replaced by
+   `hχ_u` only under the `y ∈ range u` hypothesis; the branch where `y ∉ range u` but
+   `y ∉ u '' K` is already the identity by `if_neg`.
+
+The file was removed again (no uncompiled source kept).  The model layer (42 declarations) stands;
+the general tube producer remains open in the registry.
