@@ -207,7 +207,8 @@ theorem exists_simultaneous_isotopy
         have hmemj : F j t y ∈ T j := hFmap j t hj
         have hmemTj : F i t x ∈ T j := by
           have h1 : Ψf (t, y) ∈ T j := hyval.symm ▸ hmemj
-          have h2 : Ψf (t, x) ∈ T j := hxy.symm ▸ h1
+          have h2 : Ψf (t, x) ∈ T j :=
+            Eq.mp (congrArg (fun z => z ∈ T j) hxy.symm) h1
           exact hxval ▸ h2
         have hij : i = j := by
           by_contra hne
@@ -228,6 +229,7 @@ theorem exists_simultaneous_isotopy
         have hxy' : F j t y = x := hyval.symm.trans (hxy.symm.trans hxval)
         exact absurd ⟨j, hxy' ▸ hmemj⟩ hx
       · have hyval : Ψf (t, y) = y := hΨneg (t, y) hy
+        change Ψf (t, x) = Ψf (t, y) at hxy
         rw [hxval, hyval] at hxy
         exact hxy
   -- openness at each time, from the local description
@@ -4041,6 +4043,164 @@ theorem tubePush_bijective
         exact Subtype.ext hzH
       rw [hpt, e.symm_apply_apply]
     · exact ⟨y, tubePush_of_not_mem e Φ hΦmap t hy⟩
+
+/-- **Ambient-isotopy companion.**  If each tube push is bijective (rather than only an open
+embedding) and moves the tube's disc off itself, the simultaneous patched isotopy is a family
+of bijections and its time-one image of the union of discs is disjoint from the union.  This
+is the "isotopy through homeomorphisms moving the discs off themselves" form; the
+range-omission form of `lashof_p309_reduction` is different (see §4b of the handoff). -/
+theorem exists_simultaneous_homeomorphism_isotopy
+    {M : Type*} [TopologicalSpace M] {ι : Type*}
+    (T D : ι → Set M) (F : ι → unitInterval → M → M)
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T)
+    (hDsub : ∀ i, D i ⊆ T i)
+    (hFcont : ∀ i, Continuous (Function.uncurry (F i)))
+    (hFbij : ∀ i t, Function.Bijective (F i t))
+    (hFzero : ∀ i, F i 0 = id)
+    (hFout : ∀ i t, ∀ x, x ∉ T i → F i t x = x)
+    (hFmap : ∀ (i : ι) (t : unitInterval) {x : M}, x ∈ T i → F i t x ∈ T i)
+    (hDmiss : ∀ i, Disjoint (F i 1 '' D i) (D i)) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, D i)) (⋃ i, D i) := by
+  classical
+  let Ψf : unitInterval × M → M := fun p =>
+    if h : ∃ i, p.2 ∈ T i then F (Classical.choose h) p.1 p.2 else p.2
+  have hΨpos : ∀ (p : unitInterval × M) (h : ∃ i, p.2 ∈ T i),
+      Ψf p = F (Classical.choose h) p.1 p.2 := by
+    intro p h
+    simp only [Ψf]
+    exact dif_pos h
+  have hΨneg : ∀ (p : unitInterval × M) (h : ¬ ∃ i, p.2 ∈ T i), Ψf p = p.2 := by
+    intro p h
+    simp only [Ψf]
+    exact dif_neg h
+  have hΨval : ∀ (p : unitInterval × M) (i : ι), p.2 ∈ T i → Ψf p = F i p.1 p.2 := by
+    intro p i hi
+    have h : ∃ j, p.2 ∈ T j := ⟨i, hi⟩
+    have hchoose : Classical.choose h = i := by
+      by_contra hne
+      have h1 : p.2 ∈ T (Classical.choose h) := Classical.choose_spec h
+      have hboth : p.2 ∈ T (Classical.choose h) ∩ T i := ⟨h1, hi⟩
+      rw [disjoint_iff_inter_eq_empty.mp (hdisj (Classical.choose h) i hne)] at hboth
+      exact hboth
+    rw [hΨpos p h, hchoose]
+  have hlocal : ∀ x : M, ∃ (U : Set M) (g : unitInterval → M → M),
+      IsOpen U ∧ x ∈ U ∧ Continuous (Function.uncurry g) ∧
+        ∀ (t : unitInterval) (y : M), y ∈ U → Ψf (t, y) = g t y := by
+    intro x
+    obtain ⟨U, hUopen, hxU, huniq⟩ := exists_isOpen_meets_at_most_one hclosed hdisj hlf x
+    by_cases hex : ∃ i, (U ∩ T i).Nonempty
+    · obtain ⟨i, hi⟩ := hex
+      refine ⟨U, F i, hUopen, hxU, hFcont i, ?_⟩
+      intro t y hy
+      by_cases hyT : y ∈ T i
+      · exact hΨval (t, y) i hyT
+      · have hnot : ¬ ∃ j, y ∈ T j := by
+          rintro ⟨j, hj⟩
+          obtain ⟨z, hzU, hzTi⟩ := hi
+          exact hyT (huniq j i ⟨y, hy, hj⟩ ⟨z, hzU, hzTi⟩ ▸ hj)
+        rw [hΨneg (t, y) hnot]
+        exact (hFout i t y hyT).symm
+    · refine ⟨U, fun _ => id, hUopen, hxU, ?_, ?_⟩
+      · have huncurry : Function.uncurry (fun _ : unitInterval => (id : M → M)) =
+            fun p : unitInterval × M => p.2 := by
+          funext p
+          rfl
+        rw [huncurry]
+        exact continuous_snd
+      · intro t y hy
+        have hnot : ¬ ∃ j, y ∈ T j := fun ⟨j, hj⟩ => hex ⟨j, ⟨y, hy, hj⟩⟩
+        rw [hΨneg (t, y) hnot]
+        rfl
+  have hcont : Continuous Ψf := by
+    rw [continuous_iff_continuousAt]
+    rintro ⟨t, x⟩
+    obtain ⟨U, g, hUopen, hxU, hgcont, hEq⟩ := hlocal x
+    have hcongr : Function.uncurry g =ᶠ[𝓝 (t, x)] Ψf := by
+      filter_upwards [prod_mem_nhds univ_mem (hUopen.mem_nhds hxU)] with p hp
+      simpa only [Function.uncurry, Prod.eta] using (hEq p.1 p.2 hp.2).symm
+    exact (hgcont.continuousAt).congr hcongr
+  have hzero : ∀ x, Ψf (0, x) = x := by
+    intro x
+    by_cases hx : ∃ i, x ∈ T i
+    · obtain ⟨i, hi⟩ := hx
+      rw [hΨval (0, x) i hi]
+      exact congrFun (hFzero i) x
+    · exact hΨneg (0, x) hx
+  have hsurj : ∀ t, Surjective fun x => Ψf (t, x) := by
+    intro t y
+    by_cases hy : ∃ i, y ∈ T i
+    · obtain ⟨i, hi⟩ := hy
+      obtain ⟨x, hx⟩ := (hFbij i t).2 y
+      have hxT : x ∈ T i := by
+        by_contra hxnot
+        rw [hFout i t x hxnot] at hx
+        exact hxnot (hx.symm ▸ hi)
+      exact ⟨x, by
+        show Ψf (t, x) = y
+        rw [hΨval (t, x) i hxT]
+        exact hx⟩
+    · exact ⟨y, hΨneg (t, y) hy⟩
+  have hinj : ∀ t, Injective fun x => Ψf (t, x) := by
+    intro t x y hxy
+    by_cases hx : ∃ i, x ∈ T i
+    · obtain ⟨i, hi⟩ := hx
+      have hxval : Ψf (t, x) = F i t x := hΨval (t, x) i hi
+      have hmemi : F i t x ∈ T i := hFmap i t hi
+      by_cases hy : ∃ j, y ∈ T j
+      · obtain ⟨j, hj⟩ := hy
+        have hyval : Ψf (t, y) = F j t y := hΨval (t, y) j hj
+        have hmemj : F j t y ∈ T j := hFmap j t hj
+        have hmemTj : F i t x ∈ T j := by
+          have h1 : Ψf (t, y) ∈ T j := hyval.symm ▸ hmemj
+          have h2 : Ψf (t, x) ∈ T j :=
+            Eq.mp (congrArg (fun z => z ∈ T j) hxy.symm) h1
+          exact hxval ▸ h2
+        have hij : i = j := by
+          by_contra hne
+          have hboth : F i t x ∈ T i ∩ T j := ⟨hmemi, hmemTj⟩
+          rw [disjoint_iff_inter_eq_empty.mp (hdisj i j hne)] at hboth
+          exact hboth
+        subst hij
+        have heq : F i t x = F i t y := hxval.symm.trans (hxy.trans hyval)
+        exact (hFbij i t).1 heq
+      · have hyval : Ψf (t, y) = y := hΨneg (t, y) hy
+        have hxy' : F i t x = y := hxval.symm.trans (hxy.trans hyval)
+        exact absurd ⟨i, hxy' ▸ hmemi⟩ hy
+    · have hxval : Ψf (t, x) = x := hΨneg (t, x) hx
+      by_cases hy : ∃ j, y ∈ T j
+      · obtain ⟨j, hj⟩ := hy
+        have hyval : Ψf (t, y) = F j t y := hΨval (t, y) j hj
+        have hmemj : F j t y ∈ T j := hFmap j t hj
+        have hxy' : F j t y = x := hyval.symm.trans (hxy.symm.trans hxval)
+        exact absurd ⟨j, hxy' ▸ hmemj⟩ hx
+      · have hyval : Ψf (t, y) = y := hΨneg (t, y) hy
+        change Ψf (t, x) = Ψf (t, y) at hxy
+        rw [hxval, hyval] at hxy
+        exact hxy
+  have hdisplace : Disjoint ((fun x => Ψf (1, x)) '' (⋃ i, D i)) (⋃ i, D i) := by
+    rw [Set.disjoint_left]
+    rintro z ⟨x, hxU, rfl⟩ hzU
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hxU
+    have hxD : x ∈ D i := hi
+    have hxT : x ∈ T i := hDsub i hxD
+    have hz : Ψf (1, x) = F i 1 x := hΨval (1, x) i hxT
+    have hzT : Ψf (1, x) ∈ T i := hz ▸ hFmap i 1 hxT
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hzU
+    have hji : j = i := by
+      by_contra hne
+      have hboth : Ψf (1, x) ∈ T i ∩ T j := ⟨hzT, hDsub j hj⟩
+      rw [disjoint_iff_inter_eq_empty.mp (hdisj i j (Ne.symm hne))] at hboth
+      exact hboth
+    have hDi : Ψf (1, x) ∈ D i := by
+      rw [hji] at hj
+      exact hj
+    exact (Set.disjoint_left.mp (hDmiss i)) ⟨x, hxD, hz.symm⟩ hDi
+  exact ⟨⟨Ψf, hcont⟩, hzero, fun t => ⟨hinj t, hsurj t⟩, hdisplace⟩
 
 end EuclideanGeometry
 

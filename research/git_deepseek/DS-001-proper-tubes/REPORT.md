@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Ambient-isotopy companion, global assembly (commit `PLACEHOLDER32`).**
+`exists_simultaneous_homeomorphism_isotopy`: for pairwise disjoint closed tubes with locally
+finite family, bijective per-tube pushes that fix the complement, map the tube into itself and
+move the tube's disc off itself, the patched simultaneous map is a **family of bijections**
+and its time-one image of the union of discs is disjoint from the union. This is the
+"isotopy through homeomorphisms moving the discs off themselves" form (the companion to the
+push-off form, not a replacement: the range-omission conclusion needs non-surjective slices).
+Remaining: connect it to `FlatChartFamily` and the packaged bump push for the end-to-end
+statement. Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114439Z/` (536 owned
+declarations, same axiom result).
+
 **Per-tube homeomorphism upgrade (commit `6cde4ff8`).**  `tubePush_bijective`: for any model push
 that is bijective and preserves the half-space exactly (the bump push qualifies), the per-tube
 push `tubePush` is **bijective**. This is the per-tube half of the ambient-isotopy companion
