@@ -290,3 +290,36 @@ Then the push-off applies verbatim, giving the actual isotopy of the punctured m
 endpoint range avoids the SAME original closed unit chart balls — the "SAME-original-hole push-off"
 that the current integration dispatch (DS-019/020/021) is assembling from the other side.  This
 bridge is the next composition task on this trunk.
+
+## L5 DELIVERED (round 112): the SAME-original-hole push-off, integrated
+
+`workers/SameHolePushoff.lean` (audited, receipt `DS-012-L5/20261018T190801Z`, standard three axioms;
+environment `coord/handoffs/DS-012-L5-environment.json`):
+
+```
+exists_same_original_holes_pushoff {M} [MetricSpace M] [CompactSpace M] [T2Space M]
+    [ChartedSpace E4 M] (p : M) [ContractibleSpace ({p}ᶜ : Set M)] (u : E4 → M)
+    (hu : IsOpenEmbedding u) (hu0 : u 0 = p) {ι} (f : ι → {p}ᶜ) (hf) (hLF)
+    (c : ι → OpenPartialHomeomorph E4 ({p}ᶜ)) (hc) (hdisj) (hLFc) (hcent)
+    (R : ℝ) (hR : 0 < R) :
+    ∃ Ψ : C(I × {p}ᶜ, {p}ᶜ), (∀ x, Ψ (0,x) = x) ∧
+      (∀ t, IsOpenEmbedding (Ψ (t,·))) ∧
+      Disjoint (range (Ψ (1,·))) (⋃ i, c i '' closedBall 0 1)
+```
+
+the SAME-original-hole push-off (Lashof p. 309) — the S2 audit's highest-value feasible lemma —
+assembled from all four CLI workers' compiled outputs:
+
+1. **DS-020** `countable_of_locallyFinite_singletons` (countability from local finiteness);
+2. puncture `ChartedSpace` derived internally (`TopologicalSpace.Opens.instChartedSpace`);
+   `ContractibleSpace {p}ᶜ` is the single authorized extra hypothesis;
+3. **DS-019** `exists_end_normalization` → `H`, `q`, `punctureMap u hu (q i) = H (f i)`, `‖q i‖ < R`;
+4. **DS-018** `transportedChart` → `c' := c.trans H` with source/disjointness/LF/centre lemmas;
+5. the merged `WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff` → the push-off `F`;
+6. **DS-016** `PushOffConjugation.conjugate_avoids_original` → the conjugate avoiding the ORIGINAL
+   holes.
+
+The worker additionally verified by an `example` ascription that the compiled type is definitionally
+the audit's L5 statement plus exactly that one hypothesis, and that `ChartedSpace E4 {p}ᶜ` is derived
+(stronger than assuming it).  Two independent declarations audits agree: only
+`propext, Classical.choice, Quot.sound`.
