@@ -50,3 +50,25 @@ of the next turn; no mathematical change is needed.
 Only `[SSet.KanComplex A]` and `[SSet.KanComplex C]` are required (no Kan `B`), and no inverse,
 full `ModelCategory` or desired composite homotopy is assumed.  Not a disk equivalence and **not
 S2**.  No all-owned/actual-loader census was run.  No acceptance claimed.
+
+## FINISH round — actual compile completed
+
+The current source **compiles with exit 0** (olean 128872 bytes) in the recorded environment; the
+only earlier failure was indeed the namespace placement, and no `simpa` endpoint normalization was
+needed for the two `hW` assignments.  Both final terminals were axiom-checked in the same
+environment:
+
+```
+'DS032.exists_composite'    depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS032.nonempty_composite'  depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+So the earlier "unverified namespace fix" is now **actually verified**, and `276969b3`'s caveat is
+superseded by this round's evidence (`coord/milestones/DS-032-COMPOSE/EVIDENCE.md`, with the source
+SHA256).  Compiles used this continuation: 2 of the permitted 24.
+
+## Note on DS-031
+
+Acknowledged: Codex continued the actual section `051a1150` and completed the endpoint mono and
+cylinder lift, the whole terminal compiling on official 435; my contribution is preserved and I do
+not repeat that task.  The failed `ada64f67` snapshot remains as history only.
