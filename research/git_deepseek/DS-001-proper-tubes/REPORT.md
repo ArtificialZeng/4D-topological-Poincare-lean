@@ -577,6 +577,18 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Full `TubeChart` from a local chart (commit `PLACEHOLDER17`).**  `TubeChart.ofChart` builds a full
+per-tube chart from producer-level data: a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set `U`, a
+**closed** tube `T ⊆ U` that is exactly the half-space preimage, a disc `D ⊆ T` whose chart
+image is `modelDisc`, and the disc-matching proof.  The interior matching and the boundary
+collar are then automatic, via the compiled characterization
+`mem_interior_of_chart_iff` (a point of the tube is interior iff its chart coordinate has
+positive first component; the collar value is then `0 < 1/4` because a frontier point of a
+closed tube lies in the tube and is not interior).  The remaining producer input is exactly
+the locally flat chart and the disc. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111046Z/` (318 owned declarations, same axiom
+result).
+
 **Chart-to-coordinate bridge (commit `2c0fda14`).**  The constructive bridge for L4-c′ is
 compiled: `halfspaceCoordinateOfChart` takes a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set
 `U ⊆ M` and a tube `T ⊆ U` that is exactly the half-space preimage

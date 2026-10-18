@@ -2835,6 +2835,101 @@ noncomputable def halfspaceCoordinateOfChart
     exact φ.apply_symm_apply _
   exact ⟨⟨f, g, hleft, hright⟩, hf, hg⟩
 
+/-- **Interior of a chart half-space tube.**  For a chart `φ` on an open `U` and a tube `T`
+that is exactly the half-space preimage, a point of `T` is interior iff its chart coordinate
+has positive first component. -/
+theorem mem_interior_of_chart_iff
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (hU : IsOpen U) (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T) (y : ↥T) :
+    (y : M) ∈ interior T ↔
+      0 < ((halfspaceCoordinateOfChart φ hTU hT hcov y : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 := by
+  constructor
+  · intro hy
+    obtain ⟨V, hVT, hVopen, hyV⟩ := mem_interior.mp hy
+    have hV'open : IsOpen {u : ↥U | (u : M) ∈ V} :=
+      hVopen.preimage continuous_subtype_val
+    have hyV' : (⟨y.1, hTU y.2⟩ : ↥U) ∈ {u : ↥U | (u : M) ∈ V} := hyV
+    have hWopen : IsOpen (φ '' {u : ↥U | (u : M) ∈ V}) := φ.isOpenMap _ hV'open
+    have hyW : φ ⟨y.1, hTU y.2⟩ ∈ φ '' {u : ↥U | (u : M) ∈ V} :=
+      ⟨⟨y.1, hTU y.2⟩, hyV', rfl⟩
+    have hWH : φ '' {u : ↥U | (u : M) ∈ V} ⊆ HalfSpace k := by
+      rintro w ⟨u, huV, rfl⟩
+      have huT : (u : M) ∈ T := hVT huV
+      have hφ : φ u ∈ HalfSpace k := by
+        have := hT ⟨u.1, huT⟩
+        rwa [show (⟨u.1, hTU huT⟩ : ↥U) = u from Subtype.ext rfl] at this
+      exact hφ
+    have hinter : φ ⟨y.1, hTU y.2⟩ ∈ interior (HalfSpace k) :=
+      mem_interior.mpr ⟨_, hWH, hWopen, hyW⟩
+    rw [interior_halfSpace] at hinter
+    exact hinter
+  · intro hy
+    have hφint : φ ⟨y.1, hTU y.2⟩ ∈ interior (HalfSpace k) := by
+      rw [interior_halfSpace]
+      exact hy
+    obtain ⟨W, hWH, hWopen, hyW⟩ := mem_interior.mp hφint
+    have hV'open : IsOpen (φ.symm '' W) := φ.symm.isOpenMap _ hWopen
+    have hyV' : (⟨y.1, hTU y.2⟩ : ↥U) ∈ φ.symm '' W :=
+      ⟨φ ⟨y.1, hTU y.2⟩, hyW, φ.symm_apply_apply _⟩
+    obtain ⟨O, hOopen, hOV'⟩ := isOpen_induced_iff.mp hV'open
+    refine mem_interior.mpr ⟨O ∩ U, ?_, hOopen.inter hU, ?_⟩
+    · intro z hz
+      obtain ⟨hzO, hzU⟩ := hz
+      have hzV' : (⟨z, hzU⟩ : ↥U) ∈ φ.symm '' W := by
+        rw [← hOV']
+        exact hzO
+      obtain ⟨w, hwW, hwφ⟩ := hzV'
+      have hφz : φ ⟨z, hzU⟩ = w := by
+        rw [← hwφ, φ.apply_symm_apply]
+      have : φ ⟨z, hzU⟩ ∈ HalfSpace k := by rw [hφz]; exact hWH hwW
+      exact hcov ⟨z, hzU⟩ this
+    · exact ⟨by rw [← hOV'] at hyV'; exact hyV', hTU y.2⟩
+
+/-- **A full `TubeChart` from a local chart.**  A producer supplies a chart
+`φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set `U`, a closed tube `T ⊆ U` that is exactly the half-space
+preimage, a disc `D ⊆ T` whose chart image is `modelDisc`, and the disc-matching proof.  The
+interior matching and the boundary collar are then **automatic**
+(`mem_interior_of_chart_iff`), because the chart identifies the tube with the half-space. -/
+noncomputable def TubeChart.ofChart
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (hU : IsOpen U) (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U) (hTclosed : IsClosed T)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T)
+    (D : Set M) (hDsub : D ⊆ T)
+    (hdisc : (halfspaceCoordinateOfChart φ hTU hT hcov) '' (Subtype.val ⁻¹' D) = modelDisc k) :
+    TubeChart M k where
+  T := T
+  D := D
+  hclosed := hTclosed
+  hDsub := hDsub
+  e := halfspaceCoordinateOfChart φ hTU hT hcov
+  hdisc := hdisc
+  hint := fun y => mem_interior_of_chart_iff hU φ hTU hT hcov y
+  hfront := by
+    intro y hy
+    have hyT : (y : M) ∈ T := by
+      have h1 : (y : M) ∈ closure T := (Set.mem_sdiff _).mp hy |>.1
+      rwa [hTclosed.closure_eq] at h1
+    have hnotint : (y : M) ∉ interior T := (Set.mem_sdiff _).mp hy |>.2
+    have hnot : ¬ (0 : ℝ) <
+        ((halfspaceCoordinateOfChart φ hTU hT hcov y : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)).1 := by
+      intro hpos
+      exact hnotint ((mem_interior_of_chart_iff hU φ hTU hT hcov y).mpr hpos)
+    have hge : (0 : ℝ) ≤
+        ((halfspaceCoordinateOfChart φ hTU hT hcov y : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)).1 := hT ⟨y.1, hyT⟩
+    have hz : ((halfspaceCoordinateOfChart φ hTU hT hcov y : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 = 0 :=
+      le_antisymm (le_of_not_gt hnot) hge
+    rw [hz]
+    norm_num
+
 end EuclideanGeometry
 
 end Conjugation
