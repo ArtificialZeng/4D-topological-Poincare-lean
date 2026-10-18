@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:24:51.643499+00:00
+Updated: 2026-10-18T07:27:26.801559+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -35,9 +35,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX101-CLOSED-PACKAGE | codex | SUBMITTED | Byte-identical repack removes only protected ignore metadata; exact new-SHA reciprocal delta review required |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
-| CL-003-STARLIKE | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 
-Active jobs: 1. Milestones: 8.
+Active jobs: 1. Milestones: 9.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
