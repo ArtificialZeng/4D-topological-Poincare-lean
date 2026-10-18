@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T08:31:53.531555+00:00
+Updated: 2026-10-18T08:39:45.090029+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -44,6 +44,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-004-FLATSHRINK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELFACTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-005-STATEMENTS | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-003-RELNULL-2 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 14.
 
