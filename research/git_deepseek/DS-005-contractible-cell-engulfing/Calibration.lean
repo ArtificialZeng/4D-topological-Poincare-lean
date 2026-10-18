@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Maps.Basic
+import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
 
 /-! # DS-005: original-cell non-vacuity calibration (part 1: the old cell)
 
@@ -66,5 +67,42 @@ theorem three_e0_ne_two_e0 : (3 : ℝ) • e0 ≠ (2 : ℝ) • e0 := by
   intro h
   have := congrArg (fun v : E4 => v 0) h
   simp [e0, EuclideanSpace.single, PiLp.single_apply] at this
+
+/-- Two distinct points of `E4` are affinely independent (the pinned Mathlib has no
+`affineIndependent_pair`). -/
+theorem affineIndependent_pair_of_ne {a b : E4} (h : a ≠ b) :
+    AffineIndependent ℝ (fun x : ↥({a, b} : Set E4) => x.val) := by
+  rw [affineIndependent_set_iff_linearIndependent_vsub ℝ (by simp : a ∈ ({a, b} : Set E4))]
+  have himg : (fun p : E4 => p -ᵥ a) '' (({a, b} : Set E4) \ {a}) = ({b -ᵥ a} : Set E4) := by
+    ext x
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      have hp1 : p = a ∨ p = b := by simpa using hp.1
+      have hp2 : p ≠ a := by
+        intro hpa
+        exact hp.2 (by simpa [hpa])
+      rcases hp1 with hpa | hpb
+      · exact absurd hpa hp2
+      · rw [hpb]; simp
+    · intro hx
+      rw [Set.mem_singleton_iff] at hx
+      subst hx
+      exact ⟨b, ⟨by simp, by simpa using h.symm⟩, rfl⟩
+  rw [himg]
+  haveI : Unique ↥({b -ᵥ a} : Set E4) :=
+    { default := ⟨b -ᵥ a, by simp⟩
+      uniq := fun x => by
+        have hx : (x : E4) = b -ᵥ a := by
+          have := x.2
+          rwa [Set.mem_singleton_iff] at this
+        exact Subtype.ext hx }
+  rw [linearIndependent_unique_iff]
+  intro h0
+  have hval : ((default : ↥({b -ᵥ a} : Set E4)) : E4) = 0 := h0
+  have hdef : ((default : ↥({b -ᵥ a} : Set E4)) : E4) = b -ᵥ a := by
+    have := (default : ↥({b -ᵥ a} : Set E4)).2
+    rwa [Set.mem_singleton_iff] at this
+  have hb : b -ᵥ a = 0 := hdef.symm.trans hval
+  exact h (vsub_eq_zero_iff_eq.mp hb).symm
 
 end DSCalibration

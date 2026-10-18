@@ -2920,3 +2920,12 @@ friction; the direct structure literal + `AffineIndependent.mono` + `convexHull_
 route, with `affineIndependent_pair_of_ne` via `affineIndependent_set_iff_linearIndependent_vsub`,
 the image identity, an explicit `Unique` instance and `linearIndependent_unique_iff`.  Part 1
 (15 declarations, receipt `20261018T134709Z`) remains compiled; no acceptance claimed.
+
+## 148. Addendum 142 (round 141): DS-005 calibration — pair independence compiled
+
+`affineIndependent_pair_of_ne` is compiled in `Calibration.lean` (16 owned declarations, receipt
+`20261018T135043Z`, standard three axioms): two distinct points of `E4` are affinely independent,
+via the vsub criterion + image identity + explicit `Unique` + `linearIndependent_unique_iff`.
+The pinned Mathlib has no `affineIndependent_pair`.  The edge-complex structure literal remains
+next, with the exact remaining issues recorded in the handoff (`faces` set-builder unfolding via
+`change`; `mono`'s `(t := ...)`; `convexHull_inter`'s single `(s := s ∪ t)`).

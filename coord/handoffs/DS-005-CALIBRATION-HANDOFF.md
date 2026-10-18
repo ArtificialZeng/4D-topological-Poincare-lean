@@ -79,3 +79,20 @@ Further API findings:
   `affineIndependent_set_iff_linearIndependent_vsub`, the image identity
   `(fun p => p -ᵥ a) '' ({a,b} \ {a}) = {b -ᵥ a}`, an explicit `Unique ↥{b - ᵥ a}` instance and
   `linearIndependent_unique_iff`.
+
+## Part 2 progress: `affineIndependent_pair_of_ne` compiled (proof commit `d9033003`)
+
+The key missing ingredient is now compiled: `affineIndependent_pair_of_ne`
+(`{a b : E4} → a ≠ b → AffineIndependent ℝ (fun x : ↥{a,b} => x.val)`), proved via
+`affineIndependent_set_iff_linearIndependent_vsub`, the image identity
+`(fun p => p -ᵥ a) '' ({a,b} \ {a}) = {b -ᵥ a}`, an explicit `Unique ↥{b - ᵥ a}` instance,
+`linearIndependent_unique_iff` and `vsub_eq_zero_iff_eq`.  The pinned Mathlib indeed has no
+`affineIndependent_pair`.  Receipt `coord/milestones/DS-005-CALIBRATION/20261018T135043Z/`
+(16 owned declarations, standard three axioms).
+
+Remaining for the edge complex (next commit): the structure literal's `faces` set-builder does
+not unfold for `hs.2` (Lean reports "index 2 invalid for this structure"), so the next attempt
+starts with `change s.Nonempty ∧ ∀ x ∈ s, ... at hs`; `AffineIndependent.mono` needs the
+`(t := {2e0, 3e0})` annotation; `AffineIndependent.convexHull_inter` takes only `(s := s ∪ t)`
+(its implicit `t` is the same union); and the singleton-face/`subset_convexHull` steps use
+`Finset.singleton_nonempty` / `Finset.mem_singleton_self` instead of `simp`.
