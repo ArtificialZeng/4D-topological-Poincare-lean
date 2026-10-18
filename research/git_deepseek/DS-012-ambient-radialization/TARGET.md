@@ -62,3 +62,23 @@ is not extended here.
   family in `P0` with the bound set; needs `[ParacompactSpace P0]`, which comes from the `EMetricSpace`
   instance (`import Mathlib.Topology.EMetricSpace.Paracompact`) — the earlier probe failed only for
   want of that import.
+
+### Step 6 analysis (round 69)
+
+`isClosed_iUnion_of_locallyFinite` compiles (the support union is closed).  The pasting itself needs
+care at the **support boundaries**:
+
+* the local moves are `id` outside the open balls `B i ⊆ U i`, hence in particular on
+  `closure (U i) \ U i` (boundary points are outside the open ball), and they map `B i` onto itself
+  (`h i` is a bijection fixing `(B i)ᶜ` pointwise), so each `closure (U i)` is invariant;
+* the choice-based pasted map (`h (choose hx) x` on the closed union `S = ⋃ closure (U i)`, `x`
+  outside) is a bijection with the analogous inverse (the supports are invariant, so the image union
+  is `S` again), and the round trips are clean;
+* **continuity at the boundary** is the only subtle point: on `U i` the map is `h i`, on `Sᶜ` it is
+  the identity, and at `x ∈ closure (U i) \ U i` one has `h i x = x`, so it is continuous there, but
+  neither the open-cover nor the closed-cover criterion applies directly (the cover
+  `{closure (U i)} ∪ {Sᶜ}` mixes closed pieces with an open complement).  The clean formal route is
+  the pointwise argument: near such an `x`, `S` is locally `closure (U i)` (the other closures are
+  closed and avoid `x` by local finiteness), so for `y ∈ S` the value is `h i y → h i x = x` and for
+  `y ∉ S` it is `y → x`, giving `ContinuousAt`.  This is the next implementation step;
+  no `sorry` is committed.

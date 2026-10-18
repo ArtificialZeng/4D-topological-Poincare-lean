@@ -244,6 +244,11 @@ theorem exists_moves (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
   choose h hprop using key
   exact ⟨h, fun i => (hprop i).1, fun i => (hprop i).2⟩
 
+
+/-- The union of a locally finite family of closed sets is closed (the support union used by the
+pasting). -/
+theorem isClosed_iUnion_of_locallyFinite {S : ι → Set P0} (hS : ∀ i, IsClosed (S i))
+    (hLF : LocallyFinite S) : IsClosed (⋃ i, S i) :=
+  hLF.isClosed_iUnion hS
+
 end DSTubeModel
-
-
