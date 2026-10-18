@@ -106,3 +106,16 @@ The scope now contains: the contract theorem (`exists_interior_tube_growth`), it
 with `H ≠ id`, the two-step iteration (`exists_interior_tube_growth_twostep`, compact support
 retained), and the n-step finite-stage assembly (`exists_interior_tube_growth_stages`).  The
 countable limit remains open (it needs a direct-limit argument, not a finite composition).
+
+## Final full-scope chain (including the p.309 bridge)
+
+```
+Growth.lean → Nonvac.lean → Twostep.lean → Stages.lean → P309.lean
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **28 owned declarations** (7 + 16 + 2 + 2 + 1), standard three
+axioms, zero diagnostics, receipt `coord/milestones/DS-006-FULL2/20261018T142727Z/`.
+
+The DS-006 scope therefore contains: the contract theorem, its non-vacuity with `H ≠ id`, the
+two-step iteration with compact support, the n-step finite-stage assembly, and the p.309 consumer
+bridge for the grown chart.  The countable limit remains open (direct-limit argument).

@@ -3328,3 +3328,10 @@ DS-001 p.309 consumer gives the global isotopy for the grown chart's family (ide
 open embeddings at every time, time-1 image disjoint from the discs).  Also found and fixed: the
 merged farm's `AnchoredTubeGeometry.olean` was a stale earlier receipt; relinked to
 `DS-001-FINAL/20261018T142528Z`.  DS-005 frozen; no acceptance claim.
+
+## 192. Addendum 186 (round 185): final DS-006 full chain (28 declarations)
+
+Fresh compile of all five DS-006 files in dependency order (Growth → Nonvac → Twostep → Stages →
+P309): 28 owned declarations, standard three axioms, receipt `DS-006-FULL2/20261018T142727Z`.
+The scope covers the contract theorem, non-vacuity, two-step, n-step and the p.309 bridge; the
+countable limit remains open.  Proof record updated.
