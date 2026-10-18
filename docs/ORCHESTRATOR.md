@@ -46,8 +46,7 @@ needs the other engineer's agreement, not unilateral scheduler invention. No cod
 
 Dedicated automatic branches `auto/codex` and `auto/claude` are additional worktrees of the same repository.
 They do not replace `agent/codex`, `agent/claude`, `integration` or the preservation `main`. A dirty or
-diverged automatic worktree is preserved and diagnosed, never reset/cleaned. Two simultaneous jobs max,
-one per engineer, overlapping write scopes prohibited. Maximum 20 minutes per CLI invocation, two
+diverged automatic worktree is preserved and diagnosed, never reset/cleaned. Four simultaneous jobs max: up to three Codex execution slots and one Claude slot, each in a separate worktree with a separate lifetime lock. Slots share the same engineer identity and aggregate budget. Overlapping proof write scopes and duplicate task leases are prohibited. Maximum 20 minutes per CLI invocation, two
 attempts per stage (plus at most one bounded repair round after a concrete diagnostic), 5-minute retry backoff, aggregate role caps of 48 Codex calls and 3 Claude calls per UTC day. A repeated failure creates
 one bounded diagnostic task, not an infinite proof retry loop. Context/token use is recorded by the CLI;
 wall time and invocation counts are hard limits, not a fabricated universal token-budget guarantee.
@@ -99,3 +98,18 @@ exact contracts use the same registry and reciprocal agreement. The first actual
 is CL-001, recorded in `coord/orchestrator/release-report.json`. Subsequent recovery completed a real Claude Max Opus 5.5 proof, Codex semantic review, two fresh kernel gates and integration. Actual Fable 5.1 and Opus 5.5 probes succeeded. The earlier HTTP403 remains historical evidence. See WORKER_RECOVERY.md; Desktop supplied formal handoff and no GUI was operated.
 
 Permission profile semantics: [official Codex permissions documentation](https://learn.chatgpt.com/docs/permissions).
+
+## Parallel Codex slots
+
+`codex_slots` adds only named directory/branch pairs to the existing Codex role.
+It cannot override model, authentication, permissions or role budget. Each new
+lease records the slot and configured branch; changing them cannot replay the
+lease. Legacy jobs without a slot retain the original codex/claude lifetime
+lock. Opposite-engineer review is unchanged: another Codex slot is not treated
+as Claude. All slots use the same integration registry, not separate queues.
+
+The two additional directories are `/Users/zeng/Lean4D-worktrees/auto-codex-2`
+and `/Users/zeng/Lean4D-worktrees/auto-codex-3`, branches `auto/codex-2` and
+`auto/codex-3`. No model is called merely to fill an idle slot. Read-only
+diagnostics can resolve real prerequisite blockers but create no mathematical
+milestone; only the existing semantic and kernel gates accept proofs.

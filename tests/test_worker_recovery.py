@@ -51,6 +51,14 @@ class RecoveryTests(unittest.TestCase):
         with patch.object(workers,'capability_probe') as cap:
             with self.assertRaises(ValueError):core.run_job(self.e,'J')
             cap.assert_not_called()
+    def test_local_help_failure_is_not_claimed_as_authentication_loss(self):
+        with patch.object(workers,'capability_probe',return_value={
+                'available':False,'reason':'cli_help_failed'}), \
+             patch.object(workers,'run_bounded') as run:
+            core.run_job(self.e,'J')
+            self.assertEqual(json.loads((self.out/'result.json').read_text())['classification'],
+                             'local_probe_error')
+            run.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()

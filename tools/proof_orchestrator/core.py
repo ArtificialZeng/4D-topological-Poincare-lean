@@ -175,6 +175,27 @@ def parse_answer(raw):
         except ValueError: pass
     raise ValueError('No structured final result; ordinary prose cannot pass a gate')
 
+def worker_slots(config, agent):
+    """Execution slots share one engineer identity, quota and task registry."""
+    primary = config['agents'][agent]
+    result = {agent: primary}
+    for slot in config.get('codex_slots', []) if agent == 'codex' else []:
+        ident = slot.get('id', '')
+        if (not re.fullmatch(r'codex-[a-z0-9]+', ident) or ident in result
+                or set(slot) != {'id', 'worktree', 'branch'}):
+            raise ValueError('Invalid or duplicate Codex execution slot')
+        result[ident] = {**primary, 'worktree': slot['worktree'], 'branch': slot['branch']}
+    return result
+
+
+def slot_config(config, agent, slot):
+    """A slot may change only its directory/branch, never model/auth/permissions."""
+    selected = worker_slots(config, agent).get(slot)
+    if selected is None:
+        raise ValueError('Unconfigured worker slot')
+    return {**config, 'agents': {**config['agents'], agent: selected}}
+
+
 class Engine:
     def __init__(self,config_path):
         self.config_path=Path(config_path).resolve(); self.cfg=json.loads(self.config_path.read_text())
@@ -301,6 +322,13 @@ class Engine:
               f"Scheduler enabled: {self.state['enabled']}. Original theorem complete: **false**.",'',
               '| Worker | Availability | Reason |','|---|---|---|']
         for n,w in self.state['workers'].items(): rows.append(f"| {n} | {w.get('status','UNKNOWN')} | {w.get('reason','')} |")
+        rows += ['', '| Execution slot | Engineer | Worktree | Active task |',
+                 '|---|---|---|---|']
+        for a in self.cfg.get('agents',{}):
+            for slot,c in worker_slots(self.cfg,a).items():
+                active=[j['task'] for j in self.state['jobs'].values()
+                        if j.get('worker_slot',j.get('agent'))==slot]
+                rows.append(f"| {slot} | {a} | {c['worktree']} | {', '.join(active) or 'Idle'} |")
         rows += ['', '| Task | Owner | State | Next step |','|---|---|---|---|']
         for t in self.state['tasks'].values(): rows.append(f"| {t['id']} | {t['owner']} | {t['state']} | {t.get('next_step','').replace('|','/')} |")
         rows+=['',f"Active jobs: {len(self.state['jobs'])}. Milestones: {len(self.state['milestones'])}.",
@@ -354,9 +382,10 @@ class Engine:
         self.state['tasks'][t['id']]=t;self.event('task_registered',task=t['id'])
     def preflight(self):
         if git(self.root,'branch','--show-current')!='integration': raise RuntimeError('Scheduler must own integration worktree')
-        locations=[Path(c['worktree']).resolve() for c in self.cfg['agents'].values()]
+        slots={key:c for a in self.cfg['agents'] for key,c in worker_slots(self.cfg,a).items()}
+        locations=[Path(c['worktree']).resolve() for c in slots.values()]
         if self.root in locations or len(set(locations))!=len(locations): raise RuntimeError('Worker directories must be distinct and separate from integration')
-        for agent,c in self.cfg['agents'].items():
+        for agent,c in slots.items():
             w=Path(c['worktree'])
             if not w.exists(): raise RuntimeError('Missing dedicated automatic worktree '+str(w))
             common=Path(git(w,'rev-parse','--git-common-dir')); common=(w/common).resolve() if not common.is_absolute() else common
@@ -372,6 +401,9 @@ class Engine:
     def worker_available(self,a):
         return self.state['workers'].get(a,{}).get('status')=='AVAILABLE'
     def busy(self,a): return any(j.get('agent')==a for j in self.state['jobs'].values())
+    def free_slot(self,a):
+        occupied={j.get('worker_slot',j.get('agent')) for j in self.state['jobs'].values()}
+        return next((s for s in worker_slots(self.cfg,a) if s not in occupied),None)
     def task_dispatch_allowed(self,t):
         """Recovery allowlist and observed Desktop reservations fail closed.
 
@@ -389,9 +421,9 @@ class Engine:
         day=now()[:10]
         cap=self.cfg.get('agents',{}).get(a,{}).get('daily_calls',self.cfg['daily_calls_per_worker'])
         return self.state['daily_calls'].get(day,{}).get(a,0)<cap
-    def prepare_worktree(self,a,task,kind):
+    def prepare_worktree(self,a,task,kind,worker_slot=None):
         if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
-        w=Path(self.cfg['agents'][a]['worktree'])
+        w=Path(worker_slots(self.cfg,a)[worker_slot or a]['worktree'])
         dirty=git(w,'status','--porcelain')
         if dirty:
             if kind in {'review','diagnostic'}: return w  # read only; immutable review still uses git show
@@ -459,16 +491,21 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
     def launch(self,t,kind,a):
         if not self.claiming_allowed(): return False
         if not self.task_dispatch_allowed(t): return False
-        if self.busy(a) or not self.quota_ok(a): return False
+        if any(j['task']==t['id'] for j in self.state['jobs'].values()): return False
+        slot=self.free_slot(a)
+        if slot is None or not self.quota_ok(a): return False
         if len(self.state['jobs'])>=self.cfg['max_concurrency']: return False
         for j in self.state['jobs'].values():
             other=self.state['tasks'][j['task']]
             if kind=='proof' and j['kind']=='proof' and overlaps(t['allowed_paths'],other['allowed_paths']): return False
-        w=self.prepare_worktree(a,t,kind)
+        w=(self.prepare_worktree(a,t,kind) if slot==a else
+           self.prepare_worktree(a,t,kind,worker_slot=slot))
         if not self.claiming_allowed(): return False
         jobid=t['id']+'-'+kind+'-'+uuid.uuid4().hex[:10]; out=self.runtime/'jobs'/jobid;out.mkdir(parents=True)
         (out/'prompt.txt').write_text(self.prompt(t,kind,a))
-        job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'cwd':str(w),'out':str(out),'created':now(),
+        job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'worker_slot':slot,
+             'worker_branch':worker_slots(self.cfg,a)[slot]['branch'],
+             'cwd':str(w),'out':str(out),'created':now(),
              'candidate_sha':t.get('candidate_sha'),'start_head':git(w,'rev-parse','HEAD'),
              'deadline':time.time()+self.cfg['worker_timeout_seconds']+60}
         if not self.claiming_allowed(): return False
@@ -698,31 +735,36 @@ def run_job(engine,jid):
     from .workers import build_command,run_bounded,capability_probe,worker_environment
     if not ID.fullmatch(jid): raise ValueError('unsafe job id')
     out=engine.runtime/'jobs'/jid;j=json.loads((out/'job.json').read_text())
+    slot=j.get('worker_slot',j['agent'])
+    cfg=slot_config(engine.cfg,j['agent'],slot)
     # Jobs are published atomically before spawn. A Desktop lease, expired job,
     # or already completed transcript cannot be replayed as a CLI invocation.
     active=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
     if (not active or any(active.get(k)!=j.get(k) for k in
-            ('id','task','agent','kind','cwd','out','candidate_sha','start_head','transport'))
+            ('id','task','agent','kind','worker_slot','worker_branch','cwd','out','candidate_sha','start_head','transport'))
             or j.get('transport','cli')!='cli' or (out/'result.json').exists()
             or j.get('deadline',0)<=time.time()
+            or ('worker_branch' in j and j['worker_branch']!=cfg['agents'][j['agent']]['branch'])
             or Path(j['out']).resolve()!=out.resolve()
-            or Path(j['cwd']).resolve()!=Path(engine.cfg['agents'][j['agent']]['worktree']).resolve()):
+            or Path(j['cwd']).resolve()!=Path(cfg['agents'][j['agent']]['worktree']).resolve()):
         raise ValueError('No live matching CLI lease; Desktop and finished jobs cannot be replayed')
     # A lifetime lock, distinct from scheduler transitions, survives scheduler restarts.
-    with (engine.runtime/(j['agent']+'.lock')).open('a+') as lock:
+    with (engine.runtime/(slot+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         current=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
         if current!=active or (out/'result.json').exists():
             raise ValueError('CLI lease completed or changed before lifetime lock')
-        capability=capability_probe(j['agent'],engine.cfg)
+        capability=capability_probe(j['agent'],cfg)
         if not capability.get('available'):
-            atomic(out/'result.json',{'exit_code':1,'classification':'authentication_required',
+            transient=capability.get('reason') in {'cli_help_failed','cli_probe_failed','auth_status_timeout'}
+            atomic(out/'result.json',{'exit_code':1,'classification':
+                                     'local_probe_error' if transient else 'authentication_required',
                                      'error':capability.get('reason'),'capability':capability})
             return
         final=out/'final.json'
-        argv=build_command(j['agent'],engine.cfg,out/'prompt.txt',final,mode=j['kind'])
+        argv=build_command(j['agent'],cfg,out/'prompt.txt',final,mode=j['kind'])
         r=run_bounded(argv,j['cwd'],out,engine.cfg['worker_timeout_seconds'],
-                      env=worker_environment(j['agent'],engine.cfg))
+                      env=worker_environment(j['agent'],cfg))
         r['authentication']=capability
         try:
             raw=final.read_text() if final.exists() else Path(r.get('stdout_path',out/'stdout.log')).read_text()
