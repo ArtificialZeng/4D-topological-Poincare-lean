@@ -944,4 +944,740 @@ theorem heq4 : ∀ x ∈ U4 ∩ frontier s4, pHB.chart x = pIa.chart x := by
 def E4 : OpenPartialHomeomorph (Real.Angle × ℂ) (Real.Angle × ℂ) :=
   junction pHB.chart pIa.chart U4 (isOpen_wslab _ _ _ hi4_le) s4 tB H4 H4' hfr4 heq4
 
+/-! ### The global forward map and the global inverse -/
+
+theorem cIa_add_hS : cIa + hS = mI + wδ := by unfold cIa hS mI sW4 wδ; ring
+theorem cIa_sub_hS : cIa - hS = sW4 - wδ := by unfold cIa hS mI sW4 wδ; ring
+theorem cIb_add_hL : cIb + hL = sW1 + wδ := by unfold cIb hL mI sW1 wδ; ring
+theorem cIb_sub_hL : cIb - hL = mI - wδ := by unfold cIb hL mI sW1 wδ; ring
+theorem cIIIa_add_hL : cIIIa + hL = mIII + wδ := by unfold cIIIa hL mIII sW2 wδ; ring
+theorem cIIIa_sub_hL : cIIIa - hL = sW2 - wδ := by unfold cIIIa hL mIII sW2 wδ; ring
+theorem cIIIb_add_hS : cIIIb + hS = sW3 + wδ := by unfold cIIIb hS mIII sW3 wδ; ring
+theorem cIIIb_sub_hS : cIIIb - hS = mIII - wδ := by unfold cIIIb hS mIII sW3 wδ; ring
+theorem cA_add_hH : cA + hH = sW2 + wδ := by unfold hH; rw [sW2_eq]; ring
+theorem cA_sub_hH : cA - hH = sW1 - wδ := by unfold hH cA; ring
+theorem cB_add_hH : cB + hH = sW4 + 2 * π + wδ := by unfold hH; rw [sW4_eq]; ring
+theorem cB_sub_hH : cB - hH = sW3 - wδ := by unfold hH cB; ring
+
+/-- The global source parameter in the window `(sW4, sW4 + 2π]`. -/
+def sOf (u : Real.Angle) : ℝ := (sW4 + π) + (u - ((sW4 + π : ℝ) : Real.Angle)).toReal
+
+theorem sOf_coe {u : Real.Angle} {s : ℝ} (hu : u = (s : Real.Angle)) (h1 : sW4 < s) (h2 : s ≤ sW4 + 2 * π) :
+    sOf u = s := by
+  unfold sOf
+  rw [hu, toReal_coe_sub_coe (by linarith) (by linarith)]
+  ring
+
+/-- **The forward map**: the piece selected by the global source parameter. -/
+def tubeF (p : Real.Angle × ℂ) : Real.Angle × ℂ :=
+  if sOf p.1 ≤ mI then pIa.toFun' p
+  else if sOf p.1 < sW1 then pIb.toFun' p
+  else if sOf p.1 ≤ sW2 then pHA.toFun' p
+  else if sOf p.1 ≤ mIII then pIIIa.toFun' p
+  else if sOf p.1 < sW3 then pIIIb.toFun' p
+  else pHB.toFun' p
+
+section Order
+variable {p : Real.Angle × ℂ} {s : ℝ} (hx : p.1 = (s : Real.Angle))
+include hx
+
+theorem tubeF_Ia (h1 : sW4 < s) (h2 : s ≤ mI) : tubeF p = pIa.toFun' p := by
+  have hp := pi_gt'
+  unfold tubeF
+  rw [sOf_coe hx h1 (by unfold mI sW4 at *; linarith)]
+  simp only [h2, ↓reduceIte]
+
+theorem tubeF_Ib (h1 : mI < s) (h2 : s < sW1) : tubeF p = pIb.toFun' p := by
+  have hp := pi_gt'
+  unfold tubeF
+  rw [sOf_coe hx (by unfold mI sW4 at *; linarith) (by unfold sW1 sW4 at *; linarith)]
+  simp only [not_le.2 h1, h2, ↓reduceIte]
+
+theorem tubeF_HA (h1 : sW1 ≤ s) (h2 : s ≤ sW2) : tubeF p = pHA.toFun' p := by
+  have hp := pi_gt'
+  have hm : mI < s := by unfold mI sW1 at *; linarith
+  unfold tubeF
+  rw [sOf_coe hx (by unfold sW1 sW4 at *; linarith) (by unfold sW2 sW4 at *; linarith)]
+  simp only [not_le.2 hm, not_lt.2 h1, h2, ↓reduceIte]
+
+theorem tubeF_IIIa (h1 : sW2 < s) (h2 : s ≤ mIII) : tubeF p = pIIIa.toFun' p := by
+  have hp := pi_gt'
+  have hm : mI < s := by unfold mI sW2 at *; linarith
+  have hw : sW1 ≤ s := by unfold sW1 sW2 at *; linarith
+  unfold tubeF
+  rw [sOf_coe hx (by unfold sW2 sW4 at *; linarith) (by unfold mIII sW4 at *; linarith)]
+  simp only [not_le.2 hm, not_lt.2 hw, not_le.2 h1, h2, ↓reduceIte]
+
+theorem tubeF_IIIb (h1 : mIII < s) (h2 : s < sW3) : tubeF p = pIIIb.toFun' p := by
+  have hp := pi_gt'
+  have hm : mI < s := by unfold mI mIII at *; linarith
+  have hw : sW1 ≤ s := by unfold sW1 mIII at *; linarith
+  have hw2 : sW2 < s := by unfold sW2 mIII at *; linarith
+  unfold tubeF
+  rw [sOf_coe hx (by unfold mIII sW4 at *; linarith) (by unfold sW3 sW4 at *; linarith)]
+  simp only [not_le.2 hm, not_lt.2 hw, not_le.2 hw2, not_le.2 h1, h2, ↓reduceIte]
+
+theorem tubeF_HB (h1 : sW3 ≤ s) (h2 : s ≤ sW4 + 2 * π) : tubeF p = pHB.toFun' p := by
+  have hp := pi_gt'
+  have hm : mI < s := by unfold mI sW3 at *; linarith
+  have hw : sW1 ≤ s := by unfold sW1 sW3 at *; linarith
+  have hw2 : sW2 < s := by unfold sW2 sW3 at *; linarith
+  have hm3 : mIII < s := by unfold mIII sW3 at *; linarith
+  unfold tubeF
+  rw [sOf_coe hx (by unfold sW3 sW4 at *; linarith) h2]
+  simp only [not_le.2 hm, not_lt.2 hw, not_le.2 hw2, not_le.2 hm3, not_lt.2 h1, ↓reduceIte]
+
+end Order
+
+/-- Target regions of the hooks. -/
+def inRegA (q : Real.Angle × ℂ) : Prop := (q.1 - (θA : Real.Angle)).toReal ∈ Icc 0 (1 / 8) ∧ |q.2.im| < 1 / 8
+def inRegB (q : Real.Angle × ℂ) : Prop :=
+  (q.1 - (θB : Real.Angle)).toReal ∈ Icc (-(1 / 8)) 0 ∧ |q.2.re| < 1 / 8
+/-- Selection between the two pieces of an arc. -/
+def selIa (q : Real.Angle × ℂ) : Prop :=
+  (q.1.toReal ∈ Ioo (-(1 / 4)) (1 / 4) ∧ q.2.re < q.2.im) ∨ q.1.toReal ∈ Icc (1 / 4) mI
+def selIIIb (q : Real.Angle × ℂ) : Prop :=
+  (q.1.toReal ∈ Ioo (-(1 / 4)) (1 / 4) ∧ q.2.im < q.2.re) ∨ q.1.toReal ∈ Icc (1 / 4) mI
+
+/-- **The inverse map** (a decision tree on the target). -/
+def tubeG (q : Real.Angle × ℂ) : Real.Angle × ℂ :=
+  if inRegA q then pHA.invFun' q
+  else if inRegB q then pHB.invFun' q
+  else if 0 < q.2.re + q.2.im then (if selIa q then pIa.invFun' q else pIb.invFun' q)
+  else (if selIIIb q then pIIIb.invFun' q else pIIIa.invFun' q)
+
+section Decide
+variable {q : Real.Angle × ℂ}
+
+theorem tubeG_A (h : inRegA q) : tubeG q = pHA.invFun' q := by
+  unfold tubeG; simp only [h, ↓reduceIte]
+
+theorem tubeG_B (hA : ¬inRegA q) (h : inRegB q) : tubeG q = pHB.invFun' q := by
+  unfold tubeG; simp only [hA, h, ↓reduceIte]
+
+theorem tubeG_Ia (hA : ¬inRegA q) (hB : ¬inRegB q) (hp : 0 < q.2.re + q.2.im) (h : selIa q) :
+    tubeG q = pIa.invFun' q := by
+  unfold tubeG; simp only [hA, hB, hp, h, ↓reduceIte]
+
+theorem tubeG_Ib (hA : ¬inRegA q) (hB : ¬inRegB q) (hp : 0 < q.2.re + q.2.im) (h : ¬selIa q) :
+    tubeG q = pIb.invFun' q := by
+  unfold tubeG; simp only [hA, hB, hp, h, ↓reduceIte]
+
+theorem tubeG_IIIb (hA : ¬inRegA q) (hB : ¬inRegB q) (hp : ¬0 < q.2.re + q.2.im) (h : selIIIb q) :
+    tubeG q = pIIIb.invFun' q := by
+  unfold tubeG; simp only [hA, hB, hp, h, ↓reduceIte]
+
+theorem tubeG_IIIa (hA : ¬inRegA q) (hB : ¬inRegB q) (hp : ¬0 < q.2.re + q.2.im) (h : ¬selIIIb q) :
+    tubeG q = pIIIa.invFun' q := by
+  unfold tubeG; simp only [hA, hB, hp, h, ↓reduceIte]
+
+end Decide
+
+/-! ### Location of image points -/
+
+theorem norm_wtr_frame_lt (α : ℝ) (cj : Bool) {ζ : ℂ} (hζ : ‖ζ‖ < wtR) :
+    ‖(wtr : ℂ) * frameMap α cj ζ‖ < 3 / 256 := by
+  rw [norm_mul, Complex.norm_real, norm_frameMap, Real.norm_eq_abs, abs_of_pos (by norm_num [wtr])]
+  have h : ‖ζ‖ < 3 := hζ
+  unfold wtr
+  linarith
+
+theorem arcMap_re_im (W : ℝ → ℂ) (A : ℝ → ℝ) (cj : Bool) (θ : ℝ) {ζ : ℂ} (hζ : ‖ζ‖ < wtR) :
+    |(arcMap W A cj θ ζ).2.re - (W θ).re| < 3 / 256 ∧ |(arcMap W A cj θ ζ).2.im - (W θ).im| < 3 / 256 := by
+  have hn := norm_wtr_frame_lt (A θ) cj hζ
+  constructor
+  · show |(W θ + (wtr : ℂ) * frameMap (A θ) cj ζ).re - (W θ).re| < 3 / 256
+    rw [Complex.add_re, add_sub_cancel_left]
+    exact (Complex.abs_re_le_norm _).trans_lt hn
+  · show |(W θ + (wtr : ℂ) * frameMap (A θ) cj ζ).im - (W θ).im| < 3 / 256
+    rw [Complex.add_im, add_sub_cancel_left]
+    exact (Complex.abs_im_le_norm _).trans_lt hn
+
+theorem arcI_loc {θ : ℝ} {ζ : ℂ} (hζ : ‖ζ‖ < wtR) :
+    let q := arcMap WI AI false θ ζ;
+    1 / 4 - 6 / 256 < q.2.re + q.2.im ∧ q.2.re + q.2.im < 1 / 4 + 6 / 256 ∧
+    (3 / 8 + 1 / 128 ≤ θ → 1 / 4 - 3 / 256 < q.2.re ∧ |q.2.im| < 3 / 256) ∧
+    (θ ≤ 3 / 8 - 1 / 128 → |q.2.re| < 3 / 256 ∧ 1 / 4 - 3 / 256 < q.2.im) := by
+  intro q
+  obtain ⟨h1, h2⟩ := arcMap_re_im WI AI false θ hζ
+  have hs := WI_re_add_im θ
+  rw [abs_lt] at h1 h2
+  refine ⟨by linarith [h1.1, h2.1], by linarith [h1.2, h2.2], fun h => ?_, fun h => ?_⟩
+  · have hw := WI_of_ge h
+    rw [hw] at h1 h2
+    simp only [lq, Complex.ofReal_re, Complex.ofReal_im] at h1 h2
+    exact ⟨by linarith [h1.1], abs_lt.2 ⟨by linarith [h2.1], by linarith [h2.2]⟩⟩
+  · have hw := WI_of_le h
+    rw [hw] at h1 h2
+    simp only [liq, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im] at h1 h2
+    norm_num at h1 h2
+    exact ⟨abs_lt.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩, by linarith [h2.1]⟩
+
+theorem arcIII_loc {θ : ℝ} {ζ : ℂ} (hζ : ‖ζ‖ < wtR) :
+    let q := arcMap WIII AIII true θ ζ;
+    -(1 / 4) - 6 / 256 < q.2.re + q.2.im ∧ q.2.re + q.2.im < -(1 / 4) + 6 / 256 ∧
+    (3 / 8 + 1 / 128 ≤ θ → q.2.re < -(1 / 4) + 3 / 256 ∧ |q.2.im| < 3 / 256) ∧
+    (θ ≤ 3 / 8 - 1 / 128 → |q.2.re| < 3 / 256 ∧ q.2.im < -(1 / 4) + 3 / 256) := by
+  intro q
+  obtain ⟨h1, h2⟩ := arcMap_re_im WIII AIII true θ hζ
+  have hs := WI_re_add_im θ
+  rw [show (WIII θ).re = -(WI θ).re from Complex.neg_re _] at h1
+  rw [show (WIII θ).im = -(WI θ).im from Complex.neg_im _] at h2
+  rw [abs_lt] at h1 h2
+  refine ⟨by linarith [h1.1, h2.1], by linarith [h1.2, h2.2], fun h => ?_, fun h => ?_⟩
+  · have hw := WI_of_ge h
+    rw [hw] at h1 h2
+    simp only [lq, Complex.ofReal_re, Complex.ofReal_im] at h1 h2
+    exact ⟨by linarith [h1.2], abs_lt.2 ⟨by linarith [h2.1], by linarith [h2.2]⟩⟩
+  · have hw := WI_of_le h
+    rw [hw] at h1 h2
+    simp only [liq, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im] at h1 h2
+    norm_num at h1 h2
+    exact ⟨abs_lt.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩, by linarith [h2.2]⟩
+
+theorem toReal_coe_sub_two_pi {θ : ℝ} (h1 : π < θ) (h2 : θ ≤ 3 * π) : (θ : Real.Angle).toReal = θ - 2 * π := by
+  have hc : ((θ - 2 * π : ℝ) : Real.Angle) = (θ : Real.Angle) := by
+    rw [Real.Angle.coe_sub, Real.Angle.coe_two_pi, sub_zero]
+  rw [← hc, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]
+
+theorem pHA_snd_im (x : Real.Angle × ℂ) : (pHA.toFun' x).2.im = wtr * x.2.im := by
+  show (pHA.wc + ((pHA.dOf x.2 * Real.sin (pHA.angT (x.1 - pHA.c).toReal) : ℝ) : ℂ) * eV pHA.hookB +
+    ((pHA.r * x.2.im : ℝ) : ℂ) * nV pHA.hookB).im = _
+  show ((0 : ℂ) + ((pHA.dOf x.2 * Real.sin (pHA.angT (x.1 - pHA.c).toReal) : ℝ) : ℂ) * eV false +
+    ((wtr * x.2.im : ℝ) : ℂ) * nV false).im = _
+  simp [eV, nV]
+
+theorem pHB_snd_re (x : Real.Angle × ℂ) : (pHB.toFun' x).2.re = -(wtr * x.2.im) := by
+  show (pHB.wc + ((pHB.dOf x.2 * Real.sin (pHB.angT (x.1 - pHB.c).toReal) : ℝ) : ℂ) * eV pHB.hookB +
+    ((pHB.r * x.2.im : ℝ) : ℂ) * nV pHB.hookB).re = _
+  show ((0 : ℂ) + ((pHB.dOf x.2 * Real.sin (pHB.angT (x.1 - pHB.c).toReal) : ℝ) : ℂ) * eV true +
+    ((wtr * x.2.im : ℝ) : ℂ) * nV true).re = _
+  simp [eV, nV]
+
+theorem abs_wtr_mul_lt {ζ : ℂ} (hζ : ‖ζ‖ < wtR) : |wtr * ζ.im| < 1 / 8 := by
+  have h : ‖ζ‖ < 3 := hζ
+  have hi := Complex.abs_im_le_norm ζ
+  rw [abs_mul, abs_of_pos (by norm_num [wtr] : (0 : ℝ) < wtr)]
+  unfold wtr
+  linarith
+
+/-! ### Verification on the junction charts -/
+
+theorem E1_apply_of_mem {x : Real.Angle × ℂ} (hx : x ∈ s1) : E1 x = pHA.toFun' x := by
+  unfold E1; exact junction_apply_of_mem _ _ _ _ _ _ _ _ _ _ hx
+theorem E1_apply_of_notMem {x : Real.Angle × ℂ} (hx : x ∉ s1) : E1 x = pIb.toFun' x := by
+  unfold E1; exact junction_apply_of_notMem _ _ _ _ _ _ _ _ _ _ hx
+theorem E2_apply_of_mem {x : Real.Angle × ℂ} (hx : x ∈ s2) : E2 x = pHA.toFun' x := by
+  unfold E2; exact junction_apply_of_mem _ _ _ _ _ _ _ _ _ _ hx
+theorem E2_apply_of_notMem {x : Real.Angle × ℂ} (hx : x ∉ s2) : E2 x = pIIIa.toFun' x := by
+  unfold E2; exact junction_apply_of_notMem _ _ _ _ _ _ _ _ _ _ hx
+theorem E3_apply_of_mem {x : Real.Angle × ℂ} (hx : x ∈ s3) : E3 x = pHB.toFun' x := by
+  unfold E3; exact junction_apply_of_mem _ _ _ _ _ _ _ _ _ _ hx
+theorem E3_apply_of_notMem {x : Real.Angle × ℂ} (hx : x ∉ s3) : E3 x = pIIIb.toFun' x := by
+  unfold E3; exact junction_apply_of_notMem _ _ _ _ _ _ _ _ _ _ hx
+theorem E4_apply_of_mem {x : Real.Angle × ℂ} (hx : x ∈ s4) : E4 x = pHB.toFun' x := by
+  unfold E4; exact junction_apply_of_mem _ _ _ _ _ _ _ _ _ _ hx
+theorem E4_apply_of_notMem {x : Real.Angle × ℂ} (hx : x ∉ s4) : E4 x = pIa.toFun' x := by
+  unfold E4; exact junction_apply_of_notMem _ _ _ _ _ _ _ _ _ _ hx
+
+theorem not_inRegB_of_re {q : Real.Angle × ℂ} (h : 1 / 8 ≤ |q.2.re|) : ¬inRegB q := fun hB => by
+  linarith [hB.2]
+theorem not_inRegA_of_im {q : Real.Angle × ℂ} (h : 1 / 8 ≤ |q.2.im|) : ¬inRegA q := fun hA => by
+  linarith [hA.2]
+
+/-- A point of the hook-B band is not in the hook-A region. -/
+theorem not_inRegA_of_tB {q : Real.Angle × ℂ} (hτ : (q.1 - (θB : Real.Angle)).toReal ∈ Icc (-(1 / 8)) 0) :
+    ¬inRegA q := by
+  rintro ⟨h, -⟩
+  have hp := Real.pi_pos
+  have hθ : θB - θA = -(30 / 128) := by unfold θA θB; norm_num
+  set τ := (q.1 - (θB : Real.Angle)).toReal with hτdef
+  have hsh := toReal_sub_coe_shift (θ := q.1) (c₁ := θB) (c₂ := θA) (x := τ) hτdef.symm
+    (by linarith [hτ.1, pi_gt']) (by linarith [hτ.2])
+  rw [hsh] at h
+  linarith [h.1, hτ.2]
+
+theorem hF1 : EqOn tubeF E1 E1.source := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs1⟩ | ⟨⟨hxs, hxU⟩, hxs1⟩
+  · rw [E1_apply_of_mem hxs1]
+    have hσ := hxU.1
+    rw [lo1_eq, hi1_eq] at hσ
+    have hσ0 : 0 ≤ (x.1 - (sW1 : Real.Angle)).toReal := (sin_nonneg_iff_toReal_nonneg _).1 hxs1
+    set σ := (x.1 - (sW1 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW1 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    exact tubeF_HA hx1 (by linarith) (by rw [sW2_eq]; unfold cA LH at *; linarith [hσ.2])
+  · rw [E1_apply_of_notMem hxs1]
+    have hσ := hxU.1
+    rw [lo1_eq, hi1_eq] at hσ
+    have hσ0 : (x.1 - (sW1 : Real.Angle)).toReal < 0 :=
+      not_le.1 fun h => hxs1 ((sin_nonneg_iff_toReal_nonneg _).2 h)
+    set σ := (x.1 - (sW1 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW1 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    by_cases hm : sW1 + σ ≤ mI
+    · rw [tubeF_Ia hx1 (by unfold sW1 sW4 at *; linarith [hσ.1]) hm]
+      exact overlap_I hx1 (by unfold sW1 mI wδ at *; linarith [hσ.1]) (by unfold wδ; linarith)
+    · exact tubeF_Ib hx1 (not_le.1 hm) (by linarith)
+
+theorem hF4 : EqOn tubeF E4 E4.source := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs4⟩ | ⟨⟨hxs, hxU⟩, hxs4⟩
+  · rw [E4_apply_of_mem hxs4]
+    have hσ := hxU.1
+    rw [lo4_eq, hi4_eq] at hσ
+    have hσ0 : (x.1 - (sW4 : Real.Angle)).toReal ≤ 0 :=
+      (sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).1 hxs4
+    set σ := (x.1 - (sW4 : Real.Angle)).toReal
+    have hx0 : x.1 = ((sW4 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    have hx1 : x.1 = ((sW4 + 2 * π + σ : ℝ) : Real.Angle) := by
+      rw [hx0, show sW4 + 2 * π + σ = 2 * π + (sW4 + σ) by ring, coe_two_pi_add]
+    exact tubeF_HB hx1 (by rw [sW4_eq]; unfold cB LH at *; linarith [hσ.1]) (by linarith)
+  · rw [E4_apply_of_notMem hxs4]
+    have hσ := hxU.1
+    rw [lo4_eq, hi4_eq] at hσ
+    have hσ0 : 0 < (x.1 - (sW4 : Real.Angle)).toReal :=
+      not_le.1 fun h => hxs4 ((sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).2 h)
+    set σ := (x.1 - (sW4 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW4 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    by_cases hm : sW4 + σ ≤ mI
+    · exact tubeF_Ia hx1 (by linarith) hm
+    · rw [tubeF_Ib hx1 (not_le.1 hm) (by unfold sW1 sW4 at *; linarith [hσ.2])]
+      exact (overlap_I hx1 (by unfold wδ; linarith [not_le.1 hm])
+        (by unfold sW4 mI wδ at *; linarith [hσ.2])).symm
+
+theorem hG1 : ∀ x ∈ E1.source, tubeG (E1 x) = x := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs1⟩ | ⟨⟨hxs, hxU⟩, hxs1⟩
+  · have hreg : inRegA (pHA.toFun' x) :=
+      ⟨(H1 x ⟨hxs, hxU⟩).2 hxs1, by rw [pHA_snd_im]; exact abs_wtr_mul_lt hxs.2⟩
+    rw [E1_apply_of_mem hxs1, tubeG_A hreg]
+    exact pHA.left_inv'' hxs
+  · rw [E1_apply_of_notMem hxs1]
+    have hA : ¬inRegA (pIb.toFun' x) := fun h => hxs1 ((H1' x ⟨hxs, hxU⟩).1 h.1)
+    have hσ := hxU.1
+    rw [lo1_eq, hi1_eq] at hσ
+    have hσ0 : (x.1 - (sW1 : Real.Angle)).toReal < 0 :=
+      not_le.1 fun h => hxs1 ((sin_nonneg_iff_toReal_nonneg _).2 h)
+    set σ := (x.1 - (sW1 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW1 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    have happ := pIb_apply hx1 (by unfold cIb mI sW1 at *; linarith [hσ.1]) (by unfold cIb mI sW1 at *; linarith)
+    have hΘ : ΘI (sW1 + σ) = 2 * π + θA + 4 * σ := by unfold ΘI sW1 θA; ring
+    have hθge : 3 / 8 + 1 / 128 ≤ ΘI (sW1 + σ) := by rw [hΘ]; unfold θA; linarith [hσ.1]
+    obtain ⟨hs1, -, hloc, -⟩ := arcI_loc (θ := ΘI (sW1 + σ)) hxs.2
+    obtain ⟨hre, him⟩ := hloc hθge
+    rw [← happ] at hs1 hre him
+    have hB : ¬inRegB (pIb.toFun' x) := not_inRegB_of_re (by rw [abs_of_pos (by linarith)]; linarith)
+    have hpos : 0 < (pIb.toFun' x).2.re + (pIb.toFun' x).2.im := by linarith
+    have hfst : (pIb.toFun' x).1 = ((ΘI (sW1 + σ) : ℝ) : Real.Angle) := by rw [happ]; rfl
+    by_cases hm : sW1 + σ ≤ mI
+    · have hov := overlap_I hx1 (by unfold sW1 mI wδ at *; linarith [hσ.1]) (by unfold wδ; linarith)
+      have hsel : selIa (pIb.toFun' x) := by
+        right
+        have hΘle : ΘI (sW1 + σ) ≤ mI := by rw [← ΘI_mI]; unfold ΘI; linarith
+        rw [hfst, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by rw [hΘ]; unfold θA; linarith [hσ.1],
+          by unfold mI at hΘle; linarith⟩]
+        exact ⟨by rw [hΘ]; unfold θA; linarith [hσ.1], hΘle⟩
+      rw [tubeG_Ia hA hB hpos hsel, ← hov]
+      exact pIa.left_inv'' (mem_pIa_src hx1 (by rw [cIa_sub_hS]; unfold sW1 sW4 wδ at *; linarith [hσ.1])
+        (by rw [cIa_add_hS]; unfold wδ; linarith) hxs.2)
+    · have hsel : ¬selIa (pIb.toFun' x) := by
+        rintro (⟨-, h⟩ | h)
+        · rw [abs_lt] at him; linarith [him.2]
+        · have hΘgt : mI < ΘI (sW1 + σ) := by rw [← ΘI_mI]; unfold ΘI; linarith [not_le.1 hm]
+          rw [hfst] at h
+          rcases le_or_gt (ΘI (sW1 + σ)) π with hle | hgt
+          · rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, hle⟩] at h
+            linarith [h.2]
+          · rw [toReal_coe_sub_two_pi hgt (by rw [hΘ]; unfold θA; linarith)] at h
+            rw [hΘ] at h; unfold θA at h; linarith [h.1]
+      rw [tubeG_Ib hA hB hpos hsel]
+      exact pIb.left_inv'' hxs
+
+theorem hG4 : ∀ x ∈ E4.source, tubeG (E4 x) = x := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs4⟩ | ⟨⟨hxs, hxU⟩, hxs4⟩
+  · rw [E4_apply_of_mem hxs4]
+    have hτ := (H4 x ⟨hxs, hxU⟩).2 hxs4
+    have hτ' : ((pHB.toFun' x).1 - (θB : Real.Angle)).toReal ∈ Icc (-(1 / 8)) 0 := hτ
+    have hA : ¬inRegA (pHB.toFun' x) := not_inRegA_of_tB hτ'
+    rw [tubeG_B hA ⟨hτ', by rw [pHB_snd_re, abs_neg]; exact abs_wtr_mul_lt hxs.2⟩]
+    exact pHB.left_inv'' hxs
+  · rw [E4_apply_of_notMem hxs4]
+    have hB : ¬inRegB (pIa.toFun' x) := fun h => hxs4 ((H4' x ⟨hxs, hxU⟩).1 h.1)
+    have hσ := hxU.1
+    rw [lo4_eq, hi4_eq] at hσ
+    have hσ0 : 0 < (x.1 - (sW4 : Real.Angle)).toReal :=
+      not_le.1 fun h => hxs4 ((sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).2 h)
+    set σ := (x.1 - (sW4 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW4 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    have happ := pIa_apply hx1 (by unfold cIa mI sW4 at *; linarith) (by unfold cIa mI sW4 at *; linarith [hσ.2])
+    have hΘ : ΘI (sW4 + σ) = θB + 4 * σ := by unfold ΘI sW4 θB; ring
+    have hfst : (pIa.toFun' x).1 = ((ΘI (sW4 + σ) : ℝ) : Real.Angle) := by rw [happ]; rfl
+    have hΘr : (((ΘI (sW4 + σ)) : ℝ) : Real.Angle).toReal = ΘI (sW4 + σ) :=
+      Real.Angle.toReal_coe_eq_self_iff.2 ⟨by rw [hΘ]; unfold θB; linarith, by rw [hΘ]; unfold θB; linarith [hσ.2]⟩
+    obtain ⟨hs1, -, hlocge, hlocle⟩ := arcI_loc (θ := ΘI (sW4 + σ)) hxs.2
+    rw [← happ] at hs1 hlocge hlocle
+    have hpos : 0 < (pIa.toFun' x).2.re + (pIa.toFun' x).2.im := by linarith
+    have hA : ¬inRegA (pIa.toFun' x) := by
+      rintro ⟨h, hi⟩
+      rw [hfst, toReal_coe_sub_coe (by rw [hΘ]; unfold θA θB; linarith)
+        (by rw [hΘ]; unfold θA θB; linarith [hσ.2])] at h
+      have hle : ΘI (sW4 + σ) ≤ 3 / 8 - 1 / 128 := by unfold θA at h; linarith [h.2]
+      obtain ⟨-, him⟩ := hlocle hle
+      rw [abs_lt] at hi; linarith [hi.2]
+    by_cases hm : sW4 + σ ≤ mI
+    · have hsel : selIa (pIa.toFun' x) := by
+        rw [selIa, hfst, hΘr]
+        rcases lt_or_ge (ΘI (sW4 + σ)) (1 / 4) with hlt | hge
+        · left
+          obtain ⟨hre, him⟩ := hlocle (by linarith)
+          rw [abs_lt] at hre
+          exact ⟨⟨by rw [hΘ]; unfold θB; linarith, hlt⟩, by linarith [hre.2]⟩
+        · right
+          exact ⟨hge, by rw [← ΘI_mI]; unfold ΘI; linarith⟩
+      rw [tubeG_Ia hA hB hpos hsel]
+      exact pIa.left_inv'' hxs
+    · have hov := overlap_I hx1 (by unfold wδ; linarith [not_le.1 hm]) (by unfold sW4 mI wδ at *; linarith [hσ.2])
+      have hsel : ¬selIa (pIa.toFun' x) := by
+        have hΘgt : mI < ΘI (sW4 + σ) := by rw [← ΘI_mI]; unfold ΘI; linarith [not_le.1 hm]
+        rw [selIa, hfst, hΘr]
+        rintro (⟨h, -⟩ | h)
+        · unfold mI at hΘgt; linarith [h.2]
+        · linarith [h.2]
+      rw [tubeG_Ib hA hB hpos hsel, hov]
+      exact pIb.left_inv'' (mem_pIb_src hx1 (by rw [cIb_sub_hL]; unfold wδ; linarith [not_le.1 hm])
+        (by rw [cIb_add_hL]; unfold sW1 sW4 wδ at *; linarith [hσ.2]) hxs.2)
+
+theorem hF2 : EqOn tubeF E2 E2.source := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs2⟩ | ⟨⟨hxs, hxU⟩, hxs2⟩
+  · rw [E2_apply_of_mem hxs2]
+    have hσ := hxU.1
+    rw [lo2_eq, hi2_eq] at hσ
+    have hσ0 : (x.1 - (sW2 : Real.Angle)).toReal ≤ 0 :=
+      (sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).1 hxs2
+    set σ := (x.1 - (sW2 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW2 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    exact tubeF_HA hx1 (by rw [sW2_eq]; unfold cA LH at *; linarith [hσ.1]) (by linarith)
+  · rw [E2_apply_of_notMem hxs2]
+    have hσ := hxU.1
+    rw [lo2_eq, hi2_eq] at hσ
+    have hσ0 : 0 < (x.1 - (sW2 : Real.Angle)).toReal :=
+      not_le.1 fun h => hxs2 ((sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).2 h)
+    set σ := (x.1 - (sW2 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW2 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    by_cases hm : sW2 + σ ≤ mIII
+    · exact tubeF_IIIa hx1 (by linarith) hm
+    · rw [tubeF_IIIb hx1 (not_le.1 hm) (by unfold sW2 sW3 at *; linarith [hσ.2])]
+      exact (overlap_III hx1 (by unfold wδ; linarith [not_le.1 hm])
+        (by unfold sW2 mIII wδ at *; linarith [hσ.2])).symm
+
+theorem hF3 : EqOn tubeF E3 E3.source := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs3⟩ | ⟨⟨hxs, hxU⟩, hxs3⟩
+  · rw [E3_apply_of_mem hxs3]
+    have hσ := hxU.1
+    rw [lo3_eq, hi3_eq] at hσ
+    have hσ0 : 0 ≤ (x.1 - (sW3 : Real.Angle)).toReal := (sin_nonneg_iff_toReal_nonneg _).1 hxs3
+    set σ := (x.1 - (sW3 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW3 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    exact tubeF_HB hx1 (by linarith) (by rw [sW4_eq]; unfold cB LH at *; linarith [hσ.2])
+  · rw [E3_apply_of_notMem hxs3]
+    have hσ := hxU.1
+    rw [lo3_eq, hi3_eq] at hσ
+    have hσ0 : (x.1 - (sW3 : Real.Angle)).toReal < 0 :=
+      not_le.1 fun h => hxs3 ((sin_nonneg_iff_toReal_nonneg _).2 h)
+    set σ := (x.1 - (sW3 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW3 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    by_cases hm : sW3 + σ ≤ mIII
+    · rw [tubeF_IIIa hx1 (by unfold sW2 sW3 at *; linarith [hσ.1]) hm]
+      exact overlap_III hx1 (by unfold sW3 mIII wδ at *; linarith [hσ.1]) (by unfold wδ; linarith)
+    · exact tubeF_IIIb hx1 (not_le.1 hm) (by linarith)
+
+theorem hG2 : ∀ x ∈ E2.source, tubeG (E2 x) = x := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs2⟩ | ⟨⟨hxs, hxU⟩, hxs2⟩
+  · have hreg : inRegA (pHA.toFun' x) :=
+      ⟨(H2 x ⟨hxs, hxU⟩).2 hxs2, by rw [pHA_snd_im]; exact abs_wtr_mul_lt hxs.2⟩
+    rw [E2_apply_of_mem hxs2, tubeG_A hreg]
+    exact pHA.left_inv'' hxs
+  · rw [E2_apply_of_notMem hxs2]
+    have hA : ¬inRegA (pIIIa.toFun' x) := fun h => hxs2 ((H2' x ⟨hxs, hxU⟩).1 h.1)
+    have hσ := hxU.1
+    rw [lo2_eq, hi2_eq] at hσ
+    have hσ0 : 0 < (x.1 - (sW2 : Real.Angle)).toReal :=
+      not_le.1 fun h => hxs2 ((sin_nonpos_iff_toReal_nonpos (by linarith [hσ.2])).2 h)
+    set σ := (x.1 - (sW2 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW2 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    have happ := pIIIa_apply hx1 (by unfold cIIIa mIII sW2 at *; linarith)
+      (by unfold cIIIa mIII sW2 at *; linarith [hσ.2])
+    have hΘ : ΘIII (sW2 + σ) = 2 * π + θA - 4 * σ := by unfold ΘIII sW2 θA; ring
+    have hθge : 3 / 8 + 1 / 128 ≤ ΘIII (sW2 + σ) := by rw [hΘ]; unfold θA; linarith [hσ.2]
+    obtain ⟨-, hs2, hloc, -⟩ := arcIII_loc (θ := ΘIII (sW2 + σ)) hxs.2
+    obtain ⟨hre, him⟩ := hloc hθge
+    rw [← happ] at hs2 hre him
+    have hB : ¬inRegB (pIIIa.toFun' x) := not_inRegB_of_re (by rw [abs_of_neg (by linarith)]; linarith)
+    have hneg : ¬0 < (pIIIa.toFun' x).2.re + (pIIIa.toFun' x).2.im := by linarith
+    have hfst : (pIIIa.toFun' x).1 = ((ΘIII (sW2 + σ) : ℝ) : Real.Angle) := by rw [happ]; rfl
+    by_cases hm : mIII ≤ sW2 + σ
+    · have hov := overlap_III hx1 (by unfold wδ; linarith) (by unfold sW2 mIII wδ at *; linarith [hσ.2])
+      have hsel : selIIIb (pIIIa.toFun' x) := by
+        right
+        have hΘle : ΘIII (sW2 + σ) ≤ mI := by rw [← ΘIII_mIII]; unfold ΘIII; linarith
+        rw [hfst, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by rw [hΘ]; unfold θA; linarith [hσ.2],
+          by unfold mI at hΘle; linarith⟩]
+        exact ⟨by rw [hΘ]; unfold θA; linarith [hσ.2], hΘle⟩
+      rw [tubeG_IIIb hA hB hneg hsel, hov]
+      exact pIIIb.left_inv'' (mem_pIIIb_src hx1 (by rw [cIIIb_sub_hS]; unfold wδ; linarith)
+        (by rw [cIIIb_add_hS]; unfold sW2 sW3 wδ at *; linarith [hσ.2]) hxs.2)
+    · have hsel : ¬selIIIb (pIIIa.toFun' x) := by
+        rintro (⟨-, h⟩ | h)
+        · rw [abs_lt] at him; linarith [him.1]
+        · have hΘgt : mI < ΘIII (sW2 + σ) := by rw [← ΘIII_mIII]; unfold ΘIII; linarith [not_le.1 hm]
+          rw [hfst] at h
+          rcases le_or_gt (ΘIII (sW2 + σ)) π with hle | hgt
+          · rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, hle⟩] at h
+            linarith [h.2]
+          · rw [toReal_coe_sub_two_pi hgt (by rw [hΘ]; unfold θA; linarith)] at h
+            rw [hΘ] at h; unfold θA at h; linarith [h.1]
+      rw [tubeG_IIIa hA hB hneg hsel]
+      exact pIIIa.left_inv'' hxs
+
+theorem hG3 : ∀ x ∈ E3.source, tubeG (E3 x) = x := by
+  intro x hx
+  have hp := pi_gt'
+  rcases hx with ⟨⟨hxs, hxU⟩, hxs3⟩ | ⟨⟨hxs, hxU⟩, hxs3⟩
+  · rw [E3_apply_of_mem hxs3]
+    have hτ' : ((pHB.toFun' x).1 - (θB : Real.Angle)).toReal ∈ Icc (-(1 / 8)) 0 := (H3 x ⟨hxs, hxU⟩).2 hxs3
+    rw [tubeG_B (not_inRegA_of_tB hτ') ⟨hτ', by rw [pHB_snd_re, abs_neg]; exact abs_wtr_mul_lt hxs.2⟩]
+    exact pHB.left_inv'' hxs
+  · rw [E3_apply_of_notMem hxs3]
+    have hB : ¬inRegB (pIIIb.toFun' x) := fun h => hxs3 ((H3' x ⟨hxs, hxU⟩).1 h.1)
+    have hσ := hxU.1
+    rw [lo3_eq, hi3_eq] at hσ
+    have hσ0 : (x.1 - (sW3 : Real.Angle)).toReal < 0 :=
+      not_le.1 fun h => hxs3 ((sin_nonneg_iff_toReal_nonneg _).2 h)
+    set σ := (x.1 - (sW3 : Real.Angle)).toReal
+    have hx1 : x.1 = ((sW3 + σ : ℝ) : Real.Angle) := eq_coe_of_toReal_sub rfl
+    have happ := pIIIb_apply hx1 (by unfold cIIIb mIII sW3 at *; linarith [hσ.1])
+      (by unfold cIIIb mIII sW3 at *; linarith)
+    have hΘ : ΘIII (sW3 + σ) = θB - 4 * σ := by unfold ΘIII sW3 θB; ring
+    have hfst : (pIIIb.toFun' x).1 = ((ΘIII (sW3 + σ) : ℝ) : Real.Angle) := by rw [happ]; rfl
+    have hΘr : (((ΘIII (sW3 + σ)) : ℝ) : Real.Angle).toReal = ΘIII (sW3 + σ) :=
+      Real.Angle.toReal_coe_eq_self_iff.2 ⟨by rw [hΘ]; unfold θB; linarith,
+        by rw [hΘ]; unfold θB; linarith [hσ.1]⟩
+    obtain ⟨-, hs2, hlocge, hlocle⟩ := arcIII_loc (θ := ΘIII (sW3 + σ)) hxs.2
+    rw [← happ] at hs2 hlocge hlocle
+    have hneg : ¬0 < (pIIIb.toFun' x).2.re + (pIIIb.toFun' x).2.im := by linarith
+    have hA : ¬inRegA (pIIIb.toFun' x) := by
+      rintro ⟨h, hi⟩
+      rw [hfst, toReal_coe_sub_coe (by rw [hΘ]; unfold θA θB; linarith)
+        (by rw [hΘ]; unfold θA θB; linarith [hσ.1])] at h
+      have hle : ΘIII (sW3 + σ) ≤ 3 / 8 - 1 / 128 := by unfold θA at h; linarith [h.2]
+      obtain ⟨-, him⟩ := hlocle hle
+      rw [abs_lt] at hi; linarith [hi.1]
+    by_cases hm : mIII ≤ sW3 + σ
+    · have hsel : selIIIb (pIIIb.toFun' x) := by
+        rw [selIIIb, hfst, hΘr]
+        rcases lt_or_ge (ΘIII (sW3 + σ)) (1 / 4) with hlt | hge
+        · left
+          obtain ⟨hre, him⟩ := hlocle (by linarith)
+          rw [abs_lt] at hre
+          exact ⟨⟨by rw [hΘ]; unfold θB; linarith, hlt⟩, by linarith [hre.1]⟩
+        · right
+          exact ⟨hge, by rw [← ΘIII_mIII]; unfold ΘIII; linarith⟩
+      rw [tubeG_IIIb hA hB hneg hsel]
+      exact pIIIb.left_inv'' hxs
+    · have hov := overlap_III hx1 (by unfold sW3 mIII wδ at *; linarith [hσ.1]) (by unfold wδ; linarith [not_le.1 hm])
+      have hsel : ¬selIIIb (pIIIb.toFun' x) := by
+        have hΘgt : mI < ΘIII (sW3 + σ) := by rw [← ΘIII_mIII]; unfold ΘIII; linarith [not_le.1 hm]
+        rw [selIIIb, hfst, hΘr]
+        rintro (⟨h, -⟩ | h)
+        · unfold mI at hΘgt; linarith [h.2]
+        · linarith [h.2]
+      rw [tubeG_IIIa hA hB hneg hsel, ← hov]
+      exact pIIIa.left_inv'' (mem_pIIIa_src hx1 (by rw [cIIIa_sub_hL]; unfold sW2 sW3 wδ at *; linarith [hσ.1])
+        (by rw [cIIIa_add_hL]; unfold wδ; linarith [not_le.1 hm]) hxs.2)
+
+/-! ### The glued chart -/
+
+/-- The four junction charts. -/
+def tubePieces : Fin 4 → OpenPartialHomeomorph (Real.Angle × ℂ) (Real.Angle × ℂ)
+  | 0 => E1
+  | 1 => E2
+  | 2 => E3
+  | 3 => E4
+
+theorem tubePieces_hF : ∀ i, EqOn tubeF (tubePieces i) (tubePieces i).source := by
+  intro i
+  fin_cases i
+  · exact hF1
+  · exact hF2
+  · exact hF3
+  · exact hF4
+
+theorem tubePieces_hG : ∀ i, ∀ x ∈ (tubePieces i).source, tubeG (tubePieces i x) = x := by
+  intro i
+  fin_cases i
+  · exact hG1
+  · exact hG2
+  · exact hG3
+  · exact hG4
+
+/-- **The chart of the standard Whitehead tube** (explicit forward map `tubeF`, explicit inverse `tubeG`). -/
+def tubeChart : OpenPartialHomeomorph (Real.Angle × ℂ) (Real.Angle × ℂ) :=
+  glueCharts tubePieces tubeF tubeG tubePieces_hF tubePieces_hG
+
+theorem tubeChart_apply (x : Real.Angle × ℂ) : tubeChart x = tubeF x := rfl
+theorem tubeChart_symm_apply (q : Real.Angle × ℂ) : tubeChart.symm q = tubeG q := rfl
+
+theorem mI_sub_sW4 : mI - sW4 = π / 4 - 17 / 512 := by unfold mI sW4; ring
+theorem sW1_sub_mI : sW1 - mI = π / 4 + 47 / 512 := by unfold mI sW1; ring
+theorem mIII_sub_sW2 : mIII - sW2 = π / 4 + 47 / 512 := by unfold mIII sW2; ring
+theorem sW3_sub_mIII : sW3 - mIII = π / 4 - 17 / 512 := by unfold mIII sW3; ring
+theorem LH_eq : LH = π / 2 - 15 / 256 := rfl
+
+theorem sOf_mem (u : Real.Angle) : sW4 < sOf u ∧ sOf u ≤ sW4 + 2 * π := by
+  unfold sOf
+  have h1 := Real.Angle.neg_pi_lt_toReal (u - ((sW4 + π : ℝ) : Real.Angle))
+  have h2 := Real.Angle.toReal_le_pi (u - ((sW4 + π : ℝ) : Real.Angle))
+  constructor <;> linarith
+
+theorem coe_sOf (u : Real.Angle) : ((sOf u : ℝ) : Real.Angle) = u := by
+  unfold sOf
+  rw [Real.Angle.coe_add, Real.Angle.coe_toReal, add_sub_cancel]
+
+theorem sin_pos_of_toReal {θ : Real.Angle} (h1 : 0 < θ.toReal) (h2 : θ.toReal < π) : 0 < Real.Angle.sin θ := by
+  rw [← Real.Angle.sin_toReal]; exact Real.sin_pos_of_pos_of_lt_pi h1 h2
+
+/-- **Source.** The chart is defined on `Real.Angle × ball 0 3`. -/
+theorem mem_tubeChart_source {x : Real.Angle × ℂ} (hx : ‖x.2‖ < wtR) : x ∈ tubeChart.source := by
+  have hp := pi_gt'
+  set s := sOf x.1 with hsdef
+  have hs := sOf_mem x.1
+  rw [← hsdef] at hs
+  have hx1 : x.1 = (s : Real.Angle) := (coe_sOf x.1).symm
+  rcases le_or_gt s mI with h1 | h1
+  · refine mem_iUnion.2 ⟨3, ?_⟩
+    have hσ : (x.1 - (sW4 : Real.Angle)).toReal = s - sW4 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith [hs.1]) (by linarith [mI_sub_sW4])
+    refine Or.inr ⟨⟨mem_pIa_src hx1 (by rw [cIa_sub_hS]; unfold wδ; linarith [hs.1])
+      (by rw [cIa_add_hS]; unfold wδ; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo4_eq, hi4_eq]
+      constructor
+      · unfold LH; linarith [hs.1]
+      · linarith [mI_sub_sW4]
+    · intro h4
+      have h4' : Real.Angle.sin (x.1 - (sW4 : Real.Angle)) ≤ 0 := h4
+      have := sin_pos_of_toReal (θ := x.1 - (sW4 : Real.Angle)) (by rw [hσ]; linarith [hs.1])
+        (by rw [hσ]; linarith [mI_sub_sW4])
+      linarith
+  rcases lt_or_ge s sW1 with h2 | h2
+  · refine mem_iUnion.2 ⟨0, ?_⟩
+    have hσ : (x.1 - (sW1 : Real.Angle)).toReal = s - sW1 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith [sW1_sub_mI]) (by linarith)
+    refine Or.inr ⟨⟨mem_pIb_src hx1 (by rw [cIb_sub_hL]; unfold wδ; linarith)
+      (by rw [cIb_add_hL]; unfold wδ; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo1_eq, hi1_eq]
+      constructor
+      · linarith [sW1_sub_mI]
+      · unfold LH; linarith
+    · intro h0
+      have h0' : 0 ≤ Real.Angle.sin (x.1 - (sW1 : Real.Angle)) := h0
+      rw [sin_nonneg_iff_toReal_nonneg, hσ] at h0'
+      linarith
+  rcases le_or_gt s cA with h3 | h3
+  · refine mem_iUnion.2 ⟨0, ?_⟩
+    have hσ : (x.1 - (sW1 : Real.Angle)).toReal = s - sW1 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith) (by unfold cA at h3; rw [LH_eq] at h3; linarith)
+    refine Or.inl ⟨⟨mem_pHA_src hx1 (by rw [cA_sub_hH]; unfold wδ; linarith)
+      (by rw [cA_add_hH, sW2_eq]; unfold wδ LH; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo1_eq, hi1_eq]
+      constructor
+      · linarith
+      · unfold cA at h3; linarith
+    · show 0 ≤ Real.Angle.sin (x.1 - (sW1 : Real.Angle))
+      rw [sin_nonneg_iff_toReal_nonneg, hσ]
+      linarith
+  rcases le_or_gt s sW2 with h4 | h4
+  · refine mem_iUnion.2 ⟨1, ?_⟩
+    have hσ : (x.1 - (sW2 : Real.Angle)).toReal = s - sW2 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by rw [sW2_eq]; unfold LH; linarith) (by linarith)
+    refine Or.inl ⟨⟨mem_pHA_src hx1 (by rw [cA_sub_hH]; unfold wδ; linarith)
+      (by rw [cA_add_hH]; unfold wδ; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo2_eq, hi2_eq]
+      constructor
+      · rw [sW2_eq]; linarith
+      · linarith
+    · show Real.Angle.sin (x.1 - (sW2 : Real.Angle)) ≤ 0
+      rw [sin_nonpos_iff_toReal_nonpos (by rw [hσ]; linarith), hσ]
+      linarith
+  rcases le_or_gt s mIII with h5 | h5
+  · refine mem_iUnion.2 ⟨1, ?_⟩
+    have hσ : (x.1 - (sW2 : Real.Angle)).toReal = s - sW2 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith) (by linarith [mIII_sub_sW2])
+    refine Or.inr ⟨⟨mem_pIIIa_src hx1 (by rw [cIIIa_sub_hL]; unfold wδ; linarith)
+      (by rw [cIIIa_add_hL]; unfold wδ; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo2_eq, hi2_eq]
+      constructor
+      · unfold LH; linarith
+      · linarith [mIII_sub_sW2]
+    · intro h0
+      have h0' : Real.Angle.sin (x.1 - (sW2 : Real.Angle)) ≤ 0 := h0
+      have := sin_pos_of_toReal (θ := x.1 - (sW2 : Real.Angle)) (by rw [hσ]; linarith)
+        (by rw [hσ]; linarith [mIII_sub_sW2])
+      linarith
+  rcases lt_or_ge s sW3 with h6 | h6
+  · refine mem_iUnion.2 ⟨2, ?_⟩
+    have hσ : (x.1 - (sW3 : Real.Angle)).toReal = s - sW3 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith [sW3_sub_mIII]) (by linarith)
+    refine Or.inr ⟨⟨mem_pIIIb_src hx1 (by rw [cIIIb_sub_hS]; unfold wδ; linarith)
+      (by rw [cIIIb_add_hS]; unfold wδ; linarith) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo3_eq, hi3_eq]
+      constructor
+      · linarith [sW3_sub_mIII]
+      · unfold LH; linarith
+    · intro h0
+      have h0' : 0 ≤ Real.Angle.sin (x.1 - (sW3 : Real.Angle)) := h0
+      rw [sin_nonneg_iff_toReal_nonneg, hσ] at h0'
+      linarith
+  rcases le_or_gt s cB with h7 | h7
+  · refine mem_iUnion.2 ⟨2, ?_⟩
+    have hσ : (x.1 - (sW3 : Real.Angle)).toReal = s - sW3 := by
+      rw [hx1]; exact toReal_coe_sub_coe (by linarith) (by unfold cB at h7; rw [LH_eq] at h7; linarith)
+    refine Or.inl ⟨⟨mem_pHB_src hx1 (by rw [cB_sub_hH]; unfold wδ; linarith)
+      (by rw [cB_add_hH]; unfold wδ; linarith [hs.2]) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo3_eq, hi3_eq]
+      constructor
+      · linarith
+      · unfold cB at h7; linarith
+    · show 0 ≤ Real.Angle.sin (x.1 - (sW3 : Real.Angle))
+      rw [sin_nonneg_iff_toReal_nonneg, hσ]
+      linarith
+  · refine mem_iUnion.2 ⟨3, ?_⟩
+    have hσ : (x.1 - (sW4 : Real.Angle)).toReal = s - (sW4 + 2 * π) := by
+      have hlo : cB < s := h7
+      have hsW : sW4 + 2 * π = cB + LH / 2 := sW4_eq
+      rw [hx1, ← Real.Angle.coe_sub, show ((s - sW4 : ℝ) : Real.Angle) = ((s - (sW4 + 2 * π) : ℝ) : Real.Angle) by
+        rw [show s - sW4 = 2 * π + (s - (sW4 + 2 * π)) by ring, coe_two_pi_add],
+        Real.Angle.toReal_coe_eq_self_iff.2 ⟨by rw [LH_eq] at hsW; linarith, by linarith [hs.2]⟩]
+    refine Or.inl ⟨⟨mem_pHB_src hx1 (by rw [cB_sub_hH]; unfold wδ; linarith)
+      (by rw [cB_add_hH]; unfold wδ; linarith [hs.2]) hx, ⟨?_, hx⟩⟩, ?_⟩
+    · rw [hσ, lo4_eq, hi4_eq]
+      constructor
+      · rw [sW4_eq]; linarith
+      · linarith [hs.2]
+    · show Real.Angle.sin (x.1 - (sW4 : Real.Angle)) ≤ 0
+      rw [sin_nonpos_iff_toReal_nonpos (by rw [hσ]; linarith [hs.2]), hσ]
+      linarith [hs.2]
+
 end Poincare4D.BingShrinking.Whitehead
