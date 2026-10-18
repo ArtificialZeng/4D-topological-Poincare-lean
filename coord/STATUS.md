@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:15:32.289783+00:00
+Updated: 2026-10-18T05:15:32.625598+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -29,6 +29,8 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
+| CHECK-INITIAL-PATCH | codex | READY | Read the exact InitialCollarPatch theorem and existing non-author initial_patch018 review/root records; identify whether any mathematical premise or complete native gate is missing. Distinguish real existing non-author evidence from author reproduction. Do not re-prove or change the theorem. Return exact source/receipt paths and hashes and the minimum sound next acceptance action. No edits, no acceptance or milestone. |
+| CHECK-SEAM | codex | READY | Independently read the complete SeamGoodPosition proof against its exact contract and actual original full front/inner annulus seam. Check mixed-coordinate regularity, compact support and union local-homeomorphism argument, not merely slice continuity. Identify whether proof code or only fresh/source-bound non-author evidence is missing. Existing helpers and old proofs are read-only. Do not repeat time-pasting or local-germ work already in progress. No edits, no acceptance or milestone. |
 
 Active jobs: 1. Milestones: 3.
 
