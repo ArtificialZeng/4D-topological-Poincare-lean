@@ -306,6 +306,49 @@ theorem homeomorph_of_closed_cover_exact_overlap
   · intro x hx; exact hΦ₁ x hx
   · intro x hx; exact hΦ₂ x hx
 
+/-- The capped half-space region `{p : H | p.1 ≤ 1}`: the target region of the "first half" of a
+tube piece.  Together with the full half-space it covers `H` and their intersection is the
+collar `{0 ≤ p.1 ≤ 1}`. -/
+def capRegion (k : ℕ) : Set ↥(HalfSpace k) := {p | ((p : ℝ × EuclideanSpace ℝ (Fin k))).1 ≤ 1}
+
+lemma capRegion_closed (k : ℕ) : IsClosed (capRegion k) := by
+  have h : Continuous (fun p : ↥(HalfSpace k) => ((p : ℝ × EuclideanSpace ℝ (Fin k))).1) :=
+    continuous_fst.comp continuous_subtype_val
+  exact isClosed_le h continuous_const
+
+/-- **Tube extension across a collar.**  If `X = T₁ ∪ T₂` is a closed cover, `T₁` is charted
+onto the capped half-space, `T₂` onto the full half-space, and the two charts agree on the
+overlap and map it exactly onto the capped region (the collar), then `X` is homeomorphic to the
+half-space.  This is the exact-overlap gluing lemma instantiated for the target regions of the
+relative tube extension: a capped piece extended by a full half-space piece. -/
+theorem exists_homeomorph_of_cap_cover
+    {X : Type*} [TopologicalSpace X] {k : ℕ}
+    {T₁ T₂ : Set X} (hT₁ : IsClosed T₁) (hT₂ : IsClosed T₂) (hTX : T₁ ∪ T₂ = univ)
+    (f : ↥T₁ ≃ₜ ↥(capRegion k)) (g : ↥T₂ ≃ₜ ↥(HalfSpace k))
+    (hagree : ∀ c : ↥(T₁ ∩ T₂),
+      (f ⟨c.1, c.2.1⟩ : ↥(HalfSpace k)) = (g ⟨c.1, c.2.2⟩ : ↥(HalfSpace k)))
+    (hmap₁ : (fun c : ↥(T₁ ∩ T₂) => (f ⟨c.1, c.2.1⟩ : ↥(HalfSpace k))) '' univ = capRegion k)
+    (hmap₂ : (fun c : ↥(T₁ ∩ T₂) => (g ⟨c.1, c.2.2⟩ : ↥(HalfSpace k))) '' univ = capRegion k) :
+    ∃ Φ : X ≃ₜ ↥(HalfSpace k),
+      (∀ x (hx : x ∈ T₁), (Φ x : ↥(HalfSpace k)) = (f ⟨x, hx⟩ : ↥(HalfSpace k))) ∧
+      (∀ x (hx : x ∈ T₂), (Φ x : ↥(HalfSpace k)) = (g ⟨x, hx⟩ : ↥(HalfSpace k))) := by
+  have hR : IsClosed (capRegion k) := capRegion_closed k
+  have hRY : capRegion k ∪ (univ : Set ↥(HalfSpace k)) = univ := Set.union_univ _
+  let g' : ↥T₂ ≃ₜ ↥(univ : Set ↥(HalfSpace k)) :=
+    g.trans (Homeomorph.Set.univ ↥(HalfSpace k)).symm
+  have hagree' : ∀ c : ↥(T₁ ∩ T₂),
+      (f ⟨c.1, c.2.1⟩ : ↥(HalfSpace k)) = (g' ⟨c.1, c.2.2⟩ : ↥(HalfSpace k)) := by
+    intro c
+    simpa [g'] using hagree c
+  obtain ⟨Φ, hΦ⟩ := homeomorph_of_closed_cover_exact_overlap
+    (Y := ↥(HalfSpace k)) (R₁ := capRegion k) (R₂ := univ)
+    hT₁ hT₂ hTX hR isClosed_univ hRY f g' hagree'
+    (by rw [Set.inter_univ]; exact hmap₁)
+    (by rw [Set.inter_univ]; simpa [g'] using hmap₂)
+  refine ⟨Φ, hΦ.1, ?_⟩
+  intro x hx
+  simpa [g'] using hΦ.2 x hx
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
