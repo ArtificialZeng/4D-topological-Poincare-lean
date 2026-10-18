@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:39:03.664360+00:00
+Updated: 2026-10-18T04:50:58.007528+00:00
 Scheduler enabled: False. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | AVAILABLE | Authenticated model probe passed |
-| claude | PAUSED | Subscription login detected (Max), but actual fable/max request returned first-party HTTP403; model access unverified |
+| claude | AVAILABLE | Authenticated model probe passed |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|

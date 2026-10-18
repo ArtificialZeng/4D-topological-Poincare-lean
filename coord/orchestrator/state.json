@@ -81686,8 +81686,8 @@
       }
     },
     "claude": {
-      "status": "PAUSED",
-      "reason": "Subscription login detected (Max), but actual fable/max request returned first-party HTTP403; model access unverified",
+      "status": "AVAILABLE",
+      "reason": "Authenticated model probe passed",
       "capability": {
         "available": false,
         "auth_method": "unknown",
@@ -81695,7 +81695,54 @@
         "model_probe_required": true,
         "reason": "subscription_login_not_confirmed"
       },
-      "checked_at": "2026-10-18T04:18:57.952955+00:00"
+      "checked_at": "2026-10-18T04:18:57.952955+00:00",
+      "model_receipt": {
+        "agent": "claude",
+        "status": "PASS",
+        "model": "claude-opus-5-5",
+        "capability": {
+          "available": true,
+          "auth_method": "claude_subscription",
+          "subscription": "max",
+          "model_probe_required": true,
+          "reason": "subscription_login_present_model_and_quota_unverified"
+        },
+        "at": "2026-10-18T04:48:43.651934+00:00",
+        "auth_method": "subscription",
+        "effective_environment": {
+          "HTTP_PROXY": "http://127.0.0.1:7897",
+          "HTTPS_PROXY": "http://127.0.0.1:7897",
+          "http_proxy": "http://127.0.0.1:7897",
+          "https_proxy": "http://127.0.0.1:7897",
+          "ALL_PROXY": "",
+          "all_proxy": ""
+        },
+        "home_sha256": "43325119665abff345739118589c11862cb2943a098992ea33ec61023226f35b",
+        "credentials_removed": true,
+        "cwd": "/Users/zeng/Lean4D-worktrees/auto-claude",
+        "tools_enabled": false,
+        "fallback_enabled": false,
+        "api_billing_authorized": false,
+        "run": {
+          "exit_code": 0,
+          "classification": "success",
+          "duration": 9.994003415999998,
+          "stdout_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/recovery-probes/background-opus-20261018/run/stdout.log",
+          "stderr_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/recovery-probes/background-opus-20261018/run/stderr.log",
+          "timed_out": false,
+          "killed_process_group": false,
+          "stdout_bytes": 1809,
+          "stderr_bytes": 0,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "removed_environment_names": []
+        },
+        "resolved_models": [
+          "claude-opus-5-5"
+        ],
+        "transcript_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/recovery-probes/background-opus-20261018/run/stdout.log",
+        "transcript_sha256": "81951ad5ca3ea793ec0ef2bfd7815c45a3be6c113ea8fcba9333a93152fa3313"
+      }
     }
   },
   "events": [
@@ -81891,6 +81938,11 @@
     {
       "at": "2026-10-18T04:39:03.623400+00:00",
       "kind": "scheduler_draining"
+    },
+    {
+      "at": "2026-10-18T04:50:57.966250+00:00",
+      "kind": "worker_enabled",
+      "agent": "claude"
     }
   ],
   "milestones": [
@@ -81965,7 +82017,7 @@
       "codex": 2
     }
   },
-  "updated_at": "2026-10-18T04:39:03.623407+00:00",
+  "updated_at": "2026-10-18T04:50:57.966490+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
