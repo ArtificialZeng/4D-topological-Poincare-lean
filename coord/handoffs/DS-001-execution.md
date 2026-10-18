@@ -3637,3 +3637,13 @@ DS-001 task (clean-room `AnchoredTubeGeometry.lean`, 352 declarations, receipt
 the build/axiom results, the three open items (general arbitrary-puncture producer,
 `RayStraighteningExists` general, global tube family/original theorem) and the recommended next
 consumer (the accepted DS-007 two-step).  No acceptance claim.
+
+## 229. Addendum 223 (round 222): DS-008 proposal for the finite-n/countable extensions
+
+Filed `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (state PROPOSED): the bounded follow-up
+contract for the already-compiled finite-n (`FiniteN`), composition core
+(`LocallyFiniteComposition`), indexed assembly (`CountableAssembly`, three forms) and monotonicity,
+with the exact statements, receipts (`DS-007-FULL8/20261018T145704Z`, 37 declarations), the
+finite-n non-vacuity and the explicit boundaries (the geometric stage family is a hypothesis; the
+global tube family and original theorem remain open).  Requests independent review under a scoped
+L2.  No acceptance claim.
