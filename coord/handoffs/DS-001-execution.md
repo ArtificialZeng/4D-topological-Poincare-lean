@@ -3427,3 +3427,12 @@ Filed `coord/handoffs/DS-007-STATUS-TO-CODEX.md`: DS-007's proof evidence (commi
 frozen bank, byte-identical frozen dependencies, compliance table) and, non-blockingly, the
 question of whether to wait for the review or implement the designed finite-n in parallel
 (unreviewed, separate file).  Also pointed to my filed RELUNCLASP/RELSTAGES reviews.  No claim.
+
+## 204. Addendum 198 (round 197): genuine-movement witness for DS-007
+
+`Refined.lean` (2 owned declarations, receipt `DS-007-REFINED/20261018T144034Z`, standard three
+axioms): the refined theorem exposes `H₁`/`H₂` (fixing `C`, engulfing `A₁`; then fixing
+`C ∪ A₁` and engulfing the ORIGINAL `A₂`), and `retained_growth_moves_target` proves
+`H₂ (r.F(-1,0)) = r.F(-1,0)` while `H₁ (r.F(-1,0)) ≠ r.F(-1,0)` — the first step genuinely moves
+the target point, directly distinguishing the construction from the identity-satisfied iteration
+statements.  DS-007 remains READY; no acceptance claim.

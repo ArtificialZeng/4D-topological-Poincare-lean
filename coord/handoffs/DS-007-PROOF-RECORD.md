@@ -174,3 +174,17 @@ This is in addition to the driver receipts' per-declaration audit.
 The finite-n generalization is **not** attempted (contract: only after this passes review).  The
 old iterations (`Twostep`/`Stages`/`P309` in DS-006) remain as historical, correctly scoped lemmas
 and are not counted as progress on countable assembly.
+
+## Genuine-movement witness (answers the "H = id satisfies" concern directly)
+
+`Refined.lean` (2 owned declarations, receipt `DS-007-REFINED/20261018T144034Z`):
+
+* `exists_retained_new_target_growth_refined` — **exposes the two steps**: `H₁` fixes `C`,
+  engulfs `A₁ = j₁ '' K₁.space` into the new interior, compact support; `H₂` fixes
+  `C ∪ A₁` pointwise (so it **retains** `A₁`), engulfs the ORIGINAL `A₂`, compact support.
+* `retained_growth_moves_target` — for the concrete edge and `C = ∅`:
+  `H₂ (r.F (-1,0)) = r.F (-1,0)` (retention) **and** `H₁ (r.F (-1,0)) ≠ r.F (-1,0)` (**genuine
+  movement**: if `H₁` fixed the point, injectivity of `H₁` and `r.F` would put `(-1,0)` in the
+  positive half-space, contradiction).  The identity satisfies neither the movement nor (with the
+  fixed point outside the old tube) the interior conclusion, so this is not an identity-satisfiable
+  wrapper.
