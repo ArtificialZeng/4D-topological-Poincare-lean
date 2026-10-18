@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-005-KINKY",
+  "owner": "claude",
+  "candidate_sha": "ec2c0fb4a3aba58c87f2871b77f7cadc9383d3d2",
+  "base_sha": "6a5e01aa7d3d799c93567b3f46dbadea2839c4e2",
+  "contract": {
+    "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
+    "mathematical_source": "Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-STATEMENTS-3 fields) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
+    "dependencies": [
+      "CL-005-STATEMENTS-3"
+    ],
+    "allowed_paths": [
+      "research/git_claude/statements/",
+      "coord/milestones/CL-005-KINKY/",
+      "coord/tasks/CL-005-KINKY.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/statements/TowerConsumer.lean",
+        "sha256": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a"
+      },
+      {
+        "path": "research/git_claude/statements/TowerConsumerKinky.lean",
+        "sha256": "566852aac3ecd872f77de4e0a3988820d2c166e6c2a10de77f93888d296d52d6"
+      },
+      {
+        "path": "coord/milestones/CL-005-KINKY/20261018T093457Z/AllOwned.lean",
+        "sha256": "b052f26cb697e302f05f896fffde180e155146f6c9b75e0d10bdc127f459bd04"
+      }
+    ]
+  }
+}
