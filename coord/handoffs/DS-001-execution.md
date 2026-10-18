@@ -815,3 +815,33 @@ homeomorphisms, and a tube closed in the ambient manifold cannot in general be p
 a chart (its image would be closed only in the chart's target, not in the ambient). So this
 does **not** solve the p. 308 geometry; it is a tool for model spaces. The remaining input is
 still the general multi-tube construction in a 4-manifold.
+
+## 25. Addendum 19 (round 19): producer-side inductive bookkeeping
+
+Commit **`e14e60a8`** adds three lemmas formalizing the p. 308 inductive mechanism:
+
+* `LashofTubeAssembly.locallyFinite_of_avoids_exhaustion`: if the n-th tube avoids the n-th
+  member of an exhaustion `K n ⊆ interior (K (n+1))` covering the space, then the tube family
+  is locally finite. The point in `K N` gets the open neighbourhood `interior (K (N+1))`,
+  which meets only the first `N + 1` tubes;
+* `LashofTubeAssembly.locallyFinite_option_insert`: adding one more tube preserves local
+  finiteness;
+* `LashofTubeAssembly.pairwiseDisjoint_option_insert`: adding one more tube disjoint from all
+  previous ones preserves pairwise disjointness.
+
+These are exactly the inductive invariants the p. 308 construction maintains. What remains
+geometric is the **existence** of each new tube with its half-space coordinate and matching
+data (a general-position choice outside the exhaustion set), not the bookkeeping. It also
+fixes a REPORT placeholder to the real SHA.
+
+Verification: official Lean 4.35.0, exit 0; **183** owned declarations, all with only
+`propext, Classical.choice, Quot.sound` (one generated `match_1` helper has no axioms);
+source SHA256 `69f9d9d1e0f2c05ceb12f1601b7e3c67747be0fe1c5a08b894607ae949f69dff`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103910Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining: the geometric existence step of p. 308** — for each n, a locally flat ray/tube
+from the prescribed point, avoiding the exhaustion set and the previous tubes, with the
+half-space coordinate and disc/interior/boundary matching. This is the general-position
+geometry; the interface, conjugation, assembly, reduction, transport and induction bookkeeping
+are all proved.

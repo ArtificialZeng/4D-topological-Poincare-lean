@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Producer-side bookkeeping for the inductive construction (commit `PLACEHOLDER5`).** Three lemmas
+**Producer-side bookkeeping for the inductive construction (commit `e14e60a8`).** Three lemmas
 formalize the mechanism by which Lashof p. 308's induction achieves local finiteness:
 `locallyFinite_of_avoids_exhaustion` (if the n-th tube avoids the n-th member of an exhaustion
 `K n ⊆ interior (K (n+1))` that covers, then the family is locally finite — the point in
