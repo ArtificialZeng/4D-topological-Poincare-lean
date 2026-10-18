@@ -17,9 +17,10 @@ def doubleRight : C(↥rightHalf, P × unitInterval)                -- (p,t) ↦
 
 ## Remaining
 
-* the reparam compositions `atTime 0 = doubleLeft ∘ atTime 0` and
-  `atTime 1 = doubleLeft ∘ atTime (1/2)` on the left, `atTime 1 = doubleRight ∘ atTime 1` on the
-  right, and `atTime 1 = timeReverse ∘ atTime 0`, `atTime 0 = timeReverse ∘ atTime 1`;
+* ~~the reparam compositions~~ **DONE** (receipt `DS-028-PIECES`, 20 declarations): the pieces
+  `leftPiece`/`rightPiece` and the four endpoint compositions
+  `doubleLeft ∘ atZeroLeft = atTime 0`, `doubleLeft ∘ atHalfLeft = atTime 1`,
+  `doubleRight ∘ atHalfRight = atTime 0`, `doubleRight ∘ atOneRight = atTime 1`;
 * the actual **finite closed-cover BMR pasting** over `leftHalf`/`rightHalf` with the endpoint
   equality `reparam H0 (atTime 1) = reparam H1 (atTime 0)` (the two germs' common open neighbourhood
   supplies the overlap source), producing the joined representative, its whole-section source and
