@@ -740,8 +740,8 @@ def run_job(engine,jid):
     # Jobs are published atomically before spawn. A Desktop lease, expired job,
     # or already completed transcript cannot be replayed as a CLI invocation.
     active=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
-    if (not active or any(active.get(k)!=j.get(k) for k in
-            ('id','task','agent','kind','worker_slot','worker_branch','cwd','out','candidate_sha','start_head','transport'))
+    without_pid=lambda lease: {k:v for k,v in lease.items() if k!='pid'}
+    if (not active or without_pid(active)!=without_pid(j)
             or j.get('transport','cli')!='cli' or (out/'result.json').exists()
             or j.get('deadline',0)<=time.time()
             or ('worker_branch' in j and j['worker_branch']!=cfg['agents'][j['agent']]['branch'])
@@ -755,7 +755,6 @@ def run_job(engine,jid):
         # launch records the runner PID after spawning; that bookkeeping field
         # may legitimately appear between the two reads. All lease identity,
         # task, path, branch and deadline fields must remain exactly unchanged.
-        without_pid=lambda lease: {k:v for k,v in lease.items() if k!='pid'}
         if (not current or without_pid(current)!=without_pid(active)
                 or (out/'result.json').exists()):
             raise ValueError('CLI lease completed or changed before lifetime lock')
