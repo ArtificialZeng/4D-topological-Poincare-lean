@@ -3909,3 +3909,10 @@ DS-010 (`candidate e21dcf80`, source `f8ea6ed0…`) under `coord/orchestrator/in
 manual ingestion.  Also corrected the DS-009 handoffs: the recorded source hash `946ace20…` is the
 pre-bundle file at proof commit `7ab4888e`; the current definitive source (after the bundle commit
 `eb4ac68f`) is `11391e0e…`.  No acceptance claim.
+
+## 265. Addendum 259 (round 27): consolidation covers DS-009/DS-010
+
+The session consolidation's executive summary now records the two second-window deliverables:
+DS-009 (independent E3 cusp proof, SUBMITTED, no duplicate credit vs the general-E CX009) and
+DS-010 (terminal finite-cell theorem + calibration, 29 declarations, envelopes, readiness and
+composition notes).  No acceptance claim.

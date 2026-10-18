@@ -12,6 +12,19 @@ theorem remains **unproved**; nothing here is a global acceptance claim.
   `DS-006-007-UNION`, exactly the corrected properties), sources provenance-verified.
 * DS-002/DS-003/DS-004 — MERGED (earlier tasks).
 
+**Delivered in the second session window** (the goal was reset with a fresh round budget):
+* **DS-009 radial cusp** — an independent proof of the exact contract cusp (E3 specialization only;
+  the accepted CX009 is the general-E version and includes the E3 bundle), proof commit `7ab4888e`,
+  receipt `DS-009-CUSP/…160840Z` (38 declarations), envelope `coord/orchestrator/inbox/DS-009.json`;
+  registry SUBMITTED, no duplicate credit.
+* **DS-010 finite-point cell** — the terminal theorem
+  `exists_precompact_open_cell_containing_finite` (open E4 cell through any finite original set +
+  anchor, compact closure) via the singleton-target induction through DS-005 and the bounded-ball
+  shrink, plus the literal calibration (`M = E4, a = 0, S = {2e₀}`); proof commits `1605fe79` and
+  `e21dcf80`, receipts `DS-010-FINAL/…162921Z` (28) and `DS-010-VARIANT/…163151Z` (29), envelope
+  `coord/orchestrator/inbox/DS-010.json`; readiness/composition/consumer-alignment notes filed for
+  the registered center-compression producer.
+
 **Delivered, awaiting ingestion/review**:
 * DS-001 clean-room formal layer, **352 declarations** (proof commit `1f1cc671`), protocol-compliant
   task handoff filed (the registry's `AWAITING_HANDOFF` awaits the coordinator's ingestion).
