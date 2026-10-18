@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:44:18.984839+00:00
+Updated: 2026-10-18T06:57:16.156331+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -54,6 +54,9 @@ External reservation CX101-ORIGINAL-RESTORATION: HANDED_OFF — Actual author an
 External reservation CX101-ORIGINAL-BINDING: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
 External reservation ORCH-AUDIT-ALIASES: HANDED_OFF — Software-only patch independently reviewed and tested 36+2; actual mathematical candidate/union gates still required.
 External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
-External reservation ORCH-WORKER-REUSE: AWAITING_HANDOFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
+External reservation ORCH-WORKER-REUSE: HANDED_OFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
 External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
+External reservation CX102-MODEL-COMPRESSION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
+External reservation CX102-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
+External reservation CX102-FINITE-CHARTS: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
 - None.
