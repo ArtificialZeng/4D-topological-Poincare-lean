@@ -2735,3 +2735,13 @@ Proof commit `3c4ed779` (source SHA256
 family center lemmas, making the anchored path available for any tube family.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125617Z/` (324 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 133. Addendum 127 (round 129): concrete anchored-family instance
+
+Proof commit `dd9fdf3b` (source SHA256
+`140be2489dc6e10ac92c4c744bfc962797c79e7ff475b26fc10cc9785a45f08d`) adds
+`modelTwoTube_center` and `modelTwoTube_center_interior`: the two-tube model family is anchored
+and its center lies in the tube and in the interior of the derived disc, a concrete non-vacuity
+check of the family-to-anchored bridge.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125653Z/` (326 owned declarations,
+standard three axioms, zero diagnostics).
