@@ -58,3 +58,30 @@ Then:
 
 All the analytic content is proved; what remains is the two point-form statements and the final
 `refine` with the five conjuncts.
+
+## Update (round 161): the consolidated core is proved; one analytic step remains
+
+`TopCellShellCore.lean` (receipt `DS-025-CORE`, commit `68cf06f1`) now contains the entire analytic
+content in one audited module: 40 audited declarations, standard three axioms, no sorry.  It includes
+the outer **point forms** (`compression_outer_fixed` and its norm and scalar form), so both obligations
+listed above are discharged.
+
+The one remaining analytic step is the **shell radius choice**, which the contract's own route
+describes: since `c '' sphere 0 1 = lowerTrace ⊆ V` and `V` is open, `c ⁻¹' V` is an open
+neighbourhood of the compact sphere, so
+
+```lean
+obtain ⟨δ, hδ, hδsub⟩ := (isCompact_sphere (0 : E4) 1).exists_cthickening_subset_open
+  (hV.preimage hc) hsphere
+```
+
+gives a `δ > 0` with the `δ`-thickening of the sphere inside `c ⁻¹' V`; then any `a` with
+`1 - δ/2 ≤ a < 1` (and `ρ < a`, possible since `ρ < 1/2`) satisfies
+`c '' {a ≤ ‖·‖ ≤ 1} ⊆ V`, because every `x` with `1 - δ/2 ≤ ‖x‖ ≤ 1` is within `δ` of the unit
+sphere (the radial projection `(‖x‖⁻¹) • x`), hence in the thickening.  The remaining Lean work is the
+`dist x ((‖x‖⁻¹) • x) < δ` computation and the `cthickening` membership via
+`mem_cthickening_iff` / `infEDist_le_dist`.
+
+With that radius, the five contract conjuncts assemble as described above; `H`'s outer fixing gives
+`O := c '' {y | b < ‖y‖}`, and the shell inclusion is
+`compression_outer_norm`/`compression_symm_norm_gt` plus `c '' {a ≤ ‖·‖ ≤ 1} ⊆ V`.
