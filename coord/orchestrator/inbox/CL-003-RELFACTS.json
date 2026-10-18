@@ -1,0 +1,38 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-RELFACTS",
+  "owner": "claude",
+  "candidate_sha": "7e36dbeab49c6dbdcf309184e5824354a22be543",
+  "base_sha": "22a3228c889b62c365b51254da9662eb0ab839b9",
+  "contract": {
+    "theorem_statement": "variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]\n\n/-- Fact 7.1 with relative control (compact `Y`). -/\ntheorem NearHomeomorphismRel.comp [CompactSpace Y] {f : X → Y} {g : Y → Z} {A : Set X}\n    (hg : NearHomeomorphismRel g (f '' A)) (hf : NearHomeomorphismRel f A) :\n    NearHomeomorphismRel (g ∘ f) A\n\n/-- Fact 7.2 with relative control (compact `Y`). -/\ntheorem nearHomeomorphismRel_of_comp_eq [CompactSpace Y] {p : X → Y} {q : X → Z} {r : Y → Z}\n    {A : Set X} (hr : Continuous r) (hq : q = r ∘ p) (hp : NearHomeomorphismRel p A)\n    (hqn : NearHomeomorphismRel q A) : NearHomeomorphismRel r (p '' A)\n",
+    "mathematical_source": "Freedman 1982 §7 pp. 421-422 (Fact 7.1, Fact 7.2 with the proof q' ∘ p'⁻¹), Corollary 7.1 (p. 421), §8 Stages 1-4 and Theorem 7.4 Addenda C/E where the three-stage factoring is combined with relative control ('approximations may be taken to be the identity on …'). Compact constant-ε form with the agreement form of relative control (NearHomeomorphismRel of CL-003-RELATIVE); A = ∅ recovers the canonical NearHomeomorphism.comp and CL-003-RELATIVE's Fact 7.2. X need not be compact.",
+    "dependencies": [
+      "CL-003-RELATIVE"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-RELFACTS/",
+      "coord/tasks/CL-003-RELFACTS.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeFacts.lean",
+        "sha256": "dce97f1e82827d3d9c1e52ed51b2a53dcc0758d17cfcf49f6b3351283e5a56e7"
+      },
+      {
+        "path": "coord/milestones/CL-003-RELFACTS/20261018T080248Z/AllOwned.lean",
+        "sha256": "1479f72e8a5840d1196f719d2a19de0d6baa2261ec6d992ad96a940f5161a2c5"
+      }
+    ]
+  }
+}
