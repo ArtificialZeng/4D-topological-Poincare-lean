@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Family re-charting compiled.**  `RayTubeChart.rechart`: composing the chart with a model
+homeomorphism that preserves the closed half-space and fixes the center gives another
+`RayTubeChart` with the same tube and center; `RayTubeChartFamily.rechart` does this per chart,
+with the disjointness and local finiteness transferring.  This is the interface for the
+producer's per-chart model-side corrections (collar/transition adjustments) while keeping the
+family structure.
+
 **Bent multi-tube instance compiled.**  `modelTwoTubeBentFamily` (for `k ≥ 1`): a two-tube
 family with a **genuinely bent** ray in the first tube (the two-bend shear chart) and the
 mirrored straight chart in the second (`{x₁ ≤ -1}`), with both p. 309 conclusions

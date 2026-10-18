@@ -2064,6 +2064,59 @@ theorem modelTwoTubeBent_companion (k : ℕ) [NeZero k] :
         (⋃ i, ((modelTwoTubeBentFamily k).chart i).toTubeChart.D) :=
   (modelTwoTubeBentFamily k).toHomeomorphismCompanion
 
+/-- **Re-chart a tube by a model-side correction**: composing the chart with a model
+homeomorphism that preserves the closed half-space and fixes the center gives another
+`RayTubeChart` with the same tube and center. -/
+noncomputable def RayTubeChart.rechart (C : RayTubeChart M k)
+    (h : (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hH : h '' HalfSpace k = HalfSpace k) (hc : h (1, 0) = (1, 0)) :
+    RayTubeChart M k where
+  U := C.U
+  hUopen := C.hUopen
+  φ := C.φ.trans h
+  T := C.T
+  hTU := C.hTU
+  hTclosed := C.hTclosed
+  hT := by
+    intro x
+    have hx : C.φ ⟨x.1, C.hTU x.2⟩ ∈ HalfSpace k := C.hT x
+    have himg : h (C.φ ⟨x.1, C.hTU x.2⟩) ∈ h '' HalfSpace k := Set.mem_image_of_mem h hx
+    rwa [hH] at himg
+  hcov := by
+    intro y hy
+    have hpre : h ⁻¹' HalfSpace k = HalfSpace k := by
+      ext x
+      constructor
+      · intro hx
+        have hx' : h x ∈ h '' HalfSpace k := by rw [hH]; exact hx
+        obtain ⟨z, hz, hzx⟩ := hx'
+        have : z = x := h.injective hzx
+        rwa [this] at hz
+      · intro hx
+        have hx' : h x ∈ h '' HalfSpace k := ⟨x, hx, rfl⟩
+        rwa [hH] at hx'
+    exact C.hcov y (by
+      have : C.φ y ∈ h ⁻¹' HalfSpace k := hy
+      rwa [hpre] at this)
+  p := C.p
+  hpU := C.hpU
+  hcenter := by
+    show h (C.φ ⟨C.p, C.hpU⟩) = (1, 0)
+    rw [C.hcenter, hc]
+
+/-- **Family-level re-charting**: applying per-chart model-side corrections (preserving the
+half-space and fixing the center) re-charts the whole family with the same tubes, so the
+disjointness and local finiteness transfer. -/
+noncomputable def RayTubeChartFamily.rechart (F : RayTubeChartFamily M k ι)
+    (h : ι → (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hH : ∀ i, h i '' HalfSpace k = HalfSpace k)
+    (hc : ∀ i, h i (1, 0) = (1, 0)) : RayTubeChartFamily M k ι where
+  chart := fun i => (F.chart i).rechart (h i) (hH i) (hc i)
+  hdisj := by
+    intro i j hij
+    exact F.hdisj i j hij
+  hlf := F.hlf
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
