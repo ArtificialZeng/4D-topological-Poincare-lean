@@ -1,0 +1,68 @@
+{
+  "tool": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "version_sha256": "469679dd8c6cec218a7a5e9a36c7a27decc968dacfe057ab3083f0ef43600dac"
+  },
+  "runs": [
+    {
+      "id": "reference-DS013-EndCenterControl",
+      "status": "PASS",
+      "exit": 0,
+      "command": "LEAN_PATH=<task>/objects:<bank>/objects <lean> -o objects/EndCenterControl.olean sources/EndCenterControl.lean",
+      "source": "sources/EndCenterControl.lean",
+      "source_sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b",
+      "source_byte_identical_to": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/ds013_end_center_control_peer/sources/EndCenterControl.lean",
+      "source_reference_sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b",
+      "output": "objects/EndCenterControl.olean",
+      "output_sha256": "814ca334780f7c383a94b50ed2f40e064b29b672f6a6e3de5f946c5f1f57e0d5",
+      "log": "logs/compile-EndCenterControl.log",
+      "log_sha256": "3fbffd0bf32cadcac0afc2d1cf1ec2979b8b3561f6467708c33216b645703e44",
+      "warnings": 4,
+      "errors_visible": 0
+    },
+    {
+      "id": "owned-OriginalPointEndData-round1",
+      "status": "FAIL_PRESERVED",
+      "exit": 1,
+      "command": "LEAN_PATH=<task>/objects:<bank>/objects <lean> -o objects/OriginalPointEndData.olean sources/OriginalPointEndData.lean",
+      "source": "sources/OriginalPointEndData.lean",
+      "source_sha256": "6971d8a9c7ad9a8f0186e66ca13a481817318aa6e453b5ee4669b74c990726c9",
+      "log": "logs/compile-OriginalPointEndData-round1.log",
+      "log_sha256": "ce2ce3dfcbbddc30c6b5c100919489cf70f6dcdfa07c80caa63866b5cb00e8af",
+      "warnings": 5,
+      "errors_visible": 3
+    },
+    {
+      "id": "owned-OriginalPointEndData-round2",
+      "status": "PASS",
+      "exit": 0,
+      "command": "LEAN_PATH=<task>/objects:<bank>/objects <lean> -o objects/OriginalPointEndData.olean sources/OriginalPointEndData.lean",
+      "source": "sources/OriginalPointEndData.lean",
+      "source_sha256": "6971d8a9c7ad9a8f0186e66ca13a481817318aa6e453b5ee4669b74c990726c9",
+      "output": "objects/OriginalPointEndData.olean",
+      "output_sha256": "a9f2c2829ac5b73c5aabb5f576b8e3d717aca5c38298a12bff82e270195a47f1",
+      "log": "logs/compile-OriginalPointEndData-round2.log",
+      "log_sha256": "0795710657d509c2a7fb7188a7c6e18ab45b48016e29d4f1f7ecf4057ab55d86",
+      "warnings": 9,
+      "errors_visible": 0
+    },
+    {
+      "id": "owned-audit",
+      "status": "PASS",
+      "exit": 0,
+      "command": "LEAN_PATH=<task>/objects:<bank>/objects <lean> sources/Audit.lean",
+      "source": "sources/Audit.lean",
+      "source_sha256": "dfff99842020ebcd8dafad1aba97d9fc2311147302a01fd60c0b75e484ed447a",
+      "output": "stdout census + #print axioms",
+      "log": "logs/audit-OriginalPointEndData.log",
+      "log_sha256": "78fddc2e716039950ac1362cb39b9b63fa24f47bea54db35253825ad8b1f48cd",
+      "warnings": 0,
+      "errors_visible": 0
+    }
+  ],
+  "lean_path_order": [
+    "/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-020-point-end-countability/objects",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/radial_family_joint_bank/fresh_gate_02/objects"
+  ]
+}
