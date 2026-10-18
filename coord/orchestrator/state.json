@@ -1580391,6 +1580391,13 @@
       "pure_proper_scoring_correction": true,
       "no_gui": true,
       "no_new_model_calls": true
+    },
+    {
+      "at": "2026-10-18T21:04:53.955160+00:00",
+      "kind": "ds026_bounded_task_published",
+      "packet_sha": "616467f483f91a3c78cf3e5649acbd180c81e8c7",
+      "claude_active_glue_preserved": true,
+      "deepseek_regular_total_map_correction": true
     }
   ],
   "milestones": [
@@ -1581226,7 +1581233,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-18T21:00:17.950261+00:00",
+  "updated_at": "2026-10-18T21:04:53.955166+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1584870,10 +1584877,11 @@
       "next_step": "Author-compiled terminal usable now; preserve exact original contract identity at consuming milestone. No repeat shell proof; next distinct task assigned by root.",
       "at": "2026-10-18T20:25:31.037516+00:00",
       "claim_commit": "abc2b84dd4cdbd1afa3b701cc40a60d4eb44c870",
-      "last_observed_commit": "d2ea71601c43beedff5a70d9035e561be16c8173",
+      "last_observed_commit": "95ead5b8ba8622ba735bb8a46aefe2753dfcf17c",
       "updated_at": "2026-10-18T21:00:17.949892+00:00",
       "proof_commit": "71be4ba955ca12bc3626d7279f736defa861f7a9",
-      "handoff_commit": "674ccabc77ee577979b5a73e01cb7f74a6c167e4"
+      "handoff_commit": "674ccabc77ee577979b5a73e01cb7f74a6c167e4",
+      "extra_consumer_note": "99ce9398 theorem valid for local-homeomorphic evaluation, but its claim to be the actual regular-family consumer is incorrect; real regularity is the parameter-preserving total map. Correction sent in DS026 packet."
     },
     "CLAUDE-LEVEL-TUBE-DESKTOP": {
       "owner": "claude",
@@ -1584883,17 +1584891,21 @@
       "worktree": "/Users/zeng/Lean4D-worktrees/claude",
       "branch": "agent/claude",
       "allowed_paths": [
-        "research/git_claude/shrinking/TubeCharts.lean"
+        "research/git_claude/shrinking/TubeCharts.lean",
+        "research/git_claude/shrinking/TubeGlue.lean"
       ],
       "task_ids": [],
       "obligation_key": "whitehead.original-level-loop.actual-tube-chart",
       "proof_accepted": false,
-      "observed_wip": false,
+      "observed_wip": true,
       "owner_claim_inferred": false,
       "last_observed_commit": "692c14caa9e8e9e04bf4f7667cba551eb6c847ac",
       "wip_observation": {
-        "bytes": 30651,
-        "mtime_local": "2026-10-19T04:24:35+08:00"
+        "path": "research/git_claude/shrinking/TubeGlue.lean",
+        "lines_observed": 200,
+        "sha256": "f0573b0c7df834249c8dc24ce02df6124e008bf3bb52b8baeac4808c2529b40b",
+        "at": "2026-10-18T21:04:53.954940+00:00",
+        "claim_or_completion_inferred": false
       },
       "reason": "Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.",
       "handoff": "coord/handoffs/TEAM-PROGRESS-20261019.md",
@@ -1584958,6 +1584970,31 @@
       "reason": "Approved bounded packet published in shared Git; actual author ACK pending. Preserve active Desktop WIP and prevent duplicate CLI.",
       "next_step": "Author checks current WIP, records Git ACK and proves exact assigned circle-parametrization terminal.",
       "at": "2026-10-18T21:00:17.950232+00:00"
+    },
+    "DS-026-DESKTOP": {
+      "id": "DS-026",
+      "owner": "deepseek",
+      "transport": "desktop-existing",
+      "state": "READY",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "DS-026"
+      ],
+      "allowed_paths": [
+        "research/git_deepseek/DS-026-top-cell-isotopy/"
+      ],
+      "obligation_key": "s2.actual-top-cell.relative-supported-ambient-isotopy",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
+      "branch": "agent/deepseek",
+      "packet_commit": "616467f483f91a3c78cf3e5649acbd180c81e8c7",
+      "packet": "coord/dispatch/deepseek-top-cell-isotopy/BRIEF.md",
+      "author_ack_received": false,
+      "worker_started_by_root": false,
+      "reason": "Root-approved exact continuation of completed DS025; reserved to existing DeepSeek, no duplicate CLI.",
+      "next_step": "ACK and prove actual joint forward/inverse isotopy fixing one whole trace neighborhood; preserve static endpoint.",
+      "at": "2026-10-18T21:04:53.942645+00:00"
     }
   },
   "recovery": {

@@ -21,3 +21,5 @@ PHE/same-W/end-control is already closed; the previous 90% double-counted
 smoothing/product work. Those two inputs remain open in their own modules.
 
 Full unconditional 4D topological Poincare formalization is incomplete.
+
+Next DeepSeek task is now DS026: actual relative ambient isotopy of the same shell move. Exact packet: coord/dispatch/deepseek-top-cell-isotopy/BRIEF.md. Author ACK pending. Claude has new active TubeGlue.lean WIP; preserve it and reconcile before the next parametrization task. No Claude GUI or duplicate writer was used.
