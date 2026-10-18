@@ -2566,3 +2566,14 @@ transverse displacement of the finite shear sequence is bounded by
 axis (usable to keep the bent axis inside a prescribed tube radius).  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124025Z/` (251 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 26 filed.
+
+## 118. Addendum 112 (round 114): generic tube-preserving chart transfer
+
+Proof commit **`443f114a`** (source SHA256 `8cdc3764...`) adds `halfHomeomorphOf` (restriction
+of a tube-preserving ambient model homeomorphism to the closed half-space) and
+`RegularRayChart.compHom`: any model homeomorphism preserving the closed half-space transfers a
+`RegularRayChart` to another one with the same tube and transformed ray.  This is the concrete
+shared interface for a geometric correction map supplied by another worker (Codex's corner or a
+future straightening); the finite-shear sequence is one instance.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124239Z/` (263 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 27 filed.
