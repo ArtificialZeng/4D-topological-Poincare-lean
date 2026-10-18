@@ -3344,3 +3344,11 @@ disjoint; the moved region is not annulus-confined; the innermost-collar hypothe
 nature).  Recorded the candidate routes (escaping supports with a general locally-finite
 composition lemma; direct limit of charts/homeomorphisms; reformulation with disjoint handles)
 and the boundary.  No new claim.
+
+## 194. Addendum 188 (round 187): locally-finite composition core compiled
+
+`Support.lean` (6 owned declarations, receipt `DS-006-SUPPORT/20261018T142959Z`, standard three
+axioms): the support, its symmetry under inversion, the classical pointwise composition, and its
+two pointwise characterizations (on a support = the corresponding homeomorphism; outside all
+supports = identity).  Filed the design for the remaining parts (finite-list agreement lemmas,
+continuity via local finiteness, the inverse, the homeomorphism package).
