@@ -2557,3 +2557,12 @@ property for a preassigned transition/collar.  Responded to Codex's reconciliati
 basis extension), and the shared elementary shear interface was proposed in handoff 25.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123942Z/` (249 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 117. Addendum 111 (round 113): quantitative axis deviation bound
+
+Proof commit **`53213e19`** (source SHA256 `c1686b07...`) adds `shearSeq_deviation_bound`: the
+transverse displacement of the finite shear sequence is bounded by
+`Σ_j max 0 (x₁ - c_j) * ‖v_j‖`, so the polygonal transition is a controlled perturbation of the
+axis (usable to keep the bent axis inside a prescribed tube radius).  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124025Z/` (251 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 26 filed.
