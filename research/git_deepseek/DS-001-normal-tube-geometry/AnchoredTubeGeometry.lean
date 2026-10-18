@@ -1124,6 +1124,87 @@ theorem relativeFramedTubeExtension_of_model
     have h := hFB ⟨y.1, Or.inr y.2⟩ y.2
     simpa [g'] using h
 
+/-- **The model ambient chart** (non-vacuity of `RegularRayChart`): the identity on
+`ℝ × ℝ^k`, tube the closed half-space, ray the axis, center `(1,0)`. -/
+noncomputable def modelRegularRayChart (k : ℕ) :
+    RegularRayChart (ℝ × EuclideanSpace ℝ (Fin k)) k where
+  ray := fun t => (1 + (t : ℝ), 0)
+  F := id
+  openEmbedding := Topology.IsOpenEmbedding.id
+  properHalf := by
+    rw [isProperMap_iff_isCompact_preimage]
+    refine ⟨continuous_subtype_val, ?_⟩
+    intro K hK
+    have hH : IsClosed (HalfSpace k) := isClosed_le continuous_const continuous_fst
+    have hcomp : IsCompact (K ∩ HalfSpace k) := hK.inter_right hH
+    have himg : ((fun x : ↥(K ∩ HalfSpace k) =>
+        (⟨x.1, x.2.2⟩ : ↥(HalfSpace k))) '' univ) = Subtype.val ⁻¹' K := by
+      ext x
+      constructor
+      · rintro ⟨y, -, rfl⟩
+        exact y.2.1
+      · intro hx
+        exact ⟨⟨x.1, ⟨hx, x.2⟩⟩, trivial, rfl⟩
+    change IsCompact (Subtype.val ⁻¹' K)
+    rw [← himg]
+    haveI := isCompact_iff_compactSpace.mp hcomp
+    exact isCompact_univ.image (Continuous.subtype_mk continuous_subtype_val (fun x => x.2.2))
+  axis := by
+    intro t ht
+    rfl
+
+/-- The axis ray family for the model instance. -/
+def modelRays (k : ℕ) : Unit → Set.Ici (0 : ℝ) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun _ t => (1 + (t : ℝ), 0)
+
+/-- **The reserved geometric hypothesis holds in the model case.** -/
+theorem modelRayStraighteningExists (k : ℕ) :
+    RayStraighteningExists (ℝ × EuclideanSpace ℝ (Fin k)) k Unit
+      (modelRays k) (fun _ => univ) := by
+  intro i
+  exact ⟨modelRegularRayChart k, rfl, fun _ _ => Set.mem_univ _⟩
+
+/-- **End-to-end non-vacuity**: the conditional producer instantiates in the model case and
+yields a `RayTubeChartFamily` with its tube inside the (universal) corridor. -/
+theorem modelRayTubeChartFamily (k : ℕ) :
+    ∃ F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit,
+      ∀ i, (F.chart i).T ⊆ (fun _ => univ : Unit → Set (ℝ × EuclideanSpace ℝ (Fin k))) i := by
+  refine produce_rayTubeChartFamily (modelRays k) (fun _ => univ) ?_ ?_ (modelRayStraighteningExists k)
+  · intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  · intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+
+/-- **End-to-end model instance of the push-off conclusion**: the conditional producer's
+push-off isotopy exists in the model case `M = ℝ × ℝ^k`. -/
+theorem model_p309_pushoff (k : ℕ) :
+    ∃ (F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit)
+      (Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k))),
+      (∀ i, (F.chart i).T ⊆ (fun _ => univ : Unit → Set (ℝ × EuclideanSpace ℝ (Fin k))) i) ∧
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (F.chart i).toTubeChart.D) := by
+  refine produce_p309_pushoff (modelRays k) (fun _ => univ) ?_ ?_ (modelRayStraighteningExists k)
+  · intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  · intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+
+/-- **End-to-end model instance of the companion conclusion**. -/
+theorem model_p309_companion (k : ℕ) :
+    ∃ (F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit)
+      (Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)), ℝ × EuclideanSpace ℝ (Fin k))),
+      (∀ i, (F.chart i).T ⊆ (fun _ => univ : Unit → Set (ℝ × EuclideanSpace ℝ (Fin k))) i) ∧
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (F.chart i).toTubeChart.D))
+        (⋃ i, (F.chart i).toTubeChart.D) := by
+  refine produce_p309_companion (modelRays k) (fun _ => univ) ?_ ?_ (modelRayStraighteningExists k)
+  · intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  · intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

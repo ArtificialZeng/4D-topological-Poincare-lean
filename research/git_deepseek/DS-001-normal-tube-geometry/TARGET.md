@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**End-to-end model instance compiled (non-vacuity of the whole chain).**  In the model case
+`M = ℝ × ℝ^k`, the identity ambient chart with the axis ray is a `RegularRayChart`; the
+reserved hypothesis `RayStraighteningExists` holds; the conditional producer yields a
+`RayTubeChartFamily`; and both p.309 conclusions (`model_p309_pushoff`,
+`model_p309_companion`) are instantiated.  So the conditional chain
+(regular ray chart ⇒ straightening ⇒ family ⇒ consumers) is non-vacuous end-to-end, while the
+geometric existence in the general case remains the open `RayStraighteningExists`.
+
 **Ambient-model specialization compiled.**  `relativeFramedTubeExtension_of_model`: for
 consecutive compact model pieces `K₀, A ⊆ ℝ × ℝ^k` with compact union, continuous injective
 pieces agreeing on the attachment overlap and collision-free extend to one closed embedding of
