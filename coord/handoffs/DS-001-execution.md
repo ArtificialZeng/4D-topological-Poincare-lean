@@ -2843,3 +2843,14 @@ by injectivity, local finiteness by `LocallyFinite.image_homeomorph`).  This clo
 family-level loop for the producer's ambient corrections.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133317Z/` (336 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 142. Addendum 136 (round 138): engulfing producer integrated with the tube machinery
+
+Extended `CollarExtension.lean` (merged-farm environment, my scope's oleans symlinked in) with
+`exists_engulfing_extended_ray_chart`: for a `RegularRayChart`, an ambient chart identification
+`E⁴ ≃ₜ ℝ × ℝ³`, and a closed collar `C ⊆ r.tube`, the protected-polyhedron engulfing producer
+yields an ambient homeomorphism `H` fixing `C` pointwise and an extended regular ray chart
+`r.ambientExtend H` whose tube `H '' r.tube` still contains `C`.  This is the relative-extension
+step of the normal-tube producer, compiled (conditional on the explicit Newman hypothesis, no
+axiom).  Receipt `coord/milestones/DS-001-ENGULFING/20261018T133427Z/` (2 owned declarations,
+standard three axioms).

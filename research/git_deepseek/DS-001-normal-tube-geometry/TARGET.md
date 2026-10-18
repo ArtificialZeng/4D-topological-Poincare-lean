@@ -89,6 +89,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Engulfing producer integrated (external file).**  In
+`research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean` (compiled against the
+merged-farm environment), `exists_engulfing_extended_ray_chart` uses the repository's
+protected-polyhedron engulfing producer to obtain an ambient homeomorphism `H` fixing a closed
+collar `C ⊆ r.tube` pointwise and an extended regular ray chart `r.ambientExtend H` whose tube
+still contains `C` — the relative-extension step of the normal-tube producer, compiled
+(conditional on the explicit Newman hypothesis; no axiom).
+
 **Family-level ambient transfer compiled.**  `exists_family_rechartAmbient_of_regular`:
 conjugating a family of regular ray charts by **one** ambient homeomorphism gives a
 `RayTubeChartFamily` whose tubes are the images of the original tubes (disjointness by

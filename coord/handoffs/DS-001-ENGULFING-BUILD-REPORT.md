@@ -152,3 +152,23 @@ modules is not feasible here (and the pinned Mathlib is deliberately incomplete)
 * So the engulfing route is available for the relative-extension step **modulo the Newman
   input**, which the pinned environment cannot supply.  The DS-001 formal layer is unchanged
   (326 declarations) and the geometric gap remains `RayStraighteningExists`.
+
+## Integration compiled: engulfing producer → extended regular ray chart
+
+With my scope's oleans symlinked into the merged farm (`AnchoredTubeGeometry`,
+`TubeAssembly`, `DS003CorridorsReview`), `CollarExtension.lean` now compiles **two** audited
+declarations:
+
+1. `exists_collar_fixing_chart_extension` (earlier) — engulfing `H` fixing `C` composes with an
+   ambient chart to an open embedding agreeing on `j ⁻¹' C`.
+2. **`exists_engulfing_extended_ray_chart`** — for a `RegularRayChart r`, an ambient chart
+   identification `e : E⁴ ≃ₜ ℝ × ℝ³`, and a closed collar `C ⊆ r.tube` inside an open `U`, the
+   engulfing producer gives an ambient homeomorphism `H` fixing `C` pointwise and an extended
+   regular ray chart `r.ambientExtend H` whose tube `H '' r.tube` **still contains `C`**.
+
+This is the **relative-extension step of the normal-tube producer, compiled**: fix the incoming
+collar, extend the chart's tube through the engulfing producer, and keep the collar inside the
+tube.  It is conditional on the Newman input `hnewman` (explicit hypothesis, no axiom), which the
+pinned environment cannot supply (see above).  Receipt
+`coord/milestones/DS-001-ENGULFING/20261018T133427Z/` (2 owned declarations, standard three
+axioms).
