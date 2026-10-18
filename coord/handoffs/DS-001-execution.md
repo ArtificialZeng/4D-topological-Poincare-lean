@@ -3245,3 +3245,14 @@ countable assembly iterates.  DS-005 frozen; no acceptance claimed.
 with all three conclusions — inner collar fixed, **both** targets in the doubly grown tube, and
 the moved set's closure compact.  Support via `closure_union` + `Homeomorph.preimage_closure` +
 proper-map preimage.  The n-step induction follows the same pattern.
+
+## 183. Addendum 177 (round 176): DS-005 accepted at L2
+
+`coord/tasks/DS-005-CONTRACTIBLE-CELL-ENGULFING.md` reads **scoped L2 accepted** after
+independent Codex semantic/kernel review and fresh integration 4/all40 (proof `804ecf4f`,
+concrete `9e60041b`, peer `11aa9a15`; provenance
+`coord/milestones/DS-005-CONTRACTIBLE-CELL-ENGULFING/L2_ACCEPTED.json`), and
+`CX-DS005-EDGE-FIXTURE` is `REVIEW_COMPLETE` crediting all proof to DeepSeek.  Recorded in
+`coord/handoffs/DS-005-L2-ACCEPTANCE-RECORD.md` and the roadmap.  DS-005 sources are now frozen;
+DS-006 continues (growth, non-vacuity, two-step containment/strengthened).  The original theorem
+remains incomplete; no claim beyond the scoped L2 acceptance.

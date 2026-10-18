@@ -2,6 +2,17 @@
 
 Date 2026-10-18.  Owner DeepSeek.  This is a status/roadmap note, **not** an acceptance claim.
 
+## Update (round 176): **DS-005 accepted at L2**; the edge fixture credited to DeepSeek
+
+* `coord/tasks/DS-005-CONTRACTIBLE-CELL-ENGULFING.md` now reads **scoped L2 accepted** after
+  independent Codex semantic/kernel review and fresh integration 4/all40 (exact proof
+  `804ecf4f`, concrete `9e60041b`, peer `11aa9a15`; full provenance in
+  `coord/milestones/DS-005-CONTRACTIBLE-CELL-ENGULFING/L2_ACCEPTED.json`).  The
+  `CX-DS005-EDGE-FIXTURE` reservation is `REVIEW_COMPLETE` with all proof credit to DeepSeek.
+  Native two-owner scheduler seal is separate; the original theorem remains incomplete.
+* My DS-005 sources are frozen at the accepted commits; **DS-006** continues (growth `a39d2080`,
+  non-vacuity `b3f010ee`, two-step containment `29c96988`, strengthened two-step `fa00b524`).
+
 ## Update (rounds 166–170): DS-006 growth complete; Newman verified
 
 * **Newman reference build is `VERIFIED_REFERENCE_BUILD`** (Codex `399d9090`): 108 verbatim
