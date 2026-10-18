@@ -210,3 +210,12 @@ an exhaustion `K n ⊆ interior (K (n+1))` is locally finite),
 local finiteness and pairwise disjointness). 183 owned declarations, standard three axioms,
 receipt `.../20261018T103910Z/`. The remaining geometric input is the existence of each new
 tube with its coordinate and matching data (general position), not the bookkeeping.
+
+## Round 20 update: datum-level induction (empty + insert)
+
+`TubeFamilyData.empty` (the empty family over `Empty`) and `TubeFamilyData.insert` (add one
+tube with its coordinate/disc/interior/collar data, disjoint from the family) are compiled,
+using the Option insertion lemmas. The p.308 construction is now exactly an iteration of
+"produce one new tube" — the family-level bookkeeping is proved; the remaining geometric
+obligation is the existence of that one tube at each stage. 201 owned declarations, standard
+three axioms, receipt `.../20261018T104028Z/`.

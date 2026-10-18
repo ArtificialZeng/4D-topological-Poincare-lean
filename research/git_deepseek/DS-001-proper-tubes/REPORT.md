@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Datum-level induction (commit `PLACEHOLDER6`).** The p. 308 induction is now formalized at the
+contract level: `TubeFamilyData.empty` is the base case (the empty family over `Empty`), and
+`TubeFamilyData.insert` adds one tube with its own coordinate, disc, interior and collar data,
+disjoint from the family, using the Option insertion lemmas. So the construction reduces to a
+single geometric obligation: **at each stage, produce one new tube** (closed, disjoint from
+the current family and from the exhaustion set, with the half-space coordinate and matching
+data). The family-level bookkeeping is proved. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104028Z/` (201 owned declarations, same axiom
+result).
+
 **Producer-side bookkeeping for the inductive construction (commit `e14e60a8`).** Three lemmas
 formalize the mechanism by which Lashof p. 308's induction achieves local finiteness:
 `locallyFinite_of_avoids_exhaustion` (if the n-th tube avoids the n-th member of an exhaustion

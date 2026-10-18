@@ -2172,6 +2172,70 @@ lemma pairwiseDisjoint_option_insert
   · exact (hs i).symm
   · exact hdisj i j (fun h => hij (congrArg some h))
 
+/-- **The inductive step of the p. 308 construction at the datum level.**  Given a tube datum
+and one more tube with its own coordinate, disc, interior and collar data, disjoint from the
+family, the enlarged family is again a tube datum.  The only remaining geometric obligation is
+the existence of that one new tube at each stage. -/
+noncomputable def TubeFamilyData.insert
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (data : TubeFamilyData M k ι)
+    (T₀ D₀ : Set M) (hclosed₀ : IsClosed T₀) (hDsub₀ : D₀ ⊆ T₀)
+    (e₀ : T₀ ≃ₜ ↥(HalfSpace k))
+    (hdisc₀ : e₀ '' (Subtype.val ⁻¹' D₀) = modelDisc k)
+    (hint₀ : InteriorMatching e₀)
+    (hfront₀ : ∀ y : T₀, (y : M) ∈ frontier T₀ →
+      ((e₀ y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
+    (hdisj₀ : ∀ i, Disjoint T₀ (data.T i)) :
+    TubeFamilyData M k (Option ι) where
+  T := fun i => match i with | none => T₀ | some j => data.T j
+  D := fun i => match i with | none => D₀ | some j => data.D j
+  hclosed := by
+    intro i
+    cases i with
+    | none => exact hclosed₀
+    | some j => exact data.hclosed j
+  hdisj := by
+    intro i j hij
+    exact pairwiseDisjoint_option_insert (f := data.T) data.hdisj hdisj₀ i j hij
+  hlf := locallyFinite_option_insert data.hlf T₀
+  hDsub := by
+    intro i
+    cases i with
+    | none => exact hDsub₀
+    | some j => exact data.hDsub j
+  e := fun i => match i with | none => e₀ | some j => data.e j
+  hdisc := by
+    intro i
+    cases i with
+    | none => exact hdisc₀
+    | some j => exact data.hdisc j
+  hint := by
+    intro i
+    cases i with
+    | none => exact hint₀
+    | some j => exact data.hint j
+  hfront := by
+    intro i
+    cases i with
+    | none => exact hfront₀
+    | some j => exact data.hfront j
+
+/-- The empty tube datum (the base case of the p. 308 induction). -/
+noncomputable def TubeFamilyData.empty (M : Type*) [TopologicalSpace M] (k : ℕ) :
+    TubeFamilyData M k Empty where
+  T := fun i => nomatch i
+  D := fun i => nomatch i
+  hclosed := fun i => nomatch i
+  hdisj := fun i => nomatch i
+  hlf := by
+    intro _
+    exact ⟨univ, Filter.univ_mem, Set.toFinite _⟩
+  hDsub := fun i => nomatch i
+  e := fun i => nomatch i
+  hdisc := fun i => nomatch i
+  hint := fun i => nomatch i
+  hfront := fun i => nomatch i
+
 end Conjugation
 
 end LashofTubeAssembly
