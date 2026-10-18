@@ -92,3 +92,25 @@ Whole-old-tube inclusion, support confinement to a specified corridor, prescribe
 preservation, disjoint tube families, countable proper escape, and the original Poincaré
 theorem.  The finite-n generalization is deliberately **not** attempted before this passes
 review (per the contract); the current finite statement is the retained-new-target two-step.
+
+## Exact compiled statements (my own `#check` against the frozen bank)
+
+```
+exists_one_step_growth :
+  IsCompact C → C ⊆ r.F '' {q | 0 < q.1} →
+  ∀ (j : E4 → M), IsOpenEmbedding j →
+  ∀ (K : SimplicialComplex ℝ E4), K.faces.Finite → (∀ s ∈ K.faces, s.card ≤ 2) →
+  ∃ H, (∀ x ∈ C, H x = x) ∧ j '' K.space ⊆ (r.ambientExtend H).F '' {q | 0 < q.1}
+    ∧ IsCompact (closure {x | H x ≠ x})
+
+exists_retained_new_target_growth :
+  IsCompact C → C ⊆ r.F '' {q | 0 < q.1} →
+  ∀ (j₁ j₂ : E4 → M), IsOpenEmbedding j₁ → IsOpenEmbedding j₂ →
+  ∀ (K₁ K₂ : SimplicialComplex ℝ E4), K₁.faces.Finite → (∀ s ∈ K₁.faces, s.card ≤ 2) →
+  K₂.faces.Finite → (∀ s ∈ K₂.faces, s.card ≤ 2) →
+  ∃ H, (∀ x ∈ C, H x = x) ∧ j₁ '' K₁.space ∪ j₂ '' K₂.space ⊆
+    (r.ambientExtend H).F '' {q | 0 < q.1} ∧ IsCompact (closure {x | H x ≠ x})
+```
+
+Exactly the contract: no premise places either target in `C` or the old tube; no `H`/fitted open
+cell input; no `A₂ ⊆ C₁` premise; conclusions in the **new positive half-space image**.

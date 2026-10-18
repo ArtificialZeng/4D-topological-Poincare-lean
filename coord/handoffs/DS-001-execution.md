@@ -3372,3 +3372,12 @@ non-vacuity deriving `H ≠ id` (1) — full chain 6 declarations, standard thre
 `DS-007-FULL/20261018T143626Z`.  The corrected understanding: DS-005 + `expu_range` give the
 interior conclusion directly, which is what makes the genuine enlargement work.  Proof record:
 `coord/handoffs/DS-007-PROOF-RECORD.md`.  No acceptance claimed; DS-006 frozen.
+
+## 197. Addendum 191 (round 190): DS-007 exact compiled statements recorded
+
+Added my `#check` verbatim types of `exists_one_step_growth` and
+`exists_retained_new_target_growth` to `DS-007-PROOF-RECORD.md` as reviewer evidence: the
+hypotheses are exactly hC, hCint, the two open embeddings, and the two finite dimension-≤-1
+complexes; the conclusions land in the new positive half-space image; no target-in-C/old-tube,
+no H/fitted-cell, no A₂ ⊆ C₁ premise.  Registry shows DS-007 READY; the finite-n generalization
+waits for its review (per contract).
