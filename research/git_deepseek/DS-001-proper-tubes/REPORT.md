@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Bump push homeomorphism (commit `PLACEHOLDER27`).**  The bump push is now a homeomorphism, not only
+**Bump push homeomorphism (commit `61975b68`).**  The bump push is now a homeomorphism, not only
 an open embedding: `bumpF_surjective` (IVT on `[1/4, 2]`), `bumpF_bijective`,
 `bumpPush_bijective`, `bumpPush_mem_halfSpace_iff` (the half-space is preserved exactly),
 `bumpFHomeomorph : ℝ ≃ₜ ℝ` (via `StrictMono.orderIsoOfSurjective` and

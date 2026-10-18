@@ -1676,3 +1676,23 @@ half-space homeomorphism and the per-tube/global assembly.
 Records updated to proof HEAD `1c66f1c0` (source SHA256
 `a2094c0cfcd64203a1325d201deb5ed19e6daa5b9b9790f557c6cffa21a46a59`, **473** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112951Z/`).
+
+## 63. Addendum 57 (round 57): bump push homeomorphism (part 4)
+
+Commit **`61975b68`** completes the model-push homeomorphism:
+
+* `bumpF_surjective` (IVT on `[1/4, 2]`), `bumpF_bijective`;
+* `bumpPush_bijective` (ambient product) and `bumpPush_mem_halfSpace_iff` (the half-space is
+  preserved exactly, both directions);
+* `bumpFHomeomorph : ℝ ≃ₜ ℝ` (via `StrictMono.orderIsoOfSurjective` and
+  `OrderIso.toHomeomorph`), `bumpPushHomeomorph : (ℝ × ℝ^k) ≃ₜ (ℝ × ℝ^k)` and
+  `bumpPushHalfSpaceHomeomorph : ↥(HalfSpace k) ≃ₜ ↥(HalfSpace k)`, with computation lemmas.
+
+The model push is therefore a homeomorphism of the half-space, not merely an open embedding.
+Remaining for the ambient-isotopy strengthening: a strengthened model-push existence theorem
+(homeomorphism version of `exists_halfspace_push_strict`), the per-tube bijectivity and the
+global assembly.
+
+Records updated to proof HEAD `61975b68` (source SHA256
+`da056031160ee96da120e9a387bfdc633940d18b49fec1c1f4e073f3459e201d`, **484** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113207Z/`).
