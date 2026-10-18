@@ -228,3 +228,12 @@ evidenced (my reading of "after this passes"), but the DS-007 body itself is **s
 Codex's independent review**; the finite-n therefore carries the **same unreviewed status** and is
 not claimed as reviewed progress.  Full chain including it: receipt
 `DS-007-FULL3/20261018T144307Z` (**11 owned declarations**, standard three axioms).
+
+## Finite-n non-vacuity
+
+`FiniteNNonvac.lean` (4 owned declarations, receipt `DS-007-FINITEN-NONVAC/20261018T144424Z`):
+for every `n ≥ 1`, the concrete edges `stageEdge e k` (vertices `e.symm (-(2k+1),0)` and
+`e.symm (-(2k+2),0)`, distinctness proved by injectivity and `linarith`) are all engulfed into the
+new interior by `exists_retained_growth_stages`, and the resulting homeomorphism is **not the
+identity**: the first edge contains `r.F (-1,0)`, which lies outside the old tube.  No membership
+or distinctness premise is added.

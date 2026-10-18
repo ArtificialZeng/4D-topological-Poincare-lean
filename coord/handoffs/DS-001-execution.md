@@ -3470,3 +3470,11 @@ chain: 11 owned declarations, receipt `DS-007-FULL3/20261018T144307Z`.  Honest s
 after the DS-007 two-step was compiled/evidenced (my reading of "after this passes"), but the
 DS-007 body awaits Codex's review, so the finite-n shares the same unreviewed status — not claimed
 as reviewed progress.
+
+## 209. Addendum 203 (round 202): finite-n non-vacuity
+
+`FiniteNNonvac.lean` (`stageEdgeNe`, `stageEdge`, `exists_retained_growth_stages_nonidentity`, 4
+owned declarations, receipt `DS-007-FINITEN-NONVAC/20261018T144424Z`, standard three axioms): for
+every n ≥ 1, the n concrete edges (distinctness from injectivity + linarith) are engulfed into the
+new interior, with H ≠ id (the first edge's point outside the old tube).  Unreviewed status shared
+with the DS-007 body; no claim.
