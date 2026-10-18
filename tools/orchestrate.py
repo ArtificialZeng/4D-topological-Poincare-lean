@@ -11,6 +11,8 @@ def status_summary(state):
           'Original Poincare theorem complete: false', 'Workers:']
     for name,worker in state.get('workers',{}).items():
         rows.append(f"  {name}: {worker.get('status','UNKNOWN')} — {worker.get('reason','')}")
+    for job in state.get('jobs',{}).values():
+        rows.append(f"  {job.get('worker_slot',job.get('agent','?'))}: {job.get('task','?')} ({job.get('kind','?')})")
     rows.append('Tasks:')
     for ident,task in state.get('tasks',{}).items():
         rows.append(f"  {ident}: {task.get('state','UNKNOWN')} ({task.get('owner','?')})")
