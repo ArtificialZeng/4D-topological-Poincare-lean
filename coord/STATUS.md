@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T08:04:00.110407+00:00
+Updated: 2026-10-18T08:09:53.997952+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,8 +10,8 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003-DEFSEQ |
-| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CL-003-RELNULL |
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | CL-004-FLATSHRINK |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
@@ -39,12 +39,12 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-004-STARCELL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-RELATIVE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003-DEFSEQ | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
-| CL-003-RELNULL | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-DEFSEQ | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-003-RELNULL | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 | CL-004-FLATSHRINK | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-RELFACTS | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 3. Milestones: 12.
+Active jobs: 1. Milestones: 12.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -78,4 +78,4 @@ External reservation CX104-HORN-PAIR: AWAITING_HANDOFF — Independent disjoint 
 External reservation CX104-GENERIC-INDEX-ONE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
 External reservation CX104-ZERO-HANDLE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
 External reservation CX104-HORN-HANDLE-TRANSPORT: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
-- None.
+- B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.

@@ -601766,8 +601766,8 @@
     "CL-003-DEFSEQ": {
       "id": "CL-003-DEFSEQ",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "variable {X : Type*} [TopologicalSpace X]\n\n/-- In a compact Hausdorff space, \"lying in the same connected component\" is a closed relation. -/\ntheorem isClosed_sameComponent [CompactSpace X] [T2Space X] :\n    IsClosed {p : X × X | p.2 ∈ connectedComponent p.1}\n\ntheorem isClosed_sameComponentIn [CompactSpace X] [T2Space X] {K : Set X} (hK : IsClosed K) :\n    IsClosed {p : X × X | p.1 ∈ K ∧ p.2 ∈ connectedComponentIn K p.1}\n\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X]\n\ntheorem small_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x) :\n    ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ntheorem definingSequenceData_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x)\n    (hsub : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x)\n    (hsing : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x) : DefiningSequenceData π T\n",
       "mathematical_source": "Freedman 1982 §7 pp. 423-424 (Theorem 7.4 Addenda A/B/D: the nondegenerate elements are the components of ⋂ T_i, T_{i+1} ⊆ interior T_i). The lemma is the standard quantitative consequence used when 'the BSC applies': for a nested sequence of closed subsets of a compact metric space whose component-intersections lie in fibres of π, the π-images of the components of T_i become uniformly small. Proof by compactness and the closedness of the same-component relation in compact Hausdorff spaces (components = intersections of clopen sets). Compact metric setting. Consumer: nearHomeomorphism_of_definingSequence (CL-003-RELNULL) via definingSequenceData_of_nested; the geometric input ShrinksInside for solid tori remains unproved.",
       "dependencies": [
@@ -601790,7 +601790,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T08:09:51.636365+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T08:09:52.788962+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "cdd2e34b0670701d09ab5c81be8ba13710492dd13e2dcc7bd932fc96b1d229bc",
         "source_sha256": {
@@ -601815,12 +601828,27 @@
         "inbox_blob": "68b09c11762ec94c9ef1a48279c463e0111ea9cb",
         "receipt_key": "ec6278f2413d9658c5c2d725c1765b7dea864f77ac92a6438e2aca50e600691d"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "82adfe5445e8c5b2edac563f7bdbb065f2a6bf43",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact four-theorem specification. Using git show, verified the contract digest and all five submitted source hashes; unchanged dependencies match their registered candidate commits. The clopen characterization correctly proves closedness of the component relation, and the compact-subtype image argument correctly handles closed subsets. The two-subsequence argument preserves both coordinates, transfers component membership to every fixed stage by nesting, and contradicts the positive distance bound using hfib and continuity. No hidden surjectivity, target compactness, or local connectedness is required. The constructor supplies exactly DefiningSequenceData, retaining hsub and hsing explicitly. Its hypotheses are consistent, including connected compact X with constant π and T_i=X. Independently checked Freedman pp. 423–424 against the immutable local source: this is a faithful compact quantitative consequence; the bridge from components of the intersection to hfib is not formalized here. Geometric ShrinksInside and the full noncompact Addenda remain unproved. CL-003-RELNULL remains SUBMITTED. Fresh Lean and transitive-axiom acceptance remain separate orchestrator gates; author compilation was not treated as peer acceptance. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-DEFSEQ-review-eb5c6b9978",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T08:09:52.788892+00:00",
+      "auto_unblock": true
     },
     "CL-003-RELNULL": {
       "id": "CL-003-RELNULL",
       "owner": "claude",
-      "state": "SUBMITTED",
+      "state": "NEEDS_HUMAN",
       "spec_approved": false,
       "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- Lemma 7.1's conclusion for the fibre over `y`, with the shrinking homeomorphism fixing `A`. -/\ndef FibreLocallyShrinkableRel (π : X → Y) (y : Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\ntheorem shrinkableRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hsurj : Function.Surjective π) (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : NearHomeomorphismRel π A\n\nstructure DefiningSequenceData (π : X → Y) (T : ℕ → Set X) : Prop where\n  fibre_subset : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x\n  singleton_of_notMem : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x\n  small : ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ndef ShrinksInside (T : ℕ → Set X) (A : Set X) : Prop :=\n  ∀ i, ∀ ε : ℝ, 0 < ε → ∃ j, ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧ (∀ x, x ∉ T i → h x = x) ∧\n    (∀ x ∈ T i, h x ∈ connectedComponentIn (T i) x) ∧\n    ∀ x ∈ T j, ∀ x' ∈ connectedComponentIn (T j) x, dist (h x) (h x') < ε\n\ntheorem shrinkableRel_of_definingSequence {π : X → Y} {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_definingSequence [CompactSpace X] [CompactSpace Y] {π : X → Y}\n    (hπ : Continuous π) (hsurj : Function.Surjective π) {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : NearHomeomorphismRel π A\n",
       "mathematical_source": "Freedman 1982 §7-§8: p. 427 (proof of Lemma 8.1: shrinking homeomorphisms of Theorem 7.4 Addendum D chosen to be the identity on d and near ∂d, then the Addendum to Theorem 7.1); pp. 423-424 (Theorem 7.4 Addenda A, B, D: nondegenerate elements are the components of ⋂ T_i, 'T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'). Compact constant-ε forms. The relative countable-null theorem repeats CL-003-NULL's induction with homeomorphisms fixing A. DefiningSequenceData records only what the 'BSC applies' step uses (no nestedness/closedness assumed; 'small' is the quantitative content of 'components of ⋂ T_i are the elements', its derivation from compactness is a separate lemma). The geometric input ShrinksInside (homotopy implies isotopy for circles in 4-manifolds, for solid tori) is NOT proved. Consumers: Lemma 8.1; Theorem 7.4 Addenda B/D and §8 Step 1 once the solid-torus shrinking input exists.",
@@ -601846,7 +601874,14 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "NEEDS_HUMAN",
+          "reason": "Major theorem specification challenged by peer",
+          "at": "2026-10-18T08:09:51.638810+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "6c630a9a5e528d436e8df0f999bcffd1158d3150c60d8d9099d0582c583339a2",
         "source_sha256": {
@@ -601873,7 +601908,8 @@
         "inbox_blob": "f80063912b40df88c3ddbb851f437a82b6873805",
         "receipt_key": "43e19a9a25dfe61186af53978ed69168c4445bd5f9c52ca7a198f9272ebfa20b"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Major theorem specification challenged by peer",
+      "updated_at": "2026-10-18T08:09:51.638802+00:00"
     },
     "CL-004-FLATSHRINK": {
       "id": "CL-004-FLATSHRINK",
@@ -602004,36 +602040,6 @@
     }
   },
   "jobs": {
-    "CL-003-DEFSEQ-review-eb5c6b9978": {
-      "id": "CL-003-DEFSEQ-review-eb5c6b9978",
-      "task": "CL-003-DEFSEQ",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-DEFSEQ-review-eb5c6b9978",
-      "created": "2026-10-18T08:02:19.456677+00:00",
-      "candidate_sha": "82adfe5445e8c5b2edac563f7bdbb065f2a6bf43",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792311799.5066948,
-      "pid": 54131
-    },
-    "CL-003-RELNULL-review-2e66bdf1d5": {
-      "id": "CL-003-RELNULL-review-2e66bdf1d5",
-      "task": "CL-003-RELNULL",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-2",
-      "worker_branch": "auto/codex-2",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-RELNULL-review-2e66bdf1d5",
-      "created": "2026-10-18T08:02:22.510556+00:00",
-      "candidate_sha": "7ec98c1cd2259e79fc3662f9d1d01f32935b6591",
-      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
-      "deadline": 1792311802.577186,
-      "pid": 54153
-    },
     "CL-004-FLATSHRINK-review-95b78a6f06": {
       "id": "CL-004-FLATSHRINK-review-95b78a6f06",
       "task": "CL-004-FLATSHRINK",
@@ -603413,6 +603419,21 @@
       "proof_sha": "d7f388660f75e37149611e5bcb1cfbe5636b5f1e",
       "internal_review_sha": "c5e9891327016cb23158d14aad31fac45f4abc7c",
       "full_original_complete": false
+    },
+    {
+      "at": "2026-10-18T08:09:51.638479+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-DEFSEQ",
+      "job": "CL-003-DEFSEQ-review-eb5c6b9978"
+    },
+    {
+      "at": "2026-10-18T08:09:51.638859+00:00",
+      "kind": "human_escalation",
+      "id": "fd157f3b859f0405",
+      "category": "B",
+      "subject": "CL-003-RELNULL",
+      "detail": "All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.",
+      "status": "OPEN"
     }
   ],
   "milestones": [
@@ -603734,6 +603755,14 @@
       "status": "RESOLVED",
       "resolution": "Fresh Max OAuth tools-disabled firstParty probes now PASS for fable 5.1 and opus 5.5; migration still gated.",
       "resolved_at": "2026-10-18T04:50:58.452387+00:00"
+    },
+    {
+      "id": "fd157f3b859f0405",
+      "category": "B",
+      "subject": "CL-003-RELNULL",
+      "detail": "All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.",
+      "at": "2026-10-18T08:09:51.638859+00:00",
+      "status": "OPEN"
     }
   ],
   "enabled": true,
@@ -603743,7 +603772,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T08:03:59.250498+00:00",
+  "updated_at": "2026-10-18T08:09:52.788977+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
