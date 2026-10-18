@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:27:48.898890+00:00
+Updated: 2026-10-18T07:27:49.730033+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -13,7 +13,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
-| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | CX101-CLOSED-PACKAGE |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 
-Active jobs: 0. Milestones: 9.
+Active jobs: 1. Milestones: 9.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
