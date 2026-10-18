@@ -112,3 +112,107 @@ The 143-declaration snapshot need not be re-reviewed beyond the interface compat
 This guide does not claim peer acceptance, does not claim the geometric producer, and does not
 claim the original theorem. The companion is an additional deliverable, not a replacement for
 the reviewed push-off chain.
+
+---
+
+# New scope addendum: `DS-001-NORMAL-TUBE-GEOMETRY` (267 declarations)
+
+The consumer body (`TubeAssembly.lean`, 547 declarations, frozen at `e4c73edc`) is **not**
+extended by this scope.  The new scope is a separate source
+`research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean` (267 owned
+declarations, author-checked, pending peer review), compiled against the frozen consumer
+snapshot and the pinned caches.  Read it by layers:
+
+## A. Object level (tube data and the consumer contracts)
+
+* `RayTubeChart` (open chart domain, chart to `ℝ × ℝ^k`, closed half-space preimage tube,
+  center normalized to `(1,0)`) and `RayTubeChartFamily` (charts + disjoint tubes + local
+  finiteness), with `toFlatChartFamily`, `toAnchoredFlatChartFamily`, `toChartFamilyData`,
+  `toTubeChart`, the center lemmas (`center_mem_tube`, `center_mem_D`, `center_mem_interior_D`)
+  and both consumers (`toGlobalIsotopy`, `toHomeomorphismCompanion`).
+* `RegularRayChart`: ambient open embedding `F`, **proper** half-restriction, axis condition;
+  derives `chartDomain_open`, `tube_closed` (via `IsProperMap.isClosedMap`), `chartHomeomorph`,
+  `center`, `center_eq_ray_zero`, `chartHomeomorph_center`, and `toRayTubeChart`.
+* Transfers: `RegularRayChart.compHom` (model-side tube-preserving homeomorphism) and
+  `RegularRayChart.targetHom` (ambient homeomorphism fixing the tube); `halfHomeomorphOf`.
+
+## B. Assembly and gluing
+
+* `exists_closedEmbedding_paste` (compact closed-cover pasting), `relativeFramedTubeExtension`
+  (abstract interface) and `relativeFramedTubeExtension_of_model` (compact model pieces in
+  `ℝ × ℝ^k`).
+* `CoherentOpenStages` + `assemble` (countable assembly to one open embedding).
+* `homeomorph_of_locallyFinite_cover_glue` is **derived from** the repository's existing
+  `Homeomorph.liftClosedCover` (not reproved); the two-piece exact-overlap statement is kept as
+  the consumer-facing specialization for the cap-cover extension.
+* `protected_chart_extension` / `protected_chart_extension_image` (the elementary consumer step
+  of the protected-polyhedron engulfing producer).
+
+## C. Closedness and properness
+
+* `tube_closed_of_locallyFinite_shells` (compact shells with locally finite images ⇒ closed
+  tube; the annular-shell caveat is respected).
+* `CompactEscape` + `isProperMap_of_compactEscape` (escape ⇒ properness, given T2 +
+  compactly coherent target — automatic for manifolds).
+* `RegularRayChart.tube_closed` (properness route).
+
+## D. Conditional producer and the reserved gap
+
+* `RayStraighteningExists M k ι rays C` — a `Prop`, the **explicit hypothesis** for the
+  geometric gap (no axiom, no typeclass instance).
+* `produce_rayTubeChartFamily`, `produce_p309_pushoff`, `produce_p309_companion`.
+* `exists_corridor_controlled_tube_family` / `tubeFamily_disjoint_and_locallyFinite_of_corridors`
+  (DS-003 corridors discharge the disjointness and local finiteness fields).
+
+## E. Model instances (non-vacuity)
+
+* Straight axis: `modelRegularRayChart`, `modelRayStraighteningExists`,
+  `modelRayTubeChartFamily`, `model_p309_pushoff`, `model_p309_companion`.
+* Bent ray (`k ≥ 1`): `modelBentRayChart` (same half-space tube, genuinely polygonal ray),
+  `modelBentRayChart_tube`, `modelBentRayStraighteningExists`, `modelBentRayTubeChartFamily`.
+* Compact pasting non-vacuity: the `Bool` example in the source.
+
+## F. Transition/collar family (model side; agreed division with Codex's corner work)
+
+* `positiveShear` / `positiveShearAt` (buffered), their inverses/homeomorphisms, the fixed
+  negative half-space, the group law (`positiveShear_zero/comp/ne_self_of_pos`), the buffered
+  collar (`positiveShearAt_fixes_le`), and the tube preservation `positiveShearAt_preserves_tube`.
+* `shearSeq` (safe `Nat.rec` definition; the equation-compiler version generated
+  `_unsafe_rec` and was rejected by the audit — see handoff 22), `shearSeqHomeomorph`,
+  `shearSeqHalfHomeomorph`, `shearSeq_apply` (closed form / polygonal axis), deviation bound
+  `shearSeq_deviation_bound` / `shearSeq_deviation_lt`, collar/center
+  (`shearSeq_fixes_collar`, `shearSeq_fixes_collar_one`, `shearSeqChart_center`,
+  `shearSeqChart_fixes_collar`), the polygonal chart `shearSeqChart` with `shearSeqChart_tube`
+  and `shearSeqChart_ray_apply` (explicit model point of the ray).
+
+## Verification (exact)
+
+```
+python3 tools/lean_check.py --task DS-001-NORMAL-TUBE-GEOMETRY \
+  --environment coord/handoffs/DS-001-normal-tube-environment.json \
+  research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean
+```
+
+Expected: exit 0, 267 owned declarations, axioms exactly `propext, Classical.choice,
+Quot.sound`, zero diagnostics.  Receipts: `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/`
+(stamps `20261018T115428Z` … `20261018T124727Z`).  Independent reviews already filed:
+`DS-001-DS003-REVIEW.md`, `DS-001-CX-CORNER-REVIEW.md`, `DS-001-CL003-MOVETOOLS-REVIEW.md`.
+
+## Review order and boundaries
+
+1. Frozen consumer body (`3f3d9628`) — already reviewed; do not re-derive.
+2. Object interfaces (A) — check the center/disc normalization and the tube field ordering.
+3. Assembly/gluing (B) — the reuse of `Homeomorph.liftClosedCover` is deliberate; the compact
+   pasting is the only new gluing.
+4. Closedness/properness (C) — both routes are independent; the shell route assumes the
+   local finiteness of shell images (not produced here).
+5. Conditional producer (D) — the **only** open mathematical input is `RayStraighteningExists`;
+   confirm it is an explicit hypothesis and that nothing else is assumed.
+6. Model instances (E) — confirm non-vacuity for straight and bent rays.
+7. Transition family (F) — model-side; Codex's corner work is separate and reconciled
+   (`DS-001-CX-corner-work-split.md`).
+
+**Not in this scope**: the general tube construction around a new arbitrary locally flat ray of
+`M` (the geometric producer), the engulfing build (the `Engulfing/` subtree is source-only and
+not built in the pinned cache), the original theorem.  These remain open and are not implied by
+the 267 declarations.
