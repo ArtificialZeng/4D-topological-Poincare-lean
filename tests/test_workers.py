@@ -1,0 +1,199 @@
+"""Local-only adapter tests. No Codex/Claude model completion is requested."""
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+from tools.proof_orchestrator import workers
+
+
+def record(stdout="", stderr="", code=0):
+    streams = {}
+    for name, text in (("stdout", stdout), ("stderr", stderr)):
+        data = text.encode()
+        streams[name] = {"bytes": len(data), "saved": len(data), "first": data, "tail": data}
+    return {"exit_code": code, "duration": 0.01, "timed_out": False,
+            "killed_process_group": False, "streams": streams}
+
+
+class CapabilityTests(unittest.TestCase):
+    @mock.patch.object(workers.shutil, "which", return_value="/local/codex")
+    @mock.patch.object(workers, "_execute")
+    def test_codex_subscription_does_not_prove_model_or_quota(self, execute, _which):
+        execute.side_effect = [record("usage"), record(stderr="Logged in using ChatGPT")]
+        value = workers.capability_probe("codex", {})
+        self.assertTrue(value["available"])
+        self.assertEqual(value["auth_method"], "chatgpt")
+        self.assertEqual(value["subscription"], "authenticated_unverified")
+        self.assertTrue(value["model_probe_required"])
+        self.assertEqual([c.args[0][1:] for c in execute.call_args_list],
+                         [["--help"], ["login", "status"]])
+
+    @mock.patch.object(workers.shutil, "which", return_value="/local/claude")
+    @mock.patch.object(workers, "_execute")
+    def test_claude_cached_subscription_and_identity_redaction(self, execute, _which):
+        execute.side_effect = [record("help"), record(json.dumps({
+            "loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty",
+            "subscriptionType": "max", "email": "private@example.invalid", "token": "secret"}))]
+        value = workers.capability_probe("claude", {})
+        self.assertTrue(value["available"])
+        self.assertEqual(value["subscription"], "max")
+        self.assertNotIn("private", json.dumps(value))
+        self.assertNotIn("secret", json.dumps(value))
+
+    @mock.patch.object(workers.shutil, "which", return_value="/local/cli")
+    @mock.patch.object(workers, "_execute")
+    def test_api_auth_and_unknown_plan_pause(self, execute, _which):
+        execute.side_effect = [record("help"), record("Logged in using an API key: sk-redacted")]
+        self.assertFalse(workers.capability_probe("codex", {})["available"])
+        execute.side_effect = [record("help"), record(json.dumps({
+            "loggedIn": True, "authMethod": "claude.ai", "subscriptionType": None}))]
+        self.assertFalse(workers.capability_probe("claude", {})["available"])
+
+    @mock.patch.object(workers.shutil, "which", return_value=None)
+    def test_missing_cli(self, _which):
+        self.assertEqual(workers.capability_probe("claude", {})["reason"], "cli_not_found")
+
+
+class CommandTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.prompt = self.root / "prompt.txt"
+        self.prompt.write_text("Prove the allocated lemma; do not use GUI.")
+
+    def command(self, agent, mode="proof", **extra):
+        spec = {"model": "gpt-example" if agent == "codex" else "fable", "worktree": str(self.root)}
+        spec.update(extra)
+        return workers.build_command(agent, {"agents": {agent: spec}}, self.prompt,
+                                     self.root / "answer.json", mode)
+
+    def test_codex_sandbox_explicit_model_json_and_prompt_literal(self):
+        for mode, sandbox in (("proof", "workspace-write"), ("review", "read-only")):
+            cmd = self.command("codex", mode)
+            self.assertIn("--json", cmd)
+            self.assertEqual(cmd[cmd.index("--sandbox") + 1], sandbox)
+            self.assertEqual(cmd[cmd.index("--model") + 1], "gpt-example")
+            self.assertEqual(cmd[-2], "--")
+            self.assertEqual(cmd[-1], self.prompt.read_text())
+            self.assertIn("--ignore-user-config", cmd)
+        cmd = self.command("codex", "diagnostic", reasoning_effort="max")
+        self.assertEqual(cmd[cmd.index("--sandbox") + 1], "read-only")
+        self.assertIn('model_reasoning_effort="max"', cmd)
+
+    def test_claude_fable_dontask_granular_tools_no_bypass(self):
+        cmd = self.command("claude")
+        self.assertIn("-p", cmd)
+        self.assertEqual(cmd[cmd.index("--permission-mode") + 1], "dontAsk")
+        self.assertEqual(cmd[cmd.index("--model") + 1], "fable")
+        self.assertIn("--no-chrome", cmd)
+        self.assertFalse(set(cmd) & workers._FORBIDDEN_FLAGS)
+        rules = cmd[cmd.index("--allowedTools") + 1]
+        self.assertIn("Edit(//", rules)
+        self.assertNotIn("Bash(*)", rules)
+        self.assertIn("Bash(git add *)", rules)
+        self.assertIn("Bash(git commit *)", rules)
+        self.assertIn("Bash(git push *)", cmd[cmd.index("--disallowedTools") + 1])
+        self.assertNotIn("Edit", self.command("claude", "review")[
+            self.command("claude", "review").index("--tools") + 1])
+
+    def test_reject_unrestricted_permissions_model_fallback_and_empty_prompt(self):
+        for rules in (["Bash"], ["Bash(*)"], ["Edit"], ["*"]):
+            with self.assertRaises(ValueError):
+                self.command("claude", allowed_tools=rules)
+        with self.assertRaises(ValueError):
+            self.command("claude", model="another-model")
+        with self.assertRaises(ValueError):
+            self.command("codex", model="")
+        self.prompt.write_text("")
+        with self.assertRaises(ValueError):
+            self.command("codex")
+
+
+class ProcessTests(unittest.TestCase):
+    def run_python(self, code, timeout=5, env=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        return workers.run_bounded([sys.executable, "-c", code], tmp.name,
+                                   Path(tmp.name) / "logs", timeout, env)
+
+    def test_success_and_environment_keys_removed(self):
+        value = self.run_python(
+            "import os,json;print(json.dumps({k:os.environ.get(k) for k in "
+            "['OPENAI_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','KEEP_ME']}))",
+            env={"OPENAI_API_KEY": "secret1", "ANTHROPIC_API_KEY": "secret2",
+                 "ANTHROPIC_AUTH_TOKEN": "secret3", "KEEP_ME": "yes"})
+        self.assertEqual(value["classification"], "success")
+        data = json.loads(Path(value["stdout_path"]).read_text())
+        self.assertIsNone(data["OPENAI_API_KEY"])
+        self.assertIsNone(data["ANTHROPIC_API_KEY"])
+        self.assertIsNone(data["ANTHROPIC_AUTH_TOKEN"])
+        self.assertEqual(data["KEEP_ME"], "yes")
+
+    def test_both_streams_are_drained_and_logs_bounded(self):
+        with mock.patch.object(workers, "MAX_OUTPUT_BYTES", 4096):
+            value = self.run_python("import os;os.write(1,b'x'*200000);os.write(2,b'y'*200000)")
+        self.assertEqual(value["classification"], "success")
+        self.assertEqual(Path(value["stdout_path"]).stat().st_size, 4096)
+        self.assertEqual(Path(value["stderr_path"]).stat().st_size, 4096)
+        self.assertEqual(value["stdout_bytes"], 200000)
+        self.assertTrue(value["stderr_truncated"])
+
+    def test_timeout_kills_process_group_including_child(self):
+        code = ("import subprocess,sys,time; "
+                "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);"
+                "print(p.pid,flush=True);time.sleep(60)")
+        value = self.run_python(code, timeout=0.25)
+        self.assertEqual(value["classification"], "timeout")
+        self.assertTrue(value["killed_process_group"])
+        self.assertLess(value["duration"], 3)
+        child = int(Path(value["stdout_path"]).read_text().strip())
+        # A killed child may briefly be a zombie awaiting its OS reaper; it
+        # must not still be executing. ps is read-only and works on macOS/Linux.
+        import subprocess
+        status = subprocess.run(["ps", "-o", "stat=", "-p", str(child)],
+                                capture_output=True, text=True).stdout.strip()
+        self.assertTrue(not status or status.startswith("Z"), status)
+
+    def test_nonzero_and_structured_error_never_fake_success(self):
+        self.assertEqual(self.run_python("import sys;sys.exit(2)")["classification"], "cli_error")
+        self.assertEqual(self.run_python(
+            'print(\'{"type":"result","is_error":true,"result":"usage limit reached"}\')'
+        )["classification"], "quota_exhausted")
+        self.assertEqual(self.run_python(
+            'import sys;print("Requested model unavailable",file=sys.stderr);sys.exit(1)'
+        )["classification"], "model_unavailable")
+        self.assertEqual(self.run_python(
+            'print("A proof may discuss quota without being an API error")'
+        )["classification"], "success")
+        self.assertEqual(self.run_python(
+            'print(\'{"type":"error","message":"retry transport"}\');'
+            'print(\'{"type":"turn.completed"}\')'
+        )["classification"], "success")
+        self.assertEqual(self.run_python(
+            'print(\'{"type":"error","message":"retry transport"}\');'
+            'print(\'{"type":"turn.failed","error":"quota"}\')'
+        )["classification"], "quota_exhausted")
+
+    def test_preserve_existing_logs_and_reject_bypass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            workers.run_bounded([sys.executable, "-c", "pass"], tmp, p / "log", 2)
+            with self.assertRaises(FileExistsError):
+                workers.run_bounded([sys.executable, "-c", "pass"], tmp, p / "log", 2)
+            for flag in workers._FORBIDDEN_FLAGS:
+                with self.assertRaises(ValueError):
+                    workers.run_bounded(["codex", flag], tmp, p / "x", 2)
+            for arg in ("--sandbox=danger-full-access", "--permission-mode=bypassPermissions"):
+                with self.assertRaises(ValueError):
+                    workers.run_bounded(["codex", arg], tmp, p / "x", 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
