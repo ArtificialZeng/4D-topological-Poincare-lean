@@ -81659,7 +81659,7 @@
     "RECOVERY-PULLBACK": {
       "id": "RECOVERY-PULLBACK",
       "owner": "claude",
-      "state": "BLOCKED",
+      "state": "SUBMITTED",
       "spec_approved": true,
       "dependencies": [],
       "theorem_statement": "Canonical RegularFamily pullback along arbitrary continuous r, definitionally f.along r; exact pullback_eval and AgreeNear preservation as in the hash-bound contract. No added parameter assumptions.",
@@ -81671,12 +81671,13 @@
         "coord/handoffs/RECOVERY-PULLBACK.md"
       ],
       "sources": [
-        "research/cli_recovery/parameter_pullback/CanonicalParameterPullback.lean"
+        "research/cli_recovery/parameter_pullback/CanonicalParameterPullback.lean",
+        "coord/milestones/RECOVERY-PULLBACK/20261018T045202Z/AllOwned.lean"
       ],
       "contract": "coord/tasks/RECOVERY-PULLBACK.md",
       "contract_sha256": "4ec15d82559ec1a03ab5af9e143efb8b6b836dda263eae03e50fd095874616c0",
       "milestone_level": "L1",
-      "next_step": "Worker could not complete exact contract",
+      "next_step": "Committed proof submitted for opposite-agent semantic review",
       "attempts": {},
       "history": [
         {
@@ -81696,9 +81697,17 @@
           "to": "BLOCKED",
           "reason": "Worker could not complete exact contract",
           "at": "2026-10-18T04:52:55.921974+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Committed proof submitted for opposite-agent semantic review",
+          "at": "2026-10-18T04:55:14.288390+00:00"
         }
       ],
-      "updated_at": "2026-10-18T04:52:55.921383+00:00"
+      "updated_at": "2026-10-18T04:55:14.288371+00:00",
+      "candidate_sha": "4ab1d7eed7e157b008d4bf826742e43f7a72bd95",
+      "base_sha": "fad51c91caa7e8816499caec89e4f34512e0c52d"
     },
     "CL-003": {
       "id": "CL-003",
@@ -82108,6 +82117,18 @@
       "owner": "claude",
       "task": "CL-003",
       "reason": "existing task is not an unclaimed BLOCKED placeholder"
+    },
+    {
+      "at": "2026-10-18T04:55:14.266109+00:00",
+      "kind": "result_envelope_recovered_without_model_call",
+      "task": "RECOVERY-PULLBACK",
+      "job": "RECOVERY-PULLBACK-proof-48d247fe96"
+    },
+    {
+      "at": "2026-10-18T04:55:14.288406+00:00",
+      "kind": "job_completed",
+      "task": "RECOVERY-PULLBACK",
+      "job": "RECOVERY-PULLBACK-proof-48d247fe96"
     }
   ],
   "milestones": [
@@ -82185,7 +82206,7 @@
       "claude": 1
     }
   },
-  "updated_at": "2026-10-18T04:55:07.660208+00:00",
+  "updated_at": "2026-10-18T04:55:14.288426+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
