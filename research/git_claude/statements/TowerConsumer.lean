@@ -22,9 +22,11 @@ Every proved Casson result of the library lives on explicit models (`FiniteKinkP
   a topological 2-handle in `N` inside it attached along the tower's root torus;
 * `handleThrough_of_modelTowerStandard` — the consumer form follows from the model target by transport;
 * `KinkyImmersion N` and `K0Statement N` — the K0 bridge (Freedman p. 377 "exercise", p. 393): a smooth
-  immersion of a neighbourhood of the unit disk into a smooth 4-manifold, with finitely many transverse
-  double points, has a closed neighbourhood which is a model kinky handle carrying the model core to the
-  immersion. Signs are not prescribed: the model determines them.
+  immersion of a neighbourhood of the unit disk into a Hausdorff orientable smooth 4-manifold, with
+  finitely many transverse double points and no triple points, has a closed neighbourhood which is a
+  model kinky handle carrying the model core (up to a reparametrization of the source disk) to the
+  immersion. Signs are not prescribed: the model determines them. `Orientable N` is the standard
+  oriented-atlas definition (Mathlib has none at the pinned version).
 
 Nothing here is proved beyond the transport lemma; `SixStageTarget T = ModelTowerStandard T 5` (for every
 `T`) is the convergence target proposed for the Casson branch (`Stage T 5` has six kinky-handle layers,
@@ -134,6 +136,24 @@ section K0
 variable (N : Type u) [TopologicalSpace N] [ChartedSpace Euclidean4 N]
   [IsManifold 𝓘(ℝ, Euclidean4) ∞ N]
 
+/-- Two charts are orientation-compatible: the transition map `e' ∘ e⁻¹` has positive Jacobian
+determinant at every point of its domain. -/
+def OrientationCompatible (e e' : OpenPartialHomeomorph N Euclidean4) : Prop :=
+  ∀ y ∈ (e.symm.trans e').source,
+    0 < LinearMap.det ((fderiv ℝ (⇑(e.symm.trans e')) y : Euclidean4 →L[ℝ] Euclidean4) :
+      Euclidean4 →ₗ[ℝ] Euclidean4)
+
+/-- `N` is orientable: it is covered by charts of the maximal smooth atlas which are pairwise
+orientation-compatible (an oriented atlas). The pinned Mathlib has no orientability notion for
+manifolds, so this standard definition is used here. Freedman's Theorem 10.1 (p. 438) takes the ambient
+4-manifold oriented; Codex's review of CL-005-STATEMENTS-2 showed that K0 fails without it (a
+non-orientable `ℝ⁴/⟨(a,b,c,d) ↦ (a+1,−b,c,d)⟩` carries an immersed disk whose double-point loop
+reverses orientation, while every model kinky handle is orientable). -/
+class Orientable : Prop where
+  exists_atlas : ∃ A : Set (OpenPartialHomeomorph N Euclidean4),
+    (∀ e ∈ A, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Euclidean4) ∞ N) ∧
+    (∀ x : N, ∃ e ∈ A, x ∈ e.source) ∧ ∀ e ∈ A, ∀ e' ∈ A, OrientationCompatible N e e'
+
 /-- The self-intersection pairs of `f` on the closed unit disk. -/
 def doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=
   {p | p.1 ∈ Metric.closedBall (0 : ℂ) 1 ∧ p.2 ∈ Metric.closedBall (0 : ℂ) 1 ∧ p.1 ≠ p.2 ∧ f p.1 = f p.2}
@@ -173,8 +193,11 @@ homeomorphism `ρ` of the source disk, and the open disk lying in the interior. 
 then the image of the model torus. The reparametrization `ρ` is necessary: the model core has its double
 points at fixed positions, so the earlier form with `ρ = id` was unsatisfiable (Codex's review of
 CL-005-STATEMENTS, example `f(x,y) = (x², x³ − x/4, y, xy)` with the single double fibre
-`{(−1/2,0), (1/2,0)}`). -/
-def K0Statement : Prop :=
+`{(−1/2,0), (1/2,0)}`). The ambient `N` must be Hausdorff and orientable (Codex's second review:
+`ℝ⁴` with a doubled origin satisfies every `KinkyImmersion` field for the flat disk through one origin
+but has no Hausdorff closed neighbourhood of it; the non-orientable example is recorded at
+`Orientable`). Freedman's Theorem 10.1 (p. 438) works in "an oriented 4-manifold". -/
+def K0Statement [T2Space N] [Orientable N] : Prop :=
   ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool)
     (ρ : Metric.closedBall (0 : ℂ) 1 ≃ₜ Metric.closedBall (0 : ℂ) 1)
     (H : FiniteKinkPlumbing.Space σ → N),
