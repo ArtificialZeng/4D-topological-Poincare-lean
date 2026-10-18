@@ -73,9 +73,16 @@ body; the anchoring constrains the discs, it does not change the consumer.
 
 * `DS-002` (worker 2): proper, locally flat, pairwise disjoint embedded rays with the same
   prescribed starts and locally finite whole images, in the original `M`; no global
-  smooth/PL atlas.
-* `DS-003` (worker 3): from a locally finite disjoint closed family, subordinate open
-  corridors with pairwise-disjoint **closures**.
+  smooth/PL atlas.  Partial progress only (finite-point avoidance in a convex chart domain).
+* `DS-003` (worker 3): **delivered** `exists_locallyFinite_disjoint_open_thickenings`
+  (proof `02315c86`, independently rebuilt by DS-001) — from a locally finite disjoint closed
+  family, open corridors with pairwise-disjoint **closures**, locally finite, subordinate to
+  prescribed neighborhoods.  Its interface to this scope is compiled:
+  `exists_corridor_controlled_tube_family` and
+  `tubeFamily_disjoint_and_locallyFinite_of_corridors` — any tube family chosen inside the
+  corridors automatically has the disjointness and local finiteness required by
+  `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
+  longer a gap; the remaining geometric input is the tube **charts**.
 
 **(c) New, this scope: the local-to-global tube theorem.**
 

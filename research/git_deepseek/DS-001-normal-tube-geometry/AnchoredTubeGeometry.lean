@@ -1,4 +1,5 @@
 import TubeAssembly
+import DS003CorridorsReview
 
 /-! # Anchored normal-tube geometry (DS-001, new scope)
 
@@ -453,6 +454,43 @@ theorem homeomorph_of_locallyFinite_cover_glue
   have hiso : IsHomeomorph Φ :=
     isHomeomorph_iff_continuous_isClosedMap_bijective.mpr ⟨hcont, hclosedmap, hinj, hsurj⟩
   exact ⟨hiso.homeomorph Φ, hΦ⟩
+
+/-- Any tube family chosen inside open corridors with pairwise disjoint closures inherits the
+disjointness and local finiteness required by `FlatChartFamily`.  This is how DS-003's corridor
+theorem discharges those two fields of the tube data in the producer pipeline. -/
+theorem tubeFamily_disjoint_and_locallyFinite_of_corridors
+    {M : Type*} [TopologicalSpace M] {ι : Type*}
+    (U T : ι → Set M) (hUlf : LocallyFinite U) (hTU : ∀ i, T i ⊆ U i)
+    (hUdisj : ∀ i j, i ≠ j → Disjoint (closure (U i)) (closure (U j))) :
+    (∀ i j, i ≠ j → Disjoint (T i) (T j)) ∧ LocallyFinite T := by
+  constructor
+  · intro i j hij
+    exact (hUdisj i j hij).mono (fun x hx => subset_closure (hTU i hx))
+      (fun x hx => subset_closure (hTU j hx))
+  · exact hUlf.subset hTU
+
+/-- **Corridor-controlled tube family.**  From an already disjoint locally finite closed family
+(the ray images) and prescribed open neighborhoods, DS-003 produces open corridors `U` with
+pairwise disjoint closures and local finiteness, and *any* family of tubes `T i ⊆ U i` then has
+the disjointness and local finiteness required by `FlatChartFamily`.  This is the exact
+interface between the DS-003 corridor producer and the DS-001 tube data; it does not supply
+the tube charts (that is the remaining geometric input). -/
+theorem exists_corridor_controlled_tube_family
+    {M : Type*} [TopologicalSpace M] [T2Space M] [ParacompactSpace M] {ι : Type*}
+    (S W : ι → Set M) (hS : ∀ i, IsClosed (S i)) (hLF : LocallyFinite S)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j))
+    (hW : ∀ i, IsOpen (W i)) (hSW : ∀ i, S i ⊆ W i) :
+    ∃ U : ι → Set M,
+      (∀ i, IsOpen (U i)) ∧ (∀ i, S i ⊆ U i) ∧
+      (∀ i, closure (U i) ⊆ W i) ∧
+      (∀ i j, i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧
+      LocallyFinite U ∧
+      ∀ T : ι → Set M, (∀ i, T i ⊆ U i) →
+        (∀ i j, i ≠ j → Disjoint (T i) (T j)) ∧ LocallyFinite T := by
+  obtain ⟨U, hUo, hSU, hUcl, hUdisj, hUlf⟩ :=
+    DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings S W hS hLF hdisj hW hSW
+  exact ⟨U, hUo, hSU, hUcl, hUdisj, hUlf,
+    fun T hTU => tubeFamily_disjoint_and_locallyFinite_of_corridors U T hUlf hTU hUdisj⟩
 
 end AnchoredFlatChartFamily
 
