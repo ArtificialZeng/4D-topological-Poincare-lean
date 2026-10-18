@@ -4392,6 +4392,26 @@ theorem FlatChartFamily.toHomeomorphismCompanion
         (⋃ i, (F.toChartFamilyData.toProducer.chart i).D) :=
   F.toChartFamilyData.toProducer.toHomeomorphismCompanion
 
+/-- The single slab disc is nonempty, so the companion's disjointness conclusion has content. -/
+lemma slabTubeData_D_nonempty (k : ℕ) : ((slabTubeData k).D ()).Nonempty := by
+  refine ⟨(-1, 0), ?_⟩
+  show ((-1 : ℝ) + 1) ^ 2 + ‖(0 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+  rw [norm_zero]
+  norm_num
+
+/-- The two-slab discs are nonempty (both of them). -/
+lemma twoSlabTubeData_D_nonempty (k : ℕ) :
+    ((twoSlabTubeData k).D false).Nonempty ∧ ((twoSlabTubeData k).D true).Nonempty := by
+  constructor
+  · refine ⟨(-1, 0), ?_⟩
+    show ((-1 : ℝ) + 1) ^ 2 + ‖(0 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+    rw [norm_zero]
+    norm_num
+  · refine ⟨(2, 0), ?_⟩
+    show ((2 : ℝ) - 2) ^ 2 + ‖(0 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+    rw [norm_zero]
+    norm_num
+
 end EuclideanGeometry
 
 end Conjugation
