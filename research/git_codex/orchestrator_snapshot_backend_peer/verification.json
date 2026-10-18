@@ -1,0 +1,102 @@
+{
+  "schema": "proof-orchestrator/snapshot-backend-independent-review/v1",
+  "status": "INDEPENDENT_SOFTWARE_REVIEW_PASS",
+  "revision": 2,
+  "created_utc": "2026-10-18T13:24:06.995994+00:00",
+  "scope": "Opt-in Git-blob snapshot v2 plus separate-index assembly; old v1 default unchanged",
+  "reviewer": "Codex internal independent backend-patch reviewer",
+  "opposite_claude_review": false,
+  "reviewer_authorship_disclosure": "Earlier unchanged audit-alias and worker-history-reuse components in same files; not author of this backend patch or its index-refresh fix.",
+  "sources": [
+    {
+      "bytes": 58041,
+      "path": "tools/proof_orchestrator/validation.py",
+      "sha256": "fb5067ae2e51ac1b606bbaa8699fbd474aea9936dc27e7c74ce1c42a1eb2740f"
+    },
+    {
+      "bytes": 62359,
+      "path": "tools/proof_orchestrator/core.py",
+      "sha256": "21874e12f29c472d589b2d2b91c8a8c492687fdfdca2b3494208fcf67d25212f"
+    },
+    {
+      "bytes": 21264,
+      "path": "tests/test_snapshot_backend.py",
+      "sha256": "11cfcfaeb1e976cd62d58b53b05946246b97e5d63519ebd84fe73e8d08e96b9b"
+    }
+  ],
+  "author_verification_sha256": "5747baee22c165b38191bfcbf584bd950d58075add5983230059ef0484eca38f",
+  "author_final_freeze_sha256": "4660820c22a08e3ad6cabe770f7d39c3d066e817745cabc13e4b5ad902942a9f",
+  "author_artifacts_verified": 26,
+  "independent_tests": {
+    "status": "PASS",
+    "tests": 87,
+    "skipped": 0,
+    "runs": [
+      {
+        "label": "independent-extra9",
+        "tests": 9,
+        "status": "PASS",
+        "skipped": 0,
+        "log": "evidence/independent-extra9.log",
+        "sha256": "caa067a2b84e81d8dca948c23af8614ec8592f6d774853c0b427432c97fb654b"
+      },
+      {
+        "label": "baseline-validation36",
+        "tests": 36,
+        "status": "PASS",
+        "skipped": 0,
+        "log": "evidence/baseline-validation36.log",
+        "sha256": "3bafa5ff24ecafef0893c24a5d5bebdf0baf075cb4f222656a81f1b54d419e61"
+      },
+      {
+        "label": "snapshot20",
+        "tests": 20,
+        "status": "PASS",
+        "skipped": 0,
+        "log": "evidence/snapshot20.log",
+        "sha256": "0fe81cb6e09fc9e1990bbd26238c685c8b291906311c2a2565b27d5c97106256"
+      },
+      {
+        "label": "core22",
+        "tests": 22,
+        "status": "PASS",
+        "skipped": 0,
+        "log": "evidence/core22.log",
+        "sha256": "52623dff757923d27e1d28d1b300031d2b4b283adbce27aad670dbc393598700"
+      }
+    ],
+    "source_hashes_before_after_equal": true,
+    "software_fixtures_not_mathematical_milestones": true
+  },
+  "author_full_suite_observed_not_rerun_whole_by_peer": {
+    "tests": 170,
+    "skipped": 0,
+    "exit_code": 0,
+    "log_sha256": "721ca649672ee32f66b7be0fbdda4f801e08aa032af5032fc43126eec4fe8242"
+  },
+  "semantic_blockers": [],
+  "resolved_findings": [
+    {
+      "id": "STATUS_REFRESHES_REAL_INDEX",
+      "old_validation_sha256": "1cf8a64bf9f5ac42203586a8389c5aec43828071ca4e7d674471e00a19207ee8",
+      "demonstrated_in_disposable_git": true,
+      "fixed_validation_sha256": "fb5067ae2e51ac1b606bbaa8699fbd474aea9936dc27e7c74ce1c42a1eb2740f",
+      "actual_independent_regression_passed": true,
+      "evidence": "INDEX_REFRESH_FINDING.md"
+    }
+  ],
+  "default_v1_preserved": true,
+  "native_all_owned_reader_and_parser_ast_unchanged": true,
+  "core_engine_acceptance_and_dispatch_ast_unchanged": true,
+  "actual_official_lean_software_fixtures_passed": true,
+  "native_source_fixtures_are_not_accepted_mathematical_tasks": true,
+  "deployed": false,
+  "live_config_state_or_git_refs_changed_by_reviewer": false,
+  "model_calls": 0,
+  "limits": [
+    "Process-boundary byte accounting, not hard OS quota or arbitrary-code sandbox.",
+    "Absolute accepted old caches are inherited; no full closure rebuild/hash recertification.",
+    "Manifest blob and retained candidate/evidence must remain available.",
+    "Root activation and meaningful actual-candidate/union gate remain separate."
+  ]
+}
