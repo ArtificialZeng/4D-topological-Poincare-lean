@@ -3211,3 +3211,11 @@ Grep across the DS-001, DS-005 and DS-006 sources for `sorry`/`admit`/`axiom`/`u
 axioms for every owned declaration (and the `_unsafe_rec` check).  Filed
 `coord/handoffs/DS-001-HYGIENE-AUDIT.md` as review evidence.  Declaration totals: DS-001 352;
 DS-005 36+1+1+1+4; DS-006 7+16; combined body 26 (receipt `20261018T141451Z`).
+
+## 179. Addendum 173 (round 172): explicit DS-006 axiom evidence
+
+My own `#print axioms` on the two DS-006 theorems reports exactly
+`propext, Classical.choice, Quot.sound`; the printed type of `exists_interior_tube_growth` is
+exactly the contract statement.  Recorded in `coord/handoffs/DS-006-TO-CODEX.md`.  (A two-step
+iteration draft was attempted and dropped before commit — the composition's support argument
+needs the proper-map preimage and union-image handling; not committed, not claimed.)

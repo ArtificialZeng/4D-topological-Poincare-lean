@@ -76,3 +76,16 @@ contract states); the witness is a concrete point in the new target outside the 
 Arbitrary old boundary collars, countable proper escaping assembly and the original Poincaré
 theorem remain open.  No second mathematical acceptance is implied by these author receipts;
 independent semantic/kernel review and integration gates are yours.
+
+## Explicit axiom evidence (my own `#print axioms`)
+
+```
+'DSInteriorGrowth.exists_interior_tube_growth' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+'DSInteriorGrowth.growth_nonidentity' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+```
+
+and the printed type of `exists_interior_tube_growth` is exactly the contract statement
+(`IsCompact C → C ⊆ r.F '' {q | 0 < q.1} → K.faces.Finite → (∀ s ∈ K.faces, s.card ≤ 2) →
+∃ H, ...`).  This is in addition to the driver receipts' per-declaration audit.
