@@ -30,3 +30,16 @@ actual Git blob at the candidate commit — for both tasks the remaining checks 
 `e21dcf8048658b2f9c2ac5994b554beb6b9217d3`, which is now in the envelope.  DS-009's candidate
 (`eb4ac68f40cc…`) was verified as the actual commit from the start.  This is recorded here so the
 error is not mistaken for a valid submission.
+
+## SHA-integrity audit (round 22)
+
+After the envelope fabrication was caught, every 40-hex token in my `coord/handoffs/DS-0*.md` /
+`DS-0*.json` files and both envelopes was checked with `git cat-file -e`.  **23 distinct tokens,
+21 are local Git objects; the 2 non-objects are expected upstream pins**:
+
+* `56a005855ea17e0b0958f73ec801ae140b0a1679` — the pinned **Mathlib** commit cited in
+  `DS-001-DS003-MATHLIB-NOTE.md` (not a project object);
+* `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` — the **Lean 4.35.0 toolchain** commit recorded in
+  `DS-010-PROOF-RECORD.md` from `lean --version` (not a project object).
+
+No other invalid SHAs; the corrected envelope candidate is a real commit.
