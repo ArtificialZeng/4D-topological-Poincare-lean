@@ -178,3 +178,41 @@ The earlier records of "residuals" in this handoff are superseded by this receip
 chain is now: `transportBMR` (the eight-field transport of the piece along the parameter
 identification, the `reindexBMR` pattern) → the pasting application → the time-reversal endpoint
 laws → the germ-level terminal.  Totals: **75 audited declarations in five receipts**.
+
+## Round 249 — corrected shape for the pasting's pieces
+
+The attempt to state `transportBMR` as a transport of the piece along the parameter identification
+is **not well-typed**: the rebuild `rebuildTotal : FamilyTotal ↥leftHalf → FamilyTotal (P × I)`
+has no total inverse, so a pasting representative over
+`pullback (FamilyBundle (P × I) M W) (leftBase W)` cannot be defined by transporting the piece's
+`toFun := R.toFun ∘ rebuild⁻¹`.
+
+The correct shape is a **direct definition with a parameter projection**: for
+`z : PullbackTotal (FamilyBundle (P × I) M W) (leftBase W)`,
+`z.val.2 : FamilyTotal (P × I) M W` carries the parameter tag `z.val.2.val.1.1 : P × I`; the
+piece's representative wants the `↥leftHalf` tag, obtained from the **same value** using the
+half-membership supplied by the base point `z.val.1 : ↥(leftHalf × W)` (its `.property`).  So
+
+```lean
+-- the projection of a full family total to the half-tagged one
+projectHalf (z : ↥(leftHalf × W) × FamilyTotal (P × I) M W) : FamilyTotal ↥leftHalf M W
+```
+
+with the pair rebuilt from `z.2.val.1.1.val`, `z.2.val.1.2` and the fibre pair `z.2.val.2`, and the
+pullback proof carried from `z.2.property`.  Then
+
+```lean
+R_left : BundleMapRepresentative (pullback (FamilyBundle (P × I) M W) (leftBase W)) η f_left
+  source := {z | projectHalf z ∈ R.source}
+  toFun  := fun z => R.toFun (projectHalf z)
+  …
+```
+
+which is the `reindexBMR` pattern with `projectHalf` in place of a base reindexing, and the
+`fibre_injective` proof reduces (as in `reindexBMR`) to `R.fibre_injective` at `sub a`.  This is
+the concrete next step; it was identified at the end of this session's budget.
+
+## Final tally
+
+**75 audited declarations in five receipts**, all standard three axioms, no sorry, all re-audited at
+the current head.  No mathematical obstruction.  No acceptance claimed.
