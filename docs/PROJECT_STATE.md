@@ -207,3 +207,11 @@ L2 `CX-EUCLIDEAN-POINT-EQUIVALENCE`, proof `2a52830632a6a007a3a130267b8f6c261fba
 ### General-target point comparison — 2026-10-18T22:13:29.174579+00:00
 
 L2 `CX-MANIFOLD-TARGET-POINT-EQUIVALENCE`, proof `46403fa87e6075e8daffe5907610507fbdd9d175`, integration `d9a5ab86c496602e69b17c79ad40a7a48140fb64`. Source E at {0}; target any ChartedSpace E Q. Actual zero-fibre local producer + quotient uniqueness/retraction/naturality + prior actual simplex contraction and formal Kan close genuine two-sided d-homotopy equivalence, official Lean4.35/std3. Generalizes the Euclidean-target subcase, not a second independent global dependency. Source-chart and full spatial cell/trace consumers remain; original theorem incomplete.
+
+## Verified general-source point and actual path-pasting update
+
+- Arbitrary source point differential equivalence: proof `1e8fab21`, integrated `72a9d0a1cde13d23a47c869d3ae1c6769de8282a`; original carriers, actual two-sided SSet homotopies. Codex chart constructions consume DeepSeek DS030 `ed8ed4ef`. This extends the prior source-E result; do not add its weight twice.
+- Actual formal path concatenation: proof `48e4c5e7`, integrated `e61e7874741eacba765eb8369d9e9e5e4a804336`; whole closed halves preserved, no compact P/closed X. Codex completes gluing using DeepSeek DS028/DS029.
+- Official Lean 4.35 and one scoped nonauthor semantic check passed, terminal axioms standard three. See the two new L2 records.
+- Claude concrete Whitehead defining-sequence data `cd036f85` and ramified design extension `8006ff3c` remain author-compiled candidates with explicit collapse/branch fibre hypotheses. Actual quotient task acknowledged `75668549`; not counted as supplied yet.
+- Full-cell/trace comparison, global S2, actual Casson/DET and W product remain unclosed; original topological Poincare formalization remains incomplete.
