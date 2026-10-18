@@ -3352,3 +3352,11 @@ axioms): the support, its symmetry under inversion, the classical pointwise comp
 two pointwise characterizations (on a support = the corresponding homeomorphism; outside all
 supports = identity).  Filed the design for the remaining parts (finite-list agreement lemmas,
 continuity via local finiteness, the inverse, the homeomorphism package).
+
+## 195. Addendum 189 (round 188): composition tail attempt recorded
+
+The full locally-finite composition lemma's tail (finite-list agreement, continuity, inverse,
+package) was attempted and removed before commit; the compiled core (6 declarations,
+`DS-006-SUPPORT/20261018T142959Z`) stands.  The precise remaining blockers are recorded in
+`DS-006-LOCALLY-FINITE-COMPOSITION.md` (LocallyFinite.congr name; the inverse-family membership
+transport; a leftover line).  No claim about the finished lemma.

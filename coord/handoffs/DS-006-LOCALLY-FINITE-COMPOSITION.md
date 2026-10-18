@@ -28,3 +28,22 @@ homeomorphism, and `G = H i` on `S i`.*
 
 No claim yet about the finished lemma; the countable tube assembly additionally needs the
 escaping/disjointness hypothesis discussed in the note.
+
+## Attempt status (round 188): tail not yet compiled
+
+The full composition lemma's tail (finite-list agreement, continuity, inverse, package) was
+attempted and removed again before commit; the compiled core (6 declarations) stands.  The tail's
+remaining errors, precisely:
+
+1. `LocallyFinite.congr` is not the right name for transporting the `hlf` hypothesis along
+   `support_symm` (the inverse-family continuity needs `hlf` for `support ((H i).symm)`);
+2. the `pointwiseCompose_of_mem` rewrite in the inverse proofs needs the *inverse-family*
+   membership hypothesis (`x ∈ support ((H i).symm)`), which requires a `support_symm`
+   transport at the right place (a `simpa only [support_symm]` at the hypothesis, not the goal);
+3. a leftover `S i` line in the `hfin.subset` block.
+
+The finite-list agreement lemmas (`composeList_apply_of_forall_notMem`,
+`composeList_apply_of_mem`, `pointwiseCompose_eq_composeList`) and the continuity proof's
+local-finiteness extraction are drafted and were the last blockers.  A future round can finish
+them; the countable tube assembly still additionally needs the escaping/disjointness hypothesis
+(see `DS-006-COUNTABLE-ASSEMBLY-NOTE.md`).
