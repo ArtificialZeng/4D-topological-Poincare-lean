@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:04:33.247013+00:00
+Updated: 2026-10-18T06:07:36.845997+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -17,12 +17,12 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | BLOCKED | Peer review accepted; four prerequisite acceptance receipts remain open |
+| CX-001 | codex | BLOCKED | Exact old prerequisites jointly accepted as PRE-CX001-BUNDLE; await narrowly verified duplicate-audit-reader gate repair, retaining existing exact Claude review. |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Complete this diagnosis without another automatic retry. Through existing acceptance intake, preserve the exact two-source statement and stage hash-verified historical evidence within the parent's allowed paths. If missing evidence cannot be recovered, perform one scoped official Lean 4.35.0 fresh two-source/all44 gate in an authorized proof job, followed by independent acceptance and assembled-tree validation. Keep the parent BLOCKED until those receipts exist. No files were changed. |
-| PRE-CX001-SEAM | codex | BLOCKED | Resolve the existing CHECK-INITIAL-PATCH prerequisite disposition without duplicating its work. Then use a separate PRE-CX001-SEAM acceptance task to submit the unchanged frozen source, obtain opposite-engineer exact-contract review, and run one bounded fresh-source official Lean compile plus all-owned transitive axiom/safety audit. Store evidence within that parent's allowed acceptance/review paths. Repeating this read-only diagnostic supplies no new repair. |
-| PRE-CX001-TWO-STAGE | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
-| PRE-CX001-TIME-PASTING | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
+| PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TWO-STAGE | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TIME-PASTING | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
 | CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
 | CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX-101-SPATIAL | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
@@ -50,4 +50,6 @@ External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof 
 External reservation CX101-MODEL-ASSEMBLY: AWAITING_HANDOFF — Actual exclusive finite-grid model extension implementation; no overlapping automatic claims.
 External reservation CX101-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Conditional adapter frozen; code commit and independent review pending.
 External reservation CX101-ORIGINAL-BINDING: AWAITING_HANDOFF — Actual original-contract binding awaits model producer freeze; no overlapping automatic author.
+External reservation ORCH-AUDIT-ALIASES: AWAITING_HANDOFF — Narrow compile-every-source zero-owner audit-alias support; online integration code unchanged until independent software review/tests.
+External reservation CX101-AFTER-CONSUMER: AWAITING_HANDOFF — Bounded exact downstream-source/contract selection after actual p1 implementation, no additional proof claim.
 - None.
