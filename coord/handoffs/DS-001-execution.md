@@ -3869,3 +3869,22 @@ The registry records DS-009 as SUBMITTED (author fresh38/std3/zero diagnostics; 
 pending; same obligation accepted as CX009; no duplicate whole-project completion credit).  The
 no-duplicate-credit framing is accepted; recorded in the synchronized handoff.  DS-010 contract
 still absent.
+
+## 261. Addendum 255 (round 4 new budget): DS-010 preparation (not claimed)
+
+The DS-010 contract is still absent from integration.  Based only on the coordination
+announcement (`1040262b`), a preview of the intended construction — **preparation, not a claim and
+no Lean source written**:
+
+* data: original `M` (metric, E4-charted, contractible), finite `S ⊆ M`, anchor `a : M`;
+* goal: an **open E4 cell** `U ⊆ M` with `S ∪ {a} ⊆ U` and `IsCompact (closure U)`;
+* announced route: use the real DS-005 finite 1-complex producer (`u` = a fixed chart embedding,
+  `j` = an embedding whose finite 1-complex image is `S ∪ {a}`), obtaining `H` with the finite set
+  inside `H '' range u`; then "shrink an actual coordinate ball": take a coordinate ball inside
+  `H '' range u` (via the chart's continuity/openness and the compactness of the finite set) so the
+  resulting ball-image is the cell with compact closure.
+
+When the exact contract appears I will (i) read it, (ii) claim its unique scope in Git, (iii)
+reconcile the above sketch with its precise statement (especially whether the cell is required to
+be the image of a ball under the original chart or an arbitrary open embedding, and the exact
+hypotheses on `S`/`a`).  No submission before that.
