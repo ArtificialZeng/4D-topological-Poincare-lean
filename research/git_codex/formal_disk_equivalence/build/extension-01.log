@@ -1,0 +1,122 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:34:2: error: Tactic `rfl` failed: The left-hand side
+  (((↑((FamilyBundle P E ⊤).sectionMap b)).1.1, ⟨0, h0⟩), 0,
+    (↑((FamilyBundle P E ⊤).sectionMap b)).2.2 - ↑(↑((FamilyBundle P E ⊤).sectionMap b)).1.2)
+is not definitionally equal to the right-hand side
+  ↑((FamilyBundle P E U).sectionMap (b.1, ⟨0, h0⟩))
+
+E : Type u_1
+inst✝³ : TopologicalSpace E
+inst✝² : AddCommGroup E
+inst✝¹ : IsTopologicalAddGroup E
+P : Type u_2
+inst✝ : TopologicalSpace P
+U : TopologicalSpace.Opens E
+h0 : 0 ∈ U
+b : P × ↥⊤
+⊢ (((↑((FamilyBundle P E ⊤).sectionMap b)).1.1, ⟨0, h0⟩), 0,
+      (↑((FamilyBundle P E ⊤).sectionMap b)).2.2 - ↑(↑((FamilyBundle P E ⊤).sectionMap b)).1.2) =
+    ↑((FamilyBundle P E U).sectionMap (b.1, ⟨0, h0⟩))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:33:57: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zeroTotal, displacement, ContinuousMap.coe_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:71:49: error: unexpected token ':'; expected ')'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:53:10: error: Type mismatch: After simplification, term
+  F.contains (mem_singleton 0)
+ has type
+  0 ∈ ↑F.domain
+but is expected to have type
+  0 ∈ F.domain
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:61:21: error: unsolved goals
+E : Type u_1
+inst✝⁶ : TopologicalSpace E
+inst✝⁵ : AddCommGroup E
+inst✝⁴ : IsTopologicalAddGroup E
+P : Type u_2
+P' : Type u_3
+Q : Type u_4
+inst✝³ : TopologicalSpace P
+inst✝² : TopologicalSpace P'
+inst✝¹ : TopologicalSpace Q
+inst✝ : ChartedSpace E Q
+K : Set E
+F : FormalRepresentative P E Q {0}
+b : P × ↥⊤
+⊢ tangentMicrobundle.sectionMap (F.base (b.1, ⟨0, ⋯⟩)) =
+    tangentMicrobundle.sectionMap ({ toFun := fun z => F.base (z.1, ⟨0, ⋯⟩), continuous_toFun := ⋯ } b)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:70:18: error: Application type mismatch: The argument
+  congrArg fun b => (b.1, ?m.888)
+has type
+  ?m.877 = ?m.878 → (?m.877.1, ?m.889 ?m.877) = (?m.878.1, ?m.889 ?m.878)
+but is expected to have type
+  (zeroTotal F.domain ⋯) z ∈ ⇑(FamilyBundle P E F.domain).projection ⁻¹' {(b.1, ⟨0, ⋯⟩)}
+in the application
+  ⟨hz.left.right, congrArg fun b => (b.1, ?m.888)⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:71:17: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:66:25: error: unsolved goals
+E : Type u_1
+inst✝⁶ : TopologicalSpace E
+inst✝⁵ : AddCommGroup E
+inst✝⁴ : IsTopologicalAddGroup E
+P : Type u_2
+P' : Type u_3
+Q : Type u_4
+inst✝³ : TopologicalSpace P
+inst✝² : TopologicalSpace P'
+inst✝¹ : TopologicalSpace Q
+inst✝ : ChartedSpace E Q
+K : Set E
+F : FormalRepresentative P E Q {0}
+b : P × ↥⊤
+z : ↑(tangentMicrobundle.PullbackTotal (spatialProjection P ⊤))
+hz :
+  z ∈ ⇑displacement ⁻¹' ↑F.domain ∩ ⇑(zeroTotal F.domain ⋯) ⁻¹' F.map.source ∩ ⇑(FamilyBundle P E ⊤).projection ⁻¹' {b}
+w : ↑(tangentMicrobundle.PullbackTotal (spatialProjection P ⊤))
+hw :
+  w ∈ ⇑displacement ⁻¹' ↑F.domain ∩ ⇑(zeroTotal F.domain ⋯) ⁻¹' F.map.source ∩ ⇑(FamilyBundle P E ⊤).projection ⁻¹' {b}
+he : (F.map.toFun ∘ ⇑(zeroTotal F.domain ⋯)) z = (F.map.toFun ∘ ⇑(zeroTotal F.domain ⋯)) w
+hpair :
+  ∀ ⦃x₂ : ↑(tangentMicrobundle.PullbackTotal (spatialProjection P F.domain))⦄,
+    x₂ ∈ F.map.source ∩ ⇑(FamilyBundle P E F.domain).projection ⁻¹' {(b.1, ⟨0, ⋯⟩)} →
+      F.map.toFun ((zeroTotal F.domain ⋯) z) = F.map.toFun x₂ → (zeroTotal F.domain ⋯) z = x₂
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:100:6: error: Type mismatch: After simplification, term
+  h0
+ has type
+  0 ∈ ↑W
+but is expected to have type
+  0 ∈ W
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:112:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    le_rfl
+  has type
+    @LE.le (TopologicalSpace.Opens E) TopologicalSpace.Opens.instPartialOrder.toLE ⊤ ⊤
+  but is expected to have type
+    @LE.le (TopologicalSpace.Opens E) TopologicalSpace.Opens.instPartialOrder.toLE ⊤
+      (extensionRepresentative K F).domain
+  in the application
+    totalInclusion ⋯
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_disk_equivalence/NormalizedFormalExtension.lean:134:15: warning: This simp argument is unused:
+  totalInclusion_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LashofNormalizedFormalExtension.extensionRepresentative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofNormalizedFormalExtension.extensionRepresentative_agrees' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofNormalizedFormalExtension.extension' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofNormalizedFormalExtension.extension_reparam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofNormalizedFormalExtension.extensionMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
