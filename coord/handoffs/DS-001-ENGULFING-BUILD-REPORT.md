@@ -97,3 +97,34 @@ newly built oleans without either merging the caches (a new pinned environment) 
 (which fetches the network and writes into the read-only reference).  A dedicated, offline
 environment-with-provenance task would be required.  The DS-001 formal layer is unaffected (326
 declarations, `protected_chart_extension` compiled against the interface).
+
+## Third attempt (same round): **UNBLOCKED** via a merged symlink farm
+
+The first-path resolution behavior was worked around with a **merged symlink farm**:
+`research/git_deepseek/DS-001-engulfing-build/merged/` contains symlinks to **every file** of
+the pinned package builds (Mathlib, Batteries, Qq, aesop, proofwidgets, importGraph, plausible,
+LeanSearchClient, LeanCli, differential-geometry) plus the locally built objects.  With the farm
+as a single `LEAN_PATH` entry:
+
+1. The five missing Mathlib modules were built locally
+   (`TotallyBounded`, `Caratheodory`, `AbsConvex`, `Michael`, `Radon`) — all OK.
+2. The 66-module engulfing closure built **completely**: `[66/66] OK
+   DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron`, `FAILED: 0`.
+3. The API was probed and matches the reuse note:
+   `exists_protected_chart_polyhedron_engulfing` with `relativeNewmanAt`/`NewmanConnectivity`
+   arguments, and `relative_newman_at` is available from `NewmanTheorem` (a separate, larger
+   closure: 96 more modules, partially built, blocked on `SimplicialGluing`).
+4. **The integration corollary is compiled and audited**:
+   `research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean` (1 owned declaration,
+   `AUTHOR_KERNEL_PASS_PENDING_PEER`, receipt
+   `coord/milestones/DS-001-ENGULFING/20261018T132409Z/`):
+   `exists_collar_fixing_chart_extension` — given the engulfing data (including
+   `hnewman : relativeNewmanAt …`, which `relative_newman_at` supplies once its closure is
+   built), there is a homeomorphism `H` fixing `C` pointwise whose composition `H ∘ j` is again
+   an open embedding agreeing with `j` on `j ⁻¹' C`.
+
+So the engulfing route is **no longer environment-blocked**: the producer is importable via the
+merged farm, and the collar-fixing chart extension—the consumer step identified as missing in
+the reuse audit—is now a compiled, audited theorem.  Remaining: build `NewmanTheorem`'s larger
+closure (96 modules, one failure `SimplicialGluing` to diagnose) to discharge `hnewman`
+unconditionally; then instantiate the producer for the actual collar data of the tube producer.

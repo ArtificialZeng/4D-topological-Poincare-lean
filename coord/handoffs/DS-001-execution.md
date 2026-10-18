@@ -2777,3 +2777,17 @@ two directories lake had created (`.lake/config`, `.lake/packages`), restoring t
 No reference source file was modified; recorded transparently in the engulfing report.  Refined
 conclusion: environment-blocked, requiring a dedicated offline environment-with-provenance
 task; DS-001's 326-declaration formal layer is unaffected.
+
+## 136. Addendum 130 (round 132): engulfing UNBLOCKED — merged farm + compiled collar extension
+
+Worked around the first-path import resolution with a **merged symlink farm** (all pinned
+package builds + the locally built objects as one `LEAN_PATH` entry).  Built the five missing
+Mathlib modules (`TotallyBounded`, `Caratheodory`, `AbsConvex`, `Michael`, `Radon`), then the
+**full 66-module engulfing closure (66/66 OK, including `ProtectedPolyhedron`)**.  The API probe
+matches the reuse note.  Compiled and audited the integration corollary
+`exists_collar_fixing_chart_extension` (`CollarExtension.lean`, 1 owned declaration, receipt
+`coord/milestones/DS-001-ENGULFING/20261018T132409Z/`): the engulfing homeomorphism fixing `C`
+composes with an ambient chart to an open embedding agreeing with it on `j ⁻¹' C` — the
+consumer step identified as missing in Codex's reuse audit, now a real Lean theorem
+(conditional on `hnewman`, which `relative_newman_at` supplies once `NewmanTheorem`'s larger
+closure—96 modules—is built; one failure `SimplicialGluing` remains to diagnose).

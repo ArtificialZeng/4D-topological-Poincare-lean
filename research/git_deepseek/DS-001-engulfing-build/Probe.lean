@@ -1,0 +1,4 @@
+import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
+#check DifferentialGeometry.Topology.Engulfing.exists_protected_chart_polyhedron_engulfing
+#check DifferentialGeometry.Topology.Engulfing.relativeNewmanAt
+#check DifferentialGeometry.Topology.Engulfing.NewmanConnectivity
