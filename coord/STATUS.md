@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T15:47:32.294301+00:00
+Updated: 2026-10-18T15:56:40.689152+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -156,7 +156,7 @@ External reservation DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and
 External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cusp four outputs accepted; global original-center tube family remains open.
 External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED — 
 External reservation CX-PUNCTURE-CENTERED-TUBE: SUBMITTED — 277 original sources genuinely rebuilt; strict reference census retains10 generated-partial FAIL, separately exact compiler-implementation disposition committed06bb278b. Existing target inspected only; exact affected downstream fresh-source gate still required.
-External reservation CX-010-CUSP-IN-OPEN-RAY: IN_PROGRESS — Construct actual continuous positive corridor width; discharges a producer premise, no global family claim.
+External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
