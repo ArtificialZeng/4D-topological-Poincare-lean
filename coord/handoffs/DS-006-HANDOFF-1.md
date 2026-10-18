@@ -144,3 +144,22 @@ the piece the countable assembly iterates).
 Remaining fixes learned: subset hypotheses are applied to the *image membership*
 `⟨z, hz, rfl⟩` (not to `hz`); the final-tube rewrite is `ambientExtend_tube` with no trailing
 `rfl`; the second target's membership is transported by `hfin ▸ hmem`.
+
+## Strengthened two-step with compact support compiled
+
+`Twostep.lean` now compiles both the containment version and the **strengthened two-step**
+`exists_interior_tube_growth_twostep` (2 owned declarations, receipt
+`coord/milestones/DS-006-TWOSTEP/20261018T141938Z`, standard three axioms):
+
+```lean
+∃ H : M ≃ₜ M,
+  (∀ x ∈ C₂, H x = x) ∧
+  (r.F ∘ e) '' (K₁.space ∪ K₂.space) ⊆ (r.ambientExtend H).tube ∧
+  IsCompact (closure {x : M | H x ≠ x})
+```
+
+Support proof: `{H ≠ id} ⊆ {H₁ ≠ id} ∪ H₁ ⁻¹' {H₂ ≠ id}` (with `H x = H₂ (H₁ x)` unfolded),
+then `closure` monotonicity + `closure_union` + `Homeomorph.preimage_closure`, and
+`IsCompact.of_isClosed_subset` over `IsCompact.union hcomp₁ (IsProperMap.isCompact_preimage
+H₁.isProperMap hcomp₂)`.  The n-step induction follows the same pattern; this two-step version
+is the composition mechanism the countable assembly iterates.

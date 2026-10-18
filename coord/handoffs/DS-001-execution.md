@@ -3237,3 +3237,11 @@ on both targets — `H = H₁.trans H₂` fixes the inner collar and puts both t
 doubly grown tube.  Compact support deferred to the strengthened version (the
 `Homeomorph.preimage_closure` argument); the containment/fixing mechanism is the piece the
 countable assembly iterates.  DS-005 frozen; no acceptance claimed.
+
+## 182. Addendum 176 (round 175): strengthened two-step with compact support compiled
+
+`Twostep.lean` (`exists_interior_tube_growth_twostep`, 2 owned declarations total, receipt
+`DS-006-TWOSTEP/20261018T141938Z`, standard three axioms): two nested-collar growth steps compose
+with all three conclusions — inner collar fixed, **both** targets in the doubly grown tube, and
+the moved set's closure compact.  Support via `closure_union` + `Homeomorph.preimage_closure` +
+proper-map preimage.  The n-step induction follows the same pattern.
