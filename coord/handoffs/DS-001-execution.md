@@ -1181,3 +1181,33 @@ Verification: official Lean 4.35.0, exit 0; **270** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `ab4d0427d5708da388ba95dbf4d23751512b740532efa8cdce3d6f59b40ec1cc`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T110126Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 39. Addendum 33 (round 33): per-tube chart interface
+
+Commit **`0e3601e7`** introduces the per-tube contract as a structure:
+
+```lean
+structure LashofTubeAssembly.TubeChart (M : Type*) [TopologicalSpace M] (k : ℕ) where
+  T : Set M
+  D : Set M
+  hclosed : IsClosed T
+  hDsub : D ⊆ T
+  e : ↥T ≃ₜ ↥(HalfSpace k)
+  hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k
+  hint : InteriorMatching e
+  hfront : ∀ y : ↥T, (y : M) ∈ frontier T → ((e y : ↥(HalfSpace k)) : _).1 < 1 / 4
+```
+
+with the generic packaging `TubeChart.toTubeFamilyData : TubeChart M k → TubeFamilyData M k Unit`
+and the Euclidean inhabitant `singleTubeChart` built by projecting the fields of L1's
+`singleTubeData`.
+
+Consequence for L4-c: the packaging side is finished and generic. A producer of locally flat
+product charts only has to emit `TubeChart`s; no further DS-001-side per-tube work is needed.
+The remaining geometric input is exactly the locally flat product chart around each ray (with
+disjointness and the control of the disc).
+
+Verification: official Lean 4.35.0, exit 0; **302** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `9e8134da804bd84c55ee68647f97938167cf591d95776b726ee588dc320f2bf1`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110218Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

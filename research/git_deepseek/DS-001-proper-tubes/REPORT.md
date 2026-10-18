@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Per-tube chart interface (commit `PLACEHOLDER14`).**  The tube-coordinate side of L4 is now an
+**Per-tube chart interface (commit `0e3601e7`).**  The tube-coordinate side of L4 is now an
 explicit interface: `TubeChart M k` bundles a closed tube, a prescribed disc, a half-space
 coordinate `T ≃ₜ ↥(HalfSpace k)` and the disc/interior/frontier matching.
 `TubeChart.toTubeFamilyData` packages one chart into a single-tube `TubeFamilyData`
