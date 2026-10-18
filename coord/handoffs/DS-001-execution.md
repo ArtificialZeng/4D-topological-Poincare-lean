@@ -2302,3 +2302,21 @@ The substantive obligation is unchanged: build the compatible tube pieces and co
 coordinates (the locally flat product charts along the rays), justify the locally finite
 closed covers, and supply the anchored charts. The topological gluing layer, the anchored
 contract, the corridor interface and the cap-cover extension are compiled.
+
+## 97. Addendum 91 (round 93): exact per-tube producer interface
+
+Proof commit **`c4c68da6`** (source SHA256 `da2aaa5b...`) pins the producer target in Lean:
+`RayTubeChart M k` (open chart domain, chart with the closed tube as half-space preimage, and
+the original center normalized to `(1,0)`), its derived `toFlatChartFamily` /
+`toAnchoredFlatChartFamily` / `toChartFamilyData` / `toTubeChart` and the center lemmas
+(`center_mem_tube`, `center_mem_D`, `center_mem_interior_D`), and `RayTubeChartFamily` (charts
+plus disjointness and local finiteness) with `toProducer`, `toGlobalIsotopy` and
+`toHomeomorphismCompanion`.  The disjointness/local finiteness can come from DS-003's
+corridors via `exists_corridor_controlled_tube_family`.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121640Z/` (88 owned declarations,
+standard three axioms, zero diagnostics). Handoff 7 filed.
+
+The remaining obligation is exactly an inhabitant of `RayTubeChartFamily M 3 ι` in the
+4-manifold (the locally flat product charts along the rays); DS-002 is blocked pending repair
+(`d59e17c5` preserved an unverified draft, local point result only).  No new consumers were
+added; the interface is a contract plus derived objects.
