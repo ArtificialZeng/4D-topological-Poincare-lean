@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:22:37.058432+00:00
+Updated: 2026-10-18T06:24:21.670243+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -17,7 +17,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | BLOCKED | Exact old prerequisites jointly accepted as PRE-CX001-BUNDLE; await narrowly verified duplicate-audit-reader gate repair, retaining existing exact Claude review. |
+| CX-001 | codex | BLOCKED | Reviewed software alias support deployed; retain exact existing opposite mathematical review, rerun full original candidate and assembled gates. |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
 | PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
@@ -52,7 +52,7 @@ External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof 
 External reservation CX101-MODEL-ASSEMBLY: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
 External reservation CX101-ORIGINAL-RESTORATION: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
 External reservation CX101-ORIGINAL-BINDING: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
-External reservation ORCH-AUDIT-ALIASES: AWAITING_HANDOFF — Narrow compile-every-source zero-owner audit-alias support; online integration code unchanged until independent software review/tests.
+External reservation ORCH-AUDIT-ALIASES: HANDED_OFF — Software-only patch independently reviewed and tested 36+2; actual mathematical candidate/union gates still required.
 External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
 External reservation ORCH-WORKER-REUSE: AWAITING_HANDOFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
 External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
