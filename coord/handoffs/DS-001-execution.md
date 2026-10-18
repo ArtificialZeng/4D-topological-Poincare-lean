@@ -198,3 +198,31 @@ model push (proved) + assembly (proved). The next natural targets are (a) the tw
 Euclidean instance (`T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}`) that exercises local finiteness, and
 (b) the conjugation from a supplied tube homeomorphism, which would turn the whole p. 309
 step into a theorem conditional only on the p. 308 tube data.
+
+## 8. Addendum 2 (round 2): two-tube per-tube ingredients
+
+Commit **`69348779`** adds the per-tube compression models for the two-tube Euclidean
+instance, all proved and audited:
+
+- `pushLeft ε t s = if s ≤ 0 then -pushφ ε t (-s) else s` (left tube `{s ≤ 0}`);
+- `pushRight ε t s = if 1 ≤ s then 1 + pushφ ε t (s - 1) else s` (right tube `{1 ≤ s}`).
+
+For both: joint continuity, strict monotonicity for `t ∈ [0,1]`, `IsOpenEmbedding` at every
+time, identity at time `0`, identity outside the respective half-space, preservation of the
+half-space, fixation of the collar, and the time-one strip bounds
+`pushLeft ε 1 s > -2ε`, `pushRight ε 1 s < 1 + 2ε`. These are exactly the per-tube
+hypotheses of `exists_simultaneous_isotopy` for `T₁ = {s ≤ 0}`, `T₂ = {1 ≤ s}` and the
+discs `(s+1)² + ‖x‖² ≤ 1/64`, `(s-2)² + ‖x‖² ≤ 1/64`.
+
+**Honest limitation:** the `Bool`-indexed two-tube assembly theorem itself is not compiled
+yet. The only obstruction encountered is definitional unfolding of the `Bool.rec`-defined
+`T, D, F` in the `change` steps; no mathematical statement failed. The next attempt should
+use top-level pattern-matching definitions (`def T2 : Bool → Set E | false => ... | true => ...`)
+or two explicit `Fin 2` cases. This does not affect the single-tube instance or the model
+push.
+
+Verification: official Lean 4.35.0, exit 0; **52** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256
+`66801ab0ce1c2bde938a342e4bb5c0fb7140c1321603d2ef05029f4788f8d4a2`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T100348Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
