@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T08:31:51.737622+00:00
+Updated: 2026-10-18T08:31:53.531555+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -75,9 +75,13 @@ External reservation CX103-COMPRESSION: HANDED_OFF — Exact original p3 cubical
 External reservation CX103-INITIAL-STAGES: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
 External reservation CX103-MODEL-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
 External reservation CX103-LIFTING: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
-External reservation CX104-HORN-PAIR: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
-External reservation CX104-GENERIC-INDEX-ONE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
-External reservation CX104-ZERO-HANDLE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
-External reservation CX104-HORN-HANDLE-TRANSPORT: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-HORN-PAIR: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-GENERIC-INDEX-ONE: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-ZERO-HANDLE: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-HORN-HANDLE-TRANSPORT: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX105-GERM-REPRESENTATIVES: HANDED_OFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-GENERIC-HIGHER: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-HORN-FACE-PASTING: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-K0-SOURCE-MARKING: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
