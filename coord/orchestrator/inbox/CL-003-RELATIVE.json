@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-RELATIVE",
+  "owner": "claude",
+  "candidate_sha": "de71909965a30b9a722ba1af704783727949aa45",
+  "base_sha": "4d4cc25cdccb3e9cecc361f4434f1fb8697e17ec",
+  "contract": {
+    "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] [CompactSpace Y]\n\n/-- Relative shrinkability: the shrinking homeomorphisms are the identity on `A`. -/\ndef ShrinkableRel (f : X → Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ k : X ≃ₜ X, (∀ x ∈ A, k x = x) ∧\n    (∀ x x', f x = f x' → dist (k x) (k x') < ε) ∧ ∀ x, dist (f x) (f (k x)) < ε\n\n/-- Uniform approximation by homeomorphisms agreeing with `f` on `A`. -/\ndef NearHomeomorphismRel (f : X → Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ e : X ≃ₜ Y, (∀ x, dist (f x) (e x) < ε) ∧ ∀ x ∈ A, e x = f x\n\ntheorem nearHomeomorphismRel_iff_shrinkableRel (f : X → Y) (hf : Continuous f)\n    (hsurj : Function.Surjective f) (A : Set X) : NearHomeomorphismRel f A ↔ ShrinkableRel f A\n\n/-- Fact 7.2 (p. 422), compact form (`X` need not be compact). -/\ntheorem nearHomeomorphism_of_comp_eq {Z : Type*} [MetricSpace Z] {p : X → Y} {q : X → Z} {r : Y → Z}\n    (hr : Continuous r) (hq : q = r ∘ p) (hp : NearHomeomorphism p) (hqn : NearHomeomorphism q) :\n    NearHomeomorphism r\n",
+    "mathematical_source": "Freedman 1982 §7: Theorem 7.1 Addendum (p. 425, relative/pairs form of the Bing shrinking criterion, used in §8 to keep the flat disks d_i flat), Corollary 7.1 (p. 421, approximations agreeing with f over a closed set where f is a homeomorphism), p. 427 (Lemma 8.1: shrinking homeomorphisms identity on d and near ∂d), Fact 7.2 (p. 422, with Freedman's proof q' ∘ p'⁻¹). Compact metric spaces, constant ε. The relative form proved is 'shrinking homeomorphisms fixing A ⇒ approximations agreeing with f on A' (the form used in §8); a pairs version with h(X') = Y' but h ≠ f on X' is not claimed. Fact 7.1 is the canonical NearHomeomorphism.comp. Consumers: §8 Lemma 8.1 and Steps 1–3 (Fact 7.2 for the factoring α = α₃ ∘ α₂ ∘ α₁), Theorem 7.4 Addenda C/E.",
+    "dependencies": [
+      "CL-003"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-RELATIVE/",
+      "coord/tasks/CL-003-RELATIVE.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "coord/milestones/CL-003-RELATIVE/20261018T073554Z/AllOwned.lean",
+        "sha256": "d4d4256b3483df699cd78d848ed2ae3c0d696e27a4a062dbb0435f13cd68c62b"
+      }
+    ]
+  }
+}
