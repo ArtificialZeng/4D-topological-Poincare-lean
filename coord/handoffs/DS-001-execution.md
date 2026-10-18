@@ -1211,3 +1211,34 @@ Verification: official Lean 4.35.0, exit 0; **302** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `9e8134da804bd84c55ee68647f97938167cf591d95776b726ee588dc320f2bf1`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T110218Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 40. Addendum 34 (round 34): end-to-end p. 309 from tube charts
+
+Commit **`f8ff524a`** closes the DS-001-side composition:
+
+```lean
+theorem LashofTubeAssembly.lashof_p309_from_tube_charts
+    {M} [TopologicalSpace M] {k} {ι} (charts : ι → TubeChart M k)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (charts i).T (charts j).T)
+    (hlf : LocallyFinite fun i => (charts i).T) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (charts i).D)
+```
+
+It assembles the per-tube charts into a `TubeFamilyData`, takes the compiled strict model
+push `exists_halfspace_push_strict`, and applies the reviewed `lashof_p309_reduction`; no
+push hypotheses remain. The Euclidean instantiation `euclidean_p309_instance` runs the chain
+on the L1 half-space tube, so the end-to-end theorem is non-vacuous on a real geometric
+instance.
+
+**Remaining input (exactly one item):** produce a pairwise disjoint, locally finite family of
+`TubeChart`s in the 4-manifold. That is L4-b (general-position perturbation giving embedded,
+locally flat, disjoint rays with normal tubes) plus L4-c′ (the locally flat product chart
+supplying `TubeChart.e`). Everything downstream of that producer is compiled and reviewed.
+
+Verification: official Lean 4.35.0, exit 0; **305** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

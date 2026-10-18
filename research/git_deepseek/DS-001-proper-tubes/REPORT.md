@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**End-to-end p. 309 from charts (commit `PLACEHOLDER15`).**  The whole p. 309 assembly is now one
+**End-to-end p. 309 from charts (commit `f8ff524a`).**  The whole p. 309 assembly is now one
 theorem: `lashof_p309_from_tube_charts` takes a family of `TubeChart`s that is pairwise
 disjoint and locally finite and produces the simultaneous isotopy through open embeddings,
 starting at the identity, whose time-one image misses the union of the prescribed discs. It
