@@ -89,6 +89,16 @@ behaviour is the hard part. Candidate ingredients: a proper ray (CX107 producer)
 general-position perturbation lemma for compact families of tubes, and the topological
 tubular-neighbourhood theorem for a locally flat proper ray.
 
+## Semantic limitation recorded in the final handoff
+
+The p. 309 conclusion is a family of open embeddings, not an ambient isotopy: the axial
+compression model push has image `(ε, 2ε)` on `(ε, ∞)`, hence is not surjective. A compactly
+supported bump push (`s ↦ s + φ t s`, `φ = 0` near `0`, `-1/3 t` on the disc interval, tapers
+back to `0`, slopes `7/15` and `29/21` on the tapers) would make each slice a homeomorphism of
+the half-space and, through the tube conjugation and the locally finite pasting, an ambient
+isotopy. This strengthening is **not** implemented; see
+`coord/handoffs/DS-001-FINAL-HANDOFF.md` §4b.
+
 ## What is already compiled and usable
 
 - `TubeFamilyData` (contract), `lashof_p309_reduction` (whole p. 309), `exists_tube_push_of_model_push`

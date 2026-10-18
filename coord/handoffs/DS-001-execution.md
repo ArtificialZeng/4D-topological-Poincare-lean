@@ -1582,3 +1582,21 @@ The JSON blocks were parsed and checked (reviewer `deepseek`, `semantic_checked`
 remains BLOCKED consistent with the human escalation's "specification overclaims geometric
 support"; the formal Lean contract is accepted within that review but the exact task
 specification is not, pending a wording/scope correction. No new Lean this round.
+
+## 58. Addendum 52 (round 52): semantic limitation — open embeddings vs ambient isotopy
+
+Identified and documented a genuine semantic limitation of the DS-001 conclusion. The compiled
+model push is the axial compression `pushφ ε 1 s = 2ε - ε²/s` for `s > ε`, whose image of
+`(ε, ∞)` is `(ε, 2ε)`: injective but **not surjective** onto `[0, ∞)`. Hence the conjugated
+tube push is not onto its tube and the global assembly is not onto `M`; the p. 309 conclusion
+is a family of **open embeddings**, weaker than Lashof's ambient isotopy (homeomorphisms at
+each time). This is sufficient for the disc-omission conclusion and for the reviewed
+snapshot's stated contract, but consumers needing an ambient isotopy must not rely on it.
+
+Recorded in `DS-001-FINAL-HANDOFF.md` §4b and in `GAP.md`, with a concrete strengthening:
+a compactly supported bump push `s ↦ s + φ t s` (φ = 0 on [0,1/4], φ = -t/3 on [7/8,9/8],
+linear tapers back to 0 at 2) is continuous, strictly increasing (taper slopes 7/15 and 29/21),
+fixes [0,1/4], maps [0,∞) onto [0,∞), preserves the open half-space, and moves the disc by 1/3
+(image first-coordinate range [13/24,19/24] disjoint from [7/8,9/8]). The per-tube pushes and
+the locally finite global pasting would then be homeomorphisms. **Not implemented**; recorded
+as the next strengthening obligation. No new Lean this round.

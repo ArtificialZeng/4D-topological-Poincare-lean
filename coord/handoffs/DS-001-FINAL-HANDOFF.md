@@ -128,6 +128,31 @@ pairwise disjoint, locally finite family of chart-level half-space tubes with di
 Nothing in the module claims the existence of such charts, the one-endedness of the manifold,
 or any part of the original Poincaré theorem.
 
+## 4b. Semantic limitation: open embeddings vs ambient isotopy
+
+The conclusion of `lashof_p309_from_tube_charts` (and of `lashof_p309_reduction`) is a
+continuous family of **open embeddings**, not necessarily homeomorphisms. This is weaker than
+Lashof's p. 309 "isotopy", which is normally an ambient isotopy (a path in the homeomorphism
+group). The reason is precise and internal: the compiled model push is the axial compression
+`pushφ ε 1 s = 2ε - ε²/s` for `s > ε`, whose image of `(ε, ∞)` is `(ε, 2ε)`; it is injective
+but **not surjective** onto `[0, ∞)`, so the conjugated tube push is not onto its tube and the
+global assembly is not onto `M`.
+
+This is sufficient for the disc-omission conclusion (the time-one image misses the discs) and
+for the reviewed snapshot's stated contract, but consumers that need a genuine ambient
+isotopy must not rely on the current theorem.
+
+A concrete strengthening exists and is not implemented: replace the axial compression by a
+compactly supported **bump push** `s ↦ s + φ t s` with `φ = 0` on `[0, 1/4]`, `φ = -δ t` on
+the disc interval `[7/8, 9/8]`, linear tapers in between and back to `0` at `2`, and
+`δ = 1/3`. Then `s + φ t s` is continuous, strictly increasing (slopes `1 - 8/15` and
+`1 + 8/21` on the tapers), fixes `[0, 1/4]`, maps `[0, ∞)` onto `[0, ∞)` (so each slice is a
+homeomorphism of the half-space), preserves the open half-space, and moves the disc by `1/3`
+(its image has first-coordinate range `[13/24, 19/24]`, disjoint from `[7/8, 9/8]`). The
+per-tube pushes and the global assembly would then be homeomorphisms (each tube push is onto
+its tube, and the locally finite pasting of homeomorphisms is a homeomorphism). This is
+recorded as the next strengthening obligation, not as done work.
+
 ## 5. Recommended next consumer
 
 Integration: run the kernel/provenance gate on `f8ff524a` (fresh official Lean, all owned
