@@ -1,0 +1,99 @@
+{
+  "worktree": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+  "runs": [
+    {
+      "label": "create-detached-smoke",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/integration",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD 3484df66)\n"
+    },
+    {
+      "label": "populate-index-only",
+      "argv": [
+        "git",
+        "read-tree",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ordinary-workspace-git-add-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+        "-c",
+        "sandbox_mode=\"workspace-write\"",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "error: the following required arguments were not provided:\n  --permission-profile <NAME>\n\nUsage: codex sandbox --permission-profile <NAME> --cd <DIR> --config <key=value> <COMMAND>...\n\nFor more information, try '--help'.\n"
+    },
+    {
+      "label": "profile-git-add",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839\"=\"read\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/index\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/index.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/HEAD\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/HEAD.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/COMMIT_EDITMSG\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/COMMIT_EDITMSG.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/logs/HEAD\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040839/logs/HEAD.lock\"=\"write\"",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040839",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "error: the following required arguments were not provided:\n  --permission-profile <NAME>\n\nUsage: codex sandbox --permission-profile <NAME> --cd <DIR> --config <key=value> <COMMAND>...\n\nFor more information, try '--help'.\n"
+    }
+  ]
+}

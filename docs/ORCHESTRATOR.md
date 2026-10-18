@@ -11,11 +11,13 @@ Run from `/Users/zeng/Lean4D-worktrees/integration`:
 
 ```sh
 python3 tools/orchestrate.py status
+python3 tools/orchestrate.py status --json
 python3 tools/orchestrate.py tick
 python3 tools/orchestrate.py enable
 python3 tools/orchestrate.py install
 python3 tools/orchestrate.py pause
 python3 tools/orchestrate.py uninstall
+python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s tools/proof_orchestrator/tests -v
 ```
 
@@ -31,13 +33,13 @@ The scheduler lock and each worker lifetime lock prevent duplicate invocations a
 in `coord/orchestrator/state.json` are the current machine state, committed on `integration`.
 `coord/orchestrator/bootstrap-tasks.json` is only the initial migration, not a second live registry.
 States are READY → CLAIMED → IN_PROGRESS → SUBMITTED → PEER_REVIEWED → VERIFIED → MERGED, plus BLOCKED,
-RETRYABLE_ERROR and NEEDS_HUMAN. READY requires approved specification and VERIFIED/MERGED dependencies.
+RETRYABLE_ERROR and NEEDS_HUMAN. READY requires an approved specification and recursively verified dependencies, each bound to a trusted acceptance manifest, opposite review, exact source SHA and native gate receipt. A VERIFIED/MERGED label alone is insufficient. Old genuinely accepted receipts use an explicit hash-bound migration; ordinary registration cannot import acceptance.
 Historical author-verified submissions can be imported as SUBMITTED for peer review, but their open
 dependencies still block VERIFIED and integration. A missing exact specification stays BLOCKED.
 
 Every task records ID, exact Lean statement, primary source, dependencies, owner, permitted paths,
 source files, status, actual Git SHAs, verification and next step. Both engineers can propose a task
-through committed contracts; `register` checks its schema and dependencies. A new major theorem contract
+through committed contracts and the inbox protocol in `docs/GIT_TASK_INTAKE.md`; ticks inspect both author branches without touching their working trees. Ordinary `register` checks schema and dependencies but rejects acceptance fields. Task proposals undergo opposite-engineer specification review before becoming READY; this accepts no proof. A new major theorem contract
 needs the other engineer's agreement, not unilateral scheduler invention. No code-line progress metric.
 
 ## Execution and resources
@@ -50,10 +52,10 @@ attempts per stage, 5-minute retry backoff, 12 calls per worker per UTC day. A r
 one bounded diagnostic task, not an infinite proof retry loop. Context/token use is recorded by the CLI;
 wall time and invocation counts are hard limits, not a fabricated universal token-budget guarantee.
 
-The Codex adapter uses explicit `gpt-6.1-sol`/max and restricted workspace permissions. Claude requests
+The Codex adapter uses explicit `gpt-6.1-sol`/max and restricted workspace permissions. Proof jobs use an invocation-only permission profile extending the built-in workspace profile, with explicit access only to this worker’s Git index/HEAD/log, its own branch ref/log and common object storage. Repository config, hooks, other branch refs and other worktrees remain protected. Review and diagnostic jobs remain read-only. No global user configuration is changed. The actual zero-model macOS sandbox smoke test exercised both permitted and denied writes. Claude requests
 `fable`/max only after a genuine subscription-auth/model probe succeeds; the alias is not proof of the
 resolved 5.1 version. No model fallback, account switch, public push or API billing is authorized.
-API credentials/provider overrides are removed from each child environment, never changed globally.
+API credentials/provider overrides are removed from model-child environments, never changed globally. Lean validation uses a separate environment allowlist and one overall deadline per gate, so a Lean `run_cmd` does not inherit provider credentials.
 Auth/quota/permission/model errors pause the relevant worker. No skipped permission checks or full-access
 bypass flags. Model access cannot be established from a Desktop subscription alone.
 
@@ -81,8 +83,7 @@ human expert review occurs. A machine milestone never asserts that the original 
 ## Alerts and remaining limits
 
 `coord/STATUS.md` is the readable status; `coord/human/` contains only escalation reports A–E. Ordinary
-proof/compile errors go to retries/diagnostics. No externally delivered notification is configured;
-reports are persistent local Git records. Missing auth or extra resources are E; unresolved mathematical
+proof/compile errors go to retries/diagnostics. A local macOS notification accompanies a new A–E escalation; no external messaging is configured. Reports are persistent local Git records. Missing auth or extra resources are E; unresolved mathematical
 disputes/specification errors are A/B; exhausted independent approaches are C; repository/safety risk is D.
 
 Git is durable communication, not a messaging bus. The polling loop observes the machine task registry
@@ -93,3 +94,5 @@ mathematical task contract is reported as a real block, never hidden by an autom
 Sources: [Codex noninteractive mode](https://learn.chatgpt.com/docs/non-interactive-mode),
 [Claude local scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks),
 [Claude authentication](https://code.claude.com/docs/en/authentication).
+
+Permission profile semantics: [official Codex permissions documentation](https://learn.chatgpt.com/docs/permissions).

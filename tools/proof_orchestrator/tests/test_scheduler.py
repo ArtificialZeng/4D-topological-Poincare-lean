@@ -17,7 +17,7 @@ class SchedulerTests(unittest.TestCase):
         self.e=Engine.__new__(Engine);e=self.e
         e.root=self.root;e.runtime=self.root/'runtime';e.runtime.mkdir();e.common=self.root
         e.statepath=self.root/'coord/orchestrator/state.json';e.changed=False
-        e.cfg={'max_attempts':2,'retry_backoff_seconds':1,'max_concurrency':2,
+        e.cfg={'max_attempts':2,'retry_backoff_seconds':1,'max_concurrency':2,'intake_enabled':False,
                'daily_calls_per_worker':12,'agents':{}}
         e.state={'tasks':{},'jobs':{},'events':[],'milestones':[],'human_reports':[],
                  'workers':{'codex':{'status':'AVAILABLE'},'claude':{'status':'PAUSED'}},

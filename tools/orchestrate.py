@@ -4,10 +4,27 @@ import argparse,json,os,plistlib,subprocess,sys,time
 from pathlib import Path
 from proof_orchestrator.core import Engine,atomic,run_job,now
 
+def status_summary(state):
+    """Human-readable status without dumping large proof receipts or CLI logs."""
+    rows=[f"Scheduler: {'enabled' if state.get('enabled') else 'paused'}",
+          f"Active jobs: {len(state.get('jobs',{}))}; accepted milestones: {len(state.get('milestones',[]))}",
+          'Original Poincare theorem complete: false', 'Workers:']
+    for name,worker in state.get('workers',{}).items():
+        rows.append(f"  {name}: {worker.get('status','UNKNOWN')} — {worker.get('reason','')}")
+    rows.append('Tasks:')
+    for ident,task in state.get('tasks',{}).items():
+        rows.append(f"  {ident}: {task.get('state','UNKNOWN')} ({task.get('owner','?')})")
+    reports=[r for r in state.get('human_reports',[]) if r.get('status')=='OPEN']
+    rows.append(f'Open human escalation reports: {len(reports)}')
+    rows.extend(f"  {r.get('category','?')}: {r.get('subject','')}" for r in reports)
+    rows.append('Details: coord/STATUS.md; use status --json for the full machine registry.')
+    return '\n'.join(rows)
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--config',default=str(Path(__file__).resolve().parents[1]/'coord/orchestrator/config.json'))
     sub=p.add_subparsers(dest='command',required=True)
-    for c in ['tick','status','init','probe','enable','pause','install','uninstall']: sub.add_parser(c)
+    for c in ['tick','init','probe','enable','pause','install','uninstall']: sub.add_parser(c)
+    s=sub.add_parser('status');s.add_argument('--json',action='store_true',dest='full_json')
     s=sub.add_parser('run-job');s.add_argument('job')
     s=sub.add_parser('register');s.add_argument('file')
     s=sub.add_parser('model-ok');s.add_argument('agent',choices=['codex','claude']);s.add_argument('receipt')
@@ -15,7 +32,8 @@ def main():
     s=sub.add_parser('desktop-complete');s.add_argument('job');s.add_argument('answer')
     a=p.parse_args();e=Engine(a.config)
     if a.command=='run-job': run_job(e,a.job);return
-    if a.command=='status': print(json.dumps(e.state,ensure_ascii=False,indent=2));return
+    if a.command=='status':
+        print(json.dumps(e.state,ensure_ascii=False,indent=2) if a.full_json else status_summary(e.state));return
     if a.command=='pause':
         # Durable stop intent even if a kernel check currently owns the scheduler lock.
         (e.runtime/'pause-request').write_text(now()+'\n')
@@ -69,13 +87,13 @@ def main():
             e.preflight()
             if e.busy('claude'): print(json.dumps({'status':'BUSY'}));return
             if len(e.state['jobs'])>=e.cfg['max_concurrency']: print(json.dumps({'status':'BUSY'}));return
-            if not e.state['enabled'] or not e.quota_ok('claude'): print(json.dumps({'status':'NO_TASK'}));return
+            if not e.claiming_allowed() or not e.quota_ok('claude'): print(json.dumps({'status':'NO_TASK'}));return
             import uuid
             for t in e.state['tasks'].values():
                 kind='review' if t['state']=='SUBMITTED' and t['owner']=='codex' else 'proof' if t['state']=='READY' and t['owner']=='claude' else None
                 if not kind: continue
-                from proof_orchestrator.core import ready,overlaps
-                if kind=='proof' and not ready(t,e.state['tasks']): continue
+                from proof_orchestrator.core import overlaps
+                if kind=='proof' and not e.ready(t): continue
                 if kind=='proof' and any(j['kind']=='proof' and overlaps(t['allowed_paths'],e.state['tasks'][j['task']]['allowed_paths']) for j in e.state['jobs'].values()): continue
                 w=e.prepare_worktree('claude',t,kind);jid=t['id']+'-desktop-'+uuid.uuid4().hex[:10]
                 out=e.runtime/'jobs'/jid;out.mkdir(parents=True)
