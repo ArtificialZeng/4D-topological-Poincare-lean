@@ -1,0 +1,88 @@
+{
+  "schema": "proof-orchestrator/deployment/v2",
+  "at": "2026-10-18T04:29:18.757937+00:00",
+  "baseline_sha": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+  "software_source_commits": [
+    "209deedd",
+    "3ae99d24"
+  ],
+  "software_integration_commits": [
+    "d119009c",
+    "34891197"
+  ],
+  "integration_head_at_snapshot": "7ccf4984ee275438301fa67750a0bc3dd2ca9e2a",
+  "scheduler_enabled": true,
+  "launchd_label": "local.freedman4d.proof-orchestrator",
+  "launchd_verified_loaded": true,
+  "poll_seconds": 60,
+  "two_workers_fully_enabled": false,
+  "workers": {
+    "codex": {
+      "status": "AVAILABLE",
+      "reason": "Authenticated model probe passed",
+      "checked_at": "2026-10-18T03:31:39.877264+00:00"
+    },
+    "claude": {
+      "status": "PAUSED",
+      "reason": "Subscription login detected (Max), but actual fable/max request returned first-party HTTP403; model access unverified",
+      "checked_at": "2026-10-18T04:18:57.952955+00:00"
+    }
+  },
+  "software_tests": {
+    "full_suite": 114,
+    "full_suite_exit": 0,
+    "subsequent_dependency_recovery_targeted": 4,
+    "targeted_exit": 0,
+    "actual_macos_zero_model_git_write_and_deny_smoke": "PASS",
+    "actual_lean_run_cmd_environment_isolation": "PASS"
+  },
+  "task_states": {
+    "CX-001": "BLOCKED",
+    "CL-001": "MERGED",
+    "PRE-CX001-INITIAL-PATCH": "BLOCKED",
+    "PRE-CX001-SEAM": "BLOCKED",
+    "PRE-CX001-TWO-STAGE": "BLOCKED",
+    "PRE-CX001-TIME-PASTING": "BLOCKED",
+    "CX-101": "BLOCKED",
+    "CL-002": "MERGED",
+    "CX-101-SPATIAL": "SUBMITTED"
+  },
+  "active_jobs": [],
+  "milestones": [
+    {
+      "task": "CL-001",
+      "level": "L1",
+      "candidate_sha": "6da36b666904073a4e7e09ded612c1d8c6348b4f",
+      "integration_sha": "66e4391eefb649dc5755b9cc4bea85accb3c9e2e",
+      "kernel_verified": true,
+      "human_expert_semantic_confirmation": false
+    },
+    {
+      "task": "CL-002",
+      "level": "L1",
+      "candidate_sha": "00a3f838c80b667a492080a0bf77524dfea34693",
+      "integration_sha": "4ce32e74e821e0c0afa808687dd7447fbf54475d",
+      "kernel_verified": true,
+      "human_expert_semantic_confirmation": false
+    }
+  ],
+  "no_gui_operations": true,
+  "no_global_permission_or_account_changes": true,
+  "no_public_push": true,
+  "existing_manual_worktrees_preserved": true,
+  "original_poincare_complete": false,
+  "original_poincare_submitted": false,
+  "current_limitations": [
+    "Claude subscription login detected, but genuine fable/max request returned HTTP403; resolved model 5.1 not verified.",
+    "Claude-owned existing Desktop routine is branch-reported only; shared queue lease integration is not runtime-verified.",
+    "Only exact registered contracts/proposals progress automatically; unspecified DAG nodes do not become proof tasks or accepted dependencies.",
+    "Current Lean gates freshly compile changed owned sources; historical imported cache closure is inherited, so L3/original theorem closure is not claimed."
+  ],
+  "runtime_code_sha256": {
+    "tools/orchestrate.py": "73b0d39cff6791cadc762baf92bb768ebbd8788b0d36f0cf346f457c30dbf9ef",
+    "tools/proof_orchestrator/core.py": "1484f27a3dd558e94d74faef4ca519e358220fb66254fa17dcac433d891d5902",
+    "tools/proof_orchestrator/intake.py": "42d3b91101d87cfd73ee264c9ebc0cf501642f900613d3f239adef744242ece8",
+    "tools/proof_orchestrator/validation.py": "aeed7fab7e2551f5140d6b33cc1c65092d1d3a435548e33a9271b58f4c437899",
+    "tools/proof_orchestrator/workers.py": "8b7123c7dbe5397dda0434c3b65940ae7b343d9e655361ba6cb5d5db63dbca17"
+  }
+}
