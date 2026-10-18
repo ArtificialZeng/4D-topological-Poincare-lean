@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Multi-tube model family compiled.**  `modelMirrorRayTubeChart` (the reflected chart with the
+opposite closed tube `{x₁ ≤ -1}`, centered at `(-2,0)`) and `modelTwoTubeFamily`: a genuine
+`RayTubeChartFamily` over `Fin 2` with **two disjoint closed tubes** (`{x₁ ≥ 0}` and
+`{x₁ ≤ -1}`), so the family-level path is non-vacuous with more than one tube.
+
 **Family constructor from given charts compiled.**  `exists_rayTubeChartFamily_of_regular`: if
 the geometric producer supplies a `RegularRayChart` per tube with pairwise disjoint tubes and
 local finiteness, the `RayTubeChartFamily` (hence both p. 309 conclusions) follows directly.

@@ -1,6 +1,7 @@
 import TubeAssembly
 import DS003CorridorsReview
 import DifferentialGeometry.Topology.ClosedCover
+import Mathlib.Topology.Homeomorph.Lemmas
 
 /-! # Anchored normal-tube geometry (DS-001, new scope)
 
@@ -1900,6 +1901,104 @@ theorem exists_rayTubeChartFamily_of_regular
     exact hdisj i j hij
   · change LocallyFinite fun i => RegularRayChart.tube (R i)
     exact hlf
+
+/-- The reflection `(x₁, x₂) ↦ (-x₁ - 1, x₂)` of the ambient model (self-inverse). -/
+def modelMirrorFun (k : ℕ) : (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun p => (-(p.1) - 1, p.2)
+
+/-- The reflection as a homeomorphism. -/
+noncomputable def modelMirrorHomeomorph (k : ℕ) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) where
+  toFun := modelMirrorFun k
+  invFun := modelMirrorFun k
+  left_inv := by
+    intro p
+    simp only [modelMirrorFun, Prod.mk.injEq, true_and]
+    ring
+  right_inv := by
+    intro p
+    simp only [modelMirrorFun, Prod.mk.injEq, true_and]
+    ring
+  continuous_toFun := by
+    apply Continuous.prodMk
+    · exact (continuous_fst.neg.sub continuous_const)
+    · exact continuous_snd
+  continuous_invFun := by
+    apply Continuous.prodMk
+    · exact (continuous_fst.neg.sub continuous_const)
+    · exact continuous_snd
+
+/-- The **mirrored tube chart**: the model with the chart the reflection and the tube the
+opposite closed half-space `{x₁ ≤ -1}`, centered at `(-2, 0)`. -/
+noncomputable def modelMirrorRayTubeChart (k : ℕ) :
+    RayTubeChart (ℝ × EuclideanSpace ℝ (Fin k)) k where
+  U := univ
+  hUopen := isOpen_univ
+  φ := (Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (modelMirrorHomeomorph k)
+  T := {q | q.1 ≤ -1}
+  hTU := by intro x hx; exact Set.mem_univ _
+  hTclosed := isClosed_le continuous_fst continuous_const
+  hT := by
+    intro x
+    have hx : x.1.1 ≤ -1 := x.2
+    show modelMirrorFun k x.1 ∈ HalfSpace k
+    simp only [modelMirrorFun, HalfSpace, Set.mem_setOf_eq]
+    linarith
+  hcov := by
+    intro y hy
+    have hy' : (modelMirrorFun k y.1).1 ≥ 0 := hy
+    show y.1.1 ≤ -1
+    simp only [modelMirrorFun] at hy'
+    linarith
+  p := ((Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (modelMirrorHomeomorph k)).symm (1, 0)
+  hpU := Set.mem_univ _
+  hcenter := by
+    show (Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (modelMirrorHomeomorph k)
+      (((Homeomorph.Set.univ (ℝ × EuclideanSpace ℝ (Fin k))).trans (modelMirrorHomeomorph k)).symm (1, 0)) = (1, 0)
+    exact Homeomorph.apply_symm_apply _ _
+
+/-- The tube of the straight model chart is the closed half-space. -/
+theorem modelRegularRayChart_tube (k : ℕ) :
+    (modelRegularRayChart k).tube = HalfSpace k := by
+  ext p
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact x.2
+  · intro hp
+    exact ⟨⟨p, hp⟩, rfl⟩
+
+/-- **A two-tube model family**: the straight half-space chart and the mirrored chart have
+disjoint closed tubes (`{x₁ ≥ 0}` and `{x₁ ≤ -1}`), giving a genuine multi-tube
+`RayTubeChartFamily` and hence both p. 309 conclusions. -/
+noncomputable def modelTwoTubeFamily (k : ℕ) :
+    RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k (Fin 2) where
+  chart := fun i => if i = 0 then (modelRegularRayChart k).toRayTubeChart
+    else modelMirrorRayTubeChart k
+  hdisj := by
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact absurd rfl hij
+    · -- tube 0 = HalfSpace, tube 1 = {q.1 ≤ -1}
+      show Disjoint ((modelRegularRayChart k).toRayTubeChart.T)
+        (modelMirrorRayTubeChart k).T
+      rw [show (modelRegularRayChart k).toRayTubeChart.T = HalfSpace k from
+        modelRegularRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx
+      change x.1 ≤ -1 at hx'
+      linarith
+    · -- i = 1, j = 0: symmetric
+      show Disjoint (modelMirrorRayTubeChart k).T ((modelRegularRayChart k).toRayTubeChart.T)
+      rw [show (modelRegularRayChart k).toRayTubeChart.T = HalfSpace k from
+        modelRegularRayChart_tube k]
+      rw [Set.disjoint_left]
+      intro x hx hx'
+      change x.1 ≤ -1 at hx
+      simp only [HalfSpace, Set.mem_setOf_eq] at hx'
+      linarith
+    · exact absurd rfl hij
+  hlf := locallyFinite_of_finite _
 
 end AnchoredFlatChartFamily
 
