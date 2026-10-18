@@ -13,6 +13,8 @@ contract) — not a from-source rebuild, and not acceptance.  Integration owns t
 | 5 | DS-020 point-end and countability | — | `6971d8a9…` | `countable_of_locallyFinite_singletons`, `exists_point_end_data` — std3 | clean; countability derived not assumed; empty/Fin2 calibrations | `REVIEW-DS020-20261019.md` |
 | 6 | DS-022 original perforated source | `ed40bb64` | `d68ddae8…` | `exists_original_perforated_source` — std3 | clean; a genuine 14-object composition, reusing the whole-hole omission | `REVIEW-DS022-20261019.md` |
 | 7 | DS-023 relative point realization | `ae8ff0b2` | `eef9d313…` | `exists_relative_point_realization` — std3 | clean; relative realization shape matches | `REVIEW-DS023-20261019.md` |
+| 8 | `LashofDerivedCellAdjoining` horn extension (the actual consumer) | — | `394917e6…` | `exists_original_horn_extension`, `protected_horn_adjoining` — std3 | clean; the real derived-cell extension producer, supersedes the conditional `CubicalIndexOneHandleInput` for this setting | `REVIEW-HORN-EXTENSION-20261019.md` |
+| 9 | `LashofOrderedGlobalization` ordered globalization (the actual consumer) | — | `b1846297…` | `exists_global_of_ordered_protected_adjoining`, `exists_global_of_ordered_compact_cores`, `one_nonempty_core_example` — std3 | clean; ordered stage-to-global with explicit per-stage data | `REVIEW-ORDERED-GLOBALIZATION-20261019.md` |
 
 ## Notes for the integrator
 
