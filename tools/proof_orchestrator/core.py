@@ -67,7 +67,10 @@ def _json_digest(value):
                                      separators=(',', ':')).encode()).hexdigest()
 
 def contract_digest(task):
-    return _json_digest({key: task.get(key) for key in CONTRACT_FIELDS})
+    payload={key: task.get(key) for key in CONTRACT_FIELDS}
+    # Preserve every old unkeyed acceptance digest exactly.
+    if task.get('obligation_key') is not None: payload['obligation_key']=task['obligation_key']
+    return _json_digest(payload)
 
 def _read_bound(path, sha256, parent):
     from .validation import _no_symlink
@@ -216,7 +219,7 @@ class Engine:
         self.statepath=self.root/'coord/orchestrator/state.json'
         self.state=json.loads(self.statepath.read_text()) if self.statepath.exists() else {
             'version':1,'tasks':{},'jobs':{},'workers':{},'events':[], 'milestones':[],
-            'human_reports':[], 'enabled':False,'daily_calls':{}}
+            'human_reports':[], 'enabled':False,'daily_calls':{}, 'obligations':{}}
         self.changed=False
     def ready(self, task):
         return ready(task, self.state['tasks'], self.runtime)
@@ -376,6 +379,8 @@ class Engine:
         if t['state'] not in STATES or not all(safe_relative(p) for p in t['allowed_paths']+t['sources']): raise ValueError('bad state/path')
         if not all(isinstance(t[k],str) and t[k].strip() for k in ('theorem_statement','mathematical_source')): raise ValueError('empty specification')
         if type(t.get('spec_approved',False)) is not bool: raise ValueError('spec_approved must be a boolean')
+        if t.get('obligation_key') is not None and (not isinstance(t['obligation_key'],str) or not t['obligation_key'].strip()):
+            raise ValueError('obligation_key must be a nonempty string')
         if 'desired_sources' in t:
             if (not isinstance(t['desired_sources'],list) or not t['desired_sources']
                 or not all(isinstance(p,str) and safe_relative(p) and p.endswith('.lean') for p in t['desired_sources'])
@@ -435,8 +440,21 @@ class Engine:
         """
         recovery=self.cfg.get('recovery_task_ids')
         if recovery is not None and t['id'] not in recovery: return False
+        key=t.get('obligation_key')
+        if key is not None and (not isinstance(key,str) or not key.strip()): return False
+        # Explicit identity only, not semantic equivalence. Completed candidates
+        # still need their milestone review; this guard prevents new production.
+        producing=t.get('state',t.get('status')) not in {'SUBMITTED','PEER_REVIEWED','VERIFIED','MERGED'}
+        if key is not None and producing:
+            result=self.state.get('obligations',{}).get(key,{})
+            if result.get('status') in {'AUTHOR_COMPILED','VERIFIED','MERGED'} and result.get('candidate_sha'):
+                return False
+            for job in self.state.get('jobs',{}).values():
+                active_key=job.get('obligation_key') or self.state['tasks'].get(job.get('task'),{}).get('obligation_key')
+                if active_key==key: return False
         for lease in self.state.get('external_reservations',{}).values():
             if lease.get('status')!='AWAITING_HANDOFF': continue
+            if key is not None and producing and lease.get('obligation_key')==key: return False
             if t['id'] in lease.get('task_ids',[]): return False
             if overlaps(t['allowed_paths'],lease.get('allowed_paths',[])): return False
         return True
@@ -678,6 +696,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         jobid=t['id']+'-'+kind+'-'+uuid.uuid4().hex[:10]; out=self.runtime/'jobs'/jobid;out.mkdir(parents=True)
         (out/'prompt.txt').write_text(self.prompt(t,kind,a))
         job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'worker_slot':slot,
+             'obligation_key':t.get('obligation_key'),
              'worker_branch':worker_slots(self.cfg,a)[slot]['branch'],
              'cwd':str(w),'out':str(out),'created':now(),
              'candidate_sha':t.get('candidate_sha'),'start_head':git(w,'rev-parse','HEAD'),

@@ -31,3 +31,7 @@ Avoid repeated all-library loader/native/hash censuses. Short source-build recor
 ## Observation mechanism
 
 Read Git changes, shared leases, target build receipts and exact theorem signatures. A 15-minute thread heartbeat has been enabled to catch meaningful changes or stalled tasks, remaining quiet when unchanged. User-authorized native UI reading observed DeepSeek's correction. Attempts to insert an additional message were refused because the desktop was being changed by the user; no successful UI send is claimed. This committed handoff is the durable guidance.
+
+## Delivery and specification update
+
+The authorized native DeepSeek input/send action subsequently succeeded at approximately 03:19 local time; the visible conversation confirmed delivery. DeepSeek acknowledged in `4543347832640e4ddf0f3c02626431bbb1edf8b7`, preserving/stopping the duplicated L4 line and reserving DS022/023 for CLI. Its DS024 draft `7c4e64dd` needs the exact corrections in `coord/handoffs/DS024-SPEC-FEEDBACK-20261019.md` before expanding implementation: fixed parameters, whole disk holes, correct perforated coverage, real formal comparison, and the Lashof304–306 source. Reuse the existing compact-exhaustion machinery. A new task name alone does not establish a new mathematical obligation.

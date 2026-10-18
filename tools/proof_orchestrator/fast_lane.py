@@ -192,6 +192,9 @@ def _claim(engine, claim_id, token):
 def record_author_compiled(engine, task_id, evidence):
     """Record an actual author run; do not execute or grant acceptance for it."""
     node = lookup(engine.state, task_id)
+    obligation_key = node.get('obligation_key')
+    if obligation_key is not None and (not isinstance(obligation_key, str) or not obligation_key.strip()):
+        raise ValueError('obligation_key must be a nonempty string')
     sha, base = evidence.get('candidate_sha'), evidence.get('base_sha')
     _pin(task_id, sha); _pin(task_id, base)
     for value in (sha, base):
@@ -226,6 +229,7 @@ def record_author_compiled(engine, task_id, evidence):
     if leases:
         lease = _claim(engine, evidence.get('claim_id'), evidence.get('claim_token'))
         if (len(leases) != 1 or leases[0][1] is not lease or lease.get('dependency_pins') != pins
+                or lease.get('obligation_key') != obligation_key
                 or node.get('state') != 'CLAIMED'):
             raise ValueError('Build changed its claimed dependencies')
     record = {'schema': 'proof-orchestrator/author-compiled/v1', 'task_id': task_id,
@@ -238,6 +242,14 @@ def record_author_compiled(engine, task_id, evidence):
     record = copy.deepcopy(old[0]) if old else {**record, 'recorded_at': now()}
     node.setdefault('development_candidates', {}).setdefault(task_id, {})[sha] = record
     node.setdefault('development_heads', {})[task_id] = sha
+    if obligation_key is not None:
+        obligations = engine.state.setdefault('obligations', {})
+        previous = obligations.get(obligation_key, {})
+        # Do not downgrade an existing formal status for this exact candidate.
+        status = previous.get('status') if (previous.get('task_id') == task_id
+            and previous.get('candidate_sha') == sha and previous.get('status') in {'VERIFIED', 'MERGED'}) else 'AUTHOR_COMPILED'
+        obligations[obligation_key] = {'task_id': task_id, 'candidate_sha': sha,
+            'status': status, 'record_sha256': record['record_sha256'], 'updated_at': now()}
     if leases:
         release_claim(engine, evidence['claim_id'], evidence['claim_token'], 'Author compiled ' + sha)
         node.update(candidate_sha=sha, base_sha=base)
@@ -280,6 +292,9 @@ def quarantine(engine, task_id, candidate_sha, reason, disposition='QUARANTINED'
     for ident, sha in sorted(affected):
         lookup(engine.state, ident).setdefault('development_holds', {}).setdefault(ident, {})[sha] = {
             'disposition': disposition, 'reason': reason, 'origin': _pin(task_id, candidate_sha), 'at': now()}
+    for result in engine.state.get('obligations', {}).values():
+        if (result.get('task_id'), result.get('candidate_sha')) in affected:
+            result.update(status=disposition, reason=reason, updated_at=now())
     for lease in list(engine.state.get('jobs', {}).values()) + list(engine.state.get('external_reservations', {}).values()):
         pins = lease.get('dependency_pins', lease.get('development_dependency_pins', []))
         if any((p['task_id'], p['candidate_sha']) in affected for p in pins):
@@ -336,6 +351,7 @@ def claim_next(engine, agent, worker_slot=None):
         pins = dependency_pins(engine, task)
         key = 'development-pull-' + uuid.uuid4().hex
         lease = {'status': 'AWAITING_HANDOFF', 'pull_claim': True, 'task_ids': [task['id']],
+                 'obligation_key': task.get('obligation_key'),
                  'allowed_paths': copy.deepcopy(task['allowed_paths']), 'owner': agent,
                  'worker_slot': slot, 'worktree': slots[slot]['worktree'],
                  'branch': slots[slot]['branch'], 'lease_token': uuid.uuid4().hex,
