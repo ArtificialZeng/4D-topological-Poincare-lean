@@ -97,3 +97,25 @@ The calibration must be a real one: the original Euclidean chart `χ = id` on an
 4-ball core `C`, an old domain `N` containing a neighbourhood of its boundary, the identity germ as the
 old `g₀` (on the corresponding identity regular family) and the identity old comparison — with the
 inputs checked explicitly, not asserted.
+
+## Preserved side result: the metric-hole producer (and a genuine injectivity finding)
+
+`research/git_deepseek/DS-024-formal-to-partial/Holes.lean` (preserved; **not** extended — the
+feedback stops the arbitrary-small-ball branch):
+
+* `exists_suitable_holes` — open thickenings `U` with pairwise disjoint closures inside prescribed
+  balls `ball (f i) (ε i)`, and compact closed-ball holes `D i ⊆ U i` containing their own centre and
+  avoiding the other centres, all locally finite; via the merged
+  `DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings`; axioms standard.
+* **Finding**: the literal contract shape without `Function.Injective f` is **false**.  Local
+  finiteness of the singleton family does not force distinct centres (any family over a finite index
+  is locally finite), and two indices with the same centre admit no disjoint `U`s — formalised as
+  `DS024.exists_suitable_holes_without_injective_false` / `repeated_centre_not_separable`.
+  So injectivity of the centre family is a genuine hypothesis of any hole producer.
+* Compactness is real work: `{p}ᶜ` is open in `M`, so a large closed ball in the punctured space is
+  not compact; the construction forces `r i < dist (f i) p` so each hole is closed in the compact `M`.
+
+This is the **metric** form.  The corrected contract's holes are the **chart** form
+(`c : Fin m → OpenPartialHomeomorph E4 P` with `closedBall 0 2 ⊆ (c i).source`, radius-2 carriers
+pairwise disjoint, omitted set the whole `⋃ c i '' closedBall 0 1`); the metric producer is a
+supporting ingredient, not the deliverable, and will not be expanded further.
