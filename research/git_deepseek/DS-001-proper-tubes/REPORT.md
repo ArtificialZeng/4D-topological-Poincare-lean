@@ -568,8 +568,18 @@ half is now also proved: `tubePush_eventuallyEq_id_of_frontier` shows that at a 
 the conjugated push is *locally* the identity (not merely pointwise), by pulling back the
 open fixed region `{p.1 < 1/2}` under `e`. Receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T101719Z/` (87 owned declarations, same axiom
-result). What remains for the open embedding is exactly the interior open-map: the conjugate
-of `Φ t` on `interior T` is open.
+result).
+
+The interior open-map has a reusable first step: `isOpen_subtypeVal_image_of_subset_open`
+says that if `A` is open in a subspace `T` and `A ⊆ T ∩ O` for an ambient open `O ⊆ T`, then
+the ambient coercion of `A` is open. This is the tool that turns “open in `T` and contained in
+`interior T`” into “open in `M`”. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
+result). What remains for the open embedding is the interior open-map itself: the conjugate
+of `Φ t` on `interior T` is open, which requires the model push restricted to `↥H` to be an
+open map. That is true for the axial compression but is a property of the model input, not
+derivable from `hΦmap` alone; it must be proved for the concrete `pushφ` or taken as an
+explicit model-input property.
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation

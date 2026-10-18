@@ -1298,6 +1298,29 @@ lemma tubePush_eventuallyEq_id_of_frontier
     rw [hP, e.symm_apply_apply]
   · rw [tubePush_of_not_mem e Φ hΦmap t hyT]
 
+/-- If `A` is open in the subspace `T` and is contained in an open set `O ⊆ T`, then the
+ambient coercion of `A` is open in the ambient space. -/
+lemma isOpen_subtypeVal_image_of_subset_open
+    {M : Type*} [TopologicalSpace M] {T O : Set M} (hO : IsOpen O) (hOT : O ⊆ T)
+    {A : Set T} (hA : IsOpen A) (hsub : A ⊆ Subtype.val ⁻¹' O) :
+    IsOpen (Subtype.val '' A) := by
+  obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hA
+  have himg : Subtype.val '' A = W ∩ O := by
+    ext x
+    constructor
+    · rintro ⟨y, hyA, rfl⟩
+      have hyW : (y : M) ∈ W := by
+        have h : y ∈ Subtype.val ⁻¹' W := hWU.symm ▸ hyA
+        exact h
+      exact ⟨hyW, hsub hyA⟩
+    · rintro ⟨hxW, hxO⟩
+      have hxA : (⟨x, hOT hxO⟩ : T) ∈ A := by
+        have h : (⟨x, hOT hxO⟩ : T) ∈ Subtype.val ⁻¹' W := hxW
+        rwa [hWU] at h
+      exact ⟨⟨x, hOT hxO⟩, hxA, rfl⟩
+  rw [himg]
+  exact hW.inter hO
+
 end Conjugation
 
 end LashofTubeAssembly
