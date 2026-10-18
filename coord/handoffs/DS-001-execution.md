@@ -3900,3 +3900,12 @@ standard three axioms, receipt `DS-009-BUNDLE/20261018T161410Z`.  DS-010 contrac
 `DS-001-FINAL-ESTATE.md` now records DS-009 (SUBMITTED, 38 declarations + bundle; no duplicate
 credit vs CX009) and DS-010 (author-complete, 29 declarations, terminal theorem + calibration +
 ritual, awaiting independent review).  No acceptance claim.
+
+## 264. Addendum 258 (round 20): formal submission envelopes + DS-009 provenance fix
+
+Added `proof_submission` v1 envelopes for DS-009 (`candidate eb4ac68f`, source `11391e0e…`) and
+DS-010 (`candidate e21dcf80`, source `f8ea6ed0…`) under `coord/orchestrator/inbox/`, following
+`docs/GIT_TASK_INTAKE.md`.  The intake reader only scans the codex/claude refs, so these are for
+manual ingestion.  Also corrected the DS-009 handoffs: the recorded source hash `946ace20…` is the
+pre-bundle file at proof commit `7ab4888e`; the current definitive source (after the bundle commit
+`eb4ac68f`) is `11391e0e…`.  No acceptance claim.

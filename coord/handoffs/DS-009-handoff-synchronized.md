@@ -19,7 +19,7 @@ with the square-root formula:
 |---|---|
 | proof commit | **`7ab4888e`** |
 | handoff commit | `9135ecd3` (cites the proof SHA) |
-| source | `research/git_deepseek/DS-009-radial-cusp/Cusp.lean`, SHA256 `946ace20164936fe…` |
+| source | `research/git_deepseek/DS-009-radial-cusp/Cusp.lean`, SHA256 `946ace20…` (at proof commit `7ab4888e`; the current definitive source, after the bundle commit `eb4ac68f`, is `11391e0e…`) |
 | formula choice | recorded before the attempt in `FORMULA-CHOICE.md` (commit `3097ca70`) |
 | receipt | `coord/milestones/DS-009-CUSP/20261018T160840Z/` — 38 owned declarations, standard three axioms |
 | conclusions | `cusp_isOpenEmbedding`, `cusp_isProperMap` (whole closed halfspace), `cusp_fst_gt`/`cusp_snd_lt`, `cusp_center` |
@@ -50,7 +50,7 @@ mine; no other worktree or frozen source touched.
 Fresh compile of the preserved `Cusp.lean` under the current environment: `AUTHOR_KERNEL_PASS_PENDING_PEER`,
 **38 owned declarations**, standard three axioms, receipt
 `coord/milestones/DS-009-REGRESSION/20261018T161256Z/`.  The preserved source remains compiled and
-unchanged (SHA256 `946ace20164936fe…`).
+unchanged (SHA256 `946ace20…` (at proof commit `7ab4888e`; the current definitive source, after the bundle commit `eb4ac68f`, is `11391e0e…`)).
 
 ## Registry update (round 3 of the new budget)
 

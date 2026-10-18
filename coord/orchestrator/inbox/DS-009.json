@@ -1,0 +1,27 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "DS-009",
+  "owner": "deepseek",
+  "candidate_sha": "eb4ac68f40cc408e7f105e1869290027c790f0a2",
+  "base_sha": "322c52b21b0bef964785a17337838f86679e67dd",
+  "contract": {
+    "theorem_statement": "theorem cusp_E3_bundle (c lam : \u211d) (hlam : 0 < lam) (w : \u211d \u2192 \u211d) (hw : Continuous w) (hpos : \u2200 t, 0 < w t) : Topology.IsOpenEmbedding (cusp c lam w) \u2227 IsProperMap (fun x : {x : \u211d \u00d7 E3 // 0 \u2264 x.1} => cusp c lam w x.1) \u2227 (\u2200 x, c < (cusp c lam w x).1 \u2227 \u2016(cusp c lam w x).2\u2016 < w ((cusp c lam w x).1)) \u2227 cusp c lam w (1, 0) = (c + lam * Real.exp 1, 0)",
+    "mathematical_source": "coord/tasks/DS-009-RADIAL-CUSP-PRODUCER.md (integration); same obligation accepted as CX009 (source 37131dd3), no duplicate credit",
+    "dependencies": [],
+    "allowed_paths": [
+      "research/git_deepseek/DS-009-radial-cusp/",
+      "coord/milestones/DS-009-BUNDLE/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_deepseek/DS-009-radial-cusp/Cusp.lean",
+        "sha256": "11391e0e5fc522fe5965f6dcebf3c66fbf5102d6fa4e9aadb0d6021129aad7d0"
+      },
+      {
+        "path": "coord/milestones/DS-009-BUNDLE/20261018T161410Z/AllOwned.lean",
+        "sha256": "60e9c39c65965c7bfaf6ec8eee6a211d84f72376e06f44504abbc5c3ca83d5d1"
+      }
+    ]
+  }
+}
