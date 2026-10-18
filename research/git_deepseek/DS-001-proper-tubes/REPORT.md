@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**L4-a: closed-to-open locally finite expansion (commit `PLACEHOLDER13`).**  The topological half of
+**L4-a: closed-to-open locally finite expansion (commit `70761f00`).**  The topological half of
 the p. 308 tube local finiteness is compiled: `exists_locallyFinite_open_superset` says that a
 pairwise disjoint locally finite family of closed sets in a paracompact space has a locally
 finite family of open neighbourhoods. It is derived from Mathlib's paracompact

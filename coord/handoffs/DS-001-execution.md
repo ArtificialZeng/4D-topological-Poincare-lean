@@ -1153,3 +1153,31 @@ Verification: official Lean 4.35.0, exit 0; **265** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `c96ef98bec8e420e43328a8e1ab8c8dd558639afeab16fd8537935153fe9eb6b`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T105848Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 38. Addendum 32 (round 32): L4-a closed-to-open locally finite expansion
+
+Commit **`70761f00`** solves the topological half of the p. 308 tube local finiteness:
+
+```lean
+theorem LashofTubeAssembly.exists_locallyFinite_open_superset
+    {M} [TopologicalSpace M] [ParacompactSpace M] {ι} (S : ι → Set M)
+    (hclosed : ∀ i, IsClosed (S i)) (hlf : LocallyFinite S)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j)) :
+    ∃ U : ι → Set M, (∀ i, IsOpen (U i)) ∧ (∀ i, S i ⊆ U i) ∧ LocallyFinite U
+```
+
+Proof: apply Mathlib's paracompact `precise_refinement` to the open cover
+`u i = M \ ⋃_{j ≠ i} S j` (a cover exactly because the family is pairwise disjoint), and
+observe that the refined cover still covers, while `U k ⊆ u k` for `k ≠ i` sends `x ∈ S i` to
+`U i`. Pseudo-emetric spaces are paracompact (Mathlib instance), so a metrizable 4-manifold
+qualifies. The corridor criterion itself is Mathlib's `LocallyFinite.subset`; the earlier
+duplicate declaration was removed in the same commit.
+
+**L4 status after this round:** L4-a done; L4-b (4-dimensional general-position perturbation:
+embedded, locally flat, pairwise disjoint rays and normal tubes) and L4-c (the manifold tube
+coordinate/matching, Euclidean version already L1) remain.
+
+Verification: official Lean 4.35.0, exit 0; **270** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `ab4d0427d5708da388ba95dbf4d23751512b740532efa8cdce3d6f59b40ec1cc`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110126Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
