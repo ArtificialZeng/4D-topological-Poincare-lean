@@ -2268,3 +2268,18 @@ Boundary confirmed: corridors around already disjoint closed sets only — no ra
 tubes, smoothing or original theorem. The separate Codex peer review remains the assigned
 process; this review is an additional independent check, with JSON `PASS` for ingestion.
 Filed `coord/handoffs/DS-001-DS003-REVIEW.md`.
+
+## 95. Addendum 89 (round 91): corridor-controlled tube families (DS-003 wired in)
+
+Proof commit **`00b6b5e4`** (source SHA256 `dafb2e30...`): imported the independently rebuilt
+DS-003 corridor module (its olean added to the scope environment) and proved
+`tubeFamily_disjoint_and_locallyFinite_of_corridors` plus
+`exists_corridor_controlled_tube_family`. The latter composes the DS-003 corridor theorem with
+the DS-001 tube data: any tube family chosen inside the produced corridors automatically has
+the pairwise disjointness and local finiteness required by `FlatChartFamily`, so those two
+fields are no longer a gap in the producer pipeline. Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121348Z/` (31 owned declarations,
+standard three axioms, zero diagnostics). Handoff 6 filed.
+
+Remaining geometric input: the tube **charts** (locally flat product charts along the rays,
+DS-002), assembled with the two-piece/cap-cover/locally-finite gluing tools already compiled.
