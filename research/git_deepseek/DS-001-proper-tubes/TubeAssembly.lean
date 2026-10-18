@@ -3978,6 +3978,70 @@ theorem exists_halfspace_homeomorph_push (k : ℕ) :
     rw [hfun]
     exact disjoint_bumpPush_modelDisc k
 
+/-- The per-tube push is bijective whenever the model push is bijective and preserves the
+half-space exactly (with the same interface as `tubePush`). -/
+theorem tubePush_bijective
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦbij : ∀ t, Function.Bijective (Φ t))
+    (hΦH : ∀ t p, Φ t p ∈ HalfSpace k ↔ p ∈ HalfSpace k) (t : unitInterval) :
+    Function.Bijective (tubePush e Φ hΦmap t) := by
+  constructor
+  · -- injective
+    intro x y hxy
+    by_cases hx : x ∈ T
+    · by_cases hy : y ∈ T
+      · rw [tubePush_of_mem e Φ hΦmap t hx, tubePush_of_mem e Φ hΦmap t hy] at hxy
+        have h2 : (⟨Φ t (e ⟨x, hx⟩), hΦmap t _ (e ⟨x, hx⟩).2⟩ : ↥(HalfSpace k)) =
+            ⟨Φ t (e ⟨y, hy⟩), hΦmap t _ (e ⟨y, hy⟩).2⟩ := by
+          have h1 : (e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t _ (e ⟨x, hx⟩).2⟩ : T) =
+              e.symm ⟨Φ t (e ⟨y, hy⟩), hΦmap t _ (e ⟨y, hy⟩).2⟩ := Subtype.ext hxy
+          calc (⟨Φ t (e ⟨x, hx⟩), hΦmap t _ (e ⟨x, hx⟩).2⟩ : ↥(HalfSpace k))
+              = e (e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t _ (e ⟨x, hx⟩).2⟩) :=
+                (e.apply_symm_apply _).symm
+            _ = e (e.symm ⟨Φ t (e ⟨y, hy⟩), hΦmap t _ (e ⟨y, hy⟩).2⟩) := congrArg e h1
+            _ = ⟨Φ t (e ⟨y, hy⟩), hΦmap t _ (e ⟨y, hy⟩).2⟩ := e.apply_symm_apply _
+        have h3 : Φ t (e ⟨x, hx⟩) = Φ t (e ⟨y, hy⟩) := congrArg Subtype.val h2
+        have h4 : e ⟨x, hx⟩ = e ⟨y, hy⟩ := Subtype.ext ((hΦbij t).1 h3)
+        have h5 : (⟨x, hx⟩ : T) = ⟨y, hy⟩ := e.injective h4
+        exact congrArg Subtype.val h5
+      · rw [tubePush_of_mem e Φ hΦmap t hx, tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+        have hyT : y ∈ T := by
+          rw [← hxy]
+          exact (e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t _ (e ⟨x, hx⟩).2⟩).2
+        exact absurd hyT hy
+    · by_cases hy : y ∈ T
+      · rw [tubePush_of_not_mem e Φ hΦmap t hx, tubePush_of_mem e Φ hΦmap t hy] at hxy
+        have hxT : x ∈ T := by
+          rw [hxy]
+          exact (e.symm ⟨Φ t (e ⟨y, hy⟩), hΦmap t _ (e ⟨y, hy⟩).2⟩).2
+        exact absurd hxT hx
+      · rw [tubePush_of_not_mem e Φ hΦmap t hx, tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+        exact hxy
+  · -- surjective
+    intro y
+    by_cases hy : y ∈ T
+    · have hyH : ((e ⟨y, hy⟩ : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+          HalfSpace k := (e ⟨y, hy⟩).2
+      obtain ⟨zH, hzH⟩ := (hΦbij t).2 (e ⟨y, hy⟩)
+      have hzHmem : zH ∈ HalfSpace k := by
+        rw [← hΦH t zH, hzH]
+        exact hyH
+      let x : T := e.symm ⟨zH, hzHmem⟩
+      refine ⟨x, ?_⟩
+      rw [tubePush_of_mem e Φ hΦmap t x.2]
+      have hpt : (⟨Φ t (e ⟨x.1, x.2⟩), hΦmap t _ (e ⟨x.1, x.2⟩).2⟩ : ↥(HalfSpace k)) =
+          e ⟨y, hy⟩ := by
+        have hxeq : e ⟨x.1, x.2⟩ = ⟨zH, hzHmem⟩ := by
+          change e (e.symm ⟨zH, hzHmem⟩) = ⟨zH, hzHmem⟩
+          exact e.apply_symm_apply _
+        rw [hxeq]
+        exact Subtype.ext hzH
+      rw [hpt, e.symm_apply_apply]
+    · exact ⟨y, tubePush_of_not_mem e Φ hΦmap t hy⟩
+
 end EuclideanGeometry
 
 end Conjugation
