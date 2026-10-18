@@ -647,6 +647,122 @@ noncomputable def toRayTubeChart (r : RegularRayChart M k) : RayTubeChart M k wh
 
 end RegularRayChart
 
+/-- **Coherent open stages along the ray** (GPT-6's representation): open model stages
+`O n : ℝ × ℝ^k`, open ambient stages `V n ⊆ M`, a monotone covering family `O`, and
+homeomorphisms `e n : O n ≃ₜ V n` that agree **exactly** on the overlaps (as maps into `M`). -/
+structure CoherentOpenStages (M : Type*) [TopologicalSpace M] (k : ℕ) where
+  O : ℕ → Set (ℝ × EuclideanSpace ℝ (Fin k))
+  V : ℕ → Set M
+  openO : ∀ n, IsOpen (O n)
+  openV : ∀ n, IsOpen (V n)
+  monoO : Monotone O
+  coverO : ⋃ n, O n = univ
+  e : ∀ n, ↥(O n) ≃ₜ ↥(V n)
+  compatible : ∀ (n : ℕ) (x : ℝ × EuclideanSpace ℝ (Fin k)) (hx : x ∈ O n),
+    ((e n ⟨x, hx⟩ : ↥(V n)) : M) =
+      ((e (n + 1) ⟨x, monoO (Nat.le_succ n) hx⟩ : ↥(V (n + 1))) : M)
+
+namespace CoherentOpenStages
+
+variable {M : Type*} [TopologicalSpace M] {k : ℕ}
+
+/-- Monotone stage compatibility: the parametrizations agree whenever both stages contain the
+point. -/
+theorem stage_mono (s : CoherentOpenStages M k) :
+    ∀ (n m : ℕ) (hnm : n ≤ m) (x : ℝ × EuclideanSpace ℝ (Fin k)) (hx : x ∈ s.O n),
+      (s.e n ⟨x, hx⟩ : M) = (s.e m ⟨x, s.monoO hnm hx⟩ : M) := by
+  intro n m hnm
+  induction m, hnm using Nat.le_induction with
+  | base => intro x hx; rfl
+  | succ m hnm ih =>
+      intro x hx
+      exact (ih x hx).trans (s.compatible m x (s.monoO hnm hx))
+
+/-- The stage index chosen for a model point. -/
+noncomputable def stageIdx (s : CoherentOpenStages M k) (x : ℝ × EuclideanSpace ℝ (Fin k)) :
+    ℕ :=
+  Classical.choose (Set.mem_iUnion.mp (by rw [s.coverO]; exact Set.mem_univ x))
+
+theorem stageIdx_mem (s : CoherentOpenStages M k) (x : ℝ × EuclideanSpace ℝ (Fin k)) :
+    x ∈ s.O (s.stageIdx x) :=
+  Classical.choose_spec (Set.mem_iUnion.mp (by rw [s.coverO]; exact Set.mem_univ x))
+
+/-- The assembled parametrization. -/
+noncomputable def assembleFun (s : CoherentOpenStages M k) :
+    ℝ × EuclideanSpace ℝ (Fin k) → M :=
+  fun x => (s.e (s.stageIdx x) ⟨x, s.stageIdx_mem x⟩ : M)
+
+/-- On every stage, the assembled map is that stage's parametrization. -/
+theorem assembleFun_eq (s : CoherentOpenStages M k) (n : ℕ)
+    (x : ℝ × EuclideanSpace ℝ (Fin k)) (hx : x ∈ s.O n) :
+    s.assembleFun x = (s.e n ⟨x, hx⟩ : M) := by
+  classical
+  have hidx : x ∈ s.O (s.stageIdx x) := s.stageIdx_mem x
+  by_cases h : n ≤ s.stageIdx x
+  · exact (s.stage_mono n (s.stageIdx x) h x hx).symm
+  · push_neg at h
+    exact (s.stage_mono (s.stageIdx x) n h.le x hidx).trans rfl
+
+/-- The assembled map is continuous (continuity on the open cover `O`). -/
+theorem continuous_assembleFun (s : CoherentOpenStages M k) : Continuous s.assembleFun := by
+  apply continuous_of_continuousOn_iUnion_of_isOpen _ s.openO s.coverO
+  intro n
+  rw [continuousOn_iff_continuous_restrict]
+  change Continuous (fun x : ↥(s.O n) => s.assembleFun x.1)
+  have hfun : (fun x : ↥(s.O n) => s.assembleFun x.1) = fun x : ↥(s.O n) => (s.e n x : M) := by
+    funext x
+    exact s.assembleFun_eq n x.1 x.2
+  rw [hfun]
+  exact continuous_subtype_val.comp (s.e n).continuous
+
+/-- The assembled map is injective (any two source points lie in a common stage). -/
+theorem injective_assembleFun (s : CoherentOpenStages M k) :
+    Function.Injective s.assembleFun := by
+  intro x y hxy
+  let n := max (s.stageIdx x) (s.stageIdx y)
+  have hx : x ∈ s.O n := s.monoO (le_max_left _ _) (s.stageIdx_mem x)
+  have hy : y ∈ s.O n := s.monoO (le_max_right _ _) (s.stageIdx_mem y)
+  rw [s.assembleFun_eq n x hx, s.assembleFun_eq n y hy] at hxy
+  exact congrArg Subtype.val ((s.e n).injective (Subtype.ext hxy))
+
+/-- The assembled map is open. -/
+theorem isOpenMap_assembleFun (s : CoherentOpenStages M k) : IsOpenMap s.assembleFun := by
+  intro U hU
+  have himg : s.assembleFun '' U = ⋃ n,
+      ((fun x : ↥(s.O n) => (s.e n x : M)) '' {x : ↥(s.O n) | (x : ℝ × EuclideanSpace ℝ (Fin k)) ∈ U}) := by
+    ext y; constructor
+    · rintro ⟨x, hxU, rfl⟩
+      exact Set.mem_iUnion.mpr ⟨s.stageIdx x, ⟨⟨x, s.stageIdx_mem x⟩, hxU, rfl⟩⟩
+    · intro hy
+      obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hy
+      obtain ⟨x, hxU, hxy⟩ := hn
+      refine ⟨x.1, hxU, ?_⟩
+      rw [s.assembleFun_eq n x.1 x.2]
+      exact hxy
+  rw [himg]
+  apply isOpen_iUnion
+  intro n
+  have h1 : IsOpen ((s.e n) '' {x : ↥(s.O n) | (x : ℝ × EuclideanSpace ℝ (Fin k)) ∈ U}) :=
+    (s.e n).isOpenMap _ (hU.preimage continuous_subtype_val)
+  have h2 : IsOpen ((fun v : ↥(s.V n) => (v : M)) ''
+      ((s.e n) '' {x : ↥(s.O n) | (x : ℝ × EuclideanSpace ℝ (Fin k)) ∈ U})) :=
+    (s.openV n).isOpenMap_subtype_val _ h1
+  simpa only [Set.image_image] using h2
+
+/-- **The countable assembly theorem.**  Coherent open stages assemble to one open embedding
+of the ambient model into `M`. -/
+theorem assemble (s : CoherentOpenStages M k) :
+    ∃ F : ℝ × EuclideanSpace ℝ (Fin k) → M,
+      Topology.IsOpenEmbedding F ∧
+      ∀ (n : ℕ) (x : ℝ × EuclideanSpace ℝ (Fin k)) (hx : x ∈ s.O n),
+        F x = (s.e n ⟨x, hx⟩ : M) :=
+  ⟨s.assembleFun,
+    Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
+      s.continuous_assembleFun s.injective_assembleFun s.isOpenMap_assembleFun,
+    s.assembleFun_eq⟩
+
+end CoherentOpenStages
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

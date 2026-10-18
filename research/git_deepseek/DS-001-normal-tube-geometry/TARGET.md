@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Countable assembly compiled.**  `CoherentOpenStages` (open model stages `O n : ℝ × ℝ^k`,
+open ambient stages `V n ⊆ M`, monotone covering `O`, exact-compatible homeomorphisms
+`e n : O n ≃ₜ V n`) assembles to one open embedding `F : ℝ × ℝ^k → M` agreeing with each stage
+(`assembleFun_eq`), via `continuous_of_continuousOn_iUnion_of_isOpen` for continuity, a common
+stage for injectivity, and open-cover piecewise openness.  This is GPT-6's step 2.
+
 **Adopted minimal contract (GPT-6 guidance).**  `RegularRayChart M k`: an open embedding
 `F : ℝ × ℝ^k → M` whose restriction to the closed half-space is **proper**, plus the ray-axis
 condition `F (1+t, 0) = ray t`.  From it this scope now derives: the chart domain is open; the
