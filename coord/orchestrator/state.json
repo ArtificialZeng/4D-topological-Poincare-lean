@@ -730387,8 +730387,8 @@
     "CL-005-INSTANCE-2": {
       "id": "CL-005-INSTANCE-2",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "def flatCoords : Fin 4 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM, 0, 0]\n\n/-- `z ↦ (re z, im z, 0, 0)` as a real-linear map. -/\ndef flatMap : ℂ →L[ℝ] Euclidean4 :=\n  ((PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 4 => ℝ).symm : (Fin 4 → ℝ) →L[ℝ] Euclidean4).comp\n    (ContinuousLinearMap.pi flatCoords)\n\ntheorem flatMap_injective : Function.Injective flatMap\n\n/-- The flat disk as a kinky immersion of `ℝ⁴` (field `f := flatMap`). -/\ndef flatKinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem nonempty_kinkyImmersion : Nonempty (KinkyImmersion Euclidean4)\n\ntheorem doublePoints_flatMap : doublePoints Euclidean4 flatMap = ∅\n\ntheorem orientationCompatible_refl :\n    OrientationCompatible Euclidean4 (OpenPartialHomeomorph.refl Euclidean4) (OpenPartialHomeomorph.refl Euclidean4)\n\ninstance orientable_euclidean4 : Orientable Euclidean4          -- atlas `{OpenPartialHomeomorph.refl Euclidean4}`\n\ntheorem k0_hypotheses_satisfiable :\n    T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)\n",
       "mathematical_source": "Nonvacuity for the K0 bridge (statement layer, CL-005). The flat disk z ↦ (re z, im z, 0, 0), a real-linear injection ℂ →L[ℝ] Euclidean4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-INSTANCE c36ddcae, Codex PASS, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed): smooth (ContinuousLinearMap.contDiff via contMDiff_iff_contDiff), an immersion at every disk point (canonical DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_hasFDerivAt with the map as its own derivative), injective, hence with empty double-point set so the double-point, noTriple and transversality fields hold vacuously. Euclidean4 is Orientable in the oriented-atlas sense (the identity chart, in the maximal atlas by IsManifold.chart_mem_maximalAtlas and chartAt_self_eq, has transition map id with determinant 1) and Hausdorff, so every hypothesis of K0Statement Euclidean4 is satisfiable: K0 is not vacuously true. Freedman 1982 p. 377: the kinky handle without kinks is the standard 2-handle, whose core is the flat disk. Not shown: a kinky (double-point) instance; nothing about K0 itself is proved.",
       "dependencies": [
@@ -730409,7 +730409,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T09:52:15.807318+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T09:52:16.035853+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "62bb2add58023785ad6078d85831439367beb6a79f8765aec4883aa27b9b3734",
         "source_sha256": {
@@ -730430,7 +730443,22 @@
         "inbox_blob": "87fecb53f26a06f6d3d8dea9927f45bf1d083c87",
         "receipt_key": "8571746b3085285598f96ba2aeba424b6646ee96d79904d337cac1fa7880a5c8"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact flat-instance nonvacuity specification. Contract and all three source hashes match intake. K0 definitions match dependency commit 0e2799adbf691046fee6b75ebe0b1cdf35fab3de; the earlier instance differs only in its import. Coordinate recovery proves injectivity; global linear smoothness and the injective derivative supply immersion. Empty doublePoints correctly discharges the self-intersection fields. The identity chart belongs to the maximal atlas, covers Euclidean4, and has transition determinant 1. Together with Hausdorffness, this establishes joint satisfiability of the exact K0 hypotheses without assuming K0. No hidden mathematical premises or consumer mismatch found. This proves neither K0 nor an example with double points. Dependency acceptance and the orchestrator's fresh Lean gate remain separate. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-005-INSTANCE-2-review-d8313bc2ab",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T09:52:16.035827+00:00",
+      "auto_unblock": true
     },
     "CL-005-KINKY-2": {
       "id": "CL-005-KINKY-2",
@@ -730556,21 +730584,6 @@
     }
   },
   "jobs": {
-    "CL-005-INSTANCE-2-review-d8313bc2ab": {
-      "id": "CL-005-INSTANCE-2-review-d8313bc2ab",
-      "task": "CL-005-INSTANCE-2",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-2",
-      "worker_branch": "auto/codex-2",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-005-INSTANCE-2-review-d8313bc2ab",
-      "created": "2026-10-18T09:43:43.331582+00:00",
-      "candidate_sha": "e7cc48953f02f1273bc0fb48620d3e5f50fc1b37",
-      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
-      "deadline": 1792317883.380888,
-      "pid": 84328
-    },
     "CL-005-K0-review-ee2638270e": {
       "id": "CL-005-K0-review-ee2638270e",
       "task": "CL-005-K0",
@@ -732386,6 +732399,12 @@
       "kind": "job_completed",
       "task": "CL-005-KINKY-2",
       "job": "CL-005-KINKY-2-review-7394e9b95c"
+    },
+    {
+      "at": "2026-10-18T09:52:15.807808+00:00",
+      "kind": "job_completed",
+      "task": "CL-005-INSTANCE-2",
+      "job": "CL-005-INSTANCE-2-review-d8313bc2ab"
     }
   ],
   "milestones": [
@@ -732794,7 +732813,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T09:51:51.762791+00:00",
+  "updated_at": "2026-10-18T09:52:16.035867+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
