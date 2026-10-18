@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T15:21:03.162954+00:00
+Updated: 2026-10-18T15:38:09.837194+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -153,7 +153,7 @@ External reservation CX-PUNCTURE-RAY-SEED: BLOCKED — HistoricalTailInversionse
 External reservation DS-007-RETAINED-NEW-TARGET-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
 External reservation DS-009-RADIAL-CUSP-PRODUCER: BLOCKED — Desktop goal256roundlimit actually prevents resume; noDS009source. CX009 takes exacttask in disjointscope. Noquota/model/accountchange.
 External reservation DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and conditional countable assembly preserved; independent review queued, not proof of geometric separated-support producer.
-External reservation CX-009-RADIAL-CUSP-PRODUCER: IN_PROGRESS — Explicitsqrtcusp and genuinewholehalfspaceproperness, separatefromglobalfamily.
+External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cusp four outputs accepted; global original-center tube family remains open.
 External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED — 
 External reservation CX-PUNCTURE-CENTERED-TUBE: SUBMITTED — Actualarbitraryq-centeredtube and omittedopenneighborhood kernelpassed; strictinheritedsourceproduction277pendingparallelrebuild.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
