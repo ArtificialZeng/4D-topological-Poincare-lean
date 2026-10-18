@@ -1,0 +1,29 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-002",
+  "owner": "claude",
+  "candidate_sha": "00a3f838c80b667a492080a0bf77524dfea34693",
+  "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718",
+  "contract": {
+    "theorem_statement": "theorem Poincare4D.PairRecognition.exists_homeomorph_pair\n    {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] [NormalSpace X]\n    {A : Set X} {B : Set Y} (hA : IsClosed A) (hB : IsClosed B)\n    (eX : (Aᶜ : Set X) ≃ₜ Euclidean4) (eY : (Bᶜ : Set Y) ≃ₜ Euclidean4)\n    (g : X → Y) (hg : Continuous g) (hgs : Surjective g) (hproper : IsProperMap g)\n    (hpre : g ⁻¹' B = A)\n    {V : Set Y} (hV : IsOpen V) (hBV : B ⊆ V) (hinj : InjOn g (g ⁻¹' V))\n    (hflat : HasFlatCellNeighborhoods (SingularValues (sphereMap g hpre eX eY)))\n    (hND : IsNowhereDense (SingularValues (sphereMap g hpre eX eY))) :\n    ∃ H : X ≃ₜ Y, ∀ a ∈ A, H a = g a",
+    "mathematical_source": "Freedman 1982, printed pp. 412-413 (assembly of Theorem 1.1 from Theorems 2.1, 8.3, 9.1 and the attaching collar) and footnote 13 (relative Theorem 9.1 in place of Corollary 7.1). Conditional pair-recognition assembly only; it constructs no design, gaps, Casson handle or Euclidean recognition. Consumes the canonical relative sphere shrinking theorem Poincare4D.exists_homeomorph_approximating_flat_singularValues_fixing_closed. The registry edge CL-001 is conservative sequencing, not a Lean import.",
+    "dependencies": [
+      "CL-001"
+    ],
+    "allowed_paths": [
+      "research/git_claude/pair_recognition/",
+      "coord/milestones/CL-002/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/pair_recognition/PairRecognition.lean",
+        "sha256": "549c9471cbbbd9949328162c74545642cf7941ee663eabf878c5c91937e0bb9b"
+      },
+      {
+        "path": "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean",
+        "sha256": "034f68bf78dc6e3e78e0df5bc79cd0fcebe9ff10da4c6d74b356400e4e0ee6be"
+      }
+    ]
+  }
+}

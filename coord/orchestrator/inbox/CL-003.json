@@ -1,0 +1,22 @@
+{
+  "schema": "task_proposal",
+  "version": 1,
+  "task_id": "CL-003",
+  "owner": "claude",
+  "proposal_sha": "2b7f31e25b5a15eaee62194c6e15683855f89542",
+  "proposal_base_sha": "2859900bf5d4b387d04a714fff90378dccb310d5",
+  "contract_path": "coord/tasks/CL-003.md",
+  "contract_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "contract": {
+    "theorem_statement": "-- Definitions (part of the contract):\n-- def ApproximableByHomeomorphisms {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ h : X ≃ₜ Y, ∀ x, dist (f x) (h x) < ε x\n-- def Shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ k : X ≃ₜ X,\n--     (∀ x x', f x = f x' → dist (k x) (k x') < ε x) ∧ ∀ x, dist (f x) (f (k x)) < ε x\ntheorem approximable_iff_shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n    [LocallyCompactSpace X] [LocallyCompactSpace Y] (f : X → Y) (hf : Continuous f)\n    (hsurj : Function.Surjective f) (hproper : IsProperMap f) :\n    ApproximableByHomeomorphisms f ↔ Shrinkable f",
+    "mathematical_source": "Freedman 1982 §7, printed pp. 413-415: Definition (1) of ABH with a majorant, definition of shrinkable, Theorem 7.1 (Bing shrinking criterion), proved via the Baire category argument on the complete metric space of maps. Consumers: CL-004 (§8 Steps 1-3 and Stages 1-4), Theorem 7.2 and Theorem 7.4 Addenda (later proposals), and the §10 p.451 pasting (CL-001).",
+    "dependencies": [],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/tasks/CL-003.md"
+    ],
+    "desired_sources": [
+      "research/git_claude/shrinking/BingShrinking.lean"
+    ]
+  }
+}
