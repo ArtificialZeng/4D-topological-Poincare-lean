@@ -1,0 +1,39 @@
+from pathlib import Path
+import json,hashlib,datetime,collections
+W=Path(__file__).resolve().parent;C=W.parent.parent.parent;D=C/'research/git_codex/radial_family_joint_bank/diagnostic_01';R=W/'reader_02'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+write=lambda n,v:(W/n).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+rejects=json.loads((D/'strict-rejections.json').read_text()); details={x['name']:x for x in json.loads((R/'declaration-details.json').read_text())};bindings=json.loads((W/'six-reference-source-bindings.json').read_text());closure=json.loads((R/'closure-summary.json').read_text())
+flags=json.loads((R/'all-owned-flags.json').read_text());assert flags==json.loads((D/'all-owned-flags.json').read_text())
+roots=json.loads((R/'all-156-focus-roots.json').read_text());rootcounts=dict(collections.Counter(x['module'] for x in roots));assert rootcounts=={'GenericPuncturedRayFamily':31,'AmbientRadial':97,'PunctureClosedMargin':28}
+assert not closure['companions_reached'] and not closure['bases_reached'] and closure['missing_constants']==0
+classes=[
+ ('coinductive logical fixed point','coinductive Approximates','Logical base uses Lean.Order.lfp_monotone over ReverseImplicationOrder; not a structural-recursion claim.'),
+ ('structural recursion on Basis list','def MultiseriesExpansion','Logical base uses List.brecOn and its generated _f.'),
+ ('structural recursion on BasisExtension','def getBasis','Logical base uses BasisExtension.brecOn and its generated _f.'),
+ ('mutual recursive construction','def const','Logical base routes through Multiseries.const._mutual, distinct from executable companion.'),
+ ('mutual recursive construction','def Multiseries.const','Logical base routes through the same _mutual definition.'),
+ ('well-founded recursion','private def fastJacobiSymAux','Source provides termination_by a and explicit decreases; logical base routes through _unary.'),
+ ('well-founded recursion','private def fastJacobiSym (','Logical base uses WellFounded.Nat.fix; source has b/2 decrease proof.'),
+ ('explicit source partial def; stock tactic implementation','partial def proveJacobiSymOdd','Logical main declaration is safe opaque, inhabited default of quoted-expression data, with no axioms. No termination or runtime/logical equivalence claim.'),
+ ('structural recursion on Nat','def approx','Logical base uses Nat.brecOn and its generated _f.')]
+entries=[]
+for r,(category,needle,note) in zip(rejects,classes):
+ n=r['name']; b=n.removesuffix('._unsafe_rec'); di=details[n];bi=details[b];ref=bindings[r['module']]
+ assert not any(bi[k] for k in ['isAxiom','isPartial','isUnsafe']) and bi['implemented_by'] is None
+ assert di['isPartial'] and not di['isUnsafe'] and not di['isAxiom'] and di['implemented_by'] is None
+ assert bi['compiler_companion']==n and bi['compiler_companion_present']
+ lines=Path(ref['source']).read_text().splitlines(); line=next(i for i,x in enumerate(lines,1) if needle in x)
+ entries.append({'module':r['module'],'generated_name':n,'logical_base':b,'source_category':category,'source_line':line,'source_note':note,'upstream_url':ref['upstream_url'],'source':ref['source'],'source_sha256':ref['source_sha256'],'original_source':ref['original_source'],'selected_object':ref['selected_object'],'object_sha256':ref['object_sha256'],'native_family':ref['family'],'companion_flags':{k:di[k] for k in ['kind','isAxiom','isUnsafe','isPartial','implemented_by','axioms']},'base_flags':{k:bi[k] for k in ['kind','isAxiom','isUnsafe','isPartial','implemented_by','axioms']},'base_type_repr_sha256':hashlib.sha256(bi['type'].encode()).hexdigest(),'base_value_repr_sha256':hashlib.sha256((bi['value'] or '').encode()).hexdigest(),'companion_type_repr_sha256':hashlib.sha256(di['type'].encode()).hexdigest(),'companion_value_repr_sha256':hashlib.sha256((di['value'] or '').encode()).hexdigest(),'base_or_companion_in_all_156_logic_closure':False})
+recommendation={'status':'ADVISORY_EXACT_REFERENCE9_RECORD_SUPPORTED_ROOT_DECISION_PENDING','not_a_policy_change':True,'not_a_strict_pass':True,'original_strict_fail_preserved':str(D/'verification.json'),'prior_disposition_commit_provided_by_root':'06bb278bd2cff40305d0102037e7661876865b5c','entries':entries,'scope':'Only these nine exact Mathlib executable companions, with pinned source/main/native families and Lean binary. No suffix/private/generated wildcard. No authored target exception.','difference_from_prior10':'Source taxonomy differs: one explicit partial tactic definition has a safe opaque inhabited logical base; one coinductive fixed-point base; remaining bases have terminating recursive logical definitions. All nine base names as well as companions are absent from the all-156 logical closure.','no_runtime_nonuse_claim':True,'no_termination_or_compiler_equivalence_claim':True,'new_owned_direct_strict_count':156,'all_owned_logic_closure_count':30284,'full_reference_source_strict_status':'FAIL_9_PRESERVED','root_decision_required':True}
+write('DISPOSITION_RECOMMENDATION.json',recommendation)
+originalcontrols=json.loads((R/'hashes-before.json').read_text());assert originalcontrols==json.loads((R/'hashes-after.json').read_text())
+assert all(sha(p)==h for p,h in originalcontrols.items())
+extracontrols=json.loads((W/'kernel-compiler-prior-disposition-bindings.json').read_text());assert all(sha(p)==h for p,h in extracontrols.items())
+for row in bindings.values():
+ assert sha(row['source'])==sha(row['original_source'])==sha(row['upstream_local_snapshot'])==row['source_sha256']
+ assert sha(row['selected_object'])==row['object_sha256']
+ assert all(sha(p)==h for p,h in row['family'].items())
+verification={'status':'INDEPENDENT_NARROW_REVIEW_COMPLETE_REFERENCE_DISPOSITION_ADVISORY','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_rebuild_count':0,'reader_exit':0,'reader_diagnostics':0,'all_35_owned_instances':len(flags),'native_flags_equal_original_diagnostic':True,'all_35_std3':True,'raw_strict_fail_count':9,'raw_strict_fail_retained':True,'exact9_current_module_source_upstream_match':True,'upstream_commit':json.loads((W/'mathlib-version-binding.json').read_text())['entry']['rev'],'six_source_modules':len(bindings),'logical_base_safe_nonpartial_nonaxiomatic':9,'logical_base_opaque_from_explicit_partial_source':1,'new_owned_roots':rootcounts,'new_owned_direct_strict_pass':True,'kernel_closure':closure,'actual_loader':5623,'actual_loader_exact_same_as_diagnostic':True,'before_after_fixed_paths':len(originalcontrols),'all_fixed_rechecked_at_finalization':True,'old_banks_rebuilt':0,'reader_attempt_01':'Preserved parse failure for numeric component of private Name quotation; no proof source or object changed. Reader02 constructs exact Name.num/Name.str; no source rebuild.','stock_implemented_by_in_transitive_closure':closure['flags'],'policy_modified':False,'whole_library_strict_pass':False,'mathematical_theorem_acceptance_claim':False,'reviewer_role':'Independent reviewer of this reference disposition and DS012/DS015/margin joint audit; author of some older cusp/PureEnd/Nat-family dependency work. This does not independently re-review that older mathematical authorship. Internal scoped review, not root acceptance or native opposite-owner acceptance.','evidence':{str(p):sha(p) for p in [D/'verification.json',D/'strict-rejections.json',D/'actual-source-object-pairs.json',D/'fresh-source-object-pairs.json',D/'actual-loader.json',R/'AllOwnedClosure.input',R/'reader.log',R/'all-owned-flags.json',R/'all-156-focus-roots.json',R/'all-owned-156-kernel-closure.json',R/'declaration-details.json',W/'six-reference-source-bindings.json',W/'DISPOSITION_RECOMMENDATION.json']}}
+write('verification.json',verification)
+print('verification',sha(W/'verification.json'),'recommendation',sha(W/'DISPOSITION_RECOMMENDATION.json'))

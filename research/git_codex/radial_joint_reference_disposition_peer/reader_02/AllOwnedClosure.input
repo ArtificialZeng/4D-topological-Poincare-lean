@@ -1,0 +1,118 @@
+import Mathlib.Topology.UniformSpace.CompactConvergence
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.ContinuousMap.Star
+import Mathlib.Topology.ContinuousMap.Bounded.Star
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.MetricSpace.UniformConvergence
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+import Mathlib.NumberTheory.GaussSum
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic
+import TubeAssembly
+import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Topology.PartitionOfUnity
+import DS003CorridorsReview
+import AnchoredTubeGeometry
+import RadialCuspProducer
+import CuspInOpenRay
+import PureEndCorridor
+import GenericPuncturedRayFamily
+import AmbientRadial
+import PunctureClosedMargin
+import Lean
+set_option maxRecDepth 10000
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let owned : Array Name := #[`Mathlib.Topology.UniformSpace.CompactConvergence,`Mathlib.Topology.ContinuousMap.Algebra,`Mathlib.Topology.ContinuousMap.Bounded.Basic,`Mathlib.Topology.ContinuousMap.Bounded.Normed,`Mathlib.Topology.ContinuousMap.Star,`Mathlib.Topology.ContinuousMap.Bounded.Star,`Mathlib.Topology.ContinuousMap.Compact,`Mathlib.Topology.MetricSpace.UniformConvergence,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming,`Mathlib.Topology.Algebra.Polynomial,`Mathlib.RingTheory.Polynomial.Cyclotomic.Eval,`Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots,`Mathlib.NumberTheory.LegendreSymbol.AddCharacter,`Mathlib.NumberTheory.GaussSum,`Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum,`Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity,`Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol,`Mathlib.Tactic.NormNum.LegendreSymbol,`Mathlib.Tactic,`TubeAssembly,`Mathlib.Topology.UrysohnsLemma,`Mathlib.Topology.PartitionOfUnity,`DS003CorridorsReview,`AnchoredTubeGeometry,`RadialCuspProducer,`CuspInOpenRay,`PureEndCorridor,`GenericPuncturedRayFamily,`AmbientRadial,`PunctureClosedMargin]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut seen : Std.HashMap Name ConstantInfo := {}
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let owner := env.header.moduleNames[idx]!
+  if owned.contains owner then
+   let cs := env.header.moduleData[idx]!.constants
+   liftIO <| IO.println s!"MODULECOUNT\t{owner}\t{cs.size}"
+   for ci in cs do
+    let n := ci.name
+    if let some prior := seen[n]? then
+     let eqInfo := prior == ci
+     let eqType := reprStr prior.type == reprStr ci.type
+     let eqValue := reprStr (prior.value? true) == reprStr (ci.value? true)
+     liftIO <| IO.println s!"DUPLICATE\t{n}\t{eqInfo}\t{eqType}\t{eqValue}"
+     unless eqInfo && eqType && eqValue do throwError "Nonidentical duplicate {n}"
+    else seen := seen.insert n ci
+    liftIO <| IO.println s!"FLAGS\t{owner}\t{n}\t{ci.isAxiom}\t{ci.isUnsafe}\t{ci.isPartial}\t{(Lean.Compiler.getImplementedBy? env n).isSome}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do
+     liftIO <| IO.println s!"AXIOM_VIOLATION\t{owner}\t{n}\t{axs.toList}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+ let focus : Array Name := #[`AmbientRadial, `GenericPuncturedRayFamily, `PunctureClosedMargin]
+ let companions : Array Name := #[(Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "Approximates") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "BasisExtension") "getBasis") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "const") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "Multiseries") "const") "_unsafe_rec"),(Name.str (Name.str (Name.num (Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "_private") "Mathlib") "NumberTheory") "LegendreSymbol") "JacobiSymbol") 0) "fastJacobiSymAux") "_unsafe_rec"),(Name.str (Name.str (Name.num (Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "_private") "Mathlib") "NumberTheory") "LegendreSymbol") "JacobiSymbol") 0) "fastJacobiSym") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Mathlib") "Meta") "NormNum") "proveJacobiSymOdd") "_unsafe_rec"),(Name.str (Name.str (Name.str (Name.str Name.anonymous "Urysohns") "CU") "approx") "_unsafe_rec")]
+ let bases : Array Name := #[(Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "Approximates"),(Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion"),(Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "BasisExtension") "getBasis"),(Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "const"),(Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "Tactic") "ComputeAsymptotics") "MultiseriesExpansion") "Multiseries") "const"),(Name.str (Name.num (Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "_private") "Mathlib") "NumberTheory") "LegendreSymbol") "JacobiSymbol") 0) "fastJacobiSymAux"),(Name.str (Name.num (Name.str (Name.str (Name.str (Name.str (Name.str Name.anonymous "_private") "Mathlib") "NumberTheory") "LegendreSymbol") "JacobiSymbol") 0) "fastJacobiSym"),(Name.str (Name.str (Name.str (Name.str Name.anonymous "Mathlib") "Meta") "NormNum") "proveJacobiSymOdd"),(Name.str (Name.str (Name.str Name.anonymous "Urysohns") "CU") "approx")]
+ for n in companions ++ bases do
+  let some ci := env.checked.get.find? n | throwError "Missing bound declaration {n}"
+  let kind := match ci with
+   | .defnInfo _ => "definition"
+   | .opaqueInfo _ => "opaque"
+   | .thmInfo _ => "theorem"
+   | .axiomInfo _ => "axiom"
+   | _ => "other"
+  let axs ← collectAxioms n
+  let recName := Lean.Compiler.mkUnsafeRecName n
+  let details := Json.mkObj [
+   ("name", toJson n.toString), ("kind", toJson kind),
+   ("isUnsafe", toJson ci.isUnsafe), ("isPartial", toJson ci.isPartial),
+   ("isAxiom", toJson ci.isAxiom),
+   ("implemented_by", toJson ((Lean.Compiler.getImplementedBy? env n).map Name.toString)),
+   ("axioms", toJson (axs.map Name.toString)),
+   ("type", toJson (reprStr ci.type)), ("value", toJson ((ci.value? true).map reprStr)),
+   ("type_constants", toJson (ci.type.getUsedConstants.map Name.toString)),
+   ("value_constants", toJson (((ci.value? true).map Expr.getUsedConstants).getD #[] |>.map Name.toString)),
+   ("compiler_companion", toJson recName.toString),
+   ("compiler_companion_present", toJson ((env.checked.get.find? recName).isSome))]
+  liftIO <| IO.println s!"DETAIL\t{details.compress}"
+ let mut roots : Array Name := #[]
+ for idx in [:env.header.moduleNames.size] do
+  let owner := env.header.moduleNames[idx]!
+  if focus.contains owner then
+   for ci in env.header.moduleData[idx]!.constants do
+    roots := roots.push ci.name
+    liftIO <| IO.println s!"FOCUSROOT\t{owner}\t{ci.name}"
+ unless roots.size == 156 do throwError "Expected 156 owned roots, got {roots.size}"
+ let mut todo := roots
+ let mut visited : Std.HashSet Name := {}
+ while !todo.isEmpty do
+  let n := todo.back!
+  todo := todo.pop
+  if !visited.contains n then
+   visited := visited.insert n
+   if visited.size > 200000 then throwError "Dependency search bound exceeded"
+   let some ci := env.checked.get.find? n | throwError "Missing transitive kernel constant {n}"
+   liftIO <| IO.println s!"CLOSURENAME\t{n}"
+   if ci.isAxiom then
+    liftIO <| IO.println s!"CLOSUREAXIOM\t{n}"
+    unless allowed.contains n do throwError "Nonstandard axiom in all-owned closure: {n}"
+   if ci.isPartial || ci.isUnsafe || (Lean.Compiler.getImplementedBy? env n).isSome then
+    liftIO <| IO.println s!"CLOSUREFLAG\t{n}\t{ci.isPartial}\t{ci.isUnsafe}\t{(Lean.Compiler.getImplementedBy? env n).isSome}"
+   if companions.contains n then liftIO <| IO.println s!"COMPANIONHIT\t{n}"
+   if bases.contains n then liftIO <| IO.println s!"BASEHIT\t{n}"
+   todo := todo ++ ci.type.getUsedConstants
+   if let some value := ci.value? true then todo := todo ++ value.getUsedConstants
+   if let .inductInfo v := ci then todo := todo ++ v.ctors
+ liftIO <| IO.println s!"CLOSURECOUNT\t{roots.size}\t{visited.size}"
