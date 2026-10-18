@@ -1,0 +1,9 @@
+# Independent derived-cell protected-adjoining review
+
+Root is not the author of the new 184-line DerivedCellProtectedAdjoining source; root contributed to some earlier dependencies. The exact author FINAL_FREEZE is 2b07e8f9a695477401f96d1f4eb9663078c836973f4792f14482f9c6ead0741f. The complete new source and actual consumer signatures were read.
+
+PASS for the stated conditional producer: the chart comes from the original finite combinatorial four-manifold derived-cell geometry, rather than being supplied as a desired result. Index one is correctly transported through the actual ambient oneToRound homeomorphism; all core and attaching-set images are whole-set equalities. The selected chart yields compactness, neighborhood lifting, protected adjoining and the horn consumer for each index 0–3. Geometric avoidance D0 and previously protected Dp are distinct parameters. Original g, whole actual horn front f, and outside-support domain/values are retained.
+
+This does not produce a global actual front from a formal seed, prove existence of a global immersion, or settle S2. Its geometric and relative input hypotheses remain explicit. The compiled identity-family calibration has a genuinely nonempty chart domain and invokes the actual theorem, but still assumes the combinatorial-geometric hypotheses; it is not a fully instantiated concrete triangulated four-manifold example.
+
+Independent official Lean 4.35.0 empty-prefix compilation and every owned declaration audit passed: fresh1/all13, zero diagnostics, only propext/Classical.choice/Quot.sound, no axioms/unsafe/partial/implementedBy declarations. Actual loader 6933, inherited exact source/main pairs 6932, fixed controls 13950. Independent norm-chart/open-chart prerequisite objects are reused. Historical dependency closures were not rebuilt and are not newly accepted. This is internal Codex independent review, not opposite-engineer integration acceptance.
