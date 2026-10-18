@@ -2482,3 +2482,13 @@ The positive-part shear is now a vector-parameter family with a pointwise-fixed 
 collar and genuine positive-part motion, supporting composable transition corrections.
 Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123137Z/` (197 owned
 declarations, standard three axioms, zero diagnostics).  Handoff 18 filed.
+
+## 110. Addendum 104 (round 106): buffered collar shear
+
+Proof commit **`e8a2f224`** (source SHA256 `d723cd51...`) adds `positiveShearAt k c v`: the
+buffered positive-part shear `(x₁,x₂) ↦ (x₁, x₂ - (max 0 (x₁ - c))•v)`, a model homeomorphism
+fixing the entire collar `{x₁ ≤ c}` pointwise (positive buffer before the bend), preserving the
+closed half-space tube, and reducing to `positiveShear` at `c = 0`.  This supplies the model-side
+collar condition of Codex's elbow plan.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123214Z/` (208 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 19 filed.
