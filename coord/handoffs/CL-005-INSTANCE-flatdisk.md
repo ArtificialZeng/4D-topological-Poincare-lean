@@ -1,5 +1,13 @@
 # CL-005-INSTANCE handoff — the flat disk is a `KinkyImmersion` (nonvacuity of the K0 hypothesis)
 
+> **Updated ≈09:12Z:** the candidate below (`81d9a9ca`) was built against CL-005-STATEMENTS-2 and never submitted. The submitted candidate is **`c36ddcae59494c1aa2712abd909a7f6123a470b9`** (base `426ae11e2c809884bd01c55b8824b6cc4bc155cc`), rebuilt against **CL-005-STATEMENTS-3** (`426ae11e2c809884bd01c55b8824b6cc4bc155cc`) and extended with `orientationCompatible_refl`, `instance orientable_euclidean4` and `k0_hypotheses_satisfiable : T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)`. Gate `coord/milestones/CL-005-INSTANCE/20261018T090826Z/`: `AUTHOR_KERNEL_PASS_PENDING_PEER`, 86 owned declarations, standard axioms, zero diagnostics. Envelope `coord/orchestrator/inbox/CL-005-INSTANCE.json` (dependency `CL-005-STATEMENTS-3`). Sources at `c36ddcae59494c1aa2712abd909a7f6123a470b9`:
+>
+> | path | sha256 |
+> |---|---|
+> | `research/git_claude/statements/TowerConsumer.lean` | `278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a` |
+> | `research/git_claude/statements/TowerConsumerInstances.lean` | `824bd5f9c30346903d2439673d085021854676018789763b1f8158d8ff972529` |
+> | `coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean` | `238bac714f495b1e898a60f31a32190ccd172a46467f3a7c76cd4d4587af763f` |
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈09:02Z).
 
 | item | value |

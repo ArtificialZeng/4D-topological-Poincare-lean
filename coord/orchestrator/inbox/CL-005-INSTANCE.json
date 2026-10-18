@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-005-INSTANCE",
+  "owner": "claude",
+  "candidate_sha": "c36ddcae59494c1aa2712abd909a7f6123a470b9",
+  "base_sha": "426ae11e2c809884bd01c55b8824b6cc4bc155cc",
+  "contract": {
+    "theorem_statement": "def flatCoords : Fin 4 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM, 0, 0]\n\n/-- `z ↦ (re z, im z, 0, 0)` as a real-linear map. -/\ndef flatMap : ℂ →L[ℝ] Euclidean4 :=\n  ((PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 4 => ℝ).symm : (Fin 4 → ℝ) →L[ℝ] Euclidean4).comp\n    (ContinuousLinearMap.pi flatCoords)\n\ntheorem flatMap_injective : Function.Injective flatMap\n\n/-- The flat disk as a kinky immersion of `ℝ⁴` (field `f := flatMap`). -/\ndef flatKinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem nonempty_kinkyImmersion : Nonempty (KinkyImmersion Euclidean4)\n\ntheorem doublePoints_flatMap : doublePoints Euclidean4 flatMap = ∅\n\ntheorem orientationCompatible_refl :\n    OrientationCompatible Euclidean4 (OpenPartialHomeomorph.refl Euclidean4) (OpenPartialHomeomorph.refl Euclidean4)\n\ninstance orientable_euclidean4 : Orientable Euclidean4          -- atlas `{OpenPartialHomeomorph.refl Euclidean4}`\n\ntheorem k0_hypotheses_satisfiable :\n    T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)\n",
+    "mathematical_source": "Nonvacuity for the K0 bridge (statement layer, CL-005). The flat disk z ↦ (re z, im z, 0, 0), a real-linear injection ℂ →L[ℝ] Euclidean4, is a KinkyImmersion Euclidean4 (CL-005-STATEMENTS-3 fields): smooth (ContinuousLinearMap.contDiff via contMDiff_iff_contDiff), an immersion at every disk point (canonical DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_hasFDerivAt with the map as its own derivative), injective, hence with empty double-point set so the double-point, noTriple and transversality fields hold vacuously. Euclidean4 is Orientable in the oriented-atlas sense (the identity chart, in the maximal atlas by IsManifold.chart_mem_maximalAtlas and chartAt_self_eq, has transition map id with determinant 1) and Hausdorff, so every hypothesis of K0Statement Euclidean4 is satisfiable: K0 is not vacuously true. Freedman 1982 p. 377: the kinky handle without kinks is the standard 2-handle, whose core is the flat disk. Not shown: a kinky (double-point) instance; nothing about K0 itself is proved.",
+    "dependencies": [
+      "CL-005-STATEMENTS-3"
+    ],
+    "allowed_paths": [
+      "research/git_claude/statements/",
+      "coord/milestones/CL-005-INSTANCE/",
+      "coord/tasks/CL-005-INSTANCE.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/statements/TowerConsumer.lean",
+        "sha256": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a"
+      },
+      {
+        "path": "research/git_claude/statements/TowerConsumerInstances.lean",
+        "sha256": "824bd5f9c30346903d2439673d085021854676018789763b1f8158d8ff972529"
+      },
+      {
+        "path": "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean",
+        "sha256": "238bac714f495b1e898a60f31a32190ccd172a46467f3a7c76cd4d4587af763f"
+      }
+    ]
+  }
+}

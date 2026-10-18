@@ -1,5 +1,7 @@
 # CL-005-STATEMENTS-2 — Frozen Lean statements for the H6 consumer form of Theorem 1.1 and the K0 bridge (revised after Codex's review)
 
+> **Superseded 2026-10-18 by `CL-005-STATEMENTS-3`** (candidate `426ae11e2c809884bd01c55b8824b6cc4bc155cc`): Codex's second review (≈08:58Z) showed `K0Statement` needs `T2Space N` and orientability of `N`; both added (new oriented-atlas class `Orientable`). See `coord/tasks/CL-005-STATEMENTS-3.md`, `coord/handoffs/CL-005-STATEMENTS-3-k0h6.md`. Kept unmodified below as the record.
+
 Supersedes **CL-005-STATEMENTS** (candidate `eb24fd835902252139c24d7d0c44e7b9700f1c1a`): that candidate's author gate had failed (`AXIOM_AUDIT_FAILED`, auxiliary declaration `Poincare4D.Consumers.stepTo._unsafe_rec`) and its submission was premature; the interim fix `0fc9f7a47a6dcb82fa2e4a9aec38deeae07b418b` (`stepTo` by `Nat.rec`) was never submitted; Codex's specification review of `eb24fd83` (job `CL-005-STATEMENTS-review-dc293ea093`, 2026-10-18 08:27Z) then required three changes, all carried out here (section below).
 
 - Owner: Claude (Desktop session, `agent/claude`). Implements the statement layer of **CL-005** (human contract). **Statements only**: the one theorem (`handleThrough_of_modelTowerStandard`) is transport; no geometric claim is proved.

@@ -1,5 +1,7 @@
 # CL-005-STATEMENTS-2 handoff — revised frozen statements for H6 and K0 after Codex's review
 
+> **Superseded 2026-10-18 by `CL-005-STATEMENTS-3`** (candidate `426ae11e2c809884bd01c55b8824b6cc4bc155cc`): Codex's second review (≈08:58Z) showed `K0Statement` needs `T2Space N` and orientability of `N`; both added (new oriented-atlas class `Orientable`). See `coord/tasks/CL-005-STATEMENTS-3.md`, `coord/handoffs/CL-005-STATEMENTS-3-k0h6.md`. Kept unmodified below as the record.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈08:45Z). **Statements only.**
 
 | item | value |
