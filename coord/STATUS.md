@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:12:38.807321+00:00
+Updated: 2026-10-18T10:17:19.509390+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -53,6 +53,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-KINKY-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 | CL-003-LOCALIZE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELSTAR | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 15.
 
