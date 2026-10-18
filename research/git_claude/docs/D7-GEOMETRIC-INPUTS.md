@@ -196,7 +196,8 @@ Tasks (statement-first, each a reviewable unit):
 | task | content | status |
 |---|---|---|
 | CL-003-LEVELCRIT | `LevelStages.lean`: `levelProj`, `levelSet`, `LevelMoveData` (tube + move interface), `nearHomeomorphism_of_levelWhiteheadStages` (Theorem 7.4 chart criterion via `nearHomeomorphism_of_shrinkable`) | submitted (`0daba7a4`, 458 decls) |
-| CL-003-LEVELMODEL | 3-dimensional level loop `levelLoop ⊂ Real.Angle × ℂ` (two strands, two interlocked hooks), `levelTube r`, `levelLift σ` (`y₁`-shear), level box shrink (`(θ, w)` only), Dehn-type circle shear | next |
+| CL-003-LEVELMOVES | `LevelMoves.lean`: `tap`/`tapInv`, `levelLift` (tapered `y₁`-shear), `dehnShear` (circle shear, angle linear in `y₁`), `levelBoxShrink[Iter]` | submitted (`cc6291c7`, 538 decls) |
+| CL-003-LEVELMODEL | 3-dimensional level loop `levelLoop ⊂ Real.Angle × ℂ` (two strands, two interlocked hooks), `levelTube r`, the bump at one hook, the `Good` lemma (lift + twist put every level set of the tube into the open box) | next |
 | CL-003-LEVELUNCLASP | the move: `∀ s > 0, ∃ r₀, ∀ ρ, ∃ h` with the `LevelMoveData` properties, i.e. an instance `LevelMoveData` for the standard level loop | after LEVELMODEL |
 | CL-003-LEVELREL | relative/pair forms fixing a level (Addenda C, E shape) and the Fact 7.2 / Corollary 7.1 bookkeeping | later |
 | D6/D8 (Codex) | the design's level charts and mapping-cylinder neighbourhoods (p. 429 Stage 1 properties (1)–(3)) | request to be filed with the LEVELCRIT handoff |
