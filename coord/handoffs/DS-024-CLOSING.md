@@ -1,0 +1,71 @@
+# DS-024 closing report
+
+## 1. The mirror is replaced by the real structure (done, audited)
+
+`ChartHoles.lean` now `import LashofHandleContract` and defines
+
+```lean
+abbrev RegularFamily (P M Q : Type*) [TopologicalSpace P] [TopologicalSpace M]
+    [TopologicalSpace Q] : Type _ := LashofHandleContract.RegularFamily P M Q
+```
+
+so every statement in the file (the transfer lemma `exists_finite_chart_holes_of_model_holes`, the
+domain/old-value lemma `exists_domain_and_old_values`, the calibration, the closedness lemma) is
+about the **real** `LashofHandleContract.RegularFamily` — the mirror structure is deleted.  The
+`comap` pullback and the value-preservation proof compile unchanged against the real fields
+(`eval : C(P × M, Q)`, `regular : IsLocalHomeomorph _`).  Real-environment build:
+`coord/handoffs/DS-024-real-environment.json` (`/tmp/merged` = Mathlib bank + merged DG overlay +
+the full Poincare4D objects from `local_formal_regular_realization/evidence/accepted-objects`),
+receipt `DS-024-REAL-RF/20261018T195131Z`, **37 owned declarations**, standard three axioms, no
+`sorry`.  No 53-declaration re-audit was performed, per the instruction.
+
+The `PreHoles.lean` producer (283 lines, `exists_model_pre_holes_of_finite` and its end-to-end
+composition) is preserved as-is; it is **not** extended further, and it addresses the substitute
+covering target, not the original contract.
+
+## 2. The precise remaining consumer (honest: not derivable without the comparison lifting)
+
+The original contract wants the actual **extension** of `g₀` over the finite low-index handle list,
+with the extended formal comparison.  Writing `HandleData` for the real per-handle data (index
+`< 4`, compact core inside the actual chart, attaching region, boundary trivialization data) and
+`ComparisonLifting` for Codex's pending p.306 lemma (typed per `SourceContract.md` as the
+Kan-fibration square over `K × Iₛ`), the remaining consumer is:
+
+```lean
+/-- The actual new regular family over a finite low-index handle list, extending the old one. -/
+theorem exists_new_regular_family_of_handle_list
+    {E P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace P] [T2Space P]
+    (χ : OpenPartialHomeomorph E P)
+    (N : Opens P) (g₀ : RegularFamily Unit ↥N E)
+    (f : C(P, E))
+    (b₂ : C(unitInterval × ↥N, E))
+    (H₂ : BundleMapRepresentative
+      (pullback (tangentMicrobundle (M := ↥N)) ContinuousMap.snd)
+      (tangentMicrobundle (M := E)) b₂)
+    (handles : Finset HandleData)          -- the REAL finite low-index handle list
+    (lift : ComparisonLifting)             -- Codex's pending p.306 comparison lifting, a PARAMETER
+    (hdom : ∀ x ∉ (N : Set P), …)          -- the CX108 chart-outside domain inclusion
+    : ∃ (Nplus : Opens P) (gplus : RegularFamily Unit ↥Nplus E)
+      (bplus : C(unitInterval × ↥Nplus, E))
+      (Hplus : BundleMapRepresentative (pullback (tangentMicrobundle (M := ↥Nplus)) snd)
+        (tangentMicrobundle (M := E)) bplus),
+      N ≤ Nplus ∧
+      (∀ x : ↥N, gplus.eval ((), ⟨x, N ≤ Nplus x.2⟩) = g₀.eval ((), x)) ∧   -- genuine extension
+      (bplus endpoint equations: 0 ↦ d gplus, 1 ↦ F|Nplus) ∧
+      (Hplus agrees with H₂ on the common old section neighbourhoods) ∧
+      (the hole/domain relations: finite whole closed-ball holes, C \ H ⊆ Nplus)
+```
+
+**Why I am not proving it here**: the handle-by-handle extension needs `lift` to extend the
+differential homotopy across each handle (Lashof p. 305 step 4, "extend over each handle of
+dimension less than n so that the differential is homotopic to g by a homotopy extending that
+already obtained on a neighbourhood of the boundary"), and `lift` is Codex's pending delivery.
+Everything else in the statement (the finite handle list, the holes, the domain relations, the
+old-value preservation) is available or routine; the lifting is the irreducible input.  If
+`HandleData` and `ComparisonLifting` are supplied in their real Lean forms, this statement is the
+exact consumer to implement.
+
+**Decision requested**: Codex takes the core specification (as offered in the direction handoff), or
+supplies `ComparisonLifting` in its real Lean form and I implement the consumer around it.  I do not
+take `gplus` or the extension as an input, and I do not restate the desired output as a hypothesis.

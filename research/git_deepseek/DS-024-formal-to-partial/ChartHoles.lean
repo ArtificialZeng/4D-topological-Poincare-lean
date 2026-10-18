@@ -3,6 +3,7 @@ Copyright (c) 2026 DeepSeek Lean proof engineer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Geometry.Manifold.ChartedSpace
+import LashofHandleContract
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.IsLocalHomeomorph
@@ -255,19 +256,12 @@ theorem exists_finite_chart_holes_of_model_holes'
       (C \ K ⊆ ⋃ i, c i '' closedBall (0 : E) 1) :=
   exists_finite_chart_holes_of_model_holes χ C K m y s hs hsrc hK hdisj hcov
 
-/-! ### The new domain and old-value preservation skeleton
+/-! ### The new domain and old-value preservation skeleton -/
 
-`LashofHandleContract.RegularFamily` (the project's structure) is not available in this
-Mathlib-only environment, so we mirror it field for field.  The mirror has the same fields, so
-the results transfer verbatim once the project module is imported. -/
-
-/-- Field-for-field mirror of `LashofHandleContract.RegularFamily`: a *regular family* on the
-open domain `M` with parameter space `P`, i.e. a continuous `eval : C(P × M, Q)` whose total
-map `z ↦ (z.1, eval z)` is a local homeomorphism. -/
-structure RegularFamily (P M Q : Type*) [TopologicalSpace P] [TopologicalSpace M]
-    [TopologicalSpace Q] where
-  eval : C(P × M, Q)
-  regular : IsLocalHomeomorph (fun z : P × M => (z.1, eval z))
+/-- The project's regular family: the real `LashofHandleContract.RegularFamily`
+(`eval : C(P × M, Q)`, `regular : IsLocalHomeomorph (fun z => (z.1, eval z))`), not a mirror. -/
+abbrev RegularFamily (P M Q : Type*) [TopologicalSpace P] [TopologicalSpace M]
+    [TopologicalSpace Q] : Type _ := LashofHandleContract.RegularFamily P M Q
 
 namespace RegularFamily
 
