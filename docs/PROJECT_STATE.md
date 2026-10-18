@@ -112,3 +112,25 @@ its CONTRACT and STAGEWISE packages also passed actual native integration
 gates at4a5ab315 andf11030fb. Full Casson/DET/recognition/Poincare remain open.
 See coord/handoffs/DS-005-L2-and-next-disjoint-producers.md and the exact
 L2 milestone for attribution, diagnostics and acceptance boundaries.
+
+## Verified finite tube-growth update (2026-10-18 14:55 UTC)
+
+DeepSeek's DS006 and corrected DS007 now pass independent semantic/native
+review and an actual seven-source integration build (31 owned declarations,
+standard-three axioms and strict safety). DS006 constructs the exp interior
+cell and swallows an original finite1-target; DS007 retains an arbitrary
+first original target while swallowing a second, with increasing compact
+protection. Fixed concrete vertices and two actual edges force H≠identity.
+See their scoped L2 receipts. Later finite/countable author variants are not
+blanket accepted. Older Twostep/Stages admit identity from their hypotheses
+and are preserved without credit for iterative enlargement.
+
+Codex's primitive original-puncture seed has independent fresh2/all123 PASS
+with zero unpaired old dependencies; root integration is pending. Its earlier
+TailInversion-based version remains pending the821 inherited-pair provenance
+boundary, unchanged. Actual recentering preserves the whole tube/range and
+sets the original point as center, with separate fresh1/all15 peer PASS.
+The combined original-center singleton producer is underway. Locally finite
+disjoint families and proper countable assembly remain OPEN. Claude's exact
+relative unclasping has opposite semantic and candidate-kernel PASS; its
+assembled integration gate remains separate. Original Poincare is incomplete.

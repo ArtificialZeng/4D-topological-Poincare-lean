@@ -1,0 +1,74 @@
+{
+  "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+  "task": "DS-006-INTEGRATION",
+  "worktree": "/Users/zeng/Lean4D-worktrees/integration",
+  "branch": "integration",
+  "source_commit_at_start": "3a12595bacf66b97e20b1bf597a1dfe8a27d8b05",
+  "driver_sha256_at_start": "cc8c14515e165088b42bb4096a8c4ae681f2bfe6dc0c155396aa1b469afa68ef",
+  "source_commit_at_end": "3a12595bacf66b97e20b1bf597a1dfe8a27d8b05",
+  "target_object_hashes": {
+    ".lake/collaboration/DS-006-INTEGRATION/20261018T143530Z/objects/Nonvac.olean": "1c7b361233428beed357a2363ca63c08b6c8c0ac58b4f17a613b8dfcfc92795a",
+    ".lake/collaboration/DS-006-INTEGRATION/20261018T143530Z/objects/Growth.olean": "fff204358c300943279bb95b5affd003a3945e351fb6b757cc0c648a26cd3af3"
+  },
+  "loaded_module_count": 6370,
+  "dependency_cache_hash_lock": "Not provided by this scoped driver; inherit only with separate verified provenance receipt",
+  "tool_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "tool_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/Growth.lean",
+      "sha256": "e9ee9ec0307d8c871682762452fa0c23c61ae3d639c6b5ee6b7eea232ed7df58",
+      "module": "Growth"
+    },
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean",
+      "sha256": "0e59d39e322c4947598862dba643444e5e13fd02ce0e0b38702d9d6d771191a5",
+      "module": "Nonvac"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Growth",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/integration/.lake/collaboration/DS-006-INTEGRATION/20261018T143530Z/objects/Growth.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 0,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:29:0: warning: automatically included section variable(s) unused in theorem `DSInteriorGrowth.expu_range`:\n  [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:43:0: warning: automatically included section variable(s) unused in theorem `DSInteriorGrowth.expu_openEmbedding`:\n  [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+    },
+    {
+      "module": "Nonvac",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/integration/.lake/collaboration/DS-006-INTEGRATION/20261018T143530Z/objects/Nonvac.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 0,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:29: warning: Variable name `s` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _s\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:46: warning: Variable name `t` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _t\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:48: warning: Variable name `hts` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hts\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:34:29: warning: This simp argument is unused:\n  Set.mem_image\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Set.mem_iUnion] at hx\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:87:43: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\n\nHint: Replace the deprecated name:\n  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:81:0: warning: automatically included section variable(s) unused in theorem `DSInteriorGrowth.RF_neg_one_notMem_tube`:\n  [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]\n  [ContractibleSpace M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [ContractibleSpace M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:87:61: warning: This simp argument is unused:\n  Prod.fst_neg\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [LashofTubeAssembly.HalfSpace, Set.mem_setOf_eq, Prod.fst_zero] at hq\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/zeng/Lean4D-worktrees/integration/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:87:75: warning: This simp argument is unused:\n  Prod.fst_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [LashofTubeAssembly.HalfSpace, Set.mem_setOf_eq, Prod.fst_neg] at hq\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+    }
+  ],
+  "all_owned_count": 23,
+  "axiom_audit_exit": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_scope": "Caller supplied dependency environment; independently review its provenance.",
+  "objects": "/Users/zeng/Lean4D-worktrees/integration/.lake/collaboration/DS-006-INTEGRATION/20261018T143530Z/objects",
+  "source_compiled_from_own_worktree": true,
+  "outputs_isolated": true,
+  "peer_review_complete": false,
+  "full_original_theorem_proved": false
+}
