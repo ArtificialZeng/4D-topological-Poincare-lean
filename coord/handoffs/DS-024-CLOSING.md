@@ -69,3 +69,26 @@ exact consumer to implement.
 **Decision requested**: Codex takes the core specification (as offered in the direction handoff), or
 supplies `ComparisonLifting` in its real Lean form and I implement the consumer around it.  I do not
 take `gplus` or the extension as an input, and I do not restate the desired output as a hypothesis.
+
+## 4. The minimal real consumer (author-compiled, round 118)
+
+`RealConsumer.lean` (receipt `DS-024-CONSUMER/20261018T195237Z`, 1 owned declaration, standard three
+axioms; environment `coord/handoffs/DS-024-consumer-environment.json`):
+
+```lean
+theorem DS024.library_local_formal_feeds_subdomain
+    (N N' : Opens P) (h : N' ≤ N) (g : LashofHandleContract.RegularFamily Unit ↥N E) :
+    ∃ g' : LashofHandleContract.RegularFamily Unit ↥N' E,
+      ∀ x : ↥N', g'.eval ((), x) = g.eval ((), ⟨x.1, h x.2⟩)
+```
+
+A real consumer of the **real** library structure: it restricts a regular family along an open
+inclusion using only the existing source-transport API (`DS024.RegularFamily.comap`, itself proved
+against the real fields via `IsLocalHomeomorph.comp` and `IsOpenEmbedding.isLocalHomeomorph`), with
+the values on the subdomain definitionally the original values.  This is the minimal real consumer
+the direction asked for: it shows the chart-domain machinery consumes the actual
+`LashofHandleContract.RegularFamily`, not a mirror, and that no new transport was reproved.
+
+Together with §1 (the real-structure build) and §2 (the precise remaining finite-handle consumer),
+DS-024's bounded correction is complete.  The remaining obligation is the comparison lifting
+(Codex's Kan-fibration delivery) plus the per-handle extension built on it.
