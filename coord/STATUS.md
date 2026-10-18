@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T17:15:08.318890+00:00
+Updated: 2026-10-18T17:30:54.425558+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -162,9 +162,9 @@ External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer 
 External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
 External reservation CX-ORIGINAL-CENTER-COMPRESSION: IN_PROGRESS — Actual original locallyfinite centers into chosen nonemptyopenend with finite exceptions. Fresh target selection independent; finalproducer waits actualDS010+boundedmover and semantic/kernel checks.
 External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
-External reservation DS-013-END-CENTER-CONTROL: IN_PROGRESS — Bounded dsh process actually launched in its own worktree and PID observed live; independent proof acceptance still required.
-External reservation DS-014-PUNCTURED-FAMILY-REVIEW: IN_PROGRESS — Bounded dsh process actually launched in its own worktree and PID observed live; independent proof acceptance still required.
-External reservation DS-015-GENERIC-PUNCTURED-FAMILY: IN_PROGRESS — Bounded dsh process actually launched in its own worktree and PID observed live; independent proof acceptance still required.
+External reservation DS-013-END-CENTER-CONTROL: RETRYABLE_ERROR — Bounded step limit; not a mathematical rejection or a running process.
+External reservation DS-014-PUNCTURED-FAMILY-REVIEW: RETRYABLE_ERROR — Bounded step limit; not a mathematical rejection or a running process.
+External reservation DS-015-GENERIC-PUNCTURED-FAMILY: RETRYABLE_ERROR — Bounded step limit; not a mathematical rejection or a running process.
 External reservation DS-012-AMBIENT-RADIALIZATION: READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
