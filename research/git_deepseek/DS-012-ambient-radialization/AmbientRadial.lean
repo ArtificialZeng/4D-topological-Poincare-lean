@@ -1033,7 +1033,22 @@ theorem AmbientRadialization.generic_hypotheses {q : ι → P0} (R : AmbientRadi
     (∀ i j, i ≠ j → ∀ a : ℝ, 0 < a → (R.H (q i) : E4) ≠ a • (R.H (q j) : E4)) :=
   ⟨R.finite, fun i j hij a ha => R.no_positive_multiple hij ha⟩
 
+
+/-- The image family is injective (so it can serve as DS-015's original family). -/
+theorem AmbientRadialization.image_injective {q : ι → P0} (R : AmbientRadialization q)
+    (hinj : Function.Injective q) : Function.Injective (fun i => R.H (q i)) :=
+  R.H.injective.comp hinj
+
+/-- The image family's norms are uniformly below `3 * bound = 15/16 < 1`, so the chart ranges that
+DS-015 places inside `3‖q'_i‖` stay inside the unit ball. -/
+theorem AmbientRadialization.image_range_bound {q : ι → P0} (R : AmbientRadialization q) (i : ι) :
+    3 * ‖(R.H (q i) : E4)‖ < 15 / 16 := by
+  have h := R.inside i
+  have hb : bound = 5 / 16 := rfl
+  nlinarith [h, bound_pos]
+
 end DSTubeModel
+
 
 
 
