@@ -137,3 +137,14 @@ repo's copies are **byte-identical** to the frozen peer bank's captured sources:
 `git diff a39d2080 HEAD -- Growth.lean` and `git diff b3f010ee HEAD -- Nonvac.lean` are both
 empty.  The five DS-007 sources import only the frozen modules (`import Nonvac`, `import Fixed`,
 `import OneStep`, `import TwoStep`, `import Nonvacuity`), so no frozen source is touched.
+
+## Explicit axiom evidence (my own `#print axioms`)
+
+```
+'exists_one_step_growth'            : [propext, Classical.choice, Quot.sound]
+'exists_retained_new_target_growth' : [propext, Classical.choice, Quot.sound]
+'retained_new_target_nonidentity'   : [propext, Classical.choice, Quot.sound]
+'retained_two_target_nonidentity'   : [propext, Classical.choice, Quot.sound]
+```
+
+This is in addition to the driver receipts' per-declaration audit.

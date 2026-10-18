@@ -3396,3 +3396,10 @@ awaits Codex review; the finite-n generalization remains gated by the contract.
 `a39d2080`, `0e59d39e…` at `b3f010ee`); the diffs against the freeze commits are empty; the
 DS-007 sources import only the frozen modules.  Recorded in `DS-007-PROOF-RECORD.md`.  DS-007
 remains READY pending Codex review; the finite-n generalization stays gated.
+
+## 200. Addendum 194 (round 193): explicit DS-007 axiom checks
+
+My own `#print axioms` on the four DS-007 theorems (one-step, retained growth, single-target
+non-vacuity, two-target non-vacuity) reports exactly `propext, Classical.choice, Quot.sound`.
+Recorded in `DS-007-PROOF-RECORD.md`.  DS-007 remains READY; the finite-n generalization stays
+gated by the contract.
