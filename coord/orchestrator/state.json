@@ -1580446,6 +1580446,14 @@
       "candidate_sha": "2d7ba6eb3ef4eabf0da9fbfec999768b672d61e1",
       "integration_sha": "8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe",
       "receipt": "coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json"
+    },
+    {
+      "at": "2026-10-18T21:45:00.804371+00:00",
+      "kind": "bounded_consumer_correction",
+      "task": "DS-027",
+      "candidate": "d5466ecb",
+      "issue": "Final helper still assumes isotopy and omits shell endpoint; generic core retained.",
+      "successor": "DS-028"
     }
   ],
   "milestones": [
@@ -1581316,7 +1581324,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-18T21:41:25.505575+00:00",
+  "updated_at": "2026-10-18T21:45:00.804587+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1585125,13 +1585133,13 @@
       "worker_started_by_root": false,
       "packet_commit": "47538cb98dde98705ad6b40d8d4949dbe2db29f3",
       "packet": "coord/dispatch/deepseek-formal-isotopy/BRIEF.md",
-      "next_step": "ACK; exact actual BMR construction, t0/trace agreement and original DS026 specialization",
+      "next_step": "One original-input DS026 invocation and shell-retaining conclusion remains; FINAL-CONSUMER.md. Core BMR/relative result preserved.",
       "at": "2026-10-18T21:20:55.862228+00:00",
       "delivery_observed": true,
       "delivery_mechanism": "Authorized existing DeepSeek Harness native macOS accessibility: queued task-pointer message, then Steer queued message; queue removal observed.",
       "updated_at": "2026-10-18T21:40:13.328036+00:00",
       "author_ack_commit": "4f9044ad",
-      "last_observed_commit": "1c3dd111",
+      "last_observed_commit": "d5466ecb",
       "current_observation": "Actual BMR and zero-time UniformlyAgree/germ equality author progress; relative agreement and DS026 specialization remain."
     },
     "CL-003-WHDEFINING": {
@@ -1585170,6 +1585178,38 @@
       "integration_sha": "8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe",
       "receipt": "coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json",
       "next_step": "Actual point comparison homotopy then horizontal equivalences; no repeat Kan proof."
+    },
+    "DS-028-DESKTOP": {
+      "id": "DS-028",
+      "owner": "deepseek",
+      "transport": "desktop-existing-git-packet",
+      "state": "BLOCKED",
+      "status": "AWAITING_HANDOFF",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
+      "branch": "agent/deepseek",
+      "allowed_paths": [
+        "research/git_deepseek/DS-028-formal-path-concat/"
+      ],
+      "obligation_key": "s2.actual-formal-germ.path-concatenation",
+      "packet": "coord/dispatch/deepseek-formal-concat/BRIEF.md",
+      "development_dependency": "DS027 original-input final consumer author compile, not peer acceptance",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "author_ack_received": false,
+      "worker_started_by_root": false
+    },
+    "CX-ACTUAL-POINT-COMPARISON": {
+      "owner": "codex",
+      "state": "IN_PROGRESS",
+      "status": "AWAITING_HANDOFF",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/formal_point_comparison/"
+      ],
+      "obligation_key": "s2.actual-point-germ.formal-regular-path",
+      "proof_accepted": false,
+      "next_step": "Root common-domain/assembly; corridor_peer ambient contraction; supported_avoidance actual local inverse; DS028 supplies generic concatenation."
     }
   },
   "recovery": {

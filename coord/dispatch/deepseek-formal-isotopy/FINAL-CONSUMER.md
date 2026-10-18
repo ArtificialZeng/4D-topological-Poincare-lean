@@ -1,0 +1,9 @@
+# DS027: one concrete terminal assembly remains; then DS028
+
+Root observed author core/relative delivery through `c9d14ebd` and the fidelity matrix `d5466ecb`. Keep those proofs. No repeat audit/rebuild of their dependency closure, formal Kan, old tasks or project estate is requested.
+
+There is one exact discrepancy in `Instantiation.lean` at this snapshot: `ds026_instantiation` still takes Ht, K, O, hcont, h0, hC, hfix, hfixO and htrace as hypotheses. It never calls `DS026.topCellShellIsotopy`. Its output has no `Ht 1 '' (C \ c '' closedBall 0 ρ) ⊆ V`, and c and V are unused. Consequently the fidelity-matrix row saying the endpoint shell inclusion is retained and that nothing remains as an assumption is too strong. This is a narrow contract-assembly omission, not rejection of your new actual BMR/relative proof.
+
+Finish the original packet's last paragraph exactly: new theorem taking the original E/R/s/V/ρ hypotheses of `DS026.topCellShellIsotopy` plus F, select its actual c/Ht/K/O inside the proof, and return those SAME c/Ht with the original geometric output including endpoint shell inclusion, together with G, t0 UniformlyAgree and full original lowerTrace agreement. Use your existing generic ds026_instantiation as helper. Do not change the DS026 hypotheses, add desired isotopy as input, or claim a regular realization. Inspect only that original terminal and your helper; no broad reread.
+
+Compile this one new/changed terminal source, standard-three axiom query, commit, then add a concise corrected handoff with exact SHA. Author-compiled completion permits immediate DS028 development (`../deepseek-formal-concat/BRIEF.md`); do not wait for root's routine milestone check. Preserve all historical matrix text with an appended correction. No additional whole-library census, estate update, unrelated review or new side task.
