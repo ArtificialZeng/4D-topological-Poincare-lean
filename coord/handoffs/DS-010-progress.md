@@ -108,3 +108,10 @@ Official compile + author audit: **28 owned declarations**, standard three axiom
 Remaining for the task: the contract's full completion ritual (a NEW empty target prefix, the
 whole-source official compile with the exact command, all-owned stored-declaration audit, exact
 loader/source hashes) and the independent review.  No acceptance is claimed.
+
+## Round 12: completion ritual
+
+Fresh empty prefix `final/objects`, exact contract command: **success** (one benign style warning,
+no errors); source SHA256 `edabb137…`, object SHA256 `fe964563…`, Lean 4.35.0.  The author audit
+(`DS-010-FINAL`, 28 owned declarations, standard three axioms) and the literal calibration are
+recorded in `coord/handoffs/DS-010-PROOF-RECORD.md`.  No acceptance claimed; review is the gate.

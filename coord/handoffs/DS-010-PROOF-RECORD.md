@@ -1,0 +1,62 @@
+# DS-010 proof record: precompact open Euclidean cell through finitely many original points
+
+Task: `coord/tasks/DS-010-FINITE-POINT-CELL.md` (integration).  Owner: DeepSeek, branch
+`agent/deepseek`.  Write scope: `research/git_deepseek/DS-010-finite-point-cell/` only.
+
+## Terminal statement (compiled)
+
+```lean
+theorem exists_precompact_open_cell_containing_finite
+    {M : Type*} [MetricSpace M] [ChartedSpace E4 M] [ContractibleSpace M]
+    (a : M) (S : Finset M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧
+      ((S : Set M) ∪ {a}) ⊆ Set.range u ∧ IsCompact (closure (Set.range u))
+```
+
+**Calibration (compiled)**: `e0 := EuclideanSpace.single 0 1`, `twoE0 := 2 • e0`,
+`twoE0_ne_zero : twoE0 ≠ 0`, and `calibration` applies the theorem to `M = E4`, `a = 0`,
+`S = {twoE0}` — both original points in one precompact open cell.
+
+## Proof structure
+
+1. **Single-vertex complex** (`singleVertexPre`, `singleVertexComplex`): the 0-dimensional
+   simplicial complex at a vertex `v`, with `space = {v}`, finite faces and `card ≤ 2` — discharging
+   DS-005's `hK`/`hdim` for the induction.
+2. **Chart cells** (`chartCellAt`, `chartCellAtZero`): an open embedding `E4 → M` through any
+   point `x` (chart at `x` + a small ball parametrisation: `unitBall` composed with the affine
+   homeomorphism `smul`/`addLeft`; openness via
+   `OpenPartialHomeomorph.isOpen_image_of_subset_source`), normalised so `u 0 = x`.
+3. **Singleton-target induction** (`exists_cell_containing_finset`): `Finset.induction`; each step
+   applies `DSCellEngulfing.exists_contractible_cell_engulfing_retaining_compact` with the current
+   cell `u`, `B = S ∪ {a}` (compact, fixed), `j := chartCellAtZero s` and
+   `K := singleVertexComplex 0`; the engulfing gives `{s} ⊆ H '' range u`, and `H ∘ u` is the new
+   cell.  Witnesses are `u`-preimages of the engulfed points, with `H` fixing the old ones.
+4. **Bounded-ball shrink** (`exists_ball_subset_of_finite`, `shrink_cell`): a finite subset of the
+   cell's range lies in some `ball 0 R` (`Finset.sup` over `NNReal`); with `β z = R • unitBall z`
+   (`range β = ball 0 R`) the new cell `u ∘ β` has
+   `closure (range (u ∘ β)) ⊆ u '' closedBall 0 R`, which is compact.
+5. **Terminal theorem**: induction + shrink applied to `A = S ∪ {a}`.
+
+## Receipts and audits
+
+| item | value |
+|---|---|
+| author audit | `coord/milestones/DS-010-FINAL/20261018T162921Z` — `AUTHOR_KERNEL_PASS_PENDING_PEER`, **28 owned declarations**, standard three axioms |
+| fresh-prefix compile | `research/git_deepseek/DS-010-finite-point-cell/final/objects/` (empty prefix, exact contract command) |
+| source SHA256 | `edabb13785fedddb4dff9661722e2b668ca2cd30022c0e1444d76da18da98763` |
+| object SHA256 | `fe964563edda6384f8d425dcb0ad8614039a9b9b8687f033cc7be2f12b8a4f22` |
+| Lean | 4.35.0, arm64-apple-darwin24.6.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` |
+| bank | the contract's frozen `fresh_gate_02/objects` (freeze `f897ab21…`) |
+| diagnostics | one benign style warning (`haveI` vs `have` at the subsingleton instance) — **no errors**; the contract does not require zero warnings and the coordination already noted the DS-009 warning honestly |
+
+All owned declarations depend only on `propext, Classical.choice, Quot.sound`; no own
+`axiom`/`sorry`/`unsafe`/`partial`/`implemented_by` (driver-enforced).  The calibration is a literal
+compiled instance (not a fixture).
+
+## Boundaries
+
+This proves only the finite-point precompact-cell producer.  It does **not** prove the compact
+engulfing theorem, the bounded finite-configuration movement (Codex), the center compression, the
+global tube family, the Freedman theorem, or any relative-Newman input beyond the one DS-005
+consumes.  Author PASS is not integration acceptance; independent review and the integration gates
+remain.
