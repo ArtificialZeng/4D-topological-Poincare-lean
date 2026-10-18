@@ -25,3 +25,5 @@ Full unconditional 4D topological Poincare formalization is incomplete.
 Next DeepSeek task is now DS026: actual relative ambient isotopy of the same shell move. Exact packet: coord/dispatch/deepseek-top-cell-isotopy/BRIEF.md. Author ACK pending. Claude has new active TubeGlue.lean WIP; preserve it and reconcile before the next parametrization task. No Claude GUI or duplicate writer was used.
 
 Delivery update: DS026 Git ACK b8c6c561 is now observed; DeepSeek owns this bounded proof and acknowledged the actual-total-map correction. The Git packet was notified via the authorized existing DeepSeek native message queue. Claude packet receipt remains unconfirmed; its active TubeGlue/WhiteheadTube WIP is preserved. No Claude GUI control occurred.
+
+Proof update: Codex actual formal carrier plus natural differential is now scoped integrated (b185fdd8). DeepSeek DS026 reached author submission 3992e49f; do not repeat it. The next formal-isotopy consumer is being specified, with a disjoint scope and explicit original consumer.

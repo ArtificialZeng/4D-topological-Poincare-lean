@@ -183,3 +183,15 @@ conditional end-marking adapters are complete in their stated scope. Previous
 Correct that row to100% without calling it a new proof or raising confidence.
 Compatible smoothing, actual W product, Casson standardness, DET and the full
 unconditional original Lean endpoint remain unproved.
+
+## Actual formal carrier and differential milestone
+
+Five actual sources are scoped accepted and Git-integrated at b185fdd857e47baa55cc83f98926fcfca8f776e0.
+They construct the ambient formal spatial quotient, arbitrary parameter
+pullback/all-degeneracy formal SSet, genuine regular-to-formal differential
+and literal restriction square. Official4.35 source builds and combined
+imports pass; target transitive axioms are standard three. Nonauthor source
+review reuses author compilation and discloses older-prerequisite authorship.
+Formal Kan/fibrations and horizontal homotopy equivalences remain open, so
+this is not full B/S2. DeepSeek DS026 author candidate 3992e49f separately
+produces original shell ambient isotopy; milestone acceptance remains pending.
