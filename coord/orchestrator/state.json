@@ -1467579,7 +1467579,7 @@
     "CL-003-RELUNCLASP": {
       "id": "CL-003-RELUNCLASP",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "def z₀ : Ambient := pt θ₀r (1 / 2) (-(1 / 4)) 0              -- the point of strand P at θ = θ₀\ndef dPlane : Set Ambient := {p | p.1 = θ₀ ∧ p.2.1 = 1 / 2}    -- the transverse plane through z₀\ntheorem z₀_mem_dPlane, z₀_mem_whiteheadLoop\ntheorem eq_z₀_of_mem_whiteheadLoop_of_mem_dPlane (hp : p ∈ whiteheadLoop) (hd : p ∈ dPlane) : p = z₀\ntheorem cutΘ_θ₀ : cutΘ θ₀ = 0\ntheorem unclaspTwist_apply_of_mem_dPlane (hp : p ∈ dPlane) : unclaspTwist p = p\ntheorem unclaspShear_apply_of_mem_dPlane (hp : p ∈ dPlane) : unclaspShear p = p\ntheorem twistShear_apply_of_notMem (hp : p ∉ solidTorus (7/8)) : unclaspShear (unclaspTwist p) = p\ndef movedLoop : Set Ambient := (fun p => unclaspShear (unclaspTwist p)) '' whiteheadLoop\ntheorem eq_z₀_of_mem_movedLoop_of_mem_dPlane (hq : q ∈ movedLoop) (hd : q ∈ dPlane) : q = z₀\ndef Rc : ℝ := 3 / 2\ndef uNorm (q : Real.Angle × ℝ) : ℝ := max (‖q.1 - θ₀‖ / R₁) (|q.2 - 1 / 2| / Rc)\ntheorem uNorm_le_of_good (hq : Good q) : uNorm (q.1, q.2.1) ≤ 126 / 127\ntheorem exists_delta (hη : 0 < η) : ∃ δ > 0, ∀ q ∈ movedLoop, uNorm (q.1, q.2.1) < δ → ‖q.2.2 - c₁‖ ≤ η\ndef bump (δ r : ℝ) : ℝ := rcut (δ / 2) δ r * cut (126 / 127) 1 r\ndef ℓ₁ (δ l : ℝ) (q : Real.Angle × ℝ) : ℝ := 1 - (1 - l) * bump δ (uNorm q)      -- 1 near the plane, l on the loop away from it\ndef ℓ₂ (l' : ℝ) (w : ℂ) : ℝ := 1 - (1 - l') * cut 1 (5 / 4) ‖w - c₁‖               -- l' near the fibre of z₀\ndef relH₁ (δ : ℝ) (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient   -- fibreContraction c₁ (ℓ₁ δ l), R = 3/2\ndef relH₂ (hl' : 0 < l') (hl'1 : l' ≤ 1) : Ambient ≃ₜ Ambient        -- circleContraction θ₀ (1/2) (ℓ₂ l'), R₁, Rc\ndef relH₂Iter (hl') (hl'1) (m : ℕ) : Ambient ≃ₜ Ambient\ntheorem iterate_profile_le_pow (hl : 0 ≤ l) (hl1 : l ≤ 1) (hr0 : 0 ≤ r) (hr : r ≤ 1/2) (j) : (profile l)^[j] r ≤ l ^ j * r\n\n/-- Lemma 8.1's shrinking move on the model -/\ntheorem exists_unclasp_rel {s : ℝ} (hs : 0 < s) :\n    ∃ (g : Ambient ≃ₜ Ambient) (r₀ : ℝ), 0 < r₀ ∧ (∀ p ∈ dPlane, g p = p) ∧\n      (∀ p, p ∉ solidTorus 2 → g p = p) ∧ (∀ r, 2 ≤ r → ∀ p ∈ solidTorus r, g p ∈ solidTorus r) ∧\n      ∀ p ∈ whiteheadTube r₀, dist (g p) z₀ < s\n",
       "mathematical_source": "Freedman 1982 Lemma 8.1 (p. 427: the shrinking homeomorphisms of Addendum D 'can be chosen to be the identity on d and near boundary d … an unclasping (away from d) followed by an ambient isotopy which may be taken to be the identity near d (see Diagram 8.2)') and Diagram 8.2 (p. 428: 'The point z is an intersection of d and S_n … ambient isotopy fixed near d ∪ S_{n−1} makes S_n small'). On the standard model: the plane dPlane = {θ = θ₀, y₁ = 1/2} through the point z₀ of strand P meets the clasped loop whiteheadLoop only at z₀ (strand Q and hook 2 have y₁ ≠ 1/2; hook 1 and the connectors are at angles ≠ θ₀); the lift and twist of CL-003-UNCLASP fix the plane pointwise (cutoffs vanish at θ₀ — ‖θ₀ − θ₂‖ = 59π/64 — and at y₁ = 1/2), so the moved loop still meets the plane only at z₀. The 'isotopy fixed near d' is relH₁ (fibreContraction towards the fibre c₁ of z₀ with factor ℓ₁ = 1 near the plane, l on the moved loop away from it; by compactness — exists_delta — points of the moved loop near the plane are already near z₀) followed by relH₂ iterated (circleContraction towards (θ₀, 1/2) with factor 1/2 on the fibre neighbourhood of the moved loop; m iterations enter the half-box since every point has box norm ≤ 126/127, j more make it ≤ 2^{-j-1}). exists_unclasp_rel: for every s > 0 a homeomorphism g of the model fixing dPlane pointwise, the identity outside solidTorus 2, preserving every solidTorus r (r ≥ 2), and carrying a closed tube of some radius r₀ > 0 around the loop into the open ball of radius s about z₀. The stage torus is solidTorus 2 because the fibre contraction needs a ball of radius 3/2 around c₁ = −1/4. In dimension 4 the plane does not separate, which is why the loop through z₀ can be collapsed onto z₀ with the plane fixed; the formulas encode this directly. Not claimed: the tube is a solid torus; the §6 design; 'identity near ∂d' is implied since the whole plane is fixed. Consumer: CL-003-RELSTAGES (relative standard stages).",
@@ -1467623,6 +1467623,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T14:46:08.295854+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Integration worktree has unrelated modifications; no merge",
+          "at": "2026-10-18T14:46:18.400281+00:00"
         }
       ],
       "intake": {
@@ -1467657,7 +1467663,7 @@
         "inbox_blob": "07fc88d56f3fdc1f7b693ddf1271a978a9d0e8fa",
         "receipt_key": "d30eb6b246631eecf63d3de8d80f35722827038eac960cc2f5bd07fd36feb468"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Integration worktree has unrelated modifications; no merge",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "e6a216da98b46595919756cfb416cb1cad3681d9",
@@ -1467677,7 +1467683,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T14:46:08.295821+00:00",
+      "updated_at": "2026-10-18T14:46:18.400220+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v2",
         "status": "PASS",
@@ -1495212,7 +1495218,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T14:46:08.433497+00:00",
+  "updated_at": "2026-10-18T14:46:18.400484+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",

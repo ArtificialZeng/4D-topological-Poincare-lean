@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T14:46:11.013356+00:00
+Updated: 2026-10-18T14:46:20.930281+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -71,7 +71,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-CONTRACT | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-STAGEWISE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELSTAGES | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-003-RELUNCLASP | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-003-RELUNCLASP | claude | BLOCKED | Integration worktree has unrelated modifications; no merge |
 | CL-003-ASSEMBLY81 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 29.
