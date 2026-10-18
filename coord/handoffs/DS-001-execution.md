@@ -2371,3 +2371,15 @@ The remaining mathematical input is exactly the geometric implication (locally f
 + corridor ⇒ anchored ambient straightening); the relative `relativeFramedTubeExtension` with
 a supplied correction homeomorphism is the next interface to state, and the compact-escape /
 shell properness variants remain engineering.
+
+## 101. Addendum 95 (round 97): compact closed-cover pasting (finite assembly core)
+
+Proof commit **`aefcac0d`** (source SHA256 `950be3cb...`) adds
+`exists_closedEmbedding_paste`: on a closed cover of a compact space, continuous injective
+pieces that agree on the overlap and are collision-free paste to a closed embedding into a
+Hausdorff target.  Compactness gives closedness (`Continuous.isClosedMap`), injectivity gives
+the embedding; no homeomorphism of the pieces is needed.  This is the finite-assembly core of
+GPT-6's `relativeFramedTubeExtension`; the remaining inputs are the geometric correction
+homeomorphism (exact agreement on the whole attachment overlap) and the straightening
+existence.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122234Z/`
+(165 owned declarations, standard three axioms, zero diagnostics).  Handoff 10 filed.
