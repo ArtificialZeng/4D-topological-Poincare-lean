@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`3fc88104`**, source SHA256
-**`3e2a07944ed31b0b25f2b6b7329052845651ae779258a5f3f98e3930b329af32`**, **369 owned
+`LashofTubeAssembly`, proof HEAD **`d617e627`**, source SHA256
+**`61a92648ed3f657d9a88e353e2bfd2b84483a7c31d7634b7b72226d915e181cf`**, **378 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -65,7 +65,9 @@ declarations**.
   non-vacuous inhabitant.
 * `ChartFamilyData`, `ChartFamilyData.toProducer`: the producer input pinned at the chart
   level (open chart domains, charts, closed half-space tubes, discs with matching, family
-  disjointness and local finiteness), converted mechanically to the consumer contract.
+  disjointness and local finiteness), converted mechanically to the consumer contract, with
+  the Euclidean inhabitant `euclideanChartFamilyData` and the end-to-end
+  `euclidean_p309_via_chartFamily`.
 
 ### 1.3 Bookkeeping, transport and induction (pending review)
 
@@ -86,10 +88,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**369 owned declarations** (public, private and generated), all transitive axioms exactly
+**378 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T111304Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 

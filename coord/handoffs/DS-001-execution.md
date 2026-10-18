@@ -1417,3 +1417,19 @@ produce `ChartFamilyData M 3 ι` in the 4-manifold. Records (`DS-001-REVIEW-REQU
 `DS-001-FINAL-HANDOFF.md`) updated to proof HEAD `3fc88104` (source SHA256
 `3e2a07944ed31b0b25f2b6b7329052845651ae779258a5f3f98e3930b329af32`, 369 owned declarations,
 receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111304Z/`).
+
+## 49. Addendum 43 (round 43): Euclidean inhabitant of the chart-level data
+
+Commit **`d617e627`** adds `euclideanChartFamilyData` (the L1 tube as `ChartFamilyData E k
+Unit`: open domain `univ`, global chart, closed half-space tube, coordinate-preimage disc,
+all family fields proved) and `euclidean_p309_via_chartFamily`, which runs the whole
+chart-level path `ChartFamilyData → TubeChartProducer → toGlobalIsotopy` on it. The
+chart-level producer contract is therefore non-vacuous end to end.
+
+Records (`DS-001-REVIEW-REQUEST.md`, `DS-001-FINAL-HANDOFF.md`) updated to proof HEAD
+`d617e627` (source SHA256
+`61a92648ed3f657d9a88e353e2bfd2b84483a7c31d7634b7b72226d915e181cf`, **378** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/`).
+
+The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
+(L4-b general position + L4-c′ locally flat charts and discs).

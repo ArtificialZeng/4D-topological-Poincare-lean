@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Euclidean inhabitant of the chart-level data (commit `PLACEHOLDER20`).**  `euclideanChartFamilyData`
+**Euclidean inhabitant of the chart-level data (commit `d617e627`).**  `euclideanChartFamilyData`
 is the L1 tube as `ChartFamilyData E k Unit` (open domain `univ`, global chart, closed
 half-space tube, the coordinate-preimage disc, all family fields proved), and
 `euclidean_p309_via_chartFamily` runs the whole chart-level path
