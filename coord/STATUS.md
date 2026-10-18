@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T09:25:17.705756+00:00
+Updated: 2026-10-18T09:25:21.320999+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -11,7 +11,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
-| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CL-005-STATEMENTS-3 |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
@@ -47,9 +47,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-RELNULL-2 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 | CL-005-STATEMENTS-2 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 | CL-005-INSTANCE | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-005-STATEMENTS-3 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-005-STATEMENTS-3 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 
-Active jobs: 1. Milestones: 14.
+Active jobs: 0. Milestones: 14.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -98,3 +98,4 @@ External reservation CX107-SPATIAL-LIMIT: AWAITING_HANDOFF — Disjoint actual S
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
+- B: CL-005-STATEMENTS-3 — Verified the immutable sources and contract bindings. The transport proof is valid, and the revised K0 hypotheses and oriented-atlas definition address the previous objections. However, I cannot independently accept the unqualified raw-tower target as Freedman's six-stage target: its inherited attachments lack the required framing qualification. This is a source-alignment objection, not a demonstrated counterexample to the revised K0Statement. No files were modified; fresh Lean verification remains with the orchestrator.
