@@ -1,7 +1,7 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:28:19.632810+00:00
-Scheduler enabled: True. Original theorem complete: **false**.
+Updated: 2026-10-18T04:39:03.664360+00:00
+Scheduler enabled: False. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
