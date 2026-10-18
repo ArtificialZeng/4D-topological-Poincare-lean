@@ -84,6 +84,16 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Conditional producer and the reserved geometric gap (GPT-6's step 4).**  The geometric
+frontier is now isolated as a `Prop`, `RayStraighteningExists M k ι rays C` (every prescribed
+ray with its corridor admits an anchored ambient straightening whose range lies in the
+corridor) — an **explicit hypothesis**, not an axiom.  `produce_rayTubeChartFamily` builds a
+`RayTubeChartFamily` from the rays, the corridors (local finiteness and pairwise disjoint
+closures) and that hypothesis, with every tube inside its corridor; `produce_p309_pushoff` and
+`produce_p309_companion` then give both p. 309 conclusions conditionally.  The unproved
+geometric implication (locally flat proper ray ⇒ anchored straightening) is exactly
+`RayStraighteningExists`.
+
 **Countable assembly compiled.**  `CoherentOpenStages` (open model stages `O n : ℝ × ℝ^k`,
 open ambient stages `V n ⊆ M`, monotone covering `O`, exact-compatible homeomorphisms
 `e n : O n ≃ₜ V n`) assembles to one open embedding `F : ℝ × ℝ^k → M` agreeing with each stage

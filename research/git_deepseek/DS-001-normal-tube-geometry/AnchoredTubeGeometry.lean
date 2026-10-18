@@ -763,6 +763,81 @@ theorem assemble (s : CoherentOpenStages M k) :
 
 end CoherentOpenStages
 
+/-- **The reserved geometric gap** (GPT-6's `regularRayChart_exists`): every prescribed ray
+with a suitable corridor admits an anchored ambient straightening whose range lies in the
+corridor.  This is a `Prop` used as an **explicit hypothesis** of the conditional producer; it
+is not an axiom and is not assumed anywhere else. -/
+def RayStraighteningExists (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*)
+    (rays : ι → Set.Ici (0 : ℝ) → M) (C : ι → Set M) : Prop :=
+  ∀ i, ∃ R : RegularRayChart M k, R.ray = rays i ∧ Set.range R.F ⊆ C i
+
+/-- **The conditional producer.**  Given prescribed rays, open corridors with pairwise disjoint
+closures and local finiteness, and the geometric straightening hypothesis, build a
+`RayTubeChartFamily` with every tube inside its corridor.  The family then yields both p. 309
+conclusions through the compiled consumers.  The geometric hypothesis is exactly the unproved
+frontier; nothing is assumed beyond it. -/
+theorem produce_rayTubeChartFamily
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (rays : ι → Set.Ici (0 : ℝ) → M) (C : ι → Set M)
+    (hClf : LocallyFinite C)
+    (hCdisj : ∀ i j, i ≠ j → Disjoint (closure (C i)) (closure (C j)))
+    (hgeo : RayStraighteningExists M k ι rays C) :
+    ∃ F : RayTubeChartFamily M k ι, ∀ i, (F.chart i).T ⊆ C i := by
+  choose R hRray hRsub using hgeo
+  have htube_sub : ∀ i, (R i).tube ⊆ Set.range (R i).F := by
+    intro i x hx
+    obtain ⟨y, rfl⟩ := hx
+    exact ⟨y.1, rfl⟩
+  have hSubC : ∀ i, (R i).tube ⊆ C i := fun i x hx => hRsub i (htube_sub i hx)
+  have hdisj : ∀ i j, i ≠ j → Disjoint ((R i).tube) ((R j).tube) := by
+    intro i j hij
+    exact (hCdisj i j hij).mono
+      (fun x hx => subset_closure (hSubC i hx))
+      (fun x hx => subset_closure (hSubC j hx))
+  have hlf : LocallyFinite fun i => (R i).tube := hClf.subset hSubC
+  let chart : ι → RayTubeChart M k := fun i => (R i).toRayTubeChart
+  refine ⟨⟨chart, ?_, ?_⟩, ?_⟩
+  · intro i j hij
+    change Disjoint (RegularRayChart.tube (R i)) (RegularRayChart.tube (R j))
+    exact hdisj i j hij
+  · change LocallyFinite fun i => RegularRayChart.tube (R i)
+    exact hlf
+  · intro i
+    exact hSubC i
+
+/-- The push-off p. 309 conclusion from the conditional producer. -/
+theorem produce_p309_pushoff
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (rays : ι → Set.Ici (0 : ℝ) → M) (C : ι → Set M)
+    (hClf : LocallyFinite C)
+    (hCdisj : ∀ i j, i ≠ j → Disjoint (closure (C i)) (closure (C j)))
+    (hgeo : RayStraighteningExists M k ι rays C) :
+    ∃ (F : RayTubeChartFamily M k ι) (Ψ : C(unitInterval × M, M)),
+      (∀ i, (F.chart i).T ⊆ C i) ∧
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (F.chart i).toTubeChart.D) := by
+  obtain ⟨F, hF⟩ := produce_rayTubeChartFamily rays C hClf hCdisj hgeo
+  obtain ⟨Ψ, h0, hemb, hdisj⟩ := F.toGlobalIsotopy
+  exact ⟨F, Ψ, hF, h0, hemb, hdisj⟩
+
+/-- The companion conclusion from the conditional producer. -/
+theorem produce_p309_companion
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (rays : ι → Set.Ici (0 : ℝ) → M) (C : ι → Set M)
+    (hClf : LocallyFinite C)
+    (hCdisj : ∀ i j, i ≠ j → Disjoint (closure (C i)) (closure (C j)))
+    (hgeo : RayStraighteningExists M k ι rays C) :
+    ∃ (F : RayTubeChartFamily M k ι) (Ψ : C(unitInterval × M, M)),
+      (∀ i, (F.chart i).T ⊆ C i) ∧
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (F.chart i).toTubeChart.D))
+        (⋃ i, (F.chart i).toTubeChart.D) := by
+  obtain ⟨F, hF⟩ := produce_rayTubeChartFamily rays C hClf hCdisj hgeo
+  obtain ⟨Ψ, h0, hbij, hdisj⟩ := F.toHomeomorphismCompanion
+  exact ⟨F, Ψ, hF, h0, hbij, hdisj⟩
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
