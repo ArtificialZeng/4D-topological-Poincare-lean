@@ -2127,3 +2127,18 @@ change; the DS-003 worktree/scope were not touched.
 
 No new Lean this round; the DS-001 mathematical state is unchanged (547 owned declarations at
 proof HEAD `e4c73edc`).
+
+## 88. Addendum 82 (round 82): reviewer's guide for the post-snapshot declarations
+
+Filed `coord/handoffs/DS-001-REVIEWER-GUIDE.md`, a ~120-line guide for the independent reviewer
+of the 404 declarations added after the reviewed `3f3d9628` snapshot (547 total at proof HEAD
+`e4c73edc`). It gives: the reviewed/unreviewed split; the reproduce command and the axiom
+result; a layer map with exact line numbers (bump push, chart-level producer bridge,
+ambient-isotopy companion); the specific semantic checks for each layer (the classical-`if`
+`tubePush` unfolding caveat, the per-tube bijectivity's two hypotheses, the assembly's
+injectivity/surjectivity cases and the displacement argument, the `hdisc` coerced-image
+witness form); the two conclusion forms and why both exist; a suggested review order and time
+box; and explicit boundaries (no peer acceptance, no geometric producer, no original
+theorem). This lowers the barrier for the review the module is waiting on.
+
+No new Lean this round; the DS-001 mathematical state is unchanged.
