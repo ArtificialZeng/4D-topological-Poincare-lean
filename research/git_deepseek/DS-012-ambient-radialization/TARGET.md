@@ -54,7 +54,7 @@ is not extended here.
 - [x] step 6 locally finite pasting — `exists_paste` (receipt `DS-012-STEP6/20261018T173312Z`): `H (γ ↦ h i x)` on each closed support, identity outside the union; the choice-based pasted map with the support invariance, the two round trips, and the pointwise continuity (`ContinuousWithinAt.congr_of_eventuallyEq` on the closed support with the `mem_nhds_compl_iUnion` neighbourhood, and the trivial within-filter on the open complement)
 - [x] step 7 (core) the first three conclusions — `exists_ambient_radialization_core` (receipt `DS-012-STEP7/20261018T173414Z`): the bound exterior is fixed, the centers stay inside the bound, and the radial images are pairwise disjoint.  Remaining: the finite positive-norm superlevels.
 - [x] `Fin 2` calibration — `calibration_fin2` (receipt `DS-012-CAL2/20261018T174503Z`): the two collinear centers `(3/32)e0`, `(1/32)e0`, all four conclusions, and `¬ (H (q2 0) = q2 0 ∧ H (q2 1) = q2 1)` — the output is genuinely radially separated, so `H` cannot fix both.  (The `•`/`/` precedence needs the coefficient parenthesized: `((if … else …) / 32) • e0`.)
-- [ ] infinite collinear calibration
+- [x] infinite collinear calibration — `calibration_infinite` (receipt `DS-012-INF3/20261018T174648Z`): `qInf n = (1/(16(n+1))) e0`, its local finiteness in `P0` (`qInf_locallyFinite`: the neighbourhood `{‖y‖ > ‖x‖/2}` meets only the finitely many `q n` with `n < 2/‖x‖`), the bound `qInf_bound`, injectivity, the four conclusions, and `¬ (∀ n, H (qInf n) = qInf n)` — the output is genuinely radially separated while all original rays coincide.
 
 ## Progress
 

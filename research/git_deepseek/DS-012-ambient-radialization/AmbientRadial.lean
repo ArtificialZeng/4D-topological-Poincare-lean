@@ -728,4 +728,73 @@ theorem qInf_inj : Function.Injective qInf := by
   have h2 : (m : ℝ) + 1 = (n : ℝ) + 1 := by linarith
   exact Nat.cast_injective (by linarith : (m : ℝ) = (n : ℝ))
 
+
+/-- The singleton family of the collinear calibration is locally finite in `P0`. -/
+theorem qInf_locallyFinite : LocallyFinite (fun n : ℕ => ({(qInf n)} : Set P0)) := by
+  intro x
+  have hx : (x : E4) ≠ 0 := x.2
+  have hr : 0 < ‖(x : E4)‖ := norm_pos_iff.mpr hx
+  refine ⟨{y : P0 | ‖(y : E4)‖ > ‖(x : E4)‖ / 2}, ?_, ?_⟩
+  · apply IsOpen.mem_nhds _ ?_
+    · exact isOpen_lt continuous_const (Continuous.norm continuous_subtype_val)
+    · show ‖(x : E4)‖ / 2 < ‖(x : E4)‖
+      linarith
+  · refine (Set.finite_lt_nat ⌈2 / ‖(x : E4)‖⌉₊).subset ?_
+    intro n hn
+    obtain ⟨z, hz, hzO⟩ := hn
+    rw [Set.mem_singleton_iff] at hz
+    subst hz
+    rw [Set.mem_setOf_eq]
+    have hmem : ‖(x : E4)‖ / 2 < 1 / (16 * ((n : ℝ) + 1)) := by
+      have h1 : ‖(qInf n : E4)‖ > ‖(x : E4)‖ / 2 := hzO
+      rwa [qInf_norm] at h1
+    have hmain : (n : ℝ) < 2 / ‖(x : E4)‖ := by
+      have h16 : (0 : ℝ) < 16 * ((n : ℝ) + 1) := by positivity
+      have h1 : ‖(x : E4)‖ / 2 * (16 * ((n : ℝ) + 1)) < 1 := by
+        have := mul_lt_mul_of_pos_right hmem h16
+        rwa [one_div_mul_cancel (ne_of_gt h16)] at this
+      have h2 : ‖(x : E4)‖ * (8 * ((n : ℝ) + 1)) < 1 := by nlinarith
+      rw [lt_div_iff₀ hr]
+      nlinarith
+    have hle : (n : ℝ) < ⌈2 / ‖(x : E4)‖⌉₊ :=
+      lt_of_lt_of_le hmain (Nat.le_ceil _)
+    exact_mod_cast hle
+
+
+theorem qInf_bound (n : ℕ) : (qInf n) ∈ boundSet := by
+  show ‖(qInf n : E4)‖ < bound
+  rw [qInf_norm]
+  have h : (16 : ℝ) * ((n : ℝ) + 1) > 1 := by
+    have : (0:ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    nlinarith
+  rw [div_lt_iff₀ (by positivity)]
+  have hb : (5:ℝ) / 16 * (16 * ((n : ℝ) + 1)) = 5 * ((n : ℝ) + 1) := by field_simp
+  rw [bound, hb]
+  nlinarith
+
+/-- **The infinite collinear calibration**: the producer's output cannot fix all centers. -/
+theorem calibration_infinite :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ n, ‖(H (qInf n) : E4)‖ < bound) ∧
+      (∀ m n, m ≠ n → Disjoint (posRay (H (qInf m) : E4)) (posRay (H (qInf n) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {n : ℕ | ε ≤ ‖(H (qInf n) : E4)‖}.Finite) ∧
+      ¬ (∀ n, H (qInf n) = qInf n) := by
+  obtain ⟨H, h1, h2, h3, h4⟩ := exists_ambient_radialization_core qInf qInf_inj
+    qInf_locallyFinite qInf_bound
+  refine ⟨H, h1, h2, h3, h4, ?_⟩
+  intro hfix
+  have hdisj := h3 0 1 (by norm_num : (0 : ℕ) ≠ 1)
+  rw [hfix 0, hfix 1] at hdisj
+  have hray : ∀ n : ℕ, posRay (qInf n : E4) = posRay (e0 : E4) := by
+    intro n
+    rw [qInf_val]
+    have hc : (0:ℝ) < 1 / (16 * ((n:ℝ) + 1)) := by positivity
+    have h := posRay_smul_e0 (a := 1 / (16 * ((n:ℝ) + 1))) (b := 1) hc one_pos
+    rwa [one_smul] at h
+  rw [hray 0, hray 1] at hdisj
+  exact Set.disjoint_left.mp hdisj ⟨1, one_pos, by rw [one_smul]⟩ ⟨1, one_pos, by rw [one_smul]⟩
+
 end DSTubeModel
+
+
