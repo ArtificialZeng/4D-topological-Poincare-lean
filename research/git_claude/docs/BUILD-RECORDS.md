@@ -47,3 +47,31 @@
   inverses; with `|ε|` small one polar piece is a whole flattened hook.
 - Unresolved premises: the six pieces of the standard Whitehead tube, the four wall junctions, the gluing and the
   image/plane conditions (next); then the 4D self-similar stage chart.
+
+## 2026-10-19 UTC — TubeGlue, WhiteheadTube, WhiteheadStages (concrete Whitehead stages with explicit charts)
+
+- Sources: `research/git_claude/shrinking/TubeGlue.lean` (200 lines, sha256 prefix `f0573b0c7df83424`),
+  `WhiteheadTube.lean` (1972 lines, `4c9bfc42d7c50d06`), `WhiteheadStages.lean` (358 lines, `d3f19359febd9f9e`).
+  Dependencies: TubeCharts (`692c14ca`), LocalLevelRelUnclasp (`8afb188a`), LocalLevelUnclasp (`85e34396`), LevelLoop
+  (part of CL-003-LEVELUNCLASP `8b768b45`).
+- Command: author compile of each file (`leancheck.sh`, pinned toolchain and caches): exit 0, zero errors, zero
+  warnings. `#print axioms`: `tubeChart`, `mem_tubeChart_source`, `tubeChart_mem_levelTube`, `tubeChart_locθ₀`,
+  `fst_eq_locθ₀_of_tubeChart`, `shrinksInside_rel_wStage`, `shrinksInside_wStage₀`, `wStage_succ_subset`,
+  `relPlane_inter_wStage` depend only on `propext`, `Classical.choice`, `Quot.sound`.
+- Theorems: `glueCharts` (charts agreeing with one global map and sharing one global left inverse glue), `junction`
+  (two charts glued along a wall, Mathlib `piecewise`); `tubeChart : OpenPartialHomeomorph (Real.Angle × ℂ) _` with
+  explicit inverse `tubeG` (six pieces: four graph arcs, two flattened polar hooks; four wall junctions);
+  `mem_tubeChart_source` (source ⊇ `Real.Angle × ball 0 3`); **`tubeChart_mem_levelTube`** (image of the closed
+  2-tube inside the original `levelTube (1/64)`, with an explicit nearest original-loop point for every piece);
+  `tubeChart_locθ₀` / `fst_eq_locθ₀_of_tubeChart` (plane slice). 4D: `levelProd`, `ι₀ = levelProd tubeChart levelAff`,
+  `ιW = ι₀ ≫ shiftMap`, `ι₀ '' solidTorus 2 ⊆ localTube`, `ιW '' solidTorus 2 ⊆ relLocalTube`, the plane conditions,
+  the contraction of `Dz`; `stageChart (k+1) = ιW ≫ stageChart k`, `wStage k = stageChart k '' solidTorus 2`;
+  **`shrinksInside_rel_wStage : ShrinksInside wStage relPlane`** (all hypotheses of
+  `shrinksInside_rel_of_localLevelStages` discharged) and **`shrinksInside_wStage₀ : ShrinksInside wStage₀ ∅`** (all
+  hypotheses of `shrinksInside_of_localLevelStages` discharged).
+- Geometry note: the tube's core is a smoothing of `levelLoop` (hooks are flattened half-ellipses, the connectors are
+  slanted). It does not replace `levelLoop`: what the consumers use is the containment in `levelTube (1/64)`, which
+  is proved, and all estimates of LocalLevelUnclasp/LocalLevelRelUnclasp are stated for `levelTube (1/64)`.
+- Unresolved: this is the unramified single-level (one Whitehead continuum) case. Open: the Cantor-level ramified
+  datum (`2^k` charts per stage), threading disks in standard position, Step 3 (Addenda C/E), the CH-side datum, and
+  the defining-sequence data for the quotient map. Not a theorem about Freedman's actual design or `CH_Q`.
