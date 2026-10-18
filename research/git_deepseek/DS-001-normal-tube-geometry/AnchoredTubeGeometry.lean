@@ -1790,6 +1790,35 @@ theorem RegularRayChart.compHom (r : RegularRayChart M k)
     rw [Set.image_comp, hH]
     exact Set.image_eq_range r.F (HalfSpace k)
 
+/-- **Protected chart extension** — the elementary consumer step of the protected-polyhedron
+engulfing producer (Codex's reuse audit): if an ambient homeomorphism `H` fixes a protected set
+`C` pointwise, then `H ∘ j` is again an open embedding and agrees with `j` on the whole
+preimage of `C`.  This is the compiled interface between an engulfing/homeomorphism producer
+and the chart machinery, with no extra hypothesis on `j` beyond being an open embedding. -/
+theorem protected_chart_extension
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    (j : ℝ × EuclideanSpace ℝ (Fin k) → M) (hj : Topology.IsOpenEmbedding j)
+    (H : M ≃ₜ M) {C : Set M} (hC : ∀ x ∈ C, H x = x) :
+    Topology.IsOpenEmbedding (H ∘ j) ∧
+    (∀ x, j x ∈ C → (H ∘ j) x = j x) := by
+  constructor
+  · refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact H.continuous.comp hj.continuous
+    · exact H.injective.comp hj.injective
+    · exact H.isOpenMap.comp hj.isOpenMap
+  · intro x hx
+    exact hC (j x) hx
+
+/-- The extended chart has the same image on the protected preimage as the original chart. -/
+theorem protected_chart_extension_image
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    (j : ℝ × EuclideanSpace ℝ (Fin k) → M) (H : M ≃ₜ M) {C : Set M}
+    (hC : ∀ x ∈ C, H x = x) :
+    (H ∘ j) '' (j ⁻¹' C) = j '' (j ⁻¹' C) := by
+  apply Set.image_congr
+  intro x hx
+  exact hC (j x) hx
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

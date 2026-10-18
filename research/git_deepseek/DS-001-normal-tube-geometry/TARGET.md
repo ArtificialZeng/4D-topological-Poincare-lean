@@ -84,6 +84,16 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Protected chart extension compiled.**  `protected_chart_extension`: if an ambient
+homeomorphism `H` fixes a protected set `C` pointwise, then `H ∘ j` is again an open embedding
+for any open embedding `j`, agreeing with `j` on the whole preimage `j ⁻¹' C`
+(`protected_chart_extension_image` for the image).  This is the elementary consumer step of the
+protected-polyhedron engulfing producer located in Codex's reuse audit.  **Cache finding**: the
+engulfing modules (`ProtectedPolyhedron`, `NewmanTheorem`) are **not built** in the pinned
+differential-geometry cache (the `Engulfing` build directory is absent; only modules such as
+`ClosedCover` are built), so the engulfing input cannot be imported here without building that
+subtree — recorded for integration.
+
 **Generic chart transfer compiled (shared interface).**  `halfHomeomorphOf` restricts any
 tube-preserving ambient model homeomorphism to the closed half-space, and
 `RegularRayChart.compHom`: composing a `RegularRayChart` with **any** model homeomorphism that
