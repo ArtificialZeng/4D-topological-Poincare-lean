@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T03:32:01.824738+00:00
+Updated: 2026-10-18T03:32:28.112034+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -26,4 +26,4 @@ Full historical dependency caches are inherited, not freshly rebuilt by the scop
 CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
 
 Human escalation reports:
-- None.
+- E: Claude subscription CLI is not authenticated — The CLI is installed but subscription authentication is absent after API credentials/provider overrides are removed. Fable access and version are unverified. CLI worker remains paused; Desktop pull protocol is ready but no routine has been activated. No paid API, account switch, GUI control or permission changes are used.
