@@ -50,3 +50,11 @@ theorem file is unchanged; the description is withdrawn.
 
 Not the S2 step, not the formal germ/differential work (Codex owns those), not the Poincaré
 conclusion.  No acceptance is claimed; independent semantic review at the resulting milestone.
+
+## Reproducibility note (round 182)
+
+`coord/handoffs/DS-026-environment.json` now puts `/tmp/ds26v` first: that directory is a **fresh
+rebuild of the five committed DS-026 modules from the committed sources alone** (`TopCellShell`,
+`ModelIsotopy`, `TopCellIsotopy`, `TopCellShellIsotopySpec`, `Contract`), with zero errors.  The audit
+of `Contract.lean` against that environment reports one owned declaration and the standard three
+axioms, so the committed deliverable is self-contained: no scratch module name is required.
