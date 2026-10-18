@@ -292,7 +292,165 @@ theorem mem_nhds_compl_iUnion {S : ι → Set P0} (hLF : LocallyFinite S)
       exact Set.disjoint_left.mp (hdisj j i hji) hxj hi)
   exact hclosed.isOpen_compl.mem_nhds hxnot
 
+
+
+/-- **Step 6**: paste the local homeomorphisms supported on the pairwise disjoint closed sets
+`closure (U i)`; the pasted map is `h i` on the support of `i` and the identity outside the union. -/
+theorem exists_paste (U : ι → Set P0) (hU : ∀ i, IsOpen (U i))
+    (hUdisj : ∀ i j, i ≠ j → Disjoint (closure (U i)) (closure (U j)))
+    (hLF : LocallyFinite U)
+    (B : ι → Set P0) (hBsub : ∀ i, B i ⊆ U i)
+    (h : ι → P0 ≃ₜ P0)
+    (hfix : ∀ i, ∀ x : P0, x ∉ B i → h i x = x) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ i (x : P0), x ∈ closure (U i) → H x = h i x) ∧
+      (∀ x : P0, x ∉ ⋃ i, closure (U i) → H x = x) := by
+  classical
+  have hinv_cl : ∀ i, h i '' closure (U i) = closure (U i) := by
+    intro i
+    have hinvB : h i '' (B i) = B i := image_eq_of_fixes_compl (hfix i)
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      rcases em (x ∈ B i) with hxb | hxb
+      · have h : h i x ∈ h i '' B i := Set.mem_image_of_mem (h i) hxb
+        rw [hinvB] at h
+        exact subset_closure (hBsub i h)
+      · rw [hfix i x hxb]; exact hx
+    · intro hy
+      refine ⟨(h i).symm y, ?_, (h i).apply_symm_apply y⟩
+      rcases em ((h i).symm y ∈ B i) with hyb | hyb
+      · exact subset_closure (hBsub i hyb)
+      · have hsym : (h i).symm y = y := by
+          have h1 : h i ((h i).symm y) = (h i).symm y := hfix i _ hyb
+          rw [(h i).apply_symm_apply y] at h1
+          exact h1.symm
+        rw [hsym]; exact hy
+  have hSclosed : IsClosed (⋃ i, closure (U i)) :=
+    isClosed_iUnion_of_locallyFinite (fun i => isClosed_closure) hLF.closure
+  let S : Set P0 := ⋃ i, closure (U i)
+  have hSmem : ∀ x ∈ S, ∃ i, x ∈ closure (U i) := fun x hx => Set.mem_iUnion.mp hx
+  have hSmemS : ∀ (x : P0) (i : ι), x ∈ closure (U i) → x ∈ S :=
+    fun x i hi => Set.mem_iUnion.mpr ⟨i, hi⟩
+  have huniq : ∀ x (i j : ι), x ∈ closure (U i) → x ∈ closure (U j) → i = j := by
+    intro x i j hi hj
+    by_contra hij
+    exact Set.disjoint_left.mp (hUdisj i j hij) hi hj
+  have mem_image : ∀ (i : ι) {x : P0}, x ∈ closure (U i) → h i x ∈ closure (U i) := by
+    intro i x hx
+    have hmem : h i x ∈ h i '' closure (U i) := Set.mem_image_of_mem (h i) hx
+    rwa [hinv_cl i] at hmem
+  have mem_symm : ∀ (i : ι) {x : P0}, x ∈ closure (U i) → (h i).symm x ∈ closure (U i) := by
+    intro i x hx
+    have hmem : x ∈ h i '' closure (U i) := by rw [hinv_cl i]; exact hx
+    obtain ⟨z, hz, hzy⟩ := hmem
+    rw [← hzy, (h i).symm_apply_apply]
+    exact hz
+  let F : P0 → P0 := fun x => if hx : x ∈ S then h (Classical.choose (hSmem x hx)) x else x
+  let G : P0 → P0 := fun x => if hx : x ∈ S then (h (Classical.choose (hSmem x hx))).symm x else x
+  have hF_apply : ∀ x (i : ι), x ∈ closure (U i) → F x = h i x := by
+    intro x i hi
+    have hx : x ∈ S := hSmemS x i hi
+    have hch : Classical.choose (hSmem x hx) = i :=
+      huniq x _ i (Classical.choose_spec (hSmem x hx)) hi
+    simp only [F, dif_pos hx]
+    rw [hch]
+  have hF_out : ∀ x, x ∉ S → F x = x := fun x hx => by simp only [F, dif_neg hx]
+  have hG_apply : ∀ x (i : ι), x ∈ closure (U i) → G x = (h i).symm x := by
+    intro x i hi
+    have hx : x ∈ S := hSmemS x i hi
+    have hch : Classical.choose (hSmem x hx) = i :=
+      huniq x _ i (Classical.choose_spec (hSmem x hx)) hi
+    simp only [G, dif_pos hx]
+    rw [hch]
+  have hG_out : ∀ x, x ∉ S → G x = x := fun x hx => by simp only [G, dif_neg hx]
+  have hFG : Function.LeftInverse G F := by
+    intro x
+    by_cases hx : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hx
+      rw [hF_apply x i hi, hG_apply _ i (mem_image i hi), (h i).symm_apply_apply]
+    · rw [hF_out x hx, hG_out x hx]
+  have hGF : Function.RightInverse G F := by
+    intro x
+    by_cases hx : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hx
+      rw [hG_apply x i hi, hF_apply _ i (mem_symm i hi), (h i).apply_symm_apply]
+    · rw [hG_out x hx, hF_out x hx]
+  -- near a point of one support, the only support meeting the point is that one
+  have hnear : ∀ (x : P0) (i : ι), x ∈ closure (U i) →
+      ((⋃ j ∈ {j : ι | j ≠ i}, closure (U j))ᶜ) ∈ nhdsWithin x S :=
+    fun x i hi => nhdsWithin_le_nhds (s := S) (a := x)
+      (mem_nhds_compl_iUnion hLF.closure (fun i => isClosed_closure) hUdisj x i hi)
+  have hOnly : ∀ (i : ι) (x y : P0), x ∈ closure (U i) →
+      y ∈ S → y ∈ ((⋃ j ∈ {j : ι | j ≠ i}, closure (U j))ᶜ) →
+      y ∈ closure (U i) := by
+    intro i x y hx hyS hyV
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hyS
+    by_contra hji
+    exact hyV (Set.mem_iUnion.mpr ⟨j, Set.mem_iUnion.mpr ⟨fun h => hji (h ▸ hj), hj⟩⟩)
+  -- continuity
+  have hcontAt : ∀ x : P0, ContinuousAt F x := by
+    intro x
+    by_cases hxS : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hxS
+      have hwithin : ContinuousWithinAt F S x := by
+        refine ContinuousWithinAt.congr_of_eventuallyEq
+          ((h i).continuous.continuousAt).continuousWithinAt ?_ ?_
+        · filter_upwards [self_mem_nhdsWithin, hnear x i hi] with y hyS hyV
+          exact hF_apply y i (hOnly i x y hi hyS hyV)
+        · exact hF_apply x i hi
+      have hwithin' : ContinuousWithinAt F Sᶜ x := by
+        by_cases hcl : x ∈ closure (Sᶜ)
+        · have hxU : x ∉ U i := by
+            intro hxU
+            obtain ⟨y, hyU, hyS⟩ := mem_closure_iff.mp hcl (U i) (hU i) hxU
+            exact hyS (Set.mem_iUnion.mpr ⟨i, subset_closure hyU⟩)
+          have hfixx : h i x = x := hfix i x (fun hc => hxU (hBsub i hc))
+          exact continuousWithinAt_id.congr (fun y hy => hF_out y hy)
+            (by simp only [hF_apply x i hi, hfixx, id_eq])
+        · rw [ContinuousWithinAt, notMem_closure_iff_nhdsWithin_eq_bot.mp hcl]
+          exact Filter.tendsto_bot
+      have hunion := hwithin.union hwithin'
+      rw [Set.union_compl_self] at hunion
+      exact (continuousWithinAt_univ F x).mp hunion
+    · have hcomp : Sᶜ ∈ nhds x := hSclosed.isOpen_compl.mem_nhds hxS
+      exact ContinuousAt.congr continuousAt_id (Filter.eventuallyEq_of_mem hcomp (fun y hy => (hF_out y hy).symm))
+  have hcontGAt : ∀ x : P0, ContinuousAt G x := by
+    intro x
+    by_cases hxS : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hxS
+      have hwithin : ContinuousWithinAt G S x := by
+        refine ContinuousWithinAt.congr_of_eventuallyEq
+          ((h i).symm.continuous.continuousAt).continuousWithinAt ?_ ?_
+        · filter_upwards [self_mem_nhdsWithin, hnear x i hi] with y hyS hyV
+          exact hG_apply y i (hOnly i x y hi hyS hyV)
+        · exact hG_apply x i hi
+      have hwithin' : ContinuousWithinAt G Sᶜ x := by
+        by_cases hcl : x ∈ closure (Sᶜ)
+        · have hxU : x ∉ U i := by
+            intro hxU
+            obtain ⟨y, hyU, hyS⟩ := mem_closure_iff.mp hcl (U i) (hU i) hxU
+            exact hyS (Set.mem_iUnion.mpr ⟨i, subset_closure hyU⟩)
+          have hfixx : (h i).symm x = x := by
+            have h1 : h i x = x := hfix i x (fun hc => hxU (hBsub i hc))
+            calc (h i).symm x = (h i).symm (h i x) := by rw [h1]
+              _ = x := (h i).symm_apply_apply x
+          exact continuousWithinAt_id.congr (fun y hy => hG_out y hy)
+            (by simp only [hG_apply x i hi, hfixx, id_eq])
+        · rw [ContinuousWithinAt, notMem_closure_iff_nhdsWithin_eq_bot.mp hcl]
+          exact Filter.tendsto_bot
+      have hunion := hwithin.union hwithin'
+      rw [Set.union_compl_self] at hunion
+      exact (continuousWithinAt_univ G x).mp hunion
+    · have hcomp : Sᶜ ∈ nhds x := hSclosed.isOpen_compl.mem_nhds hxS
+      exact ContinuousAt.congr continuousAt_id (Filter.eventuallyEq_of_mem hcomp (fun y hy => (hG_out y hy).symm))
+  exact ⟨Homeomorph.mk (Equiv.mk F G hFG hGF) (continuous_iff_continuousAt.mpr hcontAt)
+      (continuous_iff_continuousAt.mpr hcontGAt),
+    fun i x hx => hF_apply x i hx, fun x hx => hF_out x hx⟩
+
 end DSTubeModel
+
+
 
 
 

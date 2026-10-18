@@ -51,7 +51,7 @@ is not extended here.
 - [x] step 3 radial selection (with the `e : ι ↪ ℕ` injection) — `exists_radial_selection` (receipt `DS-012-STEP3/20261018T172419Z`)
 - [x] step 4 local point moves — `exists_moves` (receipt `DS-012-STEP4/20261018T172459Z`)
 - [x] step 5 restriction to `P0` — `exists_punctured`
-- [ ] step 6 locally finite pasting
+- [x] step 6 locally finite pasting — `exists_paste` (receipt `DS-012-STEP6/20261018T173312Z`): `H (γ ↦ h i x)` on each closed support, identity outside the union; the choice-based pasted map with the support invariance, the two round trips, and the pointwise continuity (`ContinuousWithinAt.congr_of_eventuallyEq` on the closed support with the `mem_nhds_compl_iUnion` neighbourhood, and the trivial within-filter on the open complement)
 - [ ] step 7 the four conclusions
 - [ ] calibrations (`Fin 2`, then the infinite collinear family)
 
