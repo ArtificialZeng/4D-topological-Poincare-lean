@@ -36,3 +36,9 @@ Shared state jobs is empty. AVAILABLE is an old capability record, not an active
 4. Separately revise dispatch eligibility/resource policy before expecting automatic workers to start; do not mistake AVAILABLE for RUNNING.
 
 Four current result/contract/handoff/receipt files were copied into this Codex-owned diagnosis directory and checked unchanged. Original Claude files remain in place. See diagnosis.json for exact paths, hashes and snapshot metadata. This is a small recovery snapshot, not a full repository/session backup.
+
+## Authorized recovery performed, 01:04–01:07 UTC+08
+
+After explicit human authorization, clicked the active turn's normal Stop button through cua_repl. The stop released the queued successful gate notification; Claude resumed real tool calls at 01:04:55 and completed proof commit `cc6291c740f1f82ee069dd20a14874684cfc010f` plus handoff commit `15b20e8ad0661547e4edcbc7dae6e121e34d1fbf`. It merged integration into its own branch at `3feeddb8`; this is not integration acceptance of LEVELMOVES. Verified committed source SHA against the preexisting author receipt and all handoff placeholders are resolved.
+
+An attempted follow-up paste was blocked by the UI concurrency guard; the transcript confirms the prompt was not delivered. No retry was needed because the queued notification had already restored work. No application restart, force termination, auth/permission/model setting change, or local budget change occurred. Existing completion hook subsequently reprompted Claude; it was not modified. See RECOVERY.json.
