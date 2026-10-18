@@ -58,3 +58,24 @@ Attempted the pair independence directly.  Findings:
 Everything else of part 2 is unchanged: `edgeAbstract` (nonempty subsets of `{2e0,3e0}`),
 `edgeUnion_eq`, then `SimplicialComplex.ofAffineIndependent` (module now built in the farm),
 `K.faces` finite / `card ≤ 2`, `2e0 ∈ K.space`, and the non-identity consequence.
+
+## Part-2 route correction (same round, after two compile iterations)
+
+Further API findings:
+
+* Namespaces: `PreAbstractSimplicialComplex` is at the **root** (AlgebraicTopology file),
+  `SimplicialComplex` is `Geometry.SimplicialComplex` (Analysis/Convex file);
+  `Geometry.SimplicialComplex.ofAffineIndependent` exists.
+* The `ofAffineIndependent` + union-equality route hits Finset/Set defeq friction
+  (`hs.2 x hxs : x = 2e0 ∨ x = 3e0` vs `x ∈ {2e0, 3e0}`, and the singleton-face membership
+  goals reduce to reflexive equalities that `simp`/`rfl` did not close syntactically).
+* Preferred next route (less defeq friction): build `edgeComplex` **directly as a structure
+  literal** on `faces := {s : Finset E4 | s.Nonempty ∧ ∀ x ∈ s, x = 2e0 ∨ x = 3e0}`:
+  `indep` by `(affineIndependent_pair_of_ne h).mono` with `s ⊆ {2e0, 3e0}`,
+  `inter_subset_convexHull` by `subset_of_eq` + `AffineIndependent.convexHull_inter` on `s ∪ t`
+  (exactly the internals of `ofAffineIndependent`, but on the pair lemma), and
+  `isRelLowerSet_faces` as in `edgeAbstract`.  The pair lemma
+  `affineIndependent_pair_of_ne` itself is proved via
+  `affineIndependent_set_iff_linearIndependent_vsub`, the image identity
+  `(fun p => p -ᵥ a) '' ({a,b} \ {a}) = {b -ᵥ a}`, an explicit `Unique ↥{b - ᵥ a}` instance and
+  `linearIndependent_unique_iff`.

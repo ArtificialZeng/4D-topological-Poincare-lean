@@ -2911,3 +2911,12 @@ for `SimplicialComplex.ofAffineIndependent`) and probed the affine-independence 
 obligations are the singleton-subtype `Unique` instance and the default-value identification;
 recorded in the calibration handoff as the exact next sub-lemma.  No acceptance claimed; part 1
 (15 declarations) stays compiled at receipt `20261018T134709Z`.
+
+## 147. Addendum 141: DS-005 calibration part-2 route correction
+
+Recorded after two compile iterations: `PreAbstractSimplicialComplex` (root) vs
+`Geometry.SimplicialComplex`; `ofAffineIndependent` + union equality has Finset/Set defeq
+friction; the direct structure literal + `AffineIndependent.mono` + `convexHull_inter` is the
+route, with `affineIndependent_pair_of_ne` via `affineIndependent_set_iff_linearIndependent_vsub`,
+the image identity, an explicit `Unique` instance and `linearIndependent_unique_iff`.  Part 1
+(15 declarations, receipt `20261018T134709Z`) remains compiled; no acceptance claimed.
