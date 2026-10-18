@@ -872755,8 +872755,8 @@
     "CL-003-UNCLASP": {
       "id": "CL-003-UNCLASP",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "-- PL cutoffs\ndef cut (r s t : ℝ) : ℝ := max 0 (min 1 ((s - |t|) / (s - r)))      -- 1 for |t| ≤ r, 0 for |t| ≥ s\ndef rcut (r s t : ℝ) : ℝ := 1 - cut r s t\ntheorem continuous_comp_toReal_sub (hf : Continuous f) (c : Real.Angle) (hδ : δ < π) (h0 : ∀ t, δ ≤ |t| → f t = 0) :\n    Continuous fun θ : Real.Angle => f (θ - c).toReal\n\n-- parameters (radians): aPar = π/4, θ₁r = -π/8, θ₂r = -3π/16, bPar = π/4, ρmax = 3π/32, θ₀r = 57π/64; c₁ : ℂ := -1/4\n\n-- the moves\ndef cutY (y₁ : ℝ) : ℝ := cut (1/8) (1/4) y₁\ndef cutΘ (θ : Real.Angle) : ℝ := cut (π/64) (π/32) (θ - θ₂r).toReal\ndef twistA (q : Real.Angle × ℝ) : ℝ := π / 2 * cutΘ q.1 * cutY q.2\ndef twistB (r : ℝ) : ℝ := cut (3/4) (7/8) r\ndef unclaspTwist : Ambient ≃ₜ Ambient := fibreTwist twistA continuous_twistA twistB continuous_twistB   -- the lift\ndef shearρ (y : ℝ × ℂ) : ℝ := ρmax * cutY y.1 * rcut (1/16) (3/16) ‖y.2 - c₁‖ * twistB ‖y.2‖\ndef unclaspShear : Ambient ≃ₜ Ambient := circleShear shearρ continuous_shearρ                          -- the twist\ndef θ₀ : Real.Angle := θ₀r;  def R₁ : ℝ := 127 * π / 128;  def R₂ : ℝ := 7 / 8\ndef unclaspShrink (k : ℕ) : Ambient ≃ₜ Ambient := boxShrinkIter θ₀ R₁_pos R₁_lt_pi R₂_pos (l := 1/2) … k\ndef unclaspMove (k : ℕ) : Ambient ≃ₜ Ambient := (unclaspTwist.trans unclaspShear).trans (unclaspShrink k)\n\n-- the standard clasped loop (fibre coordinates (y₁, y₂, y₃); all pieces axis-parallel, y₃ = 0)\ndef pt (t y₁ y₂ y₃ : ℝ) : Ambient := ((t : Real.Angle), y₁, (y₂ : ℂ) + (y₃ : ℂ) * Complex.I)\ndef strandP := (fun t => pt t (1/2) (-1/4) 0) '' Icc bPar (2π - aPar);   strandQ (y₁ = -1/2)\ndef hook1LegP/Q := (fun t => pt t (±1/2) (-1/4) 0) '' Icc (-aPar) θ₁r;   hook1Bar := (fun s => pt θ₁r s (-1/4) 0) '' Icc (-1/2) (1/2)\ndef hook2LegU/D := (fun t => pt t 0 (±1/2) 0) '' Icc θ₂r bPar;           hook2Bar := (fun s => pt θ₂r 0 s 0) '' Icc (-1/2) (1/2)\ndef connP1 := (fun s => pt bPar (1/2) s 0) '' Icc (-1/4) (1/2);   connP2 := (fun s => pt bPar s (1/2) 0) '' Icc 0 (1/2)\ndef connQ1 := (fun s => pt bPar (-1/2) s 0) '' Icc (-1/2) (-1/4); connQ2 := (fun s => pt bPar s (-1/2) 0) '' Icc (-1/2) 0\ndef whiteheadLoop : Set Ambient := strandP ∪ strandQ ∪ hook1LegP ∪ hook1LegQ ∪ hook1Bar ∪ hook2LegU ∪ hook2LegD ∪ hook2Bar ∪ connP1 ∪ connP2 ∪ connQ1 ∪ connQ2\ntheorem isCompact_whiteheadLoop : IsCompact whiteheadLoop\ntheorem whiteheadLoop_subset : whiteheadLoop ⊆ solidTorus (1 / 2)\n\n-- the moved loop misses the arc (θ₁, θ₂ + ρmax)\ndef Good (q : Ambient) : Prop := (∃ u : ℝ, |u| ≤ 63 * π / 64 ∧ q.1 = ((u + θ₀r : ℝ) : Real.Angle)) ∧ ‖q.2‖ ≤ 1 / 2\ntheorem whiteheadLoop_good (hp : p ∈ whiteheadLoop) : Good (unclaspShear (unclaspTwist p))\ntheorem boxNorm_le_of_good (hq : Good q) : boxNorm θ₀ R₁ R₂ q ≤ 126 / 127\n\n-- main theorems\ntheorem exists_unclaspMove_le_quarter : ∃ k : ℕ, ∀ p ∈ whiteheadLoop, boxNorm θ₀ R₁ R₂ (unclaspMove k p) ≤ 1 / 4\ntheorem unclaspMove_apply_of_notMem (k) (hp : p ∉ solidTorus (7 / 8)) : unclaspMove k p = p\ntheorem unclaspMove_mem_solidTorus (k) (hp : p ∈ solidTorus r) : unclaspMove k p ∈ solidTorus r\ndef whiteheadTube (r : ℝ) : Set Ambient := ⋃ x ∈ whiteheadLoop, closedBall x r\ntheorem whiteheadLoop_subset_tube (hr : 0 ≤ r) : whiteheadLoop ⊆ whiteheadTube r\ntheorem whiteheadTube_subset_solidTorus (hr : r ≤ 1 / 2) : whiteheadTube r ⊆ solidTorus 1\ntheorem exists_unclasp_tube :\n    ∃ (k : ℕ) (r₀ : ℝ), 0 < r₀ ∧ whiteheadTube r₀ ⊆ solidTorus 1 ∧\n      ∀ p ∈ whiteheadTube r₀, boxNorm θ₀ R₁ R₂ (unclaspMove k p) ≤ 1 / 2\n",
       "mathematical_source": "Freedman 1982, Theorem 7.4 proof (p. 423: h = T∘L, 'the lift shears in the fourth coordinate to exchange self-clasping … with clasping' of two levels, 'the twist places each T_{i+1} in a fixed rod … tapered continuously … to the identity near ∂T_i', Diagram 7.4), Addendum B (pp. 423–424: 4-dimensional solid tori, 'T_{i+1} ⊂ interior T_i are now null isotopic … so T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'), Addendum D (p. 424: the §6 decomposition, 'each S¹ × D³ being null homotopic in its containing S¹ × D³. The discussion of Addendum B applies'). Explicit realisation on the standard model Ambient = S¹×ℝ×ℂ: whiteheadLoop is a rectilinear closed curve in solidTorus (1/2) of winding number 0 whose two hooks are clasped (the crossbar of hook 2 at θ₂ = −3π/16 pierces the rectangle spanned by hook 1 in the plane y₂ = −1/4 exactly once, at (θ₂, 0, −1/4, 0)). The lift unclaspTwist is a fibreTwist rotating the (y₂, y₃)-plane by π/2 near (θ₂, y₁ = 0) (compactly supported, explicit inverse): the crossbar of hook 2 moves onto the y₃-axis, off the plane of hook 1. The twist unclaspShear is a circleShear by 3π/32 on the fibre neighbourhood of the moved hook (zero at hook 1's fibre point c₁ = −1/4 and for |y₁| ≥ 1/4), so hook 2 lands in θ ≥ θ₂ + 3π/32 = θ₁ + π/32 and the moved loop misses the open arc (θ₁, θ₂ + 3π/32) (whiteheadLoop_good: every moved point is θ₀ + u with |u| ≤ 63π/64, θ₀ = 57π/64 the antipode of the arc's centre, and fibre norm ≤ 1/2). In the box {‖θ−θ₀‖ < 127π/128, ‖y‖ < 7/8} ⊆ solidTorus 1 every moved point has box norm ≤ 126/127 < 1, so boxShrinkIter k (CL-003-MOVETOOLS) brings the loop into {boxNorm ≤ 1/4}. unclaspMove k is the identity outside solidTorus (7/8) and preserves every solid torus. exists_unclasp_tube: by compactness (IsCompact.exists_cthickening_subset_open) some closed r₀-tube around the loop lies in solidTorus 1 and is carried into the half-box {boxNorm ≤ 1/2} — the hypothesis of shrinksInside_of_boxCharts_of_move (CL-003-BOXCHART) for the identity box chart, i.e. Addendum B's 'may be shrunk small inside T_i' for the standard clasped tube, with no general-position, isotopy-extension or tubular-neighbourhood theorem. Not claimed: the tube is a solid torus; the self-similar sequence (next task). The clasp is documented, not formalised as a linking statement.",
       "dependencies": [
@@ -872781,7 +872781,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T13:01:09.263799+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T13:01:09.937187+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "f45dccc4c1f0377655f4e5d6375f84fe8bb60668b767449b7ecfc0238e4a9c89",
         "source_sha256": {
@@ -872806,7 +872819,22 @@
         "inbox_blob": "877a3b0e2e4741e6d0b05b43922cc9045cc38c8c",
         "receipt_key": "012aa9a7f386cefce62735fade35ca94e3b53eef49a3c3ab23432b02149bb99e"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "8c9deab115013258ba7398e2245bb27aa2508c6b",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact contract f45dccc4c1f0377655f4e5d6375f84fe8bb60668b767449b7ecfc0238e4a9c89 as a single-stage standard-model result. Read the immutable contract, proof bodies, five supplied Lean sources, dependency provenance and consumer interface. All supplied source hashes match; dependency files are byte-identical to their declared ancestor commits. The twelve segments form a nonempty closed cycle with only shared-endpoint intersections and winding zero; the stated rectangle piercing is correct. The continuity argument handles the angular branch cut. Rotation places hook 2's crossbar at distance at least 1/4 from c₁; the shear creates the π/32 angular gap. The resulting bounds give boxNorm ≤126/127, and profile iteration yields the quarter-box bound; independent exact arithmetic confirms k=12 suffices. The support proof, forward solid-torus invariance, and compactness argument producing a positive closed-tube radius are sound. The half-box conclusion fits the identity BoxChart consumer with empty protected set. This implements a concrete shrinking step consistent with [Freedman 1982, pp. 423–424](https://www.maths.gla.ac.uk/~mpowell/1982_The%20topology%20of%20four-dimensional%20manifolds.pdf#page=67). Acceptance excludes a solid-torus identification of the tube, a defining sequence, general decomposition shrinking and relative disk control. Fresh Lean compilation and transitive axiom/safety validation remain the orchestrator's separate gates; author compilation was not used as peer acceptance. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-UNCLASP-review-f416e467e6",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T13:01:09.937167+00:00",
+      "auto_unblock": true
     },
     "CL-003-STDSTAGES": {
       "id": "CL-003-STDSTAGES",
@@ -872887,21 +872915,6 @@
     }
   },
   "jobs": {
-    "CL-003-UNCLASP-review-f416e467e6": {
-      "id": "CL-003-UNCLASP-review-f416e467e6",
-      "task": "CL-003-UNCLASP",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-2",
-      "worker_branch": "auto/codex-2",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-UNCLASP-review-f416e467e6",
-      "created": "2026-10-18T12:51:38.445301+00:00",
-      "candidate_sha": "8c9deab115013258ba7398e2245bb27aa2508c6b",
-      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
-      "deadline": 1792329158.493769,
-      "pid": 63025
-    },
     "CL-003-STDSTAGES-review-141e967c24": {
       "id": "CL-003-STDSTAGES-review-141e967c24",
       "task": "CL-003-STDSTAGES",
@@ -875580,6 +875593,12 @@
       "proof_acceptance": false,
       "commit": "81e95d8a38fbbde94ad3b9bb0746ca907dbe0d60",
       "note": "Six Claude exact-SHA semantic reviews confirmed; independent kernel and union gates pending. Eight existing large evidence files retained and hash-indexed, ignored exactly. DeepSeek producer focus handoff published."
+    },
+    {
+      "at": "2026-10-18T13:01:09.294337+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-UNCLASP",
+      "job": "CL-003-UNCLASP-review-f416e467e6"
     }
   ],
   "milestones": [
@@ -876073,7 +876092,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T13:00:56.202215+00:00",
+  "updated_at": "2026-10-18T13:01:09.937194+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -877216,7 +877235,8 @@
         "coord/milestones/CL-003-STDSTAGES/20261018T125849Z/AllOwned.lean": "98010efc12303693db31907e9fca1a7e16f6fa29"
       },
       "submission_kind": "proof_submission",
-      "proposal_only": false
+      "proposal_only": false,
+      "duplicate_seen": true
     }
   },
   "external_reservations": {
