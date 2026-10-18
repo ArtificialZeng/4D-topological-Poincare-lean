@@ -17,7 +17,7 @@ import uuid
 STATES = {'READY','CLAIMED','IN_PROGRESS','SUBMITTED','PEER_REVIEWED','VERIFIED',
           'MERGED','BLOCKED','RETRYABLE_ERROR','NEEDS_HUMAN'}
 EDGES = {
- 'BLOCKED': {'READY','SUBMITTED','NEEDS_HUMAN'},
+ 'BLOCKED': {'READY','SUBMITTED','PEER_REVIEWED','NEEDS_HUMAN'},
  'READY': {'CLAIMED','BLOCKED','NEEDS_HUMAN'},
  'CLAIMED': {'IN_PROGRESS','RETRYABLE_ERROR','BLOCKED'},
  'IN_PROGRESS': {'SUBMITTED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
@@ -584,6 +584,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
             if not bound:
                 transition(t,'BLOCKED','Unbound historical status requires explicit receipt-checked migration');self.changed=True;return
         if not self.ready(t):
+            t['auto_unblock']=True
             transition(t,'BLOCKED','Peer checked, but prerequisite acceptance still open');self.changed=True;return
         candidate=t['candidate_sha']
         receipt=t['validation'] if t['state']=='VERIFIED' else run_lean_gate(str(self.root),candidate,t,self.cfg)
@@ -640,7 +641,14 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                 if target=='READY' and not self.ready(t): target='BLOCKED'
                 transition(t,target,'Bounded retry backoff elapsed');self.changed=True
             if t['state']=='BLOCKED' and t.get('auto_unblock') and self.ready(t):
-                transition(t,'SUBMITTED' if t.get('candidate_sha') else 'READY','Prerequisite gates closed');self.changed=True
+                candidate=t.get('candidate_sha');review=t.get('review')
+                target='SUBMITTED' if candidate else 'READY'
+                if (isinstance(candidate,str) and SHA.fullmatch(candidate) and isinstance(review,dict)
+                    and review.get('status')=='PASS' and review.get('candidate_sha')==candidate
+                    and t.get('owner') in {'codex','claude'} and review.get('owner')==t['owner']
+                    and review.get('reviewer') in {'codex','claude'} and review.get('reviewer')!=t['owner']
+                    and review.get('semantic_checked') is True): target='PEER_REVIEWED'
+                transition(t,target,'Prerequisite gates closed');t.pop('auto_unblock',None);self.changed=True
             if t['state'] in {'PEER_REVIEWED','VERIFIED'}: self.validate_and_merge(t)
         self.save()
         if not self.claiming_allowed(): self.save();return
