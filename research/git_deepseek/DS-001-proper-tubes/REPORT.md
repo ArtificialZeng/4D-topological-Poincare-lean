@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Compiled inhabitant of the tube datum (commit `15b5f4e`).** `TubeFamilyData` is not vacuous:
+`slabTubeData` inhabits it in `ℝ × ℝ^k` with one closed slab tube `{p.1 ≤ 0}`, the flipping
+half-space coordinate `(s,x) ↦ (-s,x)` (`interior_slab` identifies the slab interior), the
+genuine disc `(p.1+1)² + ‖p.2‖² ≤ 1/64`, and all six fields proved. Applying the reduction
+gives `slab_p309_instance`: a global isotopy through open embeddings whose time-one image
+misses that genuine disc. This exercises the full conditional chain
+(coordinate → conjugation → assembly) on real geometry, not just the consumer. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103159Z/` (143 owned declarations, same axiom
+result).
+
 **Full p. 309 reduction (commit `f54f4620`).** The exact producer contract is now a Lean
 structure, `TubeFamilyData`: a locally finite pairwise disjoint family of closed tubes with
 prescribed discs, tube homeomorphisms `e i : T i ≃ₜ H^k`, disc matching

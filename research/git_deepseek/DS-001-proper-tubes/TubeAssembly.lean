@@ -1623,6 +1623,140 @@ theorem lashof_p309_reduction
     (fun i t x hx => (hF i).2.2.2.2.1 t hx)
     (fun i => (hF i).2.2.2.2.2)
 
+/-- The interior of the closed negative half-space `{p | p.1 ≤ 0}` is `{p | p.1 < 0}`. -/
+lemma interior_slab (k : ℕ) :
+    interior {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 < 0} := by
+  have h : {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =
+      Prod.fst ⁻¹' (Iic (0 : ℝ)) := rfl
+  rw [h, ← IsOpenMap.preimage_interior_eq_interior_preimage (f := Prod.fst)
+    isOpenMap_fst continuous_fst (Iic (0 : ℝ)), interior_Iic]
+  rfl
+
+/-- Flipping the first coordinate identifies the closed negative half-space with the closed
+positive half-space. -/
+noncomputable def flipLeftHalfSpace (k : ℕ) :
+    ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} ≃ₜ ↥(HalfSpace k) where
+  toFun p := ⟨(-p.1.1, p.1.2), by
+    show (0 : ℝ) ≤ -p.1.1
+    exact neg_nonneg.mpr p.2⟩
+  invFun q := ⟨(-q.1.1, q.1.2), by
+    show -q.1.1 ≤ 0
+    exact neg_nonpos.mpr q.2⟩
+  left_inv p := by
+    apply Subtype.ext
+    simp
+  right_inv q := by
+    apply Subtype.ext
+    simp
+  continuous_toFun := by
+    have h1 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk (h1.neg.prodMk h2)
+      (fun p => show (0 : ℝ) ≤ -p.1.1 from neg_nonneg.mpr p.2)
+  continuous_invFun := by
+    have h1 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk (h1.neg.prodMk h2)
+      (fun q => show -q.1.1 ≤ 0 from neg_nonpos.mpr q.2)
+
+/-- **A compiled inhabitant of `TubeFamilyData`.**  In `ℝ × ℝ^k`, one closed slab tube
+`{p | p.1 ≤ 0}` with the flipping half-space coordinate `(s,x) ↦ (-s,x)` and the genuine
+closed disc `(p.1+1)² + ‖p.2‖² ≤ 1/64` centred at `(-1,0)`. -/
+noncomputable def slabTubeData (k : ℕ) :
+    TubeFamilyData (ℝ × EuclideanSpace ℝ (Fin k)) k Unit where
+  T := fun _ => {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0}
+  D := fun _ => {p : ℝ × EuclideanSpace ℝ (Fin k) |
+    (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  hclosed := by
+    intro _
+    exact isClosed_le continuous_fst continuous_const
+  hdisj := by
+    intro i j h
+    exact absurd (Subsingleton.elim i j) h
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  hDsub := by
+    intro _ p hp
+    by_contra h
+    have hp0 : 0 < p.1 := lt_of_not_ge h
+    have hp' : (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ 1 / 64 := by
+      have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+      rw [h64] at hp
+      exact hp
+    have h1 : 1 < (p.1 + 1) ^ 2 := by nlinarith
+    have h2 : 0 ≤ ‖p.2‖ ^ 2 := sq_nonneg _
+    nlinarith [hp', h1, h2]
+  e := fun _ => flipLeftHalfSpace k
+  hdisc := by
+    intro _
+    ext z
+    constructor
+    · rintro ⟨q, ⟨y, hpD, hqy⟩, hqz⟩
+      rw [← hqz, ← hqy]
+      change (((-y.1.1) - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2)
+      have hneg : ((-y.1.1) - 1) = -(y.1.1 + 1) := by ring
+      rw [hneg, neg_sq]
+      exact hpD
+    · intro hz
+      have hz1 : (7 / 8 : ℝ) ≤ z.1 := modelDisc_first_ge hz
+      let y : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} :=
+        ⟨(-z.1, z.2), by show -z.1 ≤ 0; linarith⟩
+      refine ⟨flipLeftHalfSpace k y, ?_, ?_⟩
+      · refine ⟨y, ?_, rfl⟩
+        change ((-z.1) + 1) ^ 2 + ‖z.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+        have hneg : ((-z.1) + 1) = -(z.1 - 1) := by ring
+        rw [hneg, neg_sq]
+        exact hz
+      · rw [show (flipLeftHalfSpace k y : ℝ × EuclideanSpace ℝ (Fin k)) = (-(-z.1), z.2) from rfl]
+        simp
+  hint := by
+    intro _
+    intro p
+    rw [interior_slab k]
+    change (p.1.1 < 0) ↔ ((0 : ℝ) < -p.1.1)
+    constructor <;> intro h <;> linarith
+  hfront := by
+    intro _ y hy
+    have hy' : (y : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+        frontier {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} := hy
+    rw [frontier, (isClosed_le continuous_fst continuous_const).closure_eq, interior_slab k] at hy'
+    have hy0 : (y : ℝ × EuclideanSpace ℝ (Fin k)).1 = 0 :=
+      le_antisymm hy'.1 (le_of_not_gt hy'.2)
+    change (-(y : ℝ × EuclideanSpace ℝ (Fin k)).1) < 1 / 4
+    rw [hy0]
+    norm_num
+
+/-- **Compiled non-vacuous p. 309 instance from `TubeFamilyData`.**  The slab tube datum and
+the strict model push yield the global isotopy omitting the genuine disc. -/
+theorem slab_p309_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        {p : ℝ × EuclideanSpace ℝ (Fin k) |
+          (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := by
+  obtain ⟨Φ, hcont, hzero, hemb, hfix, hmap, hint, hdisc⟩ := exists_halfspace_push_strict k
+  obtain ⟨Ψ, h0, hemb', hmiss⟩ :=
+    lashof_p309_reduction (slabTubeData k) Φ hcont hmap hfix hemb hzero hint hdisc
+  have hunion : (⋃ i : Unit, (slabTubeData k).D i) =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) |
+        (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := by
+    ext p
+    simp [slabTubeData]
+  rw [hunion] at hmiss
+  exact ⟨Ψ, h0, hemb', hmiss⟩
+
 end Conjugation
 
 end LashofTubeAssembly

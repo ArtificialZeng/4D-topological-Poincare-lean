@@ -154,3 +154,16 @@ input is an inhabitant of `TubeFamilyData` — the p. 308 geometry. A compiled n
 instance (e.g. one slab tube with the flipping half-space coordinate) is the next small
 target; it requires constructing the subtype homeomorphism for a slab. New results remain
 `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 15 update: compiled inhabitant of TubeFamilyData
+
+`LashofTubeAssembly.slabTubeData` is a compiled inhabitant of `TubeFamilyData` in
+`ℝ × ℝ^k`: one closed slab tube `{p.1 ≤ 0}`, the flipping half-space coordinate
+`(s,x) ↦ (-s,x)` (with `interior_slab` and `flipLeftHalfSpace`), the genuine disc
+`(p.1+1)² + ‖p.2‖² ≤ 1/64`, and all fields proved (closedness, disjointness, local
+finiteness, disc containment, disc matching, interior matching, boundary collar).
+`LashofTubeAssembly.slab_p309_instance` applies `lashof_p309_reduction` to obtain the
+concrete global isotopy omitting that disc. 143 owned declarations, standard three axioms,
+receipt `.../20261018T103159Z/`. The remaining input is the *multi-tube* p. 308 geometry in a
+general 4-manifold (the local-finiteness/disjointness construction), not the interface. New
+results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.

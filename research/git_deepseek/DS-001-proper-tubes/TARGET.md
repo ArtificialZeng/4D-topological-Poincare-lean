@@ -350,8 +350,12 @@ homeomorphisms `e i : T i ≃ₜ H^k` with `e i '' (T i ∩ D i) = modelDisc k`,
 compiled theorem `LashofTubeAssembly.lashof_p309_reduction` takes this datum and the model
 push (concretely `exists_halfspace_push_strict`) and returns the global isotopy through open
 embeddings whose time-one image misses `⋃ i, D i`. So the entire conditional p. 309 step is
-one Lean theorem; the only remaining input is an inhabitant of `TubeFamilyData`, which is
-exactly the p. 308 geometric construction.
+one Lean theorem. The datum is not vacuous: `LashofTubeAssembly.slabTubeData` is a compiled
+inhabitant in `ℝ × ℝ^k` (one slab tube `{p.1 ≤ 0}`, flipping coordinate, disc
+`(p.1+1)² + ‖p.2‖² ≤ 1/64`), and `LashofTubeAssembly.slab_p309_instance` runs the reduction
+on it. The remaining mathematical input is the *multi-tube* p. 308 construction (locally
+finite disjoint tubes in a general 4-manifold), which is the geometric content, not the
+interface.
 
 ## 6. Interface rules for the next implementer
 
