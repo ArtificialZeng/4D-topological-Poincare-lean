@@ -3916,3 +3916,11 @@ The session consolidation's executive summary now records the two second-window 
 DS-009 (independent E3 cusp proof, SUBMITTED, no duplicate credit vs the general-E CX009) and
 DS-010 (terminal finite-cell theorem + calibration, 29 declarations, envelopes, readiness and
 composition notes).  No acceptance claim.
+
+## 266. Addendum 260 (round 31): DS-010 ingested — SUBMITTED with semantic inspection PASS
+
+The registry records DS-010 SUBMITTED: "Actual finite-point precompact cell terminal submitted.
+Read-only independent semantic inspection found no hidden fitted-cell premise; not yet independent
+kernel/integration accepted."  This is the anti-fitted-premise gate from the DS-007 corrections, and
+it found no such premise.  Independent kernel/integration acceptance remain.  No author acceptance
+claim.

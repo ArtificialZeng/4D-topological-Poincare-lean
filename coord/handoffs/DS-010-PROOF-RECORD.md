@@ -95,3 +95,14 @@ theorem exists_precompact_open_cell_containing_finite {M : Type*} [MetricSpace M
 (the only differences from the contract text are line breaks).  The calibration theorem's source
 `twoE0 := 2 • EuclideanSpace.single 0 1` is the actual vector with coordinate `0` equal to `2` and
 all others `0`, and `twoE0_ne_zero` is proved from that coordinate.
+
+## Registry update (round 31)
+
+The integration registry now reads
+`DS-010-FINITE-POINT-CELL: SUBMITTED — Actual finite-point precompact cell terminal submitted.
+Read-only independent semantic inspection found no hidden fitted-cell premise; not yet independent
+kernel/integration accepted.`
+
+This is the semantic gate the earlier DS-007 corrections were about (no identity-satisfiable /
+fitted premise): the inspection found none.  The remaining gates are the independent kernel and
+integration acceptance.  No acceptance is claimed by the author.
