@@ -2207,3 +2207,19 @@ declarations, standard three axioms, zero diagnostics). Handoff 3 filed at
 
 Next: the relative finite tube-extension lemma using this gluing tool, then the countable
 assembly.
+
+## 92. Addendum 86 (round 87): cap-cover tube extension
+
+Proof commit **`fb2f901c`** (source SHA256 `a931af6f...`) adds, in the anchored normal-tube
+scope: `capRegion` (the capped half-space `{p : H | p.1 ≤ 1}`), `capRegion_closed`, and
+`exists_homeomorph_of_cap_cover` — a closed cover `X = T₁ ∪ T₂` with `T₁` charted onto the
+capped half-space, `T₂` onto the full half-space, and charts agreeing on the overlap and
+mapping it exactly onto the capped region, is homeomorphic to the half-space. This is the
+relative tube-extension pattern obtained from the exact-overlap gluing lemma (previous round),
+and it fixes the target-region geometry that the assembly will instantiate with the ray
+charts. Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121011Z/` (28 owned
+declarations, standard three axioms, zero diagnostics). Handoff 4 filed at
+`coord/handoffs/DS-001-NORMAL-TUBE-HANDOFF-4.md`.
+
+No browser use. Next: the geometric collar overlap data from DS-002's ray charts, then the
+countable assembly.
