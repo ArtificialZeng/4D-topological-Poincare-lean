@@ -84,6 +84,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Family-to-anchored bridge compiled.**  `RayTubeChartFamily.toAnchoredFlatChartFamily` (given
+local finiteness of the chart domains): every `RayTubeChart` carries the center data, so a tube
+family is also an `AnchoredFlatChartFamily`, and the anchored center lemmas
+(`RayTubeChartFamily.center_mem_tube`, `center_mem_D`, `center_mem_interior_D`) apply to any
+family.
+
 **Two-bent family compiled.**  `modelMirrorBentChart` (the reflection composed with the bent
 chart: a genuinely bent chart whose tube lies in `{x₁ ≤ -1}`) and `modelTwoBentFamily`: a
 two-tube family with **two genuinely bent rays** in disjoint closed tubes, plus both p. 309

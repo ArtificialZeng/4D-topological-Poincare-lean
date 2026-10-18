@@ -2204,6 +2204,46 @@ theorem modelTwoBent_companion (k : ℕ) [NeZero k] :
         (⋃ i, ((modelTwoBentFamily k).chart i).toTubeChart.D) :=
   (modelTwoBentFamily k).toHomeomorphismCompanion
 
+/-- **The anchored family from a tube-chart family**: every `RayTubeChart` carries the center
+data, so a `RayTubeChartFamily` is also an `AnchoredFlatChartFamily`; this makes the anchored
+center/disc lemmas available for any family (and for both consumers). -/
+noncomputable def RayTubeChartFamily.toAnchoredFlatChartFamily
+    (F : RayTubeChartFamily M k ι)
+    (hUlf : LocallyFinite fun i => (F.chart i).U) : AnchoredFlatChartFamily M k ι where
+  U := fun i => (F.chart i).U
+  hUopen := fun i => (F.chart i).hUopen
+  φ := fun i => (F.chart i).φ
+  T := fun i => (F.chart i).T
+  hTU := fun i => (F.chart i).hTU
+  hTclosed := fun i => (F.chart i).hTclosed
+  hT := fun i => (F.chart i).hT
+  hcov := fun i => (F.chart i).hcov
+  hdisj := by
+    intro i j hij
+    exact F.hdisj i j hij
+  hUlf := hUlf
+  p := fun i => (F.chart i).p
+  hpU := fun i => (F.chart i).hpU
+  hcenter := fun i => (F.chart i).hcenter
+
+/-- The family's original center lies in the family tube. -/
+theorem RayTubeChartFamily.center_mem_tube (F : RayTubeChartFamily M k ι)
+    (hUlf : LocallyFinite fun i => (F.chart i).U) (i : ι) :
+    (F.chart i).p ∈ (F.chart i).T :=
+  AnchoredFlatChartFamily.center_mem_tube (F.toAnchoredFlatChartFamily hUlf) i
+
+/-- The family's original center lies in the derived disc. -/
+theorem RayTubeChartFamily.center_mem_D (F : RayTubeChartFamily M k ι)
+    (hUlf : LocallyFinite fun i => (F.chart i).U) (i : ι) :
+    (F.chart i).p ∈ (F.toAnchoredFlatChartFamily hUlf).toChartFamilyData.D i :=
+  AnchoredFlatChartFamily.center_mem_D (F.toAnchoredFlatChartFamily hUlf) i
+
+/-- The family's original center is an interior point of the derived disc. -/
+theorem RayTubeChartFamily.center_mem_interior_D (F : RayTubeChartFamily M k ι)
+    (hUlf : LocallyFinite fun i => (F.chart i).U) (i : ι) :
+    (F.chart i).p ∈ interior ((F.toAnchoredFlatChartFamily hUlf).toChartFamilyData.D i) :=
+  AnchoredFlatChartFamily.center_mem_interior_D (F.toAnchoredFlatChartFamily hUlf) i
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
