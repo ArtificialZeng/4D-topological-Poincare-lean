@@ -3033,3 +3033,12 @@ decomposition with proof commits/receipts, gates (author kernel PASS; the Newman
 Codex's `build-01` output pending their native audit, so the public theorem/concrete instance
 are DEVELOPMENT-ONLY; peer review of the composite pending; no integration claim), the exact
 environment command, and the boundaries (no global tube/Poincaré claim).
+
+## 159. Addendum 153 (round 151): DS-005 → DS-001 compact-collar bridge compiled
+
+`TubeBridge.lean` (1 owned declaration, receipt `coord/milestones/DS-005-TUBE-BRIDGE/20261018T140023Z`,
+standard three axioms): `tube_collar_extension_of_ds005` — the DS-005 producer (with the chart
+`j := r.F ∘ e`) fixes a compact collar `C ⊆ range u ∩ r.tube` pointwise, the extended chart
+`r.ambientExtend H` has its tube still containing `C`, and the moved closure is compact.  This
+makes the relative-extension step of the normal-tube producer available via the DS-005 producer
+for compact collars (development-only; `RayStraighteningExists` remains open).

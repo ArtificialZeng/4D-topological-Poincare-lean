@@ -63,3 +63,25 @@ This instantiates the public DS-005 theorem at the calibration's concrete data
 composes with `calibration_nonidentity`: the produced homeomorphism satisfies **all three**
 retained conclusions *and* is not the identity.  Same development-only caveat as the public
 theorem (Newman object pending Codex's native audit); no acceptance claimed.
+
+## Bridge to the DS-001 tube machinery (same round)
+
+`research/git_deepseek/DS-005-contractible-cell-engulfing/TubeBridge.lean`, proof commit
+`3f9eb3b0`, receipt `coord/milestones/DS-005-TUBE-BRIDGE/20261018T140023Z/`
+(1 owned declaration, standard three axioms):
+
+```lean
+theorem tube_collar_extension_of_ds005
+    (r : RegularRayChart M 3) (e : E4 ≃ₜ ℝ × ℝ³) {u} (hu) {C} (hC : IsCompact C)
+    (hCu : C ⊆ range u) (K) (hK) (hdim) (hCtube : C ⊆ r.tube) :
+    ∃ H : M ≃ₜ M,
+      (∀ x ∈ C, H x = x) ∧ C ⊆ (r.ambientExtend H).tube ∧
+      IsCompact (closure {x | H x ≠ x})
+```
+
+This composes the DS-005 producer (with the chart `j := r.F ∘ e`) with the DS-001 consumer
+`collar_subset_ambientExtend_tube`: a compact collar inside the old cell and in the tube is
+fixed pointwise, the extended chart's tube still contains it, and the moved closure is compact.
+So the **relative-extension step of the normal-tube producer is available via the DS-005
+producer for compact collars** (same development-only caveat: the Newman object is Codex's
+pending-audit build; the full producer's geometric gap `RayStraighteningExists` remains open).
