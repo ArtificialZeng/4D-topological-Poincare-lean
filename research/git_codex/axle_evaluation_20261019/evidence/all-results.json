@@ -1,0 +1,649 @@
+[
+  {
+    "label": "valid",
+    "operation": "check",
+    "elapsed_seconds": 29.321255709044635,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Tactic\ntheorem axletest (n : ℕ) : n + 1 > n := by\n  omega\n#print axioms axletest\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          "-:4:0-4:6: info: 'axletest' depends on axioms: [propext, Quot.sound]\n"
+        ]
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [],
+      "timings": {
+        "parse_ms": 28793,
+        "total_ms": 28793
+      },
+      "info": {
+        "request_id": "7977af57-df27-4e97-a49a-62aa3754d6d0",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 28993,
+        "queue_time_ms": 6,
+        "execution_time_ms": 28986,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 11,
+        "environment_total_time_us": 28982560,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "false",
+    "operation": "check",
+    "elapsed_seconds": 3.2737701250007376,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": false,
+      "content": "import Mathlib.Tactic\ntheorem axletest : (1 : ℕ) = 0 := by\n  rfl\n\n",
+      "lean_messages": {
+        "errors": [
+          "-:3:2-3:5: error: Tactic `rfl` failed: The left-hand side\n  1\nis not definitionally equal to the right-hand side\n  0\n\n⊢ 1 = 0\n"
+        ],
+        "warnings": [],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header.",
+          "Declaration 'axletest' is incomplete (uses 'sorry' or has errors)"
+        ],
+        "infos": [
+          "-:3:2: info: unsolved goals at error:\n⊢ 1 = 0"
+        ]
+      },
+      "failed_declarations": [
+        "axletest"
+      ],
+      "timings": {
+        "parse_ms": 2716,
+        "total_ms": 2716
+      },
+      "info": {
+        "request_id": "b21ca7cc-6be7-48b7-b3ff-703204738edc",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2905,
+        "queue_time_ms": 2,
+        "execution_time_ms": 2902,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 11,
+        "environment_total_time_us": 2900955,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "sorry",
+    "operation": "check",
+    "elapsed_seconds": 3.2853587080026045,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Tactic\ntheorem axletest : False := by\n  sorry\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [
+          "-:2:8-2:16: warning: declaration uses `sorry`\n"
+        ],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header.",
+          "Declaration 'axletest' is incomplete (uses 'sorry' or has errors)"
+        ],
+        "infos": [
+          "-:3:2: info: unsolved goals at sorry:\n⊢ False"
+        ]
+      },
+      "failed_declarations": [
+        "axletest"
+      ],
+      "timings": {
+        "parse_ms": 2704,
+        "total_ms": 2705
+      },
+      "info": {
+        "request_id": "5a7ac4f3-40bc-4d2c-9e90-75effc5de062",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2897,
+        "queue_time_ms": 4,
+        "execution_time_ms": 2892,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 8,
+        "environment_total_time_us": 2890960,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "axiom",
+    "operation": "check",
+    "elapsed_seconds": 3.4986134589998983,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Tactic\naxiom fabricated : False\ntheorem axletest : False := fabricated\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header.",
+          "In 'axletest': Axiom 'fabricated' is not in the allowed set of standard axioms"
+        ],
+        "infos": []
+      },
+      "failed_declarations": [
+        "axletest"
+      ],
+      "timings": {
+        "parse_ms": 2697,
+        "total_ms": 2697
+      },
+      "info": {
+        "request_id": "f3598249-6d22-476b-afa0-12ebb4dc3ada",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2890,
+        "queue_time_ms": 4,
+        "execution_time_ms": 2886,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 6,
+        "environment_total_time_us": 2884536,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "real-topology",
+    "operation": "check",
+    "elapsed_seconds": 3.2478883750154637,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\nset_option autoImplicit false\nopen Set Topology\n\n/-- A closed embedding preserves locally finite families of arbitrary sets. -/\ntheorem locallyFinite_image_closedEmbedding {X Y ι : Type*}\n    [TopologicalSpace X] [TopologicalSpace Y] {g : X → Y}\n    (hg : IsClosedEmbedding g) (A : ι → Set X) (hA : LocallyFinite A) :\n    LocallyFinite (fun i => g '' A i) := by\n  intro y\n  by_cases hy : y ∈ range g\n  · obtain ⟨x, rfl⟩ := hy\n    obtain ⟨U, hxU, hfin⟩ := hA x\n    obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.mp hxU\n    refine ⟨(g '' Vᶜ)ᶜ, (hg.isClosedMap _ hV.isClosed_compl).isOpen_compl.mem_nhds ?_,\n      hfin.subset ?_⟩\n    · rintro ⟨z, hz, hzx⟩\n      exact hz (hg.injective hzx ▸ hxV)\n    · rintro i ⟨z, ⟨x', hxA, rfl⟩, hz⟩\n      refine ⟨x', hxA, hVU ?_⟩\n      by_contra h\n      exact hz ⟨x', h, rfl⟩\n  · refine ⟨(range g)ᶜ, hg.isClosed_range.isOpen_compl.mem_nhds hy, ?_⟩\n    apply Set.finite_empty.subset\n    rintro i ⟨z, ⟨x, hx, rfl⟩, hz⟩\n    exact (hz (mem_range_self x)).elim\n\n#print axioms locallyFinite_image_closedEmbedding\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          "-:29:0-29:6: info: 'locallyFinite_image_closedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        ]
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [],
+      "timings": {
+        "parse_ms": 2730,
+        "total_ms": 2731
+      },
+      "info": {
+        "request_id": "30f13b80-f911-4b65-b87a-ed6d4b58a88c",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2920,
+        "queue_time_ms": 0,
+        "execution_time_ms": 2920,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 8,
+        "environment_total_time_us": 2918443,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "custom-import",
+    "operation": "check",
+    "elapsed_seconds": 0.6188032919890247,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": false,
+      "content": "import Lean4D_AXLE_PrivateProbe\ntheorem axletest : True := True.intro\n\n",
+      "lean_messages": {
+        "errors": [
+          "-:1:0: error: unknown module prefix 'Lean4D_AXLE_PrivateProbe'\n\nNo directory 'Lean4D_AXLE_PrivateProbe' or file 'Lean4D_AXLE_PrivateProbe.olean' in the search path entries:\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/batteries\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/Qq\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/LeanSearchClient\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/aesop\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/importGraph\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/plausible\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/toolchain\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/proofwidgets\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/mathlib\n/opt/prover_tools/.versions/lean-4.35.0-4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a/libs/toolchain/lib/lean\n"
+        ],
+        "warnings": [],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Mathlib.Tactic is a required import but is missing from the header imports. You may experience inconsistent and incorrect behavior. We highly recommend adding `import Mathlib.Tactic` to the header imports.",
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Lean4D_AXLE_PrivateProbe\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [],
+      "timings": {
+        "parse_ms": 219,
+        "total_ms": 219
+      },
+      "info": {
+        "request_id": "3986d05e-dfde-4cfd-ab6e-637740d1a819",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 287,
+        "queue_time_ms": 5,
+        "execution_time_ms": 282,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 8,
+        "environment_total_time_us": 280450,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "verify-valid",
+    "operation": "verify_proof",
+    "elapsed_seconds": 3.196889209037181,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Tactic\ntheorem axletest (n : ℕ) : n + 1 > n := by\n  omega\n#print axioms axletest\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          "-:4:0-4:6: info: 'axletest' depends on axioms: [propext, Quot.sound]\n"
+        ]
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [],
+      "negation": null,
+      "timings": {
+        "candidate_ms": 9,
+        "declarations_ms": 1,
+        "formal_statement_ms": 2719,
+        "total_ms": 2729
+      },
+      "info": {
+        "request_id": "862058e6-9589-4f5f-ab89-27d8f6f603eb",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2919,
+        "queue_time_ms": 2,
+        "execution_time_ms": 2917,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 6,
+        "environment_total_time_us": 2915575,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "verify-sorry",
+    "operation": "verify_proof",
+    "elapsed_seconds": 3.919064875051845,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": false,
+      "content": "import Mathlib.Tactic\ntheorem axletest : False := by\n  sorry\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [
+          "-:2:8-2:16: warning: declaration uses `sorry`\n"
+        ],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [
+          "Declaration 'axletest' is incomplete (uses 'sorry' or has errors)"
+        ],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": [
+          "-:3:2: info: unsolved goals at sorry:\n⊢ False"
+        ]
+      },
+      "failed_declarations": [
+        "axletest"
+      ],
+      "negation": null,
+      "timings": {
+        "candidate_ms": 5,
+        "declarations_ms": 0,
+        "formal_statement_ms": 2704,
+        "total_ms": 2710
+      },
+      "info": {
+        "request_id": "93c86e2e-4d98-4e67-90d5-7fc919909454",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2910,
+        "queue_time_ms": 4,
+        "execution_time_ms": 2906,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 7,
+        "environment_total_time_us": 2904595,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "verify-weakened",
+    "operation": "verify_proof",
+    "elapsed_seconds": 3.2173671670025215,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": false,
+      "content": "import Mathlib.Tactic\ntheorem axletest (h : False) : False := h\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [
+          "Theorem 'axletest' does not match expected signature: expected type False, got False → False"
+        ],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [
+        "axletest"
+      ],
+      "negation": null,
+      "timings": {
+        "candidate_ms": 4,
+        "declarations_ms": 1,
+        "formal_statement_ms": 2696,
+        "total_ms": 2701
+      },
+      "info": {
+        "request_id": "945bc884-71b0-4873-b539-5a0e4fd70219",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2893,
+        "queue_time_ms": 2,
+        "execution_time_ms": 2891,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 8,
+        "environment_total_time_us": 2889352,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "topology-states",
+    "operation": "extract_proof_states",
+    "elapsed_seconds": 3.454039875010494,
+    "authentication": "anonymous/no key",
+    "response": {
+      "content": "import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\nset_option autoImplicit false\nopen Set Topology\n\n/-- A closed embedding preserves locally finite families of arbitrary sets. -/\ntheorem locallyFinite_image_closedEmbedding {X Y ι : Type*}\n    [TopologicalSpace X] [TopologicalSpace Y] {g : X → Y}\n    (hg : IsClosedEmbedding g) (A : ι → Set X) (hA : LocallyFinite A) :\n    LocallyFinite (fun i => g '' A i) := by\n  intro y\n  by_cases hy : y ∈ range g\n  · obtain ⟨x, rfl⟩ := hy\n    obtain ⟨U, hxU, hfin⟩ := hA x\n    obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.mp hxU\n    refine ⟨(g '' Vᶜ)ᶜ, (hg.isClosedMap _ hV.isClosed_compl).isOpen_compl.mem_nhds ?_,\n      hfin.subset ?_⟩\n    · rintro ⟨z, hz, hzx⟩\n      exact hz (hg.injective hzx ▸ hxV)\n    · rintro i ⟨z, ⟨x', hxA, rfl⟩, hz⟩\n      refine ⟨x', hxA, hVU ?_⟩\n      by_contra h\n      exact hz ⟨x', h, rfl⟩\n  · refine ⟨(range g)ᶜ, hg.isClosed_range.isOpen_compl.mem_nhds hy, ?_⟩\n    apply Set.finite_empty.subset\n    rintro i ⟨z, ⟨x, hx, rfl⟩, hz⟩\n    exact (hz (mem_range_self x)).elim\n\n#print axioms locallyFinite_image_closedEmbedding\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [],
+        "infos": [
+          "-:29:0-29:6: info: 'locallyFinite_image_closedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        ]
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "proof_states": [
+        {
+          "line": 10,
+          "proof_state": "X : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\n⊢ LocallyFinite fun i => g '' A i"
+        },
+        {
+          "line": 11,
+          "proof_state": "X : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+        },
+        {
+          "line": 12,
+          "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∈ Set.range g\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite\n\ncase neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ ∃ t ∈ 𝓝 y, {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+        },
+        {
+          "line": 13,
+          "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+        },
+        {
+          "line": 14,
+          "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+        },
+        {
+          "line": 15,
+          "proof_state": "case pos\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ ∃ t ∈ 𝓝 (g x), {i | ((fun i => g '' A i) i ∩ t).Nonempty}.Finite"
+        },
+        {
+          "line": 16,
+          "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ g x ∈ (g '' Vᶜ)ᶜ\n\ncase pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ {i | ((fun i => g '' A i) i ∩ (g '' Vᶜ)ᶜ).Nonempty} ⊆ {i | (A i ∩ U).Nonempty}"
+        },
+        {
+          "line": 17,
+          "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ g x ∈ (g '' Vᶜ)ᶜ\n\ncase pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\n⊢ {i | ((fun i => g '' A i) i ∩ (g '' Vᶜ)ᶜ).Nonempty} ⊆ {i | (A i ∩ U).Nonempty}"
+        },
+        {
+          "line": 18,
+          "proof_state": "case pos.refine_1\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\nz : X\nhz : z ∈ Vᶜ\nhzx : g z = g x\n⊢ False"
+        },
+        {
+          "line": 19,
+          "proof_state": "no goals"
+        },
+        {
+          "line": 20,
+          "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\n⊢ i ∈ {i | (A i ∩ U).Nonempty}"
+        },
+        {
+          "line": 21,
+          "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\n⊢ x' ∈ V"
+        },
+        {
+          "line": 22,
+          "proof_state": "case pos.refine_2\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\nx : X\nU : Set X\nhxU : U ∈ 𝓝 x\nhfin : {i | (A i ∩ U).Nonempty}.Finite\nV : Set X\nhVU : V ⊆ U\nhV : IsOpen[inst✝¹] V\nhxV : x ∈ V\ni : ι\nx' : X\nhxA : x' ∈ A i\nhz : g x' ∈ (g '' Vᶜ)ᶜ\nh : x' ∉ V\n⊢ False"
+        },
+        {
+          "line": 23,
+          "proof_state": "no goals"
+        },
+        {
+          "line": 24,
+          "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ {i | ((fun i => g '' A i) i ∩ (Set.range g)ᶜ).Nonempty}.Finite"
+        },
+        {
+          "line": 25,
+          "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\n⊢ {i | ((fun i => g '' A i) i ∩ (Set.range g)ᶜ).Nonempty} ⊆ ∅"
+        },
+        {
+          "line": 26,
+          "proof_state": "case neg\nX : Type u_1\nY : Type u_2\nι : Type u_3\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\ng : X → Y\nhg : Topology.IsClosedEmbedding g\nA : ι → Set X\nhA : LocallyFinite A\ny : Y\nhy : y ∉ Set.range g\ni : ι\nx : X\nhx : x ∈ A i\nhz : g x ∈ (Set.range g)ᶜ\n⊢ i ∈ ∅"
+        },
+        {
+          "line": 27,
+          "proof_state": "no goals"
+        }
+      ],
+      "truncated": false,
+      "timings": {
+        "parse_ms": 2731,
+        "total_ms": 2771
+      },
+      "info": {
+        "request_id": "4bc91f96-e33f-48af-bf22-7d044f75aa49",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2972,
+        "queue_time_ms": 2,
+        "execution_time_ms": 2969,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 5,
+        "environment_total_time_us": 2967795,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  },
+  {
+    "label": "repair-incomplete",
+    "operation": "repair_proofs",
+    "elapsed_seconds": 3.244504666014109,
+    "authentication": "anonymous/no key",
+    "response": {
+      "lean_messages": {
+        "errors": [],
+        "warnings": [
+          "-:3:2-3:6: warning: Unused tactic linter: `skip` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n"
+        ],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "content": "import Mathlib.Tactic\ntheorem axletest (n : ℕ) : n + 1 > n := by\n  skip; omega\n",
+      "timings": {
+        "parse_ms": 2712,
+        "total_ms": 2723
+      },
+      "repair_stats": {
+        "apply_terminal_tactics": 1
+      },
+      "info": {
+        "request_id": "c5422e5e-a800-47c1-bba7-74988ac790c9",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2923,
+        "queue_time_ms": 5,
+        "execution_time_ms": 2917,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 5,
+        "environment_total_time_us": 2916055,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      },
+      "okay": true
+    }
+  },
+  {
+    "label": "verify-repaired",
+    "operation": "verify_proof",
+    "elapsed_seconds": 3.2129574170103297,
+    "authentication": "anonymous/no key",
+    "response": {
+      "okay": true,
+      "content": "import Mathlib.Tactic\ntheorem axletest (n : ℕ) : n + 1 > n := by\n  skip; omega\n\n",
+      "lean_messages": {
+        "errors": [],
+        "warnings": [
+          "-:3:2-3:6: warning: Unused tactic linter: `skip` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n"
+        ],
+        "infos": []
+      },
+      "tool_messages": {
+        "errors": [],
+        "warnings": [
+          "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+        ],
+        "infos": []
+      },
+      "failed_declarations": [],
+      "negation": null,
+      "timings": {
+        "candidate_ms": 9,
+        "declarations_ms": 0,
+        "formal_statement_ms": 2688,
+        "total_ms": 2697
+      },
+      "info": {
+        "request_id": "f0457404-a6de-4514-b01f-2c13cc371e1c",
+        "environment": "lean-4.35.0",
+        "total_request_time_ms": 2893,
+        "queue_time_ms": 4,
+        "execution_time_ms": 2888,
+        "cached_response": false,
+        "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+        "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+        "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+        "environment_wait_time_us": 6,
+        "environment_total_time_us": 2886490,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    }
+  }
+]
