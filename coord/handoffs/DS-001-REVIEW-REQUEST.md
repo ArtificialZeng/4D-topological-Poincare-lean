@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`94206094` (`TubeAssembly.lean` SHA256
-`8f3e962e66ac4e7ff6ee868fdcddfea96505f9568353e1f8f5895ec0c1e179fc`), **542 owned
-declarations** total (the 143 reviewed plus 399 added). The added proof commits are:
+`a18ca69e` (`TubeAssembly.lean` SHA256
+`896b66304654f8f4c8d0bce2cb27ee6b07dcb95bd1862d9a24aeb38201968695`), **543 owned
+declarations** total (the 143 reviewed plus 400 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -69,6 +69,7 @@ declarations** total (the 143 reviewed plus 399 added). The added proof commits 
 | `363d24c5` | `disc_mem_modelDisc_of_chart`, `tubePush_disc_disjoint_bump`, `lashof_p309_homeomorphism_companion` (end-to-end ambient-isotopy companion on the same `TubeFamilyData`) |
 | `7031718f` | `slab_p309_homeomorphism_companion`, `twoSlab_p309_homeomorphism_companion` (companion non-vacuity) |
 | `94206094` | `lashof_p309_homeomorphism_companion_from_tube_charts` (companion at the `TubeChart` interface) |
+| `a18ca69e` | `euclidean_p309_homeomorphism_companion_instance` (chart-interface companion instance) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -128,8 +129,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 542 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 543 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`94206094`**, source SHA256
-**`8f3e962e66ac4e7ff6ee868fdcddfea96505f9568353e1f8f5895ec0c1e179fc`**, **542 owned
+`LashofTubeAssembly`, proof HEAD **`a18ca69e`**, source SHA256
+**`896b66304654f8f4c8d0bce2cb27ee6b07dcb95bd1862d9a24aeb38201968695`**, **543 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -115,10 +115,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**542 owned declarations** (public, private and generated), all transitive axioms exactly
+**543 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 

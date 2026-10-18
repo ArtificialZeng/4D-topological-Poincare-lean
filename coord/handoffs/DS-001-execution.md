@@ -2033,3 +2033,14 @@ distinct and neither replaces the other (§4b).
 Records updated to proof HEAD `94206094` (source SHA256
 `8f3e962e66ac4e7ff6ee868fdcddfea96505f9568353e1f8f5895ec0c1e179fc`, **542** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/`).
+
+## 81. Addendum 75 (round 75): chart-interface companion instance
+
+Commit **`a18ca69e`** adds `euclidean_p309_homeomorphism_companion_instance`, instantiating
+`lashof_p309_homeomorphism_companion_from_tube_charts` on the L1 Euclidean chart (the same
+`singleTubeChart` data used by `euclidean_p309_instance`), so the chart-interface companion is
+exercised on a genuine chart as well as on the `TubeFamilyData` instances.
+
+Records updated to proof HEAD `a18ca69e` (source SHA256
+`896b66304654f8f4c8d0bce2cb27ee6b07dcb95bd1862d9a24aeb38201968695`, **543** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/`).
