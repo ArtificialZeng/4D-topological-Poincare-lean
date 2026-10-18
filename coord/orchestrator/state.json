@@ -155944,7 +155944,7 @@
     "CHECK-INITIAL-PATCH": {
       "id": "CHECK-INITIAL-PATCH",
       "owner": "codex",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "spec_approved": true,
       "dependencies": [],
       "theorem_statement": "Read-only acceptance diagnosis for the unchanged parent statement:\ntheorem exists_initial_collar_patch {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩)\n    (K : Set collar) (hK : IsCompact K) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          (∀ x : N, 13 / 16 < |x.val 0|) ∧\n          ∃ F : RegularFamily (Cube k × unitInterval) M₁ Q,\n            ∃ H : (Cube k × collar) ≃ₜ (Cube k × collar),\n              (∀ z, (H z).1 = z.1) ∧\n              ∃ hnew : RegularFamily (Cube k) innerAnnulus collar,\n                (∀ p (x : innerAnnulus), hnew.eval (p,x) =\n                  (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2) ∧\n                (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n                (∀ p (x : innerAnnulus),\n                  F.eval ((p,1),⟨x.val,x.property.2⟩) = τ (hnew.eval (p,x))) ∧\n                (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n                  τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                    hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : N), (H (p,⟨x.val,hW (hNW x.property)⟩)).2 =\n                  ⟨h ((p,ε),⟨x.val,hNW x.property⟩),\n                    hland (p,ε) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : collar), |x.val 0| = 3 / 4 →\n                  ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ K)",
@@ -155954,10 +155954,24 @@
       ],
       "sources": [],
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Automatic isolated worker lease acquired",
+          "at": "2026-10-18T05:15:40.911026+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "IN_PROGRESS",
+          "reason": "Bounded worker lease persisted before spawn",
+          "at": "2026-10-18T05:15:40.911036+00:00"
+        }
+      ],
       "diagnostic_only": true,
       "parent_task": "PRE-CX001-INITIAL-PATCH",
-      "next_step": "Read the exact InitialCollarPatch theorem and existing non-author initial_patch018 review/root records; identify whether any mathematical premise or complete native gate is missing. Distinguish real existing non-author evidence from author reproduction. Do not re-prove or change the theorem. Return exact source/receipt paths and hashes and the minimum sound next acceptance action. No edits, no acceptance or milestone."
+      "next_step": "Bounded worker lease persisted before spawn",
+      "updated_at": "2026-10-18T05:15:40.911033+00:00"
     },
     "CHECK-SEAM": {
       "id": "CHECK-SEAM",
@@ -155991,6 +156005,20 @@
       "start_head": "36c19dc2aca48f334bbfe4ac05e185327f394946",
       "deadline": 1792301722.0360188,
       "pid": 41913
+    },
+    "CHECK-INITIAL-PATCH-diagnostic-bd6335aa22": {
+      "id": "CHECK-INITIAL-PATCH-diagnostic-bd6335aa22",
+      "task": "CHECK-INITIAL-PATCH",
+      "kind": "diagnostic",
+      "agent": "codex",
+      "worker_slot": "codex-2",
+      "worker_branch": "auto/codex-2",
+      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
+      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CHECK-INITIAL-PATCH-diagnostic-bd6335aa22",
+      "created": "2026-10-18T05:15:40.873288+00:00",
+      "candidate_sha": null,
+      "start_head": "9bda47794fb702492b1066860fd56b4bb6eaa049",
+      "deadline": 1792301800.9099
     }
   },
   "workers": {
@@ -156507,6 +156535,12 @@
         "CHECK-INITIAL-PATCH",
         "CHECK-SEAM"
       ]
+    },
+    {
+      "at": "2026-10-18T05:15:40.911043+00:00",
+      "kind": "job_leased",
+      "task": "CHECK-INITIAL-PATCH",
+      "job": "CHECK-INITIAL-PATCH-diagnostic-bd6335aa22"
     }
   ],
   "milestones": [
@@ -156603,11 +156637,11 @@
   "enabled": true,
   "daily_calls": {
     "2026-10-18": {
-      "codex": 5,
+      "codex": 6,
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:15:32.543767+00:00",
+  "updated_at": "2026-10-18T05:15:40.911051+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
