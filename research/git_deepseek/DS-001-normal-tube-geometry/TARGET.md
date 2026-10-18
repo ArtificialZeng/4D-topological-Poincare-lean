@@ -1,0 +1,123 @@
+# DS-001-NORMAL-TUBE-GEOMETRY: target and interface
+
+Owner: DeepSeek. Scope: `research/git_deepseek/DS-001-normal-tube-geometry/` plus the
+`coord/handoffs/DS-001-*` and `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/` handoffs. The
+DS-001 consumer body (`research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`) is frozen
+at proof HEAD `e4c73edc` (547 owned declarations, author-checked pending independent review);
+this scope imports its receipt olean (`20261018T115428Z`) and adds only new declarations.
+
+This document is the requested interface statement. It is not a claim that the geometry is
+proved; the original 4D topological Poincaré theorem and the global tube producer remain open.
+
+## 1. The target, exactly
+
+The remaining DS-001 input is an inhabitant of the **anchored** chart-level geometric
+structure in the actual topological 4-manifold `M`, with the original prescribed centers
+`p : ι → M`:
+
+```lean
+structure AnchoredFlatChartFamily (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*)
+    extends FlatChartFamily M k ι where
+  p : ι → M
+  hpU : ∀ i, p i ∈ U i
+  hcenter : ∀ i, φ i ⟨p i, hpU i⟩ = (1, 0)
+```
+
+`FlatChartFamily` (in the frozen consumer body) supplies, per tube, an open chart domain
+`U i`, a chart `φ i : ↥(U i) ≃ₜ ℝ × ℝ^k`, and a **closed-in-original-`M`** tube `T i` that is
+exactly the half-space preimage, plus family disjointness and local finiteness of the chart
+domains. `AnchoredFlatChartFamily` adds the original centers, in their own charts, normalized
+to the model center `(1, 0)`.
+
+**Why anchoring is the right normal form.** Without `p`, `FlatChartFamily`'s derived discs are
+coordinate preimages of `modelDisc` and inhabiting it says nothing about the original omitted
+centers (Codex's check 1). With the normalization, the derived disc of tube `i` contains
+`p i` (compiled: `center_mem_tube`, `center_mem_D`), and the interior statement
+`p i ∈ interior (A.toChartFamilyData.D i)` is the next lemma to prove. This ties the tube
+family to the original bad set; a family of unrelated new discs would not.
+
+**Interface to the frozen consumer.** The consumer contract is the same bridge as before:
+
+```lean
+noncomputable def AnchoredFlatChartFamily.toChartFamilyData :
+    AnchoredFlatChartFamily M k ι → ChartFamilyData M k ι
+-- then, in the frozen body:
+--   ChartFamilyData.toProducer : TubeChartProducer M k ι
+--   TubeChartProducer.toGlobalIsotopy : the p.309 push-off conclusion
+--   TubeChartProducer.toHomeomorphismCompanion : the companion conclusion
+```
+
+So an anchored family feeds both conclusion forms with no interface change to the frozen
+body; the anchoring constrains the discs, it does not change the consumer.
+
+## 2. Three-way provenance (what is proved, pending, new)
+
+**(a) Already proved (imported, frozen).**
+
+* The p.309 consumer chain and the per-tube chart contract (`TubeChart`,
+  `halfspaceCoordinateOfChart`, `TubeChart.ofChart`, interior matching and boundary collar
+  automatic), the producer interfaces (`TubeChartProducer`, `ChartFamilyData`,
+  `FlatChartFamily`), the end-to-end push-off isotopy and the homeomorphism companion, with
+  their non-vacuity instances (`slab`/`twoSlab`/`euclidean`) — reviewed at `3f3d9628` (143
+  declarations) and author-checked after (547 declarations, standard three axioms).
+* DS-001's L4-a local-finiteness expansion (`exists_locallyFinite_open_superset`) and the
+  chart-to-coordinate bridge.
+* **This scope so far**: the anchored structure, `center_mem_tube`, `center_mem_D`, and the
+  consumer bridge `toChartFamilyData` (compiled at the current receipt).
+
+**(b) Pending, owned by the other workers (do not duplicate here).**
+
+* `DS-002` (worker 2): proper, locally flat, pairwise disjoint embedded rays with the same
+  prescribed starts and locally finite whole images, in the original `M`; no global
+  smooth/PL atlas.
+* `DS-003` (worker 3): from a locally finite disjoint closed family, subordinate open
+  corridors with pairwise-disjoint **closures**.
+
+**(c) New, this scope: the local-to-global tube theorem.**
+
+The actual new mathematics is: given the ray/corridor input (b), produce the anchored closed
+normal tubes of (1) — i.e., a **controlled finite chart/tube extension and countable
+compatible assembly**, with the ambient coordinates agreeing on overlaps and the whole tube
+closed in the original `M`, without adding a global smooth/PL atlas.
+
+The first concrete target is the **relative finite tube-extension lemma**, stated without
+assuming the final ray theorem:
+
+```lean
+-- In the half-space model (or in an ambient chart), for a proper embedded ray segment
+-- γ : [0, N] → H^k that is locally the axis, and prescribed open neighborhoods W of
+-- γ ([0, N]), there is a closed tube T with γ ([0, N]) ⊆ T ⊆ W and a coordinate
+-- T ≃ₜ ↥(HalfSpace k) agreeing with the local charts on overlaps.
+```
+
+The countable assembly then glues the finite extensions along the ray, using properness
+(the ray leaves every compact set) to keep the tube closed in `M` and the family locally
+finite; the disjointness comes from the corridor step (b). This is the "controlled
+gluing/exhaustion" argument Codex's check 2 asks for: a single precompact chart cannot contain
+a closed noncompact half-space tube.
+
+## 3. Honest status and next steps
+
+* Compiled in this scope: the anchored structure and the center-in-tube / center-in-disc
+  lemmas; `toChartFamilyData`.
+* Not proved here: `p i ∈ interior (D i)` (next: the coordinate preimage of a small open
+  coordinate ball is open in `M` because the center is in the interior of the tube); the
+  relative finite tube-extension lemma; the countable assembly; the actual 4-manifold
+  inhabitant.
+* The imported snapshot is author-checked pending independent review; this scope's new
+  declarations are author-checked only until a peer checks them.
+* No claim of integration acceptance, of the global tube producer, or of the original
+  theorem.
+
+## 4. Verification
+
+```
+python3 tools/lean_check.py --task DS-001-NORMAL-TUBE-GEOMETRY \
+  --environment coord/handoffs/DS-001-normal-tube-environment.json \
+  research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean
+```
+
+The environment adds the frozen `TubeAssembly.olean` from receipt `20261018T115428Z` to
+`LEAN_PATH` (recorded in `coord/handoffs/DS-001-normal-tube-environment.json` with its scope
+note). Official Lean 4.35.0, all owned declarations standard-three axioms, no
+`sorry`/`admit`/own axioms/`unsafe`/`partial`.
