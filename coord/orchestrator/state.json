@@ -1579773,6 +1579773,16 @@
       "owner": "claude",
       "task": "CL-003-LEVELMOVES",
       "reason": null
+    },
+    {
+      "at": "2026-10-18T17:11:17.248134+00:00",
+      "kind": "bounded_deepseek_expansion_published",
+      "tasks": [
+        "DS-013-END-CENTER-CONTROL",
+        "DS-014-PUNCTURED-FAMILY-REVIEW",
+        "DS-015-GENERIC-PUNCTURED-FAMILY"
+      ],
+      "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9"
     }
   ],
   "milestones": [
@@ -1580607,7 +1580617,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T17:06:35.711084+00:00",
+  "updated_at": "2026-10-18T17:11:17.248357+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1583229,6 +1583239,95 @@
       "reason": "Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.",
       "integration_sha": "b8fb3f3fbc2e1e1448144fcf01682737bda731b0",
       "milestone": "coord/milestones/CX-PURE-END-CORRIDOR-INTEGRATION/L1_ACCEPTED.json"
+    },
+    "DS-013-END-CENTER-CONTROL": {
+      "owner": "deepseek",
+      "execution_environment": "isolated_bounded_cli",
+      "state": "READY",
+      "status": "READY",
+      "proof_accepted": false,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-013-end-center-control/"
+      ],
+      "task_ids": [
+        "DS-013-END-CENTER-CONTROL"
+      ],
+      "contract": "coord/tasks/DS-013-END-CENTER-CONTROL.md",
+      "dependencies": [
+        "Mathlib compactness and local finiteness, accepted frozen reference bank"
+      ],
+      "contract_sha256": "a13f810b8b1e348ba4f271d8dfee279d43ec194fc249b54822ad71678c28e7af",
+      "runtime_bounds": {
+        "seconds": 1200,
+        "steps": 40,
+        "output_tokens": 80000,
+        "request_tokens": 24000,
+        "automatic_retry": false
+      },
+      "next_step": "Root creates isolated worktree and starts a bounded existing-route dsh worker; no Desktop duplicate claim.",
+      "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9"
+    },
+    "DS-014-PUNCTURED-FAMILY-REVIEW": {
+      "owner": "deepseek",
+      "execution_environment": "isolated_bounded_cli",
+      "state": "READY",
+      "status": "READY",
+      "proof_accepted": false,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-5",
+      "branch": "agent/deepseek-5",
+      "allowed_paths": [
+        "research/git_deepseek/DS-014-punctured-family-review/"
+      ],
+      "task_ids": [
+        "DS-014-PUNCTURED-FAMILY-REVIEW"
+      ],
+      "contract": "coord/tasks/DS-014-PUNCTURED-FAMILY-REVIEW.md",
+      "dependencies": [
+        "DS-003-DISJOINT-CORRIDORS",
+        "CX-PURE-END-CORRIDOR-CONSUMER"
+      ],
+      "contract_sha256": "fd9236aa9d6c79235346544163391df7dd5af64c21b9c39c936ce6b93cbec36d",
+      "runtime_bounds": {
+        "seconds": 1200,
+        "steps": 40,
+        "output_tokens": 80000,
+        "request_tokens": 24000,
+        "automatic_retry": false
+      },
+      "next_step": "Root creates isolated worktree and starts a bounded existing-route dsh worker; no Desktop duplicate claim.",
+      "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9"
+    },
+    "DS-015-GENERIC-PUNCTURED-FAMILY": {
+      "owner": "deepseek",
+      "execution_environment": "isolated_bounded_cli",
+      "state": "READY",
+      "status": "READY",
+      "proof_accepted": false,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-6",
+      "branch": "agent/deepseek-6",
+      "allowed_paths": [
+        "research/git_deepseek/DS-015-generic-punctured-family/"
+      ],
+      "task_ids": [
+        "DS-015-GENERIC-PUNCTURED-FAMILY"
+      ],
+      "contract": "coord/tasks/DS-015-GENERIC-PUNCTURED-FAMILY.md",
+      "dependencies": [
+        "DS-003-DISJOINT-CORRIDORS",
+        "CX-PURE-END-CORRIDOR-CONSUMER"
+      ],
+      "contract_sha256": "3e2171637646ec910b1fb4117be1d8ce5505135248ed4cbf0425c185aaaa49aa",
+      "runtime_bounds": {
+        "seconds": 1200,
+        "steps": 40,
+        "output_tokens": 80000,
+        "request_tokens": 24000,
+        "automatic_retry": false
+      },
+      "next_step": "Root creates isolated worktree and starts a bounded existing-route dsh worker; no Desktop duplicate claim.",
+      "contract_commit": "ffe222453ce5fbb59a41742dd66f3f2cf16a34a9"
     }
   },
   "recovery": {
