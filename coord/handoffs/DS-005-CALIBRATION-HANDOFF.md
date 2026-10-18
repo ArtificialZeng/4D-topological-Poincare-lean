@@ -39,3 +39,22 @@ Then: `K.faces` finite, `∀ s ∈ K.faces, s.card ≤ 2`, `2e0 ∈ K.space`,
 claim existence of `H`; it prevents an identity-only contract from passing.
 
 No acceptance claimed; Codex's core and the Newman reference build are untouched.
+
+## Part-2 progress note (same round): the exact remaining sub-lemma
+
+Attempted the pair independence directly.  Findings:
+
+* `linearIndependent_unique_iff : LinearIndependent R v ↔ v default ≠ 0` (for `[Unique ι]`) is
+  available and is the right tool.
+* `affineIndependent_pair` does **not** exist in the pinned Mathlib.
+* The reduction `affineIndependent_set_iff_linearIndependent_vsub` followed by rewriting
+  `(fun p => p -ᵥ a) '' ({a,b} \ {a}) = {b -ᵥ a}` (proved by extensionality) leaves the
+  `Unique ↥{b -ᵥ a}` instance and the "default value = b -ᵥ a" step; the remaining obligations
+  are `p ∈ {a,b} \ {a} → p = b` (case split), `default.val = b - ᵥ a` (subtype singleton
+  membership) and `b -ᵥ a = 0 → a = b` (`vsub_eq_zero_iff_eq`).  Two compile iterations did
+  not converge on the subtype plumbing; the next attempt will state the singleton-subtype
+  `Unique` instance explicitly and use `Subsingleton.elim` for the default value.
+
+Everything else of part 2 is unchanged: `edgeAbstract` (nonempty subsets of `{2e0,3e0}`),
+`edgeUnion_eq`, then `SimplicialComplex.ofAffineIndependent` (module now built in the farm),
+`K.faces` finite / `card ≤ 2`, `2e0 ∈ K.space`, and the non-identity consequence.

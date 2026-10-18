@@ -2901,3 +2901,13 @@ ball; `B := {0}` is compact inside it; `2e0 ∉ range u` and `3e0 ≠ 2e0`.  Bui
 (the finite edge complex via `SimplicialComplex.ofAffineIndependent` and the non-identity
 consequence).  `affineIndependent_pair` is absent from the pinned Mathlib (probed); the pair
 independence will use `affineIndependent_iff_linearIndependent_vsub`.  No acceptance claimed.
+
+## 146. Addendum 140 (round 141): DS-005 calibration part-2 API findings
+
+Built `Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion` into the farm (needed
+for `SimplicialComplex.ofAffineIndependent`) and probed the affine-independence API:
+`linearIndependent_unique_iff` available (`v default ≠ 0`), `affineIndependent_pair` absent,
+`affineIndependent_set_iff_linearIndependent_vsub` is the route.  The pair lemma's remaining
+obligations are the singleton-subtype `Unique` instance and the default-value identification;
+recorded in the calibration handoff as the exact next sub-lemma.  No acceptance claimed; part 1
+(15 declarations) stays compiled at receipt `20261018T134709Z`.
