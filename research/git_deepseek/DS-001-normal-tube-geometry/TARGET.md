@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Quantitative deviation bound compiled.**  `shearSeq_deviation_bound`: the transverse
+displacement of the finite shear sequence is bounded by `Σ_j max 0 (x₁ - c_j) * ‖v_j‖`.  So the
+polygonal transition is a **controlled perturbation** of the axis (small shears ⇒ small
+deviation), quantitatively usable by the collar/transition construction.
+
 **Preassigned-collar matching compiled.**  If every cutoff is at least `1`, the finite shear
 sequence fixes the incoming collar `{x₁ ≤ 1}` pointwise (`shearSeq_fixes_collar_one`,
 `shearSeq_fixes_of_le`), so the polygonal chart keeps the original center

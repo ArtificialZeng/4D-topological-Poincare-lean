@@ -1691,6 +1691,28 @@ theorem RegularRayChart.shearSeqChart_fixes_collar (r : RegularRayChart M k) (c 
   show r.F (shearSeq k c v n p) = r.F p
   rw [shearSeq_fixes_collar_one k c v hc n hp]
 
+/-- **Quantitative deviation bound for the polygonal axis**: the transverse displacement of the
+finite shear sequence is bounded by the sum of the active cutoff terms times the shear
+magnitudes.  In particular small shears give a controlled perturbation of the axis. -/
+theorem shearSeq_deviation_bound (k : ℕ) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    ‖(shearSeq k c v n p).2 - p.2‖ ≤
+      ∑ j ∈ Finset.range n, max 0 (p.1 - c j) * ‖v j‖ := by
+  have h := (shearSeq_apply k c v n p).2
+  rw [h]
+  have hneg : (p.2 - ∑ j ∈ Finset.range n, max 0 (p.1 - c j) • v j) - p.2 =
+      -(∑ j ∈ Finset.range n, max 0 (p.1 - c j) • v j) := by
+    abel
+  rw [hneg, norm_neg]
+  calc ‖∑ j ∈ Finset.range n, max 0 (p.1 - c j) • v j‖
+      ≤ ∑ j ∈ Finset.range n, ‖max 0 (p.1 - c j) • v j‖ :=
+        norm_sum_le _ _
+    _ = ∑ j ∈ Finset.range n, max 0 (p.1 - c j) * ‖v j‖ := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_max_left _ _)]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
