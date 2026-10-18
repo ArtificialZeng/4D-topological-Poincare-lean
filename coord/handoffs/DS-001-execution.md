@@ -2098,3 +2098,15 @@ integration can ingest the decisions without re-checking the hashes.
 
 No new Lean this round; the DS-001 mathematical state is unchanged (545 owned declarations at
 proof HEAD `162a4b78`).
+
+## 86. Addendum 80 (round 80): disc nonemptiness (non-vacuity of the conclusions)
+
+Commit **`e4c73edc`** adds `slabTubeData_D_nonempty` and `twoSlabTubeData_D_nonempty` with
+explicit witnesses (`(-1, 0)` for the left slab and `(2, 0)` for the right slab, both at
+distance zero from their disc centres). This makes the non-vacuity argument honest at the
+conclusion: the companion's `Disjoint ((Ψ 1) '' ⋃D) (⋃D)` on those instances concerns a
+nonempty union of discs, and the push-off instances' range omission is likewise non-trivial.
+
+Records updated to proof HEAD `e4c73edc` (source SHA256
+`bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f`, **547** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115428Z/`).

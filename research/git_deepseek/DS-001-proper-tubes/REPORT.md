@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Disc nonemptiness (commit `PLACEHOLDER38`).**  `slabTubeData_D_nonempty` and
+**Disc nonemptiness (commit `e4c73edc`).**  `slabTubeData_D_nonempty` and
 `twoSlabTubeData_D_nonempty` show the slab discs are nonempty (witnesses `(-1, 0)` and
 `(2, 0)`), so the companion's disjointness conclusion on those instances has content rather
 than being vacuous. Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115428Z/`

@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`162a4b78`**, source SHA256
-**`85e25cd693886b69b4b45fce9d990270d1c1edf36bf89b13417c4728d7ae1e4f`**, **545 owned
+`LashofTubeAssembly`, proof HEAD **`e4c73edc`**, source SHA256
+**`bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f`**, **547 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -109,16 +109,16 @@ declarations**.
 |---|---|
 | `1e4f32c1` (consumer hand-written witness) | independently reviewed; witness rejected and fixed in `a7b6007b` |
 | `3f3d9628` (143 declarations, consumer chain) | independently reviewed by Codex `0f3df37a`; all owned pass, standard three axioms; bounded semantic review, no blocker |
-| later proof commits after `3f3d9628` (through proof HEAD `162a4b78`; 402 declarations added, 545 total) | `AUTHOR_KERNEL_PASS_PENDING_PEER`; review requested in `coord/handoffs/DS-001-REVIEW-REQUEST.md`, whose per-commit table lists the whole chain (`3ee7c401` onward, including the bump push, the companion and the chart-level bridge) |
+| later proof commits after `3f3d9628` (through proof HEAD `e4c73edc`; 404 declarations added, 547 total) | `AUTHOR_KERNEL_PASS_PENDING_PEER`; review requested in `coord/handoffs/DS-001-REVIEW-REQUEST.md`, whose per-commit table lists the whole chain (`3ee7c401` onward, including the bump push, the companion and the chart-level bridge) |
 | integration | not merged; integration STATUS records DS-001 as owner with general tube producer open |
 
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**545 owned declarations** (public, private and generated), all transitive axioms exactly
+**547 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T115258Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T115428Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
