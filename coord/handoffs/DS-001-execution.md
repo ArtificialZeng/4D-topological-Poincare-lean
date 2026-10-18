@@ -2617,3 +2617,13 @@ build task with provenance/axiom audit, not a one-round addition; the read-only 
 repository was not modified.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124650Z/` (266 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 29 filed.
+
+## 122. Addendum 116 (round 118): target-side gauge fixing the tube
+
+Proof commit **`2a85e577`** (source SHA256 `52c6ac38...`) adds `RegularRayChart.targetHom`: an
+ambient homeomorphism fixing the tube pointwise yields another `RegularRayChart` with the same
+tube, the same model coordinates on the whole half-space, and the transformed ray.  This is the
+dual of `compHom` (model side) and provides ambient gauge freedom for collar/transition
+adjustments without changing the tube data.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124727Z/` (267 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 30 filed.
