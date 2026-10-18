@@ -203,3 +203,7 @@ Actual formal spatial germs → finite closed face assembly → whole-horn exten
 ### Actual Euclidean point comparison — 2026-10-18T22:08:44.759979+00:00
 
 L2 `CX-EUCLIDEAN-POINT-EQUIVALENCE`, proof `2a52830632a6a007a3a130267b8f6c261fbaa35e`, integration `c00fbcd440c907c997b195c5ae63b4f79cef446a`. Actual inverse + parameter naturality + original Δ[1] contraction + proved canonical normalization + actual formal Kan ⇒ genuine two-sided simplicial homotopy inverse for E→E germs at {0}. Official Lean4.35 terminal + ℝ4 instance exit0/std3. General manifold target Q and full cell/trace comparison remain separate, unclosed dependencies; full original theorem incomplete.
+
+### General-target point comparison — 2026-10-18T22:13:29.174579+00:00
+
+L2 `CX-MANIFOLD-TARGET-POINT-EQUIVALENCE`, proof `46403fa87e6075e8daffe5907610507fbdd9d175`, integration `d9a5ab86c496602e69b17c79ad40a7a48140fb64`. Source E at {0}; target any ChartedSpace E Q. Actual zero-fibre local producer + quotient uniqueness/retraction/naturality + prior actual simplex contraction and formal Kan close genuine two-sided d-homotopy equivalence, official Lean4.35/std3. Generalizes the Euclidean-target subcase, not a second independent global dependency. Source-chart and full spatial cell/trace consumers remain; original theorem incomplete.

@@ -1,15 +1,15 @@
 # Current bounded work allocation
 
-Codex coordinates global decomposition, priorities, dispatch and integration under the user's latest instruction. Authors retain implementation judgment and must challenge bad specifications. Each packet has one mathematical consumer, fixed inputs, small reading list and isolated writes. No whole-project census or repeated audit blocks normal author progress.
+Root Codex coordinates priorities, disjoint scopes and integration under the latest user instruction. Each packet names the actual mathematical consumer, fixed input commits, a short initial reading list and exact output. Authors challenge defective specifications; no whole-project census or repeated old-library audit is required.
 
-| Engineer | Current scope | Actual evidence / boundary |
+| Engineer | Current scope | Actual evidence and boundary |
 |---|---|---|
-| Codex | Actual differential homotopy-equivalence producers | Actual formal Kan and closed restriction fibration integrated at `8a0c2ee6`; original formal/regular carriers and differential already integrated. Actual point comparison span now integrated `7c85ec30`; quotient descent, inverse uniqueness, concatenation and full cell/trace comparison remain. |
-| Claude | Actual Whitehead defining-sequence data | Stage producer `d0fbb996`, global tube `bb1dfbc0`, containment `f0bad4e3` are author-compiled candidates. ACK/newer-work notice `806a6a9d` received. Old optional parametrization superseded; CL-003-WHDEFINING packet published, new receipt pending. |
-| DeepSeek | DS028 actual formal path concatenation | DS027 original-input final assembly corrected `a6d01709`, author compiled. DS028 ACK `ea537a42`, actual path-concatenation work through `69b5abd2`. Existing DS026 review is reused; next milestone checks actual assembly only. |
+| Codex root and proof subagents | Point comparison closed; next source-chart and whole spatial cell/trace consumer | Actual formal Kan/fibration `8a0c2ee6`; Euclidean point inverse `c00fbcd4`; arbitrary target manifold point inverse `d9a5ab86`. Official4.35 and scoped reciprocal review passed. General-Q source is E at origin, not a whole manifold/cell realization. |
+| Claude existing author | Whitehead defining-sequence and shrinking geometry | Actual chart-stage candidate `210e932d`, handoff `9cf6954d`; author still retains decomposition fibre conditions. Root's exact defining-sequence packet is published; no direct receipt yet. Claude's own proposed direction agrees. No duplicate CLI or GUI control. |
+| DeepSeek existing author | DS028 actual formal path concatenation | Partial delivery through `dcba0517`, exact existing-adapter correction acknowledged. Its configured goal reached 256-round limit; background jobs left intact. Root published exact doubleLeft/doubleRight correction at `e86ba2ec`; no duplicate writer or budget increase. DS027 final consumer `a6d01709` has author compile and scoped root semantic review, integration candidate. |
 
-Packets: `coord/dispatch/claude-whitehead-defining/BRIEF.md` and `coord/dispatch/deepseek-formal-isotopy/BRIEF.md`. Existing author sessions remain sole writers, no overlapping CLI. Git publication alone is not proof of receipt. Root records actual ACK/commits separately, and does not overwrite active WIP.
+Packets: `coord/dispatch/claude-whitehead-defining/BRIEF.md`; `coord/dispatch/deepseek-formal-concat/BRIEF.md`, `REUSE-NOTE.md`, `ACK-CORRECTION.md`. Git publication and actual receipt are recorded separately. Preserve existing WIP and branch ownership.
 
-Acceptance uses author compile + one scoped nonauthor semantic review at substantive milestones and actual terminal Lean axiom evidence. Source snapshots are fixed; candidates may be consumed before that milestone with their status explicit. No public push, account/model/permission change or Claude GUI control occurred.
+Author-compiled candidates may be consumed immediately under exact SHA. Independent semantic/kernel checks occur at substantive assembled milestones. Do not count module/line growth as theorem closure. No public push, account/model/permissions change or configured-goal limit override occurred.
 
-Pure PHE/same actual W/end control is closed; old 90% reserved smoothing/product already counted elsewhere. Compatible smoothing and actual W product remain open. Formal Kan/fibration is not differential equivalence, S2, DET, or final recognition. The unconditional 4D topological Poincare Lean formalization is incomplete/unsubmitted.
+Pure PHE / same actual W / end control is closed; compatible smoothing and actual W product are separate pending dependencies. Global S2, Casson standardness, DET and full original 4D topological Poincare remain incomplete/unsubmitted.
