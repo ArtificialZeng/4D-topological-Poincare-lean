@@ -872671,6 +872671,58 @@
         "owner": "claude"
       },
       "updated_at": "2026-10-18T12:38:33.254257+00:00"
+    },
+    "CL-003-MOVETOOLS": {
+      "id": "CL-003-MOVETOOLS",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "/-- `(θ, y₁, w) ↦ (θ, y₁, w + i · φ (θ, y₁, Re w))` -/\ndef fibreShear (φ : Real.Angle × ℝ × ℝ → ℝ) (hφ : Continuous φ) : Ambient ≃ₜ Ambient\ntheorem fibreShear_apply (p) : fibreShear φ hφ p = (p.1, p.2.1, p.2.2 + (φ (p.1, p.2.1, p.2.2.re) : ℂ) * Complex.I)\ntheorem fibreShear_fst, fibreShear_snd_fst, fibreShear_re (unchanged coordinates)\ntheorem fibreShear_im (p) : (fibreShear φ hφ p).2.2.im = p.2.2.im + φ (p.1, p.2.1, p.2.2.re)\ntheorem fibreShear_apply_of_eq_zero (h : φ (p.1, p.2.1, p.2.2.re) = 0) : fibreShear φ hφ p = p\ntheorem norm_snd_fibreShear_le (p) : ‖(fibreShear φ hφ p).2‖ ≤ ‖p.2‖ + |φ (p.1, p.2.1, p.2.2.re)|\ntheorem fibreShear_mem_solidTorus (h : ‖p.2‖ + |φ (p.1, p.2.1, p.2.2.re)| ≤ r) : fibreShear φ hφ p ∈ solidTorus r\n\n-- profile iteration (l : ℝ)\ntheorem profile_nonneg (hl : 0 ≤ l) (hr : 0 ≤ r) : 0 ≤ profile l r\ntheorem one_sub_profile (h : 1 / 2 < r) (h1 : r ≤ 1) : 1 - profile l r = (2 - l) * (1 - r)\ntheorem iterate_profile_nonneg, iterate_profile_antitone, iterate_profile_le_one\ntheorem one_sub_iterate_profile (hl : 0 ≤ l) (hl1 : l ≤ 1) (hr : 0 ≤ r) (hr1 : r ≤ 1) (k)\n    (hk : ∀ j < k, 1 / 2 < (profile l)^[j] r) : 1 - (profile l)^[k] r = (2 - l) ^ k * (1 - r)\ntheorem exists_iterate_profile_le_half (hl : 0 < l) (hl1 : l < 1) (hr₀ : r₀ < 1) :\n    ∃ k : ℕ, ∀ r, 0 ≤ r → r ≤ r₀ → (profile l)^[k] r ≤ 1 / 2\n\n-- iterated box shrink (θ₀ : Real.Angle) {R₁ R₂ : ℝ} (hR₁ : 0 < R₁) (hR₁π : R₁ < π) (hR₂ : 0 < R₂) {l} (hl : 0 < l) (hl1 : l ≤ 1)\ndef boxShrinkIter (k : ℕ) : Ambient ≃ₜ Ambient      -- Nat.rec, `trans` with `boxShrink θ₀ hR₁ hR₁π hR₂ hl hl1`\ntheorem boxShrinkIter_zero, boxShrinkIter_succ_apply\ntheorem boxNorm_boxShrinkIter (k) (p) : boxNorm θ₀ R₁ R₂ (boxShrinkIter … k p) = (profile l)^[k] (boxNorm θ₀ R₁ R₂ p)\ntheorem boxShrinkIter_apply_of_one_le (k) (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrinkIter … k p = p\ntheorem boxShrinkIter_apply_of_notMem_box (k) (h : ¬ (‖p.1 - θ₀‖ < R₁ ∧ ‖p.2‖ < R₂)) : boxShrinkIter … k p = p\ntheorem norm_snd_boxShrinkIter_le, boxShrinkIter_mem_solidTorus\ntheorem exists_boxShrinkIter_le_half (hl1 : l < 1) (hr₀ : r₀ < 1) :\n    ∃ k : ℕ, ∀ p, boxNorm θ₀ R₁ R₂ p ≤ r₀ → boxNorm θ₀ R₁ R₂ (boxShrinkIter θ₀ hR₁ hR₁π hR₂ hl hl1.le k p) ≤ 1 / 2\n",
+      "mathematical_source": "Freedman 1982, proof of Theorem 7.4 (p. 423): the shrinking homeomorphism is 'a composition h = T∘L, a lift followed by a twist. The lift shears in the fourth coordinate … the twist … is tapered continuously … to the identity near ∂T_i'; the radial contraction inside a chart is the standard last step of Bing shrinking. Tools on the standard model Ambient = S¹×ℝ×ℂ: fibreShear φ (translation of y₃ = Im w by a continuous function of (θ, y₁, y₂), explicit inverse, identity where φ = 0, fibre norm grows by ≤ |φ|) and boxShrinkIter k (k-fold box shrink of BoxShrink; identity outside the open box; solid tori preserved). Key elementary fact: on [1/2, 1] the PL profile satisfies 1 − profile l r = (2 − l)(1 − r), so for l < 1 the distance to the box boundary grows geometrically while the iterates stay above 1/2, and the iterates never increase; hence exists_boxShrinkIter_le_half: one k, depending only on r₀ < 1, carries every point of box norm ≤ r₀ into the inner half-box. Consumer: CL-003-UNCLASP (the unclasping move of the standard clasped loop = lift ∘ twist ∘ boxShrinkIter k). No Whitehead curve is involved here.",
+      "dependencies": [
+        "CL-003-BOXSHRINK-2",
+        "CL-003-TWISTS"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-MOVETOOLS/",
+        "coord/tasks/CL-003-MOVETOOLS.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "research/git_claude/shrinking/MoveTools.lean",
+        "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean"
+      ],
+      "candidate_sha": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
+      "base_sha": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "8e4cdc41c9f6f9f8ef93c38a98be59bce83c749206bb511f01af1553f568b5fb",
+        "source_sha256": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "research/git_claude/shrinking/MoveTools.lean": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+          "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean": "ab216146c9f7c3d29cc38eefbeafa976f8582718ff05d1774f81dd62a31db349"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+          "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+          "research/git_claude/shrinking/MoveTools.lean": "c824ab3de408aee9406268661932ba59908a548b",
+          "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean": "cd2d036e94df0622f11afaacc2eec2771138c96f"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "b744c57b122b8c63199200c3c6efca0b12b1dbe8",
+        "path": "coord/orchestrator/inbox/CL-003-MOVETOOLS.json",
+        "inbox_blob": "a6fa0fe79d79d04b3048106c7778255bad73ec7d",
+        "receipt_key": "4a1d4a8e455cbae98c7163872e81d8325d9744e82bfadd868293cba9ee93a052"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -875222,6 +875274,20 @@
       "task": "DS-001-PROPER-TUBES",
       "source_commit": "d99806b82d493c8ef5c644d9fac86d6071b074c1",
       "new_proof": false
+    },
+    {
+      "at": "2026-10-18T12:47:42.162768+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-MOVETOOLS"
+    },
+    {
+      "at": "2026-10-18T12:47:42.164342+00:00",
+      "kind": "git_intake",
+      "receipt": "4a1d4a8e455cbae98c7163872e81d8325d9744e82bfadd868293cba9ee93a052",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-MOVETOOLS",
+      "reason": null
     }
   ],
   "milestones": [
@@ -875715,7 +875781,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:45:21.406174+00:00",
+  "updated_at": "2026-10-18T12:47:42.352860+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876760,6 +876826,33 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "4a1d4a8e455cbae98c7163872e81d8325d9744e82bfadd868293cba9ee93a052": {
+      "at": "2026-10-18T12:47:42.164323+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "b744c57b122b8c63199200c3c6efca0b12b1dbe8",
+      "path": "coord/orchestrator/inbox/CL-003-MOVETOOLS.json",
+      "inbox_blob": "a6fa0fe79d79d04b3048106c7778255bad73ec7d",
+      "task_id": "CL-003-MOVETOOLS",
+      "status": "SUBMITTED",
+      "candidate_sha": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
+      "base_sha": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "contract_sha256": "8e4cdc41c9f6f9f8ef93c38a98be59bce83c749206bb511f01af1553f568b5fb",
+      "source_sha256": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+        "research/git_claude/shrinking/BoxShrink.lean": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+        "research/git_claude/shrinking/MoveTools.lean": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+        "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean": "ab216146c9f7c3d29cc38eefbeafa976f8582718ff05d1774f81dd62a31db349"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/WhiteheadModel.lean": "a98fc43a0a4181c8dbdcd77394128fbf8df7e854",
+        "research/git_claude/shrinking/BoxShrink.lean": "db976e104bf540539332f9082775c90aa0912f2f",
+        "research/git_claude/shrinking/MoveTools.lean": "c824ab3de408aee9406268661932ba59908a548b",
+        "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean": "cd2d036e94df0622f11afaacc2eec2771138c96f"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
