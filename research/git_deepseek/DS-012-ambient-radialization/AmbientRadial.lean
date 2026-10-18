@@ -1014,7 +1014,27 @@ theorem core_from_gen (q : ι → P0) (hinj : Function.Injective q)
       (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite) :=
   exists_ambient_radialization_gen bound bound_pos q hinj hLF hbound
 
+
+/-- **Consumer bridge to DS-015**: a radially separated image family has no positive-multiple
+relation (`H (q i) ≠ a • H (q j)` for `a > 0`, `i ≠ j`) — DS-015's hypothesis (2). -/
+theorem AmbientRadialization.no_positive_multiple {q : ι → P0} (R : AmbientRadialization q)
+    {i j : ι} (hij : i ≠ j) {a : ℝ} (ha : 0 < a) :
+    (R.H (q i) : E4) ≠ a • (R.H (q j) : E4) := by
+  intro heq
+  have hx1 : (R.H (q i) : E4) ∈ posRay (R.H (q i) : E4) :=
+    ⟨1, one_pos, by rw [one_smul]⟩
+  have hx2 : (R.H (q i) : E4) ∈ posRay (R.H (q j) : E4) := ⟨a, ha, heq⟩
+  exact Set.disjoint_left.mp (R.rays i j hij) hx1 hx2
+
+/-- **The composition certificate**: the conclusions of a radialization are exactly DS-015's two
+hypotheses on the image family — (1) finite superlevels and (2) no positive-multiple relation. -/
+theorem AmbientRadialization.generic_hypotheses {q : ι → P0} (R : AmbientRadialization q) :
+    (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(R.H (q i) : E4)‖}.Finite) ∧
+    (∀ i j, i ≠ j → ∀ a : ℝ, 0 < a → (R.H (q i) : E4) ≠ a • (R.H (q j) : E4)) :=
+  ⟨R.finite, fun i j hij a ha => R.no_positive_multiple hij ha⟩
+
 end DSTubeModel
+
 
 
 

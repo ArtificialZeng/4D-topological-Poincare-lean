@@ -152,3 +152,21 @@ theorem (with its own nonempty calibration `calibration_general`), the consumer 
 `AmbientRadialization` with `exists_ambient_radialization`, the two contract calibrations, and the
 **coherence theorem `core_from_gen`** (the general theorem specializes to the core statement — no
 statement drift between the two deliverables).  The submission entry is synced to this commit.
+
+## Consumer bridge to DS-015 (round 101)
+
+DS-015's contract asks for a chart family from `q : ι → P0` under exactly two hypotheses:
+
+1. `∀ ε > 0, {i | ε ≤ ‖q i‖}` finite;
+2. `∀ i j, i ≠ j → ∀ a > 0, q i ≠ a • q j`.
+
+These are **precisely** the fourth and third conclusions of a radialization, and the equivalence of
+(2) with whole-ray disjointness is the bridge proved here:
+
+* `AmbientRadialization.no_positive_multiple` — disjoint rays forbid `H (q i) = a • H (q j)`, `a > 0`;
+* `AmbientRadialization.generic_hypotheses` — the pair (1)+(2) for the image family.
+
+So the composition is: original `q` (injective, locally finite, inside the bound) → radialization
+`R` (DS-012) → apply DS-015 to the image family `i ↦ R.H (q i)`, whose chart centers are the
+radialized centers and whose ranges are pairwise disjoint/whole and locally finite.  Receipt
+`DS-012-BRIDGE/20261018T181915Z` (100 declarations).
