@@ -556,8 +556,16 @@ push fixes it), then `Function.uncurry (tubePush e Φ hΦmap)` is continuous. Th
 `I × M` by the two closed preimage sets `{q | q.2 ∈ T}` and `{q | q.2 ∉ interior T}`; on the
 first the map is the continuous conjugate, on the second it is the identity. Receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T101429Z/` (84 owned declarations, same axiom
-result). Remaining for the conjugation: only the open-embedding step, which needs the
-interior/boundary matching hypotheses recorded in handoff addendum 5.
+result).
+
+Interior preservation is also proved: under the interior/boundary matching
+`InteriorMatching e` (a tube point is in the ambient interior iff `(e y).1 > 0`) and
+`Φ t (interior H) ⊆ interior H`, the conjugated push maps `interior T` into itself
+(`tubePush_mapsTo_interior`). Remaining for the conjugation: the open-embedding step, now
+reduced to the open-map property of the conjugated push on `interior T` (the conjugate of
+`Φ t` restricted to `interior H`) plus the pointwise argument at the frontier. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101535Z/` (86 owned declarations, same axiom
+result).
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation

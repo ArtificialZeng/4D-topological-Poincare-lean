@@ -1227,6 +1227,31 @@ lemma tubePush_continuous
   rw [hcover] at hunion
   exact continuousOn_univ.mp hunion
 
+/-- Interior/boundary matching for the tube homeomorphism: a point of the tube is in the
+ambient interior exactly when its image in the half-space has positive first coordinate. -/
+def InteriorMatching
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {T : Set M}
+    (e : T ≃ₜ ↥(HalfSpace k)) : Prop :=
+  ∀ y : T, (y : M) ∈ interior T ↔ ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 > 0
+
+lemma tubePush_mapsTo_interior
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    MapsTo (tubePush e Φ hΦmap t) (interior T) (interior T) := by
+  intro x hx
+  have hxT : x ∈ T := interior_subset hx
+  rw [tubePush_of_mem e Φ hΦmap t hxT]
+  let P : ↥(HalfSpace k) :=
+    ⟨Φ t (e ⟨x, hxT⟩), hΦmap t (e ⟨x, hxT⟩) (e ⟨x, hxT⟩).2⟩
+  apply (hint (e.symm P)).mpr
+  have hP : (e (e.symm P) : ↥(HalfSpace k)) = P := e.apply_symm_apply P
+  rw [hP]
+  exact hΦint t (e ⟨x, hxT⟩) ((hint ⟨x, hxT⟩).mp hx)
+
 end Conjugation
 
 end LashofTubeAssembly

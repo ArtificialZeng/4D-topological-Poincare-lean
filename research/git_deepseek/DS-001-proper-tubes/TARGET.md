@@ -236,9 +236,10 @@ matching `hdisc`. The conjugation's model data are now partly formalized:
 `tubePush_of_mem`, `tubePush_of_not_mem`, `tubePush_mapsTo`, `tubePush_zero` are proved;
 `continuous_of_closed_pasting` proves the continuity core; `tubePush_disc` proves the
 disc avoidance, `tubePush_injective` the injectivity, and `tubePush_continuous` the joint
-continuity. The only remaining piece is the local-homeomorphism/open-embedding step (which
-needs the interior/boundary matching hypotheses `e '' interior T = interior H` and
-`Φ t (interior H) ⊆ interior H`).
+continuity. `tubePush_mapsTo_interior` proves interior preservation from the matching
+predicate `InteriorMatching e` and `Φ t (interior H) ⊆ interior H`. The only remaining piece
+is the local-homeomorphism/open-embedding step, reduced to the open-map property of the
+conjugate on `interior T` plus the pointwise frontier argument.
 
 ---
 
