@@ -136,3 +136,31 @@ None of them states or proves Phillips' Lemma 21.2.  The gap report therefore st
 lifting is genuinely absent, and it is the single obstruction to the formal-comparison half of
 `exists_chart_relative_partial_step`.  The geometric half (finite chart holes, the new domain and the
 old-value preservation) does not need it and is being implemented separately.
+
+## CONTRACT CORRECTION 2 (round 116): the literal covering shape is FALSE
+
+The geometric worker found a genuine counterexample to the contract shape as written.  The argument:
+
+1. `c i '' closedBall 0 1 ⊆ c i '' closedBall 0 2`, so the radius-1 carriers are pairwise disjoint
+   too; each is compact and **connected** (image of a closed ball under a homeomorphism).
+2. Hence `C \ K ⊆ ⋃ i, c i '' closedBall 0 1` forces `C \ K` to be a finite union of pairwise
+   disjoint compact connected sets.
+3. In the intended construction (`c i = χ ∘ (affine chart)`, formalised), each carrier is
+   `χ '' closedBall (y i) (s i)` — a metric ball.  In the model any metric ball containing the unit
+   sphere contains the centre `0` (`-y/‖y‖` is at distance `‖y‖ + 1`).
+4. Therefore for `χ = id` on `E \ {0}`, `C = sphere 0 1`, `K = ∅`, the conclusion is **false**.
+
+**Correction**: the step must use one of
+
+* (1) `C \ K` a finite union of compact pieces with positive pairwise separation, each contained in a
+  safe chart ball — exactly the model pre-hole data the worker's transfer lemma consumes; or
+* (2) the covering restricted to a **prescribed finite list of core points/handles** (one chart ball
+  per point), which is what Lashof pp. 305–306 actually supplies.
+
+The worker has implemented the transfer lemma
+`exists_finite_chart_holes_of_model_holes` (model pre-holes ⇒ the four chart conjuncts) and the
+domain/old-value lemma `exists_domain_and_old_values` (with the restriction regularity proved via
+`RegularFamily.comap` along an open embedding, not assumed), plus the affine chart
+`ballChart χ y s` with the exact carrier formula.  The corrected step's geometric input is therefore
+the **model pre-hole list** (centres, radii, doubling conditions), not an arbitrary compact covering.
+This correction is reported for the integrator's decision; the step contract is updated accordingly.
