@@ -70,6 +70,86 @@ theorem center_mem_D (A : AnchoredFlatChartFamily M k ι) (i : ι) :
   rw [norm_zero]
   norm_num
 
+/-- A small coordinate ball around the model centre lies in the closed model disc. -/
+lemma ball_modelCenter_subset_modelDisc (k : ℕ) :
+    Metric.ball ((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)) (1 / 16) ⊆ modelDisc k := by
+  intro z hz
+  have hd : dist z ((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)) < 1 / 16 := by
+    rw [Metric.mem_ball] at hz
+    exact hz
+  rw [Prod.dist_eq] at hd
+  have h1 : dist z.1 1 < 1 / 16 := lt_of_le_of_lt (le_max_left _ _) hd
+  have h2 : dist z.2 (0 : EuclideanSpace ℝ (Fin k)) < 1 / 16 :=
+    lt_of_le_of_lt (le_max_right _ _) hd
+  rw [Real.dist_eq] at h1
+  rw [dist_zero_right] at h2
+  show (z.1 - 1) ^ 2 + ‖z.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+  have h1' : (z.1 - 1) ^ 2 < (1 / 16 : ℝ) ^ 2 := by
+    have hsq : |z.1 - 1| ^ 2 = (z.1 - 1) ^ 2 := sq_abs _
+    nlinarith [h1, abs_nonneg (z.1 - 1), hsq]
+  have h2' : ‖z.2‖ ^ 2 < (1 / 16 : ℝ) ^ 2 := by
+    nlinarith [h2, norm_nonneg z.2]
+  nlinarith
+
+/-- **The original center is an interior point of the derived disc.**  The coordinate of the
+center is the model center `(1,0)`, a small open coordinate ball around it lies in the closed
+model disc, and the center is in the interior of the tube, so the coordinate preimage of that
+ball is an ambient-open neighbourhood of the center inside the derived disc. -/
+theorem center_mem_interior_D (A : AnchoredFlatChartFamily M k ι) (i : ι) :
+    A.p i ∈ interior (A.toChartFamilyData.D i) := by
+  classical
+  set e : ↥(A.T i) ≃ₜ ↥(HalfSpace k) :=
+    halfspaceCoordinateOfChart (A.φ i) (A.hTU i) (A.hT i) (A.hcov i) with he
+  have hpT : A.p i ∈ A.T i := A.center_mem_tube i
+  have hcoord : (e ⟨A.p i, hpT⟩ : ↥(HalfSpace k)) =
+      ⟨((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)), by
+        show (0 : ℝ) ≤ ((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)).1
+        norm_num⟩ := by
+    rw [he]
+    apply Subtype.ext
+    rw [halfspaceCoordinateOfChart_apply]
+    exact A.hcenter i
+  have hpint : A.p i ∈ interior (A.T i) := by
+    rw [mem_interior_of_chart_iff (A.hUopen i) (A.φ i) (A.hTU i) (A.hT i) (A.hcov i)
+      ⟨A.p i, hpT⟩]
+    have hval := congrArg Subtype.val hcoord
+    rw [hval]
+    norm_num
+  let g : ↥(interior (A.T i)) → ℝ × EuclideanSpace ℝ (Fin k) := fun x =>
+    (e ⟨x.1, interior_subset x.2⟩ : ↥(HalfSpace k))
+  have hg : Continuous g := by
+    have h1 : Continuous (fun x : ↥(interior (A.T i)) =>
+        (⟨x.1, interior_subset x.2⟩ : ↥(A.T i))) :=
+      Continuous.subtype_mk continuous_subtype_val (fun x => interior_subset x.2)
+    exact continuous_subtype_val.comp (e.continuous.comp h1)
+  let V : Set ↥(interior (A.T i)) := g ⁻¹' Metric.ball ((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)) (1 / 16)
+  have hVopen : IsOpen V := Metric.isOpen_ball.preimage hg
+  let W : Set M := (fun x : ↥(interior (A.T i)) => (x : M)) '' V
+  have hWopen : IsOpen W := isOpen_interior.isOpenMap_subtype_val V hVopen
+  have hpW : A.p i ∈ W := by
+    refine ⟨⟨A.p i, hpint⟩, ?_, rfl⟩
+    have hsub : (⟨A.p i, interior_subset hpint⟩ : ↥(A.T i)) = ⟨A.p i, hpT⟩ := Subtype.ext rfl
+    have hgp : g ⟨A.p i, hpint⟩ = (1, 0) := by
+      show ((e ⟨A.p i, interior_subset hpint⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) = (1, 0)
+      rw [hsub]
+      exact congrArg Subtype.val hcoord
+    change g ⟨A.p i, hpint⟩ ∈
+      Metric.ball ((1, 0) : ℝ × EuclideanSpace ℝ (Fin k)) (1 / 16)
+    rw [hgp]
+    exact Metric.mem_ball_self (by norm_num : (0 : ℝ) < 1 / 16)
+  have hWD : W ⊆ A.toChartFamilyData.D i := by
+    rintro x ⟨y, hyV, rfl⟩
+    change ∃ hx : (y : M) ∈ A.T i,
+      ((halfspaceCoordinateOfChart (A.φ i) (A.hTU i) (A.hT i) (A.hcov i))
+        ⟨(y : M), hx⟩ : ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k
+    refine ⟨interior_subset y.2, ?_⟩
+    have hgoal : ((e ⟨(y : M), interior_subset y.2⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k :=
+      ball_modelCenter_subset_modelDisc k hyV
+    rwa [he] at hgoal
+  exact mem_interior.mpr ⟨W, hWD, hWopen, hpW⟩
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

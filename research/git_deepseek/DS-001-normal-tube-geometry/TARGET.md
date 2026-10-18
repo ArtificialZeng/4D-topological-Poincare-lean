@@ -62,8 +62,12 @@ body; the anchoring constrains the discs, it does not change the consumer.
   declarations) and author-checked after (547 declarations, standard three axioms).
 * DS-001's L4-a local-finiteness expansion (`exists_locallyFinite_open_superset`) and the
   chart-to-coordinate bridge.
-* **This scope so far**: the anchored structure, `center_mem_tube`, `center_mem_D`, and the
-  consumer bridge `toChartFamilyData` (compiled at the current receipt).
+* **This scope so far**: the anchored structure, `center_mem_tube`, `center_mem_D`,
+  `center_mem_interior_D` (the original center is an **interior point** of the derived disc:
+  the coordinate of the center is `(1,0)`, a small open coordinate ball around it lies in the
+  model disc, and the center is in the interior of the tube, so the coordinate preimage of
+  that ball is an ambient-open neighbourhood inside the disc), and the consumer bridge
+  `toChartFamilyData` (compiled at the current receipt).
 
 **(b) Pending, owned by the other workers (do not duplicate here).**
 
@@ -98,12 +102,11 @@ a closed noncompact half-space tube.
 
 ## 3. Honest status and next steps
 
-* Compiled in this scope: the anchored structure and the center-in-tube / center-in-disc
-  lemmas; `toChartFamilyData`.
-* Not proved here: `p i ∈ interior (D i)` (next: the coordinate preimage of a small open
-  coordinate ball is open in `M` because the center is in the interior of the tube); the
-  relative finite tube-extension lemma; the countable assembly; the actual 4-manifold
-  inhabitant.
+* Compiled in this scope: the anchored structure, `center_mem_tube`, `center_mem_D`,
+  `center_mem_interior_D` (so the original centers are interior points of the derived discs,
+  Codex's check 1 satisfied at the disc level), and `toChartFamilyData`.
+* Not proved here: the relative finite tube-extension lemma; the countable compatible
+  assembly; the actual 4-manifold inhabitant.
 * The imported snapshot is author-checked pending independent review; this scope's new
   declarations are author-checked only until a peer checks them.
 * No claim of integration acceptance, of the global tube producer, or of the original
