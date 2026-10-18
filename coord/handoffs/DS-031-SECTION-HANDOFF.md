@@ -50,3 +50,24 @@ this turn's budget.
 No `KanComplex`, no full `ModelCategory`, no supplied inverse, no desired homotopy premise.  The
 `I.rlp f` hypothesis remains an explicit geometric obligation of the downstream disk restriction.
 Not S2, not Freedman.  No all-owned census was run.
+
+## Compile 5: the cylinder API probe
+
+Confirmed available in the pinned Mathlib: `SSet.ι₀`, `SSet.ι₁ : X ⟶ X ⊗ Δ[1]`,
+`SSet.ι₀_fst : SSet.ι₀ ≫ fst X Δ[1] = 𝟙 X` (and the `ι₁_fst` dual), and
+`CategoryTheory.Limits.coprod.desc`; `SSet.Homotopy.mk` does not exist (the structure's anonymous
+constructor is used, as in the whisker lemmas).
+
+So the two open points are precisely:
+
+1. the endpoint-union morphism `CategoryTheory.Limits.coprod.desc SSet.ι₀ SSet.ι₁ :
+   X ⊔ X ⟶ X ⊗ Δ[1]`, whose `Mono` instance is **not** supplied by the pinned API and must be
+   built (the two endpoint subcomplexes of the cylinder are disjoint, so the desc is injective, but
+   that is not a one-line instance); or the subcomplex-union route the guidance suggests, if its
+   sup/pushout API exists;
+2. once that `Mono` is in place, `hasLift_of_mono` at that `i` and the `CommSq` with top
+   `[f ≫ r, 𝟙 X]` and bottom `fst X Δ[1] ≫ f` (commutativity from `ι₀_fst`/`ι₁_fst` and
+   `r ≫ f = 𝟙 Y`) gives the diagonal, hence the `SSet.Homotopy (f ≫ r) (𝟙 X)` datum.
+
+Compile attempts used this turn: 5 of 8.  No all-owned or actual-loader census was run; only the
+three new terminal axiom queries above were recorded.
