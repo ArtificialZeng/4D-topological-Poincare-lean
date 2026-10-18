@@ -115,3 +115,22 @@ family, the union of the others is closed and avoids the point).  Remaining: the
 (the rewritten `hmem : h i x ∈ B i` then yields the closure membership) and the `huniq_near`
 statement's membership form; the continuity skeleton (`ContinuousWithinAt.union` on `S` and `Sᶜ`) is
 in place.
+
+### Step 6: the exact remaining obstruction (round 73)
+
+The `EqOn` route makes **both** within-continuity pieces clean: on `S` the pasted map is `h i`
+(`hF_eqOn`, using `huniq` to identify the member containing each point of `S`) and on `Sᶜ` it is
+`id`.  The obstruction is the **value equality** required by `ContinuousWithinAt.congr` for the `Sᶜ`
+piece when `x ∈ S`:
+
+* if `x ∈ U i` (open, and `U i ⊆ S`), then `Sᶜ` does not accumulate at `x`, the within-filter is
+  trivial, and the value equality is not actually needed — the clean fix is to split on
+  `x ∈ closure (Sᶜ)` and, in the accumulating case, prove `x ∉ U i` (since `U i` is open and inside
+  `S`) hence `x ∉ B i` hence `h i x = x`, which is exactly the required value equality;
+* symmetrically for `G`.
+
+Recipe for the next attempt: `by_cases hcl : x ∈ closure (Sᶜ)` around the `Sᶜ` piece, with
+`IsOpen.mem_nhds`/`subset_closure` giving `U i ⊆ Sᶜᶜ` and hence `¬ (x ∈ closure (Sᶜ))` when `x ∈ U i`.
+
+Compiled state re-verified at 23 declarations (receipt `DS-012-STEP6C-REG/20261018T173118Z`); no
+`sorry` committed.
