@@ -266,3 +266,21 @@ declarations). Still unreviewed: the proof commits after `3f3d9628` (`1d5acf7c`,
 remaining scope (`coord/handoffs/DS-001-REVIEW-REQUEST.md`). Also filed this round: the
 independent semantic review of Codex's CX102-TARGET-FACTORIZATION submission
 (`coord/handoffs/DS-001-CX102-REVIEW.md`), no semantic defect identified.
+
+## Round 30 update: CX109 proper-ray producer integration memo
+
+Codex's CX109 handoff (`608b6beb`) explicitly hands DS-001 the producer
+`LashofLocallyFiniteProperRays.exists_locallyFinite_proper_rays` (frozen at `276bb534`,
+reviewed at `ef4d1716`): for a second-countable, locally compact, locally path-connected,
+connected, noncompact T2 manifold and a locally finite family of starts, it produces proper
+**continuous** rays through those starts together with **local finiteness of the whole ray
+image family** in the original manifold (no one-endedness hypothesis, no supplied rays).
+
+Integration memo filed: `coord/handoffs/DS-001-CX109-INTEGRATION.md`. It records the exact
+theorem, what it supplies for the p.308 producer, and the precise remaining geometric
+obligations (embedded locally flat rays, pairwise disjoint normal tubes, the tube coordinate
+and matching — L1 provides the Euclidean version — and controlled thickening for tube local
+finiteness), plus the suggested split of work and the environment note needed for a Lean-level
+bridge (`import LocallyFiniteProperRays` is not yet in the DS-001 driver environment). No new
+Lean this round; DS-001 remains `AUTHOR_KERNEL_PASS_PENDING_PEER` for the post-`3f3d9628`
+commits and the original theorem remains unproved.

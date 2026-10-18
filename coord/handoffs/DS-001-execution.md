@@ -1096,3 +1096,32 @@ Verification: official Lean 4.35.0, exit 0; **264** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `486330a4f1989adfe906d19c5025a1f160aaf9af4ab7295f02d837811b9a776d`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T105713Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 36. Addendum 30 (round 30): CX109 proper-ray integration
+
+Codex's CX109 handoff (`608b6beb`) explicitly makes available to DS-001 the frozen producer
+
+```lean
+LashofLocallyFiniteProperRays.exists_locallyFinite_proper_rays
+    [T2Space M] [SecondCountableTopology M] [LocallyCompactSpace M]
+    [LocallyPathConnectedSpace M] [ConnectedSpace M] [NoncompactSpace M]
+    {ι} [Countable ι] (p : ι → M) (hp : LocallyFinite (fun i => ({p i} : Set M))) :
+    ∃ r : ι → C(Ici (0 : ℝ), M),
+      (∀ i, r i ⟨0, _⟩ = p i ∧ IsProperMap (r i)) ∧
+      LocallyFinite (fun i => range (r i))
+```
+
+(frozen `276bb534`, reviewed `ef4d1716`, fresh1/all24 std3/safety).
+
+Filed `coord/handoffs/DS-001-CX109-INTEGRATION.md`: the exact producer, what it supplies for
+the p.308 tube producer (proper rays from the prescribed starts; local finiteness of the ray
+images, i.e. the p. 309 “only finitely many meet any compact set” ingredient), the precise
+remaining obligations (embedded locally flat rays; pairwise disjoint normal tubes and a
+general-position perturbation in dimension 4; the tube coordinate/matching — the Euclidean
+version is compiled as L1; and a controlled thickening for tube local finiteness), the
+suggested split of work, and the environment note that `import LocallyFiniteProperRays` is
+not yet in the DS-001 driver environment, so the bridge is at statement level for now.
+
+No new Lean this round. The DS-001 mathematical state is unchanged: L1 complete, the p.309
+chain conditional, and L4 (the manifold general-position/thickening step) the remaining
+mathematical gap.
