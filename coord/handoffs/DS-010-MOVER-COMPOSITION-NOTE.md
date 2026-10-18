@@ -62,3 +62,20 @@ step 2/3 can arrange because the `w i` are chosen fresh and inside `ball 0 R`.
 Input 1 is author-complete awaiting ingestion/review; input 2 is accepted.  This note claims **no**
 proof of the compression (it is the registered `CX-ORIGINAL-CENTER-COMPRESSION` producer) — it only
 records that the two accepted/submitted interfaces fit, with the exact statements.
+
+## Hypothesis-satisfiability check (round 25)
+
+Against the mover's literal hypotheses, the composition's step 2/3 can always arrange them:
+
+* `F` finite: the coordinates of the centres already in `E` plus the anchor's coordinate — finite;
+* `a i = u.symm (b i)` and `w i = u.symm (e i)` are in `ball 0 R \ F` for `R` large enough and the
+  `e i` chosen **fresh**: since `E` is nonempty open and `a₀ ∈ E ∩ range u` (the cell is built
+  through `a₀`), the set `u.symm (E ∩ range u)` is a nonempty open subset of E4, so it contains
+  infinitely many points; pick distinct `e i` there, avoiding `F`'s coordinates and the `a j`;
+* `hfresh : ∀ i j, a i ≠ b j`: arranged by the freshness choice (and `a i ∈ F` only for centres
+  already in `E`, which are not moved);
+* injectivity of `a`, `b`: the centres are distinct (injective `b`), and fresh choices keep `b`
+  injective.
+
+So the mover applies verbatim; only the freshness selection and a suitable `R` are needed, both
+elementary.  (Still no claim of the compression's proof — that producer is registered to Codex.)
