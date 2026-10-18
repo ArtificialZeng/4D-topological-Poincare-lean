@@ -189,3 +189,14 @@ omitting the union of both discs. 168 owned declarations, standard three axioms,
 `.../20261018T103515Z/`. The remaining mathematical input is the *general* multi-tube p.308
 construction in a 4-manifold (not the Euclidean slab model). New results remain
 `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 18 update: homeomorphism invariance of the tube datum
+
+`TubeFamilyData.mapHomeomorph` transports a tube datum along a homeomorphism
+`c : M ≃ₜ N` (basic family fields via `tubeFamilyBasicTransport`, coordinates via
+`homeomorphImageSubtype` composed with the original coordinates, disc/interior/frontier
+matching by element chase and `Homeomorph.image_interior`/`image_frontier`). This is a
+producer-side tool (models can be moved between homeomorphic spaces) and confirms topological
+invariance of the contract. 179 owned declarations, standard three axioms, receipt
+`.../20261018T103733Z/`. The remaining mathematical input is still the general multi-tube
+p.308 construction in a 4-manifold. New results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.

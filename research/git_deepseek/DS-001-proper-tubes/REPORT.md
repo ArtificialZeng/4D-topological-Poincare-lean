@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Homeomorphism invariance of the tube datum (commit `PLACEHOLDER4`).** `TubeFamilyData.mapHomeomorph`
+transports a tube datum along a homeomorphism `c : M ≃ₜ N`: closedness, pairwise disjointness,
+local finiteness (the non-trivial part), disc containment, the conjugated tube coordinates
+`e i ∘ c.symm`, disc matching, interior matching (via `Homeomorph.image_interior`) and the
+frontier collar (via `Homeomorph.image_frontier`) all transport. This is a producer-side tool:
+a tube model built in one space (e.g. `ℝ × ℝ^k`) can be moved to any homeomorphic space, and
+it confirms the contract is topological-invariant. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103733Z/` (179 owned declarations, same axiom
+result).
+
 **Two-tube inhabitant and instance (commit `2ffcb1c0`).** `twoSlabTubeData` is a compiled
 two-tube inhabitant of `TubeFamilyData` in `ℝ × ℝ^k`: the disjoint closed tubes
 `{p.1 ≤ 0}` and `{p.1 ≥ 1}`, with the flipping and shifted half-space coordinates, genuine

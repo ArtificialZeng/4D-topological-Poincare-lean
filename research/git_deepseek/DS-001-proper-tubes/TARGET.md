@@ -359,7 +359,9 @@ interface. The two-tube compiled inhabitant `twoSlabTubeData` and its instance
 `twoSlab_p309_instance` are now proved (disjoint slabs `{s ≤ 0}`, `{s ≥ 1}` with both
 coordinates and genuine discs). Mathlib already supplies
 `LocallyFinite.finite_nonempty_inter_compact` for the “finitely many tubes meet a compact
-set” step. What remains is the *general* multi-tube p. 308 construction in a 4-manifold.
+set” step. What remains is the *general* multi-tube p. 308 construction in a 4-manifold. The datum is
+homeomorphism-invariant (`TubeFamilyData.mapHomeomorph`), so a model construction can be
+transported to any homeomorphic ambient space.
 
 ## 6. Interface rules for the next implementer
 

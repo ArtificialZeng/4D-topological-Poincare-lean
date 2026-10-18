@@ -1972,6 +1972,143 @@ theorem twoSlab_p309_instance (k : ℕ) :
   rw [hunion] at hmiss
   exact ⟨Ψ, h0, hemb', hmiss⟩
 
+/-- A homeomorphism restricts to a homeomorphism of the image of a set. -/
+noncomputable def homeomorphImageSubtype
+    {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    (c : M ≃ₜ N) (T : Set M) : ↥(c '' T) ≃ₜ ↥T :=
+  c.symm.subtype (by
+    intro y
+    constructor
+    · rintro ⟨x, hxT, rfl⟩
+      simpa using hxT
+    · intro hy
+      exact ⟨c.symm y, hy, c.apply_symm_apply y⟩)
+
+/-- Transporting the basic closed/disjoint/locally-finite/disc-containment data along a
+homeomorphism. -/
+theorem tubeFamilyBasicTransport
+    {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    {ι : Type*} (c : M ≃ₜ N) (T D : ι → Set M)
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T)
+    (hDsub : ∀ i, D i ⊆ T i) :
+    (∀ i, IsClosed (c '' T i)) ∧
+    (∀ i j, i ≠ j → Disjoint (c '' T i) (c '' T j)) ∧
+    LocallyFinite (fun i => c '' T i) ∧
+    (∀ i, c '' D i ⊆ c '' T i) := by
+  refine ⟨fun i => c.isClosedMap _ (hclosed i), ?_, ?_, fun i => Set.image_mono (hDsub i)⟩
+  · intro i j hij
+    rw [Set.disjoint_left]
+    rintro y ⟨x, hxi, hxy⟩ ⟨x', hxj, hx'y⟩
+    have hxx' : x = x' := c.injective (hxy.trans hx'y.symm)
+    subst hxx'
+    exact (Set.disjoint_left.mp (hdisj i j hij)) hxi hxj
+  · intro y
+    obtain ⟨U, hUmem, hUfin⟩ := hlf (c.symm y)
+    refine ⟨c '' U, ?_, ?_⟩
+    · -- c '' U ∈ 𝓝 y
+      have h : c '' U ∈ 𝓝 (c (c.symm y)) := c.isOpenMap.image_mem_nhds hUmem
+      simpa [c.apply_symm_apply y] using h
+    · -- finiteness transfers
+      have hset : {i | (c '' T i ∩ c '' U).Nonempty} = {i | (T i ∩ U).Nonempty} := by
+        ext i
+        simp only [Set.mem_setOf_eq]
+        have himg : c '' (T i ∩ U) = c '' T i ∩ c '' U := Set.image_inter c.injective
+        rw [← himg]
+        exact Set.image_nonempty
+      rw [hset]
+      exact hUfin
+
+/-- **Homeomorphism invariance of the tube datum.**  Transporting a `TubeFamilyData` along a
+homeomorphism produces a `TubeFamilyData` on the target, with the same discs (image-wise) and
+the conjugated tube coordinates. -/
+noncomputable def TubeFamilyData.mapHomeomorph
+    {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    {k : ℕ} {ι : Type*} (data : TubeFamilyData M k ι) (c : M ≃ₜ N) :
+    TubeFamilyData N k ι where
+  T := fun i => c '' data.T i
+  D := fun i => c '' data.D i
+  hclosed := (tubeFamilyBasicTransport c data.T data.D data.hclosed data.hdisj data.hlf
+    data.hDsub).1
+  hdisj := (tubeFamilyBasicTransport c data.T data.D data.hclosed data.hdisj data.hlf
+    data.hDsub).2.1
+  hlf := (tubeFamilyBasicTransport c data.T data.D data.hclosed data.hdisj data.hlf
+    data.hDsub).2.2.1
+  hDsub := (tubeFamilyBasicTransport c data.T data.D data.hclosed data.hdisj data.hlf
+    data.hDsub).2.2.2
+  e := fun i => (homeomorphImageSubtype c (data.T i)).trans (data.e i)
+  hdisc := by
+    intro i
+    have hset : ((fun y : ↥(c '' data.T i) =>
+        ((homeomorphImageSubtype c (data.T i)).trans (data.e i)) y) ''
+          (Subtype.val ⁻¹' (c '' data.D i))) =
+        ((fun x : ↥(data.T i) => data.e i x) '' (Subtype.val ⁻¹' (data.D i))) := by
+      ext q
+      constructor
+      · rintro ⟨w, hw, rfl⟩
+        rcases hw with ⟨x, hxD, hxw⟩
+        refine ⟨⟨x, data.hDsub i hxD⟩, hxD, ?_⟩
+        have hsub : (homeomorphImageSubtype c (data.T i)) w = ⟨x, data.hDsub i hxD⟩ := by
+          apply Subtype.ext
+          show c.symm (w : N) = x
+          rw [← hxw, c.symm_apply_apply]
+        change data.e i ⟨x, data.hDsub i hxD⟩ =
+          data.e i ((homeomorphImageSubtype c (data.T i)) w)
+        rw [hsub]
+      · rintro ⟨x, hxD, rfl⟩
+        refine ⟨⟨c x, ⟨x, data.hDsub i hxD, rfl⟩⟩, ⟨x, hxD, rfl⟩, ?_⟩
+        change data.e i ((homeomorphImageSubtype c (data.T i))
+          ⟨c x, ⟨x, data.hDsub i hxD, rfl⟩⟩) = data.e i x
+        congr 1
+        apply Subtype.ext
+        show c.symm (c x) = x
+        exact c.symm_apply_apply x
+    rw [hset]
+    exact data.hdisc i
+  hint := by
+    intro i y
+    have hInt : interior (c '' data.T i) = c '' interior (data.T i) :=
+      (c.image_interior (data.T i)).symm
+    have hmem : (y : N) ∈ interior (c '' data.T i) ↔
+        (c.symm (y : N)) ∈ interior (data.T i) := by
+      rw [hInt]
+      constructor
+      · rintro ⟨z, hz, hzy⟩
+        rwa [← hzy, c.symm_apply_apply]
+      · intro hz
+        exact ⟨c.symm y, hz, c.apply_symm_apply y⟩
+    rw [hmem]
+    let z : ↥(data.T i) := ⟨c.symm (y : N), by
+      rcases y.2 with ⟨x, hxT, hxy⟩
+      rw [← hxy, c.symm_apply_apply]
+      exact hxT⟩
+    have hzval : ((homeomorphImageSubtype c (data.T i)) y) = z := by
+      apply Subtype.ext
+      rfl
+    change (c.symm (y : N) ∈ interior (data.T i)) ↔
+      (((data.e i ((homeomorphImageSubtype c (data.T i)) y) : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 > 0)
+    rw [hzval]
+    exact data.hint i z
+  hfront := by
+    intro i y hy
+    have hFront : frontier (c '' data.T i) = c '' frontier (data.T i) :=
+      (c.image_frontier (data.T i)).symm
+    rw [hFront] at hy
+    rcases hy with ⟨z, hz, hzy⟩
+    have hzT : z ∈ data.T i := by
+      have hcl : z ∈ closure (data.T i) := frontier_subset_closure hz
+      rwa [(data.hclosed i).closure_eq] at hcl
+    let z' : ↥(data.T i) := ⟨z, hzT⟩
+    have hyval : ((homeomorphImageSubtype c (data.T i)) y : M) = z := by
+      show c.symm (y : N) = z
+      rw [← hzy, c.symm_apply_apply]
+    change (((data.e i ((homeomorphImageSubtype c (data.T i)) y) : ↥(HalfSpace k)) :
+      ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
+    rw [show ((homeomorphImageSubtype c (data.T i)) y) = z' from Subtype.ext hyval]
+    exact data.hfront i z' hz
+
 end Conjugation
 
 end LashofTubeAssembly
