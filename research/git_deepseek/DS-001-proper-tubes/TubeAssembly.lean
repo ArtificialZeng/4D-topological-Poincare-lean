@@ -1321,6 +1321,24 @@ lemma isOpen_subtypeVal_image_of_subset_open
   rw [himg]
   exact hW.inter hO
 
+/-- The `e`-image of an open subset of the tube, coerced to the ambient product, is open:
+it is contained in the ambient-open set `{p | 0 < p.1}` (by `InteriorMatching`). -/
+lemma isOpen_image_e_of_isOpen
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (hint : InteriorMatching e)
+    {S : Set M} (hS : IsOpen S) (hSint : S ⊆ interior T) :
+    IsOpen (Subtype.val '' (e '' (Subtype.val ⁻¹' S))) := by
+  have hpre : IsOpen (Subtype.val ⁻¹' S : Set T) := hS.preimage continuous_subtype_val
+  have heimg : IsOpen (e '' (Subtype.val ⁻¹' S)) := e.isOpenMap _ hpre
+  have hO : IsOpen {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1} :=
+    isOpen_lt continuous_const continuous_fst
+  refine isOpen_subtypeVal_image_of_subset_open (T := HalfSpace k)
+    (O := {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1}) hO
+    (fun p hp => show (0 : ℝ) ≤ p.1 from le_of_lt hp) heimg ?_
+  rintro p ⟨y, hyS, rfl⟩
+  exact (hint y).mp (hSint hyS)
+
 end Conjugation
 
 end LashofTubeAssembly

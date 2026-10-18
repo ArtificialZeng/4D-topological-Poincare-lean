@@ -575,11 +575,17 @@ says that if `A` is open in a subspace `T` and `A ⊆ T ∩ O` for an ambient op
 the ambient coercion of `A` is open. This is the tool that turns “open in `T` and contained in
 `interior T`” into “open in `M`”. Receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
-result). What remains for the open embedding is the interior open-map itself: the conjugate
-of `Φ t` on `interior T` is open, which requires the model push restricted to `↥H` to be an
-open map. That is true for the axial compression but is a property of the model input, not
-derivable from `hΦmap` alone; it must be proved for the concrete `pushφ` or taken as an
-explicit model-input property.
+result).
+
+**Correction to the previous paragraph's gap.** The `H`-restriction of `Φ t` is *not* needed:
+the `e`-image `E` of an open `S ⊆ interior T` is not merely open in `↥H`, it is **ambient
+open**, because it is contained in the ambient-open `{p | 0 < p.1}` and the helper converts
+“open in `↥H` and contained in an ambient open subset of `H`” into ambient openness. Hence
+`Φ t '' E` is ambient open directly from `hΦemb`, without asking `Φ_H` to be open. This is
+proved as `isOpen_image_e_of_isOpen` (89 owned declarations, receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102339Z/`). What remains for the open embedding
+is only the element chase identifying the resulting ambient-open set with
+`tubePush e Φ hΦmap t '' S`.
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation

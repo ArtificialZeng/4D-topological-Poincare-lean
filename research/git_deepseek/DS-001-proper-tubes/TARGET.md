@@ -240,9 +240,10 @@ continuity. `tubePush_mapsTo_interior` proves interior preservation from the mat
 predicate `InteriorMatching e` and `Φ t (interior H) ⊆ interior H`. The frontier local-identity is proved as
 `tubePush_eventuallyEq_id_of_frontier`, and `isOpen_subtypeVal_image_of_subset_open` is the
 subspace-to-ambient openness tool. The only remaining piece is the local-homeomorphism/
-open-embedding step: the conjugate of `Φ t` on `interior T` is open, which needs the model
-push restricted to `↥H` to be an open map (true for the axial compression; a model-input
-property, not derivable from `hΦmap` alone).
+open-embedding step: the conjugate of `Φ t` on `interior T` is open. The `e`-image of an open
+`S ⊆ interior T` is ambient-open (`isOpen_image_e_of_isOpen`), so no `↥H`-restriction
+openness is needed; only the element chase identifying the image with
+`tubePush e Φ hΦmap t '' S` remains.
 
 ---
 
