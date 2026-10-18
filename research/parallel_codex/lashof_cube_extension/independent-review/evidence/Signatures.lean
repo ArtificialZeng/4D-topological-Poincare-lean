@@ -1,0 +1,14 @@
+import CubeExtensionProperty
+import NormalizedProductExtension
+import CubeProductExtension
+import CubeExtension
+import TheoremC
+
+#check @LashofCubeExtension.ExtensionProperty
+#check @LashofCubeExtension.extensionProperty_of_subsingleton
+#check @LashofCubeExtension.ExtensionProperty.transport
+#check @LashofCubeExtension.exists_normalized_product_extension
+#check @LashofCubeExtension.ExtensionProperty.prod_unitInterval
+#check @LashofCubeExtension.cubical_extension
+#check @LashofCubeExtension.cubicalExtensionInput
+#check @LashofCubeExtension.theoremCOpenEuclidean

@@ -1,0 +1,4 @@
+import ClearedBoundaryTransfer
+
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_stationary_chart_of_boundary_agreement
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_boundaryData_and_move_of_family_clearing

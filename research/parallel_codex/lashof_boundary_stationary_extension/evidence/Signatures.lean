@@ -1,0 +1,5 @@
+import UniformLocalTimeRelativeSupport
+import BoundaryStationaryLocalExtension
+
+#check @LashofUniformLocalTime.exists_uniform_local_time_extension_relative_support
+#check @LashofBoundaryStationary.exists_boundary_stationary_local_extension

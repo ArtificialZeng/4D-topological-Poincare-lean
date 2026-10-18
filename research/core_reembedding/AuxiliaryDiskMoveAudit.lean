@@ -1,0 +1,11 @@
+import ActualAuxiliaryDiskMove
+#print axioms Poincare4D.CoreReembedding.AuxiliaryDiskFingerMove.initialFrame_eq_actual
+#print axioms Poincare4D.CoreReembedding.AuxiliaryDiskFingerMove.initialFrame_injective
+#print axioms Poincare4D.CoreReembedding.AuxiliaryDiskFingerMove.meets_disk_iff
+#print axioms Poincare4D.CoreReembedding.AuxiliaryDiskFingerMove.follows_exitArc
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.isClosedEmbedding_disk
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.old_outer_disjoint
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.whole_intersection_iff
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.initial_intersection_iff
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.final_disjoint
+#print axioms Poincare4D.CoreReembedding.ActualAuxiliaryDiskMove.follows_exitArc

@@ -1,0 +1,3 @@
+import ActualUnitDiskClearing
+#print axioms Poincare4D.CoreReembedding.CleanDiskExitArc.exists_clean_disk_source_strip
+#print axioms Poincare4D.CoreReembedding.ActualUnitDiskClearing.exists_actual_unit_disk_clearing

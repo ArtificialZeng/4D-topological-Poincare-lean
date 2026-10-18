@@ -1,0 +1,29 @@
+# Independent review of general finite whole-map nullity
+
+PASS for the actual finite quotient and the actual variable-count child attachment. Root read all five complete frozen sources, independently of their author, and changed no proof. `semantic-read-hashes.json` exactly matches the final author freeze and the independently checked live sources.
+
+## Independent kernel evidence
+
+All five entire sources freshly compiled on official Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, with exit 0 and empty diagnostics. All 62 named public declarations (17 + 9 + 24 + 11 + 1, including instances) were queried. Only `propext`, `Classical.choice`, and `Quot.sound` occur. The declaration scan strips leading whitespace. No forbidden proof placeholders or unresolved imports were found.
+
+The actual recursively imported source closure contains 5140 files. Including project/package configurations, 5173 hashes were unchanged before and after the run. This review's own fresh objects precede only the canonical/official package paths; no author research objects are used. The exact commands, complete logs, query inventory and hashes are in `evidence/verification.json` and adjacent evidence files. The author gate was separately checked to pass with the exact same frozen sources and 62 public queries.
+
+## Whole-source semantic checks
+
+`FiniteIntervalCollapse` defines a literal real map collapsing the last segment `[4n-1,4n+1]`: below it the map is identity, above it the map subtracts two, and on it the map is constant. Its full fiber implication follows by real-order case distinctions. The recursive collapse composes this map with the earlier collapse. Every earlier segment lies strictly below the new left endpoint. This proves both constancy on each original segment and the converse: equal collapsed coordinates come only from equal points or from the same actual closed loop segment. The recursion does not accidentally identify different bridges or shifted earlier segments.
+
+`CollapsedIntervalQuotient` restricts that continuous real map to the entire actual source interval, retaining both outer tails. Its map onto its actual range is a genuine quotient map by compactness of the source, Hausdorffness of the real range and surjectivity. The range is nonempty and connected as a continuous image of the actual interval; in the real line this implies convexity, so it has a proved contraction. No desired graph contraction or preassigned image interval is supplied. Both centers of each original pair lie in their actual segment, so the collapse also genuinely descends to the already constructed pair quotient.
+
+`FiniteLoopMotion` uses the finite closed cover indexed by `Option (Fin n)`. The `none` piece contains all bridges, all endpoints and both outer tails; each `some k` piece is the entire actual closed loop segment. These pieces cover every source point. Different loop segments are disjoint, with their separation derived from the explicit coordinates.
+
+Each actual circle nullhomotopy gives an endpoint-fixed path homotopy, using the existing free-circle/path-nullity equivalence. It is not pasted as though an arbitrary free homotopy fixed its basepoint. On each loop segment the actual interval parameter has the proved inverse equation. On the bridge piece the original map is kept fixed. At each left join the contraction's source is the original value; at each right join its target equals the original value by the actual pair identification. Hence the closed-cover pasting proves joint continuity in time and the whole source interval. The two original centers in every pair have exactly the same value at every time. Time zero recovers the original map on both kinds of pieces, and time one is constant on each entire loop segment.
+
+`FinitePinchedNullity` descends the joint motion through the original pair quotient, using the actual product-quotient continuity theorem. At time one, the complete fiber theorem for the real collapse implies that the final map factors through the actual collapsed real range. The quotient lift gives a continuous factor, including all bridge and tail points; its composite agrees with time one on every quotient representative. Contracting this real range and composing homotopies proves whole-map nullity. This proof never infers map nullity merely from a vanishing fundamental-group homomorphism.
+
+At `n=0` there are no loop pieces or generator assumptions, the bridge piece is the whole original interval, and the collapse is identity. The real range is still nonempty and contractible, so the proof covers the zero case without an invented index. The target is an arbitrary topological space; no Hausdorff, connectivity, CW or contractibility premise is added.
+
+`FiniteKinkChildrenNullhomotopy` applies the generic theorem to the actual parent inclusion precomposed with the inverse of the proved whole-parent/pinched-interval homotopy equivalence. The whole-circle factorization identifies its circle composites with the actual canonical parent circles. Their nullhomotopies have already been proved from the actual independently sized child core disks. Finally the actual inverse-composite homotopy is used in the correct direction to recover the original whole parent inclusion. There is no supplied circle-nullity or group-generation premise in this terminal consumer.
+
+## Scope
+
+The terminal `Poincare4D.FiniteKinkActualChildren.parentInclusion_nullhomotopic` proves whole-map nullity for every actual finite parent count, each independently chosen child count and every individual sign. It does not assert that the attachment target is simply connected, contractible, a standard handlebody, or equipped with a proved manifold atlas. Preferred zero framing, general Casson standardness, ambient insertion, and the original four-dimensional Poincaré endpoint are not proved by this batch.

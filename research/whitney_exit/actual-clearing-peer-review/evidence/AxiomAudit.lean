@@ -1,0 +1,10 @@
+import ActualBandExit
+import HalfDiskActualPosition
+import SingleDiskClearing
+import HalfDiskActualClearing
+import HalfDiskWeakWhitneyMove
+#print axioms Poincare4D.WhitneyExit.exists_actual_band_exit
+#print axioms Poincare4D.WhitneyExit.exists_halfDisk_actual_position
+#print axioms Poincare4D.WhitneyExit.SingleDiskClearing.exists_single_disk_clearing
+#print axioms Poincare4D.WhitneyExit.exists_halfDisk_actual_clearing
+#print axioms Poincare4D.WhitneyExit.exists_halfDisk_weak_whitney_move

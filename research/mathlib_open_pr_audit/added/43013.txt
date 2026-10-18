@@ -1,0 +1,34 @@
+0001: diff --git a/Mathlib/Geometry/Manifold/Immersion.lean b/Mathlib/Geometry/Manifold/Immersion.lean
+0009: * `Diffeomorph.isImmersion`: a diffeomorphism (between the same model with corners) is an immersion
+0025: /-- A diffeomorphism for the same model with corners is an immersion (with trivial complement). -/
+0026: -- This also holds for local diffeomorphisms (with a more cumbersome proof),
+0027: -- and for arbitrary diffeomorphisms under mild additional hypotheses.
+0028: lemma _root_.Diffeomorph.isImmersionOfComplement
+0029:     {N' : Type*} [TopologicalSpace N'] [ChartedSpace G N'] [IsManifold J n N] [IsManifold J n N']
+0030:     (Φ : Diffeomorph J J N N' n) :
+0031:     IsImmersionOfComplement Unit J J n Φ := by
+0032:   suffices IsImmersionOfComplement Unit J J n (Φ ∘ id) from this.congr (by simp)
+0033:   exact fun x ↦ IsImmersionAtOfComplement.comp_diffeomorph (IsImmersionOfComplement.id x) _
+0034: 
+0042: /-- A diffeomorphism for the same model with corners is an immersion. -/
+0043: -- This also holds for local diffeomorphisms (with a more cumbersome proof),
+0044: -- and for arbitrary diffeomorphisms under mild additional hypotheses.
+0045: lemma _root_.Diffeomorph.isImmersion
+0046:     {N' : Type*} [TopologicalSpace N'] [ChartedSpace G N'] [IsManifold J n N] [IsManifold J n N']
+0047:     (Φ : Diffeomorph J J N N' n) : IsImmersion J J n Φ :=
+0048:     Φ.isImmersionOfComplement.isImmersion
+0049: 
+0053: diff --git a/Mathlib/Geometry/Manifold/SmoothEmbedding.lean b/Mathlib/Geometry/Manifold/SmoothEmbedding.lean
+0061: * `Diffeomorph.isSmoothEmbedding`: a diffeomorphism for the same model with corners is a smooth
+0062:   embedding
+0072: * generalize `Diffeomorph.isSmoothEmbedding` to different models,
+0073:   under good conditions (so we can use `IsDiffImmersionAt`)
+0074: * `IsLocalDiffeomorph.isSmoothEmbedding`: an injective local diffeomorphism is a smooth embedding
+0082: /-- A diffeomorphism for the same model with corners is a smooth embedding. -/
+0083: -- This also holds for injective local diffeomorphisms (with a more cumbersome proof),
+0084: -- and for arbitrary diffeomorphisms under mild additional hypotheses.
+0085: lemma _root_.Diffeomorph.isSmoothEmbedding
+0086:     {N' : Type*} [TopologicalSpace N'] [ChartedSpace G N'] [IsManifold J n N] [IsManifold J n N']
+0087:     (Φ : Diffeomorph J J N N' n) : IsSmoothEmbedding J J n Φ :=
+0088:   ⟨Φ.isImmersion, Φ.toHomeomorph.isEmbedding⟩
+0089: 

@@ -1,0 +1,4 @@
+import ActualArcDiskClearing
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.exists_auxiliary_disk_window
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.exists_whole_move_in_clean_chart
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.exists_actual_clean_disk_move

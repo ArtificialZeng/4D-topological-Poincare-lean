@@ -1,0 +1,11 @@
+# Independent review: actual spatial chart and original tube comparison
+
+FINAL PASS. Root read the complete frozen source and author REPORT and the consumed actual spatial, radial and original tube formulas. Source SHA8d79d74c41530322759914b0a2083d95733d4f8d81c4a27778921790b7138697,13public declarations. No author source or canonical/configuration source was edited.
+
+The two distinct long-radius formulas are proved equal by genuine rational algebra, with the denominator proved nonzero from the actual radial source and roof positivity. The pointwise chart comparison unfolds the literal whole spatial formula and retains the full true r/L, signed phase and original Re/Im disk parameters. Actual spatial source membership yields the positive offset required by the already checked original sphereTube formula. Both Boolean end labels, both signs and all points of the closed normal disk are present; equality with the original tube is a conclusion, not a hypothesis.
+
+At time0, gamma is the actual pure imaginary height, making seamA=1 and seamY the existing attachment height. The original closed-disk lateral source supplies strict height margin even at the edge. Continuity of the time path and openness of the actual source yield eventual source membership. Jointly with the continuous positive offset, the slope continuous at its nonzero denominator and the time bound, this yields all endpoint conditions. The metric neighborhood basis supplies an actual eta>0; nonnegative unit-interval time has distance from0 equal to itself, giving the final sphereTube equality on that interval. The interval depends on the original disk parameter and is not claimed uniform across w.
+
+Independent fresh compilation used a new peer object only, not author objects. Whole source zero diagnostics/warnings; all13 public declarations queried, only propext/Classical.choice/Quot.sound.5055 actual header sources and5093 tracked hashes stable; freeze matches, forbidden/unresolved0. Author PASS and source hash were required before starting. Full evidence is evidence/verification.json and its command/environment, object/source hashes and logs.
+
+No correction requested. This is actual near-end tube comparison; whole-union neighborhood membership, local flatness, bicollar and framing remain later consumers.

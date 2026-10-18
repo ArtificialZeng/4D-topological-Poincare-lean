@@ -1,0 +1,11 @@
+# Mathematical read of the singular Whitney consumers
+
+Read in full: `SingularWhitneyMove`, `SingularNormalExtension`, `BoundaryWhitneyMove`, `FiniteWhitneyCancellation`, and `WeakWhitneyComplement` under the two core research directories. This is a mathematical read, not an independent complete kernel/hash gate. No mathematical blocker was found.
+
+The Urysohn extension is valid even when normal fibers collapse: the cutoff is exactly one on the compact prescribed region containing every base point of the stationary set. Consequently all normal parameters are retained there. Where shrinking can occur, the base point is outside the stationary set, and the supplied local full-preimage equation already excludes the entire normal fiber from the stationary surface. No unjustified preservation of a punctured normal fiber under multiplication by zero is used.
+
+The actual stationary equation uses the unit circle in base coordinates and normal real coordinate `y2=0`, matching `whitneyB 4 2`. The moving patch uses the line base `y1=0` and normal imaginary coordinate `y3=0`, matching `whitneyA 4 2`. The compactly supported reference move stays in its domain, and the singular transport need be neither injective nor an immersion.
+
+The remaining geometric input is substantial and explicit: the local normal-ball map on a neighborhood of both boundary arcs must have the complete stationary preimage, and must agree with the whole actual moving source patch. These conditions are not a global frame or a desired endpoint, but they are not automatic consequences of an arbitrary continuous weak disk and boundary pointwise arc formulas. They still have to be constructed from the paired intersections and cleared disk geometry.
+
+The finite consumer only requires disjointness of the **source** patches; the disk images may intersect and the target map may be singular. Its finite compact-support gluing is continuous. `hlast` recognizes the old intersections in the unmodified source region as exactly the one retained point; it does not assume a newly constructed geometric dual. The protected set contains the complete normal disk patch, so the final full-patch equation follows from the actual fixed-set formula. The final complement theorem consumes this new dual and does not assume its existence as a conclusion-shaped field.

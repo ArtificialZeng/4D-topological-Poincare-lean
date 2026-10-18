@@ -1,0 +1,1 @@
+Setup stopped before any Lean compile or source freeze: a broad package-directory inventory selected the hidden .mathlib-shared-incomplete source directory. Its source bytes matched, but its physical source path did not match the accepted cache receipt. Final setup excludes hidden package directories and requires exact accepted source paths. No imported file was changed.

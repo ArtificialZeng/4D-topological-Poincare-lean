@@ -1,0 +1,3 @@
+import CorneredSelfSeparation
+
+#print axioms Poincare4D.CoreReembedding.CorneredSelfSeparation.exists_small_separated_doublePerturbation

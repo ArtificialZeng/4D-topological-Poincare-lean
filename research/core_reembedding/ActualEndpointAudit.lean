@@ -1,0 +1,5 @@
+import ActualEndpointClearing
+#print axioms Poincare4D.CoreReembedding.ActualEndpointClearing.parametrization_tangentPlane
+#print axioms Poincare4D.CoreReembedding.ActualEndpointClearing.exists_start_data
+#print axioms Poincare4D.CoreReembedding.ActualEndpointClearing.exists_exit_data
+#print axioms Poincare4D.CoreReembedding.ActualEndpointClearing.exists_finite_clearing_of_actual_geometry

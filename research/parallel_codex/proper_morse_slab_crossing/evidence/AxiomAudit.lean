@@ -1,0 +1,27 @@
+import ActualThreeStrataHandles
+#print axioms Poincare4D.ProperMorseSlabCrossing.no_unit_descent_at_critical
+#print axioms Poincare4D.ProperMorseSlabCrossing.no_strip_unit_descent_of_critical
+#print axioms Poincare4D.ProperMorseSlabCrossing.bottomRay
+#print axioms Poincare4D.ProperMorseSlabCrossing.topRay
+#print axioms Poincare4D.ProperMorseSlabCrossing.bottomHalf
+#print axioms Poincare4D.ProperMorseSlabCrossing.topHalf
+#print axioms Poincare4D.ProperMorseSlabCrossing.isClosedEmbedding_bottomHalf
+#print axioms Poincare4D.ProperMorseSlabCrossing.isClosedEmbedding_topHalf
+#print axioms Poincare4D.ProperMorseSlabCrossing.exists_bottom_half_handle
+#print axioms Poincare4D.ProperMorseSlabCrossing.exists_top_half_handle
+#print axioms Poincare4D.ProperMorseSlabCrossing.disjoint_bottom_halves
+#print axioms Poincare4D.ProperMorseSlabCrossing.disjoint_top_halves
+#print axioms Poincare4D.ProperMorseSlabCrossing.disjoint_opposite_halves
+#print axioms Poincare4D.ProperMorseSlabCrossing.halfThickness
+#print axioms Poincare4D.ProperMorseSlabCrossing.bentParameters
+#print axioms Poincare4D.ProperMorseSlabCrossing.isClosedEmbedding_bentParameters
+#print axioms Poincare4D.ProperMorseSlabCrossing.halfNormalForm
+#print axioms Poincare4D.ProperMorseSlabCrossing.bent_value
+#print axioms Poincare4D.ProperMorseSlabCrossing.bent_lower_iff
+#print axioms Poincare4D.ProperMorseSlabCrossing.fourCoordinates
+#print axioms Poincare4D.ProperMorseSlabCrossing.fourModel
+#print axioms Poincare4D.ProperMorseSlabCrossing.BottomMorseHalves
+#print axioms Poincare4D.ProperMorseSlabCrossing.TopMorseHalves
+#print axioms Poincare4D.ProperMorseSlabCrossing.bottom_morse_halves
+#print axioms Poincare4D.ProperMorseSlabCrossing.top_morse_halves
+#print axioms Poincare4D.ProperMorseSlabCrossing.exists_actual_three_stratum_handles

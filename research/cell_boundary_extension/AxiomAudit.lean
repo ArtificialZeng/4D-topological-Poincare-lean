@@ -1,0 +1,9 @@
+import Poincare4D.CellBoundaryExtension
+#print axioms Poincare4D.CellBoundaryExtension.boundaryCoordinates
+#print axioms Poincare4D.CellBoundaryExtension.boundaryCoordinates_coe
+#print axioms Poincare4D.CellBoundaryExtension.boundaryMapInCoordinates
+#print axioms Poincare4D.CellBoundaryExtension.extendBoundaryHomeomorph
+#print axioms Poincare4D.CellBoundaryExtension.extendBoundaryHomeomorph_apply_boundary
+#print axioms Poincare4D.CellBoundaryExtension.extendBoundaryHomeomorph_symm_apply_boundary
+#print axioms Poincare4D.CellBoundaryExtension.exists_cell_homeomorph_extending_boundary
+#print axioms Poincare4D.CellBoundaryExtension.exists_localReplacement_cell_homeomorph

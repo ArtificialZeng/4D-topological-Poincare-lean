@@ -1,0 +1,15 @@
+import CutSeamTubeComparison
+
+#print axioms Poincare4D.CutSeamTubeComparison.endCoordinates
+#print axioms Poincare4D.CutSeamTubeComparison.continuous_endCoordinates
+#print axioms Poincare4D.CutSeamTubeComparison.longLength_eq_seamLength
+#print axioms Poincare4D.CutSeamTubeComparison.chartMap_eq_sphereTube
+#print axioms Poincare4D.CutSeamTubeComparison.seamA_zero
+#print axioms Poincare4D.CutSeamTubeComparison.seamY_zero
+#print axioms Poincare4D.CutSeamTubeComparison.continuous_seamA
+#print axioms Poincare4D.CutSeamTubeComparison.continuous_seamY
+#print axioms Poincare4D.CutSeamTubeComparison.continuousAt_seamSlope_zero
+#print axioms Poincare4D.CutSeamTubeComparison.height_abs_lt_three
+#print axioms Poincare4D.CutSeamTubeComparison.eventually_mem_source
+#print axioms Poincare4D.CutSeamTubeComparison.eventually_endpoint_conditions
+#print axioms Poincare4D.CutSeamTubeComparison.exists_endpoint_neighborhood

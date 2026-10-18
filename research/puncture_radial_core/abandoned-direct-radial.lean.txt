@@ -1,0 +1,218 @@
+import Poincare4D.PunctureLocalPrerequisites
+import DifferentialGeometry.Topology.ClosedCover
+
+/-! The actual puncture strongly deforms onto the complement of an actual
+open chart unit ball. Radial motion is constructed inside the compact closed
+chart ball, pasted with the identity outside its open ball, and fixes the
+entire target core. No CW structure or contractibility is assumed. -/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace Poincare4D.PunctureRadialCore
+
+open Set Topology Metric
+open scoped ContinuousMap unitInterval
+
+universe u v
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+variable {M : Type v} [TopologicalSpace M] [T2Space M]
+
+abbrev Puncture (p : M) := ({p}ᶜ : Set M)
+
+def Core (φ : E → M) : Set M := (φ '' ball 0 1)ᶜ
+
+def coreInclusion (φ : E → M) (p : M) (hφ0 : φ 0 = p) : C(Core φ, Puncture p) :=
+  ⟨fun x => ⟨x.val, by
+    intro hx
+    have he : x.val = p := mem_singleton_iff.mp hx
+    exact x.property ⟨0, mem_ball_self zero_lt_one, hφ0.trans he.symm⟩⟩,
+    continuous_subtype_val.subtype_mk _⟩
+
+theorem coreInclusion_val (φ : E → M) (p : M) (hφ0 : φ 0 = p) (x : Core φ) :
+    (coreInclusion φ p hφ0 x).val = x.val := rfl
+
+def radialPoint (t : unitInterval) (x : E) : E :=
+  ((1 - (t : ℝ)) + (t : ℝ) / ‖x‖) • x
+
+theorem radialPoint_zero (x : E) : radialPoint 0 x = x := by
+  simp [radialPoint]
+
+theorem radialPoint_norm (t : unitInterval) (x : E) (hx : x ≠ 0) :
+    ‖radialPoint t x‖ = (1 - (t : ℝ)) * ‖x‖ + (t : ℝ) := by
+  have ha : 0 ≤ (1 - (t : ℝ)) + (t : ℝ) / ‖x‖ :=
+    add_nonneg (sub_nonneg.mpr t.property.2) (div_nonneg t.property.1 (norm_nonneg x))
+  rw [radialPoint, norm_smul, Real.norm_eq_abs, abs_of_nonneg ha, add_mul,
+    div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hx)]
+
+theorem radialPoint_ne_zero (t : unitInterval) (x : E) (hx : x ≠ 0) :
+    radialPoint t x ≠ 0 := by
+  apply norm_pos_iff.mp
+  rw [radialPoint_norm t x hx]
+  rcases lt_or_eq_of_le t.property.2 with ht | ht
+  · have hm := mul_pos (sub_pos.mpr ht) (norm_pos_iff.mpr hx)
+    linarith [t.property.1]
+  · rw [ht]
+    norm_num
+
+theorem radialPoint_fixed (t : unitInterval) (x : E) (hx : ‖x‖ = 1) :
+    radialPoint t x = x := by
+  simp [radialPoint, hx]
+
+theorem radialPoint_one_norm (x : E) (hx : x ≠ 0) : ‖radialPoint 1 x‖ = 1 := by
+  rw [radialPoint_norm 1 x hx]
+  norm_num
+
+theorem exists_strong_deformation (φ : E → M) (hφ : IsOpenEmbedding φ)
+    (p : M) (hφ0 : φ 0 = p) :
+    ∃ r : C(Puncture p, Core φ),
+      (∀ x : Core φ, r (coreInclusion φ p hφ0 x) = x) ∧
+      ∃ H : (ContinuousMap.id (Puncture p)).Homotopy
+          ((coreInclusion φ p hφ0).comp r),
+        ∀ (t : unitInterval) (x : Core φ),
+          H (t, coreInclusion φ p hφ0 x) = coreInclusion φ p hφ0 x := by
+  classical
+  let P := Puncture p
+  let inside : Set P := {x | x.val ∈ φ '' closedBall 0 1}
+  have hic : IsClosed inside :=
+    ((isCompact_closedBall (0 : E) 1).image hφ.continuous).isClosed.preimage continuous_subtype_val
+  have hoc : IsClosed (Core φ) := (hφ.isOpenMap _ isOpen_ball).isClosed_compl
+  let e : E ≃ₜ range φ := hφ.isEmbedding.toHomeomorph
+  let coord : C(inside, E) := (e.symm : C(_, _)).comp
+    ⟨fun x => ⟨x.val.val, image_subset_range _ _ x.property⟩,
+      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+  have hcval (x : inside) : φ (coord x) = x.val.val :=
+    congrArg Subtype.val (e.apply_symm_apply ⟨x.val.val, image_subset_range _ _ x.property⟩)
+  have hcnorm (x : inside) : ‖coord x‖ ≤ 1 := by
+    obtain ⟨z, hz, he⟩ := x.property
+    have hzcoord : z = coord x := hφ.injective (he.trans (hcval x).symm)
+    exact hzcoord ▸ mem_closedBall_zero_iff.mp hz
+  have hcne (x : inside) : coord x ≠ 0 := by
+    intro hz
+    have he : x.val.val = p := (hcval x).symm.trans ((congrArg φ hz).trans hφ0)
+    exact x.val.property (mem_singleton_iff.mpr he)
+  let innerH : C(unitInterval × inside, P) :=
+    ⟨fun q => ⟨φ (radialPoint q.1 (coord q.2)), by
+      intro hp
+      have he : φ (radialPoint q.1 (coord q.2)) = φ 0 :=
+        (mem_singleton_iff.mp hp).trans hφ0.symm
+      exact radialPoint_ne_zero q.1 (coord q.2) (hcne q.2) (hφ.injective he)⟩, by
+      have ht : Continuous (fun q : unitInterval × inside => (q.1 : ℝ)) :=
+        continuous_subtype_val.comp continuous_fst
+      have hc : Continuous (fun q : unitInterval × inside => coord q.2) :=
+        coord.continuous.comp continuous_snd
+      apply Continuous.subtype_mk
+      exact hφ.continuous.comp
+        (((continuous_const.sub ht).add (ht.div hc.norm
+          (fun q => norm_ne_zero_iff.mpr (hcne q.2)))).smul hc)⟩
+  have inner_fix (t : unitInterval) (x : inside) (hx : x.val.val ∈ Core φ) :
+      innerH (t, x) = x.val := by
+    have hn : ‖coord x‖ = 1 := by
+      apply le_antisymm (hcnorm x)
+      by_contra h
+      exact hx ⟨coord x, mem_ball_zero_iff.mpr (lt_of_not_ge h), hcval x⟩
+    apply Subtype.ext
+    change φ (radialPoint t (coord x)) = x.val.val
+    rw [radialPoint_fixed t (coord x) hn]
+    exact hcval x
+  let S : Bool → Set (unitInterval × P) := fun b =>
+    if b then {q | q.2 ∈ inside} else {q | q.2.val ∈ Core φ}
+  let F : ∀ b, C(S b, P) := fun b => by
+    cases b with
+    | false => exact ⟨fun q => q.val.2, continuous_snd.comp continuous_subtype_val⟩
+    | true => exact innerH.comp
+        ⟨fun q => (q.val.1, ⟨q.val.2, q.property⟩),
+          (continuous_fst.comp continuous_subtype_val).prodMk
+            ((continuous_snd.comp continuous_subtype_val).subtype_mk _)⟩
+  have hF (b c : Bool) (q : unitInterval × P) (hb : q ∈ S b) (hc : q ∈ S c) :
+      F b ⟨q, hb⟩ = F c ⟨q, hc⟩ := by
+    cases b <;> cases c
+    · rfl
+    · exact (inner_fix q.1 ⟨q.2, hc⟩ hb).symm
+    · exact inner_fix q.1 ⟨q.2, hb⟩ hc
+    · rfl
+  have hpoint (x : P) : x ∈ inside ∨ x.val ∈ Core φ := by
+    by_cases hx : x.val ∈ φ '' ball 0 1
+    · exact Or.inl ((image_mono ball_subset_closedBall) hx)
+    · exact Or.inr hx
+  have hcov : (⋃ b, S b) = univ := by
+    apply eq_univ_of_forall
+    intro q
+    rcases hpoint q.2 with hi | ho
+    · exact mem_iUnion.mpr ⟨true, hi⟩
+    · exact mem_iUnion.mpr ⟨false, ho⟩
+  have hclosed (b : Bool) : IsClosed (S b) := by
+    cases b
+    · exact hoc.preimage (continuous_subtype_val.comp continuous_snd)
+    · exact hic.preimage continuous_snd
+  let H : C(unitInterval × P, P) :=
+    ContinuousMap.liftClosedCover S F hF hcov hclosed (locallyFinite_of_finite _)
+  have hHi (t : unitInterval) (x : P) (hx : x ∈ inside) :
+      H (t, x) = innerH (t, ⟨x, hx⟩) :=
+    ContinuousMap.liftClosedCover_coe (i := true) ⟨(t, x), hx⟩
+  have hHo (t : unitInterval) (x : P) (hx : x.val ∈ Core φ) : H (t, x) = x :=
+    ContinuousMap.liftClosedCover_coe (i := false) ⟨(t, x), hx⟩
+  have hH0 (x : P) : H (0, x) = x := by
+    rcases hpoint x with hi | ho
+    · rw [hHi 0 x hi]
+      apply Subtype.ext
+      change φ (radialPoint 0 (coord ⟨x, hi⟩)) = x.val
+      rw [radialPoint_zero]
+      exact hcval ⟨x, hi⟩
+    · exact hHo 0 x ho
+  have hH1 (x : P) : (H (1, x)).val ∈ Core φ := by
+    rcases hpoint x with hi | ho
+    · rw [hHi 1 x hi]
+      rintro ⟨z, hz, he⟩
+      change φ z = φ (radialPoint 1 (coord ⟨x, hi⟩)) at he
+      have hn : ‖z‖ = 1 :=
+        (congrArg norm (hφ.injective he)).trans (radialPoint_one_norm _ (hcne ⟨x, hi⟩))
+      exact (mem_ball_zero_iff.mp hz).ne hn
+    · rw [hHo 1 x ho]
+      exact ho
+  let r : C(P, Core φ) :=
+    ⟨fun x => ⟨(H (1, x)).val, hH1 x⟩,
+      (continuous_subtype_val.comp
+        (H.continuous.comp (continuous_const.prodMk continuous_id))).subtype_mk _⟩
+  refine ⟨r, ?_, ?_⟩
+  · intro x
+    exact Subtype.ext (congrArg Subtype.val (hHo 1 (coreInclusion φ p hφ0 x) x.property))
+  · refine ⟨{ toContinuousMap := H, map_zero_left := hH0, map_one_left := fun _ => rfl }, ?_⟩
+    intro t x
+    exact hHo t (coreInclusion φ p hφ0 x) x.property
+
+def retraction (φ : E → M) (hφ : IsOpenEmbedding φ) (p : M) (hφ0 : φ 0 = p) :
+    C(Puncture p, Core φ) := (exists_strong_deformation φ hφ p hφ0).choose
+
+theorem retraction_inclusion (φ : E → M) (hφ : IsOpenEmbedding φ)
+    (p : M) (hφ0 : φ 0 = p) (x : Core φ) :
+    retraction φ hφ p hφ0 (coreInclusion φ p hφ0 x) = x :=
+  (exists_strong_deformation φ hφ p hφ0).choose_spec.1 x
+
+theorem retraction_comp_coreInclusion (φ : E → M) (hφ : IsOpenEmbedding φ)
+    (p : M) (hφ0 : φ 0 = p) :
+    (retraction φ hφ p hφ0).comp (coreInclusion φ p hφ0) = ContinuousMap.id (Core φ) := by
+  ext x
+  exact retraction_inclusion φ hφ p hφ0 x
+
+def deformation (φ : E → M) (hφ : IsOpenEmbedding φ) (p : M) (hφ0 : φ 0 = p) :
+    (ContinuousMap.id (Puncture p)).Homotopy
+      ((coreInclusion φ p hφ0).comp (retraction φ hφ p hφ0)) :=
+  (exists_strong_deformation φ hφ p hφ0).choose_spec.2.choose
+
+theorem deformation_fix_core (φ : E → M) (hφ : IsOpenEmbedding φ)
+    (p : M) (hφ0 : φ 0 = p) (t : unitInterval) (x : Core φ) :
+    deformation φ hφ p hφ0 (t, coreInclusion φ p hφ0 x) = coreInclusion φ p hφ0 x :=
+  (exists_strong_deformation φ hφ p hφ0).choose_spec.2.choose_spec t x
+
+def homotopyEquiv (φ : E → M) (hφ : IsOpenEmbedding φ) (p : M) (hφ0 : φ 0 = p) :
+    Puncture p ≃ₕ Core φ where
+  toFun := retraction φ hφ p hφ0
+  invFun := coreInclusion φ p hφ0
+  left_inv := ⟨(deformation φ hφ p hφ0).symm⟩
+  right_inv := by
+    rw [retraction_comp_coreInclusion]
+    exact ContinuousMap.Homotopic.refl _
+
+end Poincare4D.PunctureRadialCore

@@ -1,0 +1,162 @@
+0001: diff --git a/Mathlib/Geometry/Manifold/Immersion.lean b/Mathlib/Geometry/Manifold/Immersion.lean
+0009: * `IsImmersionAt.exists_nbhd_restr_isEmbedding`: if `f` is an immersion at `x`, then `x` has a
+0010:   neighbourhood on which `f` is an embedding
+0018: * `IsImmersionAt.contMDiffAt`: if `f` is an immersion at `x`, it is `C^n` at `x`.
+0019: * `IsImmersion.contMDiff`: if `f` is a `C^n` immersion, it is automatically `C^n`
+0028:   h.source_subset_preimage_source
+0036: /-- This result is a "dual version" of `h.writtenInCharts`, which applies to `f` directly. -/
+0037: theorem eqOn_domChart_source (h : IsImmersionAtOfComplement F I J n f x) :
+0038:     letI rhs := (h.codChart.extend J).symm ∘ (h.equiv ∘ fun x ↦ (x, 0)) ∘ (h.domChart.extend I);
+0039:     EqOn f rhs h.domChart.source := by
+0040:   have : EqOn f (((h.codChart.extend J).symm ∘
+0041:       ((h.codChart.extend J) ∘ f ∘ (h.domChart.extend I).symm) ∘ (h.domChart.extend I)))
+0042:       h.domChart.source := by
+0043:     intro x hx
+0044:     symm
+0045:     trans f ((h.domChart.extend I).symm ((h.domChart.extend I) x))
+0046:     · simp only [OpenPartialHomeomorph.extend, PartialEquiv.coe_trans_symm,
+0047:         OpenPartialHomeomorph.coe_coe_symm, ModelWithCorners.toPartialEquiv_coe_symm,
+0048:         PartialEquiv.coe_trans, ModelWithCorners.toPartialEquiv_coe,
+0049:         OpenPartialHomeomorph.toFun_eq_coe, comp_apply, ModelWithCorners.left_inv]
+0050:       refine h.codChart.left_inv ?_
+0051:       apply h.mapsto_domChart_source_codChart_source
+0052:       rwa [h.domChart.left_inv hx]
+0053:     · simp [h.domChart.left_inv hx]
+0054:   apply this.trans
+0055:   apply EqOn.comp_left
+0056:   apply EqOn.comp_right h.writtenInCharts
+0057:   rw [h.domChart.extend_target_eq_image_source]
+0058:   exact mapsTo_image _ h.domChart.source
+0059: 
+0060: /-- This result is a "dual version" of `h.writtenInCharts`, which applies to `f` directly. -/
+0061: theorem eqOn_domChart_source (h : IsImmersionAtOfComplement F I J n f x) :
+0062:     letI rhs := (h.codChart.extend J).symm ∘ (h.equiv ∘ fun x ↦ (x, 0)) ∘ (h.domChart.extend I);
+0063:     EqOn f rhs h.domChart.source := by
+0064:   have : EqOn f (((h.codChart.extend J).symm ∘
+0065:       ((h.codChart.extend J) ∘ f ∘ (h.domChart.extend I).symm) ∘ (h.domChart.extend I)))
+0066:       h.domChart.source := by
+0067:     intro x hx
+0068:     symm
+0069:     trans f ((h.domChart.extend I).symm ((h.domChart.extend I) x))
+0070:     · simp only [OpenPartialHomeomorph.extend, PartialEquiv.coe_trans_symm,
+0071:         OpenPartialHomeomorph.coe_coe_symm, ModelWithCorners.toPartialEquiv_coe_symm,
+0072:         PartialEquiv.coe_trans, ModelWithCorners.toPartialEquiv_coe,
+0073:         OpenPartialHomeomorph.toFun_eq_coe, comp_apply, ModelWithCorners.left_inv]
+0074:       refine h.codChart.left_inv ?_
+0075:       apply h.mapsto_domChart_source_codChart_source
+0076:       rwa [h.domChart.left_inv hx]
+0077:     · simp [h.domChart.left_inv hx]
+0078:   apply this.trans
+0079:   apply EqOn.comp_left
+0080:   apply EqOn.comp_right h.writtenInCharts
+0081:   rw [h.domChart.extend_target_eq_image_source]
+0082:   exact mapsTo_image _ h.domChart.source
+0083: 
+0091: open Topology
+0092: 
+0093: /-- If `f` is an immersion at `x`, then restriction `f` to `h.domChart.source` is an embedding. -/
+0094: lemma isEmbedding_restr_domChart_source (h : IsImmersionAtOfComplement F I J n f x) :
+0095:     IsEmbedding (h.domChart.source.restrict f) := by
+0096:   have hj : IsEmbedding (h.equiv ∘ fun x ↦ (x, 0)) :=
+0097:     h.equiv.toHomeomorph.isEmbedding.comp (isEmbedding_prodMkLeft 0)
+0098:   letI rhs := (h.codChart.extend J).symm ∘ (h.equiv ∘ fun x ↦ (x, 0)) ∘ (h.domChart.extend I)
+0099:   have : h.domChart.source.restrict f = h.domChart.source.restrict rhs := by
+0100:     ext ⟨x, hx⟩
+0101:     simpa using h.eqOn_domChart_source hx
+0102:   rw [this]
+0103:   -- Local notation for readability.
+0104:   set s := h.domChart.source
+0105:   set φ := h.domChart.extend I
+0106:   set ψ := h.codChart.extend J
+0107:   /- We write s.restrict rhs as the composition of three embeddings:
+0108:   - ψ restricted to its target
+0109:   - (h.equiv ∘ fun x ↦ (x, 0)) (which is an embedding, see above)
+0110:   - φ restricted to its source. -/
+0111:   have aux (x : s): ((h.equiv ∘ fun x ↦ (x, (0 : F))) ∘ (s.restrict φ)) x ∈ ψ.target := by
+0112:     obtain ⟨x, hx⟩ := x
+0113:     -- TODO: replace by the right rewrite!
+0114:     change (h.equiv ∘ fun x ↦ (x, 0)) ((s.restrict φ) ⟨x, hx⟩) ∈ ψ.target
+0115:     have : (s.restrict φ) ⟨x, hx⟩ ∈ φ.target := by
+0116:       simp only [restrict_apply]
+0117:       apply (h.domChart.extend I).map_source
+0118:       rwa [OpenPartialHomeomorph.extend_source]
+0119:     rw [← h.writtenInCharts this, h.codChart.extend_target_eq_image_source]
+0120:     apply mem_image_of_mem
+0121:     apply h.mapsto_domChart_source_codChart_source
+0122:     simp_rw [restrict_apply, ← h.domChart.extend_source (I := I)]
+0123:     exact (h.domChart.extend I).map_target this
+0124:   let bs : s → (h.codChart.extend J).target :=
+0125:     Set.codRestrict ((h.equiv ∘ fun x ↦ (x, (0 : F))) ∘
+0126:       (s.restrict φ)) (h.codChart.extend J).target aux
+0127:   have : s.restrict rhs = (ψ.target.restrict ψ.symm) ∘ bs := by
+0128:     ext ⟨x, hx⟩
+0129:     simp [bs, rhs, comp_apply, φ, ψ]
+0130:   rw [this]
+0131:   refine h.codChart.isEmbedding_extend_symm_restrict.comp  ?_
+0132:   -- TODO: make fun_prop do this!
+0133:   exact (hj.comp h.domChart.isEmbedding_extend_restrict).codRestrict
+0134:     (h.codChart.extend J).target aux
+0135: 
+0136: /-- If `f` an immersion at `x`, then `x` has an open neighbourhood `s` such that the restriction
+0137: of `f` to `s` is an embedding. -/
+0138: lemma exists_nbhd_restr_isEmbedding (h : IsImmersionAtOfComplement F I J n f x) :
+0139:     ∃ s : Set M, IsOpen s ∧ s ∈ 𝓝 x ∧ IsEmbedding (s.restrict f) :=
+0140:   ⟨h.domChart.source, h.domChart.open_source,
+0141:     h.domChart.open_source.mem_nhds h.mem_domChart_source, h.isEmbedding_restr_domChart_source⟩
+0142: 
+0150: open Topology in
+0151: /-- If `f` an immersion at `x`, then `x` has an open neighbourhood `s` such that the restriction
+0152: of `f` to `s` is an embedding. -/
+0153: lemma exists_nbhd_restr_isEmbedding (h : IsImmersionAt I J n f x) :
+0154:     ∃ s : Set M, IsOpen s ∧ s ∈ 𝓝 x ∧ IsEmbedding (s.restrict f) := by
+0155:   rw [IsImmersionAt_def] at h
+0156:   obtain ⟨F, _, _, h⟩ := h
+0157:   exact h.exists_nbhd_restr_isEmbedding
+0158: 
+0162: diff --git a/Mathlib/Geometry/Manifold/IsManifold/Basic.lean b/Mathlib/Geometry/Manifold/IsManifold/Basic.lean
+0170: lemma rightInverse_restrict :
+0171:     RightInverse ((range I).restrict I.symm) (Set.codRestrict I (range I) (by simp)) := by
+0172:   intro ⟨x, hx⟩
+0173:   simp [restrict_apply, Subtype.ext_iff, I.right_inv hx]
+0174: 
+0182: lemma isClosedEmbedding_symm_restrict [T2Space H] : IsClosedEmbedding ((range I).restrict I.symm) :=
+0183:   I.rightInverse_restrict.isClosedEmbedding (I.continuous.codRestrict (by simp))
+0184:     I.continuousOn_symm.restrict
+0185: 
+0186: lemma isEmbedding_symm_restrict : IsEmbedding ((range I).restrict I.symm) :=
+0187:   IsEmbedding.of_leftInverse I.rightInverse_restrict (I.continuous.codRestrict (by simp))
+0188:     I.continuousOn_symm.restrict
+0192: diff --git a/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean b/Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean
+0200: open Topology
+0201: 
+0202: lemma isEmbedding_extend_restrict (φ : OpenPartialHomeomorph M H) :
+0203:     IsEmbedding <| φ.source.restrict (φ.extend I) :=
+0204:   I.isClosedEmbedding.isEmbedding.comp φ.isOpenEmbedding_restrict.isEmbedding
+0205: 
+0206: -- TODO: move to the right location!
+0207: lemma IsEmbedding.subtype_map_of_subset {X : Type*} [TopologicalSpace X]
+0208:     {s t : Set X} (hst : s ⊆ t) : IsEmbedding (Subtype.map id hst) := by
+0209:   rw [← IsEmbedding.of_comp_iff (IsEmbedding.subtypeVal)]
+0210:   exact IsEmbedding.subtypeVal (p := s)
+0211: 
+0212: -- TODO: move to the right location!
+0213: lemma _root_.Topology.IsEmbedding.comp_restrict
+0214:     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+0215:     {f : X → Y} {g : Y → Z} {s : Set X} {t : Set Y}
+0216:     (hf : IsEmbedding (s.restrict f)) (hg : IsEmbedding (t.restrict g)) :
+0217:     IsEmbedding ((s ∩ f ⁻¹' t).restrict (g ∘ f)) := by
+0218:   have hm : MapsTo f (s ∩ f⁻¹' t) t := by intro x ⟨_hxs, hxt⟩; simp_all
+0219:   have hf' : IsEmbedding (hm.restrict f) :=
+0220:     (hf.comp (IsEmbedding.subtype_map_of_subset inter_subset_left)).codRestrict t _
+0221:   exact hg.comp hf'
+0222: 
+0223: lemma isEmbedding_extend_symm_restrict (φ : OpenPartialHomeomorph M H) :
+0224:     IsEmbedding <| (φ.extend I).target.restrict ((φ.extend I).symm) := by
+0225:   -- (φ.extend I).symm is the composition of φ.symm (which is an embedding on its target)
+0226:   -- and I.symm (which is an embedding on its range).
+0227:   -- Composing both and restricting appropriately, we obtain our claim.
+0228:   have : IsEmbedding ((I.target ∩ I.symm ⁻¹' φ.target).restrict (φ.symm ∘ I.symm)) := by
+0229:     rw [← I.range_eq_target]
+0230:     exact I.isEmbedding_symm_restrict.comp_restrict φ.symm.isOpenEmbedding_restrict.isEmbedding
+0231:   simpa
+0232: 

@@ -1,0 +1,3 @@
+import CorneredSmoothFilling
+
+#print axioms Poincare4D.CoreReembedding.CorneredSmoothFilling.exists_smooth_relative_filling_off_closed_set

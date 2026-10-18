@@ -1,0 +1,26 @@
+import Poincare4D.GlobalPlumbingInterior
+
+#print axioms Poincare4D.GlobalPlumbingInterior.localGood
+#print axioms Poincare4D.GlobalPlumbingInterior.outsideGood
+#print axioms Poincare4D.GlobalPlumbingInterior.interiorSet
+#print axioms Poincare4D.GlobalPlumbingInterior.InteriorSpace
+#print axioms Poincare4D.GlobalPlumbingInterior.isOpen_localGood
+#print axioms Poincare4D.GlobalPlumbingInterior.isOpen_outsideGood
+#print axioms Poincare4D.GlobalPlumbingInterior.localGood_port
+#print axioms Poincare4D.GlobalPlumbingInterior.outsideGood_port
+#print axioms Poincare4D.GlobalPlumbingInterior.localInclusion_mem_iff
+#print axioms Poincare4D.GlobalPlumbingInterior.outsideInclusion_mem_iff
+#print axioms Poincare4D.GlobalPlumbingInterior.preimage_interiorSet
+#print axioms Poincare4D.GlobalPlumbingInterior.isOpen_interiorSet
+#print axioms Poincare4D.GlobalPlumbingInterior.isOpenEmbedding_interiorInclusion
+#print axioms Poincare4D.GlobalPlumbingInterior.homotopy_norm_bounds
+#print axioms Poincare4D.GlobalPlumbingInterior.localHomotopy_realization
+#print axioms Poincare4D.GlobalPlumbingInterior.localHomotopy_mem
+#print axioms Poincare4D.GlobalPlumbingInterior.outsideHomotopy_mem
+#print axioms Poincare4D.GlobalPlumbingInterior.homotopy_preserves_interior
+#print axioms Poincare4D.GlobalPlumbingInterior.holePiece_norm_lt_three
+#print axioms Poincare4D.GlobalPlumbingInterior.localAxis_mem
+#print axioms Poincare4D.GlobalPlumbingInterior.core_mem_interior_iff
+#print axioms Poincare4D.GlobalPlumbingInterior.interiorCore
+#print axioms Poincare4D.GlobalPlumbingInterior.strongDeformationRetractInteriorCore
+#print axioms Poincare4D.GlobalPlumbingInterior.homotopyEquivInteriorCore

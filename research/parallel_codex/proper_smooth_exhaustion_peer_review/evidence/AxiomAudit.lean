@@ -1,0 +1,4 @@
+import ActualCappedSmoothExhaustion
+#print axioms Poincare4D.ProperSmoothExhaustion.exists_smooth_proper_for_exhaustion
+#print axioms Poincare4D.ProperSmoothExhaustion.exists_nonnegative_smooth_proper
+#print axioms Poincare4D.ProperSmoothExhaustion.exists_actual_capped_smooth_exhaustion

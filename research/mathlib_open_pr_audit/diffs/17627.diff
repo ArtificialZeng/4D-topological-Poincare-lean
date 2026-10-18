@@ -1,0 +1,426 @@
+diff --git a/Mathlib/Data/Bundle.lean b/Mathlib/Data/Bundle.lean
+index f45b4faa76f851..06fcbff4a661ff 100644
+--- a/Mathlib/Data/Bundle.lean
++++ b/Mathlib/Data/Bundle.lean
+@@ -95,6 +95,24 @@ theorem TotalSpace.range_mk (b : B) : range ((↑) : E b → TotalSpace F E) = 
+ /-- Notation for the direct sum of two bundles over the same base. -/
+ notation:100 E₁ " ×ᵇ " E₂ => fun x => E₁ x × E₂ x
+ 
++/-- The natural map from the total space of a direct sum of two bundles to the total space of the
++first bundle. -/
++def TotalSpace.Prod.fst (F₁ F₂ : Type*) (E₁ E₂ : B → Type*) :
++    TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) → TotalSpace F₁ E₁ :=
++  fun ⟨x, v⟩ ↦ ⟨x, v.1⟩
++
++/-- The natural map from the total space of a direct sum of two bundles to the total space of the
++second bundle. -/
++def TotalSpace.Prod.snd (F₁ F₂ : Type*) (E₁ E₂ : B → Type*) :
++    TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) → TotalSpace F₂ E₂ :=
++  fun ⟨x, v⟩ ↦ ⟨x, v.2⟩
++
++@[simp] lemma proj_fst {F₁ F₂ : Type*} {E₁ E₂ : B → Type*} {x : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)} :
++    (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ x).proj = x.proj := rfl
++
++@[simp] lemma proj_snd {F₁ F₂ : Type*} {E₁ E₂ : B → Type*} {x : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)} :
++    (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ x).proj = x.proj := rfl
++
+ /-- `Bundle.Trivial B F` is the trivial bundle over `B` of fiber `F`. -/
+ @[reducible, nolint unusedArguments]
+ def Trivial (B : Type*) (F : Type*) : B → Type _ := fun _ => F
+diff --git a/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean b/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean
+index 25e962f95339ed..7dc467dec88d29 100644
+--- a/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean
++++ b/Mathlib/Geometry/Manifold/VectorBundle/Basic.lean
+@@ -122,7 +122,7 @@ section
+ variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] {EB : Type*}
+   [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*} [TopologicalSpace HB]
+-  {IB : ModelWithCorners 𝕜 EB HB} (E' : B → Type*) [∀ x, Zero (E' x)] {EM : Type*}
++  {IB : ModelWithCorners 𝕜 EB HB} {EM : Type*}
+   [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*} [TopologicalSpace HM]
+   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
+ 
+@@ -204,6 +204,14 @@ theorem contMDiffAt_section (s : ∀ x, E x) (x₀ : B) :
+       ContMDiffAt IB 𝓘(𝕜, F) n (fun x ↦ (trivializationAt F E x₀ ⟨x, s x⟩).2) x₀ := by
+   simp_rw [contMDiffAt_totalSpace, and_iff_right_iff_imp]; intro; exact contMDiffAt_id
+ 
++theorem contMDiffAt_of_totalSpace {f : TotalSpace F E → M} {x₀ : TotalSpace F E} :
++    ContMDiffAt (IB.prod 𝓘(𝕜, F)) IM n f x₀ ↔
++    ContMDiffAt (IB.prod 𝓘(𝕜, F)) IM n
++      (f ∘ (trivializationAt F E x₀.proj).toPartialHomeomorph.symm)
++      (trivializationAt F E x₀.proj x₀) := by
++  rw [contMDiffAt_iff_source, contMDiffAt_iff_source (x := (trivializationAt F E x₀.proj x₀))]
++  rfl
++
+ variable (E)
+ 
+ theorem contMDiff_proj : ContMDiff (IB.prod 𝓘(𝕜, F)) IB n (π F E) := fun x ↦ by
+@@ -230,9 +238,7 @@ theorem contMDiffWithinAt_proj {s : Set (TotalSpace F E)} {p : TotalSpace F E} :
+ 
+ @[deprecated (since := "2024-11-21")] alias smoothWithinAt_proj := contMDiffWithinAt_proj
+ 
+-variable (𝕜) [∀ x, AddCommMonoid (E x)]
+-variable [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E]
+-
++variable (𝕜) [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E] in
+ theorem contMDiff_zeroSection : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (zeroSection F E) := fun x ↦ by
+   unfold zeroSection
+   rw [Bundle.contMDiffAt_section]
+@@ -243,13 +249,124 @@ theorem contMDiff_zeroSection : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (zeroSect
+ 
+ @[deprecated (since := "2024-11-21")] alias smooth_zeroSection := contMDiff_zeroSection
+ 
++section Prod
++
++variable (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] (E₁ : B → Type*)
++  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, Zero (E₁ x)]
++  (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] (E₂ : B → Type*)
++  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, Zero (E₂ x)]
++  [∀ x : B, TopologicalSpace (E₁ x)] [∀ x : B, TopologicalSpace (E₂ x)]
++  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
++
++/-- Given fiber bundles `E₁` and `E₂` over a manifold `B`, the natural projection from the
++total space of `E₁ ×ᵇ E₂` to the total space of `E₁` is smooth. -/
++protected theorem contMDiff_fst :
++    ContMDiff (IB.prod 𝓘(𝕜, F₁ × F₂)) (IB.prod 𝓘(𝕜, F₁)) n (TotalSpace.Prod.fst F₁ F₂ E₁ E₂) := by
++  intro x
++  rw [contMDiffAt_totalSpace]
++  refine ⟨contMDiff_proj (E₁ ×ᵇ E₂) _, ?_⟩
++  rw [contMDiffAt_of_totalSpace]
++  have : ContMDiffAt (IB.prod 𝓘(𝕜, F₁ × F₂)) 𝓘(𝕜, F₁) n (Prod.fst ∘ Prod.snd : B × F₁ × F₂ → F₁)
++      ((trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj) x) := by
++    apply ContMDiffAt.comp (I' := 𝓘(𝕜, F₁ × F₂)) _ _ contMDiffAt_snd
++    rw [contMDiffAt_iff_contDiffAt]
++    exact contDiffAt_fst
++  apply ContMDiffAt.congr_of_eventuallyEq this
++  have : (trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj).target ∈
++      𝓝 ((trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj) x) := by
++    apply IsOpen.mem_nhds
++    · exact (trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj).open_target
++    · simpa [Trivialization.mem_target] using FiberBundle.mem_baseSet_trivializationAt' x.proj
++  filter_upwards [this] with y hy
++  rcases y with ⟨b, v, w⟩
++  simp only [trivializationAt, FiberBundle.trivializationAt', Trivialization.mem_target,
++    Trivialization.baseSet_prod, mem_inter_iff] at hy
++  simp only [trivializationAt, FiberBundle.trivializationAt', Function.comp_apply, proj_fst]
++  rw [Trivialization.fst_prod_symm_apply, Trivialization.apply_symm_apply]
++  · simpa [Trivialization.mem_target] using hy.1
++  · exact hy.1
++
++/-- Given fiber bundles `E₁` and `E₂` over a manifold `B`, the natural projection from the
++total space of `E₁ ×ᵇ E₂` to the total space of `E₂` is smooth. -/
++protected theorem contMDiff_snd :
++    ContMDiff (IB.prod 𝓘(𝕜, F₁ × F₂)) (IB.prod 𝓘(𝕜, F₂)) n (TotalSpace.Prod.snd F₁ F₂ E₁ E₂) := by
++  intro x
++  rw [contMDiffAt_totalSpace]
++  refine ⟨contMDiff_proj (E₁ ×ᵇ E₂) _, ?_⟩
++  rw [contMDiffAt_of_totalSpace]
++  have : ContMDiffAt (IB.prod 𝓘(𝕜, F₁ × F₂)) 𝓘(𝕜, F₂) n (Prod.snd ∘ Prod.snd : B × F₁ × F₂ → F₂)
++      ((trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj) x) := by
++    apply ContMDiffAt.comp (I' := 𝓘(𝕜, F₁ × F₂)) _ _ contMDiffAt_snd
++    rw [contMDiffAt_iff_contDiffAt]
++    exact contDiffAt_snd
++  apply ContMDiffAt.congr_of_eventuallyEq this
++  have : (trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj).target ∈
++      𝓝 ((trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj) x) := by
++    apply IsOpen.mem_nhds
++    · exact (trivializationAt (F₁ × F₂) (fun x ↦ E₁ x × E₂ x) x.proj).open_target
++    · simpa [Trivialization.mem_target] using FiberBundle.mem_baseSet_trivializationAt' x.proj
++  filter_upwards [this] with y hy
++  rcases y with ⟨b, v, w⟩
++  simp only [trivializationAt, FiberBundle.trivializationAt', Trivialization.mem_target,
++    Trivialization.baseSet_prod, mem_inter_iff] at hy
++  simp only [trivializationAt, FiberBundle.trivializationAt', Function.comp_apply, this, proj_snd]
++  rw [Trivialization.snd_prod_symm_apply, Trivialization.apply_symm_apply]
++  · simpa [Trivialization.mem_target] using hy.2
++  · exact hy.2
++
++/-- Given fiber bundles `E₁`, `E₂` over a manifold `B`, if `φ` is a map into the total space
++of `E₁ ×ᵇ E₂`, then its smoothness can be checked by checking the smoothness of (1) the map
++`TotalSpace.Prod.fst ∘ φ` into the total space of `E₁`, and (2) the map `TotalSpace.Prod.snd ∘ φ`
++into the total space of `E₂`. -/
++theorem contMDiff_of_contMDiff_fst_comp_of_contMDiff_snd_comp
++    {φ : M → TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)}
++    (h1 : ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ))
++    (h2 : ContMDiff IM (IB.prod 𝓘(𝕜, F₂)) n (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ∘ φ)) :
++    ContMDiff IM (IB.prod 𝓘(𝕜, F₁ × F₂)) n φ := by
++  intro x
++  have h1_cont : Continuous (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ) := h1.continuous
++  have h2_cont : Continuous (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ∘ φ) := h2.continuous
++  specialize h1 x
++  specialize h2 x
++  have h1_base : ContMDiffAt IM IB n (TotalSpace.proj ∘ TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ) x :=
++    ContMDiffAt.comp x (contMDiff_proj E₁ (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ (φ x))) h1
++  rw [contMDiffAt_iff_target] at h1 h2 h1_base ⊢
++  constructor
++  · exact FiberBundle.Prod.continuous_of_continuous_fst_comp_of_continuous_snd_comp h1_cont h2_cont
++      |>.continuousAt
++  apply ContMDiffAt.prodMk_space h1_base.2
++  apply ContMDiffAt.prodMk_space
++  · have (x : EB × F₁) : ContMDiffAt 𝓘(𝕜, EB × F₁) 𝓘(𝕜, F₁) n Prod.snd x := by
++      rw [contMDiffAt_iff_contDiffAt]
++      exact contDiffAt_snd
++    exact (this _).comp _ h1.2
++  · have (x : EB × F₂) : ContMDiffAt 𝓘(𝕜, EB × F₂) 𝓘(𝕜, F₂) n Prod.snd x := by
++      rw [contMDiffAt_iff_contDiffAt]
++      exact contDiffAt_snd
++    exact (this _).comp _ h2.2
++
++/-- Given vector bundles `E₁`, `E₂` over a manifold `B`, a map `φ` into the total space of
++`E₁ ×ᵇ E₂` is smooth if and only if the following two maps are smooth: (1) the map
++`TotalSpace.Prod.fst ∘ φ` into the total space of `E₁`, and (2) the map `TotalSpace.Prod.snd ∘ φ`
++into the total space of `E₂`. -/
++theorem contMDiff_iff_contMDiff_fst_comp_contMDiff_snd_comp
++    (φ : M → TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)) :
++    ContMDiff IM (IB.prod 𝓘(𝕜, F₁ × F₂)) n φ ↔
++    (ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ)
++    ∧ ContMDiff IM (IB.prod 𝓘(𝕜, F₂)) n (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ∘ φ)) := by
++  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ?_⟩
++  · exact (Bundle.contMDiff_fst F₁ E₁ F₂ E₂).comp h
++  · exact (Bundle.contMDiff_snd F₁ E₁ F₂ E₂).comp h
++  · exact Bundle.contMDiff_of_contMDiff_fst_comp_of_contMDiff_snd_comp F₁ E₁ F₂ E₂ h₁ h₂
++
++end Prod
++
+ end Bundle
+ 
+ end
+ 
+ /-! ### `C^n` vector bundles -/
+ 
+-
+ variable [NontriviallyNormedField 𝕜] {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
+   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
+   [ChartedSpace HB B] {EM : Type*} [NormedAddCommGroup EM]
+@@ -542,6 +659,16 @@ theorem Trivialization.contMDiffOn_symm (e : Trivialization F (π F E)) [MemTriv
+ @[deprecated (since := "2024-11-21")]
+ alias Trivialization.smoothOn_symm := Trivialization.contMDiffOn_symm
+ 
++theorem contMDiffOn_trivializationAt (x : TotalSpace F E) :
++    ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n (trivializationAt F E x.proj)
++      (trivializationAt F E x.proj).source :=
++  (trivializationAt F E x.proj).contMDiffOn
++
++theorem contMDiffOn_trivializationAt_symm (x : TotalSpace F E) :
++    ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
++      (trivializationAt F E x.proj).toPartialHomeomorph.symm (trivializationAt F E x.proj).target :=
++  (trivializationAt F E x.proj).contMDiffOn_symm
++
+ end
+ 
+ /-! ### Core construction for `C^n` vector bundles -/
+diff --git a/Mathlib/Geometry/Manifold/VectorBundle/Pullback.lean b/Mathlib/Geometry/Manifold/VectorBundle/Pullback.lean
+index e40c7b3b202847..98de9245eb89ed 100644
+--- a/Mathlib/Geometry/Manifold/VectorBundle/Pullback.lean
++++ b/Mathlib/Geometry/Manifold/VectorBundle/Pullback.lean
+@@ -18,17 +18,80 @@ This file defines pullbacks of `C^n` vector bundles over a manifold.
+ -/
+ 
+ open Bundle Set
+-open scoped Manifold
++open scoped Manifold Topology
+ 
+ variable {𝕜 B B' : Type*} (F : Type*) (E : B → Type*) {n : WithTop ℕ∞}
+-variable [NontriviallyNormedField 𝕜] [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)]
++variable [NontriviallyNormedField 𝕜] [∀ x, AddCommMonoid (E x)]
+   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpace F E)]
+   [∀ x, TopologicalSpace (E x)] {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
+   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
+   [ChartedSpace HB B] {EB' : Type*} [NormedAddCommGroup EB']
+-  [NormedSpace 𝕜 EB'] {HB' : Type*} [TopologicalSpace HB'] (IB' : ModelWithCorners 𝕜 EB' HB')
++  [NormedSpace 𝕜 EB'] {HB' : Type*} [TopologicalSpace HB'] {IB' : ModelWithCorners 𝕜 EB' HB'}
+   [TopologicalSpace B'] [ChartedSpace HB' B'] [FiberBundle F E]
+-  [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB] (f : ContMDiffMap IB' IB B' B n)
++  {M EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [TopologicalSpace HM]
++  {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
++  (f : ContMDiffMap IB' IB B' B n)
++
++/-- For a fiber bundle `E` over a manifold `B` and a regular map `f : B' → B`, the natural
++"lift" map from the total space of `f *ᵖ E` to the total space of `E` is regular. -/
++theorem Bundle.Pullback.contMDiff_lift :
++    ContMDiff (IB'.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
++      (Pullback.lift f : TotalSpace F (f *ᵖ E) → TotalSpace F E) := by
++  intro x
++  rw [contMDiffAt_totalSpace]
++  refine ⟨f.contMDiff.contMDiffAt.comp _ (contMDiffAt_proj (f *ᵖ E)), ?_⟩
++  simp only [contMDiffAt_of_totalSpace, trivializationAt, lift_proj, FiberBundle.trivializationAt']
++  apply ContMDiffAt.congr_of_eventuallyEq contMDiffAt_snd
++  have : (trivializationAt F (f *ᵖ E) x.proj).target ∈
++      𝓝 ((trivializationAt F (f *ᵖ E) x.proj) x) := by
++    apply IsOpen.mem_nhds
++    · exact (trivializationAt F (f *ᵖ E) x.proj).open_target
++    · simpa [Trivialization.mem_target] using FiberBundle.mem_baseSet_trivializationAt' x.proj
++  filter_upwards [this]
++  rintro ⟨y, v⟩ hy
++  have A : f y ∈ (FiberBundle.trivializationAt' (E := E) (F := F) (f x.proj)).baseSet := by
++    simpa [trivializationAt, FiberBundle.trivializationAt', Trivialization.pullback] using hy
++  simp only [Function.comp_apply, A, lift_pullback_symm_apply]
++  rw [Trivialization.apply_symm_apply]
++  exact (Trivialization.mk_mem_target (FiberBundle.trivializationAt' (f x.proj))).mpr A
++
++/-- Given a fiber bundle `E` over a manifold `B` and a regular map `f : B' → B`, if `φ` is
++a map into the total space of the pullback `f *ᵖ E`, then its regularity can be checked by checking
++the regularity of (1) the map `TotalSpace.proj ∘ φ` into `B'`, and (2) the map
++`Pullback.lift f ∘ φ` into the total space of `E`. -/
++theorem Bundle.Pullback.contMDiff_of_contMDiff_proj_comp_of_contMDiff_lift_comp
++    {φ : M → TotalSpace F (f *ᵖ E)} (h1 : ContMDiff IM IB' n (TotalSpace.proj ∘ φ))
++    (h2 : ContMDiff IM (IB.prod 𝓘(𝕜, F)) n (Pullback.lift f ∘ φ)) :
++    ContMDiff IM (IB'.prod 𝓘(𝕜, F)) n φ := by
++  intro x
++  have h1_cont : Continuous (TotalSpace.proj ∘ φ) := h1.continuous
++  have h2_cont : Continuous (Pullback.lift f ∘ φ) := h2.continuous
++  specialize h1 x
++  specialize h2 x
++  rw [contMDiffAt_iff_target] at h1 h2 ⊢
++  constructor
++  · exact Pullback.continuous_of_continuous_proj_comp_of_continuous_lift_comp f h1_cont h2_cont
++      |>.continuousAt
++  apply ContMDiffAt.prodMk_space h1.2
++  have (x : EB × F) : ContMDiffAt 𝓘(𝕜, EB × F) 𝓘(𝕜, F) n Prod.snd x := by
++    rw [contMDiffAt_iff_contDiffAt]
++    exact contDiffAt_snd
++  exact (this _).comp _ h2.2
++
++/-- Given a fiber bundle `E` over a manifold `B` and a regular map `f : B' → B`, a map `φ`
++into the total space of the pullback `f *ᵖ E` is regular if and only if the following two maps are
++regular: (1) the map `TotalSpace.proj ∘ φ` into `B'`, and (2) the map `Pullback.lift f ∘ φ` into the
++total space of `E`. -/
++theorem Bundle.Pullback.contMDiff_iff_contMDiff_proj_comp_and_contMDiff_lift_comp
++    (φ : M → TotalSpace F (f *ᵖ E)) :
++    ContMDiff IM (IB'.prod 𝓘(𝕜, F)) n φ ↔ (ContMDiff IM IB' n (TotalSpace.proj ∘ φ)
++      ∧ ContMDiff IM (IB.prod 𝓘(𝕜, F)) n (Pullback.lift f ∘ φ)) := by
++  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ?_⟩
++  · exact (Bundle.contMDiff_proj (f *ᵖ E)).comp h
++  · exact (Bundle.Pullback.contMDiff_lift F E f).comp h
++  · exact Bundle.Pullback.contMDiff_of_contMDiff_proj_comp_of_contMDiff_lift_comp F E f h₁ h₂
++
++variable [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB]
+ 
+ /-- For a `C^n` vector bundle `E` over a manifold `B` and a `C^n` map `f : B' → B`, the pullback
+ vector bundle `f *ᵖ E` is a `C^n` vector bundle. -/
+diff --git a/Mathlib/Topology/FiberBundle/Constructions.lean b/Mathlib/Topology/FiberBundle/Constructions.lean
+index 68b5d7e7c99fba..46471751cda301 100644
+--- a/Mathlib/Topology/FiberBundle/Constructions.lean
++++ b/Mathlib/Topology/FiberBundle/Constructions.lean
+@@ -111,6 +111,43 @@ theorem FiberBundle.Prod.isInducing_diag :
+ @[deprecated (since := "2024-10-28")]
+ alias FiberBundle.Prod.inducing_diag := FiberBundle.Prod.isInducing_diag
+ 
++/-- For vector bundles `E₁` and `E₂` over a manifold `B`, the natural projection from the
++total space of `E₁ ×ᵇ E₂` to the total space of `E₁` is continuous. -/
++theorem FiberBundle.Prod.continuous_fst : Continuous (TotalSpace.Prod.fst F₁ F₂ E₁ E₂) :=
++  _root_.continuous_fst.comp (FiberBundle.Prod.isInducing_diag F₁ E₁ F₂ E₂).continuous
++
++/-- For fiber bundles `E₁` and `E₂` over a manifold `B`, the natural projection from the
++total space of `E₁ ×ᵇ E₂` to the total space of `E₁` is continuous. -/
++theorem FiberBundle.Prod.continuous_snd : Continuous (TotalSpace.Prod.snd F₁ F₂ E₁ E₂) :=
++  _root_.continuous_snd.comp (FiberBundle.Prod.isInducing_diag F₁ E₁ F₂ E₂).continuous
++
++variable {F₁ F₂ E₁ E₂} in
++/-- Given fiber bundles `E₁`, `E₂` over a space `B`, if `φ` is a map into the total space of
++`E₁ ×ᵇ E₂`, then its continuity can be checked by checking the continuity of (1) the map
++`TotalSpace.Prod.fst ∘ φ` into the total space of `E₁`, and (2) the map `TotalSpace.Prod.snd ∘ φ`
++into the total space of `E₂`. -/
++theorem FiberBundle.Prod.continuous_of_continuous_fst_comp_of_continuous_snd_comp
++    {M : Type*} [TopologicalSpace M] {φ : M → TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)}
++    (h1 : Continuous (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ))
++    (h2 : Continuous (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ∘ φ)) :
++    Continuous φ := by
++  rw [(FiberBundle.Prod.isInducing_diag F₁ E₁ F₂ E₂).continuous_iff]
++  exact h1.prodMk h2
++
++variable {F₁ F₂ E₁ E₂} in
++/-- Given fiber bundles `E₁`, `E₂` over a space `B`, a map `φ` into the total space of `E₁ ×ᵇ E₂` is
++continuous if and only if the following two maps are continuous: (1) the map
++`TotalSpace.Prod.fst ∘ φ` into the total space of `E₁`, and (2) the map `TotalSpace.Prod.snd ∘ φ`
++into the total space of `E₂`. -/
++theorem FiberBundle.Prod.continuous_iff_continuous_fst_comp_and_continuous_snd_comp
++    {M : Type*} [TopologicalSpace M] (φ : M → TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)) :
++    Continuous φ ↔ (Continuous (TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ∘ φ)
++    ∧ Continuous (TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ∘ φ)) := by
++  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ?_⟩
++  · exact (FiberBundle.Prod.continuous_fst F₁ E₁ F₂ E₂).comp h
++  · exact (FiberBundle.Prod.continuous_snd F₁ E₁ F₂ E₂).comp h
++  · exact FiberBundle.Prod.continuous_of_continuous_fst_comp_of_continuous_snd_comp h₁ h₂
++
+ end Defs
+ 
+ open FiberBundle
+@@ -216,6 +253,27 @@ theorem baseSet_prod : (prod e₁ e₂).baseSet = e₁.baseSet ∩ e₂.baseSet
+ theorem prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) :
+     (prod e₁ e₂).toPartialEquiv.symm (x, w₁, w₂) = ⟨x, e₁.symm x w₁, e₂.symm x w₂⟩ := rfl
+ 
++theorem prod_symm_apply' (x : B) (w₁ : F₁) (w₂ : F₂) :
++    (prod e₁ e₂).toPartialHomeomorph.symm (x, w₁, w₂) = ⟨x, e₁.symm x w₁, e₂.symm x w₂⟩ := rfl
++
++@[simp]
++theorem fst_prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) (hx : x ∈ e₁.baseSet) :
++    TotalSpace.Prod.fst F₁ F₂ E₁ E₂ ((prod e₁ e₂).toPartialHomeomorph.symm (x, w₁, w₂)) =
++    e₁.toPartialHomeomorph.symm (x, w₁) := by
++  simp only [TotalSpace.Prod.fst]
++  ext
++  · simp [symm_coe_proj e₁ hx, prod_symm_apply']
++  · simp [prod_symm_apply', Trivialization.symm_apply _ hx]
++
++@[simp]
++theorem snd_prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) (hx : x ∈ e₂.baseSet) :
++    TotalSpace.Prod.snd F₁ F₂ E₁ E₂ ((prod e₁ e₂).toPartialHomeomorph.symm (x, w₁, w₂)) =
++    e₂.toPartialHomeomorph.symm (x, w₂) := by
++  simp only [TotalSpace.Prod.snd]
++  ext
++  · simp [symm_coe_proj e₂ hx, prod_symm_apply']
++  · simp [prod_symm_apply', Trivialization.symm_apply _ hx]
++
+ end Trivialization
+ 
+ open Trivialization
+@@ -283,6 +341,31 @@ theorem inducing_pullbackTotalSpaceEmbedding (f : B' → B) :
+     Pullback.TotalSpace.topologicalSpace, pullbackTopology_def]
+   rfl
+ 
++variable {F E} in
++/-- Given a fiber bundle `E` over a manifold `B` and a continuous map `f : B' → B`, if `φ` is
++a map into the total space of the pullback `f *ᵖ E`, then its continuity can be checked by checking
++the continuity of (1) the map `TotalSpace.proj ∘ φ` into `B'`, and (ii) the map
++`Pullback.lift f ∘ φ` into the total space of `E`. -/
++theorem Pullback.continuous_of_continuous_proj_comp_of_continuous_lift_comp
++    (f : B' → B) {M : Type*} [TopologicalSpace M] {φ : M → TotalSpace F (f *ᵖ E)}
++    (h1 : Continuous (TotalSpace.proj ∘ φ)) (h2 : Continuous (Pullback.lift f ∘ φ)) :
++    Continuous φ := by
++  rw [(inducing_pullbackTotalSpaceEmbedding F E f).continuous_iff]
++  apply h1.prodMk h2
++
++variable {F E} in
++/-- Given a fiber bundle `E` over a manifold `B` and a continuous map `f : B' → B`, if `φ` is
++a map into the total space of the pullback `f *ᵖ E`, then its continuity can be checked by checking
++the continuity of (1) the map `TotalSpace.proj ∘ φ` into `B'`, and (ii) the map
++`Pullback.lift f ∘ φ` into the total space of `E`. -/
++theorem Pullback.continuous_iff_continuous_proj_comp_and_continuous_lift_comp
++    (f : B' → B) {M : Type*} [TopologicalSpace M] (φ : M → TotalSpace F (f *ᵖ E)) :
++    Continuous φ ↔ (Continuous (TotalSpace.proj ∘ φ) ∧ Continuous (Pullback.lift f ∘ φ)) := by
++  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₁, h₂⟩ ↦ ?_⟩
++  · exact (continuous_proj F E _).comp h
++  · exact (Pullback.continuous_lift F E _).comp h
++  · exact Pullback.continuous_of_continuous_proj_comp_of_continuous_lift_comp _ h₁ h₂
++
+ section FiberBundle
+ 
+ variable [TopologicalSpace F] [TopologicalSpace B]
+@@ -349,6 +432,17 @@ noncomputable instance FiberBundle.pullback [∀ x, TopologicalSpace (E x)] [Fib
+   mem_baseSet_trivializationAt' x := mem_baseSet_trivializationAt F E (f x)
+   trivialization_mem_atlas' x := ⟨trivializationAt F E (f x), inferInstance, rfl⟩
+ 
++@[simp] lemma lift_pullback_symm_apply (f : K) (e : Trivialization F (π F E))
++    {x : B'} {v : F} (hx : f x ∈ e.baseSet) :
++    Pullback.lift f ((e.pullback f).toPartialHomeomorph.symm (x, v)) =
++      e.toPartialHomeomorph.symm (f x, v) := by
++  have A : (e.toPartialHomeomorph.symm (f x, v)).proj = f x := Trivialization.symm_coe_proj e hx
++  simp only [Pullback.lift, Trivialization.pullback, PartialHomeomorph.mk_coe_symm,
++    PartialEquiv.coe_symm_mk]
++  ext
++  · simp [A]
++  · simp [A, Trivialization.symm_apply _ hx]
++
+ end FiberBundle
+ 
+ end

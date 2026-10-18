@@ -1,0 +1,227 @@
+--- differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/Nullhomotopy.lean
++++ stable435/differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/Nullhomotopy.lean
+@@ -12,7 +12,9 @@
+     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+     (f : C(X, Y)) (hf : f.Nullhomotopic) (x : X) (g : FundamentalGroup X x) :
+     FundamentalGroup.map f x g = 1 := by
++  rcases g with ⟨g⟩
+   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
++  apply CategoryTheory.End.ext
+   apply Path.Homotopic.Quotient.eq.mpr
+   apply (pathToCircle_nullhomotopic_iff (p.map f.continuous)).mp
+   rw [pathToCircle_natural]
+@@ -23,12 +25,15 @@
+     (f : C(X, Y)) (x : X) (g : FundamentalGroup X x) (hg : g ≠ 1)
+     (hnull : FundamentalGroup.map f x g = 1) :
+     ∃ γ : freeLoop X, ¬ γ.Nullhomotopic ∧ (f.comp γ).Nullhomotopic := by
++  rcases g with ⟨g⟩
+   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+   refine ⟨pathToCircle p, ?_, ?_⟩
+   · intro h
+-    exact hg (Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp h))
++    apply hg
++    apply CategoryTheory.End.ext
++    exact Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp h)
+   · rw [← pathToCircle_natural]
+     exact (pathToCircle_nullhomotopic_iff (p.map f.continuous)).mpr
+-      (Path.Homotopic.Quotient.eq.mp hnull)
++      (Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom hnull))
+ 
+ end DifferentialGeometry.Topology
+--- differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/BasepointChange.lean
++++ stable435/differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/BasepointChange.lean
+@@ -16,11 +16,12 @@
+ noncomputable def fundamentalGroupChangeBasepoint
+     {X : Type u} [TopologicalSpace X] {z m : X} (β : Path z m) :
+     FundamentalGroup X m ≃* FundamentalGroup X z where
+-  toFun g := (Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
+-    (Path.Homotopic.Quotient.symm ⟦β⟧)
+-  invFun h := (Path.Homotopic.Quotient.trans
+-    (Path.Homotopic.Quotient.symm ⟦β⟧) h).trans ⟦β⟧
++  toFun g := .of ((Path.Homotopic.Quotient.trans ⟦β⟧ g.asHom).trans
++    (Path.Homotopic.Quotient.symm ⟦β⟧))
++  invFun h := .of ((Path.Homotopic.Quotient.trans
++    (Path.Homotopic.Quotient.symm ⟦β⟧) h.asHom).trans ⟦β⟧)
+   left_inv g := by
++    apply CategoryTheory.End.ext
+     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
+       Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+       Path.Homotopic.Quotient.trans_refl]
+@@ -28,6 +29,7 @@
+     simp only [Path.Homotopic.Quotient.symm_trans,
+       Path.Homotopic.Quotient.refl_trans]
+   right_inv h := by
++    apply CategoryTheory.End.ext
+     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
+       Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+       Path.Homotopic.Quotient.trans_refl]
+@@ -35,12 +37,13 @@
+     simp only [Path.Homotopic.Quotient.trans_symm,
+       Path.Homotopic.Quotient.refl_trans]
+   map_mul' g h := by
++    apply CategoryTheory.End.ext
+     simp only [FundamentalGroup.mul_def]
+     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
+       Path.Homotopic.Quotient.trans_assoc]
+     apply congrArg (Path.Homotopic.Quotient.trans
+       (⟦β⟧ : Path.Homotopic.Quotient z m))
+-    apply congrArg (Path.Homotopic.Quotient.trans h)
++    apply congrArg (Path.Homotopic.Quotient.trans h.asHom)
+     symm
+     rw [← Path.Homotopic.Quotient.trans_assoc]
+     simp only [Path.Homotopic.Quotient.symm_trans,
+@@ -50,15 +53,15 @@
+     {X : Type u} [TopologicalSpace X] {z m : X} (β : Path z m)
+     (g : FundamentalGroup X m) :
+     fundamentalGroupChangeBasepoint β g =
+-      (Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
+-        (Path.Homotopic.Quotient.symm ⟦β⟧) := by
++      CategoryTheory.End.of ((Path.Homotopic.Quotient.trans ⟦β⟧ g.asHom).trans
++        (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
+   rfl
+ 
+ noncomputable def connectorLoop
+     {X : Type u} [TopologicalSpace X] {z m : X} (β β' : Path z m) :
+     FundamentalGroup X z :=
+-  Path.Homotopic.Quotient.trans ⟦β'⟧
+-    (Path.Homotopic.Quotient.symm ⟦β⟧)
++  CategoryTheory.End.of (Path.Homotopic.Quotient.trans ⟦β'⟧
++    (Path.Homotopic.Quotient.symm ⟦β⟧))
+ 
+ theorem fundamentalGroupChangeBasepoint_connector
+     {X : Type u} [TopologicalSpace X] {z m : X} (β β' : Path z m)
+@@ -69,17 +72,18 @@
+   let b' : FundamentalGroupoid.mk z ⟶ FundamentalGroupoid.mk m := ⟦β'⟧
+   let h : FundamentalGroup X z := CategoryTheory.End.of (b' ≫ Groupoid.inv b)
+   have hcat :
+-      (b' ≫ g) ≫ Groupoid.inv b' =
+-        CategoryTheory.End.asHom h ≫ ((b ≫ g) ≫ Groupoid.inv b) ≫
++      (b' ≫ g.asHom) ≫ Groupoid.inv b' =
++        CategoryTheory.End.asHom h ≫ ((b ≫ g.asHom) ≫ Groupoid.inv b) ≫
+           Groupoid.inv (CategoryTheory.End.asHom h) := by
+     dsimp only [h, b, b', CategoryTheory.End.asHom, CategoryTheory.End.of]
+     simp
+   rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
+   rw [MulAut.conj_apply]
+   rw [inv_inv]
++  apply CategoryTheory.End.ext
+   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def]
+-  change (b' ≫ g) ≫ Groupoid.inv b' =
+-    CategoryTheory.End.asHom h ≫ ((b ≫ g) ≫ Groupoid.inv b) ≫
++  change (b' ≫ g.asHom) ≫ Groupoid.inv b' =
++    CategoryTheory.End.asHom h ≫ ((b ≫ g.asHom) ≫ Groupoid.inv b) ≫
+       Groupoid.inv (CategoryTheory.End.asHom h)
+   exact hcat
+ 
+--- differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/HomotopyEquiv.lean
++++ stable435/differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/HomotopyEquiv.lean
+@@ -21,11 +21,18 @@
+     Function.Bijective (FundamentalGroup.mapOfEq e.toFun h) := by
+   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e
+   have hmap : Function.Bijective (FundamentalGroup.map e.toFun x) := by
+-    change Function.Bijective (E.functor.map :
++    have hraw : Function.Bijective (E.functor.map :
+       (FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x) →
+         (E.functor.obj (FundamentalGroupoid.mk x) ⟶
+-          E.functor.obj (FundamentalGroupoid.mk x)))
+-    exact E.fullyFaithfulFunctor.map_bijective _ _
++          E.functor.obj (FundamentalGroupoid.mk x))) :=
++      E.fullyFaithfulFunctor.map_bijective _ _
++    constructor
++    · intro p q hpq
++      apply CategoryTheory.End.ext
++      exact hraw.injective (congrArg CategoryTheory.End.asHom hpq)
++    · intro q
++      obtain ⟨p, hp⟩ := hraw.surjective q.asHom
++      exact ⟨CategoryTheory.End.of p, CategoryTheory.End.ext hp⟩
+   have hconj : Function.Bijective
+       (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.toMonoidHom :=
+     (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.bijective
+--- differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/Product.lean
++++ stable435/differential-geometry/DifferentialGeometry/Topology/FundamentalGroup/Product.lean
+@@ -23,33 +23,36 @@
+       (FundamentalGroup.map ContinuousMap.snd (x, y))) <| by
+     constructor
+     · intro p q hpq
+-      have hleft : Path.Homotopic.projLeft p = Path.Homotopic.projLeft q :=
+-        congrArg Prod.fst hpq
+-      have hright : Path.Homotopic.projRight p = Path.Homotopic.projRight q :=
+-        congrArg Prod.snd hpq
+-      rw [← Path.Homotopic.prod_projLeft_projRight p,
+-        ← Path.Homotopic.prod_projLeft_projRight q]
++      have hleft : Path.Homotopic.projLeft p.asHom = Path.Homotopic.projLeft q.asHom :=
++        congrArg CategoryTheory.End.asHom (congrArg Prod.fst hpq)
++      have hright : Path.Homotopic.projRight p.asHom = Path.Homotopic.projRight q.asHom :=
++        congrArg CategoryTheory.End.asHom (congrArg Prod.snd hpq)
++      apply CategoryTheory.End.ext
++      rw [← Path.Homotopic.prod_projLeft_projRight p.asHom,
++        ← Path.Homotopic.prod_projLeft_projRight q.asHom]
+       exact congrArg₂ Path.Homotopic.prod hleft hright
+     · rintro ⟨p, q⟩
+-      refine ⟨Path.Homotopic.prod p q, ?_⟩
+-      exact Prod.ext (Path.Homotopic.projLeft_prod p q)
+-        (Path.Homotopic.projRight_prod p q)
++      refine ⟨CategoryTheory.End.of (Path.Homotopic.prod p.asHom q.asHom), ?_⟩
++      exact Prod.ext (CategoryTheory.End.ext (Path.Homotopic.projLeft_prod p.asHom q.asHom))
++        (CategoryTheory.End.ext (Path.Homotopic.projRight_prod p.asHom q.asHom))
+ 
+ theorem fundamentalGroupProdEquiv_apply
+     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+     (x : X) (y : Y) (p : FundamentalGroup (X × Y) (x, y)) :
+     fundamentalGroupProdEquiv x y p =
+-      (Path.Homotopic.projLeft p, Path.Homotopic.projRight p) := by
++      (CategoryTheory.End.of (Path.Homotopic.projLeft p.asHom),
++        CategoryTheory.End.of (Path.Homotopic.projRight p.asHom)) := by
+   rfl
+ 
+ theorem fundamentalGroupProdEquiv_symm_apply
+     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+     (x : X) (y : Y) (p : FundamentalGroup X x) (q : FundamentalGroup Y y) :
+-    (fundamentalGroupProdEquiv x y).symm (p, q) = Path.Homotopic.prod p q := by
++    (fundamentalGroupProdEquiv x y).symm (p, q) =
++      CategoryTheory.End.of (Path.Homotopic.prod p.asHom q.asHom) := by
+   apply (fundamentalGroupProdEquiv x y).injective
+   rw [MulEquiv.apply_symm_apply]
+-  exact Prod.ext (Path.Homotopic.projLeft_prod p q).symm
+-    (Path.Homotopic.projRight_prod p q).symm
++  exact Prod.ext (CategoryTheory.End.ext (Path.Homotopic.projLeft_prod p.asHom q.asHom).symm)
++    (CategoryTheory.End.ext (Path.Homotopic.projRight_prod p.asHom q.asHom).symm)
+ 
+ noncomputable def fundamentalGroupProdRightEquivOfSimplyConnected
+     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+@@ -58,12 +61,16 @@
+   MulEquiv.ofBijective (FundamentalGroup.map ContinuousMap.snd (x, y)) <| by
+     constructor
+     · intro p q hpq
+-      rw [← Path.Homotopic.prod_projLeft_projRight p,
+-        ← Path.Homotopic.prod_projLeft_projRight q]
+-      exact congrArg₂ Path.Homotopic.prod (Subsingleton.elim _ _) hpq
++      apply CategoryTheory.End.ext
++      rw [← Path.Homotopic.prod_projLeft_projRight p.asHom,
++        ← Path.Homotopic.prod_projLeft_projRight q.asHom]
++      exact congrArg₂ Path.Homotopic.prod (Subsingleton.elim _ _)
++        (congrArg CategoryTheory.End.asHom hpq)
+     · intro q
+-      refine ⟨Path.Homotopic.prod (1 : FundamentalGroup X x) q, ?_⟩
+-      exact Path.Homotopic.projRight_prod (1 : FundamentalGroup X x) q
++      refine ⟨CategoryTheory.End.of
++        (Path.Homotopic.prod (1 : FundamentalGroup X x).asHom q.asHom), ?_⟩
++      exact CategoryTheory.End.ext
++        (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x).asHom q.asHom)
+ 
+ theorem fundamentalGroupProdRightEquivOfSimplyConnected_toMonoidHom
+     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+@@ -77,9 +84,11 @@
+     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+     [SimplyConnectedSpace X] (x : X) (y : Y) (q : FundamentalGroup Y y) :
+     (fundamentalGroupProdRightEquivOfSimplyConnected x y).symm q =
+-      Path.Homotopic.prod (1 : FundamentalGroup X x) q := by
++      CategoryTheory.End.of
++        (Path.Homotopic.prod (1 : FundamentalGroup X x).asHom q.asHom) := by
+   apply (fundamentalGroupProdRightEquivOfSimplyConnected x y).injective
+   rw [MulEquiv.apply_symm_apply]
+-  exact (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x) q).symm
++  exact CategoryTheory.End.ext
++    (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x).asHom q.asHom).symm
+ 
+ end DifferentialGeometry.Topology

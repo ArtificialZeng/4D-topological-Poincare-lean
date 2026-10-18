@@ -1,0 +1,89 @@
+{
+  "verdict": "SEMANTIC_PASS_FOR_SOURCE_NORMALIZATION_ONLY",
+  "full_target_sources_read": {
+    "ClaspRayCircle.lean": {
+      "lines": 150,
+      "sha256": "df23f8ca1c4dd4d1424472ec6c3c22ea54374aa2d2fbd866535336b1361d806f"
+    },
+    "ClaspSourceAmbient.lean": {
+      "lines": 149,
+      "sha256": "b1bad15dabca8ee30009bcc34309bcf85100feb4560d63c0a6760404713631b1"
+    },
+    "ClaspSourceBands.lean": {
+      "lines": 231,
+      "sha256": "db0038deaf011ded261135d45d1226b195d5fdaae3852d74a5fb0690cae31cea"
+    },
+    "ClaspSourceBoundary.lean": {
+      "lines": 131,
+      "sha256": "59538b4a398c4405878537af666785198ad2c148386217bc2dfaa9ffd5ca2f2a"
+    },
+    "ClaspSourceFoot.lean": {
+      "lines": 223,
+      "sha256": "5ca07c61950e0d01457ed0049a7051ad6ff074ec1dc9ab7e3ccdb737c2291102"
+    },
+    "Audit010.lean": {
+      "lines": 31,
+      "sha256": "8938bdc47fda9d56fb73fd14a5d80b84a763e83638d167d5cb9796fa0feb13a3"
+    }
+  },
+  "checks": [
+    {
+      "source": "ClaspRayCircle.lean",
+      "result": "PASS",
+      "detail": "|a|<=1/3 keeps q-a nonzero; positive quadratic root rho has constant term a²-1<0. ray_unray, ray_injective from positive_root_unique, and unray_ray prove both inverses. continuous_ray and continuous_unray are joint in (a,q), with actual denominator nonvanishing."
+    },
+    {
+      "source": "ClaspSourceAmbient.lean",
+      "result": "PASS",
+      "detail": "radialAction_norm is exact even at zero; radialAction_comp uses the unchanged radius for inverse angular maps. Zero continuity follows from norm identity, not undefined direction at0. Actual min/max amplitude fixes entire closed radius1/4 disks. Product ambientCross is one homeomorphism on all C², independent of sign b."
+    },
+    {
+      "source": "ClaspSourceBands.lean",
+      "result": "PASS",
+      "detail": "Original centers +/-1 and vector3q-center give shifts +/-1/3. Conjugation commutation proves both Boolean signs through literal planeTwist/signedSwap. Band normal |v|<=1/100 scales by25/2 to<=1/8 and is fixed, including rim. ambientCross_mem uses exact coordinate norms. Both complete co-core feet use commonFootPhase and normal n unchanged; true foot is signedSwap(-conj(kappa),n). Full local plumbing and each whole local generator piece are pointwise fixed."
+    },
+    {
+      "source": "ClaspSourceBoundary.lean",
+      "result": "PASS",
+      "detail": "ballMap=C H C^-1 with actual C=ClosedCrossBall.homeomorph short1/8,long1; same original Euclidean E4/S3. Gauge preservation proves both norm laws and actual boundary restriction inverse. Physical images are Euclidean normalization AFTER H, never H applied to normalized points. Complete originalBand, ballCocore and ballTube formulas use original charts. finiteNormalInclusion uses the literal finite tubeRadius bound and does not substitute another tube."
+    },
+    {
+      "source": "ClaspSourceFoot.lean",
+      "result": "PASS",
+      "detail": "s=(1+sqrt(9+8y²))/(1+y²)>0 solves (1+y²)s²-2s=8, giving unit kappa=((1-s)/3,sy/3). On[-3,3],s>=1, so kappa covers the closed left semicircle with inverse3 Im/(1-3 Re), denominator>=1. Both inverses are proved and compact-to-Hausdorff gives inverse continuity. Endpoint signs are kappa(-3)=-i,kappa(3)=i. Coverage uses v=(2/25)n for full original radius1/8 disk and complement half-circle via the SAME foot inverse, including poles/rim."
+    },
+    {
+      "source": "Audit010.lean",
+      "result": "PASS",
+      "detail": "main imports fresh compiled Audit010 as well as ClaspSourceFoot, setsExporting false, and selects module ownership for all six modules, not a namespace/name list. Its own six compiled declarations must be covered independently. Native collectAxioms recursion and own safety flags are checked; no axiom/unsafe/partial/implemented_by source declaration appears."
+    }
+  ],
+  "no_desired_conclusion_input": true,
+  "actual_new_unconditional_consumers": [
+    "boundaryMap",
+    "boundaryMap_originalBand",
+    "ballMap_originalFoot",
+    "ballMap_actual_finite_generator",
+    "cutMap_local_generator",
+    "footCoordinates",
+    "normalizedFoot_common_parameters",
+    "normalized_band_foot_cover"
+  ],
+  "actual_next_consumer": "Simultaneous whole-configuration comparison G to frozen mixedBand/target feet with one common foot map, plus full transformed finite-generator seam action extendable over attaching handle. Only after those restrictions can the original folds/parentComparison and filling adjunction be used.",
+  "not_proved": [
+    "source-to-target mixedBand placement",
+    "whole-configuration comparison G on complement with inverse",
+    "fold-compatible descent to same K",
+    "final retained torus reparameterization/framing effect",
+    "full generator seam handle extension",
+    "same original filling recognition",
+    "Whitehead/Casson recognition or standardness",
+    "original Poincare theorem"
+  ],
+  "generator_scope": "The whole finite cylinder is carried by the explicit single ambient H in original cross coordinates. Outside generator pieces are not claimed fixed, simplified to a target seam, or extendable over a handle.",
+  "framing_scope": "The normal v parameter is unchanged by source normalization; this is not a proof of framing for the absent final comparison. Accepted007 original ZeroFraming is a reused accepted premise, not reproved here.",
+  "source_defects_found": [],
+  "authorship": "Reviewer authored none of the six targets; author reports were read as provenance. Relevant old exact definitions were inspected; accepted old proof closure is reused, without a new old-proof review.",
+  "native_owned_declarations": 203,
+  "native_gate_pass": true
+}

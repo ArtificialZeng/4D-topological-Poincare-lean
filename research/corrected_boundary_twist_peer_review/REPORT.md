@@ -1,0 +1,15 @@
+# Independent review: actual corrected boundary twist
+
+**FINAL PASS.** The entire frozen source and its product-twist/angular-coordinate interfaces were read. The author source was not edited. Reviewed SHA-256: `149e350c3483f01ab17273ab6da45b9535c5d64fa2b1de7dc975815702c42428`.
+
+The boundary is the genuine radius-three source circle. Its phase is exactly `z/3`, and the proof explicitly identifies its additive angle with the existing canonical circle coordinate. Thus the twist comparison does not choose an unrelated angular orientation. On this entire source circle the actual cutoff field equals `z²/9`; the proof keeps the actual coefficient and the prescribed complex conjugation. The resulting integer is `+2` for `negative=true` and `-2` for `negative=false`.
+
+`markingTwist` is a genuine homeomorphism of the entire existing outer solid torus, conjugating the already proved actual integer product twist by the canonical product coordinates. Its base coordinate remains fixed. `markingTwist_apply` preserves every closed normal-disk parameter, and `whole_outer_marking` is an equality of the whole solid-torus parameter maps into the actual plumbing quotient. It is stronger than an equality of the center circle or a merely numerical winding statement. The proof does not replace the raw outer marking or any frozen tower by this changed marking.
+
+The actual boundary section is then parameterized on the existing additive circle. Nonzero normal values stay nonzero by the exact unit-circle multiplication formula. The punctured-normal map is literally the previously constructed integer rotation map; the based boundary loop is proved equal to the actual normal-rotation loop, with endpoint casts and the positive-time parameter retained. Native normal winding is computed for the stated positive initial normal parameter, exactly matching the previously proved scope. It is not asserted for an unspecified reference longitude.
+
+No preferred zero longitude, parent generator's Kirby reference, relative intersection invariant, or zero-framed Casson-handle identification is assumed or proved. The full boundary map equality alone does not establish any of those comparisons.
+
+Independent official Lean 4.35.0 gate: both raw dependencies were freshly compiled in order (`VariablePlumbingPushOff`, `NormalSectionConstruction`) and then the entire reviewed source, all to this review's own objects, with empty diagnostics. All 29 public declarations passed axiom queries with only `propext`, `Classical.choice`, and `Quot.sound`; forbidden tokens and unresolved imports are zero. All 4980 actual import-header sources and 5023 tracked source/configuration/provenance hashes stayed unchanged, and frozen hashes match.
+
+The initial independent run accidentally retained the author's reviewer label in its generated metadata. That evidence is retained under `evidence_initial_reviewer_label_error`; after correcting only this review script, the full fresh source and all-public gate was actually rerun. The final record `evidence/verification.json` identifies the independent reviewer correctly. No author source or proof changed.

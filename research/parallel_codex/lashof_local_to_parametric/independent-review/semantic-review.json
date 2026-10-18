@@ -1,0 +1,19 @@
+{
+  "status": "INDEPENDENT_WHOLE_SOURCE_SEMANTIC_PASS",
+  "whole_lines_read": 310,
+  "source_sha256": "c5cad7943b78e057bebf0a5f2644dcfd5c7022a032316e4dda6f0ee446c5982a",
+  "reviewer_authored_targets": [],
+  "mathematical_defects": [],
+  "checks": {
+    "composition_order": "Homeomorph.trans applies left map first: correctedRight is R_t after R_s inverse after L_s. At t=s the entire ambient map equals L_s.",
+    "joint_continuity": "Closed ordered halves of unitInterval; equal actual forward/inverse maps at seam; explicit compositions use joint evaluations. pasteTotal/finiteTotal preserve all parameters and construct both inverse laws.",
+    "varying_references": "j:Nat->P x Y->X depends on piece and every p; no injectivity/continuity/equality of j_i is assumed. Seam equality of SAME f recovers j_(i+1) exactly under R_s inverse.",
+    "finite_induction": "Nat.rec starts A0, step n+1 pastes at cut n. Agreement on t<=cut n uses original j0 and SAME f. Monotone cuts suffice, repeated cuts allowed; cut n=1 gives whole interval; n=0 included.",
+    "support": "Each factor and R_s inverse fix x off K0 union K1. finiteSupport is actual finite union Nat.rec K0; compactness and fixedness use only i<=n; no image-of-support certificate or infinite union.",
+    "initial_vertex": "t=0 selects left branch since0<=every unitInterval cut; initial map equals A0(p0,0), identity only if that base is identity.",
+    "stronger_identity": "All-time p0 fiber identity requires all used local slices identity; not deduced from vertex alone.",
+    "nonvacuity": "Actual real translations; final t=1 sends zero to3/2 with nontrivial seam correction; explicitly not compactly supported.",
+    "safety_history": "Historical generated-recursion gate really rejects finiteSupport._unsafe_rec. Final byte-locked finitePaste/finiteSupport use explicit Nat.rec, no generated declaration filtered. Intermediate proof-unfolding failure preserved.",
+    "scope": "Actual local homeomorphism families plus local reference equations are the inputs. Does not produce local sections, finite time cover/clamping, cubical induction, or full TheoremC."
+  }
+}

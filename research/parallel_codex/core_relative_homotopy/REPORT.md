@@ -1,0 +1,11 @@
+# Actual compact-core relative equivalence
+
+The theorem `CoreRelativeHomotopy.exists_actual_core_equivUnder` constructs a centered chart disk in the original homotopy four-sphere and a homotopy equivalence of its actual compact exterior with the standard four-disk, under the entire boundary sphere. Both inverse homotopies fix that sphere pointwise. Its inputs are precisely the original topological manifold hypotheses, the given homotopy equivalence with S4, and the specified puncture point. Neither a relative homotopy nor a recognition result is an additional premise.
+
+The geometric input `CoreCollarAbsorption.exists_centered_absorption` uses a smaller concentric chart disk and a genuine closed annulus in the actual exterior. It constructs the free-end-preserving mapping-cylinder absorption. `MappingCylinderRelative` then uses the native homotopy extension theorem, contractibility of a continuous mapping space, and a three-piece correction of both endpoints. Ordinary contraction is not silently treated as boundary-relative contraction.
+
+Author integration: five complete sources and all 23 public declarations, Lean 4.35.0, zero source diagnostics, only `propext`, `Classical.choice`, and `Quot.sound`. See `bundle-evidence/verification.json`. Independent review: the three new collar/relative sources and all five declarations were rebuilt from an empty output directory; the two prerequisite sources had already independently passed. See `../core_relative_peer_review/REPORT.md` and its verification JSON. Old canonical/reference/package objects were reused with recorded hashes; this was not a fresh rebuild of those libraries.
+
+The result is now actually consumed by `../proper_recognition/round2/ActualProperEquivalence.lean`, which proves the original puncture properly homotopy equivalent to Euclidean4. That six-source extension has separately passed independent review. Neither result proves the puncture homeomorphic to Euclidean4, the proper h-cobordism product theorem, Casson standardness, DET, or the original Poincare theorem. No submission has been made.
+
+An initial duplicate map-construction attempt is preserved under `attempts/`; it is not imported or counted. Source hashes are frozen in `bundle-source-freeze.json`.

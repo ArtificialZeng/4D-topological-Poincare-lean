@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "sources": {
+    "research/whitney_boundary_consumer/ClearedBoundaryTransfer.lean": "190d76bbc85544030aeb37af5eb26d9a98af86cd0dd086094a6fe4a162d6225c"
+  },
+  "source_count": 1,
+  "all_public_queries": [
+    "Poincare4D.WhitneyBoundaryConsumer.exists_stationary_chart_of_boundary_agreement",
+    "Poincare4D.WhitneyBoundaryConsumer.exists_boundaryData_and_move_of_family_clearing"
+  ],
+  "public_count": 2,
+  "forbidden_tokens": [],
+  "private_helpers": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope_hash_count": 10,
+  "hashes_unchanged": true,
+  "cached_dependencies": {
+    "ActualHalfDiskBoundaryData": "research/whitney_boundary_consumer/ActualHalfDiskBoundaryData.olean",
+    "FiniteFamilyDiskClearing": "research/core_reembedding/FiniteFamilyDiskClearing.olean"
+  },
+  "runs": [
+    {
+      "stage": "whole-source",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/ClearedBoundaryTransfer.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/clearing-transfer-evidence/objects/ClearedBoundaryTransfer.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/clearing-transfer-evidence",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/clearing-transfer-evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 290,
+      "warnings": 0
+    }
+  ],
+  "scope": "Fresh full new source/all public queries; cached independently verified boundary assembly and existing finite-family clearing; explicit direct source/object/config/checker hashes, no transitive rebuild.",
+  "official_toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "recorded_utc": "2026-10-17T08:20:36.353421+00:00"
+}

@@ -1,0 +1,7 @@
+import MovingSourcePatch
+
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchCoordinates
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchRectangle
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchHomeomorph
+#print axioms Poincare4D.WhitneyBoundaryConsumer.isOpenEmbedding_patchCoordinates
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_moving_source_patch

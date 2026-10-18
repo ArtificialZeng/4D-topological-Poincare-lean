@@ -1,0 +1,23 @@
+# Author result and proof scope
+
+The actual time-pasting producer is complete for arbitrary topological parameter/source/target spaces. Its input consists of two real `RegularFamily` values and whole joining-face equality; its output is another real `RegularFamily`, including total local-homeomorphism regularity at the seam. Any real cut0<c<1 is supported. It does not take the desired pasted regularity as an assumption.
+
+The source files contain374 lines: `ParameterBaseChange`85, `ClosedCoverLocalHomeomorph`95, `RegularFamilyTimePasting`194. All three bodies were fully read by their author and official Lean4.35.0 freshly compiled them with zero diagnostics. Nonauthor review remains for root to arrange. Existing accepted Operations/Fibers interfaces were inspected to avoid reimplementing an existing time-pasting API; `RegularFamily.along` previously only asserted continuity.
+
+## Actual proofs
+
+For a parameter-preserving total open map `(p,x)↦(p,f(p,x))`, continuous base change r is open by an explicit neighborhood formula on actual open rectangles. The target neighborhood is the intersection of the new parameter rectangle with the inverse image, under `(p',y)↦(r p',y)`, of the original open image of the spatial rectangle. Original local injectivity pulls back to an actual open inverse-image neighborhood; equality of new total outputs fixes the new parameter and then original local injectivity fixes the spatial point. This proves `RegularFamily.reparam`. In particular, `atTime F t` has genuine P×M total regularity, not merely regular spatial fibers.
+
+The closed-cover lemma uses two closed TARGET sets K,L covering the target. The restricted SOURCE sets are exactly their preimages. Each restricted map is a genuine local homeomorphism. Openness follows because the complement of any source-open image is the union of two actually closed relative-complement images. For local injectivity, ambient open neighborhoods inducing both branch-local injectivity neighborhoods are intersected. Two equal outputs belong to one common target piece, so BOTH inputs lie in that same branch; its actual local injectivity applies. This preimage condition is the mechanism preventing unaccounted cross-piece collisions.
+
+For concatenation, globally continuous clamped affine time maps give the two continuous branches. At t=c they evaluate exactly to1 and0; whole joining-face equality gives the actual continuity seam. On the lower and upper closed time pieces, explicit product/subtype homeomorphisms identify the TOTAL map with a genuine parameter pullback of f or g. The just-proved closed-target-cover lemma yields total local-homeomorphism regularity, including at t=c. Exact real time values and full initial/end face formulas are public. No squared normal coordinate, IoD/manifold assumption, independently chosen inverse family, or seam regularity certificate is used.
+
+## Mechanical scope
+
+`evidence/verification.json` is AUTHOR_FRESH3_ALL_OWNED_PASS. The native ownership census is48 statements:18 noninternal/nonprivate public constants and30 internal constants;24 of the latter are private (overlapping counts, not additive). Module totals are8+6+34. Every target-owned constant, including private/generated constants, was checked using `collectAxioms` in the actual compiled environment with `setExporting false`. Only propext/Classical.choice/Quot.sound occur. Own axioms, unsafe/partial constants and implemented_by replacements are rejected.
+
+The real loader and recursive source-header census agree on5179 modules. Only3 new sources are rebuilt. All5176 old selected source/main-object pairs exactly match the accepted resume-016 peer closure; the only reused raw research modules are LashofHandleContract, ParameterFibers and RegularFamilyOperations. Those old proof bodies/declaration inventories were not rebuilt or re-audited.10406 selected source/main-object/control hashes and fresh output artifacts are fixed before/after. Existing native companion digests remain authenticated by the accepted peer. No development target fallback, canonical mutation, default Lake build or old whole-library rebuild is part of this check.
+
+## Consumer boundary
+
+This supplies the actual endpoint slice and arbitrary-cut regular-family time operation for the initial-patch/remaining-time assembly. The actual spatial patch, its good-position geometry and the theorem-B argument are supplied elsewhere; they are not claimed here. The parent may use the initial family directly when epsilon=1, and concatenate when0<epsilon<1. Canonical/reference/frozen prior sources remain unchanged.

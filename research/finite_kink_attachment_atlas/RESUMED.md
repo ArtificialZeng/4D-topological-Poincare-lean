@@ -1,0 +1,3 @@
+Resumed 2026-10-16 after the delivery ZIP was frozen. Historical HANDOFF.md and HANDOFF_SOURCE_HASHES.json describe the delivered snapshot and are unchanged. New source changes and verification will be recorded separately. Canonical and old frozen sources are read-only.
+
+Final resumed author gate: six whole-source checks, 144 all-public axiom queries, and 5,138 unchanged actual import-header/configuration hashes PASS; see README.md, source-freeze.json, and evidence/verification.json. The original two accepted sources retain their historical bytes. All six final proof sources are now frozen for independent review. This update does not alter the previously delivered ZIP.

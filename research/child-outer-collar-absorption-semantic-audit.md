@@ -1,0 +1,7 @@
+# Independent audit: actual child outer-collar absorption
+
+Frozen source: `formal435/Poincare4D/ChildOuterCollarAbsorption.lean`, SHA-256 `f78064238da0c8db72880191e341020452b1e8597c4fca48449c15fca35c1694`. No source edits.
+
+Result: **pass within its stated actual-model scope**. The source instantiates the actual reference mapping-cylinder absorption theorem using the child's actual outer product collar. The initial strip with time less than 1 is proved equal to the actual open outer neighborhood (base norm greater than 2); openness is established from that exact image, rather than inferred from a closed collar alone. The hypotheses epsilon=delta=1 and a=1/4 satisfy all genuine inequalities. The theorem's product-end formula at cylinder time 1 is the collar at time 0, hence exactly `outerMark` pointwise. Thus the chosen `absorption` is an actual homeomorphism from the actual mapping cylinder to the actual child and preserves the marked free end as claimed. The result does not assert that absorption fixes every original child point; the reference theorem resizes the original collar, and this consumer only claims the exact free-end identity it actually proves.
+
+Independent verification: fresh direct-source Lean check and eight axiom queries (all seven public declarations plus the exact reference absorption theorem) succeeded with zero warnings. Only `propext`, `Classical.choice`, and `Quot.sound` occur. The target and eight relevant dependency-source hashes were unchanged. Evidence: `research/child_outer_collar_absorption_semantic/`.

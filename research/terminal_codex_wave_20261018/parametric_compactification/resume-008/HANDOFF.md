@@ -1,0 +1,17 @@
+# Actual top-index-four handle deformation handoff
+
+**Author PASS** for `TopIndexHandleDeformation.lean`, SHA-256 `fee9ae8d2ce209f89b51abb3d95a2b2bf05d9f7d51e9b4b59df064ef469b54cc`. The complete actual index4 consumer is `EdwardsKirbyTopHandle.exists_top_index_handle_deformation`. Root owns independent review and integration.
+
+The original space is continuous injective Q4→Q4 maps fixing the full physical boundary, with the inherited compact-open topology. Q4 is literally the coordinate cube in native `Fin 4→ℝ` sup norm. The paper boundary-preimage iff is derived from injectivity and fixation; no homeomorphism, inverse, surjectivity, deformation, or certificate is an input.
+
+For each open neighborhood Q of inclusion, the theorem constructs a real open P containing inclusion and continuous Ψ:P×I→Emb4Top. It starts at e, ends at inclusion on all Q4, fixes all eight faces/edges/corners throughout, retains boundary-preimage iff, fixes inclusion for every time, and keeps the whole trajectory in Q.
+
+Surjectivity is proved by a genuine identity pasting of the original embedding on full R4. Boundary pasting supplies joint continuity, injection is proved, compact cube image plus the closed fixed exterior gives closed range, and native finite-dimensional invariance of domain gives open range only on full R4. Connectedness yields surjectivity. CompactEmbeddingFamily derives joint inverses. The root-accepted all-coordinate identity extension is then applied to the constructed cube homeomorphisms. Canonical ParametricAlexander with the derived common bound 2 proves genuine joint continuity at the shrinking seam; the literal reversed rescale yields the deformation. Compact time and inclusion normalization give arbitrary-open-Q control.
+
+Nonvacuity is explicit: inclusion belongs to Emb4Top and each P. A compressed supported translation constructs an embedding moving the center to `(1/4,…,1/4)`, and `exists_nontrivial_homeomorphism_family` constructs a nonconstant boundary-fixed Q4 homeomorphism family with jointly continuous forward/inverse evaluations.
+
+Fresh official Lean4.35.0 whole-source compilation passed with zero diagnostics. Native all-owner collectAxioms audited all 78 compiled declarations, including 26 private and 44 internal/generated entries, with only propext/Classical.choice/Quot.sound; unsafe/partial/implemented_by/new-axiom dependencies are rejected. There were no missing reference objects to rebuild. The exact loader inventory is 5547 modules, with 5546 accepted reused prerequisites; all reused source/object families match prior root-accepted receipts, and all 57562 current before/after input hashes agree. Development logs, including 6 failed elaboration attempts, are preserved; the fresh gate excludes all development outputs.
+
+Read `REPORT.md`, `verification.json`, `SOURCE_FREEZE.json`, `source-sha256.json`, `fresh/all-compiled-declarations.json`, and the raw `fresh/` logs. `FINAL_FREEZE.json` inventories the final artifacts. Only resume-008 was written; final STEERING.md was read.
+
+This supplies exactly the top-index k=4,n=0 node for the finite-handle globalization of E–K 5.1(1), printed pp71–73. It does not prove the finite handlebody-cover/patching induction, the global theorem, S2, Freedman product/DET, or the original unconditional topological4D Poincare theorem. The original target remains incomplete. No independent peer acceptance or root integration is claimed.

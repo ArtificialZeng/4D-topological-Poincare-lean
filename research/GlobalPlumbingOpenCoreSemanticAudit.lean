@@ -1,0 +1,8 @@
+import Poincare4D.GlobalPlumbingOpenCore
+#print axioms Poincare4D.GlobalPlumbingOpenCore.sourceHomeomorph
+#print axioms Poincare4D.GlobalPlumbingOpenCore.targetHomeomorph
+#print axioms Poincare4D.GlobalPlumbingOpenCore.coreMap_isQuotientMap
+#print axioms Poincare4D.GlobalPlumbingOpenCore.pinchDataOpen
+#print axioms Poincare4D.GlobalPlumbingOpenCore.markedCircle_isClosedEmbedding
+#print axioms Poincare4D.GlobalPlumbingOpenCore.homotopyEquivCircle
+#print axioms Poincare4D.GlobalPlumbingOpenCore.homotopyEquivCircle_symm_apply

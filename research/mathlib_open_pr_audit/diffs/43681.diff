@@ -1,0 +1,398 @@
+diff --git a/Mathlib.lean b/Mathlib.lean
+index 29fab9214c3cc1..11672606909595 100644
+--- a/Mathlib.lean
++++ b/Mathlib.lean
+@@ -8367,6 +8367,8 @@ public import Mathlib.Topology.Path
+ public import Mathlib.Topology.Perfect
+ public import Mathlib.Topology.Piecewise
+ public import Mathlib.Topology.PreorderRestrict
++public import Mathlib.Topology.PrimitiveLink
++public import Mathlib.Topology.PrimitivePath
+ public import Mathlib.Topology.QuasiSeparated
+ public import Mathlib.Topology.Semicontinuity.Basic
+ public import Mathlib.Topology.Semicontinuity.Defs
+diff --git a/Mathlib/Analysis/Convex/PathConnected.lean b/Mathlib/Analysis/Convex/PathConnected.lean
+index c5da8f29df4a03..38ae56d6388c7a 100644
+--- a/Mathlib/Analysis/Convex/PathConnected.lean
++++ b/Mathlib/Analysis/Convex/PathConnected.lean
+@@ -134,3 +134,12 @@ theorem segment_image_Ioc {x y : ℝ} (h : x < y) : (Path.segment x y) '' Ioc 0
+   convert! image_affine_Ioc (sub_pos_of_lt h) x 0 1 using 2 <;> ring
+ 
+ end Real
++
++namespace unitInterval
++
++/-- Every nonempty open subinterval of the unit interval is path-connected. -/
++lemma isPathConnected_Ioo {a b : I} (hab : a < b) : IsPathConnected (Ioo a b) := by
++  rw [Topology.IsInducing.subtypeVal.isPathConnected_iff, image_subtype_val_Ioo]
++  exact (convex_Ioo _ _).isPathConnected (nonempty_Ioo.mpr hab)
++
++end unitInterval
+diff --git a/Mathlib/Topology/Connected/PathConnected.lean b/Mathlib/Topology/Connected/PathConnected.lean
+index e29997df743392..37e621dfeb2aed 100644
+--- a/Mathlib/Topology/Connected/PathConnected.lean
++++ b/Mathlib/Topology/Connected/PathConnected.lean
+@@ -497,6 +497,13 @@ theorem isPathConnected_singleton (x : X) : IsPathConnected ({x} : Set X) := by
+   rintro y rfl
+   exact JoinedIn.refl rfl
+ 
++/-- The range of every path is path-connected. -/
++theorem Path.range_isPathConnected (γ : Path x y) : IsPathConnected (range γ) := by
++  refine ⟨x, γ.source_mem_range, ?_⟩
++  rintro _ ⟨t, rfl⟩
++  refine ⟨(γ.truncateOfLE t.2.1).cast γ.extend_zero.symm (γ.extend_extends' t).symm, ?_⟩
++  exact fun s ↦ γ.truncate_range (mem_range_self s)
++
+ theorem isPathConnected_pathComponentIn (h : x ∈ F) : IsPathConnected (pathComponentIn F x) :=
+   ⟨x, mem_pathComponentIn_self h, fun _ ⟨γ, hγ⟩ ↦ by
+     refine ⟨γ, fun t ↦
+diff --git a/Mathlib/Topology/Path.lean b/Mathlib/Topology/Path.lean
+index a7ad7875eea4a2..1722138f9c0c28 100644
+--- a/Mathlib/Topology/Path.lean
++++ b/Mathlib/Topology/Path.lean
+@@ -20,6 +20,7 @@ In this file the unit interval `[0, 1]` in `ℝ` is denoted by `I`, and `X` is a
+ 
+ * `Path x y` is the type of paths from `x` to `y`, i.e., continuous maps from `I` to `X`
+   mapping `0` to `x` and `1` to `y`.
++* `Path.interior γ` is the image of the open parameter interval `(0, 1)`.
+ * `Path.refl x : Path x x` is the constant path at `x`.
+ * `Path.symm γ : Path y x` is the reverse of a path `γ : Path x y`.
+ * `Path.trans γ γ' : Path x z` is the concatenation of two paths `γ : Path x y`, `γ' : Path y z`.
+@@ -643,4 +644,20 @@ theorem refl_reparam {f : I → I} (hfcont : Continuous f) (hf₀ : f 0 = 0) (hf
+   ext
+   simp
+ 
++/-! ### Path interiors -/
++
++/-- The image of the open parameter interval. This need not be the topological interior of the
++range, and for a general path it may contain either endpoint. -/
++def interior (γ : Path x y) : Set X := γ '' Ioo (0 : I) 1
++
++lemma interior_subset_range (γ : Path x y) : γ.interior ⊆ range γ := image_subset_range ..
++
++/-- If two parameters are the endpoints of the unit interval and have the same path value,
++the source and target of the path coincide. -/
++lemma source_eq_target_of_eq_of_pair {γ : Path x y} {s t : I} (heq : γ s = γ t)
++    (hp : ({s, t} : Set I) = {0, 1}) : x = y := by
++  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := pair_eq_pair_iff.mp hp
++  · simpa [Path.source, Path.target] using heq
++  simpa [Path.source, Path.target] using heq.symm
++
+ end Path
+diff --git a/Mathlib/Topology/PrimitiveLink.lean b/Mathlib/Topology/PrimitiveLink.lean
+new file mode 100644
+index 00000000000000..cb157740f9e15a
+--- /dev/null
++++ b/Mathlib/Topology/PrimitiveLink.lean
+@@ -0,0 +1,106 @@
++/-
++Copyright (c) 2026 Jun Kwon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jun Kwon
++-/
++module
++
++public import Mathlib.Topology.PrimitivePath
++
++/-!
++# Primitive links
++
++This file defines `IsPrimitiveLink`: a set is a primitive link between two points if it is
++the range of a primitive path with those endpoints.
++-/
++
++@[expose] public section
++
++variable {X : Type*} [TopologicalSpace X] {x y : X} {L S : Set X} {γ : Path x y}
++
++open Set
++
++/-- A set `L` is a primitive link from `x` to `y` if it is the image of a primitive path with
++those endpoints. -/
++def IsPrimitiveLink (L : Set X) (x y : X) : Prop :=
++  ∃ γ : Path x y, γ.IsPrimitive ∧ range γ = L
++
++open Function unitInterval
++
++lemma Path.IsPrimitive.isPrimitiveLink (h : γ.IsPrimitive) : IsPrimitiveLink (range γ) x y :=
++  ⟨γ, h, rfl⟩
++
++lemma IsPrimitiveLink.of_injective (h : Injective γ) : IsPrimitiveLink (range γ) x y :=
++  (Path.IsPrimitive.of_injective h).isPrimitiveLink
++
++lemma IsPrimitiveLink.of_isSimpleLoop {γ : Path x x} (h : γ.IsSimpleLoop) :
++    IsPrimitiveLink (range γ) x x :=
++  h.isPrimitive.isPrimitiveLink
++
++namespace IsPrimitiveLink
++
++@[symm]
++lemma symm (h : IsPrimitiveLink L x y) : IsPrimitiveLink L y x := by
++  obtain ⟨γ, hγ, rfl⟩ := h
++  exact ⟨γ.symm, hγ.symm, γ.symm_range⟩
++
++lemma left_mem (h : IsPrimitiveLink L x y) : x ∈ L := by
++  obtain ⟨γ, _, rfl⟩ := h
++  exact γ.source_mem_range
++
++lemma right_mem (h : IsPrimitiveLink L x y) : y ∈ L := h.symm.left_mem
++
++lemma nonempty (h : IsPrimitiveLink L x y) : L.Nonempty := ⟨x, h.left_mem⟩
++
++lemma isCompact (h : IsPrimitiveLink L x y) : IsCompact L := by
++  obtain ⟨γ, _, rfl⟩ := h
++  exact isCompact_range γ.continuous
++
++lemma isPathConnected (h : IsPrimitiveLink L x y) : IsPathConnected L := by
++  obtain ⟨γ, _, rfl⟩ := h
++  exact γ.range_isPathConnected
++
++lemma isConnected (h : IsPrimitiveLink L x y) : IsConnected L :=
++  h.isPathConnected.isConnected
++
++lemma image {Y : Type*} [TopologicalSpace Y] {f : X → Y} (h : IsPrimitiveLink L x y)
++    (hf : ContinuousOn f L) (hinj : InjOn f L) : IsPrimitiveLink (f '' L) (f x) (f y) := by
++  obtain ⟨γ, hγ, rfl⟩ := h
++  exact ⟨γ.map' hf, hγ.map hf hinj, range_comp f γ⟩
++
++lemma diff_endpoints_nonempty (h : IsPrimitiveLink L x y) : (L \ {x, y}).Nonempty := by
++  obtain ⟨γ, hγ, rfl⟩ := h
++  exact hγ.range_diff_endpoints_nonempty
++
++lemma isPathConnected_diff_endpoints (h : IsPrimitiveLink L x y) :
++    IsPathConnected (L \ {x, y}) := by
++  obtain ⟨γ, hγ, rfl⟩ := h
++  exact hγ.isPathConnected_range_diff_endpoints
++
++lemma isConnected_diff_endpoints (h : IsPrimitiveLink L x y) : IsConnected (L \ {x, y}) :=
++  h.isPathConnected_diff_endpoints.isConnected
++
++/-- Every point of a primitive link is a limit of points other than its endpoints. -/
++lemma subset_closure_diff_endpoints (h : IsPrimitiveLink L x y) : L ⊆ closure (L \ {x, y}) := by
++  obtain ⟨γ, hγ, rfl⟩ := h
++  rw [hγ.range_diff_endpoints]
++  rintro _ ⟨t, rfl⟩
++  refine image_closure_subset_closure_image γ.continuous ⟨t, ?_, rfl⟩
++  rw [closure_Ioo (zero_ne_one : (0 : I) ≠ 1)]
++  exact ⟨t.2.1, t.2.2⟩
++
++/-- The endpoints belong to every closed set containing the link minus its endpoints. -/
++lemma endpoints_mem_of_diff_subset (h : IsPrimitiveLink L x y) (hS : IsClosed S)
++    (hsub : L \ {x, y} ⊆ S) : x ∈ S ∧ y ∈ S :=
++  ⟨hS.closure_subset (closure_mono hsub (h.subset_closure_diff_endpoints h.left_mem)),
++    hS.closure_subset (closure_mono hsub (h.subset_closure_diff_endpoints h.right_mem))⟩
++
++end IsPrimitiveLink
++
++lemma isPrimitiveLink_iff_exists_injective (hxy : x ≠ y) :
++    IsPrimitiveLink L x y ↔ ∃ γ : Path x y, Injective γ ∧ range γ = L := by
++  simp only [IsPrimitiveLink, Path.isPrimitive_iff_injective hxy]
++
++lemma isPrimitiveLink_iff_exists_isSimpleLoop :
++    IsPrimitiveLink L x x ↔ ∃ γ : Path x x, γ.IsSimpleLoop ∧ range γ = L := by
++  simp only [IsPrimitiveLink, Path.isPrimitive_iff_isSimpleLoop]
+diff --git a/Mathlib/Topology/PrimitivePath.lean b/Mathlib/Topology/PrimitivePath.lean
+new file mode 100644
+index 00000000000000..78fc43b51a4735
+--- /dev/null
++++ b/Mathlib/Topology/PrimitivePath.lean
+@@ -0,0 +1,182 @@
++/-
++Copyright (c) 2026 Jun Kwon. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jun Kwon
++-/
++module
++
++public import Mathlib.Topology.Path
++public import Mathlib.Analysis.Convex.PathConnected
++
++/-!
++# Primitive paths
++
++A primitive path is either an injective path or a simple loop: it has no repeated values except
++possibly at its two endpoints. No separation assumption on the ambient space is required.
++
++## Main definitions
++
++* `Path.IsPrimitive`: a path can identify distinct parameters only when they are `0` and `1`.
++* `Path.IsSimpleLoop`: a loop is injective on `[0, 1)`.
++
++## Main results
++
++* `Path.isPrimitive_iff_injective` and `Path.isPrimitive_iff_isSimpleLoop` characterize primitive
++  paths with distinct and equal endpoints, respectively.
++* `Path.IsPrimitive.range_diff_endpoints` identifies the path interior with its range minus
++  its endpoints. This set is nonempty and path-connected.
++* `Path.IsPrimitive.symm` and `Path.IsPrimitive.map` preserve primitivity under reversal and
++  continuous maps injective on the path range.
++
++The general definition `Path.interior` is in `Mathlib.Topology.Path`.
++The path interior is a parameter-image construction, not the topological interior of its range.
++For a general path it can contain the endpoints; primitivity rules this out.
++-/
++
++@[expose] public section
++
++open Set Function unitInterval
++
++variable {X : Type*} [TopologicalSpace X] {x y : X} {γ : Path x y} {s t : I}
++
++namespace Path
++
++/-- A path is primitive if it is injectively parametrized, except that a loop may identify its
++two endpoints. In particular, a constant path is not primitive. -/
++def IsPrimitive (γ : Path x y) : Prop :=
++  ∀ ⦃s t : I⦄, γ s = γ t → s = t ∨ ({s, t} : Set I) = {0, 1}
++
++/-- A simple loop visits each point at most once before returning to its starting point. -/
++def IsSimpleLoop (γ : Path x x) : Prop := InjOn γ (Ico 0 1)
++
++lemma IsPrimitive.of_injective (h : Injective γ) : γ.IsPrimitive :=
++  fun _ _ hst ↦ Or.inl (h hst)
++
++/-- With distinct endpoints, primitivity is equivalent to injectivity on the whole interval. -/
++lemma isPrimitive_iff_injective (hxy : x ≠ y) : γ.IsPrimitive ↔ Injective γ :=
++  ⟨fun h _ _ hst ↦ (h hst).elim id fun hp ↦ (hxy (source_eq_target_of_eq_of_pair hst hp)).elim,
++    fun h _ _ hst ↦ Or.inl (h hst)⟩
++alias ⟨IsPrimitive.injective, _⟩ := isPrimitive_iff_injective
++
++lemma IsSimpleLoop.isPrimitive {γ : Path x x} (h : γ.IsSimpleLoop) : γ.IsPrimitive := by
++  intro s t hst
++  by_cases hs1 : s = 1 <;> by_cases ht1 : t = 1
++  · exact Or.inl (hs1.trans ht1.symm)
++  · refine Or.inr ?_
++    have htI : t ∈ Ico (0 : I) 1 := ⟨t.2.1, lt_of_le_of_ne t.2.2 ht1⟩
++    have hγ : γ t = γ 0 :=
++      (hst.symm.trans (congrArg γ hs1)).trans (γ.target.trans γ.source.symm)
++    have ht0 : t = 0 := h htI (by simp) hγ
++    rw [hs1, ht0, pair_comm]
++  · refine Or.inr ?_
++    have hsI : s ∈ Ico (0 : I) 1 := ⟨s.2.1, lt_of_le_of_ne s.2.2 hs1⟩
++    have hγ : γ s = γ 0 :=
++      (hst.trans (congrArg γ ht1)).trans (γ.target.trans γ.source.symm)
++    have hs0 : s = 0 := h hsI (by simp) hγ
++    rw [hs0, ht1]
++  exact Or.inl <| h ⟨s.2.1, lt_of_le_of_ne s.2.2 hs1⟩ ⟨t.2.1, lt_of_le_of_ne t.2.2 ht1⟩ hst
++
++lemma IsPrimitive.isSimpleLoop {γ : Path x x} (h : γ.IsPrimitive) : γ.IsSimpleLoop := by
++  intro s hs t ht hst
++  obtain rfl | hp := h hst
++  · rfl
++  have h1 : (1 : I) ∈ Ico (0 : I) 1 := by
++    have : (1 : I) ∈ ({s, t} : Set I) := hp ▸ (by simp : (1 : I) ∈ ({0, 1} : Set I))
++    exact this.elim (fun h1 ↦ h1 ▸ hs) (fun h1 ↦ h1 ▸ ht)
++  exact (not_le_of_gt h1.2 le_rfl).elim
++
++/-- For a loop, primitivity is equivalent to injectivity before the final parameter. -/
++lemma isPrimitive_iff_isSimpleLoop {γ : Path x x} : γ.IsPrimitive ↔ γ.IsSimpleLoop :=
++  ⟨IsPrimitive.isSimpleLoop, IsSimpleLoop.isPrimitive⟩
++
++/-- A primitive path is injective, or is a simple loop after identifying its endpoints. -/
++lemma isPrimitive_iff : γ.IsPrimitive ↔ Injective γ ∨ ∃ h : x = y, (γ.cast rfl h).IsSimpleLoop := by
++  refine ⟨fun h ↦ ?_, ?_⟩
++  · obtain rfl | hxy := eq_or_ne x y
++    · exact Or.inr ⟨rfl, h.isSimpleLoop⟩
++    exact Or.inl (h.injective hxy)
++  rintro (hinj | ⟨rfl, hloop⟩)
++  · exact IsPrimitive.of_injective hinj
++  rw [cast_rfl_rfl] at hloop
++  exact hloop.isPrimitive
++
++@[simp]
++lemma not_isPrimitive_refl : ¬ (Path.refl x).IsPrimitive := by
++  obtain ⟨t, ht0, ht1⟩ := exists_between (zero_lt_one : (0 : I) < 1)
++  intro h
++  obtain h0t | hp := h (s := 0) (t := t) (by simp)
++  · exact ht0.ne h0t
++  obtain ⟨_, ht⟩ | ⟨h01, _⟩ := pair_eq_pair_iff.mp hp
++  · exact ht1.ne ht
++  exact zero_ne_one h01
++
++/-- Reversing a primitive path preserves primitivity. -/
++lemma IsPrimitive.symm (h : γ.IsPrimitive) : γ.symm.IsPrimitive := by
++  intro s t hst
++  rw [symm_apply, symm_apply] at hst
++  refine (h hst).imp (fun hs ↦ symm_inj.mp hs) (fun hp ↦ ?_)
++  rw [pair_eq_pair_iff] at hp ⊢
++  simpa [symm_eq_zero, symm_eq_one, or_comm] using hp
++
++lemma IsPrimitive.injOn_Ioo (h : γ.IsPrimitive) : InjOn γ (Ioo (0 : I) 1) := by
++  intro s hs t _ hst
++  obtain rfl | hp := h hst
++  · rfl
++  have hs01 : s ∈ ({0, 1} : Set I) := hp ▸ mem_insert s {t}
++  have hsI := mem_Ioo_iff.mp hs
++  exact hs01.elim (fun h0 ↦ (hsI.1 h0).elim) (fun h1 ↦ (hsI.2 (mem_singleton_iff.mp h1)).elim)
++
++lemma IsPrimitive.source_notMem_interior (h : γ.IsPrimitive) : x ∉ γ.interior := by
++  rintro ⟨t, ht, htx⟩
++  obtain ht0 | hp := h (htx.trans γ.source.symm)
++  · exact (mem_Ioo_iff.mp ht).1 ht0
++  obtain ⟨rfl, h01⟩ | ⟨rfl, _⟩ := pair_eq_pair_iff.mp hp
++  · exact zero_ne_one h01
++  exact (mem_Ioo_iff.mp ht).2 rfl
++
++lemma IsPrimitive.target_notMem_interior (h : γ.IsPrimitive) : y ∉ γ.interior := by
++  rintro ⟨t, ht, hty⟩
++  obtain ht1 | hp := h (hty.trans γ.target.symm)
++  · exact (mem_Ioo_iff.mp ht).2 ht1
++  obtain ⟨rfl, _⟩ | ⟨rfl, h10⟩ := pair_eq_pair_iff.mp hp
++  · exact (mem_Ioo_iff.mp ht).1 rfl
++  exact one_ne_zero h10
++
++/-- Removing the endpoints from the range of a primitive path leaves exactly the image of
++its open parameter interval. -/
++lemma IsPrimitive.range_diff_endpoints (h : γ.IsPrimitive) : range γ \ {x, y} = γ.interior := by
++  ext z
++  refine ⟨?_, fun hz ↦ ⟨interior_subset_range γ hz, ?_⟩⟩
++  · rintro ⟨⟨t, rfl⟩, hne⟩
++    obtain ht0 | ht1 | ht := eq_zero_or_eq_one_or_mem_Ioo t
++    · rw [ht0, Path.source] at hne
++      exact (hne (mem_insert _ _)).elim
++    · rw [ht1, Path.target] at hne
++      exact (hne (by simp)).elim
++    exact ⟨t, ht, rfl⟩
++  rintro (rfl | rfl)
++  · exact h.source_notMem_interior hz
++  exact h.target_notMem_interior hz
++
++lemma IsPrimitive.range_diff_endpoints_nonempty (h : γ.IsPrimitive) :
++    (range γ \ {x, y}).Nonempty := by
++  rw [h.range_diff_endpoints]
++  exact (nonempty_Ioo.2 (zero_lt_one : (0 : I) < 1)).image _
++
++/-- The range of a primitive path remains path-connected after removing its endpoints. -/
++lemma IsPrimitive.isPathConnected_range_diff_endpoints (h : γ.IsPrimitive) :
++    IsPathConnected (range γ \ {x, y}) := by
++  rw [h.range_diff_endpoints]
++  exact (isPathConnected_Ioo (zero_lt_one : (0 : I) < 1)).image γ.continuous
++
++lemma IsPrimitive.isConnected_range_diff_endpoints (h : γ.IsPrimitive) :
++    IsConnected (range γ \ {x, y}) :=
++  h.isPathConnected_range_diff_endpoints.isConnected
++
++/-- A continuous map that is injective on the path range preserves primitivity. -/
++lemma IsPrimitive.map {Y : Type*} [TopologicalSpace Y] {f : X → Y} (h : γ.IsPrimitive)
++    (hf : ContinuousOn f (range γ)) (hinj : InjOn f (range γ)) : (γ.map' hf).IsPrimitive := by
++  intro s t hst
++  exact h (hinj (mem_range_self s) (mem_range_self t) hst)
++
++end Path
+diff --git a/Mathlib/Topology/UnitInterval.lean b/Mathlib/Topology/UnitInterval.lean
+index 3544319eea46ed..2985e608614dc3 100644
+--- a/Mathlib/Topology/UnitInterval.lean
++++ b/Mathlib/Topology/UnitInterval.lean
+@@ -246,6 +246,12 @@ lemma subtype_Ioi_eq_Ioc (x : I) : Subtype.val ⁻¹' (Ioi ↑x) = Ioc x 1 := by
+   rw [preimage_subtype_val_Ioi]
+   exact Ioc_top.symm
+ 
++lemma mem_Ioo_iff {t : I} : t ∈ Ioo (0 : I) 1 ↔ t ≠ 0 ∧ t ≠ 1 := by
++  rw [mem_Ioo, pos_iff_ne_zero, unitInterval.lt_one_iff_ne_one]
++
++lemma eq_zero_or_eq_one_or_mem_Ioo (t : I) : t = 0 ∨ t = 1 ∨ t ∈ Ioo (0 : I) 1 :=
++  Set.eq_endpoints_or_mem_Ioo_of_mem_Icc ⟨t.2.1, t.2.2⟩
++
+ end unitInterval
+ 
+ section partition

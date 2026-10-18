@@ -1,0 +1,31 @@
+import StandardJoiningCylinder
+
+#print axioms Poincare4D.StandardJoiningCylinder.Cylinder
+#print axioms Poincare4D.StandardJoiningCylinder.Feet
+#print axioms Poincare4D.StandardJoiningCylinder.Ends
+#print axioms Poincare4D.StandardJoiningCylinder.LongCylinder
+#print axioms Poincare4D.StandardJoiningCylinder.endInclusion
+#print axioms Poincare4D.StandardJoiningCylinder.footAttachment
+#print axioms Poincare4D.StandardJoiningCylinder.continuous_endInclusion
+#print axioms Poincare4D.StandardJoiningCylinder.continuous_footAttachment
+#print axioms Poincare4D.StandardJoiningCylinder.tubeMap
+#print axioms Poincare4D.StandardJoiningCylinder.feetMap
+#print axioms Poincare4D.StandardJoiningCylinder.tubeMap_height
+#print axioms Poincare4D.StandardJoiningCylinder.feetMap_height
+#print axioms Poincare4D.StandardJoiningCylinder.injective_tubeMap
+#print axioms Poincare4D.StandardJoiningCylinder.injective_feetMap
+#print axioms Poincare4D.StandardJoiningCylinder.tube_end
+#print axioms Poincare4D.StandardJoiningCylinder.tube_eq_feet_iff
+#print axioms Poincare4D.StandardJoiningCylinder.representative
+#print axioms Poincare4D.StandardJoiningCylinder.surjective_representative
+#print axioms Poincare4D.StandardJoiningCylinder.representative_cross_iff
+#print axioms Poincare4D.StandardJoiningCylinder.JoiningSpace
+#print axioms Poincare4D.StandardJoiningCylinder.isQuotientMap_representative
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_tube
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_feet
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_symm_tube
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_symm_feet
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_tube_height
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_leftFoot
+#print axioms Poincare4D.StandardJoiningCylinder.homeomorph_rightFoot

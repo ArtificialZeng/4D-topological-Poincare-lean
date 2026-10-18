@@ -1,0 +1,3 @@
+import LocalBoundaryLift
+#print axioms Poincare4D.WhitneyExit.LocalBoundaryLift.exists_global_real_parameter
+#print axioms Poincare4D.WhitneyExit.LocalBoundaryLift.exists_local_boundary_lift

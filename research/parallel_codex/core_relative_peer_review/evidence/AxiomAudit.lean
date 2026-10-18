@@ -1,0 +1,6 @@
+import ActualCoreRelative
+#print axioms Poincare4D.CoreCollarAbsorption.exists_centered_absorption
+#print axioms Poincare4D.CoreRelativeHomotopy.contractible_continuousMap
+#print axioms Poincare4D.CoreRelativeHomotopy.homotopicRel_mappingCylinder_freeEnd
+#print axioms Poincare4D.CoreRelativeHomotopy.homotopicRel_of_freeEnd_absorption
+#print axioms Poincare4D.CoreRelativeHomotopy.exists_actual_core_equivUnder

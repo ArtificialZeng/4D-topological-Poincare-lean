@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,subprocess,os,time
+D=Path(__file__).resolve().parent;W=D.parent;c=json.loads((D/'environment.json').read_text());e=os.environ.copy();e['LEAN_PATH']=c['LEAN_PATH'];cmd=[c['tool'],'-DautoImplicit=false','--root='+str(W),str(W/'UniformHandleLocalOperator.lean'),'-o',str(D/'objects/UniformHandleLocalOperator.olean')];t=time.monotonic();r=subprocess.run(cmd,cwd=c['cwd'],env=e,capture_output=True,text=True);s=r.stdout+r.stderr;(D/'compile.log').write_text(s);(D/'run.json').write_text(json.dumps({'command':cmd,'exit_code':r.returncode,'diagnostics':s,'seconds':time.monotonic()-t},indent=2)+'\n');print(s);print('EXIT',r.returncode);raise SystemExit(r.returncode)

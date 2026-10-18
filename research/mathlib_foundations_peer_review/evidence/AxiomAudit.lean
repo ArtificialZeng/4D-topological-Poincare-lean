@@ -1,0 +1,10 @@
+import CompactImmersion
+#print axioms IsCompact.exists_pos_le_norm_apply
+#print axioms IsCompact.exists_pos_forall_injective_of_norm_sub_lt
+#print axioms IsCompact.exists_pos_norm_sub_le_of_injective
+#print axioms IsCompact.exists_pos_self_separation_of_fderiv_injective
+
+#check @IsCompact.exists_pos_le_norm_apply
+#check @IsCompact.exists_pos_forall_injective_of_norm_sub_lt
+#check @IsCompact.exists_pos_norm_sub_le_of_injective
+#check @IsCompact.exists_pos_self_separation_of_fderiv_injective

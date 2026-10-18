@@ -1,0 +1,3 @@
+import PreClearingStableCapture
+#print axioms Poincare4D.CoreReembedding.StableInteriorCapture.exists_stable_interior_capture
+#print axioms Poincare4D.WhitneyFillingPosition.exists_preclearing_stable_capture

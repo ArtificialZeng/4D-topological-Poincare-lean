@@ -1,0 +1,20 @@
+--- research/mathlib_open_pr_audit/external_classifying_bundles/repository/ClassifyingBundles/PositivePartition.lean
++++ research/parallel_codex/numerable_bundle_reuse/ported/ClassifyingBundles/PositivePartition.lean
+@@ -160,7 +160,7 @@
+ 
+ lemma _root_.Function.HasFiniteSupport.finite_range {α β : Type*} [Zero β] {f : α → β}
+     (hf : HasFiniteSupport f) : (range f).Finite :=
+-  Finsupp.finite_range ⟨hf.toFinset, f, by simp⟩
++  Finsupp.finite_range ⟨hf.toFinset, f, fun _ ↦ hf.mem_toFinset⟩
+ 
+ lemma le_cbiSup_of_mem {s : Set ι} {i : ι} (hi : i ∈ s) {x : X} : f i x ≤ ⨆ i ∈ s, f i x := by
+   refine le_ciSup₂ (f := fun i' (hi : i' ∈ s) ↦ f i' x) ?_ i hi
+@@ -236,7 +236,7 @@
+   classical
+   obtain h | h := Finset.eq_empty_or_nonempty {i ∈ f.finsupport x | i ∈ s}
+   · refine hs.imp fun i hi ↦ ⟨hi, ?_⟩
+-    grind [Finset.filter_eq_empty_iff, mem_finsupport, mem_support]
++    grind [Finset.filter_eq_empty_iff, mem_finsupport]
+   · have ⟨i, hi⟩ := Finset.exists_mem_eq_sup' h (f := fun i ↦ f i x)
+     refine ⟨i, by grind, ?_⟩
+     simp [h, ← hi.2]

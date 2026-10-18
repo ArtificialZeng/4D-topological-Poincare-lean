@@ -1,0 +1,16 @@
+diff --git a/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/integration/vendor-compatibility/original/DifferentialGeometry/Topology/Manifold/RegularLevel/Coordinates.lean b/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Manifold/RegularLevel/Coordinates.lean
+index be03149..6c3d9ee 100644
+--- a/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/integration/vendor-compatibility/original/DifferentialGeometry/Topology/Manifold/RegularLevel/Coordinates.lean
++++ b/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Manifold/RegularLevel/Coordinates.lean
+@@ -81,8 +81,9 @@ private def heightSplitDiffeomorph (m : ℕ) (a : ℝ) :
+     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+     change ContMDiff 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ × MorseModel m) ∞
+       (fun v => (-v (Fin.last m) + a, levelSetSplitFst m v))
+-    exact (((contDiff_apply ℝ ℝ (Fin.last m)).neg.add contDiff_const).prodMk
+-      (levelSetSplitFst m).contDiff).contMDiff
++    have hlast : ContDiff ℝ ∞ (fun v : MorseModel (m + 1) => -v (Fin.last m) + a) := by
++      fun_prop
++    exact (hlast.prodMk (levelSetSplitFst m).contDiff).contMDiff
+ 
+ private theorem heightSplitDiffeomorph_last (m : ℕ) (a : ℝ) (z : ℝ × MorseModel m) :
+     heightSplitDiffeomorph m a z (Fin.last m) = a - z.1 := by

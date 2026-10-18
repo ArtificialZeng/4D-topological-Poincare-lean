@@ -1,0 +1,9 @@
+import ActualHalfDiskBoundaryData
+#print axioms Poincare4D.WhitneyBoundaryConsumer.halfBoundary
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_halfDisk_collar_domain
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchCoordinates
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchRectangle
+#print axioms Poincare4D.WhitneyBoundaryConsumer.patchHomeomorph
+#print axioms Poincare4D.WhitneyBoundaryConsumer.isOpenEmbedding_patchCoordinates
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_moving_source_patch
+#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_boundaryData_and_move_of_clean_halfDisk_filling

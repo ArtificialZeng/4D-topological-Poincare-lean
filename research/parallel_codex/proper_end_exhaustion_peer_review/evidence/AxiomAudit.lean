@@ -1,0 +1,4 @@
+import ActualControlledEnds
+#print axioms Poincare4D.ProperEndExhaustion.StepControl
+#print axioms Poincare4D.ProperEndExhaustion.exists_controlled_exhaustion
+#print axioms Poincare4D.ProperEndExhaustion.exists_actual_controlled_ends

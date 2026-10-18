@@ -1,0 +1,6 @@
+import FingerWhitneyDisk
+#print axioms Poincare4D.CoreReembedding.FingerWhitneyDisk.diskCoordinates
+#print axioms Poincare4D.CoreReembedding.FingerWhitneyDisk.isClosedEmbedding_fromUnitDisk
+#print axioms Poincare4D.CoreReembedding.FingerWhitneyDisk.disk_meets_relative_sheets_iff_frontier
+#print axioms Poincare4D.CoreReembedding.FingerWhitneyDisk.interior_disjoint_relative_sheets
+#print axioms Poincare4D.CoreReembedding.FingerWhitneyDisk.neighborhood

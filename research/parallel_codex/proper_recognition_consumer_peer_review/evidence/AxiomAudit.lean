@@ -1,0 +1,2 @@
+import ProperRecognitionConsumer
+#print axioms Poincare4D.ProperRecognitionConsumer.poincare_4d_topological_of_proper_recognition

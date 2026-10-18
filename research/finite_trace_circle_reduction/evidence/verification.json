@@ -1,0 +1,97 @@
+{
+  "reviewer": "supported_avoidance author gate; independent review pending",
+  "official_toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "research/finite_trace_circle_reduction/TraceSpanReduction.lean": "50a01aafc8e067c59835e52d60a65c186400250cc52524557562467f6a45d531",
+    "research/finite_trace_circle_reduction/FiniteTraceCircleReduction.lean": "454751865f317cc5556eedcd6377f18fbab5334cd2e408bb91ddff007ed71174"
+  },
+  "source_count": 2,
+  "fresh_dependency_source_count": 2,
+  "dependency_sources": {
+    "research/finite_child_trace_homotopy/FiniteChildTraceHomotopy.lean": "890aaac1149a7e416fa776ed8f8d7c5624339a09fdfcb688c41bb3db4c76536e",
+    "research/finite_parent_trace_homotopy/FiniteParentTraceHomotopy.lean": "a9267b407bcfce945b62b916c8d7786721a6b0ccd25aa88755e020f020023d70"
+  },
+  "all_public_queries": 49,
+  "public_counts_by_file": {
+    "TraceSpanReduction.lean": 25,
+    "FiniteTraceCircleReduction.lean": 24
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_tokens": [],
+  "unresolved_imports": [],
+  "transitive_source_hash_count": 5205,
+  "actual_import_header_sources": 5167,
+  "hashes_unchanged": true,
+  "freeze_matches": true,
+  "runs": [
+    {
+      "stage": "dependency-FiniteChildTraceHomotopy",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_child_trace_homotopy",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_child_trace_homotopy/FiniteChildTraceHomotopy.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/objects/FiniteChildTraceHomotopy.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "dependency-FiniteParentTraceHomotopy",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_parent_trace_homotopy",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_parent_trace_homotopy/FiniteParentTraceHomotopy.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/objects/FiniteParentTraceHomotopy.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "TraceSpanReduction",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/TraceSpanReduction.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/objects/TraceSpanReduction.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "FiniteTraceCircleReduction",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/FiniteTraceCircleReduction.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/objects/FiniteTraceCircleReduction.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/evidence",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/finite_trace_circle_reduction/evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 5419,
+      "warnings": 0
+    }
+  ],
+  "pass": true,
+  "recorded_utc": "2026-10-16T12:26:13.436058+00:00"
+}

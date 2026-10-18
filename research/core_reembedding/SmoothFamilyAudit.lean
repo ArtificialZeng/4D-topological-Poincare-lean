@@ -1,0 +1,4 @@
+import ActualFamilyRegularHomotopy
+#print axioms Poincare4D.CoreReembedding.SmoothRegularConcatenation.Step.trans
+#print axioms Poincare4D.CoreReembedding.SmoothRegularConcatenation.step_of_finite_chain
+#print axioms Poincare4D.CoreReembedding.ActualFamilyRegularHomotopy.exists_actual_family_regular_homotopy

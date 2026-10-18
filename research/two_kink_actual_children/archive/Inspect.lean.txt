@@ -1,0 +1,9 @@
+import BasedTubeGenerators
+import Poincare4D.FiniteMarkedAttachment
+open Poincare4D DifferentialGeometry.Topology
+#check @instTopologicalSpaceQuot
+#synth TopologicalSpace (TwoKinkPlumbing.Space (fun _:Bool=>false))
+#synth TopologicalSpace (FiniteMarkedAttachment.Children (fun _:Bool=>false))
+#synth TopologicalSpace ((FiniteMarkedAttachment.Children (fun _:Bool=>false)) ⊕
+  (TwoKinkPlumbing.Space (fun _:Bool=>false)))
+#check @instTopologicalSpaceSum

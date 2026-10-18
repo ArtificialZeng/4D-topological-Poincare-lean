@@ -1,0 +1,6 @@
+import CompactTripleAvoidance
+
+#print axioms IsCompact.exists_pos_forall_ne_zero_of_norm_sub_lt
+#check @IsCompact.exists_pos_forall_ne_zero_of_norm_sub_lt
+#print axioms IsCompact.exists_pos_forall_not_coincidence_triple_of_norm_sub_lt
+#check @IsCompact.exists_pos_forall_not_coincidence_triple_of_norm_sub_lt

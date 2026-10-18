@@ -1,0 +1,16 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/formal435/Poincare4D/KinkyGeneratorFilling.lean	2026-10-16 07:25:14
++++ /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/KinkyGeneratorFilling.lean	2026-10-16 13:19:15
+@@ -109,9 +109,11 @@
+       (⟨adjunctionLower (i := i) φ, continuous_adjunctionLower i φ⟩ :
+         C(X, AdjunctionSpace i φ)) (φ (a s))
+       (FundamentalGroup.map (φ.comp a) s g) = 1 := by
++  apply CategoryTheory.End.ext
+   exact (Path.Homotopic.Quotient.map_comp).symm.trans
+-    (fundamentalGroup_map_eq_one_of_nullhomotopic (attachedBoundary i φ a)
+-      (attachedBoundary_nullhomotopic i φ core a hboundary) s g)
++    (congrArg CategoryTheory.End.asHom
++      (fundamentalGroup_map_eq_one_of_nullhomotopic (attachedBoundary i φ a)
++        (attachedBoundary_nullhomotopic i φ core a hboundary) s g))
+ 
+ /-- The actual core of an ordinary four-dimensional two-handle. -/
+ def ordinaryCoreFilling {X : Type u} [TopologicalSpace X]

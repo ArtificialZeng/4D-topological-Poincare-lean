@@ -1,0 +1,4 @@
+import Poincare4D.NearHomeomorphismFibers
+#print axioms Poincare4D.exists_embeddedClosedCell_in_manifold_open
+#print axioms Poincare4D.NearHomeomorphism.isCellular_fiber
+#print axioms Poincare4D.isCellular_fiber_of_flat_singularValues

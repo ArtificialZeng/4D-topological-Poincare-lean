@@ -1,0 +1,3 @@
+import ConnectedComplementFromCharts
+#print axioms Poincare4D.CoreReembedding.ConnectedComplementFromCharts.pathConnected_dense_open
+#print axioms Poincare4D.CoreReembedding.ConnectedComplementFromCharts.pathConnected_enlarged_overlap

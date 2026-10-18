@@ -1,0 +1,30 @@
+{
+  "status": "verified-partial-building-block",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "source": "formal435/Poincare4D/CellMoves.lean",
+  "sha256": "601be402408cb3397f6ca346957bcde3e56cf80dd347e90f529aefaf1e0e59ab",
+  "declarations": [
+    "exists_compression_of_openEmbedding",
+    "exists_compression_supported_in_cell",
+    "exists_avoidance_of_openEmbedding",
+    "mapsTo_region_of_fixing_complement",
+    "inverse_fixes_complement",
+    "avoidance_union_of_local",
+    "exists_avoidance_of_finset_openEmbeddings",
+    "exists_homeomorph_of_disjoint_supports",
+    "displacement_lt_of_supported",
+    "exists_small_avoidance_of_openEmbedding",
+    "exists_small_avoidance_of_disjoint_supports"
+  ],
+  "build_command": "lake build Poincare4D.CellMoves",
+  "build_exit": 0,
+  "audit_command": "lake env lean ../research/cell_moves/AxiomAudit.lean",
+  "audit_exit": 0,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_free": true,
+  "original_poincare_goal_proved": false
+}

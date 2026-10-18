@@ -1,0 +1,22 @@
+import CocorePuncturedChart
+
+#print axioms Poincare4D.CocorePuncturedChart.E2
+#print axioms Poincare4D.CocorePuncturedChart.S2
+#print axioms Poincare4D.CocorePuncturedChart.coordinates
+#print axioms Poincare4D.CocorePuncturedChart.coordinates_apply
+#print axioms Poincare4D.CocorePuncturedChart.coordinates_symm_apply
+#print axioms Poincare4D.CocorePuncturedChart.poleBoundary
+#print axioms Poincare4D.CocorePuncturedChart.pole
+#print axioms Poincare4D.CocorePuncturedChart.sphereMap_ne_pole
+#print axioms Poincare4D.CocorePuncturedChart.pole_not_mem_range_sphereMap
+#print axioms Poincare4D.CocorePuncturedChart.instNonemptySource
+#print axioms Poincare4D.CocorePuncturedChart.complexChart
+#print axioms Poincare4D.CocorePuncturedChart.complexChart_source
+#print axioms Poincare4D.CocorePuncturedChart.complexChart_apply
+#print axioms Poincare4D.CocorePuncturedChart.chart
+#print axioms Poincare4D.CocorePuncturedChart.chart_source
+#print axioms Poincare4D.CocorePuncturedChart.chart_apply
+#print axioms Poincare4D.CocorePuncturedChart.closedBall_subset_source
+#print axioms Poincare4D.CocorePuncturedChart.chart_disk
+#print axioms Poincare4D.CocorePuncturedChart.pole_not_mem_target
+#print axioms Poincare4D.CocorePuncturedChart.pole_not_mem_image_closedBall

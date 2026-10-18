@@ -1,0 +1,89 @@
+{
+  "pass": true,
+  "source_count": 2,
+  "sources": {
+    "research/whitney_exit/LocalBoundaryLift.lean": "28ef9e3ac75441786308eccc938cc7467f3d6331da9f4a1d76d5c98ac5575469",
+    "research/whitney_exit/EuclideanDiskStartData.lean": "936f9403ea2d8b33c87b3df585814dffa270a109ca4d4b297b7a105aebd8d48c"
+  },
+  "all_public_queries": [
+    "Poincare4D.WhitneyExit.LocalBoundaryLift.exists_global_real_parameter",
+    "Poincare4D.WhitneyExit.LocalBoundaryLift.exists_local_boundary_lift",
+    "Poincare4D.WhitneyExit.tangentPlane_eq_range",
+    "Poincare4D.WhitneyExit.disjoint_tangent_of_difference_injective",
+    "Poincare4D.WhitneyExit.exists_euclidean_start_data"
+  ],
+  "public_count": 5,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "runs": [
+    {
+      "stage": "LocalBoundaryLift",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/LocalBoundaryLift.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/lift-start-peer-review/evidence/objects/LocalBoundaryLift.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "EuclideanDiskStartData",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/EuclideanDiskStartData.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/lift-start-peer-review/evidence/objects/EuclideanDiskStartData.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/lift-start-peer-review/evidence",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_exit/lift-start-peer-review/evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 609,
+      "warnings": 0
+    }
+  ],
+  "hashes_unchanged": true,
+  "tracked_hash_count": 30,
+  "forbidden_tokens": [],
+  "author_own_objects_excluded": true,
+  "cached_prerequisites": [
+    {
+      "module": "ActualEndpointClearing",
+      "source": "research/core_reembedding/ActualEndpointClearing.lean",
+      "object": "research/core_reembedding/ActualEndpointClearing.olean"
+    },
+    {
+      "module": "WhitneyGeneralPosition",
+      "source": "research/core_reembedding/WhitneyGeneralPosition.lean",
+      "object": "research/core_reembedding/WhitneyGeneralPosition.olean"
+    },
+    {
+      "module": "FiniteActualDiskClearing",
+      "source": "research/core_reembedding/FiniteActualDiskClearing.lean",
+      "object": "research/core_reembedding/FiniteActualDiskClearing.olean"
+    },
+    {
+      "module": "EndpointTangentRange",
+      "source": "research/ordinary_endpoint_source/EndpointTangentRange.lean",
+      "object": "research/ordinary_endpoint_source/EndpointTangentRange.olean"
+    }
+  ],
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "scope": "Independent complete frozen two-source review/fresh compilation/all5 public declarations. LocalBoundaryLift additionally compiled in strict Mathlib-only environment. Explicit direct sources/objects/config/toolchain tracked; cached historical dependencies reused, not full transitive-source rebuild.",
+  "recorded_utc": "2026-10-17T09:49:48.820213+00:00"
+}

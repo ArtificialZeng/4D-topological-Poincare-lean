@@ -1,0 +1,4 @@
+import ActualArcRelativeDiskMove
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.exists_actual_clean_disk_move_within
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.isOpen_avoiding_auxiliary_boundary
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.source_center_avoids_auxiliary_boundary

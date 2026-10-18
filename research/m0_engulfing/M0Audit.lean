@@ -1,0 +1,10 @@
+import VacuityAudit
+import DimensionObstructions
+import EnclosingCoreTwo
+import ConnellFourConsumer
+#print axioms Poincare4D.M0Engulfing.original_local_four_two_is_vacuous
+#print axioms Poincare4D.M0Engulfing.original_problem_four_two_is_empty
+#print axioms Poincare4D.M0Engulfing.original_relative_four_two_is_vacuous
+#print axioms Poincare4D.M0Engulfing.exceptionalDimensionDrop_four_two_fails
+#print axioms DifferentialGeometry.Topology.Engulfing.exists_enclosing_core_with_connectivity_two
+#print axioms Poincare4D.M0Engulfing.sphere_four_of_cell_engulfing

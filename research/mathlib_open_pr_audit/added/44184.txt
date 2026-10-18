@@ -1,0 +1,275 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SemilocallySimplyConnected
+0013: diff --git a/Mathlib/AlgebraicTopology/FundamentalGroupoid/Basic.lean b/Mathlib/AlgebraicTopology/FundamentalGroupoid/Basic.lean
+0021: /-- `refl_trans`, with the constant path cast to a possibly different basepoint. -/
+0022: theorem refl_cast_trans {x₀ x₀' x₁ x₂ : X} (p : Path x₁ x₂) (hx : x₀' = x₀) (hy : x₁ = x₀) :
+0023:     (((Path.refl x₀).cast hx hy).trans p).Homotopic (p.cast (hx.trans hy.symm) rfl) := by
+0024:   subst hx hy
+0025:   simpa using refl_trans _
+0026: 
+0027: /-- `trans_refl`, with the constant path cast to a possibly different basepoint. -/
+0028: theorem trans_refl_cast {x₀ x₁ x₁' x₂ : X} (p : Path x₀ x₁) (hx : x₁ = x₂) (hy : x₁' = x₂) :
+0029:     (p.trans ((Path.refl x₂).cast hx hy)).Homotopic (p.cast rfl (hy.trans hx.symm)) := by
+0030:   subst hx hy
+0031:   simpa using trans_refl _
+0032: 
+0040: /-- If `γ.trans γ'.symm` is nullhomotopic, then `γ` and `γ'` are homotopic.
+0041: This is the path-homotopy analogue of `a * b⁻¹ = 1 → a = b`. -/
+0042: theorem of_trans_symm {γ γ' : Path x₀ x₁}
+0043:     (h : (γ.trans γ'.symm).Homotopic (Path.refl x₀)) : γ.Homotopic γ' :=
+0044:   (trans_refl γ).symm |>.trans <|
+0045:   (hcomp (.refl γ) (symm_trans γ').symm) |>.trans <|
+0046:   (trans_assoc γ γ'.symm γ').symm |>.trans <|
+0047:   (hcomp h (.refl γ')) |>.trans <|
+0048:   refl_trans γ'
+0049: 
+0050: /-- Any two paths from `x` with the same endpoint and range in `U` are homotopic iff every loop
+0051: at `x` with range in `U` is nullhomotopic. -/
+0052: theorem paths_from_homotopic_iff_loops_nullhomotopic (U : Set X) (x : X) :
+0053:     (∀ {u : X} (γ γ' : Path x u), Set.range γ ⊆ U → Set.range γ' ⊆ U → γ.Homotopic γ') ↔
+0054:     (∀ γ : Path x x, Set.range γ ⊆ U → γ.Homotopic (Path.refl x)) := by
+0055:   refine ⟨fun hpaths γ hγ ↦ hpaths γ (Path.refl x) hγ ?_, fun hloops u γ γ' hγ hγ' ↦ ?_⟩
+0056:   · simpa using hγ ⟨0, γ.source⟩
+0057:   · refine of_trans_symm (hloops (γ.trans γ'.symm) ?_)
+0058:     simpa [Path.trans_range, Set.union_subset_iff] using ⟨hγ, hγ'⟩
+0059: 
+0060: /-- Any two paths with the same endpoints and range in `U` are homotopic iff every loop with
+0061: range in `U` is nullhomotopic. -/
+0062: theorem paths_homotopic_iff_loops_nullhomotopic (U : Set X) :
+0063:     (∀ {u v : X} (γ γ' : Path u v), Set.range γ ⊆ U → Set.range γ' ⊆ U → γ.Homotopic γ') ↔
+0064:     (∀ {u : X} (γ : Path u u), Set.range γ ⊆ U → γ.Homotopic (Path.refl u)) :=
+0065:   forall_congr' fun u ↦ paths_from_homotopic_iff_loops_nullhomotopic U u
+0066: 
+0074: /-- `refl_trans`, with the constant class cast to a possibly different basepoint. -/
+0075: @[simp]
+0076: theorem refl_cast_trans {x₀ x₀' x₁ x₂ : X} (p : Homotopic.Quotient x₁ x₂)
+0077:     (hx : x₀' = x₀) (hy : x₁ = x₀) :
+0078:     trans ((refl x₀).cast hx hy) p = p.cast (hx.trans hy.symm) rfl := by
+0079:   subst hx hy
+0080:   simp
+0081: 
+0082: /-- `trans_refl`, with the constant class cast to a possibly different basepoint. -/
+0083: @[simp]
+0084: theorem trans_refl_cast {x₀ x₁ x₁' x₂ : X} (p : Homotopic.Quotient x₀ x₁)
+0085:     (hx : x₁ = x₂) (hy : x₁' = x₂) :
+0086:     trans p ((refl x₂).cast hx hy) = p.cast rfl (hy.trans hx.symm) := by
+0087:   subst hx hy
+0088:   simp
+0089: 
+0097: /-- If `trans γ (symm γ') = refl`, then `γ = γ'`.
+0098: This is the quotient analogue of `a * b⁻¹ = 1 → a = b`. -/
+0099: theorem eq_of_trans_symm {γ γ' : Homotopic.Quotient x₀ x₁}
+0100:     (h : trans γ (symm γ') = refl x₀) : γ = γ' := by
+0101:   induction γ using Quotient.ind with | mk γ =>
+0102:   induction γ' using Quotient.ind with | mk γ' =>
+0103:   simp only [← mk_trans, ← mk_symm, ← mk_refl] at h
+0104:   exact Quotient.sound (Homotopic.of_trans_symm (Quotient.exact h))
+0105: 
+0106: /-- A loop whose conjugate by a path is trivial is itself trivial.
+0107: This is the quotient analogue of `a * b * a⁻¹ = 1 → b = 1`. -/
+0108: theorem eq_refl_of_conj {x₀ x₁ : X} {α : Homotopic.Quotient x₀ x₁}
+0109:     {δ : Homotopic.Quotient x₁ x₁}
+0110:     (h : (α.trans δ).trans α.symm = refl x₀) : δ = refl x₁ := by
+0111:   have h₁ := congrArg (fun q ↦ α.symm.trans (q.trans α)) h
+0112:   simp only [trans_assoc, symm_trans, trans_refl, refl_trans] at h₁
+0113:   rwa [← trans_assoc, symm_trans, refl_trans] at h₁
+0114: 
+0117: /-- A loop whose conjugate by a path is nullhomotopic is itself nullhomotopic. -/
+0118: theorem of_conj_nullhomotopic {x₀ x₁ : X} {α : Path x₀ x₁} {δ : Path x₁ x₁}
+0119:     (h : ((α.trans δ).trans α.symm).Homotopic (Path.refl x₀)) :
+0120:     δ.Homotopic (Path.refl x₁) := by
+0121:   apply Quotient.eq.mp
+0122:   rw [Quotient.mk_refl]
+0123:   apply Quotient.eq_refl_of_conj (α := Quotient.mk α)
+0124:   simpa only [← Quotient.mk_trans, ← Quotient.mk_symm, ← Quotient.mk_refl] using
+0125:     Quotient.eq.mpr h
+0126: 
+0130: diff --git a/Mathlib/AlgebraicTopology/FundamentalGroupoid/FundamentalGroup.lean b/Mathlib/AlgebraicTopology/FundamentalGroupoid/FundamentalGroup.lean
+0138: /-- `map f` sends the class of a loop `γ` to the class of `γ.map f`. -/
+0139: theorem map_fromPath (f : C(X, Y)) {x : X} (γ : Path x x) :
+0140:     map f x (fromPath ⟦γ⟧) = fromPath ⟦γ.map f.continuous⟧ :=
+0141:   rfl
+0142: 
+0143: /-- The map on fundamental groups induced by `f` is trivial iff it sends every loop at the
+0144: basepoint to a nullhomotopic loop. -/
+0145: theorem map_range_eq_bot_iff (f : C(X, Y)) (x : X) :
+0146:     (map f x).range = ⊥ ↔ ∀ γ : Path x x, (γ.map f.continuous).Homotopic (.refl (f x)) := by
+0147:   rw [MonoidHom.range_eq_bot_iff]
+0148:   refine ⟨fun h γ ↦ Quotient.exact congr($h (fromPath ⟦γ⟧)), fun h ↦ ?_⟩
+0149:   ext p
+0150:   induction p using Quotient.ind
+0151:   exact Quotient.sound (h _)
+0152: 
+0154: diff --git a/Mathlib/AlgebraicTopology/FundamentalGroupoid/SemilocallySimplyConnected.lean b/Mathlib/AlgebraicTopology/FundamentalGroupoid/SemilocallySimplyConnected.lean
+0160: /-
+0161: Copyright (c) 2025 Lean FRO, LLC. All rights reserved.
+0162: Released under Apache 2.0 license as described in the file LICENSE.
+0163: Authors: Kim Morrison
+0164: -/
+0165: module
+0166: 
+0167: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+0168: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+0169: 
+0170: /-!
+0171: # Semilocally simply connected spaces
+0172: 
+0173: A topological space is semilocally simply connected if every point `x` has a neighborhood in
+0174: which every loop based at `x` is nullhomotopic in the whole space.
+0175: 
+0176: ## Main definitions
+0177: 
+0178: * `SemilocallySimplyConnectedAt x`: `x` has a neighborhood `U` such that `π₁(U, x) → π₁(X, x)` is
+0179:   trivial.
+0180: * `SemilocallySimplyConnectedOn s`: the property holds at every point of `s`.
+0181: * `SemilocallySimplyConnectedSpace X`: the property holds at every point of `X`.
+0182: 
+0183: ## Main statements
+0184: 
+0185: * `semilocallySimplyConnectedAt_iff`: characterization in terms of loops being nullhomotopic.
+0186: * `semilocallySimplyConnectedAt_iff_range_eq_bot`: characterization by the inclusion-induced
+0187:   map on fundamental groups.
+0188: * `semilocallySimplyConnectedAt_iff_paths`: characterization in terms of paths with common
+0189:   endpoints being homotopic.
+0190: 
+0191: ## References
+0192: 
+0193: * Fischer, Repovš, Virk and Zastrow,
+0194:   [On semilocally simply connected spaces](https://arxiv.org/abs/1102.0993),
+0195:   Definitions 2.1 and 2.2.
+0196: -/
+0197: 
+0198: noncomputable section
+0199: 
+0200: open Filter Set Topology
+0201: 
+0202: variable {X : Type*} [TopologicalSpace X]
+0203: 
+0204: /-! ### SemilocallySimplyConnectedAt -/
+0205: 
+0206: /-- A space is semilocally simply connected at `x` if all loops based at `x` in some
+0207: neighborhood of `x` are nullhomotopic in the ambient space. -/
+0208: @[expose] public def SemilocallySimplyConnectedAt (x : X) : Prop :=
+0209:   ∃ U ∈ 𝓝 x, ∀ γ : Path x x, range γ ⊆ U → γ.Homotopic (Path.refl x)
+0210: 
+0211: public theorem SemilocallySimplyConnectedAt.of_simplyConnected [SimplyConnectedSpace X] (x : X) :
+0212:     SemilocallySimplyConnectedAt x :=
+0213:   ⟨univ, univ_mem, fun γ _ ↦ SimplyConnectedSpace.paths_homotopic γ _⟩
+0214: 
+0215: public theorem semilocallySimplyConnectedAt_iff {x : X} :
+0216:     SemilocallySimplyConnectedAt x ↔
+0217:       ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0218:         ∀ γ : Path x x, range γ ⊆ U → γ.Homotopic (Path.refl x) := by
+0219:   constructor
+0220:   · rintro ⟨U, hU, hU_loops⟩
+0221:     obtain ⟨V, hVU, hV_open, hxV⟩ := mem_nhds_iff.mp hU
+0222:     exact ⟨V, hV_open, hxV, fun γ hγ ↦ hU_loops γ (hγ.trans hVU)⟩
+0223:   · rintro ⟨U, hU_open, hxU, hU_loops⟩
+0224:     exact ⟨U, hU_open.mem_nhds hxU, hU_loops⟩
+0225: 
+0226: /-- The inclusion of a sufficiently small neighborhood induces the trivial map on fundamental
+0227: groups. -/
+0228: public theorem semilocallySimplyConnectedAt_iff_range_eq_bot {x : X} :
+0229:     SemilocallySimplyConnectedAt x ↔
+0230:       ∃ U ∈ 𝓝 x, ∀ hx : x ∈ U,
+0231:         (FundamentalGroup.map (ContinuousMap.subtypeVal U) ⟨x, hx⟩).range = ⊥ := by
+0232:   simp only [SemilocallySimplyConnectedAt, FundamentalGroup.map_range_eq_bot_iff]
+0233:   refine exists_congr fun U ↦ and_congr_right fun hU ↦ ⟨fun h _ γ ↦ h _ ?_, fun h γ hγ ↦ ?_⟩
+0234:   · rintro _ ⟨t, rfl⟩
+0235:     exact (γ t).property
+0236:   · exact h (mem_of_mem_nhds hU) (γ.codRestrict fun t ↦ hγ (mem_range_self t))
+0237: 
+0238: /-- A space is semilocally simply connected at `x` iff `x` has an open neighborhood `U` such that
+0239: any two paths in `U` from `x` to a common endpoint are homotopic. -/
+0240: public theorem semilocallySimplyConnectedAt_iff_paths {x : X} :
+0241:     SemilocallySimplyConnectedAt x ↔
+0242:       ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0243:         ∀ {u : X} (γ γ' : Path x u), range γ ⊆ U → range γ' ⊆ U → γ.Homotopic γ' := by
+0244:   rw [semilocallySimplyConnectedAt_iff]
+0245:   exact exists_congr fun U ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
+0246:     (Path.Homotopic.paths_from_homotopic_iff_loops_nullhomotopic U x).symm
+0247: 
+0248: /-! ### SemilocallySimplyConnectedOn -/
+0249: 
+0250: variable {s t : Set X} {x : X}
+0251: 
+0252: /-- A space is semilocally simply connected on `s` if it is semilocally simply connected at every
+0253: point of `s`. -/
+0254: @[expose] public def SemilocallySimplyConnectedOn (s : Set X) : Prop :=
+0255:   ∀ x ∈ s, SemilocallySimplyConnectedAt x
+0256: 
+0257: public theorem SemilocallySimplyConnectedOn.at (h : SemilocallySimplyConnectedOn s) (hx : x ∈ s) :
+0258:     SemilocallySimplyConnectedAt x :=
+0259:   h x hx
+0260: 
+0261: public theorem SemilocallySimplyConnectedOn.mono (h : SemilocallySimplyConnectedOn t)
+0262:     (hst : s ⊆ t) : SemilocallySimplyConnectedOn s :=
+0263:   fun x hx ↦ h x (hst hx)
+0264: 
+0265: public theorem semilocallySimplyConnectedOn_iff :
+0266:     SemilocallySimplyConnectedOn s ↔
+0267:       ∀ x ∈ s, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0268:         ∀ γ : Path x x, range γ ⊆ U → γ.Homotopic (Path.refl x) :=
+0269:   forall₂_congr fun _ _ ↦ semilocallySimplyConnectedAt_iff
+0270: 
+0271: public theorem semilocallySimplyConnectedOn_iff_paths :
+0272:     SemilocallySimplyConnectedOn s ↔
+0273:       ∀ x ∈ s, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0274:         ∀ {u : X} (γ γ' : Path x u), range γ ⊆ U → range γ' ⊆ U → γ.Homotopic γ' :=
+0275:   forall₂_congr fun _ _ ↦ semilocallySimplyConnectedAt_iff_paths
+0276: 
+0277: /-! ### SemilocallySimplyConnectedSpace -/
+0278: 
+0279: /-- A topological space is semilocally simply connected if every point `x` has a neighborhood `U`
+0280: such that the map `π₁(U, x) → π₁(X, x)` induced by the inclusion is trivial. -/
+0281: public class SemilocallySimplyConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
+0282:   semilocallySimplyConnectedAt : ∀ x : X, SemilocallySimplyConnectedAt x
+0283: 
+0284: public theorem SemilocallySimplyConnectedAt.of_semilocallySimplyConnectedSpace
+0285:     [SemilocallySimplyConnectedSpace X] (x : X) : SemilocallySimplyConnectedAt x :=
+0286:   SemilocallySimplyConnectedSpace.semilocallySimplyConnectedAt x
+0287: 
+0288: public theorem SemilocallySimplyConnectedOn.of_semilocallySimplyConnectedSpace
+0289:     [SemilocallySimplyConnectedSpace X] (s : Set X) : SemilocallySimplyConnectedOn s :=
+0290:   fun x _ ↦ .of_semilocallySimplyConnectedSpace x
+0291: 
+0292: public theorem semilocallySimplyConnectedOn_univ :
+0293:     SemilocallySimplyConnectedOn (univ : Set X) ↔ SemilocallySimplyConnectedSpace X :=
+0294:   ⟨fun h ↦ ⟨fun x ↦ h x (mem_univ x)⟩, fun ⟨h⟩ x _ ↦ h x⟩
+0295: 
+0296: public instance (priority := 100) SemilocallySimplyConnectedSpace.of_simplyConnected
+0297:     [SimplyConnectedSpace X] :
+0298:     SemilocallySimplyConnectedSpace X where
+0299:   semilocallySimplyConnectedAt x := .of_simplyConnected x
+0300: 
+0301: public theorem semilocallySimplyConnectedSpace_iff :
+0302:     SemilocallySimplyConnectedSpace X ↔
+0303:       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0304:         ∀ γ : Path x x, range γ ⊆ U → γ.Homotopic (Path.refl x) :=
+0305:   ⟨fun ⟨h⟩ x ↦ semilocallySimplyConnectedAt_iff.mp (h x),
+0306:     fun h ↦ ⟨fun x ↦ semilocallySimplyConnectedAt_iff.mpr (h x)⟩⟩
+0307: 
+0308: public theorem semilocallySimplyConnectedSpace_iff_paths :
+0309:     SemilocallySimplyConnectedSpace X ↔
+0310:       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+0311:         ∀ {u : X} (γ γ' : Path x u), range γ ⊆ U → range γ' ⊆ U → γ.Homotopic γ' :=
+0312:   ⟨fun ⟨h⟩ x ↦ semilocallySimplyConnectedAt_iff_paths.mp (h x),
+0313:     fun h ↦ ⟨fun x ↦ semilocallySimplyConnectedAt_iff_paths.mpr (h x)⟩⟩
+0314: 
+0315: end
+0316: diff --git a/Mathlib/Topology/Path.lean b/Mathlib/Topology/Path.lean
+0324: /-- Restrict a path to a subspace when its range is contained in that subspace. -/
+0325: def codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
+0326:     Path x y where
+0327:   toFun := s.codRestrict γ hmem
+0328:   continuous_toFun := γ.continuous.codRestrict hmem
+0329:   source' := Subtype.ext γ.source
+0330:   target' := Subtype.ext γ.target
+0331: 
+0332: @[simp]
+0333: theorem codRestrict_coe {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) (t : I) :
+0334:     (γ.codRestrict hmem t : X) = γ t := rfl
+0335: 
+0336: theorem map_codRestrict {s : Set X} {x y : s} (γ : Path x.val y.val) (hmem : ∀ t, γ t ∈ s) :
+0337:     (γ.codRestrict hmem).map continuous_subtype_val = γ := rfl
+0338: 

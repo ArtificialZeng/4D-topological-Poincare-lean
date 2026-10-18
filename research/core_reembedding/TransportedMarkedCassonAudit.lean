@@ -1,0 +1,5 @@
+import TransportedMarkedCasson
+#print axioms Poincare4D.CoreReembedding.ChartImmersionMove.exists_whole_immersion_family
+#print axioms Poincare4D.CoreReembedding.TransportedMarkedCasson.isClosedEmbedding_diskMap
+#print axioms Poincare4D.CoreReembedding.TransportedMarkedCasson.exists_whole_clearing_move
+#print axioms Poincare4D.CoreReembedding.TransportedMarkedCasson.exists_whole_clearing_move_with_fibers

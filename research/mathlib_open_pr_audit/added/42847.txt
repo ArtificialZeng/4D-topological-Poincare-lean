@@ -1,0 +1,131 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: public import Mathlib.Geometry.Manifold.PullbackGroupoid
+0013: diff --git a/Mathlib/Geometry/Manifold/PullbackGroupoid.lean b/Mathlib/Geometry/Manifold/PullbackGroupoid.lean
+0019: /-
+0020: Copyright (c) 2026 Ryan Shin. All rights reserved.
+0021: Released under Apache 2.0 license as described in the file LICENSE.
+0022: Authors: Ryan Shin
+0023: -/
+0024: module
+0025: 
+0026: public import Mathlib.Geometry.Manifold.HasGroupoid
+0027: 
+0028: /-!
+0029: # Pulling back charted-space and groupoid structures along a homeomorphism
+0030: 
+0031: Given a charted space `M` modelled on `H` and a homeomorphism `e : N ≃ₜ M`, we
+0032: endow `N` with the pulled-back charted-space structure, whose atlas is
+0033: `{e.transOpenPartialHomeomorph c | c ∈ atlas H M}`.
+0034: 
+0035: The coordinate changes of the transported atlas are *equal* to the coordinate
+0036: changes of the original atlas (`Homeomorph.pullback_symm_trans`): for a global
+0037: homeomorphism, nothing of the transport survives in the overlaps. Consequently
+0038: the transport preserves every satisfied structure groupoid
+0039: (`Homeomorph.pullback_hasGroupoid`), and `e` itself is a structomorphism from
+0040: the transported structure to the original one
+0041: (`Homeomorph.pullbackStructomorph`).
+0042: 
+0043: This complements `Homeomorph.chartedSpace`, which transports a charted-space
+0044: structure through the `IsLocalHomeomorph` machinery, chart-by-chart through
+0045: local inverses. The construction here instead composes the *global*
+0046: homeomorphism with each chart of the entire supplied atlas, so coordinate
+0047: changes are unchanged on the nose and every structure groupoid transports
+0048: with no `ClosedUnderRestriction G` assumption.
+0049: 
+0050: This construction transports structure along a specified homeomorphism; it
+0051: does not compare the transported structure with any pre-existing structure
+0052: on `N`.
+0053: 
+0054: ## Main definitions
+0055: 
+0056: * `Homeomorph.pullbackChartedSpace e` : the charted-space structure on `N`
+0057:   pulled back along `e : N ≃ₜ M`.
+0058: * `Homeomorph.pullback_hasGroupoid e G` : the pulled-back structure satisfies
+0059:   every structure groupoid that `M` satisfies.
+0060: * `Homeomorph.pullbackStructomorph e G` : `e` as a `Structomorph G N M` for
+0061:   the pulled-back structure.
+0062: -/
+0063: 
+0064: @[expose] public section
+0065: 
+0066: open Set ChartedSpace
+0067: 
+0068: open scoped Manifold Topology
+0069: 
+0070: variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
+0071:   [ChartedSpace H M] {N : Type*} [TopologicalSpace N]
+0072: 
+0073: namespace Homeomorph
+0074: 
+0075: /-- Pull back a charted-space structure along a homeomorphism `e : N ≃ₜ M`:
+0076: the atlas on `N` is `{e.transOpenPartialHomeomorph c | c ∈ atlas H M}`. -/
+0077: @[instance_reducible]
+0078: def pullbackChartedSpace (e : N ≃ₜ M) : ChartedSpace H N where
+0079:   atlas := (e.transOpenPartialHomeomorph ·) '' atlas H M
+0080:   chartAt x := e.transOpenPartialHomeomorph (chartAt H (e x))
+0081:   mem_chart_source x := mem_chart_source H (e x)
+0082:   chart_mem_atlas x := ⟨_, chart_mem_atlas _ (e x), rfl⟩
+0083: 
+0084: @[simp, mfld_simps]
+0085: theorem pullbackChartedSpace_chartAt (e : N ≃ₜ M) (x : N) :
+0086:     @chartAt H _ N _ e.pullbackChartedSpace x =
+0087:       e.transOpenPartialHomeomorph (chartAt H (e x)) :=
+0088:   rfl
+0089: 
+0090: @[simp, mfld_simps]
+0091: theorem pullbackChartedSpace_atlas (e : N ≃ₜ M) :
+0092:     @atlas H _ N _ e.pullbackChartedSpace =
+0093:       (e.transOpenPartialHomeomorph ·) '' atlas H M :=
+0094:   rfl
+0095: 
+0096: theorem transOpenPartialHomeomorph_mem_pullbackChartedSpace_atlas (e : N ≃ₜ M)
+0097:     {c : OpenPartialHomeomorph M H} (hc : c ∈ atlas H M) :
+0098:     e.transOpenPartialHomeomorph c ∈ @atlas H _ N _ e.pullbackChartedSpace :=
+0099:   ⟨c, hc, rfl⟩
+0100: 
+0101: omit [ChartedSpace H M] in
+0102: /-- The open partial homeomorphism of a homeomorphism, composed with its
+0103: inverse, is the identity chart. -/
+0104: private theorem symm_trans_toOpenPartialHomeomorph (e : N ≃ₜ M) :
+0105:     e.toOpenPartialHomeomorph.symm ≫ₕ e.toOpenPartialHomeomorph =
+0106:       OpenPartialHomeomorph.refl M := by
+0107:   rw [← symm_toOpenPartialHomeomorph, ← trans_toOpenPartialHomeomorph,
+0108:     symm_trans_self, refl_toOpenPartialHomeomorph]
+0109: 
+0110: omit [ChartedSpace H M] in
+0111: /-- Coordinate changes of the pulled-back atlas are equal to coordinate
+0112: changes of the original atlas. -/
+0113: theorem pullback_symm_trans (e : N ≃ₜ M) (c c' : OpenPartialHomeomorph M H) :
+0114:     (e.transOpenPartialHomeomorph c).symm ≫ₕ e.transOpenPartialHomeomorph c' =
+0115:       c.symm ≫ₕ c' := by
+0116:   simp only [transOpenPartialHomeomorph_eq_trans]
+0117:   rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+0118:     OpenPartialHomeomorph.trans_assoc,
+0119:     ← OpenPartialHomeomorph.trans_assoc e.toOpenPartialHomeomorph.symm,
+0120:     symm_trans_toOpenPartialHomeomorph, OpenPartialHomeomorph.refl_trans]
+0121: 
+0122: /-- The pulled-back charted-space structure satisfies every structure groupoid
+0123: that the original structure satisfies. -/
+0124: theorem pullback_hasGroupoid (e : N ≃ₜ M) (G : StructureGroupoid H)
+0125:     [HasGroupoid M G] :
+0126:     letI : ChartedSpace H N := e.pullbackChartedSpace
+0127:     HasGroupoid N G := by
+0128:   let _ : ChartedSpace H N := e.pullbackChartedSpace
+0129:   refine ⟨?_⟩
+0130:   rintro f g ⟨c, hc, rfl⟩ ⟨c', hc', rfl⟩
+0131:   rw [pullback_symm_trans]
+0132:   exact StructureGroupoid.compatible _ hc hc'
+0133: 
+0134: /-- A homeomorphism onto a `G`-manifold is a `G`-structomorphism for the
+0135: pulled-back structure. -/
+0136: def pullbackStructomorph (e : N ≃ₜ M) (G : StructureGroupoid H)
+0137:     [HasGroupoid M G] :
+0138:     letI : ChartedSpace H N := e.pullbackChartedSpace
+0139:     Structomorph G N M := by
+0140:   let _ : ChartedSpace H N := e.pullbackChartedSpace
+0141:   refine { e with mem_groupoid := ?_ }
+0142:   rintro c c' ⟨c₀, hc₀, rfl⟩ hc'
+0143:   rw [← transOpenPartialHomeomorph_eq_trans, pullback_symm_trans]
+0144:   exact StructureGroupoid.compatible _ hc₀ hc'
+0145: 
+0146: end Homeomorph

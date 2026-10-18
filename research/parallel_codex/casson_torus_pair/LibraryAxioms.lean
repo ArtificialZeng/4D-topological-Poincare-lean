@@ -1,0 +1,3 @@
+import NormalProfileGerm
+#print axioms OpenPartialHomeomorph.exists_isotopy_linearizing_germ_in_ball
+#print axioms Poincare4D.CassonTorusPair.exists_supported_post_profile_germ

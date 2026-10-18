@@ -1,0 +1,28 @@
+# Independent review: actual three-dimensional cut-seam chart
+
+Reviewer: `supported_avoidance`. Author: `geometry_replacement`. The independent new-source scope is exactly `research/cut_seam_spatial_chart/CutSeamSpatialChart.lean` and its 29 public declarations. Canonical dependencies, including earlier reviewer-authored hemisphere/phase proofs, are read/checker inputs and are not counted as new independently audited author sources. No author proof source, canonical/reference source or configuration was edited.
+
+Frozen SHA256: `19ac023ad981ab531616d2b6a62911864b5b1f0199449ec532b6cbeb7dd0545e`.
+
+## Complete-source semantic review
+
+The complete new source and the actual canonical `CutSeamRadialCoordinates`, `CutSeamNormalCoordinates`, `CutFacePlanarChart`, `CocoreHemisphereChart` and relevant periodic-family formulas were read. No mathematical defect or repair requirement was found.
+
+1. The phase shift is the literal `centerSign b * epsilon negative * (1-2*smoothstep s)*u/2`. The global phase shear leaves `(s,u)` unchanged and adds exactly this phase, subtracting its chosen real center. Its explicitly written inverse subtracts the same phase and adds the center. Both round trips and joint continuity are proved; no open-coordinate or injectivity field is supplied.
+2. The planar source is the actual gamma inverse-function chart source intersected with the preimage of the existing **open** radial source `Re z < 1` and `R < norm(1-z)`. At `(1/2,u0)`, gamma is exactly `i*height(u0)` for every real `u0`, so its real part is zero and distance from 1 is at least 1. This proves membership for all real centers, without silently restricting to `u0=0` or supposing the real gamma base remains in the original outside disk for arbitrary real `u0`.
+3. The map from this planar source to the actual radial source is an open embedding: it is the genuine local gamma open embedding restricted to an open source and then to an open codomain. The canonical radial map is a proved global homeomorphism on that source, with both inverse identities. Its long coordinate is the varying positive absorbed long length; it is not fixed to 1.
+4. The three-dimensional source is an actual open preimage under the global phase shear. Its center `((1/2,u0),v0)` belongs for every real pair `u0,v0`, because the shift vanishes there and the resulting short argument is zero. The `sourceHomeomorph` is the restriction of the actual shear, followed by the standard set-product homeomorphism.
+5. Product reassociation, the radial open embedding and the identity on the entire short argument window are combined with canonical `spatialWindow`. That last map uses the true reciprocal normal radius `r/L` with `L>R` and the actual phase-window open embedding into the punctured complex plane. Consequently `isOpenEmbedding_coordinates` is a genuine three-dimensional open embedding into `Real × Complex`, proved by composition, not a local-inverse hypothesis.
+6. `coordinates_formula` cancels only the artificial phase-center translation. It retains the full varying radius and the entire actual phase `pi/2+shift(s,u)+v`, for both plumbing signs and both port labels.
+7. At the middle face the radial norm identity gives `norm(1-gamma)=radialNorm(height)`, hence the exact rational long-length formula evaluates to 1 with its denominator already proved nonzero. The smoothstep phase shift is exactly zero. This proves the full center reading, rather than checking only the central curve.
+8. Composing with the old whole co-core hemisphere open embedding proves `isOpenEmbedding_chartMap` into the **same** S3. The entire original closed complex normal disk, including its circle edge, is identified pointwise with `sphereCocore negative b (tubeCutDisk negative w)` using the actual height and normal formulas. The theorem is not merely equality of disk images.
+
+The all-real-center chart construction is valid in the existing full hemisphere chart. Identification with the original actual endpoint disk is made for every point of its actual closed parameter disk. The source does **not** claim that the full tube away from its endpoint equals this chart map; that is a separate actual-coordinate consumer. It also does not assume or prove whole dumbbell-union membership, local flatness of that union's boundary, a global collar/bicollar, ambient standardness, or a preferred/Kirby framing.
+
+## Independent kernel and axiom gate
+
+The author FINAL PASS and exact frozen source SHA were checked before starting the peer gate. A new peer object is compiled from the whole frozen source with the official Lean 4.35.0 toolchain. The peer object directory is first in `LEAN_PATH`; no author object directory is used. All 29 actual public declarations are extracted from comment-stripped, whitespace-tolerant source and queried from that fresh object. The checker also resolves the actual recursive import-header closure, excludes hidden package directories, scans the entire source for forbidden proof escapes and compares all actual dependency/configuration/freeze/checker hashes before and after.
+
+Commands, environment, full source/compiler log, all axiom queries, fresh-object hashes and before/after hashes are under `evidence/`. The authoritative machine record is `evidence/verification.json`.
+
+Final independent result: **PASS**. The fresh whole-source build has zero diagnostic bytes and no warnings; all 29 public queries use only `propext`, `Classical.choice`, and `Quot.sound`. All 5,048 actual import-header source hashes and all 5,086 tracked hashes are unchanged. The final frozen SHA matches, and forbidden proof escapes/unresolved imports are both zero. No author source or configuration was changed.

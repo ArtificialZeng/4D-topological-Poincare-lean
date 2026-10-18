@@ -1,0 +1,19 @@
+import StrongRegularFrontierEnds
+
+#print axioms Poincare4D.RegularProperEnds.FrontierImage
+#print axioms Poincare4D.RegularProperEnds.exists_frontier_slice_chart
+#print axioms Poincare4D.RegularProperEnds.CappedFrontier
+#print axioms Poincare4D.RegularProperEnds.frontierInclusion
+#print axioms Poincare4D.RegularProperEnds.frontierImageHomeomorph
+#print axioms Poincare4D.RegularProperEnds.cappedFrontierChartedSpace
+#print axioms Poincare4D.RegularProperEnds.cappedFrontier_isManifold
+#print axioms Poincare4D.RegularProperEnds.cappedFrontier_isBoundaryPoint_iff
+#print axioms Poincare4D.RegularProperEnds.cappedFrontier_contMDiff_inclusion
+#print axioms Poincare4D.RegularProperEnds.cappedFrontier_mfderiv_injective
+#print axioms Poincare4D.RegularProperEnds.cappedFrontier_compact_closedEmbedding
+#print axioms Poincare4D.RegularProperEnds.CompactFrontierManifold
+#print axioms Poincare4D.RegularProperEnds.compactFrontierManifold_of_regular
+#print axioms Poincare4D.RegularProperEnds.exists_capped_compact_frontier_neighborhood
+#print axioms Poincare4D.RegularProperEnds.RegularFrontierExhaustion
+#print axioms Poincare4D.RegularProperEnds.exists_capped_regular_frontier_exhaustion
+#print axioms Poincare4D.RegularProperEnds.exists_actual_strong_regular_frontier_ends

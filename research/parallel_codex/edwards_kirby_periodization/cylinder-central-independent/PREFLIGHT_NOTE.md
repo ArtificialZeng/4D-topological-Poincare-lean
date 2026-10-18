@@ -1,0 +1,1 @@
+The first independent-runner preparation attempt stopped before writing or running a verifier because its expected copied author scope string was stale. No Lean compilation occurred. Preparation then read the actual final scope and changed only independent metadata and generated-query hash coverage. Author files were not changed.

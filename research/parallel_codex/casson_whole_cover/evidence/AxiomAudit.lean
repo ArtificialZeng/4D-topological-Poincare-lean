@@ -1,0 +1,9 @@
+import WholeDiskFlatness
+#print axioms Poincare4D.CassonWholeCover.kept_closedTube_eq_keptAttach
+#print axioms Poincare4D.CassonWholeCover.outside_base_regions
+#print axioms Poincare4D.CassonWholeCover.local_parameter_regions
+#print axioms Poincare4D.CassonWholeCover.finite_disk_cap_or_uncut
+#print axioms Poincare4D.CassonWholeCover.finite_disk_representatives
+#print axioms Poincare4D.CassonWholeCover.outside_outer_eq_annulus
+#print axioms Poincare4D.CassonWholeCover.local_port_is_outside_port
+#print axioms Poincare4D.CassonWholeCover.every_disk_point_flat

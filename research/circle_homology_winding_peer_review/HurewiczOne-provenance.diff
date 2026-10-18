@@ -1,0 +1,55 @@
+--- stable435/differential-geometry/DifferentialGeometry/Topology/Homology/HurewiczOne.lean
++++ research/circle_homology_winding/HurewiczOneCompat.lean
+@@ -6,7 +6,12 @@
+ import DifferentialGeometry.Topology.Homology.PathHomotopy
+ import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+ 
+-namespace DifferentialGeometry.Topology
++/-! Local official-4.35 End-wrapper adaptation of the reference HurewiczOne.
++The frozen reference file is not modified. Source provenance is in README. -/
++
++namespace Poincare4D.CircleHomologyWinding.HurewiczCompat
++
++open DifferentialGeometry.Topology
+ 
+ variable {X : Type*} [TopologicalSpace X]
+ 
+@@ -68,10 +73,12 @@
+ 
+ noncomputable def hurewiczOne (x : X) :
+     FundamentalGroup X x →* Multiplicative (integralSingularHomology 1 X) where
+-  toFun := Quotient.lift (fun p => Multiplicative.ofAdd (integralLoopHomologyClass p))
+-    (fun _ _ h => congrArg Multiplicative.ofAdd (integralLoopHomologyClass_eq_of_homotopic h))
++  toFun g := Quotient.lift (fun p : Path x x => Multiplicative.ofAdd (integralLoopHomologyClass p))
++    (fun _ _ h => congrArg Multiplicative.ofAdd (integralLoopHomologyClass_eq_of_homotopic h)) g.asHom
+   map_one' := congrArg Multiplicative.ofAdd (integralLoopHomologyClass_refl x)
+   map_mul' p q := by
++    rcases p with ⟨p⟩
++    rcases q with ⟨q⟩
+     induction p using Path.Homotopic.Quotient.ind with
+     | mk p =>
+       induction q using Path.Homotopic.Quotient.ind with
+@@ -81,7 +88,7 @@
+         rw [integralLoopHomologyClass_trans, add_comm]
+ 
+ theorem hurewiczOne_apply {x : X} (p : Path x x) :
+-    (hurewiczOne x (Path.Homotopic.Quotient.mk p)).toAdd = integralLoopHomologyClass p := rfl
++    (hurewiczOne x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))).toAdd = integralLoopHomologyClass p := rfl
+ 
+ private noncomputable def oneChainClass :
+     (integralSingularChains X).X 1 →+
+@@ -176,7 +183,7 @@
+     | mem c hc =>
+       obtain ⟨σ, rfl⟩ := hc
+       rw [integralSingularChainBasis_apply, hg]
+-      exact ⟨Additive.ofMul (Path.Homotopic.Quotient.mk (loops σ)), rfl⟩
++      exact ⟨Additive.ofMul (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (loops σ))), rfl⟩
+     | zero => simpa only [map_zero] using S.zero_mem
+     | add c d _ _ hc hd =>
+       simpa only [map_add] using S.add_mem hc hd
+@@ -192,4 +199,4 @@
+   obtain ⟨b, hb⟩ := ha
+   exact ⟨b.toMul, congrArg Multiplicative.ofAdd hb⟩
+ 
+-end DifferentialGeometry.Topology
++end Poincare4D.CircleHomologyWinding.HurewiczCompat

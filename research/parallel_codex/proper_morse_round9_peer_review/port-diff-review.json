@@ -1,0 +1,42 @@
+[
+  {
+    "module": "DifferentialGeometry.Topology.Morse.CriticalFinite",
+    "actual_diff_matches_frozen_record": true,
+    "upstream_sha256": "7005eba19d8765cf7048fb14e8448a652a2c7da9fa3d91cab84a64de059e1d24",
+    "ported_sha256": "01c04835063576897436f08368dcde559a0bec082f123c54df827dc43fd5fa83",
+    "patch": "--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/CriticalFinite.lean\n+++ round9/ported/DifferentialGeometry/Topology/Morse/CriticalFinite.lean\n@@ -8,7 +8,7 @@\n open DifferentialGeometry.Topology.Morse\n namespace DifferentialGeometry.Morse\n variable {E : Type} [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E]\n-  {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]\n+  {H : Type} {M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]\n   {I : ModelWithCorners \u211d E H} [IsManifold I \u221e M]\n \n \n",
+    "review": "Native deprecated alias replacement / current dependent fiber and domain type annotations / only carrier M universe generalized; no added geometric premise or desired conclusion field."
+  },
+  {
+    "module": "DifferentialGeometry.Topology.Morse.RelativeApproximation",
+    "actual_diff_matches_frozen_record": true,
+    "upstream_sha256": "29cb7152e4e577b8f28521499af297d8db7549d44a13d8e1dc3d31c561f475dd",
+    "ported_sha256": "f5aea629e7beade360ba751c3159fd3857afbce0b8b2be3850ce0407f946061e",
+    "patch": "--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/RelativeApproximation.lean\n+++ round9/ported/DifferentialGeometry/Topology/Morse/RelativeApproximation.lean\n@@ -47,7 +47,7 @@\n \n variable {E H : Type} [NormedAddCommGroup E] [NormedSpace \u211d E]\n   [FiniteDimensional \u211d E] [TopologicalSpace H]\n-  {M : Type} [TopologicalSpace M] [ChartedSpace H M]\n+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]\n   {I : ModelWithCorners \u211d E H} [IsManifold I \u221e M]\n \n theorem finite_criticalPoints_inter_of_isCompact {f : M \u2192 \u211d}\n",
+    "review": "Native deprecated alias replacement / current dependent fiber and domain type annotations / only carrier M universe generalized; no added geometric premise or desired conclusion field."
+  },
+  {
+    "module": "DifferentialGeometry.Topology.Morse.RelativePerturbation",
+    "actual_diff_matches_frozen_record": true,
+    "upstream_sha256": "a999960e02a3ef9df2592a789ff3ce83298f7a60e3ce355d7f464b15a248c0f3",
+    "ported_sha256": "4eb56803ae67ecc4f543472df339e1ed461f443b380ee33a83debe0a85edd8e0",
+    "patch": "--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/RelativePerturbation.lean\n+++ round9/ported/DifferentialGeometry/Topology/Morse/RelativePerturbation.lean\n@@ -50,7 +50,7 @@\n \n theorem contMDiff_localizedChartMap (b : SmoothBumpCovering \u03b9 I M K) :\n     ContMDiff I \ud835\udcd8(\u211d, \u03b9 \u2192 E) \u221e (localizedChartMap b) :=\n-  contMDiff_pi_space.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt\n+  contMDiff_pi_module_iff.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt\n \n \n theorem proj_mfderiv_localizedChartMap (b : SmoothBumpCovering \u03b9 I M K)\n",
+    "review": "Native deprecated alias replacement / current dependent fiber and domain type annotations / only carrier M universe generalized; no added geometric premise or desired conclusion field."
+  },
+  {
+    "module": "DifferentialGeometry.Topology.Morse.RelativePerturbationDifferential",
+    "actual_diff_matches_frozen_record": true,
+    "upstream_sha256": "3e38119ef6a06eacac452c796bee3b72e0d18d069f29d5297630a6aee81ad07d",
+    "ported_sha256": "36557f001a87f8b412054a8724bb71de950f8ffd2d8b40d904df76adc58e72ad",
+    "patch": "--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/RelativePerturbationDifferential.lean\n+++ round9/ported/DifferentialGeometry/Topology/Morse/RelativePerturbationDifferential.lean\n@@ -57,7 +57,8 @@\n   apply ((contDiff_infty_iff_fderiv.mp hf).2.comp contDiff_snd).add\n   apply ContDiff.sum\n   intro i _\n-  exact ((contDiff_apply \u211d \u211d i).comp contDiff_fst).smul\n+  exact (show ContDiff \u211d \u221e (fun q : (Fin n \u2192 \u211d) \u00d7 E => q.1 i) from\n+    (contDiff_apply \u211d (fun _ : Fin n => \u211d) i).comp contDiff_fst).smul\n     ((contDiff_infty_iff_fderiv.mp (h\u03c6 i)).2.comp contDiff_snd)\n \n \n",
+    "review": "Native deprecated alias replacement / current dependent fiber and domain type annotations / only carrier M universe generalized; no added geometric premise or desired conclusion field."
+  },
+  {
+    "module": "DifferentialGeometry.Topology.Morse.RelativePerturbationMorse",
+    "actual_diff_matches_frozen_record": true,
+    "upstream_sha256": "34e029c3fd045b577ed0ccc66d9f56a61f9b74a59bfd2cccd5af321395fc0aea",
+    "ported_sha256": "3152da089a5e0598533b013dab79980699fa0cb18c163557775048730c626583",
+    "patch": "--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/RelativePerturbationMorse.lean\n+++ round9/ported/DifferentialGeometry/Topology/Morse/RelativePerturbationMorse.lean\n@@ -36,7 +36,7 @@\n     have hw : (fderiv \u211d (fderiv \u211d g) x) v w = 0 := hv w\n     simpa only [map_zero, zero_apply] using hw\n \n-variable {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]\n+variable {H : Type} {M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]\n   {I : ModelWithCorners \u211d E H} [IsManifold I \u221e M]\n \n \n",
+    "review": "Native deprecated alias replacement / current dependent fiber and domain type annotations / only carrier M universe generalized; no added geometric premise or desired conclusion field."
+  }
+]

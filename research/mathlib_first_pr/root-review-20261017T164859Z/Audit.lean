@@ -1,0 +1,3 @@
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+#print axioms IsCompact.exists_pos_le_norm_apply
+#print axioms IsCompact.exists_pos_forall_injective_of_norm_sub_lt

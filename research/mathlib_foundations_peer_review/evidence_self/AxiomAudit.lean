@@ -1,0 +1,17 @@
+import CompactSelfIntersections
+import Applications
+#print axioms IsCompact.exists_pos_self_separation_of_locally_injOn
+#print axioms IsCompact.isCompact_selfPairs_of_separated
+#print axioms IsCompact.isCompact_selfPairs_of_locally_injOn
+#print axioms IsCompact.isCompact_selfPairs_of_fderiv_injective
+#print axioms IsCompact.finite_selfPairs_of_injective_fderiv_difference
+#print axioms IsCompact.exists_finite_exceptionalSet_of_injective_fderiv_difference
+#print axioms FoundationApplications.exists_uniform_self_separation
+
+#check @IsCompact.exists_pos_self_separation_of_locally_injOn
+#check @IsCompact.isCompact_selfPairs_of_separated
+#check @IsCompact.isCompact_selfPairs_of_locally_injOn
+#check @IsCompact.isCompact_selfPairs_of_fderiv_injective
+#check @IsCompact.finite_selfPairs_of_injective_fderiv_difference
+#check @IsCompact.exists_finite_exceptionalSet_of_injective_fderiv_difference
+#check @FoundationApplications.exists_uniform_self_separation

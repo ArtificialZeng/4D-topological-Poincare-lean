@@ -1,0 +1,34 @@
+import HalfDiskSelfFilling
+import FamilyPreClearingCapture
+import FamilyBoundaryCapture
+import CompactCapturedOrdinaryPosition
+import HalfDiskInteriorPositionTransport
+import HalfDiskWholeInteriorFilling
+
+#print axioms Poincare4D.WhitneyFillingPosition.exists_halfDisk_self_filling
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData
+#print axioms Poincare4D.WhitneyFillingPosition.exists_family_preclearing_capture
+#print axioms Poincare4D.WhitneyFillingPosition.exists_boundary_disjoint_capture
+#print axioms Poincare4D.WhitneyFillingPosition.exists_family_boundary_capture
+#print axioms Poincare4D.CoreReembedding.CompactCapturedOrdinaryPosition.exists_captured_ordinary_position
+#print axioms Poincare4D.WhitneyFillingPosition.HalfDiskInteriorPositionTransport.parameterized_interior_position
+#print axioms Poincare4D.WhitneyFillingPosition.exists_halfDisk_whole_interior_filling
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.mk
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.closedMap
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.a
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.χ
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.S
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.smoothχ
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.smoothS
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.movingClean
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.stationaryClean
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.cornerMinus
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.cornerPlus
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.target
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.formula
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.J
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.openJ
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.intervalJ
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.shared
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.fullFiber
+#print axioms Poincare4D.WhitneyFillingPosition.PreClearingBandData.diameterAvoid

@@ -1,0 +1,11 @@
+--- stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ManifoldHandle.lean
++++ research/parallel_codex/proper_morse_handle_charts/ported/DifferentialGeometry/Topology/Morse/Attachment/ManifoldHandle.lean
+@@ -119,7 +119,7 @@
+   continuous_invFun := by fun_prop
+ 
+ structure MorseChart (n k : ℕ) (hk : k ≤ n) (c : ℝ)
+-    {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
++    {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+     (I : ModelWithCorners ℝ (MorseModel n) H) (f : M → ℝ) where
+   p : M
+   R : ℝ

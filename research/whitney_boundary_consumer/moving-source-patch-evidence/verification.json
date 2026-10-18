@@ -1,0 +1,61 @@
+{
+  "pass": true,
+  "sources": {
+    "research/whitney_boundary_consumer/MovingSourcePatch.lean": "230f90c72bd3079396db353f2f8586cdc80ac6b07992daaf1b00fb99573a0a82"
+  },
+  "source_count": 1,
+  "all_public_queries": [
+    "Poincare4D.WhitneyBoundaryConsumer.patchCoordinates",
+    "Poincare4D.WhitneyBoundaryConsumer.patchRectangle",
+    "Poincare4D.WhitneyBoundaryConsumer.patchHomeomorph",
+    "Poincare4D.WhitneyBoundaryConsumer.isOpenEmbedding_patchCoordinates",
+    "Poincare4D.WhitneyBoundaryConsumer.exists_moving_source_patch"
+  ],
+  "public_count": 5,
+  "forbidden_tokens": [],
+  "private_helpers": [
+    "patch_properties",
+    "rectanglePoint",
+    "exists_patch_in_open"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope_hash_count": 10,
+  "hashes_unchanged": true,
+  "cached_dependencies": {
+    "ActualBoundaryBands": "research/whitney_boundary_realization/ActualBoundaryBands.olean",
+    "SingularWhitneyMove": "research/core_reembedding/SingularWhitneyMove.olean"
+  },
+  "runs": [
+    {
+      "stage": "whole-source",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/MovingSourcePatch.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/moving-source-patch-evidence/objects/MovingSourcePatch.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/moving-source-patch-evidence",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/whitney_boundary_consumer/moving-source-patch-evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 592,
+      "warnings": 0
+    }
+  ],
+  "scope": "Fresh full new source/all public queries; cached existing bands/reference move; explicit direct source/object/config/checker hashes, no transitive rebuild.",
+  "official_toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "recorded_utc": "2026-10-17T08:11:13.825584+00:00"
+}

@@ -1,0 +1,14 @@
+import ZeroKinkCoreComplement
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.zeroSign
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.BaseDisk
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.NormalDisk
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.Complement
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.wholeCoordinates
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.mem_core_iff
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.complementCoordinates
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.polarCoordinates
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.meridianInclusion
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.normalRead
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.meridian
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.winding_meridian
+#print axioms Poincare4D.Reembedding44.ZeroKinkCoreComplement.meridian_homotopic_iff

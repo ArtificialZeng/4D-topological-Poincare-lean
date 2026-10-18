@@ -1,0 +1,24 @@
+import BoundaryHandleAttachment
+#print axioms Poincare4D.ProperMorseFullSlab.model_crossing_halfspace_iff
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryModelCrossing
+#print axioms Poincare4D.ProperMorseFullSlab.BoundaryPlane
+#print axioms Poincare4D.ProperMorseFullSlab.PositiveModel
+#print axioms Poincare4D.ProperMorseFullSlab.squareLift
+#print axioms Poincare4D.ProperMorseFullSlab.boundarySquareCoordinates
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryValue
+#print axioms Poincare4D.ProperMorseFullSlab.squareLift_value
+#print axioms Poincare4D.ProperMorseFullSlab.physicalHalfHandle
+#print axioms Poincare4D.ProperMorseFullSlab.physicalHalfHandle_iff
+#print axioms Poincare4D.ProperMorseFullSlab.linearBoundaryModelCrossing
+#print axioms Poincare4D.ProperMorseFullSlab.bentModelPoint
+#print axioms Poincare4D.ProperMorseFullSlab.bentModelPoint_actual
+#print axioms Poincare4D.ProperMorseFullSlab.bentModelPoint_value
+#print axioms Poincare4D.ProperMorseFullSlab.bentModelPoint_lower_iff
+#print axioms Poincare4D.ProperMorseFullSlab.bentModelPoint_mem_round
+#print axioms Poincare4D.ProperMorseFullSlab.isCompact_physicalHalfHandle
+#print axioms Poincare4D.ProperMorseFullSlab.halfAttachingInclusion
+#print axioms Poincare4D.ProperMorseFullSlab.halfAttachingMap
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryHalfHandleAttachment
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryHalfHandleAttachment_lower
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryHalfHandleAttachment_cell
+#print axioms Poincare4D.ProperMorseFullSlab.boundaryValue.congr_simp

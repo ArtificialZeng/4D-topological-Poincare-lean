@@ -1,0 +1,447 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: public import Mathlib.Analysis.Calculus.ContDiff.HasStrictFDerivAt
+0017: public import Mathlib.Geometry.Manifold.InverseFunctionTheorem
+0021: diff --git a/Mathlib/Analysis/Calculus/ContDiff/HasStrictFDerivAt.lean b/Mathlib/Analysis/Calculus/ContDiff/HasStrictFDerivAt.lean
+0027: /-
+0028: Copyright (c) 2026 Michael Rothgang. All rights reserved.
+0029: Released under Apache 2.0 license as described in the file LICENSE.
+0030: Authors: Michael Rothgang
+0031: -/
+0032: module
+0033: 
+0034: public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+0035: public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+0036: 
+0037: /-!
+0038: # Higher differentiability over general non-trivially normed fields
+0039: 
+0040: In this file, we prove a general criterion for a derivative being a strict derivative:
+0041: this is true when the function is `C¹` around a point (over the real or complex numbers),
+0042: and if the function is analytic near the point (over any field).
+0043: -/
+0044: 
+0045: open scoped ContDiff
+0046: 
+0047: public section
+0048: 
+0049: variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+0050:   {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁]
+0051:   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
+0052:   {n : ℕ∞ω}
+0053: 
+0054: /-- If a function is `C^n` around a point (with `minSmoothness 𝕜 1 ≤ n`),
+0055: the derivative of `f` at this point is also a strict derivative.
+0056: 
+0057: See `ContDiffAt.hasStrictFDerivAt_fderiv` for a version specialised `ℝ` or `ℂ`,
+0058: which only requires `1 ≤ n`.
+0059: -/
+0060: lemma ContDiffAt.hasStrictFDerivAt_fderiv_of_minSmoothness_le {f : E₁ → E₂} {p : E₁}
+0061:     (hf : ContDiffAt 𝕜 n f p) (hn : minSmoothness 𝕜 1 ≤ n) :
+0062:     HasStrictFDerivAt f (fderiv 𝕜 f p) p := by
+0063:   by_cases! h : IsRCLikeNormedField 𝕜
+0064:   · let : RCLike 𝕜:= h.rclike
+0065:     rw [minSmoothness_of_isRCLikeNormedField] at hn
+0066:     exact hf.hasStrictFDerivAt_fderiv (ENat.one_le_iff_ne_zero_withTop.mp hn)
+0067:   · rw [eq_top_of_minSmoothness_le_of_not_isRCLikeNormedField h hn] at hf
+0068:     exact hf.analyticAt.hasStrictFDerivAt
+0069: 
+0070: /-- If a function is `C^n` around a point (with `minSmoothness 𝕜 1 ≤ n`),
+0071: the derivative of `f` at this point is also a strict derivative.
+0072: 
+0073: See `ContDiffAt.hasStrictFDerivAt` for a version specialised to `ℝ` or `ℂ`,
+0074: which only requires `1 ≤ n`.
+0075: -/
+0076: lemma ContDiffAt.hasStrictFDerivAt_of_minSmoothness_le
+0077:     {f : E₁ → E₂} {p : E₁} {f' : E₁ →L[𝕜] E₂} (hf : ContDiffAt 𝕜 n f p)
+0078:     (hf' : HasFDerivAt f f' p) (hn : minSmoothness 𝕜 1 ≤ n) :
+0079:     HasStrictFDerivAt f f' p := by
+0080:   rw [← hf'.fderiv]
+0081:   exact hf.hasStrictFDerivAt_fderiv_of_minSmoothness_le hn
+0082: 
+0083: /-- If a function is `C^n` around a point (with `minSmoothness 𝕜 1 ≤ n`),
+0084: the derivative of `f` at this point is also a strict derivative.
+0085: 
+0086: See `ContDiffAt.hasStrictDerivAt` for a version specialised to `ℝ` or `ℂ`,
+0087: which only requires `1 ≤ n`.
+0088: -/
+0089: lemma ContDiffAt.hasStrictDerivAt_deriv_of_minSmoothness_le
+0090:     {f : 𝕜 → E₂} {x : 𝕜} (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 1 ≤ n) :
+0091:     HasStrictDerivAt f (deriv f x) x := by
+0092:   by_cases! h : IsRCLikeNormedField 𝕜
+0093:   · let : RCLike 𝕜:= h.rclike
+0094:     rw [minSmoothness_of_isRCLikeNormedField] at hn
+0095:     exact hf.hasStrictDerivAt_deriv (ENat.one_le_iff_ne_zero_withTop.mp hn)
+0096:   · rw [eq_top_of_minSmoothness_le_of_not_isRCLikeNormedField h hn] at hf
+0097:     exact hf.analyticAt.hasStrictDerivAt
+0098: 
+0099: /-- If a function is `C^n` around a point (with `minSmoothness 𝕜 1 ≤ n`),
+0100: the derivative of `f` at this point is also a strict derivative.
+0101: 
+0102: See `ContDiffAt.hasStrictDerivAt` for a version specialised to `ℝ` or `ℂ`,
+0103: which only requires `1 ≤ n`.
+0104: -/
+0105: lemma ContDiffAt.hasStrictDerivAt_of_minSmoothness_le {f : 𝕜 → E₂} {x : 𝕜} {a : E₂}
+0106:     (hf : ContDiffAt 𝕜 n f x) (hf' : HasDerivAt f a x) (hn : minSmoothness 𝕜 1 ≤ n) :
+0107:     HasStrictDerivAt f a x := by
+0108:   rw [← hf'.deriv]
+0109:   exact hf.hasStrictDerivAt_deriv_of_minSmoothness_le hn
+0110: diff --git a/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean b/Mathlib/Analysis/Calculus/ContDiff/RCLike.lean
+0119: theorem ContDiffAt.hasStrictFDerivAt_fderiv
+0120:     {f : E' → F'} {x : E'} (hf : ContDiffAt 𝕂 n f x) (hn : n ≠ 0) :
+0127: theorem ContDiffAt.hasStrictDerivAt_deriv
+0128:     {f : 𝕂 → F'} {x : 𝕂} (hf : ContDiffAt 𝕂 n f x) (hn : n ≠ 0) :
+0131:   (hf.hasStrictFDerivAt_fderiv hn).hasStrictDerivAt
+0132: 
+0133: @[deprecated (since := "2026-10-13")] alias
+0134: ContDiffAt.hasStrictFDerivAt := ContDiffAt.hasStrictFDerivAt_fderiv
+0135: @[deprecated (since := "2026-10-13")] alias
+0136: ContDiffAt.hasStrictDerivAt := ContDiffAt.hasStrictDerivAt_deriv
+0142:   hf.contDiffAt.hasStrictFDerivAt_fderiv hn
+0148:   hf.contDiffAt.hasStrictDerivAt_deriv hn
+0157:   (hf.hasStrictFDerivAt_fderiv one_ne_zero).exists_lipschitzOnWith_of_nnnorm_lt K hK
+0163:   (hf.hasStrictFDerivAt_fderiv one_ne_zero).exists_lipschitzOnWith
+0167: diff --git a/Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean b/Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean
+0175: lemma minSmoothness_of_not_isRCLikeNormedField (h : ¬(IsRCLikeNormedField 𝕜)) {n : ℕ∞ω} :
+0176:     minSmoothness 𝕜 n = ω := by
+0177:   simp [minSmoothness, h]
+0178: 
+0183: lemma eq_top_of_minSmoothness_le_of_not_isRCLikeNormedField {n m : ℕ∞ω}
+0184:     (h : ¬(IsRCLikeNormedField 𝕜)) (hmn : minSmoothness 𝕜 n ≤ m) :
+0185:     m = ω := by
+0186:   rw [minSmoothness_of_not_isRCLikeNormedField h] at hmn; order
+0187: 
+0191: diff --git a/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean b/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean
+0199: section
+0200: 
+0201: variable {𝕂 : Type*} [NontriviallyNormedField 𝕂]
+0202:   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E]
+0203:   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕂 F]
+0204:   [CompleteSpace E] {f : E → F} {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞}
+0205: 
+0206: /-- Given a `ContDiff` function with an invertible strict derivative at `a`, the inverse function
+0207: (produced by `ContDiff.toOpenPartialHomeomorph`) is also `ContDiff`.
+0208: 
+0209: See also `ContDiffAt.to_localInverse` for a specialisation to functions over `ℝ` or `ℂ`,
+0210: requiring `n ≠ 0` but no strict Fréchet derivative. -/
+0211: theorem ContDiffAt.to_localInverse'
+0212:     (hf : ContDiffAt 𝕂 n f a) (hf' : HasStrictFDerivAt f (f' : E →L[𝕂] F) a) :
+0213:     ContDiffAt 𝕂 n hf'.localInverse (f a) := by
+0214:   apply (hf'.toOpenPartialHomeomorph (f' := f')).contDiffAt_symm
+0215:     hf'.image_mem_toOpenPartialHomeomorph_target
+0216:   · rw [hf'.toOpenPartialHomeomorph_coe, ← hf'.localInverse_def, hf'.localInverse_apply_image]
+0217:     exact hf'.hasFDerivAt
+0218:   · rwa [hf'.toOpenPartialHomeomorph_coe, ← hf'.localInverse_def, hf'.localInverse_apply_image]
+0219: 
+0220: end
+0221: 
+0228:   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E]
+0229:   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕂 F]
+0230:   [CompleteSpace E] (f : E → F) {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞}
+0240: at `a`, the inverse function (produced by `ContDiff.toOpenPartialHomeomorph`) is also `ContDiff`.
+0241: 
+0242: See also `ContDiffAt.to_localInverse'` for a specialisation over any field, assuming a strict
+0243: derivative (and no condition on `n`). -/
+0247: diff --git a/Mathlib/Analysis/RCLike/Basic.lean b/Mathlib/Analysis/RCLike/Basic.lean
+0256: `let := IsRCLikeNormedField.rclike 𝕜`. -/
+0260: diff --git a/Mathlib/Geometry/Manifold/InverseFunctionTheorem.lean b/Mathlib/Geometry/Manifold/InverseFunctionTheorem.lean
+0266: /-
+0267: Copyright (c) 2026 Matthew Spillman. All rights reserved.
+0268: Released under Apache 2.0 license as described in the file LICENSE.
+0269: Authors: Matthew Spillman
+0270: -/
+0271: module
+0272: 
+0273: public import Mathlib.Analysis.Calculus.ContDiff.HasStrictFDerivAt
+0274: public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+0275: public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+0276: 
+0277: /-!
+0278: # Inverse function theorem for manifolds
+0279: 
+0280: In this file, we derive the inverse function theorem for manifolds from the the inverse function
+0281: theorem for normed vector spaces.
+0282: 
+0283: ## Main definitions and results
+0284: 
+0285: * `extChartAtPartialDiffeomorph n hp`: we can restrict `extChartAt I p` to a `PartialDiffeomorph`
+0286:   between the manifold and its model vector space if `p` is an interior point.
+0287: * `ContDiffOn.toPartialDiffeomorph` : a stronger version of `ContDiffAt.toOpenPartialHomeomorph`,
+0288:   currently stated somewhat unnaturally by viewing the normed vector spaces as trivial manifolds
+0289:   (since there is not a normed vector space version of `PartialDiffeomorph`)
+0290: * `isLocalDiffeomorphAt_of_isInvertible_mfderiv`: the **inverse function theorem** for manifolds
+0291:   over arbitrary fields: if `f` is `C^n` on an open set `U` and has bijective differential at an
+0292:   interior point `p ∈ U`, then `f` is a local diffeomorphism at `p`.
+0293:   This holds for any `n ≥ 1` if we work over real or complex manifolds, and if `n = ω`
+0294:   (i.e., for analytic maps between analytic manifolds) over arbitrary fields.
+0295: * `isLocalDiffeomorphAt_of_isInvertible_mfderiv'`: the **inverse function theorem** for real or
+0296:   complex manifolds: if `f` is `C^n` on an open set `U` (for `n ≠ 0`) and has invertible
+0297:   differential at an interior point `p ∈ U`, then `f` is a local diffeomorphism at `p`.
+0298: 
+0299: ## TODO
+0300: * restate `ContDiffOn.toPartialDiffeomorph` using a normed vector space version of
+0301:   `PartialDiffeomorph` (and add API to translate between the two types of `PartialDiffeomorph`)
+0302: * prove the manifold inverse function theorem (with adjustments where needed)
+0303:   when `p` is a boundary point and `f` preserves the boundary near `p`
+0304: 
+0305: ## Tags
+0306: 
+0307: local diffeomorphism, manifold, inverse function theorem
+0308: 
+0309: -/
+0310: 
+0311: open Manifold Set
+0312: open scoped Topology
+0313: 
+0314: section DiffeoExtChartAt
+0315: 
+0316: variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+0317:   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+0318:   {H : Type*} [TopologicalSpace H]
+0319:   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+0320:   {I : ModelWithCorners 𝕜 E H} {n : WithTop ℕ∞} [IsManifold I n M] {p : M}
+0321: 
+0322: variable (I n p) in
+0323: /-- If `p` is an interior point of `M`, then `extChartAt I p` can be restricted to an open set
+0324: on which it becomes a `PartialDiffeomorph`.
+0325: -/
+0326: def extChartAtPartialDiffeomorph :
+0327:     PartialDiffeomorph I 𝓘(𝕜, E) M E n where
+0328:   toPartialEquiv := (extChartAt I p).restr ((extChartAt I p) ⁻¹' interior (range I))
+0329:   open_source := by
+0330:     rw [PartialEquiv.restr_source, extChartAt_source]
+0331:     exact isOpen_extChartAt_preimage _ isOpen_interior
+0332:   open_target := by
+0333:     rw [PartialEquiv.restr_target, PartialEquiv.target_inter_inv_preimage_preimage,
+0334:       extChartAt_target, inter_assoc, inter_comm (range I) _, inter_eq_left.mpr interior_subset]
+0335:     exact ((chartAt H p).open_target.preimage I.continuous_invFun).inter isOpen_interior
+0336:   contMDiffOn_toFun := contMDiffOn_extChartAt.mono (by simp)
+0337:   contMDiffOn_invFun := (contMDiffOn_extChartAt_symm p).mono inter_subset_left
+0338: 
+0339: @[simp] lemma toFun_extChartAtPartialDiffeomorph :
+0340:   ⇑(extChartAtPartialDiffeomorph I n p) = extChartAt I p := rfl
+0341: 
+0342: variable (I n p) in
+0343: lemma eqOn_extChartAtPartialDiffeomorph_extChartAt :
+0344:     EqOn (extChartAtPartialDiffeomorph I n p) (extChartAt I p)
+0345:       (extChartAtPartialDiffeomorph I n p).source :=
+0346:   graphOn_inj.mp rfl
+0347: 
+0348: variable (I n p) in
+0349: lemma eqOn_extChartAtPartialDiffeomorph_symm_extChartAt_symm :
+0350:     EqOn (extChartAtPartialDiffeomorph I n p).symm (extChartAt I p).symm
+0351:       (extChartAtPartialDiffeomorph I n p).target :=
+0352:   graphOn_inj.mp rfl
+0353: 
+0354: variable (n) in
+0355: lemma mem_extChartAtPartialDiffeomorph_source (hp : I.IsInteriorPoint p) :
+0356:     p ∈ (extChartAtPartialDiffeomorph I n p).source :=
+0357:   ⟨mem_extChartAt_source p,
+0358:   (mem_of_subset_of_mem (subset_sUnion_of_mem (Classical.choose_spec hp).1))
+0359:     (Classical.choose_spec hp).2⟩
+0360: 
+0361: variable (n) in
+0362: lemma mem_extChartAtPartialDiffeomorph_target (hp : I.IsInteriorPoint p) :
+0363:     (extChartAtPartialDiffeomorph I n p) p ∈ (extChartAtPartialDiffeomorph I n p).target :=
+0364:   (extChartAtPartialDiffeomorph I n p).map_source' (mem_extChartAtPartialDiffeomorph_source n hp)
+0365: 
+0366: lemma extChartAtPartialDiffeomorph_source_subset :
+0367:     (extChartAtPartialDiffeomorph I n p).source ⊆ (extChartAt I p).source  := by
+0368:   simp [extChartAtPartialDiffeomorph]
+0369: 
+0370: end DiffeoExtChartAt
+0371: 
+0372: @[expose] public section ManifoldInverseFunctionTheorem
+0373: 
+0374: open scoped ContDiff
+0375: 
+0376: namespace ContDiffOn
+0377: 
+0378: variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+0379:   {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [CompleteSpace E₁]
+0380:   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
+0381:   {n : WithTop ℕ∞} {f : E₁ → E₂} {f' : E₁ ≃L[𝕜] E₂} {p : E₁} {U : Set E₁}
+0382:   (hf : ContDiffOn 𝕜 n f U) (hU : IsOpen U) (hpU : p ∈ U)
+0383: 
+0384: /-- If `f` is `C^n` on an open set `U` and has invertible strict derivative at `p ∈ U`, then it is a
+0385: local diffeomorphism near `p`. This is a stronger version of `ContDiffAt.toOpenPartialHomeomorph`
+0386: with a slightly stronger differentiability hypothesis.
+0387: 
+0388: This definition would ideally be located with the calculus API and not be stated in manifold terms,
+0389: but there is not currently a normed vector space version of `PartialDiffeomorph`.
+0390: -/
+0391: noncomputable def toPartialDiffeomorph
+0392:     (hf' : HasStrictFDerivAt f (f' : E₁ →L[𝕜] E₂) p) (hn : 1 ≤ n) :
+0393:   PartialDiffeomorph 𝓘(𝕜, E₁) 𝓘(𝕜, E₂) E₁ E₂ n := by
+0394:   have U_nhd : U ∈ 𝓝 p := hU.mem_nhds hpU
+0395:   -- define `V ⊆ E₁`, the open set where `g'` is a continuous linear equivalence
+0396:   let V := (fderiv 𝕜 f) ⁻¹' (range ContinuousLinearEquiv.toContinuousLinearMap)
+0397:   have hUV: IsOpen (U ∩ V) :=
+0398:     (hf.continuousOn_fderiv_of_isOpen hU hn).isOpen_inter_preimage hU ContinuousLinearEquiv.isOpen
+0399:   /- obtain an `OpenPartialHomeomorph E → F` using the standard inverse function theorem. We must
+0400:   restrict to `U ∩ V` so that we can later show ContDiff of the forward and inverse function -/
+0401:   let homeo := hf'.toOpenPartialHomeomorph.restrOpen _ hUV
+0402:   have homeo_contdiff : ContDiffOn 𝕜 n homeo.toFun homeo.source := by
+0403:     intro x hx
+0404:     have : homeo.source ⊆ U := subset_trans inter_subset_right inter_subset_left
+0405:     exact (hf.contDiffWithinAt (this hx)).mono this
+0406:   -- upgrade to a `PartialDiffeomorph` using `OpenPartialHomeomorph.contDiffAt_symm`
+0407:   exact {
+0408:     toPartialEquiv := homeo.toPartialEquiv
+0409:     open_source := homeo.open_source
+0410:     open_target := homeo.open_target
+0411:     contMDiffOn_toFun := by
+0412:       intro x hx
+0413:       refine ⟨homeo.continuousOn_toFun.continuousWithinAt hx, ?_⟩
+0414:       suffices ContDiffWithinAt 𝕜 n homeo homeo.source x by simpa [ContDiffWithinAtProp]
+0415:       exact homeo_contdiff x hx
+0416:     contMDiffOn_invFun := by
+0417:       intro y hy
+0418:       refine ⟨homeo.continuousOn_invFun.continuousWithinAt hy, ?_⟩
+0419:       rcases (subset_trans inter_subset_right inter_subset_right) (homeo.map_target hy) with
+0420:         ⟨g', hg'⟩
+0421:       have source_nhd : homeo.source ∈ 𝓝 (homeo.symm y) :=
+0422:         mem_nhds_iff.mpr ⟨homeo.source, subset_refl _, homeo.open_source, homeo.map_target hy⟩
+0423:       have : DifferentiableAt 𝕜 homeo (homeo.symm y) := (homeo_contdiff.differentiableOn
+0424:         (ENat.one_le_iff_ne_zero_withTop.mp hn)
+0425:         (homeo.symm y) (homeo.map_target hy)).differentiableAt source_nhd
+0426:       exact (homeo.contDiffAt_symm hy (hg' ▸ this.hasFDerivAt)
+0427:         (homeo_contdiff.contDiffAt source_nhd)).contDiffWithinAt
+0428:   }
+0429: 
+0430: @[simp] lemma toFun_toPartialDiffeomorph
+0431:     (hf' : HasStrictFDerivAt f (f' : E₁ →L[𝕜] E₂) p) (hn : 1 ≤ n) :
+0432:     ⇑(hf.toPartialDiffeomorph hU hpU hf' hn) = f := by
+0433:   rfl
+0434: 
+0435: lemma toPartialDiffeomorph_mem_source
+0436:     (hf' : HasStrictFDerivAt f (f' : E₁ →L[𝕜] E₂) p) (hn : 1 ≤ n) :
+0437:     p ∈ (hf.toPartialDiffeomorph hU hpU hf' hn).source :=
+0438:   ⟨hf'.mem_toOpenPartialHomeomorph_source, hpU, f', Eq.symm (hf'.hasFDerivAt.fderiv)⟩
+0439: 
+0440: end ContDiffOn
+0441: 
+0442: section
+0443: 
+0444: variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+0445:   {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [CompleteSpace E₁]
+0446:   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
+0447:   {H₁ : Type*} [TopologicalSpace H₁]
+0448:   {H₂ : Type*} [TopologicalSpace H₂]
+0449:   {I₁ : ModelWithCorners 𝕜 E₁ H₁} {I₂ : ModelWithCorners 𝕜 E₂ H₂}
+0450:   {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
+0451:   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
+0452:   {n : WithTop ℕ∞} [IsManifold I₁ n M₁] [IsManifold I₂ n M₂]
+0453: 
+0454: /-- The **inverse function theorem** for manifolds, at an interior point.
+0455: If `f` is `C^n` on a neighborhood of an interior point `p` and has invertible differential at `p`,
+0456: then `f` is a local diffeomorphism at `p`.
+0457: 
+0458: This version holds over arbitrary fields; see `isLocalDiffeomorphAt_of_isInvertible_mfderiv'`
+0459: for a version specialized to real or complex manifolds and assuming only `n ≠ 0`.
+0460: -/
+0461: theorem isLocalDiffeomorphAt_of_isInvertible_mfderiv {p : M₁} (hp : I₁.IsInteriorPoint p)
+0462:     {A : Set M₁} (hA : IsOpen A) (hpA : p ∈ A) {f : M₁ → M₂} (hf : ContMDiffOn I₁ I₂ n f A)
+0463:     (hf' : ContinuousLinearMap.IsInvertible (mfderiv% f p)) (hn : minSmoothness 𝕜 1 ≤ n) :
+0464:     IsLocalDiffeomorphAt I₁ I₂ n f p := by
+0465:   -- Since `p` is an interior point, also `f p` is an interior point (of `M₂`).
+0466:   have mDiffAt_f_p : MDiffAt f p := (hf.contMDiffAt (hA.mem_nhds hpA)).mdifferentiableAt
+0467:     (by rw [← ENat.one_le_iff_ne_zero_withTop]; exact le_minSmoothness.trans hn)
+0468:   have hfp : I₂.IsInteriorPoint (f p) :=
+0469:     mDiffAt_f_p.isInteriorPoint_of_surjective_mfderiv hf'.surjective hp
+0470:   -- Consider the coordinate representation `g` of f in local charts at `p` and `f p`.
+0471:   let g : E₁ → E₂ := writtenInExtChartAt I₁ I₂ p f
+0472:   let φ₁ : PartialDiffeomorph I₁ 𝓘(𝕜, E₁) M₁ E₁ n := extChartAtPartialDiffeomorph I₁ n p
+0473:   let ψ₁ : PartialDiffeomorph I₂ 𝓘(𝕜, E₂) M₂ E₂ n := extChartAtPartialDiffeomorph I₂ n (f p)
+0474:   -- Show that `g` is `C^n` on some open set containing `extChartAt I₁ p p`.
+0475:   let U : Set E₁ := φ₁ '' (φ₁.source ∩ (A ∩ f ⁻¹' ψ₁.source))
+0476:   have hg : ContDiffOn 𝕜 n g U := by
+0477:     refine ((contMDiffOn_iff.mp hf).2 p (f p)).mono ?_
+0478:     rintro e ⟨m, ⟨hm₁, hm₂, hm₃⟩, rfl⟩
+0479:     refine ⟨inter_subset_left (φ₁.map_source hm₁), ?_⟩
+0480:     replace hm₁ : m ∈ (chartAt H₁ p).source := by
+0481:       grw [extChartAtPartialDiffeomorph_source_subset] at hm₁
+0482:       simpa using hm₁
+0483:     replace hm₃ : f m ∈ (chartAt H₂ (f p)).source := by
+0484:       grw [extChartAtPartialDiffeomorph_source_subset] at hm₃
+0485:       simpa using hm₃
+0486:     simp_all [φ₁, (chartAt H₁ p).left_inv hm₁]
+0487:   have U_open : IsOpen U := by
+0488:     refine φ₁.toOpenPartialHomeomorph.isOpen_image_of_subset_source ?_ inter_subset_left
+0489:     exact φ₁.open_source.inter (hf.continuousOn.isOpen_inter_preimage hA ψ₁.open_source)
+0490:   have hp' : extChartAt I₁ p p ∈ U :=
+0491:     mem_image_of_mem _ ⟨mem_extChartAtPartialDiffeomorph_source n hp,
+0492:       hpA, mem_extChartAtPartialDiffeomorph_source n hfp⟩
+0493:   -- Use `hf'` to show that the derivative of `g` at `φ₀ p` is a continuous linear equivalence,
+0494:   -- and in fact a strict derivative.
+0495:   obtain ⟨g', hg'⟩ := isInvertible_fderivWithin_writtenInExtChartAt hf'
+0496:   have hg' : HasFDerivAt g g'.toContinuousLinearMap (extChartAt I₁ p p) :=
+0497:     hg' ▸ mDiffAt_f_p.differentiableWithinAt_writtenInExtChartAt.hasFDerivWithinAt.hasFDerivAt
+0498:       (range_mem_nhds_isInteriorPoint hp)
+0499:   replace hg' := (hg.contDiffAt (U_open.mem_nhds hp')).hasStrictFDerivAt_of_minSmoothness_le hg' hn
+0500:   /- Apply the inverse function theorem in normed spaces: obtain a local inverse for `g`.
+0501:   Compose with the charts to obtain the desired partial diffeomorphism `M₁ → M₂`. -/
+0502:   use (φ₁.trans (hg.toPartialDiffeomorph U_open hp' hg' (le_minSmoothness.trans hn))).trans ψ₁.symm
+0503:   constructor
+0504:   · refine ⟨⟨mem_extChartAtPartialDiffeomorph_source n hp,
+0505:       (hg.toPartialDiffeomorph_mem_source U_open hp' hg' (le_minSmoothness.trans hn))⟩, ?_⟩
+0506:     simpa [φ₁, ψ₁, g] using mem_extChartAtPartialDiffeomorph_target n hfp
+0507:   · rintro m ⟨⟨hm₁, _, hm₂, _⟩, _⟩
+0508:     have hm := extChartAtPartialDiffeomorph_source_subset (n := n) hm₁
+0509:     have hfm := extChartAtPartialDiffeomorph_source_subset (n := n)
+0510:       (φ₁.injOn.mem_of_mem_image inter_subset_left hm₁ hm₂).2.2
+0511:     exact (extChartAt_symm_writtenInExtChartAt_extChartAt hm hfm).symm
+0512: 
+0513: end
+0514: 
+0515: section rclike
+0516: 
+0517: variable {𝕜 : Type*} [RCLike 𝕜]
+0518:   {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [CompleteSpace E₁]
+0519:   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
+0520:   {H₁ : Type*} [TopologicalSpace H₁]
+0521:   {H₂ : Type*} [TopologicalSpace H₂]
+0522:   {I₁ : ModelWithCorners 𝕜 E₁ H₁} {I₂ : ModelWithCorners 𝕜 E₂ H₂}
+0523:   {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
+0524:   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
+0525:   {n : WithTop ℕ∞} [IsManifold I₁ n M₁] [IsManifold I₂ n M₂]
+0526: 
+0527: /-- The **inverse function theorem** for manifolds, at an interior point.
+0528: If `f` is `C^n` on a neighborhood of an interior point `p` and has invertible differential at `p`,
+0529: then `f` is a local diffeomorphism at `p`.
+0530: 
+0531: This version assumes a real or complex manifolds; see `isLocalDiffeomorphAt_of_isInvertible_mfderiv`
+0532: for a version over arbitrary fields and assuming `minSmoothness 𝕜 1 ≤ n`.
+0533: -/
+0534: theorem isLocalDiffeomorphAt_of_isInvertible_mfderiv' {p : M₁} (hp : I₁.IsInteriorPoint p)
+0535:     {A : Set M₁} (hA : IsOpen A) (hpA : p ∈ A) {f : M₁ → M₂} (hf : ContMDiffOn I₁ I₂ n f A)
+0536:     (hf' : ContinuousLinearMap.IsInvertible (mfderiv% f p)) (hn : n ≠ 0) :
+0537:     IsLocalDiffeomorphAt I₁ I₂ n f p := by
+0538:   replace hn : 1 ≤ n := ENat.one_le_iff_ne_zero_withTop.mpr hn
+0539:   apply isLocalDiffeomorphAt_of_isInvertible_mfderiv hp hA hpA hf hf' (by simpa)
+0540: 
+0541: end rclike
+0542: 
+0543: end ManifoldInverseFunctionTheorem
+0544: diff --git a/Mathlib/Geometry/Manifold/LocalDiffeomorph.lean b/Mathlib/Geometry/Manifold/LocalDiffeomorph.lean
+0552: * `IsLocalDiffeomorphAt_of_isInvertible_mderiv` (proved in `InverseFunctionTheorem.lean`): if `f` is
+0553:   `C^n` on an open set `U` and has bijective differential at an interior point `p ∈ U`, then
+0554:   `f` is a local diffeomorphism at `p`.
+0555: 
+0568: @[expose] def IsLocalDiffeomorphAt (f : M → N) (x : M) : Prop :=
+0572: diff --git a/Mathlib/Geometry/Manifold/MFDeriv/Basic.lean b/Mathlib/Geometry/Manifold/MFDeriv/Basic.lean
+0589: lemma injective_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
+0590:     (hf : Injective (mfderiv% f p)) :
+0591:     Injective (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (range I)
+0592:       (extChartAt I p p)) := by
+0593:   convert! hf
+0594:   rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf)]
+0595:   rfl
+0596: 
+0597: lemma isInvertible_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
+0598:     (hf : ContinuousLinearMap.IsInvertible (mfderiv% f p)) :
+0599:     ContinuousLinearMap.IsInvertible (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (range I)
+0600:       (extChartAt I p p)) := by
+0601:   convert! hf
+0602:   rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf.injective)]
+0603:   rfl
+0604: 

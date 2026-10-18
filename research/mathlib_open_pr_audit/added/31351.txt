@@ -1,0 +1,593 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: import Mathlib.Geometry.Manifold.HasSmoothBoundary
+0013: diff --git a/Mathlib/Geometry/Manifold/HasSmoothBoundary.lean b/Mathlib/Geometry/Manifold/HasSmoothBoundary.lean
+0019: /-
+0020: Copyright (c) 2024 Michael Rothgang. All rights reserved.
+0021: Released under Apache 2.0 license as described in the file LICENSE.
+0022: Authors: Michael Rothgang
+0023: -/
+0024: import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+0025: import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+0026: import Mathlib.Geometry.Manifold.Instances.Real
+0027: import Mathlib.Geometry.Manifold.MFDeriv.Defs
+0028: import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+0029: 
+0030: /-!
+0031: # Smooth manifolds with smooth boundary
+0032: 
+0033: Many manifolds coming up in differential geometry or applications have "nice" boundary,
+0034: i.e. the boundary is again a (smooth) manifold one dimension lower.
+0035: The definition `IsManifold` does not enforce this, in order to also include manifolds
+0036: with corners. In this file, we define a typeclass `HasNiceBoundary`, for smooth manifolds whose
+0037: boundary is again a smooth manifold such that the inclusion $∂M → M` is smooth.
+0038: We do *not* require that `M` or `∂M` be finite-dimensional
+0039: (nor that, in the finite case, `∂M` have co-dimension one).
+0040: 
+0041: ## Main definitions and results
+0042: 
+0043: * `BoundaryManifoldData I E₀ H₀ I₀` encodes a smooth manifold `M` modelled on `I` having smooth
+0044:   boundary: this is encoded by a pair (M₀, f) of a `C^n` manifold `M₀` modelled on `I₀`
+0045:   over the pair `(E₀, H₀)` and a smooth embedding `f: M₀ → M` whose image is precisely `∂M`.
+0046: 
+0047: * `BoundaryManifoldData.of_boundaryless`: a boundaryless manifold has smooth boundary
+0048:   (namely, any empty type)
+0049: * `BoundaryManifoldData.Icc`: a real interval `[x, y]` (for `x < y`) has smooth boundary
+0050: * `BoundaryManifoldData.prod_of_boundaryless_left`: if `M` is boundaryless and `N` has smooth
+0051:   boundary, so does `M × N`
+0052: * `BoundaryManifoldData.prod_of_boundaryless_right`: if `M` has smooth boundary and `N` is
+0053:   boundaryless, `M × N` has smooth boundary
+0054: * `BoundaryManifoldData.sum`: if `M` and `N` are modelled on the same model `I` and have smooth
+0055:   boundary, so does their disjoint union `M ⊕ N`
+0056: 
+0057: ## TODO
+0058: * `BoundaryManifoldData.euclideanHalfSpace_self`: n-dimensional Euclidean half-space has smooth
+0059:   boundary (e.g., `n-1`-dimensional Euclidean space)
+0060: * if `M` is `n`-dimensional and modelled on Euclidean half-space
+0061:   (such that the model is surjective),
+0062:   it has smooth boundary: this might require e.g. invariance of domain
+0063: 
+0064: -/
+0065: 
+0066: open scoped Manifold
+0067: 
+0068: -- Let M, M' and M'' be smooth manifolds *over the same space* `H`, with *the same* `model `I`.
+0069: variable {E E' E'' E''' H H' H'' H''' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+0070:   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+0071:   [NormedAddCommGroup E'''] [NormedSpace ℝ E''']
+0072:   [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H''] [TopologicalSpace H''']
+0073: 
+0074: variable {M : Type*} [TopologicalSpace M] [cm : ChartedSpace H M]
+0075:   {I : ModelWithCorners ℝ E H} [IsManifold I ⊤ M]
+0076:   {M' : Type*} [TopologicalSpace M'] [cm' : ChartedSpace H M'] [IsManifold I ⊤ M']
+0077:   {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H M'']
+0078:   {I'' : ModelWithCorners ℝ E H} [IsManifold I ⊤ M'']
+0079: 
+0080: /-- Let `M` be a `C^k` real manifold, modelled on the pair `(E, H)`. We say that `M` has nice
+0081: boundary if exist a smooth manifold `N` and a smooth embedding `φ : N ↪ M` with image `∂M`.
+0082: 
+0083: `BoundaryManifoldData` is a data-carrying structure which captures this: it consists of a smooth
+0084: manifold `N` and a smooth embedding `f : M₀ → M` such that `range f = I.boundary M`.
+0085: 
+0086: A priori, we could allow the model spaces `E` and `H` for `N`, as well as the model with corners
+0087: on it, to vary freely: for applications in bordism theory, this proves impractical.
+0088: To formalise the statement "The manifold `W` has smooth boundary `M \sqcup N`", we could like
+0089: to consider the disjoint union of two BoundaryManifoldData: this works best if we fix the model
+0090: spaces and model with corners as part of their type.
+0091: For this reason, the `ModelWithCorners` (and the underlying pair `(E, H)`)
+0092: are part of this structure's parameters.
+0093: 
+0094: The first version of this said "I.boundary M is a smooth manifold".
+0095: This proved hard to work with, as I.boundary M is a subset, and computing the boundary means
+0096: we'd like to rewrite by an equivalence of sets. This runs into DTT, equality of types is bad.
+0097: 
+0098: Second version: we prescribe a smooth manifold M₀, and ask for a smooth embedding of M₀ into M,
+0099: whose image is the boundary of M. This will allow rewriting the boundary.
+0100: A smooth embedding is characterised by having injective differential (being an immersion)
+0101: and being a topological embedding.
+0102: (Perhaps it's not good enough either, we'll see. Let's try!)
+0103: 
+0104: Is a pair `(M₀, f)` of a smooth manifold `M₀` modelled over `(E₀, H₀)` and an embedding
+0105: `f : M₀ → M` which is a smooth immersion, such that `range f = I.boundary M`.
+0106: -/
+0107: structure BoundaryManifoldData.{u} (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
+0108:     (I : ModelWithCorners ℝ E H) (k : ℕ∞) [IsManifold I k M]
+0109:     {E₀ H₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
+0110:     [TopologicalSpace H₀] (I₀ : ModelWithCorners ℝ E₀ H₀) where
+0111:   /-- A `C^k` manifold `M₀` which describes the boundary of `M` -/
+0112:   M₀ : Type u
+0113:   /-- `M₀` is a topological space -/
+0114:   [topologicalSpace: TopologicalSpace M₀]
+0115:   /-- A chosen charted space structure on `M₀` on `H₀` -/
+0116:   [chartedSpace : ChartedSpace H₀ M₀]
+0117:   /-- `M₀` is a `C^k` manifold with corners w.r.t. `I₀` -/
+0118:   [isManifold : IsManifold I₀ k M₀]
+0119:   /-- A `C^k` map from the model manifold into `M`, which is required to be a smooth embedding,
+0120:   i.e. a `C^k` immersion which is also a topological embedding -/
+0121:   f: M₀ → M
+0122:   isEmbedding: Topology.IsEmbedding f
+0123:   contMDiff: ContMDiff I₀ I k f
+0124:   /-- If `f` is `C¹`, it is an immersion: this condition is vacuous for `C⁰` maps. -/
+0125:   isImmersion: (1 : WithTop ℕ∞) ≤ k → ∀ x, Function.Injective (mfderiv I₀ I f x)
+0126:   /-- `f` maps `M₀` surjectively to the boundary of `M`. -/
+0127:   range_eq_boundary: Set.range f = I.boundary M
+0128: 
+0129: variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ∞}
+0130:   {I : ModelWithCorners ℝ E H} [IsManifold I k M]
+0131:   {E₀ H₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
+0132:   [TopologicalSpace H₀] (I₀ : ModelWithCorners ℝ E₀ H₀)
+0133:   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I k M']
+0134:   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+0135:   {J : ModelWithCorners ℝ E' H'} [IsManifold J k N]
+0136: 
+0137: instance (d : BoundaryManifoldData M I k I₀) : TopologicalSpace d.M₀ := d.topologicalSpace
+0138: 
+0139: instance (d : BoundaryManifoldData M I k I₀) : ChartedSpace H₀ d.M₀ := d.chartedSpace
+0140: 
+0141: instance (d : BoundaryManifoldData M I k I₀) : IsManifold I₀ k d.M₀ := d.isManifold
+0142: 
+0143: variable (M) in
+0144: /-- If `M` is boundaryless, its boundary manifold data is easy to construct. -/
+0145: -- We can just take the empty manifold, with a vacuously defined map.
+0146: def BoundaryManifoldData.of_boundaryless [BoundarylessManifold I M] :
+0147:     BoundaryManifoldData M I k I where
+0148:   M₀ := Empty
+0149:   chartedSpace := ChartedSpace.empty _ _
+0150:   f x := (IsEmpty.false x).elim
+0151:   isEmbedding := Topology.IsEmbedding.of_subsingleton _
+0152:   isManifold := by infer_instance
+0153:   isImmersion hk x := (IsEmpty.false x).elim
+0154:   range_eq_boundary := by
+0155:     have : I.boundary M = ∅ := by
+0156:       rw [ModelWithCorners.Boundaryless.iff_boundary_eq_empty]
+0157:       infer_instance
+0158:     rw [this]
+0159:     simp [Empty.instIsEmpty]
+0160:   contMDiff x := (IsEmpty.false x).elim
+0161: 
+0162: -- TODO: fill in these sorries (low priority)
+0163: /-- The `n`-dimensional Euclidean half-space (modelled on itself) has nice boundary
+0164: (which is an `n-1`-dimensional manifold). -/
+0165: noncomputable def BoundaryManifoldData.euclideanHalfSpace_self (n : ℕ) (k : ℕ∞) :
+0166:     BoundaryManifoldData (EuclideanHalfSpace (n+1)) (𝓡∂ (n + 1)) k (𝓡 n) where
+0167:   M₀ := EuclideanSpace ℝ (Fin n)
+0168:   isManifold := by infer_instance
+0169:   f x := sorry -- was: ⟨fun i ↦ if h: i = 0 then 0 else x (Fin.pred i (by omega)), by simp⟩
+0170:   isEmbedding := sorry
+0171:   contMDiff x := by
+0172:     sorry -- TODO: fix proof, was:
+0173:     -- rw [contMDiffAt_iff]
+0174:     -- constructor
+0175:     -- · sorry -- necessary to prove the embedding property
+0176:     -- -- This is the local coordinates expression of the map f above.
+0177:     -- let F : (EuclideanSpace ℝ (Fin n)) → (EuclideanSpace ℝ (Fin (n + 1))) :=
+0178:     --   fun x i ↦ if h : i = 0 then 0 else x (i.pred (by assumption))
+0179:     -- have : ContDiffWithinAt ℝ k F (Set.range ↑(𝓡 n)) ((extChartAt (𝓡 n) x) x) := by
+0180:     --   apply ContDiff.contDiffWithinAt
+0181:     --   unfold F
+0182:     --   sorry -- why is the map in charts differentiable? "should be easy"
+0183:     -- apply this.congr
+0184:     -- exacts [fun y hy ↦ by simp [F, modelWithCornersEuclideanHalfSpace],
+0185:     --   by simp [F, modelWithCornersEuclideanHalfSpace]]
+0186:   isImmersion hk x := by
+0187:     sorry -- TODO: fix proof, was:
+0188:     --let F : (EuclideanSpace ℝ (Fin n)) → (EuclideanSpace ℝ (Fin (n + 1))) :=
+0189:     --  fun x i ↦ if h : i = 0 then 0 else x (i.pred (by assumption))
+0190:     --suffices hyp: Function.Injective (fderiv ℝ F x) by
+0191:     --  -- missing: translate the mfderiv to something about fderiv_within
+0192:     --  -- then use hyp
+0193:     --  unfold mfderiv
+0194:     --  sorry
+0195:     --sorry -- "should be easy"/missing API
+0196:   range_eq_boundary := sorry
+0197: 
+0198: variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+0199:   [TopologicalSpace Z] [TopologicalSpace W]
+0200: 
+0201: /- The following results are not used, but might be useful for mathlib
+0202: def Homeomorph.sumEquivBoolProd (X : Type*) [TopologicalSpace X] : X ⊕ X ≃ₜ Bool × X := by
+0203:   apply Homeomorph.homeomorphOfContinuousClosed (Equiv.boolProdEquivSum X).symm
+0204:   · show Continuous (Sum.elim (Prod.mk false) (Prod.mk true))
+0205:     fun_prop
+0206:   · show IsClosedMap (Sum.elim (Prod.mk false) (Prod.mk true))
+0207:     exact (isClosedMap_prodMk_left false).sum_elim (isClosedMap_prodMk_left true)
+0208: 
+0209: def Homeomorph.finTwo : Bool ≃ₜ Fin 2 where
+0210:   toEquiv := finTwoEquiv.symm
+0211: 
+0212: def Homeomorph.foo {X : Type*} [TopologicalSpace X] : X ⊕ X ≃ₜ X × Fin 2 :=
+0213:   letI b := Homeomorph.finTwo.symm.prodCongr (Homeomorph.refl X)
+0214:   ((Homeomorph.sumEquivBoolProd X).trans b.symm).trans (Homeomorph.prodComm _ _)
+0215: 
+0216: -- needs merging master, and perhaps further work,
+0217: -- until a ChartedSpace instance on M × Fin 2 is found
+0218: -- def Diffeomorph.foo : Diffeomorph I I (M ⊕ M) (M × Fin 2) ⊤ := sorry
+0219: -/
+0220: 
+0221: open Topology
+0222: 
+0223: attribute [local instance] ChartedSpace.of_discreteTopology in
+0224: attribute [local instance] IsManifold.of_discreteTopology in
+0225: noncomputable def BoundaryManifoldData.Icc (k : ℕ∞) :
+0226:     BoundaryManifoldData (Set.Icc (0 : ℝ) 1) (𝓡∂ 1) k (𝓡 0) where
+0227:   M₀ := Fin 2
+0228:   f x := if h : x = 0 then ⊥ else ⊤
+0229:   isEmbedding := by
+0230:     apply IsClosedEmbedding.isEmbedding
+0231:     apply IsClosedEmbedding.of_continuous_injective_isClosedMap
+0232:       continuous_of_discreteTopology
+0233:     · intro x y h
+0234:       fin_cases x <;> fin_cases y <;> simp_all
+0235:     · exact fun K _ ↦ Set.Finite.isClosed (Finite.Set.finite_image K _)
+0236:   contMDiff := contMDiff_of_discreteTopology
+0237:   isImmersion hk x := by
+0238:     have : Subsingleton (TangentSpace (𝓡 0) x) := by
+0239:       change Subsingleton (EuclideanSpace ℝ (Fin 0))
+0240:       infer_instance
+0241:     exact Function.injective_of_subsingleton _
+0242:   range_eq_boundary := by
+0243:     rw [boundary_Icc]
+0244:     ext x; constructor <;> intro h
+0245:     · suffices x = ⊥ ∨ x = ⊤ by simpa
+0246:       choose y hy using h
+0247:       by_cases y = 0
+0248:       exacts [by left; simp_all, by right; simp_all]
+0249:     · obtain (hx | hx) := h
+0250:       exacts [⟨0, by simp [hx.symm]⟩, ⟨1, by simp [hx.symm]⟩]
+0251: 
+0252: -- missing lemma: mfderiv of Prod.map (know it's smooth)
+0253: -- mathlib has versions for Prod.mk, also with left and right constant
+0254: section PrereqsDiffGeo
+0255: 
+0256: variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+0257: 
+0258: variable {N' : Type*} [TopologicalSpace N'] [ChartedSpace H' N']
+0259: 
+0260: @[simp, mfld_simps]
+0261: theorem mfderiv_sumMap_at_inl {f : M → N} (g : M' → N') {p : M} (hf : MDifferentiableAt I J f p) :
+0262:     mfderiv I J (Sum.map f g) (Sum.inl p) = mfderiv I J f p := sorry
+0263: 
+0264: @[simp, mfld_simps]
+0265: theorem mfderiv_sumMap_at_inr (f : M → N) {g : M' → N'} {p : M'} (hg : MDifferentiableAt I J g p) :
+0266:     mfderiv I J (Sum.map f g) (Sum.inr p) = mfderiv I J g p := sorry
+0267: 
+0268: -- and variations for within, etc
+0269: 
+0270: end PrereqsDiffGeo
+0271: 
+0272: open Topology Set
+0273: 
+0274: variable {I₀} (M I) in
+0275: /-- If `M` is boundaryless and `N` has nice boundary, so does `M × N`. -/
+0276: def BoundaryManifoldData.prod_of_boundaryless_left [BoundarylessManifold I M]
+0277:     (bd : BoundaryManifoldData N J k I₀) :
+0278:     BoundaryManifoldData (M × N) (I.prod J) k (I.prod I₀) where
+0279:   M₀ := M × bd.M₀
+0280:   f := Prod.map id bd.f
+0281:   isEmbedding := IsEmbedding.prodMap IsEmbedding.id bd.isEmbedding
+0282:   contMDiff := contMDiff_id.prodMap bd.contMDiff
+0283:   isImmersion hk x := by
+0284:     rw [mfderiv_prodMap mdifferentiableAt_id ((bd.contMDiff x.2).mdifferentiableAt hk)]
+0285:     apply Function.Injective.prodMap
+0286:     · rw [mfderiv_id]
+0287:       exact fun ⦃a₁ a₂⦄ a ↦ a
+0288:     · exact bd.isImmersion hk _
+0289:   range_eq_boundary := by
+0290:     rw [range_prodMap, ModelWithCorners.boundary_of_boundaryless_left, range_id]
+0291:     congr
+0292:     exact bd.range_eq_boundary
+0293: 
+0294: variable {I₀} (N J) in
+0295: /-- If `M` has nice boundary and `N` is boundaryless, `M × N` has nice boundary. -/
+0296: def BoundaryManifoldData.prod_of_boundaryless_right (bd : BoundaryManifoldData M I k I₀)
+0297:     [BoundarylessManifold J N] : BoundaryManifoldData (M × N) (I.prod J) k (I₀.prod J) where
+0298:   M₀ := bd.M₀ × N
+0299:   f := Prod.map bd.f id
+0300:   isEmbedding := bd.isEmbedding.prodMap IsEmbedding.id
+0301:   contMDiff := bd.contMDiff.prodMap contMDiff_id
+0302:   isImmersion hk x := by
+0303:     rw [mfderiv_prodMap ((bd.contMDiff x.1).mdifferentiableAt hk) mdifferentiableAt_id]
+0304:     apply Function.Injective.prodMap
+0305:     · exact bd.isImmersion hk _
+0306:     · simp [mfderiv_id]
+0307:       tauto
+0308:   range_eq_boundary := by
+0309:     rw [range_prodMap, ModelWithCorners.boundary_of_boundaryless_right, range_id]
+0310:     congr
+0311:     exact bd.range_eq_boundary
+0312: 
+0313: /-- If `M` is an `n`-dimensional `C^k`-manifold modelled on finite-dimensional Euclidean half-space,
+0314: its boundary is an `n-1`-manifold.
+0315: TODO: this statement as-is is false, as its hypotheses are not strong enough; we also need that
+0316: M has boundary captured by the boundary of the half-space
+0317: (e.g., modelling a boundaryless manifold on the half-space should be excluded)
+0318: 
+0319: Proving this requires knowing homology groups of spheres (or similar). -/
+0320: def BoundaryManifoldData.of_Euclidean_halfSpace (n : ℕ) (k : ℕ∞)
+0321:     {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
+0322:     [IsManifold (𝓡∂ (n + 1)) k M] : BoundaryManifoldData M (𝓡∂ (n + 1)) k (𝓡 n):= sorry
+0323: 
+0324: -- This lemma (in a nicer phrasing) is proven in a dependent PR:
+0325: -- replace with the upstream version once that has landed.
+0326: lemma IsEmbedding.sum_elim_of_foo {f : X → Z} {g : Y → Z}
+0327:     (hf : IsEmbedding f) (hg : IsEmbedding g) (h : Function.Injective (Sum.elim f g))
+0328:     {U V : Set Z} (hU : IsOpen U) (hV : IsOpen V) (hUV : Disjoint U V)
+0329:     (hfU : Set.range f ⊆ U) (hgV : Set.range g ⊆ V) :
+0330:     IsEmbedding (Sum.elim f g) := sorry
+0331: 
+0332: /-- If `M` and `M'` are modelled on the same model `I` and have nice boundary over `I₀`,
+0333: their disjoint union also does. -/
+0334: noncomputable def BoundaryManifoldData.sum
+0335:     (bd : BoundaryManifoldData M I k I₀) (bd' : BoundaryManifoldData M' I k I₀) :
+0336:     BoundaryManifoldData (M ⊕ M') I k I₀ where
+0337:   M₀ := bd.M₀ ⊕ bd'.M₀
+0338:   isManifold := by infer_instance
+0339:   f := Sum.map bd.f bd'.f
+0340:   isEmbedding := by
+0341:     -- The boundaries are contained in disjoint open sets, namely M and M' (as subsets of M ⊕ M').
+0342:     apply IsEmbedding.sumElim
+0343:     --apply IsEmbedding.sum_elim_of_foo
+0344:       --(U := Set.range (@Sum.inl M M')) (V := Set.range (@Sum.inr M M'))
+0345:     · exact IsEmbedding.inl.comp bd.isEmbedding
+0346:     · exact IsEmbedding.inr.comp bd'.isEmbedding
+0347:     · grw [range_comp_subset_range, range_comp_subset_range, IsClosed.closure_eq]
+0348:       swap
+0349:       · rw [← image_univ]
+0350:         exact isClosedMap_inl _ isClosed_univ
+0351:       rw [range_inl, range_inr]
+0352:       --intro x h h'
+0353:       --have : Sum.isLeft x = true := by simp_all
+0354:       --rw [mem_setOf_eq] at h h'
+0355:       --simp_all [mem_setOf]
+0356:       sorry -- exact? inl and inr have disjoint range
+0357:     · sorry -- similar
+0358:   contMDiff := bd.contMDiff.sumMap bd'.contMDiff
+0359:   isImmersion hk p := by
+0360:     cases p with
+0361:     | inl x =>
+0362:       simp_rw [Sum.map_inl, mfderiv_sumMap_at_inl _ (bd.contMDiff.mdifferentiableAt hk)]
+0363:       exact bd.isImmersion hk x
+0364:     | inr x =>
+0365:       simp_rw [Sum.map_inr, mfderiv_sumMap_at_inr _ (bd'.contMDiff.mdifferentiableAt hk)]
+0366:       exact bd'.isImmersion hk x
+0367:   range_eq_boundary := by
+0368:     rw [Sum.range_eq, ModelWithCorners.boundary_disjointUnion]
+0369:     congr
+0370:     · have : Sum.map bd.f bd'.f ∘ Sum.inl = (@Sum.inl M M') ∘ bd.f := by
+0371:         ext; simp
+0372:       rw [this, range_comp, bd.range_eq_boundary]
+0373:     · have : Sum.map bd.f bd'.f ∘ Sum.inr = (@Sum.inr M M') ∘ bd'.f := by
+0374:         ext; simp
+0375:       rw [this, range_comp, bd'.range_eq_boundary]
+0376: 
+0377: -- TODO: move to InteriorBoundary
+0378: open Fact.Manifold
+0379: 
+0380: variable (k) in
+0381: -- FIXME: delete this, in favour of the boundary data instance on Icc and the product
+0382: noncomputable def BoundaryManifoldData.prod_Icc [BoundarylessManifold I M] :
+0383:     BoundaryManifoldData (M × (Set.Icc (0 : ℝ) 1)) (I.prod (𝓡∂ 1)) k I where
+0384:   M₀ := M ⊕ M
+0385:   f := Sum.elim (·, ⊥) (·, ⊤)
+0386:   isEmbedding := by
+0387:     apply IsClosedEmbedding.isEmbedding
+0388:     apply (IsClosedEmbedding.of_continuous_injective_isClosedMap)
+0389:     · fun_prop
+0390:     · intro x y hxy
+0391:       -- Can this be simplified further?
+0392:       cases x with
+0393:       | inl x' =>
+0394:         cases y with
+0395:         | inl y' => simp_all
+0396:         | inr y' => simp_all
+0397:       | inr x' =>
+0398:         cases y with
+0399:         | inl y' => simp_all
+0400:         | inr y' => simp_all
+0401:     · apply IsClosedMap.sumElim <;> apply isClosedMap_prodMk_right
+0402:   contMDiff := (contMDiff_id.prodMk contMDiff_const).sumElim (contMDiff_id.prodMk contMDiff_const)
+0403:   isImmersion hk p := by
+0404:     cases p with
+0405:     | inl x =>
+0406:       rw [MDifferentiableAt.mfderiv_prod]
+0407:       · sorry -- injectivity
+0408:       · -- argue: f coincides with the function which always does the same, then use prod
+0409:         have : MDifferentiableAt I (I.prod (𝓡∂ 1)) ((·, ⊥): M → M × (Set.Icc (0 :ℝ) 1)) x :=
+0410:           mdifferentiableAt_id.prodMk mdifferentiableAt_const
+0411:         -- actually, want a more general lemma: Sum.elim should be MDifferentiableAt each point
+0412:         -- if the individual branches are
+0413:         sorry --apply MDifferentiableAt.congr_of_eventuallyEq this
+0414:         -- then argue these are EventuallyEq, so we're fine
+0415:       -- mfderiv I J f x "is" mfderiv I J (Sum.elim f g) (.inl x)
+0416:       have : Function.Injective (mfderiv I (I.prod (𝓡∂ 1))
+0417:           ((·, ⊥) : M → M × (Set.Icc (0 : ℝ) 1)) x) := by
+0418:         rw [mfderiv_prod_left]
+0419:         apply LinearMap.inl_injective
+0420:       sorry
+0421:     | inr x => sorry -- same argument as in the other case
+0422:   range_eq_boundary := by
+0423:     simp only [boundary_product, Set.Sum.elim_range, Set.prod, mem_univ, true_and]
+0424:     ext x
+0425:     sorry
+0426:     /- rw [mem_setOf]
+0427:     constructor
+0428:     · rintro (⟨x', hx'⟩ | ⟨x', hx'⟩) <;> rw [← hx'] <;> tauto
+0429:     · -- Can this be simplified?
+0430:       intro hx
+0431:       simp only [mem_insert_iff, mem_singleton_iff] at hx
+0432:       obtain (h | h) := hx
+0433:       exacts [Or.inl ⟨x.1, by rw [← h]⟩, Or.inr ⟨x.1, by rw [← h]⟩] -/
+0434: 
+0435: #exit
+0436: 
+0437: -- Old version of this code; can probably be deleted.
+0438: 
+0439: -- TODO: in this definition, E' and H' live in different universes, but only occur together:
+0440: -- naively constraining them to the same yields errors later... revisit and fix this!
+0441: 
+0442: /-- All data defining a smooth manifold structure on the boundary of a smooth manifold:
+0443: a charted space structure on the boundary, a model with corners and a smooth manifold structure.
+0444: This need not exist (say, if `M` has corners); if `M` has no boundary or boundary and no corners,
+0445: such a structure is in fact canonically induced.
+0446: (Proving this requires more advanced results than we currently have.)
+0447: -/
+0448: structure BoundaryManifoldData (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
+0449:     (I : ModelWithCorners ℝ E H) [IsManifold I ⊤ M] where
+0450:   /-- The Euclidean space the boundary is modelled on. -/
+0451:   E' : Type u
+0452:   [normedAddCommGroup : NormedAddCommGroup E']
+0453:   [normedSpace : NormedSpace ℝ E']
+0454:   /-- The topological space the boundary is a charted space on. -/
+0455:   H' : Type u
+0456:   [topologicalSpace : TopologicalSpace H']
+0457:   /-- A chosen charted space structure on `I.boundary M` on `H'` -/
+0458:   charts : ChartedSpace H' (I.boundary M)
+0459:   /-- A chosen model with corners for the boundary -/
+0460:   model : ModelWithCorners ℝ E' H'
+0461:   /-- `I.boundary M` is a smooth manifold with corners, w.r.t. our chosen model -/
+0462:   smoothManifold : IsManifold model ⊤ (I.boundary M)
+0463: 
+0464: variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+0465:   {I : ModelWithCorners ℝ E H} [IsManifold I ⊤ M]
+0466:   {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
+0467:   {J : ModelWithCorners ℝ E' H'} [IsManifold J ⊤ N]
+0468: 
+0469: instance (d : BoundaryManifoldData M I) : TopologicalSpace d.H' := d.topologicalSpace
+0470: 
+0471: instance (d : BoundaryManifoldData M I) : NormedAddCommGroup d.E' := d.normedAddCommGroup
+0472: 
+0473: instance (d : BoundaryManifoldData M I) : NormedSpace ℝ d.E' := d.normedSpace
+0474: 
+0475: instance (d : BoundaryManifoldData M I) : ChartedSpace d.H' (I.boundary M) := d.charts
+0476: 
+0477: instance (d : BoundaryManifoldData M I) : IsManifold d.model ⊤ (I.boundary M) :=
+0478:   d.smoothManifold
+0479: 
+0480: -- In general, constructing `BoundaryManifoldData` requires deep results: some cases and results
+0481: -- we can state already. Boundaryless manifolds have nice boundary, as do products.
+0482: 
+0483: variable (M) in
+0484: /-- If `M` is boundaryless, its boundary manifold data is easy to construct. -/
+0485: def BoundaryManifoldData.of_boundaryless [BoundarylessManifold I M] : BoundaryManifoldData M I where
+0486:   E' := E
+0487:   H' := E
+0488:   charts := ChartedSpace.empty E (I.boundary M : Set M)
+0489:   model := modelWithCornersSelf ℝ E
+0490:   smoothManifold := by
+0491:     -- as-is, this errors with "failed to synthesize ChartedSpace E ↑(I.boundary M)" (which is fair)
+0492:     -- adding this line errors with "tactic 'apply' failed, failed to assign synthesized instance"
+0493:     --haveI := ChartedSpace.empty E (I.boundary M : Set M)
+0494:     sorry -- apply SmoothManifoldWithCorners.empty
+0495: 
+0496: -- another trivial case: modelWithCornersSelf on euclidean half space!
+0497: 
+0498: variable (M I) in
+0499: /-- If `M` is boundaryless and `N` has nice boundary, so does `M × N`. -/
+0500: def BoundaryManifoldData.prod_of_boundaryless_left [BoundarylessManifold I M]
+0501:     (bd : BoundaryManifoldData N J) : BoundaryManifoldData (M × N) (I.prod J) where
+0502:   E' := E × bd.E'
+0503:   H' := ModelProd H bd.H'
+0504:   charts := by
+0505:     haveI := bd.charts
+0506:     convert prodChartedSpace H M bd.H' (J.boundary N)
+0507:     -- TODO: convert between these... mathematically equivalent...
+0508:     -- ChartedSpace (ModelProd H bd.H') ↑((I.prod J).boundary (M × N)) =
+0509:     --   ChartedSpace (ModelProd H bd.H') (M × ↑(J.boundary N))
+0510:     congr
+0511:     · -- TODO: this is close, but I want an equivality (or equivalence?) of types here!
+0512:       rw [ModelWithCorners.boundary_of_boundaryless_left]
+0513:       sorry
+0514:     · sorry -- this goal is sketchy!
+0515:   model := I.prod bd.model
+0516:   smoothManifold := by
+0517:     convert IsManifold.prod (n := ⊤) (I := I) (I' := bd.model) M (J.boundary N)
+0518:     -- same issue as above
+0519:     sorry
+0520: 
+0521: -- TODO: fix the details once I found a solution for the above
+0522: variable (N J) in
+0523: /-- If `M` has nice boundary and `N` is boundaryless, `M × N` has nice boundary. -/
+0524: def BoundaryManifoldData.prod_of_boundaryless_right (bd : BoundaryManifoldData M I)
+0525:     [BoundarylessManifold J N] : BoundaryManifoldData (M × N) (I.prod J) where
+0526:   E' := bd.E' × E'
+0527:   H' := ModelProd bd.H' H'
+0528:   charts := by
+0529:     haveI := bd.charts
+0530:     convert prodChartedSpace bd.H' (I.boundary M) H' N
+0531:     sorry -- same issue as above
+0532:   model := bd.model.prod J
+0533:   smoothManifold := sorry -- similar
+0534: 
+0535: lemma BoundaryManifoldData.prod_of_boundaryless_right_model
+0536:     (bd : BoundaryManifoldData M I) [BoundarylessManifold J N] :
+0537:   (BoundaryManifoldData.prod_of_boundaryless_right N J bd).model = bd.model.prod J := rfl
+0538: 
+0539: /-- If `M` is modelled on finite-dimensional Euclidean half-space, it has nice boundary.
+0540: Proving this requires knowing homology groups of spheres (or similar). -/
+0541: -- TODO: also prove that the boundary has dimension one lower
+0542: def BoundaryManifoldData.of_Euclidean_halfSpace (n : ℕ) [NeZero n]
+0543:     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
+0544:     [IsManifold (𝓡∂ n) ⊤ M] : BoundaryManifoldData M (𝓡∂ n) :=
+0545:   sorry
+0546: 
+0547: -- Another example: if E is a half-space in a Banach space, defined by a linear functional,
+0548: -- the boundary of B is also nice: this is proven in Roig-Dominguez' textbook
+0549: 
+0550: -- TODO: can/should this be HasNiceBoundary M I J instead?
+0551: /--  We say a smooth manifold `M` *has nice boundary* if its boundary (as a subspace)
+0552: is a smooth manifold such that the inclusion is smooth. (This condition is *not* automatic, for
+0553: instance manifolds with corners violate it, but it is satisfied in most cases of interest.
+0554: 
+0555: `HasNiceBoundary d` formalises this: the boundary of the manifold `M` modelled on `I`
+0556: has a charted space structure and model (included in `d`) which makes it a smooth manifold,
+0557: such that the inclusion `∂M → M` is smooth. -/
+0558: class HasNiceBoundary (bd : BoundaryManifoldData M I) : Prop where
+0559:   /-- The inclusion of `∂M` into `M` is smooth w.r.t. `d`. -/
+0560:   smooth_inclusion : ContMDiff bd.model I 1 ((fun ⟨x, _⟩ ↦ x) : (I.boundary M) → M)
+0561: 
+0562: /-- A manifold without boundary (trivially) has nice boundary. -/
+0563: instance [BoundarylessManifold I M] :
+0564:     HasNiceBoundary (BoundaryManifoldData.of_boundaryless (I := I) (M := M)) where
+0565:   smooth_inclusion :=
+0566:     have : I.boundary M = ∅ := ModelWithCorners.Boundaryless.boundary_eq_empty
+0567:     fun p ↦ False.elim (IsEmpty.false p)
+0568: 
+0569: variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H'' M']
+0570:   {I' : ModelWithCorners ℝ E'' H''} [IsManifold I' ⊤ M']
+0571:   {N' : Type u} [TopologicalSpace N'] [ChartedSpace H''' N']
+0572:   {J' : ModelWithCorners ℝ E''' H'''} [IsManifold J' ⊤ N']
+0573: 
+0574: -- missing lemma in the library...
+0575: lemma missing {k : ℕ∞} {f : M → N} {g : M' → N'} (hf : ContMDiff I J k f) (hg : ContMDiff I' J' k g) :
+0576:     ContMDiff (I.prod I') (J.prod J') k (fun (x, y) ↦ (f x, g y)) := by
+0577:   refine ContMDiff.prod_mk ?hf ?hg
+0578:   · sorry -- convert hf should do it, missing API lemma
+0579:     -- maybe need to write this as a composition, and argue with a product?
+0580:   · sorry
+0581: 
+0582: -- missing lemma in mathlib: though I probably won't need it...
+0583: variable {f f₁ : M → M'} {n :ℕ } in
+0584: theorem contMDiff_congr (h₁ : ∀ y , f₁ y = f y) :
+0585:     ContMDiff I I' n f₁ ↔ ContMDiff I I' n f := by
+0586:   rw [← contMDiffOn_univ, contMDiffOn_congr (fun y _hy ↦ h₁ y), contMDiffOn_univ]
+0587: 
+0588: /-- If `M` has nice boundary and `N` is boundaryless, `M × N` also has nice boundary. -/
+0589: instance (bd : BoundaryManifoldData M I) [h : HasNiceBoundary bd] [BoundarylessManifold J N] :
+0590:     HasNiceBoundary (BoundaryManifoldData.prod_of_boundaryless_right N J bd) where
+0591:   smooth_inclusion := by
+0592:     let bd'' := BoundaryManifoldData.prod_of_boundaryless_right N J bd
+0593:     let I'' := bd''.model
+0594:     have : ContMDiff ((bd.model).prod J) (I.prod J) 1
+0595:         (fun (x, y) ↦ (Subtype.val x, y) : (I.boundary M) × N → M × N) :=
+0596:       missing h.smooth_inclusion contMDiff_id
+0597:     convert this
+0598:     rw [BoundaryManifoldData.prod_of_boundaryless_right_model]
+0599:     -- TODO: F and G have different domain; need to address this...
+0600:     let F : ↑((I.prod J).boundary (M × N)) → M × N := fun x ↦ match x with | ⟨x, property⟩ => x
+0601:     let G : ↑(I.boundary M) × N → M × N := fun x ↦ match x with | (x, y) => (↑x, y)
+0602:     -- apply contMDiff_congr (I := bd.model.prod J) (I' := I.prod J) (n := 1) (f := F) (f₁ := G)
+0603:     sorry
+0604: 
+0605: /-- If `M` is boundaryless and `N` has nice boundary, `M × N` also has nice boundary. -/
+0606: instance (bd : BoundaryManifoldData N J) [HasNiceBoundary bd] [BoundarylessManifold I M] :
+0607:     HasNiceBoundary (BoundaryManifoldData.prod_of_boundaryless_left (M := M) (I := I) bd) where
+0608:   smooth_inclusion := sorry

@@ -1,0 +1,50 @@
+import PlaneCompression
+
+/-! The actual signed coordinate interchange is an involution of the full
+local closed plumbing. It reverses the port index while preserving the
+entire base/normal port parameter, as needed by the old/new hole ordering. -/
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.TwoKinkGeneratorTubes
+open Set Topology GlobalSelfPlumbing KinkyPlumbing
+
+def crossSwap (negative : Bool) : closedCrossSet normalRadius portRadius ≃ₜ
+    closedCrossSet normalRadius portRadius where
+  toFun p:=⟨signedSwap negative p,by
+    simpa only [closedCrossSet,mem_union,closedTube,mem_setOf_eq,signedSwap_apply,
+      norm_planeTwist,or_comm,and_comm] using p.2⟩
+  invFun p:=⟨signedSwap negative p,by
+    simpa only [closedCrossSet,mem_union,closedTube,mem_setOf_eq,signedSwap_apply,
+      norm_planeTwist,or_comm,and_comm] using p.2⟩
+  left_inv p:=Subtype.ext (signedSwap_involutive negative p)
+  right_inv p:=Subtype.ext (signedSwap_involutive negative p)
+  continuous_toFun:=((signedSwap negative).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun:=((signedSwap negative).continuous.comp continuous_subtype_val).subtype_mk _
+
+def localPortSwap (negative : Bool) : LocalPatch negative ≃ₜ LocalPatch negative :=
+  (closedPlumbingHomeomorph negative (by norm_num : normalRadius≤portRadius)).trans
+    ((crossSwap negative).trans
+      (closedPlumbingHomeomorph negative (by norm_num : normalRadius≤portRadius)).symm)
+
+theorem localPortSwap_physical (negative : Bool) (p : LocalPatch negative) :
+    closedRealization negative (by norm_num : normalRadius≤portRadius) (localPortSwap negative p)=
+      signedSwap negative (closedRealization negative (by norm_num : normalRadius≤portRadius) p) := by
+  change ((closedPlumbingHomeomorph negative _)
+    ((closedPlumbingHomeomorph negative _).symm _):Ambient)=_
+  rw [Homeomorph.apply_symm_apply]
+  rfl
+
+theorem localPortSwap_port (negative b : Bool) (p : Torus) :
+    localPortSwap negative (GlobalSelfPlumbing.localPorts negative (b,p))=
+      GlobalSelfPlumbing.localPorts negative (!b,p) := by
+  apply (closedPlumbingHomeomorph negative (by norm_num : normalRadius≤portRadius)).injective
+  apply Subtype.ext
+  change closedRealization negative _ (localPortSwap negative _)=closedRealization negative _ _
+  rw [localPortSwap_physical]
+  cases b
+  · rfl
+  · change signedSwap negative (signedSwap negative ((p.1:Plane),(p.2:Plane)))=_
+    rw [signedSwap_involutive]
+    rfl
+
+end Poincare4D.TwoKinkGeneratorTubes

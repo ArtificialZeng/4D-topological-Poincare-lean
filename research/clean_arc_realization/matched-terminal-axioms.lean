@@ -1,0 +1,14 @@
+import WholeMatchedArc
+#print axioms Poincare4D.CleanArcRealization.exists_whole_arc_strip
+#print axioms Poincare4D.CleanArcRealization.tangentSweep_measure_zero
+#print axioms Poincare4D.CleanArcRealization.volume_normal_transverse
+#print axioms Poincare4D.CleanArcRealization.exists_whole_arc_thickening
+#print axioms Poincare4D.CleanArcRealization.exists_transverse_pair_chart
+#print axioms Poincare4D.CleanArcRealization.exists_boundary_pair_chart
+#print axioms Poincare4D.CleanArcRealization.exists_endpoint_normal_gauge
+#print axioms Poincare4D.CleanArcRealization.convex_tangent_frames_injective
+#print axioms Poincare4D.CleanArcRealization.exists_uniform_endpoint_window
+#print axioms Poincare4D.CleanArcRealization.exists_endpoint_germ_patch
+#print axioms Poincare4D.CleanArcRealization.exists_starting_sheet_patch
+#print axioms Poincare4D.CleanArcRealization.exists_exit_sheet_patch
+#print axioms Poincare4D.CleanArcRealization.exists_whole_matched_arc

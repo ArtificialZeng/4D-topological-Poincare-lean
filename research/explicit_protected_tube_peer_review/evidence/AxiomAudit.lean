@@ -1,0 +1,31 @@
+import ExplicitProtectedTube
+
+#print axioms Poincare4D.ExplicitProtectedTube.exists_radius_avoiding_collar
+#print axioms Poincare4D.ExplicitProtectedTube.radius
+#print axioms Poincare4D.ExplicitProtectedTube.radius_pos
+#print axioms Poincare4D.ExplicitProtectedTube.radius_lt
+#print axioms Poincare4D.ExplicitProtectedTube.radius_lt_width
+#print axioms Poincare4D.ExplicitProtectedTube.SolidTorus
+#print axioms Poincare4D.ExplicitProtectedTube.center
+#print axioms Poincare4D.ExplicitProtectedTube.diskInclusion
+#print axioms Poincare4D.ExplicitProtectedTube.continuous_diskInclusion
+#print axioms Poincare4D.ExplicitProtectedTube.tube
+#print axioms Poincare4D.ExplicitProtectedTube.tube_eq_original
+#print axioms Poincare4D.ExplicitProtectedTube.tube_apply
+#print axioms Poincare4D.ExplicitProtectedTube.isClosedEmbedding_tube
+#print axioms Poincare4D.ExplicitProtectedTube.tube_center
+#print axioms Poincare4D.ExplicitProtectedTube.tube_mem_boundary
+#print axioms Poincare4D.ExplicitProtectedTube.spaceTube
+#print axioms Poincare4D.ExplicitProtectedTube.spaceTube_apply
+#print axioms Poincare4D.ExplicitProtectedTube.isClosedEmbedding_spaceTube
+#print axioms Poincare4D.ExplicitProtectedTube.interiorDiskInclusion
+#print axioms Poincare4D.ExplicitProtectedTube.isOpenEmbedding_interiorDiskInclusion
+#print axioms Poincare4D.ExplicitProtectedTube.interiorTube
+#print axioms Poincare4D.ExplicitProtectedTube.isOpenEmbedding_interiorTube
+#print axioms Poincare4D.ExplicitProtectedTube.isOpen_range_interiorTube
+#print axioms Poincare4D.ExplicitProtectedTube.tube_avoids_collar
+#print axioms Poincare4D.ExplicitProtectedTube.disjoint_tube_collar
+#print axioms Poincare4D.ExplicitProtectedTube.pushOff
+#print axioms Poincare4D.ExplicitProtectedTube.pushOff_apply
+#print axioms Poincare4D.ExplicitProtectedTube.pushOff_disjoint_collar
+#print axioms Poincare4D.ExplicitProtectedTube.pushOff_disjoint_core

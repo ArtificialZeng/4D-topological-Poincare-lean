@@ -1,0 +1,15 @@
+import Poincare4D.MutualSeparation
+
+#print axioms Poincare4D.MutualSeparation.invertSupported
+#print axioms Poincare4D.MutualSeparation.invertSupported_involutive
+#print axioms Poincare4D.MutualSeparation.supportedToHomeomorph_invertSupported
+#print axioms Poincare4D.MutualSeparation.isometry_invertSupported
+#print axioms Poincare4D.MutualSeparation.supportedInversion
+#print axioms Poincare4D.MutualSeparation.supportedInversion_apply
+#print axioms Poincare4D.MutualSeparation.mutualSeparationSet
+#print axioms Poincare4D.MutualSeparation.mem_mutualSeparationSet_iff
+#print axioms Poincare4D.MutualSeparation.dense_forward_closure_avoidance
+#print axioms Poincare4D.MutualSeparation.isGδ_mutualSeparationSet
+#print axioms Poincare4D.MutualSeparation.dense_mutualSeparationSet
+#print axioms Poincare4D.MutualSeparation.exists_close_mutual_separation
+#print axioms Poincare4D.MutualSeparation.exists_small_mutual_separation

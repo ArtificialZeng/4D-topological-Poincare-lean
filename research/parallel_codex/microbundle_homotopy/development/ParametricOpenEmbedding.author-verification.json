@@ -1,0 +1,48 @@
+{
+  "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/ParametricOpenEmbedding.lean",
+  "sha256": "5e05ce43ca64518b53fe4417ffbbb11ba394ff56a8d0ef4d06f13a1e9a9456e0",
+  "new_source_count": 1,
+  "public_count": 3,
+  "all_compiled_count": 5,
+  "fresh_source_zero_diagnostics": true,
+  "all_compiled_axioms_only_std3": true,
+  "hashes_before": {
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/ParametricOpenEmbedding.lean": "5e05ce43ca64518b53fe4417ffbbb11ba394ff56a8d0ef4d06f13a1e9a9456e0",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/environment.json": "15dce33d6a288301959a1c133710aaaf8a9bca3f5da1abb03279bacf1d751898",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/compile.py": "bdd4f3158b9a622c498b9de38b2bb04fc526c0c4d1e1956562f336dc1c12afd7"
+  },
+  "hashes_after": {
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/ParametricOpenEmbedding.lean": "5e05ce43ca64518b53fe4417ffbbb11ba394ff56a8d0ef4d06f13a1e9a9456e0",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/environment.json": "15dce33d6a288301959a1c133710aaaf8a9bca3f5da1abb03279bacf1d751898",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/compile.py": "bdd4f3158b9a622c498b9de38b2bb04fc526c0c4d1e1956562f336dc1c12afd7"
+  },
+  "source_controls_unchanged": true,
+  "target_author_normal_objects_excluded": true,
+  "cache_scope": "Old package/canonical/reference caches reused; no whole-closure rebuild claimed. Parent batch will freeze recursive provenance.",
+  "runs": [
+    {
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DmaxHeartbeats=4000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/ParametricOpenEmbedding.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_homotopy/development/parametric-author-objects/ParametricOpenEmbedding.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.1384762090000002
+    },
+    {
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--stdin"
+      ],
+      "input": "import ParametricOpenEmbedding\n#print axioms PunctureSmoothing.Microbundle.isOpen_image_of_fiberwise_injective\n#print axioms PunctureSmoothing.Microbundle.isOpenEmbedding_of_fiberwise_injective\n#print axioms PunctureSmoothing.Microbundle.isOpenEmbedding_restrict_of_fiberwise_injective\nopen Lean Elab Command in\nrun_cmd do\n  let env \u2190 getEnv\n  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]\n  for (n, _) in env.constants.toList do\n    if let some idx := env.getModuleIdxFor? n then\n      if env.header.moduleNames[idx.toNat]! == `ParametricOpenEmbedding then\n        let ax \u2190 collectAxioms n\n        unless ax.all (allowed.contains \u00b7) do throwError \"Unexpected axioms {n}: {ax}\"\n        liftIO <| IO.println s!\"DECL\\t{n}\\t{n.isInternalDetail}\\t{isPrivateName n}\\t{ax.toList}\"\n",
+      "exit_code": 0,
+      "seconds": 24.479349916
+    }
+  ],
+  "recorded_utc": "2026-10-17T17:55:15.753801+00:00",
+  "pass": true
+}

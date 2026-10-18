@@ -1,0 +1,11 @@
+# Exact consumer and proof plan
+
+Actual target: for arbitrary topological P,M,Q and f,g:RegularFamily(P×I) M Q, with WHOLE joining-face equality f((p,1),x)=g((p,0),x), construct a genuine RegularFamily H on P×I with the literal time changes t/c and (t−c)/(1−c) at any 0<c<1, entire initial/end faces and genuine total IsLocalHomeomorph. No desired regularity/flow/injection certificate is input. No manifold/boundaryless assumptions are needed.
+
+Public API search: accepted RegularFamilyOperations only supplies independent parameter, postcomposition and adjustment; it has no time concatenation or arbitrary parameter pullback. Existing RegularFamily.along is intentionally only a continuous-map operation. Native IsLocalHomeomorph has ordinary compositions/open-map/local-injection criteria but no matching closed-time pasting theorem located in that exact file. Existing RegularFamilyFibers supplies a fiber theorem; the needed stronger continuous base-change producer is built here and directly supplies endpoint slices.
+
+1. Actual parameter base change. A parameter-preserving open total map pulls back along any continuous r by the image formula on open rectangles. Local injection pulls back using an actual open inverse-image neighborhood and parameter equality. Together with joint continuity this gives genuine total local homeomorphism, hence RegularFamily.reparam and atTime.
+2. Actual closed-cover gluing. Two closed target sets covering the target, with their PREIMAGE source sets and genuine local-homeomorphism restrictions, give global openness by the closed-cover final topology and global local injection by intersecting the actual branch neighborhoods. This is used only for the two closed time pieces, where total maps preserve the actual original time.
+3. Native arbitrary-cut affine rescaling and actual product/subtype coordinate homeomorphisms identify each pasted branch with a reparametrized f or g. Closed-set continuity pasting uses full joining equality. The preceding actual open/local-injective criterion proves regularity at the joining face, as well as away from it.
+
+This batch is a real RF time operation for the subsequent good-position consumer. It does not prove the actual initial patch's spatial cover, the good-position geometry or LashofB. All earlier frozen sources/canonical are read-only.

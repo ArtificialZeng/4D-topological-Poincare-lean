@@ -1,0 +1,5 @@
+import HalfDiskWholeInteriorFilling
+#print axioms Poincare4D.WhitneyFillingPosition.exists_boundary_disjoint_capture
+#print axioms Poincare4D.WhitneyFillingPosition.exists_family_boundary_capture
+#print axioms Poincare4D.WhitneyFillingPosition.HalfDiskInteriorPositionTransport.parameterized_interior_position
+#print axioms Poincare4D.WhitneyFillingPosition.exists_halfDisk_whole_interior_filling

@@ -1,0 +1,9 @@
+import EndpointPairCharts
+#print axioms Poincare4D.CleanArcRealization.exists_whole_arc_strip
+#print axioms Poincare4D.CleanArcRealization.tangentSweep_measure_zero
+#print axioms Poincare4D.CleanArcRealization.exists_transverse_along_surface
+#print axioms Poincare4D.CleanArcRealization.volume_normal_transverse
+#print axioms Poincare4D.CleanArcRealization.contDiff_volumeComplement
+#print axioms Poincare4D.CleanArcRealization.exists_whole_arc_thickening
+#print axioms Poincare4D.CleanArcRealization.exists_transverse_pair_chart
+#print axioms Poincare4D.CleanArcRealization.exists_boundary_pair_chart

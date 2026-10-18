@@ -1,0 +1,174 @@
+--- stable435/formal/Poincare4D/ExplicitPeriodicTube.lean
++++ research/explicit_periodic_tube_margin_trial/ProposedExplicitPeriodicTube.lean
+@@ -1,8 +1,10 @@
+ import Poincare4D.BoundaryPeriodicTube
+ 
+-/-! A genuine small tube whose entire transverse coordinate formula is retained.
+-Only its radius is chosen: its map is literally the actual periodic family at
+-(Re w, Im w). No preferred-framing integer or zero-framing comparison is asserted. -/
++/-! Proposed replacement module, compiled independently of canonical
++ExplicitPeriodicTube. The selection predicate now retains an actual open
++extension containing the entire closed normal disk. All original public map
++formulas and existence contracts are preserved. Its chosen radius need not
++equal the historical weaker choice. No framing comparison is asserted. -/
+ noncomputable section
+ set_option autoImplicit false
+ namespace Poincare4D.ExplicitPeriodicTube
+@@ -62,10 +64,13 @@
+ 
+ /-- A small radius for this literal coordinate formula follows from the proved
+ uniform inverse neighborhood of the same actual periodic family. -/
+-theorem exists_radius (negative : Bool) :
++theorem exists_radius_with_open_extension (negative : Bool) :
+     ∃δ : ℝ,0<δ ∧ ∃hδw : δ<width,
+       IsClosedEmbedding (diskMap negative hδw) ∧
+-      IsOpenEmbedding (diskInteriorMap negative hδw) := by
++      IsOpenEmbedding (diskInteriorMap negative hδw) ∧
++      ∃ V : Set Transverse, IsOpen V ∧ zeroTransverse ∈ V ∧
++        (∀ w : closedBall (0:Plane) δ, transverseCoordinates hδw w ∈ V) ∧
++        IsOpenEmbedding ((univ ×ˢ V).domRestrict (periodicFamily negative)) := by
+   obtain ⟨V,hV,hzero,hF⟩ := CompactCoreTube.exists_uniform_openEmbedding
+     (periodicFamily negative) zeroTransverse
+     (BoundaryPeriodicCore.injective_coreCircle negative)
+@@ -93,7 +98,7 @@
+     fun w => ⟨transverseCoordinates hδw w,hmem w⟩
+   have hcd (w : closedBall (0:Plane) δ) : c (d w)=(w:Plane) :=
+     planeCoordinates_transverseCoordinates hδw w
+-  refine ⟨δ,hδ,hδw,?_,?_⟩
++  refine ⟨δ,hδ,hδw,?_,?_,V,hV,hzero,hmem,hF⟩
+   · apply (diskMap negative hδw).continuous.isClosedEmbedding
+     intro p q hpq
+     have he := hF.injective
+@@ -119,13 +124,22 @@
+         hV.isOpenEmbedding_subtypeVal
+     exact hF.comp (hj.comp ((Homeomorph.refl loopCircle).isOpenEmbedding.prodMap hd'))
+ 
+-def radius (negative : Bool) : ℝ := (exists_radius negative).choose
++/-- The former public existence contract remains a consequence of the stronger
++single-witness construction. It does not choose the public radius. -/
++theorem exists_radius (negative : Bool) :
++    ∃δ : ℝ,0<δ ∧ ∃hδw : δ<width,
++      IsClosedEmbedding (diskMap negative hδw) ∧
++      IsOpenEmbedding (diskInteriorMap negative hδw) := by
++  obtain ⟨δ,hδ,hδw,hclosed,hopen,_⟩ := exists_radius_with_open_extension negative
++  exact ⟨δ,hδ,hδw,hclosed,hopen⟩
++
++def radius (negative : Bool) : ℝ := (exists_radius_with_open_extension negative).choose
+ 
+ theorem radius_pos (negative : Bool) : 0<radius negative :=
+-  (exists_radius negative).choose_spec.1
++  (exists_radius_with_open_extension negative).choose_spec.1
+ 
+ theorem radius_lt_width (negative : Bool) : radius negative<width :=
+-  (exists_radius negative).choose_spec.2.choose
++  (exists_radius_with_open_extension negative).choose_spec.2.choose
+ 
+ abbrev SolidTorus (negative : Bool) := loopCircle × closedBall (0:Plane) (radius negative)
+ 
+@@ -138,7 +152,7 @@
+       (z,(⟨(w:Plane).re,re_mem_width (radius_lt_width negative) w⟩,(w:Plane).im)) := rfl
+ 
+ theorem isClosedEmbedding_tube (negative : Bool) : IsClosedEmbedding (tube negative) :=
+-  (exists_radius negative).choose_spec.2.choose_spec.1
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.1
+ 
+ def center (negative : Bool) : closedBall (0:Plane) (radius negative) :=
+   ⟨0,by simp [(radius_pos negative).le]⟩
+@@ -158,7 +172,7 @@
+ 
+ theorem isOpenEmbedding_interiorTube (negative : Bool) :
+     IsOpenEmbedding (interiorTube negative) :=
+-  (exists_radius negative).choose_spec.2.choose_spec.2
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.1
+ 
+ def pushOff (negative : Bool) (w : closedBall (0:Plane) (radius negative)) :
+     C(loopCircle,BoundarySpace negative) :=
+@@ -180,4 +194,88 @@
+     ((isClosedEmbedding_tube negative).injective he)
+   exact hw h.symm
+ 
++/-- A single actual open transverse neighborhood retained by the same choice
++that defines `radius`; no second unrelated choice of radius is made. -/
++def openTransverse (negative : Bool) : Set Transverse :=
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.2.choose
++
++theorem isOpen_openTransverse (negative : Bool) : IsOpen (openTransverse negative) :=
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.2.choose_spec.1
++
++theorem zero_mem_openTransverse (negative : Bool) : zeroTransverse ∈ openTransverse negative :=
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.2.choose_spec.2.1
++
++theorem transverseCoordinates_mem_openTransverse (negative : Bool)
++    (w : closedBall (0:Plane) (radius negative)) :
++    transverseCoordinates (radius_lt_width negative) w ∈ openTransverse negative :=
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.2.choose_spec.2.2.1 w
++
++theorem isOpenEmbedding_periodicFamily_openTransverse (negative : Bool) :
++    IsOpenEmbedding ((univ ×ˢ openTransverse negative).domRestrict (periodicFamily negative)) :=
++  (exists_radius_with_open_extension negative).choose_spec.2.choose_spec.2.2.choose_spec.2.2.2
++
++/-- Every point of the complete closed tube, including its transverse edge,
++is now in an actual ambient open inverse neighborhood of the literal family. -/
++theorem closedDisk_mem_inverseLocus (negative : Bool) (z : loopCircle)
++    (w : closedBall (0:Plane) (radius negative)) :
++    (z,transverseCoordinates (radius_lt_width negative) w) ∈
++      CompactCoreTube.inverseLocus (periodicFamily negative) := by
++  refine ⟨univ ×ˢ openTransverse negative,?_,
++    isOpenEmbedding_periodicFamily_openTransverse negative⟩
++  exact (isOpen_univ.prod (isOpen_openTransverse negative)).mem_nhds
++    ⟨mem_univ _,transverseCoordinates_mem_openTransverse negative w⟩
++
++def normalNeighborhood (negative : Bool) : Set Plane :=
++  range (planeCoordinatesOn (V:=openTransverse negative))
++
++theorem isOpen_normalNeighborhood (negative : Bool) : IsOpen (normalNeighborhood negative) :=
++  (isOpenEmbedding_planeCoordinatesOn (isOpen_openTransverse negative)).isOpen_range
++
++theorem closedBall_subset_normalNeighborhood (negative : Bool) :
++    closedBall (0:Plane) (radius negative) ⊆ normalNeighborhood negative := by
++  intro w hw
++  exact ⟨⟨transverseCoordinates (radius_lt_width negative) ⟨w,hw⟩,
++    transverseCoordinates_mem_openTransverse negative ⟨w,hw⟩⟩,
++    planeCoordinates_transverseCoordinates (radius_lt_width negative) ⟨w,hw⟩⟩
++
++def normalCoordinatesHomeomorph (negative : Bool) :
++    openTransverse negative ≃ₜ normalNeighborhood negative :=
++  (isOpenEmbedding_planeCoordinatesOn (isOpen_openTransverse negative)).toIsEmbedding.toHomeomorph
++
++def extensionCoordinates (negative : Bool) (w : normalNeighborhood negative) : Transverse :=
++  (normalCoordinatesHomeomorph negative).symm w
++
++theorem planeCoordinates_extensionCoordinates (negative : Bool)
++    (w : normalNeighborhood negative) : planeCoordinates (extensionCoordinates negative w) = (w:Plane) :=
++  congrArg Subtype.val ((normalCoordinatesHomeomorph negative).apply_symm_apply w)
++
++def ambientTube (negative : Bool) : C(loopCircle × normalNeighborhood negative,BoundarySpace negative) :=
++  (periodicFamily negative).comp
++    ⟨fun p => (p.1,extensionCoordinates negative p.2),
++      continuous_fst.prodMk (continuous_subtype_val.comp
++        ((normalCoordinatesHomeomorph negative).symm.continuous.comp continuous_snd))⟩
++
++theorem isOpenEmbedding_ambientTube (negative : Bool) : IsOpenEmbedding (ambientTube negative) := by
++  let j : loopCircle × openTransverse negative →
++      (univ ×ˢ openTransverse negative : Set (loopCircle × Transverse)) :=
++    fun p => ⟨(p.1,(p.2:Transverse)),mem_univ _,p.2.2⟩
++  have hj : IsOpenEmbedding j := by
++    apply (isOpen_univ.prod (isOpen_openTransverse negative)).isOpenEmbedding_subtypeVal.of_comp j
++    exact (Homeomorph.refl loopCircle).isOpenEmbedding.prodMap
++      (isOpen_openTransverse negative).isOpenEmbedding_subtypeVal
++  exact (isOpenEmbedding_periodicFamily_openTransverse negative).comp
++    (hj.comp ((Homeomorph.refl loopCircle).isOpenEmbedding.prodMap
++      (normalCoordinatesHomeomorph negative).symm.isOpenEmbedding))
++
++/-- Exact restriction to the same entire closed disk; this is not merely an
++unmarked equality of ranges or an extension of its zero section. -/
++theorem ambientTube_restrict (negative : Bool) (z : loopCircle)
++    (w : closedBall (0:Plane) (radius negative)) :
++    ambientTube negative (z,⟨w,closedBall_subset_normalNeighborhood negative w.2⟩) =
++      tube negative (z,w) := by
++  apply congrArg (fun q : Transverse => periodicFamily negative (z,q))
++  apply isOpenEmbedding_planeCoordinates.injective
++  exact (planeCoordinates_extensionCoordinates negative _).trans
++    (planeCoordinates_transverseCoordinates (radius_lt_width negative) w).symm
++
+ end Poincare4D.ExplicitPeriodicTube

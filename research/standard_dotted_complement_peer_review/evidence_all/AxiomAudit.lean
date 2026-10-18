@@ -1,0 +1,32 @@
+import RadialBodyBall
+
+#print axioms Poincare4D.StandardDottedComplement.carrier
+#print axioms Poincare4D.StandardDottedComplement.Space
+#print axioms Poincare4D.StandardDottedComplement.mem_carrier_iff_ball
+#print axioms Poincare4D.StandardDottedComplement.radialBody
+#print axioms Poincare4D.StandardDottedComplement.first_ne_zero
+#print axioms Poincare4D.StandardDottedComplement.radial_pos
+#print axioms Poincare4D.StandardDottedComplement.coordinates
+#print axioms Poincare4D.StandardDottedComplement.coordinates_radial
+#print axioms Poincare4D.StandardDottedComplement.coordinates_phase
+#print axioms Poincare4D.StandardDottedComplement.sphereFace
+#print axioms Poincare4D.StandardDottedComplement.reference_tube_mem
+#print axioms Poincare4D.StandardDottedComplement.referenceTube
+#print axioms Poincare4D.StandardDottedComplement.referenceTube_value
+#print axioms Poincare4D.StandardDottedComplement.referenceTube_mem_sphereFace
+#print axioms Poincare4D.StandardDottedComplement.isClosedEmbedding_referenceTube
+#print axioms Poincare4D.StandardDottedComplement.coordinates_referenceTube_phase
+#print axioms Poincare4D.StandardDottedComplement.coordinates_referenceTube_radial
+#print axioms Poincare4D.StandardDottedComplement.E3
+#print axioms Poincare4D.StandardDottedComplement.cap
+#print axioms Poincare4D.StandardDottedComplement.image_radialBody
+#print axioms Poincare4D.StandardDottedComplement.convex_cap
+#print axioms Poincare4D.StandardDottedComplement.isClosed_cap
+#print axioms Poincare4D.StandardDottedComplement.isCompact_cap
+#print axioms Poincare4D.StandardDottedComplement.interior_cap_nonempty
+#print axioms Poincare4D.StandardDottedComplement.exists_cap_straightening
+#print axioms Poincare4D.StandardDottedComplement.capStraightening
+#print axioms Poincare4D.StandardDottedComplement.capStraightening_image
+#print axioms Poincare4D.StandardDottedComplement.radialBodyBall
+#print axioms Poincare4D.StandardDottedComplement.radialBodyBall_value
+#print axioms Poincare4D.StandardDottedComplement.productBallCoordinates

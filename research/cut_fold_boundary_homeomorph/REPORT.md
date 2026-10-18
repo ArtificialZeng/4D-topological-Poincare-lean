@@ -1,0 +1,13 @@
+# Actual off-cut fold and boundary homeomorphism
+
+The source batch proves that the same original fold is a homeomorphism away from the complete cut and that its boundary restriction is a homeomorphism from the actual S3 with both complete feet removed to the literal original physical boundary with its cut removed.
+
+The proof of the first homeomorphism uses the already proved full fold-fiber formula. Any off-diagonal fiber is represented by the two co-core copies, and either copy folds into the excluded cut. The open-target restriction of the actual quotient map is consequently injective and quotient, hence a homeomorphism. The ball version uses the same cut-ball homeomorphism and the same fold, with no new chosen comparison map.
+
+The boundary recognition is independent of a selected tube family. On the whole local patch, the actual extended-cross gauge is less than one exactly when one of the two physical normal radii is below the original normal radius. Its level one is thus precisely the complement of `localGood`. On each whole half-outside collar, the gauge-one condition is collar time one or maximal normal radius. Convex gauge interior recognition proves that, off the cut plane, collar time one is exactly original base norm three. This is precisely the complement of `outsideGood`. Quotient induction covers all representatives and gives `cutBall_boundary_iff` for every off-cut point.
+
+The final source transports this full recognition to S3. Its entire removed set is the union of the two complete `sphereCocore` ranges. Nested subtype coordinate homeomorphisms then express the restriction with the literal original `BoundarySpace`. Both the forward formula and the inverse formula are for the same original `sphereFold`.
+
+All four sources have direct official Lean 4.35.0 checks with empty diagnostics. The final fresh author gate passed: all four source logs are empty, all 48 public queries report only `propext`, `Classical.choice`, and `Quot.sound`, and all 5,044 actual import-header source hashes plus configuration/checker records (5,080 total) are unchanged. There are no forbidden tokens or unresolved imports. `evidence/verification.json` is the terminal machine-readable record. The declaration scanner strips leading whitespace, includes public definitions and abbreviations, and omits the genuinely private half-plane helper. No atlas, boundary recognition, standard placement, or framing conclusion is supplied as a field or input.
+
+The cut exclusion is essential to the stated result. The batch makes no assertion that the entire folded S3 maps into the original boundary, and makes no global bicollar, ambient standardness, or Kirby-zero claim.

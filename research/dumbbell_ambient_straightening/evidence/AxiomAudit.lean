@@ -1,0 +1,18 @@
+import DumbbellAmbientStraightening
+
+#print axioms Poincare4D.WholeChartStraightening.E3
+#print axioms Poincare4D.WholeChartStraightening.S3
+#print axioms Poincare4D.WholeChartStraightening.frontier_chart_closedBall
+#print axioms Poincare4D.WholeChartStraightening.exists_complementary_disk
+#print axioms Poincare4D.WholeChartStraightening.exists_chart_straightening
+#print axioms Poincare4D.WholeChartStraightening.exists_chart_straightening_with_images
+#print axioms Poincare4D.DumbbellAmbientStraightening.exists_complementary_ball
+#print axioms Poincare4D.DumbbellAmbientStraightening.exists_ambient_homeomorph
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph_ball
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph_symm_lower
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph_boundary
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph_tube
+#print axioms Poincare4D.DumbbellAmbientStraightening.ambientHomeomorph_feet
+#print axioms Poincare4D.DumbbellAmbientStraightening.image_sphereBall
+#print axioms Poincare4D.DumbbellAmbientStraightening.image_sphereBoundary

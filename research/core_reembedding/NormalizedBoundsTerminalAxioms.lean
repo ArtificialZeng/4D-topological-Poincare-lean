@@ -1,0 +1,3 @@
+import NormalizedConnectedBounds
+#print axioms Poincare4D.CoreReembedding.NormalizedConnectedBounds.base_norm_le
+#print axioms Poincare4D.CoreReembedding.NormalizedConnectedBounds.scaled_base_norm_le

@@ -1,0 +1,293 @@
+{
+  "status": "PASS_BOUNDED_MATHEMATICAL_REVIEW",
+  "reviewer": "NONAUTHOR gpt-6.1-sol/max",
+  "author": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009",
+  "complete_source_count": 7,
+  "complete_source_lines": 926,
+  "mathematical_source_lines": 896,
+  "auditor_source_lines": 30,
+  "all_source_bodies_read": true,
+  "claims": [
+    {
+      "id": "raw-supported-plane-homeomorphism",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspBandShear.lean",
+      "lines": [
+        13,
+        20,
+        27,
+        35,
+        44,
+        57,
+        63,
+        77,
+        86,
+        96
+      ],
+      "declarations": [
+        "raw",
+        "raw_bound",
+        "plane",
+        "plane_fixed",
+        "plane_symm_fixed",
+        "continuous_plane",
+        "continuous_plane_symm",
+        "plane_linear"
+      ],
+      "result": "PASS",
+      "reason": "The raw shear preserves Re, so the displayed inverse is literal. Clipping bounds displacement uniformly by 2/3. The existing radial compactification, conjugated by 6(w-1/2), is an actual full-plane homeomorphism fixed for distance at least 1/3, with both joint continuities. Its local formula retains BOTH input and output norm bounds."
+    },
+    {
+      "id": "whole-target-band-linearization",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearBands.lean",
+      "lines": [
+        10,
+        15,
+        29,
+        35,
+        46,
+        54,
+        66,
+        80,
+        91
+      ],
+      "declarations": [
+        "actual_normal_formula",
+        "raw_frame_actual",
+        "plane_actual_band",
+        "plane_actual_band_inverse"
+      ],
+      "result": "PASS",
+      "reason": "The actual frozen reflection remains -Im(v)/8. Quantitative closed-disk bounds put original and flat frame coordinates in the unit disk, so compactification agrees with the raw shear on every band parameter. The formula is flatNormal=1/2+Y/8+i*(eps*(1/2-side)*Y/6-Im(v)/8), not merely a core formula."
+    },
+    {
+      "id": "whole-cap-extension-and-joint-inverse",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearAmbient.lean",
+      "lines": [
+        21,
+        23,
+        33,
+        41,
+        51,
+        57,
+        62,
+        74,
+        86,
+        100,
+        130,
+        135,
+        143,
+        151,
+        161,
+        171
+      ],
+      "declarations": [
+        "sphereMap",
+        "continuous_radial_family",
+        "bodyMap",
+        "continuous_bodyMap",
+        "continuous_bodyMap_symm",
+        "cutHomeomorph",
+        "cutHomeomorph_feet"
+      ],
+      "result": "PASS",
+      "reason": "The closed support disk lies strictly in the actual dome. Actual compactly supported chart conjugation extends across the full sphere. Radial extension handles the origin by the exact norm identity, yielding the full body family and its joint inverse. The first cut map tracks distinct endpoint body maps; it does not claim their equality."
+    },
+    {
+      "id": "actual-dome-and-entire-generator",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearConsumer.lean",
+      "lines": [
+        12,
+        25,
+        34,
+        46,
+        56,
+        61,
+        75,
+        80,
+        90,
+        94,
+        103,
+        116,
+        126,
+        140
+      ],
+      "declarations": [
+        "radialBodyBall_domeBody",
+        "bodyMap_domeBody",
+        "cutHomeomorph_targetBand",
+        "cutHomeomorph_targetBand_inverse",
+        "actualGeneratorLift",
+        "cutHomeomorph_generator",
+        "cutHomeomorph_generator_inverse"
+      ],
+      "result": "PASS",
+      "reason": "The SAME chosen cap map appears in radialBodyBall and domeSphere, so the boundary restriction is derived without an invented interior formula. Every closed retained normal parameter is carried to straightBand. The literal finite-radius complete generator cylinder and all rims are fixed for every cut time, since r<1/8 keeps the whole normal disk outside shear support."
+    },
+    {
+      "id": "explicit-first-map-descent-obstruction",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearFilling.lean",
+      "lines": [
+        110,
+        113,
+        114,
+        118,
+        119,
+        122
+      ],
+      "declarations": [
+        "full_cut_shear_not_fold_compatible"
+      ],
+      "result": "PASS",
+      "reason": "The actual two q=+i, v=0 endpoint centers fold together. The full shear gives normals 5/8+i*eps/12 and 5/8-i*eps/12, which differ for both signs. This proves only that this first map cannot descend through the original fold; it is not an obstruction to the recognition objective."
+    },
+    {
+      "id": "periodic-endpoint-compatible-global-family",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspPeriodicShear.lean",
+      "lines": [
+        14,
+        15,
+        19,
+        26,
+        27,
+        29,
+        31,
+        41,
+        52,
+        61,
+        85,
+        98,
+        101,
+        111,
+        116
+      ],
+      "declarations": [
+        "retime",
+        "plane_middle",
+        "sphereMap_middle",
+        "bodyMap_middle",
+        "periodicCut",
+        "periodicCut_feet",
+        "periodicCut_symm_feet",
+        "periodicCut_generator"
+      ],
+      "result": "PASS",
+      "reason": "Weight lies in [0,1]; retime stays in the original interval and sends both endpoints to 1/2. The constructed plane/sphere/body maps at 1/2 are identities on their ENTIRE spaces. Consequently the periodic cut homeomorphism fixes every point of BOTH complete feet, with inverse fixing, and fixes the same complete generator."
+    },
+    {
+      "id": "full-mixed-band-formula-and-central-strip",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspPeriodicShear.lean",
+      "lines": [
+        132,
+        136,
+        140,
+        147,
+        153,
+        165,
+        175,
+        181,
+        185,
+        195
+      ],
+      "declarations": [
+        "mixedNormal",
+        "mixed_frame_bound",
+        "plane_retime_actual",
+        "periodicCut_targetBand",
+        "periodicCut_central_band"
+      ],
+      "result": "PASS",
+      "reason": "The raw retiming identity and affine frame identity give the displayed convex mixture of actualNormal and flatNormal. Convexity proves the actual output frame norm bound; the input bound is also retained. The full image formula includes every endpoint and rim. Equality with the planar straightBand is asserted only on [1/8,7/8], where weight=1."
+    },
+    {
+      "id": "actual-full-fiber-descent-with-inverse",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearFilling.lean",
+      "lines": [
+        14,
+        16,
+        18,
+        24,
+        38,
+        41,
+        46,
+        55,
+        71,
+        75,
+        87,
+        94,
+        100
+      ],
+      "declarations": [
+        "directionCut_fibers",
+        "liftValue",
+        "continuous_liftValue",
+        "ambient",
+        "ambient_generator",
+        "ambient_targetBand",
+        "ambient_correctedCandidate"
+      ],
+      "result": "PASS",
+      "reason": "The actual complete fold-fiber classification is used for both forward and inverse maps. The choice of a preimage is removed by fiber compatibility; quotient continuity and actual inverse laws construct ambient:K homeomorphic to K. Every frozen corrected parameter has its mixedBand image on the same K, with the actual finite generator fixed. The independent target is unchanged."
+    },
+    {
+      "id": "whole-adjunction-and-original-filling-restrictions",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearFilling.lean",
+      "lines": [
+        124,
+        134,
+        135,
+        138,
+        139,
+        143,
+        145,
+        149,
+        154
+      ],
+      "declarations": [
+        "fillingHomeomorph",
+        "originalFilledHomeomorph",
+        "originalFilledHomeomorph_parent",
+        "originalFilledHomeomorph_cell"
+      ],
+      "result": "PASS",
+      "reason": "The seam and cell maps for reference filling are identities; both complete adjunction equations follow from rfl and the actual whole-generator fixation. The same old filledToReference is postcomposed. The literal new source type is SingleKinkCancellation.RestrictedFilled b (FiniteSingleCancellation.tubeRadius_le (oneSign b)); its full parent equation keeps ambient(parentComparison x), and its cell equation keeps diskShift z and the entire unchanged normal disk. The separate existing FiniteSingleCancellation.filledToSingle transport is unchanged, not replaced by a new filling."
+    },
+    {
+      "id": "auditor-ownership",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/Audit009.lean",
+      "lines": [
+        1,
+        9,
+        12,
+        19,
+        20,
+        24,
+        26,
+        28,
+        30
+      ],
+      "declarations": [
+        "main",
+        "all five generated owned auditor declarations"
+      ],
+      "result": "PASS",
+      "reason": "The complete command source is read and freshly compiled. The independent native stdin census, rather than the author main, audits all six of its owned declarations along with all 176 mathematical declarations."
+    }
+  ],
+  "mathematical_source_defects": [],
+  "documentation_corrections": [
+    "The frozen author text calls008 pending and uses its author objects.008 is now ROOT_ACCEPTED in proper_flow_review/resume-004. Its three imported math sources/objects were hash-compared and replaced only in reviewer LEAN_PATH by exact accepted peer objects; no author source was edited."
+  ],
+  "input_scope": "Final concrete preprocessing and filling maps take only Bool b and original points/parameters. The generic retimedCut helper is instantiated with the constructed bodyMap and both proved joint continuities.",
+  "residual": [
+    "Simultaneous placement of original signedSwap cross-sphere bands against the two complete mixed bands, with compatible complete feet and whole generator/seam action",
+    "Descent/extension of that missing recognition map; ambient preprocessing alone is not retained-torus recognition",
+    "Final retained-torus reparameterization and its actual framing effect",
+    "Casson standardness and original topological4D Poincare formalization"
+  ],
+  "original_retained_torus_recognition_proved": false,
+  "final_framing_effect_proved": false,
+  "casson_standardness_proved": false,
+  "original_poincare_complete": false,
+  "root_acceptance_performed": false,
+  "source_edits": []
+}

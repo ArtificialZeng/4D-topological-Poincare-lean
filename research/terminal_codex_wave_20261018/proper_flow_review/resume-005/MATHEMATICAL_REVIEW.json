@@ -1,0 +1,74 @@
+{
+  "status": "PASS_BOUNDED_MATHEMATICAL_REVIEW",
+  "reviewer": "NONAUTHOR gpt-6.1-sol/max",
+  "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/source_reparametrization_from_image/SourceReparametrization.lean",
+  "source_sha256": "a907516a0917bce7db6c8ba3c68a3ccb4378d7e512f0f9d36e004c8057c56939",
+  "all_156_source_lines_read": true,
+  "all_five_declarations_reviewed": true,
+  "source_defects": [],
+  "claims": [
+    {
+      "declaration": "CompactIsotopySource.familyTotalHomeomorph",
+      "line": 15,
+      "proof_lines": [
+        15,
+        24
+      ],
+      "result": "PASS",
+      "reason": "The actual total forward map is (p,x) \u21a6 (p,R_p x), inverse (p,x) \u21a6 (p,R_p.symm x). Both joint continuities are explicit hypotheses, and product inverse laws follow from the same R_p. No continuity in an unspecified topology on Homeomorph is substituted."
+    },
+    {
+      "declaration": "CompactIsotopySource.exists_source_homeomorph_family",
+      "line": 28,
+      "proof_lines": [
+        28,
+        91
+      ],
+      "result": "PASS",
+      "reason": "Fiber-image equality proves equality of the parameter-preserving total ranges. The actual total homeomorphism is hg.toHomeomorph followed by setCongr(range equality), followed by hf.toHomeomorph.symm. It preserves first coordinates, as does its inverse. Restriction to fibers gives homeomorphisms with joint forward/inverse continuity. The exact formula is f(p,R_p x)=g(p,x); injectivity of the original f-total embedding gives pointwise fixing wherever g=f and whole-fiber identity when all points agree."
+    },
+    {
+      "declaration": "CompactIsotopySource.isOpenEmbedding_total",
+      "line": 98,
+      "proof_lines": [
+        98,
+        106
+      ],
+      "result": "PASS",
+      "reason": "The same actual jointly continuous f on P\u00d7U is fed to the accepted RegularFamily.ofInjectiveEuclidean adapter. Its regular total map is injective by preserving p and fiberwise injection. The adapter uses native parametric openness on the real open domain P\u00d7U, for arbitrary topological P and finite-dimensional real normed E. Neither unproved Lashof Input proposition is needed."
+    },
+    {
+      "declaration": "CompactIsotopySource.exists_euclidean_source_homeomorph_family",
+      "line": 108,
+      "proof_lines": [
+        108,
+        121
+      ],
+      "result": "PASS",
+      "reason": "Both same-map Euclidean total open embeddings supply the generic total embeddings. Equal fiber images remain an actual explicit input. All five conclusions of the generic theorem are retained for the same R family."
+    },
+    {
+      "declaration": "CompactIsotopySource.exists_inverse_agreement_neighborhood",
+      "line": 126,
+      "proof_lines": [
+        126,
+        154
+      ],
+      "result": "PASS",
+      "reason": "The real compact C is a subset of U, and lies in V. At p0 the actual f is inclusion. The open set f\u207b\u00b9(U\u2229V) contains {p0}\u00d7C. generalized_tube_lemma gives one open parameter neighborhood P0 and one open N in U containing C. For every p\u2208P0 and x\u2208N, y=f(p,x) lies in U\u2229V, so f(p,R_p y)=g(p,y)=y=f(p,x); fiber injection implies R_p y=x, hence (R_p.symm x).val=f(p,x). This proves the inverse equation on all N, rather than merely on C. R itself and the intertwining formula are supplied by the preceding construction when its hypotheses hold."
+    }
+  ],
+  "remaining_inputs": [
+    "Equal images for every parameter fiber",
+    "Joint continuity of the actual f and g, with actual total embeddings in the generic version or finite-dimensional Euclidean domain and fiber injections in the specialized version",
+    "For inverse agreement: actual compact C in open U, C contained in V, f at p0 inclusion, g fixed on V for every parameter, and the same selected R with f\u2218R=g",
+    "Concrete finite-compact-deformation/image-constancy and endpoint-fixed-region producers are separate work",
+    "Ambient identity extension from an R supported in a compact subset, actual local ambient extension, full Lashof C/B/S2 and Poincare are not proved by this source"
+  ],
+  "deep_lashof_input_propositions_discharged": false,
+  "actual_image_constancy_proved": false,
+  "endpoint_fixed_region_produced": false,
+  "ambient_extension_produced": false,
+  "source_edits": [],
+  "root_acceptance_performed": false
+}

@@ -1,0 +1,4 @@
+import Poincare4D.FiniteKinkCoreTower
+
+#print axioms Poincare4D.FiniteKinkCoreTower.stage_retraction
+#print axioms Poincare4D.FiniteKinkCoreTower.successor_kills_all_classes

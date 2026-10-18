@@ -1,0 +1,29 @@
+import CompatibleAdjunctionTransfer
+import FiniteTowerBoundary
+
+#print axioms Poincare4D.CompatibleAdjunctionTransfer.mapped_mem_iff
+#print axioms Poincare4D.CompatibleAdjunctionTransfer.exists_compatible_chart_cell
+#print axioms Poincare4D.CompatibleAdjunctionTransfer.exists_compatible_chart
+#print axioms Poincare4D.FiniteActualTower.Boundary.Model
+#print axioms Poincare4D.FiniteActualTower.Boundary.physicalBoundary
+#print axioms Poincare4D.FiniteActualTower.Boundary.keptParent
+#print axioms Poincare4D.FiniteActualTower.Boundary.physicalBoundary_zero
+#print axioms Poincare4D.FiniteActualTower.Boundary.physicalBoundary_succ
+#print axioms Poincare4D.FiniteActualTower.Boundary.openChild_mem_boundary_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.attachingMap_mem_boundary
+#print axioms Poincare4D.FiniteActualTower.Boundary.keptParent_trace_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.lastInclusion_succ_mem_boundary_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.step_mem_boundary_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.preimage_physicalBoundary
+#print axioms Poincare4D.FiniteActualTower.Boundary.common_parent_mem_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.parent_away_mem_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.step_boundary_iff_of_not_mem_attachingMap
+#print axioms Poincare4D.FiniteActualTower.Boundary.exists_compatible_chart
+#print axioms Poincare4D.FiniteActualTower.Boundary.boundaryChart
+#print axioms Poincare4D.FiniteActualTower.Boundary.boundaryChart_mem_source
+#print axioms Poincare4D.FiniteActualTower.Boundary.boundaryChart_compatible
+#print axioms Poincare4D.FiniteActualTower.Boundary.boundaryChartedSpace
+#print axioms Poincare4D.FiniteActualTower.Boundary.isBoundaryPoint_iff
+#print axioms Poincare4D.FiniteActualTower.Boundary.manifoldBoundary_eq
+#print axioms Poincare4D.FiniteActualTower.Boundary.isManifold_zero
+#print axioms Poincare4D.FiniteActualTower.Boundary.isClosed_physicalBoundary

@@ -1,0 +1,7 @@
+import ControlledSmoothBarriers
+#print axioms Poincare4D.RegularProperEnds.ambientInclusion
+#print axioms Poincare4D.RegularProperEnds.ambientInclusion_embedding
+#print axioms Poincare4D.RegularProperEnds.exists_capped_smooth_barrier
+#print axioms Poincare4D.RegularProperEnds.stepControl_refine
+#print axioms Poincare4D.RegularProperEnds.exists_capped_smooth_controlled_refinement
+#print axioms Poincare4D.RegularProperEnds.exists_actual_smooth_controlled_barriers

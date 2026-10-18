@@ -1,0 +1,27 @@
+import GeometryFoundations
+import Applications
+#print axioms IsCompact.exists_pos_le_norm_apply
+#print axioms IsCompact.exists_pos_forall_injective_of_norm_sub_lt
+#print axioms IsCompact.exists_pos_norm_sub_le_of_injective
+#print axioms IsCompact.exists_pos_self_separation_of_fderiv_injective
+#print axioms IsCompact.finite_fiber_of_eventually_ne
+#print axioms HasStrictFDerivAt.exists_injOn_of_injective
+#print axioms IsCompact.finite_fiber_of_hasFDerivWithinAt
+#print axioms IsCompact.finite_fiber_of_hasFDerivAt
+#print axioms IsCompact.finite_fiber_of_hasStrictFDerivAt
+#print axioms IsCompact.finite_fiber_of_contDiffAt
+#print axioms ContDiff.smul_of_tsupport_subset
+#print axioms ContDiff.exists_germ_replacement
+#print axioms ContDiff.exists_compactlySupported_germ_replacement
+#print axioms ContDiff.exists_germ_replacement_relative
+#print axioms IsCompact.exists_pos_self_separation_of_locally_injOn
+#print axioms IsCompact.isCompact_selfPairs_of_separated
+#print axioms IsCompact.isCompact_selfPairs_of_locally_injOn
+#print axioms IsCompact.isCompact_selfPairs_of_fderiv_injective
+#print axioms IsCompact.finite_selfPairs_of_injective_fderiv_difference
+#print axioms IsCompact.exists_finite_exceptionalSet_of_injective_fderiv_difference
+#print axioms IsCompact.exists_pos_forall_injective_at_zero_of_norm_sub_lt
+#print axioms IsCompact.exists_pos_forall_injective_fderiv_at_zero_of_norm_sub_lt
+#print axioms norm_fderiv_prod_sub_sub_le
+#print axioms IsCompact.exists_pos_forall_injective_fderiv_coincidence_of_norm_sub_lt
+#print axioms FoundationApplications.exists_uniform_self_separation

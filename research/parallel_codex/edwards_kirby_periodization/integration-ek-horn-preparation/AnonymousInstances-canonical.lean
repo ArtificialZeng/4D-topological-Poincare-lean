@@ -1,0 +1,3 @@
+import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph
+#check EdwardsKirbyPeriodization.instFactLtRealOfNat_poincare4D
+#check EdwardsKirbyPeriodization.instFactLtRealOfNat_poincare4D_1

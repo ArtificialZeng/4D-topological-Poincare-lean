@@ -1,0 +1,21 @@
+import OuterShrinkNeighborhood
+#print axioms Poincare4D.CassonOuterShrink.ThickNormal
+#print axioms Poincare4D.CassonOuterShrink.ThickTorus
+#print axioms Poincare4D.CassonOuterShrink.radialBound
+#print axioms Poincare4D.CassonOuterShrink.foldedNormal
+#print axioms Poincare4D.CassonOuterShrink.collarTime
+#print axioms Poincare4D.CassonOuterShrink.thickParameters
+#print axioms Poincare4D.CassonOuterShrink.continuous_thickParameters
+#print axioms Poincare4D.CassonOuterShrink.injective_thickParameters
+#print axioms Poincare4D.CassonOuterShrink.thickBoundary
+#print axioms Poincare4D.CassonOuterShrink.thickUncut
+#print axioms Poincare4D.CassonOuterShrink.thickOuter
+#print axioms Poincare4D.CassonOuterShrink.isClosedEmbedding_thickOuter
+#print axioms Poincare4D.CassonOuterShrink.originalInclusion
+#print axioms Poincare4D.CassonOuterShrink.thickOuter_original
+#print axioms Poincare4D.CassonOuterShrink.thickOuter_mem_interior
+#print axioms Poincare4D.CassonOuterShrink.thickOuter_frontier_norm
+#print axioms Poincare4D.CassonOuterShrink.scaledOuterParameter
+#print axioms Poincare4D.CassonOuterShrink.exists_actual_outer_shrink
+#print axioms Poincare4D.CassonOuterShrink.exists_scaled_outer_in_open
+#print axioms Poincare4D.CassonOuterShrink.exists_actual_outer_shrink_into_open

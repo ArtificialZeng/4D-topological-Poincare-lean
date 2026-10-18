@@ -1,0 +1,19 @@
+import ActualBothStrongDeformations
+#print axioms Poincare4D.ProperCobordism.collarTime
+#print axioms Poincare4D.ProperCobordism.continuous_collarTime
+#print axioms Poincare4D.ProperCobordism.collarTime_lt_one
+#print axioms Poincare4D.ProperCobordism.collarTime_low
+#print axioms Poincare4D.ProperCobordism.collaredCapPoint
+#print axioms Poincare4D.ProperCobordism.continuous_collaredCapPoint
+#print axioms Poincare4D.ProperCobordism.collaredCapRadial
+#print axioms Poincare4D.ProperCobordism.continuous_collaredCapRadial
+#print axioms Poincare4D.ProperCobordism.collaredCapUnradial
+#print axioms Poincare4D.ProperCobordism.collaredCapEquiv
+#print axioms Poincare4D.ProperCobordism.collaredCapRadial_low
+#print axioms Poincare4D.ProperCobordism.collaredBottomMap
+#print axioms Poincare4D.ProperCobordism.collaredBottomSlide
+#print axioms Poincare4D.ProperCobordism.proper_collaredBottomSlide
+#print axioms Poincare4D.ProperCobordism.collaredBottomSlide_height
+#print axioms Poincare4D.ProperCobordism.collaredBottomSlide_low
+#print axioms Poincare4D.ProperCobordism.capped_bottom_strong_deformation
+#print axioms Poincare4D.ProperCobordism.exists_actual_both_strong_deformations

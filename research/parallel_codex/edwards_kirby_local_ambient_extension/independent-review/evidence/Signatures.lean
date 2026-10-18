@@ -1,0 +1,6 @@
+import FiniteSourceChange
+import LocalAmbientExtension
+import OpenSubsetIdentityExtension
+#check @EdwardsKirbyLocalAmbientExtension.exists_finite_source_change
+#check @OpenSubsetHomeomorph.exists_identityExtension
+#check @EdwardsKirbyLocalAmbientExtension.exists_local_ambient_extension

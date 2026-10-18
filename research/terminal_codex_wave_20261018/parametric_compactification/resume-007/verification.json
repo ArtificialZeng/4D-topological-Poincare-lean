@@ -1,0 +1,325 @@
+{
+  "status": "PASS",
+  "scope": "Independent seven-source bounded native local-dynamics kernel/loader/source gate.",
+  "independent_nonauthor_review": true,
+  "reviewer_authored_targets": [],
+  "model": "gpt-6.1-sol",
+  "model_reasoning_effort": "max",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "NativeFlowUniqueness": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeFlowUniqueness.lean",
+      "sha256": "56a809f893427d6c70936578c2d2ce0afcc8161b178eadd7aa3e7df3eee3601d"
+    },
+    "NativeEndFlow": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeEndFlow.lean",
+      "sha256": "1ee45896843adfa6feab2d3475f4a002158002d5f42608fbfdce44fd87945135"
+    },
+    "CappedNativeLocalFlow": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeLocalFlow.lean",
+      "sha256": "abb2d6c775c299b86d980bcc2e6e590dedd3b82a4bc32aef00fff3b150e499c5"
+    },
+    "CappedNativeInvariance": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeInvariance.lean",
+      "sha256": "c42ceb89688097132f0d04af56da49455237faf845d2d0e58f6efead387a7985"
+    },
+    "CappedNativeEndDependence": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeEndDependence.lean",
+      "sha256": "34a4dc12c6b8cbf2138fa7fb084818a31bd9f998d77a1ffa43b70b5f4c9d42ac"
+    },
+    "NativeSlabDynamics": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeSlabDynamics.lean",
+      "sha256": "16b1875a82c1933436e3de8943878b246ee6416efa5baec993729a0e9de6d149"
+    },
+    "ActualNativeLocalDynamics": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/ActualNativeLocalDynamics.lean",
+      "sha256": "e1bf90042c24892f40e29f05290d7ecd33868f5c8e97291f3b59e3a96c5ae394"
+    }
+  },
+  "fresh_target_modules": [
+    "NativeFlowUniqueness",
+    "NativeEndFlow",
+    "CappedNativeLocalFlow",
+    "CappedNativeInvariance",
+    "CappedNativeEndDependence",
+    "NativeSlabDynamics",
+    "ActualNativeLocalDynamics"
+  ],
+  "fresh_reference_modules": [],
+  "fresh_module_count": 7,
+  "all_compiled_declaration_count": 39,
+  "compiled_counts": {
+    "NativeFlowUniqueness": 5,
+    "NativeEndFlow": 3,
+    "CappedNativeLocalFlow": 8,
+    "CappedNativeInvariance": 6,
+    "CappedNativeEndDependence": 3,
+    "NativeSlabDynamics": 13,
+    "ActualNativeLocalDynamics": 1
+  },
+  "private_count": 8,
+  "internal_count": 17,
+  "public_noninternal_count": 22,
+  "all_owned_private_generated_public_declarations_audited": true,
+  "audit_method": "Native Lean.collectAxioms for every constant owned by fresh modules, setExporting false and no declaration-name filtering. Reject axiomInfo, unsafe, partial, implemented_by, and any axiom outside std3. Auxiliary run_cmd files execute without producing object modules.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actual_header_count": 6435,
+  "reused_old_object_count": 6428,
+  "tracked_hash_count": 63254,
+  "read_only_hashes_unchanged": true,
+  "native_loader_prior_and_fresh_locked": true,
+  "preferred_root_accepted_field_reference_modules": [
+    "ActualRegularSlabConsumer",
+    "ActualRegularSlabField",
+    "CompactRegularSlabField",
+    "DifferentialGeometry.Topology.Manifold.InteriorCoordinates",
+    "DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField",
+    "InteriorRegularSlabField",
+    "RegularSlabFields"
+  ],
+  "target_fallbacks": [],
+  "whole_fresh_sources_zero_diagnostics": true,
+  "warning_count": 0,
+  "source_header_resolution_exactly_matches_native_loader": true,
+  "author_finalization_checked": true,
+  "original_poincare_theorem_complete": false,
+  "root_integration_claimed": false,
+  "runs": [
+    {
+      "stage": "prior-loader",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/PriorLoader.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 1473168,
+      "seconds": 5.06
+    },
+    {
+      "stage": "NativeFlowUniqueness",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeFlowUniqueness.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeFlowUniqueness.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 3.201,
+      "source_sha256": "56a809f893427d6c70936578c2d2ce0afcc8161b178eadd7aa3e7df3eee3601d",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeFlowUniqueness.olean",
+      "object_sha256": "642cefc4f7e4f1d30d033a101c6d064645917f4c18433c3cba2fc5682eca7191"
+    },
+    {
+      "stage": "NativeEndFlow",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeEndFlow.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeEndFlow.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 4.64,
+      "source_sha256": "1ee45896843adfa6feab2d3475f4a002158002d5f42608fbfdce44fd87945135",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeEndFlow.olean",
+      "object_sha256": "85f4b0a7fa16631fa4ab33eda956ed1db3a8af990c324708f3451f5506950f3b"
+    },
+    {
+      "stage": "CappedNativeLocalFlow",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeLocalFlow.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeLocalFlow.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 3.718,
+      "source_sha256": "abb2d6c775c299b86d980bcc2e6e590dedd3b82a4bc32aef00fff3b150e499c5",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeLocalFlow.olean",
+      "object_sha256": "89de96abbb25c9f35fc4c4f06211d0465fbfa8972e046d305f91b79c5319b3fc"
+    },
+    {
+      "stage": "CappedNativeInvariance",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeInvariance.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeInvariance.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 3.42,
+      "source_sha256": "c42ceb89688097132f0d04af56da49455237faf845d2d0e58f6efead387a7985",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeInvariance.olean",
+      "object_sha256": "6377ccc3edb05634bbbe79728e65d50953c7bd83305cfbcb39980bde2ecadfe6"
+    },
+    {
+      "stage": "CappedNativeEndDependence",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/CappedNativeEndDependence.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeEndDependence.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 3.787,
+      "source_sha256": "34a4dc12c6b8cbf2138fa7fb084818a31bd9f998d77a1ffa43b70b5f4c9d42ac",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/CappedNativeEndDependence.olean",
+      "object_sha256": "fd72ef458a698fae2087d78e2a84aa33b6cc8f0c3fa5379b1ced32120071efd4"
+    },
+    {
+      "stage": "NativeSlabDynamics",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/NativeSlabDynamics.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeSlabDynamics.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 3.723,
+      "source_sha256": "16b1875a82c1933436e3de8943878b246ee6416efa5baec993729a0e9de6d149",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/NativeSlabDynamics.olean",
+      "object_sha256": "979a06f1a46cf35fde4a47f545394a149a343023ff5a24c407a8fb54d3cd38f4"
+    },
+    {
+      "stage": "ActualNativeLocalDynamics",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-004/ActualNativeLocalDynamics.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/ActualNativeLocalDynamics.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 0,
+      "seconds": 4.502,
+      "source_sha256": "e1bf90042c24892f40e29f05290d7ecd33868f5c8e97291f3b59e3a96c5ae394",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/objects/ActualNativeLocalDynamics.olean",
+      "object_sha256": "01f1ea55f7add54bc292fe91dab49cef63bb96612a77150c4c53060aec420be3"
+    },
+    {
+      "stage": "all-declarations",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-007/AllDeclarations.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "output_bytes": 1479826,
+      "seconds": 41.516
+    }
+  ],
+  "recorded_utc": "2026-10-17T22:38:41.090150+00:00",
+  "pass": true,
+  "semantic_review": "PASS",
+  "semantic_blockers": [],
+  "actual_errors_in_claimed_local_dynamics": [],
+  "same_native_capped_W": true,
+  "same_original_g_and_entire_closed_slab": true,
+  "same_existential_V_carries_field_and_local_dynamics": true,
+  "native_model": "(𝓘(ℝ,Euclidean4)).prod (𝓡∂ 1)",
+  "native_uniqueness_including_boundary_proved": true,
+  "no_interior_premise_in_native_uniqueness": true,
+  "boundaryless_W_instance_introduced": false,
+  "local_integral_curve_existence_at_every_original_point_proved": true,
+  "local_time_interval_genuinely_nonempty": true,
+  "local_time_nonempty_reason": "Mathlib IsMIntegralCurveAt is an eventual actual derivative equation on nhds 0; isMIntegralCurveAt_iff' supplies radius ε>0.",
+  "separate_original_end_and_native_interior_invariance_proved": true,
+  "original_closed_support_trapping_proved": true,
+  "stationarity_outside_original_closed_support_proved": true,
+  "preservation_scope": "Any two times in one connected open interval on which the actual curve solves the native ODE.",
+  "joint_smooth_dependence_within_each_actual_end_proved": true,
+  "joint_parameter_neighborhoods": "Open in original bottom base P and top base U respectively, time Ioo(-T,T) with T>0.",
+  "full_W_neighborhood_joint_dependence_proved": false,
+  "uniform_local_time_near_boundary_in_full_W_proved": false,
+  "native_compact_support_completeness_proved": false,
+  "global_native_flow_constructed": false,
+  "whole_regular_slab_homeomorphism_proved": false,
+  "compatible_puncture_smoothing_c_hc_remains_explicit": true,
+  "desired_solution_or_flow_or_slab_product_assumed_in_final_constructor": false,
+  "all_original_nonempty_cap_witnesses_and_controls_preserved": true,
+  "all_five_step_controls_at_both_exhaustions_retained": true,
+  "old_field_consumer_signature_preserved_before_new_dynamics_conjunct": true,
+  "source_hashes": {
+    "NativeFlowUniqueness.lean": "56a809f893427d6c70936578c2d2ce0afcc8161b178eadd7aa3e7df3eee3601d",
+    "NativeEndFlow.lean": "1ee45896843adfa6feab2d3475f4a002158002d5f42608fbfdce44fd87945135",
+    "CappedNativeLocalFlow.lean": "abb2d6c775c299b86d980bcc2e6e590dedd3b82a4bc32aef00fff3b150e499c5",
+    "CappedNativeInvariance.lean": "c42ceb89688097132f0d04af56da49455237faf845d2d0e58f6efead387a7985",
+    "CappedNativeEndDependence.lean": "34a4dc12c6b8cbf2138fa7fb084818a31bd9f998d77a1ffa43b70b5f4c9d42ac",
+    "NativeSlabDynamics.lean": "16b1875a82c1933436e3de8943878b246ee6416efa5baec993729a0e9de6d149",
+    "ActualNativeLocalDynamics.lean": "e1bf90042c24892f40e29f05290d7ecd33868f5c8e97291f3b59e3a96c5ae394"
+  },
+  "exact_source_hashes_match_final_author_manifest": true,
+  "all_reused_sources_and_whole_object_families_match_prior_receipts": true,
+  "prior_receipt_crosschecked_path_count": 63177,
+  "prior_configuration_crosscheck_count": 33,
+  "exact_declared_owner_census_matches_author": true,
+  "mathematical_sources_modified": [],
+  "write_scope": "resume-007 only",
+  "author_finalization": {
+    "verification_sha256": "62f845abf8684aa19e21bd5afdaafe490dd04c967c7c8bf9487d16363a6835ab",
+    "handoff_sha256": "6a8fa832cabd4d4bdc161a2d27425961c12bce4002346882e54c54883130b2dd",
+    "source_manifest_sha256": "e2cbc75f0d304fab46fbcdd1325eceb505bb218ccb0432054f8bdba932d3f5e3",
+    "progress_status": "bounded_deliverable_verified",
+    "exit_record": {
+      "exit_code": 0,
+      "finished_utc": "2026-10-17T22:33:14.051660+00:00"
+    },
+    "checked_utc": "2026-10-17T22:34:45.530469+00:00"
+  },
+  "report": "REPORT.md",
+  "handoff": "HANDOFF.md",
+  "native_evidence": "evidence/native-verification.json",
+  "source_freeze": "SOURCE_FREEZE.json",
+  "root_owns_acceptance_and_next_direction": true,
+  "steering_read_before_finalization": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/STEERING.md",
+  "steering_sha256": "ac28b4d5a599341d258810f7670985531105aed5bab2c0297d9fc113f57fb076",
+  "review_finalized_utc": "2026-10-17T22:40:48.790675+00:00"
+}

@@ -1,0 +1,4 @@
+import Poincare4D.FiniteAdmissibleShrinking
+
+#print axioms Poincare4D.AdmissibleDiagram.exists_clear_finite_disjoint_cells
+#print axioms Poincare4D.AdmissibleDiagram.exists_finite_right_shrinking

@@ -1,0 +1,13 @@
+The exact compact-parameter uniform local-time producer is complete and frozen. **Author PASS; independent root review remains separate.**
+
+Import `UniformLocalTimeExtension`; use `LashofUniformLocalTime.exists_uniform_local_time_extension` at line29. Inputs are the original Ω/U/N₀, compact P without separation assumptions, original joint injective Ω-valued f on (P×I)×U, compact C⊆N₀, fixed s, and an ACTUAL jointly continuous supported slice extension B:P→(Ω≃ₜΩ) agreeing with f_s on all N₀. The theorem constructs the local R; it does not assume it or assert existence of B.
+
+Output: ONE open V⊃s, compact S⊆Ω, open C⊆N⊆N₀ and R:P×V→(Ω≃ₜΩ), both joint continuities, both directions fixed off S, and exact original f agreement on all P×V×N. It additionally proves R(p,s)=B_p on WHOLE Ω. Optional law: whenever B_p₀=id and the original p₀ family fixes every point of N₀ for ALL times, R(p₀,t)=id on WHOLE Ω for ALL t∈V. No normalized vertex is silently substituted for this law.
+
+Construction: literal Ω-valued B_p inverse normalization on N₀; genuine compact-open curry into original embeddings; actual near-inclusion section in Ω; compact univ:P × singleton{s} tube; actual total-G fibers; restoration B_p after A. S=Kbase∪(Ω inclusion)⁻¹(T). Ω is never treated as a normed E. C/P may be empty. Full semantic details and actual type conversions are in `MATHEMATICS.md`, exact native signature in `evidence/signature.log`.
+
+This is the local-time input for the future cube induction from a supplied lower-dimensional slice extension. It does not duplicate basepath/interval-gluing work or prove full C/B/S2/Poincare. TimeCoverAssembly, TimeClamp, FiniteParameterPasting, ParametricNormalization and recentered015 are not imported.
+
+Official4.35 fresh whole-source gate: zero diagnostics; measured all-owned 1 (1 public/0 private/0 further generated), std3/safety PASS. Actual loader 6101=1 fresh+6100 exact root-accepted pairs; 60613 unchanged locks. Final verification started only after BOTH exact prerequisite root receipts were present. Earlier development use and failed syntax/type attempts are retained honestly.
+
+Source SHA256 `c64d5232d5514c265687182d9035c007d54a691c3129a39a8282f0c450484a0a`. Object SHA256 `51bcc2282b88b0d9ca7a828e575491e741eb80ee5f824ff17e45f5b8065f4080`. Verified prefix `/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-016/objects`. See `verification.json`, `SOURCE_FREEZE.json`, `SOURCE_OBJECT_FREEZE.json`, `FINAL_FREEZE.json`, `ALL_OWNED_DECLARATIONS.tsv` and `evidence/`. All previous sources/evidence remain frozen and unchanged.

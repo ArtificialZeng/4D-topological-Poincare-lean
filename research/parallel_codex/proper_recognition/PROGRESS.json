@@ -1,0 +1,44 @@
+{
+  "target": "Construct a proper homotopy equivalence of the actual puncture M \\ {p} with Euclidean4 from the original homotopy-sphere hypotheses",
+  "status": "partial_checkpoint_verified",
+  "overall_target_complete": false,
+  "proved_new": [
+    "Actual chart-disk exterior compact in both M and its puncture, and contractible",
+    "Actual core maps f:C→D4 and g:D4→C with exact prescribed S3 boundary",
+    "Disk-side inverse homotopy relative to S3; core-side ordinary inverse homotopy",
+    "Boundary-fixed core families/homotopies extend over the actual puncture",
+    "Full-cylinder IsProperMap and one compact avoidance bound uniform over all t∈I"
+  ],
+  "remaining": [
+    "Construct core-side inverse homotopy relative to the actual S3 boundary, via an actual collar/cofibration/relative-extension argument",
+    "Attach the common infinite collar to f and g and identify the disk-plus-collar model with Euclidean4",
+    "Verify cross-space proper maps and composition formulas, then consume the proved uniform homotopy-extension theorem",
+    "Independent root review"
+  ],
+  "verification": {
+    "status": "PASS",
+    "tool": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "public_declarations": 18,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "new_sources": [
+      "ProperCoreExtension.lean",
+      "CoreBoundaryMaps.lean"
+    ],
+    "header_sources": 5395,
+    "old_objects_reused": 5393,
+    "old_cache_record": "evidence/old-cache-reuse.json",
+    "source_hashes_unchanged": true,
+    "source_freeze": {
+      "ProperCoreExtension.lean": "f0c913a05408be84ac674c698a8c70d2144e5560f6a4703f86966a47546c32a8",
+      "CoreBoundaryMaps.lean": "f435ae09730b1d423c10c781db9e84e3956f30067b7cc6f79121167f115b012f"
+    },
+    "reproduce": "python3 verify.py"
+  },
+  "handoff": "HANDOFF.md",
+  "workers_spawned": 0,
+  "scope": "All new files and compiler output confined to this directory; no global changes or publication. Run finished for synchronization."
+}

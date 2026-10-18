@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "scope": "Actual small lift of a jointly continuous family of period-eight four-torus homeomorphisms; not the full Edwards-Kirby or Poincare theorem",
+  "source": "SmallTorusLift.lean",
+  "source_sha256": "4dcdf835050cf0ebc974dfafd7e39f369f3473a2998acf4fa42543432772d1d0",
+  "main_theorem": "EdwardsKirbyPeriodization.SmallTorusLift.exists_small_lift",
+  "lean_version": "Lean 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "compiler": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+  "working_directory": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift",
+  "lean_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/objects:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/Cli/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/batteries/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/Qq/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/aesop/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/importGraph/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/plausible/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/build/lib/lean:/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean",
+  "whole_source_compilation": {
+    "command": "python3 compile.py SmallTorusLift.lean",
+    "exit_code": 0,
+    "log": "SmallTorusLift.log",
+    "warnings": 0,
+    "object": "objects/SmallTorusLift.olean",
+    "object_sha256": "12838f78317389d6784b4a718e0ab4df7a9151247f6d8606fbb79a0e625233b4"
+  },
+  "axiom_audit": {
+    "command": "python3 compile.py Audit.lean",
+    "exit_code": 0,
+    "log": "Audit.log",
+    "report": "axiom_audit.json",
+    "method": "Native Lean.collectAxioms on each declaration whose owning compiled module is SmallTorusLift; no namespace filter",
+    "declaration_count": 77,
+    "includes_private_and_generated": true,
+    "all_pass": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unsafe_declarations": 0
+  },
+  "assumptions": [
+    "P is any topological space (no T2Space assumption)",
+    "H : P → (T4 ≃ₜ T4), T4 = Fin 4 → AddCircle (8 : ℝ)",
+    "Joint continuity of (p,z) ↦ H p z",
+    "Joint continuity of (p,z) ↦ (H p).symm z",
+    "p0 : P and H p0 = Homeomorph.refl T4"
+  ],
+  "outputs": [
+    "Explicit open parameterSet H containing p0",
+    "Explicit chart displacement, derived from native AddCircle chart",
+    "Actual lift H hH hInv : parameterSet H → (E4 ≃ₜ E4)",
+    "Both joint continuities",
+    "Forward and inverse covering agreement",
+    "Uniform bound ‖F p x - x‖ < 1 and ‖(F p).symm x - x‖ < 1 for all p,x",
+    "Identity at p0",
+    "Both period-eight lattice equivariances",
+    "Exact backward_forward and forward_backward identities",
+    "Native Circle8 × T3 reindexing with continuity and base-identity transfer"
+  ],
+  "no_euclidean_lift_or_displacement_input": true,
+  "concrete_consumer": {
+    "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/edwards_kirby_periodization/CylinderTorusHomeomorph.lean",
+    "declaration": "EdwardsKirbyPeriodization.cylinderTorusHomeomorph",
+    "dimension": 3,
+    "adapter": "SmallTorusLift.reindexFamily together with continuous_reindexFamily, continuous_reindexFamily_symm and reindexFamily_base",
+    "integration_performed": false
+  },
+  "unresolved_requested_obligations": [],
+  "remaining_parent_project_work": [
+    "Use actual cylinder family and its central agreement in the supported-extension integration",
+    "Joint compactification/support construction and later deformation steps are outside this assigned task"
+  ],
+  "read_only_source_references": [
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/edwards_kirby_periodization/ACTUAL_ALPHA_SPEC.md",
+      "sha256": "4a93df4d5b42fe02cde2405e691a2b724c3937c4ac0cdaafb31da4cee7a8fb90"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/edwards_kirby_periodization/CylinderTorusHomeomorph.lean",
+      "sha256": "a759881bba78ee5f21a13ec77dad3004fddcd59dcdab6339e92b038257b1c025"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Instances/AddCircle/Defs.lean",
+      "sha256": "f11657ae9714b0ec56030bfab7a7f2c462b531d3e39c27c410d2a5c62b70071b"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Instances/AddCircle/Real.lean",
+      "sha256": "e3106d477af53038e6eacf5da730df7a09c57f786ef88eb5e15655aa0016d625"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean",
+      "sha256": "7ef84d960ea9d82555538957ff85cdfefd5e1814f626e95d5477810450c2cfd6"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/OpenPartialHomeomorph/IsImage.lean",
+      "sha256": "2e1e15548fc9c70c2876d013edc423a0760c51e1c3d91c562fed72ba98b1a054"
+    }
+  ],
+  "finished_at": "2026-10-18T05:17:07.285006+08:00",
+  "resume_verification": {
+    "file": "resume_verification.json",
+    "checked_at": "2026-10-18T05:20:27.144101+08:00",
+    "model": "gpt-6.1-sol",
+    "model_reasoning_effort": "max",
+    "source_and_compiled_object_preserved": true
+  }
+}

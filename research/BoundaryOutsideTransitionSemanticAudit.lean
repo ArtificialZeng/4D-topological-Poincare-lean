@@ -1,0 +1,9 @@
+import Poincare4D.BoundaryOutsideTransition
+#print axioms Poincare4D.BoundaryOutsideTransition.translated_annulus_mem_baseSet
+#print axioms Poincare4D.BoundaryOutsideTransition.overlapHomeomorph
+#print axioms Poincare4D.BoundaryOutsideTransition.range_transition
+#print axioms Poincare4D.BoundaryOutsideTransition.inverse_transition
+#print axioms Poincare4D.BoundaryOutsideTransition.transition_inverse
+#print axioms Poincare4D.BoundaryOutsideTransition.flowboxMap_high_eq_outside
+#print axioms Poincare4D.BoundaryOutsideTransition.flowboxMap_high_eq_iff
+#print axioms Poincare4D.BoundaryOutsideTransition.image_high_eq_image_overlap

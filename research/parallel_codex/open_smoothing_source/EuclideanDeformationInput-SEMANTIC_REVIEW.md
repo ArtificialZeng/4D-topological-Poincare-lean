@@ -1,0 +1,15 @@
+# EuclideanDeformationInput: independent statement audit
+
+Semantic statement review, 2026-10-18. FINAL: no contract blocker found. This is **not a proof** of Edwards–Kirby 5.1(1), a new axiom, a canonical integration, or an increase in completed mathematical scope. The typecheck result is the author's official-4.35 exit-0/zero-diagnostic result (session 42712); no independent kernel or old-cache rebuild is claimed here.
+
+The frozen complete Lean statement was compared with the original Powell scan's local OCR: printed64–65, §2 definitions (lines117–147), and printed70–71, Theorem5.1(1) plus its proof entry (lines410–450). The missing tail of the theorem's OCR is confirmed by the introductory paragraph and the explicit `I(U, U ∩ (C ∪ D); M)` conclusion in the proof, with D=empty. The theorem is being specialized to M=R4 and open U, not restated at its full manifold generality.
+
+1. `EmbeddingSpace U` is exactly the `IsEmbedding` subtype of native compact-open `C(U,R4)`. `U` is an actual open Euclidean subset with its inherited topology. These embeddings automatically satisfy the paper's boundary-preimage meaning of “proper”, since the ambient manifold has empty boundary. No compact-preimage `IsProperMap` condition belongs in this specialization.
+2. The arbitrary open Q containing inclusion is a permissible choice of the paper's neighbourhood. P is an actual open neighbourhood of inclusion. The output continuous map `C(P × I, EmbeddingSpace U)` supplies joint compact-open continuity in initial embedding and time. Since U is locally compact Hausdorff, native evaluation also gives the corresponding jointly continuous isotopy of points; it is not merely a separate choice of paths.
+3. Time zero is the original embedding h; time one is exactly inclusion on the complete original compact C. All intermediate embeddings lie in Q. The first and third clauses already imply P⊆Q, so no additional P⊆Q clause is missing.
+4. K is a compact subset of U with C⊆interior_U K, hence the precise required compact neighbourhood in U. Outside the same K, every intermediate embedding agrees with its original h. The support condition is on source points, as in “modulo U\K”; it does not impose an unrelated ambient compact-support homeomorphism condition.
+5. Inclusion stays stationary at every time. The conditional formulation for an h:P whose value equals inclusion handles the subtype's membership proof without adding a restriction.
+
+The statement intentionally omits the finite closed-set control in part(2), and supplies no stronger fixed-germ, global ambient-homeomorphism, smoothness, or arbitrary nonopen-source conclusion. Empty C/U cause no inconsistency. `embeddingSpace_nonempty` simply constructs the literal inclusion, so the parameter neighbourhood is not vacuous.
+
+Frozen source SHA256: `78b84fecd5176d9e58dddfea2740e6ba74e944bcb735bee1bcd1cac006f9aea4`. No Lean/source/freeze file was edited. The proposition `EuclideanEmbeddingDeformationInput` remains an explicit missing geometric theorem.

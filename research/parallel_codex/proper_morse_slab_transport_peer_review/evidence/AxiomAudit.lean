@@ -1,0 +1,3 @@
+import OriginalBottomTransport
+#print axioms Poincare4D.ProperMorseSlabTransport.exists_capped_horizontal_transport
+#print axioms Poincare4D.ProperMorseSlabTransport.exists_original_bottom_collar_transport

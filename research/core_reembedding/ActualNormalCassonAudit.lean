@@ -1,0 +1,3 @@
+import ActualNormalCassonMove
+#print axioms Poincare4D.CoreReembedding.ActualNormalCassonMove.exists_actual_normal_casson_move
+#print axioms Poincare4D.CoreReembedding.ActualNormalCassonMove.two_genuinely_new_double_points

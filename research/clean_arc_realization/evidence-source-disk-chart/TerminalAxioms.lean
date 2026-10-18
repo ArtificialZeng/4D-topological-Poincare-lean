@@ -1,0 +1,4 @@
+import SourceDiskHalfPlaneChart
+#print axioms Poincare4D.CleanArcRealization.derivative_pos_of_inside_left
+#print axioms Poincare4D.CleanArcRealization.exists_whole_normalized_disk_side
+#print axioms Poincare4D.CleanArcRealization.exists_normalized_disk_halfplane_chart

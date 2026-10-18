@@ -1,0 +1,65 @@
+"""Nonauthor root full semantic and fresh finite-host phase verification."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json,os,subprocess,time,traceback
+
+EV=Path(__file__).resolve().parent;W=EV.parent;ROOT=W.parents[3]
+MOD='HostNormalPhase';P=W/(MOD+'.lean')
+OBJ=EV/'objects';assert not OBJ.exists();OBJ.mkdir()
+C=json.loads((W/'environment.json').read_text())
+base=[Path(p).resolve() for p in C['LEAN_PATH'].split(':') if Path(p).resolve()!=(W/'objects').resolve()]
+assert len(base)==1 and 'casson_finite_standard_pair_peer_review' in str(base[0])
+assert not (base[0]/(MOD+'.olean')).exists()
+env=os.environ.copy();env.pop('LEAN_SYSROOT',None);env.pop('LEAN_SRC_PATH',None)
+env['LEAN_PATH']=':'.join([str(OBJ)]+list(map(str,base)))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(n,v):(EV/n).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
+save('environment.json',dict(tool=C['tool'],cwd=C['cwd'],LEAN_PATH=env['LEAN_PATH'],excluded_normal_objects=str(W/'objects'),source_search_paths=C['source_search_paths']))
+F=W/(MOD+'-source-freeze.json');freeze=json.loads(F.read_text());assert freeze['source_sha256']==sha(P)
+tracked={P,F,W/'environment.json',EV/'environment.json',Path(__file__).resolve()}
+deps={}
+for m,s in [('Poincare4D.FiniteCorrectedOuterMark',ROOT/'stable435/formal/Poincare4D/FiniteCorrectedOuterMark.lean'),
+            ('Poincare4D.FiniteGeneratorCorridor',ROOT/'stable435/formal/Poincare4D/FiniteGeneratorCorridor.lean')]:
+    p=base[0]/Path(*m.split('.')).with_suffix('.olean');assert p.is_file()
+    tracked|={s,p.resolve()};deps[m]=dict(source=str(s),source_sha256=sha(s),selected_object=str(p),resolved_object=str(p.resolve()),object_sha256=sha(p))
+save('direct-reused-prerequisites.json',deps)
+def snapshot():return {str(p):sha(p) for p in sorted(tracked)}
+before=snapshot();save('hashes-before.json',before);runs=[]
+def run(stage,args):
+    st=time.monotonic();r=subprocess.run(args,cwd=C['cwd'],env=env,capture_output=True,text=True);log=r.stdout+r.stderr
+    (EV/(stage+'.log')).write_text(log);runs.append(dict(stage=stage,command=args,exit_code=r.returncode,diagnostic_bytes=len(log.encode()),seconds=time.monotonic()-st));save('runs.json',runs);print(stage,r.returncode,len(log.encode()),flush=True);return r.returncode,log
+try:
+    code,log=run('whole-source',[C['tool'],'-DautoImplicit=false','-DmaxHeartbeats=2000000','--root='+str(W),str(P),'-o',str(OBJ/(MOD+'.olean'))]);assert code==0 and log=='',log
+    audit='''import HostNormalPhase
+#print axioms Poincare4D.CassonDesignRealization.ArbitraryFinite.hostPhase_outer
+#print axioms Poincare4D.CassonDesignRealization.ArbitraryFinite.hostPhase_inner
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  liftIO do
+    for m in env.header.moduleNames do
+      IO.println s!"LOAD\\t{m}\\t{← findOLean m}"
+  for (n,_) in env.constants.toList do
+    if let some i := env.getModuleIdxFor? n then
+      if env.header.moduleNames[i.toNat]! == `HostNormalPhase then
+        let ax ← collectAxioms n
+        unless ax.all (allowed.contains ·) do throwError "Unexpected axioms {n}: {ax}"
+        liftIO <| IO.println s!"DECL\\t{n}\\t{n.isInternalDetail}\\t{isPrivateName n}\\t{ax.toList}"
+'''
+    a=EV/'AllDeclarations.lean';a.write_text(audit);code,log=run('all-declarations',[C['tool'],'-DmaxHeartbeats=4000000','--root='+str(EV),str(a)]);assert code==0 and 'warning:' not in log,log
+    loaded={};decl=[]
+    for l in log.splitlines():
+        if l.startswith('LOAD\t'):
+            _,m,p=l.split('\t');loaded[m]=dict(selected_path=p,resolved_path=str(Path(p).resolve()))
+        if l.startswith('DECL\t'):
+            _,n,i,pr,axs=l.split('\t');decl.append(dict(name=n,internal=i=='true',private=pr=='true',axioms=[x.strip() for x in axs.strip('[]').split(',') if x.strip()]))
+    assert Path(loaded[MOD]['selected_path'])==OBJ/(MOD+'.olean')
+    for m,d in deps.items():assert loaded[m]['resolved_path']==d['resolved_object']
+    assert all(not Path(d['resolved_path']).is_relative_to(W/'objects') for d in loaded.values())
+    public=[d for d in decl if not(d['internal'] or d['private'])];assert len(public)>=10
+    after=snapshot();save('hashes-after.json',after);save('actual-loader.json',loaded);save('compiled-declarations.json',decl);save('public-declarations.json',public)
+    v=dict(source=str(P),source_sha256=sha(P),fresh_source_count=1,whole_source_zero_diagnostics=True,public_count=len(public),all_compiled_count=len(decl),axioms=sorted({x for d in decl for x in d['axioms']}),actual_loader_count=len(loaded),normal_author_target_fallback_excluded=True,source_control_and_direct_cache_hashes_unchanged=before==after,tracked_hash_count=len(before),nonauthor_root_review=True,cache_scope='Accepted finite marked-pair independent peer overlay reused read-only; exact direct reused source/object hashes frozen, actual transitive loader paths recorded. No old-source or whole-cache rebuild claimed.',runs=runs,recorded_utc=datetime.now(timezone.utc).isoformat(),**{'pass':before==after})
+    save('verification.json',v);print('FINAL',v['pass'],len(public),len(decl),flush=True)
+except Exception:
+    save('verification.json',dict(**{'pass':False},runs=runs,error=traceback.format_exc(),recorded_utc=datetime.now(timezone.utc).isoformat()));raise

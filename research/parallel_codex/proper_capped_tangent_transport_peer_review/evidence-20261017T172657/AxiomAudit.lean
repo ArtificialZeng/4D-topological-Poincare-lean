@@ -1,0 +1,27 @@
+import HalfspaceLevelTransport
+#print axioms IsIntegralCurve.fst_eq_zero_iff_of_tangent
+#print axioms IsIntegralCurve.fst_pos_iff_of_tangent
+#print axioms IsIntegralCurve.fst_nonneg_iff_of_tangent
+#print axioms IsIntegralCurve.fst_neg_iff_of_tangent
+#print axioms IsIntegralCurve.fst_nonpos_iff_of_tangent
+#print axioms Poincare4D.ProperCappedTangentTransport.Horizontal
+#print axioms Poincare4D.ProperCappedTangentTransport.Space
+#print axioms Poincare4D.ProperCappedTangentTransport.State
+#print axioms Poincare4D.ProperCappedTangentTransport.spaceIncl
+#print axioms Poincare4D.ProperCappedTangentTransport.spaceD
+#print axioms Poincare4D.ProperCappedTangentTransport.boundaryD
+#print axioms Poincare4D.ProperCappedTangentTransport.normalCoefficient
+#print axioms Poincare4D.ProperCappedTangentTransport.horizontalCoefficient
+#print axioms Poincare4D.ProperCappedTangentTransport.timeCoefficient
+#print axioms Poincare4D.ProperCappedTangentTransport.weightedGradient
+#print axioms Poincare4D.ProperCappedTangentTransport.denominator
+#print axioms Poincare4D.ProperCappedTangentTransport.denominator_pos
+#print axioms Poincare4D.ProperCappedTangentTransport.spaceD_weightedGradient
+#print axioms Poincare4D.ProperCappedTangentTransport.exists_compact_tangent_correction
+#print axioms Poincare4D.ProperCappedTangentTransport.spacePart
+#print axioms Poincare4D.ProperCappedTangentTransport.atTime
+#print axioms Poincare4D.ProperCappedTangentTransport.suspension
+#print axioms Poincare4D.ProperCappedTangentTransport.exists_halfspace_family_flow
+#print axioms Poincare4D.ProperCappedTangentTransport.zeroCylinder
+#print axioms Poincare4D.ProperCappedTangentTransport.activeZeroCylinder
+#print axioms Poincare4D.ProperCappedTangentTransport.exists_halfspace_level_transport

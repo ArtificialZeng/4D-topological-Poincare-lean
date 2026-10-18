@@ -1,0 +1,6 @@
+import ManifoldNormalDiskClearing
+
+#print axioms Poincare4D.ManifoldArcRealization.Ambient
+#print axioms Poincare4D.ManifoldArcRealization.ManifoldNormalClearingResult
+#print axioms Poincare4D.ManifoldArcRealization.normal_result_of_relative_manifold_move
+#print axioms Poincare4D.ManifoldArcRealization.exists_actual_manifold_normal_disk_clearing_within

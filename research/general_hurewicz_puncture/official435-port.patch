@@ -1,0 +1,2863 @@
+--- /dev/null
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/LegacySingularInterface.lean
+@@ -0,0 +1,95 @@
++import DifferentialGeometry.Topology.Simplex.Coordinates
++import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
++
++/-! Official Lean 4.35 coordinate transport for the 4.33 singular-simplex API.
++The actual singular simplicial set and singular homology are unchanged.
++The coordinate homeomorphism is the already verified reference API, and its
++naturality transports the old finite-coordinate geometric arguments. -/
++
++noncomputable section
++
++open Set Topology CategoryTheory Convexity
++open scoped Simplicial
++
++universe u
++
++namespace Convexity.StdSimplex
++
++instance coordinateSetUnique (I : Type*) [Fintype I] [Unique I] :
++    Unique (coordinateSet ℝ I) := (coordinateEquiv ℝ I).symm.unique
++
++instance coordinateZeroUnique : Unique (coordinateSet ℝ (Fin (⦋0⦌.len + 1))) :=
++  (coordinateEquiv ℝ _).symm.unique
++
++theorem coordinate_sum_eq_one {I : Type*} [Fintype I]
++    (x : coordinateSet ℝ I) : ∑ i, x i = 1 := x.property.2
++
++@[simp] theorem coordinate_eq_one_of_unique {I : Type*} [Fintype I] [Unique I]
++    (x : coordinateSet ℝ I) (i : I) : x i = 1 := by
++  change x.val i = 1
++  have hi : i = default := Subsingleton.elim _ _
++  simpa [hi] using x.property.2
++
++theorem coordinateHomeomorph_symm_map {I J : Type*} [Fintype I] [Fintype J]
++    (f : I → J) (q : coordinateSet ℝ I) :
++    (coordinateHomeomorph ℝ J).symm (coordinateMap f q) =
++      map f ((coordinateHomeomorph ℝ I).symm q) := by
++  apply (coordinateHomeomorph ℝ J).injective
++  change coordinateEquiv ℝ J ((coordinateEquiv ℝ J).symm _) =
++    coordinateEquiv ℝ J (map f ((coordinateEquiv ℝ I).symm q))
++  rw [Equiv.apply_symm_apply, coordinateEquiv_map, Equiv.apply_symm_apply]
++
++end Convexity.StdSimplex
++
++namespace TopCat
++
++def legacyToSSetObjEquiv (X : TopCat.{u}) (n : SimplexCategoryᵒᵖ) :
++    (toSSet.obj X).obj n ≃ C(StdSimplex.coordinateSet ℝ (Fin (n.unop.len + 1)), X) where
++  toFun s := (X.toSSetObjEquiv n s).comp
++    ⟨(StdSimplex.coordinateHomeomorph ℝ _).symm,
++      (StdSimplex.coordinateHomeomorph ℝ _).symm.continuous⟩
++  invFun f := (X.toSSetObjEquiv n).symm
++    (f.comp ⟨StdSimplex.coordinateHomeomorph ℝ _,
++      (StdSimplex.coordinateHomeomorph ℝ _).continuous⟩)
++  left_inv s := by
++    apply (X.toSSetObjEquiv n).injective
++    ext z
++    simp
++  right_inv f := by
++    ext z
++    simp
++
++@[simp] theorem legacyToSSetObjEquiv_symm_naturality {X : TopCat.{u}}
++    {n m : SimplexCategory} (f : n ⟶ m)
++    (g : C(StdSimplex.coordinateSet ℝ (Fin (m.len + 1)), X)) :
++    (toSSet.obj X).map f.op ((X.legacyToSSetObjEquiv _).symm g) =
++      (X.legacyToSSetObjEquiv _).symm
++        (g.comp ⟨StdSimplex.coordinateMap f, StdSimplex.continuous_coordinateMap f⟩) := by
++  apply (X.toSSetObjEquiv _).injective
++  ext z
++  change g ((StdSimplex.coordinateHomeomorph ℝ _) (StdSimplex.map f z)) =
++    g (StdSimplex.coordinateMap f ((StdSimplex.coordinateHomeomorph ℝ _) z))
++  exact congrArg g (StdSimplex.coordinateEquiv_map f z)
++
++@[simp] theorem legacyToSSetObjEquiv_naturality_apply {X : TopCat.{u}}
++    {n m : SimplexCategory} (f : n ⟶ m) (x : (toSSet.obj X).obj (Opposite.op m))
++    (z : StdSimplex.coordinateSet ℝ (Fin (n.len + 1))) :
++    X.legacyToSSetObjEquiv _ ((toSSet.obj X).map f.op x) z =
++      X.legacyToSSetObjEquiv _ x (StdSimplex.coordinateMap f z) := by
++  simp [legacyToSSetObjEquiv, StdSimplex.coordinateHomeomorph_symm_map]
++
++@[simp] theorem legacyToSSetObjEquiv_δ_apply {X : TopCat.{u}} {n : ℕ}
++    (x : toSSet.obj X _⦋n + 1⦌) (i : Fin (n + 2))
++    (z : StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++    X.legacyToSSetObjEquiv _ ((toSSet.obj X).δ i x) z =
++      X.legacyToSSetObjEquiv _ x (StdSimplex.coordinateMap i.succAbove z) := by
++  simp [legacyToSSetObjEquiv, StdSimplex.coordinateHomeomorph_symm_map]
++
++@[simp] theorem legacyToSSetObjEquiv_σ_apply {X : TopCat.{u}} {n : ℕ}
++    (x : toSSet.obj X _⦋n⦌) (i : Fin (n + 1))
++    (z : StdSimplex.coordinateSet ℝ (Fin (n + 2))) :
++    X.legacyToSSetObjEquiv _ ((toSSet.obj X).σ i x) z =
++      X.legacyToSSetObjEquiv _ x (StdSimplex.coordinateMap i.predAbove z) := by
++  simp [legacyToSSetObjEquiv, StdSimplex.coordinateHomeomorph_symm_map]
++
++end TopCat
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Groups/HomotopyMap.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Groups/HomotopyMap.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Topology.Homotopy.HomotopyGroup
+ 
+ /-!
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexGeometry.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexGeometry.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Analysis.Convex.GaugeRescale
+ import Mathlib.Analysis.Convex.Intrinsic
+ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubeSphere.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubeSphere.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Topology.Homotopy.HomotopyGroup
+ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+ import Mathlib.Topology.Compactification.OnePoint.Sphere
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexCube.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexCube.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexGeometry
+ import PoincareLib.Topology.Homotopy.Cube.CubeSphere
+ import Mathlib.Analysis.Convex.StdSimplex
+@@ -106,14 +107,14 @@
+ theorem stdSimplex_face_convexHull (n : ℕ) (i : Fin (n + 1)) :
+     convexHull ℝ (range (fun j : {j : Fin (n + 1) // j ≠ i} =>
+       Pi.single (j : Fin (n + 1)) (1 : ℝ))) =
+-        {z | z ∈ stdSimplex ℝ (Fin (n + 1)) ∧ z i = 0} := by
++        {z | z ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) ∧ z i = 0} := by
+   classical
+   apply Subset.antisymm
+   · apply convexHull_min
+     · rintro _ ⟨j, rfl⟩
+-      exact ⟨single_mem_stdSimplex ℝ (j : Fin (n + 1)), by simp [j.property]⟩
++      exact ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ (j : Fin (n + 1)), by simp [j.property]⟩
+     · intro x hx y hy a b ha hb hab
+-      refine ⟨(convex_stdSimplex ℝ _) hx.1 hy.1 ha hb hab, ?_⟩
++      refine ⟨(Convexity.StdSimplex.convex_coordinateSet ℝ _) hx.1 hy.1 ha hb hab, ?_⟩
+       change a * x i + b * y i = 0
+       simp only [hx.2, hy.2, mul_zero, add_zero]
+   · rintro z ⟨hz, hzi⟩
+@@ -142,8 +143,8 @@
+ 
+ /-- The intrinsic frontier is the union of the zero-coordinate faces. -/
+ theorem stdSimplex_intrinsicFrontier (n : ℕ) :
+-    intrinsicFrontier ℝ (stdSimplex ℝ (Fin (n + 1))) =
+-      {z | z ∈ stdSimplex ℝ (Fin (n + 1)) ∧ ∃ i, z i = 0} := by
++    intrinsicFrontier ℝ (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) =
++      {z | z ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) ∧ ∃ i, z i = 0} := by
+   classical
+   let : DecidableEq (Fin (n + 1) → ℝ) := Classical.decEq _
+   let v : Fin (n + 1) → (Fin (n + 1) → ℝ) := fun i => Pi.single i 1
+@@ -157,9 +158,9 @@
+     rw [hset]
+     exact hi.range
+   have hhull : convexHull ℝ (s : Set (Fin (n + 1) → ℝ)) =
+-      stdSimplex ℝ (Fin (n + 1)) := by
+-    rw [hset]
+-    exact convexHull_rangle_single_eq_stdSimplex ℝ _
++      Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) := by
++    rw [hset]
++    exact Convexity.StdSimplex.convexHull_range_single_eq_coordinateSet ℝ _
+   have herase (i : Fin (n + 1)) :
+       (s.erase (v i) : Set (Fin (n + 1) → ℝ)) =
+         range (fun j : {j : Fin (n + 1) // j ≠ i} => v j) := by
+@@ -196,8 +197,8 @@
+ 
+ /-- The standard simplex and closed ball are homeomorphic as pairs with their boundaries. -/
+ theorem exists_stdSimplex_closedBall_pair_homeomorph (n : ℕ) :
+-    ∃ e : stdSimplex ℝ (Fin (n + 1)) ≃ₜ closedBall (0 : Fin n → ℝ) 1,
+-      ∀ z : stdSimplex ℝ (Fin (n + 1)),
++    ∃ e : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) ≃ₜ closedBall (0 : Fin n → ℝ) 1,
++      ∀ z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)),
+         (∃ i, z i = 0) ↔ ‖(e z : Fin n → ℝ)‖ = 1 := by
+   classical
+   let v : Fin (n + 1) → (Fin (n + 1) → ℝ) := fun i => Pi.single i 1
+@@ -213,9 +214,9 @@
+   have hcard : s.card = n + 1 := by
+     rw [Finset.card_image_of_injective _ hi.injective, Finset.card_univ, Fintype.card_fin]
+   have hhull : convexHull ℝ (s : Set (Fin (n + 1) → ℝ)) =
+-      stdSimplex ℝ (Fin (n + 1)) := by
+-    rw [hset]
+-    exact convexHull_rangle_single_eq_stdSimplex ℝ _
++      Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) := by
++    rw [hset]
++    exact Convexity.StdSimplex.convexHull_range_single_eq_coordinateSet ℝ _
+   have h := exists_simplex_closedBall_pair_homeomorph s hne his
+   rw [hcard, Nat.add_sub_cancel, hhull] at h
+   obtain ⟨e, he⟩ := h
+@@ -226,8 +227,8 @@
+ 
+ /-- The standard simplex and finite cube have exactly corresponding boundaries. -/
+ theorem exists_stdSimplex_cube_pair_homeomorph (n : ℕ) :
+-    ∃ e : stdSimplex ℝ (Fin (n + 1)) ≃ₜ (I^(Fin n)),
+-      ∀ z : stdSimplex ℝ (Fin (n + 1)),
++    ∃ e : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) ≃ₜ (I^(Fin n)),
++      ∀ z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)),
+         (∃ i, z i = 0) ↔ e z ∈ Cube.boundary (Fin n) := by
+   obtain ⟨e, he⟩ := exists_stdSimplex_closedBall_pair_homeomorph n
+   obtain ⟨g, _, hg⟩ := exists_cube_closedBall_homeomorph (N := Fin n)
+--- snapshot-62db01a/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularCycles.lean
++++ official435-port/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularCycles.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+ 
+ /-!
+@@ -33,14 +34,14 @@
+ /-- The constant continuous map viewed as a singular simplex. -/
+ noncomputable def singularConstantSimplex (X : TopCat.{w}) (n : ℕ) (x : X) :
+     (TopCat.toSSet.obj X) _⦋n⦌ :=
+-  (X.toSSetObjEquiv _).symm (ContinuousMap.const _ x)
++  (X.legacyToSSetObjEquiv _).symm (ContinuousMap.const _ x)
+ 
+ /-- Restriction to a face preserves the value of a constant simplex. -/
+ theorem singularConstantSimplex_face (X : TopCat.{w}) {n : ℕ}
+     (x : X) (i : Fin (n + 2)) :
+     (TopCat.toSSet.obj X).δ i (singularConstantSimplex X (n + 1) x) =
+       singularConstantSimplex X n x := by
+-  refine (X.toSSetObjEquiv _).injective ?_
++  refine (X.legacyToSSetObjEquiv _).injective ?_
+   exact ContinuousMap.ext (fun _ => rfl)
+ 
+ /-- Constant simplices commute with continuous postcomposition. -/
+@@ -48,7 +49,7 @@
+     (n : ℕ) (x : X) :
+     (TopCat.toSSet.map f).app _ (singularConstantSimplex X n x) =
+       singularConstantSimplex Y n (f x) := by
+-  refine (Y.toSSetObjEquiv _).injective ?_
++  refine (Y.legacyToSSetObjEquiv _).injective ?_
+   exact ContinuousMap.ext (fun _ => rfl)
+ 
+ /-- Subtract the constant simplex to obtain a cycle in every positive degree. -/
+--- snapshot-62db01a/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularPrism.lean
++++ official435-port/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularPrism.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularCycles
+ 
+ /-!
+@@ -66,8 +67,8 @@
+ theorem singularPrism_piece_eq_of_agree {X Y : TopCat.{w}}
+     {f g p q : X ⟶ Y} (H : TopCat.Homotopy f g) (K : TopCat.Homotopy p q)
+     {n : ℕ} (s : (TopCat.toSSet.obj X) _⦋n⦌)
+-    (hagree : ∀ (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-      H (t, X.toSSetObjEquiv _ s z) = K (t, X.toSSetObjEquiv _ s z))
++    (hagree : ∀ (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      H (t, X.legacyToSSetObjEquiv _ s z) = K (t, X.legacyToSSetObjEquiv _ s z))
+     (i : Fin (n + 1)) :
+     H.toSSet.toSimplicialObjectHomotopy.h i s =
+       K.toSSet.toSimplicialObjectHomotopy.h i s := by
+@@ -81,15 +82,15 @@
+       (Functor.Monoidal.μ_fst (F := TopCat.toSSet) X TopCat.I)
+   change (TopCat.toSSet.map H.h).app _ productSimplex =
+     (TopCat.toSSet.map K.h).app _ productSimplex
+-  refine (Y.toSSetObjEquiv _).injective (ContinuousMap.ext (fun z => ?_))
+-  have hspace := congrArg (fun c => X.toSSetObjEquiv _ c z) hprojection
+-  change ((X ⊗ TopCat.I).toSSetObjEquiv _ productSimplex z).1 =
+-    X.toSSetObjEquiv _ ((TopCat.toSSet.obj X).σ i s) z at hspace
+-  rw [TopCat.toSSetObjEquiv_σ_apply] at hspace
+-  change H (TopCat.I.homeomorph ((X ⊗ TopCat.I).toSSetObjEquiv _ productSimplex z).2,
+-      ((X ⊗ TopCat.I).toSSetObjEquiv _ productSimplex z).1) =
+-    K (TopCat.I.homeomorph ((X ⊗ TopCat.I).toSSetObjEquiv _ productSimplex z).2,
+-      ((X ⊗ TopCat.I).toSSetObjEquiv _ productSimplex z).1)
++  refine (Y.legacyToSSetObjEquiv _).injective (ContinuousMap.ext (fun z => ?_))
++  have hspace := congrArg (fun c => X.legacyToSSetObjEquiv _ c z) hprojection
++  change ((X ⊗ TopCat.I).legacyToSSetObjEquiv _ productSimplex z).1 =
++    X.legacyToSSetObjEquiv _ ((TopCat.toSSet.obj X).σ i s) z at hspace
++  rw [TopCat.legacyToSSetObjEquiv_σ_apply] at hspace
++  change H (TopCat.I.homeomorph ((X ⊗ TopCat.I).legacyToSSetObjEquiv _ productSimplex z).2,
++      ((X ⊗ TopCat.I).legacyToSSetObjEquiv _ productSimplex z).1) =
++    K (TopCat.I.homeomorph ((X ⊗ TopCat.I).legacyToSSetObjEquiv _ productSimplex z).2,
++      ((X ⊗ TopCat.I).legacyToSSetObjEquiv _ productSimplex z).1)
+   rw [hspace]
+   exact hagree _ _
+ 
+@@ -98,8 +99,8 @@
+     {f g : X ⟶ Y} (H : TopCat.Homotopy f g) {n : ℕ}
+     (s : (TopCat.toSSet.obj X) _⦋n + 1⦌) (y : Y)
+     (hface : ∀ (i : Fin (n + 2)) (t : unitInterval)
+-      (z : stdSimplex ℝ (Fin (n + 1))),
+-      H (t, X.toSSetObjEquiv _ ((TopCat.toSSet.obj X).δ i s) z) = y) :
++      (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      H (t, X.legacyToSSetObjEquiv _ ((TopCat.toSSet.obj X).δ i s) z) = y) :
+     ∃ b : R ⟶ ((TopCat.toSSet.obj Y).chainComplex R).X (n + 2),
+       (TopCat.toSSet.obj Y).ιChainComplex ((TopCat.toSSet.map f).app _ s) -
+         (TopCat.toSSet.obj Y).ιChainComplex ((TopCat.toSSet.map g).app _ s) =
+--- snapshot-62db01a/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularHomologyClass.lean
++++ official435-port/PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularHomologyClass.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularPrism
+ 
+ /-!
+@@ -87,8 +88,8 @@
+       (TopCat.toSSet.obj Y).δ i ((TopCat.toSSet.map g).app _ s) =
+         singularConstantSimplex Y n y)
+     (hface : ∀ (i : Fin (n + 2)) (t : unitInterval)
+-      (z : stdSimplex ℝ (Fin (n + 1))),
+-      H (t, X.toSSetObjEquiv _ ((TopCat.toSSet.obj X).δ i s) z) = y) :
++      (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      H (t, X.legacyToSSetObjEquiv _ ((TopCat.toSSet.obj X).δ i s) z) = y) :
+     singularSimplexHomologyClass R Y ((TopCat.toSSet.map f).app _ s) y hf =
+       singularSimplexHomologyClass R Y ((TopCat.toSSet.map g).app _ s) y hg := by
+   obtain ⟨b, hb⟩ := singularPrism_boundary_of_constant_faces R H s y hface
+@@ -133,21 +134,28 @@
+       (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x)
+     (ht : ∀ i : Fin (n + 2),
+       (TopCat.toSSet.obj X).δ i t = singularConstantSimplex X n x)
+-    (H : ContinuousMap.Homotopy (X.toSSetObjEquiv _ s) (X.toSSetObjEquiv _ t))
++    (H : ContinuousMap.Homotopy (X.legacyToSSetObjEquiv _ s) (X.legacyToSSetObjEquiv _ t))
+     (hboundary : ∀ (i : Fin (n + 2)) (time : unitInterval)
+-      (z : stdSimplex ℝ (Fin (n + 1))), H (time, stdSimplex.map i.succAbove z) = x) :
++      (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))), H (time, Convexity.StdSimplex.coordinateMap i.succAbove z) = x) :
+     singularSimplexHomologyClass R X s x hs = singularSimplexHomologyClass R X t x ht := by
+   let D : TopCat.{w} := SimplexCategory.toTop.obj ⦋n + 1⦌
+   let identitySimplex : (TopCat.toSSet.obj D) _⦋n + 1⦌ := ⟨𝟙 D⟩
+   let liftedHomotopy : TopCat.Homotopy (s.down : D ⟶ X) (t.down : D ⟶ X) :=
+-    H.compContinuousMap ⟨Homeomorph.ulift, Homeomorph.ulift.continuous⟩
++    (H.compContinuousMap
++      ⟨fun z => Convexity.StdSimplex.coordinateHomeomorph ℝ _ z.down, by fun_prop⟩).cast
++      (by ext z; simp [TopCat.legacyToSSetObjEquiv]; rfl)
++      (by ext z; simp [TopCat.legacyToSSetObjEquiv]; rfl)
+   have hleft : (TopCat.toSSet.map s.down).app _ identitySimplex = s :=
+-    ULift.ext _ _ (Category.id_comp s.down)
++    ULift.ext (Category.id_comp s.down)
+   have hright : (TopCat.toSSet.map t.down).app _ identitySimplex = t :=
+-    ULift.ext _ _ (Category.id_comp t.down)
++    ULift.ext (Category.id_comp t.down)
+   have hclass := singularSimplexHomologyClass_eq_of_homotopy R liftedHomotopy
+     identitySimplex x (fun i => by rw [hleft]; exact hs i)
+-    (fun i => by rw [hright]; exact ht i) (fun i time z => hboundary i time z)
++    (fun i => by rw [hright]; exact ht i) (fun i time z => by
++      change H (time, Convexity.StdSimplex.coordinateHomeomorph ℝ _
++        ((Convexity.StdSimplex.coordinateHomeomorph ℝ _).symm
++          (Convexity.StdSimplex.coordinateMap i.succAbove z))) = x
++      simpa only [Homeomorph.apply_symm_apply] using hboundary i time z)
+   simpa only [hleft, hright] using hclass
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Hurewicz/HurewiczMap.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Hurewicz/HurewiczMap.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Groups.HomotopyMap
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexCube
+ import PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularHomologyClass
+@@ -23,15 +24,15 @@
+ noncomputable def genLoopSingularSimplex (X : TopCat.{w}) {n : ℕ} {x : X}
+     (p : GenLoop (Fin n) X x) : (TopCat.toSSet.obj X) _⦋n⦌ :=
+   let coordinates := Classical.choose (exists_stdSimplex_cube_pair_homeomorph n)
+-  (X.toSSetObjEquiv _).symm (p.val.comp ⟨coordinates, coordinates.continuous⟩)
++  (X.legacyToSSetObjEquiv _).symm (p.val.comp ⟨coordinates, coordinates.continuous⟩)
+ 
+ /-- Every face maps to the based cube's constant boundary value. -/
+ theorem genLoopSingularSimplex_face (X : TopCat.{w}) {n : ℕ} {x : X}
+     (p : GenLoop (Fin (n + 1)) X x) (i : Fin (n + 2)) :
+     (TopCat.toSSet.obj X).δ i (genLoopSingularSimplex X p) =
+       singularConstantSimplex X n x := by
+-  refine (X.toSSetObjEquiv _).injective (ContinuousMap.ext (fun z => ?_))
+-  rw [TopCat.toSSetObjEquiv_δ_apply]
++  refine (X.legacyToSSetObjEquiv _).injective (ContinuousMap.ext (fun z => ?_))
++  rw [TopCat.legacyToSSetObjEquiv_δ_apply]
+   simp only [genLoopSingularSimplex, singularConstantSimplex, Equiv.apply_symm_apply,
+     ContinuousMap.comp_apply, ContinuousMap.coe_mk, ContinuousMap.const_apply]
+   apply GenLoop.boundary p
+@@ -44,14 +45,14 @@
+ theorem genLoopSingularSimplex_const (X : TopCat.{w}) (n : ℕ) (x : X) :
+     genLoopSingularSimplex X (GenLoop.const : GenLoop (Fin n) X x) =
+       singularConstantSimplex X n x := by
+-  exact (X.toSSetObjEquiv _).injective (ContinuousMap.ext (fun _ => rfl))
++  exact (X.legacyToSSetObjEquiv _).injective (ContinuousMap.ext (fun _ => rfl))
+ 
+ /-- The fixed coordinate choice commutes with continuous postcomposition. -/
+ theorem genLoopSingularSimplex_map {X Y : TopCat.{w}} (f : X ⟶ Y)
+     {n : ℕ} {x : X} (p : GenLoop (Fin n) X x) :
+     (TopCat.toSSet.map f).app _ (genLoopSingularSimplex X p) =
+       genLoopSingularSimplex Y (mapGenLoop f.hom rfl p) := by
+-  exact (Y.toSSetObjEquiv _).injective (ContinuousMap.ext (fun _ => rfl))
++  exact (Y.legacyToSSetObjEquiv _).injective (ContinuousMap.ext (fun _ => rfl))
+ 
+ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
+   [CategoryWithHomology C]
+@@ -70,23 +71,23 @@
+     genLoopSingularHomologyClass R X p = genLoopSingularHomologyClass R X q := by
+   obtain ⟨H⟩ := H
+   let e := Classical.choose (exists_stdSimplex_cube_pair_homeomorph (n + 1))
+-  let eC : C(stdSimplex ℝ (Fin (n + 2)), I^(Fin (n + 1))) := ⟨e, e.continuous⟩
++  let eC : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), I^(Fin (n + 1))) := ⟨e, e.continuous⟩
+   have hp : p.val.comp eC =
+-      X.toSSetObjEquiv _ (genLoopSingularSimplex X p) := by
++      X.legacyToSSetObjEquiv _ (genLoopSingularSimplex X p) := by
+     simp only [genLoopSingularSimplex, Equiv.apply_symm_apply, eC, e]
+   have hq : q.val.comp eC =
+-      X.toSSetObjEquiv _ (genLoopSingularSimplex X q) := by
++      X.legacyToSSetObjEquiv _ (genLoopSingularSimplex X q) := by
+     simp only [genLoopSingularSimplex, Equiv.apply_symm_apply, eC, e]
+   apply singularSimplexHomologyClass_eq_of_simplex_homotopy R X _ _ x
+     (genLoopSingularSimplex_face X p) (genLoopSingularSimplex_face X q)
+     ((H.toHomotopy.compContinuousMap eC).cast hp hq)
+   intro i time z
+-  have hb : e (stdSimplex.map i.succAbove z) ∈ Cube.boundary (Fin (n + 1)) := by
++  have hb : e (Convexity.StdSimplex.coordinateMap i.succAbove z) ∈ Cube.boundary (Fin (n + 1)) := by
+     apply (Classical.choose_spec (exists_stdSimplex_cube_pair_homeomorph (n + 1)) _).mp
+     refine ⟨i, ?_⟩
+     change FunOnFinite.linearMap ℝ ℝ i.succAbove (z : Fin (n + 1) → ℝ) i = 0
+     simp [FunOnFinite.linearMap_apply_apply, Fin.succAbove_ne]
+-  change H (time, e (stdSimplex.map i.succAbove z)) = x
++  change H (time, e (Convexity.StdSimplex.coordinateMap i.succAbove z)) = x
+   exact (H.eq_fst time hb).trans (GenLoop.boundary p _ hb)
+ 
+ /-- Descend the actual cube class function to the positive homotopy-group quotient. -/
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexRepresentatives.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexRepresentatives.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Hurewicz.HurewiczMap
+ 
+ /-!
+@@ -20,11 +21,11 @@
+ 
+ /-- The range of an ordered face is exactly its omitted-coordinate face. -/
+ theorem stdSimplex_face_map_range (n : ℕ) (i : Fin (n + 2)) :
+-    range (stdSimplex.map (S := ℝ) i.succAbove) =
+-      Set.ofPred (fun y : stdSimplex ℝ (Fin (n + 2)) => y i = 0) := by
++    range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) =
++      Set.ofPred (fun y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) => y i = 0) := by
+   classical
+-  have hzero (z : stdSimplex ℝ (Fin (n + 1))) :
+-      stdSimplex.map i.succAbove z i = 0 := by
++  have hzero (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++      Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
+     change FunOnFinite.linearMap ℝ ℝ i.succAbove z i = 0
+     simp [FunOnFinite.linearMap_apply_apply, Fin.succAbove_ne]
+   ext y
+@@ -35,11 +36,11 @@
+     change y i = 0 at hy
+     have hsum : ∑ j : Fin (n + 1), y (i.succAbove j) = 1 := by
+       have hs := Fin.sum_univ_succAbove (fun j => y j) i
+-      simpa only [stdSimplex.sum_eq_one, hy, zero_add] using hs.symm
+-    let z : stdSimplex ℝ (Fin (n + 1)) :=
++      simpa only [Convexity.StdSimplex.coordinate_sum_eq_one, hy, zero_add] using hs.symm
++    let z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) :=
+       ⟨fun j => y (i.succAbove j), fun j => y.property.1 _, hsum⟩
+     refine ⟨z, ?_⟩
+-    apply stdSimplex.ext
++    apply Subtype.ext
+     funext j
+     rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
+     · exact (hzero z).trans hy.symm
+@@ -55,25 +56,25 @@
+ theorem singularSimplex_constant_faces_iff_boundary (X : TopCat.{w}) (n : ℕ)
+     (s : (TopCat.toSSet.obj X) _⦋n + 1⦌) (x : X) :
+     (∀ i : Fin (n + 2), (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x) ↔
+-      ∀ y : stdSimplex ℝ (Fin (n + 2)), (∃ i, y i = 0) → X.toSSetObjEquiv _ s y = x := by
++      ∀ y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), (∃ i, y i = 0) → X.legacyToSSetObjEquiv _ s y = x := by
+   constructor
+   · intro hface y hy
+     obtain ⟨i, hi⟩ := hy
+-    have hy' : y ∈ range (stdSimplex.map (S := ℝ) i.succAbove) := by
++    have hy' : y ∈ range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := by
+       rw [stdSimplex_face_map_range]
+       exact hi
+     obtain ⟨z, rfl⟩ := hy'
+-    have h := congrArg (fun u => X.toSSetObjEquiv (Opposite.op ⦋n⦌) u z) (hface i)
+-    simpa only [TopCat.toSSetObjEquiv_δ_apply, singularConstantSimplex,
++    have h := congrArg (fun u => X.legacyToSSetObjEquiv (Opposite.op ⦋n⦌) u z) (hface i)
++    simpa only [TopCat.legacyToSSetObjEquiv_δ_apply, singularConstantSimplex,
+       Equiv.apply_symm_apply, ContinuousMap.const_apply] using h
+   · intro hboundary i
+-    apply (X.toSSetObjEquiv _).injective
++    apply (X.legacyToSSetObjEquiv _).injective
+     ext z
+-    simp only [TopCat.toSSetObjEquiv_δ_apply, singularConstantSimplex,
++    simp only [TopCat.legacyToSSetObjEquiv_δ_apply, singularConstantSimplex,
+       Equiv.apply_symm_apply, ContinuousMap.const_apply]
+     apply hboundary _
+     refine ⟨i, ?_⟩
+-    have hz : stdSimplex.map i.succAbove z ∈ range (stdSimplex.map (S := ℝ) i.succAbove) :=
++    have hz : Convexity.StdSimplex.coordinateMap i.succAbove z ∈ range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) :=
+       mem_range_self z
+     rw [stdSimplex_face_map_range] at hz
+     exact hz
+@@ -84,21 +85,21 @@
+     (hface : ∀ i : Fin (n + 2), (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x) :
+     ∃ p : GenLoop (Fin (n + 1)) X x, genLoopSingularSimplex X p = s := by
+   let e := Classical.choose (exists_stdSimplex_cube_pair_homeomorph (n + 1))
+-  have he (z : stdSimplex ℝ (Fin (n + 2))) :
++  have he (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) :
+       (∃ i, z i = 0) ↔ e z ∈ Cube.boundary (Fin (n + 1)) :=
+     Classical.choose_spec (exists_stdSimplex_cube_pair_homeomorph (n + 1)) z
+   let p : GenLoop (Fin (n + 1)) X x :=
+-    ⟨(X.toSSetObjEquiv _ s).comp ⟨e.symm, e.symm.continuous⟩, fun z hz => by
++    ⟨(X.legacyToSSetObjEquiv _ s).comp ⟨e.symm, e.symm.continuous⟩, fun z hz => by
+       apply (singularSimplex_constant_faces_iff_boundary X n s x).mp hface
+       apply (he (e.symm z)).mpr
+       simpa only [e.apply_symm_apply] using hz⟩
+   refine ⟨p, ?_⟩
+-  apply (X.toSSetObjEquiv _).injective
++  apply (X.legacyToSSetObjEquiv _).injective
+   ext z
+   simp only [genLoopSingularSimplex, Equiv.apply_symm_apply,
+     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
+-  change X.toSSetObjEquiv _ s (e.symm (e z)) = X.toSSetObjEquiv _ s z
+-  exact congrArg (X.toSSetObjEquiv _ s) (e.symm_apply_apply z)
++  change X.legacyToSSetObjEquiv _ s (e.symm (e z)) = X.legacyToSSetObjEquiv _ s z
++  exact congrArg (X.legacyToSSetObjEquiv _ s) (e.symm_apply_apply z)
+ 
+ /-- A based cube descends through its boundary quotient with the specified basepoint. -/
+ theorem exists_genLoop_quotient_map (n : ℕ) {Q X : Type*}
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Extension/BallHomotopyExtension.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Extension/BallHomotopyExtension.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Analysis.Normed.Module.Connected
+ import Mathlib.Topology.ContinuousMap.Basic
+ import Mathlib.Topology.Homotopy.Affine
+@@ -125,7 +126,7 @@
+   have hgB (z : A) (hz : z ∈ B) : g z = f z.1.2 := by
+     change z.1.1 = 0 at hz
+     dsimp [g]
+-    rw [dif_pos hz]
++    rw [dite_eq_left hz]
+   have hgS (z : A) (hz : z ∈ S) :
+       g z = h (z.1.1, ⟨z.1.2, mem_sphere_zero_iff_norm.mpr hz⟩) := by
+     dsimp [g]
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubeHomotopyExtension.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubeHomotopyExtension.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Extension.BallHomotopyExtension
+ import PoincareLib.Topology.Homotopy.Cube.CubeSphere
+ 
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubeBoundaryAdjustment.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubeBoundaryAdjustment.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.CubeHomotopyExtension
+ import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+ 
+@@ -38,14 +39,14 @@
+   have hg0 (z : unitInterval × A) (hz : z ∈ bottom) : g z = f0 z.2.1.2 := by
+     change z.2.1.1 = 0 at hz
+     dsimp [g]
+-    rw [dif_pos hz]
++    rw [dite_eq_left hz]
+   have hg1 (z : unitInterval × A) (hz : z ∈ top) : g z = f1 z.2.1.2 := by
+     change z.2.1.1 = 1 at hz
+     have hn : z.2.1.1 ≠ 0 := by
+       rw [hz]
+       exact one_ne_zero
+     dsimp [g]
+-    rw [dif_neg hn, dif_pos hz]
++    rw [dite_eq_right hn, dite_eq_left hz]
+   have hgside (z : unitInterval × A) (hz : z ∈ side) :
+       g z = K (z.1, (z.2.1.1, ⟨z.2.1.2, hz⟩)) := by
+     dsimp [g]
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubePrescribedNullhomotopy.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubePrescribedNullhomotopy.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.CubeBoundaryAdjustment
+ 
+ /-!
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexFaceHomotopy.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexFaceHomotopy.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexRepresentatives
+ import PoincareLib.Topology.Homotopy.Cube.CubePrescribedNullhomotopy
+ import Mathlib.Topology.CompactOpen
+@@ -19,25 +20,25 @@
+ 
+ /-- The finite disjoint union of ordered faces maps onto the boundary by a quotient map. -/
+ theorem exists_stdSimplex_boundary_face_quotient (n : ℕ) :
+-    ∃ q : C((Σ _i : Fin (n + 2), stdSimplex ℝ (Fin (n + 1))),
+-      {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}),
+-      IsQuotientMap q ∧ ∀ i z, (q ⟨i, z⟩).val = stdSimplex.map i.succAbove z := by
+-  let B := {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}
+-  have hface (i : Fin (n + 2)) (z : stdSimplex ℝ (Fin (n + 1))) :
+-      stdSimplex.map i.succAbove z i = 0 := by
+-    have hz : stdSimplex.map i.succAbove z ∈ range (stdSimplex.map (S := ℝ) i.succAbove) :=
++    ∃ q : C((Σ _i : Fin (n + 2), Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}),
++      IsQuotientMap q ∧ ∀ i z, (q ⟨i, z⟩).val = Convexity.StdSimplex.coordinateMap i.succAbove z := by
++  let B := {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}
++  have hface (i : Fin (n + 2)) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++      Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
++    have hz : Convexity.StdSimplex.coordinateMap i.succAbove z ∈ range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) :=
+       mem_range_self z
+     rw [stdSimplex_face_map_range] at hz
+     exact hz
+-  let q : C((Σ _i : Fin (n + 2), stdSimplex ℝ (Fin (n + 1))), B) := {
+-    toFun := fun z => ⟨stdSimplex.map z.1.succAbove z.2, z.1, hface z.1 z.2⟩
++  let q : C((Σ _i : Fin (n + 2), Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))), B) := {
++    toFun := fun z => ⟨Convexity.StdSimplex.coordinateMap z.1.succAbove z.2, z.1, hface z.1 z.2⟩
+     continuous_toFun := continuous_sigma fun i =>
+-      (stdSimplex.continuous_map i.succAbove).subtype_mk _
++      (Convexity.StdSimplex.continuous_coordinateMap i.succAbove).subtype_mk _
+   }
+   have hsurjective : Function.Surjective q := by
+     intro y
+     obtain ⟨i, hi⟩ := y.property
+-    have hy : y.val ∈ range (stdSimplex.map (S := ℝ) i.succAbove) := by
++    have hy : y.val ∈ range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := by
+       rw [stdSimplex_face_map_range]
+       exact hi
+     obtain ⟨z, hz⟩ := hy
+@@ -48,19 +49,19 @@
+ /-- Compatible face homotopies descend uniquely to the actual boundary subtype. -/
+ theorem existsUnique_stdSimplex_boundary_face_homotopy
+     (n : ℕ) {X : Type*} [TopologicalSpace X]
+-    (q : C((Σ _i : Fin (n + 2), stdSimplex ℝ (Fin (n + 1))),
+-      {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}))
++    (q : C((Σ _i : Fin (n + 2), Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}))
+     (hq : IsQuotientMap q)
+-    (hqface : ∀ i z, (q ⟨i, z⟩).val = stdSimplex.map i.succAbove z)
+-    (h : Fin (n + 2) → C(unitInterval × stdSimplex ℝ (Fin (n + 1)), X))
++    (hqface : ∀ i z, (q ⟨i, z⟩).val = Convexity.StdSimplex.coordinateMap i.succAbove z)
++    (h : Fin (n + 2) → C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), X))
+     (hcompat : ∀ i j z w t,
+-      stdSimplex.map i.succAbove z = stdSimplex.map j.succAbove w →
++      Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap j.succAbove w →
+         h i (t, z) = h j (t, w)) :
+-    ∃! H : C(unitInterval × {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X),
++    ∃! H : C(unitInterval × {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X),
+       ∀ t i z, H (t, q ⟨i, z⟩) = h i (t, z) := by
+-  let facePaths (i : Fin (n + 2)) : C(stdSimplex ℝ (Fin (n + 1)), C(unitInterval, X)) :=
++  let facePaths (i : Fin (n + 2)) : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), C(unitInterval, X)) :=
+     ((h i).comp ⟨Prod.swap, continuous_swap⟩).curry
+-  let paths : C((Σ _i : Fin (n + 2), stdSimplex ℝ (Fin (n + 1))), C(unitInterval, X)) :=
++  let paths : C((Σ _i : Fin (n + 2), Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))), C(unitInterval, X)) :=
+     ⟨fun z => facePaths z.1 z.2, continuous_sigma fun i => (facePaths i).continuous⟩
+   have hfactors : Function.FactorsThrough paths q := by
+     rintro ⟨i, z⟩ ⟨j, w⟩ heq
+@@ -68,9 +69,9 @@
+     apply hcompat i j z w t
+     exact (hqface i z).symm.trans ((congrArg Subtype.val heq).trans (hqface j w))
+   let descended := hq.lift paths hfactors
+-  let H : C(unitInterval × {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X) :=
++  let H : C(unitInterval × {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X) :=
+     descended.uncurry.comp ⟨Prod.swap, continuous_swap⟩
+-  have hH (t : unitInterval) (i : Fin (n + 2)) (z : stdSimplex ℝ (Fin (n + 1))) :
++  have hH (t : unitInterval) (i : Fin (n + 2)) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
+       H (t, q ⟨i, z⟩) = h i (t, z) :=
+     congrArg (fun a : C(unitInterval, X) => a t)
+       (DFunLike.congr_fun (hq.lift_comp paths hfactors) ⟨i, z⟩)
+@@ -84,16 +85,16 @@
+ theorem exists_stdSimplex_nullhomotopy_with_prescribed_boundary
+     (n : ℕ) {X : Type*} [TopologicalSpace X] (x : X)
+     (hpi : Subsingleton (HomotopyGroup.Pi (n + 1) X x))
+-    (f : C(stdSimplex ℝ (Fin (n + 2)), X))
+-    (h : C(unitInterval × {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X))
+-    (h0 : ∀ z : {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}, h (0, z) = f z)
+-    (h1 : ∀ z : {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}, h (1, z) = x) :
++    (f : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), X))
++    (h : C(unitInterval × {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}, X))
++    (h0 : ∀ z : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}, h (0, z) = f z)
++    (h1 : ∀ z : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}, h (1, z) = x) :
+     ∃ H : f.Homotopy (ContinuousMap.const _ x),
+-      ∀ (t : unitInterval) (z : {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}),
++      ∀ (t : unitInterval) (z : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}),
+         H (t, z) = h (t, z) := by
+   obtain ⟨e, he⟩ := exists_stdSimplex_cube_pair_homeomorph (n + 1)
+   let boundaryMap : C(Cube.boundary (Fin (n + 1)),
+-      {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0}) := {
++      {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0}) := {
+     toFun := fun z => ⟨e.symm z, (he _).mpr (by
+       simpa only [e.apply_symm_apply] using z.property)⟩
+     continuous_toFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexCoherence.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexCoherence.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexFaceHomotopy
+ import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+ 
+@@ -28,8 +29,8 @@
+ 
+ /-- An ordered face map preserves every coordinate except the omitted one. -/
+ theorem stdSimplex_face_map_apply (n : ℕ) (i : Fin (n + 2))
+-    (z : stdSimplex ℝ (Fin (n + 1))) (j : Fin (n + 1)) :
+-    stdSimplex.map i.succAbove z (i.succAbove j) = z j := by
++    (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) (j : Fin (n + 1)) :
++    Convexity.StdSimplex.coordinateMap i.succAbove z (i.succAbove j) = z j := by
+   classical
+   change FunOnFinite.linearMap ℝ ℝ i.succAbove z (i.succAbove j) = z j
+   rw [FunOnFinite.linearMap_apply_apply]
+@@ -41,30 +42,31 @@
+ 
+ /-- Ordered face maps are injective, including maps from a vertex. -/
+ theorem stdSimplex_ordered_face_map_injective (n : ℕ) (i : Fin (n + 2)) :
+-    Function.Injective (stdSimplex.map (S := ℝ) i.succAbove) := by
++    Function.Injective (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := by
+   intro z w heq
+-  apply stdSimplex.ext
++  apply Subtype.ext
+   funext j
+-  have h := congrArg (fun y : stdSimplex ℝ (Fin (n + 2)) => y (i.succAbove j)) heq
++  change z j = w j
++  have h := congrArg (fun y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) => y (i.succAbove j)) heq
+   simpa only [stdSimplex_face_map_apply] using h
+ 
+ /-- The two orders of deleting two vertices give the same geometric face. -/
+ theorem stdSimplex_face_map_comp (n : ℕ) (i : Fin (n + 3)) (j : Fin (n + 2))
+-    (z : stdSimplex ℝ (Fin (n + 1))) :
+-    stdSimplex.map i.succAbove (stdSimplex.map j.succAbove z) =
+-      stdSimplex.map (i.succAbove j).succAbove (stdSimplex.map (j.predAbove i).succAbove z) := by
+-  rw [stdSimplex.map_comp_apply, stdSimplex.map_comp_apply]
+-  apply congrArg (fun a : Fin (n + 1) → Fin (n + 3) => stdSimplex.map a z)
++    (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++    Convexity.StdSimplex.coordinateMap i.succAbove (Convexity.StdSimplex.coordinateMap j.succAbove z) =
++      Convexity.StdSimplex.coordinateMap (i.succAbove j).succAbove (Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove z) := by
++  rw [Convexity.StdSimplex.coordinateMap_comp_apply, Convexity.StdSimplex.coordinateMap_comp_apply]
++  apply congrArg (fun a : Fin (n + 1) → Fin (n + 3) => Convexity.StdSimplex.coordinateMap a z)
+   funext k
+   exact (Fin.succAbove_succAbove_succAbove_predAbove i j k).symm
+ 
+ /-- A point in two distinct ordered faces comes from their actual common
+ double face, with the induced vertex orders on both sides. -/
+ theorem exists_stdSimplex_face_intersection (n : ℕ) (i : Fin (n + 3)) (j : Fin (n + 2))
+-    (z w : stdSimplex ℝ (Fin (n + 2)))
+-    (heq : stdSimplex.map i.succAbove z = stdSimplex.map (i.succAbove j).succAbove w) :
+-    ∃ u : stdSimplex ℝ (Fin (n + 1)),
+-      z = stdSimplex.map j.succAbove u ∧ w = stdSimplex.map (j.predAbove i).succAbove u := by
++    (z w : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)))
++    (heq : Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap (i.succAbove j).succAbove w) :
++    ∃ u : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)),
++      z = Convexity.StdSimplex.coordinateMap j.succAbove u ∧ w = Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove u := by
+   classical
+   have hzj : z j = 0 := by
+     rw [← stdSimplex_face_map_apply (n + 1) i z j]
+@@ -74,11 +76,11 @@
+     simp [Fin.succAbove_ne]
+   have hsum : ∑ k : Fin (n + 1), z (j.succAbove k) = 1 := by
+     have hs := Fin.sum_univ_succAbove (fun k => z k) j
+-    simpa only [stdSimplex.sum_eq_one, hzj, zero_add] using hs.symm
+-  let u : stdSimplex ℝ (Fin (n + 1)) :=
++    simpa only [Convexity.StdSimplex.coordinate_sum_eq_one, hzj, zero_add] using hs.symm
++  let u : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) :=
+     ⟨fun k => z (j.succAbove k), fun k => z.property.1 _, hsum⟩
+-  have hu : stdSimplex.map j.succAbove u = z := by
+-    apply stdSimplex.ext
++  have hu : Convexity.StdSimplex.coordinateMap j.succAbove u = z := by
++    apply Subtype.ext
+     funext k
+     rcases Fin.eq_self_or_eq_succAbove j k with hk | ⟨l, hk⟩
+     · rw [hk]
+@@ -87,24 +89,24 @@
+       simp [Fin.succAbove_ne]
+     · rw [hk]
+       exact stdSimplex_face_map_apply n j u l
+-  have hw : stdSimplex.map (i.succAbove j).succAbove
+-      (stdSimplex.map (j.predAbove i).succAbove u) =
+-        stdSimplex.map (i.succAbove j).succAbove w :=
++  have hw : Convexity.StdSimplex.coordinateMap (i.succAbove j).succAbove
++      (Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove u) =
++        Convexity.StdSimplex.coordinateMap (i.succAbove j).succAbove w :=
+     (stdSimplex_face_map_comp n i j u).symm.trans
+-      ((congrArg (stdSimplex.map i.succAbove) hu).trans heq)
++      ((congrArg (Convexity.StdSimplex.coordinateMap i.succAbove) hu).trans heq)
+   exact ⟨u, hu.symm, ((stdSimplex_ordered_face_map_injective (n + 1) (i.succAbove j)) hw).symm⟩
+ 
+ /-- Agreement on all double faces implies agreement on every actual overlap
+ of time-dependent face maps. -/
+ theorem stdSimplex_face_homotopies_agree_of_double_faces
+     (n : ℕ) {X : Type*} [TopologicalSpace X]
+-    (h : Fin (n + 3) → C(unitInterval × stdSimplex ℝ (Fin (n + 2)), X))
++    (h : Fin (n + 3) → C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), X))
+     (hdouble : ∀ (i : Fin (n + 3)) (j : Fin (n + 2)) (t : unitInterval)
+-      (u : stdSimplex ℝ (Fin (n + 1))),
+-      h i (t, stdSimplex.map j.succAbove u) =
+-        h (i.succAbove j) (t, stdSimplex.map (j.predAbove i).succAbove u)) :
+-    ∀ (i k : Fin (n + 3)) (z w : stdSimplex ℝ (Fin (n + 2))) (t : unitInterval),
+-      stdSimplex.map i.succAbove z = stdSimplex.map k.succAbove w → h i (t, z) = h k (t, w) := by
++      (u : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      h i (t, Convexity.StdSimplex.coordinateMap j.succAbove u) =
++        h (i.succAbove j) (t, Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove u)) :
++    ∀ (i k : Fin (n + 3)) (z w : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) (t : unitInterval),
++      Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap k.succAbove w → h i (t, z) = h k (t, w) := by
+   intro i k z w t heq
+   by_cases hik : i = k
+   · subst k
+@@ -119,9 +121,9 @@
+ time-dependent maps always satisfy the overlap equations. -/
+ theorem stdSimplex_interval_face_homotopies_agree
+     {X : Type*} [TopologicalSpace X]
+-    (h : Fin 2 → C(unitInterval × stdSimplex ℝ (Fin 1), X)) :
+-    ∀ (i j : Fin 2) (z w : stdSimplex ℝ (Fin 1)) (t : unitInterval),
+-      stdSimplex.map i.succAbove z = stdSimplex.map j.succAbove w → h i (t, z) = h j (t, w) := by
++    (h : Fin 2 → C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin 1), X)) :
++    ∀ (i j : Fin 2) (z w : Convexity.StdSimplex.coordinateSet ℝ (Fin 1)) (t : unitInterval),
++      Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap j.succAbove w → h i (t, z) = h j (t, w) := by
+   intro i j z w t heq
+   by_cases hij : i = j
+   · subst j
+@@ -129,39 +131,39 @@
+     cases hzw
+     rfl
+   · obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq hij
+-    have hleft : stdSimplex.map i.succAbove z i = 0 := by
++    have hleft : Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
+       change FunOnFinite.linearMap ℝ ℝ i.succAbove z i = 0
+       rw [FunOnFinite.linearMap_apply_apply]
+       simp [Fin.succAbove_ne]
+-    have hright : stdSimplex.map j.succAbove w i = 1 := by
++    have hright : Convexity.StdSimplex.coordinateMap j.succAbove w i = 1 := by
+       rw [← hk, stdSimplex_face_map_apply]
+-      exact stdSimplex.eq_one_of_unique w k
++      exact Convexity.StdSimplex.coordinate_eq_one_of_unique w k
+     exact (zero_ne_one (hleft.symm.trans
+-      ((congrArg (fun y : stdSimplex ℝ (Fin 2) => y i) heq).trans hright))).elim
++      ((congrArg (fun y : Convexity.StdSimplex.coordinateSet ℝ (Fin 2) => y i) heq).trans hright))).elim
+ 
+ /-- The ordered double-face identity holds for the actual singular simplices. -/
+ theorem singularSimplex_double_face (X : TopCat.{w}) (n : ℕ)
+     (s : (TopCat.toSSet.obj X) _⦋n + 2⦌) (i : Fin (n + 3)) (j : Fin (n + 2)) :
+     (TopCat.toSSet.obj X).δ j ((TopCat.toSSet.obj X).δ i s) =
+       (TopCat.toSSet.obj X).δ (j.predAbove i) ((TopCat.toSSet.obj X).δ (i.succAbove j) s) := by
+-  apply (X.toSSetObjEquiv _).injective
++  apply (X.legacyToSSetObjEquiv _).injective
+   ext z
+-  simp only [TopCat.toSSetObjEquiv_δ_apply]
+-  exact congrArg (X.toSSetObjEquiv _ s) (stdSimplex_face_map_comp n i j z)
++  simp only [TopCat.legacyToSSetObjEquiv_δ_apply]
++  exact congrArg (X.legacyToSSetObjEquiv _ s) (stdSimplex_face_map_comp n i j z)
+ 
+ /-- Every prescribed simplex boundary homotopy extends over the simplex,
+ including the empty boundary in dimension zero. -/
+ theorem exists_stdSimplex_boundary_homotopy_extension (n : ℕ) {X : Type*} [TopologicalSpace X]
+-    (f : C(stdSimplex ℝ (Fin (n + 1)), X))
+-    (h : C(unitInterval × {y : stdSimplex ℝ (Fin (n + 1)) // ∃ i, y i = 0}, X))
+-    (h0 : ∀ z : {y : stdSimplex ℝ (Fin (n + 1)) // ∃ i, y i = 0}, h (0, z) = f z) :
+-    ∃ F : C(unitInterval × stdSimplex ℝ (Fin (n + 1)), X),
++    (f : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), X))
++    (h : C(unitInterval × {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) // ∃ i, y i = 0}, X))
++    (h0 : ∀ z : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) // ∃ i, y i = 0}, h (0, z) = f z) :
++    ∃ F : C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), X),
+       (∀ z, F (0, z) = f z) ∧
+-        ∀ (t : unitInterval) (z : {y : stdSimplex ℝ (Fin (n + 1)) // ∃ i, y i = 0}),
++        ∀ (t : unitInterval) (z : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) // ∃ i, y i = 0}),
+           F (t, z) = h (t, z) := by
+   obtain ⟨e, he⟩ := exists_stdSimplex_cube_pair_homeomorph n
+   let b : C(Cube.boundary (Fin n),
+-      {y : stdSimplex ℝ (Fin (n + 1)) // ∃ i, y i = 0}) := {
++      {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) // ∃ i, y i = 0}) := {
+     toFun := fun z => ⟨e.symm z, (he _).mpr (by simpa only [e.apply_symm_apply] using z.property)⟩
+     continuous_toFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+   }
+@@ -169,7 +171,7 @@
+   let h' : C(unitInterval × Cube.boundary (Fin n), X) :=
+     h.comp ⟨fun z => (z.1, b z.2), continuous_fst.prodMk (b.continuous.comp continuous_snd)⟩
+   obtain ⟨G, hG0, hGB⟩ := exists_cube_homotopy_extension f' h' (fun z => h0 (b z))
+-  let F : C(unitInterval × stdSimplex ℝ (Fin (n + 1)), X) :=
++  let F : C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), X) :=
+     G.comp ⟨fun z => (z.1, e z.2), continuous_fst.prodMk (e.continuous.comp continuous_snd)⟩
+   refine ⟨F, fun z => (hG0 (e z)).trans (congrArg f (e.symm_apply_apply z)), fun t z => ?_⟩
+   have hz : e z.val ∈ Cube.boundary (Fin n) := (he _).mp z.property
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/SimplexCompression.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/SimplexCompression.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexCoherence
+ import PoincareLib.Topology.Homotopy.Cube.CubePrescribedNullhomotopy
+ import PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularCycles
+@@ -30,24 +31,24 @@
+ theorem exists_coherent_singularSimplex_boundary_nullhomotopy
+     (X : TopCat.{w}) (x : X) (N : ℕ)
+     (H : ∀ (k : ℕ) (_hk : k ≤ N) (s : (TopCat.toSSet.obj X) _⦋k⦌),
+-      (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
++      (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
+     (hcoh : ∀ (k : ℕ) (hk : k + 1 ≤ N)
+       (s : (TopCat.toSSet.obj X) _⦋k + 1⦌) (i : Fin (k + 2))
+-      (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
+-      H (k + 1) hk s (t, stdSimplex.map i.succAbove z) =
++      (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
++      H (k + 1) hk s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+         H k (Nat.le_trans (Nat.le_succ k) hk) ((TopCat.toSSet.obj X).δ i s) (t, z))
+     (s : (TopCat.toSSet.obj X) _⦋N + 1⦌) :
+-    ∃ hb : C(unitInterval × {y : stdSimplex ℝ (Fin (N + 2)) // ∃ i, y i = 0}, X),
+-      (∀ y, hb (0, y) = X.toSSetObjEquiv _ s y.val) ∧
++    ∃ hb : C(unitInterval × {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 2)) // ∃ i, y i = 0}, X),
++      (∀ y, hb (0, y) = X.legacyToSSetObjEquiv _ s y.val) ∧
+       (∀ y, hb (1, y) = x) ∧
+-      ∀ (i : Fin (N + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (N + 1)))
+-        (y : {y : stdSimplex ℝ (Fin (N + 2)) // ∃ i, y i = 0}),
+-        y.val = stdSimplex.map i.succAbove z →
++      ∀ (i : Fin (N + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 1)))
++        (y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 2)) // ∃ i, y i = 0}),
++        y.val = Convexity.StdSimplex.coordinateMap i.succAbove z →
+           hb (t, y) = H N (Nat.le_refl N) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+-  let h (i : Fin (N + 2)) : C(unitInterval × stdSimplex ℝ (Fin (N + 1)), X) :=
++  let h (i : Fin (N + 2)) : C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 1)), X) :=
+     (H N (Nat.le_refl N) ((TopCat.toSSet.obj X).δ i s)).toContinuousMap
+   have hcompat : ∀ i j z w t,
+-      stdSimplex.map i.succAbove z = stdSimplex.map j.succAbove w →
++      Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap j.succAbove w →
+         h i (t, z) = h j (t, w) := by
+     cases N with
+     | zero => exact stdSimplex_interval_face_homotopies_agree h
+@@ -55,9 +56,9 @@
+       apply stdSimplex_face_homotopies_agree_of_double_faces n h
+       intro i j t z
+       change H (n + 1) _ ((TopCat.toSSet.obj X).δ i s)
+-          (t, stdSimplex.map j.succAbove z) =
++          (t, Convexity.StdSimplex.coordinateMap j.succAbove z) =
+         H (n + 1) _ ((TopCat.toSSet.obj X).δ (i.succAbove j) s)
+-          (t, stdSimplex.map (j.predAbove i).succAbove z)
++          (t, Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove z)
+       rw [hcoh n (Nat.le_refl _), hcoh n (Nat.le_refl _), singularSimplex_double_face]
+   obtain ⟨q, hq, hqface⟩ := exists_stdSimplex_boundary_face_quotient N
+   obtain ⟨hb, htrace, _⟩ :=
+@@ -67,8 +68,8 @@
+     obtain ⟨⟨i, z⟩, rfl⟩ := hq.surjective y
+     rw [htrace]
+     change H N _ ((TopCat.toSSet.obj X).δ i s) (0, z) =
+-      X.toSSetObjEquiv _ s (q ⟨i, z⟩).val
+-    rw [ContinuousMap.Homotopy.apply_zero, TopCat.toSSetObjEquiv_δ_apply, hqface]
++      X.legacyToSSetObjEquiv _ s (q ⟨i, z⟩).val
++    rw [ContinuousMap.Homotopy.apply_zero, TopCat.legacyToSSetObjEquiv_δ_apply, hqface]
+   · intro y
+     obtain ⟨⟨i, z⟩, rfl⟩ := hq.surjective y
+     exact (htrace 1 i z).trans ((H N _ ((TopCat.toSSet.obj X).δ i s)).apply_one z)
+@@ -83,24 +84,24 @@
+     (X : TopCat.{w}) [PathConnectedSpace X] (x : X) (N : ℕ)
+     (hpi : ∀ (k : ℕ), 1 ≤ k → k ≤ N → Subsingleton (HomotopyGroup.Pi k X x)) :
+     ∃ H : ∀ (k : ℕ) (_hk : k ≤ N) (s : (TopCat.toSSet.obj X) _⦋k⦌),
+-      (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
++      (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
+       ∀ (k : ℕ) (hk : k + 1 ≤ N)
+         (s : (TopCat.toSSet.obj X) _⦋k + 1⦌) (i : Fin (k + 2))
+-        (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
+-        H (k + 1) hk s (t, stdSimplex.map i.succAbove z) =
++        (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
++        H (k + 1) hk s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           H k (Nat.le_trans (Nat.le_succ k) hk) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+   classical
+   induction N with
+   | zero =>
+     have H0 (s : (TopCat.toSSet.obj X) _⦋0⦌) :
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) := by
+-      let z0 : stdSimplex ℝ (Fin 1) := default
+-      let p := PathConnectedSpace.somePath (X.toSSetObjEquiv _ s z0) x
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) := by
++      let z0 : Convexity.StdSimplex.coordinateSet ℝ (Fin 1) := default
++      let p := PathConnectedSpace.somePath (X.legacyToSSetObjEquiv _ s z0) x
+       exact {
+         toFun := fun u => p u.1
+         continuous_toFun := p.continuous.comp continuous_fst
+         map_zero_left := fun z => p.source.trans
+-          (congrArg (X.toSSetObjEquiv _ s) (Subsingleton.elim z0 z))
++          (congrArg (X.legacyToSSetObjEquiv _ s) (Subsingleton.elim z0 z))
+         map_one_left := fun _ => p.target
+       }
+     refine ⟨?_, ?_⟩
+@@ -113,27 +114,27 @@
+   | succ N ih =>
+     obtain ⟨H, hcoh⟩ := ih (fun k hk hkN => hpi k hk (Nat.le_trans hkN (Nat.le_succ N)))
+     have hext (s : (TopCat.toSSet.obj X) _⦋N + 1⦌) :
+-        ∃ G : (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
+-          ∀ (i : Fin (N + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (N + 1))),
+-            G (t, stdSimplex.map i.succAbove z) =
++        ∃ G : (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
++          ∀ (i : Fin (N + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 1))),
++            G (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+               H N (Nat.le_refl N) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+       obtain ⟨hb, hb0, hb1, hbf⟩ :=
+         exists_coherent_singularSimplex_boundary_nullhomotopy X x N H hcoh s
+       obtain ⟨G, hG⟩ := exists_stdSimplex_nullhomotopy_with_prescribed_boundary N x
+         (hpi (N + 1) (Nat.succ_le_succ (Nat.zero_le N)) (Nat.le_refl _))
+-        (X.toSSetObjEquiv _ s) hb hb0 hb1
++        (X.legacyToSSetObjEquiv _ s) hb hb0 hb1
+       refine ⟨G, fun i t z => ?_⟩
+-      have hz : stdSimplex.map i.succAbove z i = 0 := by
+-        have hz' : stdSimplex.map i.succAbove z ∈
+-            range (stdSimplex.map (S := ℝ) i.succAbove) := mem_range_self z
++      have hz : Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
++        have hz' : Convexity.StdSimplex.coordinateMap i.succAbove z ∈
++            range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := mem_range_self z
+         rw [stdSimplex_face_map_range] at hz'
+         exact hz'
+-      let y : {y : stdSimplex ℝ (Fin (N + 2)) // ∃ i, y i = 0} :=
+-        ⟨stdSimplex.map i.succAbove z, i, hz⟩
++      let y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 2)) // ∃ i, y i = 0} :=
++        ⟨Convexity.StdSimplex.coordinateMap i.succAbove z, i, hz⟩
+       exact (hG t y).trans (hbf i t z y rfl)
+     choose G hG using hext
+     let K (k : ℕ) (hk : k ≤ N + 1) (s : (TopCat.toSSet.obj X) _⦋k⦌) :
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) :=
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) :=
+       if hkN : k ≤ N then H k hkN s else by
+         have heq : k = N + 1 := by omega
+         subst k
+@@ -142,10 +143,10 @@
+     intro k hk s i t z
+     by_cases hkN : k + 1 ≤ N
+     · have hk' : k ≤ N := Nat.le_trans (Nat.le_succ k) hkN
+-      simpa only [K, dif_pos hkN, dif_pos hk'] using hcoh k hkN s i t z
++      simpa only [K, dite_eq_left hkN, dite_eq_left hk'] using hcoh k hkN s i t z
+     · have hk' : k = N := by omega
+       subst k
+-      simpa only [K, dif_neg (Nat.not_succ_le_self N), dif_pos (Nat.le_refl N)] using hG s i t z
++      simpa only [K, dite_eq_right (Nat.not_succ_le_self N), dite_eq_left (Nat.le_refl N)] using hG s i t z
+ 
+ /-- Vanishing through degree `n` straightens every singular `(n + 1)`-simplex
+ to one with constant faces, retaining coherent lower-dimensional traces. -/
+@@ -153,61 +154,61 @@
+     (X : TopCat.{w}) [PathConnectedSpace X] (x : X) (n : ℕ)
+     (hpi : ∀ (k : ℕ), 1 ≤ k → k ≤ n → Subsingleton (HomotopyGroup.Pi k X x)) :
+     ∃ (K : ∀ (k : ℕ) (_hk : k ≤ n) (s : (TopCat.toSSet.obj X) _⦋k⦌),
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
+       (r : (TopCat.toSSet.obj X) _⦋n + 1⦌ → (TopCat.toSSet.obj X) _⦋n + 1⦌)
+-      (H : ∀ s, (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ (r s))),
++      (H : ∀ s, (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ (r s))),
+       (∀ (k : ℕ) (hk : k + 1 ≤ n)
+         (s : (TopCat.toSSet.obj X) _⦋k + 1⦌) (i : Fin (k + 2))
+-        (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
+-        K (k + 1) hk s (t, stdSimplex.map i.succAbove z) =
++        (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
++        K (k + 1) hk s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           K k (Nat.le_trans (Nat.le_succ k) hk) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+       (∀ s (i : Fin (n + 2)),
+         (TopCat.toSSet.obj X).δ i (r s) = singularConstantSimplex X n x) ∧
+-      ∀ s (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-        H s (t, stdSimplex.map i.succAbove z) =
++      ∀ s (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++        H s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+   classical
+   obtain ⟨K, hcoh⟩ := exists_coherent_singularSimplex_nullhomotopies X x n hpi
+   have hext (s : (TopCat.toSSet.obj X) _⦋n + 1⦌) :
+       ∃ (r : (TopCat.toSSet.obj X) _⦋n + 1⦌)
+-        (H : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r)),
++        (H : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r)),
+         (∀ i : Fin (n + 2), (TopCat.toSSet.obj X).δ i r = singularConstantSimplex X n x) ∧
+-        ∀ (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-          H (t, stdSimplex.map i.succAbove z) =
++        ∀ (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++          H (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+             K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+     obtain ⟨hb, hb0, _hb1, hbf⟩ :=
+       exists_coherent_singularSimplex_boundary_nullhomotopy X x n K hcoh s
+     obtain ⟨F, hF0, hFB⟩ :=
+-      exists_stdSimplex_boundary_homotopy_extension (n + 1) (X.toSSetObjEquiv _ s) hb hb0
+-    let f1 : C(stdSimplex ℝ (Fin (n + 2)), X) :=
++      exists_stdSimplex_boundary_homotopy_extension (n + 1) (X.legacyToSSetObjEquiv _ s) hb hb0
++    let f1 : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), X) :=
+       ⟨fun z => F (1, z), F.continuous.comp (continuous_const.prodMk continuous_id)⟩
+     let r : (TopCat.toSSet.obj X) _⦋n + 1⦌ :=
+-      (X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌)).symm f1
+-    have hr : X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌) r = f1 :=
+-      (X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌)).apply_symm_apply f1
+-    let H : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r) := {
++      (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌)).symm f1
++    have hr : X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌) r = f1 :=
++      (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌)).apply_symm_apply f1
++    let H : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r) := {
+       toContinuousMap := F
+       map_zero_left := hF0
+       map_one_left := fun z => (DFunLike.congr_fun hr z).symm
+     }
+-    have htrace (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))) :
+-        H (t, stdSimplex.map i.succAbove z) =
++    have htrace (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++        H (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+-      have hz : stdSimplex.map i.succAbove z i = 0 := by
+-        have hz' : stdSimplex.map i.succAbove z ∈
+-            range (stdSimplex.map (S := ℝ) i.succAbove) := mem_range_self z
++      have hz : Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
++        have hz' : Convexity.StdSimplex.coordinateMap i.succAbove z ∈
++            range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := mem_range_self z
+         rw [stdSimplex_face_map_range] at hz'
+         exact hz'
+-      let y : {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0} :=
+-        ⟨stdSimplex.map i.succAbove z, i, hz⟩
++      let y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0} :=
++        ⟨Convexity.StdSimplex.coordinateMap i.succAbove z, i, hz⟩
+       exact (hFB t y).trans (hbf i t z y rfl)
+     refine ⟨r, H, ?_, htrace⟩
+     intro i
+-    apply (X.toSSetObjEquiv _).injective
++    apply (X.legacyToSSetObjEquiv _).injective
+     ext z
+-    simp only [TopCat.toSSetObjEquiv_δ_apply, singularConstantSimplex,
++    simp only [TopCat.legacyToSSetObjEquiv_δ_apply, singularConstantSimplex,
+       Equiv.apply_symm_apply, ContinuousMap.const_apply]
+-    exact (H.apply_one (stdSimplex.map i.succAbove z)).symm.trans
++    exact (H.apply_one (Convexity.StdSimplex.coordinateMap i.succAbove z)).symm.trans
+       ((htrace i 1 z).trans ((K n _ ((TopCat.toSSet.obj X).δ i s)).apply_one z))
+   choose r H hr htrace using hext
+   exact ⟨K, r, H, hcoh, hr, htrace⟩
+@@ -218,25 +219,25 @@
+     (X : TopCat.{w}) [PathConnectedSpace X] (x : X) (N : ℕ)
+     (hpi : ∀ (k : ℕ), 1 ≤ k → k ≤ N → Subsingleton (HomotopyGroup.Pi k X x)) :
+     ∃ H : ∀ (k : ℕ) (_hk : k ≤ N) (s : (TopCat.toSSet.obj X) _⦋k⦌),
+-      (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
++      (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
+       (∀ (k : ℕ) (hk : k + 1 ≤ N)
+         (s : (TopCat.toSSet.obj X) _⦋k + 1⦌) (i : Fin (k + 2))
+-        (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
+-        H (k + 1) hk s (t, stdSimplex.map i.succAbove z) =
++        (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
++        H (k + 1) hk s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           H k (Nat.le_trans (Nat.le_succ k) hk) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+-      ∀ (k : ℕ) (hk : k ≤ N) (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
++      ∀ (k : ℕ) (hk : k ≤ N) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
+         H k hk (singularConstantSimplex X k x) (t, z) = x := by
+   classical
+   induction N with
+   | zero =>
+     obtain ⟨H, _hcoh⟩ := exists_coherent_singularSimplex_nullhomotopies X x 0 hpi
+     have hzero (s : (TopCat.toSSet.obj X) _⦋0⦌) :
+-        ∃ G : (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
++        ∃ G : (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
+           s = singularConstantSimplex X 0 x →
+-            ∀ (t : unitInterval) (z : stdSimplex ℝ (Fin 1)), G (t, z) = x := by
++            ∀ (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin 1)), G (t, z) = x := by
+       by_cases hs : s = singularConstantSimplex X 0 x
+       · subst s
+-        let G : (X.toSSetObjEquiv _ (singularConstantSimplex X 0 x)).Homotopy
++        let G : (X.legacyToSSetObjEquiv _ (singularConstantSimplex X 0 x)).Homotopy
+             (ContinuousMap.const _ x) :=
+           (ContinuousMap.Homotopy.refl (ContinuousMap.const _ x)).cast
+             (by simp only [singularConstantSimplex, Equiv.apply_symm_apply]) rfl
+@@ -244,7 +245,7 @@
+       · exact ⟨H 0 (Nat.le_refl 0) s, fun hs' => (hs hs').elim⟩
+     choose H0 hH0 using hzero
+     let K (k : ℕ) (hk : k ≤ 0) (s : (TopCat.toSSet.obj X) _⦋k⦌) :
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) := by
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) := by
+       have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
+       subst k
+       exact H0 s
+@@ -259,15 +260,15 @@
+     obtain ⟨H, hcoh, hconst⟩ :=
+       ih (fun k hk hkN => hpi k hk (Nat.le_trans hkN (Nat.le_succ N)))
+     have hext (s : (TopCat.toSSet.obj X) _⦋N + 1⦌) :
+-        ∃ G : (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
+-          (∀ (i : Fin (N + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (N + 1))),
+-            G (t, stdSimplex.map i.succAbove z) =
++        ∃ G : (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x),
++          (∀ (i : Fin (N + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 1))),
++            G (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+               H N (Nat.le_refl N) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+           (s = singularConstantSimplex X (N + 1) x →
+-            ∀ (t : unitInterval) (z : stdSimplex ℝ (Fin (N + 2))), G (t, z) = x) := by
++            ∀ (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 2))), G (t, z) = x) := by
+       by_cases hs : s = singularConstantSimplex X (N + 1) x
+       · subst s
+-        let G : (X.toSSetObjEquiv _ (singularConstantSimplex X (N + 1) x)).Homotopy
++        let G : (X.legacyToSSetObjEquiv _ (singularConstantSimplex X (N + 1) x)).Homotopy
+             (ContinuousMap.const _ x) :=
+           (ContinuousMap.Homotopy.refl (ContinuousMap.const _ x)).cast
+             (by simp only [singularConstantSimplex, Equiv.apply_symm_apply]) rfl
+@@ -280,20 +281,20 @@
+           exists_coherent_singularSimplex_boundary_nullhomotopy X x N H hcoh s
+         obtain ⟨G, hG⟩ := exists_stdSimplex_nullhomotopy_with_prescribed_boundary N x
+           (hpi (N + 1) (Nat.succ_le_succ (Nat.zero_le N)) (Nat.le_refl _))
+-          (X.toSSetObjEquiv _ s) hb hb0 hb1
++          (X.legacyToSSetObjEquiv _ s) hb hb0 hb1
+         refine ⟨G, ?_, fun hs' => (hs hs').elim⟩
+         intro i t z
+-        have hz : stdSimplex.map i.succAbove z i = 0 := by
+-          have hz' : stdSimplex.map i.succAbove z ∈
+-              range (stdSimplex.map (S := ℝ) i.succAbove) := mem_range_self z
++        have hz : Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
++          have hz' : Convexity.StdSimplex.coordinateMap i.succAbove z ∈
++              range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := mem_range_self z
+           rw [stdSimplex_face_map_range] at hz'
+           exact hz'
+-        let y : {y : stdSimplex ℝ (Fin (N + 2)) // ∃ i, y i = 0} :=
+-          ⟨stdSimplex.map i.succAbove z, i, hz⟩
++        let y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (N + 2)) // ∃ i, y i = 0} :=
++          ⟨Convexity.StdSimplex.coordinateMap i.succAbove z, i, hz⟩
+         exact (hG t y).trans (hbf i t z y rfl)
+     choose G hG hGconst using hext
+     let K (k : ℕ) (hk : k ≤ N + 1) (s : (TopCat.toSSet.obj X) _⦋k⦌) :
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) :=
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x) :=
+       if hkN : k ≤ N then H k hkN s else by
+         have heq : k = N + 1 := by omega
+         subst k
+@@ -302,17 +303,17 @@
+     · intro k hk s i t z
+       by_cases hkN : k + 1 ≤ N
+       · have hk' : k ≤ N := Nat.le_trans (Nat.le_succ k) hkN
+-        simpa only [K, dif_pos hkN, dif_pos hk'] using hcoh k hkN s i t z
++        simpa only [K, dite_eq_left hkN, dite_eq_left hk'] using hcoh k hkN s i t z
+       · have hk' : k = N := by omega
+         subst k
+-        simpa only [K, dif_neg (Nat.not_succ_le_self N), dif_pos (Nat.le_refl N)] using
++        simpa only [K, dite_eq_right (Nat.not_succ_le_self N), dite_eq_left (Nat.le_refl N)] using
+           hG s i t z
+     · intro k hk t z
+       by_cases hkN : k ≤ N
+-      · simpa only [K, dif_pos hkN] using hconst k hkN t z
++      · simpa only [K, dite_eq_left hkN] using hconst k hkN t z
+       · have hk' : k = N + 1 := by omega
+         subst k
+-        simpa only [K, dif_neg (Nat.not_succ_le_self N)] using
++        simpa only [K, dite_eq_right (Nat.not_succ_le_self N)] using
+           hGconst (singularConstantSimplex X (N + 1) x) rfl t z
+ 
+ /-- Straightening can fix every simplex whose faces are already constant,
+@@ -321,82 +322,82 @@
+     (X : TopCat.{w}) [PathConnectedSpace X] (x : X) (n : ℕ)
+     (hpi : ∀ (k : ℕ), 1 ≤ k → k ≤ n → Subsingleton (HomotopyGroup.Pi k X x)) :
+     ∃ (K : ∀ (k : ℕ) (_hk : k ≤ n) (s : (TopCat.toSSet.obj X) _⦋k⦌),
+-        (X.toSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
++        (X.legacyToSSetObjEquiv _ s).Homotopy (ContinuousMap.const _ x))
+       (r : (TopCat.toSSet.obj X) _⦋n + 1⦌ → (TopCat.toSSet.obj X) _⦋n + 1⦌)
+-      (H : ∀ s, (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ (r s))),
++      (H : ∀ s, (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ (r s))),
+       (∀ (k : ℕ) (hk : k + 1 ≤ n)
+         (s : (TopCat.toSSet.obj X) _⦋k + 1⦌) (i : Fin (k + 2))
+-        (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
+-        K (k + 1) hk s (t, stdSimplex.map i.succAbove z) =
++        (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
++        K (k + 1) hk s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           K k (Nat.le_trans (Nat.le_succ k) hk) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+-      (∀ (k : ℕ) (hk : k ≤ n) (t : unitInterval) (z : stdSimplex ℝ (Fin (k + 1))),
++      (∀ (k : ℕ) (hk : k ≤ n) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (k + 1))),
+         K k hk (singularConstantSimplex X k x) (t, z) = x) ∧
+       (∀ s (i : Fin (n + 2)),
+         (TopCat.toSSet.obj X).δ i (r s) = singularConstantSimplex X n x) ∧
+-      (∀ s (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-        H s (t, stdSimplex.map i.succAbove z) =
++      (∀ s (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++        H s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+           K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+       ∀ s, (∀ i : Fin (n + 2),
+         (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x) →
+-          r s = s ∧ ∀ (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 2))),
+-            H s (t, z) = X.toSSetObjEquiv _ s z := by
++          r s = s ∧ ∀ (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))),
++            H s (t, z) = X.legacyToSSetObjEquiv _ s z := by
+   classical
+   obtain ⟨K, hcoh, hconst⟩ :=
+     exists_normalized_coherent_singularSimplex_nullhomotopies X x n hpi
+   have hext (s : (TopCat.toSSet.obj X) _⦋n + 1⦌) :
+       ∃ (r : (TopCat.toSSet.obj X) _⦋n + 1⦌)
+-        (H : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r)),
++        (H : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r)),
+         (∀ i : Fin (n + 2), (TopCat.toSSet.obj X).δ i r = singularConstantSimplex X n x) ∧
+-        (∀ (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-          H (t, stdSimplex.map i.succAbove z) =
++        (∀ (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++          H (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+             K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z)) ∧
+         ((∀ i : Fin (n + 2), (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x) →
+-          r = s ∧ ∀ (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 2))),
+-            H (t, z) = X.toSSetObjEquiv _ s z) := by
++          r = s ∧ ∀ (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))),
++            H (t, z) = X.legacyToSSetObjEquiv _ s z) := by
+     by_cases hs : ∀ i : Fin (n + 2),
+         (TopCat.toSSet.obj X).δ i s = singularConstantSimplex X n x
+-    · refine ⟨s, ContinuousMap.Homotopy.refl (X.toSSetObjEquiv _ s), hs, ?_,
++    · refine ⟨s, ContinuousMap.Homotopy.refl (X.legacyToSSetObjEquiv _ s), hs, ?_,
+         fun _ => ⟨rfl, fun _ _ => rfl⟩⟩
+       intro i t z
+-      change X.toSSetObjEquiv _ s (stdSimplex.map i.succAbove z) =
++      change X.legacyToSSetObjEquiv _ s (Convexity.StdSimplex.coordinateMap i.succAbove z) =
+         K n _ ((TopCat.toSSet.obj X).δ i s) (t, z)
+       rw [hs, hconst]
+-      have h := congrArg (fun u => X.toSSetObjEquiv (Opposite.op ⦋n⦌) u z) (hs i)
+-      simpa only [TopCat.toSSetObjEquiv_δ_apply, singularConstantSimplex,
++      have h := congrArg (fun u => X.legacyToSSetObjEquiv (Opposite.op ⦋n⦌) u z) (hs i)
++      simpa only [TopCat.legacyToSSetObjEquiv_δ_apply, singularConstantSimplex,
+         Equiv.apply_symm_apply, ContinuousMap.const_apply] using h
+     · obtain ⟨hb, hb0, _hb1, hbf⟩ :=
+         exists_coherent_singularSimplex_boundary_nullhomotopy X x n K hcoh s
+       obtain ⟨F, hF0, hFB⟩ :=
+-        exists_stdSimplex_boundary_homotopy_extension (n + 1) (X.toSSetObjEquiv _ s) hb hb0
+-      let f1 : C(stdSimplex ℝ (Fin (n + 2)), X) :=
++        exists_stdSimplex_boundary_homotopy_extension (n + 1) (X.legacyToSSetObjEquiv _ s) hb hb0
++      let f1 : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), X) :=
+         ⟨fun z => F (1, z), F.continuous.comp (continuous_const.prodMk continuous_id)⟩
+       let r : (TopCat.toSSet.obj X) _⦋n + 1⦌ :=
+-        (X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌)).symm f1
+-      have hr : X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌) r = f1 :=
+-        (X.toSSetObjEquiv (Opposite.op ⦋n + 1⦌)).apply_symm_apply f1
+-      let H : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r) := {
++        (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌)).symm f1
++      have hr : X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌) r = f1 :=
++        (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 1⦌)).apply_symm_apply f1
++      let H : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r) := {
+         toContinuousMap := F
+         map_zero_left := hF0
+         map_one_left := fun z => (DFunLike.congr_fun hr z).symm
+       }
+-      have htrace (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))) :
+-          H (t, stdSimplex.map i.succAbove z) =
++      have htrace (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
++          H (t, Convexity.StdSimplex.coordinateMap i.succAbove z) =
+             K n (Nat.le_refl n) ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+-        have hz : stdSimplex.map i.succAbove z i = 0 := by
+-          have hz' : stdSimplex.map i.succAbove z ∈
+-              range (stdSimplex.map (S := ℝ) i.succAbove) := mem_range_self z
++        have hz : Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
++          have hz' : Convexity.StdSimplex.coordinateMap i.succAbove z ∈
++              range (Convexity.StdSimplex.coordinateMap (S := ℝ) i.succAbove) := mem_range_self z
+           rw [stdSimplex_face_map_range] at hz'
+           exact hz'
+-        let y : {y : stdSimplex ℝ (Fin (n + 2)) // ∃ i, y i = 0} :=
+-          ⟨stdSimplex.map i.succAbove z, i, hz⟩
++        let y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) // ∃ i, y i = 0} :=
++          ⟨Convexity.StdSimplex.coordinateMap i.succAbove z, i, hz⟩
+         exact (hFB t y).trans (hbf i t z y rfl)
+       refine ⟨r, H, ?_, htrace, fun hs' => (hs hs').elim⟩
+       intro i
+-      apply (X.toSSetObjEquiv _).injective
++      apply (X.legacyToSSetObjEquiv _).injective
+       ext z
+-      simp only [TopCat.toSSetObjEquiv_δ_apply, singularConstantSimplex,
++      simp only [TopCat.legacyToSSetObjEquiv_δ_apply, singularConstantSimplex,
+         Equiv.apply_symm_apply, ContinuousMap.const_apply]
+-      exact (H.apply_one (stdSimplex.map i.succAbove z)).symm.trans
++      exact (H.apply_one (Convexity.StdSimplex.coordinateMap i.succAbove z)).symm.trans
+         ((htrace i 1 z).trans ((K n _ ((TopCat.toSSet.obj X).δ i s)).apply_one z))
+   choose r H hr htrace hfix using hext
+   exact ⟨K, r, H, hcoh, hconst, hr, htrace, hfix⟩
+@@ -406,61 +407,61 @@
+ theorem exists_singularSimplex_straightening_extension
+     (X : TopCat.{w}) (n : ℕ)
+     (r : (TopCat.toSSet.obj X) _⦋n + 1⦌ → (TopCat.toSSet.obj X) _⦋n + 1⦌)
+-    (H : ∀ s, (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ (r s)))
+-    (K : (TopCat.toSSet.obj X) _⦋n⦌ → C(unitInterval × stdSimplex ℝ (Fin (n + 1)), X))
+-    (htrace : ∀ s (i : Fin (n + 2)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 1))),
+-      H s (t, stdSimplex.map i.succAbove z) = K ((TopCat.toSSet.obj X).δ i s) (t, z))
++    (H : ∀ s, (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ (r s)))
++    (K : (TopCat.toSSet.obj X) _⦋n⦌ → C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)), X))
++    (htrace : ∀ s (i : Fin (n + 2)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))),
++      H s (t, Convexity.StdSimplex.coordinateMap i.succAbove z) = K ((TopCat.toSSet.obj X).δ i s) (t, z))
+     (s : (TopCat.toSSet.obj X) _⦋n + 2⦌) :
+     ∃ (r' : (TopCat.toSSet.obj X) _⦋n + 2⦌)
+-      (F : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r')),
++      (F : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r')),
+       (∀ i : Fin (n + 3), (TopCat.toSSet.obj X).δ i r' = r ((TopCat.toSSet.obj X).δ i s)) ∧
+-      ∀ (i : Fin (n + 3)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 2))),
+-        F (t, stdSimplex.map i.succAbove z) = H ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+-  let h (i : Fin (n + 3)) : C(unitInterval × stdSimplex ℝ (Fin (n + 2)), X) :=
++      ∀ (i : Fin (n + 3)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))),
++        F (t, Convexity.StdSimplex.coordinateMap i.succAbove z) = H ((TopCat.toSSet.obj X).δ i s) (t, z) := by
++  let h (i : Fin (n + 3)) : C(unitInterval × Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)), X) :=
+     (H ((TopCat.toSSet.obj X).δ i s)).toContinuousMap
+   have hcompat : ∀ i j z w t,
+-      stdSimplex.map i.succAbove z = stdSimplex.map j.succAbove w →
++      Convexity.StdSimplex.coordinateMap i.succAbove z = Convexity.StdSimplex.coordinateMap j.succAbove w →
+         h i (t, z) = h j (t, w) := by
+     apply stdSimplex_face_homotopies_agree_of_double_faces n h
+     intro i j t z
+-    change H ((TopCat.toSSet.obj X).δ i s) (t, stdSimplex.map j.succAbove z) =
++    change H ((TopCat.toSSet.obj X).δ i s) (t, Convexity.StdSimplex.coordinateMap j.succAbove z) =
+       H ((TopCat.toSSet.obj X).δ (i.succAbove j) s)
+-        (t, stdSimplex.map (j.predAbove i).succAbove z)
++        (t, Convexity.StdSimplex.coordinateMap (j.predAbove i).succAbove z)
+     rw [htrace, htrace, singularSimplex_double_face]
+   obtain ⟨q, hq, hqface⟩ := exists_stdSimplex_boundary_face_quotient (n + 1)
+   obtain ⟨hb, hbf, _hunique⟩ :=
+     existsUnique_stdSimplex_boundary_face_homotopy (n + 1) q hq hqface h hcompat
+-  have hb0 (y : {y : stdSimplex ℝ (Fin (n + 3)) // ∃ i, y i = 0}) :
+-      hb (0, y) = X.toSSetObjEquiv _ s y.val := by
++  have hb0 (y : {y : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 3)) // ∃ i, y i = 0}) :
++      hb (0, y) = X.legacyToSSetObjEquiv _ s y.val := by
+     obtain ⟨⟨i, z⟩, rfl⟩ := hq.surjective y
+     rw [hbf]
+     change H ((TopCat.toSSet.obj X).δ i s) (0, z) =
+-      X.toSSetObjEquiv _ s (q ⟨i, z⟩).val
+-    rw [ContinuousMap.Homotopy.apply_zero, TopCat.toSSetObjEquiv_δ_apply, hqface]
++      X.legacyToSSetObjEquiv _ s (q ⟨i, z⟩).val
++    rw [ContinuousMap.Homotopy.apply_zero, TopCat.legacyToSSetObjEquiv_δ_apply, hqface]
+   obtain ⟨G, hG0, hGB⟩ :=
+-    exists_stdSimplex_boundary_homotopy_extension (n + 2) (X.toSSetObjEquiv _ s) hb hb0
+-  let f1 : C(stdSimplex ℝ (Fin (n + 3)), X) :=
++    exists_stdSimplex_boundary_homotopy_extension (n + 2) (X.legacyToSSetObjEquiv _ s) hb hb0
++  let f1 : C(Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 3)), X) :=
+     ⟨fun z => G (1, z), G.continuous.comp (continuous_const.prodMk continuous_id)⟩
+   let r' : (TopCat.toSSet.obj X) _⦋n + 2⦌ :=
+-    (X.toSSetObjEquiv (Opposite.op ⦋n + 2⦌)).symm f1
+-  have hr' : X.toSSetObjEquiv (Opposite.op ⦋n + 2⦌) r' = f1 :=
+-    (X.toSSetObjEquiv (Opposite.op ⦋n + 2⦌)).apply_symm_apply f1
+-  let F : (X.toSSetObjEquiv _ s).Homotopy (X.toSSetObjEquiv _ r') := {
++    (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 2⦌)).symm f1
++  have hr' : X.legacyToSSetObjEquiv (Opposite.op ⦋n + 2⦌) r' = f1 :=
++    (X.legacyToSSetObjEquiv (Opposite.op ⦋n + 2⦌)).apply_symm_apply f1
++  let F : (X.legacyToSSetObjEquiv _ s).Homotopy (X.legacyToSSetObjEquiv _ r') := {
+     toContinuousMap := G
+     map_zero_left := hG0
+     map_one_left := fun z => (DFunLike.congr_fun hr' z).symm
+   }
+-  have hF (i : Fin (n + 3)) (t : unitInterval) (z : stdSimplex ℝ (Fin (n + 2))) :
+-      F (t, stdSimplex.map i.succAbove z) = H ((TopCat.toSSet.obj X).δ i s) (t, z) := by
+-    change G (t, stdSimplex.map i.succAbove z) = h i (t, z)
++  have hF (i : Fin (n + 3)) (t : unitInterval) (z : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) :
++      F (t, Convexity.StdSimplex.coordinateMap i.succAbove z) = H ((TopCat.toSSet.obj X).δ i s) (t, z) := by
++    change G (t, Convexity.StdSimplex.coordinateMap i.succAbove z) = h i (t, z)
+     have heq := (hGB t (q ⟨i, z⟩)).trans (hbf t i z)
+     simpa only [hqface] using heq
+   refine ⟨r', F, ?_, hF⟩
+   intro i
+-  apply (X.toSSetObjEquiv _).injective
++  apply (X.legacyToSSetObjEquiv _).injective
+   ext z
+-  rw [TopCat.toSSetObjEquiv_δ_apply]
+-  exact (F.apply_one (stdSimplex.map i.succAbove z)).symm.trans
++  rw [TopCat.legacyToSSetObjEquiv_δ_apply]
++  exact (F.apply_one (Convexity.StdSimplex.coordinateMap i.succAbove z)).symm.trans
+     ((hF i 1 z).trans ((H ((TopCat.toSSet.obj X).δ i s)).apply_one z))
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHorn.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHorn.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Analysis.Convex.StdSimplex
+ import Mathlib.Algebra.BigOperators.Fin
+ import Mathlib.Topology.Order.Lattice
+@@ -22,12 +23,12 @@
+ 
+ /-- The union of all faces except one is a retract of the real simplex. -/
+ theorem exists_stdSimplex_horn_retraction (n : Nat) (i : Fin (n + 2)) :
+-    ∃ r : C(stdSimplex Real (Fin (n + 2)),
+-      {p : stdSimplex Real (Fin (n + 2)) // ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}),
+-      ∀ y : {p : stdSimplex Real (Fin (n + 2)) //
++    ∃ r : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)),
++      {p : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) // ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}),
++      ∀ y : {p : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) //
+         ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}, r y.val = y := by
+   classical
+-  let S := stdSimplex Real (Fin (n + 2))
++  let S := Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))
+   let m (z : S) : Real :=
+     Finset.univ.inf' Finset.univ_nonempty (fun k : Fin (n + 1) => z (i.succAbove k))
+   have hm0 (z : S) : 0 ≤ m z :=
+@@ -42,13 +43,13 @@
+     if j = i then z i + ((n + 1 : Nat) : Real) * m z else z j - m z
+   have hsum (z : S) : Finset.univ.sum (f z) = 1 := by
+     rw [Fin.sum_univ_succAbove (f z) i]
+-    have hfi : f z i = z i + ((n + 1 : Nat) : Real) * m z := if_pos rfl
++    have hfi : f z i = z i + ((n + 1 : Nat) : Real) * m z := ite_eq_left rfl
+     have hfaces :
+         Finset.univ.sum (fun k : Fin (n + 1) => f z (i.succAbove k)) =
+           Finset.univ.sum (fun k : Fin (n + 1) => z (i.succAbove k) - m z) := by
+       apply Finset.sum_congr rfl
+       intro k _
+-      exact if_neg (Fin.succAbove_ne i k)
++      exact ite_eq_right (Fin.succAbove_ne i k)
+     rw [hfi, hfaces, Finset.sum_sub_distrib]
+     simp only [Finset.sum_const, Finset.card_univ,
+       Fintype.card_fin, nsmul_eq_mul]
+@@ -56,29 +57,29 @@
+     rw [Fin.sum_univ_succAbove (fun j => z j) i] at hz
+     convert hz using 1
+     ring
+-  have hmem (z : S) : f z ∈ stdSimplex Real (Fin (n + 2)) := by
++  have hmem (z : S) : f z ∈ Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) := by
+     refine ⟨?_, hsum z⟩
+     intro j
+     by_cases hji : j = i
+-    · simp only [f, if_pos hji]
++    · simp only [f, ite_eq_left hji]
+       exact add_nonneg (z.property.1 i) (mul_nonneg (Nat.cast_nonneg _) (hm0 z))
+-    · simp only [f, if_neg hji]
++    · simp only [f, ite_eq_right hji]
+       exact sub_nonneg.mpr (hmle z j hji)
+   have hhorn (z : S) : ∃ j : Fin (n + 2), j ≠ i ∧ f z j = 0 := by
+     obtain ⟨k, _, hk⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty
+       (fun k : Fin (n + 1) => z (i.succAbove k))
+     refine ⟨i.succAbove k, Fin.succAbove_ne _ _, ?_⟩
+     change (if i.succAbove k = i then _ else _) = 0
+-    rw [if_neg (Fin.succAbove_ne _ _)]
++    rw [ite_eq_right (Fin.succAbove_ne _ _)]
+     exact sub_eq_zero.mpr hk.symm
+   have hfcont : Continuous f := by
+     apply continuous_pi
+     intro j
+     by_cases hji : j = i
+-    · simp only [f, if_pos hji]
++    · simp only [f, ite_eq_left hji]
+       exact ((continuous_apply i).comp continuous_subtype_val).add
+         (continuous_const.mul hmcont)
+-    · simp only [f, if_neg hji]
++    · simp only [f, ite_eq_right hji]
+       exact ((continuous_apply j).comp continuous_subtype_val).sub hmcont
+   let r : C(S, {p : S // ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}) :=
+     ⟨fun z => ⟨⟨f z, hmem z⟩, hhorn z⟩,
+@@ -96,16 +97,16 @@
+   change f y.val k = y.val k
+   by_cases hki : k = i
+   · subst k
+-    simp only [f, if_pos rfl, hmy, mul_zero, add_zero]
+-  · simp only [f, if_neg hki, hmy, sub_zero]
++    simp only [f, ite_eq_left rfl, hmy, mul_zero, add_zero]
++  · simp only [f, ite_eq_right hki, hmy, sub_zero]
+ 
+ /-- Every continuous map on a simplex horn extends to the whole simplex. -/
+ theorem exists_stdSimplex_horn_extension
+     {X : Type u} [TopologicalSpace X] (n : Nat) (i : Fin (n + 2))
+-    (g : C({p : stdSimplex Real (Fin (n + 2)) //
++    (g : C({p : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) //
+       ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}, X)) :
+-    ∃ f : C(stdSimplex Real (Fin (n + 2)), X),
+-      ∀ y : {p : stdSimplex Real (Fin (n + 2)) //
++    ∃ f : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), X),
++      ∀ y : {p : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) //
+         ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}, f y.val = g y := by
+   obtain ⟨r, hr⟩ := exists_stdSimplex_horn_retraction n i
+   refine ⟨g.comp r, ?_⟩
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHornFilling.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHornFilling.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHorn
+ import Mathlib.Topology.Separation.Hausdorff
+ 
+@@ -19,8 +20,8 @@
+ 
+ /-- A face map has zero coordinate at its omitted index. -/
+ theorem stdSimplex_face_zero (n : Nat) (i : Fin (n + 2))
+-    (z : stdSimplex Real (Fin (n + 1))) :
+-    stdSimplex.map i.succAbove z i = 0 := by
++    (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :
++    Convexity.StdSimplex.coordinateMap i.succAbove z i = 0 := by
+   classical
+   change FunOnFinite.linearMap Real Real i.succAbove z i = 0
+   rw [FunOnFinite.linearMap_apply_apply]
+@@ -32,8 +33,8 @@
+ 
+ /-- A face map preserves every complementary coordinate. -/
+ theorem stdSimplex_face_succAbove (n : Nat) (i : Fin (n + 2))
+-    (z : stdSimplex Real (Fin (n + 1))) (k : Fin (n + 1)) :
+-    stdSimplex.map i.succAbove z (i.succAbove k) = z k := by
++    (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) (k : Fin (n + 1)) :
++    Convexity.StdSimplex.coordinateMap i.succAbove z (i.succAbove k) = z k := by
+   classical
+   change FunOnFinite.linearMap Real Real i.succAbove z (i.succAbove k) = z k
+   rw [FunOnFinite.linearMap_apply_apply]
+@@ -51,8 +52,8 @@
+ 
+ /-- The image of a face map is precisely its zero-coordinate hyperplane. -/
+ theorem stdSimplex_face_range_iff (n : Nat) (i : Fin (n + 2))
+-    (y : stdSimplex Real (Fin (n + 2))) :
+-    (∃ z : stdSimplex Real (Fin (n + 1)), stdSimplex.map i.succAbove z = y) ↔
++    (y : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) :
++    (∃ z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), Convexity.StdSimplex.coordinateMap i.succAbove z = y) ↔
+       y i = 0 := by
+   constructor
+   · rintro ⟨z, rfl⟩
+@@ -62,7 +63,7 @@
+       have h : Finset.univ.sum (fun j : Fin (n + 2) => y j) = 1 := y.property.2
+       rw [Fin.sum_univ_succAbove (fun j => y j) i, hy, zero_add] at h
+       exact h
+-    let z : stdSimplex Real (Fin (n + 1)) :=
++    let z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)) :=
+       ⟨fun k => y (i.succAbove k), ⟨fun k => y.property.1 _, hzsum⟩⟩
+     refine ⟨z, ?_⟩
+     apply Subtype.ext
+@@ -76,23 +77,23 @@
+ /-- Compatible continuous maps on all but one face extend over the simplex. -/
+ theorem exists_stdSimplex_compatible_face_extension
+     {X : Type u} [TopologicalSpace X] (n : Nat) (i : Fin (n + 2))
+-    (g : ∀ j : Fin (n + 2), j ≠ i → C(stdSimplex Real (Fin (n + 1)), X))
++    (g : ∀ j : Fin (n + 2), j ≠ i → C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), X))
+     (hg : ∀ (j k : Fin (n + 2)) (hj : j ≠ i) (hk : k ≠ i)
+-      (z w : stdSimplex Real (Fin (n + 1))),
+-      stdSimplex.map j.succAbove z = stdSimplex.map k.succAbove w →
++      (z w : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))),
++      Convexity.StdSimplex.coordinateMap j.succAbove z = Convexity.StdSimplex.coordinateMap k.succAbove w →
+       g j hj z = g k hk w) :
+-    ∃ f : C(stdSimplex Real (Fin (n + 2)), X),
+-      ∀ (j : Fin (n + 2)) (hj : j ≠ i) (z : stdSimplex Real (Fin (n + 1))),
+-        f (stdSimplex.map j.succAbove z) = g j hj z := by
++    ∃ f : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), X),
++      ∀ (j : Fin (n + 2)) (hj : j ≠ i) (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))),
++        f (Convexity.StdSimplex.coordinateMap j.succAbove z) = g j hj z := by
+   classical
+   let J := {j : Fin (n + 2) // j ≠ i}
+-  let D := Σ _ : J, stdSimplex Real (Fin (n + 1))
+-  let H := {p : stdSimplex Real (Fin (n + 2)) //
++  let D := Σ _ : J, Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))
++  let H := {p : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) //
+     ∃ j : Fin (n + 2), j ≠ i ∧ p j = 0}
+   let q : C(D, H) :=
+-    ⟨fun a => ⟨stdSimplex.map a.1.val.succAbove a.2,
++    ⟨fun a => ⟨Convexity.StdSimplex.coordinateMap a.1.val.succAbove a.2,
+       ⟨a.1.val, a.1.property, stdSimplex_face_zero n a.1.val a.2⟩⟩,
+-      continuous_sigma (fun j => (stdSimplex.continuous_map j.val.succAbove).subtype_mk _)⟩
++      continuous_sigma (fun j => (Convexity.StdSimplex.continuous_coordinateMap j.val.succAbove).subtype_mk _)⟩
+   have hqsurj : Function.Surjective q := by
+     intro y
+     obtain ⟨j, hji, hj⟩ := y.property
+@@ -114,7 +115,7 @@
+   intro j hj z
+   let a : D := ⟨⟨j, hj⟩, z⟩
+   calc
+-    f (stdSimplex.map j.succAbove z) = Gbar (q a) := hf (q a)
++    f (Convexity.StdSimplex.coordinateMap j.succAbove z) = Gbar (q a) := hf (q a)
+     _ = g j hj z := DFunLike.congr_fun (hq.lift_comp G hG) a
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SingularKan.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SingularKan.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHornFilling
+ import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
+@@ -21,26 +22,26 @@
+ 
+ /-- A simplex face map is injective. -/
+ theorem stdSimplex_face_map_injective (n : Nat) (i : Fin (n + 2)) :
+-    Function.Injective (stdSimplex.map (S := Real) i.succAbove) := by
++    Function.Injective (Convexity.StdSimplex.coordinateMap (S := Real) i.succAbove) := by
+   intro z w h
+   apply Subtype.ext
+   funext l
+   calc
+-    z l = stdSimplex.map i.succAbove z (i.succAbove l) :=
++    z l = Convexity.StdSimplex.coordinateMap i.succAbove z (i.succAbove l) :=
+       (stdSimplex_face_succAbove n i z l).symm
+-    _ = stdSimplex.map i.succAbove w (i.succAbove l) :=
++    _ = Convexity.StdSimplex.coordinateMap i.succAbove w (i.succAbove l) :=
+       DFunLike.congr_fun h (i.succAbove l)
+     _ = w l := stdSimplex_face_succAbove n i w l
+ 
+ /-- The two ordered ways to include a codimension-two face agree. -/
+ theorem stdSimplex_two_face_comp (n : Nat) (j k : Fin (n + 3)) (hjk : j < k)
+-    (t : stdSimplex Real (Fin (n + 1))) :
+-    stdSimplex.map j.succAbove
+-      (stdSimplex.map (k.pred (Fin.ne_zero_of_lt hjk)).succAbove t) =
+-    stdSimplex.map k.succAbove
+-      (stdSimplex.map (j.castPred (Fin.ne_last_of_lt hjk)).succAbove t) := by
+-  rw [stdSimplex.map_comp_apply, stdSimplex.map_comp_apply]
+-  apply congrArg (fun a : Fin (n + 1) → Fin (n + 3) => stdSimplex.map a t)
++    (t : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :
++    Convexity.StdSimplex.coordinateMap j.succAbove
++      (Convexity.StdSimplex.coordinateMap (k.pred (Fin.ne_zero_of_lt hjk)).succAbove t) =
++    Convexity.StdSimplex.coordinateMap k.succAbove
++      (Convexity.StdSimplex.coordinateMap (j.castPred (Fin.ne_last_of_lt hjk)).succAbove t) := by
++  rw [Convexity.StdSimplex.coordinateMap_comp_apply, Convexity.StdSimplex.coordinateMap_comp_apply]
++  apply congrArg (fun a : Fin (n + 1) → Fin (n + 3) => Convexity.StdSimplex.coordinateMap a t)
+   funext l
+   have h := Fin.succAbove_succAbove_succAbove_predAbove j
+     (k.pred (Fin.ne_zero_of_lt hjk)) l
+@@ -49,18 +50,18 @@
+ 
+ /-- A point common to two faces comes from their common lower face. -/
+ theorem exists_stdSimplex_two_face_preimage (n : Nat) (j k : Fin (n + 3))
+-    (hjk : j < k) (z w : stdSimplex Real (Fin (n + 2)))
+-    (hzw : stdSimplex.map j.succAbove z = stdSimplex.map k.succAbove w) :
+-    ∃ t : stdSimplex Real (Fin (n + 1)),
+-      stdSimplex.map (k.pred (Fin.ne_zero_of_lt hjk)).succAbove t = z ∧
+-        stdSimplex.map (j.castPred (Fin.ne_last_of_lt hjk)).succAbove t = w := by
++    (hjk : j < k) (z w : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)))
++    (hzw : Convexity.StdSimplex.coordinateMap j.succAbove z = Convexity.StdSimplex.coordinateMap k.succAbove w) :
++    ∃ t : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)),
++      Convexity.StdSimplex.coordinateMap (k.pred (Fin.ne_zero_of_lt hjk)).succAbove t = z ∧
++        Convexity.StdSimplex.coordinateMap (j.castPred (Fin.ne_last_of_lt hjk)).succAbove t = w := by
+   have hzk : z (k.pred (Fin.ne_zero_of_lt hjk)) = 0 := by
+     calc
+       z (k.pred (Fin.ne_zero_of_lt hjk)) =
+-          stdSimplex.map j.succAbove z (j.succAbove (k.pred (Fin.ne_zero_of_lt hjk))) :=
++          Convexity.StdSimplex.coordinateMap j.succAbove z (j.succAbove (k.pred (Fin.ne_zero_of_lt hjk))) :=
+         (stdSimplex_face_succAbove (n + 1) j z _).symm
+-      _ = stdSimplex.map j.succAbove z k := by rw [Fin.succAbove_pred_of_lt j k hjk]
+-      _ = stdSimplex.map k.succAbove w k := DFunLike.congr_fun hzw k
++      _ = Convexity.StdSimplex.coordinateMap j.succAbove z k := by rw [Fin.succAbove_pred_of_lt j k hjk]
++      _ = Convexity.StdSimplex.coordinateMap k.succAbove w k := DFunLike.congr_fun hzw k
+       _ = 0 := stdSimplex_face_zero (n + 1) k w
+   obtain ⟨t, ht⟩ :=
+     (stdSimplex_face_range_iff n (k.pred (Fin.ne_zero_of_lt hjk)) z).mpr hzk
+@@ -73,10 +74,10 @@
+     (f : ∀ j : Fin (n + 2), j ≠ i → ((Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X))
+     (hf : SSet.horn.IsCompatible f)
+     (j k : Fin (n + 2)) (hj : j ≠ i) (hk : k ≠ i)
+-    (z w : stdSimplex Real (Fin (n + 1)))
+-    (hzw : stdSimplex.map j.succAbove z = stdSimplex.map k.succAbove w) :
+-    X.toSSetObjEquiv _ (SSet.yonedaEquiv (f j hj)) z =
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv (f k hk)) w := by
++    (z w : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)))
++    (hzw : Convexity.StdSimplex.coordinateMap j.succAbove z = Convexity.StdSimplex.coordinateMap k.succAbove w) :
++    X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv (f j hj)) z =
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv (f k hk)) w := by
+   cases n with
+   | zero =>
+     have hjk : j = k := by
+@@ -89,16 +90,16 @@
+     rfl
+   | succ n =>
+     let g (j : Fin (n + 3)) (hj : j ≠ i) :=
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv (f j hj))
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv (f j hj))
+     have hlt (j k : Fin (n + 3)) (hj : j ≠ i) (hk : k ≠ i) (hjk : j < k)
+-        (z w : stdSimplex Real (Fin (n + 2)))
+-        (hzw : stdSimplex.map j.succAbove z = stdSimplex.map k.succAbove w) :
++        (z w : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)))
++        (hzw : Convexity.StdSimplex.coordinateMap j.succAbove z = Convexity.StdSimplex.coordinateMap k.succAbove w) :
+         g j hj z = g k hk w := by
+       obtain ⟨t, htj, htk⟩ := exists_stdSimplex_two_face_preimage n j k hjk z w hzw
+       have h := congrArg (fun a : (Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-        X.toSSetObjEquiv _ (SSet.yonedaEquiv a) t) (hf j k hj hk hjk)
++        X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a) t) (hf j k hj hk hjk)
+       rw [SSet.stdSimplex.yonedaEquiv_δ_comp, SSet.stdSimplex.yonedaEquiv_δ_comp,
+-        TopCat.toSSetObjEquiv_δ_apply, TopCat.toSSetObjEquiv_δ_apply, htj, htk] at h
++        TopCat.legacyToSSetObjEquiv_δ_apply, TopCat.legacyToSSetObjEquiv_δ_apply, htj, htk] at h
+       exact h
+     rcases lt_trichotomy j k with hjk | hjk | hjk
+     · exact hlt j k hj hk hjk z w hzw
+@@ -114,15 +115,15 @@
+   apply SSet.KanComplex.iff.mpr
+   intro n i f hf
+   obtain ⟨F, hF⟩ := exists_stdSimplex_compatible_face_extension n i
+-    (fun j hj => X.toSSetObjEquiv _ (SSet.yonedaEquiv (f j hj)))
++    (fun j hj => X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv (f j hj)))
+     (fun j k hj hk z w hzw => singular_horn_faces_agree X n i f hf j k hj hk z w hzw)
+-  refine ⟨SSet.yonedaEquiv.symm ((X.toSSetObjEquiv _).symm F), ?_⟩
++  refine ⟨SSet.yonedaEquiv.symm ((X.legacyToSSetObjEquiv _).symm F), ?_⟩
+   intro j hj
+   apply SSet.yonedaEquiv.injective
+-  apply (X.toSSetObjEquiv _).injective
++  apply (X.legacyToSSetObjEquiv _).injective
+   ext z
+   rw [SSet.stdSimplex.yonedaEquiv_δ_comp, Equiv.apply_symm_apply,
+-    TopCat.toSSetObjEquiv_δ_apply, Equiv.apply_symm_apply]
++    TopCat.legacyToSSetObjEquiv_δ_apply, Equiv.apply_symm_apply]
+   exact hF j hj z
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexFaceHomotopy.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexFaceHomotopy.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.SingularComplex.SingularKan
+ import Mathlib.Topology.Homotopy.Affine
+ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
+@@ -21,8 +22,8 @@
+ 
+ /-- Adjacent face inclusions agree when their differing coordinate vanishes. -/
+ theorem stdSimplex_adjacent_faces_eq_of_zero (n : Nat) (i : Fin (n + 1))
+-    (z : stdSimplex Real (Fin (n + 1))) (hz : z i = 0) :
+-    stdSimplex.map i.castSucc.succAbove z = stdSimplex.map i.succ.succAbove z := by
++    (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) (hz : z i = 0) :
++    Convexity.StdSimplex.coordinateMap i.castSucc.succAbove z = Convexity.StdSimplex.coordinateMap i.succ.succAbove z := by
+   cases n with
+   | zero =>
+     have hs := z.property.2
+@@ -39,30 +40,30 @@
+ relative to their whole boundary. -/
+ theorem stdSimplex_adjacent_faces_homotopicRel
+     {X : Type u} [TopologicalSpace X] (n : Nat) (i : Fin (n + 1))
+-    (F : C(stdSimplex Real (Fin (n + 2)), X)) (x : X)
++    (F : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), X)) (x : X)
+     (hF : forall (j : Fin (n + 2)), Ne j i.castSucc -> Ne j i.succ ->
+-      forall z : stdSimplex Real (Fin (n + 1)), F (stdSimplex.map j.succAbove z) = x) :
++      forall z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), F (Convexity.StdSimplex.coordinateMap j.succAbove z) = x) :
+     ContinuousMap.HomotopicRel
+-      (F.comp (ContinuousMap.mk (stdSimplex.map i.castSucc.succAbove)
+-        (stdSimplex.continuous_map _)))
+-      (F.comp (ContinuousMap.mk (stdSimplex.map i.succ.succAbove)
+-        (stdSimplex.continuous_map _)))
+-      (Set.ofPred (fun z : stdSimplex Real (Fin (n + 1)) =>
++      (F.comp (ContinuousMap.mk (Convexity.StdSimplex.coordinateMap i.castSucc.succAbove)
++        (Convexity.StdSimplex.continuous_coordinateMap _)))
++      (F.comp (ContinuousMap.mk (Convexity.StdSimplex.coordinateMap i.succ.succAbove)
++        (Convexity.StdSimplex.continuous_coordinateMap _)))
++      (Set.ofPred (fun z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)) =>
+         Exists fun k : Fin (n + 1) => z k = 0)) := by
+-  let a : C(stdSimplex Real (Fin (n + 1)), stdSimplex Real (Fin (n + 2))) :=
+-    ⟨stdSimplex.map i.castSucc.succAbove, stdSimplex.continuous_map _⟩
+-  let b : C(stdSimplex Real (Fin (n + 1)), stdSimplex Real (Fin (n + 2))) :=
+-    ⟨stdSimplex.map i.succ.succAbove, stdSimplex.continuous_map _⟩
+-  let A : C(stdSimplex Real (Fin (n + 1)), Fin (n + 2) → Real) :=
++  let a : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) :=
++    ⟨Convexity.StdSimplex.coordinateMap i.castSucc.succAbove, Convexity.StdSimplex.continuous_coordinateMap _⟩
++  let b : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) :=
++    ⟨Convexity.StdSimplex.coordinateMap i.succ.succAbove, Convexity.StdSimplex.continuous_coordinateMap _⟩
++  let A : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), Fin (n + 2) → Real) :=
+     ⟨fun z => (a z).val, continuous_subtype_val.comp a.continuous⟩
+-  let B : C(stdSimplex Real (Fin (n + 1)), Fin (n + 2) → Real) :=
++  let B : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), Fin (n + 2) → Real) :=
+     ⟨fun z => (b z).val, continuous_subtype_val.comp b.continuous⟩
+   let H := ContinuousMap.Homotopy.affine A B
+-  have hm (p : unitInterval × stdSimplex Real (Fin (n + 1))) :
+-      H p ∈ stdSimplex Real (Fin (n + 2)) :=
+-    (convex_stdSimplex Real _).lineMap_mem (a p.2).property (b p.2).property p.1.property
++  have hm (p : unitInterval × Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :
++      H p ∈ Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) :=
++    (Convexity.StdSimplex.convex_coordinateSet Real _).lineMap_mem (a p.2).property (b p.2).property p.1.property
+   have hzero (j : Fin (n + 2)) (hj0 : j ≠ i.castSucc) (hj1 : j ≠ i.succ)
+-      (q : stdSimplex Real (Fin (n + 2))) (hq : q j = 0) : F q = x := by
++      (q : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) (hq : q j = 0) : F q = x := by
+     obtain ⟨z, rfl⟩ := (stdSimplex_face_range_iff n j q).mpr hq
+     exact hF j hj0 hj1 z
+   refine ⟨{ toFun := fun p => F ⟨H p, hm p⟩
+@@ -112,13 +113,13 @@
+ /-- A constant map of singular simplicial sets has the expected point value. -/
+ theorem singular_const_apply (X : TopCat.{u}) (n : Nat)
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+-    (z : stdSimplex Real (Fin (n + 1))) :
+-    X.toSSetObjEquiv _ (SSet.yonedaEquiv
++    (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :
++    X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv
+       (SSet.const (X := SSet.stdSimplex.{u}.obj (SimplexCategory.mk n)) x)) z =
+       TopCat.toSSetObj₀Equiv x := by
+-  change X.toSSetObjEquiv _
++  change X.legacyToSSetObjEquiv _
+     ((TopCat.toSSet.obj X).map ((SimplexCategory.mk n).const _ 0).op x) z = _
+-  rw [TopCat.toSSetObjEquiv_naturality_apply]
++  rw [TopCat.legacyToSSetObjEquiv_naturality_apply]
+   change X.toSSetObjEquiv _ x _ = X.toSSetObjEquiv _ x default
+   exact congrArg (X.toSSetObjEquiv _ x) (Subsingleton.elim _ _)
+ 
+@@ -128,14 +129,14 @@
+     (f g : (TopCat.toSSet.obj X).PtSimplex n x) (i : Fin (n + 1))
+     (r : SSet.PtSimplex.RelStruct f g i) :
+     ContinuousMap.HomotopicRel
+-      (X.toSSetObjEquiv _ (SSet.yonedaEquiv f.map))
+-      (X.toSSetObjEquiv _ (SSet.yonedaEquiv g.map))
+-      (Set.ofPred (fun z : stdSimplex Real (Fin (n + 1)) =>
++      (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv f.map))
++      (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv g.map))
++      (Set.ofPred (fun z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)) =>
+         Exists fun k : Fin (n + 1) => z k = 0)) := by
+-  let F := X.toSSetObjEquiv _ (SSet.yonedaEquiv r.map)
++  let F := X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv r.map)
+   have hF (j : Fin (n + 2)) (hj0 : j ≠ i.castSucc) (hj1 : j ≠ i.succ)
+-      (z : stdSimplex Real (Fin (n + 1))) :
+-      F (stdSimplex.map j.succAbove z) = TopCat.toSSetObj₀Equiv x := by
++      (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :
++      F (Convexity.StdSimplex.coordinateMap j.succAbove z) = TopCat.toSSetObj₀Equiv x := by
+     have hr : SSet.stdSimplex.δ j ≫ r.map = SSet.const x := by
+       by_cases hj : j < i.castSucc
+       · exact r.δ_map_of_lt j hj
+@@ -143,8 +144,8 @@
+         have hsj : i.succ ≤ j := Fin.castSucc_lt_iff_succ_le.mp hij
+         exact r.δ_map_of_gt j (lt_of_le_of_ne hsj hj1.symm)
+     have h := congrArg (fun q : (Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv q) z) hr
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply,
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv q) z) hr
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply,
+       singular_const_apply] at h
+     exact h
+   obtain ⟨H⟩ := stdSimplex_adjacent_faces_homotopicRel n i F
+@@ -152,13 +153,13 @@
+   refine ⟨H.cast ?_ ?_⟩
+   · ext z
+     have h := congrArg (fun q : (Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv q) z) r.δ_castSucc_map
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply] at h
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv q) z) r.δ_castSucc_map
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply] at h
+     exact h
+   · ext z
+     have h := congrArg (fun q : (Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv q) z) r.δ_succ_map
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply] at h
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv q) z) r.δ_succ_map
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply] at h
+     exact h
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubeSimplexCoordinates.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubeSimplexCoordinates.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.Analysis.Convex.StdSimplex
+ import Mathlib.Algebra.BigOperators.Fin
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+@@ -19,14 +20,14 @@
+ 
+ /-- The finite upper-product coordinates define a continuous simplex map. -/
+ theorem exists_stdSimplex_cube_coordinates (n : Nat) :
+-    Exists fun q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))) =>
++    Exists fun q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) =>
+       And (forall t, q t 0 = ∏ k : Fin n, (1 - (t k : Real)))
+         (forall t (j : Fin n), q t j.succ =
+           (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1) := by
+   let a (t : Fin n → unitInterval) : Fin (n + 1) → Real :=
+     Fin.cases (∏ k : Fin n, (1 - (t k : Real)))
+       (fun j => (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1)
+-  have ha (t : Fin n → unitInterval) : a t ∈ stdSimplex Real (Fin (n + 1)) := by
++  have ha (t : Fin n → unitInterval) : a t ∈ Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)) := by
+     constructor
+     · intro j
+       refine Fin.cases ?_ (fun k => ?_) j
+@@ -60,15 +61,15 @@
+       apply continuous_finsetProd
+       intro l _
+       by_cases hkl : k < l
+-      · simp only [if_pos hkl]
++      · simp only [ite_eq_left hkl]
+         exact continuous_const.sub (continuous_subtype_val.comp (continuous_apply l))
+-      · simp only [if_neg hkl]
++      · simp only [ite_eq_right hkl]
+         exact continuous_const
+   exact ⟨⟨fun t => ⟨a t, ha t⟩, hc.subtype_mk ha⟩, fun _ => rfl, fun _ _ => rfl⟩
+ 
+ /-- Zero simplex coordinates correspond exactly to the cube boundary. -/
+ theorem stdSimplex_cube_coordinates_boundary_iff (n : Nat)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin n, (1 - (t k : Real)))
+     (hqs : forall t (j : Fin n), q t j.succ =
+       (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1)
+@@ -87,9 +88,9 @@
+       · exact ⟨j, Or.inl (Subtype.ext hj)⟩
+       · obtain ⟨k, _, hk⟩ := Finset.prod_eq_zero_iff.mp hj
+         by_cases hjk : j < k
+-        · rw [if_pos hjk] at hk
++        · rw [ite_eq_left hjk] at hk
+           exact ⟨k, Or.inr (Subtype.ext (sub_eq_zero.mp hk).symm)⟩
+-        · rw [if_neg hjk] at hk
++        · rw [ite_eq_right hjk] at hk
+           exact False.elim (one_ne_zero hk)
+   · rintro ⟨k, hk | hk⟩
+     · refine ⟨k.succ, ?_⟩
+@@ -104,7 +105,7 @@
+ 
+ /-- The upper-product coordinates are injective off the cube boundary. -/
+ theorem stdSimplex_cube_coordinates_injOn (n : Nat)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hqs : forall t (j : Fin n), q t j.succ =
+       (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1) :
+     Set.InjOn q (Set.compl (Cube.boundary (Fin n))) := by
+@@ -126,18 +127,18 @@
+     apply Finset.prod_congr rfl
+     intro k _
+     by_cases hjk : j < k
+-    · rw [if_pos hjk, if_pos hjk, htail k hjk]
+-    · rw [if_neg hjk, if_neg hjk]
++    · rw [ite_eq_left hjk, ite_eq_left hjk, htail k hjk]
++    · rw [ite_eq_right hjk, ite_eq_right hjk]
+   have hpos : 0 < ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1 := by
+     apply Finset.prod_pos
+     intro k _
+     by_cases hjk : j < k
+-    · rw [if_pos hjk]
++    · rw [ite_eq_left hjk]
+       apply sub_pos.mpr
+       apply lt_of_le_of_ne (t k).property.2
+       intro hk
+       exact ht ⟨k, Or.inr (Subtype.ext hk)⟩
+-    · rw [if_neg hjk]
++    · rw [ite_eq_right hjk]
+       exact zero_lt_one
+   have heq := DFunLike.congr_fun htu j.succ
+   rw [hqs, hqs, ← hp] at heq
+@@ -145,7 +146,7 @@
+ 
+ /-- Every simplex point has upper-product cube coordinates. -/
+ theorem stdSimplex_cube_coordinates_surjective (n : Nat)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin n, (1 - (t k : Real)))
+     (hqs : forall t (j : Fin n), q t j.succ =
+       (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1) :
+@@ -163,7 +164,7 @@
+   | succ n ih =>
+     intro y
+     let d : Real := y 0 + y 1
+-    let z : stdSimplex Real (Fin (n + 1)) :=
++    let z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)) :=
+       ⟨Fin.cases d (fun j => y j.succ.succ), by
+         constructor
+         · intro j
+@@ -215,26 +216,26 @@
+       rw [hqs, Fin.prod_univ_succ]
+       change (a : Real) * ((if (0 : Fin (n + 1)) < 0 then 1 - (a : Real) else 1) *
+         ∏ k : Fin n, if 0 < k.succ then 1 - (u k : Real) else 1) = y 1
+-      rw [if_neg (lt_irrefl _), one_mul]
++      rw [ite_eq_right (lt_irrefl _), one_mul]
+       have hp : (∏ k : Fin n, if 0 < k.succ then 1 - (u k : Real) else 1) =
+           ∏ k : Fin n, (1 - (u k : Real)) := by
+         apply Finset.prod_congr rfl
+         intro k _
+-        exact if_pos k.succ_pos
++        exact ite_eq_left k.succ_pos
+       rw [hp, hu0]
+       exact ha1
+     · change q (Fin.cons a u) l.succ.succ = y l.succ.succ
+       rw [hqs, Fin.prod_univ_succ]
+       change (u l : Real) * ((if l.succ < 0 then 1 - (a : Real) else 1) *
+         ∏ k : Fin n, if l.succ < k.succ then 1 - (u k : Real) else 1) = y l.succ.succ
+-      rw [if_neg (Fin.not_lt_zero _), one_mul]
++      rw [ite_eq_right (Fin.not_lt_zero _), one_mul]
+       have hp : (∏ k : Fin n, if l.succ < k.succ then 1 - (u k : Real) else 1) =
+           ∏ k : Fin n, if l < k then 1 - (u k : Real) else 1 := by
+         apply Finset.prod_congr rfl
+         intro k _
+         by_cases hlk : l < k
+-        · rw [if_pos (Fin.succ_lt_succ_iff.mpr hlk), if_pos hlk]
+-        · rw [if_neg (fun h => hlk (Fin.succ_lt_succ_iff.mp h)), if_neg hlk]
++        · rw [ite_eq_left (Fin.succ_lt_succ_iff.mpr hlk), ite_eq_left hlk]
++        · rw [ite_eq_right (fun h => hlk (Fin.succ_lt_succ_iff.mp h)), ite_eq_right hlk]
+       rw [hp]
+       exact hus l
+ 
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/ThreeFaceFold.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/ThreeFaceFold.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHornFilling
+ import Mathlib.Topology.Homotopy.Affine
+ import Mathlib.Topology.Order.Lattice
+@@ -18,17 +19,17 @@
+ 
+ /-- The minimum-coordinate fold is a continuous simplex map. -/
+ theorem exists_stdSimplex_three_face_fold (n : Nat) :
+-    Exists fun w : C(stdSimplex Real (Fin (n + 2)), stdSimplex Real (Fin (n + 3))) =>
++    Exists fun w : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))) =>
+       And (forall z, w z 0 = z 0 - min (z 0) (z 1))
+         (And (forall z, w z 1 = 2 * min (z 0) (z 1))
+           (And (forall z, w z 2 = z 1 - min (z 0) (z 1))
+             (forall z (j : Fin n), w z j.succ.succ.succ = z j.succ.succ))) := by
+-  let a (z : stdSimplex Real (Fin (n + 2))) : Fin (n + 3) → Real :=
++  let a (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) : Fin (n + 3) → Real :=
+     Fin.cases (z 0 - min (z 0) (z 1))
+       (Fin.cases (2 * min (z 0) (z 1))
+         (Fin.cases (z 1 - min (z 0) (z 1)) (fun j => z j.succ.succ)))
+-  have ha (z : stdSimplex Real (Fin (n + 2))) :
+-      a z ∈ stdSimplex Real (Fin (n + 3)) := by
++  have ha (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) :
++      a z ∈ Convexity.StdSimplex.coordinateSet Real (Fin (n + 3)) := by
+     constructor
+     · intro k
+       refine Fin.cases ?_ (fun l => Fin.cases ?_ (fun m => Fin.cases ?_ (fun j => ?_) m) l) k
+@@ -44,7 +45,7 @@
+       calc
+         _ = z 0 + (z 1 + ∑ j : Fin n, z j.succ.succ) := by ring
+         _ = 1 := hz
+-  have hc (k : Fin (n + 2)) : Continuous (fun z : stdSimplex Real (Fin (n + 2)) => z k) :=
++  have hc (k : Fin (n + 2)) : Continuous (fun z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) => z k) :=
+     (continuous_apply k).comp continuous_subtype_val
+   have hca : Continuous a := by
+     apply continuous_pi
+@@ -61,38 +62,38 @@
+ after composition with a map constant on the remaining faces. -/
+ theorem stdSimplex_three_face_fold_homotopicRel {X : Type u} [TopologicalSpace X]
+     (n : Nat)
+-    (w : C(stdSimplex Real (Fin (n + 2)), stdSimplex Real (Fin (n + 3))))
++    (w : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))))
+     (hw0 : forall z, w z 0 = z 0 - min (z 0) (z 1))
+     (hw1 : forall z, w z 1 = 2 * min (z 0) (z 1))
+     (hw2 : forall z, w z 2 = z 1 - min (z 0) (z 1))
+     (hws : forall z (j : Fin n), w z j.succ.succ.succ = z j.succ.succ)
+-    (F : C(stdSimplex Real (Fin (n + 3)), X)) (x : X)
++    (F : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 3)), X)) (x : X)
+     (hF : forall j : Fin (n + 3), Ne j 0 -> Ne j 1 -> Ne j 2 ->
+-      forall z : stdSimplex Real (Fin (n + 2)), F (stdSimplex.map j.succAbove z) = x) :
++      forall z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), F (Convexity.StdSimplex.coordinateMap j.succAbove z) = x) :
+     ContinuousMap.HomotopicRel
+-      (F.comp (ContinuousMap.mk (stdSimplex.map (1 : Fin (n + 3)).succAbove)
+-        (stdSimplex.continuous_map _)))
++      (F.comp (ContinuousMap.mk (Convexity.StdSimplex.coordinateMap (1 : Fin (n + 3)).succAbove)
++        (Convexity.StdSimplex.continuous_coordinateMap _)))
+       (F.comp w)
+-      (Set.ofPred (fun z : stdSimplex Real (Fin (n + 2)) =>
++      (Set.ofPred (fun z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)) =>
+         Exists fun j : Fin (n + 2) => z j = 0)) := by
+-  let a : C(stdSimplex Real (Fin (n + 2)), stdSimplex Real (Fin (n + 3))) :=
+-    ⟨stdSimplex.map (1 : Fin (n + 3)).succAbove, stdSimplex.continuous_map _⟩
+-  have ha0 (z : stdSimplex Real (Fin (n + 2))) : a z 0 = z 0 := by
++  let a : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))) :=
++    ⟨Convexity.StdSimplex.coordinateMap (1 : Fin (n + 3)).succAbove, Convexity.StdSimplex.continuous_coordinateMap _⟩
++  have ha0 (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) : a z 0 = z 0 := by
+     have h := stdSimplex_face_succAbove (n + 1) (1 : Fin (n + 3)) z 0
+     rw [Fin.one_succAbove_zero] at h
+     exact h
+-  have ha1 (z : stdSimplex Real (Fin (n + 2))) : a z 1 = 0 :=
++  have ha1 (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) : a z 1 = 0 :=
+     stdSimplex_face_zero (n + 1) 1 z
+-  have ha2 (z : stdSimplex Real (Fin (n + 2))) : a z 2 = z 1 := by
++  have ha2 (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) : a z 2 = z 1 := by
+     have h := stdSimplex_face_succAbove (n + 1) (1 : Fin (n + 3)) z 1
+     rw [Fin.one_succAbove_one] at h
+     exact h
+-  have has (z : stdSimplex Real (Fin (n + 2))) (j : Fin n) :
++  have has (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) (j : Fin n) :
+       a z j.succ.succ.succ = z j.succ.succ := by
+     have h := stdSimplex_face_succAbove (n + 1) (1 : Fin (n + 3)) z j.succ.succ
+     rw [Fin.one_succAbove_succ] at h
+     exact h
+-  have hsame (z : stdSimplex Real (Fin (n + 2))) (hd : min (z 0) (z 1) = 0) :
++  have hsame (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) (hd : min (z 0) (z 1) = 0) :
+       a z = w z := by
+     apply Subtype.ext
+     funext k
+@@ -104,15 +105,15 @@
+     · change a z 2 = w z 2
+       rw [ha2, hw2, hd, sub_zero]
+     · exact (has z j).trans (hws z j).symm
+-  let A : C(stdSimplex Real (Fin (n + 2)), Fin (n + 3) → Real) :=
++  let A : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Fin (n + 3) → Real) :=
+     ⟨fun z => (a z).val, continuous_subtype_val.comp a.continuous⟩
+-  let W : C(stdSimplex Real (Fin (n + 2)), Fin (n + 3) → Real) :=
++  let W : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Fin (n + 3) → Real) :=
+     ⟨fun z => (w z).val, continuous_subtype_val.comp w.continuous⟩
+   let H := ContinuousMap.Homotopy.affine A W
+-  have hm (p : unitInterval × stdSimplex Real (Fin (n + 2))) :
+-      H p ∈ stdSimplex Real (Fin (n + 3)) :=
+-    (convex_stdSimplex Real _).lineMap_mem (a p.2).property (w p.2).property p.1.property
+-  have hstationary (s : unitInterval) (z : stdSimplex Real (Fin (n + 2)))
++  have hm (p : unitInterval × Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))) :
++      H p ∈ Convexity.StdSimplex.coordinateSet Real (Fin (n + 3)) :=
++    (Convexity.StdSimplex.convex_coordinateSet Real _).lineMap_mem (a p.2).property (w p.2).property p.1.property
++  have hstationary (s : unitInterval) (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)))
+       (hd : min (z 0) (z 1) = 0) : F ⟨H (s, z), hm (s, z)⟩ = F (a z) := by
+     apply congrArg F
+     apply Subtype.ext
+@@ -147,7 +148,7 @@
+           fun h => Fin.succ_ne_zero _ (Fin.succ_inj.mp h)
+         have hj2 : j.succ.succ.succ ≠ (2 : Fin (n + 3)) :=
+           fun h => Fin.succ_ne_zero _ (Fin.succ_inj.mp (Fin.succ_inj.mp h))
+-        have hzero (v : stdSimplex Real (Fin (n + 3)))
++        have hzero (v : Convexity.StdSimplex.coordinateSet Real (Fin (n + 3)))
+             (hv : v j.succ.succ.succ = 0) : F v = x := by
+           obtain ⟨u, rfl⟩ := (stdSimplex_face_range_iff (n + 1) j.succ.succ.succ v).mpr hv
+           exact hF _ hj0 hj1 hj2 u
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/FoldCubeCoordinates.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/FoldCubeCoordinates.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.CubeSimplexCoordinates
+ import PoincareLib.Topology.Homotopy.Cube.ThreeFaceFold
+ 
+@@ -14,7 +15,7 @@
+ 
+ /-- Separating the prefix gives two leading coordinates and an unchanged tail. -/
+ theorem stdSimplex_cube_coordinates_cons (n : Nat)
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 1), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 1)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 1), if j < k then 1 - (t k : Real) else 1)
+@@ -30,26 +31,26 @@
+     rw [hqs, Fin.prod_univ_succ]
+     change (s : Real) * ((if (0 : Fin (n + 1)) < 0 then 1 - (s : Real) else 1) *
+       ∏ k : Fin n, if 0 < k.succ then 1 - (t k : Real) else 1) = _
+-    rw [if_neg (lt_irrefl _), one_mul]
++    rw [ite_eq_right (lt_irrefl _), one_mul]
+     apply congrArg (fun r : Real => (s : Real) * r)
+     apply Finset.prod_congr rfl
+     intro k _
+-    exact if_pos k.succ_pos
++    exact ite_eq_left k.succ_pos
+   · intro a j
+     rw [hqs, hqs, Fin.prod_univ_succ, Fin.prod_univ_succ]
+     change (t j : Real) * ((if j.succ < 0 then 1 - (s : Real) else 1) *
+       ∏ k : Fin n, if j.succ < k.succ then 1 - (t k : Real) else 1) =
+       (t j : Real) * ((if j.succ < 0 then 1 - (a : Real) else 1) *
+       ∏ k : Fin n, if j.succ < k.succ then 1 - (t k : Real) else 1)
+-    rw [if_neg (Fin.not_lt_zero _), if_neg (Fin.not_lt_zero _)]
++    rw [ite_eq_right (Fin.not_lt_zero _), ite_eq_right (Fin.not_lt_zero _)]
+ 
+ /-- The first rescaled cube half lies on face two of the fold. -/
+ theorem stdSimplex_three_face_fold_cube_first (n : Nat)
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 1), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 1)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 1), if j < k then 1 - (t k : Real) else 1)
+-    (w : C(stdSimplex Real (Fin (n + 2)), stdSimplex Real (Fin (n + 3))))
++    (w : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))))
+     (hw0 : forall z, w z 0 = z 0 - min (z 0) (z 1))
+     (hw1 : forall z, w z 1 = 2 * min (z 0) (z 1))
+     (hw2 : forall z, w z 2 = z 1 - min (z 0) (z 1))
+@@ -57,7 +58,7 @@
+     (s a : unitInterval) (t : Fin n -> unitInterval)
+     (ha : (a : Real) = 2 * (s : Real)) :
+     w (q (Fin.cons s t)) =
+-      stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) := by
++      Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) := by
+   obtain ⟨hs0, hs1, htail⟩ := stdSimplex_cube_coordinates_cons n q hq0 hqs s t
+   obtain ⟨ha0, ha1, _⟩ := stdSimplex_cube_coordinates_cons n q hq0 hqs a t
+   let r : Real := ∏ k : Fin n, (1 - (t k : Real))
+@@ -69,12 +70,12 @@
+   have hmin : min (q (Fin.cons s t) 0) (q (Fin.cons s t) 1) = (s : Real) * r := by
+     rw [hs0, hs1]
+     exact min_eq_right (mul_le_mul_of_nonneg_right hs hr)
+-  have hf0 : stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0 =
++  have hf0 : Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0 =
+       q (Fin.cons a t) 0 := stdSimplex_face_succAbove (n + 1) 2 (q (Fin.cons a t)) 0
+-  have hf1 : stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1 =
++  have hf1 : Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1 =
+       q (Fin.cons a t) 1 := stdSimplex_face_succAbove (n + 1) 2 (q (Fin.cons a t)) 1
+   have hftail (j : Fin n) :
+-      stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) j.succ.succ.succ =
++      Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) j.succ.succ.succ =
+         q (Fin.cons a t) j.succ.succ := by
+     have hi : (2 : Fin (n + 3)).succAbove j.succ.succ = j.succ.succ.succ := by
+       rw [← Fin.succ_one_eq_two]
+@@ -88,27 +89,27 @@
+   funext k
+   refine Fin.cases ?_ (fun l => Fin.cases ?_ (fun m => Fin.cases ?_ (fun j => ?_) m) l) k
+   · change w (q (Fin.cons s t)) 0 =
+-      stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0
++      Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0
+     rw [hw0, hmin, hs0, hf0, ha0, ha]
+     change (1 - (s : Real)) * r - (s : Real) * r = (1 - 2 * (s : Real)) * r
+     ring
+   · change w (q (Fin.cons s t)) 1 =
+-      stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1
++      Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1
+     rw [hw1, hmin, hf1, ha1, ha]
+     exact (mul_assoc _ _ _).symm
+   · change w (q (Fin.cons s t)) 2 =
+-      stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2
++      Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2
+     rw [hw2, hmin, hs1, stdSimplex_face_zero]
+     exact sub_self _
+   · exact (hws _ j).trans ((htail a j).trans (hftail j).symm)
+ 
+ /-- The second rescaled cube half lies on face zero of the fold. -/
+ theorem stdSimplex_three_face_fold_cube_second (n : Nat)
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 1), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 1)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 1), if j < k then 1 - (t k : Real) else 1)
+-    (w : C(stdSimplex Real (Fin (n + 2)), stdSimplex Real (Fin (n + 3))))
++    (w : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))))
+     (hw0 : forall z, w z 0 = z 0 - min (z 0) (z 1))
+     (hw1 : forall z, w z 1 = 2 * min (z 0) (z 1))
+     (hw2 : forall z, w z 2 = z 1 - min (z 0) (z 1))
+@@ -116,7 +117,7 @@
+     (s a : unitInterval) (t : Fin n -> unitInterval)
+     (ha : (a : Real) = 2 * (s : Real) - 1) :
+     w (q (Fin.cons s t)) =
+-      stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) := by
++      Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) := by
+   obtain ⟨hs0, hs1, htail⟩ := stdSimplex_cube_coordinates_cons n q hq0 hqs s t
+   obtain ⟨ha0, ha1, _⟩ := stdSimplex_cube_coordinates_cons n q hq0 hqs a t
+   let r : Real := ∏ k : Fin n, (1 - (t k : Real))
+@@ -130,28 +131,28 @@
+   have hmin : min (q (Fin.cons s t) 0) (q (Fin.cons s t) 1) = (1 - (s : Real)) * r := by
+     rw [hs0, hs1]
+     exact min_eq_left (mul_le_mul_of_nonneg_right hs hr)
+-  have hf1 : stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1 =
++  have hf1 : Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1 =
+       q (Fin.cons a t) 0 := stdSimplex_face_succAbove (n + 1) 0 (q (Fin.cons a t)) 0
+-  have hf2 : stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2 =
++  have hf2 : Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2 =
+       q (Fin.cons a t) 1 := stdSimplex_face_succAbove (n + 1) 0 (q (Fin.cons a t)) 1
+   have hftail (j : Fin n) :
+-      stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) j.succ.succ.succ =
++      Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) j.succ.succ.succ =
+         q (Fin.cons a t) j.succ.succ :=
+     stdSimplex_face_succAbove (n + 1) 0 (q (Fin.cons a t)) j.succ.succ
+   apply Subtype.ext
+   funext k
+   refine Fin.cases ?_ (fun l => Fin.cases ?_ (fun m => Fin.cases ?_ (fun j => ?_) m) l) k
+   · change w (q (Fin.cons s t)) 0 =
+-      stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0
++      Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 0
+     rw [hw0, hmin, hs0, stdSimplex_face_zero]
+     exact sub_self _
+   · change w (q (Fin.cons s t)) 1 =
+-      stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1
++      Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 1
+     rw [hw1, hmin, hf1, ha0, ha]
+     change 2 * ((1 - (s : Real)) * r) = (1 - (2 * (s : Real) - 1)) * r
+     ring
+   · change w (q (Fin.cons s t)) 2 =
+-      stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2
++      Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a t)) 2
+     rw [hw2, hmin, hs1, hf2, ha1, ha]
+     change (s : Real) * r - (1 - (s : Real)) * r = (2 * (s : Real) - 1) * r
+     ring
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexCubeConcatenation.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexCubeConcatenation.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.FoldCubeCoordinates
+ 
+ /-!
+@@ -16,21 +17,21 @@
+ /-- The central face is homotopic to concatenation along the first cube coordinate. -/
+ theorem stdSimplex_central_face_homotopicRel_transAt {X : Type u} [TopologicalSpace X]
+     (n : Nat)
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 1), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 1)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 1), if j < k then 1 - (t k : Real) else 1)
+-    (F : C(stdSimplex Real (Fin (n + 3)), X)) (x : X)
++    (F : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 3)), X)) (x : X)
+     (hF : forall j : Fin (n + 3), Ne j 0 -> Ne j 1 -> Ne j 2 ->
+-      forall z : stdSimplex Real (Fin (n + 2)), F (stdSimplex.map j.succAbove z) = x)
++      forall z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)), F (Convexity.StdSimplex.coordinateMap j.succAbove z) = x)
+     (f g : GenLoop (Fin (n + 1)) X x)
+     (hf : f.val = (F.comp (ContinuousMap.mk
+-      (stdSimplex.map (2 : Fin (n + 3)).succAbove) (stdSimplex.continuous_map _))).comp q)
++      (Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove) (Convexity.StdSimplex.continuous_coordinateMap _))).comp q)
+     (hg : g.val = (F.comp (ContinuousMap.mk
+-      (stdSimplex.map (0 : Fin (n + 3)).succAbove) (stdSimplex.continuous_map _))).comp q) :
++      (Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove) (Convexity.StdSimplex.continuous_coordinateMap _))).comp q) :
+     ContinuousMap.HomotopicRel
+-      ((F.comp (ContinuousMap.mk (stdSimplex.map (1 : Fin (n + 3)).succAbove)
+-        (stdSimplex.continuous_map _))).comp q)
++      ((F.comp (ContinuousMap.mk (Convexity.StdSimplex.coordinateMap (1 : Fin (n + 3)).succAbove)
++        (Convexity.StdSimplex.continuous_coordinateMap _))).comp q)
+       (GenLoop.transAt (0 : Fin (n + 1)) f g).val
+       (Cube.boundary (Fin (n + 1))) := by
+   obtain ⟨w, hw0, hw1, hw2, hws⟩ := exists_stdSimplex_three_face_fold n
+@@ -51,7 +52,7 @@
+       have hu : Function.update z 0 a = Fin.cons a (Fin.tail z) := by
+         rw [← Fin.cons_self_tail z, Fin.update_cons_zero]
+         rfl
+-      change F (stdSimplex.map (2 : Fin (n + 3)).succAbove (q (Fin.cons a (Fin.tail z)))) =
++      change F (Convexity.StdSimplex.coordinateMap (2 : Fin (n + 3)).succAbove (q (Fin.cons a (Fin.tail z)))) =
+         f (Function.update z 0 a)
+       rw [hu]
+       change _ = f.val _
+@@ -67,7 +68,7 @@
+       have hu : Function.update z 0 a = Fin.cons a (Fin.tail z) := by
+         rw [← Fin.cons_self_tail z, Fin.update_cons_zero]
+         rfl
+-      change F (stdSimplex.map (0 : Fin (n + 3)).succAbove (q (Fin.cons a (Fin.tail z)))) =
++      change F (Convexity.StdSimplex.coordinateMap (0 : Fin (n + 3)).succAbove (q (Fin.cons a (Fin.tail z)))) =
+         g (Function.update z 0 a)
+       rw [hu]
+       change _ = g.val _
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexLoops.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexLoops.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexFaceHomotopy
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexCubeConcatenation
+ 
+@@ -21,14 +22,14 @@
+ theorem singular_pointedSimplex_boundary (X : TopCat.{u}) (n : Nat)
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+     (a : (TopCat.toSSet.obj X).PtSimplex (n + 1) x)
+-    (z : stdSimplex Real (Fin (n + 2)))
++    (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 2)))
+     (hz : Exists fun j : Fin (n + 2) => z j = 0) :
+-    X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map) z = TopCat.toSSetObj₀Equiv x := by
++    X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map) z = TopCat.toSSetObj₀Equiv x := by
+   obtain ⟨j, hj⟩ := hz
+   obtain ⟨y, rfl⟩ := (stdSimplex_face_range_iff n j z).mpr hj
+   have h := congrArg (fun G : (Δ[n] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-    X.toSSetObjEquiv _ (SSet.yonedaEquiv G) y) (a.δ_map j)
+-  rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply,
++    X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv G) y) (a.δ_map j)
++  rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply,
+     singular_const_apply] at h
+   exact h
+ 
+@@ -36,12 +37,12 @@
+ theorem exists_singular_pointedSimplex_genLoop (X : TopCat.{u}) (n : Nat)
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+     (a : (TopCat.toSSet.obj X).PtSimplex (n + 1) x)
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq : forall t, t ∈ Cube.boundary (Fin (n + 1)) ->
+       Exists fun j : Fin (n + 2) => q t j = 0) :
+     Exists fun f : GenLoop (Fin (n + 1)) X (TopCat.toSSetObj₀Equiv x) =>
+-      f.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q := by
+-  exact ⟨⟨(X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q,
++      f.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q := by
++  exact ⟨⟨(X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q,
+     fun t ht => singular_pointedSimplex_boundary X n x a (q t) (hq t ht)⟩, rfl⟩
+ 
+ /-- A simplicial relation yields the actual relative homotopy of the corresponding loops. -/
+@@ -49,12 +50,12 @@
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+     (a b : (TopCat.toSSet.obj X).PtSimplex n x) (i : Fin (n + 1))
+     (r : SSet.PtSimplex.RelStruct a b i)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hq : forall t, t ∈ Cube.boundary (Fin n) ->
+       Exists fun j : Fin (n + 1) => q t j = 0)
+     (f g : GenLoop (Fin n) X (TopCat.toSSetObj₀Equiv x))
+-    (hf : f.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q)
+-    (hg : g.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv b.map)).comp q) :
++    (hf : f.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q)
++    (hg : g.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv b.map)).comp q) :
+     GenLoop.Homotopic f g := by
+   obtain ⟨H⟩ := singular_relStruct_homotopicRel X n x a b i r
+   change ContinuousMap.HomotopicRel f.val g.val (Cube.boundary (Fin n))
+@@ -67,30 +68,30 @@
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+     (a b c : (TopCat.toSSet.obj X).PtSimplex (n + 2) x)
+     (r : SSet.PtSimplex.MulStruct a b c (0 : Fin (n + 2)))
+-    (q : C((Fin (n + 2) -> unitInterval), stdSimplex Real (Fin (n + 3))))
++    (q : C((Fin (n + 2) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 2), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 2)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 2), if j < k then 1 - (t k : Real) else 1)
+     (f g h : GenLoop (Fin (n + 2)) X (TopCat.toSSetObj₀Equiv x))
+-    (hf : f.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q)
+-    (hg : g.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv b.map)).comp q)
+-    (hh : h.val = (X.toSSetObjEquiv _ (SSet.yonedaEquiv c.map)).comp q) :
++    (hf : f.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q)
++    (hg : g.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv b.map)).comp q)
++    (hh : h.val = (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv c.map)).comp q) :
+     (Quotient.mk _ h : HomotopyGroup (Fin (n + 2)) X (TopCat.toSSetObj₀Equiv x)) =
+       ((· * ·) : _ -> _ -> HomotopyGroup (Fin (n + 2)) X (TopCat.toSSetObj₀Equiv x))
+         (Quotient.mk _ f) (Quotient.mk _ g) := by
+-  let F := X.toSSetObjEquiv _ (SSet.yonedaEquiv r.map)
++  let F := X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv r.map)
+   have hface (j : Fin (n + 4)) (d : (TopCat.toSSet.obj X).PtSimplex (n + 2) x)
+       (hd : SSet.stdSimplex.δ j ≫ r.map = d.map) :
+-      F.comp ⟨stdSimplex.map j.succAbove, stdSimplex.continuous_map _⟩ =
+-        X.toSSetObjEquiv _ (SSet.yonedaEquiv d.map) := by
++      F.comp ⟨Convexity.StdSimplex.coordinateMap j.succAbove, Convexity.StdSimplex.continuous_coordinateMap _⟩ =
++        X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv d.map) := by
+     ext z
+     have hz := congrArg (fun G : (Δ[n + 2] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv G) z) hd
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply] at hz
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv G) z) hd
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply] at hz
+     exact hz
+   have hF (j : Fin (n + 4)) (hj0 : j ≠ 0) (hj1 : j ≠ 1) (hj2 : j ≠ 2)
+-      (z : stdSimplex Real (Fin (n + 3))) :
+-      F (stdSimplex.map j.succAbove z) = TopCat.toSSetObj₀Equiv x := by
++      (z : Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))) :
++      F (Convexity.StdSimplex.coordinateMap j.succAbove z) = TopCat.toSSetObj₀Equiv x := by
+     have hj0' : j.val ≠ 0 := fun h => hj0 (Fin.ext h)
+     have hj1' : j.val ≠ 1 := fun h => hj1 (Fin.ext h)
+     have hj2' : j.val ≠ 2 := fun h => hj2 (Fin.ext h)
+@@ -101,17 +102,17 @@
+       have hgt1 : 1 < j.val := lt_of_le_of_ne (Nat.succ_le_of_lt hpos) hj1'.symm
+       exact lt_of_le_of_ne (Nat.succ_le_of_lt hgt1) hj2'.symm
+     have hz := congrArg (fun G : (Δ[n + 2] : SSet.{u}) ⟶ TopCat.toSSet.obj X =>
+-      X.toSSetObjEquiv _ (SSet.yonedaEquiv G) z) (r.δ_map_of_gt j hgt)
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply,
++      X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv G) z) (r.δ_map_of_gt j hgt)
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply,
+       singular_const_apply] at hz
+     exact hz
+   have ha := hface 2 a r.δ_succ_succ_map
+   have hb := hface 0 b r.δ_castSucc_castSucc_map
+   have hc := hface 1 c r.δ_succ_castSucc_map
+-  have hf' : f.val = (F.comp ⟨stdSimplex.map (2 : Fin (n + 4)).succAbove,
+-      stdSimplex.continuous_map _⟩).comp q := by rw [ha]; exact hf
+-  have hg' : g.val = (F.comp ⟨stdSimplex.map (0 : Fin (n + 4)).succAbove,
+-      stdSimplex.continuous_map _⟩).comp q := by rw [hb]; exact hg
++  have hf' : f.val = (F.comp ⟨Convexity.StdSimplex.coordinateMap (2 : Fin (n + 4)).succAbove,
++      Convexity.StdSimplex.continuous_coordinateMap _⟩).comp q := by rw [ha]; exact hf
++  have hg' : g.val = (F.comp ⟨Convexity.StdSimplex.coordinateMap (0 : Fin (n + 4)).succAbove,
++      Convexity.StdSimplex.continuous_coordinateMap _⟩).comp q := by rw [hb]; exact hg
+   have H := stdSimplex_central_face_homotopicRel_transAt (n + 1) q hq0 hqs F
+     (TopCat.toSSetObj₀Equiv x) hF f g hf' hg'
+   rw [hc, ← hh] at H
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Cube/CubeSimplexDescent.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Cube/CubeSimplexDescent.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.CubeSimplexCoordinates
+ import Mathlib.Topology.ContinuousMap.Basic
+ import Mathlib.Topology.Separation.Hausdorff
+@@ -18,13 +19,13 @@
+ /-- A cube map constant on its boundary descends to the simplex. -/
+ theorem exists_stdSimplex_map_of_cube_boundary {X : Type u} [TopologicalSpace X]
+     (n : Nat)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin n, (1 - (t k : Real)))
+     (hqs : forall t (j : Fin n), q t j.succ =
+       (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1)
+     (f : C((Fin n -> unitInterval), X)) (x : X)
+     (hf : forall t, t ∈ Cube.boundary (Fin n) -> f t = x) :
+-    Exists fun g : C(stdSimplex Real (Fin (n + 1)), X) =>
++    Exists fun g : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), X) =>
+       And (g.comp q = f)
+         (forall z, (Exists fun j : Fin (n + 1) => z j = 0) -> g z = x) := by
+   have hsurj := stdSimplex_cube_coordinates_surjective n q hq0 hqs
+@@ -56,11 +57,11 @@
+ /-- Cube coordinates preserve and reflect homotopy relative to the boundary. -/
+ theorem stdSimplex_cube_coordinates_homotopicRel_iff {X : Type u} [TopologicalSpace X]
+     (n : Nat)
+-    (q : C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))))
++    (q : C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin n, (1 - (t k : Real)))
+     (hqs : forall t (j : Fin n), q t j.succ =
+       (t j : Real) * ∏ k : Fin n, if j < k then 1 - (t k : Real) else 1)
+-    (f g : C(stdSimplex Real (Fin (n + 1)), X)) :
++    (f g : C(Convexity.StdSimplex.coordinateSet Real (Fin (n + 1)), X)) :
+     ContinuousMap.HomotopicRel (f.comp q) (g.comp q) (Cube.boundary (Fin n)) <->
+       ContinuousMap.HomotopicRel f g
+         (Set.ofPred (fun z => Exists fun j : Fin (n + 1) => z j = 0)) := by
+@@ -68,7 +69,7 @@
+   have hb := stdSimplex_cube_coordinates_boundary_iff n q hq0 hqs
+   have hi := stdSimplex_cube_coordinates_injOn n q hqs
+   let Q : C(unitInterval × (Fin n -> unitInterval),
+-      unitInterval × stdSimplex Real (Fin (n + 1))) :=
++      unitInterval × Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :=
+     ⟨fun p => (p.1, q p.2), continuous_fst.prodMk (q.continuous.comp continuous_snd)⟩
+   have hQsurj : Function.Surjective Q := by
+     rintro ⟨s, z⟩
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/PointedHorn.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/PointedHorn.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
+ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
+ 
+@@ -82,11 +83,11 @@
+                  δ_map_of_gt := ?_ }⟩⟩
+   · have h := hF L (ne_of_lt hLC)
+     dsimp only [family] at h
+-    rw [if_pos rfl] at h
++    rw [ite_eq_left rfl] at h
+     exact h
+   · have h := hF U (ne_of_gt hCU)
+     dsimp only [family] at h
+-    rw [if_neg (ne_of_gt (hLC.trans hCU)), if_pos rfl] at h
++    rw [ite_eq_right (ne_of_gt (hLC.trans hCU)), ite_eq_left rfl] at h
+     exact h
+   · intro j hj
+     have hjL : j ≠ L := ne_of_lt hj
+@@ -94,7 +95,7 @@
+     have hjU : j ≠ U := ne_of_lt ((hj.trans hLC).trans hCU)
+     have h := hF j hjC
+     dsimp only [family] at h
+-    rw [if_neg hjL, if_neg hjU] at h
++    rw [ite_eq_right hjL, ite_eq_right hjU] at h
+     exact h
+   · intro j hj
+     have hjU : j ≠ U := ne_of_gt hj
+@@ -102,7 +103,7 @@
+     have hjL : j ≠ L := ne_of_gt (hLC.trans (hCU.trans hj))
+     have h := hF j hjC
+     dsimp only [family] at h
+-    rw [if_neg hjL, if_neg hjU] at h
++    rw [ite_eq_right hjL, ite_eq_right hjU] at h
+     exact h
+ 
+ end Poincare.Topology
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexDescent.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexDescent.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Cube.CubeSimplexDescent
+ import PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexFaceHomotopy
+ import PoincareLib.Topology.Homotopy.SingularComplex.PointedHorn
+@@ -20,25 +21,25 @@
+ /-- Every based cube loop is the exact pullback of a pointed singular simplex. -/
+ theorem exists_singular_pointedSimplex_of_genLoop (X : TopCat.{u}) (n : Nat)
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+-    (q : C((Fin (n + 1) -> unitInterval), stdSimplex Real (Fin (n + 2))))
++    (q : C((Fin (n + 1) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 2))))
+     (hq0 : forall t, q t 0 = ∏ k : Fin (n + 1), (1 - (t k : Real)))
+     (hqs : forall t (j : Fin (n + 1)), q t j.succ =
+       (t j : Real) * ∏ k : Fin (n + 1), if j < k then 1 - (t k : Real) else 1)
+     (f : GenLoop (Fin (n + 1)) X (TopCat.toSSetObj₀Equiv x)) :
+     Exists fun a : (TopCat.toSSet.obj X).PtSimplex (n + 1) x =>
+-      (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q = f.val := by
++      (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp q = f.val := by
+   obtain ⟨F, hF, hboundary⟩ := exists_stdSimplex_map_of_cube_boundary (n + 1) q hq0 hqs
+     f.val (TopCat.toSSetObj₀Equiv x) f.property
+   let G : (Δ[n + 1] : SSet.{u}) ⟶ TopCat.toSSet.obj X :=
+-    SSet.yonedaEquiv.symm ((X.toSSetObjEquiv _).symm F)
+-  have hG : X.toSSetObjEquiv _ (SSet.yonedaEquiv G) = F := by
++    SSet.yonedaEquiv.symm ((X.legacyToSSetObjEquiv _).symm F)
++  have hG : X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv G) = F := by
+     dsimp only [G]
+     rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+   have hface (j : Fin (n + 2)) : SSet.stdSimplex.δ j ≫ G = SSet.const x := by
+     apply SSet.yonedaEquiv.injective
+-    apply (X.toSSetObjEquiv _).injective
++    apply (X.legacyToSSetObjEquiv _).injective
+     ext z
+-    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.toSSetObjEquiv_δ_apply,
++    rw [SSet.stdSimplex.yonedaEquiv_δ_comp, TopCat.legacyToSSetObjEquiv_δ_apply,
+       hG, singular_const_apply]
+     exact hboundary _ ⟨j, stdSimplex_face_zero n j z⟩
+   obtain ⟨a, ha⟩ := exists_pointedSimplex_of_constant_faces (TopCat.toSSet.obj X) n x G hface
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SingularHomotopyClasses.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SingularHomotopyClasses.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.SingularComplex.SingularSimplexLoops
+ import PoincareLib.Topology.Homotopy.SingularComplex.SingularSimplexDescent
+ 
+@@ -18,7 +19,7 @@
+ 
+ /-- A fixed choice of the constructed polynomial cube coordinates. -/
+ noncomputable def stdSimplexCubeMap (n : Nat) :
+-    C((Fin n -> unitInterval), stdSimplex Real (Fin (n + 1))) :=
++    C((Fin n -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 1))) :=
+   (exists_stdSimplex_cube_coordinates n).choose
+ 
+ /-- The chosen map has both prescribed coordinate formulas. -/
+@@ -42,7 +43,7 @@
+     (x : (TopCat.toSSet.obj X).obj (Opposite.op (SimplexCategory.mk 0)))
+     (a : (TopCat.toSSet.obj X).PtSimplex (n + 1) x) :
+     (singularPointedSimplexGenLoop X n x a).val =
+-      (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp (stdSimplexCubeMap (n + 1)) :=
++      (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map)).comp (stdSimplexCubeMap (n + 1)) :=
+   (exists_singular_pointedSimplex_genLoop X n x a (stdSimplexCubeMap (n + 1))
+     (fun t ht => (stdSimplex_cube_coordinates_boundary_iff (n + 1) _
+       (stdSimplexCubeMap_spec (n + 1)).1 (stdSimplexCubeMap_spec (n + 1)).2 t).mpr ht)).choose_spec
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/KanMultiplication.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/KanMultiplication.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.SingularComplex.PointedHorn
+ import Mathlib.Algebra.Group.Basic
+ 
+@@ -50,7 +51,7 @@
+     · have hj : j = i.succ.succ := Fin.ext h2
+       subst j
+       simp [Nat.add_assoc]
+-    rw [if_neg h0, if_neg h1, if_neg h2]
++    rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right h2]
+     by_cases hj : j < i.castSucc.castSucc
+     · exact r.δ_map_of_lt j hj
+     · apply r.δ_map_of_gt j
+@@ -65,14 +66,14 @@
+     by_cases h0 : j.val = i.val
+     · have hj : j = i.castSucc := Fin.ext h0
+       subst j
+-      simpa only [Fin.val_castSucc, if_pos rfl, ite_true] using
++      simpa only [Fin.val_castSucc, ite_eq_left rfl, ite_true] using
+         (SSet.PtSimplex.RelStruct.refl f i).δ_castSucc_map
+     by_cases h1 : j.val = i.val + 1
+     · have hj : j = i.succ := Fin.ext h1
+       subst j
+-      simpa only [Fin.val_succ, Nat.add_one_ne_self, if_false, if_pos rfl, ite_true] using
++      simpa only [Fin.val_succ, Nat.add_one_ne_self, ite_false, ite_eq_left rfl, ite_true] using
+         (SSet.PtSimplex.RelStruct.refl f i).δ_succ_map
+-    rw [if_neg h0, if_neg h1]
++    rw [ite_eq_right h0, ite_eq_right h1]
+     by_cases hj : j < i.castSucc
+     · exact (SSet.PtSimplex.RelStruct.refl f i).δ_map_of_lt j hj
+     · apply (SSet.PtSimplex.RelStruct.refl f i).δ_map_of_gt j
+@@ -105,7 +106,7 @@
+             apply hj
+             exact Fin.ext h
+           dsimp only [faces]
+-          rw [if_neg h2]
++          rw [ite_eq_right h2]
+           split_ifs <;> rfl
+       have rb : SSet.PtSimplex.MulStruct b g SSet.RelativeMorphism.const p :=
+         { map := B
+@@ -149,21 +150,21 @@
+                if k.val = i.val + 1 then f.map else SSet.const x) else SSet.const x := by
+         dsimp only [D]
+         by_cases h0 : j.val = i.val
+-        · simp only [if_pos h0]
++        · simp only [ite_eq_left h0]
+           simpa only [Fin.val_succ, Nat.add_assoc] using mul_faces f g c i.succ r k
+-        simp only [if_neg h0]
++        simp only [ite_eq_right h0]
+         by_cases h1 : j.val = i.val + 1
+-        · simp only [if_pos h1]
++        · simp only [ite_eq_left h1]
+           simpa only [u, Nat.add_assoc] using rel_faces f u k
+-        simp only [if_neg h1]
++        simp only [ite_eq_right h1]
+         by_cases h2 : j.val = i.val + 2
+-        · simp only [if_pos h2]
++        · simp only [ite_eq_left h2]
+           exact B_faces k
+-        simp only [if_neg h2]
++        simp only [ite_eq_right h2]
+         by_cases h4 : j.val = i.val + 4
+-        · simp only [if_pos h4]
++        · simp only [ite_eq_left h4]
+           exact rel_faces f l k
+-        simp only [if_neg h4, SSet.comp_const]
++        simp only [ite_eq_right h4, SSet.comp_const]
+       have compat : SSet.horn.IsCompatible D := by
+         intro j k hj hk hjk
+         rw [D_faces j hj, D_faces k hk]
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Groups/HomotopyAddition.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Groups/HomotopyAddition.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.SingularComplex.KanMultiplication
+ import Mathlib.Algebra.BigOperators.Fin
+ 
+@@ -61,7 +62,7 @@
+     · have hj : j = i.succ.succ := Fin.ext h2
+       subst j
+       simp [Nat.add_assoc]
+-    rw [if_neg h0, if_neg h1, if_neg h2]
++    rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right h2]
+     by_cases hj : j < i.castSucc.castSucc
+     · exact r.δ_map_of_lt j hj
+     · apply r.δ_map_of_gt j
+@@ -76,14 +77,14 @@
+     by_cases h0 : j.val = i.val
+     · have hj : j = i.castSucc := Fin.ext h0
+       subst j
+-      simpa only [Fin.val_castSucc, if_pos rfl, ite_true] using
++      simpa only [Fin.val_castSucc, ite_eq_left rfl, ite_true] using
+         (SSet.PtSimplex.RelStruct.refl f i).δ_castSucc_map
+     by_cases h1 : j.val = i.val + 1
+     · have hj : j = i.succ := Fin.ext h1
+       subst j
+-      simpa only [Fin.val_succ, Nat.add_one_ne_self, if_false, if_pos rfl, ite_true] using
++      simpa only [Fin.val_succ, Nat.add_one_ne_self, ite_false, ite_eq_left rfl, ite_true] using
+         (SSet.PtSimplex.RelStruct.refl f i).δ_succ_map
+-    rw [if_neg h0, if_neg h1]
++    rw [ite_eq_right h0, ite_eq_right h1]
+     by_cases hj : j < i.castSucc
+     · exact (SSet.PtSimplex.RelStruct.refl f i).δ_map_of_lt j hj
+     · apply (SSet.PtSimplex.RelStruct.refl f i).δ_map_of_gt j
+@@ -205,13 +206,13 @@
+              if t.val = 2 then (a (j.pred hj)).map else SSet.const x) := by
+       dsimp only [D]
+       by_cases h1 : j.val = 1
+-      · simp only [if_pos h1]
++      · simp only [ite_eq_left h1]
+         simpa using rel_faces (a 1) 1 t
+-      simp only [if_neg h1]
++      simp only [ite_eq_right h1]
+       by_cases h2 : j.val = 2
+-      · simp only [if_pos h2]
++      · simp only [ite_eq_left h2]
+         exact ha t
+-      simp only [if_neg h2]
++      simp only [ite_eq_right h2]
+       rw [mul_faces (a (j.pred hj)) (b (j.pred hj)) _ 0 (M (j.pred hj)) t]
+       simp only [Fin.val_zero, zero_add]
+       split_ifs <;> rfl
+@@ -268,7 +269,7 @@
+       by_cases h1 : j = 1
+       · subst j
+         simp [a', h12, add_comm, add_assoc]
+-      simp only [a', if_neg h0, if_neg h1, b_val, add_zero]
++      simp only [a', ite_eq_right h0, ite_eq_right h1, b_val, add_zero]
+       split_ifs <;> simp [sub_eq_add_neg, add_comm]
+     have hsum : S a' = -S a := by
+       dsimp only [S]
+@@ -327,21 +328,21 @@
+              SSet.const x) else SSet.const x := by
+       dsimp only [D]
+       by_cases h0 : j.val = k
+-      · simp only [if_pos h0]
++      · simp only [ite_eq_left h0]
+         exact ha t
+-      simp only [if_neg h0]
++      simp only [ite_eq_right h0]
+       by_cases h2 : j.val = k + 2
+-      · simp only [if_pos h2]
++      · simp only [ite_eq_left h2]
+         simpa only [p, e, SSet.RelativeMorphism.const_map] using mul_faces b (a p1) e p B t
+-      simp only [if_neg h2]
++      simp only [ite_eq_right h2]
+       by_cases h3 : j.val = k + 3
+-      · simp only [if_pos h3]
++      · simp only [ite_eq_left h3]
+         exact mul_faces b (a p2) c p C t
+-      simp only [if_neg h3]
++      simp only [ite_eq_right h3]
+       by_cases h4 : k + 4 ≤ j.val
+-      · simp only [dif_pos h4]
++      · simp only [dite_eq_left h4]
+         exact rel_faces _ d t
+-      · simp only [dif_neg h4, SSet.comp_const]
++      · simp only [dite_eq_right h4, SSet.comp_const]
+     have compat : SSet.horn.IsCompatible D := by
+       intro j l hj hl hjl
+       rw [D_faces j hj, D_faces l hl]
+@@ -369,9 +370,8 @@
+         dsimp only [q, a']
+         have h1 : j ≠ p1 := by apply Fin.ne_of_val_ne; change j.val ≠ k + 1; omega
+         have h2 : j ≠ p2 := by apply Fin.ne_of_val_ne; change j.val ≠ k + 2; omega
+-        simp only [if_neg h1, if_neg h2]
++        simp only [ite_eq_right h1, ite_eq_right h2]
+         split_ifs <;> first
+-          | rfl
+           | omega
+           | (rw [hp j (by omega)]; rfl)
+           | (simp [*])
+@@ -389,10 +389,10 @@
+     have prefix' (j : Fin (n + 4)) (hj : j.val ≤ k + 1) : a' j = e := by
+       dsimp only [a']
+       by_cases h1 : j = p1
+-      · rw [if_pos h1]
++      · rw [ite_eq_left h1]
+       have hv1 : j.val ≠ k + 1 := fun h => h1 (Fin.ext h)
+       have h2 : j ≠ p2 := by apply Fin.ne_of_val_ne; change j.val ≠ k + 2; omega
+-      rw [if_neg h1, if_neg h2, hp j (by omega)]
++      rw [ite_eq_right h1, ite_eq_right h2, hp j (by omega)]
+     have hp12 : p1 ≠ p2 := by apply Fin.ne_of_val_ne; change k + 1 ≠ k + 2; omega
+     have value_change (j : Fin (n + 4)) :
+         v (a' j) = v (a j) - (if j = p1 then v (a p1) else 0) -
+@@ -407,7 +407,7 @@
+     have hsum : S a' = S a := by
+       dsimp only [S]
+       simp_rw [value_change, zsmul_sub, smul_ite, zsmul_zero, Finset.sum_sub_distrib]
+-      simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
++      simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+       have hsign : ((-1 : Int) ^ p2.val) • v (a p1) =
+           -((-1 : Int) ^ p1.val) • v (a p1) := by
+         simp [p1, p2, pow_succ]
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SimplicialHomologyDetection.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SimplicialHomologyDetection.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
+ import Mathlib.Algebra.Category.ModuleCat.Abelian
+ import Mathlib.Algebra.Category.ModuleCat.Colimits
+@@ -45,7 +46,7 @@
+       (l a).hom q = q.down • v a := rfl
+   let D : K.X (n + 1) ⟶ G := Sigma.desc l
+   have hD (a : X.obj (Opposite.op (SimplexCategory.mk (n + 1)))) :
+-      X.ιChainComplex a ≫ D = l a := Sigma.ι_desc _ _
++      X.ιChainComplex a ≫ D = l a := Sigma.ι_comp_desc _ _
+   have hd : K.d (n + 2) (n + 1) ≫ D = 0 := by
+     apply SSet.chainComplex_hom_ext
+     intro f
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/SingularComplex/SingularHomologyDetection.lean
++++ official435-port/PoincareLib/Topology/Homotopy/SingularComplex/SingularHomologyDetection.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.SingularComplex.SingularHomotopyClasses
+ import PoincareLib.Topology.Homotopy.Groups.HomotopyAddition
+ import PoincareLib.Topology.Homotopy.SingularComplex.SimplicialHomologyDetection
+--- snapshot-62db01a/PoincareLib/Topology/Homotopy/Hurewicz/HurewiczInjectivity.lean
++++ official435-port/PoincareLib/Topology/Homotopy/Hurewicz/HurewiczInjectivity.lean
+@@ -1,3 +1,4 @@
++import PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
+ import PoincareLib.Topology.Homotopy.Simplex.SimplexCompression
+ import PoincareLib.Topology.Homotopy.Hurewicz.HurewiczMap
+ import PoincareLib.Topology.Homotopy.SingularComplex.SingularHomologyDetection
+@@ -33,7 +34,7 @@
+       SSet.yonedaEquiv (SSet.const x0 :
+         (SSet.stdSimplex.{u}.obj (SimplexCategory.mk d)) ⟶ Y) =
+         singularConstantSimplex X d x := by
+-    apply (X.toSSetObjEquiv _).injective
++    apply (X.legacyToSSetObjEquiv _).injective
+     ext z
+     rw [singular_const_apply]
+     simpa only [singularConstantSimplex, Equiv.apply_symm_apply,
+@@ -102,18 +103,18 @@
+   have Hsimplex := (stdSimplex_cube_coordinates_homotopicRel_iff (n + 2)
+     (stdSimplexCubeMap (n + 2)) (stdSimplexCubeMap_spec (n + 2)).1
+     (stdSimplexCubeMap_spec (n + 2)).2
+-    (X.toSSetObjEquiv _ (SSet.yonedaEquiv a.map))
+-    (X.toSSetObjEquiv _ (SSet.yonedaEquiv b.map))).mp Hcube
++    (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv a.map))
++    (X.legacyToSSetObjEquiv _ (SSet.yonedaEquiv b.map))).mp Hcube
+   rw [ha, hb] at Hsimplex
+   obtain ⟨J⟩ := Hsimplex
+   let e := Classical.choose (exists_stdSimplex_cube_pair_homeomorph (n + 2))
+-  let eC : C((Fin (n + 2) -> unitInterval), stdSimplex Real (Fin (n + 3))) :=
++  let eC : C((Fin (n + 2) -> unitInterval), Convexity.StdSimplex.coordinateSet Real (Fin (n + 3))) :=
+     ⟨e.symm, e.symm.continuous⟩
+-  have hpval : (X.toSSetObjEquiv _ (genLoopSingularSimplex X p)).comp eC = p.val := by
++  have hpval : (X.legacyToSSetObjEquiv _ (genLoopSingularSimplex X p)).comp eC = p.val := by
+     simp only [genLoopSingularSimplex, Equiv.apply_symm_apply]
+     ext t
+     exact congrArg p (e.apply_symm_apply t)
+-  have hqval : (X.toSSetObjEquiv _ (genLoopSingularSimplex X q)).comp eC = q.val := by
++  have hqval : (X.legacyToSSetObjEquiv _ (genLoopSingularSimplex X q)).comp eC = q.val := by
+     simp only [genLoopSingularSimplex, Equiv.apply_symm_apply]
+     ext t
+     exact congrArg q (e.apply_symm_apply t)

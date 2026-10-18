@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "source": "research/puncture_retract_contractibility/RetractionModelContractibility.lean",
+  "sha256": "d69de360c77435b227789fe1895b08deba3c272651a5b272842b93e36c3be9ae",
+  "public_count": 2,
+  "axiom_query_count": 2,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "runs": [
+    {
+      "stage": "source",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/puncture_retract_contractibility",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/puncture_retract_contractibility/RetractionModelContractibility.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/puncture_retract_contractibility_peer_review/RetractionModelContractibility.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/puncture_retract_contractibility_peer_review/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0
+    }
+  ],
+  "hash_count": 6,
+  "hashes_unchanged": true,
+  "public_names": [
+    "contractible_of_retraction_of_model_nullhomotopic",
+    "contractible_of_leftInverse_of_model_nullhomotopic"
+  ],
+  "fresh_independent_object": true
+}

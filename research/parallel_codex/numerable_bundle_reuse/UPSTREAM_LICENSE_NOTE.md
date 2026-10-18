@@ -1,0 +1,3 @@
+# Upstream attribution and license
+
+The exact fixed snapshot is peabrainiac/classifying-bundles commit 233dd24b6b8e69c0dd083cab1744cba3f7f34810. All fourteen full source headers retain their original 2026 Ben Eltschig copyright, author attribution and explicit Apache 2.0 notice. No LICENSE file is present in the fixed upstream tar; `LICENSE` supplies the standard Apache 2.0 text copied from the pinned Mathlib repository, without asserting that a missing upstream file existed. `UPSTREAM_PROVENANCE.json` records every exact upstream file hash and its complete port copy. Subsequent compatibility changes are recorded as full diffs; original sources and snapshots remain read-only.

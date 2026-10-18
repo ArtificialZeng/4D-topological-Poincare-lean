@@ -1,0 +1,4 @@
+import OrdinaryEndpointSource
+#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.exists_smooth_germ_extension
+#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.exists_parametrization_in_given_chart
+#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.exists_ordinary_endpoint_source

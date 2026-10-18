@@ -1,0 +1,16 @@
+{
+  "consumer": "research/parallel_codex/edwards_kirby_uniform_handle_step/ProtectedUniformHandleStep.lean",
+  "source_sha256": "b79fd765ff181246be497b21cf0392183dfd6c08127ceaa3b9359fe04b6cab2e",
+  "observed_theorem": "EdwardsKirbyUniformHandle.exists_protected_uniform_handle_step",
+  "statement": "theorem exists_protected_uniform_handle_step\n    (D A : Set U)\n    (hD : ∀x,domainHandle k c hc U hcU x ∈ D → x ∈ sourceBoundary k)\n    (hDV : ∀x∈D,(x : X) ∈ V)\n    (hDA : Disjoint ((Subtype.val : U → X) '' D) (handleAnnulus k c hc))\n    (hA : ∀x∈A,∃y : Source k,domainHandle k c hc U hcU y = x ∧ freeSize k y.val < 1)\n    (Q : TopologicalSpace.Opens C(U,X)) (hQ : (originalInclusion U V).val ∈ Q) :\n    ∃ Vplus : TopologicalSpace.Opens X,\n    ∃ (P : TopologicalSpace.Opens (OriginalEmbeddings U V))\n      (hi : originalInclusion U V ∈ P) (Ψ : C(P × unitInterval,C(U,X)))\n      (endpoint : C(P,OriginalEmbeddings U Vplus)),\n      (∀x∈D ∪ A,(x : X) ∈ Vplus) ∧\n      (∀p,(endpoint p).val = Ψ (p,1)) ∧\n      (∀p,Ψ (p,0) = p.val.val) ∧\n      (∀p t,Injective (Ψ (p,t))) ∧\n      (∀p t x,x ∉ interior (range (domainHandle k c hc U hcU)) →\n        Ψ (p,t) x = p.val.val x) ∧\n      (∀p t x,x ∈ sourceBoundary k →\n        Ψ (p,t) (domainHandle k c hc U hcU x) = p.val.val (domainHandle k c hc U hcU x)) ∧\n      (∀p t x,x ∈ D → Ψ (p,t) x = p.val.val x) ∧\n      (∀p t x,x ∈ D → Ψ (p,t) x = (x : X)) ∧\n      (∀p x,x ∈ core k → Ψ (p,1) (domainHandle k c hc U hcU x) = physicalHandle k c hc x) ∧\n      (∀t,Ψ (⟨originalInclusion U V,hi⟩,t) = (originalInclusion U V).val) ∧\n      (endpoint ⟨originalInclusion U V,hi⟩ = originalInclusion U Vplus) ∧\n      (∀p t,Ψ (p,t) ∈ Q)",
+  "definitions_source": "research/parallel_codex/edwards_kirby_uniform_handle_step/UniformRawEntry.lean",
+  "definitions_source_sha256": "96c74d1a7a064e8e5aab7beb22edc95da84ae936473906f5eac6909221efc344",
+  "definitions": "abbrev OriginalEmbeddings {X : Type*} [TopologicalSpace X]\n    (U : TopologicalSpace.Opens X) (V : Set X) :=\n  {h : C(U,X) // Injective h ∧ ∀x : U,(x : X) ∈ V → h x = (x : X)}\n\ndef originalInclusion {X : Type*} [TopologicalSpace X]\n    (U : TopologicalSpace.Opens X) (V : Set X) : OriginalEmbeddings U V :=\n  ⟨⟨Subtype.val,continuous_subtype_val⟩,Subtype.val_injective,fun _ _ => rfl⟩\n\n",
+  "scope": "Observed source-level interface only, not an imported proof dependency or a fresh review of the geometric handle chain",
+  "observed_utc": "2026-10-18T00:10:53.228160+00:00",
+  "handoff_source_hashes": {
+    "consumer": "b79fd765ff181246be497b21cf0392183dfd6c08127ceaa3b9359fe04b6cab2e",
+    "definitions_source": "96c74d1a7a064e8e5aab7beb22edc95da84ae936473906f5eac6909221efc344"
+  },
+  "observed_sources_unchanged_at_handoff": true
+}

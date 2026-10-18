@@ -1,0 +1,3 @@
+import TransportedCassonDoubleCharts
+#print axioms Poincare4D.CoreReembedding.TransportedCassonDoubleCharts.new_double_differential_data
+#print axioms Poincare4D.CoreReembedding.TransportedCassonDoubleCharts.exists_whole_new_double_chart

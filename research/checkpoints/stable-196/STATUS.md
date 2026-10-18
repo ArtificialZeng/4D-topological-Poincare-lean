@@ -1,0 +1,453 @@
+# 四维拓扑庞加莱 Lean 形式化：当前状态
+
+**完整原题的 Lean 形式化尚未完成，未提交。** 当前已验证的是其辅助工程，
+不能据此宣称 `poincare_4d_topological` 已完成。
+
+当前主工程为 [stable435/formal](stable435/formal/README.md)。全部 **196 个本地
+模块**及另列的 **41 个最小参考依赖模块**在核实的最新官方正式版
+**Lean 4.35.0** 中实际构建通过（4674 jobs）。
+**3627 项传递公理查询**全部通过，仅出现 `propext`、`Classical.choice`、
+`Quot.sound`。本地源码、新增参考依赖及本次适配的参考库源码扫描无 `sorry`、`admit`、
+新增 `axiom`；构建与核验期间记录的源码哈希均不变。
+
+[统一记录](research/build435stable/main-verification.json)、
+[构建日志](research/build435stable/main-build.log)和
+[公理日志](research/build435stable/main-axioms.log)保存实际结果。
+构建保留 714 条旧式文件导入新模块系统的提示和 6 条旧名称弃用提示，
+没有构建错误；公理查询没有警告。14 份参考库源码和两份本地源码的兼容
+适配只在隔离副本进行，原参考库受控源码及 `sources/` 未改。
+
+此前 rc3 工程也已统一验证到 133 模块、4462 jobs、2499 项公理查询，
+无警告；[记录](research/build435/main-verification.json)保留作历史快照。
+之后新增形式化以正式版为基础。
+
+## 本轮完成：原题任意去点空间的全局可缩性
+
+[精确原题消费者](stable435/formal/Poincare4D/PunctureContractibility.lean)现证明：
+仅由 Hausdorff 拓扑四维流形及其与标准 S⁴ 的给定同伦等价，任意点的补集均可缩。
+未增加 CW 型、光滑结构、填充、回缩或可缩性假设。
+
+证明直接复用原参考库已构造的图册盘环带变形与同伦等价，并复用已移植的
+一般 Hurewicz 和球面零伦填盘定理。[实际球补集回缩](stable435/formal/Poincare4D/PunctureCoreRetraction.lean)
+在盘内使用实际 S³ 边界填充，在盘外使用恒等映射，经闭集粘合构造整个
+M 到球补集的连续回缩，严格固定补集每个点。[通用收缩引理](stable435/formal/Poincare4D/RetractionModelContractibility.lean)
+再利用所有 S⁴ 到该补集映射零伦及原同伦等价，证明补集身份映射零伦；径向
+等价将可缩性传至原去点空间。因此不再需要通过一般 ANR/CW 型定理完成这一步。
+[独立复核](research/puncture_contractibility_peer_review/REPORT.md)逐项核对了
+边界值、整个闭盖、补集上的严格恒等和两个球面维数。
+
+## 本轮完成：实际一次附着的物理边界识别
+
+[边界相容图册](stable435/formal/Poincare4D/ActualAttachmentBoundaryAtlas.lean)
+对实际商空间 `Next` 的所有点构造完整 H⁴ 图，并在每张图的整个定义域证明：
+法向坐标为零，当且仅当属于两侧保留边界的实际商像。保留部分明确去掉附着
+实心环面的相对内部；完整商预像、边缘极坐标和内部零点均有证明。
+所得流形边界与此实际物理边界相等。[独立审计](research/actual_attachment_boundary_peer_review/REPORT.md)
+检查了全部八个源码与 51 项声明。
+
+本批 14 个本地模块、83 项公开声明在作者检查和独立复核后并入主工程，原
+182 份证明源码不变，仅迁移必要导入；[整合记录](research/build435stable/boundary-puncture-contractibility-integration.json)
+及统一记录保存全部证据。最终与 ℝ⁴ 的同胚识别及完整四维庞加莱定理仍未完成。
+
+## 本轮完成：实际有限线性塔的四维图册归纳
+
+[有限塔图册](stable435/formal/Poincare4D/FiniteTowerAtlas.lean)对既有真实商空间
+`Stage sign n` 的任意符号序列、任意有限层 n 构造完整 H⁴ 图册，证明第二可数性
+及 C⁰ 带边界四维流形结构。递归只保存原商空间与最后子块包含映射。
+[最后子块开邻域](stable435/formal/Poincare4D/FiniteTowerOpenChild.lean)导出真正
+开嵌入及整个下一附着标记的连续分解；
+[图册传输](stable435/formal/Poincare4D/OpenAdjunctionAtlasTransfer.lean)再通过共享
+开附着空间与已证两块模型比较。每层图覆盖来自证明，没有流形或覆盖输入字段。
+该结果针对有限线性塔，尚不包含一般分支塔、框架或无限极限。
+
+## 本轮完成：原去点空间的真实可数覆盖和局部延拓
+
+[坐标球覆盖](stable435/formal/Poincare4D/CountableChartBallCover.lean)在原题精确
+假设下为每个去点空间构造可数、局部有限、开且可缩的真实坐标球覆盖，每球
+闭包紧，闭包族亦局部有限。
+[从属单位分解](stable435/formal/Poincare4D/NumerableChartBallCover.lean)的每个
+权重具有紧支撑。没有声称任意有限交集可缩或直接套用神经复形等价。
+
+[实际闭集延拓](stable435/formal/Poincare4D/TopologicalChartExtension.lean)将落于
+单个完整欧氏图中的映射经坐标 Tietze 延拓，再映回同一真实图；一般闭集映射
+在每个源点附近也有实际延拓，整个延拓像可留在指定目标开邻域。
+正规 T₁ 条件属于延拓测试的环境，未加到原题流形假设中。
+全局 ANE、CW 支配未在此模块构造；去点空间可缩性现已由上述直接路线证明。
+
+本批 6 个新模块、53 项公开声明经过完整编译与独立审计后并入主工程，
+原 176 份证明源码不变，仅迁移必要导入，见
+[整合记录](research/build435stable/finite-tower-numerable-extension-integration.json)。
+
+## 此前完成：通用 Hurewicz 复用与原题全部正次同伦群
+
+从用户指定的 [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
+精确快照移植了通用 Hurewicz 单射定理的最小 34 源闭包，并用一个真实单纯形
+坐标同胚兼容模块适配正式版 Mathlib。35 个模块保留原命名空间、来源与通知；
+没有移植或宣称验证整个三维仓库。
+
+[原题消费者](stable435/formal/Poincare4D/GeneralPunctureHomotopy.lean)在原题精确
+假设下证明：任意去点空间、任意基点、所有 n≥1 的 πₙ 均平凡；任意正维标准
+球面到该去点空间的连续映射均零伦。系数和奇异同调对象与既有对象以 `rfl`
+核对相同，再由强归纳应用一般 Hurewicz 单射性，未增加 CW 或可缩性前提。
+[独立审计](research/general-hurewicz-puncture-semantic-audit.md)逐一复核了移植
+前后的 123 项原公开签名及真实坐标传输。全局可缩性现已由实际回缩路线补齐。
+
+[局部起点](stable435/formal/Poincare4D/PunctureLocalPrerequisites.lean)另已在同样
+原题假设下导出度量化、去点空间的可分性和实际 E⁴ 图册，并构造包含于任意
+指定开邻域、闭包紧且可缩的真实开坐标球；未把局部可缩当作全局可缩。
+
+另复用同一快照的 6 个一般 CW 胞腔/棱柱模块，证明
+[无限骨架连续拼接](stable435/formal/Poincare4D/CWLimitPasting.lean)及
+[任意维 CW 源的真实零伦](stable435/formal/Poincare4D/CWNullHomotopy.lean)。
+连续性来自真实 CW 弱拓扑，逐层同伦严格保持旧骨架和两个时间端点，未假定
+有限维数。[原题应用](stable435/formal/Poincare4D/CWPunctureMaps.lean)证明任意
+真实 CW 复形到任意原题去点空间的映射均零伦。CW 条件仅在映射的源，尚不能
+将此用于未建立 CW 型的去点空间身份映射。
+
+## 本轮完成：实际一次附着的完整四维带边界图册
+
+[实际边缘邻域](stable435/formal/Poincare4D/ActualEdgeNeighborhood.lean)已把原
+`ActualPlumbingAttachment.Next` 的每个实际附着边缘点，与已证四维模型的
+真实开子域建立同胚。两侧坐标完整附着轨迹、所有商代表的提升及完整商预像
+公式均有证明，开嵌入和逆映射由此导出，没有输入邻域覆盖或流形结构。
+[实际内部邻域](stable435/formal/Poincare4D/ActualInteriorNeighborhood.lean)
+另覆盖所有附着盘内部点，显式包含法向零点；
+[远离附着处的开分支](stable435/formal/Poincare4D/ActualAttachmentOffTrace.lean)
+与真实附着轨迹穷尽所有商点。
+
+[完整图册](stable435/formal/Poincare4D/ActualAttachmentAtlas.lean)由此为任意符号
+的一次实际附着 `Next` 构造四维半空间图册，证明第二可数性及
+`IsManifold (𝓡∂ 4) 0`。没有覆盖或流形结构输入；这是 C⁰ 结论。有限线性塔
+图册现已完成；一般分支塔、所需框架与无限 Casson 柄标准性仍待完成。
+
+第一批整合 10 个新本地模块及 35 个最小参考模块，新增 296 项公理查询；
+[整合清单](research/build435stable/hurewicz-actual-edge-integration.json)记录全部
+冻结源码到主工程的哈希，原 157 份证明源码保持不变，迁移只调整必要导入。
+第二批再整合 9 个本地模块及 6 个最小参考模块、新增 119 项公理查询；
+[整合记录](research/build435stable/cw-one-step-atlas-integration.json)确认原 167
+份证明源码不变，新模块正文与独立审计的冻结研究源码相同，仅必要导入迁移。
+
+## 此前完成：实际边界识别与四维附着边缘模型
+
+[完整边界图册](stable435/formal/Poincare4D/CompactBoundaryAtlas.lean)已为实际
+`BoundarySpace` 构造覆盖所有点的 E³ 图册，导出第二可数性和 C⁰ 无边界流形结构。
+[相容四维图册](stable435/formal/Poincare4D/PlumbingBoundaryCompatibleAtlas.lean)
+证明每张所选图的整个定义域中，法向坐标为零恰好等价于属于实际边界；
+Mathlib 的流形边界、流形内部因此分别等于原先的 `boundarySet`、`interiorSet`。
+
+[附着边缘模型](stable435/formal/Poincare4D/AttachmentEdgeHalfSpace.lean)给出
+真正四维普通附着商到标准半空间的显式同胚，并识别其未粘合边界。
+其中商与局部紧乘积交换的拓扑事实已单独证明，粘合面正半射线上的点
+被证明进入内部。其与原实际 `Next` 的边缘坐标匹配及饱和开邻域比较现已完成；
+尚未据此宣称所有有限附着阶段都是流形。
+
+[附着内部模型](stable435/formal/Poincare4D/AttachmentInteriorGluing.lean)另已证明：
+两个闭半空间沿完整边界的实际普通附着同胚于 E⁴，法向坐标分别取正、负，
+三个切向坐标保持笛卡尔形式，包含法向盘中心；其与原实际 `Next` 的局部比较
+现已完成，并已用于完整图册。这与边缘半空间模型相配。
+
+此前一批合计新增 10 个模块、226 项公开声明，均有完整编译、公理检查和独立复核。
+[整合记录](research/build435stable/boundary-edge-integration.json)确认只迁移
+导入路径，冻结研究源码的证明正文不变。
+
+## 此前完成：实际紧拼接空间的完整四维带边界结构
+
+[完整图册](stable435/formal/Poincare4D/CompactPlumbingManifold.lean)已证明：
+对每个符号，实际紧自拼接商 `GlobalSelfPlumbing.Space negative` 的任意一点
+都有到标准四维闭半空间的真实开局部同胚，并导出第二可数性和
+`IsManifold (𝓡∂ 4) 0`。没有把流形结构或图覆盖作为输入。
+
+覆盖包含原有内部、完整侧边界的实际领圈、两个外侧单面及其角点，尤其
+包含法向坐标为零的外圆面，以及基底半径恰为 2 的边界接线。显式象限
+平方同胚将两面角点展平成半空间。12 个新增模块、306 项新增公开声明
+已经逐项检查并独立复核，再经主工程统一构建和公理检查。
+
+[导入迁移记录](research/build435stable/compact-atlas-integration.json)保存冻结
+研究源码与主工程的哈希；迁移只改导入路径，证明正文不变。
+此结论是单个实际紧块的拓扑结构，已进一步用于有限线性塔图册；所需框架
+或无限 Casson 柄标准性仍待完成。
+
+## 此前完成：实际附着同伦与有限塔
+
+[映射柱同伦](stable435/formal/Poincare4D/MappingCylinderHomotopy.lean)构造实际
+商空间的联合连续收缩、实际自由端同伦等价和严格回缩。
+[同伦延拓](stable435/formal/Poincare4D/MappingCylinderFreeEndHEP.lean)由显式棱柱
+回缩证明实际自由端及实际子块外标记的延拓性质。
+[相对修正](stable435/formal/Poincare4D/MappingCylinderFreeEndStrong.lean)用矩形
+补偿真正保持粘合标记，解决任意逆同伦之间的接缝相容问题。
+[双映射柱](stable435/formal/Poincare4D/DoubleCylinderHomotopyEquiv.lean)将这一
+相对同伦实际下降到粘合商；没有把粘合同伦不变性作为前提。
+
+[普通附着比较](stable435/formal/Poincare4D/ActualAttachmentCylinderComparison.lean)
+利用实际子外领口吸收，逐点识别原普通附着与映射柱附着。
+[实际附着同伦型](stable435/formal/Poincare4D/ActualAttachmentHomotopyType.lean)
+随后证明：实际子块包含映射本身是整个实际附着空间的同伦等价，新子块的
+实际生成圆生成整个附着空间的同伦型。此前实际父包含映射零伦的结论仍保留。
+这些结论均有完整编译、公理检查和独立语义复核。
+
+## 原题仍待完成的部分
+
+任务始终是把已有 Freedman 证明形式化，并在最新正式版检查完整原陈述。
+[实际有限附着塔](stable435/formal/Poincare4D/FiniteActualPlumbingTower.lean)
+已经递归构造：任意符号序列的线性紧商、紧 Hausdorff 性、父子闭嵌入、
+末子块同伦等价及上一整层映射零伦均由证明导出，没有相应输入字段。
+[通用有领口粘合引理](stable435/formal/Poincare4D/CollaredPushoutHomotopy.lean)
+为此提供实际普通附着的严格子包含同伦等价。
+后续仍需一般分支塔的相应四维结构及框架比较、所需无限塔与 Casson handle 的相对
+标准性，以及原流形识别。原题去点空间的完整可缩性现已证明；已有标准 S⁴ 上的收缩结果不能
+直接替代原流形识别。
+
+## 此前完成：实际生成圆的统一实心环面
+
+[周期拼接](formal435/Poincare4D/ParametricCirclePasting.lean)对任意横向参数空间
+证明整个双端面相容的区间族能联合连续下降到圆。
+[局部周期带](formal435/Poincare4D/BoundaryPeriodicLocal.lean)以真实三维同胚
+构造局部弧族；[外部条带](formal435/Poincare4D/BoundaryPeriodicOutside.lean)
+使用实际三次 Bézier 曲线和四次横向修正，证明统一正宽度、完整端面及中心
+非退化导数。[联合周期族](formal435/Poincare4D/BoundaryPeriodicFamily.lean)
+在实际边界中拼接两族，保留全部横向参数。
+
+[核心嵌入](formal435/Poincare4D/BoundaryPeriodicCore.lean)从实际物理坐标和
+粘接碰撞条件证明中心圆闭嵌入；
+[生成性](formal435/Poincare4D/BoundaryPeriodicGenerator.lean)证明这个同一中心圆
+映入整个实际紧空间是同伦等价，没有把生成元作为输入。
+[局部逆](formal435/Poincare4D/BoundaryPeriodicLocalInverse.lean)、
+[外部逆](formal435/Poincare4D/BoundaryPeriodicOutsideInverse.lean)与
+[弧段比较](formal435/Poincare4D/BoundaryPeriodicInteriorInjectivity.lean)给出
+两开放弧段的真实开逆邻域。
+[端口逆](formal435/Poincare4D/BoundaryPeriodicPortInverse.lean)以整个横向端面
+上的一阶导数相等、连续导数场和实际逆函数定理构造跨缝开图；
+[接缝源](formal435/Poincare4D/BoundaryPeriodicSeamSource.lean)与
+[接缝比较](formal435/Poincare4D/BoundaryPeriodicSeamInjectivity.lean)证明它们
+与同一周期映射逐点相等，补齐两个接缝。
+
+[紧性提取](formal435/Poincare4D/CompactCoreTube.lean)和
+[闭盘限制](formal435/Poincare4D/BoundaryPeriodicDiskRestriction.lean)随后
+实际应用于全部中心点。
+[最终实心环面](formal435/Poincare4D/BoundaryPeriodicTube.lean)给出实际正半径
+的 `S¹ × closedBall (0 : ℂ) radius` 到原边界的闭嵌入，圆盘内部限制是开嵌入，
+其像包含整条中心圆；中心逐点等于上述已证生成圆。最终结论没有附加管状
+邻域、局部单射、局部逆或生成性前提。
+
+十五份新模块均完成全部公开声明公理核验和独立复核。
+[最终独立审阅](research/boundary-periodic-tube-semantic-audit.md)及
+[接缝独立审阅](research/boundary-periodic-seam-injectivity-semantic-audit.md)
+保存实际核验证据。这个乘积管的框架尚未与所需零框架比较；真正四维递归
+附着、手柄消去、Casson handle 相对标准性和原流形识别仍未完成。
+
+## 此前完成：生成圆的三维邻域及完整横向转换
+
+[角坐标](formal435/Poincare4D/BoundaryPhaseCoordinates.lean)构造实际短角窗口、
+正半径圆的缩放同胚及窗口上的显式逆角公式。
+[局部坐标](formal435/Poincare4D/BoundaryLocalFlowbox.lean)以真实剪切同胚处理
+负号情形的两个折角，并给出正号直线坐标；零截面及整条原局部路径的内部覆盖
+均已证明。[接缝坐标](formal435/Poincare4D/BoundaryPortFlowbox.lean)处理径向段
+与水平段相接的两端折角，保留实际带符号交换和完整横向公式。
+[外部坐标](formal435/Poincare4D/BoundaryOutsideFlowbox.lean)则证明严格远离
+两个孔的真实开图，并给出任意紧中段的统一正宽度横向矩形。
+
+[生成圆邻域](formal435/Poincare4D/BoundaryGeneratorNeighborhood.lean)由这些
+实际开嵌入的像组成，在原边界子空间拓扑中开放，包含整条原边界圆，并具有
+实际 `ChartedSpace ℝ³`。这只覆盖指定邻域，没有把整个边界预设为三维流形。
+
+[低侧转换](formal435/Poincare4D/BoundaryLocalTransition.lean)在整片严格低侧
+重建实际径向差、相位交换及共轭，证明局部边界图与接缝图逐点相等，并从实际
+图导出开嵌入、精确像和逆坐标读数。
+[高侧转换](formal435/Poincare4D/BoundaryOutsideTransition.lean)给出与外部图
+的实际交叠同胚、双向公式及像相等，法向角保持原值。两侧转换保留全部横向
+参数，不仅核对中心线。
+
+七份源码均经独立语义、直接内核及关键公理审阅；报告包括
+[局部坐标](research/boundary-local-flowbox-semantic-audit.md)、
+[接缝坐标](research/boundary-port-flowbox-semantic-audit.md)、
+[外部坐标](research/boundary-outside-flowbox-semantic-audit.md)、
+[三维邻域](research/boundary-generator-neighborhood-semantic-audit.md)、
+[低侧转换](research/boundary-local-transition-semantic-audit.md)和
+[高侧转换](research/boundary-outside-transition-semantic-audit.md)。
+这些旧坐标转换本身可能混合纵向与横向坐标；本轮另行构造上述联合周期族
+和实际实心环面，没有仅凭旧局部图推断乘积结构。历史接口分析见
+[周期管状邻域路线](research/periodic-boundary-tube-assembly-gap.md)，实际新路线见
+[直接周期构造](research/periodic-boundary-direct-assembly.md)。
+
+## 此前完成：实际边界上的嵌入生成圆
+
+[边界定义](formal435/Poincare4D/GlobalPlumbingBoundaryDefs.lean)取此前开放内部
+在实际紧商空间中的补集，并证明其实际两片表示是商映射。
+[边界接缝](formal435/Poincare4D/GlobalPlumbingBoundarySeam.lean)使用法向长度
+恰等于指定半径的新源，构造开环带乘圆的实际开嵌入；
+[局部边界](formal435/Poincare4D/LocalPlumbingBoundary.lean)用开区间乘两个圆
+的显式同胚贯穿凹角。两类开性均在整个边界子空间中证明，未从连续单射推断。
+
+[边界环路](formal435/Poincare4D/GlobalPlumbingBoundaryLoop.lean)由实际局部
+径向路径、负号情形所需的相位半圈和实际外部路径拼成。它是边界中的闭嵌入圆，
+区间参数中恰好只有首尾被识别；所有局部与外部交点均已计算。
+[显式圈坐标](formal435/Poincare4D/GlobalPlumbingCircleCoordinate.lean)把整个
+局部块送到零，在外部具有精确的实部公式。
+[生成元结论](formal435/Poincare4D/GlobalPlumbingBoundaryGenerator.lean)随后
+计算两者的复合与圆上的取负同胚同伦，从而证明这个实际边界圆映入整个紧
+粘接空间是同伦等价。填充它使整空间映射零伦的结论也由证明导出，没有把
+生成性作为模型字段。
+
+独立审阅包括[边界商与接缝](research/global-plumbing-boundary-seam-semantic-audit.md)、
+[局部凹角](research/local-plumbing-boundary-semantic-audit.md)、
+[嵌入环路](research/global-plumbing-boundary-loop-semantic-audit.md)、
+[显式坐标](research/global-plumbing-circle-coordinate-semantic-audit.md)及
+[生成元证明](research/global-plumbing-boundary-generator-semantic-audit.md)。
+这些旧环路模块本身不构造附着实心环面；本轮新周期核心的管已构造。指定零框架
+及完整边界三维图册仍未完成。
+
+## 此前完成：实际开放四维内部
+
+[内部集合](formal435/Poincare4D/GlobalPlumbingInterior.lean)由两侧在实际端口
+上精确相容的不等式定义。完整商逆像计算证明它在原商拓扑中开放；原实际
+全局同伦始终保留这个内部，并强形变收缩到实际内部核心。
+
+[跨缝映射](formal435/Poincare4D/GlobalPlumbingSeam.lean)以两实际闭片拼接，
+保留原端口坐标并证明单射。[开嵌入](formal435/Poincare4D/GlobalPlumbingSeamOpen.lean)
+通过任意开源子集的完整商逆像证明，未从单射性直接推断开像。再与两类
+[非缝开图](formal435/Poincare4D/GlobalPlumbingInteriorCharts.lean)一起，证明
+四张实际图覆盖整个内部，构成原子空间拓扑上的
+[真实四维图册](formal435/Poincare4D/GlobalPlumbingInteriorAtlas.lean)。
+
+[开放核心](formal435/Poincare4D/GlobalPlumbingOpenCore.lean)的商拓扑由原紧
+核心商映射的开目标限制证明，未把开放盘当作紧空间。
+[一般商映射版本](formal435/Poincare4D/PinchedConvexQuotient.lean)随后给出
+实际开放内部与实际标记圈的同伦等价，其逆映射逐点就是该圈。这不是
+`S¹ × ℝ³` 的同胚识别，也没有把圈同伦等价称为正则邻域或手柄消去。
+
+各源文件均经独立语义、直接内核及关键公理审阅，报告包括
+[内部审阅](research/global-plumbing-interior-semantic-audit.md)、
+[接缝开图审阅](research/global-plumbing-seam-open-semantic-audit.md)、
+[完整图册审阅](research/global-plumbing-interior-atlas-semantic-audit.md)、
+[开放核心审阅](research/global-plumbing-open-core-semantic-audit.md)。
+
+## 此前完成的实际模型连接
+
+[实际全局芯盘](formal435/Poincare4D/GlobalPlumbingCore.lean)现在由三个闭片
+连续拼接得到。它在真实紧粘接商空间内具有精确的唯一双纤维，外圈逐点等于
+指定外标记的零截面，像恰为外部零截面与局部两轴的并。
+
+[局部收缩](formal435/Poincare4D/LocalPlumbingRetraction.lean)在左右带符号
+端口都精确缩小法向坐标，因此[全局收缩](formal435/Poincare4D/GlobalPlumbingRetraction.lean)
+可以实际下降到商空间，给出整个空间到真实芯盘像的强形变收缩，且在整个
+芯盘像上全时间固定。它在外标记上保持基坐标、收缩法向坐标，没有声称固定
+整个外实心环面。
+
+[一般双点商构造](formal435/Poincare4D/PinchedConvexCore.lean)适用于任意
+Hausdorff 目标中的紧凸源双点商；接入上述真实芯盘后，最终
+[全空间结论](formal435/Poincare4D/GlobalPlumbingCircle.lean)证明整个紧商空间
+与其实际标记圈同伦等价。逆映射正是实际嵌入的标记圈，并证明填充这个圈
+足以使整空间的映射零伦。没有把圈生成性或形变收缩作为模型字段。
+
+[局部坐标比较](formal435/Poincare4D/PlumbingCrossingChart.lean)还把整个真实
+紧局部 plumbing 闭嵌入已构造的光滑交叉坐标，保留左右核心分支和端口的
+精确公式；实参数与共轭符号仍独立，未无证明地认定其定向或框架对应。
+[实际盘填充](formal435/Poincare4D/GlobalPlumbingFilling.lean)将真实芯盘参数化
+为闭胞腔，其边界逐点等于真实外标记。因此沿此外标记的实际粘接得到具体
+盘填充及相应基本群类的消去。
+
+独立[芯盘审阅](research/global-plumbing-core-semantic-audit.md)、
+[全局收缩审阅](research/global-plumbing-retraction-semantic-audit.md)、
+[坐标比较审阅](research/plumbing-crossing-chart-semantic-audit.md)、
+[最终圈结论审阅](research/global-plumbing-circle-semantic-audit.md)及
+[填充消费者审阅](research/global-plumbing-core-consumers-semantic-audit.md)均包含
+直接内核检查、公理检查与哈希记录。
+
+## 此前保留并继续通过核验的结果
+
+[实际奇异核心](formal435/Poincare4D/ExplicitKinkCore.lean)及其
+[微分](formal435/Poincare4D/ExplicitKinkDifferential.lean)给出唯一横截双点的
+多项式球面浸入，并选出保留双点和单射边界的连续闭盘核心。
+[交叉坐标](formal435/Poincare4D/KinkNormalCrossingChart.lean)以显式公式证明
+环境映射及逆映射都光滑，实际完整核心在目标开柱中恰有两条坐标轴分支。
+这里没有把连续盘参数化称为光滑参数化。
+
+[实际环路粘接](formal435/Poincare4D/ActualKinkLoop.lean)沿旧双点环路粘入
+另一个真实奇异盘核心，并证明新核心保留自己的精确双点。
+[圈收缩](formal435/Poincare4D/KinkCoreCircle.lean)和
+[子核心收缩](formal435/Poincare4D/NextCoreRetraction.lean)进一步给出实际
+强形变收缩；由此[有限核心塔](formal435/Poincare4D/FiniteKinkCoreTower.lean)
+递归构造任意有限层，证明后继映射消去前层全部基本群元素，且每层仍与圈
+同伦等价。没有错误地声称有限层自身单连通。
+
+[局部带符号 plumbing](formal435/Poincare4D/KinkyPlumbing.lean)及
+[全局商空间](formal435/Poincare4D/GlobalSelfPlumbing.lean)都使用实际坐标
+粘接，紧性、Hausdorff 性与外标记嵌入由证明导出。
+[外领圈](formal435/Poincare4D/GlobalPlumbingCollar.lean)的像包含整个标记的
+开邻域，开性通过完整商逆像计算证明。这仍不是全局四维流形或指定零框架
+的证明，也尚未与独立的二维核心塔识别。
+
+[极限单连通性](formal435/Poincare4D/TowerLimitConnectivity.lean)证明真正的
+开嵌入顺序系统中，极限单连通与阶段环路最终可填充等价。紧二维核心塔的
+闭嵌入不满足该开嵌入输入，当前没有把两者混用。
+
+独立[交叉坐标审阅](research/kink-normal-chart-semantic-audit.md)、
+[全局粘接审阅](research/global-plumbing-semantic-audit.md)及
+[核心塔审阅](research/finite-kink-core-tower-semantic-audit.md)连同原始检查
+记录均保存在本地。以下先前完成的收缩和原题输入结果继续通过统一核验。
+
+[有限收缩](formal435/Poincare4D/FiniteAdmissibleShrinking.lean)现在实际逐个
+替换有限胞腔，保持后续胞腔的正规性、完整保护逆像和原矩形界，清除全部
+大纤维值，再由精确公共同胚图得到全局右纤维直径界。没有预设收缩步骤。
+
+[无限收缩](formal435/Poincare4D/AlternatingShrinking.lean)实际交替两次有限
+收缩和转置，构造双向严格直径控制的闭邻域，再递归生成嵌套闭关系序列。
+双向满投影和直径趋零给出真实极限同胚。最终结论：**已经是标准 S⁴ 的
+源、靶之间**，连续满射的奇异值满足明确的 `HasFlatCellNeighborhoods` 和
+nowhere dense 条件，则该满射可由同胚一致逼近。
+
+[相对收缩](formal435/Poincare4D/RelativeSphereShrinking.lean)进一步保留指定
+闭正规目标集上的完整关系图，得到在其完整逆像上逐点等于原映射的同胚。
+[补集限制](formal435/Poincare4D/RelativeShrinkingComplements.lean)还证明完整
+受保护逆像相等，构造实际补集同胚及单点纤维情形的去点同胚，保持原球面
+度量界；没有声称换成欧氏度量后仍一致逼近。
+
+[纤维胞腔性](formal435/Poincare4D/NearHomeomorphismFibers.lean)从实际逼近
+同胚构造完整纤维的任意小胞腔邻域，再由完整球面收缩推出每个纤维 cellular。
+这里没有把 cellularity 当作普通全局可缩性。
+
+[低阶同伦](formal435/Poincare4D/PunctureLowHomotopy.lean)从原题精确假设
+证明任意穿孔空间的 π₂、π₃ 消失及任意 S²、S³ 映射零伦。该模块单独不证明
+穿孔空间可缩；此前[接口检查](research/puncture_contractibility_gap/README.md)记录的
+可缩性缺口，现已由主工程的直接回缩路线解决。
+
+独立[收缩审阅](research/sphere-shrinking-semantic-audit.md)和
+[相对收缩审阅](research/relative-sphere-shrinking-semantic-audit.md)及各模块
+构建、公理记录均已保存。显式 flat 条件没有被无证明地认作所有文献中的
+一般 tame-zero 定义。
+
+## 已保留的原题输入与真正剩余核心
+
+从原题精确假设已得到紧性、第二可数性、单连通性、穿孔整系数无环性、
+穿孔单连通性及无穷远单连通性；原题与存在欧氏穿孔同胚的等价也已证明。
+
+实际四维坐标粘接商与其真实奇异芯盘之间的强形变收缩已完成。新的实际
+嵌入生成圆及其统一正半径实心环面也已构造。仍须证明正则邻域结构、整个
+紧商的边界处理及指定零框架，再完成实际附着商的四维流形识别和递归开放阶段。
+开放内部的完整四维图册、周期族全部局部逆及闭盘管没有代替这些递归阶段。
+形变收缩不等于可逆环境压缩或手柄消去；现有二维有限核心塔
+仍不能直接视作已经建成的四维开放塔。
+
+仍须实际构造 Casson handle 的无限塔、design/gap 商及其相对标准性，或
+完成另一条严格四维识别路线，最终从原题输入得到 `M \ {p} ≃ₜ ℝ⁴`。
+具体下一构造入口见 [Casson handle 源码接口检查](research/casson-handle-core-entry.md)。
+历史[附着实心环面接口](research/boundary-generator-torus-entry.md)曾列出管状
+邻域义务；本轮已用新的直接周期构造完成实际闭盘管，零框架和四维附着仍须证明。
+最新[下一构造缺口](research/after-periodic-tube-next-gap.md)给出实际附着参数化、
+父侧领口及零框架比较的分别义务，已重新核对原文第 376–377 页。
+当前 Schoenflies 和球面收缩分支的源已经是标准 S⁴，不能循环用于证明一般
+同伦球面标准。缺失核心没有被换成公理、结构字段或原题的额外假设。
+
+## 固定基础及验收状态
+
+[原目标](problem.md)不变。参考库固定于
+`fd2f07fba4c6c102ba626c59153ad98da8f0d442`，Mathlib 固定于
+`c55e6e786f49471c72fbddbec5415808896aec1e`。`sources/` 没有更改。
+只构建了所需闭包，未认证整个参考库。
+
+原高维接口的 `5 ≤ n` 及 h-cobordism 维数条件不能直接实例化为本题，
+见[高维审计](analysis/highdim-audit.md)。冻结 Lean 4.32.2 直接兼容探测的
+失败日志在 [research/build432](research/build432/)。
+
+目前没有完整候选解，因此未运行完整目标 comparator／nanoda 验收，也没有
+上传部分成果。完整结论出现后仍需核验精确陈述、全部依赖和相应版本，再提交。

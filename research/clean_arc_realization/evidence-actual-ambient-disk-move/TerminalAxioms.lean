@@ -1,0 +1,4 @@
+import ActualArcAmbientDiskMove
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.AmbientWholeDiskMoveResult
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.AmbientWholeDiskMoveResult.toWholeDiskMoveResult
+#print axioms Poincare4D.CoreReembedding.ActualArcDiskClearing.exists_actual_clean_disk_move_within_ambient

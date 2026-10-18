@@ -1,0 +1,2 @@
+import HalfDiskSelfFilling
+#print axioms Poincare4D.WhitneyFillingPosition.exists_halfDisk_self_filling

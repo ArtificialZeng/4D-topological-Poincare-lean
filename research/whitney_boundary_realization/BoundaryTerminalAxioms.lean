@@ -1,0 +1,8 @@
+import ActualBoundaryBands
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_actual_boundary_band_map
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_circular_moving_band
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_circular_stationary_band
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_clean_open_band_map
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_relative_smooth_germ
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_relative_smooth_germ_preserving
+#print axioms Poincare4D.WhitneyBoundaryRealization.exists_exact_open_band_glue

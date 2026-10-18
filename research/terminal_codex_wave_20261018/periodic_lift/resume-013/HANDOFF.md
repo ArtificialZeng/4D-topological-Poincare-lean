@@ -1,0 +1,15 @@
+# Independent native comparison/suspension review
+
+Bounded **PASS**, pending root acceptance. I authored none of the twelve review targets and identified no selected proof-prerequisite authorship. Full HANDOFF/signature/gap/source reading and the fresh native gate found no defect. Existing reports are provenance, not my mathematical review.
+
+The same original `W`, native `J.prod ℝ`, actual comparison `F`, original `g/f₀/f₁` and rounded `T` are retained. The interior construction chooses a nonzero spatial direction `(v,0)` and proves its pulled-back parameter component is zero. Original end-band arithmetic and full collars supply genuine native horizontal fields. Partition of unity preserves spatial rate, zero parameter tangent and both-end height tangency, with actual compact `tsupport`.
+
+The parameter derivative is exactly `g-r-ε`. Actual compact `χ`, `ρ` and smooth-transition time cutoffs produce `Z=(χ • ((g-r-ε) • V),ρ*temporalCutoff)`. Its joint strip rate is zero, time lies in `[0,1]` and is unit on the compact active region, and its spatial component vanishes outside active and on original Deep for parameters `[-1,2]`. These are field facts, not trajectory or endpoint-map facts.
+
+The original all-witness supplier is called once. Its entire old signature is literally retained after projecting away the new conjunct (`supplier-comparison.json`). Isolated-band and both-end regularity remain conditional output antecedents; no shared-critical-value elimination, new smoothing or altered original witnesses are inserted. Type-0 remains explicit. Old nonempty rounded-target and simultaneous disjoint-support witnesses survive.
+
+Official435 fresh12: ten mathematical logs empty, both auditors zero warnings/errors; all twelve objects match certified author bytes after actual compilation. Independent native all-owner census **97 math**, **16 internal**, **5 private**, **0 owned in either auditor**. Only standard three axioms; no own axiom/unsafe/partial/implemented_by. No reviewer object emitted. Exact loader: **7206** mathematical stage; **7208** full reader/header closure including both auditors; **7196** accepted prerequisites. Replaced49 prior author paths by exact accepted peer objects; no author003–008/target/development fallback, no new reference build or blanket old recensus.
+
+All73,747 fixed hashes,66 static author files and525 earlier artifacts unchanged. All writes stay in resume-013. Read `REPORT.md`, `verification.json`, `SOURCE_FREEZE.json`, `source-sha256.json`, `artifact-sha256.json`, `FINAL_REVIEW_FREEZE.json`, complete native census, exact loader/provenance manifests and whole logs.
+
+The actual missing producer is a genuine native product-model local flow with end invariance and joint dependence, followed by completeness, time tracking, endpoint inverse laws and the rounded-to-original-upper homeomorphism. Earlier W/J flows do not directly instantiate on this different product model. Critical crossing and the original Poincare theorem remain incomplete. No root acceptance is claimed.

@@ -1,0 +1,110 @@
+import FiniteMarkedAttachment
+
+/-! Two explicitly disjoint solid tori inside the existing protected tube.
+They are parallel copies of one generator neighborhood, not two independent
+kink generators and not a framing comparison. -/
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ParallelTubeMarks
+open Set Metric Topology Function GlobalSelfPlumbing
+
+/-- The two centers are real points on the transverse complex disk. -/
+def center (δ : ℝ) (b : Bool) : Plane := ((if b then δ/2 else -δ/2):ℝ)
+
+theorem norm_center (δ : ℝ) (hδ : 0<δ) (b : Bool) : ‖center δ b‖=δ/2 := by
+  cases b <;> simp [center,Complex.norm_real,abs_of_pos (half_pos hδ),abs_of_neg (neg_neg_of_pos (half_pos hδ))]
+
+def diskOffset (δ : ℝ) (hδ : 0<δ) (b : Bool) :
+    closedBall (0:Plane) normalRadius→closedBall (0:Plane) δ := fun z=>
+  ⟨center δ b+(1/4:ℝ) •
+    (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z:Plane),by
+    apply mem_closedBall_zero_iff.mpr
+    calc
+      ‖center δ b+(1/4:ℝ) • (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z:Plane)‖
+        ≤ ‖center δ b‖+‖(1/4:ℝ) • (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z:Plane)‖ := norm_add_le _ _
+      _ ≤ δ/2+(1/4:ℝ)*δ := by
+        rw [norm_center δ hδ b,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<1/4)]
+        exact add_le_add_left (mul_le_mul_of_nonneg_left
+          (mem_closedBall_zero_iff.mp (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z).2)
+          (by norm_num)) _
+      _ ≤ δ := by linarith⟩
+
+theorem continuous_diskOffset (δ : ℝ) (hδ : 0<δ) (b : Bool) : Continuous (diskOffset δ hδ b) := by
+  apply Continuous.subtype_mk
+  exact continuous_const.add
+    ((continuous_subtype_val.comp (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ).continuous).const_smul (1/4:ℝ))
+
+theorem injective_diskOffset (δ : ℝ) (hδ : 0<δ) (b : Bool) : Injective (diskOffset δ hδ b) := by
+  intro x y h
+  have he := add_left_cancel (congrArg Subtype.val h)
+  apply (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ).injective
+  apply Subtype.ext
+  exact (smul_right_injective Plane (by norm_num : (1/4:ℝ)≠0)) he
+
+theorem diskOffset_mem_smallBall (δ : ℝ) (hδ : 0<δ) (b : Bool)
+    (z : closedBall (0:Plane) normalRadius) :
+    (diskOffset δ hδ b z:Plane)∈closedBall (center δ b) (δ/4) := by
+  rw [mem_closedBall,dist_eq_norm]
+  change ‖(center δ b+(1/4:ℝ) •
+    (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z:Plane))-center δ b‖≤δ/4
+  rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<1/4)]
+  have hn := mem_closedBall_zero_iff.mp (BoundaryTubeMarking.diskScale normalRadius δ (by norm_num) hδ z).2
+  linarith
+
+theorem dist_centers (δ : ℝ) (hδ : 0<δ) : dist (center δ false) (center δ true)=δ := by
+  rw [dist_eq_norm]
+  simp only [center,Bool.false_eq_true,if_false,if_true]
+  rw [←Complex.ofReal_sub,Complex.norm_real]
+  have he : -δ/2-δ/2=-δ := by ring
+  rw [he,abs_neg,abs_of_pos hδ]
+
+theorem disjoint_diskOffset_ranges (δ : ℝ) (hδ : 0<δ) :
+    Pairwise (fun b c=>Disjoint (range (diskOffset δ hδ b)) (range (diskOffset δ hδ c))) := by
+  intro b c hbc
+  have hd : Disjoint (closedBall (center δ b) (δ/4)) (closedBall (center δ c) (δ/4)) := by
+    apply closedBall_disjoint_closedBall
+    cases b <;> cases c
+    · exact (hbc rfl).elim
+    · rw [dist_centers δ hδ]; linarith
+    · rw [dist_comm,dist_centers δ hδ]; linarith
+    · exact (hbc rfl).elim
+  rw [disjoint_left]
+  rintro _ ⟨x,rfl⟩ ⟨y,he⟩
+  exact disjoint_left.mp hd (diskOffset_mem_smallBall δ hδ b x)
+    (congrArg Subtype.val he ▸ diskOffset_mem_smallBall δ hδ c y)
+
+def parameters (p b : Bool) : OuterTorus→BoundaryProtectedTube.SolidTorus p :=
+  fun a=>(BoundaryTubeMarking.circleCoordinate a.1,
+    diskOffset (BoundaryProtectedTube.radius p) (BoundaryProtectedTube.radius_pos p) b a.2)
+
+def mark (p b : Bool) : C(OuterTorus,Space p) :=
+  ⟨fun a=>(BoundaryProtectedTube.tube p (parameters p b a):Space p),
+    continuous_subtype_val.comp ((BoundaryProtectedTube.tube p).continuous.comp
+      ((BoundaryTubeMarking.circleCoordinate.continuous.comp continuous_fst).prodMk
+        ((continuous_diskOffset _ _ b).comp continuous_snd)))⟩
+
+theorem isClosedEmbedding_mark (p b : Bool) : IsClosedEmbedding (mark p b) := by
+  apply (mark p b).continuous.isClosedEmbedding
+  intro a a' h
+  have ht := (BoundaryProtectedTube.isClosedEmbedding_tube p).injective (Subtype.ext h)
+  exact Prod.ext (BoundaryTubeMarking.circleCoordinate.injective (congrArg Prod.fst ht))
+    (injective_diskOffset _ _ b (congrArg Prod.snd ht))
+
+theorem disjoint_mark_ranges (p : Bool) :
+    Pairwise (fun b c=>Disjoint (range (mark p b)) (range (mark p c))) := by
+  intro b c hbc
+  rw [disjoint_left]
+  rintro _ ⟨a,rfl⟩ ⟨a',he⟩
+  have ht := (BoundaryProtectedTube.isClosedEmbedding_tube p).injective (Subtype.ext he)
+  exact disjoint_left.mp (disjoint_diskOffset_ranges _ (BoundaryProtectedTube.radius_pos p) hbc)
+    ⟨a.2,rfl⟩ ⟨a'.2,congrArg Prod.snd ht⟩
+
+theorem mark_mem_boundary (p b : Bool) (a : OuterTorus) :
+    mark p b a∈GlobalPlumbingBoundaryDefs.boundarySet p :=
+  (BoundaryProtectedTube.tube p (parameters p b a)).2
+
+theorem mark_avoids_collar (p b : Bool) (a : OuterTorus) :
+    mark p b a∉range (GlobalPlumbingCollar.collar p) := by
+  exact disjoint_left.mp (BoundaryProtectedTube.disjoint_tube_collar p)
+    ⟨parameters p b a,rfl⟩
+end Poincare4D.ParallelTubeMarks

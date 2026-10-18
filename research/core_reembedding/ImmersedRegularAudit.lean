@@ -1,0 +1,2 @@
+import ImmersedRegularData
+#print axioms Poincare4D.CoreReembedding.ImmersedRegularData.whole_normal_atlas_of_immersion

@@ -1,0 +1,3 @@
+import BoundaryGermInstallation
+#print axioms Poincare4D.WhitneyFillingPosition.BoundaryGermInstallation.exists_boundary_germ_installation
+#print axioms Poincare4D.WhitneyFillingPosition.BoundaryGermInstallation.exists_immersed_filling_with_boundary_germ

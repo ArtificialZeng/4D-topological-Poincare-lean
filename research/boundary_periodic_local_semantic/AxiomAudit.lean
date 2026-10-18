@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryPeriodicLocal
+
+#print axioms Poincare4D.BoundaryPeriodicLocal.localCoordinates
+#print axioms Poincare4D.BoundaryPeriodicLocal.isOpenEmbedding_boundaryChart
+#print axioms Poincare4D.BoundaryPeriodicLocal.boundaryChart_eq_closedBoundaryPoint
+#print axioms Poincare4D.BoundaryPeriodicLocal.sigma_mem_of_between
+#print axioms Poincare4D.BoundaryPeriodicLocal.continuous_closedArcPoint
+#print axioms Poincare4D.BoundaryPeriodicLocal.physical_right
+#print axioms Poincare4D.BoundaryPeriodicLocal.closedArcPoint_zero_outside
+#print axioms Poincare4D.BoundaryPeriodicLocal.closedArcPoint_one_outside

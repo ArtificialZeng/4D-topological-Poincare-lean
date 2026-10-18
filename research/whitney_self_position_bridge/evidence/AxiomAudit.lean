@@ -1,0 +1,6 @@
+import CompactImmersionSeparation
+
+#print axioms Poincare4D.WhitneySelfPositionBridge.exists_uniform_derivative_lower_bound
+#print axioms Poincare4D.WhitneySelfPositionBridge.exists_compact_convex_self_separation
+#print axioms Poincare4D.WhitneySelfPositionBridge.exists_uniform_self_separation
+#print axioms Poincare4D.WhitneySelfPositionBridge.isCompact_self_coincidences

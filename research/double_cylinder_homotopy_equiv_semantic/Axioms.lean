@@ -1,0 +1,9 @@
+import Poincare4D.DoubleCylinderHomotopyEquiv
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.flip_flip
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.flipHomeomorph
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.returnRep_rel
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.continuous_returnFun
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.returnHomotopy
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.lowerEquiv
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.childEquiv
+#print axioms Poincare4D.DoubleCylinderHomotopyEquiv.childEquiv_apply

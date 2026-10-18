@@ -1,0 +1,3 @@
+import ProperEndTransport
+#print axioms Poincare4D.ProperEndTransport.map_nullhomotopic_of_homotopy
+#print axioms Poincare4D.ProperEndTransport.simplyConnectedAtInfinity_of_proper_domination

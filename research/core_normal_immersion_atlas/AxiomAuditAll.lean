@@ -1,0 +1,10 @@
+import WholeRegularChart
+
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.sumCoordinates
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.hasFDerivAt_sumCoordinates
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.exists_whole_double_chart
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeRegularChart.exists_open_target_of_fiber_subset
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeRegularChart.exists_normal_complement
+#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeRegularChart.exists_whole_regular_chart

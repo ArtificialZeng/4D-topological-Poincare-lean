@@ -1,0 +1,5 @@
+import Poincare4D.ClosedRelation
+
+#print axioms Poincare4D.exists_closed_neighborhood_rightFiber_diam_lt_within
+#print axioms Poincare4D.exists_closed_neighborhood_rightFiber_diam_lt
+#print axioms Poincare4D.exists_closed_neighborhood_leftFiber_diam_lt_within

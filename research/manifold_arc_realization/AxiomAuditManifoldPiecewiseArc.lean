@@ -1,0 +1,4 @@
+import ManifoldPiecewiseExitArc
+
+#print axioms Poincare4D.ManifoldArcRealization.manifoldPiecewiseDiskMap
+#print axioms Poincare4D.ManifoldArcRealization.exists_manifold_piecewise_clean_disk_exit

@@ -1,0 +1,12 @@
+module
+
+public import CompactImmersion
+public import CompactRegularStability
+public import CoincidenceStability
+public import SelfCoincidenceStability
+public import CompactTripleAvoidance
+public import CountableImageAvoidance
+public import CompactSelfIntersections
+public import ProperSelfIntersections
+public import FiniteRegularFiber
+public import RelativeSmoothGerm

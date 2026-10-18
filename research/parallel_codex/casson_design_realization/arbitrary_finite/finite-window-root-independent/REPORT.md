@@ -1,0 +1,11 @@
+# Independent review: literal finite corrected windows
+
+FINAL PASS. Root read every line of the frozen 272-line new source and freshly compiled that complete source with official Lean 4.35.0, independently of its author/development object. Root is not its author. The actual finite-pair and cap prerequisites have their own prior nonauthor acceptance and were reused read only.
+
+The recursive Piece records only a carrier, topology and actual continuous parent map. Height zero is the literal Filled quotient. Every successor is the native adjunction of the actual parent and all recursively constructed child windows, with the complete corrected marking and explicit parent attachment. No standardness or compatibility certificate is an input to Window. Collapse is subsequently proved by induction using the original whole-parent-preserving replacement.
+
+The coordinate homeomorphism has exact whole-parent, full-child and entire outer-torus formulas. Each typed Occurrence retains the original global vertex and is mapped by actual quotient inclusions. Its image formula follows by induction from the complete child equation, and proves a closed embedding. Extending the remaining height leaves its cap placement exactly unchanged, so same-prefix compatibility and pointwise fixed earlier blocks under capped-window expansion are proved, not assumed.
+
+The expansion is a homeomorphism between two already capped finite windows; it is not the original unfilled tower step. No infinite colimit identification, physical-boundary deletion, zero-framing/Whitehead certification, shrinking, Casson standardness or DET is asserted. Those remain actual subsequent geometric obligations.
+
+Independent evidence: verification.json, full source log, native all-declaration census, actual loader, direct prerequisite provenance, and unchanged scoped hashes. Fresh1; all91 compiled declarations including private/generated; public67 includes generated structure/inductive API and is not a count of 67 handwritten theorems. Source diagnostics are empty; collected axioms are only propext, Classical.choice, Quot.sound. 6874 actual loaded modules and9 scoped unchanged hashes. No full prior-source/cache rebuild is claimed.

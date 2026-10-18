@@ -1,0 +1,4 @@
+import NormalImmersionComplement
+#print axioms Poincare4D.ComplementMeridians.NormalImmersionComplement.good_everywhere_of_one_regular_seed
+#print axioms Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_one_regular_seed
+#print axioms Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_geometric_dual

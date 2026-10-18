@@ -1,0 +1,4 @@
+import ActualArcWholeMove
+#print axioms Poincare4D.CoreReembedding.ActualArcWholeMove.exists_clean_endpoint_charts
+#print axioms Poincare4D.CoreReembedding.ActualArcWholeMove.exists_clean_whole_arc_move
+#print axioms Poincare4D.CoreReembedding.ActualArcWholeMove.exists_actual_clean_whole_arc_move

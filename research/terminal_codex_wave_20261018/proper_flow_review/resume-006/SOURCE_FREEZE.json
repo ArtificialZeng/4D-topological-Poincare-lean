@@ -1,0 +1,89 @@
+{
+  "status": "FROZEN_NONAUTHOR_TARGETS_BEFORE_FRESH_BUILD",
+  "sources": {
+    "ClaspBandShear": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspBandShear.lean",
+      "sha256": "bdb983f2d7c92702e4f3f808de3e5f35bd84733b8645977c1bee98eadbcdb8df",
+      "lines": 107,
+      "imports": [
+        "Init",
+        "ClaspOriginalBandCoordinates",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricRadialCompactification"
+      ]
+    },
+    "ClaspShearBands": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearBands.lean",
+      "sha256": "42634719a53ef88994a47b7ebef8dfd90234e7ce7c12d34cb7fc7934d6c15693",
+      "lines": 96,
+      "imports": [
+        "Init",
+        "ClaspBandShear"
+      ]
+    },
+    "ClaspShearAmbient": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearAmbient.lean",
+      "sha256": "2ded0998c4328a006543bf0d2f40969e897db67c0a4796f67ba0b58cec1658d1",
+      "lines": 175,
+      "imports": [
+        "Init",
+        "ClaspShearBands",
+        "Poincare4D.CapDomeChart",
+        "DifferentialGeometry.Topology.Homeomorph.ConjugateFamily",
+        "DifferentialGeometry.Topology.Homeomorph.SphereExtension"
+      ]
+    },
+    "ClaspShearConsumer": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearConsumer.lean",
+      "sha256": "d2ea0117e79c6ef4f4a5e240554c978865ae2090694dfc65a3d1531aa2c12124",
+      "lines": 146,
+      "imports": [
+        "Init",
+        "ClaspShearAmbient"
+      ]
+    },
+    "ClaspPeriodicShear": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspPeriodicShear.lean",
+      "sha256": "17d896c3d27fe7cebf5edb5c317b5d5600e0030080e8be33c8ae069aba3c8b38",
+      "lines": 210,
+      "imports": [
+        "Init",
+        "ClaspShearConsumer"
+      ]
+    },
+    "ClaspShearFilling": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/ClaspShearFilling.lean",
+      "sha256": "1d62d3419c3c09a7d8b3a8e94eb2f5c290c4f28edfd0e05dce41113f3e93c4c4",
+      "lines": 162,
+      "imports": [
+        "Init",
+        "ClaspPeriodicShear"
+      ]
+    },
+    "Audit009": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-009/Audit009.lean",
+      "sha256": "46e7912f2e8b55d618d886b84a352289a373e335465233e6bb6d4d67747fd63b",
+      "lines": 30,
+      "imports": [
+        "Init",
+        "ClaspShearFilling",
+        "Lean",
+        "Lean.Compiler.ImplementedByAttr"
+      ]
+    }
+  },
+  "fresh_modules": [
+    "ClaspBandShear",
+    "ClaspShearBands",
+    "ClaspShearAmbient",
+    "ClaspShearConsumer",
+    "ClaspPeriodicShear",
+    "ClaspShearFilling",
+    "Audit009"
+  ],
+  "output_prefix": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-006/objects",
+  "output_prefix_initially_empty": true,
+  "whole_source_lines": 926,
+  "mathematical_lines": 896,
+  "auditor_lines": 30,
+  "reference_rebuilds": []
+}

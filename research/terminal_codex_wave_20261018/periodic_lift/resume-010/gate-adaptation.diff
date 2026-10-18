@@ -1,0 +1,193 @@
+--- ROOT_ACCEPTED009/verify.py
++++ resume-010/verify.py
+@@ -1,4 +1,4 @@
+-"""Adapted accepted independent gate: frozen resume-006 fresh7, three accepted peers."""
++"""Adapted accepted independent gate: frozen resume-007 fresh4, four accepted peers."""
+ from pathlib import Path
+ from datetime import datetime, timezone
+ import hashlib
+@@ -10,17 +10,19 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parents[3]
+-AUTHOR = ROOT / 'research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-006'
++AUTHOR = ROOT / 'research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-007'
+ PRIOR003 = AUTHOR.parent / 'resume-003'
+ PRIOR004 = AUTHOR.parent / 'resume-004'
+ PRIOR005 = AUTHOR.parent / 'resume-005'
++PRIOR006 = AUTHOR.parent / 'resume-006'
+ PEER003 = HERE.parent / 'resume-005'
+ PEER004 = ROOT / 'research/parallel_codex/casson_clasp_intersection_independent'
+ PEER005 = HERE.parent / 'resume-008'
++PEER006 = HERE.parent / 'resume-009'
+ TOOL = ROOT / 'toolchains/lean-4.35.0-darwin_aarch64/bin/lean'
+ OBJECTS = HERE / 'objects'
+-FRESH = ['ReverseClaspDisk', 'ReverseClaspIntersections', 'ReverseClaspAssembly', 'ReverseClaspNormalCoordinates', 'ReverseClaspLocalHomology', 'ReverseClaspClassNormalization', 'Audit006']
+-AUDIT = 'IndependentReverseClaspAudit'
++FRESH = ['ReverseClaspLocalization', 'ReverseClaspTubeHomology', 'ReverseClaspZeroFraming', 'Audit007']
++AUDIT = 'IndependentZeroFramingAudit'
+ VERSION = 'Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)'
+ sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ load = lambda path: json.loads(Path(path).read_text())
+@@ -76,7 +78,7 @@
+ def main():
+     assert not OBJECTS.exists(), 'Independent output objects must be initially absent'
+     inputs = load(HERE / 'SOURCE_FREEZE.json')
+-    assert inputs['status'] == 'FROZEN_FINAL_TARGETS_AND_THREE_ACCEPTED_PRIORS'
++    assert inputs['status'] == 'FROZEN_FINAL_TARGETS_AND_FOUR_ACCEPTED_PRIORS'
+     framework = ROOT / inputs['gate_framework']
+     assert sha(framework) == inputs['gate_framework_sha256']
+     tracked = {Path(__file__).resolve(), HERE / 'SOURCE_FREEZE.json', TOOL, framework}
+@@ -106,9 +108,15 @@
+     assert v005['pass'] and v005['independent_mathematical_review'] and v005['all_compiled_declaration_count'] == 95
+     assert r005['status'] == 'ROOT_ACCEPTED_BOUNDED_CASSON005_HOMOLOGY_BRIDGES'
+     assert r005['verification_sha256'] == sha(PEER005 / 'verification.json')
++    assert sha(PEER006 / 'verification.json') == inputs['accepted006_verification_sha256'] == 'a820626c3beee309cd8382ffe71980c5f8167afafb5d20784f086a927dbdc906'
++    v006 = load(PEER006 / 'verification.json')
++    r006 = load(PEER006 / 'root-acceptance.json')
++    assert v006['pass'] and v006['independent_mathematical_review'] and v006['all_compiled_declaration_count'] == 195
++    assert r006['status'] == 'ROOT_ACCEPTED_CASSON006_REVERSE_DISK_AND_ACTUAL_LOCAL_HOMOLOGY'
++    assert r006['verification_sha256'] == sha(PEER006 / 'verification.json')
+     av = load(AUTHOR / 'verification.json')
+-    assert av['pass'] and av['all_own_compiled_declarations'] == 195
+-    assert not av['intrinsic_zero_framing_theorem_proved'] and not av['claimed_whitehead_recognition'] and not av['claimed_casson_standardness']
++    assert av['pass'] and av['all_own_compiled_declarations'] == 88
++    assert av['intrinsic_zero_framing_theorem_proved'] and not av['claimed_whitehead_recognition'] and not av['claimed_casson_standardness']
+     for name in FRESH:
+         source = AUTHOR / (name + '.lean')
+         assert sha(source) == inputs['sources'][name]['sha256'] == av['source_sha256'][source.name]
+@@ -118,13 +126,13 @@
+     oldpath = list(map(Path, cfg['LEAN_PATH'].split(':')))
+     assert oldpath[0] == PEER003 / 'objects'
+     assert all(not path.is_relative_to(ROOT / 'research') for path in oldpath[1:])
+-    loader = list(map(Path, load(PEER005 / 'environment.json')['LEAN_PATH'].split(':')))
+-    assert loader == [PEER005 / 'objects-fresh2', PEER004 / 'objects', PEER003 / 'objects'] + oldpath[1:]
++    loader = list(map(Path, load(PEER006 / 'environment.json')['LEAN_PATH'].split(':')))
++    assert loader == [PEER006 / 'objects', PEER005 / 'objects-fresh2', PEER004 / 'objects', PEER003 / 'objects'] + oldpath[1:]
+     assert len(set(loader)) == len(loader)
+     for name in FRESH:
+         assert all(not (path / (name + '.olean')).exists() for path in loader), ('Target fallback', name)
+-    oldloaders = [load(PEER003 / 'actual-loader.json'), load(PEER004 / 'actual-loader.json'), load(PEER005 / 'actual-loader.json')]
+-    oldhashes = [load(PEER003 / 'hashes-before.json'), load(PEER004 / 'hashes-before.json'), load(PEER005 / 'hashes-before.json')]
++    oldloaders = [load(PEER003 / 'actual-loader.json'), load(PEER004 / 'actual-loader.json'), load(PEER005 / 'actual-loader.json'), load(PEER006 / 'actual-loader.json')]
++    oldhashes = [load(PEER003 / 'hashes-before.json'), load(PEER004 / 'hashes-before.json'), load(PEER005 / 'hashes-before.json'), load(PEER006 / 'hashes-before.json')]
+ 
+     def accepted_hashes(path):
+         return [record[key] for record in oldhashes for key in [str(path), rel(path)] if key in record]
+@@ -134,17 +142,19 @@
+     assert len(prior003) == len(prior004) == 5
+     prior005 = {name: ROOT / item['source'] for name, item in v005['sources'].items() if name != 'Audit005'}
+     assert len(prior005) == 3
+-    prior = {**prior003, **prior004, **prior005}
++    prior006 = {name: ROOT / item['source'] for name, item in v006['sources'].items() if name != 'Audit006'}
++    assert len(prior006) == 6
++    prior = {**prior003, **prior004, **prior005, **prior006}
+     prior_provenance = {}
+     for name, path in prior.items():
+-        peer, author_old, verification = (PEER003, PRIOR003, v003) if name in prior003 else ((PEER004, PRIOR004, v004) if name in prior004 else (PEER005, PRIOR005, v005))
++        peer, author_old, verification = (PEER003, PRIOR003, v003) if name in prior003 else ((PEER004, PRIOR004, v004) if name in prior004 else ((PEER005, PRIOR005, v005) if name in prior005 else (PEER006, PRIOR006, v006)))
+         expected = verification['source_sha256'][path.name] if name in prior003 else verification['sources'][name]['sha256']
+         assert sha(path) == expected
+         if name in prior003:
+             assert expected == r003['source_sha256'][path.name]
+         accepted = peer / ('objects-fresh2' if name in prior005 else 'objects') / (name + '.olean')
+         frozen = author_old / 'objects-final' / (name + '.olean')
+-        record = oldloaders[0 if name in prior003 else (1 if name in prior004 else 2)][name]
++        record = oldloaders[0 if name in prior003 else (1 if name in prior004 else (2 if name in prior005 else 3))][name]
+         assert sha(accepted) == record['sha256'] and accepted.resolve() == Path(record['resolved_path'])
+         assert sha(frozen) == sha(accepted), ('Frozen author/accepted peer object disagreement', name)
+         prior_provenance[name] = dict(source=rel(path), source_sha256=expected, independent_object=str(accepted), sha256=sha(accepted), frozen_author_object=str(frozen), frozen_author_object_same_hash=True, accepted_verification_sha256=sha(peer / 'verification.json'), used_as_loader_prefix=True)
+@@ -152,7 +162,7 @@
+     save('PREREQUISITE_PROVENANCE.json', prior_provenance)
+     audit = HERE / (AUDIT + '.lean')
+     targets = '#[' + ', '.join('`' + name for name in FRESH) + ']'
+-    audit.write_text('''import Audit006
++    audit.write_text('''import Audit007
+ import Lean
+ open Lean Elab Command in
+ run_cmd do
+@@ -175,17 +185,22 @@
+         liftIO <| IO.println s!"OWNED\\t{owner}\\t{name}\\t{isPrivateName name}\\t{name.isInternalDetail}\\t{axioms}"
+   if count == 0 then throwError "Empty target census"
+   liftIO <| IO.println s!"TOTAL\\t{count}"
+-#check Poincare4D.ReverseClasp.reverseDisk_boundary
+-#check Poincare4D.ReverseClasp.disk_hits_core_iff
+-#check Poincare4D.ReverseClasp.root_tight_bounds
+-#check Poincare4D.ReverseClasp.frozen_parallel_homology_sum
+-#check Poincare4D.ReverseClasp.domain_factorization
+-#check Poincare4D.ReverseClasp.normalCoordinate_hasFDerivAt
+-#check Poincare4D.ReverseClasp.normalDerivative_sign
+-#check Poincare4D.ReverseClasp.actual_normal_local_homology
+-#check Poincare4D.ReverseClasp.localizedDiskClass_eq_origin
+-#check Poincare4D.ReverseClasp.meridianAt_homology
++#check Poincare4D.ReverseClasp.other_localization_zero
++#check Poincare4D.ReverseClasp.localDiskClass_normalization
++#check Poincare4D.ReverseClasp.root_margin
++#check Poincare4D.ReverseClasp.localTranslationIso_hom
++#check Poincare4D.ReverseClasp.small_translation_square
++#check Poincare4D.ReverseClasp.localDiskClass_from_small
++#check Poincare4D.ReverseClasp.radialTube_fixed_radius
++#check Poincare4D.ReverseClasp.tubeCoordinates_boundary
++#check Poincare4D.ReverseClasp.small_punctured_factorization
++#check Poincare4D.ReverseClasp.actual_local_contribution
++#check Poincare4D.ReverseClasp.frozen_zeroFraming
+ #print Poincare4D.ClaspSpanning.ZeroFraming
++#check (Poincare4D.ReverseClasp.frozen_zeroFraming :
++  ∀ (b : Bool) (c : DifferentialGeometry.Topology.integralSingularHomology 1 Circle),
++    DifferentialGeometry.Topology.integralSingularHomologyMap 1
++      (Poincare4D.ClaspSpanning.parallelInComplement b) c = 0)
+ ''')
+     # Checks use actual names read from the complete author sources. The gate itself
+     # introduces no proof assumptions and its owned compiled declarations are checked below.
+@@ -233,7 +248,7 @@
+             assert old_source_hashes and all(value == source_hash for value in old_source_hashes), ('Changed accepted source', name)
+             if name not in prior:
+                 accepted_native += 1
+-            origin = 'Exact ROOT_ACCEPTED resume003/004/005 independent source/object closure, reused read-only'
++            origin = 'Exact ROOT_ACCEPTED resume003/004/005/006 independent source/object closure, reused read-only'
+         else:
+             assert not physical.is_relative_to(ROOT / 'research') and not path.is_relative_to(ROOT / 'research'), ('Unaccepted research dependency', name)
+             additional_native += 1
+@@ -272,7 +287,7 @@
+         env.pop(key, None)
+     env['LEAN_PATH'] = ':'.join(map(str, [OBJECTS] + loader))
+     env['PATH'] = str(TOOL.parent) + os.pathsep + env.get('PATH', '')
+-    save('environment.json', dict(tool=str(TOOL), tool_sha256=sha(TOOL), toolchain=version, cwd=str(ROOT / 'stable435/formal'), LEAN_PATH=env['LEAN_PATH'], official_toolchain_bin_first_in_runtime_PATH=str(TOOL.parent), source_search_paths=list(map(str, search)), fresh_modules=FRESH, author_target_fallbacks=[], accepted_research_prefixes=list(map(str,loader[:3])), scope='Six complete new mathematical sources and the frozen author command-audit source freshly rebuilt; three ROOT_ACCEPTED peer prefixes and configured native source/cache families reused read-only'))
++    save('environment.json', dict(tool=str(TOOL), tool_sha256=sha(TOOL), toolchain=version, cwd=str(ROOT / 'stable435/formal'), LEAN_PATH=env['LEAN_PATH'], official_toolchain_bin_first_in_runtime_PATH=str(TOOL.parent), source_search_paths=list(map(str, search)), fresh_modules=FRESH, author_target_fallbacks=[], accepted_research_prefixes=list(map(str,loader[:4])), scope='Three complete new mathematical sources and the frozen author command-audit source freshly rebuilt; four ROOT_ACCEPTED peer prefixes and configured native source/cache families reused read-only'))
+     tracked.add(HERE / 'environment.json')
+     snapshot = lambda: {rel(path): sha(path) for path in sorted(tracked)}
+     before = snapshot()
+@@ -323,7 +338,7 @@
+         elif line.startswith('TOTAL\t'):
+             total = int(line.split('\t')[1])
+     save('compiled-declarations.json', sorted(rows, key=lambda row: (row['module'], row['name'])))
+-    assert total == len(rows) == len({row['name'] for row in rows}) == 195
++    assert total == len(rows) == len({row['name'] for row in rows}) == 88
+     counts = {name: sum(row['module'] == name for row in rows) for name in FRESH}
+     assert counts == {name: av['module_counts'][name]['all_compiled'] for name in FRESH}
+     assert set(actual) == set(resolved) - {AUDIT}, ('Actual loader/header mismatch', set(actual) ^ (set(resolved) - {AUDIT}))
+@@ -336,9 +351,9 @@
+     save('actual-loader.json', {name: dict(selected_path=filename, resolved_path=str(Path(filename).resolve()), sha256=sha(filename)) for name, filename in actual.items()})
+     # Run the author's own frozen auditor with only the independent targets. It is
+     # cross-check evidence, not the basis of the independent safety decision above.
+-    run_stage('AuthorAudit006Fresh', [str(TOOL), '--root=' + str(AUTHOR), '--run', str(AUTHOR / 'Audit006.lean')])
++    run_stage('AuthorAudit007Fresh', [str(TOOL), '--root=' + str(AUTHOR), '--run', str(AUTHOR / 'Audit007.lean')])
+     author_rows, author_loader = {}, {}
+-    for line in (HERE / 'AuthorAudit006Fresh.log').read_text().splitlines():
++    for line in (HERE / 'AuthorAudit007Fresh.log').read_text().splitlines():
+         if line.startswith('LOAD\t'):
+             _, name, filename = line.split('\t')
+             assert name not in author_loader
+@@ -391,10 +406,10 @@
+     extra = {name:record for name,record in cache.items() if record['provenance'].startswith('Additional')}
+     save('additional-native-closure.json', extra)
+     print('ADDITIONAL NATIVE', len(extra), *sorted(extra), sep='\n', flush=True)
+-    result = dict(status='INDEPENDENT_FRESH_GATE_PASS_PENDING_REPORT', independent_mathematical_review=True, independent_verification=True, author_verification=False, reviewer_authored_targets=[], model='gpt-6.1-sol', model_reasoning_effort='max', sources=inputs['sources'], fresh_modules=FRESH, fresh_mathematical_source_count=6, fresh_command_audit_source_count=1, all_compiled_declaration_count=len(rows), mathematical_declaration_count=sum(counts[n] for n in FRESH[:-1]), compiled_counts=counts, internal_or_private_count=sum(row['private'] or row['internal'] for row in rows), public_count=sum(not(row['private'] or row['internal']) for row in rows), axioms=sorted({axiom for row in rows for axiom in row['axioms']}), all_owned_private_generated_public_checked=True, own_axioms_rejected=True, unsafe_partial_implemented_by_rejected=True, reviewer_compiled_helper_declarations=0, whole_sources_zero_diagnostics=True, actual_header_count=len(actual), author_expected_header_count=6970, header_count_matches_author_expectation=len(actual)==6970, reused_old_object_count=len(cache), accepted_research_prerequisite_reuse_count=len(used_prior), accepted_research_available_count=len(prior), accepted_native_object_reuse_count=accepted_native, additional_native_object_reuse_count=additional_native, additional_native_closure='additional-native-closure.json', all_author_target_fallback_excluded=True, actual_loader_matches_recursive_source_headers=True, author_fresh_auditor_matches_independent=True, author_frozen_census_matches_independent=True, tracked_hash_count=len(before), hashes_unchanged=True, previous_files_unchanged=True, author_fixed_artifacts_unchanged=True, mutable_author_event_stream_excluded=True, source_bugs=[], scope='Literal actual reverse disk for frozen corrected reflected parallel; exhaustive four cubic core preimages; direct original-core-complement H1 excision assembly; actual orientedTube normal parameters and common-meridian H1 transport; actual Frechet-derivative/local singular H2 sign action; localization of WHOLE disk relative class at each puncture to common origin class. No excision-summand shrinking comparison or punctured-tube H1 comparison is asserted.', local_excision_summand_comparison_proved=False, punctured_tube_boundary_comparison_proved=False, intrinsic_zero_framing_proved=False, linking_symmetry_proved=False, geometric_linking_invariant_identified=False, whitehead_recognition_proved=False, casson_standardness_proved=False, original_poincare_complete=False, toolchain=version, runs=runs, final_fresh_prefix=str(OBJECTS), fresh_object_sha256=fresh_hashes, fresh_objects_equal_author_final=all(fresh_hashes[name]==av['object_sha256'][name] for name in FRESH), gate_framework_source=inputs['gate_framework'], gate_framework_sha256=inputs['gate_framework_sha256'], mechanical_prior_gate=inputs['mechanical_prior_gate'], mechanical_prior_gate_sha256=inputs['mechanical_prior_gate_sha256'], recorded_utc=datetime.now(timezone.utc).isoformat())
++    result = dict(status='INDEPENDENT_FRESH_GATE_PASS_PENDING_REPORT', independent_mathematical_review=True, independent_verification=True, author_verification=False, reviewer_authored_targets=[], model='gpt-6.1-sol', model_reasoning_effort='max', sources=inputs['sources'], fresh_modules=FRESH, fresh_mathematical_source_count=3, fresh_command_audit_source_count=1, all_compiled_declaration_count=len(rows), mathematical_declaration_count=sum(counts[n] for n in FRESH[:-1]), compiled_counts=counts, internal_or_private_count=sum(row['private'] or row['internal'] for row in rows), public_count=sum(not(row['private'] or row['internal']) for row in rows), axioms=sorted({axiom for row in rows for axiom in row['axioms']}), all_owned_private_generated_public_checked=True, own_axioms_rejected=True, unsafe_partial_implemented_by_rejected=True, reviewer_compiled_helper_declarations=0, whole_sources_zero_diagnostics=True, actual_header_count=len(actual), author_expected_header_count=6974, header_count_matches_author_expectation=len(actual)==6974, reused_old_object_count=len(cache), accepted_research_prerequisite_reuse_count=len(used_prior), accepted_research_available_count=len(prior), accepted_native_object_reuse_count=accepted_native, additional_native_object_reuse_count=additional_native, additional_native_closure='additional-native-closure.json', all_author_target_fallback_excluded=True, actual_loader_matches_recursive_source_headers=True, author_fresh_auditor_matches_independent=True, author_frozen_census_matches_independent=True, tracked_hash_count=len(before), hashes_unchanged=True, previous_files_unchanged=True, author_fixed_artifacts_unchanged=True, mutable_author_event_stream_excluded=True, source_bugs=[], scope='The ORIGINAL unchanged ClaspSpanning.ZeroFraming b for both signs: actual equal-pair localization eliminates other three summands; actual kth summand normalization and translation/excision shrinking; original reflected radial tube and relative exactness remove radius and extending longitude; actual local H2 action and arbitrary-circle phase normalization give actual local contribution; real finite sum cancels in the ORIGINAL sphereCurve complement. No Whitehead/Casson or ambient relative recognition is asserted.', local_excision_summand_comparison_proved=True, punctured_tube_boundary_comparison_proved=True, intrinsic_zero_framing_proved=True, linking_symmetry_proved=False, geometric_linking_invariant_identified=False, whitehead_recognition_proved=False, casson_standardness_proved=False, original_poincare_complete=False, toolchain=version, runs=runs, final_fresh_prefix=str(OBJECTS), fresh_object_sha256=fresh_hashes, fresh_objects_equal_author_final=all(fresh_hashes[name]==av['object_sha256'][name] for name in FRESH), gate_framework_source=inputs['gate_framework'], gate_framework_sha256=inputs['gate_framework_sha256'], mechanical_prior_gate=inputs['mechanical_prior_gate'], mechanical_prior_gate_sha256=inputs['mechanical_prior_gate_sha256'], recorded_utc=datetime.now(timezone.utc).isoformat())
+     result['pass'] = True
+     save('verification.json', result)
+-    print('INDEPENDENT CLASP006 PASS', len(rows), 'owned declarations;', len(actual), 'actual modules;', len(before), 'fixed input hashes', flush=True)
++    print('INDEPENDENT CLASP007 PASS', len(rows), 'owned declarations;', len(actual), 'actual modules;', len(before), 'fixed input hashes', flush=True)
+ 
+ 
+ if __name__ == '__main__':

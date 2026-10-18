@@ -1,0 +1,26 @@
+import ActualNormalNeighborhood
+#print axioms Poincare4D.CassonNormalProduct.outerMobius_norm_lt_one
+#print axioms Poincare4D.CassonNormalProduct.negativeStripNormal
+#print axioms Poincare4D.CassonNormalProduct.negativeNormalStrip
+#print axioms Poincare4D.CassonNormalProduct.negativeStripNormal_norm_lt
+#print axioms Poincare4D.CassonNormalProduct.injective_negativeNormalStrip
+#print axioms Poincare4D.CassonNormalProduct.action_page_outer_norm
+#print axioms Poincare4D.CassonNormalProduct.expandedRepresentatives
+#print axioms Poincare4D.CassonNormalProduct.surjective_expandedRepresentatives
+#print axioms Poincare4D.CassonNormalProduct.expandedRepresentatives_cross_iff
+#print axioms Poincare4D.CassonNormalProduct.strip_boundary_match
+#print axioms Poincare4D.CassonNormalProduct.expandedStripPieces
+#print axioms Poincare4D.CassonNormalProduct.expandedCompressionStrip
+#print axioms Poincare4D.CassonNormalProduct.expandedCompressionStrip_pieces
+#print axioms Poincare4D.CassonNormalProduct.old_negative_strip_fibers
+#print axioms Poincare4D.CassonNormalProduct.continuous_expandedCompressionStrip
+#print axioms Poincare4D.CassonNormalProduct.injective_expandedCompressionStrip
+#print axioms Poincare4D.CassonNormalProduct.isClosedEmbedding_expandedCompressionStrip
+#print axioms Poincare4D.CassonNormalProduct.expandedCompressionStrip_zero
+#print axioms Poincare4D.CassonNormalProduct.normalTimeRegion
+#print axioms Poincare4D.CassonNormalProduct.isOpen_normalTimeRegion
+#print axioms Poincare4D.CassonNormalProduct.normalOpenSource
+#print axioms Poincare4D.CassonNormalProduct.isOpen_normalOpenSource
+#print axioms Poincare4D.CassonNormalProduct.normalSourceParameters
+#print axioms Poincare4D.CassonNormalProduct.injective_normalSourceParameters
+#print axioms Poincare4D.CassonNormalProduct.exists_actual_normal_neighborhood

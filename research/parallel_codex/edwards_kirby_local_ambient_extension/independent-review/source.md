@@ -1,0 +1,3 @@
+# Task provenance
+
+Assigned by root to /root/proper_joint_review: independent source-level review of FiniteSourceChange, LocalAmbientExtension and terminal resume-014 OpenSubsetIdentityExtension. None of these targets was authored by the reviewer. Sole write scope is this independent-review directory. Accepted old source/cache reuse is explicit in INPUT_LOCK.json and the actual-loader matching evidence. This reviewer previously authored CompactIsotopyImage and expanded-derived-chart prerequisites; their separate accepted independent gates are used without changing them. No new publication claim is made.

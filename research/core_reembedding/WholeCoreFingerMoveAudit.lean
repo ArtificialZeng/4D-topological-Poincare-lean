@@ -1,0 +1,9 @@
+import WholeCoreFingerMove
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.family
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.family_initial
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.family_outerCircle
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.local_eq_outer_iff
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.old_core_injective_at_inner
+#print axioms Poincare4D.CoreReembedding.WholeCoreFingerMove.final_fibers
+#print axioms Poincare4D.CoreReembedding.ActualConnectedFinger.final_fibers
+#print axioms Poincare4D.CoreReembedding.RelativeConnectedFinger.isImmersionAt_map

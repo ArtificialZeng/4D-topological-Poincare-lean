@@ -1,0 +1,5 @@
+import ConnectedFingerStart
+#print axioms Poincare4D.CoreReembedding.ConnectedFingerStart.neighborhood
+#print axioms Poincare4D.CoreReembedding.ConnectedFingerStart.straightening_initial
+#print axioms Poincare4D.CoreReembedding.ConnectedFingerStart.smoothNeighborhood
+#print axioms Poincare4D.CoreReembedding.ConnectedFingerStart.injective_fderiv_straightening

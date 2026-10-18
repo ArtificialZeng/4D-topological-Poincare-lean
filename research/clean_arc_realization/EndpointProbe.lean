@@ -1,0 +1,10 @@
+import WholeArcThickening
+#check HasFDerivAt.comp_hasDerivAt
+#check Complex.hasDerivAt_ofReal
+#check HasDerivAt.congr_of_eventuallyEq
+#check HasDerivAt.unique
+#check LinearIndependent.linearCombination_injective
+#check linearIndependent_iff_injective_fintypeLinearCombination
+#check Fintype.linearIndependent_iff
+#check HasFDerivAt.eventuallyEq
+#check HasFDerivAt.isLocalDiffeomorphAt

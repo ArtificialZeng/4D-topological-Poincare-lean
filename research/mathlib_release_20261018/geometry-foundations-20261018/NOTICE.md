@@ -1,0 +1,1 @@
+This package preserves the source snapshots and Apache2.0 license of the local geometry-foundations project. The proofs were developed with AI assistance and reuse Mathlib APIs. No mathematical novelty or upstream merge status is asserted. Original source authorship text, where present, is retained unchanged. Historical evidence retains its original scope and paths.

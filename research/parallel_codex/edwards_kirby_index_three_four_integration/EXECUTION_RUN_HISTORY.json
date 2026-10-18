@@ -1,0 +1,68 @@
+{
+  "source_build_count": 10,
+  "source_recompilation_after_initial_metadata_failure": false,
+  "canonical_promotion_count": 9,
+  "import_rewrites": 15,
+  "umbrella_imports_added": 2,
+  "actual_runner_sequence": [
+    {
+      "runner": "promote.py",
+      "tool_session": 80175,
+      "result": "PASS"
+    },
+    {
+      "runner": "verify_fresh.py",
+      "tool_session": 51223,
+      "result": "all10source0diag; expanded old-safety query rejected historical helper"
+    },
+    {
+      "runner": "complete_project_audit.py old",
+      "tool_session": 89515,
+      "result": "metadata-only sorted-order trial rejected; complete snapshot preserved"
+    },
+    {
+      "runner": "complete_project_audit.py old",
+      "tool_session": 57989,
+      "result": "PASS18432 with accepted old umbrella order"
+    },
+    {
+      "runner": "complete_project_audit.py fresh",
+      "tool_session": 19743,
+      "result": "PASS18857/all425new strict-safe"
+    },
+    {
+      "runner": "reconcile_generated.py fresh",
+      "tool_session": 7304,
+      "result": "PASS10instance comparisons/7renames/oneold-equation"
+    },
+    {
+      "runner": "run_default_lake.py",
+      "tool_session": 35363,
+      "result": "PASS6076jobs"
+    },
+    {
+      "runner": "complete_project_audit.py native",
+      "tool_session": 35030,
+      "result": "PASS18857 metadata/axioms equal fresh"
+    },
+    {
+      "runner": "reconcile_generated.py native",
+      "tool_session": 72959,
+      "result": "recorded in generated-native/verification.json"
+    }
+  ],
+  "unused_template": "verify_native.py was copied for provenance but superseded before invocation by complete_project_audit.py native, which preserves historical flags and queries the entire project.",
+  "original_runners_unchanged_since_their_invocation": true,
+  "corrective_metadata_runner_sha256": "9a2d0499dd73439045c88f7948b4e9c7a0cb1f470a128d313fd8424374477d19",
+  "initial_sorted_import_runner_preserved": "old-initial-sorted-imports/complete_project_audit.py",
+  "old_parent_auxiliary_queries": [
+    {
+      "tool_session": 77673,
+      "result": "collapse/._f/._unsafe_rec actual native values"
+    },
+    {
+      "tool_session": 62086,
+      "result": "all16 safe logical parent values"
+    }
+  ]
+}

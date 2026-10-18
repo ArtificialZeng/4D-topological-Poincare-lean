@@ -1,0 +1,7 @@
+import AmbientHomeomorphRestriction
+import LocalAmbientExtensionInOpen
+import RecenteredLocalAmbientExtension
+
+#check @AmbientHomeomorphRestriction.restrictFamily
+#check @EdwardsKirbyLocalAmbientExtension.exists_local_ambient_extension_in_open
+#check @EdwardsKirbyLocalAmbientExtension.exists_recentered_local_ambient_extension

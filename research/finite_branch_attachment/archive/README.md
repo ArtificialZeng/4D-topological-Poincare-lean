@@ -1,0 +1,1 @@
+Unverified draft retained only as exploration history. It is excluded from the formal source batch, imports, axiom queries, and proposed canonical integration. Parallel copies of one generating tube do not model independent kink generators; work was stopped in favor of the genuine four-distinct-port primitive.

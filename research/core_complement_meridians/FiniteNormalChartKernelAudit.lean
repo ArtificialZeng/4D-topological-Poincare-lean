@@ -1,0 +1,5 @@
+import FiniteNormalChartKernel
+#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartKernel.enlarged_overlap_nullity
+#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartKernel.finite_region_bijective
+#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartKernel.finite_cover_bijective
+#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartKernel.complement_bijective_of_local_nullity

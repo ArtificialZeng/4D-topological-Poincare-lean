@@ -1,0 +1,92 @@
+{
+  "verification_passed": true,
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_sha256": {
+    "TwoKinkBoundaryDefs.lean": "c3017202797b1816cb80939d1763eaf4605a6fe156f92d6253f8020315b57a48",
+    "TwoKinkBoundaryLocal.lean": "a21bce81ae3f547b2661e84a45b08c54d3ffc13cd53b8e55192226c31aea6922",
+    "TwoKinkBoundaryOutside.lean": "79d4250d3fb1da9ea0c2fdff69435194410aef3078333cc8366147e90194b8ee",
+    "TwoKinkBoundaryAtlas.lean": "4f3ff48b4677496d7d44f4bce2884582bc7cfb1b7b6eb87b973e796b45aeaddc"
+  },
+  "runs": [
+    {
+      "stage": "TwoKinkBoundaryDefs",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryDefs.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryDefs.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.891
+    },
+    {
+      "stage": "TwoKinkBoundaryLocal",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryLocal.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryLocal.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.648
+    },
+    {
+      "stage": "TwoKinkBoundaryOutside",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryOutside.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryOutside.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.464
+    },
+    {
+      "stage": "TwoKinkBoundaryAtlas",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryAtlas.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/TwoKinkBoundaryAtlas.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.457
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/two_kink_boundary/evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 4570,
+      "seconds": 2.585
+    }
+  ],
+  "all_public_queries": 42,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transitive_source_count": 3378,
+  "recorded_hash_count": 3380,
+  "hashes_unchanged": true,
+  "unresolved_imports": [],
+  "utc": "2026-10-16T09:30:02.789689+00:00",
+  "scope": "The literal physical boundary of the actual two-kink quotient, full disjoint-sum preimage and all-four-trace compatibility, closedness, and a complete ambient H4 atlas with entire-source normal-zero equivalence and exact Mathlib boundary/interior identification. No boundary, atlas or local geometry conclusion is an added hypothesis; positive framing, standardness and Casson-handle theorems are not claimed."
+}

@@ -1,0 +1,11 @@
+# Author verification and mathematical scope
+
+FINAL PASS for two new whole sources and exactly two public theorems; this is author integration, not an independent peer verdict. All new objects were absent before the fresh gate. Official Lean 4.35.0, session89177, final exit0. Whole-source diagnostics are empty; all public declarations use only the three standard axioms.
+
+The first source constructs a genuine native diffeomorphism family on the same capped W using the existing actual end flow. Its explicit formula preserves the closed-interval height and fixes the missing-cap/top boundary region. No boundaryless W instance or desired invariant-flow certificate is supplied. All shifted end sublevels are transported by the same produced flow, using the reference strip-unit transport theorem with correctly restricted strip derivative data.
+
+The second source consumes that family and actual proper g. The compact base projection of `g⁻¹([a,b])`, together with the compact end support, is uniformly contained in the already proved bottom product neighborhood for sufficiently small height. Flow support invariance follows from actual diffeomorphism injectivity and support-exterior fixed points. This yields both directions of the image equality for the entire original thin collar; reverse coverage outside the support is proved rather than assumed. The map fixes all heights≥1/2.
+
+5748 actual recursive headers, 5746 reused old modules, 33 accepted research prerequisites, 54109 unchanged tracked hashes. Exact provenance and compiled census are in `evidence`. Eleven private declarations are compiled with the complete sources. No old package, reference, canonical, author or peer cache was edited.
+
+The explicit regular-end-band hypothesis is not automatically satisfied by adjacent common regular endpoints. No assertion is made about the whole original critical slab, attachment to the original upper sublevel, rounded-function equivalence, native handle cancellation, product recognition or the original theorem. Nor is original-g monotonicity through the height-cutoff transition asserted. The next core obligation remains the actual global crossing/gluing of the three critical strata with appropriate boundary-compatible regular transport.

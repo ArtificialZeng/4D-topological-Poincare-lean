@@ -1,0 +1,28 @@
+--- stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
++++ research/manifold_arc_realization/compat/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
+@@ -1,3 +1,7 @@
++/- Compatibility copy of DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean.
++Original repository: stable435/differential-geometry (Apache-2.0).
++Only two smulRightL equality proofs use explicit continuous-linear-map extensionality;
++all declarations and mathematical statements are unchanged. Original SHA256: 649120941b4482fb44944fec10e5ad07458d5e7bc9321ab1d05a603679745950. -/
+ import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
+ 
+ 
+@@ -49,13 +53,15 @@
+     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
+   have hSeq : (fun v : E => (ContinuousLinearMap.id ℝ ℝ).smulRight v) = fun v => S v := by
+     funext v
+-    simp [S, ContinuousLinearMap.smulRightL]
++    ext t
++    rfl
+   have heq : (fun q : E × ℝ => (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q)))
+       = S ∘ h := by
+     funext q
+     change (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))
+       = S (f q.2 (Φ q))
+-    simp [S, ContinuousLinearMap.smulRightL]
++    ext t
++    rfl
+   rw [heq]
+   exact ContDiffOn.continuousLinearMap_comp S hh
+ 

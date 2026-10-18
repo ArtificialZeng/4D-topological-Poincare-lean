@@ -1,0 +1,8 @@
+import WholeChartStraightening
+
+#print axioms Poincare4D.WholeChartStraightening.E3
+#print axioms Poincare4D.WholeChartStraightening.S3
+#print axioms Poincare4D.WholeChartStraightening.frontier_chart_closedBall
+#print axioms Poincare4D.WholeChartStraightening.exists_complementary_disk
+#print axioms Poincare4D.WholeChartStraightening.exists_chart_straightening
+#print axioms Poincare4D.WholeChartStraightening.exists_chart_straightening_with_images

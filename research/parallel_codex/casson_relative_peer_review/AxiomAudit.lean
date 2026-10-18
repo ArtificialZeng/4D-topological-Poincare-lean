@@ -1,0 +1,10 @@
+import ActualOuterCalibration
+#print axioms Poincare4D.ActualOuterCalibration.parentComparison_cocore
+#print axioms Poincare4D.ActualOuterCalibration.parentCoordinates_cocore
+#print axioms Poincare4D.ActualOuterCalibration.cancellation_cocore_base
+#print axioms Poincare4D.ActualOuterCalibration.finiteOuterEnd
+#print axioms Poincare4D.ActualOuterCalibration.correctedEnd_to_cocore
+#print axioms Poincare4D.ActualOuterCalibration.cancellation_outerEnd_base
+#print axioms Poincare4D.ActualOuterCalibration.no_realLinear_base_normalization
+#print axioms Poincare4D.ActualOuterCalibration.rescaledCancellation
+#print axioms Poincare4D.ActualOuterCalibration.rescaledCancellation_not_marked

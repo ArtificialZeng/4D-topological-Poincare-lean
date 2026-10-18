@@ -1,0 +1,154 @@
+--- preserved-reference/Based.lean
++++ stable435/Based.lean
+@@ -58,7 +58,7 @@
+     FundamentalGroupoidOn Y A ⥤ SingleObj (FundamentalGroup Y y₀) where
+   obj _ := SingleObj.star _
+   map {x y} f :=
+-    (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq x).symm ≫ f ≫
++    End.of (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq x).symm ≫ f ≫
+       eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq y)).1
+   map_id x := by
+     have hx := selectedObject_eq_pointed A y₀ hy₀ huniq x
+@@ -79,7 +79,7 @@
+     (A : Set Y) (y₀ : Y) (hy₀ : y₀ ∈ A) :
+     SingleObj (FundamentalGroup Y y₀) ⥤ FundamentalGroupoidOn Y A where
+   obj _ := pointedSelectedObject A y₀ hy₀
+-  map f := ⟨f, by
++  map f := ⟨f.asHom, by
+     apply (CategoryTheory.Subgroupoid.mem_full_iff _).2
+     constructor <;> exact hy₀⟩
+   map_id _ := by
+@@ -102,17 +102,10 @@
+     subst x
+     subst y
+     apply heq_of_eq
+-    change
+-      (eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq
+-          (pointedSelectedObject A y₀ hy₀)).symm ≫
+-        (⟨f, by
+-          apply (CategoryTheory.Subgroupoid.mem_full_iff _).2
+-          constructor <;> exact hy₀⟩ :
+-            pointedSelectedObject A y₀ hy₀ ⟶ pointedSelectedObject A y₀ hy₀) ≫
+-        eqToHom (selectedObject_eq_pointed A y₀ hy₀ huniq
+-          (pointedSelectedObject A y₀ hy₀))).1 = f
++    apply End.ext
++    dsimp only [Functor.comp_map, Functor.id_map,
++      pointedDeloopingFunctor, pointedDeloopingInverse]
+     simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
+-    rfl
+ 
+ theorem pointedDelooping_hom_inv_id {Y : Type u} [TopologicalSpace Y]
+     (A : Set Y) (y₀ : Y) (hy₀ : y₀ ∈ A) (huniq : ∀ y ∈ A, y = y₀) :
+@@ -171,7 +164,9 @@
+       Functor.map_heq iA r.symm r.symm hAconj
+     have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
+       (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
+-    exact hBunder.trans hAmap.symm
++    apply heq_of_eq
++    apply End.ext
++    exact eq_of_heq (hBunder.trans hAmap.symm)
+ 
+ theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
+     {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
+@@ -182,40 +177,14 @@
+     fundamentalGroupoidMapOn f hf ⋙ pointedDeloopingFunctor B z₀ hz₀ hBuniq =
+       pointedDeloopingFunctor A y₀ hy₀ hAuniq ⋙
+         (FundamentalGroup.mapOfEq f hbase).toFunctor := by
+-  apply Functor.hext
+-  · intro z
+-    exact Subsingleton.elim _ _
+-  · intro x y g
+-    have hx := selectedObject_eq_pointed A y₀ hy₀ hAuniq x
+-    have hy := selectedObject_eq_pointed A y₀ hy₀ hAuniq y
+-    subst x
+-    subst y
+-    let pA := pointedSelectedObject A y₀ hy₀
+-    let pB := pointedSelectedObject B z₀ hz₀
+-    let J := fundamentalGroupoidMapOn f hf
+-    let iA := CategoryTheory.Subgroupoid.hom
+-      (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid Y | z.as ∈ A})
+-    let iB := CategoryTheory.Subgroupoid.hom
+-      (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid Z | z.as ∈ B})
+-    have q : J.obj pA = pB := selectedObject_eq_pointed B z₀ hz₀ hBuniq _
+-    have r : pA = pA := selectedObject_eq_pointed A y₀ hy₀ hAuniq pA
+-    have hBconj : (eqToHom q.symm ≫ J.map g ≫ eqToHom q) ≍ J.map g :=
+-      (conj_eqToHom_iff_heq' _ _ q.symm q).1 rfl
+-    have hBunder :
+-        iB.map (eqToHom q.symm ≫ J.map g ≫ eqToHom q) ≍ iB.map (J.map g) :=
+-      Functor.map_heq iB q.symm q.symm hBconj
+-    have hAconj : (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ g :=
+-      (conj_eqToHom_iff_heq' _ _ r.symm r).1 rfl
+-    have hAunder : iA.map (eqToHom r.symm ≫ g ≫ eqToHom r) ≍ iA.map g :=
+-      Functor.map_heq iA r.symm r.symm hAconj
+-    have hAmap := Functor.map_heq (FundamentalGroupoid.map f)
+-      (congrArg iA.obj r.symm) (congrArg iA.obj r.symm) hAunder
+-    have hcast (p : FundamentalGroup Y y₀) :
+-        FundamentalGroup.mapOfEq f hbase p ≍ FundamentalGroup.map f y₀ p := by
+-      rw [FundamentalGroup.mapOfEq_apply]
+-      exact Path.Homotopic.Quotient.cast_heq hbase.symm hbase.symm
+-    exact hBunder.trans
+-      ((hcast ((pointedDeloopingFunctor A y₀ hy₀ hAuniq).map g)).trans hAmap).symm
++  subst z₀
++  have hmap : FundamentalGroup.mapOfEq f (show f y₀ = f y₀ from rfl) =
++      FundamentalGroup.map f y₀ := by
++    ext p
++    simp [FundamentalGroup.mapOfEq_apply]
++  rw [hmap]
++  exact fundamentalGroupoidMapOn_comp_pointedDeloopingFunctor
++    A B y₀ hy₀ hAuniq f hf hBuniq
+ 
+ theorem fundamentalGroup_to_pointedDeloopingInverse_comp
+     {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
+@@ -302,8 +271,10 @@
+     (f : C(Y, Z)) (y₀ : Y) (z₀ : Z) (hbase : f y₀ = z₀)
+     (p : FundamentalGroup Y y₀) :
+     FundamentalGroup.mapOfEq f hbase p ≍ FundamentalGroup.map f y₀ p := by
+-  rw [FundamentalGroup.mapOfEq_apply]
+-  exact Path.Homotopic.Quotient.cast_heq hbase.symm hbase.symm
++  subst z₀
++  apply heq_of_eq
++  apply End.ext
++  simp [FundamentalGroup.mapOfEq_apply]
+ 
+ noncomputable def fundamentalGroupInterToLeft {X : Type u} [TopologicalSpace X]
+     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
+@@ -341,30 +312,15 @@
+         fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+   apply GrpCat.ext
+   intro p
+-  let hLU := interToLeft_overlapBasepoint U V x₀ hx₀
+-  let hRV := interToRight_overlapBasepoint U V x₀ hx₀
+-  let hUX := leftBasepoint_toAmbient U x₀ hx₀.1
+-  let hVX := rightBasepoint_toAmbient V x₀ hx₀.2
+-  have hInterL := fundamentalGroup_mapOfEq_heq_map
+-    (interToLeft U V) (overlapBasepoint U V x₀ hx₀)
+-      (leftBasepoint U x₀ hx₀.1) hLU p
+-  have hLeft := fundamentalGroup_mapOfEq_heq_map
+-    (subsetToAmbient U) (leftBasepoint U x₀ hx₀.1) x₀ hUX
+-      (FundamentalGroup.mapOfEq (interToLeft U V) hLU p)
+-  have hLeftMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient U))
+-    (congrArg FundamentalGroupoid.mk hLU.symm)
+-    (congrArg FundamentalGroupoid.mk hLU.symm) hInterL
+-  have hInterR := fundamentalGroup_mapOfEq_heq_map
+-    (interToRight U V) (overlapBasepoint U V x₀ hx₀)
+-      (rightBasepoint V x₀ hx₀.2) hRV p
+-  have hRight := fundamentalGroup_mapOfEq_heq_map
+-    (subsetToAmbient V) (rightBasepoint V x₀ hx₀.2) x₀ hVX
+-      (FundamentalGroup.mapOfEq (interToRight U V) hRV p)
+-  have hRightMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient V))
+-    (congrArg FundamentalGroupoid.mk hRV.symm)
+-    (congrArg FundamentalGroupoid.mk hRV.symm) hInterR
+-  have hSquare := Functor.hcongr_hom (fundamentalGroupoid_coverSquare_commutes U V) p
+-  exact eq_of_heq ((hLeft.trans hLeftMap).trans (hSquare.trans (hRight.trans hRightMap).symm))
++  apply End.ext
++  simp only [fundamentalGroupInterToLeft, fundamentalGroupInterToRight,
++    fundamentalGroupLeftToAmbient, fundamentalGroupRightToAmbient,
++    GrpCat.hom_comp, MonoidHom.coe_comp, Function.comp_apply,
++    GrpCat.hom_ofHom, FundamentalGroup.mapOfEq_apply]
++  rw [Path.Homotopic.Quotient.map_cast, Path.Homotopic.Quotient.map_cast,
++    Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_cast,
++    ← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
++  rfl
+ 
+ def basedGroupSquareIsPushoutStatement {X : Type u} [TopologicalSpace X]
+     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) : Prop :=

@@ -1,0 +1,17 @@
+# Independent semantic audit: GlobalPlumbingInwardCollar
+
+Result: **pass, no correction requested**, with no source changes.
+
+Frozen source: `formal435/Poincare4D/GlobalPlumbingInwardCollar.lean`, SHA-256 `fcd5efeffea95f9428d8241735f1eac3aa3efd6395ffdefd7cf0e3e8efc21700`.
+
+The domain is exactly the actual lateral boundary after removal of the **whole retained compact outer collar**, times `[0,1)`. The target is exactly the complement of the actual global core image and that retained compact collar. It is an open, generally noncompact subspace. The forward collar map is the original actual descended homotopy; its membership follows from the original homotopy's proved height scaling and two-direction old-collar membership preservation.
+
+The inverse has two actual pieces. The time is `1−height`. The boundary point is the local inverse-radial normalization or the outside normal-radius normalization, both previously proved. Their signed-port coherence descends through the real adjunction quotient. The total definition uses identity values on excluded core points only to define a well-defined function everywhere. It does **not** assert this total function is globally continuous. Continuity is proved precisely on the actual open target via `IsQuotientMap.continuousOn_isOpen_iff`, using the corresponding open nonzero-coordinate domains on the two representatives. No compactness of the target is assumed or inferred from the compactness of the original plumbing space.
+
+`normalize_height` and the actual boundary inequalities make the normalization land in the true boundary. Exact preservation of retained-collar membership removes the excluded outer part. `collar_normalizedBoundary` is the first full inverse identity, proved by the two actual homotopy-recovery formulas and the computed time. `normalize_homotopy_side`, together with the exact inverse time, is the other identity; its hypotheses retain all the original side-boundary coordinates, including signed port phases. Consequently `collarHomeomorph` contains proved inverse identities and continuity, not supplied collar fields.
+
+The final `collarToSpace` is openly embedded into the original plumbing space because its target is the actual open core-and-collar complement. Its range is exactly that complement, and at time zero it is the actual initial boundary inclusion. Therefore the image of **any whole open side-boundary neighborhood** times `[0,1)` is ambient open and contains that neighborhood. This is sufficient to include the edge points of a smaller closed solid-torus mark by choosing an open side neighborhood around it. The theorem does not falsely assert that the image of the closed mark itself is ambient open.
+
+The contracts exclude the retained compact collar, its inner radius-2 face, the actual core, and final collapse time 1. They do not establish a collar across those excluded faces, a compact target, a prescribed framing, or an infinite Casson-handle theorem.
+
+Independent checks: fresh direct full-source Lean `4.35.0-rc3` exited 0 with no diagnostics; eight selected public axiom queries, covering quotient continuity, both inverse directions, the homeomorphism, exact range and whole-open-neighborhood image, exited 0 with only `propext`, `Classical.choice`, and `Quot.sound`. Source plus five relevant dependencies retained all six hashes. Evidence and exact queries are in `research/global_plumbing_inward_collar_semantic/`.

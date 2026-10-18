@@ -1,0 +1,1 @@
+FINAL import-only9 PASS:777/18857; actual new425; old768/2304artifacts/18432owners preserved. Two terminal roots,15 import rewrites. One metadata-identical generated old-owner equation preserved. Old safety metadata unchanged; all new constants strict-safe/std3. Root final acceptance pending. No further promotion.

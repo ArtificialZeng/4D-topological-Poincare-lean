@@ -1,0 +1,9 @@
+import Poincare4D.BoundaryGeneratorNeighborhood
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.isOpenEmbedding_chartMap
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.isOpen_neighborhoodSet
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.atlasChart_source
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.chartedSpaceNeighborhood
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.localPath_mem
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.outsidePath_mem
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.circleLoop_mem
+#print axioms Poincare4D.BoundaryGeneratorNeighborhood.isClosedEmbedding_circleInNeighborhood

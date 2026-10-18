@@ -1,0 +1,2 @@
+import CoreCollarAbsorption
+#print axioms Poincare4D.CoreCollarAbsorption.exists_centered_absorption

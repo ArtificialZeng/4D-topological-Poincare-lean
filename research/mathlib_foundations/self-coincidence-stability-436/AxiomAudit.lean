@@ -1,0 +1,5 @@
+import SelfCoincidenceStability
+#print axioms norm_fderiv_prod_self_sub_self_le
+#check @norm_fderiv_prod_self_sub_self_le
+#print axioms IsCompact.exists_pos_forall_injective_fderiv_self_coincidence_of_norm_sub_lt
+#check @IsCompact.exists_pos_forall_injective_fderiv_self_coincidence_of_norm_sub_lt

@@ -1,0 +1,313 @@
+diff --git a/Mathlib/Analysis/ODE/PicardLindelof.lean b/Mathlib/Analysis/ODE/PicardLindelof.lean
+index f6b62ce57e9463..3cd16b4d8f2852 100644
+--- a/Mathlib/Analysis/ODE/PicardLindelof.lean
++++ b/Mathlib/Analysis/ODE/PicardLindelof.lean
+@@ -871,4 +871,22 @@ theorem exists_eventually_eq_hasDerivAt
+     exact ⟨closedBall_mem_nhds x₀ hr, Ioo_mem_nhds (by linarith) (by linarith)⟩
+   · grind
+ 
++theorem exists_eventually_eq_hasDerivAt_continuousAt
++    (hf : ContDiffAt ℝ 1 f x₀) (t₀ : ℝ) :
++    ∃ α : E × ℝ → E, ∀ᶠ xt in 𝓝 ⟨x₀, t₀⟩,
++      α ⟨xt.1, t₀⟩ = xt.1 ∧ HasDerivAt (α ⟨xt.1, ·⟩) (f (α xt)) xt.2 ∧ ContinuousAt α xt := by
++  have ⟨ε, hε, a, r, _, _, hr, hpl⟩ := IsPicardLindelof.of_contDiffAt_one hf
++  have ⟨α, hα1, hα2⟩ := (hpl t₀).exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
++  refine ⟨α, ?_⟩
++  rw [Filter.eventually_iff_exists_mem]
++  refine ⟨ball x₀ r ×ˢ Ioo (t₀ - ε) (t₀ + ε), ?_, ?_⟩
++  · rw [nhds_prod_eq, Filter.prod_mem_prod_iff]
++    exact ⟨ball_mem_nhds x₀ hr, Ioo_mem_nhds (by linarith) (by linarith)⟩
++  · intro ⟨x, t⟩ ⟨hx, ht⟩
++    have ⟨h1, h2⟩ := hα1 x (ball_subset_closedBall hx)
++    refine ⟨h1, h2 t (Ioo_subset_Icc_self ht) |>.hasDerivAt (Icc_mem_nhds ht.1 ht.2), ?_⟩
++    apply hα2.continuousAt (x := ⟨x, t⟩)
++    rw [nhds_prod_eq, Filter.prod_mem_prod_iff]
++    exact ⟨closedBall_mem_nhds_of_mem hx, Icc_mem_nhds ht.1 ht.2⟩
++
+ end ContDiffAt
+diff --git a/Mathlib/Geometry/Manifold/IntegralCurve/Compact.lean b/Mathlib/Geometry/Manifold/IntegralCurve/Compact.lean
+new file mode 100644
+index 00000000000000..8e473066f03a5e
+--- /dev/null
++++ b/Mathlib/Geometry/Manifold/IntegralCurve/Compact.lean
+@@ -0,0 +1,77 @@
++/-
++Copyright (c) 2025 Winston Yin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Winston Yin
++-/
++import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
++import Mathlib.Dynamics.Flow
++
++/-!
++# Integral curves on compact manifolds
++
++On a compact boundaryless $C^1$ manifold, every $C^1$ vector field admits a global flow. This is
++because compactness provides a uniform lower bound on the existence time of local integral curves
++across all points, which allows the local-to-global extension machinery of `UniformTime` to apply.
++
++## Main results
++
++* `exist_uniform_time_of_compactSpace`: Compactness gives a uniform `ε > 0` such that every point
++  admits an integral curve on `Ioo (-ε) ε`.
++* `exist_isMIntegralCurve_of_compactSpace`: Every point admits a global integral curve.
++* `exist_global_flow_of_compactSpace`: There exists a global flow `γ : ℝ → M → M`.
++
++## Reference
++
++* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012]
++
++## Tags
++
++integral curve, vector field, compact manifold, global flow
++-/
++
++open scoped Manifold Topology
++
++open Set
++
++variable
++  {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] [NormedSpace ℝ E]
++  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
++  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
++  [T2Space M] [Nonempty M] [CompactSpace M] [BoundarylessManifold I M]
++  {v : (x : M) → TangentSpace I x}
++
++omit [T2Space M] in
++/-- $C^1$ vector fields on compact manifolds satisfy the hypothesis of the uniform time lemma for
++the existence of global integral curves. -/
++lemma exist_uniform_time_of_compactSpace
++    (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) :
++    ∃ ε > 0, ∀ x, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ioo (-ε) ε) := by
++  have (x : M) := exists_mem_nhds_isMIntegralCurveOn_Ioo_of_contMDiffAt 0 (hv.contMDiffAt (x := x))
++    BoundarylessManifold.isInteriorPoint
++  choose u hu ε hε h using this
++  obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover u hu
++  -- pick a point `x₀ ∈ t` minimising `ε`
++  obtain ⟨x₀, hx₀, hle⟩ : ∃ x ∈ t, ∀ x' ∈ t, ε x ≤ ε x' := by
++    apply Finset.exists_min_image
++    exact nonempty_of_union_eq_top_of_nonempty t u (by infer_instance) ht
++  refine ⟨ε x₀, hε x₀, fun x ↦ ?_⟩
++  obtain ⟨x₁, hx₁, hx⟩ := mem_iUnion₂.mp (show x ∈ ⋃ x₁ ∈ t, u x₁ from ht ▸ mem_univ x)
++  obtain ⟨γ, hγ⟩ := h x₁
++  obtain ⟨hγ0, hγ, -⟩ := hγ x hx
++  exact ⟨fun s ↦ γ ⟨x, s⟩, hγ0,
++    hγ.mono (Ioo_subset_Ioo (by linarith [hle x₁ hx₁]) (by linarith [hle x₁ hx₁]))⟩
++
++/-- Given a $C^1$ vector field on a compact manifold and a point `x` on the manifold, there exists
++an integral curve starting at `x` that exists for all time. -/
++theorem exist_isMIntegralCurve_of_compactSpace
++    (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) (x : M) :
++    ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ v := by
++  have ⟨ε, hε, h⟩ := exist_uniform_time_of_compactSpace hv
++  exact exists_isMIntegralCurve_of_isMIntegralCurveOn hv hε h x
++
++/-- $C^1$ vector fields on compact manifolds admit global flows. -/
++theorem exist_global_flow_of_compactSpace
++    (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) :
++    ∃ γ : ℝ → M → M, ∀ x, γ 0 x = x ∧ IsMIntegralCurve (γ · x) v := by
++  choose γ hγ using exist_isMIntegralCurve_of_compactSpace hv
++  refine ⟨fun t x ↦ γ x t, fun x ↦ hγ x⟩
+diff --git a/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean b/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean
+index 288d50d7d4b977..afc43b708af0c2 100644
+--- a/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean
++++ b/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean
+@@ -46,7 +46,7 @@ integral curve, vector field, local existence, uniqueness
+ 
+ public section
+ 
+-open scoped Topology
++open scoped Manifold Topology
+ 
+ open Function Set
+ 
+@@ -56,62 +56,119 @@ variable
+   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+   {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {s s' : Set ℝ} (t₀ : ℝ) {x₀ : M}
+ 
+-/-- Existence of local integral curves for a $C^1$ vector field at interior points of a `C^1`
+-manifold. -/
+-theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
+-    (hv : ContMDiffAt I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀)
+-    (hx : I.IsInteriorPoint x₀) :
+-    ∃ γ : ℝ → M, γ t₀ = x₀ ∧ IsMIntegralCurveAt γ v t₀ := by
+-  -- express the differentiability of the vector field `v` in the local chart
+-  rw [contMDiffAt_iff] at hv
+-  obtain ⟨_, hv⟩ := hv
+-  -- use Picard-Lindelöf theorem to extract a solution to the ODE in the local chart
+-  obtain ⟨f, hf1, hf2⟩ := hv.contDiffAt (range_mem_nhds_isInteriorPoint hx)
+-    |>.snd.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ t₀
+-  simp_rw [← Real.ball_eq_Ioo, ← Metric.eventually_nhds_iff_ball] at hf2
+-  -- use continuity of `f` so that `f t` remains inside `interior (extChartAt I x₀).target`
+-  have ⟨a, ha, hf2'⟩ := Metric.eventually_nhds_iff_ball.mp hf2
+-  have hcont := (hf2' t₀ (Metric.mem_ball_self ha)).continuousAt
+-  rw [continuousAt_def, hf1] at hcont
+-  have hnhds : f ⁻¹' (interior (extChartAt I x₀).target) ∈ 𝓝 t₀ :=
+-    hcont _ (isOpen_interior.mem_nhds ((I.isInteriorPoint_iff).mp hx))
+-  rw [← eventually_mem_nhds_iff] at hnhds
+-  -- obtain a neighbourhood `s` so that the above conditions both hold in `s`
+-  obtain ⟨s, hs, haux⟩ := (hf2.and hnhds).exists_mem
+-  -- prove that `γ := (extChartAt I x₀).symm ∘ f` is a desired integral curve
+-  refine ⟨(extChartAt I x₀).symm ∘ f,
+-    Eq.symm (by rw [Function.comp_apply, hf1, PartialEquiv.left_inv _ (mem_extChartAt_source ..)]),
+-    isMIntegralCurveAt_iff.mpr ⟨s, hs, ?_⟩⟩
+-  intro t ht
+-  -- collect useful terms in convenient forms
+-  let xₜ : M := (extChartAt I x₀).symm (f t) -- `xₜ := γ t`
+-  have h : HasDerivAt f (x := t) <| fderivWithin ℝ (extChartAt I x₀ ∘ (extChartAt I xₜ).symm)
+-    (range I) (extChartAt I xₜ xₜ) (v xₜ) := (haux t ht).1
+-  rw [← tangentCoordChange_def] at h
+-  have hf3 := mem_preimage.mp <| mem_of_mem_nhds (haux t ht).2
+-  have hf3' := mem_of_mem_of_subset hf3 interior_subset
++/-- Let $f : \mathbb{R} \to E$, $x_t = \phi^{-1} (f(t))$, and $v : TM_{x_t}$. If
++$f' = (\phi_{x_0} \circ \phi_{x_t}^{-1})' v$, then
++$(\phi_{x_t} \circ \phi_{x_0}^{-1} \circ f)' = v$. -/
++lemma hasDerivAt_extChartAt_comp_extChartAt_comp_of_hasDerivAt_tangentCoordChange
++    {x₀ : M} {f : ℝ → E} {t : ℝ} {v : TangentSpace I ((extChartAt I x₀).symm (f t))}
++    (hmem : f t ∈ interior (extChartAt I x₀).target)
++    (hf : let xₜ : M := (extChartAt I x₀).symm (f t)
++      HasDerivAt f (tangentCoordChange I xₜ x₀ xₜ v) t) :
++    let xₜ : M := (extChartAt I x₀).symm (f t)
++    HasDerivAt (((extChartAt I xₜ) ∘ (extChartAt I x₀).symm) ∘ f) v t := by
++  dsimp only
++  let xₜ : M := (extChartAt I x₀).symm (f t)
++  have hmem' := interior_subset hmem
+   have hft1 := mem_preimage.mp <|
+-    mem_of_mem_of_subset hf3' (extChartAt I x₀).target_subset_preimage_source
++    mem_of_mem_of_subset hmem' (extChartAt I x₀).target_subset_preimage_source
+   have hft2 := mem_extChartAt_source (I := I) xₜ
++  -- express `v` as `D⁻¹ D v`, where `D` is a change of coordinates, so we can use
++  -- `HasFDerivAt.comp_hasDerivAt`
++  rw [← tangentCoordChange_self (I := I) (v := v) hft2,
++    ← tangentCoordChange_comp ⟨⟨hft2, hft1⟩, hft2⟩]
++  apply HasFDerivAt.comp_hasDerivAt _ _ hf
++  apply HasFDerivWithinAt.hasFDerivAt (s := range I)
++  · nth_rw 2 [← (extChartAt I x₀).right_inv hmem']
++    exact hasFDerivWithinAt_tangentCoordChange ⟨hft1, hft2⟩
++  · rw [mem_nhds_iff]
++    exact ⟨interior (extChartAt I x₀).target,
++      subset_trans interior_subset (extChartAt_target_subset_range ..), isOpen_interior, hmem⟩
++
++/-- Let `f : ℝ → E` and `v` be a tangent vector field on `M`. This lemma gives what `f'(t)` needs to
++be in the model space in order for $(\phi_{x_0}^{-1} ∘ f)'(t) = v(\phi_{x_0}^{-1}(f(t))$ to hold
++on the manifold. -/
++lemma hasMFDerivAt_extChartAt_comp_of_hasDerivAt {v : (x : M) → TangentSpace I x} {x₀ : M}
++    {f : ℝ → E} {t : ℝ} (hmem : f t ∈ interior (extChartAt I x₀).target)
++    (hf : HasDerivAt f (((extChartAt I.tangent (⟨x₀, v x₀⟩ : TangentBundle I M)) ∘
++      (fun x ↦ ⟨x, v x⟩) ∘ (extChartAt I x₀).symm) (f t)).2 t) :
++    HasMFDerivAt 𝓘(ℝ, ℝ) I ((extChartAt I x₀).symm ∘ f) t
++      ((1 : ℝ →L[ℝ] ℝ).smulRight (v ((extChartAt I x₀).symm (f t)))) := by
++  let xₜ : M := (extChartAt I x₀).symm (f t)
++  change HasDerivAt f (x := t) <| tangentCoordChange I xₜ x₀ xₜ (v xₜ) at hf
+   -- express the derivative of the integral curve in the local chart
+-  apply HasMFDerivAt.hasMFDerivWithinAt
+-  refine ⟨(continuousAt_extChartAt_symm'' hf3').comp h.continuousAt,
++  have hmem' := interior_subset hmem
++  refine ⟨continuousAt_extChartAt_symm'' hmem' |>.comp (x := t) hf.continuousAt,
+     HasDerivWithinAt.hasFDerivWithinAt ?_⟩
+   simp only [mfld_simps, hasDerivWithinAt_univ]
+-  change HasDerivAt ((extChartAt I xₜ ∘ (extChartAt I x₀).symm) ∘ f) (v xₜ) t
+-  -- express `v (γ t)` as `D⁻¹ D (v (γ t))`, where `D` is a change of coordinates, so we can use
+-  -- `HasFDerivAt.comp_hasDerivAt` on `h`
+-  rw [← tangentCoordChange_self (I := I) (x := xₜ) (z := xₜ) (v := v xₜ) hft2,
+-    ← tangentCoordChange_comp (x := x₀) ⟨⟨hft2, hft1⟩, hft2⟩]
+-  apply HasFDerivAt.comp_hasDerivAt _ _ h
+-  apply HasFDerivWithinAt.hasFDerivAt (s := range I) _ <|
+-    mem_nhds_iff.mpr ⟨interior (extChartAt I x₀).target,
+-      subset_trans interior_subset (extChartAt_target_subset_range ..),
+-      isOpen_interior, hf3⟩
+-  rw [← (extChartAt I x₀).right_inv hf3']
+-  exact hasFDerivWithinAt_tangentCoordChange ⟨hft1, hft2⟩
+-
+-/-- Existence of local integral curves for a $C^1$ vector field on a `C^1` manifold without
++  exact hasDerivAt_extChartAt_comp_extChartAt_comp_of_hasDerivAt_tangentCoordChange hmem hf
++
++/-- Existence of local flows for a $C^1$ vector field at interior points of a $C^1$ manifold. -/
++theorem exists_mem_nhds_isMIntegralCurveOn_Ioo_of_contMDiffAt [CompleteSpace E]
++    (hv : ContMDiffAt I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀)
++    (hx : I.IsInteriorPoint x₀) :
++    ∃ u ∈ 𝓝 x₀, ∃ ε > (0 : ℝ), ∃ γ : M × ℝ → M, ∀ x ∈ u, γ ⟨x, t₀⟩ = x ∧
++      IsMIntegralCurveOn (γ ⟨x, ·⟩) v (Ioo (t₀ - ε) (t₀ + ε)) ∧
++      ContinuousOn γ (u ×ˢ Ioo (t₀ - ε) (t₀ + ε)) := by
++  -- reduce to an ODE problem in the local chart around `x₀`
++  replace hv := contMDiffAt_iff.mp hv |>.2.contDiffAt (range_mem_nhds_isInteriorPoint hx)
++  obtain ⟨f, hf⟩ := hv.snd.exists_eventually_eq_hasDerivAt_continuousAt t₀
++  simp only [Filter.eventually_and] at hf
++  obtain ⟨hf1, hf2, hf3⟩ := hf
++  -- extract explicit product neighbourhoods for the continuity condition
++  rw [nhds_prod_eq, Filter.eventually_prod_iff_exists_mem] at hf3
++  obtain ⟨u0, hu0, s0, hs0, hf3'⟩ := hf3
++  -- show `f` maps a neighbourhood of `(extChartAt x₀, t₀)` into the chart's interior
++  have hfbase : f (extChartAt I x₀ x₀, t₀) ∈ interior (extChartAt I x₀).target := by
++    rw [hf1.self_of_nhds, ← I.isInteriorPoint_iff]; exact hx
++  have hfmem : ∀ᶠ zt in 𝓝 (extChartAt I x₀ x₀, t₀),
++      f zt ∈ interior (extChartAt I x₀).target :=
++    (eventually_mem_nhds_iff.mpr
++      (ContinuousAt.preimage_mem_nhds (hf3' _ (mem_of_mem_nhds hu0) _ (mem_of_mem_nhds hs0))
++        (isOpen_interior.mem_nhds hfbase))).mono fun _ h ↦ mem_preimage.mp (mem_of_mem_nhds h)
++  -- obtain product neighbourhoods `u × s` in which all three conditions hold
++  rw [nhds_prod_eq] at hf1 hf2 hfmem
++  obtain ⟨u, hu, s, hs, hf⟩ :=
++    Filter.eventually_prod_iff_exists_mem.mp (hf1.and (hf2.and hfmem))
++  -- construct witnesses: the neighbourhood `U` of `x₀` and the flow `γ`
++  let U := (extChartAt I x₀) ⁻¹' (u0 ∩ u) ∩ (extChartAt I x₀).source
++  have ⟨ε, hε, hεs⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hs0 hs)
++  rw [Real.ball_eq_Ioo] at hεs
++  let γ (xt : M × ℝ) := (extChartAt I x₀).symm (f (extChartAt I x₀ xt.1, xt.2))
++  -- shorthand for the combined conditions at a point in `U × Ioo`
++  have hf_at {x : M} (hxU : x ∈ U) {t} (htI : t ∈ Ioo (t₀ - ε) (t₀ + ε)) :=
++    hf (extChartAt I x₀ x) hxU.1.2 t (hεs htI).2
++  -- main proof: `U ∈ 𝓝 x₀`, `ε > 0`, and the three required properties of `γ`
++  refine ⟨U,
++    Filter.inter_mem ((continuousAt_extChartAt _).preimage_mem_nhds (Filter.inter_mem hu0 hu))
++      (extChartAt_source_mem_nhds _),
++    ε, hε, γ, fun x hxU ↦ ⟨?_, fun t ht ↦
++      (hasMFDerivAt_extChartAt_comp_of_hasDerivAt (hf_at hxU ht).2.2
++        (hf_at hxU ht).2.1).hasMFDerivWithinAt, ?_⟩⟩
++  · -- `γ (x, t₀) = x`: the flow at `t₀` is the identity
++    have ht₀I : t₀ ∈ Ioo (t₀ - ε) (t₀ + ε) := ⟨by linarith, by linarith⟩
++    change (extChartAt I x₀).symm (f (extChartAt I x₀ x, t₀)) = x
++    simp only [(hf_at hxU ht₀I).1, PartialEquiv.left_inv _ hxU.2]
++  · -- `ContinuousOn γ (U ×ˢ Ioo ...)`: the flow is jointly continuous
++    apply ContinuousOn.comp' (continuousOn_extChartAt_symm x₀)
++    · intro ⟨x', t'⟩ ⟨hx', ht'⟩
++      apply ContinuousAt.continuousWithinAt
++      exact (hf3' _ (mem_preimage.mp hx'.1).1 _ (hεs ht').1).comp₂
++        ((continuousAt_extChartAt' hx'.2).comp continuousAt_fst) continuousAt_snd
++    · exact fun ⟨x', t'⟩ ⟨hx', ht'⟩ ↦ interior_subset (hf_at hx' ht').2.2
++
++/-- Existence of local integral curves for a $C^1$ vector field at interior points of a $C^1$
++manifold. -/
++theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
++    (hv : ContMDiffAt I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀)
++    (hx : I.IsInteriorPoint x₀) :
++    ∃ γ : ℝ → M, γ t₀ = x₀ ∧ IsMIntegralCurveAt γ v t₀ := by
++  have ⟨u, hu, ε, hε, γ, h⟩ := exists_mem_nhds_isMIntegralCurveOn_Ioo_of_contMDiffAt t₀ hv hx
++  refine ⟨fun t ↦ γ ⟨x₀, t⟩, h _ (mem_of_mem_nhds hu) |>.1, ?_⟩
++  rw [isMIntegralCurveAt_iff]
++  exact ⟨Ioo (t₀ - ε) (t₀ + ε), Ioo_mem_nhds (by linarith) (by linarith),
++    h _ (mem_of_mem_nhds hu) |>.2.1⟩
++
++/-- Existence of local integral curves for a $C^1$ vector field on a $C^1$ manifold without
+ boundary. -/
+ lemma exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
+     [CompleteSpace E] [BoundarylessManifold I M]
+diff --git a/Mathlib/Order/Filter/Prod.lean b/Mathlib/Order/Filter/Prod.lean
+index 6ff1ea59897da8..3798ffc20be56d 100644
+--- a/Mathlib/Order/Filter/Prod.lean
++++ b/Mathlib/Order/Filter/Prod.lean
+@@ -116,6 +116,14 @@ theorem eventually_prod_iff {p : α × β → Prop} :
+         ∀ {x}, pa x → ∀ {y}, pb y → p (x, y) := by
+   simpa only [Set.prod_subset_iff] using @mem_prod_iff α β p f g
+ 
++theorem eventually_prod_iff_exists_mem {p : α × β → Prop} :
++    (∀ᶠ x in f ×ˢ g, p x) ↔ ∃ s ∈ f, ∃ t ∈ g, ∀ x ∈ s, ∀ y ∈ t, p ⟨x, y⟩ := by
++  rw [Filter.eventually_iff_exists_mem]
++  refine ⟨fun ⟨st, hst, h⟩ ↦ ?_, fun ⟨s, hs, t, ht, h⟩ ↦ ?_⟩
++  · have ⟨s, hs, t, ht, hp⟩ := Filter.mem_prod_iff.mp hst
++    exact ⟨s, hs, t, ht, fun x hx y hy ↦ h _ <| hp ⟨hx, hy⟩⟩
++  · exact ⟨s ×ˢ t, Filter.prod_mem_prod hs ht, fun ⟨x, y⟩ ⟨hx, hy⟩ ↦ h x hx y hy⟩
++
+ theorem tendsto_fst : Tendsto Prod.fst (f ×ˢ g) f :=
+   tendsto_inf_left tendsto_comap
+ 

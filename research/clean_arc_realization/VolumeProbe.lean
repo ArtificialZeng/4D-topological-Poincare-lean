@@ -1,0 +1,12 @@
+import VolumeComplement
+#check MultilinearMap.continuous
+#check MultilinearMap.toContinuousMultilinearMap
+#check AlternatingMap.toContinuousAlternatingMap
+#check ContDiff.prod
+#check contDiff_finset_prod
+#check ContDiff.finset_prod
+#check ContDiff.matrix_det
+#check Module.Basis.equivFunL
+#check LinearIndependent.finCons
+#check Module.Basis.det
+#check LinearIndependent.map'

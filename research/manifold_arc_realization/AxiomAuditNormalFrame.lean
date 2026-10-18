@@ -1,0 +1,15 @@
+import ManifoldArcNormalFrame
+
+#print axioms Poincare4D.ManifoldArcRealization.frameCoordinates
+#print axioms Poincare4D.ManifoldArcRealization.contDiffOn_metric_pair
+#print axioms Poincare4D.ManifoldArcRealization.exists_smooth_arc_tangent_coordinates
+#print axioms Poincare4D.ManifoldArcRealization.arcVelocity
+#print axioms Poincare4D.ManifoldArcRealization.contMDiff_arcVelocity
+#print axioms Poincare4D.ManifoldArcRealization.exists_smooth_arc_velocity_coordinates
+#print axioms Poincare4D.ManifoldArcRealization.oneColumn
+#print axioms Poincare4D.ManifoldArcRealization.twoColumns
+#print axioms Poincare4D.ManifoldArcRealization.contDiff_oneColumn
+#print axioms Poincare4D.ManifoldArcRealization.contDiff_twoColumns
+#print axioms Poincare4D.ManifoldArcRealization.exists_arc_transverse_frame
+#print axioms Poincare4D.ManifoldArcRealization.contMDiffOn_frame_combination
+#print axioms Poincare4D.ManifoldArcRealization.exists_manifold_arc_normal_frame

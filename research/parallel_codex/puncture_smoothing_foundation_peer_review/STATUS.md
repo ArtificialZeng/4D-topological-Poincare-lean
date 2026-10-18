@@ -1,0 +1,14 @@
+PASS — independent mathematical and Lean audit of the five-file conditional construction.
+
+Completed 2026-10-18, Asia/Shanghai. Audit stopped after this review.
+
+- All five complete original mathematical files freshly compiled with official Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, into this review's initially empty overlay. All five compilation logs are empty.
+- All 24 recursively discovered research prerequisites were freshly compiled from their complete, unchanged original sources into the same overlay. No author research objects or other research caches were eligible on `LEAN_PATH`.
+- The defining-module audit enumerated 96 target declarations: 32 written declarations and 64 generated declarations, including 33 marked internal by Lean. There are zero private target declarations. The 223 prerequisite declarations were also audited. Only `propext`, `Classical.choice`, and `Quot.sound` occur transitively; no new axiom, unsafe/partial declaration, or `implemented_by` override was found.
+- Recursive source headers and Lean's actual loader inventory agree on 6,182 modules, including implicit `Init`. The 6,153 reused objects are pinned library/toolchain objects. Before/after hashes agree for all 61,501 tracked inputs, including recursive sources, selected object paths, physical loader sidecars, tool/runtime binaries, configuration, and primary-source evidence. Fresh research objects were hashed separately before and after consumption.
+- The local difference charts, whole-section germ domains, fixed puncture topology, proof-irrelevant atlas independence, exact smooth-atlas output, and use of `h` and `p` pass review. No missing hypothesis of the cited open-manifold smoothing-existence criterion was identified for this fixed puncture.
+- The endpoint remains conditional on contractible-base tangent germ triviality, the noncompact rank-four smoothing implication, and the original bare proper-product input. This does not discharge S or prove Poincaré.
+
+See [REPORT.md](REPORT.md), [DECLARATIONS.md](DECLARATIONS.md), and the successful attempt selected by [LATEST_ATTEMPT](LATEST_ATTEMPT). `verify.py` creates a new evidence directory on each run and retains failures. The first attempt's endpoint probe failed due to review-probe options/scope, after all 29 original sources and the axiom audit had passed; its full logs, gate source, and integrity checks are retained. Network-fetch failures are recorded separately in `references/FETCH_STATUS.json`; the full existing primary book and its p.315 image were read directly.
+
+Procedural exception: an empty `/Users/zeng/.codex/.codex-unused` scratch file was accidentally created and immediately removed. No pre-existing file, project source, synced source, stable435 artifact, toolchain, frozen batch, or coordination file was edited. This transient write violated the requested write boundary; it is not concealed by the mathematical PASS.

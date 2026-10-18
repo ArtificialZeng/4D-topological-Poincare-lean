@@ -1,0 +1,377 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
+0010: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.VanKampen
+0014: diff --git a/Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnectedSphere.lean b/Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnectedSphere.lean
+0020: /-
+0021: Copyright (c) 2026 Sebastian Kumar. All rights reserved.
+0022: Released under Apache 2.0 license as described in the file LICENSE.
+0023: Authors: Sebastian Kumar
+0024: -/
+0025: module
+0026: 
+0027: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+0028: public import Mathlib.AlgebraicTopology.FundamentalGroupoid.VanKampen
+0029: public import Mathlib.Analysis.Normed.Module.Connected
+0030: public import Mathlib.Geometry.Manifold.Instances.Sphere
+0031: 
+0032: /-!
+0033: # The `n`-dimensional sphere is simply connected for `n ≥ 2`.
+0034: 
+0035: This file follows the proof from [hatcher02] that the `n`-sphere is simply connected for `n ≥ 2`,
+0036: culminating in `EuclideanSphere.simplyConnectedSpace`.
+0037: 
+0038: ## Notations
+0039: 
+0040: - `𝕊 n` denotes the `n`-sphere in `EuclideanSpace ℝ (Fin (n + 1))`.
+0041: 
+0042: ## References
+0043: 
+0044: * [A. Hatcher, *Algebraic Topology*][hatcher02]
+0045: -/
+0046: 
+0047: @[expose] public section
+0048: 
+0049: open Fin Function Path Set unitInterval
+0050: open scoped EuclideanSpace
+0051: 
+0052: -- We first establish some lemmas about the Euclidean sphere.
+0053: namespace EuclideanSphere
+0054: 
+0055: /-- `𝕊 n` is the `n`-dimensional sphere, so it lives in `(n + 1)`-dimensional Euclidean space. -/
+0056: scoped notation "𝕊" => fun (n : ℕ) ↦ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
+0057: 
+0058: variable {n : ℕ}
+0059: 
+0060: instance : Nonempty (𝕊 n) := Nonempty.to_subtype (NormedSpace.sphere_nonempty.mpr (by norm_num))
+0061: 
+0062: instance : Infinite (𝕊 (n + 1)) := by
+0063:   rw [← infinite_univ_iff]
+0064:   have v : 𝕊 (n + 1) := Nonempty.some inferInstance
+0065:   apply Infinite.of_image (stereographic' (n + 1) v)
+0066:   rw [image_univ]
+0067:   apply Infinite.mono (PartialEquiv.target_subset_range (stereographic' (n + 1) v).toPartialEquiv)
+0068:   rw [stereographic'_target]
+0069:   exact infinite_univ
+0070: 
+0071: instance (n : ℕ) : PathConnectedSpace (𝕊 (n + 1)) := by
+0072:   rw [← isPathConnected_iff_pathConnectedSpace]
+0073:   apply isPathConnected_sphere
+0074:   · rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+0075:     exact Nat.one_lt_ofNat
+0076:   · exact zero_le_one' ℝ
+0077: 
+0078: /-- The sphere minus a point is contractible. -/
+0079: instance (v : 𝕊 n) : ContractibleSpace ({v}ᶜ : Set (𝕊 n)) := by
+0080:   let proj := stereographic' n v
+0081:   have : ContractibleSpace proj.target := by
+0082:     rw [stereographic'_target]
+0083:     exact Homeomorph.contractibleSpace (Homeomorph.Set.univ (EuclideanSpace ℝ (Fin n)))
+0084:   convert Homeomorph.contractibleSpace proj.toHomeomorphSourceTarget <;>
+0085:     exact (stereographic'_source v).symm
+0086: 
+0087: /-- The Euclidean `n`-sphere minus a point is path connected for `n ≥ 1`. -/
+0088: theorem isPathConnected_compl_singleton (v : 𝕊 (n + 1)) : IsPathConnected ({v}ᶜ) := by
+0089:   rw [isPathConnected_iff_pathConnectedSpace]
+0090:   infer_instance
+0091: 
+0092: lemma stereographic'_symm_zero (v : 𝕊 n) : (stereographic' n v).toPartialEquiv.symm 0 = -v := by
+0093:   ext
+0094:   simp [stereographic', stereographic, stereoInvFun]
+0095: 
+0096: /-- The Euclidean `n`-sphere minus two antipodal points is path connected for `n ≥ 2`. -/
+0097: theorem isPathConnected_compl_singleton_inter_neg (v : 𝕊 (n + 2)) :
+0098:     IsPathConnected ({v}ᶜ ∩ {-v}ᶜ) := by
+0099:   let proj := stereographic' (n + 2) v
+0100:   have : proj.toPartialEquiv.symm '' (proj.target \ {0}) = {v}ᶜ ∩ {-v}ᶜ := by
+0101:     rw [PartialEquiv.symm_image_target_minus_singleton_eq, stereographic'_source,
+0102:       stereographic'_symm_zero, sdiff_eq]
+0103:     rw [stereographic'_target]
+0104:     exact mem_univ 0
+0105:   rw [← this]
+0106:   apply IsPathConnected.image'
+0107:   · rw [stereographic'_target, ← compl_eq_univ_sdiff]
+0108:     exact isPathConnected_compl_singleton_of_one_lt_rank
+0109:       (by rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]; exact Nat.one_lt_ofNat) 0
+0110:   · exact ContinuousOn.mono proj.continuousOn_invFun sdiff_subset
+0111: 
+0112: -- We now define the cover of `S n` to be used in `exists_loops_homotopic_concat_of_open_cover`.
+0113: variable {n : ℕ}
+0114: 
+0115: /-- `c v` is the open cover of `S n` by the complement of `v` and the complement of `-v`. -/
+0116: private abbrev c (v : 𝕊 n) : Fin 2 → Set (𝕊 n) := cases {v}ᶜ (fun _ ↦ {-v}ᶜ)
+0117: 
+0118: private lemma hc₁ (v : 𝕊 n) : ∀ i, IsOpen (c v i) := by apply cases <;> simp
+0119: 
+0120: private lemma hc₂ (v : 𝕊 n) : univ ⊆ ⋃ i, c v i := by
+0121:   intro s _
+0122:   rcases eq_or_ne s v with rfl | h
+0123:   · rw [mem_iUnion]
+0124:     use 1
+0125:     change s ∈ ({-s}ᶜ : Set (𝕊 n))
+0126:     rw [mem_compl_iff, mem_singleton_iff, ← Ne, ← Subtype.coe_ne_coe, coe_neg_sphere]
+0127:     intro hv
+0128:     apply (ne_zero_of_mem_unit_sphere s)
+0129:     ext k
+0130:     rw [PiLp.zero_apply, ← CharZero.eq_neg_self_iff, ← PiLp.neg_apply, ← hv]
+0131:   · rw [Set.mem_iUnion]
+0132:     use 0
+0133:     exact h
+0134: 
+0135: private lemma hc₃ (v : 𝕊 (n + 2)) : ∀ i j, IsPathConnected (c v i ∩ c v j) := by
+0136:   apply cases
+0137:   · apply cases
+0138:     · simp only [cases_zero, inter_self]
+0139:       exact isPathConnected_compl_singleton v
+0140:     · intro _
+0141:       simp only [cases_zero, cases_succ]
+0142:       exact isPathConnected_compl_singleton_inter_neg v
+0143:   · intro _
+0144:     apply cases
+0145:     · simp only [cases_succ, cases_zero, inter_comm]
+0146:       exact isPathConnected_compl_singleton_inter_neg v
+0147:     · intro _
+0148:       simp only [cases_succ, inter_self]
+0149:       exact isPathConnected_compl_singleton (-v)
+0150: 
+0151: private lemma hx (x : 𝕊 (n + 1)) : ∃ v, ∀ i : Fin 2, x ∈ c v i := by
+0152:   have ⟨v, hv⟩ := Infinite.exists_notMem_finset {x, -x}
+0153:   use v
+0154:   apply cases
+0155:   · simp only [cases_zero, mem_compl_singleton_iff]
+0156:     intro h
+0157:     apply hv
+0158:     rw [Finset.mem_insert]
+0159:     exact Or.inl h.symm
+0160:   · simp only [cases_succ, mem_compl_singleton_iff]
+0161:     intro _ h
+0162:     apply hv
+0163:     rw [Finset.mem_insert, Finset.mem_singleton, h]
+0164:     exact Or.inr (neg_neg v).symm
+0165: 
+0166: /-- A non-surjective path in the Euclidean sphere is homotopic to a constant path. -/
+0167: theorem homotopic_refl_of_not_surjective {n : ℕ} {v : 𝕊 n} (γ : Path v v)
+0168:     (h : ¬(Surjective γ)) : γ.Homotopic (refl v) := by
+0169:   unfold Surjective at h
+0170:   push Not at h
+0171:   obtain ⟨w, hw⟩ := h
+0172:   let w_compl : Set (𝕊 n) := {w}ᶜ
+0173:   let v' : w_compl := ⟨v, by
+0174:     rw [mem_compl_singleton_iff]
+0175:     convert hw 0
+0176:     exact γ.source.symm⟩
+0177:   let f : I → γ⁻¹' {w}ᶜ := fun x ↦ ⟨x, hw x⟩
+0178:   let γ' : Path v' v' := {
+0179:     toFun := γ.restrictPreimage {w}ᶜ ∘ f
+0180:     source' := by rw [comp_apply, ContinuousMap.restrictPreimage_apply]; ext; simp [f, v']
+0181:     target' := by rw [comp_apply, ContinuousMap.restrictPreimage_apply]; ext; simp [f, v']
+0182:   }
+0183:   have h : SimplyConnectedSpace w_compl := inferInstance
+0184:   let incl : C(w_compl, 𝕊 n) := ⟨Subtype.val, continuous_subtype_val⟩
+0185:   exact Homotopic.map ((simply_connected_iff_loops_nullhomotopic.mp h).right v' γ') incl
+0186: 
+0187: /-- The Euclidean `n`-sphere is simply connected for `n ≥ 2`. -/
+0188: protected theorem simplyConnectedSpace (n : ℕ) : SimplyConnectedSpace (𝕊 (n + 2)) := by
+0189:   rw [simply_connected_iff_loops_nullhomotopic]
+0190:   constructor
+0191:   · infer_instance
+0192:   · intro x p
+0193:     let ⟨v, hv⟩ := hx x
+0194:     have ⟨m, D, hDh, hDr⟩ := Homotopic.exists_loops_homotopic_concat_of_open_cover
+0195:       (hc₁ v) (hc₂ v) (hc₃ v) hv p
+0196:     apply Homotopic.trans hDh.symm
+0197:     rw [← concat_refl]
+0198:     apply Homotopic.concat_hcomp
+0199:     intro k
+0200:     have ⟨i, hi⟩ := hDr k
+0201:     fin_cases i
+0202:     · simp only [zero_eta, cases_zero] at hi
+0203:       apply homotopic_refl_of_not_surjective
+0204:       exact fun h ↦ hi (h v) rfl
+0205:     · have : (1 : Fin 2) = succ 0 := rfl
+0206:       simp only [mk_one, this, cases_succ] at hi
+0207:       apply homotopic_refl_of_not_surjective
+0208:       exact fun a ↦ hi (a (-v)) rfl
+0209: 
+0210: instance (n : ℕ) : SimplyConnectedSpace (𝕊 (n + 2)) := EuclideanSphere.simplyConnectedSpace n
+0211: 
+0212: end EuclideanSphere
+0213: diff --git a/Mathlib/AlgebraicTopology/FundamentalGroupoid/VanKampen.lean b/Mathlib/AlgebraicTopology/FundamentalGroupoid/VanKampen.lean
+0219: /-
+0220: Copyright (c) 2026 Sebastian Kumar. All rights reserved.
+0221: Released under Apache 2.0 license as described in the file LICENSE.
+0222: Authors: Sebastian Kumar
+0223: -/
+0224: module
+0225: 
+0226: public import Mathlib.Topology.Subpath
+0227: 
+0228: /-!
+0229: # The van Kampen Theorem
+0230: 
+0231: This file develops the topological foundations for the van Kampen theorem,
+0232: which computes the fundamental group (and groupoid) of a topological space covered
+0233: by a collection of path-connected open sets.
+0234: 
+0235: Currently, this file provides the heavily analytical "surjectivity" half of the
+0236: theorem: the path factorization lemma. It proves that any loop in a space covered
+0237: by open sets (whose pairwise intersections are path-connected) can be factored
+0238: up to homotopy into a concatenation of loops, each entirely contained within a
+0239: single set of the cover.
+0240: 
+0241: ## Main results
+0242: 
+0243: - `exists_loops_homotopic_concat_of_open_cover`: Decomposes a path into a sequence
+0244:   of loops subordinate to an open cover. This is Lemma 1.15 from [hatcher02].
+0245: 
+0246: ## TODO
+0247: 
+0248: - Formulate and prove the "injectivity" half of the theorem (showing that the
+0249:   kernel of the natural map is generated by the fundamental groups of the pairwise
+0250:   intersections).
+0251: - State the final van Kampen theorem as a pushout of fundamental groups
+0252:   (and fundamental groupoids).
+0253: 
+0254: ## References
+0255: 
+0256: * [A. Hatcher, *Algebraic Topology*][hatcher02]
+0257: -/
+0258: 
+0259: @[expose] public section
+0260: 
+0261: open Fin Set unitInterval
+0262: 
+0263: universe u v
+0264: 
+0265: variable {X : Type u} [TopologicalSpace X] {ι : Type v} {c : ι → Set X} {a b : X}
+0266: 
+0267: namespace Path
+0268: 
+0269: /-- Given a path `γ` in a space `X` and an open cover of `X`, we can pull back to a partition
+0270: of `[0, 1]` such that, on each element, `γ` is contained in a fixed element of our open cover. -/
+0271: theorem exists_partition_unitInterval_of_open_cover (hc₁ : ∀ i, IsOpen (c i))
+0272:     (hc₂ : univ ⊆ ⋃ i, c i) (γ : Path a a) : ∃ (n : ℕ) (t : Fin (n + 2) → I),
+0273:     t 0 = 0 ∧ t (last (n + 1)) = 1 ∧
+0274:       ∀ k : Fin (n + 1), ∃ i, γ '' (uIcc (t k.castSucc) (t k.succ)) ⊆ c i := by
+0275:   have ⟨t, ht₀, ht_mono, ⟨n, ht₁⟩, ht_sub⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
+0276:     (fun i ↦ IsOpen.preimage (Path.continuous γ) (hc₁ i))
+0277:     (fun s _ ↦ (preimage_iUnion ▸ hc₂ (mem_univ _)))
+0278:   use n, t ∘ Fin.toNat
+0279:   suffices ∀ (k : Fin (n + 1)), ∃ i, uIcc (t ↑k) (t (↑k + 1)) ⊆ ⇑γ ⁻¹' c i by simpa [ht₀, ht₁]
+0280:   intro k
+0281:   have ⟨i, hi⟩ := ht_sub k
+0282:   use i
+0283:   rwa [uIcc_of_le (ht_mono (Nat.le_add_right _ _))]
+0284: 
+0285: /-- If we have a cover with pairwise path connected intersections, then we can extract a sequence
+0286: of paths whose range lie in such intersections. -/
+0287: theorem exists_path_range_of_isPathConnected_inter (hc₃ : ∀ i j, IsPathConnected (c i ∩ c j))
+0288:     (ha : ∀ i, a ∈ c i) {n : ℕ} (τ : Fin (n + 1) → ι) (p : Fin (n + 2) → X)
+0289:     (hτ₁ : ∀ k, p k.castSucc ∈ c (τ k)) (hτ₂ : ∀ k, p k.succ ∈ c (τ k)) :
+0290:     ∀ k : Fin n, ∃ g : Path a (p k.succ.castSucc),
+0291:       Set.range g ⊆ c (τ k.castSucc) ∩ c (τ k.succ) := by
+0292:   intro k
+0293:   have ⟨γ, hγ⟩ := (hc₃ (τ k.castSucc) (τ k.succ)).joinedIn
+0294:     a ⟨ha (τ k.castSucc), ha (τ k.succ)⟩ (p k.castSucc.succ) ⟨hτ₂ k.castSucc, hτ₁ k.succ⟩
+0295:   use γ
+0296:   exact range_subset_iff.mpr hγ
+0297: 
+0298: namespace Homotopic
+0299: 
+0300: /-- This lemma looks complicated but amounts to cancelling out each path `G k` with its reverse. -/
+0301: lemma concat_trans_trans_symm {n : ℕ} (p q : Fin (n + 1) → X)
+0302:     (F : ∀ k : Fin n, Path (p k.castSucc) (p k.succ)) (G : ∀ k : Fin (n + 1), Path (q k) (p k)) :
+0303:     (concat q (fun k ↦ (G k.castSucc) ≫ₚ (F k) ≫ₚ (G k.succ).symm)).Homotopic
+0304:       ((G 0) ≫ₚ (concat p F) ≫ₚ (G (last n)).symm) := by
+0305:   induction n with
+0306:   | zero =>
+0307:     simp only [concat_zero, ← FundamentalGroupoid.fromPath_eq_iff_homotopic]
+0308:     aesop_cat
+0309:   | succ n hn =>
+0310:     have := Quotient.eq.mpr
+0311:       (hn (p ∘ castSucc) (q ∘ castSucc) (fun k ↦ F k.castSucc) (fun k ↦ G k.castSucc))
+0312:     simp at this
+0313:     apply Quotient.exact
+0314:     simp only [concat_succ, Function.comp_apply, castSucc_zero, succ_last,
+0315:       Nat.succ_eq_add_one, Quotient.mk_trans, this, Quotient.trans_assoc,
+0316:       Quotient.mk_symm]
+0317:     grind
+0318: 
+0319: /-- Technical lemma to prove homotopy in `exists_loops_homotopic_concat_of_open_cover`. -/
+0320: private lemma cast_trans_trans_homotopic_of_homotopic_cast {x x₀ x₁ : X} {h₀ : x₀ = x} {h₁ : x₁ = x}
+0321:     {p : Path x₀ x₁} {q : Path x x} (h : p.Homotopic (q.cast h₀ h₁)) :
+0322:     (((Path.refl x).cast rfl h₀) ≫ₚ p ≫ₚ ((Path.refl x).cast h₁ rfl)).Homotopic q := by
+0323:   subst_vars
+0324:   exact trans (trans ⟨Homotopy.reflTrans _⟩ ⟨Homotopy.transRefl _⟩) h
+0325: 
+0326: /-- If a topological space `X` can be covered by open sets `c i` whose pairwise intersections
+0327: are path-connected, then for any path `γ` with basepoint `a` in the intersection of the `c i`'s
+0328: we may find a sequence of loops `D k`, each contained in some `c i`, such that `γ` is homotopic
+0329: to the concatenation of the `D k`'s.
+0330: 
+0331: This is Lemma 1.15 from [hatcher02]. -/
+0332: theorem exists_loops_homotopic_concat_of_open_cover (hc₁ : ∀ i, IsOpen (c i))
+0333:     (hc₂ : univ ⊆ ⋃ i, c i) (hc₃ : ∀ i j, IsPathConnected (c i ∩ c j)) (ha : ∀ i, a ∈ c i)
+0334:     (γ : Path a a) : ∃ (n : ℕ) (D : Fin (n + 1) → Path a a), Homotopic (concat (fun _ ↦ a) D) γ
+0335:       ∧ (∀ k, ∃ i : ι , Set.range (D k) ⊆ c i) := by
+0336:   have ⟨n, t, ht₀, ht₁, ht_range⟩ := exists_partition_unitInterval_of_open_cover hc₁ hc₂ γ
+0337:   -- `τ` indexes a sequence of sets in our open cover which our path traverses between.
+0338:   choose τ hτ using ht_range
+0339:   have := exists_path_range_of_isPathConnected_inter hc₃ ha τ (γ ∘ t)
+0340:     (fun k ↦ hτ k (mem_image_of_mem γ left_mem_uIcc))
+0341:     (fun k ↦ hτ k (mem_image_of_mem γ right_mem_uIcc))
+0342:   /- `G k` is a path lying in `c (τ k.castSucc) ∩ c (τ k.succ)` which connects our basepoint `a`
+0343:   to the point `γ (t k)`. Note that `γ (t k)` is where our path changes from lying in
+0344:   `c (τ k.castSucc)` to lying in `c (τ k.succ)`. -/
+0345:   choose G hG using this
+0346:   -- We add `Path.refl a` to the start and end of `G` to obtain `G'`.
+0347:   let G' := snoc (α := fun k ↦ Path a (γ (t k)))
+0348:     (cons (α := fun k ↦ Path a (γ (t k.castSucc))) ((Path.refl a).cast rfl (ht₀ ▸ γ.source)) G)
+0349:     ((Path.refl a).cast rfl (ht₁ ▸ γ.target))
+0350:   -- We now list some basic properties of `G'` to be used later in the proof.
+0351:   have hG'₀ : G' 0 = (Path.refl a).cast rfl (ht₀ ▸ γ.source) :=
+0352:     (snoc_apply_zero _ _).trans (cons_zero _ _)
+0353:   have hG'₁ : G' (last (n + 1)) = (Path.refl a).cast rfl (ht₁ ▸ γ.target) := snoc_last _ _
+0354:   have hG'_range₀ k : range (G' k.castSucc) ⊆ c (τ k) := by
+0355:     unfold G'
+0356:     rw [snoc_castSucc]
+0357:     cases k using Fin.cases with
+0358:     | zero => rw [cons_zero, cast_coe, refl_range, singleton_subset_iff]; exact ha _
+0359:     | succ j => exact (subset_inter_iff.mp (hG j)).right
+0360:   have hG'_range₁ k : range (G' k.succ) ⊆ c (τ k) := by
+0361:     unfold G'
+0362:     cases k using Fin.lastCases with
+0363:     | cast => rw [succ_castSucc, snoc_castSucc]; exact (subset_inter_iff.mp (hG _)).left
+0364:     | last => rw [succ_last, snoc_last, cast_coe, refl_range, singleton_subset_iff]; exact ha _
+0365:   /- Our desired sequence of loops is obtained by concatenating each subpath of `γ` lying in some
+0366:   element `c (τ k)` of our open cover with the paths `G' (k.castSucc)` and `(G' (k. succ)).symm`.
+0367:   Intuitively, we are attaching both ends of our subpath to our basepoint by leveraging `G'`.
+0368:   Our previously established results then make it relatively easy to prove that the concatenation
+0369:   of these loops is homotopic to `γ`, and that each loop has the appropriate range. -/
+0370:   use n, fun k ↦
+0371:     (G' k.castSucc) ≫ₚ (γ.subpath (t k.castSucc) (t k.succ)) ≫ₚ (G' k.succ).symm
+0372:   constructor
+0373:   · apply trans (concat_trans_trans_symm _ _ _ _)
+0374:     rw [hG'₀, hG'₁, ← cast_symm, refl_symm]
+0375:     refine cast_trans_trans_homotopic_of_homotopic_cast (trans (concat_subpath _ _) ?_)
+0376:     rw! (castMode := .all) [ht₀, ht₁, subpath_zero_one]
+0377:     rfl
+0378:   · intro k
+0379:     use τ k
+0380:     grind [trans_range, symm_range, union_subset, range_subpath]
+0381: 
+0382: end Path.Homotopic
+0383: diff --git a/Mathlib/Logic/Equiv/PartialEquiv.lean b/Mathlib/Logic/Equiv/PartialEquiv.lean
+0391: theorem image_source_minus_singleton_eq {a : α} (h : a ∈ e.source) :
+0392:     e '' (e.source \ {a}) = e.target \ {e a} := by
+0393:   rw [image_sdiff_of_injOn, image_source_eq_target, image_singleton]
+0394:   · exact e.injOn
+0395:   · exact singleton_subset_iff.mpr h
+0396: 
+0404: theorem symm_image_target_minus_singleton_eq {b : β} (h : b ∈ e.target) :
+0405:     e.symm '' (e.target \ {b}) = e.source \ {e.symm b} := e.symm.image_source_minus_singleton_eq h
+0406: 
+0410: diff --git a/Mathlib/Tactic/Linter/DirectoryDependency.lean b/Mathlib/Tactic/Linter/DirectoryDependency.lean
+0427: diff --git a/Mathlib/Topology/Path.lean b/Mathlib/Topology/Path.lean
+0435: /-- Notation for path concatenation, mirroring the notation for composition in a category. -/
+0436: scoped infixr:80 " ≫ₚ " => Path.trans
+0437: 

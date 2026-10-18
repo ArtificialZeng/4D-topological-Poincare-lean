@@ -1,0 +1,103 @@
+--- research/mathlib_open_pr_audit/external_classifying_bundles/repository/ClassifyingBundles/NumerableCover.lean
++++ research/parallel_codex/numerable_bundle_reuse/ported/ClassifyingBundles/NumerableCover.lean
+@@ -126,15 +126,18 @@
+         refine ⟨_, (isOpen_lt (f.continuous_cbiSup (f.finsupport x)ᶜ)
+           (f.continuous_ciSup.const_smul (2⁻¹ : ℝ))).mem_nhds ?_,
+             (f.finsupport x).finite_toSet.subset ?_⟩
+-        · rw [mem_setOf_eq, f.cbiSup_eq subset_rfl, dite_cond_eq_false (by simp), smul_eq_mul]
++        · rw [mem_ofPred_eq, f.cbiSup_eq subset_rfl, dite_eq_right_of_eq_false (by simp), Pi.smul_apply, smul_eq_mul]
+           linarith [f.ciSup_pos (mem_univ x)]
+         · rintro i ⟨x', h, h'⟩
+           contrapose h
+           simpa using ((f.le_cbiSup_of_mem h).trans_lt h').le }) ?_
+   refine fun i ↦ .trans (.trans (b := {x | (2⁻¹ : ℝ) * ⨆ i, f i x ≤ f i x}) ?_
+-    fun x hx ↦ by grind [Function.mem_support, f.ciSup_pos (mem_univ x)]) (hf i)
++    fun x hx ↦ by grind [f.ciSup_pos (mem_univ x)]) (hf i)
+   exact (IsClosed.closure_subset_iff (isClosed_le (by fun_prop) (by fun_prop))).2
+-    fun x hx ↦ mem_setOf.2 <| LT.lt.le <| by simpa using hx
++    fun x hx ↦ mem_ofPred.2 <| LT.lt.le <| by
++      change max 0 (f i x - (2⁻¹ : ℝ) * (⨆ j, f j x)) ≠ 0 at hx
++      by_contra! hn
++      exact hx (max_eq_left (sub_nonpos.mpr hn))
+ 
+ /-- For a family of sets `u i`, the following are equivalent:
+ * `u` is a numerable cover
+@@ -211,7 +214,7 @@
+ 
+ This can be useful for example to prove that a fibre bundle can be trivialised on a countable
+ locally finite cover. -/
+-def NumerableCover.countable_locallyFinite_replacement
++theorem NumerableCover.countable_locallyFinite_replacement
+     {ι : Type*} {u : ι → Set X} (hu : NumerableCover u) :
+     ∃ v : ℕ → Set X, LocallyFinite v ∧ NumerableCover v ∧ ∀ i : ℕ, ∃ u' : Set (Set X), ⋃₀ u' = v i ∧
+       (Pairwise fun s t : u' ↦ Disjoint (s : Set X) t) ∧
+@@ -301,7 +304,7 @@
+ 
+ /-- A variant of `NumerableCover.countable_locallyFinite_replacement` for covers with nonempty
+ index types. -/
+-def NumerableCover.countable_locallyFinite_replacement'
++theorem NumerableCover.countable_locallyFinite_replacement'
+     {ι : Type*} [Nonempty ι] {u : ι → Set X} (hu : NumerableCover u) :
+     ∃ v : ℕ → Set X, LocallyFinite v ∧ NumerableCover v ∧ ∀ i : ℕ, ∃ u' : Set (Set X), ⋃₀ u' = v i ∧
+       (Pairwise fun s t : u' ↦ Disjoint (s : Set X) t) ∧ ∀ s ∈ u', IsOpen s ∧ ∃ i, s ⊆ u i := by
+@@ -309,14 +312,7 @@
+     simpa [h] using hu.countable_locallyFinite_replacement
+   exact fun s ↦ ⟨(or_iff_right_of_imp fun hs ↦ ⟨Classical.arbitrary _, by simp [hs]⟩).1, .inr⟩
+ 
+---TODO: move
+-lemma Set.Finite.sigma {ι : Type u_1} {α : ι → Type u_2} {s : Set ι} (hs : s.Finite)
+-    {t : (i : ι) → Set (α i)} (ht : ∀ i ∈ s, (t i).Finite) :
+-    (s.sigma t).Finite := by
+-  classical
+-  convert (hs.toFinset.sigma (fun i ↦ if h : i ∈ s then (ht i h).toFinset else .empty)).finite_toSet
+-  ext x
+-  by_cases h : x.1 ∈ s <;> simp [h]
++-- Port: `Set.Finite.sigma` is now provided by native Mathlib.
+ 
+ /-- A variant of `NumerableCover.of_locallyFinite_isCozeroSet`: to prove that `u : ι → Set X` is a
+ numerable cover, it suffices to give instead of a single locally finite cover by cozero sets
+@@ -338,7 +334,7 @@
+     intro κ _ κ' v hv hv' hv'' hv''' _
+     have ⟨f, hf⟩ := exists_surjective_nat κ
+     refine h (fun n ↦ hv (f n)) ((hf.iUnion_comp _).trans hv') ?_ ?_
+-    <;> rwa [hf.forall] at hv'' hv'''
++    <;> (rw [hf.forall] at hv'' hv'''; assumption)
+   intro κ v hv hv' hv'' hv'''
+   /- for each `v n k`, choose a function `f n k` with values in the unit interval whose support
+   is `v n k` -/
+@@ -395,7 +391,7 @@
+     refine ⟨u ∩ ⋂ m ≤ n, u' m, ?_, ?_⟩
+     · exact Filter.inter_mem hu.1 <| (Filter.biInter_mem (finite_Iic _)).2 fun _ _ ↦ (hu' _).1
+     · refine ((finite_Iic n).sigma fun n _ ↦ (hu' n).2).subset fun i hi ↦ ?_
+-      simp only [Sigma.uncurry, mem_sigma_iff, mem_Iic, mem_setOf_eq] at hi ⊢
++      simp only [Sigma.uncurry, mem_sigma_iff, mem_Iic, mem_ofPred_eq] at hi ⊢
+       obtain ⟨x, hx⟩ := hi
+       suffices hi : i.fst ≤ n from ⟨hi, x, hg _ _ hx.1, mem_iInter₂.1 hx.2.2 _ hi⟩
+       have hx' := hu.2 x hx.2.1
+@@ -440,7 +436,7 @@
+       ∀ i' t, ∃ w ∈ 𝓝 t, ∃ i, v i' ×ˢ w ⊆ u i := by
+   -- since `u` is numerable, we can replace it with a locally finite cover by cozero sets
+   wlog hu' : LocallyFinite u ∧ ∀ i, IsCozeroSet (u i) generalizing u with h
+-  · have ⟨v, hv, hv', hv''⟩ := (((NumerableCover.tfae (u := u)).out 0 5).1 hu:)
++  · have ⟨v, hv, hv', hv''⟩ := (((NumerableCover.tfae (u := u)).out 1 6).1 hu:)
+     grw [← fun i ↦ (hv'' i).2]
+     exact h (.of_locallyFinite_isCozeroSet hv hv' (fun i ↦ (hv'' i).1)) ⟨hv, fun i ↦ (hv'' i).1⟩
+   /- let `w n` for each `n` be a cover of `I` by `n + 1` overlapping closed intervals of size
+@@ -499,7 +495,7 @@
+         refine ⟨v₁ ∪ v₂, ?_, ?_⟩
+         · rw [← Iic_union_Icc_eq_Iic ht.le]
+           exact union_mem_nhdsSet hv₁ hv₂
+-        · simp only [prod_union, inter_union_distrib_left, union_nonempty, setOf_or, finite_union]
++        · simp only [prod_union, inter_union_distrib_left, union_nonempty, ofPred_or, finite_union]
+           refine ⟨u₁ ∩ u₂, Filter.inter_mem hu₁ hu₂, ?_, ?_⟩
+           · grw [u₁.inter_subset_left]; exact hu₁'
+           · grw [u₁.inter_subset_right]; exact hu₂'
+@@ -519,7 +515,7 @@
+       suffices h : ∃ t, w _ k ⊆ Metric.ball t δ by
+         obtain ⟨t, ht⟩ := h; grw [ht]; exact hδ' t trivial
+       simp_rw [← image_subset_image_iff Subtype.coe_injective, w, Subtype.image_ball,
+-        subset_inter_iff, setOf_mem_eq, Subtype.coe_image_subset, and_true,
++        subset_inter_iff, ofPred_mem_eq, Subtype.coe_image_subset, and_true,
+         image_subtype_val_Icc, Real.Icc_eq_closedBall]
+       refine ⟨⟨_, by positivity, ?_⟩, Metric.closedBall_subset_ball ?_⟩
+       · grw [← add_div, k.2]

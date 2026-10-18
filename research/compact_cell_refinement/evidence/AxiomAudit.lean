@@ -1,0 +1,12 @@
+import CompactCellRefinement
+
+#print axioms Poincare4D.CompactCellRefinement.diskParameter
+#print axioms Poincare4D.CompactCellRefinement.isEmbedding_diskParameter
+#print axioms Poincare4D.CompactCellRefinement.openCellMap
+#print axioms Poincare4D.CompactCellRefinement.range_openCellMap
+#print axioms Poincare4D.CompactCellRefinement.isOpenEmbedding_openCellMap
+#print axioms Poincare4D.CompactCellRefinement.closure_interiorSet_subset_carrier
+#print axioms Poincare4D.CompactCellRefinement.isCompact_closure_interiorSet
+#print axioms Poincare4D.CompactCellRefinement.exists_precompact_refinement
+#print axioms Poincare4D.CompactCellRefinement.exists_nested_closedCells
+#print axioms Poincare4D.CompactCellRefinement.exists_nested_precompact_openCells

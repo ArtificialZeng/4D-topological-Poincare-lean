@@ -1,0 +1,89 @@
+--- research/mathlib_open_pr_audit/external_classifying_bundles/repository/ClassifyingBundles/OpenPartialHomeomorph.lean
++++ research/parallel_codex/numerable_bundle_reuse/ported/ClassifyingBundles/OpenPartialHomeomorph.lean
+@@ -28,35 +28,59 @@
+   open_source := hu
+   open_target := hv
+   continuousOn_toFun := by
+-    rw [continuousOn_iff_continuous_restrict]
++    rw [continuousOn_iff_continuous_domRestrict]
+     exact (continuous_subtype_val.comp e.continuous).congr fun _ ↦ by simp
+   continuousOn_invFun := by
+-    rw [continuousOn_iff_continuous_restrict]
++    rw [continuousOn_iff_continuous_domRestrict]
+     exact (continuous_subtype_val.comp e.symm.continuous).congr fun _ ↦ by simp
++
++-- Port: expose the original conditional formula through the newer coercion wrappers.
++@[simp] lemma Homeomorph.toOpenPartialHomeomorph'_apply {X Y : Type*} [TopologicalSpace X]
++    [TopologicalSpace Y] [Nonempty X] [Nonempty Y] {u : Set X} {v : Set Y}
++    (e : u ≃ₜ v) (hu : IsOpen u) (hv : IsOpen v) {x : X} (hx : x ∈ u) :
++    e.toOpenPartialHomeomorph' hu hv x = (e ⟨x, hx⟩ : Y) := by
++  classical
++  change (if hx : x ∈ u then (e ⟨x, hx⟩ : Y) else Classical.arbitrary Y) = _
++  rw [dite_eq_left hx]
++
++-- Port: make explicit the source/target identity used by the unchanged piecewise map.
++private lemma port_ite_self {X : Type*} (s t : Set X) : s.ite s t = s ∪ t := by
++  ext x
++  simp only [Set.ite, Set.mem_inter_iff, Set.mem_union, Set.mem_sdiff]
++  tauto
+ 
+ open Classical in
+ /-- The union of two open partial homeomorphisms that agree on the intersection of their domains.
+ 
+ Note: it probably makes sense to upstream this together with `Trivialization.union`,
+ found in another file. -/
+-@[simps! source target]
+ noncomputable def OpenPartialHomeomorph.union {X Y : Type*} [TopologicalSpace X]
+     [TopologicalSpace Y] (e e' : OpenPartialHomeomorph X Y) (h : (e.source ∩ e'.source).EqOn e e')
+     (h' : e'.IsImage e.source e.target) :
+     OpenPartialHomeomorph X Y where
+   toPartialEquiv := e.toPartialEquiv.piecewise e'.toPartialEquiv e.source e.target
+     e.isImage_source_target h'
+-  open_source := by simpa using e.open_source.union e'.open_source
+-  open_target := by simpa using e.open_target.union e'.open_target
++  open_source := by
++    change IsOpen (e.source.ite e.source e'.source)
++    rw [port_ite_self]
++    exact e.open_source.union e'.open_source
++  open_target := by
++    change IsOpen (e.target.ite e.target e'.target)
++    rw [port_ite_self]
++    exact e.open_target.union e'.open_target
+   continuousOn_toFun := by
+-    suffices ContinuousOn (e.source.piecewise e e') (e.source ∪ e'.source) by simpa
++    suffices ContinuousOn (e.source.piecewise e e') (e.source ∪ e'.source) by
++      change ContinuousOn (e.source.piecewise e e') (e.source.ite e.source e'.source)
++      rwa [port_ite_self]
+     refine .union_of_isOpen ?_ ?_ e.open_source e'.open_source
+     · refine .congr e.continuousOn_toFun ?_
+       simp [Set.eqOn_piecewise, Set.eqOn_refl]
+     · refine .congr e'.continuousOn_toFun <| ?_
+       simp [Set.eqOn_piecewise, Set.eqOn_refl, Set.inter_comm _ _ ▸ h]
+   continuousOn_invFun := by
+-    suffices ContinuousOn (e.target.piecewise e.symm e'.symm) (e.target ∪ e'.target) by simpa
++    suffices ContinuousOn (e.target.piecewise e.symm e'.symm) (e.target ∪ e'.target) by
++      change ContinuousOn (e.target.piecewise e.symm e'.symm) (e.target.ite e.target e'.target)
++      rwa [port_ite_self]
+     refine .union_of_isOpen ?_ ?_ e.open_target e'.open_target
+     · refine .congr e.continuousOn_invFun ?_
+       simp [Set.eqOn_piecewise, Set.eqOn_refl]
+@@ -67,6 +91,19 @@
+       obtain ⟨x, hx', rfl⟩ : ∃ x, x ∈ e'.source ∧ e' x = y := ⟨e'.symm y, by simp [hy']⟩
+       have hx := (h' hx').1 hy
+       rw [e'.left_inv hx', ← @h x ⟨hx, hx'⟩, e.left_inv hx]
++
++-- Port: state the same union fields explicitly instead of relying on `simps` reducing `Set.ite`.
++@[simp] lemma OpenPartialHomeomorph.union_source {X Y : Type*} [TopologicalSpace X]
++    [TopologicalSpace Y] (e e' : OpenPartialHomeomorph X Y)
++    (h : (e.source ∩ e'.source).EqOn e e') (h' : e'.IsImage e.source e.target) :
++    (e.union e' h h').source = e.source ∪ e'.source :=
++  port_ite_self _ _
++
++@[simp] lemma OpenPartialHomeomorph.union_target {X Y : Type*} [TopologicalSpace X]
++    [TopologicalSpace Y] (e e' : OpenPartialHomeomorph X Y)
++    (h : (e.source ∩ e'.source).EqOn e e') (h' : e'.IsImage e.source e.target) :
++    (e.union e' h h').target = e.target ∪ e'.target :=
++  port_ite_self _ _
+ 
+ lemma OpenPartialHomeomorph.union_eqOn_left {X Y : Type*} [TopologicalSpace X]
+     [TopologicalSpace Y] {e e' : OpenPartialHomeomorph X Y} {h : (e.source ∩ e'.source).EqOn e e'}

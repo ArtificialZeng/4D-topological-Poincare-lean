@@ -1,0 +1,4 @@
+import Poincare4D.LocalPlumbingRetraction
+
+#print axioms Poincare4D.LocalPlumbingRetraction.strongDeformationRetractAxes
+#print axioms Poincare4D.LocalPlumbingRetraction.homotopy_signed_outer

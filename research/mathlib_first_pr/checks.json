@@ -1,0 +1,46 @@
+[
+  {
+    "stage": "standard-linters",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.36.0-rc1-darwin_aarch64/bin/lake",
+      "env",
+      "lean",
+      "-DautoImplicit=false",
+      "-DmaxSynthPendingDepth=3",
+      "-Dlinter.mathlibStandardSet=true",
+      "-Dlinter.style.header=true",
+      "Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+      "-o",
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/mathlib_upstream/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean"
+    ],
+    "exit_code": 0,
+    "diagnostic_bytes": 0,
+    "seconds": 3.590385913848877
+  },
+  {
+    "stage": "smoke",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.36.0-rc1-darwin_aarch64/bin/lake",
+      "env",
+      "lean",
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/mathlib_first_pr/Smoke.lean"
+    ],
+    "exit_code": 0,
+    "diagnostic_bytes": 210,
+    "seconds": 3.70805287361145
+  },
+  {
+    "stage": "style",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.36.0-rc1-darwin_aarch64/bin/lake",
+      "env",
+      "lean",
+      "--run",
+      "scripts/lint-style.lean",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension"
+    ],
+    "exit_code": 1,
+    "diagnostic_bytes": 283,
+    "seconds": 1.5747151374816895
+  }
+]

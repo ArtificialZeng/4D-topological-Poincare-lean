@@ -1,0 +1,437 @@
+{
+  "status": "IMPORT_ONLY_CANONICAL_PROMOTION_PERFORMED",
+  "created_utc": "2026-10-17T22:40:09.987318+00:00",
+  "intended_integration_directory": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/edwards_kirby_relative_handle/integration-handle-deformation",
+  "canonical_writes_performed": true,
+  "actual_filesystem_source_count": 750,
+  "accepted_name_owner_count": 17623,
+  "added_source_count": 9,
+  "projected_source_count_not_yet_promoted": 759,
+  "root_modules": [
+    "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.OriginalHandleDeformation"
+  ],
+  "sources": [
+    {
+      "original_module": "SideDoubling",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/SideDoubling.lean",
+      "source_sha256": "a782f031374eddb1377b597b4a1cf715b7ad015f559b78d016ce5651fafe624b",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SideDoubling",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/SideDoubling.lean",
+      "rewritten_sha256": "da50da2a6b91bc60291e561d36547484f204dfc4ee4d8c8aa4746ed4a43da704",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleCollarStraightening",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening"
+        },
+        {
+          "line": 2,
+          "before": "import CylinderInteriorOpen",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderInteriorOpen"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderInteriorOpen"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/relative-cylinder-independent/verification.json",
+        "sha256": "440702a681328256c7516d90501b2bd6192029a7745cbbb5836d52472781a7af",
+        "source_sha256": "a782f031374eddb1377b597b4a1cf715b7ad015f559b78d016ce5651fafe624b",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/relative-cylinder-root-acceptance.json",
+          "sha256": "ee1de5116a5f0b45dcd9d1db4581455e9f132504a9f6298e1ab04f4599bb36e6"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full mathematical review of both new sources. Exact12 accepted research prerequisite objects/source/evidence hashes pinned and reused read-only. Actual spatial side doubling supplies IoD openness and side-torus surjectivity, consumed by the same relative CylinderPasting/Quotient homeomorphism family with complete side fixation, joint forward/inverse continuity, whole-cylinder formula and inclusion normalization. Two new sources fresh; exact accepted collar/core and E-K research caches and native caches reused read-only. Not yet the raw Emb1 alpha-conjugation or bounded Euclidean lift.",
+        "compiled_standalone": 33
+      }
+    },
+    {
+      "original_module": "RelativeCylinderTorus",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/RelativeCylinderTorus.lean",
+      "source_sha256": "94c125690e9ffa9e56a848612f2c3539f0f2d7ab915853ca229dd9d22422c046",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeCylinderTorus",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/RelativeCylinderTorus.lean",
+      "rewritten_sha256": "535dbaffbff8d2ffaf70fc08b5abc02aaf1299f461f88a330731aa3a3114c8ee",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import SideDoubling",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SideDoubling"
+        },
+        {
+          "line": 2,
+          "before": "import CylinderTorusHomeomorph",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SideDoubling",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/relative-cylinder-independent/verification.json",
+        "sha256": "440702a681328256c7516d90501b2bd6192029a7745cbbb5836d52472781a7af",
+        "source_sha256": "94c125690e9ffa9e56a848612f2c3539f0f2d7ab915853ca229dd9d22422c046",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/relative-cylinder-root-acceptance.json",
+          "sha256": "ee1de5116a5f0b45dcd9d1db4581455e9f132504a9f6298e1ab04f4599bb36e6"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full mathematical review of both new sources. Exact12 accepted research prerequisite objects/source/evidence hashes pinned and reused read-only. Actual spatial side doubling supplies IoD openness and side-torus surjectivity, consumed by the same relative CylinderPasting/Quotient homeomorphism family with complete side fixation, joint forward/inverse continuity, whole-cylinder formula and inclusion normalization. Two new sources fresh; exact accepted collar/core and E-K research caches and native caches reused read-only. Not yet the raw Emb1 alpha-conjugation or bounded Euclidean lift.",
+        "compiled_standalone": 42
+      }
+    },
+    {
+      "original_module": "HandleAlphaThree",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/HandleAlphaThree.lean",
+      "source_sha256": "0d82e6e719b94c964bded37703b7fe2f9a69e64dc98f11b2662dbb802cba8c3d",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleAlphaThree",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/HandleAlphaThree.lean",
+      "rewritten_sha256": "6ffdfd8b49b5490d2b55ac02f18dad1a480c7d85ff159e45919f4d60e7409bb0",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleCollarStraightening",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening"
+        },
+        {
+          "line": 2,
+          "before": "import AlphaPlane",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-independent/verification.json",
+        "sha256": "9450b2b82f5e86f5969255615082e902dfaae559b5947fa63ca591bded03d217",
+        "source_sha256": "0d82e6e719b94c964bded37703b7fe2f9a69e64dc98f11b2662dbb802cba8c3d",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-root-acceptance.json",
+          "sha256": "d9b38a9b09e58fa6d8541f2b459ab7d1ba0a704db3dbdd3242fedd307d7c11d0"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh4 of the actual original Emb1 alpha3/conjugation/relative-torus/bounded-lift chain. Exact accepted prerequisite source/object/loader receipts reused read-only; all private/generated/public declarations audited. Side is spatial and never reduced modulo a lattice; the three normal coordinates use the actual period8 small chart. Genuine open inclusion neighbourhood, same original e central agreement, actual forward/inverse homeomorphism and full product distance bound two. No full Lemma4.1/globalization claimed.",
+        "compiled_standalone": 33
+      }
+    },
+    {
+      "original_module": "HandleConjugatedFamily",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/HandleConjugatedFamily.lean",
+      "source_sha256": "7604c1f83ca2745c52d3dc29d6b8511fea4386cdfe75e31b69e04b7a24051905",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleConjugatedFamily",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/HandleConjugatedFamily.lean",
+      "rewritten_sha256": "f559c1ff2b2b3cf8e79466ff59743ec5d09ea8183a6d2d2886ebf3fbc57eb3f4",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleAlphaThree",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleAlphaThree"
+        },
+        {
+          "line": 2,
+          "before": "import RelativeCylinderTorus",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeCylinderTorus"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleAlphaThree",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeCylinderTorus"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-independent/verification.json",
+        "sha256": "9450b2b82f5e86f5969255615082e902dfaae559b5947fa63ca591bded03d217",
+        "source_sha256": "7604c1f83ca2745c52d3dc29d6b8511fea4386cdfe75e31b69e04b7a24051905",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-root-acceptance.json",
+          "sha256": "d9b38a9b09e58fa6d8541f2b459ab7d1ba0a704db3dbdd3242fedd307d7c11d0"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh4 of the actual original Emb1 alpha3/conjugation/relative-torus/bounded-lift chain. Exact accepted prerequisite source/object/loader receipts reused read-only; all private/generated/public declarations audited. Side is spatial and never reduced modulo a lattice; the three normal coordinates use the actual period8 small chart. Genuine open inclusion neighbourhood, same original e central agreement, actual forward/inverse homeomorphism and full product distance bound two. No full Lemma4.1/globalization claimed.",
+        "compiled_standalone": 60
+      }
+    },
+    {
+      "original_module": "HandleTorusFamily",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/HandleTorusFamily.lean",
+      "source_sha256": "37184d40cc40e2cfd28022eafb5ba72777622a952420befce8ac0dcd7fea2632",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleTorusFamily",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/HandleTorusFamily.lean",
+      "rewritten_sha256": "420fd6ce7f60181e9cd9b3340357bc3933fa2680474b7677cc22d7e2557f4053",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleConjugatedFamily",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleConjugatedFamily"
+        },
+        {
+          "line": 2,
+          "before": "import CylinderCentralAgreement",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderCentralAgreement"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleConjugatedFamily",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderCentralAgreement"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-independent/verification.json",
+        "sha256": "9450b2b82f5e86f5969255615082e902dfaae559b5947fa63ca591bded03d217",
+        "source_sha256": "37184d40cc40e2cfd28022eafb5ba72777622a952420befce8ac0dcd7fea2632",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-root-acceptance.json",
+          "sha256": "d9b38a9b09e58fa6d8541f2b459ab7d1ba0a704db3dbdd3242fedd307d7c11d0"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh4 of the actual original Emb1 alpha3/conjugation/relative-torus/bounded-lift chain. Exact accepted prerequisite source/object/loader receipts reused read-only; all private/generated/public declarations audited. Side is spatial and never reduced modulo a lattice; the three normal coordinates use the actual period8 small chart. Genuine open inclusion neighbourhood, same original e central agreement, actual forward/inverse homeomorphism and full product distance bound two. No full Lemma4.1/globalization claimed.",
+        "compiled_standalone": 31
+      }
+    },
+    {
+      "original_module": "HandleBoundedLift",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/HandleBoundedLift.lean",
+      "source_sha256": "2a9fe5bce2ccef8fc70f9dc5d7cb99368b81e92edbd069a1cadf2893ac3e459b",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleBoundedLift",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/HandleBoundedLift.lean",
+      "rewritten_sha256": "b937e929c5c20a483904a91567392e521c0db4793649212ce4f7b5c00f853084",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleTorusFamily",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleTorusFamily"
+        },
+        {
+          "line": 2,
+          "before": "import SmallTorusLift",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SmallTorusLift"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleTorusFamily",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SmallTorusLift"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-independent/verification.json",
+        "sha256": "9450b2b82f5e86f5969255615082e902dfaae559b5947fa63ca591bded03d217",
+        "source_sha256": "2a9fe5bce2ccef8fc70f9dc5d7cb99368b81e92edbd069a1cadf2893ac3e459b",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-root-acceptance.json",
+          "sha256": "d9b38a9b09e58fa6d8541f2b459ab7d1ba0a704db3dbdd3242fedd307d7c11d0"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh4 of the actual original Emb1 alpha3/conjugation/relative-torus/bounded-lift chain. Exact accepted prerequisite source/object/loader receipts reused read-only; all private/generated/public declarations audited. Side is spatial and never reduced modulo a lattice; the three normal coordinates use the actual period8 small chart. Genuine open inclusion neighbourhood, same original e central agreement, actual forward/inverse homeomorphism and full product distance bound two. No full Lemma4.1/globalization claimed.",
+        "compiled_standalone": 69
+      }
+    },
+    {
+      "original_module": "HandleSlabIdentityExtension",
+      "source": "research/terminal_codex_wave_20261018/parametric_compactification/HandleSlabIdentityExtension.lean",
+      "source_sha256": "31273858a792aac119994c6017f96bd2d2c73e5b6b566ba51d8f1fab0bd24442",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleSlabIdentityExtension",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/HandleSlabIdentityExtension.lean",
+      "rewritten_sha256": "bbe13461f20e229266bc728cae61b55a32cf5d0d83670bf2d6ac306a2300dac2",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import RadialFixedExterior",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RadialFixedExterior"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RadialFixedExterior",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Analysis.Normed.Operator.LinearIsometry",
+        "Mathlib.Topology.Piecewise"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_periodization/slab-family-independent/verification.json",
+        "sha256": "7455a0e5cb3d3244ac07f160ccd543a419474bea5a2872f4d336026ec2b9ae7e",
+        "source_sha256": "31273858a792aac119994c6017f96bd2d2c73e5b6b566ba51d8f1fab0bd24442",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_periodization/slab-family-root-acceptance.json",
+          "sha256": "eb52111940584a57899f74bb3bd3af9ba219bdfaeef2735ba0dea1b3823820c3"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh3 complete sources: RadialFixedExterior + HandleSlabIdentityExtension + SupportedSlabFamily; all private/generated/public declarations axiom-checked. No author target fallback. Actual bounded Side times R3 homeomorphism h4 is extended to full E4, compactified by same 2/3-radial-3/2 operator, and Alexander-restricted to same closed slab. Whole attaching sides, support outside norm3, identity parameters, joint forward/inverse continuity, time0 identity and time1 agreement under both source and image norm<=3/2 are proved. Canonical parametric radial/Alexander and other old libraries only readonly source/object/hash snapshot. Actual h4 and original relative4.1 remain unconstructed.",
+        "compiled_standalone": 40
+      }
+    },
+    {
+      "original_module": "SupportedSlabFamily",
+      "source": "research/parallel_codex/edwards_kirby_periodization/SupportedSlabFamily.lean",
+      "source_sha256": "88ade17f180a0f7de074b88fb1e859f780894064d833b97a1da150f70b255256",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SupportedSlabFamily",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/SupportedSlabFamily.lean",
+      "rewritten_sha256": "d3a9c87d228821aa3116b04cd933373e00fb553e6322efc9d8ed052eff2fbc1b",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import RadialFixedExterior",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RadialFixedExterior"
+        },
+        {
+          "line": 2,
+          "before": "import HandleSlabIdentityExtension",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleSlabIdentityExtension"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RadialFixedExterior",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleSlabIdentityExtension",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricRadialCompactification",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricAlexander",
+        "Mathlib.Topology.UnitInterval"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_periodization/slab-family-independent/verification.json",
+        "sha256": "7455a0e5cb3d3244ac07f160ccd543a419474bea5a2872f4d336026ec2b9ae7e",
+        "source_sha256": "88ade17f180a0f7de074b88fb1e859f780894064d833b97a1da150f70b255256",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_periodization/slab-family-root-acceptance.json",
+          "sha256": "eb52111940584a57899f74bb3bd3af9ba219bdfaeef2735ba0dea1b3823820c3"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent nonauthor full proof review and fresh3 complete sources: RadialFixedExterior + HandleSlabIdentityExtension + SupportedSlabFamily; all private/generated/public declarations axiom-checked. No author target fallback. Actual bounded Side times R3 homeomorphism h4 is extended to full E4, compactified by same 2/3-radial-3/2 operator, and Alexander-restricted to same closed slab. Whole attaching sides, support outside norm3, identity parameters, joint forward/inverse continuity, time0 identity and time1 agreement under both source and image norm<=3/2 are proved. Canonical parametric radial/Alexander and other old libraries only readonly source/object/hash snapshot. Actual h4 and original relative4.1 remain unconstructed.",
+        "compiled_standalone": 7
+      }
+    },
+    {
+      "original_module": "OriginalHandleDeformation",
+      "source": "research/parallel_codex/edwards_kirby_relative_handle/OriginalHandleDeformation.lean",
+      "source_sha256": "3d8e10e8335973ab66a50d759b999c1e3843600c25c1cd706058dc6887b1574b",
+      "module": "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.OriginalHandleDeformation",
+      "destination": "stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/EdwardsKirby/OriginalHandleDeformation.lean",
+      "rewritten_sha256": "6e7bdcddfd5e3760c2b65088b9b6dd28edbec051f522b3090b951a79b821390e",
+      "import_changes": [
+        {
+          "line": 1,
+          "before": "import HandleBoundedLift",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleBoundedLift"
+        },
+        {
+          "line": 2,
+          "before": "import SupportedSlabFamily",
+          "after": "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SupportedSlabFamily"
+        }
+      ],
+      "imports_after": [
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleBoundedLift",
+        "Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SupportedSlabFamily"
+      ],
+      "only_import_lines_changed": true,
+      "peer_review": {
+        "status": "PASS",
+        "path": "research/parallel_codex/edwards_kirby_relative_handle/original-deformation-independent/verification.json",
+        "sha256": "bd43fb2c055042fdfa96247cf261b0ebd5e8ebcfdf9fe830df5a6d3599c6cd26",
+        "source_sha256": "3d8e10e8335973ab66a50d759b999c1e3843600c25c1cd706058dc6887b1574b",
+        "root_acceptance": {
+          "path": "research/parallel_codex/edwards_kirby_relative_handle/original-deformation-root-acceptance.json",
+          "sha256": "24148a01e4b4f786dc130efccc9dc36aa5a69b8acbe13212ba5c75176abeb6f6"
+        },
+        "independent_target_mathematical_review": true,
+        "scope": "Independent complete-source review of actual original Emb1 index-one four-dimensional handle deformation: same compact source, inverse ambient composition, physical proper-boundary iff, full sourceBoundary preserved, time0 original e, time1 identity on the entire side times unit spatial cube, inclusion fixed all times, and arbitrary open-Q full-time control from compact time. Only this target freshly rebuilt; exact independently accepted geometry/slab and old native/research closures reused read-only with source/cache/evidence provenance. No global E-K, other handle indices, immersion theorem, S2, or Poincare completion claim.",
+        "compiled_standalone": 38
+      }
+    }
+  ],
+  "baseline_evidence": [
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/root-acceptance.json",
+      "sha256": "2fdab185136dd9e357306d8a6fdffe612e5b927bc21441ade6bb1562816318bf"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/verification.json",
+      "sha256": "b67bcf8a24172317c759fef567aeea61815b8b5bd35e828763b8add9fb34f300"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/promotion.json",
+      "sha256": "2c581b6cb627dfe79cd10afa8fc7ed0a69d5ca1b37b499d47d0e6aea24cb3899"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/default-native-census.json",
+      "sha256": "14092ff67e7e8da49c92291711df41a50e952bb10b54e991ba43636bfe59917f"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/old745-canonical-source-hashes.json",
+      "sha256": "8edffab0e5183e1e9a563ff39902934a41ae67125c9a5530a2d1a79590671315"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/old745-native-object-hashes.json",
+      "sha256": "1611e9cece73a3743bcca273c0e578924b041be908af98ab08798f66012cbe09"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/default-native-new-object-hashes.json",
+      "sha256": "6b857381887b16ebf6d1fb1a0254757f4e7736ac43e01c883cf58b4cccc829f8"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/FINAL_PROMOTION_FREEZE.json",
+      "sha256": "661c7d654740d24029ef9faead91db45d2e56ea46e5d23f8193dea4ad306ffe2"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/default-lake-build.json",
+      "sha256": "793a7b4d71dc979245536234fd7299717d744e7dc6a2199e2f5b9c536adf1671"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/integration-relative-foundations/default-lake-build.log",
+      "sha256": "6c0119e280d7441e79ecfaf60411b2f1284bce45a2c9fc168788ed0183b0b67e"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_periodization/slab-family-root-acceptance.json",
+      "sha256": "eb52111940584a57899f74bb3bd3af9ba219bdfaeef2735ba0dea1b3823820c3"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_relative_handle/handle-lift-root-acceptance.json",
+      "sha256": "d9b38a9b09e58fa6d8541f2b459ab7d1ba0a704db3dbdd3242fedd307d7c11d0"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_relative_handle/original-deformation-root-acceptance.json",
+      "sha256": "24148a01e4b4f786dc130efccc9dc36aa5a69b8acbe13212ba5c75176abeb6f6"
+    },
+    {
+      "path": "research/parallel_codex/edwards_kirby_relative_handle/relative-cylinder-root-acceptance.json",
+      "sha256": "ee1de5116a5f0b45dcd9d1db4581455e9f132504a9f6298e1ab04f4599bb36e6"
+    }
+  ],
+  "umbrella_source": "stable435/formal/Poincare4D.lean",
+  "umbrella_before_sha256": "77a8c9eb839e60cd412119b87e2a3b6718aecd94b40ded9befcdc1dab417797d",
+  "planned_umbrella_imports": [
+    "import Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.OriginalHandleDeformation"
+  ],
+  "integrator_authored": [],
+  "integrator_peer_reviewed_targets": [
+    "SideDoubling",
+    "RelativeCylinderTorus",
+    "HandleAlphaThree",
+    "HandleConjugatedFamily",
+    "HandleTorusFamily",
+    "HandleBoundedLift",
+    "HandleSlabIdentityExtension",
+    "SupportedSlabFamily"
+  ],
+  "integrator_peer_review_claim": false,
+  "new_source_warning_count": 0,
+  "inherited_canonical_source_warning_count": 1,
+  "inherited_reference_warning_count": 18,
+  "compiled_counts_to_be_derived_from_actual_census": true,
+  "actual_canonical_source_count": 759
+}

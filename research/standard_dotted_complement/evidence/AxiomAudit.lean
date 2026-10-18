@@ -1,0 +1,19 @@
+import StandardDottedComplement
+
+#print axioms Poincare4D.StandardDottedComplement.carrier
+#print axioms Poincare4D.StandardDottedComplement.Space
+#print axioms Poincare4D.StandardDottedComplement.mem_carrier_iff_ball
+#print axioms Poincare4D.StandardDottedComplement.radialBody
+#print axioms Poincare4D.StandardDottedComplement.first_ne_zero
+#print axioms Poincare4D.StandardDottedComplement.radial_pos
+#print axioms Poincare4D.StandardDottedComplement.coordinates
+#print axioms Poincare4D.StandardDottedComplement.coordinates_radial
+#print axioms Poincare4D.StandardDottedComplement.coordinates_phase
+#print axioms Poincare4D.StandardDottedComplement.sphereFace
+#print axioms Poincare4D.StandardDottedComplement.reference_tube_mem
+#print axioms Poincare4D.StandardDottedComplement.referenceTube
+#print axioms Poincare4D.StandardDottedComplement.referenceTube_value
+#print axioms Poincare4D.StandardDottedComplement.referenceTube_mem_sphereFace
+#print axioms Poincare4D.StandardDottedComplement.isClosedEmbedding_referenceTube
+#print axioms Poincare4D.StandardDottedComplement.coordinates_referenceTube_phase
+#print axioms Poincare4D.StandardDottedComplement.coordinates_referenceTube_radial

@@ -1,0 +1,9 @@
+# The actual capped cylinder: atlas and boundary
+
+For any open U in X, the literal space W = (X × [0,1)) ∪ (U × {1}) is an open subset of X × I. `cappedChartedSpace` uses the native inherited atlas on this exact subspace. `isManifold_capped` proves smoothness of W **conditional on an existing compatible smooth structure on X**. It does not construct a smooth structure on the original puncture.
+
+`boundary_eq_ends` computes the native manifold boundary exactly as the union of the actual bottom inclusion X→W and top inclusion U→W. The two images are disjoint, and their complement in the manifold boundary is empty. The coordinate vector space of the four-dimensional case has real dimension five. These statements use the actual open subset and the native product/interval boundary theorems; no cobordism or product structure is supplied as a premise.
+
+This is the boundary and conditional smoothness layer for the actual proper-cobordism construction in the parallel worker. The proper homotopy equivalences of the two inclusions, compatible smoothing of the original puncture, and the deep product theorem remain separate proof obligations. Knowing the Euclidean cap model is a cylinder does not identify W with a cylinder for arbitrary X.
+
+Author integration: the three worker precursor sources `StandardCappedCylinder`, `StandardCapEnds`, `CappedMaps` and this one new root source were freshly compiled together, all 44 public declarations queried, official Lean 4.35.0, zero diagnostics, only standard three axioms. Seven declarations belong to this root source. Source versions are recorded in `bundle-source-freeze.json`; the worker's ongoing round three may add other files, which are not covered by this check. Old package/library objects were reused with recorded hashes. Independent review is tracked separately in `../capped_cobordism_boundary_peer_review/`.

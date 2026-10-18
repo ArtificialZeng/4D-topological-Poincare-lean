@@ -1,0 +1,244 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: public import Mathlib.Topology.Homotopy.Isotopy
+0013: diff --git a/Mathlib/AlgebraicTopology/SingularHomology/Basic.lean b/Mathlib/AlgebraicTopology/SingularHomology/Basic.lean
+0021: section TopologicalSpace
+0022: 
+0023: variable {C} [CategoryWithHomology C] (X : Type w) [TopologicalSpace X] (c : C)
+0024: 
+0025: /-- The `n`th singular homology of `X` with coefficients in `c`. -/
+0026: abbrev singularHomology : C :=
+0027:   ((singularHomologyFunctor C n).obj c).obj (.of X)
+0028: 
+0029: variable {X c}
+0030: 
+0031: open scoped ContinuousMap.Monoid
+0032: 
+0033: /-- Continuous self-maps act on the singular homology. -/
+0034: def _root_.ContinuousMap.toEndSingularHomology : C(X, X) →* End (singularHomology n X c) :=
+0035:   (((singularHomologyFunctor C n).obj c).mapEnd _).comp TopCat.continuousMapEquivEnd.toMonoidHom
+0036: 
+0037: /-- Homeomorphisms act on the singular homology. -/
+0038: def _root_.Homeomorph.toAutSingularHomology : (X ≃ₜ X) →* Aut (singularHomology n X c) :=
+0039:   (Aut.unitsEndEquivAut _).toMonoidHom.comp <|
+0040:     (Units.map <| ContinuousMap.toEndSingularHomology n).comp (ContinuousMap.Monoid.ofHomeomorph X)
+0041: 
+0042: end TopologicalSpace
+0043: 
+0047: diff --git a/Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean b/Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean
+0055: public import Mathlib.GroupTheory.Congruence.Hom
+0056: public import Mathlib.Topology.Homotopy.Isotopy
+0069: namespace TopCat.Homotopy
+0070: 
+0078: 
+0079: section TopologicalSpace
+0080: 
+0081: variable [CategoryWithHomology C] (n : ℕ)
+0082: 
+0083: open scoped ContinuousMap.Monoid in
+0084: /-- Continuous self-maps up to homotopy act on the singular homology. -/
+0085: noncomputable def MappingClassMonoid.toEndSinularHomology {c : C} :
+0086:     MappingClassMonoid X →* End (singularHomology n X c) :=
+0087:   Con.lift _ (ContinuousMap.toEndSingularHomology n) fun _ _ ⟨h⟩ ↦ End.ext <|
+0088:     TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor h c n
+0089: 
+0090: /-- The (extended) mapping class group acts on the singular homology. If X is an orientable
+0091: manifold, the mapping class group is usually defined to consist of orientation-preserving
+0092: homeomorphisms, i.e. those acts trivially on Hₙ(X;ℤ), where `n = dim X`.
+0093: If X is a surface, the Torelli subgroup consists of homeomorphisms that acts trivially
+0094: on H₁(S;ℤ) and H₂(S;ℤ). -/
+0095: noncomputable def MappingClassGroup.toAutSingularHomology {c : C} :
+0096:     MappingClassGroup X →* Aut (singularHomology n X c) :=
+0097:   Con.lift _ (Homeomorph.toAutSingularHomology n) fun _ _ ⟨h⟩ ↦ Aut.ext <| Iso.ext <|
+0098:     TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor h.toHomotopy c n
+0099: 
+0100: end TopologicalSpace
+0101: diff --git a/Mathlib/Topology/Category/TopCat/Basic.lean b/Mathlib/Topology/Category/TopCat/Basic.lean
+0109: public import Mathlib.CategoryTheory.Endomorphism
+0117: open scoped ContinuousMap.Monoid in
+0118: /-- The continuous self-maps of a topological space and the endomorphisms as an object in `TopCat`
+0119: are equipped with the same monoid structure. -/
+0120: @[simps] def continuousMapEquivEnd {X : Type*} [TopologicalSpace X] :
+0121:     C(X, X) ≃* End (TopCat.of X) where
+0122:   toFun := .of ∘ TopCat.ofHom
+0123:   invFun := TopCat.Hom.hom ∘ End.asHom
+0124:   map_mul' _ _ := rfl
+0125: 
+0129: diff --git a/Mathlib/Topology/ContinuousMap/Basic.lean b/Mathlib/Topology/ContinuousMap/Basic.lean
+0137: public import Mathlib.Algebra.Group.Monoid
+0145: 
+0146: namespace ContinuousMap.Monoid
+0147: 
+0148: variable (α : Type*) [TopologicalSpace α]
+0149: 
+0150: /-- Continuous self-maps form a monoid under composition. -/
+0151: scoped instance : Monoid C(α, α) where
+0152:   one := .id α
+0153:   mul := .comp
+0154:   mul_assoc _ _ _ := rfl
+0155:   one_mul _ := rfl
+0156:   mul_one _ := rfl
+0157: 
+0158: /-- The homomorphism from the group of self-homeomorphisms to the monoid of continuous self-maps. -/
+0159: def ofHomeomorph : (α ≃ₜ α) →* C(α, α)ˣ where
+0160:   toFun f := ⟨f, f.symm, f.toContinuousMap_comp_symm, f.symm_comp_toContinuousMap⟩
+0161:   map_one' := rfl
+0162:   map_mul' _ _ := rfl
+0163: 
+0164: end ContinuousMap.Monoid
+0165: diff --git a/Mathlib/Topology/Homotopy/Basic.lean b/Mathlib/Topology/Homotopy/Basic.lean
+0173: public import Mathlib.GroupTheory.Congruence.Defs
+0181: section Monoid
+0182: 
+0183: variable (X)
+0184: 
+0185: open scoped ContinuousMap.Monoid
+0186: 
+0187: /-- Being homotopic defines a congruence relation. -/
+0188: def con : Con C(X, X) where
+0189:   r := Homotopic
+0190:   iseqv := Homotopic.equivalence
+0191:   mul' := fun ⟨f⟩ ⟨g⟩ ↦ ⟨f.comp g⟩
+0192: 
+0193: /-- The monoid of continuous self-maps up to homotopy; its units are homotopy auto-equivalences. -/
+0194: abbrev _root_.MappingClassMonoid : Type _ := (con X).Quotient
+0195: 
+0196: end Monoid
+0197: 
+0201: diff --git a/Mathlib/Topology/Homotopy/Equiv.lean b/Mathlib/Topology/Homotopy/Equiv.lean
+0209: instance : Monoid (HomotopyEquiv X X) where
+0210:   one := refl X
+0211:   mul f g := g.trans f
+0212:   mul_assoc _ _ _ := rfl
+0213:   one_mul _ := rfl
+0214:   mul_one _ := rfl
+0215: 
+0216: /-- The homomorphism from the monoid of homotopy auto-equivalences to the group of units in
+0217: the monoid of homotopy classes of continuous self-maps. -/
+0218: def toUnitsMappingClassMonoid : HomotopyEquiv X X →* (MappingClassMonoid X)ˣ where
+0219:   toFun f := ⟨⟦f.toFun⟧, ⟦f.invFun⟧, Quotient.sound f.right_inv, Quotient.sound f.left_inv⟩
+0220:   map_one' := rfl
+0221:   map_mul' _ _ := rfl
+0222: 
+0223: theorem toUnitsMappingClassMonoid_surjective :
+0224:     Function.Surjective <| toUnitsMappingClassMonoid (X := X) := by
+0225:   rintro ⟨⟨f⟩, ⟨g⟩, hfg, hgf⟩
+0226:   exact ⟨⟨f, g, Quotient.eq.mp hgf, Quotient.eq.mp hfg⟩, rfl⟩
+0227: 
+0228: theorem toUnitsMappingClassMonoid_eq_iff (f g : HomotopyEquiv X X) :
+0229:     toUnitsMappingClassMonoid f = toUnitsMappingClassMonoid g ↔ f.toFun.Homotopic g.toFun :=
+0230:   Units.ext_iff.trans Quotient.eq
+0231: 
+0235: diff --git a/Mathlib/Topology/Homotopy/Isotopy.lean b/Mathlib/Topology/Homotopy/Isotopy.lean
+0241: /-
+0242: Copyright (c) 2026 Junyan Xu. All rights reserved.
+0243: Released under Apache 2.0 license as described in the file LICENSE.
+0244: Authors: Junyan Xu
+0245: -/
+0246: module
+0247: 
+0248: public import Mathlib.Topology.Homotopy.Basic
+0249: 
+0250: /-!
+0251: # Isotopy between homeomorphisms
+0252: 
+0253: In this file, we define `Homeomorph.Isotopy`, the type of isotopies between two homeomorphisms,
+0254: mirroring the API for `ContinuousMap.Homotopy`.
+0255: -/
+0256: 
+0257: @[expose] public section
+0258: 
+0259: variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+0260:   (f₀ f₁ f₂ : X ≃ₜ Y) (g₀ g₁ : Y ≃ₜ Z)
+0261: 
+0262: namespace Homeomorph
+0263: 
+0264: /-- An isotopy between two homeomorphisms is a homotopy through homeomorphisms. -/
+0265: structure Isotopy extends (f₀ : C(X, Y)).Homotopy f₁ where
+0266:   isHomeomorph : ∀ t, IsHomeomorph (toFun ⟨t, ·⟩)
+0267: 
+0268: namespace Isotopy
+0269: 
+0270: /-- The trivial isotopy between a homeomorphism and itself. -/
+0271: protected def refl : Isotopy f₀ f₀ where
+0272:   __ := ContinuousMap.Homotopy.refl _
+0273:   isHomeomorph _ := f₀.isHomeomorph
+0274: 
+0275: variable {f₀ f₁ f₂ g₀ g₁}
+0276: 
+0277: /-- Reversal of isotopy. -/
+0278: protected def symm (i : Isotopy f₀ f₁) : Isotopy f₁ f₀ where
+0279:   __ := i.toHomotopy.symm
+0280:   isHomeomorph t := i.isHomeomorph (unitInterval.symm t)
+0281: 
+0282: /-- Concatenation of isotopy. -/
+0283: protected noncomputable def trans (i₀ : Isotopy f₀ f₁) (i₁ : Isotopy f₁ f₂) : Isotopy f₀ f₂ where
+0284:   __ := i₀.toHomotopy.trans i₁.toHomotopy
+0285:   isHomeomorph t := by
+0286:     simp only [ContinuousMap.toFun_eq_coe, ContinuousMap.Homotopy.coe_toContinuousMap,
+0287:       ContinuousMap.Homotopy.trans_apply]
+0288:     split_ifs with h
+0289:     · exact i₀.isHomeomorph ⟨_, (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨t.2.1, h⟩⟩
+0290:     · exact i₁.isHomeomorph ⟨_, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t.2.2⟩⟩
+0291: 
+0292: /-- Isotopy between compositions of homeomorphisms. -/
+0293: protected def comp (fi : Isotopy f₀ f₁) (gi : Isotopy g₀ g₁) :
+0294:     Isotopy (f₀.trans g₀) (f₁.trans g₁) where
+0295:   __ := gi.toHomotopy.comp fi.toHomotopy
+0296:   isHomeomorph t := (gi.isHomeomorph t).comp (fi.isHomeomorph t)
+0297: 
+0298: end Isotopy
+0299: 
+0300: /-- Two homeomorphisms `f₀` and `f₁` are isotopic if there exists an isotopy between them. -/
+0301: def Isotopic (f₀ f₁ : X ≃ₜ Y) : Prop :=
+0302:   Nonempty (Isotopy f₀ f₁)
+0303: 
+0304: namespace Isotopic
+0305: 
+0306: -- dot notation doesn't work for some reason
+0307: theorem homotopic {f₀ f₁ : X ≃ₜ X} (h : Isotopic f₀ f₁) : (f₀ : C(X, X)).Homotopic f₁ := by
+0308:   obtain ⟨i⟩ := h; exact ⟨i.toHomotopy⟩
+0309: 
+0310: @[refl]
+0311: theorem refl (f : X ≃ₜ Y) : Isotopic f f :=
+0312:   ⟨Isotopy.refl f⟩
+0313: 
+0314: @[symm]
+0315: theorem symm ⦃f g : X ≃ₜ Y⦄ (h : Isotopic f g) : Isotopic g f :=
+0316:   h.map Isotopy.symm
+0317: 
+0318: @[trans]
+0319: theorem trans ⦃f g h : X ≃ₜ Y⦄ (h₀ : Isotopic f g) (h₁ : Isotopic g h) : Isotopic f h :=
+0320:   h₀.map2 Isotopy.trans h₁
+0321: 
+0322: theorem comp {f₀ f₁ : X ≃ₜ Y} {g₀ g₁ : Y ≃ₜ Z} (hg : Isotopic g₀ g₁) (hf : Isotopic f₀ f₁) :
+0323:     Isotopic (f₀.trans g₀) (f₁.trans g₁) :=
+0324:   hf.map2 Isotopy.comp hg
+0325: 
+0326: theorem equivalence : Equivalence (@Isotopic X Y _ _) :=
+0327:   ⟨refl, by apply symm, by apply trans⟩
+0328: 
+0329: end Isotopic
+0330: 
+0331: variable (X) in
+0332: /-- Being isotopic is a congruence relation on the self-homeomorphisms of a topological space. -/
+0333: def con : Con (X ≃ₜ X) where
+0334:   r f₀ f₁ := Nonempty (f₀.Isotopy f₁)
+0335:   iseqv := Isotopic.equivalence
+0336:   mul' := fun ⟨fi⟩ ⟨gi⟩ ↦ ⟨gi.comp fi⟩
+0337: 
+0338: end Homeomorph
+0339: 
+0340: variable (X) in
+0341: /-- The (extended) mapping class group of a topological space. -/
+0342: abbrev MappingClassGroup : Type _ := (Homeomorph.con X).Quotient
+0343: 
+0344: open ContinuousMap.Monoid in
+0345: /-- The homomorphism from the mapping class group of a space to the monoid of continuous self-maps
+0346: up to homotopy. It is not injective nor surjective in general (for example, the homeomorphism
+0347: `fun x : ℝ ↦ -x` is homotopic but not isotopic to the identity). -/
+0348: def MappingClassGroup.toUnitsMonoid : MappingClassGroup X →* (MappingClassMonoid X)ˣ where
+0349:   toFun := Quotient.lift (fun f ↦ let u := ofHomeomorph X f
+0350:     ⟨u, ↑u⁻¹, congr($u.mul_inv), congr($u.inv_mul)⟩)
+0351:     fun f g h ↦ Units.ext ((Con.eq _).mpr <| Homeomorph.Isotopic.homotopic h)
+0352:   map_one' := rfl
+0353:   map_mul' := by rintro ⟨⟩ ⟨⟩; rfl

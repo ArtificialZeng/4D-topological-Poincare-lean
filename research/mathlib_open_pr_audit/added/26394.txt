@@ -1,0 +1,141 @@
+0001: diff --git a/Mathlib/Analysis/ODE/PicardLindelof.lean b/Mathlib/Analysis/ODE/PicardLindelof.lean
+0010: theorem exists_eventually_eq_hasDerivAt_continuousAt
+0011:     (hf : ContDiffAt ℝ 1 f x₀) (t₀ : ℝ) :
+0012:     ∃ α : E × ℝ → E, ∀ᶠ xt in 𝓝 ⟨x₀, t₀⟩,
+0013:       α ⟨xt.1, t₀⟩ = xt.1 ∧ HasDerivAt (α ⟨xt.1, ·⟩) (f (α xt)) xt.2 ∧ ContinuousAt α xt := by
+0014:   have ⟨ε, hε, a, r, _, _, hr, hpl⟩ := IsPicardLindelof.of_contDiffAt_one hf
+0015:   have ⟨α, hα1, hα2⟩ := (hpl t₀).exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
+0016:   refine ⟨α, ?_⟩
+0017:   rw [Filter.eventually_iff_exists_mem]
+0018:   refine ⟨ball x₀ r ×ˢ Ioo (t₀ - ε) (t₀ + ε), ?_, ?_⟩
+0019:   · rw [nhds_prod_eq, Filter.prod_mem_prod_iff]
+0020:     exact ⟨ball_mem_nhds x₀ hr, Ioo_mem_nhds (by linarith) (by linarith)⟩
+0021:   · intro ⟨x, t⟩ ⟨hx, ht⟩
+0022:     have ⟨h1, h2⟩ := hα1 x (ball_subset_closedBall hx)
+0023:     refine ⟨h1, h2 t (Ioo_subset_Icc_self ht) |>.hasDerivAt (Icc_mem_nhds ht.1 ht.2), ?_⟩
+0024:     apply hα2.continuousAt (x := ⟨x, t⟩)
+0025:     rw [nhds_prod_eq, Filter.prod_mem_prod_iff]
+0026:     exact ⟨closedBall_mem_nhds_of_mem hx, Icc_mem_nhds ht.1 ht.2⟩
+0027: 
+0043:   simp_rw [← nhds_prod_eq]
+0044:   obtain ⟨α, hα⟩ := exists_eventually_eq_hasDerivAt_continuousAt hf t₀
+0045:   exact ⟨curry α, hα.mono <| by aesop⟩
+0048: diff --git a/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean b/Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean
+0057: open scoped Manifold Topology
+0065: /-- Let $f : \mathbb{R} \to E$, $x_t = \phi^{-1} (f(t))$, and $v : TM_{x_t}$. If
+0066: $f' = (\phi_{x_0} \circ \phi_{x_t}^{-1})' v$, then
+0067: $(\phi_{x_t} \circ \phi_{x_0}^{-1} \circ f)' = v$. -/
+0068: lemma hasDerivAt_extChartAt_comp_extChartAt_comp_of_hasDerivAt_tangentCoordChange
+0069:     {x₀ : M} {f : ℝ → E} {t : ℝ} {v : TangentSpace I ((extChartAt I x₀).symm (f t))}
+0070:     (hmem : f t ∈ interior (extChartAt I x₀).target)
+0071:     (hf : let xₜ : M := (extChartAt I x₀).symm (f t)
+0072:       HasDerivAt f (tangentCoordChange I xₜ x₀ xₜ v) t) :
+0073:     let xₜ : M := (extChartAt I x₀).symm (f t)
+0074:     HasDerivAt (((extChartAt I xₜ) ∘ (extChartAt I x₀).symm) ∘ f) v t := by
+0075:   dsimp only
+0076:   let xₜ : M := (extChartAt I x₀).symm (f t)
+0077:   have hmem' := interior_subset hmem
+0078:   have hft1 := mem_preimage.mp <|
+0079:     mem_of_mem_of_subset hmem' (extChartAt I x₀).target_subset_preimage_source
+0080:   have hft2 := mem_extChartAt_source (I := I) xₜ
+0081:   -- express `v` as `D⁻¹ D v`, where `D` is a change of coordinates, so we can use
+0082:   -- `HasFDerivAt.comp_hasDerivAt`
+0083:   rw [← tangentCoordChange_self (I := I) (v := v) hft2,
+0084:     ← tangentCoordChange_comp ⟨⟨hft2, hft1⟩, hft2⟩]
+0085:   apply HasFDerivAt.comp_hasDerivAt _ _ hf
+0086:   apply HasFDerivWithinAt.hasFDerivAt (s := range I)
+0087:   · nth_rw 2 [← (extChartAt I x₀).right_inv hmem']
+0088:     exact hasFDerivWithinAt_tangentCoordChange ⟨hft1, hft2⟩
+0089:   · rw [mem_nhds_iff]
+0090:     exact ⟨interior (extChartAt I x₀).target,
+0091:       subset_trans interior_subset (extChartAt_target_subset_range ..), isOpen_interior, hmem⟩
+0092: 
+0093: set_option backward.isDefEq.respectTransparency false in
+0094: /-- Let `f : ℝ → E` and `v` be a tangent vector field on `M`. This lemma gives what `f'(t)` needs to
+0095: be in the model space in order for $(\phi_{x_0}^{-1} ∘ f)'(t) = v(\phi_{x_0}^{-1}(f(t))$ to hold
+0096: on the manifold. -/
+0097: lemma hasMFDerivAt_extChartAt_comp_of_hasDerivAt {v : (x : M) → TangentSpace I x} {x₀ : M}
+0098:     {f : ℝ → E} {t : ℝ} (hmem : f t ∈ interior (extChartAt I x₀).target)
+0099:     (hf : HasDerivAt f (((extChartAt I.tangent (⟨x₀, v x₀⟩ : TangentBundle I M)) ∘
+0100:       (fun x ↦ ⟨x, v x⟩) ∘ (extChartAt I x₀).symm) (f t)).2 t) :
+0101:     HasMFDerivAt% ((extChartAt I x₀).symm ∘ f) t
+0102:       ((1 : ℝ →L[ℝ] ℝ).smulRight (v ((extChartAt I x₀).symm (f t)))) := by
+0103:   let xₜ : M := (extChartAt I x₀).symm (f t)
+0104:   change HasDerivAt f (x := t) <| tangentCoordChange I xₜ x₀ xₜ (v xₜ) at hf
+0105:   -- express the derivative of the integral curve in the local chart
+0106:   refine ⟨continuousAt_extChartAt_symm'' (interior_subset hmem) |>.comp (x := t) hf.continuousAt,
+0107:     HasDerivWithinAt.hasFDerivWithinAt ?_⟩
+0108:   simp only [mfld_simps, hasDerivWithinAt_univ]
+0109:   exact hasDerivAt_extChartAt_comp_extChartAt_comp_of_hasDerivAt_tangentCoordChange hmem hf
+0110: 
+0111: /-- Existence of local flows for a $C^1$ vector field at interior points of a $C^1$ manifold. -/
+0112: theorem exists_mem_nhds_isMIntegralCurveOn_Ioo_of_contMDiffAt [CompleteSpace E]
+0113:     (hv : ContMDiffAt I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀)
+0114:     (hx : I.IsInteriorPoint x₀) :
+0115:     ∃ u ∈ 𝓝 x₀, ∃ ε > (0 : ℝ), ∃ γ : M × ℝ → M, ∀ x ∈ u, γ ⟨x, t₀⟩ = x ∧
+0116:       IsMIntegralCurveOn (γ ⟨x, ·⟩) v (Ioo (t₀ - ε) (t₀ + ε)) ∧
+0117:       ContinuousOn γ (u ×ˢ Ioo (t₀ - ε) (t₀ + ε)) := by
+0118:   -- reduce to an ODE problem in the local chart around `x₀`
+0119:   replace hv := contMDiffAt_iff.mp hv |>.2.contDiffAt (range_mem_nhds_isInteriorPoint hx)
+0120:   obtain ⟨f, hf⟩ := hv.snd.exists_eventually_eq_hasDerivAt_continuousAt t₀
+0121:   simp only [Filter.eventually_and] at hf
+0122:   obtain ⟨hf1, hf2, hf3⟩ := hf
+0123:   -- extract explicit product neighbourhoods for the continuity condition
+0124:   rw [nhds_prod_eq, Filter.eventually_prod_iff_exists_mem] at hf3
+0125:   obtain ⟨u0, hu0, s0, hs0, hf3'⟩ := hf3
+0126:   -- show `f` maps a neighbourhood of `(extChartAt x₀, t₀)` into the chart's interior
+0127:   have hfbase : f (extChartAt I x₀ x₀, t₀) ∈ interior (extChartAt I x₀).target := by
+0128:     rw [hf1.self_of_nhds, ← I.isInteriorPoint_iff]; exact hx
+0129:   have hfmem : ∀ᶠ zt in 𝓝 (extChartAt I x₀ x₀, t₀),
+0130:       f zt ∈ interior (extChartAt I x₀).target :=
+0131:     (eventually_mem_nhds_iff.mpr
+0132:       (ContinuousAt.preimage_mem_nhds (hf3' _ (mem_of_mem_nhds hu0) _ (mem_of_mem_nhds hs0))
+0133:         (isOpen_interior.mem_nhds hfbase))).mono fun _ h ↦ mem_preimage.mp (mem_of_mem_nhds h)
+0134:   -- obtain product neighbourhoods `u × s` in which all three conditions hold
+0135:   rw [nhds_prod_eq] at hf1 hf2 hfmem
+0136:   obtain ⟨u, hu, s, hs, hf⟩ :=
+0137:     Filter.eventually_prod_iff_exists_mem.mp (hf1.and (hf2.and hfmem))
+0138:   -- construct witnesses: the neighbourhood `U` of `x₀` and the flow `γ`
+0139:   let U := (extChartAt I x₀) ⁻¹' (u0 ∩ u) ∩ (extChartAt I x₀).source
+0140:   have ⟨ε, hε, hεs⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hs0 hs)
+0141:   rw [Real.ball_eq_Ioo] at hεs
+0142:   let γ (xt : M × ℝ) := (extChartAt I x₀).symm (f (extChartAt I x₀ xt.1, xt.2))
+0143:   -- shorthand for the combined conditions at a point in `U × Ioo`
+0144:   have hf_at {x : M} (hxU : x ∈ U) {t} (htI : t ∈ Ioo (t₀ - ε) (t₀ + ε)) :=
+0145:     hf (extChartAt I x₀ x) hxU.1.2 t (hεs htI).2
+0146:   -- main proof: `U ∈ 𝓝 x₀`, `ε > 0`, and the three required properties of `γ`
+0147:   refine ⟨U,
+0148:     Filter.inter_mem ((continuousAt_extChartAt _).preimage_mem_nhds (Filter.inter_mem hu0 hu))
+0149:       (extChartAt_source_mem_nhds _),
+0150:     ε, hε, γ, fun x hxU ↦ ⟨?_, fun t ht ↦
+0151:       (hasMFDerivAt_extChartAt_comp_of_hasDerivAt (hf_at hxU ht).2.2
+0152:         (hf_at hxU ht).2.1).hasMFDerivWithinAt, ?_⟩⟩
+0153:   · -- `γ (x, t₀) = x`: the flow at `t₀` is the identity
+0154:     have ht₀I : t₀ ∈ Ioo (t₀ - ε) (t₀ + ε) := ⟨by linarith, by linarith⟩
+0155:     change (extChartAt I x₀).symm (f (extChartAt I x₀ x, t₀)) = x
+0156:     simp only [(hf_at hxU ht₀I).1, PartialEquiv.left_inv _ hxU.2]
+0157:   · -- `ContinuousOn γ (U ×ˢ Ioo ...)`: the flow is jointly continuous
+0158:     apply ContinuousOn.comp' (continuousOn_extChartAt_symm x₀)
+0159:     · intro ⟨x', t'⟩ ⟨hx', ht'⟩
+0160:       apply ContinuousAt.continuousWithinAt
+0161:       exact (hf3' _ (mem_preimage.mp hx'.1).1 _ (hεs ht').1).comp₂
+0162:         ((continuousAt_extChartAt' hx'.2).comp continuousAt_fst) continuousAt_snd
+0163:     · exact fun ⟨x', t'⟩ ⟨hx', ht'⟩ ↦ interior_subset (hf_at hx' ht').2.2
+0164: 
+0167: /-- Existence of local integral curves for a $C^1$ vector field at interior points of a $C^1$
+0223:   have ⟨u, hu, ε, hε, γ, h⟩ := exists_mem_nhds_isMIntegralCurveOn_Ioo_of_contMDiffAt t₀ hv hx
+0224:   refine ⟨fun t ↦ γ ⟨x₀, t⟩, h _ (mem_of_mem_nhds hu) |>.1, ?_⟩
+0225:   rw [isMIntegralCurveAt_iff]
+0226:   exact ⟨Ioo (t₀ - ε) (t₀ + ε), Ioo_mem_nhds (by linarith) (by linarith),
+0227:     h _ (mem_of_mem_nhds hu) |>.2.1⟩
+0228: 
+0229: /-- Existence of local integral curves for a $C^1$ vector field on a $C^1$ manifold without
+0233: diff --git a/Mathlib/Order/Filter/Prod.lean b/Mathlib/Order/Filter/Prod.lean
+0241: theorem eventually_prod_iff_exists_mem {p : α × β → Prop} :
+0242:     (∀ᶠ x in f ×ˢ g, p x) ↔ ∃ s ∈ f, ∃ t ∈ g, ∀ x ∈ s, ∀ y ∈ t, p ⟨x, y⟩ := by
+0243:   rw [Filter.eventually_iff_exists_mem]
+0244:   refine ⟨fun ⟨st, hst, h⟩ ↦ ?_, fun ⟨s, hs, t, ht, h⟩ ↦ ?_⟩
+0245:   · have ⟨s, hs, t, ht, hp⟩ := Filter.mem_prod_iff.mp hst
+0246:     exact ⟨s, hs, t, ht, fun x hx y hy ↦ h _ <| hp ⟨hx, hy⟩⟩
+0247:   · exact ⟨s ×ˢ t, Filter.prod_mem_prod hs ht, fun ⟨x, y⟩ ⟨hx, hy⟩ ↦ h x hx y hy⟩
+0248: 

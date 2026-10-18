@@ -1,0 +1,9 @@
+import PreClearingBoundaryCapture
+#print axioms Poincare4D.WhitneyFillingPosition.circle_parameter_of_upper
+#print axioms Poincare4D.WhitneyFillingPosition.isCompact_closedHalfDisk
+#print axioms Poincare4D.WhitneyFillingPosition.isOpen_openHalfDisk
+#print axioms Poincare4D.WhitneyFillingPosition.openHalfDisk_subset_closedHalfDisk
+#print axioms Poincare4D.WhitneyFillingPosition.closedHalfDisk_diff_openHalfDisk
+#print axioms Poincare4D.WhitneyFillingPosition.halfBoundary_subset_two_curve_ranges
+#print axioms Poincare4D.WhitneyFillingPosition.isCompact_halfBoundary
+#print axioms Poincare4D.WhitneyFillingPosition.exists_preclearing_boundary_capture

@@ -1,0 +1,11 @@
+The exact recentered local ambient-extension producer is complete and frozen. **Author PASS; independent root review is separate.**
+
+Import `RecenteredLocalAmbientExtension` and use `EdwardsKirbyLocalAmbientExtension.exists_recentered_local_ambient_extension` (line30). It takes only original f:C(P×U,E), fiberwise injectivity, original compact C⊆U, p₀:P, and the explicit native four-dimensional Euclidean hypotheses. It constructs the base image open set/homeomorphism by genuine IoD, the recentered compact-open embedding family, and the actual parameter-neighborhood pullback. No ambient extension of fₚ₀ or desired map certificate is input.
+
+The output is K compact with K⊆range(fₚ₀), P₀ open containing p₀, H:(P₀×E)≃ₜ(P₀×E) preserving parameter in BOTH directions, identity on the p₀ fiber, both directions identity off K, and one open original source N⊃C with N⊆U and H(p,f(p₀,x)).2=f(p,x) throughout P₀×N. H and H.symm give both actual joint continuities. Empty C is allowed. If range(fₚ₀)⊆Ω, the returned range containment immediately gives K⊆Ω; restricting H to Ω is the independently assigned adapter, not duplicated here.
+
+The next consumer is geometry_replacement's finite two-piece/interval gluing and the published induction. This supplies its local base step around an arbitrary family member, not the full path or Lashof C/B/S2/Poincare.
+
+Official4.35.0 fresh whole-source compile: zero diagnostics. Measured all-owned 1 (1 public/0 private/0 further generated), all std3 and safe. Loader 6098=1 fresh+6097 exact accepted prerequisite pairs; 60585 unchanged locks. Exact root-accepted fresh3 prerequisites were required before this final gate. Earlier development use is explicitly labeled; no development target fallback entered final verification.
+
+Source SHA256 `50a21f6409cd42eeda9b5f37d1ad1df39f76305c20e3c698d1f59a0869268c99`. Object SHA256 `dedaf24b2155eef23da8ff2d78411da7f412093aa3c3af85f9b2dc9dd24aeb05`. Verified object prefix `/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-015/objects`. Evidence: `verification.json`, `SOURCE_FREEZE.json`, `SOURCE_OBJECT_FREEZE.json`, `FINAL_FREEZE.json`, `ALL_OWNED_DECLARATIONS.tsv` and `evidence/`. Semantic conversions are in `MATHEMATICS.md`. All old sources/evidence remain unchanged.

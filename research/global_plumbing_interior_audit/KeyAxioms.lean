@@ -1,0 +1,7 @@
+import Poincare4D.GlobalPlumbingInterior
+
+#print axioms Poincare4D.GlobalPlumbingInterior.isOpen_interiorSet
+#print axioms Poincare4D.GlobalPlumbingInterior.localGood_port
+#print axioms Poincare4D.GlobalPlumbingInterior.core_mem_interior_iff
+#print axioms Poincare4D.GlobalPlumbingInterior.homotopy_preserves_interior
+#print axioms Poincare4D.GlobalPlumbingInterior.strongDeformationRetractInteriorCore

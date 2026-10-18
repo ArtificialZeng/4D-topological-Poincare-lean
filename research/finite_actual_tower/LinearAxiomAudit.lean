@@ -1,0 +1,32 @@
+import LinearActualTower
+
+#print axioms Poincare4D.FiniteActualTower.Linear.presentation
+#print axioms Poincare4D.FiniteActualTower.Linear.Stage
+#print axioms Poincare4D.FiniteActualTower.Linear.lastInclusion
+#print axioms Poincare4D.FiniteActualTower.Linear.attachingMap
+#print axioms Poincare4D.FiniteActualTower.Linear.step
+#print axioms Poincare4D.FiniteActualTower.Linear.lastInclusion_zero
+#print axioms Poincare4D.FiniteActualTower.Linear.lastInclusion_succ
+#print axioms Poincare4D.FiniteActualTower.Linear.attaching_coherence
+#print axioms Poincare4D.FiniteActualTower.Linear.instCompactSpaceStage
+#print axioms Poincare4D.FiniteActualTower.Linear.stage_geometry
+#print axioms Poincare4D.FiniteActualTower.Linear.instT2SpaceStage
+#print axioms Poincare4D.FiniteActualTower.Linear.isClosedEmbedding_lastInclusion
+#print axioms Poincare4D.FiniteActualTower.Linear.isClosedEmbedding_attachingMap
+#print axioms Poincare4D.FiniteActualTower.Linear.isClosedEmbedding_step
+#print axioms Poincare4D.FiniteActualTower.Linear.exists_lastEquiv
+#print axioms Poincare4D.FiniteActualTower.Linear.lastEquiv
+#print axioms Poincare4D.FiniteActualTower.Linear.lastEquiv_toFun
+#print axioms Poincare4D.FiniteActualTower.Linear.lastEquiv_apply
+#print axioms Poincare4D.FiniteActualTower.Linear.coreCircle
+#print axioms Poincare4D.FiniteActualTower.Linear.coreCircleEquiv
+#print axioms Poincare4D.FiniteActualTower.Linear.coreCircleEquiv_apply
+#print axioms Poincare4D.FiniteActualTower.Linear.disjoint_next_attachment_previous_stage
+#print axioms Poincare4D.FiniteActualTower.Linear.childCoreFilling
+#print axioms Poincare4D.FiniteActualTower.Linear.childCoreFilling_apply
+#print axioms Poincare4D.FiniteActualTower.Linear.childCoreFilling_boundary
+#print axioms Poincare4D.FiniteActualTower.Linear.attachedBoundary_eq_coreCircle
+#print axioms Poincare4D.FiniteActualTower.Linear.step_coreCircle_nullhomotopic
+#print axioms Poincare4D.FiniteActualTower.Linear.step_lastInclusion_nullhomotopic
+#print axioms Poincare4D.FiniteActualTower.Linear.step_nullhomotopic
+#print axioms Poincare4D.FiniteActualTower.Linear.step_kills_fundamentalGroup

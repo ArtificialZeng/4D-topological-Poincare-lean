@@ -1,0 +1,172 @@
+{
+  "status": "PASS_BOUNDED_CONTRACT_PENDING_ROOT_REVIEW",
+  "model": "gpt-6.1-sol",
+  "model_reasoning_effort": "max",
+  "task": "Source-to-Lean specification, not independent review of a proved B/C theorem",
+  "fresh_whole_sources": [
+    "LashofHandleContract",
+    "LashofContractAudit"
+  ],
+  "fresh_reference_sources": [],
+  "fresh_source_count": 2,
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "zero_fresh_source_diagnostics": true,
+  "compiled_counts": {
+    "LashofHandleContract": 79,
+    "LashofContractAudit": 0
+  },
+  "all_owned_declarations": 79,
+  "private_count": 0,
+  "internal_count": 31,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_owned_public_private_generated_safety_pass": true,
+  "auditor_ownership_audited": true,
+  "audit_method": "Native ownership, setExporting false, recursive collectAxioms; reject new axiom/unsafe/partial/implemented_by",
+  "recursive_source_header_count": 5898,
+  "actual_loader_count": 5898,
+  "reused_native_modules": 5896,
+  "every_reused_pair_matches_root_accepted_receipt": true,
+  "target_fallbacks": [],
+  "tracked_before_after_hash_count": 65141,
+  "before_after_hashes_equal": true,
+  "source_freeze_sha256": "c58732f2b8f7e41e3e09531caa7ae38ffb5311f72eff3bacea2bdd685f116f69",
+  "sources": {
+    "LashofHandleContract.lean": "abc8751dd332d9ec9586713d84cd4364f3c7a476952672e42a8ed0e13aa38258",
+    "LashofContractAudit.lean": "c76767826abd1237be6e3d8ee8316f4f0a2ee2875981fc356e6886079d162b92"
+  },
+  "proved_operations": [
+    "identity/product regularity",
+    "actual open spatial restriction",
+    "same-map Euclidean parametric injection-to-total-regularity adapter",
+    "common-open-neighborhood germ equivalence operations",
+    "nonempty actual handle/collar identity data"
+  ],
+  "unproved_inputs": [
+    "CubicalIndexOneHandleInput",
+    "TheoremCOpenEuclideanInput"
+  ],
+  "named_gaps": [
+    "GAP-KAN: simplicial horn/cubical front-face comparison and Kan promotion",
+    "C-to-B good position/squeeze/subdivision",
+    "other handle indices",
+    "compact-set E-K globalization",
+    "open-manifold realization and formal/actual differential comparison"
+  ],
+  "theorem_B_proved": false,
+  "theorem_C_proved": false,
+  "smoothing_input_discharged": false,
+  "original_poincare_theorem_complete": false,
+  "root_acceptance_performed": false,
+  "canonical_integration_performed": false,
+  "mechanically_reused_gate_helpers": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/verify.py",
+  "write_scope": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003",
+  "runs": [
+    {
+      "stage": "prior-loader",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "seconds": 4.353,
+      "warnings": 0,
+      "output_bytes": 1222126
+    },
+    {
+      "stage": "LashofHandleContract",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/LashofHandleContract.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/objects/LashofHandleContract.olean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.87,
+      "warnings": 0,
+      "output_bytes": 0,
+      "source_sha256": "abc8751dd332d9ec9586713d84cd4364f3c7a476952672e42a8ed0e13aa38258",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/objects/LashofHandleContract.olean",
+      "output_initially_absent": true,
+      "object_sha256": "575f8cc703d9c363a874157bc03d70b292d4f06902e021b242f08db66060ff44"
+    },
+    {
+      "stage": "LashofContractAudit",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/LashofContractAudit.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/objects/LashofContractAudit.olean"
+      ],
+      "exit_code": 0,
+      "seconds": 37.017,
+      "warnings": 0,
+      "output_bytes": 0,
+      "source_sha256": "c76767826abd1237be6e3d8ee8316f4f0a2ee2875981fc356e6886079d162b92",
+      "output": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-003/objects/LashofContractAudit.olean",
+      "output_initially_absent": true,
+      "object_sha256": "ca692a9dd87ec2d09ba80ebfd872ad584374a7bd8412f67f12ce204748a5fb28"
+    },
+    {
+      "stage": "all-owned",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "seconds": 39.657,
+      "warnings": 0,
+      "output_bytes": 1232255
+    },
+    {
+      "stage": "public-signatures",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "seconds": 2.619,
+      "warnings": 0,
+      "output_bytes": 6367
+    }
+  ],
+  "recorded_utc": "2026-10-18T00:18:39.018621+00:00",
+  "consumer_contract_sha256": "87fab748a13982ef0c2ee176b108bf7101020821ecaa6e6acdae5b67703d13cd",
+  "report_sha256": "c6c4b40bffb1e99e9633611a27943834307f36c435a70733d5d96ef016a80d5e",
+  "handoff_sha256": "0986ec8c8f4f6359f2e2334380c38b24a1fb4b46dbfd15d8ac6d65b6dfe4ffad",
+  "source_and_artifact_freeze_supplied": true,
+  "final_readonly_recheck": true,
+  "development_no_object_elaborations": 6,
+  "provenance_preflight_attempts": 2,
+  "earlier_native_attempts": 1,
+  "earlier_native_attempt_source_and_owned_audit_pass": true,
+  "earlier_native_attempt_failed_stage": "Auxiliary signature reader: unsupported pp.width option",
+  "mathematical_sources_unchanged_between_native_attempts": true,
+  "total_whole_source_object_compilations_across_attempts": 4,
+  "final_successful_whole_source_object_compilations": 2,
+  "root_review_required_before_promotion": true,
+  "finalized_utc": "2026-10-18T00:20:46.092037+00:00",
+  "accepted_cache_family_artifact_matches": 51921,
+  "additional_auxiliary_metadata_before_after_locked": 7034,
+  "all_selected_runtime_critical_cache_family_files_match_accepted_snapshots": true
+}

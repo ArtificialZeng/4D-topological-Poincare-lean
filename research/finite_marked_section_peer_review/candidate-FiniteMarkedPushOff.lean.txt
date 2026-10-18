@@ -1,0 +1,102 @@
+import FiniteMarkedRegularity
+import FiniteMarkedBoundary
+import Poincare4D.ChartReadCount
+import Poincare4D.FiniteCorrectedOuterMark
+
+/-! The actual finite push-off from the marked field. Its complete regular
+intersection set and actual coordinate signs are computed from the field,
+and its entire boundary will retain the specified outer solid-torus mark. -/
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.FiniteMarkedPushOff
+open Set Metric Topology
+open DifferentialGeometry.Topology
+open GlobalSelfPlumbing (Plane normalRadius portRadius)
+open GlobalPlumbingPushOff (NormalDisk)
+open FiniteKinkPorts (Label outerRadius)
+open FiniteMarkedSection FramingInvariant
+attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup NormedSpace.toModule
+  AddCommGroup.toAddCommMonoid
+variable {n : ℕ}
+
+theorem hole_values (sign : Fin n → Bool) (w : NormalDisk) (a : Label n) (z : Plane)
+    (hz : dist z (FiniteKinkPorts.center a) ≤ portRadius) : normalField sign w z = (w : Plane) :=
+  normalField_hole sign w a (hz.trans (by norm_num : portRadius ≤ 3 / 8))
+
+def push (sign : Fin n → Bool) (w : NormalDisk) :
+    C(FiniteKinkCore.SourceDisk n, FiniteKinkPlumbing.Space sign) :=
+  FiniteNormalPushOff.sectionPush sign (normalSection sign w)
+
+theorem push_eq_fieldPush (sign : Fin n → Bool) (w : NormalDisk) :
+    push sign w = FiniteNormalPushOff.fieldPush sign (normalField sign w)
+      (continuous_normalField sign w).continuousOn
+      (fun z _ => normalField_bounded sign w z) := by
+  apply ContinuousMap.ext
+  intro x
+  rfl
+
+theorem signedCount_eq_zero (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0) :
+    FiniteSignedCount.signedCount sign (normalField sign w) w = 0 := by
+  rw [FiniteSignedCount.signedCount_eq_normalIndex sign (normalField sign w)
+    (continuous_normalField sign w).continuousOn (fun z _ => normalField_bounded sign w z)
+    w hw (hole_values sign w) (finite_zeroSet sign w hw) (differentiableAt_zeros sign w hw),
+    normalIndex_eq_signed_sum sign w hw]
+  ring
+
+theorem ncard_intersections (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0) :
+    (range (push sign w) ∩ range (FiniteKinkCore.coreDisk sign)).ncard = 4 * n := by
+  rw [push_eq_fieldPush, FiniteNormalPushOff.ncard_field_intersections sign (normalField sign w)
+    (continuous_normalField sign w).continuousOn (fun z _ => normalField_bounded sign w z)
+    w hw (hole_values sign w) (finite_zeroSet sign w hw)]
+  change (ComplexNormalIndex.zeroSet (outerRadius n) (normalField sign w)).ncard + 2 * n = 4 * n
+  rw [ncard_zeroSet sign w hw]
+  omega
+
+theorem chartRead_sum_eq_zero (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0)
+    (j : FiniteSignedCount.Index n (normalField sign w) → FiniteOrientationTransitions.ChartIndex n)
+    (hj : ∀ p, FiniteSignedCount.point sign (normalField sign w) w p ∈
+      range (FiniteOrientationTransitions.chartMap sign (j p))) :
+    (∑ᶠ p : FiniteSignedCount.Index n (normalField sign w),
+      (SignType.sign (FiniteChartSignInvariance.readFrame sign (normalField sign w)
+        (continuous_normalField sign w).continuousOn (fun z _ => normalField_bounded sign w z)
+        w (j p) p).toLinearMap.det : ℤ)) = 0 := by
+  rw [← FiniteChartSignInvariance.signedCount_eq_chartRead_sum sign (normalField sign w)
+    (continuous_normalField sign w).continuousOn (fun z _ => normalField_bounded sign w z)
+    w hw (hole_values sign w)
+    (fun z hz => boundary_nonzero sign w hw z (mem_sphere_zero_iff_norm.mpr hz))
+    (differentiableAt_zeros sign w hw) j hj]
+  exact signedCount_eq_zero sign w hw
+
+
+theorem continuous_push_joint (sign : Fin n → Bool) :
+    Continuous (fun p : FiniteKinkCore.SourceDisk n × NormalDisk => push sign p.2 p.1) := by
+  exact (FiniteNormalPushOff.jointPush sign).continuous.comp
+    (continuous_fst.prodMk (continuous_normalSection_joint sign))
+
+theorem push_zero (sign : Fin n → Bool) (x : FiniteKinkCore.SourceDisk n) :
+    push sign GlobalPlumbingCore.normalZero x = FiniteKinkCore.coreDisk sign x := by
+  apply FiniteNormalPushOff.sectionPush_eq_core_of_zero
+  exact normalField_zero sign x
+
+/-- Pointwise equality on every point of the entire outer solid torus,
+including its zero section and closed normal-disk boundary. -/
+theorem push_outerCircle (sign : Fin n → Bool) (w : NormalDisk)
+    (z : sphere (0 : Plane) (outerRadius n)) :
+    push sign w (FiniteBoundaryWinding.outerSource n z) =
+      FiniteCorrectedOuterMark.correctedMark sign (z, w) := by
+  rw [push, FiniteNormalPushOff.sectionPush_outerCircle]
+  apply congrArg (FiniteKinkPlumbing.outerMark sign)
+  apply Prod.ext
+  · exact (FiniteCorrectedOuterMark.markingTwist_base sign (z, w)).symm
+  · apply Subtype.ext
+    rw [FiniteCorrectedOuterMark.markingTwist_normal]
+    exact normalSection_outer sign w z
+
+theorem push_boundaryMap_eq_correctedMark (sign : Fin n → Bool) :
+    (fun p : FiniteKinkPorts.OuterTorus n =>
+      push sign p.2 (FiniteBoundaryWinding.outerSource n p.1)) =
+      FiniteCorrectedOuterMark.correctedMark sign := by
+  funext p
+  exact push_outerCircle sign p.2 p.1
+
+end Poincare4D.FiniteMarkedPushOff

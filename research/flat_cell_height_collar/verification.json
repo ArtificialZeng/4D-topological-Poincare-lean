@@ -1,0 +1,38 @@
+{
+  "status": "verified-actual-collar-construction",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "source": "formal435/Poincare4D/FlatCellHeightCollar.lean",
+  "sha256": "ddfa29c074267e86e8e3cb2404e5ce0b8c5897f14a4fcef1b59a9d61fec9b804",
+  "declarations": [
+    "heightProfile",
+    "heightProfile_le_zero_iff",
+    "heightProfile_eq_zero_iff",
+    "heightProfile_mem_band_iff",
+    "heightProfile_eq_two_of_two_le",
+    "flatCellHeight",
+    "flatCellHeight_apply",
+    "flatCellHeight_eq_two_of_not_mem_ball",
+    "continuous_flatCellHeight",
+    "flatCellHeight_nonpos_set",
+    "flatCellHeight_zero_set",
+    "flatCellHeight_band_set",
+    "heightRadiusHomeomorph",
+    "heightBandChart",
+    "heightBandChart_apply",
+    "flatCellHeightCollar",
+    "flatCellHeightCollar_apply",
+    "flatCellHeightCollar_height",
+    "exists_flatCell_height_collar"
+  ],
+  "build_command": "lake build Poincare4D.FlatCellHeightCollar",
+  "build_exit": 0,
+  "audit_command": "lake env lean ../research/flat_cell_height_collar/AxiomAudit.lean",
+  "audit_exit": 0,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_free": true,
+  "original_poincare_goal_proved": false
+}

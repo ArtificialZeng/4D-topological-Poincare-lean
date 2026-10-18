@@ -1,0 +1,95 @@
+{
+  "status": "INDEPENDENT_SOURCE_SEMANTIC_REVIEW_PASS",
+  "recorded_utc": "2026-10-18T01:01:29.248459+00:00",
+  "reviewer_authored_targets": [],
+  "whole_target_sources_read": 3,
+  "whole_target_lines_read": 389,
+  "mathematical_defects": [],
+  "checks": {
+    "same_original_T_compact_subset_original_U": true,
+    "K_actual_preimage_T_compact_via_embedding_and_range_containment_not_invalid_general_preimage_rule": true,
+    "actual_initial_embedding_preserved_in_time_zero_formula": true,
+    "image_constancy_produced_from_actual_homotopy_injectivity_and_same_compact_support": true,
+    "no_onto_or_final_image_equality_input_to_actual_source_change_consumer": true,
+    "total_embeddings_produced_for_both_actual_families": true,
+    "actual_R_family_forward_and_inverse_jointly_continuous": true,
+    "original_h_composed_R_equals_actual_endpoint": true,
+    "R_fixes_original_D_and_complement_same_T": true,
+    "inclusion_parameter_R_is_literal_identity": true,
+    "literal_extension_on_whole_open_U_and_identity_outside_U": true,
+    "closed_T_subset_U_gives_actual_open_cover_for_joint_forward_and_inverse": true,
+    "ambient_extension_inverse_identities_proved_not_input": true,
+    "every_identity_parameter_preserved": true,
+    "compact_tube_into_original_U_intersect_Vplus_gives_one_common_parameter_and_source_neighborhood": true,
+    "inverse_source_change_direction_matches_original_h": true,
+    "final_P_genuine_open_original_embedding_space_and_contains_inclusion": true,
+    "final_G_actual_parameter_preserving_total_homeomorphism_P_times_E": true,
+    "all_original_D_and_complement_same_T_fixed_including_D_outside_U": true,
+    "common_ambient_open_N_contains_whole_original_C_and_lies_in_U": true,
+    "normalized_inclusion_G_identity_for_all_E": true
+  },
+  "source_notes": [
+    {
+      "source": "FiniteSourceChange.lean",
+      "line": 43,
+      "note": "K=Subtype.val preimage T uses IsInducing.isCompact_preimage' with explicit T subset range from T subset U. Compactness of a continuous preimage alone would be false; that error is not made."
+    },
+    {
+      "source": "FiniteSourceChange.lean",
+      "line": 59,
+      "note": "For each original embedding p, homotopy a at p is continuous on time×U, each time is injective by Controlled, and outside K is fixed relative to a(0), the original p. Connectedness is used in time, not falsely assumed of F.domain."
+    },
+    {
+      "source": "FiniteSourceChange.lean",
+      "line": 73,
+      "note": "Source homeomorphisms are produced from actual total embeddings and actual endpoint-image equality, with h(Rx)=endpoint(x). Endpoint control yields R fixed at D/outside T; base endpoint equality yields R=id."
+    },
+    {
+      "source": "OpenSubsetIdentityExtension.lean",
+      "line": 45,
+      "note": "Joint continuity glues actual continuous expressions on the open sets parameter×U and parameter×T-complement, a genuine cover because T subset U. No separation/compactness condition on general X/P is silently used."
+    },
+    {
+      "source": "OpenSubsetIdentityExtension.lean",
+      "line": 82,
+      "note": "The inverse is the literal identity extension of R.symm. Inside U, subtype membership of R(x) permits applying its inverse; outside U both directions are identity. Closed-carrier inverse support follows from R.injective."
+    },
+    {
+      "source": "LocalAmbientExtension.lean",
+      "line": 45,
+      "note": "The compact set Cs is the actual source preimage of original C. The accepted inverse-agreement theorem uses a single compact-product tube into U intersection Vplus, producing common Psmall/Nsmall."
+    },
+    {
+      "source": "LocalAmbientExtension.lean",
+      "line": 55,
+      "note": "P is the open subtype-value image of Psmall in ORIGINAL OriginalEmbeddings U V. Its continuous lift b changes no original embedding values and retains the inclusion base."
+    },
+    {
+      "source": "LocalAmbientExtension.lean",
+      "line": 68,
+      "note": "A(p)=S(b(p)).symm is essential: from h(Rx)=endpoint and endpoint fixed on Vplus, the inverse agrees with h after the tube shrink. Both joint continuities produce the total homeomorphism."
+    },
+    {
+      "source": "LocalAmbientExtension.lean",
+      "line": 86,
+      "note": "Original D points outside U lie outside T by T subset U; inside U, R-fixed implies R.symm-fixed. Thus all original D is protected, not just D intersection U."
+    }
+  ],
+  "scope_limits": [
+    "This is a local near-inclusion Euclidean ambient-extension producer in finrank4.",
+    "No arbitrary-parameter isotopy extension or full Lashof TheoremC/B/S2 is supplied.",
+    "No general manifold triangulation, globalization or original Poincare formalization completion is claimed.",
+    "Root original two-source record is whole-source development compile only; final independent fresh3/all-owned remains pending and will supply actual counts."
+  ],
+  "prior_authorship": "Reviewer authored CompactIsotopyImage and the older expanded-chart producer; both are old prerequisites under separate nonauthor/root review. None of the three current target bodies was authored by this reviewer.",
+  "final_gate_complete": true,
+  "actual_all_owned_counts": {
+    "total": 22,
+    "public": 11,
+    "private": 6,
+    "generated_nonprivate": 5,
+    "internal_includes_private": 11
+  },
+  "prerequisite_root_receipts_verified": true,
+  "root_author_two_source_final_census_claimed": false
+}

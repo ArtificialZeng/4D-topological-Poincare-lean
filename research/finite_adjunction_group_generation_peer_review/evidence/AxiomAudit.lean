@@ -1,0 +1,23 @@
+import FiniteStarLoopTriviality
+
+#print axioms Poincare4D.AdjunctionGroupGeneration.KillsPi1
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_nullhomotopic
+#print axioms Poincare4D.AdjunctionGroupGeneration.fundamentalGroup_map_comp
+#print axioms Poincare4D.AdjunctionGroupGeneration.KillsPi1.precomp
+#print axioms Poincare4D.AdjunctionGroupGeneration.KillsPi1.postcomp
+#print axioms Poincare4D.AdjunctionGroupGeneration.loop_null_of_killsPi1
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_loop_null
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_homotopy
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_iff_of_homotopy
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_sigma
+#print axioms Poincare4D.AdjunctionGroupGeneration.map_changeBasepoint
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_at
+#print axioms Poincare4D.AdjunctionGroupGeneration.subsetInclusion
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_at_of_open_cover
+#print axioms Poincare4D.AdjunctionGroupGeneration.pathConnectedSpace_union
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_open_cover
+#print axioms Poincare4D.AdjunctionGroupGeneration.nestedHomeomorph
+#print axioms Poincare4D.AdjunctionGroupGeneration.pathConnectedSpace_preimage
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_union
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_fin_star
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_finite_star

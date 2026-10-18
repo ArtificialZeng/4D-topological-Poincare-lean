@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryPeriodicLocalInverse
+
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.longitudinalHomeomorph
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.isOpenEmbedding_localMap
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.localRangeHomeomorph
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.localMap_physical
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.core_mem_localDomain
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.localMap_eq_closedArcPoint
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.localMap_eq_localFamily
+#print axioms Poincare4D.BoundaryPeriodicLocalInverse.localFamily_core_mem_range

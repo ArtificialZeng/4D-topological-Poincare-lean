@@ -1,0 +1,15 @@
+# Independent review: entire actual union in the seam chart
+
+FINAL PASS. Root read both complete frozen sources and the complete author report. Frozen hashes: CutSeamUnionDomain aa678d3dbe64cea8a3606cbd2234b3126aff16848e61e1ee4fac1de31e912b36; CutSeamUnionMembership2dc4f9bd7436b63496e8b1e99b579263366375846906bd195e1ab7745ab27a09.26+6=32public declarations. No source or configuration was edited.
+
+The good domain is open in all three real parameters: actual Q-source,0<s<1, and the strict undivided gamma-height inequality. Radial-source membership supplies the positive denominator, so dividing that inequality is justified. For every original closed transverse-disk center, the actual strict height margin and the actual spatial source theorem establish center membership, including the circle edge.
+
+The complete original cylinder map uses the correct endpoint involution and keeps both real and imaginary normal coordinates. Its continuity makes the inverse image of the good domain open. The actual endpoint lies in that retained parameter set. The already proved actual localization then excludes the entire other foot and every tube parameter outside that set. The final source is an open subset of Q and contains the same actual endpoint. Its localMap is an actual open embedding, by open restriction of the previously checked genuine chart.
+
+For any original tube parameter retained in U, good-domain longitudinal positivity gives the correct quarter-time bound. The actual full chart/tube comparison recovers its original time by the endpoint involution. If a localized chart point lies in the tube image, the same true chart injectivity therefore identifies the full three-dimensional parameter, not merely a fixed-w curve; its normal coordinate is the original closed-disk point, giving the norm bound. The current-foot branch uses the exact actual radial-side theorem. The localization theorem accounts for all branches of the whole sphereBall image.
+
+Conversely, s>=1/2 produces actual current-foot membership. If that fails but the transverse norm is bounded, tau=(1/2-s)/2 is explicitly constructed in the original unit interval, using s>0 and s<1/2, and is strictly below1/4. The original closed normal-disk point is constructed from both source components. Reconstruction and the actual chart/tube comparison give a genuine original sphereTube representative. No desired whole-union criterion is assumed.
+
+Independent fresh gate rebuilt two new peer objects without any author-object directory. Both entire sources have zero diagnostics/warnings; all32 public queries give only propext/Classical.choice/Quot.sound.5226actualheader sources and5264trackedhashes stable; exact freezes match; forbidden/unresolved0. Author final PASS was required before starting. Full machine evidence, commands, logs and hashes are in evidence/verification.json and adjacent files.
+
+No correction requested. This is the whole actual union predicate on an actual open seam neighborhood, at every original closed disk parameter. It still does not itself flatten the parameter-circle corner, give a global bicollar or establish ambient standardness/framing.

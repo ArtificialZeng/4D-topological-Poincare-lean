@@ -1,0 +1,11 @@
+# Independent review: actual endpoint localization
+
+FINAL PASS. Root read the complete frozen source and author REPORT, including the actual joining quotient/range consumers. Source SHA ecc179126bc05f8c9ca37d00ee138d58f479ec2a6638930b6c545ad987d025eb,13 public declarations. No author source or canonical/configuration source was edited.
+
+The neighborhood is explicitly the intersection of the complement of the actual sphereTube image of U-complement with the complement of the entire other foot. U is relatively open in the original closed cylinder, so its complement is closed; the actual tube's closed-embedding property makes its image closed in the same S3. The other complete foot is also a closed image. Thus the constructed neighborhood is genuinely ambient-open. Actual endpoint equalities and tube injectivity prove endpoint membership. Complete foot disjointness handles both Boolean labels. Every tube representative lying in the neighborhood must have its original parameter in U, directly by the constructed complement condition.
+
+The full sphereInclusion range decomposition is proved by surjectivity of the actual adjunction quotient, considering both tube and foot representatives, with both converse constructions supplied. The existing sphereBall range identity transfers this exact decomposition to the closed-D3 parameterization. Inside the constructed neighborhood, every other-foot branch is excluded and every tube branch belongs to U. This proves the stated full range membership equivalence and intersection set equality, without assuming either. U may include the true closed normal-disk edge and cylinder time endpoint.
+
+Independent fresh compilation used a new peer object only, not author objects. Whole source zero diagnostics/warnings, all13 public axiom queries only propext/Classical.choice/Quot.sound.5212 actual header sources and5250 tracked hashes stable; source freeze matches, no unresolved imports or forbidden tokens. Author PASS and source hash were required before starting. Full evidence is evidence/verification.json and its source hashes, commands, object hashes and logs.
+
+No correction requested. This proves actual ambient exclusion and membership localization, not a coordinate half-space predicate, local flatness, a global collar, framing or the original4D theorem.

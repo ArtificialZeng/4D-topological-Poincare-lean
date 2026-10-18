@@ -1,0 +1,24 @@
+diff --git a/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/integration/vendor-compatibility/original/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean b/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
+index 77293c2..639b1c3 100644
+--- a/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/integration/vendor-compatibility/original/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
++++ b/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
+@@ -49,13 +49,17 @@ theorem contDiffOn_timePiece_CLM
+     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
+   have hSeq : (fun v : E => (ContinuousLinearMap.id ℝ ℝ).smulRight v) = fun v => S v := by
+     funext v
+-    simp [S, ContinuousLinearMap.smulRightL]
++    apply ContinuousLinearMap.ext
++    intro t
++    rfl
+   have heq : (fun q : E × ℝ => (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q)))
+       = S ∘ h := by
+     funext q
+     change (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))
+       = S (f q.2 (Φ q))
+-    simp [S, ContinuousLinearMap.smulRightL]
++    apply ContinuousLinearMap.ext
++    intro t
++    rfl
+   rw [heq]
+   exact ContDiffOn.continuousLinearMap_comp S hh
+ 

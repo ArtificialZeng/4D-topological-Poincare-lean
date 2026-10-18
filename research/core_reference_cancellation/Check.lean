@@ -1,0 +1,8 @@
+import ReferenceCancellation
+#print axioms Poincare4D.ReferenceCancellation.diskCollarHomeomorph
+#print axioms Poincare4D.ReferenceCancellation.productCancellation
+#print axioms Poincare4D.ReferenceCancellation.parentCoordinates_referenceTube
+#print axioms Poincare4D.ReferenceCancellation.referenceCancellation
+#print axioms Poincare4D.ReferenceCancellation.referenceCancellation_cell
+#print axioms Poincare4D.ReferenceCancellation.referenceCancellation_parent
+#print axioms Poincare4D.ReferenceCancellation.referenceCancellationBall

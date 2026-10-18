@@ -1,0 +1,4 @@
+import VerticalMorse
+#print axioms Poincare4D.ProperVerticalMorse.product_vertical_noncritical
+#print axioms Poincare4D.ProperVerticalMorse.capped_bottom_germ_noncritical
+#print axioms Poincare4D.ProperVerticalMorse.capped_top_germ_noncritical

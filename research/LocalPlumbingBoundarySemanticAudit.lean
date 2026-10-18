@@ -1,0 +1,8 @@
+import Poincare4D.LocalPlumbingBoundary
+#print axioms Poincare4D.LocalPlumbingBoundary.lateralHomeomorph
+#print axioms Poincare4D.LocalPlumbingBoundary.lateralMap_lateralInverse
+#print axioms Poincare4D.LocalPlumbingBoundary.continuous_lateralInverse
+#print axioms Poincare4D.LocalPlumbingBoundary.localBoundary_iff_norms_ge
+#print axioms Poincare4D.LocalPlumbingBoundary.exists_lateralLocal_of_window_boundary
+#print axioms Poincare4D.LocalPlumbingBoundary.range_boundaryChart
+#print axioms Poincare4D.LocalPlumbingBoundary.isOpenEmbedding_boundaryChart

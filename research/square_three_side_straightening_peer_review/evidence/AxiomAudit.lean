@@ -1,0 +1,17 @@
+import SquareThreeSideStraightening
+
+#print axioms Poincare4D.SquareThreeSideStraightening.secondCorner
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten_apply
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten_left
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten_top
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten_right
+#print axioms Poincare4D.SquareThreeSideStraightening.triangle
+#print axioms Poincare4D.SquareThreeSideStraightening.straighten_mem_triangle_iff
+#print axioms Poincare4D.SquareThreeSideStraightening.image_square
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension_left
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension_top
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension_right
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension_mem_iff
+#print axioms Poincare4D.SquareThreeSideStraightening.normalExtension_image

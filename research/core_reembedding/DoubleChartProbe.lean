@@ -1,0 +1,13 @@
+import TransportedCassonDoubleCharts
+#check Homeomorph.addLeft
+#check Homeomorph.addLeft_apply
+#check Homeomorph.addLeft_symm_apply
+#check OpenPartialHomeomorph.continuousAt
+#check OpenPartialHomeomorph.trans_source
+#check OpenPartialHomeomorph.trans_symm_apply
+#check ContDiffAt.congr_of_eventuallyEq
+#check Filter.EventuallyEq.fderiv_eq
+#check HasFDerivAt.const_add
+#check HasFDerivAt.sub_const
+#check OpenPartialHomeomorph.left_inv
+#check ContDiffAt.hasFDerivAt

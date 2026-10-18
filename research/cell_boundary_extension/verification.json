@@ -1,0 +1,29 @@
+{
+  "status": "verified-partial-building-block",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "source": "formal435/Poincare4D/CellBoundaryExtension.lean",
+  "sha256": "7af6f09f05fcd3ec5d4814230a8543a87a2a0181d9bdd19af487ea29861c9c17",
+  "declarations": [
+    "coordinateBoundary",
+    "boundaryCoordinates",
+    "boundaryCoordinates_coe",
+    "boundaryMapInCoordinates",
+    "extendBoundaryHomeomorph",
+    "extendBoundaryHomeomorph_apply_boundary",
+    "extendBoundaryHomeomorph_symm_apply_boundary",
+    "exists_cell_homeomorph_extending_boundary",
+    "exists_localReplacement_cell_homeomorph"
+  ],
+  "audited_declarations": 8,
+  "build_command": "lake build Poincare4D.CellBoundaryExtension",
+  "build_exit": 0,
+  "audit_command": "lake env lean ../research/cell_boundary_extension/AxiomAudit.lean",
+  "audit_exit": 0,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_free": true,
+  "original_poincare_goal_proved": false
+}

@@ -1,0 +1,9 @@
+# Independent acceptance — literal prescribed-family microbundle lift
+
+Root read the complete five-source chain, with special attention to the final consumer's actual equations and domain control. The target eta remains the same bundle over A times I. The true normalized time-zero transport is inverted through the controlled Milnor6.4 germ equivalence, retaining its source containment. Its graph gives R(Fz)=F0(x), on the actual composite source. The local normalization gives F0(u)=F0(x); both source memberships and equality of original base points are established before invoking F0's fibre injectivity. This recovers u=x, hence the actual supplied local-family value and its forward chart source, for every time over the produced neighbourhood of C.
+
+The initial-germ compatibility is a genuine input on the local representative source at time zero. It is not the desired extension as a hypothesis. The output separately supplies exact initial agreement on F.source and a common open W containing the entire original section, with W subset F0.source and initialTotalMap(W) subset F.source. No containment of the whole old F0.source is claimed.
+
+Independent official Lean4.35.0 fresh-five-source compilation passed with zero source diagnostics. All66 native constants, including private/generated, and14 public declarations use only propext, Classical.choice, Quot.sound.5076 actual loaded headers were checked against the scoped overlay;51774 selected hashes remained unchanged. Previously accepted canonical/reference prerequisites were reused read-only. This is a new nonauthor verification, not a claim of rebuilding the full old library.
+
+This proves the one-parameter neighbourhood-relative prescribed-family microbundle lift. Full horn/collar TheoremA, actual topological immersion extension and open immersion realization remain separate obligations. No original Poincare completion follows from this result alone.

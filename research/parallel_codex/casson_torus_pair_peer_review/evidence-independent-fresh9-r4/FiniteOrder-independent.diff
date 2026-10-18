@@ -1,0 +1,22 @@
+--- stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
++++ research/parallel_codex/casson_torus_pair/ported/DifferentialGeometry/Analysis/ODE/Flow/HigherRegularity/FiniteOrder.lean
+@@ -49,13 +49,17 @@
+     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
+   have hSeq : (fun v : E => (ContinuousLinearMap.id ℝ ℝ).smulRight v) = fun v => S v := by
+     funext v
+-    simp [S, ContinuousLinearMap.smulRightL]
++    apply ContinuousLinearMap.ext
++    intro t
++    rfl
+   have heq : (fun q : E × ℝ => (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q)))
+       = S ∘ h := by
+     funext q
+     change (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))
+       = S (f q.2 (Φ q))
+-    simp [S, ContinuousLinearMap.smulRightL]
++    apply ContinuousLinearMap.ext
++    intro t
++    rfl
+   rw [heq]
+   exact ContDiffOn.continuousLinearMap_comp S hh
+ 

@@ -1,0 +1,933 @@
+0001: diff --git a/Mathlib.lean b/Mathlib.lean
+0009: import Mathlib.Geometry.Manifold.Elaborators
+0017: import Mathlib.Geometry.Manifold.Traces
+0020: import Mathlib.Geometry.Manifold.VectorBundle.GramSchmidtOrtho
+0024: diff --git a/Mathlib/Analysis/InnerProductSpace/GramSchmidtOrtho.lean b/Mathlib/Analysis/InnerProductSpace/GramSchmidtOrtho.lean
+0041: open Set
+0051: /-- The `gramSchmidt` operator acts as the identity on set of mutually orthogonal vectors. -/
+0052: theorem gramSchmidt_of_orthogonal {f : ι → E} (hf : Pairwise fun i j => ⟪f i, f j⟫ = 0) :
+0061: theorem gramSchmidtNormed_unit_length_coe {f : ι → E} {n : ι}
+0067: theorem gramSchmidtNormed_unit_length {f : ι → E} {n : ι} (h₀ : LinearIndependent 𝕜 f) :
+0070:   gramSchmidtNormed_unit_length_coe (LinearIndependent.comp h₀ _ Subtype.coe_injective)
+0094: diff --git a/Mathlib/Geometry/Manifold/Elaborators.lean b/Mathlib/Geometry/Manifold/Elaborators.lean
+0100: /-
+0101: Copyright (c) 2025 Patrick Massot. All rights reserved.
+0102: Released under Apache 2.0 license as described in the file LICENSE.
+0103: Authors: Patrick Massot, Michael Rothgang
+0104: -/
+0105: import Mathlib.Geometry.Manifold.ContMDiff.Defs
+0106: import Mathlib.Geometry.Manifold.MFDeriv.Defs
+0107: import Mathlib.Geometry.Manifold.Traces
+0108: 
+0109: /-!
+0110: # Elaborators for differential geometry
+0111: 
+0112: This file defines custom elaborators for differential geometry, to allow for more compact notation.
+0113: There are two classes of elaborators. The first provides more compact notation for differentiability
+0114: and continuous differentiability on manifolds, including inference of the model with corners.
+0115: All these elaborators are scoped to the `Manifold` namespace. They allow writing
+0116: - `MDiff f` for `MDifferentiable I J f`
+0117: - `MDiffAt f x` for `MDifferentiableAt I J f x`
+0118: - `MDiff[u] f` for `MDifferentiableOn I J f u`
+0119: - `MDiffAt[u] f` for `DifferentiableWithinAt I J f u x`
+0120: - `CMDiff n f` for `ContMDiff I J n f`
+0121: - `CMDiffAt n f x` for `ContMDiffAt I J n f x`
+0122: - `CMDiff[u] n f` for `ContMDiffOn I J n f u`
+0123: - `CMDiffAt[u] n f` for `ContMDiffWithinAt I J n f u x`,
+0124: - `mfderiv[u] f x` for `mfderivWithin I J f s x`,
+0125: - `mfderiv% f x` for `mfderiv I J f x`.
+0126: 
+0127: In each of these cases, the models with corners are inferred from the domain and codomain of `f`.
+0128: The search for models with corners uses the local context and is (almost) only syntactic, hence
+0129: hopefully fast enough to always run.
+0130: 
+0131: Secondly, this space adds an elaborator to ease working with sections in a fibre bundle,
+0132: converting a section `s : Π x : M, Π V x` to a non-dependent function into the total space of the
+0133: bundle.
+0134: ```lean
+0135: -- omitted: let `V` be a fibre bundle over `M`
+0136: variable {σ : Π x : M, V x} {σ' : (x : E) → Trivial E E' x} {s : E → E'}
+0137: 
+0138: -- outputs `fun x ↦ TotalSpace.mk' F x (σ x) : M → TotalSpace F V`
+0139: #check T% σ
+0140: 
+0141: -- outputs `fun x ↦ TotalSpace.mk' E' x (σ' x) : E → TotalSpace E' (Trivial E E')`
+0142: -- Note how the name of the bound variable `x` is preserved.
+0143: #check T% σ'
+0144: 
+0145: -- outputs `fun a ↦ TotalSpace.mk' E' a (s a) : E → TotalSpace E' (Trivial E E')`
+0146: #check T% s
+0147: ```
+0148: 
+0149: These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
+0150: 
+0151: **Warning.** These elaborators are a proof of concept; the implementation should be considered a
+0152: prototype. Don't rewrite all of mathlib to use it just yet. Notable bugs and limitations include
+0153: the following.
+0154: 
+0155: ## TODO
+0156: - extend the feature to infer e.g. models with corners on product manifolds
+0157:   (this has to make a guess, hence cannot always be correct: but it could make the guess that
+0158:   is correct 90% of the time)
+0159: - fix pretty-printing: currently, the `commandStart` linter expects some different formatting
+0160: - better error messages: forgetting e.g. the `T%` elaborator yields cryptic errors
+0161: - further testing and fixing of edge cases
+0162: - add test for the difference between `CMDiff` and `ContMDiff%` (and decide on one behaviour)
+0163: - added tests for all of the above
+0164: 
+0165: -/
+0166: 
+0167: open scoped Bundle Manifold ContDiff
+0168: 
+0169: open Lean Meta Elab Tactic
+0170: open Mathlib.Tactic
+0171: 
+0172: /-- Try to infer the universe of an expression `e` -/
+0173: def _root_.Lean.Expr.getUniverse (e : Expr) : TermElabM (Level) := do
+0174:     if let .sort (.succ u) ← inferType e >>= instantiateMVars then
+0175:       return u
+0176:     else
+0177:       throwError m!"Could not find universe of {e}."
+0178: 
+0179: /-- Call `mkApp` recursively with 12 arguments -/
+0180: @[match_pattern] def mkApp12 (f a b c d e g e₁ e₂ e₃ e₄ e₅ e₆ : Expr) :=
+0181:   mkApp6 (mkApp6 f a b c d e g) e₁ e₂ e₃ e₄ e₅ e₆
+0182: 
+0183: namespace Manifold
+0184: 
+0185: /-- Elaborator for sections in a fibre bundle: converts a section as a dependent function
+0186: to a non-dependent function into the total space. This handles the cases of
+0187: - sections of a trivial bundle
+0188: - vector fields on a manifold (i.e., sections of the tangent bundle)
+0189: - sections of an explicit fibre bundle
+0190: - turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+0191: 
+0192: This elaborator operates purely syntactically, by analysing the local contexts for suitable
+0193: hypothesis for the above cases. Therefore, it is (hopefully) fast enough to always run.
+0194: -/
+0195: -- TODO: document how this elaborator works, any gotchas, etc.
+0196: elab "T% " t:term : term => do
+0197:   let e ← Term.elabTerm t none
+0198:   let etype ← inferType e >>= instantiateMVars
+0199:   match etype with
+0200:   | .forallE x base (mkApp3 (.const ``Bundle.Trivial _) E E' _) _ =>
+0201:     trace[TotalSpaceMk] "Section of a trivial bundle"
+0202:     if E == base then
+0203:       return ← withLocalDecl x BinderInfo.default base fun x ↦ do
+0204:         let body ← mkAppM ``Bundle.TotalSpace.mk' #[E', x, .app e x]
+0205:         mkLambdaFVars #[x] body
+0206:   | .forallE x base (mkApp12 (.const ``TangentSpace _) _k _ E _ _ _H _ _I _M _ _ _x) _ =>
+0207:     trace[TotalSpaceMk] "Vector field"
+0208:     return ← withLocalDecl x BinderInfo.default base fun x ↦ do
+0209:       let body ← mkAppM ``Bundle.TotalSpace.mk' #[E, x, .app e x]
+0210:       mkLambdaFVars #[x] body
+0211:   | .forallE x base (.app V _) _ =>
+0212:     trace[TotalSpaceMk] "Section of a bundle as a dependent function"
+0213:     for decl in ← getLocalHyps do
+0214:       let decltype ← inferType decl >>= instantiateMVars
+0215:       match decltype with
+0216:       | mkApp7 (.const `FiberBundle _) _ F _ _ E _ _ =>
+0217:         if E == V then
+0218:           return ← withLocalDecl x BinderInfo.default base fun x ↦ do
+0219:             let body ← mkAppM ``Bundle.TotalSpace.mk' #[F, x, .app e x]
+0220:             mkLambdaFVars #[x] body
+0221:       | _ => pure ()
+0222:   | .forallE x src tgt _ =>
+0223:     trace[TotalSpaceMk] "Section of a trivial bundle as a non-dependent function"
+0224:     let us ← src.getUniverse
+0225:     let ut ← tgt.getUniverse
+0226:     let triv_bundle := mkAppN (.const `Bundle.Trivial [us, ut]) #[src, tgt]
+0227:     return ← withLocalDecl x BinderInfo.default src fun x ↦ do
+0228:       let body := mkAppN (.const ``Bundle.TotalSpace.mk' [us, ut, ut])
+0229:         #[src, triv_bundle, tgt, x, .app e x]
+0230:       mkLambdaFVars #[x] body
+0231:   | _ => pure ()
+0232:   return e
+0233: 
+0234: /-- Try to find a `ModelWithCorners` instance on an expression `e`, using the local context
+0235: to infer the expected type. This supports the following cases:
+0236: - the model with corners on the total space of a vector bundle
+0237: - a model with corners on a manifold
+0238: - the trivial model `𝓘(𝕜, E)` on a normed space
+0239: - if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
+0240:   and if successful, return `𝓘(𝕜)`.
+0241: 
+0242: Further cases can be added as necessary.
+0243: This implementation is not maximally robust yet, but already useful.
+0244: -/
+0245: -- FIXME: better failure when trying to find a `NormedField` instance
+0246: def find_model (e : Expr) (baseInfo : Option (Expr × Expr) := none) : TermElabM Expr := do
+0247:     trace[MDiffElab] m!"Searching a model for: {e}"
+0248:     if let mkApp3 (.const ``Bundle.TotalSpace _) _ F V := e then
+0249:       if let mkApp12 (.const ``TangentSpace _) _k _ _E _ _ _H _ I M _ _ _x := V then
+0250:         trace[MDiffElab] m!"This is the total space of the tangent bundle of {M}"
+0251:         let srcIT : Term ← PrettyPrinter.delab I
+0252:         let resTerm : Term ← ``(ModelWithCorners.prod $srcIT ModelWithCorners.tangent $srcIT)
+0253:         let res ← Term.elabTerm resTerm none
+0254:         trace[MDiffElab] m!"Found model: {res}"
+0255:         return res
+0256: 
+0257:       trace[MDiffElab] m!"This is a total space with fiber {F}"
+0258:       if let some (_src, srcI) := baseInfo then
+0259:         let mut K : Expr := default
+0260:         let mut normedSpaceInst : Expr := default
+0261:         let mut Kok : Bool := false
+0262:         for decl in ← getLocalHyps do
+0263:           let decltype ← inferType decl >>= instantiateMVars
+0264:           match decltype with
+0265:           | mkApp4 (.const ``NormedSpace _) K' E _ _ =>
+0266:             if E == F then
+0267:               K := K'
+0268:               trace[MDiffElab] m!"{F} is a normed field over {K}"
+0269:               normedSpaceInst := decl
+0270:               Kok := true
+0271:           | _ => pure ()
+0272:           if Kok then break
+0273:         unless Kok do throwError
+0274:           m!"Couldn’t find a normed space structure on {F} in local context"
+0275:         let kT : Term ← PrettyPrinter.delab K
+0276:         let srcIT : Term ← PrettyPrinter.delab srcI
+0277:         let FT : Term ← PrettyPrinter.delab F
+0278:         let iTerm : Term ← ``(ModelWithCorners.prod $srcIT 𝓘($kT, $FT))
+0279:         let I ← Term.elabTerm iTerm none
+0280:         trace[MDiffElab] m!"Found model: {I}"
+0281:         return I
+0282: 
+0283:       else
+0284:         throwError "Having a TotalSpace as source is not yet supported"
+0285:     let mut H : Expr := default
+0286:     let mut Hok : Bool := false
+0287:     let mut K : Expr := default
+0288:     let mut normedSpaceInst : Expr := default
+0289:     let mut Kok : Bool := false
+0290:     for decl in ← getLocalHyps do
+0291:       let decltype ← inferType decl >>= instantiateMVars
+0292:       match decltype with
+0293:       | mkApp4 (.const ``ChartedSpace _) H' _ M _ =>
+0294:         if M == e then
+0295:           H := H'
+0296:           trace[MDiffElab] m!"H is: {H}"
+0297:           Hok := true
+0298:       | mkApp4 (.const ``NormedSpace _) K' E _ _ =>
+0299:         if E == e then
+0300:           K := K'
+0301:           trace[MDiffElab] m!"Field is: {K}"
+0302:           normedSpaceInst := decl
+0303:           Kok := true
+0304:       | _ => pure ()
+0305:       if Hok || Kok then break
+0306:     if Kok then
+0307:       let eT : Term ← PrettyPrinter.delab e
+0308:       let eK : Term ← PrettyPrinter.delab K
+0309:       let iTerm : Term ← ``(𝓘($eK, $eT))
+0310:       let I ← Term.elabTerm iTerm none
+0311:       trace[MDiffElab] m!"Found model: {I}"
+0312:       return I
+0313:       -- let uK ← K.getUniverse
+0314:       -- let normedFieldK ← synthInstance (.app (.const ``NontriviallyNormedField [uK]) K)
+0315:       -- trace[MDiffElab] m!"NontriviallyNormedField instance is: {normedFieldK}"
+0316:       -- let ue ← e.getUniverse
+0317:       -- let normedGroupE ← synthInstance (.app (.const ``NormedAddCommGroup  [ue]) e)
+0318:       -- trace[MDiffElab] m!"NormedAddCommGroup  instance is: {normedGroupE}"
+0319:       -- return mkAppN (.const `modelWithCornersSelf [uK, ue])
+0320:       --   #[K, normedFieldK, e, normedGroupE, normedSpaceInst]
+0321:     else if Hok then
+0322:       for decl in ← getLocalHyps do
+0323:         let decltype ← inferType decl >>= instantiateMVars
+0324:         match decltype with
+0325:         | mkApp7 (.const ``ModelWithCorners  _) _ _ _ _ _ H' _ =>
+0326:           if H' == H then
+0327:             trace[MDiffElab] m!"Found model: {decl}"
+0328:             return decl
+0329:         | _ => pure ()
+0330:       -- throwError m!"Couldn’t find models with corners with H = {H}"
+0331:     else
+0332:       trace[MDiffElab] m!"Hoping {e} is a normed field"
+0333:       let eT : Term ← PrettyPrinter.delab e
+0334:       let iTerm : Term ← `(𝓘($eT, $eT))
+0335:       let I ← Term.elabTerm iTerm none
+0336:       trace[MDiffElab] m!"Found model: {I}"
+0337:       return I
+0338: 
+0339:     throwError "Couldn’t find models with corners"
+0340: 
+0341: /-- `MDiffAt[s] f x` elaborates to `MDifferentiableWithinAt I J f s x`,
+0342: trying to determine `I` and `J` from the local context.
+0343: The argument x can be omitted. -/
+0344: elab:max "MDiffAt[" s:term:arg "]" f:term:arg : term => do
+0345:   let es ← Term.elabTerm s none
+0346:   let ef ← Term.elabTerm f none
+0347:   let etype ← inferType ef >>= instantiateMVars
+0348:   let _estype ← inferType ef >>= instantiateMVars
+0349:   match etype with
+0350:   | .forallE _ src tgt _ =>
+0351:     let srcI ← find_model src
+0352:     let tgtI ← find_model tgt (src, srcI)
+0353:     -- TODO: check that `estype` and src are compatible/the same!
+0354:     return ← mkAppM ``MDifferentiableWithinAt #[srcI, tgtI, ef, es]
+0355:   | _ => throwError m!"Term {ef} is not a function."
+0356: 
+0357: /-- `MDiffAt f x` elaborates to `MDifferentiableAt I J f x`,
+0358: trying to determine `I` and `J` from the local context.
+0359: The argument `x` can be omitted. -/
+0360: elab:max "MDiffAt" t:term:arg : term => do
+0361:   let e ← Term.elabTerm t none
+0362:   let etype ← inferType e >>= instantiateMVars
+0363:   match etype with
+0364:   | .forallE _ src tgt _ =>
+0365:     let srcI ← find_model src
+0366:     let tgtI ← find_model tgt (src, srcI)
+0367:     return ← mkAppM ``MDifferentiableAt #[srcI, tgtI, e]
+0368:   | _ => throwError m!"Term {e} is not a function."
+0369: 
+0370: /-- `MDiff[s] f` elaborates to `MDifferentiableOn I J f`,
+0371: trying to determine `I` and `J` from the local context. -/
+0372: elab:max "MDiff[" s:term:arg "]" t:term:arg : term => do
+0373:   let es ← Term.elabTerm s none
+0374:   let et ← Term.elabTerm t none
+0375:   let _estype ← inferType es >>= instantiateMVars
+0376:   let etype ← inferType et >>= instantiateMVars
+0377:   match etype with
+0378:   | .forallE _ src tgt _ =>
+0379:     let srcI ← find_model src
+0380:     let tgtI ← find_model tgt (src, srcI)
+0381:     -- TODO: check that `estype` and src are compatible/the same!
+0382:     return ← mkAppM ``MDifferentiableOn #[srcI, tgtI, et, es]
+0383:   | _ => throwError m!"Term {et} is not a function."
+0384: 
+0385: /-- `MDiff f` elaborates to `MDifferentiable I J f`,
+0386: trying to determine `I` and `J` from the local context. -/
+0387: elab:max "MDiff" t:term:arg : term => do
+0388:   let e ← Term.elabTerm t none
+0389:   let etype ← inferType e >>= instantiateMVars
+0390:   match etype with
+0391:   | .forallE _ src tgt _ =>
+0392:     let srcI ← find_model src
+0393:     let tgtI ← find_model tgt (src, srcI)
+0394:     return ← mkAppM ``MDifferentiable #[srcI, tgtI, e]
+0395:   | _ => throwError m!"Term {e} is not a function."
+0396: 
+0397: -- TODO: say something about the expected type of `n` being in ℕ or WithTop ℕ∞!
+0398: /-- `CMDiffAt[s] n f x` elaborates to `ContMDiffWithinAt I J n f s x`,
+0399: trying to determine `I` and `J` from the local context.
+0400: The argument `x` can be omitted. -/
+0401: elab:max "CMDiffAt[" s:term:arg "]" nt:term:arg f:term:arg : term => do
+0402:   let es ← Term.elabTerm s none
+0403:   let ef ← Term.elabTerm f none
+0404:   let wtn ← Term.elabTerm (← `(WithTop ℕ∞)) none
+0405:   let ne ← Term.elabTerm nt wtn
+0406:   let _estype ← inferType es >>= instantiateMVars
+0407:   let eftype ← inferType ef >>= instantiateMVars
+0408:   match eftype with
+0409:   | .forallE _ src tgt _ =>
+0410:     let srcI ← find_model src
+0411:     let tgtI ← find_model tgt (src, srcI)
+0412:     -- TODO: check `estype` and src are compatible
+0413:     return ← mkAppM ``ContMDiffWithinAt #[srcI, tgtI, ne, ef, es]
+0414:   | _ => throwError m!"Term {ef} is not a function."
+0415: 
+0416: /-- `CMDiffAt n f x` elaborates to `ContMDiffAt I J n f x`
+0417: trying to determine `I` and `J` from the local context.
+0418: The argument `x` can be omitted. -/
+0419: elab:max "CMDiffAt" nt:term:arg t:term:arg : term => do
+0420:   let e ← Term.elabTerm t none
+0421:   let wtn ← Term.elabTerm (← ``(WithTop ℕ∞)) none
+0422:   let ne ← Term.elabTermEnsuringType nt wtn
+0423:   let etype ← inferType e >>= instantiateMVars
+0424:   match etype with
+0425:   | .forallE _ src tgt _ =>
+0426:     let srcI ← find_model src
+0427:     let tgtI ← find_model tgt (src, srcI)
+0428:     return ← mkAppM ``ContMDiffAt #[srcI, tgtI, ne, e]
+0429:   | _ => throwError m!"Term {e} is not a function."
+0430: 
+0431: /-- `CMDiff[s] n f` elaborates to `ContMDiffOn I J n f s`,
+0432: trying to determine `I` and `J` from the local context. -/
+0433: elab:max "CMDiff[" s:term:arg "]" nt:term:arg f:term:arg : term => do
+0434:   let es ← Term.elabTerm s none
+0435:   let ef ← Term.elabTerm f none
+0436:   let wtn ← Term.elabTerm (← ``(WithTop ℕ∞)) none
+0437:   let ne ← Term.elabTermEnsuringType nt wtn
+0438:   let _estype ← inferType es >>= instantiateMVars
+0439:   let eftype ← inferType ef >>= instantiateMVars
+0440:   match eftype with
+0441:   | .forallE _ src tgt _ =>
+0442:     let srcI ← find_model src
+0443:     let tgtI ← find_model tgt (src, srcI)
+0444:     -- TODO: check `estype` and src are compatible
+0445:     return ← mkAppM ``ContMDiffOn #[srcI, tgtI, ne, ef, es]
+0446:   | _ => throwError m!"Term {ef} is not a function."
+0447: 
+0448: /-- `CMDiff n f` elaborates to `ContMDiff I J n f`,
+0449: trying to determine `I` and `J` from the local context. -/
+0450: elab:max "CMDiff" nt:term:arg f:term:arg : term => do
+0451:   let e ← Term.elabTerm f none
+0452:   let wtn ← Term.elabTerm (← `(WithTop ℕ∞)) none
+0453:   let ne ← Term.elabTerm nt wtn
+0454:   let etype ← inferType e >>= instantiateMVars
+0455:   match etype with
+0456:   | .forallE _ src tgt _ =>
+0457:     let srcI ← find_model src
+0458:     let tgtI ← find_model tgt (src, srcI)
+0459:     return ← mkAppM ``ContMDiff #[srcI, tgtI, ne, e]
+0460:   | _ => throwError m!"Term {e} is not a function."
+0461: 
+0462: /-- `mfderiv[u] f x` elaborates to `mfderivWithin I J f x`,
+0463: trying to determine `I` and `J` from the local context. -/
+0464: elab:max "mfderiv[" s:term:arg "]" t:term:arg : term => do
+0465:   let es ← Term.elabTerm s none
+0466:   let e ← Term.elabTerm t none
+0467:   let etype ← inferType e >>= instantiateMVars
+0468:   let _estype ← inferType es >>= instantiateMVars
+0469:   match etype with
+0470:   | .forallE _ src tgt _ =>
+0471:     let srcI ← find_model src
+0472:     let tgtI ← find_model tgt (src, srcI)
+0473:     -- TODO: check `estype` and src are compatible
+0474:     return ← mkAppM ``mfderivWithin #[srcI, tgtI, e, es]
+0475:   | _ => throwError m!"Term {e} is not a function."
+0476: 
+0477: /-- `mfderiv f x` elaborates to `mfderiv I J f x`,
+0478: trying to determine `I` and `J` from the local context. -/
+0479: elab:max "mfderiv%" t:term:arg : term => do
+0480:   let e ← Term.elabTerm t none
+0481:   let etype ← inferType e >>= instantiateMVars
+0482:   match etype with
+0483:   | .forallE _ src tgt _ =>
+0484:     let srcI ← find_model src
+0485:     let tgtI ← find_model tgt (src, srcI)
+0486:     return ← mkAppM `mfderiv #[srcI, tgtI, e]
+0487:   | _ => throwError m!"Term {e} is not a function."
+0488: 
+0489: end Manifold
+0490: diff --git a/Mathlib/Geometry/Manifold/Traces.lean b/Mathlib/Geometry/Manifold/Traces.lean
+0496: /-
+0497: Copyright (c) 2025 Patrick Massot. All rights reserved.
+0498: Released under Apache 2.0 license as described in the file LICENSE.
+0499: Authors: Patrick Massot, Michael Rothgang
+0500: -/
+0501: import Lean.Util.Trace
+0502: 
+0503: /-!
+0504: # Trace classes for differential geometry elaborators
+0505: TODO: add a more complete doc-string
+0506: -/
+0507: open Lean
+0508: 
+0509: initialize registerTraceClass `TotalSpaceMk
+0510: initialize registerTraceClass `MDiffElab
+0511: diff --git a/Mathlib/Geometry/Manifold/VectorBundle/GramSchmidtOrtho.lean b/Mathlib/Geometry/Manifold/VectorBundle/GramSchmidtOrtho.lean
+0517: /-
+0518: Copyright (c) 2025 Michael Rothgang. All rights reserved.
+0519: Released under Apache 2.0 license as described in the file LICENSE.
+0520: Authors: Patrick Massot, Michael Rothgang
+0521: -/
+0522: import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+0523: import Mathlib.Analysis.SpecialFunctions.Sqrt
+0524: import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+0525: import Mathlib.Geometry.Manifold.VectorBundle.SmoothSection
+0526: import Mathlib.Geometry.Manifold.Elaborators
+0527: 
+0528: /-!
+0529: # Gram-Schmidt orthonormalization on sections of Riemannian vector bundles
+0530: 
+0531: In this file, we provide a version of the Gram-Schmidt orthonormalization procedure
+0532: for sections of Riemannian vector bundles: this produces a system of sections which are orthogonal
+0533: with respect to the bundle metric. If the initial sections were linearly independent (resp.
+0534: formed a basis) at the point, so do the normalized sections.
+0535: 
+0536: If the bundle metric is `C^k`, then the procedure preserves regularity of sections:
+0537: if all sections are `C^k`, so are their normalized versions.
+0538: 
+0539: This will be used in `OrthonormalFrame.lean` to convert a local frame to a local orthonormal frame.
+0540: 
+0541: ## Tags
+0542: vector bundle, bundle metric, orthonormal frame, Gram-Schmidt
+0543: 
+0544: -/
+0545: 
+0546: open Manifold Bundle Module
+0547: open scoped ContDiff Topology
+0548: 
+0549: -- Let `E` be a topological vector bundle over a topological space `B`,
+0550: -- with a continuous Riemannian structure.
+0551: variable {B F : Type*} [TopologicalSpace B]
+0552:   [NormedAddCommGroup F] [NormedSpace ℝ F]
+0553:   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
+0554:   [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] [VectorBundle ℝ F E]
+0555:   [IsContinuousRiemannianBundle F E]
+0556: 
+0557: variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι] [WellFoundedLT ι]
+0558: 
+0559: local notation "⟪" x ", " y "⟫" => inner ℝ x y
+0560: 
+0561: open Finset Submodule
+0562: 
+0563: namespace VectorBundle
+0564: 
+0565: /-- The Gram-Schmidt process takes a set of sections as input
+0566: and outputs a set of sections which are point-wise orthogonal and have the same span.
+0567: Basically, we apply the Gram-Schmidt algorithm point-wise. -/
+0568: noncomputable def gramSchmidt (s : ι → (x : B) → E x) (n : ι) : (x : B) → E x :=
+0569:   fun x ↦ InnerProductSpace.gramSchmidt ℝ (s · x) n
+0570: 
+0571: -- Let `s i` be a collection of sections in `E`, indexed by `ι`.
+0572: variable {s : ι → (x : B) → E x}
+0573: 
+0574: omit [TopologicalSpace B]
+0575: 
+0576: /-- This lemma uses `∑ i in` instead of `∑ i :`. -/
+0577: theorem gramSchmidt_def (s : ι → (x : B) → E x) (n : ι) (x) :
+0578:     gramSchmidt s n x =
+0579:       s n x - ∑ i ∈ Iio n, (ℝ ∙ gramSchmidt s i x).starProjection (s n x) := by
+0580:   rw [gramSchmidt, InnerProductSpace.gramSchmidt_def]
+0581:   congr
+0582: 
+0583: theorem gramSchmidt_def' (s : ι → (x : B) → E x) (n : ι) (x) :
+0584:     s n x = gramSchmidt s n x +
+0585:       ∑ i ∈ Iio n, (ℝ ∙ gramSchmidt s i x).starProjection (s n x) := by
+0586:   rw [gramSchmidt_def, sub_add_cancel]
+0587: 
+0588: theorem gramSchmidt_def'' (s : ι → (x : B) → E x) (n : ι) (x) :
+0589:     s n x = gramSchmidt s n x + ∑ i ∈ Iio n,
+0590:       (⟪gramSchmidt s i x, s n x⟫ / (‖gramSchmidt s i x‖) ^ 2) • gramSchmidt s i x :=
+0591:   InnerProductSpace.gramSchmidt_def'' ℝ (s · x) n
+0592: 
+0593: @[simp]
+0594: lemma gramSchmidt_apply (s : ι → (x : B) → E x) (n : ι) (x) :
+0595:     gramSchmidt s n x = InnerProductSpace.gramSchmidt ℝ (s · x) n := rfl
+0596: 
+0597: @[simp]
+0598: theorem gramSchmidt_bot {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [OrderBot ι]
+0599:     [WellFoundedLT ι] (s : ι → (x : B) → E x) : gramSchmidt s ⊥ = s ⊥ := by
+0600:   ext x
+0601:   apply InnerProductSpace.gramSchmidt_bot
+0602: 
+0603: @[simp]
+0604: theorem gramSchmidt_zero (n : ι) : gramSchmidt (0 : ι → (x : B) → E x) n = 0 := by
+0605:   ext x
+0606:   simpa using InnerProductSpace.gramSchmidt_zero ..
+0607: 
+0608: /-- **Gram-Schmidt Orthogonalisation**: `gramSchmidt` produces a point-wise orthogonal system
+0609: of sections. -/
+0610: theorem gramSchmidt_orthogonal (s : ι → (x : B) → E x) {a b : ι} (h₀ : a ≠ b) (x) :
+0611:     ⟪gramSchmidt s a x, gramSchmidt s b x⟫ = 0 :=
+0612:   InnerProductSpace.gramSchmidt_orthogonal _ _ h₀
+0613: 
+0614: /-- This is another version of `gramSchmidt_orthogonal` using `Pairwise` instead. -/
+0615: theorem gramSchmidt_pairwise_orthogonal (s : ι → (x : B) → E x) (x) :
+0616:     Pairwise fun a b ↦ ⟪gramSchmidt s a x, gramSchmidt s b x⟫ = 0 :=
+0617:   fun _ _ h ↦ gramSchmidt_orthogonal s h _
+0618: 
+0619: theorem gramSchmidt_inv_triangular (s : ι → (x : B) → E x) {i j : ι} (hij : i < j) (x) :
+0620:     ⟪gramSchmidt s j x, s i x⟫ = 0 :=
+0621:   InnerProductSpace.gramSchmidt_inv_triangular _ _ hij
+0622: 
+0623: open Set
+0624: 
+0625: theorem mem_span_gramSchmidt (s : ι → (x : B) → E x) {i j : ι} (hij : i ≤ j) (x) :
+0626:     s i x ∈ span ℝ ((gramSchmidt s · x) '' Set.Iic j) :=
+0627:   InnerProductSpace.mem_span_gramSchmidt _ _ hij
+0628: 
+0629: theorem gramSchmidt_mem_span (s : ι → (x : B) → E x) (x) :
+0630:     ∀ {j i}, i ≤ j → gramSchmidt s i x ∈ span ℝ ((s · x) '' Set.Iic j) :=
+0631:   InnerProductSpace.gramSchmidt_mem_span _ _
+0632: 
+0633: theorem span_gramSchmidt_Iic (s : ι → (x : B) → E x) (c : ι) (x) :
+0634:     span ℝ ((gramSchmidt s · x) '' Set.Iic c) = span ℝ ((s · x) '' Set.Iic c) :=
+0635:   InnerProductSpace.span_gramSchmidt_Iic ..
+0636: 
+0637: theorem span_gramSchmidt_Iio (s : ι → (x : B) → E x) (c : ι) (x) :
+0638:     span ℝ ((gramSchmidt s · x) '' Set.Iio c) = span ℝ ((s · x) '' Set.Iio c) :=
+0639:   InnerProductSpace.span_gramSchmidt_Iio _ _ _
+0640: 
+0641: /-- `gramSchmidt` preserves the point-wise span of sections. -/
+0642: theorem span_gramSchmidt (s : ι → (x : B) → E x) (x) :
+0643:     span ℝ (range (gramSchmidt s · x)) = span ℝ (range (s · x)) :=
+0644:   InnerProductSpace.span_gramSchmidt ℝ (s · x)
+0645: 
+0646: variable {x : B}
+0647: 
+0648: /-- If the section values `s i x` are orthogonal, `gramSchmidt` yields the same values at `x`. -/
+0649: theorem gramSchmidt_of_orthogonal (hs : Pairwise fun i j ↦ ⟪s i x, s j x⟫ = 0) :
+0650:     ∀ i₀, gramSchmidt s i₀ x = s i₀ x := by
+0651:   simp_rw [gramSchmidt]
+0652:   exact fun i ↦ congrFun (InnerProductSpace.gramSchmidt_of_orthogonal ℝ hs) i
+0653: 
+0654: theorem gramSchmidt_ne_zero_coe (n : ι)
+0655:     (h₀ : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic n → ι))) : gramSchmidt s n x ≠ 0 :=
+0656:   InnerProductSpace.gramSchmidt_ne_zero_coe _ h₀
+0657: 
+0658: /-- If the input sections of `gramSchmidt` are point-wise linearly independent,
+0659: the resulting sections are non-zero. -/
+0660: theorem gramSchmidt_ne_zero (s : ι → (x : B) → E x) (n : ι) (h₀ : LinearIndependent ℝ (s · x)) :
+0661:     gramSchmidt s n x ≠ 0 :=
+0662:   InnerProductSpace.gramSchmidt_ne_zero _ h₀
+0663: 
+0664: -- For technical reasons, no version of `gramSchmidt_triangular` is provided so far:
+0665: -- it would expect a `Basis` (of vectors in `E x`) as input, whereas we would want a hypothesis
+0666: -- "the section values `s i x` form a basis" instead.
+0667: 
+0668: /-- `gramSchmidt` produces point-wise linearly independent sections when given linearly
+0669: independent sections. -/
+0670: theorem gramSchmidt_linearIndependent (h₀ : LinearIndependent ℝ (s · x)) :
+0671:     LinearIndependent ℝ (gramSchmidt s · x) :=
+0672:   InnerProductSpace.gramSchmidt_linearIndependent h₀
+0673: 
+0674: /-- When the sections `s` form a basis at `x`, so do the sections `gramSchmidt s`. -/
+0675: noncomputable def gramSchmidtBasis (hs : LinearIndependent ℝ (s · x))
+0676:     (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0677:     Basis ι ℝ (E x) :=
+0678:   Basis.mk (gramSchmidt_linearIndependent hs)
+0679:     ((span_gramSchmidt s x).trans (eq_top_iff'.mpr fun _ ↦ hs' trivial)).ge
+0680: 
+0681: theorem coe_gramSchmidtBasis (hs : LinearIndependent ℝ (s · x))
+0682:     (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0683:     (gramSchmidtBasis hs hs') = (gramSchmidt s · x) :=
+0684:   Basis.coe_mk _ _
+0685: 
+0686: noncomputable def gramSchmidtNormed
+0687:     (s : ι → (x : B) → E x) (n : ι) : (x : B) → E x := fun x ↦
+0688:   InnerProductSpace.gramSchmidtNormed ℝ (s · x) n
+0689: 
+0690: lemma gramSchmidtNormed_coe {n : ι} :
+0691:     gramSchmidtNormed s n x = ‖gramSchmidt s n x‖⁻¹ • gramSchmidt s n x := by
+0692:   simp [gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed]
+0693: 
+0694: theorem gramSchmidtNormed_unit_length_coe {n : ι}
+0695:     (h₀ : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic n → ι))) :
+0696:     ‖gramSchmidtNormed s n x‖ = 1 :=
+0697:   InnerProductSpace.gramSchmidtNormed_unit_length_coe h₀
+0698: 
+0699: theorem gramSchmidtNormed_unit_length {n : ι} (h₀ : LinearIndependent ℝ (s · x)) :
+0700:     ‖gramSchmidtNormed s n x‖ = 1 :=
+0701:   InnerProductSpace.gramSchmidtNormed_unit_length h₀
+0702: 
+0703: theorem gramSchmidtNormed_unit_length' {n : ι} (hn : gramSchmidtNormed s n x ≠ 0) :
+0704:     ‖gramSchmidtNormed s n x‖ = 1 :=
+0705:   InnerProductSpace.gramSchmidtNormed_unit_length' hn
+0706: 
+0707: /-- **Gram-Schmidt Orthonormalization**: `gramSchmidtNormed` applied to a point-wise linearly
+0708: independent set of sections produces a point-wise orthornormal system of sections. -/
+0709: theorem gramSchmidtNormed_orthonormal (h₀ : LinearIndependent ℝ (s · x)) :
+0710:     Orthonormal ℝ (gramSchmidtNormed s · x) :=
+0711:   InnerProductSpace.gramSchmidtNormed_orthonormal h₀
+0712: 
+0713: /-- **Gram-Schmidt Orthonormalization**: `gramSchmidtNormed` produces a point-wise orthornormal
+0714: system of sections after removing the sections which become zero in the process. -/
+0715: theorem gramSchmidtNormed_orthonormal' (s : ι → (x : B) → E x) (x) :
+0716:     Orthonormal ℝ fun i : { i | gramSchmidtNormed s i x ≠ 0 } => gramSchmidtNormed s i x :=
+0717:   InnerProductSpace.gramSchmidtNormed_orthonormal' _
+0718: 
+0719: theorem span_gramSchmidtNormed (s : ι → (x : B) → E x) (t : Set ι) :
+0720:     span ℝ ((gramSchmidtNormed s · x) '' t) = span ℝ ((gramSchmidt s · x) '' t) :=
+0721:   InnerProductSpace.span_gramSchmidtNormed (s · x) t
+0722: 
+0723: theorem span_gramSchmidtNormed_range (s : ι → (x : B) → E x) :
+0724:     span ℝ (range (gramSchmidtNormed s · x)) = span ℝ (range (gramSchmidt s · x)) := by
+0725:   simpa only [image_univ.symm] using span_gramSchmidtNormed ..
+0726: 
+0727: /-- `gramSchmidtNormed` applied to linearly independent sections at a point `x` produces
+0728: sections which are linearly independent at `x`. -/
+0729: theorem gramSchmidtNormed_linearIndependent (h₀ : LinearIndependent ℝ (s · x)) :
+0730:     LinearIndependent ℝ (gramSchmidtNormed s · x) := by
+0731:   simp [gramSchmidtNormed, InnerProductSpace.gramSchmidtNormed_linearIndependent h₀]
+0732: 
+0733: lemma gramSchmidtNormed_apply_of_orthogonal (hs : Pairwise (⟪s · x, s · x⟫ = 0)) {i : ι} :
+0734:     gramSchmidtNormed s i x = ‖s i x‖⁻¹ • s i x := by
+0735:   simp_rw [gramSchmidtNormed_coe, gramSchmidt_of_orthogonal hs i]
+0736: 
+0737: /-- If the section values `s i x` are orthonormal, applying `gramSchmidtNormed` yields the same
+0738: values at `x`. -/
+0739: lemma gramSchmidtNormed_apply_of_orthonormal (hs : Orthonormal ℝ (s · x)) {i : ι} :
+0740:     gramSchmidtNormed s i x = s i x := by
+0741:   simp [gramSchmidtNormed_apply_of_orthogonal hs.2, hs.1 i]
+0742: 
+0743: /-- When the sections `s` form a basis at `x`, so do the sections `gramSchmidtNormed s`.
+0744: 
+0745: Note that `gramSchmidtOrthonormalBasis` proves a strictly stronger statement. -/
+0746: noncomputable def gramSchmidtNormedBasis (hs : LinearIndependent ℝ (s · x))
+0747:     (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0748:     Basis ι ℝ (E x) :=
+0749:   Basis.mk (v := fun i ↦ gramSchmidtNormed s i x) (gramSchmidtNormed_linearIndependent hs)
+0750:     (by rw [span_gramSchmidtNormed_range s, span_gramSchmidt s x]; exact hs')
+0751: 
+0752: @[simp]
+0753: theorem coe_gramSchmidtNormedBasis (hs : LinearIndependent ℝ (s · x))
+0754:     (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0755:     (gramSchmidtNormedBasis hs hs' : ι → E x) = (gramSchmidtNormed s · x) :=
+0756:   Basis.coe_mk _ _
+0757: 
+0758: /-- If the sections `s` form a basis at `x`, the resulting sections form an orthonormal basis
+0759: at `x`.
+0760: 
+0761: We intentionally choose a different design from `InnerProductSpace.gramSchmidtOrthonormalBasis`,
+0762: as this is more convenient to work with in the application to local frames:
+0763: in this case, we know the sections form a basis, so linear independence and generating conditions
+0764: are easy to apply. Having to prove something about the cardinality of the indexing set would
+0765: be more tedious.
+0766: As we always obtain a basis, we need not consider the case of some resulting vector being zero.
+0767: -/
+0768: noncomputable def gramSchmidtOrthonormalBasis [Fintype ι]
+0769:     (hs : LinearIndependent ℝ (s · x)) (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0770:     OrthonormalBasis ι ℝ (E x) := by
+0771:   apply (gramSchmidtNormedBasis hs hs').toOrthonormalBasis
+0772:   simp [gramSchmidtNormed_orthonormal hs]
+0773: 
+0774: @[simp]
+0775: theorem gramSchmidtOrthonormalBasis_coe [Fintype ι] (hs : LinearIndependent ℝ (s · x))
+0776:     (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0777:     gramSchmidtOrthonormalBasis hs hs' = (gramSchmidtNormed s · x) := by
+0778:   simp [gramSchmidtOrthonormalBasis]
+0779: 
+0780: theorem gramSchmidtOrthonormalBasis_apply_of_orthonormal [Fintype ι]
+0781:     (hs : Orthonormal ℝ (s · x)) (hs' : ⊤ ≤ span ℝ (Set.range (s · x))) :
+0782:     (gramSchmidtOrthonormalBasis hs.linearIndependent hs') = (s · x) := by
+0783:   simp [gramSchmidtNormed_apply_of_orthonormal hs]
+0784: 
+0785: end VectorBundle
+0786: 
+0787: /-! The Gram-Schmidt process preserves continuity of sections -/
+0788: section continuity
+0789: 
+0790: -- TODO: need continuity analogues of ContMDiff.{smul_section,sub_section}
+0791: 
+0792: section helper
+0793: 
+0794: variable {s t : (x : B) → E x} {u : Set B} {x : B}
+0795: 
+0796: -- TODO: give a much better name!
+0797: lemma continuousWithinAt_aux
+0798:     (hs : ContinuousWithinAt (T% s) u x) (ht : ContinuousWithinAt (T% t) u x) (hs' : s x ≠ 0) :
+0799:     ContinuousWithinAt (fun x ↦ ⟪s x, t x⟫ / (‖s x‖ ^ 2)) u x := by
+0800:   have := (hs.inner_bundle ht).smul ((hs.inner_bundle hs).inv₀ (inner_self_ne_zero.mpr hs'))
+0801:   apply this.congr
+0802:   · intro y hy
+0803:     congr
+0804:     simp [inner_self_eq_norm_sq_to_K]
+0805:   · congr
+0806:     rw [← real_inner_self_eq_norm_sq]
+0807: 
+0808: lemma continuousAt_aux (hs : ContinuousAt (T% s) x) (ht : ContinuousAt (T% t) x) (hs' : s x ≠ 0) :
+0809:     ContinuousAt (fun x ↦ ⟪s x, t x⟫ / (‖s x‖ ^ 2)) x := by
+0810:   rw [← continuousWithinAt_univ] at hs ht ⊢
+0811:   exact continuousWithinAt_aux hs ht hs'
+0812: 
+0813: def ContinuousWithinAt.starProjection
+0814:     (hs : ContinuousWithinAt (T% s) u x) (ht : ContinuousWithinAt (T% t) u x) (hs' : s x ≠ 0) :
+0815:     -- TODO: leaving out the type ascription yields a horrible error message, add test and fix!
+0816:     letI S : (x : B) → E x := fun x ↦ (Submodule.span ℝ {s x}).orthogonalProjection (t x);
+0817:     ContinuousWithinAt (T% S) u x := by
+0818:   simp [Submodule.starProjection_singleton]
+0819:   sorry -- missing API! exact (continuousWithinAt_aux hs ht hs').smul_section hs
+0820: 
+0821: lemma continuousWithinAt_inner (hs : ContinuousWithinAt (T% s) u x) :
+0822:     ContinuousWithinAt (‖s ·‖) u x := by
+0823:   convert (Real.continuous_sqrt.continuousWithinAt).comp (hs.inner_bundle hs) (Set.mapsTo_image _ u)
+0824:   simp [← norm_eq_sqrt_real_inner]
+0825: 
+0826: end helper
+0827: 
+0828: variable {s : ι → (x : B) → E x} {u : Set B} {x : B} {i : ι}
+0829: 
+0830: attribute [local instance] IsWellOrder.toHasWellFounded
+0831: 
+0832: lemma gramSchmidt_continuousWithinAt (hs : ∀ i, ContinuousWithinAt (T% (s i)) u x)
+0833:     {i : ι} (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0834:     ContinuousWithinAt (T% (VectorBundle.gramSchmidt s i)) u x := by
+0835:   sorry /- simp_rw [VectorBundle.gramSchmidt_def]
+0836:   apply (hs i).sub_section
+0837:   apply ContMDiffWithinAt.sum_section
+0838:   intro i' hi'
+0839:   let aux : { x // x ∈ Set.Iic i' } → { x // x ∈ Set.Iic i } :=
+0840:     fun ⟨x, hx⟩ ↦ ⟨x, hx.trans (Finset.mem_Iio.mp hi').le⟩
+0841:   have : LinearIndependent ℝ ((fun x_1 ↦ s x_1 x) ∘ @Subtype.val ι fun x ↦ x ∈ Set.Iic i') := by
+0842:     apply hs'.comp aux
+0843:     intro ⟨x, hx⟩ ⟨x', hx'⟩ h
+0844:     simp_all only [Subtype.mk.injEq, aux]
+0845:   apply ContMDiffWithinAt.orthogonalProjection (gramSchmidt_contMDiffWithinAt hs this) (hs i)
+0846:   apply VectorBundle.gramSchmidt_ne_zero_coe _ this -/
+0847: -- termination_by i
+0848: -- decreasing_by exact (LocallyFiniteOrderBot.finset_mem_Iio i i').mp hi'
+0849: 
+0850: lemma gramSchmidt_continuousAt (hs : ∀ i, ContinuousAt (T% (s i)) x)
+0851:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0852:     ContinuousAt (T% (VectorBundle.gramSchmidt s i)) x := by
+0853:   simp_rw [← continuousWithinAt_univ] at hs ⊢
+0854:   exact gramSchmidt_continuousWithinAt (fun i ↦ hs i) hs'
+0855: 
+0856: lemma gramSchmidt_continuousOn (hs : ∀ i, ContinuousOn (T% (s i)) u)
+0857:     (hs' : ∀ x ∈ u, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0858:     ContinuousOn (T% (VectorBundle.gramSchmidt s i)) u :=
+0859:   fun x hx ↦ gramSchmidt_continuousWithinAt (fun i ↦ hs i x hx) (hs' _ hx)
+0860: 
+0861: lemma gramSchmidt_continuous (hs : ∀ i, Continuous (T% (s i)))
+0862:     (hs' : ∀ x, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0863:     Continuous (T% (VectorBundle.gramSchmidt s i)) := by
+0864:   simp_rw [continuous_iff_continuousAt] at hs ⊢
+0865:   exact fun x ↦ gramSchmidt_continuousAt (fun i ↦ hs i x) (hs' x)
+0866: 
+0867: lemma gramSchmidtNormed_continuousWithinAt (hs : ∀ i, ContinuousWithinAt (T% (s i)) u x)
+0868:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0869:     ContinuousWithinAt (T% (VectorBundle.gramSchmidtNormed s i)) u x := by
+0870:   have : ContinuousWithinAt (T%
+0871:       (fun x ↦ ‖VectorBundle.gramSchmidt s i x‖⁻¹ • VectorBundle.gramSchmidt s i x)) u x := by
+0872:     sorry
+0873:   --   refine ContMDiffWithinAt.smul_section ?_ (gramSchmidt_contMDiffWithinAt hs hs')
+0874:   --   refine ContMDiffWithinAt.inv₀ ?_ ?_
+0875:   --   · refine contMDiffWithinAt_inner (gramSchmidt_contMDiffWithinAt hs hs') ?_
+0876:   --     simpa using InnerProductSpace.gramSchmidt_ne_zero_coe i hs'
+0877:   --   · simpa using InnerProductSpace.gramSchmidt_ne_zero_coe i hs'
+0878:   exact this.congr (fun y hy ↦ by congr) (by congr)
+0879: 
+0880: lemma gramSchmidtNormed_continuousAt (hs : ∀ i, ContinuousAt (T% (s i)) x)
+0881:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0882:     ContinuousAt (T% (VectorBundle.gramSchmidtNormed s i)) x := by
+0883:   simp_rw [← continuousWithinAt_univ] at hs ⊢
+0884:   exact gramSchmidtNormed_continuousWithinAt (fun i ↦ hs i) hs'
+0885: 
+0886: lemma gramSchmidtNormed_continuousOn (hs : ∀ i, ContinuousOn (T% (s i)) u)
+0887:     (hs' : ∀ x ∈ u, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0888:     ContinuousOn (T% (VectorBundle.gramSchmidtNormed s i)) u :=
+0889:   fun x hx ↦ gramSchmidtNormed_continuousWithinAt (fun i ↦ hs i x hx) (hs' _ hx)
+0890: 
+0891: lemma gramSchmidtNormed_continuous (hs : ∀ i, Continuous (T% (s i)))
+0892:     (hs' : ∀ x, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0893:     Continuous (T% (VectorBundle.gramSchmidtNormed s i)) := by
+0894:   simp_rw [continuous_iff_continuousAt] at hs ⊢
+0895:   exact fun x ↦ gramSchmidtNormed_continuousAt (fun i ↦ hs i x) (hs' x)
+0896: 
+0897: end continuity
+0898: 
+0899: /-! The Gram-Schmidt process preserves smoothness of sections -/
+0900: section smoothness
+0901: 
+0902: -- Let `V` be a smooth vector bundle with a `C^n` Riemannian structure over a `C^k` manifold `B`.
+0903: variable
+0904:   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
+0905:   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {k n : WithTop ℕ∞}
+0906:   {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
+0907:   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+0908:   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
+0909:   [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] [VectorBundle ℝ F E]
+0910:   [IsManifold IB k B]
+0911:   [IsContMDiffRiemannianBundle IB n F E]
+0912: 
+0913: -- TODO: fix pretty-printing of the new differential geometry elaborators!
+0914: set_option linter.style.commandStart false
+0915: 
+0916: section helper
+0917: 
+0918: variable {s t : (x : B) → E x} {u : Set B} {x : B}
+0919: 
+0920: -- TODO: give a much better name!
+0921: lemma contMDiffWithinAt_aux
+0922:     (hs : CMDiffAt[u] n (T% s) x) (ht : CMDiffAt[u] n (T% t) x) (hs' : s x ≠ 0) :
+0923:     CMDiffAt[u] n (fun x ↦ ⟪s x, t x⟫ / (‖s x‖ ^ 2)) x := by
+0924:   have := (hs.inner_bundle ht).smul ((hs.inner_bundle hs).inv₀ (inner_self_ne_zero.mpr hs'))
+0925:   apply this.congr
+0926:   · intro y hy
+0927:     congr
+0928:     simp [inner_self_eq_norm_sq_to_K]
+0929:   · congr
+0930:     rw [← real_inner_self_eq_norm_sq]
+0931: 
+0932: lemma contMDiffAt_aux (hs : CMDiffAt n (T% s) x) (ht : CMDiffAt n (T% t) x) (hs' : s x ≠ 0) :
+0933:     CMDiffAt n (fun x ↦ ⟪s x, t x⟫ / (‖s x‖ ^ 2)) x := by
+0934:   rw [← contMDiffWithinAt_univ] at hs ht ⊢
+0935:   exact contMDiffWithinAt_aux hs ht hs'
+0936: 
+0937: def ContMDiffWithinAt.starProjection
+0938:     (hs : CMDiffAt[u] n (T% s) x) (ht : CMDiffAt[u] n (T% t) x) (hs' : s x ≠ 0) :
+0939:     -- TODO: leaving out the type ascription yields a horrible error message, add test and fix!
+0940:     letI S : (x : B) → E x := fun x ↦ (Submodule.span ℝ {s x}).starProjection (t x);
+0941:     CMDiffAt[u] n (T% S) x := by
+0942:   simp_rw [Submodule.starProjection_singleton]
+0943:   exact (contMDiffWithinAt_aux hs ht hs').smul_section hs
+0944: 
+0945: lemma contMDiffWithinAt_inner (hs : CMDiffAt[u] n (T% s) x) (hs' : s x ≠ 0) :
+0946:     CMDiffAt[u] n (‖s ·‖) x := by
+0947:   let F (x) := ⟪s x, s x⟫
+0948:   have aux : CMDiffAt[u] n (Real.sqrt ∘ F) x := by
+0949:     have h1 : CMDiffAt[(F '' u)] n (Real.sqrt) (F x) := by
+0950:       apply ContMDiffAt.contMDiffWithinAt
+0951:       rw [contMDiffAt_iff_contDiffAt]
+0952:       exact Real.contDiffAt_sqrt (by simp [F, hs'])
+0953:     exact h1.comp x (hs.inner_bundle hs) (Set.mapsTo_image _ u)
+0954:   convert aux
+0955:   simp [F, ← norm_eq_sqrt_real_inner]
+0956: 
+0957: end helper
+0958: 
+0959: variable {s : ι → (x : B) → E x} {u : Set B} {x : B} {i : ι}
+0960: 
+0961: attribute [local instance] IsWellOrder.toHasWellFounded
+0962: 
+0963: lemma gramSchmidt_contMDiffWithinAt (hs : ∀ i, CMDiffAt[u] n (T% (s i)) x)
+0964:     {i : ι} (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0965:     CMDiffAt[u] n (T% (VectorBundle.gramSchmidt s i)) x := by
+0966:   suffices CMDiffAt[u] n (T% (fun x ↦ (s i x -
+0967:       ∑ i_1 ∈ Iio i, (span ℝ {VectorBundle.gramSchmidt s i_1 x}).starProjection (s i x)))) x by
+0968:     apply ContMDiffWithinAt.congr this
+0969:     · simp_rw [VectorBundle.gramSchmidt_def s i]; intros; trivial
+0970:     · rw [VectorBundle.gramSchmidt_def s i]
+0971:   apply (hs i).sub_section
+0972:   apply ContMDiffWithinAt.sum_section
+0973:   intro i' hi'
+0974:   let aux : { x // x ∈ Set.Iic i' } → { x // x ∈ Set.Iic i } :=
+0975:     fun ⟨x, hx⟩ ↦ ⟨x, hx.trans (Finset.mem_Iio.mp hi').le⟩
+0976:   have : LinearIndependent ℝ ((fun x_1 ↦ s x_1 x) ∘ @Subtype.val ι fun x ↦ x ∈ Set.Iic i') := by
+0977:     apply hs'.comp aux
+0978:     intro ⟨x, hx⟩ ⟨x', hx'⟩ h
+0979:     simp_all only [Subtype.mk.injEq, aux]
+0980:   apply ContMDiffWithinAt.starProjection (gramSchmidt_contMDiffWithinAt hs this) (hs i)
+0981:   apply VectorBundle.gramSchmidt_ne_zero_coe _ this
+0982: termination_by i
+0983: decreasing_by exact (LocallyFiniteOrderBot.finset_mem_Iio i i').mp hi'
+0984: 
+0985: lemma gramSchmidt_contMDiffAt (hs : ∀ i, CMDiffAt n (T% (s i)) x)
+0986:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0987:     CMDiffAt n (T% (VectorBundle.gramSchmidt s i)) x :=
+0988:   contMDiffWithinAt_univ.mpr <| gramSchmidt_contMDiffWithinAt (fun i ↦ hs i) hs'
+0989: 
+0990: lemma gramSchmidt_contMDiffOn (hs : ∀ i, CMDiff[u] n (T% (s i)))
+0991:     (hs' : ∀ x ∈ u, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0992:     CMDiff[u] n (T% (VectorBundle.gramSchmidt s i)) :=
+0993:   fun x hx ↦ gramSchmidt_contMDiffWithinAt (fun i ↦ hs i x hx) (hs' _ hx)
+0994: 
+0995: lemma gramSchmidt_contMDiff (hs : ∀ i, CMDiff n (T% (s i)))
+0996:     (hs' : ∀ x, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+0997:     CMDiff n (T% (VectorBundle.gramSchmidt s i)) :=
+0998:   fun x ↦ gramSchmidt_contMDiffAt (fun i ↦ hs i x) (hs' x)
+0999: 
+1000: lemma gramSchmidtNormed_contMDiffWithinAt (hs : ∀ i, CMDiffAt[u] n (T% (s i)) x)
+1001:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+1002:     CMDiffAt[u] n (T% (VectorBundle.gramSchmidtNormed s i)) x := by
+1003:   have : CMDiffAt[u] n (T%
+1004:       (fun x ↦ ‖VectorBundle.gramSchmidt s i x‖⁻¹ • VectorBundle.gramSchmidt s i x)) x := by
+1005:     refine ContMDiffWithinAt.smul_section ?_ (gramSchmidt_contMDiffWithinAt hs hs')
+1006:     refine ContMDiffWithinAt.inv₀ ?_ ?_
+1007:     · refine contMDiffWithinAt_inner (gramSchmidt_contMDiffWithinAt hs hs') ?_
+1008:       simpa using InnerProductSpace.gramSchmidt_ne_zero_coe i hs'
+1009:     · simpa using InnerProductSpace.gramSchmidt_ne_zero_coe i hs'
+1010:   exact this.congr (fun y hy ↦ by congr) (by congr)
+1011: 
+1012: lemma gramSchmidtNormed_contMDiffAt (hs : ∀ i, CMDiffAt n (T% (s i)) x)
+1013:     (hs' : LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι)))
+1014:     : CMDiffAt n (T% (VectorBundle.gramSchmidtNormed s i)) x :=
+1015:   contMDiffWithinAt_univ.mpr <| gramSchmidtNormed_contMDiffWithinAt (fun i ↦ hs i) hs'
+1016: 
+1017: lemma gramSchmidtNormed_contMDiffOn (hs : ∀ i, CMDiff[u] n (T% (s i)))
+1018:     (hs' : ∀ x ∈ u, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+1019:     CMDiff[u] n (T% (VectorBundle.gramSchmidtNormed s i)) :=
+1020:   fun x hx ↦ gramSchmidtNormed_contMDiffWithinAt (fun i ↦ hs i x hx) (hs' _ hx)
+1021: 
+1022: lemma gramSchmidtNormed_contMDiff (hs : ∀ i, CMDiff n (T% (s i)))
+1023:     (hs' : ∀ x, LinearIndependent ℝ ((s · x) ∘ ((↑) : Set.Iic i → ι))) :
+1024:     CMDiff n (T% (VectorBundle.gramSchmidtNormed s i)) :=
+1025:   fun x ↦ gramSchmidtNormed_contMDiffAt (fun i ↦ hs i x) (hs' x)
+1026: 
+1027: end smoothness
+1028: diff --git a/scripts/noshake.json b/scripts/noshake.json
+1036:   "Mathlib.Geometry.Manifold.VectorBundle.GramSchmidtOrtho":
+1037:   ["Mathlib.Geometry.Manifold.VectorBundle.Riemannian"],

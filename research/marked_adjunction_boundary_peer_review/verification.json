@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "source": "research/marked_adjunction_boundary/MarkedAdjunctionBoundary.lean",
+  "sha256": "7e040f89b006d514d7c04e940c53707c4260f7d1b874bdf0e05eebd052415170",
+  "public_count": 13,
+  "axiom_query_count": 13,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "runs": [
+    {
+      "stage": "source",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/marked_adjunction_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/marked_adjunction_boundary/MarkedAdjunctionBoundary.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/marked_adjunction_boundary_peer_review/MarkedAdjunctionBoundary.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "stage": "axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/marked_adjunction_boundary_peer_review/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0
+    }
+  ],
+  "hash_count": 2302,
+  "hashes_unchanged": true,
+  "public_names": [
+    "quotientSet",
+    "quotientSet_eq_image_sum",
+    "cell_mem_iff",
+    "lower_mem_iff",
+    "preimage_cell",
+    "preimage_lower",
+    "preimage_quotientSet",
+    "seam_cell_mem_iff",
+    "seam_lower_mem_iff",
+    "seam_image_eq",
+    "quotientSet_inter_trace",
+    "isClosed_quotientSet",
+    "isClosed_quotientSet_iff"
+  ],
+  "fresh_independent_object": true
+}

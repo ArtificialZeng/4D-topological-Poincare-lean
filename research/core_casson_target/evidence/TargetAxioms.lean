@@ -1,0 +1,19 @@
+import CandidateTargets
+
+#print axioms Poincare4D.CoreCassonTarget.Tree
+#print axioms Poincare4D.CoreCassonTarget.NoTerminalVertices
+#print axioms Poincare4D.CoreCassonTarget.rootKinks
+#print axioms Poincare4D.CoreCassonTarget.OpenAttachingRegion
+#print axioms Poincare4D.CoreCassonTarget.rootOpenMark
+#print axioms Poincare4D.CoreCassonTarget.retainedSet
+#print axioms Poincare4D.CoreCassonTarget.CandidateCassonSpace
+#print axioms Poincare4D.CoreCassonTarget.attachingMap
+#print axioms Poincare4D.CoreCassonTarget.StandardOpenHandle
+#print axioms Poincare4D.CoreCassonTarget.standardAttachingMap
+#print axioms Poincare4D.CoreCassonTarget.CandidatePairStandard
+#print axioms Poincare4D.CoreCassonTarget.CandidateMarkedStandard
+#print axioms Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard
+#print axioms Poincare4D.CoreCassonTarget.FilledParent
+#print axioms Poincare4D.CoreCassonTarget.StandardCompactHandle
+#print axioms Poincare4D.CoreCassonTarget.CandidateFiniteCancellation
+#print axioms Poincare4D.CoreCassonTarget.raw_attachment_on_corrected_mark

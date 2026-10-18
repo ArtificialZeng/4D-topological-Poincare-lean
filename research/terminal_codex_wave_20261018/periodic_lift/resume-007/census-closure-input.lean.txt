@@ -1,0 +1,22 @@
+import AllDeclarations007
+import Lean
+
+open Lean Elab Command
+
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let targets := #[`PriorLoader007, `AllDeclarations007]
+  let mut rows : Array Json := #[]
+  for mod in targets do
+    let names := (env.constants.toList.filter fun (name, _) =>
+      match env.getModuleIdxFor? name with
+      | some idx => env.header.moduleNames[idx.toNat]! == mod
+      | none => false).map Prod.fst
+    if !names.isEmpty then throwError "Unexpected infrastructure declarations: {mod}: {names}"
+    rows := rows.push <| Json.mkObj [("module", toJson mod.toString),
+      ("declaration_count", toJson names.length), ("pass", toJson true),
+      ("selected_path", toJson (← liftIO <| findOLean mod).toString)]
+  liftIO <| IO.FS.writeFile
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-007/infrastructure-census.json"
+    ((Json.arr rows).pretty ++ "\n")
+  logInfo "Both compiled audit-infrastructure modules own zero declarations"

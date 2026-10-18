@@ -1,0 +1,13 @@
+# Actual finite push-off with exact corrected outer marking
+
+This batch constructs a global continuous normal-section family whose entire outer solid-torus boundary map equals the previously calibrated corrected marking, pointwise for all normal parameters, including zero. Every nonzero parameter has exactly 4*n distinct geometric intersections with the actual core and zero signed count in every containing physical interior chart. The main original Poincare theorem remains incomplete.
+
+The new field uses innerRadius=4*n+2 and the continuous root cutoff min(1,max(0,(outerRadius-norm z)/2)). Each old quadratic is replaced by the product of its two linearly scaled root factors. All holes and old zeros lie strictly inside the protected ball, where the cutoff is one and the complete field equals the old corrected field. Outside that ball the hole cutoff vanishes, and every scaled root has strictly smaller norm, excluding new zeros. The old zero derivative germs and their index are retained by actual neighborhood equality.
+
+On the outer circle the root cutoff is zero and each factor is z^2/9 or its conjugate. Its positive radial factor is at least one; the actual final max normalization cancels the entire positive radial product. The resulting full normal value is the fixed normal parameter times the circle phase raised to correction=(-2)*sum kink signs. This exact computation includes the empty product n=0. No boundary value, zero set, regularity or index is assumed for the reference field.
+
+FiniteMarkedPushOff.push_outerCircle and push_boundaryMap_eq_correctedMark identify the literal actual push boundary with the entire closed corrected marking. The family is jointly continuous and its zero parameter is the original core. Its signedCount_eq_zero_of_marked_boundary additionally proves zero count for any continuous bounded finite-regular normal graph with that precise marked boundary and whole-hole constancy, even when its nonzero boundary and hole parameters differ. Zero count is a conclusion, not an input.
+
+The global cutoffs are continuous; smoothness is only asserted in the proved actual intersection neighborhoods. This is not a global smooth normal immersion family or an ambient isotopy theorem. It does not prove the independent parent Kirby framing, arbitrary ambient perturbation invariance, relative Casson standardness or original 4D recognition.
+
+Reproduce the author gate with python3 research/finite_marked_section/verify.py. It freshly compiles all four complete sources in dependency order, then queries every named public declaration and records the real recursive import closure and unchanged hashes. Independent review is required before canonical integration.

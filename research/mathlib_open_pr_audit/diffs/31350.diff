@@ -1,0 +1,1157 @@
+diff --git a/Mathlib.lean b/Mathlib.lean
+index f22fd9f923b223..fb1594874658cb 100644
+--- a/Mathlib.lean
++++ b/Mathlib.lean
+@@ -3989,6 +3989,7 @@ import Mathlib.Geometry.Manifold.Algebra.Monoid
+ import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+ import Mathlib.Geometry.Manifold.Algebra.Structures
+ import Mathlib.Geometry.Manifold.Bordism
++import Mathlib.Geometry.Manifold.Bordisms
+ import Mathlib.Geometry.Manifold.BumpFunction
+ import Mathlib.Geometry.Manifold.ChartedSpace
+ import Mathlib.Geometry.Manifold.Complex
+@@ -4002,7 +4003,10 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+ import Mathlib.Geometry.Manifold.ContMDiffMap
+ import Mathlib.Geometry.Manifold.DerivationBundle
+ import Mathlib.Geometry.Manifold.Diffeomorph
++import Mathlib.Geometry.Manifold.Diffeomorph
++import Mathlib.Geometry.Manifold.Diffeomorph
+ import Mathlib.Geometry.Manifold.GroupLieAlgebra
++import Mathlib.Geometry.Manifold.HasSmoothBoundary
+ import Mathlib.Geometry.Manifold.Instances.Icc
+ import Mathlib.Geometry.Manifold.Instances.Real
+ import Mathlib.Geometry.Manifold.Instances.Sphere
+diff --git a/Mathlib/Geometry/Manifold/Bordisms.lean b/Mathlib/Geometry/Manifold/Bordisms.lean
+new file mode 100644
+index 00000000000000..3efedd426a0ecb
+--- /dev/null
++++ b/Mathlib/Geometry/Manifold/Bordisms.lean
+@@ -0,0 +1,642 @@
++/-
++Copyright (c) 2024 Michael Rothgang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Michael Rothgang
++-/
++import Mathlib.Geometry.Manifold.ContMDiff.Defs
++import Mathlib.Geometry.Manifold.Diffeomorph
++import Mathlib.Geometry.Manifold.Bordism
++import Mathlib.Geometry.Manifold.HasSmoothBoundary
++import Mathlib.Algebra.Group.MinimalAxioms
++
++/-!
++## (Unoriented) bordism theory
++
++TODO: rewrite this doc-string and merge everything with Bordism.lean
++
++This file defines the beginnings of (unoriented) bordism theory. We define singular n-manifolds,
++unoriented bordisms and the bordism groups of a topological space.
++We only sorry the proof of transitivity (as this requires the collar neighbourhood theorem,
++which is a fair amount of work from the current state of mathlib).
++
++The basic concept of bordism theory are *singular *n*-manifolds*: a singular n-manifold on a
++topological space `X` is a closed n-dimensional smooth manifold `M` together with and a continuous
++map `M → F`. (The word *singular* does not refer to singularities, but is by analogy to singular
++n-chains in the definition of singular homology.)
++
++The next key concept is the definition of (unoriented) bordisms between singular n-manifolds:
++given two singular n-manifolds `s` and `t`, a bordism between `s` and `t` is a compact smooth
++`n+1`-dimensional manifold whose boundary is (diffeomorphic to) the disjoint union of `s` and `t`,
++together with a map which restricts to the maps on `s` and `t`.
++We call `s` and `t` bordant if there exists a bordism between them: this turns out to define an
++equivalence relation. (Transitivity is the hardest part, and uses the collar neighbourhood theorem.)
++Finally, the `n`obordism group of `X` is the set of bordism classes of singular `n`-manifolds on`X`.
++
++XXX design decisions, model parameters etc.
++
++## Main definitions
++
++- **SingularNManifold**: a singular `n`-manifold on a topological space `X`, for `n ∈ ℕ`, is a pair
++  `(M, f)` of a closed `n`-dimensional smooth manifold `M` together with a continuous map `M → X`.
++  We don't assume `M` to be modelled on `ℝ^n`, but add the model topological space `H`,
++  the vector space `E` and the model with corners `I` as type parameters.
++
++- **UnorientedBordism**: TODO write more!
++
++- **uBordismClass X k I** is the type of unoriented `C^k` bordism classes on `X`,
++  modelled over the model `I`.
++
++## Main results
++
++- `SingularNManifold.map`: a map `X → Y` of topological spaces induces a map between the spaces
++  of singular n-manifolds
++- `SingularNManifold.comap`: if `(N,f)` is a singular n-manifold on `X`
++  and `φ: M → N` is continuous, the `comap` of `(N,f)` and `φ`
++  is the induced singular n-manifold `(M, f ∘ φ)` on `X`.
++- `SingularNManifold.empty`: the empty set `M`, viewed as an `n`-manifold,
++  as a singular `n`-manifold over any space `X`.
++- `SingularNManifold.toPUnit`: an `n`-dimensional manifold induces a singular `n`-manifold
++  on the one-point space.
++- `SingularNManifold.prod`: the product of a singular `n`-manifold and a singular `m`-manifold
++  on the one-point space, is a singular `n+m`-manifold on the one-point space.
++- `SingularNManifold.sum`: the disjoint union of two singular `n`-manifolds
++  is a singular `n`-manifold.
++
++- `UnorientedBordism.symm`: being bordant is symmetric (by "turning around" the bordism)
++- `UrorientedBordism.trans`: being bordant is transitive (provided the bordism has dimension one)
++  higher than the boundary components, and the collars of the manifolds fit together smoothly:
++  this result is only stated (as its proof requires the not yet formalised
++  collar neighbourhood theorem)
++
++- `UnorientedBordism.sum_self`: the direct sum of a manifold with itself is null-bordant:
++  this is only true for unoriented bordisms.
++- `UnorientedBordism.sumAssoc`: the direct sum of singular n-manifolds is associative up to bordism
++- `UnorientedBordism.sumComm`: the direct sum of singular n-manifolds is commutative up to bordism
++- `UnorientedBordism.sumEmpty`: each singular `n`-manifold
++  is bordant to itself plus the empty manifold
++- `UnorientedBordism.sum`: the direct sum of two bordisms (over the same model `J`) is a bordism
++- `UnorientedBordism.sumComm`: the direct sum of bordisms is commutative
++- `UnorientedBordism.comap_{fst,snd}`: TODO write!
++
++- `uBordismClass.sum`: addition of bordism classes --- the disjoint union on their representatives
++- `uBordismClass.instAddCommGroup`: bordism classes form an abelian group
++
++## Implementation notes
++
++To be written! Document the design decisions and why they were made.
++
++## TODO
++- for bordisms on a one-point space, define multiplication and prove the bordism ring structure
++- define relative bordism groups (generalising the previous three points)
++- prove that relative unoriented bordism groups define an extraordinary homology theory
++
++## Tags
++
++singular n-manifold, bordism, bordism group
++-/
++
++open scoped Manifold
++open Module Set
++
++suppress_compilation
++
++variable (k) in
++/-- An **unoriented bordism** between two singular `n`-manifolds `(M, f)` and `(N, g)` on `X`
++is a compact smooth `n`-manifold `W` with a continuous map `F: W → X`
++whose boundary is diffeomorphic to the disjoint union `M ⊔ N` such that `F` restricts to `f`
++resp. `g` in the obvious way.
++
++We prescribe the model with corners of the underlying manifold `W` as part of this type,
++as gluing arguments require matching models to work.
++
++We list all the relevant variables in this definition to ensure the universe variables `u` and `v`
++describing the singular manifolds at the boundary are the first ones in this definition.
++-/
++structure UnorientedBordism.{u, v} {X E H E' H' : Type*}
++    [TopologicalSpace X] [TopologicalSpace H] [TopologicalSpace H']
++    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
++    (k : WithTop ℕ∞) {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E]
++    (s : SingularManifold.{u} X k I) (t : SingularManifold.{v} X k I)
++    (J : ModelWithCorners ℝ E' H') where
++  /-- The underlying compact manifold of this unoriented bordism -/
++  W : Type (max u v) -- or: new parameter w
++  /-- The manifold `W` is a topological space. -/
++  [topologicalSpace: TopologicalSpace W]
++  [compactSpace : CompactSpace W]
++  /-- The manifold `W` is a charted space over `H'`. -/
++  [chartedSpace: ChartedSpace H' W]
++  [isManifold: IsManifold J k W]
++  /-- The presentation of the boundary `W` as a smooth manifold -/
++  -- Future: we could allow bd.M₀ to be modelled on some other model, not necessarily I:
++  -- we only care that this is fixed in the type.
++  bd: BoundaryManifoldData W J k I
++  /-- A continuous map `W → X` of the bordism into the topological space we work on -/
++  F : W → X
++  hF : Continuous F := by fun_prop
++  /-- The boundary of `W` is diffeomorphic to the disjoint union `M ⊔ M'`. -/
++  φ : Diffeomorph I I (s.M ⊕ t.M) bd.M₀ k
++  /-- `F` restricted to `M ↪ ∂W` equals `f`: this is formalised more nicely as
++  `f = F ∘ ι ∘ φ⁻¹ : M → X`, where `ι : ∂W → W` is the inclusion. -/
++  hFf : F ∘ bd.f ∘ φ ∘ Sum.inl = s.f
++  /-- `F` restricted to `N ↪ ∂W` equals `g` -/
++  hFg : F ∘ bd.f ∘ φ ∘ Sum.inr = t.f
++
++attribute [fun_prop] UnorientedBordism.hF
++
++namespace UnorientedBordism
++
++variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
++
++-- Let M and M' be smooth manifolds.
++variable {E E' E'' E''' H H' H'' H''' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
++  [NormedAddCommGroup E'''] [NormedSpace ℝ E''']
++  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H''] [TopologicalSpace H''']
++
++variable {k : WithTop ℕ∞}
++
++variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
++  {I : ModelWithCorners ℝ E H} [IsManifold I k M]
++  -- {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
++  -- /-{I' : ModelWithCorners ℝ E H}-/ [IsManifold I k M']
++  {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H M'']
++  {I'' : ModelWithCorners ℝ E H} [IsManifold I k M'']
++  [CompactSpace M] [BoundarylessManifold I M]
++  --[CompactSpace M'] [BoundarylessManifold I M']
++  [CompactSpace M''] [BoundarylessManifold I M'']
++  [CompactSpace M] [FiniteDimensional ℝ E]
++  --[CompactSpace M'] [FiniteDimensional ℝ E'] [CompactSpace M''] [FiniteDimensional ℝ E'']
++
++variable {s s' t t' u : SingularManifold X k I} {J : ModelWithCorners ℝ E' H'}
++
++instance (φ : UnorientedBordism k s t J) : TopologicalSpace φ.W := φ.topologicalSpace
++
++instance (φ : UnorientedBordism k s t J) : CompactSpace φ.W := φ.compactSpace
++
++instance (φ : UnorientedBordism k s t J) : ChartedSpace H' φ.W := φ.chartedSpace
++
++instance (φ : UnorientedBordism k s t J) : IsManifold J k φ.W := φ.isManifold
++
++/-
++/-- The bordism between two empty singular manifolds. -/
++def empty [IsEmpty M] [IsEmpty M''] : UnorientedBordism k (SingularManifold.empty X M I)
++    (SingularManifold.empty X M'' I) I where
++  -- XXX: generalise to any model J, by post-composing the boundary data
++  bd := BoundaryManifoldData.of_boundaryless M I
++  F x := (IsEmpty.false x).elim
++  hF := by
++    rw [continuous_iff_continuousAt]
++    exact fun x ↦ (IsEmpty.false x).elim
++  φ := Diffeomorph.empty
++  hFf := by ext x; exact (IsEmpty.false x).elim
++  hFg := by ext x; exact (IsEmpty.false x).elim
++-/
++
++/-- The disjoint union of two unoriented bordisms (over the same model `J`). -/
++noncomputable def sum (φ : UnorientedBordism k s t J) (ψ : UnorientedBordism k s' t' J) :
++    UnorientedBordism k (s.sum s') (t.sum t') J where
++  W := φ.W ⊕ ψ.W
++  bd := φ.bd.sum ψ.bd
++  F := Sum.elim φ.F ψ.F
++  φ := Diffeomorph.trans (Diffeomorph.sumSumSumComm I s.M k t.M s'.M t'.M).symm
++      (Diffeomorph.sumCongr φ.φ ψ.φ)
++  hFf := by
++    ext x
++    cases x with
++    | inl x =>
++      dsimp
++      change (φ.F ∘ φ.bd.f ∘ φ.φ ∘ Sum.inl) x = s.f x
++      rw [φ.hFf]
++    | inr x =>
++      dsimp
++      change (ψ.F ∘ ψ.bd.f ∘ ψ.φ ∘ Sum.inl) x = s'.f x
++      rw [ψ.hFf]
++  hFg := by
++    ext x
++    cases x with
++    | inl x =>
++      dsimp
++      change (φ.F ∘ φ.bd.f ∘ φ.φ ∘ Sum.inr) x = t.f x
++      rw [φ.hFg]
++    | inr x =>
++      dsimp
++      change (ψ.F ∘ ψ.bd.f ∘ ψ.φ ∘ Sum.inr) x = t'.f x
++      rw [ψ.hFg]
++
++/-- Suppose `W` is a bordism between `M` and `N`.
++Then a diffeomorphism `f : M'' → M` induces a bordism between `M''` and `N`. -/
++def comap_fst (φ : UnorientedBordism k s t J) (f : Diffeomorph I I M'' s.M k) :
++    UnorientedBordism k (s.comap f.continuous) t J where
++  W := φ.W
++  bd := φ.bd
++  F := φ.F
++  φ := Diffeomorph.trans (f.sumCongr (Diffeomorph.refl _ _ _)) φ.φ
++  hFf := by dsimp; rw [← φ.hFf]; congr 1
++  hFg := by dsimp; rw [← φ.hFg]; congr 1
++
++/-- Suppose `W` is a bordism between `M` and `N`.
++Then a diffeomorphism `f : N'' → N` induces a bordism between `M` and `N''`. -/
++def comap_snd (φ : UnorientedBordism k s t J) (f : Diffeomorph I I M t.M k) :
++    UnorientedBordism k s (t.comap f.continuous) J where
++  W := φ.W
++  bd := φ.bd
++  F := φ.F
++  φ := Diffeomorph.trans ((Diffeomorph.refl _ _ _).sumCongr f) φ.φ
++  hFf := by dsimp; rw [← φ.hFf]; congr 1
++  hFg := by dsimp; rw [← φ.hFg]; congr 1
++
++variable (s) in
++/-- Each singular manifold is bordant to itself. -/
++def refl : UnorientedBordism k s s (I.prod (𝓡∂ 1)) where
++  W := s.M × (Set.Icc (0 : ℝ) 1)
++  -- XXX: I'm using special boundary data modelled on I, as opposed to
++  -- BoundaryManifoldData.prod_of_boundaryless_left s.M I (BoundaryManifoldData.Icc k)
++  -- modelled on I × (∂[0,1])
++  bd := BoundaryManifoldData.prod_Icc _ k I
++  F := s.f ∘ (fun p ↦ p.1)
++  hF := s.hf.comp continuous_fst
++  φ := Diffeomorph.refl I _ k
++  hFf := by
++    simp only [BoundaryManifoldData.prod_Icc_f, Function.comp_assoc]
++    congr
++  hFg := by
++    simp only [BoundaryManifoldData.prod_Icc_f, Function.comp_assoc]
++    congr
++
++/-- Being bordant is symmetric. -/
++def symm (φ : UnorientedBordism k s t J) : UnorientedBordism k t s J where
++  W := φ.W
++  bd := φ.bd
++  F := φ.F
++  φ := (Diffeomorph.sumComm I t.M k s.M).trans φ.φ
++  hFf := by rw [← φ.hFg]; congr 1
++  hFg := by rw [← φ.hFf]; congr 1
++
++/-- Replace the first singular manifold in an unoriented bordism by an equivalent one:
++useful to fix definitional equalities. -/
++def copy_map_fst.{u, v} (φ : UnorientedBordism.{u, v} k s t J)
++    (eq : Diffeomorph I I s'.M s.M k) (h_eq : s'.f = s.f ∘ eq) :
++    UnorientedBordism.{u, v} k s' t J where
++  W := φ.W
++  bd := φ.bd
++  F := φ.F
++  φ := Diffeomorph.trans (Diffeomorph.sumCongr eq (Diffeomorph.refl I t.M k)) φ.φ
++  hFf := by dsimp; rw [h_eq, ← φ.hFf]; congr 1
++  hFg := by dsimp; rw [← φ.hFg]; congr 1
++
++/-- Replace the second singular manifold in an unoriented bordism by an equivalent one:
++useful to fix definitional equalities. -/
++def copy_map_snd.{u, v} (φ : UnorientedBordism.{u, v} k s t J)
++    (eq : Diffeomorph I I t'.M t.M k) (h_eq : t'.f = t.f ∘ eq) :
++    UnorientedBordism.{u, v} k s t' J where
++  W := φ.W
++  bd := φ.bd
++  F := φ.F
++  φ := Diffeomorph.trans (Diffeomorph.sumCongr (Diffeomorph.refl I s.M k) eq) φ.φ
++  hFf := by dsimp; rw [← φ.hFf]; congr 1
++  hFg := by dsimp; rw [h_eq, ← φ.hFg]; congr 1
++
++-- Note. The naive approach `almost` is not sufficient, as it would yield a bordism
++-- from s to `s.sum (SingularNManifold.empty X M I)`,
++-- whereas I want `s.comap (Diffeomorph.sumEmpty)`... these are not *exactly* the same.
++
++/-- Each singular manifold is bordant to itself plus the empty manifold. -/
++def sumEmpty [IsEmpty M] :
++    UnorientedBordism k (s.sum (SingularManifold.empty X M I)) s (I.prod (𝓡∂ 1)) :=
++  letI almost := (refl s).comap_fst (Diffeomorph.sumEmpty I s.M (M' := M) k)
++  almost.copy_map_fst (Diffeomorph.refl I _ k) (by
++    ext x
++    cases x with
++    | inl x => dsimp; congr
++    | inr x => exact (IsEmpty.false x).elim)
++
++/-- The direct sum of singular manifolds is commutative up to bordism. -/
++def sumComm : UnorientedBordism k (t.sum s) (s.sum t) (I.prod (𝓡∂ 1)) :=
++  letI almost := (refl (s.sum t)).comap_fst (Diffeomorph.sumComm I s.M k t.M).symm
++  almost.copy_map_fst (Diffeomorph.refl I _ k) (by
++    ext x
++    dsimp
++    -- This uses to be just `cases x <;> simp`.
++    cases x with
++    | inl x' =>-- <;> simp
++      simp
++      erw [Diffeomorph.coe_refl] -- TODO: why is the erw necessary? fix this!
++      simp
++    | inr x' =>
++      simp; erw [Diffeomorph.coe_refl]; simp)
++
++lemma foo {α β γ X : Type*} {f : α → X} {g : β → X} {h : γ → X} :
++    Sum.elim (Sum.elim f g) h = Sum.elim f (Sum.elim g h) ∘ (Equiv.sumAssoc α β γ) := by
++  aesop
++
++variable (s t u) in
++/-- The direct sum of singular manifolds is associative up to bordism. -/
++def sumAssoc : UnorientedBordism k (s.sum (t.sum u)) ((s.sum t).sum u) (I.prod (𝓡∂ 1)) := by
++  letI almost := (refl (s.sum (t.sum u))).comap_snd (Diffeomorph.sumAssoc I s.M k t.M u.M)
++  exact almost.copy_map_snd (Diffeomorph.refl I _ k) (by
++    simpa only [mfld_simps, CompTriple.comp_eq] using foo)
++
++variable (s) in
++/-- The direct sum of a manifold with itself is null-bordant. -/
++def sum_self [IsEmpty M] :
++    UnorientedBordism k (s.sum s) (SingularManifold.empty X M I) (I.prod (𝓡∂ 1)) where
++  -- This is the same manifold as for `refl`, but with a different map.
++  W := s.M × (Set.Icc (0 : ℝ) 1)
++  -- XXX: I'm using special boundary data modelled on I, as opposed to
++  -- BoundaryManifoldData.prod_of_boundaryless_left s.M I (BoundaryManifoldData.Icc k)
++  -- modelled on I × (∂[0,1])
++  bd := BoundaryManifoldData.prod_Icc _ k I
++  F := s.f ∘ (fun p ↦ p.1)
++  hF := s.hf.comp continuous_fst
++  φ := Diffeomorph.sumEmpty I _ k
++  hFf := by
++    ext x
++    cases x <;> simp
++  hFg := by
++    ext x
++    apply (IsEmpty.false x).elim
++
++/-- Mapping a bordism between `M` and `N` on `X` under a continuous map `f : X → Y` -/
++def map.{u, v} {f : X → Y} (hf : Continuous f) (φ : UnorientedBordism.{u, v} k s t J) :
++    UnorientedBordism k (s.map hf) (t.map hf) J where
++  W := φ.W
++  bd := φ.bd
++  F := f ∘ φ.F
++  φ := φ.φ
++  hFf := by simp [Function.comp_assoc, ← φ.hFf]
++  hFg := by simp [Function.comp_assoc, ← φ.hFg]
++
++lemma map_W {f : X → Y} (hf : Continuous f) (φ : UnorientedBordism k s t J) :
++    (φ.map hf).W = φ.W :=
++  rfl
++
++@[simp, mfld_simps]
++lemma map_F {f : X → Y} (hf : Continuous f) (φ : UnorientedBordism k s t J) :
++    (φ.map hf).F = f ∘ φ.F :=
++  rfl
++
++section collarNeighbourhood
++
++variable {I₀ : ModelWithCorners ℝ E'' H''} [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'']
++
++open Fact.Manifold
++
++namespace _root_
++
++/-- A `C^k` collar neighbourhood of a smooth finite-dimensional manifold `M` with smooth boundary
++of co-dimension one. -/
++structure CollarNeighbourhood (bd : BoundaryManifoldData M I k I₀) where
++  ε : ℝ
++  hε : 0 < ε
++  -- XXX: I may want Ico instead; add if I need it
++  φ : Set.Icc 0 ε × bd.M₀ → M
++  contMDiff : haveI := Fact.mk hε; ContMDiff (((𝓡∂ 1)).prod I₀) I k φ
++  isEmbedding: Topology.IsEmbedding φ
++  isImmersion: haveI := Fact.mk hε; ∀ x, Function.Injective (mfderiv ((𝓡∂ 1).prod I₀) I φ x)
++
++/- The collar neighbourhood theorem: if `M` is a compact finite-dimensional manifold
++with smooth boundary of co-dimension one,
++there exist some `ε > 0` and a smooth embedding `[0, ε) × ∂M → M`, which maps `{0}×∂M` to `∂M`.
++
++Proof outline.
++(1) construct a normal vector field `X` in a neighbourhood of `∂M`, pointing inwards
++(In a chart on Euclidean half-space, we can just take the unit vector in the first component.
++ These can be combined using e.g. a partition of unity.)
++(1') It might simplify the next steps to `X` to a smooth global vector field on `M`, say be zero.
++(2) Since `∂M` is compact, there is an `ε` such that the flow of `X` is defined for time `ε`.
++  (This is not *exactly* the same as ongoing work, but should follow from the same ideas.)
++(3) Thus, the flow of `X` defines a map `[0, ε) × ∂M → M`
++(4) Shrinking `ε` if needed, we can assume `φ` is a (topological) embedding.
++  Since `∂M` is compact and `M` is Hausdorff, it suffices to show injectivity (and continuity).
++  Each `x∈∂M` has a neighbourhood `U_x` where the vector field looks like a flow box
++  (by construction), hence the flow is injective on `U_x` for some time `ε_x`.
++  Cover `∂M` with finitely many such neighbourhoods, then `ε := min ε_i` is positive, and
++  each flow line does not self-intersect until time `ε`.
++  Suppose the map `φ` is not injective, then `φ(x, t)=φ(x', t')`. Say `x ∈ U_i` and `x' ∈ U_j`,
++  then `x, x' ∉ U_i ∩ U_j` by hypothesis, and `x, x'` lie inside separated closed sets:
++  these are some positive distance apart. Now continuity and compactness yields a lower bound
++  `ε_ij` for each pair, on which there is no intersection. (a bit sketchy, but mostly works)
++(5) `φ` is smooth, since solutions of smooth ODEs depend smoothly on their initial conditions
++(6) `φ` is an immersion... that should be obvious
++
++Steps (4) and (5) definitely use ongoing work of Winston Yin; I don't know if the flow of a vector
++field is already defined.
++-/
++def collar_neighbourhood_theorem (h : finrank ℝ E = finrank ℝ E'' + 1)
++    (bd : BoundaryManifoldData M I k I₀) : CollarNeighbourhood bd := sorry
++
++end _root_
++
++end collarNeighbourhood
++
++section trans
++
++variable {n : ℕ} [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
++
++/-- Being bordant is transitive: two `n+1`-dimensional bordisms with `n`-dimensional boundary
++can be glued along their common boundary (thanks to the collar neighbourhood theorem). -/
++-- The proof depends on the collar neighbourhood theorem.
++-- TODO: do I need a stronger definition of bordisms, including a *choice* of collars?
++-- At least, I need to argue that one *can* choose matching collars...
++def trans (φ : UnorientedBordism k s t J) (ψ : UnorientedBordism k t u J)
++    (h : finrank ℝ E' = finrank ℝ E + 1) : UnorientedBordism k s u J :=
++  /- Outline of the proof:
++    - using the collar neighbourhood theorem, choose matching collars for t in φ and ψ
++      invert the first collar, to get a map (-ε, 0] × t.M → φ.W
++    - let W be the attaching space, of φ.W and ψ.W along their common collar
++      (i.e., we quotient the disjoint union φ.W ⊕ ψ.W along the identification by the collars)
++    - the union of the collars defines an open neighbourhood of `t.M`:
++      this is where the hypothesis `h` is used
++    - the quotient is a smooth manifold: away from the boundary, the charts come from W and W';
++      on the image of t.M, we define charts using the common map by the collars
++      (smoothness is the tricky part: this requires the collars to *match*!)
++    - prove: the inclusions of `φ.W` and `ψ.W` into this gluing are smooth
++    - then, boundary data etc. are all easy to construct
++
++  We could state a few more sorries, and provide more of an outline: we will not prove this in
++  detail, this will be a larger project in itself. -/
++  sorry
++
++end trans
++
++end UnorientedBordism
++
++variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
++
++-- Let M and M' be smooth manifolds.
++variable {k : WithTop ℕ∞} {E E' H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
++  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
++  {I : ModelWithCorners ℝ E H} [IsManifold I k M] [CompactSpace M] [BoundarylessManifold I M]
++  [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] (h : finrank ℝ E' = finrank ℝ E + 1)
++
++variable (X k I) in
++/-- The "unordered bordism" equivalence relation: two singular manifolds modelled on `I`
++are equivalent iff there exists an unoriented bordism between them. -/
++-- FIXME: what is needed to remove the E' and H' arguments below?
++def unorientedBordismRelation.{u, v} (X : Type u_1) [TopologicalSpace X] (k : WithTop ℕ∞)
++    {E E' H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
++    [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
++    (I : ModelWithCorners ℝ E H) [FiniteDimensional ℝ E] (J : ModelWithCorners ℝ E' H') :
++    SingularManifold.{u} X k I → SingularManifold.{v} X k I → Prop :=
++  -- XXX: shall we demand a relation between I and J here? for the equivalence, we need to!
++  fun s t ↦ Nonempty (UnorientedBordism k s t J)
++
++namespace unorientedBordismRelation
++
++variable {J : ModelWithCorners ℝ E' H'} {s t u : SingularManifold X k I}
++
++omit [FiniteDimensional ℝ E']
++
++@[symm]
++lemma symm (h : unorientedBordismRelation X k I J s t) : unorientedBordismRelation X k I J t s :=
++  ⟨(Classical.choice h).symm⟩
++
++@[trans]
++lemma trans (h : finrank ℝ E' = finrank ℝ E + 1)
++    (hst : unorientedBordismRelation X k I J s t) (htu : unorientedBordismRelation X k I J t u) :
++    unorientedBordismRelation X k I J s u := by
++  obtain ⟨φ⟩ := hst
++  obtain ⟨ψ⟩ := htu
++  exact ⟨φ.trans ψ (by simp [h])⟩
++
++end unorientedBordismRelation
++
++-- TODO: does this hold for general models J, as opposed to just I.prod 𝓡∂ 1?
++variable (X k I) in
++lemma uBordismRelation.{u} :
++    Equivalence (unorientedBordismRelation.{_, u, u} X k I (I.prod (𝓡∂ 1))) := by
++  apply Equivalence.mk
++  · exact fun s ↦ ⟨UnorientedBordism.refl s⟩
++  · intro s t h
++    exact h.symm
++  · intro s t u hst htu
++    exact hst.trans (by simp) htu
++
++variable (X k I) in
++/-- The `Setoid` of singular `I`-manifolds, with the unoriented bordism relation. -/
++def unorientedBordismSetoid.{u} : Setoid (SingularManifold.{u} X k I) :=
++  Setoid.mk _ (uBordismRelation.{_, _, _, u} X k I)
++
++variable (X k I) in
++/-- The type of unoriented `C^k` bordism classes on `X`. -/
++abbrev uBordismClass := Quotient <| Setoid.mk _ <| uBordismRelation X k I
++
++variable (X k n) in
++/-- The type of unoriented `n`-dimensional `C^k` bordism classes on `X`. -/
++abbrev uBordismClassN (n : ℕ) := uBordismClass X k (𝓡 n)
++
++namespace uBordismClass
++
++variable (X k I) in
++/-- The bordism class of the empty set: the neutral element for the group operation -/
++def empty.{u} : uBordismClass X k I :=
++  haveI := ChartedSpace.empty
++  Quotient.mk _ (SingularManifold.empty.{_, _, _, u} X PEmpty I)
++
++-- TODO: better name!
++/-- The disjoint union of singular manifolds descends to bordism classes. -/
++private lemma aux.{u} {a₁ b₁ a₂ b₂ : SingularManifold.{u} X k I}
++    (h : unorientedBordismRelation X k I (I.prod (𝓡∂ 1)) a₁ a₂)
++    (h' : unorientedBordismRelation X k I (I.prod (𝓡∂ 1)) b₁ b₂) :
++    unorientedBordismRelation X k I (I.prod (𝓡∂ 1)) (a₁.sum b₁) (a₂.sum b₂) :=
++  ⟨(Classical.choice h).sum (Classical.choice h')⟩
++
++/-- The group operation on unoriented bordism classes: lifting the sum of singular manifolds
++to bordism classes, i.e. lifting `SingularNManifold.sum` to `unorientedBordismSetoid` -/
++def sum.{u} :
++    (uBordismClass.{_, _, _, u} X k I) → (uBordismClass X k I) → uBordismClass X k I :=
++  letI sum := Quotient.lift₂
++    (s₁ := unorientedBordismSetoid X k I) (s₂ := unorientedBordismSetoid X k I)
++    (f := fun s t ↦ Quotient.mk (unorientedBordismSetoid X k I) (s.sum t))
++  fun s t ↦ sum (fun _ _ _ _ h h' ↦ Quotient.sound (aux h h')) s t
++
++instance : Zero (uBordismClass X k I) where
++  zero := empty X k I
++
++instance : Neg (uBordismClass X k I) where
++  neg Φ := Φ
++
++instance : Add (uBordismClass X k I) where
++  add := sum
++
++variable (X k I J) in
++private def unorientedBordismGroup_aux.{u} : AddGroup (uBordismClass.{_, _, _, u} X k I) := by
++  apply AddGroup.ofLeftAxioms
++  · apply Quotient.ind; intro Φ
++    apply Quotient.ind; intro Ψ
++    apply Quotient.ind; intro Δ
++    apply Quotient.sound
++    symm
++    -- TODO: which direction do I want?
++    exact ⟨UnorientedBordism.sumAssoc Φ Ψ Δ⟩
++  · apply Quotient.ind; intro S
++    apply Quotient.sound
++    -- TODO: want UnorientedBordism.emptySum also, because I need this here
++    sorry -- use UnorientedBordism.emptySum s
++  · apply Quotient.ind; intro S
++    apply Quotient.sound
++    -- TODO: this fails to find the charted space instance I need, not sure why
++    -- different universes, somehow?
++    have : IsEmpty PEmpty := by exact J
++    haveI : ChartedSpace H PEmpty.{u + 1} := ChartedSpace.empty _ _
++    have aux := UnorientedBordism.sum_self S (M := PEmpty)
++    refine ⟨?_⟩
++    -- apply aux does not quite work...
++    sorry
++
++instance instAddCommGroup : AddCommGroup (uBordismClass X k I) where
++  toAddGroup := unorientedBordismGroup_aux X k I sorry
++  add_comm := by
++    apply Quotient.ind; intro Φ
++    apply Quotient.ind; intro Ψ
++    apply Quotient.sound
++    exact ⟨UnorientedBordism.sumComm⟩
++
++section functor
++
++variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
++  {k : WithTop ℕ∞}
++  {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
++  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
++  [IsManifold I k M] [CompactSpace M] [BoundarylessManifold I M]
++  {f : X → Y} {g : Y → Z}
++
++/-- If `s` and `t` are cobordant, so are `s.map hf` and `t.map hf`. -/
++lemma map_aux (hf : Continuous f) {s t : SingularManifold X k I}
++    (h : unorientedBordismRelation X k I (I.prod (𝓡∂ 1)) s t) :
++    unorientedBordismRelation Y k I (I.prod (𝓡∂ 1)) (s.map hf) (t.map hf) :=
++  ⟨(Classical.choice h).map hf⟩
++
++/-- Map an unoriented bordism class under a continuous map -/
++def map (hf : Continuous f) : (uBordismClass X k I) → (uBordismClass Y k I) :=
++  Quotient.lift (fun s ↦ Quotient.mk _ (s.map hf)) (fun _ _ h ↦ Quotient.sound (map_aux hf h))
++
++lemma mk_map (hf : Continuous f) {s : SingularManifold X k I} :
++    uBordismClass.map hf (Quotient.mk _ s) = Quotient.mk _ (s.map hf) := by
++  dsimp [uBordismClass.map]
++
++theorem map_id (Φ : uBordismClass X k I) : Φ.map continuous_id = Φ := by
++  set φ := Φ.out with φ_eq
++  rw [← Φ.out_eq, mk_map, Quotient.eq, ← φ_eq]
++  exact ⟨(UnorientedBordism.refl φ).copy_map_fst (Diffeomorph.refl I _ k) (by dsimp)⟩
++
++theorem map_id' : uBordismClass.map (k := k) (I := I) (@continuous_id X _) = id := by
++  ext Φ
++  exact map_id Φ
++
++theorem map_comp (hf : Continuous f) (hg : Continuous g) (Φ : uBordismClass X k I) :
++    (Φ.map hf).map hg = Φ.map (hg.comp hf) := by
++  set φ := Φ.out with φ_eq
++  rw [← Φ.out_eq, mk_map, ← φ_eq, mk_map, mk_map, Quotient.eq]
++  exact ⟨((UnorientedBordism.refl φ).map (hg.comp hf)).copy_map_fst
++    (Diffeomorph.refl I _ k) (by dsimp [Function.comp_assoc])⟩
++
++theorem map_comp' (hf : Continuous f) (hg : Continuous g) :
++    (fun s : uBordismClass X k I ↦ (s.map hf).map hg) = uBordismClass.map (hg.comp hf) := by
++  ext Φ
++  exact map_comp hf hg ..
++
++end functor
++
++end uBordismClass
+diff --git a/Mathlib/Geometry/Manifold/Diffeomorph.lean b/Mathlib/Geometry/Manifold/Diffeomorph.lean
+index cf67e6495faf9c..38389bbfcf5f9d 100644
+--- a/Mathlib/Geometry/Manifold/Diffeomorph.lean
++++ b/Mathlib/Geometry/Manifold/Diffeomorph.lean
+@@ -702,6 +702,54 @@ def sumAssoc : Diffeomorph I I ((M ⊕ M') ⊕ M'') (M ⊕ (M' ⊕ M'')) n where
+ theorem sumAssoc_coe :
+     (sumAssoc I M n M' M'' : (M ⊕ M') ⊕ M'' → M ⊕ (M' ⊕ M'')) = Equiv.sumAssoc M M' M'' := rfl
+ 
++variable (I M M' N N' n) in
++def sumSumSumComm : Diffeomorph I I ((M ⊕ M') ⊕ N ⊕ N') ((M ⊕ N) ⊕ M' ⊕ N') n where
++  toEquiv := Equiv.sumSumSumComm M M' N N'
++  contMDiff_toFun := by
++    -- Please, tell me there is a tactic for this!
++    -- better approach: compose the relevant diffeomorphisms instead
++    dsimp [Equiv.sumSumSumComm]
++    -- change ContMDiff I I n ((Diffeomorph.sumAssoc I (M ⊕ N) n M' N') ∘
++    --   (Diffeomorph.sumCongr ((Diffeomorph.sumAssoc I M n N M').symm) (Diffeomorph.refl I N' n)) ∘
++    --   Diffeomorph.sumCongr
++    --     (Diffeomorph.sumCongr (Diffeomorph.refl I M n) (Diffeomorph.sumComm I M' n N))
++    --     (Diffeomorph.refl I _ n) ∘
++    --   (Diffeomorph.sumCongr (Diffeomorph.sumAssoc I M n M' N) (Diffeomorph.refl I _ n)) ∘
++    --   (Diffeomorph.sumAssoc I (M ⊕ M') n N N').symm)
++    apply ContMDiff.comp (I' := I)
++    · exact Diffeomorph.contMDiff (sumAssoc I (M ⊕ N) n M' N')
++    · apply ContMDiff.comp (I' := I)
++      · exact Diffeomorph.contMDiff ((sumAssoc I M n N M').symm.sumCongr (Diffeomorph.refl I N' n))
++      · apply ContMDiff.comp (I' := I)
++        · exact Diffeomorph.contMDiff
++            (((Diffeomorph.refl I M n).sumCongr (sumComm I M' n N)).sumCongr
++              (Diffeomorph.refl I N' n))
++        · apply ContMDiff.comp (I' := I)
++          · exact Diffeomorph.contMDiff ((sumAssoc I M n M' N).sumCongr (Diffeomorph.refl I N' n))
++          · exact Diffeomorph.contMDiff (sumAssoc I (M ⊕ M') n N N').symm
++  contMDiff_invFun := by
++    change ContMDiff I I n ((sumAssoc I (M ⊕ M') n N N') ∘
++      Sum.map (sumAssoc I M n M' N).symm (Diffeomorph.refl I N' n) ∘
++      Sum.map (sumCongr (Diffeomorph.refl I M n) (sumComm I N n M')) (Diffeomorph.refl I N' n) ∘
++      Sum.map (sumAssoc I M n N M') (Diffeomorph.refl I N' n) ∘
++      (sumAssoc I (M ⊕ N) n M' N').symm)
++    apply ContMDiff.comp (I' := I)
++    · apply Diffeomorph.contMDiff
++    · sorry -- apply ContMDiff.comp (I' := I) leads astray here
++      -- could change again... but is the wrong approach!
++
++@[simp, mfld_simps]
++theorem sumSumSumComm_coe :
++  (sumSumSumComm I M n M' N N').toEquiv = Equiv.sumSumSumComm M M' N N' := rfl
++
++@[simp, mfld_simps]
++theorem sumSumSumComm_apply (x : (M ⊕ M') ⊕ N ⊕ N') :
++  (sumSumSumComm I M n M' N N') x = (Equiv.sumSumSumComm M M' N N') x := rfl
++
++@[simp, mfld_simps]
++theorem sumSumSumComm_symm :
++  (sumSumSumComm I M n M' N N').symm = sumSumSumComm I M n N M' N' := rfl
++
+ variable (I M n) in
+ /-- The canonical diffeomorphism `M ⊕ ∅ → M` -/
+ def sumEmpty [IsEmpty M'] : Diffeomorph I I (M ⊕ M') M n where
+@@ -715,7 +763,7 @@ theorem sumEmpty_toEquiv [IsEmpty M'] : (sumEmpty I M n).toEquiv = Equiv.sumEmpt
+ @[simp, mfld_simps]
+ lemma sumEmpty_apply_inl [IsEmpty M'] (x : M) : (sumEmpty I M (M' := M') n) (Sum.inl x) = x := rfl
+ 
+-/-- The unique diffeomorphism between two empty types -/
++/-- The unique diffeomorphism between two empty types. -/
+ protected def empty [IsEmpty M] [IsEmpty M'] : Diffeomorph I I M M' n where
+   __ := Equiv.equivOfIsEmpty M M'
+   contMDiff_toFun x := (IsEmpty.false x).elim
+diff --git a/Mathlib/Geometry/Manifold/HasSmoothBoundary.lean b/Mathlib/Geometry/Manifold/HasSmoothBoundary.lean
+new file mode 100644
+index 00000000000000..db648347b0659c
+--- /dev/null
++++ b/Mathlib/Geometry/Manifold/HasSmoothBoundary.lean
+@@ -0,0 +1,386 @@
++/-
++Copyright (c) 2024 Michael Rothgang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Michael Rothgang
++-/
++import Mathlib.Geometry.Manifold.ContMDiff.Constructions
++import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
++import Mathlib.Geometry.Manifold.Instances.Real
++import Mathlib.Geometry.Manifold.MFDeriv.Defs
++import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
++
++/-!
++# Smooth manifolds with smooth boundary
++
++Many manifolds coming up in differential geometry or applications have "nice" boundary,
++i.e. the boundary is again a (smooth) manifold one dimension lower.
++The definition `IsManifold` does not enforce this, in order to also include manifolds
++with corners. In this file, we define a typeclass `HasNiceBoundary`, for smooth manifolds whose
++boundary is again a smooth manifold such that the inclusion $∂M → M` is smooth.
++We do *not* require that `M` or `∂M` be finite-dimensional
++(nor that, in the finite case, `∂M` have co-dimension one).
++
++## Main definitions and results
++
++* `BoundaryManifoldData I E₀ H₀ I₀` encodes a smooth manifold `M` modelled on `I` having smooth
++  boundary: this is encoded by a pair (M₀, f) of a `C^n` manifold `M₀` modelled on `I₀`
++  over the pair `(E₀, H₀)` and a smooth embedding `f: M₀ → M` whose image is precisely `∂M`.
++
++* `BoundaryManifoldData.of_boundaryless`: a boundaryless manifold has smooth boundary
++  (namely, any empty type)
++* `BoundaryManifoldData.Icc`: a real interval `[x, y]` (for `x < y`) has smooth boundary
++* `BoundaryManifoldData.prod_of_boundaryless_left`: if `M` is boundaryless and `N` has smooth
++  boundary, so does `M × N`
++* `BoundaryManifoldData.prod_of_boundaryless_right`: if `M` has smooth boundary and `N` is
++  boundaryless, `M × N` has smooth boundary
++* `BoundaryManifoldData.sum`: if `M` and `N` are modelled on the same model `I` and have smooth
++  boundary, so does their disjoint union `M ⊕ N`
++
++## TODO
++* `BoundaryManifoldData.euclideanHalfSpace_self`: n-dimensional Euclidean half-space has smooth
++  boundary (e.g., `n-1`-dimensional Euclidean space)
++* if `M` is `n`-dimensional and modelled on Euclidean half-space
++  (such that the model is surjective),
++  it has smooth boundary: this might require e.g. invariance of domain
++
++-/
++
++open scoped ContDiff Manifold
++
++-- Let M, M' and M'' be smooth manifolds *over the same space* `H`, with *the same* `model `I`.
++variable {E E' E'' E''' H H' H'' H''' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
++  [NormedAddCommGroup E'''] [NormedSpace ℝ E''']
++  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H''] [TopologicalSpace H''']
++
++variable {M : Type*} [TopologicalSpace M] [cm : ChartedSpace H M]
++  {I : ModelWithCorners ℝ E H} [IsManifold I ⊤ M]
++  {M' : Type*} [TopologicalSpace M'] [cm' : ChartedSpace H M'] [IsManifold I ∞ M']
++  {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H M'']
++  {I'' : ModelWithCorners ℝ E H} [IsManifold I ⊤ M'']
++
++/-- Let `M` be a `C^k` real manifold, modelled on the pair `(E, H)`. We say that `M` has nice
++boundary if exist a smooth manifold `N` and a smooth embedding `φ : N ↪ M` with image `∂M`.
++
++`BoundaryManifoldData` is a data-carrying structure which captures this: it consists of a smooth
++manifold `N` and a smooth embedding `f : M₀ → M` such that `range f = I.boundary M`.
++
++A priori, we could allow the model spaces `E` and `H` for `N`, as well as the model with corners
++on it, to vary freely: for applications in bordism theory, this proves impractical.
++To formalise the statement "The manifold `W` has smooth boundary `M \sqcup N`", we could like
++to consider the disjoint union of two BoundaryManifoldData: this works best if we fix the model
++spaces and model with corners as part of their type.
++For this reason, the `ModelWithCorners` (and the underlying pair `(E, H)`)
++are part of this structure's parameters.
++
++The first version of this said "I.boundary M is a smooth manifold".
++This proved hard to work with, as I.boundary M is a subset, and computing the boundary means
++we'd like to rewrite by an equivalence of sets. This runs into DTT, equality of types is bad.
++
++Second version: we prescribe a smooth manifold M₀, and ask for a smooth embedding of M₀ into M,
++whose image is the boundary of M. This will allow rewriting the boundary.
++A smooth embedding is characterised by having injective differential (being an immersion)
++and being a topological embedding.
++(Perhaps it's not good enough either, we'll see. Let's try!)
++
++Is a pair `(M₀, f)` of a smooth manifold `M₀` modelled over `(E₀, H₀)` and an embedding
++`f : M₀ → M` which is a smooth immersion, such that `range f = I.boundary M`.
++-/
++structure BoundaryManifoldData.{u} (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
++    (I : ModelWithCorners ℝ E H) (k : WithTop ℕ∞) [IsManifold I k M]
++    {E₀ H₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
++    [TopologicalSpace H₀] (I₀ : ModelWithCorners ℝ E₀ H₀) where
++  /-- A `C^k` manifold `M₀` which describes the boundary of `M` -/
++  M₀ : Type u
++  /-- `M₀` is a topological space -/
++  [topologicalSpace: TopologicalSpace M₀]
++  /-- A chosen charted space structure on `M₀` on `H₀` -/
++  [chartedSpace : ChartedSpace H₀ M₀]
++  /-- `M₀` is a `C^k` manifold with corners w.r.t. `I₀` -/
++  [isManifold : IsManifold I₀ k M₀]
++  /-- A `C^k` map from the model manifold into `M`, which is required to be a smooth embedding,
++  i.e. a `C^k` immersion which is also a topological embedding -/
++  f: M₀ → M
++  isEmbedding: Topology.IsEmbedding f
++  contMDiff: ContMDiff I₀ I k f
++  /-- If `f` is `C¹`, it is an immersion: this condition is vacuous for `C⁰` maps. -/
++  isImmersion: (1 : WithTop ℕ∞) ≤ k → ∀ x, Function.Injective (mfderiv I₀ I f x)
++  /-- `f` maps `M₀` surjectively to the boundary of `M`. -/
++  range_eq_boundary: Set.range f = I.boundary M
++
++variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : WithTop ℕ∞}
++  {I : ModelWithCorners ℝ E H} [IsManifold I k M]
++  {E₀ H₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
++  [TopologicalSpace H₀] (I₀ : ModelWithCorners ℝ E₀ H₀)
++  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I k M']
++  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
++  {J : ModelWithCorners ℝ E' H'} [IsManifold J k N]
++
++instance (d : BoundaryManifoldData M I k I₀) : TopologicalSpace d.M₀ := d.topologicalSpace
++
++instance (d : BoundaryManifoldData M I k I₀) : ChartedSpace H₀ d.M₀ := d.chartedSpace
++
++instance (d : BoundaryManifoldData M I k I₀) : IsManifold I₀ k d.M₀ := d.isManifold
++
++variable (M I) in
++/-- If `M` is boundaryless, its boundary manifold data is easy to construct. -/
++-- We can just take the empty manifold, with a vacuously defined map.
++def BoundaryManifoldData.of_boundaryless [BoundarylessManifold I M] :
++    BoundaryManifoldData M I k I where
++  M₀ := PEmpty
++  chartedSpace := ChartedSpace.empty _ _
++  f x := (IsEmpty.false x).elim
++  isEmbedding := Topology.IsEmbedding.of_subsingleton _
++  isManifold := by infer_instance
++  isImmersion hk x := (IsEmpty.false x).elim
++  range_eq_boundary := by
++    have : I.boundary M = ∅ := by
++      rw [ModelWithCorners.Boundaryless.iff_boundary_eq_empty]
++      infer_instance
++    rw [this]
++    simp [PEmpty.instIsEmpty]
++  contMDiff x := (IsEmpty.false x).elim
++
++instance [BoundarylessManifold I M] :
++    IsEmpty (BoundaryManifoldData.of_boundaryless M I (k := k)).M₀ := by
++  unfold BoundaryManifoldData.of_boundaryless
++  infer_instance
++
++-- TODO: fill in these sorries (low priority)
++/-- The `n`-dimensional Euclidean half-space (modelled on itself) has nice boundary
++(which is an `n-1`-dimensional manifold). -/
++noncomputable def BoundaryManifoldData.euclideanHalfSpace_self (n : ℕ) (k : WithTop ℕ∞) :
++    BoundaryManifoldData (EuclideanHalfSpace (n+1)) (𝓡∂ (n + 1)) k (𝓡 n) where
++  M₀ := EuclideanSpace ℝ (Fin n)
++  isManifold := by infer_instance
++  f x := sorry -- TODO fix proof, was: ⟨fun i ↦ if h: i = 0 then 0 else x (Fin.pred i (by omega)), by simp⟩
++  isEmbedding := sorry
++  contMDiff := sorry
++  isImmersion hk x := sorry
++  range_eq_boundary := sorry
++
++variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y]
++  [TopologicalSpace Z] [TopologicalSpace W]
++
++open Topology
++
++attribute [local instance] ChartedSpace.of_discreteTopology in
++attribute [local instance] IsManifold.of_discreteTopology in
++noncomputable def BoundaryManifoldData.Icc (k : WithTop ℕ∞) :
++    BoundaryManifoldData (Set.Icc (0 : ℝ) 1) (𝓡∂ 1) k (𝓡 0) where
++  M₀ := Fin 2
++  f x := if h : x = 0 then ⊥ else ⊤
++  isEmbedding := by
++    apply IsClosedEmbedding.isEmbedding
++    apply IsClosedEmbedding.of_continuous_injective_isClosedMap
++      continuous_of_discreteTopology
++    · intro x y h
++      fin_cases x <;> fin_cases y <;> simp_all
++    · exact fun K _ ↦ Set.Finite.isClosed (Finite.Set.finite_image K _)
++  contMDiff := contMDiff_of_discreteTopology
++  isImmersion hk x := by
++    have : Subsingleton (TangentSpace (𝓡 0) x) := by
++      change Subsingleton (EuclideanSpace ℝ (Fin 0))
++      infer_instance
++    exact Function.injective_of_subsingleton _
++  range_eq_boundary := by
++    rw [boundary_Icc]
++    ext x; constructor <;> intro h
++    · suffices x = ⊥ ∨ x = ⊤ by simpa
++      choose y hy using h
++      by_cases y = 0
++      exacts [by left; simp_all, by right; simp_all]
++    · obtain (hx | hx) := h
++      exacts [⟨0, by simp [hx.symm]⟩, ⟨1, by simp [hx.symm]⟩]
++
++section PrereqsDiffGeo
++
++variable {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
++
++variable {N' : Type*} [TopologicalSpace N'] [ChartedSpace H' N']
++
++@[simp, mfld_simps]
++theorem mfderiv_sumMap_at_inl {f : M → N} (g : M' → N') {p : M} (hf : MDifferentiableAt I J f p) :
++    mfderiv I J (Sum.map f g) (Sum.inl p) = mfderiv I J f p := sorry
++
++@[simp, mfld_simps]
++theorem mfderiv_sumMap_at_inr (f : M → N) {g : M' → N'} {p : M'} (hg : MDifferentiableAt I J g p) :
++    mfderiv I J (Sum.map f g) (Sum.inr p) = mfderiv I J g p := sorry
++
++-- and variations for within, etc
++
++end PrereqsDiffGeo
++
++open Topology Set
++
++variable {I₀} (M I) in
++/-- If `M` is boundaryless and `N` has nice boundary, so does `M × N`. -/
++def BoundaryManifoldData.prod_of_boundaryless_left [BoundarylessManifold I M]
++    (bd : BoundaryManifoldData N J k I₀) :
++    BoundaryManifoldData (M × N) (I.prod J) k (I.prod I₀) where
++  M₀ := M × bd.M₀
++  f := Prod.map id bd.f
++  isEmbedding := IsEmbedding.prodMap IsEmbedding.id bd.isEmbedding
++  contMDiff := contMDiff_id.prodMap bd.contMDiff
++  isImmersion hk x := by
++    rw [mfderiv_prodMap mdifferentiableAt_id ((bd.contMDiff x.2).mdifferentiableAt hk)]
++    apply Function.Injective.prodMap
++    · rw [mfderiv_id]
++      exact fun ⦃a₁ a₂⦄ a ↦ a
++    · exact bd.isImmersion hk _
++  range_eq_boundary := by
++    rw [range_prodMap, ModelWithCorners.boundary_of_boundaryless_left, range_id]
++    congr
++    exact bd.range_eq_boundary
++
++variable {I₀} (N J) in
++/-- If `M` has nice boundary and `N` is boundaryless, `M × N` has nice boundary. -/
++def BoundaryManifoldData.prod_of_boundaryless_right (bd : BoundaryManifoldData M I k I₀)
++    [BoundarylessManifold J N] : BoundaryManifoldData (M × N) (I.prod J) k (I₀.prod J) where
++  M₀ := bd.M₀ × N
++  f := Prod.map bd.f id
++  isEmbedding := IsEmbedding.prodMap bd.isEmbedding IsEmbedding.id
++  contMDiff := bd.contMDiff.prodMap contMDiff_id
++  isImmersion hk x := by
++    rw [mfderiv_prodMap ((bd.contMDiff x.1).mdifferentiableAt hk) mdifferentiableAt_id]
++    apply Function.Injective.prodMap
++    · exact bd.isImmersion hk _
++    · rw [mfderiv_id]
++      exact fun ⦃a₁ a₂⦄ a ↦ a
++  range_eq_boundary := by
++    rw [range_prodMap, ModelWithCorners.boundary_of_boundaryless_right, range_id]
++    congr
++    exact bd.range_eq_boundary
++
++/-- If `M` is an `n`-dimensional `C^k`-manifold modelled on finite-dimensional Euclidean half-space,
++its boundary is an `n-1`-manifold.
++TODO: this statement as-is is false, as its hypotheses are not strong enough; we also need that
++M has boundary captured by the boundary of the half-space
++(e.g., modelling a boundaryless manifold on the half-space should be excluded)
++
++Proving this requires knowing homology groups of spheres (or similar). -/
++def BoundaryManifoldData.of_Euclidean_halfSpace (n : ℕ) (k : WithTop ℕ∞)
++    {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
++    [IsManifold (𝓡∂ (n + 1)) k M] : BoundaryManifoldData M (𝓡∂ (n + 1)) k (𝓡 n) := sorry
++
++variable {I₀} in
++/-- If `M` and `M'` are modelled on the same model `I` and have nice boundary over `I₀`,
++their disjoint union also does. -/
++noncomputable def BoundaryManifoldData.sum
++    (bd : BoundaryManifoldData M I k I₀) (bd' : BoundaryManifoldData M' I k I₀) :
++    BoundaryManifoldData (M ⊕ M') I k I₀ where
++  M₀ := bd.M₀ ⊕ bd'.M₀
++  isManifold := by infer_instance
++  f := Sum.map bd.f bd'.f
++  isEmbedding := by
++    apply IsEmbedding.sumElim_of_separatedNhds
++    · exact IsEmbedding.inl.comp bd.isEmbedding
++    · exact IsEmbedding.inr.comp bd'.isEmbedding
++    · use Set.range (@Sum.inl M M'), Set.range (@Sum.inr M M')
++      refine ⟨isOpen_range_inl, isOpen_range_inr, ?_, ?_, ?_⟩
++      · rw [range_comp]; exact image_subset_range _ _
++      · rw [range_comp]; exact image_subset_range _ _
++      · rw [disjoint_iff]; ext; simp
++  contMDiff := bd.contMDiff.sumMap bd'.contMDiff
++  isImmersion hk p := by
++    cases p with
++    | inl x =>
++      simp_rw [Sum.map_inl, mfderiv_sumMap_at_inl _ (bd.contMDiff.mdifferentiableAt hk)]
++      exact bd.isImmersion hk x
++    | inr x =>
++      simp_rw [Sum.map_inr, mfderiv_sumMap_at_inr _ (bd'.contMDiff.mdifferentiableAt hk)]
++      exact bd'.isImmersion hk x
++  range_eq_boundary := by
++    rw [Sum.range_eq, ModelWithCorners.boundary_disjointUnion]
++    congr
++    · have : Sum.map bd.f bd'.f ∘ Sum.inl = (@Sum.inl M M') ∘ bd.f := by
++        ext; simp
++      rw [this, range_comp, bd.range_eq_boundary]
++    · have : Sum.map bd.f bd'.f ∘ Sum.inr = (@Sum.inr M M') ∘ bd'.f := by
++        ext; simp
++      rw [this, range_comp, bd'.range_eq_boundary]
++
++@[simp, mfld_simps]
++lemma BoundaryManifoldData.sum_M₀ (bd : BoundaryManifoldData M I k I₀)
++    (bd' : BoundaryManifoldData M' I k I₀) : (bd.sum bd').M₀ = (bd.M₀ ⊕ bd'.M₀) := rfl
++
++@[simp, mfld_simps]
++lemma BoundaryManifoldData.sum_f (bd : BoundaryManifoldData M I k I₀)
++    (bd' : BoundaryManifoldData M' I k I₀) : (bd.sum bd').f = Sum.map bd.f bd'.f := rfl
++
++open Fact.Manifold
++
++variable (I M k) in
++-- FIXME: delete this, in favour of the boundary data instance on Icc and the product
++noncomputable def BoundaryManifoldData.prod_Icc [BoundarylessManifold I M] :
++    BoundaryManifoldData (M × (Set.Icc (0 : ℝ) 1)) (I.prod (𝓡∂ 1)) k I where
++  M₀ := M ⊕ M
++  f := Sum.elim (·, ⊥) (·, ⊤)
++  isEmbedding := by
++    apply IsClosedEmbedding.isEmbedding
++    apply (IsClosedEmbedding.of_continuous_injective_isClosedMap)
++    · fun_prop
++    · intro x y hxy
++      -- Can this be simplified further?
++      cases x with
++      | inl x' =>
++        cases y with
++        | inl y' => simp_all
++        | inr y' => simp_all
++      | inr x' =>
++        cases y with
++        | inl y' => simp_all
++        | inr y' => simp_all
++    · apply IsClosedMap.sumElim <;> apply isClosedMap_prodMk_right
++  contMDiff := (contMDiff_id.prodMk contMDiff_const).sumElim
++    (contMDiff_id.prodMk contMDiff_const)
++  isImmersion hk p := by
++    cases p with
++    | inl x =>
++      rw [MDifferentiableAt.mfderiv_prod]
++      · intro X Y h
++        -- set L1 := (mfderiv I I (fun x ↦ (Sum.elim (fun x ↦ (x, ⊥)) (fun x ↦ (x, (⊤ : Set.Icc 0)) x).1) (Sum.inl x))
++        -- rw [ContinuousLinearMap.prod_apply] at h
++        -- simp at h
++        -- obtain ⟨l, r⟩ := h
++        -- --apply Function.Injective.prodMap
++        -- #check ContinuousLinearMap.prod
++        sorry -- injectivity
++      · -- argue: f coincides with the function which always does the same, then use prod
++        have : MDifferentiableAt I (I.prod (𝓡∂ 1)) ((·, ⊥): M → M × (Set.Icc (0 :ℝ) 1)) x :=
++          mdifferentiableAt_id.prodMk mdifferentiableAt_const
++        -- actually, want a more general lemma: Sum.elim should be MDifferentiableAt each point
++        -- if the individual branches are
++        sorry --apply MDifferentiableAt.congr_of_eventuallyEq this
++        -- then argue these are EventuallyEq, so we're fine
++      -- mfderiv I J f x "is" mfderiv I J (Sum.elim f g) (.inl x)
++      have : Function.Injective (mfderiv I (I.prod (𝓡∂ 1))
++          ((·, ⊥) : M → M × (Set.Icc (0 : ℝ) 1)) x) := by
++        rw [mfderiv_prod_left]
++        apply LinearMap.inl_injective
++      sorry
++    | inr x => sorry -- same argument as in the other case
++  range_eq_boundary := by
++    simp only [Set.Sum.elim_range, Set.prod, mem_univ, true_and, boundary_product]
++    ext x
++    simp_rw [mem_setOf]
++    constructor
++    · rintro (⟨x', hx'⟩ | ⟨x', hx'⟩) <;> beta_reduce at hx' ⊢ <;>
++        rw [← hx'] <;> simp
++    · rintro (h | h)
++      · left
++        use x.1
++        ext; exacts [by simp, by simp_all [h.symm]]
++      · right
++        use x.1
++        ext; exacts [by simp, by simp_all [h.symm]]
++
++@[simp, mfld_simps]
++lemma BoundaryManifoldData.prod_Icc_M₀ [BoundarylessManifold I M] :
++    (BoundaryManifoldData.prod_Icc M k I).M₀ = (M ⊕ M) :=
++  rfl
++
++@[simp, mfld_simps]
++lemma BoundaryManifoldData.prod_Icc_f [BoundarylessManifold I M] :
++    (BoundaryManifoldData.prod_Icc M k I).f = Sum.elim (·, ⊥) (·, ⊤) :=
++  rfl
+diff --git a/Mathlib/Geometry/Manifold/Instances/Real.lean b/Mathlib/Geometry/Manifold/Instances/Real.lean
+index 03b276be7d77d1..a6069337c495a3 100644
+--- a/Mathlib/Geometry/Manifold/Instances/Real.lean
++++ b/Mathlib/Geometry/Manifold/Instances/Real.lean
+@@ -460,7 +460,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+ 
+ /-- A product `M × [x,y]` for `M` boundaryless has boundary `M × {x, y}`. -/
+-lemma boundary_product [I.Boundaryless] :
++lemma boundary_product [BoundarylessManifold I M] :
+     (I.prod (𝓡∂ 1)).boundary (M × Icc x y) = Set.prod univ {⊥, ⊤} := by
+   rw [I.boundary_of_boundaryless_left, boundary_Icc]
+ 
+diff --git a/Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean b/Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean
+index fbcfdaaf0ac04c..9212f8f50c9a94 100644
+--- a/Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean
++++ b/Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean
+@@ -468,6 +468,8 @@ theorem mdifferentiable_prod_module_iff (f : M → F₁ × F₂) :
+ section prodMap
+ 
+ variable {f : M → M'} {g : N → N'} {r : Set N} {y : N}
++  {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)}
++  {g' : TangentSpace J y →L[𝕜] TangentSpace J' (g y)}
+ 
+ /-- The product map of two `C^n` functions within a set at a point is `C^n`
+ within the product set at the product point. -/

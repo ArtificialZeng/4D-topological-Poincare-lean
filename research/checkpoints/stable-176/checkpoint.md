@@ -1,0 +1,448 @@
+# Current checkpoint — 2026-10-16 (canonical stable176 +41 vendor)
+
+## Goal and authoritative status
+
+Goal ACTIVE and unbudgeted: complete Lean formalization of the EXISTING Freedman
+four-dimensional topological Poincare theorem, website acceptance if possible;
+otherwise original complete theorem sorry-free under latest Lean or reference
+4.35.0-rc3. No scope weakening, added compactness/smoothness/recognition premises,
+new axioms, sorry/admit, or desired geometric conclusions as structure fields.
+The mathematical theorem is known. Its complete Lean formalization is INCOMPLETE.
+No original endpoint, website submission, Comparator or Nanoda result exists.
+
+Exact target:
+```lean
+theorem poincare_4d_topological
+    {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    (h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)
+```
+
+Cwd is the local ChatGPT project mirror. sources/ is READONLY, untouched.
+Original differential-geometry/ tracked sources unchanged. All new work in our
+stable435/formal or independent research dirs. Root update_goal must NOT mark
+complete/blocked/paused: goal incomplete, substantive work ongoing. Previous goal
+turn classified PROGRESS: reference source audits plus actual frozen geometry.
+Previous turn PROGRESS: assembled actual complete compact4-manifold atlas.
+Previous goal turn PROGRESS: complete literal boundary E3atlas, compatible H4
+boundary/interior identification, actual4Dedge adjunction model; unified157 PASS.
+CURRENT turn PROGRESS: general Hurewicz minimal reference port proves ALL
+positive homotopy groups of EVERY exact benchmark puncture trivial; actual
+Next attaching-edge open-neighborhood comparison and actual puncture local
+prerequisites, then arbitraryCW-domain mapnullity and WHOLE actualone-step
+Next H4atlas integrated after independent audits. Unified176+41 gate PASS.
+
+User latest steering: thoroughly reuse qinz and new exact
+https://github.com/frenzymath/PoincareConjecture, asks numerical confidence.
+Already answered subjective full-delivery confidence about20%, NOT percentage
+complete. Do not make unsupported high-confidence/near-completion promises.
+Three-dimensional boundary charts are part of a FOUR-dimensional construction.
+
+## Canonical verified main — do not redo migration/checks
+
+stable435/formal now176 local modules PLUS41 minimal vendored reference modules
+/4646jobs /3491 public transitive axiom
+queries, actual official Lean4.35.0. All gates PASS, standard3 only
+(propext, Classical.choice, Quot.sound), no forbidden source code tokens,
+all recorded hashes unchanged. Main-build exit0, main-axioms exit0.
+research/build435stable/main-verification.json verification_passed=true,
+full_original_theorem_proved=false, submitted=false. Build716warnings =710
+module-system legacy-import advice +6 old aliases; audit0warnings. No errors.
+Do not chase cosmetic warnings or rerun passed gates absent new source change.
+Root unified session8509 completed0; no main compiler/download process live.
+verify-current.py reproduces main build + explicit3491 queries. It now hashes
+and scans all41 recursive PoincareLib sources and allroot Lean sources as well,
+and enforces byte-exact vendor matches to BOTH frozen source manifests (same
+snapshot), plus originalGeneralPunctureHomotopy consumer byte-match.
+256 tracked code/config/provenance hashes matched throughout and after checks.
+
+Latest snapshot research/checkpoints/stable-176/ contains logs,3491-queryaudit,
+bothintegration+reuse records,verifier and full formal-sources.tar.gz including
+vendor sources/provenance (SHA dd66447c423cf8d8eb8c99499cf1248ba6bce5e3b2465b7e870de6bd2beea5b5).
+Prior167 snapshot/logs/3372queries/fullsource SHA
+d365f505d885cce9a37acd819e1ee48d2a690708522f1e5c0cbb3d0bac13264c preserved.
+Prior157 fullsource archive SHAfc1b9fc0c192585f8ba71a230f16ddf8eccb8bbc6f03103e5692ac4d82b75576,
+logs and pre-167-checkpoint.md preserved research/checkpoints/stable-157/.
+Previous147 fullsource tar/logs preserved research/checkpoints/stable-147/.
+Previous135 logs+formal-sources.tar.gz preserved research/checkpoints/stable-135/.
+Previous comprehensive checkpoint copied stable-147/pre-147-checkpoint.md;
+older RC3/126 history available there. STATUS.md and stable435/formal/README.md
+updated176/41/3491 and accurate current scope. Reference-reuse current-reuse.json
+regenerated176 (510 qinz reference modules,41 PoincareLib modules,274 Mathlib
+roots,no missing imports/oleans). update-current-reuse.py reproduces it.
+
+Official toolchain toolchains/lean-4.35.0-darwin_aarch64/bin/{lean,lake}, Lean
+commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc. Official stable archive verified
+570422530bytes sha c0c6f34f35ba1dcc5c4a5fd106fefab9eb5e8469712624dd2c868d51b63177c2.
+Mathlib official v4.35.0 56a005855ea17e0b0958f73ec801ae140b0a1679, nine exact
+pinned dependencies checked, official matching cache fetched; legacy Azure
+fallback was needed for stalled public HTTP2 endpoint, no RC3 oleans reused.
+Evidence research/toolchain435stable/installation.json, latest-verification.json.
+Original reference fd2f07fba4c6c102ba626c59153ad98da8f0d442, latest remote same
+observed previous same-session audit. Stable isolated reference14 compatibility
+ports + configs, full patch research/build435stable/ported-reference.patch.
+Primarily explicit CategoryTheory.End.of/asHom/ext, flip normability, renamed
+upper bound, redundant tactic removal. Two local ports KinkyGeneratorFilling /
+ActualKinkLoop End wrappers. Original reference+RC3 FROZEN unchanged.
+RC3 formal435 history133modules/4462jobs/2499std3, no new development there.
+
+## Latest canonical10 +35 reference: actual original-input progress
+
+Integration research/build435stable/hurewicz-actual-edge-integration.json:
+45 frozen sources -> canonical, only necessary imports changed in localfiles;
+35 vendor + actual GeneralPunctureHomotopy consumer wholly byte-identical.
+ALL previous157 proof sources unchanged. Added296 publicqueries to3076.
+
+- GeneralPunctureHomotopy, namespace same,5public. Exactbenchmark implies
+  everypositivePi of everypuncture/everybasepoint subsingleton, and every
+  positiveSpheremap null. Coefficient/homology comparisons rfl. StrongIH uses
+  genuine general Hurewicz injectivity onlylowerPi; noCW/ANR/globalcontraction.
+- PoincareLib/35sources (34 originalclosure +1 actualcoordinatescompatibility),
+  minimal Hurewicz closure from exact frenzymath snapshot62db01af...2318a2.
+  Native original modulepaths/namespaces retained; PoincareLib lean_lib added.
+  Separate localroot PoincareLib.lean aggregatesendpoint. Source licenses,
+  NOTICE, MODIFICATIONS and exactsource/diff/freeze retained third_party/PoincareLib/.
+  Original singular SSet/homology untouched; actualcoordinateHomeomorph fromqinz
+  transports finite-coordinate simplices/naturality/facehomotopies. Independent
+  35freshsources+consumer+138axioms,44hashes;123/123 original publicsignatures
+  agree after explicitcoordinate/legacy spelling transport. Report
+  research/general-hurewicz-puncture-semantic-audit.md, evidence
+  research/general_hurewicz_puncture_semantic/verification.json.
+- PunctureLocalPrerequisites, namespace PunctureCWBridge,10public. Actual
+  arbitrary-open chartballs V, contractible/open, compactclosureinsideU,
+  actualwholeE4 openembedding parameter. ExactbenchmarkM andpuncturemetrizable,
+  puncture2ndcountable/separable, actualE4atlas/localcompact/SLC. Independent
+  root10std3/hashgate research/puncture_cw_bridge/independent-review/verification.json.
+- RestrictedAdjunctionCoordinates,15public: restrictedA0→A actualmap,
+  injectivity, EVERYoriginalrepresentativelift, completequotientpreimage,
+  derivedopenEmbedding/rangehomeo; strongtraces explicitinputs dischargedbelow.
+  Authorroot SHA103ac711...85a0b9; independentcellpeer gate/report at
+  research/restricted_adjunction_coordinates_peer_review/. Supported supplied
+  initial fulltrace draft; its later6hash lineage-recheck is NOT independentpeer.
+  Old _semantic directory had filenamecollision and is not authoritative;
+  peer_review is the genuine separate cell run (4hash15std3) used for integration.
+- ActualCollarCoordinates25,OpenAdjunctionCoordinates10,ActualCollarAdjunction11,
+  SignedPolarCoordinates35,ActualPolarTrace11,PolarModelCoordinates22,
+  ActualEdgeNeighborhood19; namespaceActualAttachmentEdge except generic.
+  ACTUAL Next everyattachingedgepoint has actualopen neighborhood homeomorphic
+  to actualopen subdomain of EdgeFour. Fullbothsummand preimages, no supplied
+  chart/coverage/traceconditions: actualparent signedradius+Side+largertube
+  restrictions retained; exactchildtrace frombase radius3, parent fromtime0 and
+  closedprotectednormalbound. Angularcentercoverage arbitrarypoints normnormal=r.
+  Root independentlyrebuilt7sources toisolatedoles +133publicstd3/8735hashes;
+  evidence research/actual_attachment_edge/independent-review/. NOTyetwholeNextatlas.
+
+## Latest canonical9 +6: whole actual one-step atlas and arbitrary CW sources
+
+Integration research/build435stable/cw-one-step-atlas-integration.json records
+15 frozen research sources ->9local +6vendor, only necessary imports changed;
+ALL previous167 proof sources unchanged. New119 publicqueries;3491total PASS.
+
+- InteriorCollarCoordinates19,InteriorModelCoordinates10,
+  ActualInteriorNeighborhood24, namespaceActualAttachmentInterior. Actual
+  Cartesian normaldisk including0, openembeddings on both actual collarpieces,
+  COMPLETEtrace liftings, actualopen E4domain homeomorphic to actualNextopen
+  neighborhood at EVERYmark normnormal<r, explicitnormal0corollary. Root read
+  all3 and rebuilt independentoles/all53std3/8738fixedhashes. Evidence
+  research/actual_attachment_interior/independent-review/verification.json.
+- AdjunctionOffTrace20 andActualAttachmentOffTrace14. Generic fullarbitraryS
+  quotientpreimages ->actualchild/parentAway openembeddings, actualmarkclosedness
+  dischargesallhyps, everyNextpoint childaway ORparentaway ORactualtrace.
+  Root independentlyread/rebuilt2/all34std3/9fixedhashes. Evidence
+  research/actual_attachment_offtrace/independent-review/verification.json.
+- ActualAttachmentAtlas14: actualWHOLE Next p c H4atlas for ANY signs. Child
+  andparentaway points transport existingblockcharts through ACTUALopenbranches.
+  Actualtrace splitsnormnormal<r(interiorCartesian) or=r(polaredge). Every
+  actualpoint covered, common-sourcechart transport verified, Nonemptylocals
+  installedfromtheactualcoverpoint. Thenchosen actualChartedSpace H4,
+  compact->secondcountable, IsManifold(R-partial4)0. No coverage/structureinput.
+  SHA12785f05f9357fa40a420782b66939e22576d105ca895e787d0cf6e5a0b5fc45.
+  Rootfreshwholeproof+14std3/8755fixedhashes; semanticreport and evidence at
+  research/actual_attachment_atlas/independent-review/. Geo also read wholeproof
+  withoutissue. This doesNOT identifywholephysicalboundary, provepositive
+  smoothness/requiredframing orfiniteToweratlas/infiniteCHstandardness.
+- 6additional originalPoincareLib modules (975original lines), same snapshot:
+  SphereDiskExtension,CWCellExtension,CWCellPasting,DiskRelativeHomotopy,
+  CWRelativeHomotopy,CWHomotopyPasting. ONLYdeprecated dif_pos/dif_neg proof-name
+  spellings changed. 14originalpubliccontracts matchsourceEXACTLY. Frozen
+  cw-source-freeze.json /cw-initial-manifest.json /official435-cw-port.patch /
+  cw-README.md added third_party/PoincareLib/. Vendor total41=40original+1compat.
+- CWLimitPasting1public: genuine RelCWComplex C D +EXACTcompatible maps onALL
+  Nat skeleta ->genuine continuousmap onwholecomplex. Continuity is proved via
+  characteristiccloseddisks+baseweakCWtopology, notassumed, nofinitedimbound.
+- CWNullHomotopy2public: any ACTUALHausdorffCWdomain C ->pathconnectedY withALL
+  positivePi trivial, everycontinuousmap genuinelynull. Zero-cells usepaths;
+  positivecells useactualrelativeprism keepingtimeendpoints+oldskeletonEXACT;
+  Nat recursion, curry toC(I,Y), actualinfinitepasting, uncurry. No CWproduct
+  assumption or finitecutoff. CWPunctureMaps1public instantiatesY=EVERYoriginal
+  benchmarkpuncture. CWonlyonSOURCE, notpuncture; cannotyetapplytoidentity.
+  Geo independent9freshproofs toseparateoles +18std3/60fixedsourceconfighashes,
+  original6SHA checked +14inheritedcontractsunchanged. Report
+  research/cw-weak-contractibility-semantic-audit.md; evidence
+  research/cw_weak_contractibility_peer_review/verification.json.
+
+All3agents finished and idle; no frozen source edits or further pendinggates.
+Source prefixes: canonical lean_libPoincareLib now41files. Future isolated new
+modules under SAMEprefix require explicitresearch-first LEAN_PATH AFTER lake
+baseenvironment and a COMPLETEprefix overlay; Lean may stop at firstmatching
+prefixdirectory. Current9 author+peer tests usedcomplete41overlay and fresh
+objects fornew6. Do not count35readonlysymlinked priormodules asnewsource.
+
+Main remaining actual work: punctureCW/ANR/domination construction (not supplied
+asfield), actualfiniteToweratlas induction/requiredframing/openinfiniteCH and
+relativeCassonhandlestandardness/recognition of ORIGINALpuncture asR4. Current
+allPi/CWmapnullity doesnotcontractpunctureidentity. Currentone-stepatlasdoesnot
+provewholefiniteTowerMwb. StandardS4shrinking doesnotrecognizeoriginalM.
+Do not markgoalcomplete/blocked/paused; newrealprogress remains feasible.
+
+## Prior substantive canonical12: actual compact4-manifold, not just charts nearby
+
+Integration record research/build435stable/compact-atlas-integration.json maps
+all frozen research SHA to canonical file SHA. ONLY import lines changed;
+proof bodies byte-identical. New306queries added to old2544; all2850 passed.
+Every new source had fresh independent full-source + all-public axioms +
+semantic review + unchanged hashes BEFORE canonical integration.
+
+Canonical file -> namespace / purpose / new public count:
+- SideBoundaryAtlas: CompactPlumbingAtlas,49. Whole actual Side=boundary minus
+  ENTIRE retained old compact collar (base>=2), E3 atlas local/outside/two
+  actual seam charts, arbitrary angular centres, all quotient reps covered.
+- HalfSpaceCollarModels: HalfSpaceCollar,31. Explicit H1xE3 homeo H4,
+  actual Ico01 time-strip chart/product/ambient collar chart API.
+- PlumbingCornerModel: PlumbingCorner,25. Closed first quadrant to closed upper
+  half-plane square(x²-y²,2xy), inverse sqrt((radius±x)/2), origin/bothfaces.
+- PlumbingRadialWindow: PlumbingCorner,13. Actual positive-radial deficit plus
+  short phase open disk chart, factor Mathlib true polar homeomorphism.
+- PlumbingOuterCornerCharts: PlumbingCorner,31. Wholequotient open charts
+  HalfPlane x R2 on every actual outerbase3/normalr corner; full preimages and
+  port avoidance proved, true angular centres, square-root inverse.
+- PlumbingCornerHalfSpace: CompactAtlasModels,16. Actual Fin4 model transfer
+  to Mathlib H4; actual boundary iff normalzero for entire corner source.
+- CompactPlumbingCover: CompactPlumbingCover,2. Actual exhaustive classification
+  interior OR Side OR retainedoutside(base>=2,base=3 OR normal=r).
+- PlumbingInteriorHalfSpace: InteriorHalfSpace,34. E4 split+exp/log open
+  embedding onto strict H4 interior, source-univ model conversion. Actual
+  ambient interior-chart source union EXACT intrinsic interior (includescore).
+- PlumbingCompactCollarAtlas: CompactCollarAtlas,24. Actual open Q complement
+  core/oldcollar, H4 charts plus ambient source union EXACT Q, normal=time=
+  inverseTime=1-height, tangent actual Side chart.
+- PlumbingOuterFaceCharts: PlumbingOuterFaces,45. Actual base3 normal<r face
+  includingnormal0, and actual normalr/base in[2,3) face INCLUDINGbase2line.
+  Actual Cartesian normal ball/base annulus(3/2,3), true wholequotientopenimages,
+  all innerports have base<=5/4 so avoided. No endpoints dropped.
+- PlumbingOuterFaceHalfSpace: OuterFaceHalfSpace,25. Exact Fin4 H4 model
+  transfer of both actual single-face charts, exact sources/ranges/coverage.
+- CompactPlumbingManifold: CompactPlumbingManifold,11. Every actual compact
+  GlobalSelfPlumbing.Space negative point has actual H4 chart. Classical
+  chosen chart gives ChartedSpace using ORIGINAL quotient topology. Derives
+  secondCountableSpace from actualCompact->sigmaCompact->atlas and
+  isManifold_zero for (R∂4), regularity ZERO only. No positive smoothness,
+  zero-framing, attached finite-stage manifold or infiniteCH claim.
+
+Research final whole source research/compact_plumbing_manifold/
+CompactPlumbingManifold.lean SHA
+ ddb02167de85c86307800fe4ff87478e25d036f02f497862e0f36e3e9224961c.
+Canonical whole file SHA98c1b68f246609342cb4969ed3884d95e9370bd7264a1df702267917c4ac8346.
+Independent whole audit research/compact-plumbing-manifold-semantic-audit.md;
+evidence research/compact_plumbing_manifold_semantic/verification.json,
+11std3/17hashstable. Other independent evidence dirs:
+side_boundary_atlas_semantic49, halfspace_collar/independent-review31,
+plumbing_corner_semantic69, compact_atlas_models_semantic52,
+compact_collar_atlas_semantic24, plumbing_outer_faces/independent-review45,
+outer_face_halfspace_semantic25. All PASS within precisely stated scope.
+Do not mutate these frozen research sources or canonical157 during newwork.
+
+## Existing main foundations (do not redo)
+
+From EXACT original hypotheses: compact/SC/secondcountable, puncture integral
+acyclic/SC/SCI, pi2/pi3zero and allS2/S3mapsnull. Original theorem iff Euclidean
+puncture. Full puncture contractibility still needs genuine CW/Hurewicz/
+Whitehead bridge. Existing finite/alternating/relative flatcell shrinking,
+limit homeos are STANDARD S4->STANDARD S4 only, never originalM assumedS4.
+Actual signed local/selfplumbing compactT2 quotient, coreSDR/circlehEq,
+outertorus and compactcollar, genuine open4D interior and boundary charts,
+whole protected periodic solidtorus/generator with all seams, global inward
+Side×Ico01 homeo Q. No required zero-framing comparison proved.
+Actual ordinary attachment wholeparentinclnull, retainedoldcollar protected.
+Actual MC contraction/prismHEP/relativefreeEndstrictification, true quotient
+double-cylinder homotopy, exact actualchildinclusion hEq from childcollar
+absorption (not hypothesis). Generic CollaredPushoutHomotopy and actual
+FiniteActualPlumbingTower: recursive linear one-child signed compact TopCat
+quotients stores only actualgluing+lastmap, derives CompactT2/closedemb/
+lastchild hEq/generator, nextattach avoidswholepreviousstage, actualcoredisk,
+wholepreviousstage stepnull/pi1kill. Does NOT yet give stage4-manifold,
+branching/open/infinite CH, framing or originalM recognition.
+
+## Newly integrated10: literal boundary and actual gluing models
+
+research/build435stable/boundary-edge-integration.json records research/main
+hashes and import-only transport, proofbodies unchanged. Old2850+178=3028.
+All10 sources had fresh independent full-source/public-axiom/hash/semantic PASS.
+One final module below added48 queries after9-module156 gate: current157/3076.
+156 source/log snapshot preserved research/checkpoints/stable-156/.
+Canonical files (all under stable435/formal/Poincare4D):
+- HalfSpaceBoundaryRestriction, namespace HalfSpaceBoundaryRestriction,24:
+  explicit H4normalzero plane homeoE3, actual boundarychart restriction with
+  true open target and inverse; inputs actualchart + entire-source hzero,
+  NOT pre-existing boundaryatlas. Exact source/target/formula.
+- PlumbingBoundaryIdentification, namespace CompactBoundaryIdentification,19:
+  actualQ normal=1-height iff literalB over entire chartsource, Corner entire
+  source hzero, true actualboundarypoint witnesses, Q/Corner E3charts/coverage.
+- PlumbingOuterFaceBoundary, namespace OuterBoundaryIdentification,16:
+  both actualouterface entireSource hzero iff actualB, true normal0/base2 witnesses.
+- PlumbingOuterBoundaryCharts, same namespace,15: actualE3 restriction of each
+  outerface chart, exactsource/target/phaseCartesian coordinates and coverage.
+- CompactBoundaryAtlas, namespace same,9: exhaustive actualBoundarySpace E3
+  atlas from quotient cases/Side/outerfaces/corners, secondcountable,C0,
+  boundaryless under E3 model. NO boundaryatlas premise.
+- PlumbingBoundaryCompatibleAtlas, namespace BoundaryCompatibleAtlas,13:
+  existenceactualH4chart with pointmembership AND whole-source Compatible to
+  literalB, chosenactualatlas, isBoundaryPoint_iff, manifoldBoundary_eq literalB,
+  manifoldInterior_eq originalinteriorSet. C0 only, no smoothing claim.
+- AttachmentEdgeSlice, namespace AttachmentManifoldRoute,41: actualadjunction
+  quadrant+halfplane along positiveboundaryray homeoHalfPlane; explicitsqrt
+  forward, inverseclosedcover includingorigin/seams.
+- AttachmentAdjunctionProduct, namespaces AttachmentManifoldRoute.AdjunctionProduct
+  and AttachmentManifoldRoute,18: actualadjunction commutes with locallycompact
+  productfactor via true joint quotient continuity, actual EdgeFour product
+  pieceadjunction homeoHalfPlane xR2 with bothbranch formulas.
+- AttachmentEdgeHalfSpace, namespace AttachmentEdgeAtlas,23: actual EdgeFour
+  homeo standardH4, normalzero exactly childunattachedface unionparentnonpositive
+  boundaryray; gluedpositive ray strictlyinterior. C0 chart + actualmanifoldB
+  equation. This is an actual edge MODEL only; originalNext localcomparison
+  remains missing, no finiteStage/infiniteCH/framing conclusion.
+
+- AttachmentInteriorGluing, namespace AttachmentInteriorModel,48: actualtwo
+  closedhalflines gluedat0 homeoR by realclosedcover; actual four-dimensional
+  product-pieceadjunction xE3 homeoE4. Signednormal child+/parent-, all3 Cartesian
+  tangents preserved incldiskcenter, normalzero iff gluedTrace. Fullsource
+  frozen research/attachment_interior_model/InteriorHalfLineGluing.lean SHA
+  7d627dc58d5c9acf13229da51a83e2c41263b49420e557e59b969c3ce0ee3f7f,
+  canonicalSHA cacdf67ee69c0108cc09dc1f1c82031c22c9d5213bff712a17d5a2fe96e1bb69.
+  Root independentfresh source48std3/hash/semantic PASS:
+  research/attachment_interior_model/independent-review/verification.json.
+  Transport importonly recorded research/build435stable/interior-gluing-integration.json.
+  ActualNext comparison stillmissing, no claimedwholeattachedstage atlas.
+
+Independent reports/evidence:
+research/compact-boundary-identification-semantic-audit.md / _semantic43;
+research/outer-boundary-identification-semantic-audit.md / _semantic31;
+research/compact-boundary-atlas-semantic-audit.md / _semantic22;
+research/attachment-edge-models-semantic-audit.md / attachment_edge_models_semantic82.
+All officialstable source checks empty diagnostics and allqueries std3,
+source/deps hashes unchanged. Raw research author evidence in source dirs.
+Root currently no running toolprocess; main156 stable, allnewwork research.
+
+## ACTIVE next workers — new independent research only
+
+Three inherited-model agents, no model overrides, canonical157 frozen.
+Maintain complete originalresearch importchain when building new research.
+Do not mix unprefixed frozenresearch with already promotedcanonical21 modules
+because namespace constants are identical. Later integration uniformly rewrites
+imports only; all proofbody hashes must match and complete mastergate follows.
+
+cell_stretching: new research/general_hurewicz_puncture. Positive sourceaudit:
+newrepo HurewiczInjectivity generaldegree n+2 closure ONLY34modules/5484lines/
+255KB,32 externalMathlib roots. InputPathConnected X,x and π_1..π_(n+1)=0;
+monoπ_(n+2)->Hom_Z(ULiftZ,H_(n+2)(X;ULiftZ)), no CW/triangulation/dim premise.
+Currentoriginalpuncture integralcoeff appears same ModuleCatZ(ULiftZ), homology
+sameTopCat.toSSet chaincomplex; must prove actualdefeq/interface, not infer.
+Would derive allπ>=1=0 by stronginduction+acyclicity, but not contractibility
+without actualCWtype/ANR/Whitehead bridge. Userexplicitly wants newrepo reuse.
+Agent AUTHORIZED minimal34source port in own research, originalclone readonly,
+preservelicenses/provenance, no whole23554lib build. Extra3Mathlib targets cache
+1917jobs actualPASS. First5source modules actual435 unmodifiedPASS, sixth
+SingularPrism fails realold stdSimplex API; port/build results/logs authoritative.
+Agent adaptinglegacyinterface using alreadycompiled reference
+DifferentialGeometry.Topology.Simplex.Coordinates and Mathlib existing
+coordinateHomeomorph (not inventing homology). Root found coordinateHomeomorph,
+coordinateEquiv_map bridge in stable reference Topology/Homology/SimplexFilling
+54-89 and External/CanonicalTopology/Topology/Homology/LiftedSimplex45; sentagent
+reuse instead of inventing newhomeo. 34fullclosure/theorem NOT yet compiled.
+No completegeneralHurewicz/CW/puncturecontractibility claim yet.
+
+geometry_replacement: new research/puncture_cw_bridge. Root assigned actual
+originalpuncture CWtype/ANR/Whitehead bridge, exact currentlibrary/source audit
+then narrow realformalization if available. Cell may supply allpi=0 after
+34module port but weakcontractibility does NOT automatically implycontractible.
+No assumptiontopological4M triangulable or smoothable allowed; newrepoCWThree
+only3dim notsufficient. Seek actualCWtype or ANR/finiteCW domination route
+from originalT2/ChartedE4 + derived secondcountable/acyclic/SC. Never adddesired
+HasCWtype as field. Coordinatewithcell exactPi/homologyinterfaces. Allprior
+boundary/edge gate and newInterior48 source frozen, main157 not toedit.
+
+supported_avoidance: new research/actual_attachment_edge. ActualNext matching:
+parent coordinate source pulls back openSide through largeroriginalinteriorTube
+then xIco01 ->actualQ openembedding, protected wholeattachingtorus inside it;
+child actualoldoutercollar restrictedtime<1 ->wholeChild open outerNeighborhood.
+Both actualgluingtraces complete -> saturatedopen union in actualNext. Prove
+coordinateadjunction homeo actualopen-neighborhood with actualinverse/descent;
+then radialdeficit+twophases localizes to proved EdgeFour.
+Latest actuallycompiled firstthree newresearch sources ActualCollarCoordinates,
+OpenAdjunctionCoordinates, ActualCollarAdjunction allofficialstable0diag (NOT
+yet frozen/fullpublicgate): true coordinateadjunction openembedding intoactual
+Next, wholeattachingtorus actualopen-neighborhood/rangehomeo, fulltwo-summand
+preimage andactualseam equations proved. Fourth source shortphase+signeddeficit
+bridge underway: childcornerzerobase=outerMark forfulltransverse, parentactual
+scalednormal formula. Do not claim actualEdgeFour localmatching finished. Parent deficit permits
+negative values beyondprotectedradius, childquadrant axes(normaldeficit,
+baseinward); seam exactlysame deficit via torusCoordinates scale, no hidden
+frame/oracle. Interior attachingtrace needs geometry's doublehalfline model,
+not polarphase atnormal0. Prove truefullquotient preimage openness. Still
+missing actualNextfamilycharts and fullstage atlas/recursiveinvariant.
+Earlierroute precisely documented research/attachment_manifold_route/README.md,
+which does NOT claim actualNextchart completed.
+
+## Reference audits / why existing dimensions do not finish4D
+
+qinz current510module importclosure actually compiled; representativecalls:
+BasicTopology compactSpace_of_homotopyEquiv_sphere and puncture homology+SC,
+PunctureLowHomotopy degree2/3 Hurewicz, RegularCollarPreimage BrownSchoenflies,
+ChildOuterCollarAbsorption Collar.exists_attachment_homeomorph,
+MappingCylinderFreeEndHEP ballPrismRetract_bottom. No fullrefrepo certification;
+3D and >=5 final endpoints not imported. Deep19-source hypothesis/hash audit
+research/high-dimensional-poincare-reuse-audit.md. Connell needs low r-skeleton
+and dual(n-r-1) codim>=3: r<=n-3 andr>=2 => n>=5. n4 has reusable graph
+engulfing but dual2-complex fails genuinecodim3. Can potentially newly prove
+actualprepared dual(D,1) protectedcell engulfing, then reuse Connellcover and
+TwoOpenCells4D tail. That new geometric theorem missing; continuousnullity
+and an assumeddesiredcell are insufficient. No fresh completehighdim build.
+
+Exact new frenzymath/PoincareConjecture main62db01af9388dc1d9b56b66d6674f4c09b2318a2
+cleanclone research/frenzymath_audit/PoincareConjecture. audit.md frozen
+SHAa02a6ee999821e95a829e1f23f667e678d974535d5bac2016e66d4dc0eebc222.
+Statement/independentComparator target E3->sphereE4=S3, NO n parameter;
+true endpoint has actualproviders, not empty just because namedSkeleton.
+23,560sources token scan only2Challenge sorry; production staticclosure23,554
+modules no missing local imports. NOT independent fullbuild/axiom/Comparator/
+Nanoda. Toolchain4.33.1. Source copied from hyphenatedrepo@432c38f...496a;
+NOTICE/MODIFICATIONS credit qinz etc, no verified Pekingteam attribution.
+General Hurewicz/CWHEP candidates useful but CWThree/smoothing3D cannot just
+be raised to4D; no Freedman/Casson/highdim recognition production source found.
+
+## Remaining original4D obligations
+
+Actual attached-stage boundary/edge manifold and framing comparison; coherent
+required infinite tower/openstages; relative marked Cassonhandle standardness,
+controlled designgap/Bing shrinking; originalpuncture/Euclidean recognition.
+Freedman primary research/sources/freedman1982.pdf SHA
+ e1f8fa0954129889038b709a41e5583488e8527831351558af176b8326a713c7.
+Blueprint research/freedman-blueprint.md: Thm1.1 markedCH standardp361,
+Cor1.2 properR4p366, Thm1.6 Poincarep371, sixstagehandleThm5.1p393,
+standardS4shrinkingThm9.1p432, proper5DhCobordismThm10.3p435.
+
+Chinese concise updates <=60sec, meaningful progress. No permission needed.
+Do not mark goalcomplete or substitute verifiedmodulecounts for full theorem.
+
+
+Late CW audit: agent found Mathlib lacks actualTopCat CWWhitehead/ANR route;
+ModelCategory.Whitehead needs modelcategory/cofibrant/fibrant/weakEq setup not
+provided for originalpuncture. qinz no generalCW bridge; newrepo CWRelative
+Homotopy supports anycell m but CWThree endpoint explicitly skeletonLT4=univ,
+not4Dpuncture. Primary Milnor1959 Thm1/Cor1 countableCWtype for separablemetric
+topologicalmanifolds checked by agent online; not yet formalized. Rootdirected
+agent to actualmetrizable/separable and genuinecontractibleopen-neighborhood
+basis from ChartedE4, first search existing APIs, no hasCWtype oracle.
+Main157 fullgate sourcehashes rechecked after all docs, every22 transport
+(12+9+1) proofbody identical modulo imports, allPASS; no root processlive.

@@ -1,0 +1,3 @@
+import Poincare4D.GlobalPlumbingSeamOpen
+#print axioms Poincare4D.GlobalPlumbingSeamOpen.isOpenMap_seamMap
+#print axioms Poincare4D.GlobalPlumbingSeamOpen.isOpenEmbedding_seamMap

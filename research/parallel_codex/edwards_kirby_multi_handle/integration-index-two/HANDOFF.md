@@ -1,0 +1,1 @@
+FINAL import-only9 PASS:768/18432; new457; old759/17975 preserved. Root accepts integration-verification.json and FINAL_INTEGRATION_REPORT.md. Frozen preflight verification/REPORT stay historical. Original theorem incomplete.

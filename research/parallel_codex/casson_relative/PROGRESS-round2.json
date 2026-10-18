@@ -1,0 +1,53 @@
+{
+  "status": "checked_positive_actual_full_torus_prerequisite; full_setwise_pair_unproved",
+  "round": 2,
+  "exact_space": "Poincare4D.FiniteSingleCancellation.Filled sign, sign : Fin 1 \u2192 Bool; same explicit-tube actual quotient as existing cancellationBall",
+  "full_setwise_pair_status": "unproved",
+  "corrected_pointwise_mark_status": "unproved; to be considered after setwise pair",
+  "arbitrary_geometric_casson_status": "unproved",
+  "poincare_status": "not claimed",
+  "new_negative_coordinate_results": false,
+  "positive_prerequisite": [
+    "Entire corrected outer solid torus lifts to exactly the two complete original cutOuterHalf bands in the same cut ball.",
+    "Entire boundary torus from the normal-disk edge has exact corresponding preimage; twist norm preservation is consumed.",
+    "Both full bands lie in the same actual cut S3 and have their complete original folding gluing equation.",
+    "Each original full band plus its entire matching co-core foot is exactly the existing time-one collar roof.",
+    "Both full roofs have literal coordinate solid-torus formulas (4 \u2022 z,w) and signedSwap (4 \u2022 z,w), with \u2016z\u2016=1/4 and \u2016w\u2016\u22641/8.",
+    "The final actual_filled_torus_coordinate_completion theorem consumes the filled-torus lift and both roof computations on the actual filled quotient."
+  ],
+  "final_consumer": "Poincare4D.Round2ActualRoofTori.actual_filled_torus_coordinate_completion",
+  "scope_limit": "The two complete co-core feet are adjoined in the coordinate-completion statement. This is not an unknotting theorem for the filled attaching torus itself.",
+  "remaining_obligations": [
+    "Perform and identify the actual full framed band surgery along the existing complete generator tube, with both full outer bands retained.",
+    "Construct the actual full boundary-pair homeomorphism and extend to a whole ball-pair homeomorphism, or give a true invariant obstruction and concrete corrected tube.",
+    "Only after setwise pair recognition, decide whether the specific corrected pointwise marking extends.",
+    "Do not transfer to old chosen-tube FilledParent without a full comparison; authenticate the smooth zero-framed geometric Casson model before arbitrary standardness."
+  ],
+  "freedman_primary_rechecked": "Printed p394 footnote8: filled B4 with unknotted solid torus, setwise pair; no arbitrary pointwise-marking conclusion assumed.",
+  "verification": "evidence-round2/verification.json",
+  "source_compile_exit_codes": {
+    "Round2ActualOuterLift.lean": 0,
+    "Round2ActualRoofTori.lean": 0
+  },
+  "source_diagnostics": "",
+  "axiom_audit_exit_code": 0,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "official_toolchain": "toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "commands": [
+    "python3 compile-round2.py Round2ActualOuterLift.lean",
+    "python3 compile-round2.py Round2ActualRoofTori.lean",
+    "python3 compile-round2.py AxiomAudit-round2.lean"
+  ],
+  "cache_reuse": "evidence-round2/cache-reuse.json",
+  "round1_static_files_unchanged": true,
+  "round1_integrity_evidence": "evidence-round2/round1-static-integrity.json",
+  "only_worker_directory_written": true,
+  "agents_or_workers_started": false,
+  "committed_pushed_or_submitted": false,
+  "handoff": "HANDOFF-round2.md"
+}

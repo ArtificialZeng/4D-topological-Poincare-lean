@@ -1,0 +1,5 @@
+import InitialTimeRescale
+import InitialCollarExtension
+
+#check @LashofInitialCollar.exists_initial_time_rescale
+#check @LashofInitialCollar.exists_initial_collar_extension

@@ -1,0 +1,31 @@
+import CollarPi1Transport
+
+#print axioms Poincare4D.ProperBoundaryTransport.Time
+#print axioms Poincare4D.ProperBoundaryTransport.height
+#print axioms Poincare4D.ProperBoundaryTransport.continuous_height
+#print axioms Poincare4D.ProperBoundaryTransport.height_zero
+#print axioms Poincare4D.ProperBoundaryTransport.height_pos
+#print axioms Poincare4D.ProperBoundaryTransport.collarBoundary
+#print axioms Poincare4D.ProperBoundaryTransport.initialStrip
+#print axioms Poincare4D.ProperBoundaryTransport.collarCoordinates
+#print axioms Poincare4D.ProperBoundaryTransport.push
+#print axioms Poincare4D.ProperBoundaryTransport.push_on_collar
+#print axioms Poincare4D.ProperBoundaryTransport.push_off_strip
+#print axioms Poincare4D.ProperBoundaryTransport.continuous_push
+#print axioms Poincare4D.ProperBoundaryTransport.push_zero
+#print axioms Poincare4D.ProperBoundaryTransport.push_avoids_boundary
+#print axioms Poincare4D.ProperBoundaryTransport.push_preserves_interior
+#print axioms Poincare4D.ProperBoundaryTransport.push_mem_iff
+#print axioms Poincare4D.ProperBoundaryTransport.innerComplement
+#print axioms Poincare4D.ProperBoundaryTransport.innerInclusion
+#print axioms Poincare4D.ProperBoundaryTransport.complementHomotopyEquiv
+#print axioms Poincare4D.ProperBoundaryTransport.complementHomotopyEquiv_apply
+#print axioms Poincare4D.ProperBoundaryTransport.innerInclusion_bijective
+#print axioms Poincare4D.ProperBoundaryTransport.ambientInclusion
+#print axioms Poincare4D.ProperBoundaryTransport.ambientHomotopyEquiv
+#print axioms Poincare4D.ProperBoundaryTransport.ambientHomotopyEquiv_apply
+#print axioms Poincare4D.ProperBoundaryTransport.ambientInclusion_bijective
+#print axioms Poincare4D.ProperBoundaryTransport.complementInclusion
+#print axioms Poincare4D.ProperBoundaryTransport.innerAmbientInclusion
+#print axioms Poincare4D.ProperBoundaryTransport.complement_bijective_of_interior
+#print axioms Poincare4D.ProperBoundaryTransport.complement_bijective_all

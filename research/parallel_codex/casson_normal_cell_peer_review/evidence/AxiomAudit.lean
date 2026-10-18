@@ -1,0 +1,11 @@
+import NormalWholeChart
+#print axioms Poincare4D.CassonNormalCell.normalBoxMap
+#print axioms Poincare4D.CassonNormalCell.isOpenEmbedding_normalBoxMap
+#print axioms Poincare4D.CassonNormalCell.normalBoxMap_mem
+#print axioms Poincare4D.CassonNormalCell.normalBoxEmbedding
+#print axioms Poincare4D.CassonNormalCell.isOpenEmbedding_normalBoxEmbedding
+#print axioms Poincare4D.CassonNormalCell.oldDiskCoordinates
+#print axioms Poincare4D.CassonNormalCell.continuous_oldDiskCoordinates
+#print axioms Poincare4D.CassonNormalCell.normalBoxMap_old
+#print axioms Poincare4D.CassonNormalCell.exists_straightening_of_normal_neighborhood
+#print axioms Poincare4D.CassonNormalCell.exists_actual_disk_straightening

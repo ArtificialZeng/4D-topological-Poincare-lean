@@ -1,0 +1,100 @@
+{
+  "pass": true,
+  "recorded_utc": "2026-10-17T19:54:02.310670+00:00",
+  "promoted_sources": 1,
+  "whole_fresh_sources": 2,
+  "old_canonical_sources": 697,
+  "canonical_sources": 698,
+  "canonical_census": 16233,
+  "new_compiled_count": 3,
+  "new_public_count": 1,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_old697_native_objects_and_sources_unchanged": true,
+  "proof_body_import_only": true,
+  "default_build": {
+    "exit_code": 0,
+    "successful_jobs": 5994,
+    "module_system_advisories": 1365,
+    "warning_lines": 1381,
+    "sorry_warnings": 0,
+    "research_LEAN_PATH": false,
+    "precompiled_objects_copied": false
+  },
+  "actual_native_new_names_axioms_equal_fresh": true,
+  "actual_loader_count": 7636,
+  "source_and_cache_hash_count": 2794,
+  "scope": "Stationary new3declarations actual fresh/default-native checked. Old697/16230 validated canonical declarations carried by unchanged native object+source hashes and exact allcanonical census. No whole old-library rebuild/new vendor patch.",
+  "runs": [
+    {
+      "stage": "StationaryNeighbourhoodLift",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/Microbundle/StationaryNeighbourhoodLift.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary/fresh-objects/Poincare4D/Freedman/Smoothing/Microbundle/StationaryNeighbourhoodLift.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 3.819299625
+    },
+    {
+      "stage": "Poincare4D",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary/fresh-objects/Poincare4D.olean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 3.5955445830000006
+    },
+    {
+      "stage": "fresh-audit",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary/Audit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 3427018,
+      "seconds": 16.208395125
+    },
+    {
+      "stage": "lake-build",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 391165,
+      "seconds": 9.488281832999998
+    },
+    {
+      "stage": "native-audit",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lake",
+        "env",
+        "lean",
+        "-DmaxHeartbeats=4000000",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/microbundle_relative_lift/integration-stationary/Audit.lean"
+      ],
+      "exit_code": 0,
+      "diagnostic_bytes": 3392767,
+      "seconds": 18.798298000000003
+    }
+  ]
+}

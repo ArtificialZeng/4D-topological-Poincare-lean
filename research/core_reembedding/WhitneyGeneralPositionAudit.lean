@@ -1,0 +1,3 @@
+import WhitneyGeneralPosition
+#print axioms Poincare4D.CoreReembedding.WhitneyGeneralPosition.finite_regular_coincidences
+#print axioms Poincare4D.CoreReembedding.WhitneyGeneralPosition.exists_relative_regular_general_position

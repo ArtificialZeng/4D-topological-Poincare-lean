@@ -1,0 +1,2 @@
+import WhitneyFinitePatchPosition
+#print axioms Poincare4D.CoreReembedding.WhitneyFinitePatchPosition.exists_relative_regular_patch_position

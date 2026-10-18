@@ -1,0 +1,62 @@
+{
+  "verification_passed": true,
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_sha256": {
+    "InfiniteTowerBoundary.lean": "9560ce7f4a25b3a1d77440d9781128e3a646a2b58b78219908b8075c932682d8",
+    "InfiniteTowerInterior.lean": "f24186f9a1a0df9a9c54f8793627d02e017daa38d2549fa6401e694fc83c51cf"
+  },
+  "runs": [
+    {
+      "stage": "InfiniteTowerBoundary",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary/InfiniteTowerBoundary.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary/InfiniteTowerBoundary.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.904
+    },
+    {
+      "stage": "InfiniteTowerInterior",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary/InfiniteTowerInterior.lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary/InfiniteTowerInterior.olean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 0,
+      "seconds": 2.511
+    },
+    {
+      "stage": "all-public-axioms",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/infinite_tower_boundary/evidence/AxiomAudit.lean"
+      ],
+      "exit_code": 0,
+      "warnings": 0,
+      "diagnostic_bytes": 3315,
+      "seconds": 2.386
+    }
+  ],
+  "all_public_queries": 27,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "transitive_source_count": 3400,
+  "recorded_hash_count": 3402,
+  "hashes_unchanged": true,
+  "unresolved_imports": [],
+  "utc": "2026-10-16T08:56:49.373679+00:00",
+  "scope": "Actual physical boundary of the genuine infinite linear sequential quotient, exact preimages under every open-stage inclusion, whole-source compatible half-space charts, and actual Euclidean charts on its open interior. No R4 standardness, framing, general branching, or Casson-handle theorem is claimed."
+}

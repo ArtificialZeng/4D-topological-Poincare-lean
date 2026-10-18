@@ -1,0 +1,15 @@
+--- research/mathlib_open_pr_audit/external_classifying_bundles/repository/ClassifyingBundles/ContinuousBundleHom.lean
++++ research/parallel_codex/numerable_bundle_reuse/ported/ClassifyingBundles/ContinuousBundleHom.lean
+@@ -73,7 +73,11 @@
+ def Bundle.TotalSpace.fiberEquiv (b : B) : E b ≃ π F E ⁻¹' {b} where
+   toFun x := ⟨x, rfl⟩
+   invFun x := Equiv.congrArg _ x.2 x.1.2
+-  right_inv x := by ext <;> simp [show x.1.proj = b from x.2]
++  right_inv x := by
++    rcases x with ⟨⟨b', x⟩, hx⟩
++    change b' = b at hx
++    subst b'
++    rfl
+ 
+ /-- TODO: move -/
+ @[simp]

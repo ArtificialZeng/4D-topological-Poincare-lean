@@ -1,0 +1,3 @@
+import TorusNormalProfile
+#print axioms Poincare4D.CassonTorusProfile.actualCorrectedPoint
+#print axioms Poincare4D.CassonTorusProfile.exists_actual_torus_profile

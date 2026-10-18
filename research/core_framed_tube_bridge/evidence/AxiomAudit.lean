@@ -1,0 +1,24 @@
+import ExplicitCorrectedAttachment
+
+#print axioms Poincare4D.CoreFramedTubeBridge.explicitAttachMap
+#print axioms Poincare4D.CoreFramedTubeBridge.isClosedEmbedding_explicitAttachMap
+#print axioms Poincare4D.CoreFramedTubeBridge.disjoint_explicitAttachMaps
+#print axioms Poincare4D.CoreFramedTubeBridge.explicitAttachMap_mem_boundary
+#print axioms Poincare4D.CoreFramedTubeBridge.explicitAttachMap_periodic_coordinates
+#print axioms Poincare4D.CoreFramedTubeBridge.correctedChildMark
+#print axioms Poincare4D.CoreFramedTubeBridge.continuous_correctedChildMark
+#print axioms Poincare4D.CoreFramedTubeBridge.injective_correctedChildMark
+#print axioms Poincare4D.CoreFramedTubeBridge.inverseTwistedAttachMap
+#print axioms Poincare4D.CoreFramedTubeBridge.CorrectedNext
+#print axioms Poincare4D.CoreFramedTubeBridge.instCompactCorrectedNext
+#print axioms Poincare4D.CoreFramedTubeBridge.instT2CorrectedNext
+#print axioms Poincare4D.CoreFramedTubeBridge.parentInclusion
+#print axioms Poincare4D.CoreFramedTubeBridge.childrenInclusion
+#print axioms Poincare4D.CoreFramedTubeBridge.isClosedEmbedding_parentInclusion
+#print axioms Poincare4D.CoreFramedTubeBridge.isClosedEmbedding_childrenInclusion
+#print axioms Poincare4D.CoreFramedTubeBridge.corrected_coherence
+#print axioms Poincare4D.CoreFramedTubeBridge.reparamHomeomorph
+#print axioms Poincare4D.CoreFramedTubeBridge.reparamHomeomorph_parent
+#print axioms Poincare4D.CoreFramedTubeBridge.reparamHomeomorph_children
+#print axioms Poincare4D.CoreFramedTubeBridge.reparamHomeomorph_symm_parent
+#print axioms Poincare4D.CoreFramedTubeBridge.reparamHomeomorph_symm_children

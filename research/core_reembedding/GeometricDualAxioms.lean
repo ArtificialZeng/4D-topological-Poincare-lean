@@ -1,0 +1,6 @@
+import GeometricDualMeridian
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.loop_nullhomotopic
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.normalMeridian_nullhomotopic
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian_class_eq_one
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridianHomotopy
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian_last_kills

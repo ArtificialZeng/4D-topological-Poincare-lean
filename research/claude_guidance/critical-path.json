@@ -1,0 +1,215 @@
+{
+  "note": "Advisory starter registry proposed in GUIDANCE.md section 5.2. Progress = closed leaves / all leaves, NOT module count. Not authoritative; adopt or replace with the project's own location.",
+  "created": "2026-10-17",
+  "root": "benchmark",
+  "gaps": [
+    {
+      "id": "benchmark",
+      "lean": "poincare_4d_topological",
+      "source": "problem.md (frozen statement)",
+      "status": "open",
+      "children": [
+        "R"
+      ],
+      "derivation_from_children": "PROVED, no gap: Poincare4D.CriticalPath.poincare_4d_topological_of_recognition"
+    },
+    {
+      "id": "R",
+      "lean": "Poincare4D.CriticalPath.recognition_R4",
+      "source": "Freedman 1982, Corollary 1.2, printed p. 366",
+      "statement": "contractible + simply connected at infinity + one-ended topological 4-manifold is homeomorphic to R^4",
+      "status": "open",
+      "routes": [
+        "F",
+        "E"
+      ],
+      "children_route_F": [
+        "S",
+        "PHE",
+        "HC"
+      ],
+      "children_route_E": [
+        "ENGULF",
+        "BROWN"
+      ],
+      "note": "See GUIDANCE.md section 2.2 for the recommended `hend` (one-ended) hypothesis, which is free in the application."
+    },
+    {
+      "id": "S",
+      "source": "Freedman 1982 section 8 (contractible case) / Quinn (general open case); pin against FNOP section 9.1 pp. 71-72",
+      "statement": "a contractible open topological 4-manifold is smoothable",
+      "status": "open; ON THE MAIN LINE in v3 (route F)",
+      "lean_code": 0,
+      "blockers": [
+        "tangent microbundle",
+        "vector bundle reduction",
+        "Lashof-Rothenberg smoothing theory"
+      ],
+      "first_action": "literature pinning only: decide exactly which classical theorem is invoked, then write the Lean statement"
+    },
+    {
+      "id": "PHE",
+      "statement": "contractible + simply connected at infinity + one-ended implies properly homotopy equivalent to R^4",
+      "status": "open; ON THE MAIN LINE in v3 (route F)",
+      "lean_code": 0,
+      "blockers": [
+        "proper homotopy theory",
+        "end theory"
+      ],
+      "see": "GUIDANCE.md section 6 T5"
+    },
+    {
+      "id": "HC",
+      "source": "Freedman 1982, Theorem 10.3, printed p. 435",
+      "statement": "a simply connected smooth proper 5-dimensional h-cobordism, simply connected at infinity, is a topological product",
+      "status": "open",
+      "lean_code": 0,
+      "children": [
+        "DET",
+        "HANDLE5"
+      ]
+    },
+    {
+      "id": "DET",
+      "source": "Freedman 1982, Theorem 1.1 + Addendum A, printed p. 361",
+      "statement": "a Casson handle is standard as an attaching-region pair",
+      "status": "open",
+      "lean_code": "partial: FiniteKink*, TwoKink*, GlobalPlumbing*, Branching*, InfiniteBranching*, dumbbell* -- none has a declared consumer",
+      "children": [
+        "TOWERS",
+        "T5_1",
+        "T9_1"
+      ],
+      "first_action": "write the target statement as a Skeleton file; see GUIDANCE.md section 6 T2",
+      "v3": "Only the SIMPLY CONNECTED case is needed on route F = Freedman 1982, which predates good-group theory. No good-group input required."
+    },
+    {
+      "id": "HANDLE5",
+      "statement": "5-dimensional proper/relative handle calculus",
+      "status": "open; ON THE MAIN LINE in v3 (route F)",
+      "lean_code": 0,
+      "blockers": [
+        "smooth manifolds with boundary",
+        "handle attachment",
+        "Morse theory",
+        "transversality",
+        "immersions and Whitney disks",
+        "framings"
+      ],
+      "note": "Mathlib has none of these. Likely larger than everything remaining in sections 1-9.",
+      "v3": "NOT zero-infrastructure: reference library has Topology/Morse 242 files, Topology/Handle 50, Topology/Cobordism 5, all sorry-free. v1's 35% weight was overstated."
+    },
+    {
+      "id": "TOWERS",
+      "source": "Freedman 1982, sections 2-4 (towers, designs, gropes)",
+      "status": "open",
+      "lean_code": "partial"
+    },
+    {
+      "id": "T5_1",
+      "source": "Freedman 1982, Theorem 5.1, printed p. 393",
+      "statement": "a six-stage tower contains a geometrically controlled Shapiro-Bing handle, retaining the first four spines",
+      "status": "open",
+      "lean_code": 0,
+      "note": "the direct upstream consumer of the already-finished T9_1; recommended next DET-subtree target"
+    },
+    {
+      "id": "T9_1",
+      "source": "Freedman 1982, Theorem 9.1, printed p. 432",
+      "lean": "Poincare4D.AlternatingShrinking.nearHomeomorphism_of_flat_singularValues",
+      "statement": "a sphere surjection with flat/tame zero-dimensional nowhere dense singular values is approximable by homeomorphisms",
+      "status": "done"
+    },
+    {
+      "id": "ENGULF",
+      "lean": "Poincare4D.CriticalPath.engulfing_R4",
+      "statement": "for every open cell U and compact K there is an open cell V with U union K contained in V",
+      "status": "open; DEMOTED TO FALLBACK in v3 (trivial-working-group argument)",
+      "depth": "equal to DET: engulfing a 2-complex in dimension 4 is codimension 2, where the Whitney trick fails",
+      "note": "MUST be the nested form. See GUIDANCE.md section 1.1 for why the un-nested form does not chain into BROWN.",
+      "v2": "Reduces to localSkeletalAttachmentAt M 4 2 q, i.e. replacing the single dimension gate `codimension : p+3 <= n` at (n,p)=(4,2). The 98-file sorry-free reference Newman tree is reusable unmodified. RISK: this node is NOT in the literature; Freedman went through proper h-cobordism instead. Nearest literature: pi_1-negligible embeddings, Freedman-Quinn ch. 9-10. Run the bounded decision experiment (GUIDANCE-v2.md section B4) BEFORE investing."
+    },
+    {
+      "id": "BROWN",
+      "lean": "Poincare4D.CriticalPath.brown_monotone_union",
+      "source": "M. Brown, PAMS 12 (1961), 812-814 (3 pages); uses Brown, PAMS 1960, inverse-limit approximation",
+      "statement": "the monotone union of open n-cells is an open n-cell",
+      "status": "open",
+      "dimension_free": true,
+      "available_machinery": [
+        "Poincare4D.ClosedRelation",
+        "Poincare4D.FiniteShrinking.NearHomeomorphism",
+        "Poincare4D.AlternatingShrinking",
+        "vendored Topology/Cellular/CellularShrinking.exists_shrinking_limit"
+      ],
+      "recommendation": "HIGHEST PRIORITY: the only remaining theorem that is simultaneously on the critical path, classical, and achievable with existing machinery"
+    },
+    {
+      "id": "OPENSUB",
+      "statement": "open submanifold layer: ChartedSpace / T2 / SecondCountable / LocallyCompact / SigmaCompact transfer to open subsets",
+      "status": "open",
+      "lean_code": "punctureChartedSpace verified compilable in CriticalPath.lean",
+      "note": "half a day of work, but recognition_R4 cannot be applied to the puncture without it"
+    },
+    {
+      "id": "NEWMAN4",
+      "new_in_v2": true,
+      "lean": "DifferentialGeometry.Topology.Engulfing.localSkeletalAttachmentAt M 4 2 q",
+      "statement": "codimension-2 local skeletal attachment in a topological 4-manifold, inside a BufferedChart (i.e. inside R^4 where smoothness is free)",
+      "status": "VACUOUS AS STATED (p+3<=n is an antecedent); must be redefined without the impossible field before it is a target at all",
+      "reusable_assets": [
+        "reference Newman engulfing tree: 98 files, 0 sorry, topological",
+        "Sphere/TwoOpenCells.nonempty_homeomorph_sphere_of_two_open_cells (needs only 1 <= n)",
+        "Poincare4D.AlternatingShrinking (Freedman Thm 9.1, done)",
+        "research/core_reembedding (91 files/11019 lines, Ambient = C x C = R^4, in progress)"
+      ],
+      "first_action": "M0 decision experiment: state it in Lean (free), then determine on paper whether DET supplies it; check whether P contractible makes any pi_1/good-group side condition automatic",
+      "nonvacuity_witness": "NONE EXISTS at (n,p)=(4,2)"
+    },
+    {
+      "id": "CONNELL4",
+      "new_in_v2": true,
+      "statement": "Connell reduction: engulfing at (n,p)=(4,2) implies two open cells cover M",
+      "status": "open; reference library has it with `5 <= n` (ConnellFromNewman.lean:14); must be re-traced at n=4",
+      "first_action": "method 3 of GUIDANCE-v2.md: mechanically replace `5 <= n` by `4 <= n` and let the compiler locate the real consumers"
+    },
+    {
+      "id": "TRAP_PRODUCT",
+      "new_in_v3": true,
+      "kind": "trap, do not pursue",
+      "statement": "P x R congruent R^5 then P congruent R^4",
+      "why_tempting": "dim-5 smoothing is classical Kirby-Siebenmann (H^4(PxR;Z/2)=0 from contractibility) and the reference library has the n>=5 engulfing machinery",
+      "why_false": "Andrews-Rubin 1965: the Whitehead manifold W satisfies W x R congruent R^4 while W is not homeomorphic to R^3. A product never determines its factor."
+    }
+  ],
+  "leaves_open": [
+    "NEWMAN4",
+    "CONNELL4",
+    "BROWN",
+    "OPENSUB",
+    "TOWERS",
+    "T5_1",
+    "S (route F only)",
+    "PHE (route F only)",
+    "HANDLE5 (route F only)"
+  ],
+  "leaves_done": [
+    "T9_1"
+  ],
+  "full_original_theorem_proved": false,
+  "v2_revision": "2026-10-17; see GUIDANCE-v2.md. Route E (engulfing) re-scoped after reading the reference Newman engulfing tree: it is TOPOLOGICAL (BufferedChart = OpenPartialHomeomorph, M only [TopologicalSpace]), all PL data is chart-local, and the endgame two-open-cells theorem needs only 1 <= n. Nodes S, PHE, HANDLE5 are therefore ELIMINABLE on route E.",
+  "v3_revision": "2026-10-17; see GUIDANCE-v3.md. DIRECTION REVERSED to route F. M0 (research/m0_det_applicability) showed localSkeletalAttachmentAt M 4 2 q is VACUOUSLY TRUE (p+3<=n is an antecedent), that hp is really consumed inside the inner recursion (NewmanInnerStep:68,111; NewmanInnerGeneralPosition:89), and gave three correct counterexamples killing 'contractible => conditions free'. Decisive new argument: TRIVIAL WORKING GROUP. Route E's working space is a complement whose group can be F_2, and goodness of non-abelian free groups is an OPEN PROBLEM; route F's working spaces are simply connected throughout, so it needs only the simply-connected DET = Freedman 1982, which exists. Route E demoted to fallback.",
+  "schema_addition_v3": {
+    "nonvacuity_witness": "REQUIRED on every open leaf. A target with a false antecedent (e.g. a dimension gate written as a hypothesis) is vacuously true and proving it proves nothing. Supply an instance satisfying all antecedents, or redefine the problem data."
+  },
+  "invariant_v3": {
+    "trivial_working_group": "Every geometric step must record working_space and working_group. If the working group becomes a non-abelian free group, the branch has left known mathematics: stop and either change the construction or register goodness as an OPEN MATHEMATICAL PROBLEM, not a Lean todo."
+  },
+  "method_v3_reduction_chain": "Apply the recognition_reduction pattern recursively: make S, PHE, HC, DET explicit function arguments rather than sorry. The whole chain then stays zero-sorry and axiom-clean at every intermediate state, progress = discharged arguments / total arguments (monotone), and the final step is eliminating the last argument rather than filling a skeleton's sorry. The three sorries in CriticalPath.lean are superseded.",
+  "method_v3_ordering": [
+    "1 PHE (cheapest, fully independent, upstreamable)",
+    "2 HC handle calculus (highest reuse: Morse 242 / Handle 50 / Cobordism 5, all sorry-free)",
+    "3 DET simply-connected (the main term, year-scale, already in progress)",
+    "4 S smoothing (LAST: only zero-infrastructure node, fully independent, best fit for the mathlib_upstream track)"
+  ]
+}

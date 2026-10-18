@@ -1,0 +1,8 @@
+import LocalBoundaryLift
+import EuclideanDiskStartData
+
+#print axioms Poincare4D.WhitneyExit.LocalBoundaryLift.exists_global_real_parameter
+#print axioms Poincare4D.WhitneyExit.LocalBoundaryLift.exists_local_boundary_lift
+#print axioms Poincare4D.WhitneyExit.tangentPlane_eq_range
+#print axioms Poincare4D.WhitneyExit.disjoint_tangent_of_difference_injective
+#print axioms Poincare4D.WhitneyExit.exists_euclidean_start_data

@@ -1,0 +1,3 @@
+import NormalChartBasis
+#print axioms Poincare4D.ComplementMeridians.NormalChartBasis.local_complement_pathConnected
+#print axioms Poincare4D.ComplementMeridians.NormalChartBasis.basis_at

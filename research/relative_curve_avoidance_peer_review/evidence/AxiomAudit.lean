@@ -1,0 +1,2 @@
+import RelativeCurveAvoidance
+#print axioms Poincare4D.CoreReembedding.RelativeCurveAvoidance.exists_relative_avoiding_curves

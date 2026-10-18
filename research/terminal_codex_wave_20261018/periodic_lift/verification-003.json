@@ -1,0 +1,133 @@
+{
+  "status": "complete",
+  "author_verification": true,
+  "root_acceptance": false,
+  "model": "gpt-6.1-sol",
+  "model_reasoning_effort": "max",
+  "scope": "Joint parameter-and-real-time continuity of actual Homeomorph.rescale, including zero; supported isotopy for actual originalLocalExtension",
+  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "compiler": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+  "generic_environment": "resume-003/environment.json",
+  "consumer_environment": "resume-003/consumer-environment.json",
+  "whole_source_builds": [
+    {
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-003/objects/ParametricAlexander.olean",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/ParametricAlexander.lean"
+      ],
+      "cwd": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift",
+      "exit_code": 0,
+      "module": "ParametricAlexander",
+      "source_sha256": "cd485f16bbe5bf5763e0cbd95dd5f1d8a4a5013c382af51cc0d884edd6484e03",
+      "object": "resume-003/objects/ParametricAlexander.olean",
+      "object_sha256": "68f286291278cd5a8f1411fe7dea249c8eadfd9420459a5a386bc6e5c722fe50",
+      "log": "resume-003/ParametricAlexander.log",
+      "diagnostic_bytes": 0
+    },
+    {
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-003/objects/OriginalLocalExtensionAlexander.olean",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/OriginalLocalExtensionAlexander.lean"
+      ],
+      "cwd": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift",
+      "exit_code": 0,
+      "module": "OriginalLocalExtensionAlexander",
+      "source_sha256": "32255affa09925c6ac6769491ad752cab4b1b74e5b99d74e972ba232faa786b7",
+      "object": "resume-003/objects/OriginalLocalExtensionAlexander.olean",
+      "object_sha256": "5be56476f5318645bc095911c2c5ba64a161e2f65916c875f6a9bdbba9c8cbd5",
+      "log": "resume-003/OriginalLocalExtensionAlexander.log",
+      "diagnostic_bytes": 0
+    },
+    {
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-o",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-003/objects/Audit003.olean",
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/Audit003.lean"
+      ],
+      "cwd": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift",
+      "exit_code": 0,
+      "module": "Audit003",
+      "source_sha256": "7846ed7ce74eb489b04396aa8d10fb261e0a971eeb9d73ed774327d196109fc9",
+      "object": "resume-003/objects/Audit003.olean",
+      "object_sha256": "a13bb3232ecd5aefcca8bbf4a3ac021a09416f02727c1a72822c0b1808fba4d5",
+      "log": "resume-003/Audit003.log",
+      "diagnostic_bytes": 171
+    }
+  ],
+  "generic_main_theorems": [
+    "Homeomorph.continuous_parametric_rescale",
+    "Homeomorph.continuous_parametric_rescale_symm",
+    "Homeomorph.parametric_rescale_spec",
+    "Homeomorph.exists_parametric_alexander_of_fixed_outside_ball"
+  ],
+  "support_estimate": "Homeomorph.norm_sub_le_six_of_fixed_outside_cube_three",
+  "actual_consumer_main_theorem": "EdwardsKirbyPeriodization.exists_original_local_extension_alexander",
+  "actual_operation": "Homeomorph.rescale from DifferentialGeometry.Topology.Homeomorph.Alexander",
+  "generic_assumptions": [
+    "P is an arbitrary topological space",
+    "E is a real normed space",
+    "f : P → (E ≃ₜ E)",
+    "Joint continuity of forward original family",
+    "Joint continuity of inverse original family",
+    "One global forward displacement bound C"
+  ],
+  "support_consumer_assumptions": [
+    "The actual same family and both joint continuities",
+    "Fixed outside Metric.ball 0 R, with 0 ≤ R; no displacement estimate input",
+    "For E4, existing originalLocalExtension support outside the open three-cube supplies R = 3"
+  ],
+  "outputs": [
+    "Both joint parameter/time/point continuities at all real times, including zero",
+    "Actual rescale endpoints: zero identity and one original map",
+    "Identity parameter preserved at every real time",
+    "Forward and inverse displacement at most |t| * C",
+    "Both directions fix the original exterior for t in Icc 0 1",
+    "Support implies bound 2*R, hence concrete bound 6",
+    "Explicit actual originalLocalExtension isotopy and original inclusion nonempty witness"
+  ],
+  "no_input_isotopy": true,
+  "no_input_desired_conclusion": true,
+  "no_replacement_rescaling": true,
+  "axiom_census": {
+    "report": "resume-003/axiom-census.json",
+    "method": "native Lean.collectAxioms on every declaration owned by each imported compiled module",
+    "all_pass": true,
+    "declaration_count": 33,
+    "module_counts": {
+      "ParametricAlexander": 20,
+      "OriginalLocalExtensionAlexander": 13
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "includes_private_and_generated": true,
+    "own_axioms": 0,
+    "unsafe": 0
+  },
+  "source_hashes": {
+    "ParametricAlexander.lean": "cd485f16bbe5bf5763e0cbd95dd5f1d8a4a5013c382af51cc0d884edd6484e03",
+    "OriginalLocalExtensionAlexander.lean": "32255affa09925c6ac6769491ad752cab4b1b74e5b99d74e972ba232faa786b7",
+    "Audit003.lean": "7846ed7ce74eb489b04396aa8d10fb261e0a971eeb9d73ed774327d196109fc9"
+  },
+  "provenance": "resume-003/prerequisite-provenance.json",
+  "frozen_prior_deliverable_file_count": 11,
+  "frozen_prior_deliverable_hashes_unchanged": true,
+  "frozen_research_prerequisite_object_count": 21,
+  "frozen_research_prerequisite_hashes_unchanged": true,
+  "canonical_integration_performed": false,
+  "unresolved_assigned_obligations": [],
+  "limitations": [
+    "Root acceptance and integration remain separate",
+    "No full relative Edwards-Kirby or S2 claim",
+    "Original topological four-dimensional Poincare formalization remains incomplete"
+  ],
+  "handoff": "HANDOFF-003.md",
+  "finished_at": "2026-10-18T05:40:25.329950+08:00"
+}

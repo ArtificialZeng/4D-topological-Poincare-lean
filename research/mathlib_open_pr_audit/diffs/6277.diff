@@ -1,0 +1,4300 @@
+diff --git a/Mathlib.lean b/Mathlib.lean
+index ba54a00fee8c20..4006ca5177bc94 100644
+--- a/Mathlib.lean
++++ b/Mathlib.lean
+@@ -390,6 +390,7 @@ import Mathlib.Algebra.Module.FinitePresentation
+ import Mathlib.Algebra.Module.GradedModule
+ import Mathlib.Algebra.Module.Hom
+ import Mathlib.Algebra.Module.Injective
++import Mathlib.Algebra.Module.Length
+ import Mathlib.Algebra.Module.LinearMap.Basic
+ import Mathlib.Algebra.Module.LinearMap.End
+ import Mathlib.Algebra.Module.LinearMap.Polynomial
+@@ -403,6 +404,7 @@ import Mathlib.Algebra.Module.Prod
+ import Mathlib.Algebra.Module.Projective
+ import Mathlib.Algebra.Module.Submodule.Basic
+ import Mathlib.Algebra.Module.Submodule.Bilinear
++import Mathlib.Algebra.Module.Submodule.JordanHolder
+ import Mathlib.Algebra.Module.Submodule.Ker
+ import Mathlib.Algebra.Module.Submodule.Lattice
+ import Mathlib.Algebra.Module.Submodule.LinearMap
+@@ -680,6 +682,7 @@ import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+ import Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties
+ import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
+ import Mathlib.AlgebraicGeometry.OpenImmersion
++import Mathlib.AlgebraicGeometry.PrimeSpectrum.ArtinianAndNoetherian
+ import Mathlib.AlgebraicGeometry.PrimeSpectrum.Basic
+ import Mathlib.AlgebraicGeometry.PrimeSpectrum.IsOpenComapC
+ import Mathlib.AlgebraicGeometry.PrimeSpectrum.Maximal
+@@ -3244,6 +3247,7 @@ import Mathlib.Order.KrullDimension
+ import Mathlib.Order.Lattice
+ import Mathlib.Order.LatticeIntervals
+ import Mathlib.Order.LiminfLimsup
++import Mathlib.Order.ListOnPartialOrderTypes
+ import Mathlib.Order.Max
+ import Mathlib.Order.MinMax
+ import Mathlib.Order.Minimal
+@@ -3442,6 +3446,7 @@ import Mathlib.RingTheory.Ideal.MinimalPrime
+ import Mathlib.RingTheory.Ideal.Norm
+ import Mathlib.RingTheory.Ideal.Operations
+ import Mathlib.RingTheory.Ideal.Over
++import Mathlib.RingTheory.Ideal.Pi
+ import Mathlib.RingTheory.Ideal.Prod
+ import Mathlib.RingTheory.Ideal.Quotient
+ import Mathlib.RingTheory.Ideal.QuotientOperations
+@@ -3455,6 +3460,7 @@ import Mathlib.RingTheory.IsTensorProduct
+ import Mathlib.RingTheory.Jacobson
+ import Mathlib.RingTheory.JacobsonIdeal
+ import Mathlib.RingTheory.Kaehler
++import Mathlib.RingTheory.KrullDimension
+ import Mathlib.RingTheory.LaurentSeries
+ import Mathlib.RingTheory.LittleWedderburn
+ import Mathlib.RingTheory.LocalProperties
+@@ -4049,6 +4055,7 @@ import Mathlib.Topology.Instances.Sign
+ import Mathlib.Topology.Instances.TrivSqZeroExt
+ import Mathlib.Topology.Irreducible
+ import Mathlib.Topology.IsLocalHomeomorph
++import Mathlib.Topology.KrullDimension
+ import Mathlib.Topology.List
+ import Mathlib.Topology.LocalAtTarget
+ import Mathlib.Topology.LocallyConstant.Algebra
+diff --git a/Mathlib/Algebra/Module/Length.lean b/Mathlib/Algebra/Module/Length.lean
+new file mode 100644
+index 00000000000000..487397e2def231
+--- /dev/null
++++ b/Mathlib/Algebra/Module/Length.lean
+@@ -0,0 +1,917 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang
++-/
++
++import Mathlib.Algebra.Module.Submodule.JordanHolder
++import Mathlib.RingTheory.Noetherian
++import Mathlib.RingTheory.Artinian
++import Mathlib.Order.KrullDimension
++import Mathlib.LinearAlgebra.Basis.VectorSpace
++import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
++import Mathlib.Algebra.BigOperators.WithTop
++
++/-!
++
++# Module Length
++
++for an `R`-module `M`, if it has a composition series `0 ⋖ ... ⋖ M`, then its length is defined by
++the length of this composition series, otherwise its length is said to be infinite. By Jordan-Hölder
++theorem this is well defined.
++
++Some authors also define the length of `M` to be the length of longest `N₀ < N₁ < ... < Nₖ`. In this
++file, we show that two definitions are in fact equal.
++
++-/
++
++variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
++
++open Classical BigOperators
++
++variable (R M)
++
++/-- A module with finite length is a module with a composition series starting with 0 and ending
++  with itself. -/
++class FiniteLengthModule where
++  /-- A finite length module admits a composition series `s`. -/
++  compositionSeries : CompositionSeries (Submodule R M)
++  /-- the leftest element is the 0 submodule -/
++  head_eq : compositionSeries.head = ⊥
++  /-- the rightest element is the whole thing -/
++  last_eq : compositionSeries.last = ⊤
++
++/-- A module with finite length is a module with a composition series starting with 0 and ending
++  with itself. -/
++class IsFiniteLengthModule : Prop where
++  /-- A module with finite length is a module with a composition series starting with 0 and ending
++  with itself. -/
++  finite : Nonempty (FiniteLengthModule R M)
++
++instance : FiniteLengthModule R PUnit where
++  compositionSeries := RelSeries.singleton _ ⊤
++  head_eq := by
++    ext ⟨⟩
++    change PUnit.unit ∈ ⊤ ↔ PUnit.unit ∈ ⊥
++    simp
++  last_eq := rfl
++
++/-- transport a composition series across a linear equivalence -/
++@[simps!]
++def _root_.CompositionSeries.congr (s : CompositionSeries (Submodule R M))
++    {M' : Type _} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') :
++    CompositionSeries (Submodule R M') :=
++  s.map ⟨Submodule.map e, fun {x y} (⟨⟨h1, h2⟩, h3⟩ : x ⋖ y) ↦ by
++    refine ⟨⟨fun _ ⟨a, ha1, ha2⟩ ↦ ha2 ▸ ⟨a, h1 ha1, rfl⟩, ?_⟩,
++      fun z hz ⟨r1, r2⟩ ↦ h3 (c := Submodule.map e.symm z) ⟨fun a ha ↦ ⟨e a, hz.1 ⟨_, ha, rfl⟩,
++        e.3 _⟩, ?_⟩ ⟨?_, ?_⟩⟩
++    · contrapose! h2
++      intro b hb
++      obtain ⟨a, ha, ha'⟩ := h2 <| show e b ∈ y.map e from ⟨b, hb, rfl⟩
++      rwa [← e.injective ha']
++
++    · obtain ⟨m, hm1, hm2⟩ := SetLike.not_le_iff_exists.mp hz.2
++      obtain ⟨n, -, rfl⟩ := r1 hm1
++      contrapose! hm2
++      exact ⟨_, hm2 ⟨e n, hm1, e.3 _⟩, rfl⟩
++    · rintro _ ⟨a, ha, rfl⟩
++      obtain ⟨b, hb1, rfl⟩ := r1 ha
++      rwa [show e.symm (e b) = b from e.3 b]
++    · contrapose! r2
++      rintro _ ⟨a, ha, rfl⟩
++      obtain ⟨b, hb, rfl⟩ := r2 ha
++      rwa [show e (e.symm b) = b from e.4 _]⟩
++
++noncomputable instance [h : FiniteLengthModule R M] (N : Submodule R M) :
++    FiniteLengthModule R N where
++  compositionSeries := h.compositionSeries.ofInterList N
++  head_eq := h.compositionSeries.ofInterList_head_eq_bot_of_head_eq_bot N h.head_eq
++  last_eq := h.compositionSeries.ofInterList_last_eq_top_of_last_eq_top N h.last_eq
++
++instance [h : FiniteLengthModule R M] : IsFiniteLengthModule R M := ⟨⟨h⟩⟩
++
++noncomputable instance (priority := 100) [h : IsFiniteLengthModule R M] : FiniteLengthModule R M :=
++  h.finite.some
++
++/-- the length of a module `M` is infinite if `M` does not have a composition series of the form
++  `0 ⋖ M₁ ⋖ ... ⋖ Mₙ ⋖ M`, and is the length of its composition series. By Jordan-Hölder theorem,
++  this definition is well defined for all tis composition series has the same length. -/
++noncomputable def moduleLength : WithTop ℕ :=
++  if h : IsFiniteLengthModule R M
++  then h.finite.some.compositionSeries.length
++  else ⊤
++
++variable {R M}
++
++lemma _root_.CompositionSeries.moduleLength_eq_length
++    (s : CompositionSeries (Submodule R M)) (s0 : s.head = ⊥) (slast : s.last = ⊤) :
++    moduleLength R M = s.length := by
++  delta moduleLength
++  split_ifs with h
++  · refine WithTop.coe_eq_coe.mpr $ (CompositionSeries.jordan_holder _ _ ?_ ?_).length_eq
++    · rw [show s.head = _ from s0, show h.finite.some.compositionSeries.head = _ from
++        h.finite.some.head_eq]
++    · rw [show s.last = _ from slast, show h.finite.some.compositionSeries.last = _ from
++        h.finite.some.last_eq]
++  · exact (h ⟨_, s0, slast⟩).elim
++
++lemma moduleLength_punit : moduleLength R PUnit = 0 := by
++  let i : FiniteLengthModule R PUnit := inferInstance
++  rw [i.compositionSeries.moduleLength_eq_length i.head_eq i.last_eq]
++  rfl
++
++lemma moduleLength_lt_of_proper_submodule [h : FiniteLengthModule R M]
++    (N : Submodule R M) (hN : N < ⊤) : moduleLength R N < moduleLength R M := by
++  obtain ⟨x, x0, xlast, xlen⟩ :=
++    h.compositionSeries.exists_compositionSeries_with_smaller_length_of_lt_top
++    N hN h.head_eq h.last_eq
++  rw [x.moduleLength_eq_length x0 xlast, h.compositionSeries.moduleLength_eq_length
++    h.head_eq h.last_eq]
++  exact WithTop.coe_lt_coe.mpr xlen
++
++/-- finite length modules are preserved under linear isomorphisms -/
++def finiteLengthModule_congr {M' : Type _} [AddCommGroup M'] [Module R M']
++    (e : M ≃ₗ[R] M') [h : FiniteLengthModule R M] : FiniteLengthModule R M' where
++  compositionSeries := h.compositionSeries.congr e
++  head_eq := by
++    rw [CompositionSeries.congr, RelSeries.head, RelSeries.map]
++    simp only [Function.comp_apply]
++    rw [show h.compositionSeries 0 = _ from h.head_eq, Submodule.map_bot]
++  last_eq := by
++    rw [CompositionSeries.congr, RelSeries.last, RelSeries.map]
++    simp only [Function.comp_apply]
++    rw [show h.compositionSeries _ = _ from h.last_eq, Submodule.map_top, LinearMap.range_eq_top]
++    exact e.toEquiv.surjective
++
++lemma isFiniteLengthModule_congr {M' : Type _} [AddCommGroup M'] [Module R M']
++    (e : M ≃ₗ[R] M') [h : IsFiniteLengthModule R M] : IsFiniteLengthModule R M' where
++  finite := ⟨finiteLengthModule_congr e (h := h.finite.some)⟩
++
++lemma moduleLength_congr
++    {M' : Type*} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') :
++    moduleLength R M = moduleLength R M' := by
++  by_cases H : IsFiniteLengthModule R M
++  · rw [H.finite.some.compositionSeries.moduleLength_eq_length,
++      (finiteLengthModule_congr (h := H.finite.some) e).compositionSeries.moduleLength_eq_length]
++    rfl
++    · exact (finiteLengthModule_congr (h := H.finite.some) e).head_eq
++    · exact (finiteLengthModule_congr (h := H.finite.some) e).last_eq
++    · exact H.finite.some.head_eq
++    · exact H.finite.some.last_eq
++  · have H' : ¬ IsFiniteLengthModule R M' := by
++      contrapose! H; apply isFiniteLengthModule_congr e.symm
++    delta moduleLength
++    rw [dif_neg H, dif_neg H']
++
++lemma moduleLength_strictMono [h : FiniteLengthModule R M]
++    (N1 N2 : Submodule R M) (hN : N1 < N2) :
++    moduleLength R N1 < moduleLength R N2 := by
++  by_cases hN2 : N2 = ⊤
++  · subst hN2
++    rw [show moduleLength R (⊤ : Submodule R M) = moduleLength R M from
++      (moduleLength_congr Submodule.topEquiv.symm).symm]
++    exact moduleLength_lt_of_proper_submodule N1 hN
++  · replace hN2 : N2 < ⊤ := lt_top_iff_ne_top |>.mpr hN2
++    obtain ⟨s2, s20, s2last, -⟩ :=
++      h.compositionSeries.exists_compositionSeries_with_smaller_length_of_lt_top N2 hN2
++        h.head_eq h.last_eq
++    have lt' : LinearMap.range (Submodule.inclusion $ le_of_lt hN) < ⊤ := by
++      obtain ⟨x, hx1, hx2⟩ := (SetLike.lt_iff_le_and_exists.mp hN).2
++      rw [lt_top_iff_ne_top]
++      intros r
++      have mem1 : (⟨x, hx1⟩ : N2) ∈ (⊤ : Submodule R N2) := ⟨⟩
++      rw [← r, LinearMap.mem_range] at mem1
++      obtain ⟨⟨y, hy1⟩, hy2⟩ := mem1
++      rw [Subtype.ext_iff, Subtype.coe_mk] at hy2
++      simp only [Submodule.coe_inclusion] at hy2
++      refine hx2 ?_
++      rw [← hy2]
++      exact hy1
++    obtain ⟨s1, s10, s1last, s1_len⟩ := s2.exists_compositionSeries_with_smaller_length_of_lt_top
++      (LinearMap.range (Submodule.inclusion $ le_of_lt hN)) lt' s20 s2last
++    rw [s2.moduleLength_eq_length s20 s2last, show moduleLength R N1 =
++      moduleLength R (LinearMap.range (Submodule.inclusion $ le_of_lt hN)) from ?_,
++      s1.moduleLength_eq_length s10 s1last]
++    · exact WithTop.coe_lt_coe.mpr s1_len
++    · refine (moduleLength_congr ?_).symm
++      rw [Submodule.range_inclusion]
++      exact Submodule.comapSubtypeEquivOfLe (le_of_lt hN)
++
++lemma IsFiniteLengthModule_iff_moduleLength_finite :
++    IsFiniteLengthModule R M ↔ ∃ (n : ℕ), moduleLength R M = n := by
++  fconstructor
++  · rintro h
++    delta moduleLength
++    rw [dif_pos h]
++    refine ⟨_, rfl⟩
++  · contrapose!
++    intro r
++    delta moduleLength
++    rw [dif_neg r]
++    exact λ n ↦ by norm_num
++
++lemma IsFiniteLengthModule_iff_moduleLength_finite' :
++    IsFiniteLengthModule R M ↔ moduleLength R M < ⊤ := by
++  rw [IsFiniteLengthModule_iff_moduleLength_finite]
++  fconstructor
++  · rintro ⟨n, hn⟩
++    rw [hn]
++    exact WithTop.coe_lt_top _
++  · intro h
++    rw [WithTop.lt_iff_exists_coe] at h
++    obtain ⟨n, hn, -⟩ := h
++    exact ⟨n, hn⟩
++
++lemma moduleLength_eq_coe [h : FiniteLengthModule R M] :
++    moduleLength R M = h.compositionSeries.length :=
++  h.compositionSeries.moduleLength_eq_length h.head_eq h.last_eq
++
++namespace LTSeries
++
++private lemma lt_compositionSeries_length_aux
++    (x : LTSeries (Submodule R M)) (hx : x.last = ⊤)
++    (s : CompositionSeries (Submodule R M)) (s0 : s.head = ⊥) (slast : s.last = ⊤) :
++    x.length ≤ s.length := by
++  have : FiniteLengthModule R M := ⟨s, s0, slast⟩
++  classical
++  by_cases x_len : x.length = 0
++  · rw [x_len]; norm_num
++  replace x_len : 0 < x.length := by
++    contrapose! x_len; exact Nat.eq_zero_of_le_zero x_len
++  have : ∀ (i : Fin x.length), moduleLength R (x i.castSucc) < moduleLength R (x i.succ) := by
++    intro i
++    refine moduleLength_strictMono _ _ (x.strictMono $ Fin.castSucc_lt_succ _)
++  have aux1 : ∀ (i : Fin x.length), i ≤ moduleLength R (x i.castSucc) := by
++    rintro ⟨i, hi⟩
++    induction i with | zero => ?_ | succ i ih => ?_
++    · simp only [Nat.zero_eq, WithTop.coe_zero, Fin.castSucc_mk, Fin.mk_zero, zero_le]
++    · specialize this ⟨i, (lt_add_one _).trans hi⟩
++      specialize ih ((lt_add_one _).trans hi)
++      simp only [Fin.castSucc_mk, moduleLength_eq_coe] at ih this ⊢
++      have ineq0 := WithTop.coe_lt_coe.mp $ lt_of_le_of_lt ih this
++      refine WithTop.coe_le_coe.mpr ineq0
++  specialize aux1 ⟨x.length - 1, Nat.sub_lt x_len $ by linarith⟩
++  have aux2 := lt_of_le_of_lt aux1 (moduleLength_lt_of_proper_submodule _ ?_)
++  pick_goal 2
++  · rw [← hx]
++    refine x.strictMono ?_
++    convert Fin.castSucc_lt_succ _ using 1
++    exact Fin.ext (Nat.succ_pred_eq_of_pos x_len).symm
++  rw [s.moduleLength_eq_length s0 slast] at aux2
++  replace aux2 : _ - 1 < s.length := WithTop.coe_lt_coe.mp aux2
++  exact Nat.le_of_pred_lt aux2
++
++lemma length_le_compositionSeries
++    (x : LTSeries (Submodule R M))
++    (s : CompositionSeries (Submodule R M)) (s0 : s.head = ⊥) (slast : s.last = ⊤) :
++    x.length ≤ s.length := by
++  by_cases H : x.last = ⊤
++  · apply x.lt_compositionSeries_length_aux H s s0 slast
++  · let x' : LTSeries _ := x.snoc ⊤ (lt_top_iff_ne_top.mpr H)
++    refine le_trans (le_of_lt (lt_add_one _ : x.length < x'.length)) (?_ : x'.length ≤ _)
++    refine x'.lt_compositionSeries_length_aux (RelSeries.last_snoc _ _ _) s s0 slast
++
++end LTSeries
++
++lemma moduleLength_eq_krullDim_Submodules_of_finiteLength [h : FiniteLengthModule R M] :
++    moduleLength R M = krullDim (Submodule R M) :=
++le_antisymm
++  (le_iSup_iff.mpr fun m hm ↦ moduleLength_eq_coe (h := h) ▸ hm
++    (h.compositionSeries.ofLE fun _ _ h ↦ h.1))
++  (iSup_le fun i ↦ by
++    refine WithBot.coe_le_coe.mpr $ moduleLength_eq_coe (h := h) ▸ WithTop.coe_le_coe.mpr ?_
++    exact i.length_le_compositionSeries _ h.head_eq h.last_eq)
++
++lemma krullDim_submodules_of_infinite_length (h : ¬ IsFiniteLengthModule R M) :
++    krullDim (Submodule R M) = ⊤ := by
++  contrapose! h
++  have : FiniteDimensionalOrder (Submodule R M) := by
++    fconstructor
++    rw [← lt_top_iff_ne_top] at h
++    obtain ⟨x, hx1, hx2⟩ := iSup_lt_iff.mp h
++    have hx3 : ∃ (n : ℕ), x = n := by
++      rcases x with _ | ⟨_ | ⟨x⟩⟩
++      · specialize hx2 (RelSeries.singleton _ ⊥)
++        simp only [RelSeries.singleton_length, CharP.cast_eq_zero] at hx2
++        change 0 ≤ ⊥ at hx2
++        refine (not_le_of_lt ?_ hx2).elim
++        exact WithBot.bot_lt_coe 0
++      · change ⊤ < ⊤ at hx1
++        refine (lt_irrefl _ hx1).elim
++      · refine ⟨x, rfl⟩
++    obtain ⟨n, rfl⟩ := hx3
++
++    by_contra! rid
++    have rid' := rid
++    choose p hp1 using rid
++    let x := fun n ↦ p^[n] (RelSeries.singleton _ ⊥)
++    have hx : ∀ n, n ≤ (x n).length := by
++      intro n
++      induction' n with n ih
++      · simp
++      · simpa only [x, Function.iterate_succ', Function.comp_apply] using Nat.succ_le |>.mpr <|
++          lt_of_le_of_lt ih (hp1 <| x n)
++
++    obtain ⟨y, hy⟩ := rid' (x n)
++    specialize hx2 y
++    simp only [Nat.cast_le] at hy hx2
++    have hy2 : n < y.length := lt_of_le_of_lt (hx _) hy
++    linarith
++
++  let x := LTSeries.longestOf (Submodule R M)
++  refine ⟨⟨⟨?_, ?_, ?_⟩⟩⟩
++  · refine ⟨x.length, x.toFun, fun i ↦ LTSeries.longestOf_covBy i⟩
++  · by_contra! rid
++    simpa using LTSeries.longestOf_is_longest (RelSeries.cons x ⊥ (bot_lt_iff_ne_bot.mpr rid))
++  · by_contra! rid
++    simpa using LTSeries.longestOf_is_longest (RelSeries.snoc x ⊤ (lt_top_iff_ne_top.mpr rid))
++
++lemma moduleLength_eq_krullDim_Submodules :
++    moduleLength R M = krullDim (Submodule R M) := by
++  by_cases h : IsFiniteLengthModule R M
++  · replace h := Classical.choice h.finite
++    rw [moduleLength_eq_krullDim_Submodules_of_finiteLength]
++  · rw [krullDim_submodules_of_infinite_length h]
++    delta moduleLength
++    rw [dif_neg h]
++    rfl
++
++section Noetherian_and_Artinian
++
++variable (R M)
++
++instance isNoetherian_of_finiteLength [h : FiniteLengthModule R M] :
++    IsNoetherian R M := by
++  rw [isNoetherian_iff_wellFounded]
++  refine RelEmbedding.wellFounded_iff_no_descending_seq.2 ⟨λ a ↦ ?_⟩
++  let p : LTSeries (Submodule R M) := LTSeries.mk (h.compositionSeries.length + 1)
++    (a ·) fun i j h ↦ by rw [← gt_iff_lt]; erw [a.2]; exact h
++  have : h.compositionSeries.length + 1 ≤ h.compositionSeries.length :=
++    p.length_le_compositionSeries _ h.head_eq h.last_eq
++  norm_num at this
++
++instance isArtinian_of_finiteLength [h : FiniteLengthModule R M] :
++    IsArtinian R M where
++  wellFounded_submodule_lt' := RelEmbedding.wellFounded_iff_no_descending_seq.2 ⟨λ a ↦ by
++    let p : LTSeries (Submodule R M) := LTSeries.mk (h.compositionSeries.length + 1)
++      (λ x ↦ a (h.compositionSeries.length + 1 - x))
++      (λ i j (h : i.1 < j.1) ↦ by
++        erw [a.2]
++        exact Nat.sub_lt_sub_left (lt_of_lt_of_le h $ Nat.le_of_lt_succ j.2) h)
++    have : h.compositionSeries.length + 1 ≤ h.compositionSeries.length :=
++      p.length_le_compositionSeries _ h.head_eq h.last_eq
++    norm_num at this⟩
++
++variable {R M}
++variable [IsArtinian R M] (N : Submodule R M)
++
++/-- for an artinian `R`-module `M`, there is a well defined successor function on its submodules.
++`N ↦ N'` such that `N ⋖ N'`-/
++noncomputable def _root_.Submodule.next : Submodule R M :=
++let wf : WellFounded ((. < .) : Submodule R M → Submodule R M → Prop) :=
++  (inferInstance : IsArtinian R M).1
++wf.succ N
++
++lemma _root_.Submodule.exists_of_ne_last (ne_top : N ≠ ⊤) : ∃ (x : Submodule R M), N < x := by
++  obtain ⟨m, _, nm⟩ := SetLike.exists_of_lt (Ne.lt_top ne_top : N < ⊤)
++  refine ⟨N ⊔ R ∙ m, SetLike.lt_iff_le_and_exists.mpr ⟨le_sup_left, ⟨m, ?_, nm⟩⟩⟩
++  exact (le_sup_right : (R ∙ m) ≤ _) (Submodule.mem_span_singleton_self _)
++
++lemma _root_.Submodule.le_next : N ≤ N.next := by
++  delta Submodule.next WellFounded.succ
++  dsimp
++  split_ifs with H
++  · exact le_of_lt (WellFounded.min_mem _ _ H)
++  · rfl
++
++lemma _root_.Submodule.lt_next_of_ne_last (ne_last : N ≠ ⊤) : N < N.next :=
++  WellFounded.lt_succ _ (N.exists_of_ne_last ne_last)
++
++lemma _root_.Submodule.eq_last_of_eq_next (eq_next : N = N.next) : N = ⊤ := by
++  contrapose! eq_next
++  exact ne_of_lt (N.lt_next_of_ne_last eq_next)
++
++lemma _root_.Submodule.covby_next_of_ne_last (ne_last : N ≠ ⊤) : N ⋖ N.next := by
++  classical
++  rw [covBy_iff_lt_and_eq_or_eq]
++  refine ⟨N.lt_next_of_ne_last ne_last, λ x hx1 hx2 ↦ ?_⟩
++  dsimp only [Submodule.next] at hx2 ⊢
++  -- generalize_proofs h at hx2
++  rw [le_iff_lt_or_eq] at hx2
++  rcases hx2 with (hx2|rfl)
++  · left
++    refine le_antisymm ?_ hx1
++    delta WellFounded.succ at hx2
++    rw [dif_pos (N.exists_of_ne_last ne_last)] at hx2
++    have : ¬ _ < _ := not_imp_not.mpr (WellFounded.not_lt_min _ _ _) (not_not.mpr hx2)
++    rw [SetLike.lt_iff_le_and_exists, not_and_or] at this
++    push_neg at this
++    exact this.resolve_left (not_not.mpr hx1)
++  · right; rfl
++
++variable (R M)
++
++/-- the `n`-th largest submodule, counting from `0`-th largest being `⊥`
++  this is implemented as an order homomorphism -/
++@[simps]
++noncomputable def nthSubmodule : ℕ →o Submodule R M where
++  toFun := λ n ↦ Submodule.next^[n] ⊥
++  monotone' := λ m n h ↦ by
++    apply Function.monotone_iterate_of_id_le
++    · intro x; apply Submodule.le_next
++    · assumption
++
++lemma nthSubmodule_eventually_stabilize_of_isNoetherian [IsNoetherian R M] :
++    ∃ (n : ℕ), ∀ (m : ℕ), n ≤ m → nthSubmodule R M n = nthSubmodule R M m :=
++(monotone_stabilizes_iff_noetherian).mpr (inferInstance : IsNoetherian R M) $
++  nthSubmodule R M
++
++variable  [IsNoetherian R M]
++
++/-- the index of `⊤` appearing in `nthSubmodule`-/
++noncomputable def indexOfTopSubmodule : ℕ :=
++  Nat.find (nthSubmodule_eventually_stabilize_of_isNoetherian R M)
++
++lemma nthSubmodule_stabilize_after_indexOfTopSubmodule_aux :
++    ∀ (m : ℕ), indexOfTopSubmodule R M ≤ m →
++      nthSubmodule R M (indexOfTopSubmodule R M) = nthSubmodule R M m :=
++  Nat.find_spec (nthSubmodule_eventually_stabilize_of_isNoetherian R M)
++
++lemma nthSubmodule_indexOfTopSubmodule_eq_last :
++    nthSubmodule R M (indexOfTopSubmodule R M) = ⊤ := by
++  apply Submodule.eq_last_of_eq_next
++  rw [show (nthSubmodule R M (indexOfTopSubmodule R M)).next =
++    (nthSubmodule R M (indexOfTopSubmodule R M + 1)) from _]
++  · exact nthSubmodule_stabilize_after_indexOfTopSubmodule_aux R M _ $ le_of_lt $ lt_add_one _
++  · rw [nthSubmodule_coe, nthSubmodule_coe, Function.iterate_succ', Function.comp_apply]
++
++lemma nthSubmodule_stabilize_after_indexOfTopSubmodule :
++    ∀ (m : ℕ), indexOfTopSubmodule R M ≤ m → nthSubmodule R M m = ⊤ := by
++  intro m hm
++  rw [← nthSubmodule_indexOfTopSubmodule_eq_last]
++  symm
++  apply nthSubmodule_stabilize_after_indexOfTopSubmodule_aux _ _ _ hm
++
++lemma ne_last_of_lt_indexOfTopSubmodule (n : ℕ) (lt : n < indexOfTopSubmodule R M) :
++    nthSubmodule R M n ≠ ⊤ := by
++  have H := (Nat.lt_find_iff (nthSubmodule_eventually_stabilize_of_isNoetherian R M) n).mp lt n
++    (le_refl _)
++  push_neg at H
++  obtain ⟨m, hm1, hm2⟩ := H
++  intro rid
++  have ineq1 : nthSubmodule R M n < nthSubmodule R M m :=
++    (le_iff_lt_or_eq.mp ((nthSubmodule R M).2 hm1)).resolve_right hm2
++  rw [rid] at ineq1
++  exact not_top_lt ineq1
++
++/-- If an `R`-module `M` is headh artinian and noetherian, then it has a composition series, hence a
++module of finite length. -/
++@[simps]
++noncomputable def _root_.CompositionSeries.ofIsArtinianOfIsNoetherian :
++    CompositionSeries (Submodule R M) where
++  length := indexOfTopSubmodule R M
++  toFun := nthSubmodule R M ∘ Fin.val
++  step := λ i ↦ by
++    simpa only [Function.comp_apply, Fin.coe_castSucc, nthSubmodule_coe, Fin.val_succ,
++      Function.iterate_succ'] using Submodule.covby_next_of_ne_last _
++      (ne_last_of_lt_indexOfTopSubmodule R M _ i.2)
++
++lemma _root_.CompositionSeries.ofIsArtinianOfIsNoetherian_head_eq :
++    (CompositionSeries.ofIsArtinianOfIsNoetherian R M).head = ⊥ := by
++  simp only [RelSeries.head, CompositionSeries.ofIsArtinianOfIsNoetherian_toFun,
++    Function.comp_apply, Fin.val_zero, nthSubmodule_coe, Function.iterate_zero, id_eq]
++
++lemma _root_.CompositionSeries.ofIsArtinianOfIsNoetherian_last_eq :
++    (CompositionSeries.ofIsArtinianOfIsNoetherian R M).last = ⊤ := by
++  simpa only [RelSeries.last, CompositionSeries.ofIsArtinianOfIsNoetherian_length,
++    CompositionSeries.ofIsArtinianOfIsNoetherian_toFun, Function.comp_apply, Fin.val_last,
++    nthSubmodule_coe] using nthSubmodule_indexOfTopSubmodule_eq_last R M
++
++noncomputable instance FiniteLengthModule.of_noetherian_of_artinian
++    [IsArtinian R M] [IsNoetherian R M] : FiniteLengthModule R M where
++  compositionSeries := _
++  head_eq := CompositionSeries.ofIsArtinianOfIsNoetherian_head_eq R M
++  last_eq := CompositionSeries.ofIsArtinianOfIsNoetherian_last_eq R M
++
++instance [IsArtinian R M] [IsNoetherian R M] : IsFiniteLengthModule R M where
++  finite := by
++    classical
++    exact ⟨_, CompositionSeries.ofIsArtinianOfIsNoetherian_head_eq R M,
++      CompositionSeries.ofIsArtinianOfIsNoetherian_last_eq R M⟩
++
++end Noetherian_and_Artinian
++
++section additive
++
++section submodule_quotient
++
++variable {N : Submodule R M} (c : CompositionSeries (Submodule R (M ⧸ N)))
++variable (d : CompositionSeries (Submodule R N))
++
++/--
++Give a composition series `p₀ ⋖ p₁ ⋖ ... ⋖  pₙ` of `M ⧸ N`, we can lift it to a composition series
++of `M`.
++-/
++@[simps]
++def CompositionSeries.liftQuotient : CompositionSeries (Submodule R M) where
++  length := c.length
++  toFun i := N.comapMkQRelIso (c i)
++  step i := show (N.comapMkQRelIso (c _)).1 ⋖ (N.comapMkQRelIso (c _)).1 by
++    obtain ⟨lt, H⟩ := (c.step i)
++    refine ⟨N.comapMkQRelIso.lt_iff_lt.mpr lt, ?_⟩
++    intro p h
++    have p_le : N ≤ p := by
++      simp only [Submodule.comapMkQRelIso, RelIso.coe_fn_mk, Equiv.coe_fn_mk] at h
++      intro m hm
++      refine h.1 ?_
++      simp only [Submodule.comap_coe, Set.mem_preimage, Submodule.mkQ_apply, SetLike.mem_coe]
++      convert Submodule.zero_mem _
++      simpa only [Submodule.Quotient.mk_eq_zero]
++    specialize @H (N.comapMkQRelIso.symm ⟨p, p_le⟩) (by
++      have := N.comapMkQRelIso.symm.strictMono
++        (Subtype.mk_lt_mk.mpr h : N.comapMkQRelIso (c _) < ⟨p, p_le⟩)
++      convert this using 1
++      change _ = Submodule.map _ (Submodule.comap _ _)
++      rw [Submodule.map_comap_eq_of_surjective]
++      exact Submodule.mkQ_surjective N)
++    contrapose! H
++    convert N.comapMkQRelIso.symm.strictMono
++      (Subtype.mk_lt_mk.mpr H : ⟨p, p_le⟩ < N.comapMkQRelIso (c _)) using 1
++    change _ = Submodule.map _ (Submodule.comap _ _)
++    rw [Submodule.map_comap_eq_of_surjective]
++    exact Submodule.mkQ_surjective N
++
++lemma CompositionSeries.liftQuotient_head :
++    c.liftQuotient.head  = N.comapMkQRelIso c.head := rfl
++
++lemma CompositionSeries.liftQuotient_last :
++    c.liftQuotient.last = N.comapMkQRelIso c.last := rfl
++
++/--
++Give a composition series `p₀ ⋖ p₁ ⋖ ... ⋖  pₙ` of `N`, we can also view it as a composition series
++of `M`.
++-/
++def CompositionSeries.liftSubmodule : CompositionSeries (Submodule R M) where
++  length := d.length
++  toFun i := Submodule.MapSubtype.relIso N (d i)
++  step i := show Submodule.map _ _ ⋖ Submodule.map _ _ by
++    obtain ⟨lt, H⟩ := d.step i
++    refine ⟨Submodule.MapSubtype.relIso N |>.lt_iff_lt.mpr lt, ?_⟩
++    contrapose! H
++    obtain ⟨p, hp1, hp2⟩ := H
++    have hp3 : p ≤ N := by
++      intro x hx
++      have := hp2.1 hx
++      simp only [Submodule.map_coe, Submodule.coeSubtype, Set.mem_image, SetLike.mem_coe,
++        Subtype.exists, exists_and_right, exists_eq_right] at this
++      obtain ⟨hx', -⟩ := this
++      exact hx'
++    have hp1' : Submodule.MapSubtype.relIso N (d i.castSucc) < ⟨p, hp3⟩ := hp1
++    have hp2' : ⟨p, hp3⟩ < Submodule.MapSubtype.relIso N (d i.succ) := hp2
++    have hp1' := Submodule.MapSubtype.relIso N |>.symm |>.lt_iff_lt |>.mpr hp1'
++    have hp2' := Submodule.MapSubtype.relIso N |>.symm |>.lt_iff_lt |>.mpr hp2'
++    simp only [OrderIso.symm_apply_apply] at hp1' hp2'
++    exact ⟨Submodule.MapSubtype.relIso N |>.symm ⟨p, hp3⟩, hp1', hp2'⟩
++
++lemma CompositionSeries.liftSubmodule_head :
++    d.liftSubmodule.head = (Submodule.map N.subtype d.head) := rfl
++
++lemma CompositionSeries.liftSubmodule_last :
++    d.liftSubmodule.last = (Submodule.map N.subtype d.last) := rfl
++
++variable (R M) in
++/--
++If `M` has finite length, then all its submodules have finite lengths as well.
++-/
++noncomputable def FiniteLengthModule.submodule [finLen : FiniteLengthModule R M] :
++    FiniteLengthModule R N where
++  compositionSeries := finLen.compositionSeries.ofInterList N
++  head_eq := finLen.compositionSeries.ofInterList_head_eq_bot_of_head_eq_bot N finLen.head_eq
++  last_eq := finLen.compositionSeries.ofInterList_last_eq_top_of_last_eq_top N finLen.last_eq
++
++variable (N) in
++/--
++If `M` has finite length, then quotient of its submodules has finite lengths as well.
++-/
++noncomputable def FiniteLengthModule.quotient [finLen : FiniteLengthModule R M] :
++    FiniteLengthModule R (M ⧸ N) := by
++  classical
++  exact FiniteLengthModule.of_noetherian_of_artinian R (M ⧸ N)
++
++variable (N) in
++/--
++Let `N` be a submodule of `M`, if headh `N` and `M ⧸ N` have finite length, `M` has finite length as
++well.
++-/
++def FiniteLengthModule.of_quotient_of_submodule
++    [quotFin : FiniteLengthModule R (M ⧸ N)] [subFin : FiniteLengthModule R N] :
++    FiniteLengthModule R M where
++  compositionSeries :=
++    let c1 := quotFin.compositionSeries.liftQuotient
++    let c2 := subFin.compositionSeries.liftSubmodule
++    c2.smash c1  <| by
++      rw [CompositionSeries.liftQuotient_head, CompositionSeries.liftSubmodule_last]
++      ext m
++      simp only [Submodule.mem_map, Submodule.coeSubtype, Subtype.exists, exists_and_right,
++        exists_eq_right, Submodule.comapMkQRelIso, RelIso.coe_fn_mk, Equiv.coe_fn_mk,
++        Submodule.mem_comap, Submodule.mkQ_apply]
++      set x : Submodule R N := compositionSeries.last
++      set y : Submodule R (M ⧸ N) := compositionSeries.head
++      have x_eq := show x = ⊤ from subFin.last_eq
++      have y_eq := show y = ⊥ from quotFin.head_eq
++      rw [x_eq, y_eq]
++      simp only [Submodule.mem_top, exists_prop, and_true, Submodule.mem_bot,
++        Submodule.Quotient.mk_eq_zero]
++  head_eq := by
++    simp only [RelSeries.head_smash]
++    show Submodule.map _ _ = ⊥
++    rw [show RelSeries.toFun compositionSeries 0 = ⊥ from subFin.head_eq, Submodule.map_bot]
++  last_eq := by
++    simp only [RelSeries.last_smash]
++    show Submodule.comap _ _ = ⊤
++    erw [show RelSeries.toFun compositionSeries (Fin.last _) = ⊤ from quotFin.last_eq,
++      Submodule.comap_top]
++
++variable (N) in
++lemma moduleLength.eq_length_submodule_add_length_quotient :
++    moduleLength R M = moduleLength R N + moduleLength R (M ⧸ N) := by
++  by_cases finiteLength : IsFiniteLengthModule R M
++  · haveI inst1 : FiniteLengthModule R M := Classical.choice finiteLength.finite
++    let finiteLength_submodule : FiniteLengthModule R N := FiniteLengthModule.submodule R M
++    let finiteLength_quotient : FiniteLengthModule R (M ⧸ N) := FiniteLengthModule.quotient N
++    let finiteLength : FiniteLengthModule R M :=
++      FiniteLengthModule.of_quotient_of_submodule (N := N)
++    rw [finiteLength.compositionSeries.moduleLength_eq_length
++          finiteLength.head_eq finiteLength.last_eq,
++      finiteLength_quotient.compositionSeries.moduleLength_eq_length
++          finiteLength_quotient.head_eq finiteLength_quotient.last_eq,
++      finiteLength_submodule.compositionSeries.moduleLength_eq_length
++          finiteLength_submodule.head_eq finiteLength_submodule.last_eq]
++    norm_cast
++  · conv_lhs => delta moduleLength
++    rw [dif_neg finiteLength]
++    have inst1 : ¬ IsFiniteLengthModule R N ∨ ¬ IsFiniteLengthModule R (M ⧸ N) := by
++      contrapose! finiteLength
++      haveI i1 := Classical.choice finiteLength.1.finite
++      haveI i2 := Classical.choice finiteLength.2.finite
++      exact ⟨⟨FiniteLengthModule.of_quotient_of_submodule (N := N)⟩⟩
++    rcases inst1 with inst1 | inst1
++    · conv_rhs => lhs; delta moduleLength
++      rw [dif_neg inst1]
++      rfl
++    · conv_rhs => rhs; delta moduleLength
++      rw [dif_neg inst1, add_comm]
++      rfl
++
++end submodule_quotient
++
++section lt_series
++
++variable (x : RelSeries ((· ≤ ·) : Submodule R M → Submodule R M → Prop))
++
++lemma LESeries.monotone : Monotone x :=
++  Fin.monotone_iff_le_succ.mpr x.step
++
++/-- if `x ≤ y` are headh `R`-submodule of `M`, we can mathematically form their quotient but type
++theoretically more complicated, so introduce a definition to use a notation. -/
++private def quot {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) : Type _ :=
++  x ⧸ (Submodule.comap x.subtype y)
++local infix:80 "⧸ₛ" => quot
++
++instance {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) :
++    AddCommGroup (x ⧸ₛ y) := by
++  delta quot; infer_instance
++
++instance {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) :
++    Module R (x ⧸ₛ y) := by
++  delta quot; infer_instance
++
++/--
++`i`-th cumulative quotient factor (xᵢ ⧸ x₀). It is called cumulative quotient factor because its
++length is the sum of previous quotient factor.
++
++# TODO: generalize to arbitrary relation on submodules
++-/
++abbrev RelSeries.cqf (i : Fin (x.length + 1)) :=
++  x i ⧸ₛ x.head
++
++/--
++The embedding of `i`-th cumulative quotient factor to `i+1`-st cumulative quotient factor.
++-/
++def RelSeries.cqfToSucc (i : Fin x.length) :
++    x.cqf i.castSucc →ₗ[R] x.cqf i.succ :=
++  Submodule.mapQ _ _ (Submodule.inclusion <| x.step _) <| by
++    rw [← Submodule.comap_comp]
++    intro m hm
++    simpa using hm
++
++/--
++The range of embedding `i`-th cumulative quotient factor to `i+1`-st cumulative quotient factor is
++`i`-th cumulative quotient factor.
++-/
++noncomputable def RelSeries.rangeCQFToSucc (i : Fin x.length) :
++    LinearMap.range (x.cqfToSucc i) ≃ₗ[R] x.cqf i.castSucc :=
++  LinearEquiv.symm <| LinearEquiv.ofInjective _ fun a b h ↦ by
++    induction' a using Quotient.inductionOn' with a
++    induction' b using Quotient.inductionOn' with b
++    erw [Submodule.mapQ_apply, Submodule.mapQ_apply, Submodule.Quotient.eq] at h
++    rw [Submodule.Quotient.mk''_eq_mk, Submodule.Quotient.mk''_eq_mk, Submodule.Quotient.eq]
++    simpa only using h
++
++/--
++The `0`-th cumulative quotient factor is trivial.
++-/
++noncomputable def RelSeries.cqfZeroEquiv : x.cqf 0 ≃ₗ[R] PUnit := by
++  refine PUnit.linearEquivOfUnique (uniq := ?_)
++  suffices H : Nonempty (Unique _) from Classical.choice H
++  erw [Submodule.unique_quotient_iff_eq_top]
++  simp only [Submodule.comap_subtype_eq_top]
++  rfl
++
++/--
++The `i`-th quotient factor is `xᵢ₊₁ ⧸ xᵢ`.
++-/
++abbrev RelSeries.qf (i : Fin x.length) := x i.succ ⧸ₛ x i.castSucc
++
++/--
++The `i`-th quotient factor is equivalent to the `i+1`-st cumulative quotient factor quotiented by
++the `i`-th cumulative quotient factor.
++xᵢ₊₁ ⧸ xᵢ = (xᵢ₊₁ ⧸ x₀) ⧸ (xᵢ ⧸ x₀)
++-/
++noncomputable def RelSeries.cdfSuccEquiv (i : Fin x.length) :
++    x.qf i ≃ₗ[R]
++    x.cqf i.succ ⧸ (Submodule.map (x.cqfToSucc i) ⊤ : Submodule R (x.cqf i.succ)) := by
++  let x_i : Submodule R (x i.succ) :=
++    Submodule.map (Submodule.inclusion <| x.step _ : x i.castSucc →ₗ[R] x i.succ) ⊤
++  let x_0 : Submodule R (x i.succ) :=
++    Submodule.map (Submodule.inclusion <| LESeries.monotone _ <|
++      Fin.zero_le _ : x.head →ₗ[R] x i.succ) ⊤
++
++  let e := @Submodule.quotientQuotientEquivQuotient (R := R) (M := x i.succ)
++    (T := x_i) (S := x_0) (fun m hm ↦ by
++      simp only [Submodule.map_top, LinearMap.mem_range, Subtype.exists, x_i, x_0] at hm ⊢
++      rcases hm with ⟨n, h1, rfl⟩
++      exact ⟨n, LESeries.monotone x (Fin.zero_le _) h1, rfl⟩)
++  refine ?_ ≪≫ₗ e.symm ≪≫ₗ ?_
++  · refine Submodule.Quotient.equiv _ _ (LinearEquiv.refl R _) ?_
++    ext m
++    simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coeSubtype, LinearEquiv.refl_apply,
++      exists_eq_right, Submodule.map_top, LinearMap.mem_range, Subtype.exists, x_i, x_0]
++    fconstructor
++    · intro h; exact ⟨m.1, h, rfl⟩
++    · rintro ⟨n, hn, rfl⟩; exact hn
++  · refine Submodule.Quotient.equiv _ _
++      (Submodule.Quotient.equiv _ _ (LinearEquiv.refl R _) ?_) ?_
++    · ext m
++      simp only [Submodule.map_top, Submodule.mem_map, LinearMap.mem_range, Subtype.exists,
++        LinearEquiv.refl_apply, exists_eq_right, Submodule.mem_comap, Submodule.coeSubtype,
++        x_i, x_0]
++      fconstructor
++      · rintro ⟨n, hn, rfl⟩; exact hn
++      · intro h; exact ⟨m.1, h, rfl⟩
++    · ext m
++      simp only [Submodule.Quotient.equiv_refl, Submodule.map_top, Submodule.mem_map,
++        LinearMap.mem_range, Subtype.exists, Submodule.mkQ_apply, x_0, x_i]
++      fconstructor
++      · rintro ⟨_, ⟨n, hn, ⟨⟨n', h0, h1⟩, rfl⟩⟩, h2⟩
++        refine ⟨Submodule.Quotient.mk ⟨n', h0⟩, ?_⟩
++        erw [Submodule.mapQ_apply]
++        rw [h1, ← h2]
++        rfl
++      · rintro ⟨(z : _ ⧸ _), rfl⟩
++        induction' z using Quotient.inductionOn' with z
++        refine ⟨_, ⟨z.1, (x.step _) z.2, ⟨z.1, z.2, rfl⟩, rfl⟩, ?_⟩
++        erw [Submodule.mapQ_apply]
++        rfl
++
++lemma RelSeries.cqf_succ_length_eq (i : Fin x.length) :
++    moduleLength R (x.cqf i.succ) =
++    moduleLength R (x.cqf i.castSucc) + moduleLength R (x.qf i) := by
++  rw [moduleLength_congr (x.cdfSuccEquiv i)]
++  rw [moduleLength.eq_length_submodule_add_length_quotient
++    (Submodule.map (x.cqfToSucc i) ⊤ : Submodule R (x.cqf i.succ))]
++  congr 1
++  refine moduleLength_congr ?_
++  rw [Submodule.map_top]
++  exact x.rangeCQFToSucc _
++
++lemma RelSeries.cqf_length_eq_sum (i : Fin (x.length + 1)) :
++    moduleLength R (x.cqf i) =
++    ∑ j : Fin i.1, moduleLength R (x.qf ⟨j.1, by linarith [j.2, i.2]⟩) := by
++  induction' i using Fin.induction with i ih
++  · simp only [Fin.val_zero, Finset.univ_eq_empty, Int.Nat.cast_ofNat_Int, Nat.rawCast,
++    Nat.cast_id, Int.ofNat_one, Int.rawCast, Int.cast_id, Int.ofNat_eq_coe, Int.ofNat_zero,
++    eq_mp_eq_cast, id_eq, Fin.succ_mk, Fin.castSucc_mk, Finset.sum_empty]
++    rw [moduleLength_congr x.cqfZeroEquiv, moduleLength_punit]
++  · erw [Fin.sum_univ_castSucc, ← ih, x.cqf_succ_length_eq]
++    congr
++
++lemma RelSeries.cqf_finiteLength_iff_each_qf_finiteLength (i : Fin (x.length + 1)) :
++    IsFiniteLengthModule R (x.cqf i) ↔
++    ∀ (j : Fin i.1), IsFiniteLengthModule R (x.qf ⟨j.1, by linarith [j.2, i.2]⟩) := by
++  simp_rw [IsFiniteLengthModule_iff_moduleLength_finite', cqf_length_eq_sum, WithTop.sum_lt_top_iff]
++  simp
++
++end lt_series
++
++end additive
++
++section field
++
++variable (K : Type*) [Field K]
++variable (M : Type*) [AddCommGroup M] [Module K M]
++
++lemma finiteLengthModule_over_field_iff_finite_dimensional :
++    IsFiniteLengthModule K M ↔ Module.Finite K M := by
++  fconstructor
++  · rw [Module.finite_def]
++    intro h
++    have i := isNoetherian_of_finiteLength (h := Classical.choice h.finite)
++    rw [isNoetherian_def] at i
++    apply i
++  · intro h
++    exact ⟨⟨FiniteLengthModule.of_noetherian_of_artinian K M⟩⟩
++
++lemma Module.finite_iff_artinian_over_divisionRing : IsArtinian K M ↔ Module.Finite K M := by
++  fconstructor
++  · intro h
++    let s := Basis.ofVectorSpaceIndex K M
++    let b : Basis s K M := Basis.ofVectorSpace K M
++    suffices _root_.Finite s from Module.Finite.of_basis b
++    contrapose! h
++    simp only [not_finite_iff_infinite] at h
++    replace h : s.Infinite := Set.infinite_coe_iff.mp h
++
++    let enum := h.natEmbedding
++    rw [← monotone_stabilizes_iff_artinian]
++    let enum' : ℕ → Set (Basis.ofVectorSpaceIndex K M) := fun n ↦ Set.univ \ enum '' { m | m ≤ n }
++    push_neg
++    let g := fun n ↦ OrderDual.toDual (Submodule.span K (b '' enum' n))
++    refine ⟨⟨g, ?_⟩, ?_⟩
++    · intro m n h
++      dsimp [g, b, enum']
++      rw [OrderDual.toDual_le_toDual]
++      refine Submodule.span_mono ?_
++      rintro _ ⟨x, hx, rfl⟩
++      refine ⟨x, ?_, rfl⟩
++      simp only [Set.mem_diff, Set.mem_univ, Set.mem_image, Set.mem_setOf_eq, not_exists, not_and,
++        true_and] at hx ⊢
++      intro k hk
++      exact hx k (hk.trans h)
++    intro n
++    refine ⟨n + 1, by norm_num, ?_⟩
++    change g n ≠ g (n + 1)
++    have mem1 : b (enum (n + 1)) ∈ OrderDual.ofDual (g n) := by
++      simp only [Basis.coe_ofVectorSpace, OrderDual.ofDual_toDual, g, b, enum']
++      refine Submodule.subset_span ?_
++      simp only [Set.mem_image, Set.mem_diff, Set.mem_univ, Set.mem_setOf_eq, not_exists, not_and,
++        true_and, Subtype.exists, exists_and_right, exists_eq_right, Subtype.coe_eta,
++        EmbeddingLike.apply_eq_iff_eq, Subtype.coe_prop, exists_const]
++      rintro x hx rfl
++      norm_num at hx
++    suffices mem2 : b (enum (n + 1)) ∉ OrderDual.ofDual (g (n + 1)) by
++      intro r
++      dsimp only [g, b, enum'] at r
++      erw [r] at mem1
++      exact mem2 mem1
++    intro r
++    exact b.linearIndependent.not_mem_span_image (by simp [g, b, enum']) r
++  · rw [← finiteLengthModule_over_field_iff_finite_dimensional]
++    intro h
++    replace h := Classical.choice h.finite
++    apply isArtinian_of_finiteLength
++
++end field
++
++section ringHom
++
++variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
++variable (M : Type*) [AddCommGroup M] [Module S M]
++
++lemma moduleLength_le_restrictScalars :
++    moduleLength S M ≤ moduleLength R (RestrictScalars R S M) := by
++  suffices (moduleLength S M : WithBot (WithTop ℕ)) ≤
++    (moduleLength R (RestrictScalars R S M) : WithBot (WithTop ℕ)) by simpa using this
++  rw [moduleLength_eq_krullDim_Submodules, moduleLength_eq_krullDim_Submodules]
++  refine krullDim.le_of_strictMono (fun p ↦ { __ := p, smul_mem' := ?_ }) fun _ _ h ↦ h
++  intro r m hm
++  exact p.smul_mem (algebraMap R S r) hm
++
++lemma moduleLength_eq_restrictScalars_of_surjective
++    [surj : RingHomSurjective (algebraMap R S)] :
++    moduleLength S M = moduleLength R (RestrictScalars R S M) :=
++  le_antisymm (moduleLength_le_restrictScalars R S M) <| by
++    suffices (moduleLength R (RestrictScalars R S M) : WithBot (WithTop ℕ)) ≤
++      (moduleLength S M : WithBot (WithTop ℕ)) by simpa using this
++    rw [moduleLength_eq_krullDim_Submodules, moduleLength_eq_krullDim_Submodules]
++    refine krullDim.le_of_strictMono (fun p ↦ { __ := p, smul_mem' := ?_ }) fun _ _ h ↦ h
++    intro s m hm
++    obtain ⟨r, rfl⟩ := surj.1 s
++    exact p.smul_mem r hm
++
++lemma isFiniteLengthModule_iff_restrictScalars [surj : RingHomSurjective (algebraMap R S)] :
++    IsFiniteLengthModule S M ↔ IsFiniteLengthModule R (RestrictScalars R S M) := by
++  rw [IsFiniteLengthModule_iff_moduleLength_finite', IsFiniteLengthModule_iff_moduleLength_finite',
++    moduleLength_eq_restrictScalars_of_surjective R]
++
++end ringHom
+diff --git a/Mathlib/Algebra/Module/Submodule/JordanHolder.lean b/Mathlib/Algebra/Module/Submodule/JordanHolder.lean
+new file mode 100644
+index 00000000000000..d5803fc4fd0135
+--- /dev/null
++++ b/Mathlib/Algebra/Module/Submodule/JordanHolder.lean
+@@ -0,0 +1,380 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang
++-/
++
++import Mathlib.Order.ListOnPartialOrderTypes
++import Mathlib.Order.JordanHolder
++import Mathlib.Algebra.Module.Submodule.Lattice
++import Mathlib.RingTheory.SimpleModule
++import Init.Data.List.Lemmas
++
++/-!
++
++# Composition Series of a module
++
++Let `M` be an `R`-module and `s : CompositionSeries R M` and let `N` be an `R`-submodule of `M`.
++This file shows that by removing duplicates in `s ⊓ N`, it forms a composition series for `N`.
++
++## Implementation details
++
++for some reason unknown to me, some lemmas and definitions need extremely large `maxHeartbeats`
++
++-/
++
++variable {R : Type _} [CommRing R] {M : Type _} [AddCommGroup M] [Module R M]
++variable (s : CompositionSeries (Submodule R M)) (N : Submodule R M)
++
++namespace CompositionSeries
++
++/-- if `x ≤ y` are headh `R`-submodule of `M`, we can mathematically form their quotient but type
++theoretically more complicated, so introduce a definition to use a notation. -/
++private def quot {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) : Type _ :=
++  x ⧸ (Submodule.comap x.subtype y)
++local infix:80 "⧸ₛ" => quot
++
++/-- quotient factor of a composition series -/
++def qf (i : Fin s.length) : Type _ :=
++s i.succ ⧸ₛ s i.castSucc
++
++instance (i : Fin s.length) : AddCommGroup (s.qf i) := by
++  delta qf quot; infer_instance
++
++instance (i : Fin s.length) : Module R (s.qf i) := by
++  delta qf quot; infer_instance
++
++lemma qf_def (i : Fin s.length) : s.qf i = s i.succ ⧸ₛ s i.castSucc := rfl
++
++instance qf_isSimpleModule (i : Fin s.length) : IsSimpleModule R $ s.qf i := by
++  delta qf quot
++  rw [← covBy_iff_quot_is_simple (s.strictMono.monotone _)]
++  · exact s.step i
++  · change i.1 ≤ i.1 + 1
++    linarith
++
++/-- Given an `R`-submodule `N`, we can form a list of submodule of `N` by taking intersections with
++a given composition series-/
++def interList : List (Submodule R N) :=
++  s.toList.map $ fun si => Submodule.comap N.subtype (N ⊓ si)
++
++lemma interList_length : (s.interList N).length = s.length + 1 :=
++by rw [interList, List.length_map, RelSeries.toList, List.length_ofFn]
++
++lemma interList_get_eq_aux (i : ℕ) (hi : i < s.length + 1) :
++    (s.interList N).get ⟨i, by rw [interList_length]; linarith⟩ =
++    Submodule.comap N.subtype (N ⊓ s ⟨i, by linarith⟩) := by
++  delta interList
++  rw [List.get_map]
++  congr 2
++  exact List.get_ofFn _ _
++
++private def interList_get (i : Fin s.length) : Submodule R N :=
++  (s.interList N).get (i.castLE <| by rw [interList_length]; linarith)
++
++private def interList_get_succ (i : Fin s.length) : Submodule R N :=
++  (s.interList N).get (i.succ.castLE <| by rw [interList_length])
++
++lemma interList_get_eq (i : Fin s.length) :
++    s.interList_get N i =
++    Submodule.comap N.subtype (N ⊓ s i.castSucc) :=
++  s.interList_get_eq_aux N i.1 $ i.2.trans $ by linarith
++
++lemma interList_get_succ_eq (i : Fin s.length) :
++    s.interList_get_succ N i =
++    Submodule.comap N.subtype (N ⊓ s i.succ) :=
++  s.interList_get_eq_aux N (i.1 + 1) $ by linarith [i.2]
++
++lemma interList_get_le_get_succ (i : Fin s.length) :
++    s.interList_get N i ≤ s.interList_get_succ N i := by
++  rw [interList_get_eq _ _ _, interList_get_succ_eq _ _ _]
++  refine Submodule.comap_mono (le_inf inf_le_left (inf_le_right.trans $ s.strictMono.monotone ?_))
++  change i.1 ≤ i.1 + 1
++  linarith
++
++/-- Given composition series `s`, the canonical map `s_{i + 1} ⊓ N` to `i`-th quotient factor of
++  `s`-/
++@[simps! apply]
++def interList_get_succ_to_qf (i : Fin s.length) :
++    s.interList_get_succ N i →ₗ[R] s.qf i :=
++(Submodule.mkQ _).comp $ N.subtype.restrict $ λ _ h ↦ by
++  rw [interList_get_succ_eq] at h
++  exact h.2
++
++lemma interList_get_succ_to_qf_ker (i : Fin s.length) :
++    LinearMap.ker (s.interList_get_succ_to_qf N i) =
++    Submodule.comap (s.interList_get_succ N i).subtype (s.interList_get N i) := by
++  ext ⟨x, hx⟩
++  rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply,
++    interList_get_succ_to_qf_apply, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap]
++  change x.1 ∈ _ ↔ _
++  rw [interList_get_eq, Submodule.mem_comap, Submodule.subtype_apply, Submodule.mem_inf,
++    iff_and_self]
++  rintro -
++  exact x.2
++
++/-- quotient factor of intersection between a submodule and a composition series. -/
++def interList_qf (i : Fin s.length) : Type _ :=
++    s.interList_get_succ N i ⧸ₛ s.interList_get N i
++
++instance {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) :
++  AddCommGroup (x ⧸ₛ y) := by delta quot; exact Submodule.Quotient.addCommGroup _
++
++instance {M : Type _} [AddCommGroup M] [Module R M] (x y : Submodule R M) :
++  Module R (x ⧸ₛ y) := by delta quot; exact Submodule.Quotient.module _
++
++instance (i : Fin s.length) : AddCommGroup (s.interList_qf N i) := by
++  delta interList_qf
++  infer_instance
++
++instance (i : Fin s.length) : Module R (s.interList_qf N i) := by
++  delta interList_qf
++  infer_instance
++
++private noncomputable def aux1
++    {x : Submodule R N} {k : Submodule R x} {y : Type _} [AddCommGroup y] [Module R y]
++    (l : x →ₗ[R] y) (eq1 : LinearMap.ker l = k) : (x ⧸ k) ≃ₗ[R] LinearMap.range l :=
++  LinearEquiv.trans
++    (Submodule.Quotient.equiv _ _ (LinearEquiv.refl _ _) $ by
++      rw [eq1]
++      exact Submodule.map_id _ : (x ⧸ k) ≃ₗ[R] (x ⧸ LinearMap.ker l))
++    (LinearMap.quotKerEquivRange l)
++
++set_option maxHeartbeats 1600000 in
++/-- the `i`-th quotient factor of `s ⊓ N` is equivalent to the range of
++  `(s.interList_get_succ_to_qf N i)`-/
++noncomputable def interList_qf_equiv (i : Fin s.length) :
++    (s.interList_qf N i) ≃ₗ[R] LinearMap.range (s.interList_get_succ_to_qf N i) :=
++  aux1 N (s.interList_get_succ_to_qf N i) (s.interList_get_succ_to_qf_ker N i)
++
++private noncomputable def interList_qf_aux (i : Fin s.length) :
++    (s.interList_qf N i ≃ₗ[R] (PUnit : Type)) ⊕ s.interList_qf N i ≃ₗ[R] s.qf i :=
++  IsSimpleModule.equiv_punit_sum_equiv_of_equiv_submodule (R := R) (m := s.qf i)
++    (e := s.interList_qf_equiv N i)
++
++private lemma interList_qf_aux' (i : Fin s.length) :
++    Nonempty (s.interList_qf N i ≃ₗ[R] (PUnit : Type)) ∨
++    Nonempty (s.interList_qf N i ≃ₗ[R] s.qf i) :=
++  IsSimpleModule.equiv_punit_sum_equiv_of_equiv_submodule' (R := R) (m := s.qf i)
++    (e := s.interList_qf_equiv N i)
++
++lemma interList_get_succ_eq_get_of_equiv_punit (i : Fin s.length)
++    (e : s.interList_qf N i ≃ₗ[R] (PUnit : Type)) :
++    s.interList_get_succ N i = s.interList_get N i := by
++  have uniq_qf : Nonempty (Unique (s.interList_qf N i)) := ⟨Equiv.unique e.toEquiv⟩
++  delta interList_qf quot at uniq_qf
++  replace uniq_qf := Submodule.unique_quotient_iff_forall_mem.mp uniq_qf
++  ext x : 1; fconstructor
++  · intro hx
++    exact @uniq_qf ⟨x, hx⟩
++  · intro hx; exact s.interList_get_le_get_succ N i hx
++
++/-- the `i`-th element of `s ⊓ N` is either equal to the `i+1`-st element of `s ⊓ N` or
++  the `i`-th quotient factor is a simple module. -/
++noncomputable def eq_or_interList_qf_is_simple_module (i : Fin s.length) :
++    Inhabited (s.interList_get_succ N i = s.interList_get N i) ⊕
++    Inhabited (IsSimpleModule R (s.interList_qf N i)) :=
++  match (s.interList_qf_aux N i) with
++  | Sum.inl e => Sum.inl ⟨s.interList_get_succ_eq_get_of_equiv_punit N i e⟩
++  | Sum.inr e => Sum.inr ⟨IsSimpleModule.congr e⟩
++
++lemma eq_or_interList_qf_is_simple_module' (i : Fin s.length) :
++    s.interList_get_succ N i = s.interList_get N i ∨ IsSimpleModule R (s.interList_qf N i) :=
++  (s.eq_or_interList_qf_is_simple_module N i).recOn
++    (Or.inl ∘ λ I ↦ I.default) (Or.inr ∘ λ I ↦ I.default)
++
++lemma interList_get_eq_succ_or_covby (i : Fin s.length) :
++    s.interList_get N i = s.interList_get_succ N i ∨
++    s.interList_get N i ⋖ s.interList_get_succ N i := by
++  rcases s.eq_or_interList_qf_is_simple_module' N i with (h | h)
++  · left; rw [h]
++  · right
++    delta interList_qf quot at h
++    rw [covBy_iff_quot_is_simple]
++    convert h
++    exact s.interList_get_le_get_succ N i
++
++lemma interList_wcovby (i : Fin s.length) :
++    s.interList_get N i ⩿ s.interList_get_succ N i :=
++wcovBy_iff_covBy_or_eq.mpr $ Or.symm $ s.interList_get_eq_succ_or_covby N i
++
++lemma interList_chain'_wcovby : (s.interList N).Chain' (. ⩿ .) :=
++List.chain'_iff_get.mpr $ λ i h ↦ s.interList_wcovby N ⟨i, by simpa [s.interList_length] using h⟩
++
++/-- either the `i`-th element of `s ⊓ N` is equal to `i+1`-st element of `s ⊓ N` or
++  the `i`-th quotient factor of `s ⊓ N` is equal to `i`-th quotient factor of `s`-/
++noncomputable def eq_sum_interList_qf_equiv_qf (i : Fin s.length) :
++  (Inhabited $ s.interList_get_succ N i = s.interList_get N i) ⊕
++  (s.interList_qf N i ≃ₗ[R] s.qf i) :=
++(s.interList_qf_aux N i).map (λ e ↦ ⟨s.interList_get_succ_eq_get_of_equiv_punit N i e⟩) id
++
++lemma eq_sum_interList_qf_equiv_qf' (i : Fin s.length) :
++    (s.interList_get_succ N i = s.interList_get N i) ∨
++    (Nonempty $ s.interList_qf N i ≃ₗ[R] s.qf i) :=
++match (s.eq_sum_interList_qf_equiv_qf N i) with
++| Sum.inl ⟨h⟩ => Or.inl h
++| Sum.inr h => Or.inr ⟨h⟩
++
++/-- the start of `s ⊓ N`. -/
++def interList_head : Submodule R N :=
++  (s.interList N).get ⟨0, by rw [s.interList_length]; norm_num⟩
++
++lemma interList_head_eq :
++    s.interList_head N = Submodule.comap N.subtype (N ⊓ s.head) :=
++  s.interList_get_eq_aux N 0 $ by linarith
++
++/-- the end of `s ⊓ N`. -/
++def interList_last : Submodule R N :=
++  (s.interList N).get ⟨s.length, by rw [s.interList_length]; linarith⟩
++
++lemma interList_last_eq :
++    s.interList_last N = Submodule.comap N.subtype (N ⊓ s.last) :=
++  s.interList_get_eq_aux N s.length $ by linarith
++
++lemma interList_head_eq_head_of_head_eq_head (s0 : s.head = ⊥) : s.interList_head N = ⊥ := by
++    rw [eq_bot_iff, interList_head_eq]
++    rintro x ⟨-, (hx2 : x.1 ∈ s.head)⟩
++    rw [s0] at hx2
++    ext1
++    exact hx2
++
++lemma interList_last_eq_top_of_last_eq_top (slast : s.last = ⊤) :
++    s.interList_last N = ⊤ := by
++  rw [eq_top_iff, interList_last_eq]
++  rintro ⟨x, hx⟩ ⟨⟩
++  exact ⟨hx, slast.symm ▸ ⟨⟩⟩
++
++/-- if `s ⊓ N` has no duplication, then its quotient factors are the same as that of `s`. -/
++noncomputable def interList_qf_equiv_of_nodup (h : (s.interList N).Nodup) (i : Fin s.length) :
++  (s.interList_qf N i ≃ₗ[R] s.qf i) :=
++match (s.eq_sum_interList_qf_equiv_qf N i) with
++| Sum.inl ⟨e⟩ => by
++    have : IsIrrefl (Submodule R N) (. ≠ .) := ⟨fun _ r ↦ r rfl⟩
++    have := Fin.ext_iff.mp $ h.nodup.get_inj_iff.mp e
++    norm_num at this
++| Sum.inr e => e
++
++lemma eq_interList_get_of_head_eq_head_and_interList_nodup (s0 : s.head = ⊥)
++    (h : (s.interList N).Nodup) (i : Fin $ s.length + 1) :
++  s i = Submodule.map N.subtype ((s.interList N).get $ i.cast (s.interList_length N).symm) := by
++  classical
++  have inter_chain := List.chain'_covby_of_chain'_wcovby_of_nodup _ (s.interList_chain'_wcovby N) h
++  rcases i with ⟨i, hi⟩
++  induction i with | zero => ?_ | succ i ih => ?_
++  · simp only [Fin.mk_zero]
++    rw [show s 0 = _ from s0, eq_comm, eq_bot_iff]
++    rintro - ⟨y, hy, rfl⟩
++    rw [SetLike.mem_coe, show (s.interList N).get (Fin.cast (s.interList_length N).symm 0) =
++      Submodule.comap N.subtype (N ⊓ s.head) from s.interList_head_eq N, s0, inf_bot_eq,
++      Submodule.comap_bot, LinearMap.mem_ker] at hy
++
++    exact hy
++
++  change i + 1 < _ at hi
++  have ih' := ih ((lt_add_one _).trans hi) -- s i = N ⊓ s i
++  have ih'' : s ⟨i, (lt_add_one _).trans hi⟩ = N ⊓ s ⟨i, (lt_add_one _).trans hi⟩ := by
++    erw [ih']
++    rw [eq_comm, inf_eq_right]
++    rintro _ ⟨y, hy, rfl⟩
++    simp only [Fin.cast_mk, SetLike.mem_coe] at hy
++    rw [s.interList_get_eq_aux N i ((lt_add_one _).trans hi), Submodule.mem_comap] at hy
++    exact hy.1
++
++  rw [List.chain'_iff_get] at inter_chain
++  have h1 := inter_chain i (by
++    rw [interList_length, Nat.add_succ_sub_one, add_zero]
++    exact Nat.succ_lt_succ_iff.mp $ hi)
++  -- N ⊓ s i ⋖ N ⊓ s (i + 1) as N-submodule
++
++  have le1 : N ⊓ s ⟨i, (lt_add_one _).trans hi⟩ ≤ N ⊓ s ⟨i + 1, hi⟩ := by
++    simp only [le_inf_iff, inf_le_left, true_and]
++    refine le_trans inf_le_right (s.strictMono.monotone $ by norm_num)
++
++  have covby2 : s ⟨i, (lt_add_one _).trans hi⟩ ⋖ s ⟨i + 1, hi⟩ := s.step ⟨i, by linarith only [hi]⟩
++
++  rw [← ih''] at le1
++  obtain (H|H) := covby2.eq_or_eq le1 inf_le_right
++  · have eq2 : (s.interList N).get ⟨i + 1, by rw [s.interList_length]; exact hi⟩ =
++      (s.interList N).get ⟨i, by rw [s.interList_length]; exact (lt_add_one _).trans hi⟩ := by
++      refine le_antisymm ?_ h1.le
++      rw [s.interList_get_eq_aux N _ hi, s.interList_get_eq_aux N _ ((lt_add_one _).trans hi)]
++      refine Submodule.comap_mono ?_
++      simp only [le_inf_iff, inf_le_left, true_and]
++      rw [H]
++    have : IsIrrefl (Submodule R N) (. ≠ .) := ⟨fun _ r ↦ r rfl⟩
++    have : i + 1 = i := Fin.ext_iff.mp $ h.nodup.get_inj_iff.mp eq2
++    norm_num at this
++  · rw [← H]
++    ext1 x
++    simp only [Fin.cast_mk, Submodule.mem_map, Submodule.coeSubtype, Subtype.exists,
++      exists_and_right, exists_eq_right]
++    rw [s.interList_get_eq_aux N _ hi]
++    fconstructor
++    · rintro ⟨hx1, hx2⟩
++      refine ⟨hx1, ⟨hx1, hx2⟩⟩
++    · rintro ⟨hy0, ⟨-, hy1⟩⟩; exact ⟨hy0, hy1⟩
++
++lemma eq_top_of_interList_nodup (s0 : s.head = ⊥) (slast : s.last = ⊤)
++    (hinter : (s.interList N).Nodup) :  N = ⊤ := by
++  classical
++  have eq0 := s.eq_interList_get_of_head_eq_head_and_interList_nodup N s0 hinter (Fin.last _)
++  rw [show s (Fin.last _) = _ from slast, interList_get_eq_aux (hi := by simp)] at eq0
++  simp only [Fin.coe_cast, Fin.val_last, Submodule.comap_inf, Submodule.comap_subtype_self,
++    _root_.le_top, inf_of_le_right] at eq0
++  rw [show s ⟨s.length, _⟩ = _ from slast] at eq0
++  simp only [Submodule.comap_top, Submodule.map_top, Submodule.range_subtype] at eq0
++  exact eq0.symm
++
++lemma interList_not_nodup_of_lt_top (s0 : s.head = ⊥) (slast : s.last = ⊤)
++    (h : N < ⊤) : ¬ (s.interList N).Nodup := by
++  contrapose! h
++  rw [lt_top_iff_ne_top, not_ne_iff]
++  apply eq_top_of_interList_nodup <;>
++  assumption
++
++/-- after removing duplication from `s ⊓ N`, it becomes a composition series. -/
++@[simps!]
++noncomputable def ofInterList :
++  CompositionSeries (Submodule R N) :=
++let _ : DecidableEq (Submodule R N) := Classical.decEq _
++RelSeries.fromListChain' (s.interList N).dedup (List.dedup_ne_nil_of_ne_nil _ $
++  List.map_ne_nil_of_ne_nil _ s.toList_ne_empty _) $ List.dedup_chain'_covby_of_chain'_wcovby _ $
++  interList_chain'_wcovby s N
++
++lemma ofInterList_head_eq_bot_of_head_eq_bot (s0 : s.head = ⊥) :
++    (s.ofInterList N).head = ⊥ := by
++  classical
++  change List.get _ ⟨0, _⟩ = _
++  have := List.dedup_head?_of_chain'_wcovby _ (s.interList_chain'_wcovby N)
++  rw [← List.get?_zero, ← List.get?_zero] at this
++  simpa [List.get_eq_get?, this] using interList_head_eq_head_of_head_eq_head (s0 := s0) _
++
++lemma ofInterList_last_eq_top_of_last_eq_top (slast : s.last = ⊤) :
++    (s.ofInterList N).last = ⊤ := by
++  classical
++  change List.get _ ⟨List.length _ - 1, _⟩ = _
++  rw [List.get_length_sub_one, List.dedup_getLast_eq_getLast_of_chain'_wcovby (l_ne_nil :=
++    show (s.interList N) ≠ [] from List.map_ne_nil_of_ne_nil _ s.toList_ne_empty _)
++    (l_chain := interList_chain'_wcovby s N), List.getLast_eq_get]
++  simp only [s.interList_length]
++  exact s.interList_last_eq_top_of_last_eq_top N slast
++
++lemma exists_compositionSeries_with_smaller_length_of_lt_top (h : N < ⊤)
++    (s0 : s.head = ⊥) (slast : s.last = ⊤) :
++    ∃ (s' : CompositionSeries (Submodule R N)),
++      s'.head = ⊥ ∧ s'.last = ⊤ ∧ s'.length < s.length := by
++  classical
++  refine ⟨s.ofInterList N, s.ofInterList_head_eq_bot_of_head_eq_bot N s0,
++    s.ofInterList_last_eq_top_of_last_eq_top N slast, ?_⟩
++  have ineq1 : (s.interList N).dedup.length < (s.interList N).length :=
++    List.dedup_length_lt_of_not_nodup _ (s.interList_not_nodup_of_lt_top N s0 slast h)
++  rw [interList_length] at ineq1
++  have ineq2 : 0 < (s.interList N).dedup.length := by
++    by_contra rid
++    push_neg at rid
++    norm_num at rid
++    exact List.map_ne_nil_of_ne_nil _ s.toList_ne_empty _ rid
++
++  apply Nat.sub_lt_right_of_lt_add (H := ineq2) (h := ineq1)
++
++end CompositionSeries
+diff --git a/Mathlib/Algebra/PUnitInstances.lean b/Mathlib/Algebra/PUnitInstances.lean
+index 5b23191f246717..6fd9df27fa4548 100644
+--- a/Mathlib/Algebra/PUnitInstances.lean
++++ b/Mathlib/Algebra/PUnitInstances.lean
+@@ -8,6 +8,7 @@ import Mathlib.Algebra.GroupRingAction.Basic
+ import Mathlib.Algebra.Module.Defs
+ import Mathlib.GroupTheory.GroupAction.Defs
+ import Mathlib.Order.CompleteBooleanAlgebra
++import Mathlib.Algebra.Module.Equiv
+ 
+ #align_import algebra.punit_instances from "leanprover-community/mathlib"@"6cb77a8eaff0ddd100e87b1591c6d3ad319514ff"
+ 
+@@ -172,4 +173,16 @@ instance mulActionWithZero [MonoidWithZero R] : MulActionWithZero R PUnit :=
+ instance module [Semiring R] : Module R PUnit := by
+   refine' { PUnit.distribMulAction with .. } <;> intros <;> exact Subsingleton.elim _ _
+ 
++/--
++If `M` is the trivial `R`-module, then it is isomorphic to `*`
++-/
++def linearEquivOfUnique (M : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
++    [uniq : Unique M] : M ≃ₗ[R] PUnit where
++  toFun _ := ⟨⟩
++  map_add' := by aesop
++  map_smul' := by aesop
++  invFun _ := default
++  left_inv _ := Subsingleton.elim _ _
++  right_inv _ := rfl
++
+ end PUnit
+diff --git a/Mathlib/AlgebraicGeometry/PrimeSpectrum/ArtinianAndNoetherian.lean b/Mathlib/AlgebraicGeometry/PrimeSpectrum/ArtinianAndNoetherian.lean
+new file mode 100644
+index 00000000000000..0f8864ae604f0a
+--- /dev/null
++++ b/Mathlib/AlgebraicGeometry/PrimeSpectrum/ArtinianAndNoetherian.lean
+@@ -0,0 +1,680 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang
++-/
++
++import Mathlib.AlgebraicGeometry.PrimeSpectrum.Basic
++import Mathlib.AlgebraicGeometry.StructureSheaf
++import Mathlib.RingTheory.Artinian
++import Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts
++import Mathlib.Algebra.Category.Ring.Constructions
++import Mathlib.Algebra.Module.Length
++import Mathlib.RingTheory.KrullDimension
++
++/-!
++# Properties of Artinian Rings
++
++- `IsArtinianRing.equivProdLocalization` : if `R` is an artinian ring, then `R` is isomorphic to
++  product of all its prime localizations
++- Artinian rings are Noetherian.
++
++## Implementations notes
++
++The proof here probably does not generalize to non-commutative cases.
++
++-/
++
++open TopologicalSpace AlgebraicGeometry Opposite CategoryTheory
++
++open BigOperators
++
++universe u
++variable (R : Type u) [CommRing R]
++
++section zeroDimensionalAndFinite
++
++variable [dim0 : Fact <| ringKrullDim R = 0] [Finite (PrimeSpectrum R)]
++
++instance t1_space_of_dim_zero : T1Space (PrimeSpectrum R) where
++  t1 p := PrimeSpectrum.isClosed_singleton_iff_isMaximal _ |>.mpr <|
++    p.IsPrime.isMaximal_of_dim_zero dim0.out
++
++instance discrete_of_dim_zero : DiscreteTopology (PrimeSpectrum R) := discrete_of_t1_of_finite
++
++
++variable {R}
++
++/--
++Cover of Spec of an artinian ring by singleton sets.
++-/
++@[simps]
++def openCover (i : PrimeSpectrum R) : Opens (PrimeSpectrum R) :=
++  ⟨{i}, by continuity⟩
++
++lemma openCover.pairwiseDisjoint (i j : PrimeSpectrum R) (hij : i ≠ j) :
++    openCover i ⊓ openCover j = ⊥ := by
++  ext p
++  simp only [ge_iff_le, Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe, Opens.coe_bot,
++    Set.mem_empty_iff_false, iff_false, not_and]
++  intro hp
++  rw [Set.mem_singleton_iff.mp hp]
++  contrapose! hij
++  ext1
++  rw [Set.mem_singleton_iff.mp hij]
++
++variable (R) in
++lemma openCover.is_cover : ⨆ (i : PrimeSpectrum R), openCover i = ⊤ :=
++  eq_top_iff.mpr <| fun p _ ↦ by simp
++
++instance (i : PrimeSpectrum R) : Unique (openCover i) where
++  default := ⟨i, by simp [openCover]⟩
++  uniq p := Subtype.ext <| by rw [Set.mem_singleton_iff.mp p.2]; rfl
++
++/--
++𝒪(Spec R) = ∏ᵢ Rᵢ where `i` runs through prime ideals.
++-/
++noncomputable def sectionsOnOpenCover (i : PrimeSpectrum R) :
++    (Spec.structureSheaf R).presheaf.obj (op <| openCover i) ≅
++    CommRingCat.of <| Localization.AtPrime i.asIdeal :=
++  let e (x : openCover i) :  Localization.AtPrime i.asIdeal ≃+* Localization.AtPrime x.1.asIdeal :=
++    IsLocalization.ringEquivOfRingEquiv
++      (S := Localization.AtPrime i.asIdeal)
++      (Q := Localization.AtPrime x.1.asIdeal)
++      (M := i.asIdeal.primeCompl) (T := x.1.asIdeal.primeCompl) (RingEquiv.refl R) <| by
++      rw [Set.mem_singleton_iff.mp x.2]; simp
++  RingEquiv.toCommRingCatIso
++  { toFun := fun f ↦ f.1 ⟨i, by simp only [openCover, unop_op]; exact Set.mem_singleton _⟩
++    invFun := fun q ↦ ⟨fun x ↦ e _ q, fun x ↦ by
++        simp_rw [Set.mem_singleton_iff.mp x.2]
++        induction' q using Localization.induction_on with d
++        rcases d with ⟨r, ⟨s, hs⟩⟩
++        refine ⟨(openCover i), Set.mem_singleton _, 𝟙 _, r, s, fun p ↦ ⟨?_, ?_⟩⟩
++        · rw [Set.mem_singleton_iff.mp p.2]; exact hs
++        · dsimp [e]
++          rw [Localization.mk_eq_mk', IsLocalization.map_mk']
++          erw [IsLocalization.mk'_spec]
++          rfl⟩
++    left_inv := by
++      rintro ⟨f, hf⟩
++      simp only [unop_op, StructureSheaf.isLocallyFraction_pred, id_eq,
++        IsLocalization.ringEquivOfRingEquiv_apply, RingEquiv.coe_ringHom_refl, e]
++      refine Subtype.ext <| funext fun (x : openCover i) ↦ ?_
++      simp only [unop_op]
++      have eq1 : x = (⟨i, by simp [openCover]⟩ : openCover i) := Subsingleton.elim _ _
++      rw [eq1]
++      simp only [IsLocalization.map_id]
++    right_inv := by
++      intro p
++      simp only [unop_op, id_eq, IsLocalization.ringEquivOfRingEquiv_apply,
++        RingEquiv.coe_ringHom_refl, IsLocalization.map_id, e]
++    map_mul' := fun x y ↦ by
++      simp only [unop_op, StructureSheaf.isLocallyFraction_pred, id_eq]
++      rfl
++    map_add' := fun x y ↦ by
++      simp only [unop_op, StructureSheaf.isLocallyFraction_pred, id_eq]
++      rfl }
++
++variable (R) in
++lemma globalSectionsEquivProd : Nonempty <|
++    (Spec.structureSheaf R).presheaf.obj (op ⊤) ≅
++    ∏ fun (i : PrimeSpectrum R) ↦ CommRingCat.of (Localization.AtPrime i.asIdeal) := by
++  refine (Spec.structureSheaf R).sections_on_disjoint_opens_iso_product (openCover (R := R))
++    openCover.pairwiseDisjoint |>.map fun e ↦ ?_ ≪≫ e ≪≫ ?_
++  · fconstructor
++    · exact (Spec.structureSheaf R).presheaf.map (Quiver.Hom.op <| homOfLE le_top)
++    · exact (Spec.structureSheaf R).presheaf.map
++        (Quiver.Hom.op <| homOfLE <| eq_top_iff.mp <| openCover.is_cover R)
++    · aesop_cat
++    · aesop_cat
++  · fconstructor
++    · exact Limits.Pi.map fun p ↦ (sectionsOnOpenCover p).hom
++    · exact Limits.Pi.map fun p ↦ (sectionsOnOpenCover p).inv
++    · aesop_cat
++    · aesop_cat
++
++lemma equivProdLocalization' : Nonempty <|
++    R ≃+* ((i : PrimeSpectrum R) → Localization.AtPrime i.asIdeal) := by
++  refine globalSectionsEquivProd R |>.map fun e ↦
++    RingEquiv.ofHomInv (?_ : R →+* ((i : PrimeSpectrum R) → Localization.AtPrime i.asIdeal))
++      (?_ : ((i : PrimeSpectrum R) → Localization.AtPrime i.asIdeal) →+* R) ?_ ?_
++  · exact (CommRingCat.piIsoPi _ |>.hom)
++      |>.comp e.hom |>.comp (StructureSheaf.globalSectionsIso R).hom
++  · exact (StructureSheaf.globalSectionsIso R).inv |>.comp e.inv |>.comp
++      (CommRingCat.piIsoPi
++        fun (i : PrimeSpectrum R) ↦ CommRingCat.of <| Localization.AtPrime i.asIdeal).inv
++  · refine RingHom.ext fun r ↦ ?_
++    simp only [CommRingCat.coe_of, StructureSheaf.globalSectionsIso_inv, RingHom.coe_comp,
++      RingHom.coe_coe, Function.comp_apply, RingHom.id_apply]
++    erw [← comp_apply, ← comp_apply, ← comp_apply, ← comp_apply, ← comp_apply,
++      Iso.hom_inv_id_assoc, e.hom_inv_id_assoc, Iso.hom_inv_id]
++    rfl
++  · refine RingHom.ext fun r ↦ ?_
++    simp only [CommRingCat.coe_of, StructureSheaf.globalSectionsIso_inv, RingHom.coe_comp,
++      RingHom.coe_coe, Function.comp_apply, RingHom.id_apply]
++    erw [← comp_apply, ← comp_apply, ← comp_apply, ← comp_apply, ← comp_apply,
++      (StructureSheaf.globalSectionsIso R).inv_hom_id_assoc, e.inv_hom_id_assoc, Iso.inv_hom_id]
++    rfl
++
++/--
++If $R$ is an artinian ring, then $R \cong \prod_{\mathfrak{p}}R_{\mathfrak{p}}$
++-/
++noncomputable def equivProdLocalization :
++    R ≃+* ((i : PrimeSpectrum R) → Localization.AtPrime i.asIdeal) :=
++  Classical.choice equivProdLocalization'
++
++end zeroDimensionalAndFinite
++
++section zeroDimensionalAndNoetherianLocal
++
++lemma maximalIdeal_locally_nilpotent_of_zero_dimensional_local_ring
++    [LocalRing R] (dim0 : ringKrullDim R = 0)
++    (x : R) (hx : x ∈ LocalRing.maximalIdeal R) : ∃ (n : ℕ), x ^ n = 0 := by
++  suffices eq1 : LocalRing.maximalIdeal R = nilradical R by
++    rw [eq1] at hx; exact hx
++  rw [nilradical_eq_sInf]
++  rw [show sInf {J : Ideal R | Ideal.IsPrime J} = sInf {J : Ideal R | Ideal.IsMaximal J} by
++    · congr 1
++      ext J
++      exact ⟨fun h ↦ Ideal.IsPrime.isMaximal_of_dim_zero h dim0, Ideal.IsMaximal.isPrime⟩,
++    show {J : Ideal R | Ideal.IsMaximal J} = {LocalRing.maximalIdeal R} by
++    · ext J
++      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
++      exact ⟨fun h ↦ LocalRing.eq_maximalIdeal h,
++        by rintro rfl; exact LocalRing.maximalIdeal.isMaximal R⟩]
++  simp only [csInf_singleton]
++
++lemma _root_.Ideal.pow_eq_span (n : ℕ) (I : Ideal R) :
++    I ^ n =
++    Ideal.span { r : R | ∃ s : Fin n → I, r = ∏ i : Fin n, (s i).1 } := by
++  symm
++  induction' n with n ih
++  · simp
++
++  refine Submodule.span_eq_of_le _ ?_ ?_
++  · rintro _ ⟨s, hs, rfl⟩
++    rw [Fin.prod_univ_succ, pow_succ', ← ih]
++    exact Ideal.mul_mem_mul (s 0).2 (Submodule.subset_span ⟨_, rfl⟩)
++  · rw [pow_succ']
++    change Submodule.map₂ _ I (I ^ n) ≤ _
++    rw [Submodule.map₂_le]
++    intro r hr s hs
++    simp only [LinearMap.mul_apply', Ideal.submodule_span_eq]
++    rw [← ih] at hs
++    refine Submodule.span_induction hs ?_ ?_ ?_ ?_
++    · rintro _ ⟨t, rfl⟩
++      refine Ideal.subset_span ⟨Fin.cons ⟨r, hr⟩ t, ?_⟩
++      conv_rhs => rw [Fin.prod_univ_succ]
++      simp
++    · simp
++    · intro t₁ t₂ h₁ h₂
++      rw [mul_add]
++      exact Submodule.add_mem _ h₁ h₂
++    · intro t x hx
++      rw [smul_eq_mul, ← mul_assoc, mul_comm r t, mul_assoc]
++      exact Ideal.mul_mem_left _ _ hx
++
++lemma IsNoetherianRing.pow_le_of_le_radical [noeth : IsNoetherianRing R] (I J : Ideal R)
++    (hIJ : I ≤ J.radical) : ∃ (n : ℕ), I ^ n ≤ J := by
++  classical
++  obtain ⟨S, rfl⟩ := isNoetherianRing_iff_ideal_fg _ |>.mp noeth I
++  induction' S using Finset.induction with r S _ ih
++  · simp only [Finset.coe_empty, Ideal.span_empty]
++    exact ⟨1, by simp⟩
++  · simp only [Finset.coe_insert, Ideal.span_insert, sup_le_iff] at hIJ ⊢
++    obtain ⟨n, hn⟩ := ih hIJ.2
++    rw [Ideal.span_le, Ideal.span_le] at hIJ
++    simp only [Set.singleton_subset_iff, SetLike.mem_coe] at hIJ
++    obtain ⟨m, hm⟩ := hIJ.1
++    refine ⟨n + m, ?_⟩
++    rw [Ideal.pow_eq_span, Ideal.span_le]
++    rintro _ ⟨t, rfl⟩
++    have H (i : Fin (n + m)) : (t i).1 ∈ Ideal.span {r} ⊔ Ideal.span S := (t i).2
++    simp_rw [Ideal.mem_span_singleton_sup] at H
++    choose a b hab1 hab2 using H
++
++    simp_rw [← hab2]
++    rw [Finset.prod_add]
++    refine Ideal.sum_mem _ fun s _ ↦ ?_
++    by_cases s_eq : m ≤ s.card
++    · refine Ideal.mul_mem_right _ _ ?_
++      rw [Finset.prod_mul_distrib]
++      simp only [Finset.prod_const]
++      refine Ideal.mul_mem_left _ _ ?_
++      rw [show s.card = m + (s.card - m) by rw [Nat.add_sub_cancel' s_eq], pow_add]
++      exact Ideal.mul_mem_right _ _ (by assumption)
++
++    · refine Ideal.mul_mem_left _ _ ?_
++      simp only [not_le] at s_eq
++      have s_eq' : n ≤ Finset.card (Finset.univ \ s) := by
++        simp only [Finset.subset_univ, Finset.card_sdiff, Finset.card_fin]
++        rw [Nat.add_sub_assoc (le_of_lt s_eq)]
++        norm_num
++      let e := (Finset.univ \ s).equivFin
++
++      rw [← Finset.prod_attach,
++        show ∏ a in (Finset.univ \ s).attach, b a =
++          ∏ a : Fin ((Finset.univ \ s).card), b (e.symm a) by
++        rw [Finset.prod_equiv e] <;> aesop]
++
++      have eq0 : (Finset.univ \ s).card = n + ((Finset.univ \ s).card - n) :=
++        Nat.add_sub_cancel' s_eq' |>.symm
++      let e' := finCongr eq0
++      rw [show ∏ a : Fin ((Finset.univ \ s).card), b (e.symm a) =
++        ∏ a : Fin (n + ((Finset.univ \ s).card - n)), b (e.symm <| e'.symm a) by
++          rw [Finset.prod_equiv e']
++          · simp
++          · intro i
++            simp only [Finset.mem_univ, finCongr_symm, forall_true_left]
++            congr,
++        Fin.prod_univ_add]
++      refine Ideal.mul_mem_right _ _ <| hn ?_
++      rw [Ideal.pow_eq_span]
++      set g : Fin n → R := _
++      change ∏ i : Fin n, g i ∈ _
++      exact Ideal.subset_span ⟨fun i ↦ ⟨g i, hab1 _⟩, rfl⟩
++
++lemma IsNoetherianRing.nilpotent_maximalIdeal_of_zero_dimensional_localRing
++    [noeth : IsNoetherianRing R] [LocalRing R] (dim0 : ringKrullDim R = 0) :
++    IsNilpotent (LocalRing.maximalIdeal R) := by
++  obtain ⟨n, hn⟩ := IsNoetherianRing.pow_le_of_le_radical R (LocalRing.maximalIdeal R) ⊥
++    (fun r hr ↦ maximalIdeal_locally_nilpotent_of_zero_dimensional_local_ring R dim0 r hr)
++  exact ⟨n, by simpa using hn⟩
++
++end zeroDimensionalAndNoetherianLocal
++
++
++noncomputable section local_ring
++
++namespace local_ring_with_nilpotent_maximal_ideal
++
++variable [LocalRing R] [Nontrivial R]
++variable [maximalIdeal_nilpotent : Fact <| IsNilpotent <| LocalRing.maximalIdeal (R := R)]
++
++local notation "𝓂" => LocalRing.maximalIdeal (R := R)
++local notation "κ" => LocalRing.ResidueField (R := R)
++
++/--
++Maximal ideal of an artinian local ring is nilpotent.
++-/
++lemma exists_K : ∃ K : ℕ, 𝓂 ^ K = 0 := maximalIdeal_nilpotent.out
++
++/--
++Let `K` be the smallest number such that `𝓂 ^ K = 0`
++-/
++def K : ℕ := exists_K R |>.choose
++lemma K_spec : 𝓂 ^ K R = 0 := exists_K R |>.choose_spec
++
++/--
++Construct a series by `0 ≤ 𝓂ᵏ⁻¹ ≤ 𝓂ᵏ⁻² ≤ ... ≤ 𝓂 ≤ R`
++-/
++@[simps]
++def series : RelSeries ((· ≤ ·) : Ideal R → Ideal R → Prop) where
++  length := K R
++  toFun i := 𝓂 ^ (K R - i.1)
++  step i := by
++    simp only [Fin.coe_castSucc, Fin.val_succ]
++    apply Ideal.pow_le_pow_right
++    apply Nat.sub_le_sub_left
++    norm_num
++
++@[simp] lemma series_head : (series R).head = 0 := show 𝓂 ^ (K R - 0) = 0 from by
++  simp [K_spec]
++
++@[simp] lemma series_last : (series R).last = ⊤ := show 𝓂 ^ (K R - K R) = ⊤ from by
++  simp
++
++/--
++Define the action of `R ⧸ 𝓂` on `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹` by `[r] • [x] = [r • x]`
++-/
++def residualFieldActionOnQF (i : Fin (K R)) : κ →ₗ[R] Module.End R ((series R).qf i) :=
++  Submodule.liftQ _ (LinearMap.lsmul _ _) fun r hr ↦ by
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc, LinearMap.mem_ker]
++    ext m
++    simp only [LinearMap.lsmul_apply, LinearMap.zero_apply]
++    induction' m using Quotient.inductionOn' with m
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc,
++      Submodule.Quotient.mk''_eq_mk]
++    change Submodule.Quotient.mk (r • m) = 0
++    rw [Submodule.Quotient.mk_eq_zero]
++    simp only [series_length, series_toFun, Fin.val_succ, Submodule.mem_comap, map_smulₛₗ,
++      RingHom.id_apply, Submodule.coeSubtype, smul_eq_mul]
++    have mem1 := m.2
++    simp only [series_length, series_toFun, Fin.val_succ] at mem1
++    have eq1 : 𝓂 ^ (K R - i) = 𝓂 * 𝓂 ^ (K R - (i + 1)) := by
++      conv_rhs => lhs; rw [show 𝓂 = 𝓂 ^ 1 from pow_one _ |>.symm]
++      rw [← pow_add, add_comm]
++      congr
++      rw [Nat.sub_add_eq, Nat.sub_add_cancel]
++      apply Nat.sub_pos_of_lt i.2
++    rw [eq1]
++    refine Ideal.mul_mem_mul hr mem1
++
++instance (i : Fin (K R)) : Module κ ((series R).qf i) where
++  smul x := residualFieldActionOnQF R i x
++  one_smul x := by
++    change residualFieldActionOnQF R i 1 x = x
++    induction' x using Quotient.inductionOn' with x
++    erw [Submodule.liftQ_apply]
++    simp
++  mul_smul a b x := by
++    change residualFieldActionOnQF R i (a * b) x = residualFieldActionOnQF R i a
++      (residualFieldActionOnQF R i b x)
++    induction' x using Quotient.inductionOn' with x
++    induction' a using Quotient.inductionOn' with a
++    induction' b using Quotient.inductionOn' with b
++    delta residualFieldActionOnQF
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc,
++      Submodule.Quotient.mk''_eq_mk, Ideal.Quotient.mk_eq_mk]
++    erw [Submodule.liftQ_apply, Submodule.liftQ_apply, Submodule.liftQ_apply]
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc, LinearMap.lsmul_apply,
++      map_smul]
++    rw [mul_comm, mul_smul]
++  smul_zero a := by
++    change residualFieldActionOnQF R i a 0 = 0
++    induction' a using Quotient.inductionOn' with a
++    delta residualFieldActionOnQF
++    simp
++  smul_add a x y := by
++    change residualFieldActionOnQF R i a (x + y) = residualFieldActionOnQF R i a x +
++      residualFieldActionOnQF R i a y
++    delta residualFieldActionOnQF
++    induction' x using Quotient.inductionOn' with x
++    induction' y using Quotient.inductionOn' with y
++    induction' a using Quotient.inductionOn' with a
++    simp
++  add_smul a b x := by
++    change residualFieldActionOnQF R i (a + b) x = residualFieldActionOnQF R i a x +
++      residualFieldActionOnQF R i b x
++    delta residualFieldActionOnQF
++    induction' x using Quotient.inductionOn' with x
++    induction' a using Quotient.inductionOn' with a
++    induction' b using Quotient.inductionOn' with b
++    simp
++  zero_smul x := by
++    change residualFieldActionOnQF R i 0 x = 0
++    delta residualFieldActionOnQF
++    induction' x using Quotient.inductionOn' with x
++    simp
++
++/--
++A semilinear map from `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹` as `R`-module to `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹` as `R ⧸ 𝓂` module
++-/
++@[simps]
++def qfEquiv_κR (i : Fin (K R)) : (series R).qf i →ₛₗ[algebraMap R κ] (series R).qf i :=
++{ toFun := id
++  map_add' := fun _ _ ↦ rfl
++  map_smul' := fun r m ↦ by
++    induction' m using Quotient.inductionOn' with m
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc,
++      Submodule.Quotient.mk''_eq_mk, id_eq, LocalRing.ResidueField.algebraMap_eq]
++    rfl }
++
++instance : RingHomSurjective (algebraMap R κ) where
++  is_surjective := Submodule.mkQ_surjective _
++
++/--
++The `R ⧸ 𝓂`-submodules of `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹` are exactly the same as the `R`-submodules of `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹`.
++-/
++@[simps]
++def qfSubmoduleAgree (i : Fin (K R)) :
++    Submodule κ ((series R).qf i) ≃o
++    Submodule R ((series R).qf i) where
++  toFun p := Submodule.comap (qfEquiv_κR R i) p
++  invFun q := Submodule.map (qfEquiv_κR R i) q
++  left_inv p := by
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc]
++    rw [Submodule.map_comap_eq_of_surjective]
++    exact fun x ↦ ⟨x, rfl⟩
++  right_inv q := by
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc]
++    rw [Submodule.comap_map_eq_of_injective]
++    exact fun _ _ h ↦ h
++  map_rel_iff' {p q} := by
++    simp only [series_length, series_toFun, Fin.val_succ, Fin.coe_castSucc, Equiv.coe_fn_mk]
++    fconstructor
++    · intro h x hx
++      specialize h hx
++      simpa only [Submodule.mem_comap, qfEquiv_κR_apply, id_eq] using h
++    · intro h x hx
++      specialize h hx
++      simpa using h
++
++/--
++The `R ⧸ 𝓂`-submodules of `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹` are exactly the same as the `R`-submodules of `𝓂ⁿ ⧸ 𝓂ⁿ⁺¹`.
++(reverse the order)
++-/
++@[simps!]
++def qfSubmoduleAgree' (i : Fin (K R)) :
++    Submodule κ ((series R).qf i)ᵒᵈ ≃o
++    Submodule R ((series R).qf i)ᵒᵈ :=
++ OrderIso.trans
++ { toFun := OrderDual.ofDual
++   invFun := OrderDual.toDual
++   left_inv := by intros p; rfl
++   right_inv := by intros p; rfl
++   map_rel_iff' := by intros; rfl } <| (qfSubmoduleAgree R i).trans
++  { toFun := OrderDual.ofDual
++    invFun := OrderDual.toDual
++    left_inv := by intros p; rfl
++    right_inv := by intros p; rfl
++    map_rel_iff' := by intros; rfl }
++
++instance qf_artinian_R [IsArtinianRing R] (i : Fin (K R)) : IsArtinian R ((series R).qf i) := by
++  change IsArtinian R (_ ⧸ _)
++  infer_instance
++
++instance qf_noetherian_R [IsNoetherianRing R] (i : Fin (K R)) :
++    IsNoetherian R ((series R).qf i) := by
++  change IsNoetherian R (_ ⧸ _)
++  infer_instance
++
++lemma qf_artinian_κR_iff (i : Fin (K R)) :
++    IsArtinian κ ((series R).qf i) ↔ IsArtinian R ((series R).qf i) := by
++  rw [← monotone_stabilizes_iff_artinian, ← monotone_stabilizes_iff_artinian]
++  fconstructor <;> intro h f
++  · let f' : ℕ →o (Submodule κ ((series R).qf i))ᵒᵈ := OrderHom.comp ?_ f
++    pick_goal 2
++    · fconstructor
++      · exact (qfSubmoduleAgree' R i).symm.toFun
++      · intro p q h
++        exact (qfSubmoduleAgree' R i).symm.monotone h
++    obtain ⟨n, hn⟩ := h f'
++    refine ⟨n, fun m hm ↦ ?_⟩
++    specialize hn m hm
++    exact (qfSubmoduleAgree' R i).symm.injective hn
++  · let f' : ℕ →o (Submodule R ((series R).qf i))ᵒᵈ := OrderHom.comp ?_ f
++    pick_goal 2
++    · fconstructor
++      · exact (qfSubmoduleAgree' R i).toFun
++      · intro p q h
++        exact (qfSubmoduleAgree' R i).monotone h
++    obtain ⟨n, hn⟩ := h f'
++    refine ⟨n, fun m hm ↦ ?_⟩
++    specialize hn m hm
++    exact (qfSubmoduleAgree' R i).injective hn
++
++lemma qf_noetherian_κR_iff (i : Fin (K R)) :
++    IsNoetherian κ ((series R).qf i) ↔ IsNoetherian R ((series R).qf i) := by
++  rw [← monotone_stabilizes_iff_noetherian, ← monotone_stabilizes_iff_noetherian]
++  fconstructor <;> intro h f
++  · let f' : ℕ →o (Submodule κ ((series R).qf i)) := OrderHom.comp ?_ f
++    pick_goal 2
++    · fconstructor
++      · exact (qfSubmoduleAgree R i).symm.toFun
++      · intro p q h
++        exact (qfSubmoduleAgree R i).symm.monotone h
++    obtain ⟨n, hn⟩ := h f'
++    refine ⟨n, fun m hm ↦ ?_⟩
++    specialize hn m hm
++    exact (qfSubmoduleAgree' R i).symm.injective hn
++  · let f' : ℕ →o (Submodule R ((series R).qf i)) := OrderHom.comp ?_ f
++    pick_goal 2
++    · fconstructor
++      · exact (qfSubmoduleAgree R i).toFun
++      · intro p q h
++        exact (qfSubmoduleAgree R i).monotone h
++    obtain ⟨n, hn⟩ := h f'
++    refine ⟨n, fun m hm ↦ ?_⟩
++    specialize hn m hm
++    exact (qfSubmoduleAgree' R i).injective hn
++
++instance qf_artinian_κ [IsArtinianRing R] (i : Fin (K R)) : IsArtinian κ ((series R).qf i) :=
++  qf_artinian_κR_iff R i |>.mpr inferInstance
++
++instance qf_noetherian_κ [IsNoetherianRing R] (i : Fin (K R)) : IsNoetherian κ ((series R).qf i) :=
++  qf_noetherian_κR_iff R i |>.mpr inferInstance
++
++instance qf_finiteLength_κ_of_artinian [IsArtinianRing R] (i : Fin (K R)) :
++    FiniteLengthModule κ ((series R).qf i) := by
++  suffices inst1 : IsFiniteLengthModule κ ((series R).qf i) from Classical.choice inst1.finite
++  rw [finiteLengthModule_over_field_iff_finite_dimensional,
++    ← Module.finite_iff_artinian_over_divisionRing]
++  infer_instance
++
++instance qf_finiteLength_κ_of_noetherian [IsNoetherianRing R] (i : Fin (K R)) :
++    FiniteLengthModule κ ((series R).qf i) := by
++  suffices inst1 : IsFiniteLengthModule κ ((series R).qf i) from Classical.choice inst1.finite
++  rw [finiteLengthModule_over_field_iff_finite_dimensional,
++    ← Module.finite_iff_artinian_over_divisionRing]
++  infer_instance
++
++instance qf_finiteLength_R_of_artinian [IsArtinianRing R] (i : Fin (K R)) :
++    FiniteLengthModule R ((series R).qf i) := by
++  have i1 := isFiniteLengthModule_iff_restrictScalars R κ ((series R).qf i) |>.mp
++    ⟨⟨qf_finiteLength_κ_of_artinian R i⟩⟩
++  exact Classical.choice i1.1
++
++instance qf_finiteLength_R_of_noetherian [IsNoetherianRing R] (i : Fin (K R)) :
++    FiniteLengthModule R ((series R).qf i) := by
++  have i1 := isFiniteLengthModule_iff_restrictScalars R κ ((series R).qf i) |>.mp
++    ⟨⟨qf_finiteLength_κ_of_noetherian R i⟩⟩
++  exact Classical.choice i1.1
++
++/--
++The last cumulative quotient factor is exactly `R`.
++-/
++def cdf_last_eq : (series R).cqf (Fin.last _) ≃ₗ[R] R :=
++LinearEquiv.ofLinear
++  (Submodule.liftQ _ (Submodule.subtype _) fun x hx ↦ by simpa using hx)
++  { toFun := fun r ↦ Submodule.Quotient.mk ⟨r, by
++      change r ∈ (series R).last
++      rw [series_last]
++      simp only [Submodule.mem_top]⟩
++    map_add' := by intros; rfl
++    map_smul' := by intros; rfl }
++  (LinearMap.ext fun x ↦ by
++    simp only [series_length, series_toFun, Fin.val_last, LinearMap.coe_comp, Function.comp_apply,
++      LinearMap.id_coe, id_eq]
++    erw [Submodule.liftQ_apply]
++    rfl)
++  (LinearMap.ext fun x ↦ by
++    induction' x using Quotient.inductionOn' with x
++    simp only [series_length, series_toFun, Fin.val_last, Submodule.Quotient.mk''_eq_mk,
++      LinearMap.id_coe, id_eq]
++    erw [LinearMap.comp_apply]
++    erw [Submodule.liftQ_apply, Submodule.Quotient.eq]
++    simp)
++
++end local_ring_with_nilpotent_maximal_ideal
++
++end local_ring
++
++namespace IsArtinianRing
++
++variable [IsArtinianRing R]
++
++instance : Finite (PrimeSpectrum R) := @Finite.of_equiv _ {I : Ideal R | I.IsPrime}
++  (Set.finite_coe_iff.mpr <| IsArtinianRing.primeSpectrum_finite R)
++  ⟨fun x ↦ ⟨x.1, x.2⟩, fun x ↦ ⟨x.1, x.2⟩, fun _ ↦ by aesop, fun _ ↦ by aesop⟩
++
++noncomputable instance : Fintype (PrimeSpectrum R) :=
++  Classical.choice <| finite_iff_nonempty_fintype (PrimeSpectrum R) |>.mp inferInstance
++
++instance isNoetherianRing_of_local [LocalRing R] : IsNoetherianRing R := by
++  suffices i1 : IsFiniteLengthModule R R from isNoetherian_of_finiteLength R R
++  have i2 : Fact (IsNilpotent (LocalRing.maximalIdeal R)) := by
++    fconstructor
++    have H := IsArtinianRing.isNilpotent_jacobson_bot (R := R)
++    rwa [LocalRing.jacobson_eq_maximalIdeal (h := by simp)] at H
++
++  refine isFiniteLengthModule_congr (local_ring_with_nilpotent_maximal_ideal.cdf_last_eq R)
++    (h := ?_)
++  rw [RelSeries.cqf_finiteLength_iff_each_qf_finiteLength]
++  intros j
++  infer_instance
++
++instance isNoetherianRing_of_isArtinianRing : IsNoetherianRing R := by
++  rcases subsingleton_or_nontrivial R with H | H
++  · exact isNoetherian_of_finite R R
++  · letI : Fact (ringKrullDim R = 0) := ⟨ringKrullDim.eq_zero_of_isArtinianRing R⟩
++    exact @isNoetherianRing_of_ringEquiv (f := equivProdLocalization.symm) <| IsNoetherianRing.Pi _
++
++end IsArtinianRing
++
++namespace IsNoetherianRing
++
++variable [dim0 : Fact (ringKrullDim R = 0)] [IsNoetherianRing R]
++
++noncomputable instance : Fintype (PrimeSpectrum R) := PrimeSpectrum.finTypeOfNoetherian dim0.out
++
++instance isArtinianRing_of_local_dim0_noetherian [LocalRing R] : IsArtinianRing R := by
++  suffices i1 : IsFiniteLengthModule R R from isArtinian_of_finiteLength R R
++  have i2 : Fact (IsNilpotent (LocalRing.maximalIdeal R)) :=
++  ⟨IsNoetherianRing.nilpotent_maximalIdeal_of_zero_dimensional_localRing _ dim0.out⟩
++
++  refine isFiniteLengthModule_congr (local_ring_with_nilpotent_maximal_ideal.cdf_last_eq R)
++    (h := ?_)
++  rw [RelSeries.cqf_finiteLength_iff_each_qf_finiteLength]
++  intros j
++  infer_instance
++
++instance : IsArtinianRing R := by
++  rcases subsingleton_or_nontrivial R with H | _
++  · exact isArtinian_of_finite
++  · have i1 (i : PrimeSpectrum R) : IsNoetherianRing (Localization.AtPrime i.asIdeal) :=
++      IsNoetherianRing.Localization (Ideal.primeCompl i.asIdeal) _
++    have i2 (i : PrimeSpectrum R) : Fact (ringKrullDim (Localization.AtPrime i.asIdeal) = 0) := by
++      fconstructor
++      have : ringKrullDim (Localization.AtPrime i.asIdeal) ≤ ringKrullDim R :=
++        krullDim.le_of_strictMono (fun p ↦
++          ⟨IsLocalization.orderEmbedding i.asIdeal.primeCompl (Localization.AtPrime i.asIdeal) p.1,
++            ?_⟩) ?_
++      pick_goal 2
++      · simp only [IsLocalization.orderEmbedding, RelEmbedding.coe_mk, Function.Embedding.coeFn_mk]
++        exact Ideal.IsPrime.comap _
++      pick_goal 2
++      · intro p q hpq
++        simp only [IsLocalization.orderEmbedding, RelEmbedding.coe_mk, Function.Embedding.coeFn_mk]
++        change Ideal.comap _ _ < Ideal.comap _ _
++        refine ⟨Ideal.comap_mono hpq.1, ?_⟩
++        obtain ⟨x, hx1, hx2⟩ := Set.not_subset.mp hpq.2
++        induction' x using Localization.induction_on with data
++        rcases data with ⟨a, b⟩
++        dsimp at hx1 hx2
++        have eq1 : Localization.mk a b = Localization.mk 1 b * Localization.mk a 1 := by
++          rw [Localization.mk_mul]; simp
++        have hx3 : Localization.mk a 1 ∈ q.asIdeal := by
++          rw [eq1] at hx1
++          refine q.IsPrime.mem_or_mem hx1 |>.resolve_left ?_
++          intro r
++          refine q.IsPrime.1 (Ideal.eq_top_iff_one _ |>.mpr ?_)
++          have eq2 : (Localization.mk 1 b : Localization.AtPrime i.asIdeal) *
++            (Localization.mk b 1 : Localization.AtPrime i.asIdeal) =
++            (1 : Localization.AtPrime i.asIdeal) := by rw [Localization.mk_mul]; simp
++          rw [← eq2]
++          exact q.asIdeal.mul_mem_right _ r
++        refine Set.not_subset.mpr ⟨a, ?_, ?_⟩ <;>
++        simp only [SetLike.mem_coe, Ideal.mem_comap]
++        · exact hx3
++        · rw [eq1] at hx2
++          have := p.IsPrime.mul_mem_iff_mem_or_mem.not.mp hx2
++          push_neg at this
++          exact this.2
++
++      rw [dim0.out] at this
++      refine le_antisymm this krullDim.nonneg_of_Nonempty
++
++    refine @isArtinianRing_of_ringEquiv (e := equivProdLocalization.symm) inferInstance
++
++end IsNoetherianRing
+diff --git a/Mathlib/Data/List/Basic.lean b/Mathlib/Data/List/Basic.lean
+index 25b96d5742cb9b..25961de68315e6 100644
+--- a/Mathlib/Data/List/Basic.lean
++++ b/Mathlib/Data/List/Basic.lean
+@@ -336,6 +336,12 @@ theorem map_subset_iff {l₁ l₂ : List α} (f : α → β) (h : Injective f) :
+   cases h hxx'; exact hx'
+ #align list.map_subset_iff List.map_subset_iff
+ 
++lemma map_ne_nil_of_ne_nil (l : List α) (h : l ≠ List.nil)
++    (f : α → β) : l.map f ≠ List.nil := by
++  cases l with | nil => ?_ | cons x l => ?_
++  · cases h rfl
++  · dsimp; exact List.cons_ne_nil _ _
++
+ /-! ### append -/
+ 
+ theorem append_eq_has_append {L₁ L₂ : List α} : List.append L₁ L₂ = L₁ ++ L₂ :=
+diff --git a/Mathlib/Data/List/Dedup.lean b/Mathlib/Data/List/Dedup.lean
+index 94f57df9fed6c0..73cc4531f3d8ee 100644
+--- a/Mathlib/Data/List/Dedup.lean
++++ b/Mathlib/Data/List/Dedup.lean
+@@ -144,4 +144,19 @@ theorem count_dedup (l : List α) (a : α) : l.dedup.count a = if a ∈ l then 1
+   simp_rw [count_eq_of_nodup <| nodup_dedup l, mem_dedup]
+ #align list.count_dedup List.count_dedup
+ 
++lemma dedup_length_lt_of_not_nodup (l : List α) (h : ¬ l.Nodup) :
++    l.dedup.length < l.length := by
++  contrapose! h
++  have h' := _root_.le_antisymm h (List.Sublist.length_le (List.dedup_sublist l))
++  rw [← List.dedup_eq_self]
++  exact List.Sublist.eq_of_length (List.dedup_sublist _) h'.symm
++
++lemma dedup_ne_nil_of_ne_nil (l : List α) (h : l ≠ List.nil) :
++    l.dedup ≠ List.nil := by
++  contrapose! h
++  rw [List.eq_nil_iff_forall_not_mem] at h ⊢
++  intros a
++  rw [← List.mem_dedup]
++  exact h a
++
+ end List
+diff --git a/Mathlib/Data/List/Nodup.lean b/Mathlib/Data/List/Nodup.lean
+index 2fce6d8de11d70..ad4663a3b20470 100644
+--- a/Mathlib/Data/List/Nodup.lean
++++ b/Mathlib/Data/List/Nodup.lean
+@@ -466,6 +466,25 @@ theorem Nodup.take_eq_filter_mem [DecidableEq α] :
+     intro x hx
+     have : x ≠ b := fun h => (nodup_cons.1 hl).1 (h ▸ hx)
+     simp (config := {contextual := true}) [List.mem_filter, this, hx]
++
++lemma Nodup.get_not_mem_take {α : Type*} {l : List α}
++    (hl : l.Nodup) (n : ℕ) (hn : n < l.length) : l.get ⟨n, hn⟩ ∉ l.take n := by
++  revert n
++  induction' l with a l ih
++  · simp
++  · intro n hn
++    induction' n with n
++    · simp
++    · simp only [List.length_cons, List.get_cons_succ, List.take_cons_succ, Bool.not_eq_true,
++        List.mem_cons, not_or] at hn ⊢
++      refine ⟨?_, ih (List.nodup_cons.mp hl).2 _ <| Nat.succ_lt_succ_iff.mp hn⟩
++      rintro eq1
++      have := hl.get_inj_iff (i := ⟨0,  by simp only [List.length_cons, zero_lt_succ]⟩)
++        (j := ⟨n.succ, by rw [List.length_cons]; exact hn⟩)
++      simp only [List.length_cons, Fin.zero_eta, List.get_cons_zero, ← eq1, List.get_cons_succ,
++        true_iff] at this
++      cases this
++
+ end List
+ 
+ theorem Option.toList_nodup {α} : ∀ o : Option α, o.toList.Nodup
+diff --git a/Mathlib/LinearAlgebra/Quotient.lean b/Mathlib/LinearAlgebra/Quotient.lean
+index 3d940e19a8b749..dc7dde57b41004 100644
+--- a/Mathlib/LinearAlgebra/Quotient.lean
++++ b/Mathlib/LinearAlgebra/Quotient.lean
+@@ -299,6 +299,9 @@ theorem unique_quotient_iff_eq_top : Nonempty (Unique (M ⧸ p)) ↔ p = ⊤ :=
+     by rintro rfl; exact ⟨QuotientTop.unique⟩⟩
+ #align submodule.unique_quotient_iff_eq_top Submodule.unique_quotient_iff_eq_top
+ 
++theorem unique_quotient_iff_forall_mem : Nonempty (Unique (M ⧸ p)) ↔ ∀ (m : M), m ∈ p :=
++  unique_quotient_iff_eq_top.trans $ eq_top_iff.trans ⟨λ x _ ↦ x ⟨⟩, λ hx _ _ ↦ hx _⟩
++
+ variable (p)
+ 
+ noncomputable instance Quotient.fintype [Fintype M] (S : Submodule R M) : Fintype (M ⧸ S) :=
+diff --git a/Mathlib/Order/Cover.lean b/Mathlib/Order/Cover.lean
+index 9125c1a30a39fa..4341f987b36393 100644
+--- a/Mathlib/Order/Cover.lean
++++ b/Mathlib/Order/Cover.lean
+@@ -5,6 +5,7 @@ Authors: Yaël Dillies, Violeta Hernández Palacios, Grayson Burton, Floris van
+ -/
+ import Mathlib.Order.Interval.Set.OrdConnected
+ import Mathlib.Order.Antisymmetrization
++import Mathlib.Data.List.Chain
+ 
+ #align_import order.cover from "leanprover-community/mathlib"@"207cfac9fcd06138865b5d04f7091e46d9320432"
+ 
+@@ -621,3 +622,23 @@ theorem covBy_iff : x ⋖ y ↔ x.1 ⋖ y.1 ∧ x.2 = y.2 ∨ x.2 ⋖ y.2 ∧ x.
+ #align prod.covby_iff Prod.covBy_iff
+ 
+ end Prod
++
++section List
++
++lemma relation.refl_trans_gen_of_chain'_wcovby {X : Type*} [PartialOrder X]
++    (l : List X) (hl : 0 < l.length) (l_chain : l.Chain' (. ⩿ .)) :
++  Relation.ReflTransGen (. ⋖ .) (l.nthLe 0 hl) (l.nthLe (l.length - 1) <| Nat.pred_lt <|
++    show l.length ≠ 0 by aesop) := by
++  cases l with
++  | nil => cases hl
++  | cons x0 l =>
++  induction l generalizing x0 with
++  | nil => exact Relation.ReflTransGen.refl
++  | cons x1 l ih =>
++    refine Relation.ReflTransGen.trans
++      (eq_or_ne x0 x1 |>.elim (fun h ↦ h ▸ Relation.ReflTransGen.refl) fun h ↦
++        Relation.ReflTransGen.cases_head_iff.mpr <| Or.inr
++          ⟨_, (List.chain'_cons.mp l_chain).1.covBy_of_ne h, by rfl⟩) <| ih x1 (Nat.zero_lt_succ _)
++      (List.chain'_cons'.mp l_chain).2
++
++end List
+diff --git a/Mathlib/Order/JordanHolder.lean b/Mathlib/Order/JordanHolder.lean
+index 34f51684476dbc..6ffd87b5769171 100644
+--- a/Mathlib/Order/JordanHolder.lean
++++ b/Mathlib/Order/JordanHolder.lean
+@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Chris Hughes
+ -/
+ import Mathlib.Order.Lattice
++import Mathlib.Order.RelSeries
+ import Mathlib.Data.List.Sort
+ import Mathlib.Logic.Equiv.Fin
+ import Mathlib.Logic.Equiv.Functor
+@@ -17,7 +18,7 @@ import Mathlib.Data.Fintype.Card
+ This file proves the Jordan Hölder theorem for a `JordanHolderLattice`, a class also defined in
+ this file. Examples of `JordanHolderLattice` include `Subgroup G` if `G` is a group, and
+ `Submodule R M` if `M` is an `R`-module. Using this approach the theorem need not be proved
+-separately for both groups and modules, the proof in this file can be applied to both.
++separately for headh groups and modules, the proof in this file can be applied to headh.
+ 
+ ## Main definitions
+ The main definitions in this file are `JordanHolderLattice` and `CompositionSeries`,
+@@ -33,9 +34,9 @@ satisfy the second isomorphism theorem `Iso (H, H ⊔ K) (H ⊓ K, K)`.
+ A `CompositionSeries X` is a finite nonempty series of elements of the lattice `X` such that
+ each element is maximal inside the next. The length of a `CompositionSeries X` is
+ one less than the number of elements in the series. Note that there is no stipulation
+-that a series start from the bottom of the lattice and finish at the top.
+-For a composition series `s`, `s.top` is the largest element of the series,
+-and `s.bot` is the least element.
++that a series start from the headtom of the lattice and finish at the last.
++For a composition series `s`, `s.last` is the largest element of the series,
++and `s.head` is the least element.
+ 
+ Two `CompositionSeries X`, `s₁` and `s₂` are equivalent if there is a bijection
+ `e : Fin s₁.length ≃ Fin s₂.length` such that for any `i`,
+@@ -49,7 +50,7 @@ then they are `Equivalent`.
+ 
+ ## TODO
+ 
+-Provide instances of `JordanHolderLattice` for both submodules and subgroups, and potentially
++Provide instances of `JordanHolderLattice` for headh submodules and subgroups, and potentially
+ for modular lattices.
+ 
+ It is not entirely clear how this should be done. Possibly there should be no global instances
+@@ -68,7 +69,7 @@ instances should not be a global instance.
+ 
+ universe u
+ 
+-open Set
++open Set RelSeries
+ 
+ /-- A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
+ Jordan Hölder lattice is a lattice equipped with a notion of maximality, `IsMaximal`, and a notion
+@@ -128,41 +129,22 @@ attribute [trans] iso_trans
+ /-- A `CompositionSeries X` is a finite nonempty series of elements of a
+ `JordanHolderLattice` such that each element is maximal inside the next. The length of a
+ `CompositionSeries X` is one less than the number of elements in the series.
+-Note that there is no stipulation that a series start from the bottom of the lattice and finish at
+-the top. For a composition series `s`, `s.top` is the largest element of the series,
+-and `s.bot` is the least element.
++Note that there is no stipulation that a series start from the headtom of the lattice and finish at
++the last. For a composition series `s`, `s.last` is the largest element of the series,
++and `s.head` is the least element.
+ -/
+-structure CompositionSeries (X : Type u) [Lattice X] [JordanHolderLattice X] : Type u where
+-  length : ℕ
+-  series : Fin (length + 1) → X
+-  step' : ∀ i : Fin length, IsMaximal (series (Fin.castSucc i)) (series (Fin.succ i))
++abbrev CompositionSeries (X : Type u) [Lattice X] [JordanHolderLattice X] : Type u :=
++RelSeries (IsMaximal (X := X))
+ #align composition_series CompositionSeries
+ 
+ namespace CompositionSeries
+ 
+ variable {X : Type u} [Lattice X] [JordanHolderLattice X]
+ 
+-instance coeFun : CoeFun (CompositionSeries X) fun x => Fin (x.length + 1) → X where
+-  coe := CompositionSeries.series
+-#align composition_series.has_coe_to_fun CompositionSeries.coeFun
+-
+ instance inhabited [Inhabited X] : Inhabited (CompositionSeries X) :=
+-  ⟨{  length := 0
+-      series := default
+-      step' := fun x => x.elim0 }⟩
++  inferInstanceAs <| Inhabited <| RelSeries _
+ #align composition_series.has_inhabited CompositionSeries.inhabited
+ 
+-theorem step (s : CompositionSeries X) :
+-    ∀ i : Fin s.length, IsMaximal (s (Fin.castSucc i)) (s (Fin.succ i)) :=
+-  s.step'
+-#align composition_series.step CompositionSeries.step
+-
+--- @[simp] -- Porting note (#10685): dsimp can prove this
+-theorem coeFn_mk (length : ℕ) (series step) :
+-    (@CompositionSeries.mk X _ _ length series step : Fin length.succ → X) = series :=
+-  rfl
+-#align composition_series.coe_fn_mk CompositionSeries.coeFn_mk
+-
+ theorem lt_succ (s : CompositionSeries X) (i : Fin s.length) :
+     s (Fin.castSucc i) < s (Fin.succ i) :=
+   lt_of_isMaximal (s.step _)
+@@ -181,14 +163,6 @@ protected theorem inj (s : CompositionSeries X) {i j : Fin s.length.succ} : s i
+   s.injective.eq_iff
+ #align composition_series.inj CompositionSeries.inj
+ 
+-instance membership : Membership X (CompositionSeries X) :=
+-  ⟨fun x s => x ∈ Set.range s⟩
+-#align composition_series.has_mem CompositionSeries.membership
+-
+-theorem mem_def {x : X} {s : CompositionSeries X} : x ∈ s ↔ x ∈ Set.range s :=
+-  Iff.rfl
+-#align composition_series.mem_def CompositionSeries.mem_def
+-
+ theorem total {s : CompositionSeries X} {x y : X} (hx : x ∈ s) (hy : y ∈ s) : x ≤ y ∨ y ≤ x := by
+   rcases Set.mem_range.1 hx with ⟨i, rfl⟩
+   rcases Set.mem_range.1 hy with ⟨j, rfl⟩
+@@ -196,53 +170,13 @@ theorem total {s : CompositionSeries X} {x y : X} (hx : x ∈ s) (hy : y ∈ s)
+   exact le_total i j
+ #align composition_series.total CompositionSeries.total
+ 
+-/-- The ordered `List X` of elements of a `CompositionSeries X`. -/
+-def toList (s : CompositionSeries X) : List X :=
+-  List.ofFn s
+-#align composition_series.to_list CompositionSeries.toList
+-
+-/-- Two `CompositionSeries` are equal if they are the same length and
+-have the same `i`th element for every `i` -/
+-theorem ext_fun {s₁ s₂ : CompositionSeries X} (hl : s₁.length = s₂.length)
+-    (h : ∀ i, s₁ i = s₂ (Fin.cast (congr_arg Nat.succ hl) i)) : s₁ = s₂ := by
+-  cases s₁; cases s₂
+-  -- Porting note: `dsimp at *` doesn't work. Why?
+-  dsimp at hl h
+-  subst hl
+-  simpa [Function.funext_iff] using h
+-#align composition_series.ext_fun CompositionSeries.ext_fun
+-
+-@[simp]
+-theorem length_toList (s : CompositionSeries X) : s.toList.length = s.length + 1 := by
+-  rw [toList, List.length_ofFn]
+-#align composition_series.length_to_list CompositionSeries.length_toList
+-
+-theorem toList_ne_nil (s : CompositionSeries X) : s.toList ≠ [] := by
+-  rw [← List.length_pos_iff_ne_nil, length_toList]; exact Nat.succ_pos _
+-#align composition_series.to_list_ne_nil CompositionSeries.toList_ne_nil
+-
+-theorem toList_injective : Function.Injective (@CompositionSeries.toList X _ _) :=
+-  fun s₁ s₂ (h : List.ofFn s₁ = List.ofFn s₂) => by
+-  have h₁ : s₁.length = s₂.length :=
+-    Nat.succ_injective
+-      ((List.length_ofFn s₁).symm.trans <| (congr_arg List.length h).trans <| List.length_ofFn s₂)
+-  apply ext_fun h₁
+-  exact congr_fun <| List.ofFn_injective <| h.trans <|
+-    List.ofFn_congr (congr_arg Nat.succ h₁).symm _
++theorem toList_injective : Function.Injective (RelSeries.toList (r := IsMaximal (X := X))) :=
++  fun _ _ h ↦ (RelSeries.Equiv (r := IsMaximal (X := X))).injective <| Subtype.ext h
+ #align composition_series.to_list_injective CompositionSeries.toList_injective
+ 
+-theorem chain'_toList (s : CompositionSeries X) : List.Chain' IsMaximal s.toList :=
+-  List.chain'_iff_get.2
+-    (by
+-      intro i hi
+-      simp only [toList, List.get_ofFn]
+-      rw [length_toList] at hi
+-      exact s.step ⟨i, hi⟩)
+-#align composition_series.chain'_to_list CompositionSeries.chain'_toList
+-
+ theorem toList_sorted (s : CompositionSeries X) : s.toList.Sorted (· < ·) :=
+   List.pairwise_iff_get.2 fun i j h => by
+-    dsimp [toList]
++    dsimp [RelSeries.toList]
+     rw [List.get_ofFn, List.get_ofFn]
+     exact s.strictMono h
+ #align composition_series.to_list_sorted CompositionSeries.toList_sorted
+@@ -251,51 +185,6 @@ theorem toList_nodup (s : CompositionSeries X) : s.toList.Nodup :=
+   s.toList_sorted.nodup
+ #align composition_series.to_list_nodup CompositionSeries.toList_nodup
+ 
+-@[simp]
+-theorem mem_toList {s : CompositionSeries X} {x : X} : x ∈ s.toList ↔ x ∈ s := by
+-  rw [toList, List.mem_ofFn, mem_def]
+-#align composition_series.mem_to_list CompositionSeries.mem_toList
+-
+-/-- Make a `CompositionSeries X` from the ordered list of its elements. -/
+-def ofList (l : List X) (hl : l ≠ []) (hc : List.Chain' IsMaximal l) : CompositionSeries X
+-    where
+-  length := l.length - 1
+-  series i := l.get <| i.cast <|
+-    tsub_add_cancel_of_le (Nat.succ_le_of_lt (List.length_pos_of_ne_nil hl))
+-  step' := fun ⟨i, hi⟩ => List.chain'_iff_get.1 hc i hi
+-#align composition_series.of_list CompositionSeries.ofList
+-
+-theorem length_ofList (l : List X) (hl : l ≠ []) (hc : List.Chain' IsMaximal l) :
+-    (ofList l hl hc).length = l.length - 1 :=
+-  rfl
+-#align composition_series.length_of_list CompositionSeries.length_ofList
+-
+-theorem ofList_toList (s : CompositionSeries X) :
+-    ofList s.toList s.toList_ne_nil s.chain'_toList = s := by
+-  refine' ext_fun _ _
+-  · rw [length_ofList, length_toList, Nat.add_one_sub_one]
+-  · rintro ⟨i, hi⟩
+-    simp [ofList, toList]
+-#align composition_series.of_list_to_list CompositionSeries.ofList_toList
+-
+-@[simp]
+-theorem ofList_toList' (s : CompositionSeries X) :
+-    ofList s.toList s.toList_ne_nil s.chain'_toList = s :=
+-  ofList_toList s
+-#align composition_series.of_list_to_list' CompositionSeries.ofList_toList'
+-
+-@[simp]
+-theorem toList_ofList (l : List X) (hl : l ≠ []) (hc : List.Chain' IsMaximal l) :
+-    toList (ofList l hl hc) = l := by
+-  refine' List.ext_get _ _
+-  · rw [length_toList, length_ofList,
+-      tsub_add_cancel_of_le (Nat.succ_le_of_lt <| List.length_pos_of_ne_nil hl)]
+-  · intro i hi hi'
+-    dsimp [ofList, toList]
+-    rw [List.get_ofFn]
+-    rfl
+-#align composition_series.to_list_of_list CompositionSeries.toList_ofList
+-
+ /-- Two `CompositionSeries` are equal if they have the same elements. See also `ext_fun`. -/
+ @[ext]
+ theorem ext {s₁ s₂ : CompositionSeries X} (h : ∀ x, x ∈ s₁ ↔ x ∈ s₂) : s₁ = s₂ :=
+@@ -304,298 +193,84 @@ theorem ext {s₁ s₂ : CompositionSeries X} (h : ∀ x, x ∈ s₁ ↔ x ∈ s
+       (by
+         classical
+         exact List.perm_of_nodup_nodup_toFinset_eq s₁.toList_nodup s₂.toList_nodup
+-          (Finset.ext <| by simp [*]))
++          (Finset.ext <| by
++            convert h using 1
++            simp only [List.mem_toFinset, RelSeries.mem_toList]))
+       s₁.toList_sorted s₂.toList_sorted
+ #align composition_series.ext CompositionSeries.ext
+ 
+-/-- The largest element of a `CompositionSeries` -/
+-def top (s : CompositionSeries X) : X :=
+-  s (Fin.last _)
+-#align composition_series.top CompositionSeries.top
+-
+-theorem top_mem (s : CompositionSeries X) : s.top ∈ s :=
+-  mem_def.2 (Set.mem_range.2 ⟨Fin.last _, rfl⟩)
+-#align composition_series.top_mem CompositionSeries.top_mem
+-
+ @[simp]
+-theorem le_top {s : CompositionSeries X} (i : Fin (s.length + 1)) : s i ≤ s.top :=
++theorem le_last {s : CompositionSeries X} (i : Fin (s.length + 1)) : s i ≤ s.last :=
+   s.strictMono.monotone (Fin.le_last _)
+-#align composition_series.le_top CompositionSeries.le_top
+ 
+-theorem le_top_of_mem {s : CompositionSeries X} {x : X} (hx : x ∈ s) : x ≤ s.top :=
++theorem le_last_of_mem {s : CompositionSeries X} {x : X} (hx : x ∈ s) : x ≤ s.last :=
+   let ⟨_i, hi⟩ := Set.mem_range.2 hx
+-  hi ▸ le_top _
+-#align composition_series.le_top_of_mem CompositionSeries.le_top_of_mem
+-
+-/-- The smallest element of a `CompositionSeries` -/
+-def bot (s : CompositionSeries X) : X :=
+-  s 0
+-#align composition_series.bot CompositionSeries.bot
+-
+-theorem bot_mem (s : CompositionSeries X) : s.bot ∈ s :=
+-  mem_def.2 (Set.mem_range.2 ⟨0, rfl⟩)
+-#align composition_series.bot_mem CompositionSeries.bot_mem
++  hi ▸ le_last _
+ 
+ @[simp]
+-theorem bot_le {s : CompositionSeries X} (i : Fin (s.length + 1)) : s.bot ≤ s i :=
++theorem head_le {s : CompositionSeries X} (i : Fin (s.length + 1)) : s.head ≤ s i :=
+   s.strictMono.monotone (Fin.zero_le _)
+-#align composition_series.bot_le CompositionSeries.bot_le
+ 
+-theorem bot_le_of_mem {s : CompositionSeries X} {x : X} (hx : x ∈ s) : s.bot ≤ x :=
++theorem head_le_of_mem {s : CompositionSeries X} {x : X} (hx : x ∈ s) : s.head ≤ x :=
+   let ⟨_i, hi⟩ := Set.mem_range.2 hx
+-  hi ▸ bot_le _
+-#align composition_series.bot_le_of_mem CompositionSeries.bot_le_of_mem
+-
+-theorem length_pos_of_mem_ne {s : CompositionSeries X} {x y : X} (hx : x ∈ s) (hy : y ∈ s)
+-    (hxy : x ≠ y) : 0 < s.length :=
+-  let ⟨i, hi⟩ := hx
+-  let ⟨j, hj⟩ := hy
+-  have hij : i ≠ j := mt s.inj.2 fun h => hxy (hi ▸ hj ▸ h)
+-  hij.lt_or_lt.elim
+-    (fun hij => lt_of_le_of_lt (zero_le (i : ℕ)) (lt_of_lt_of_le hij (Nat.le_of_lt_succ j.2)))
+-      fun hji => lt_of_le_of_lt (zero_le (j : ℕ)) (lt_of_lt_of_le hji (Nat.le_of_lt_succ i.2))
+-#align composition_series.length_pos_of_mem_ne CompositionSeries.length_pos_of_mem_ne
+-
+-theorem forall_mem_eq_of_length_eq_zero {s : CompositionSeries X} (hs : s.length = 0) {x y}
+-    (hx : x ∈ s) (hy : y ∈ s) : x = y :=
+-  by_contradiction fun hxy => pos_iff_ne_zero.1 (length_pos_of_mem_ne hx hy hxy) hs
+-#align composition_series.forall_mem_eq_of_length_eq_zero CompositionSeries.forall_mem_eq_of_length_eq_zero
+-
+-/-- Remove the largest element from a `CompositionSeries`. If the series `s`
+-has length zero, then `s.eraseTop = s` -/
+-@[simps]
+-def eraseTop (s : CompositionSeries X) : CompositionSeries X where
+-  length := s.length - 1
+-  series i := s ⟨i, lt_of_lt_of_le i.2 (Nat.succ_le_succ tsub_le_self)⟩
+-  step' i := by
+-    have := s.step ⟨i, lt_of_lt_of_le i.2 tsub_le_self⟩
+-    cases i
+-    exact this
+-#align composition_series.erase_top CompositionSeries.eraseTop
+-
+-theorem top_eraseTop (s : CompositionSeries X) :
+-    s.eraseTop.top = s ⟨s.length - 1, lt_of_le_of_lt tsub_le_self (Nat.lt_succ_self _)⟩ :=
+-  show s _ = s _ from
+-    congr_arg s
+-      (by
+-        ext
+-        simp only [eraseTop_length, Fin.val_last, Fin.coe_castSucc, Fin.coe_ofNat_eq_mod,
+-          Fin.val_mk])
+-#align composition_series.top_erase_top CompositionSeries.top_eraseTop
+-
+-theorem eraseTop_top_le (s : CompositionSeries X) : s.eraseTop.top ≤ s.top := by
+-  simp [eraseTop, top, s.strictMono.le_iff_le, Fin.le_iff_val_le_val, tsub_le_self]
+-#align composition_series.erase_top_top_le CompositionSeries.eraseTop_top_le
++  hi ▸ head_le _
+ 
+-@[simp]
+-theorem bot_eraseTop (s : CompositionSeries X) : s.eraseTop.bot = s.bot :=
+-  rfl
+-#align composition_series.bot_erase_top CompositionSeries.bot_eraseTop
++theorem eraseLast_last_le (s : CompositionSeries X) : s.eraseLast.last ≤ s.last := by
++  simp [eraseLast, last, s.strictMono.le_iff_le, Fin.le_iff_val_le_val, tsub_le_self]
+ 
+-theorem mem_eraseTop_of_ne_of_mem {s : CompositionSeries X} {x : X} (hx : x ≠ s.top) (hxs : x ∈ s) :
+-    x ∈ s.eraseTop := by
++theorem mem_eraseLast_of_ne_of_mem
++    {s : CompositionSeries X} {x : X} (hx : x ≠ s.last) (hxs : x ∈ s) :
++    x ∈ s.eraseLast := by
+   rcases hxs with ⟨i, rfl⟩
+   have hi : (i : ℕ) < (s.length - 1).succ := by
+-    conv_rhs => rw [← Nat.succ_sub (length_pos_of_mem_ne ⟨i, rfl⟩ s.top_mem hx),
+-      Nat.add_one_sub_one]
+-    exact lt_of_le_of_ne (Nat.le_of_lt_succ i.2) (by simpa [top, s.inj, Fin.ext_iff] using hx)
++    conv_rhs => rw [← Nat.succ_sub (length_pos_of_mem_ne ⟨i, rfl⟩ s.last_mem hx), Nat.succ_sub_one]
++    exact lt_of_le_of_ne (Nat.le_of_lt_succ i.2) (by simpa [last, s.inj, Fin.ext_iff] using hx)
+   refine' ⟨Fin.castSucc (n := s.length + 1) i, _⟩
+   simp [Fin.ext_iff, Nat.mod_eq_of_lt hi]
+-#align composition_series.mem_erase_top_of_ne_of_mem CompositionSeries.mem_eraseTop_of_ne_of_mem
+ 
+-theorem mem_eraseTop {s : CompositionSeries X} {x : X} (h : 0 < s.length) :
+-    x ∈ s.eraseTop ↔ x ≠ s.top ∧ x ∈ s := by
+-  simp only [mem_def]
+-  dsimp only [eraseTop]
++theorem mem_eraseLast {s : CompositionSeries X} {x : X} (h : 0 < s.length) :
++    x ∈ s.eraseLast ↔ x ≠ s.last ∧ x ∈ s := by
++  dsimp only [eraseLast]
+   constructor
+   · rintro ⟨i, rfl⟩
+     have hi : (i : ℕ) < s.length := by
+       conv_rhs => rw [← Nat.add_one_sub_one s.length, Nat.succ_sub h]
+       exact i.2
+     -- porting note (#10745): was `simp [top, Fin.ext_iff, ne_of_lt hi]`.
+-    simp [top, Fin.ext_iff, ne_of_lt hi, -Set.mem_range, Set.mem_range_self]
+-  · intro h
+-    exact mem_eraseTop_of_ne_of_mem h.1 h.2
+-#align composition_series.mem_erase_top CompositionSeries.mem_eraseTop
+-
+-theorem lt_top_of_mem_eraseTop {s : CompositionSeries X} {x : X} (h : 0 < s.length)
+-    (hx : x ∈ s.eraseTop) : x < s.top :=
+-  lt_of_le_of_ne (le_top_of_mem ((mem_eraseTop h).1 hx).2) ((mem_eraseTop h).1 hx).1
+-#align composition_series.lt_top_of_mem_erase_top CompositionSeries.lt_top_of_mem_eraseTop
+-
+-theorem isMaximal_eraseTop_top {s : CompositionSeries X} (h : 0 < s.length) :
+-    IsMaximal s.eraseTop.top s.top := by
+-  have : s.length - 1 + 1 = s.length := by
+-    conv_rhs => rw [← Nat.add_one_sub_one s.length]; rw [Nat.succ_sub h]
+-  rw [top_eraseTop, top]
+-  convert s.step ⟨s.length - 1, Nat.sub_lt h zero_lt_one⟩; ext; simp [this]
+-#align composition_series.is_maximal_erase_top_top CompositionSeries.isMaximal_eraseTop_top
+-
+-section FinLemmas
+-
+--- TODO: move these to `VecNotation` and rename them to better describe their statement
+-variable {α : Type*} {m n : ℕ} (a : Fin m.succ → α) (b : Fin n.succ → α)
+-
+-theorem append_castAdd_aux (i : Fin m) :
+-    Matrix.vecAppend (Nat.add_succ _ _).symm (a ∘ Fin.castSucc) b
+-      (Fin.castSucc <| Fin.castAdd n i) =
+-      a (Fin.castSucc i) := by
+-  cases i
+-  simp [Matrix.vecAppend_eq_ite, *]
+-#align composition_series.append_cast_add_aux CompositionSeries.append_castAdd_aux
+-
+-theorem append_succ_castAdd_aux (i : Fin m) (h : a (Fin.last _) = b 0) :
+-    Matrix.vecAppend (Nat.add_succ _ _).symm (a ∘ Fin.castSucc) b (Fin.castAdd n i).succ =
+-      a i.succ := by
+-  cases' i with i hi
+-  simp only [Matrix.vecAppend_eq_ite, hi, Fin.succ_mk, Function.comp_apply, Fin.castSucc_mk,
+-    Fin.val_mk, Fin.castAdd_mk]
+-  split_ifs with h_1
+-  · rfl
+-  · have : i + 1 = m := le_antisymm hi (le_of_not_gt h_1)
+-    calc
+-      b ⟨i + 1 - m, by simp [this]⟩ = b 0 := congr_arg b (by simp [Fin.ext_iff, this])
+-      _ = a (Fin.last _) := h.symm
+-      _ = _ := congr_arg a (by simp [Fin.ext_iff, this])
+-#align composition_series.append_succ_cast_add_aux CompositionSeries.append_succ_castAdd_aux
+-
+-theorem append_natAdd_aux (i : Fin n) :
+-    Matrix.vecAppend (Nat.add_succ _ _).symm (a ∘ Fin.castSucc) b
+-      (Fin.castSucc <| Fin.natAdd m i) =
+-      b (Fin.castSucc i) := by
+-  cases i
+-  simp only [Matrix.vecAppend_eq_ite, Nat.not_lt_zero, Fin.natAdd_mk, add_lt_iff_neg_left,
+-    add_tsub_cancel_left, dif_neg, Fin.castSucc_mk, not_false_iff, Fin.val_mk]
+-#align composition_series.append_nat_add_aux CompositionSeries.append_natAdd_aux
+-
+-theorem append_succ_natAdd_aux (i : Fin n) :
+-    Matrix.vecAppend (Nat.add_succ _ _).symm (a ∘ Fin.castSucc) b (Fin.natAdd m i).succ =
+-      b i.succ := by
+-  cases' i with i hi
+-  simp only [Matrix.vecAppend_eq_ite, add_assoc, Nat.not_lt_zero, Fin.natAdd_mk,
+-    add_lt_iff_neg_left, add_tsub_cancel_left, Fin.succ_mk, dif_neg, not_false_iff, Fin.val_mk]
+-#align composition_series.append_succ_nat_add_aux CompositionSeries.append_succ_natAdd_aux
+-
+-end FinLemmas
+-
+-/-- Append two composition series `s₁` and `s₂` such that
+-the least element of `s₁` is the maximum element of `s₂`. -/
+-@[simps length]
+-def append (s₁ s₂ : CompositionSeries X) (h : s₁.top = s₂.bot) : CompositionSeries X where
+-  length := s₁.length + s₂.length
+-  series := Matrix.vecAppend (Nat.add_succ s₁.length s₂.length).symm (s₁ ∘ Fin.castSucc) s₂
+-  step' i := by
+-    refine' Fin.addCases _ _ i
+-    · intro i
+-      rw [append_succ_castAdd_aux _ _ _ h, append_castAdd_aux]
+-      exact s₁.step i
+-    · intro i
+-      rw [append_natAdd_aux, append_succ_natAdd_aux]
+-      exact s₂.step i
+-#align composition_series.append CompositionSeries.append
+-
+-theorem coe_append (s₁ s₂ : CompositionSeries X) (h) :
+-    ⇑(s₁.append s₂ h) = Matrix.vecAppend (Nat.add_succ _ _).symm (s₁ ∘ Fin.castSucc) s₂ :=
+-  rfl
+-#align composition_series.coe_append CompositionSeries.coe_append
+-
+-@[simp]
+-theorem append_castAdd {s₁ s₂ : CompositionSeries X} (h : s₁.top = s₂.bot) (i : Fin s₁.length) :
+-    append s₁ s₂ h (Fin.castSucc <| Fin.castAdd s₂.length i) = s₁ (Fin.castSucc i) := by
+-  rw [coe_append, append_castAdd_aux _ _ i]
+-#align composition_series.append_cast_add CompositionSeries.append_castAdd
+-
+-@[simp]
+-theorem append_succ_castAdd {s₁ s₂ : CompositionSeries X} (h : s₁.top = s₂.bot)
+-    (i : Fin s₁.length) : append s₁ s₂ h (Fin.castAdd s₂.length i).succ = s₁ i.succ := by
+-  rw [coe_append, append_succ_castAdd_aux _ _ _ h]
+-#align composition_series.append_succ_cast_add CompositionSeries.append_succ_castAdd
+-
+-@[simp]
+-theorem append_natAdd {s₁ s₂ : CompositionSeries X} (h : s₁.top = s₂.bot) (i : Fin s₂.length) :
+-    append s₁ s₂ h (Fin.castSucc <| Fin.natAdd s₁.length i) = s₂ (Fin.castSucc i) := by
+-  rw [coe_append, append_natAdd_aux _ _ i]
+-#align composition_series.append_nat_add CompositionSeries.append_natAdd
+-
+-@[simp]
+-theorem append_succ_natAdd {s₁ s₂ : CompositionSeries X} (h : s₁.top = s₂.bot) (i : Fin s₂.length) :
+-    append s₁ s₂ h (Fin.natAdd s₁.length i).succ = s₂ i.succ := by
+-  rw [coe_append, append_succ_natAdd_aux _ _ i]
+-#align composition_series.append_succ_nat_add CompositionSeries.append_succ_natAdd
+-
+-/-- Add an element to the top of a `CompositionSeries` -/
+-@[simps length]
+-def snoc (s : CompositionSeries X) (x : X) (hsat : IsMaximal s.top x) : CompositionSeries X where
+-  length := s.length + 1
+-  series := Fin.snoc s x
+-  step' i := by
+-    refine' Fin.lastCases _ _ i
+-    · rwa [Fin.snoc_castSucc, Fin.succ_last, Fin.snoc_last, ← top]
+-    · intro i
+-      rw [Fin.snoc_castSucc, ← Fin.castSucc_fin_succ, Fin.snoc_castSucc]
+-      exact s.step _
+-#align composition_series.snoc CompositionSeries.snoc
+-
+-@[simp]
+-theorem top_snoc (s : CompositionSeries X) (x : X) (hsat : IsMaximal s.top x) :
+-    (snoc s x hsat).top = x :=
+-  Fin.snoc_last (α := fun _ => X) _ _
+-#align composition_series.top_snoc CompositionSeries.top_snoc
+-
+-@[simp]
+-theorem snoc_last (s : CompositionSeries X) (x : X) (hsat : IsMaximal s.top x) :
+-    snoc s x hsat (Fin.last (s.length + 1)) = x :=
+-  Fin.snoc_last (α := fun _ => X) _ _
+-#align composition_series.snoc_last CompositionSeries.snoc_last
+-
+-@[simp]
+-theorem snoc_castSucc (s : CompositionSeries X) (x : X) (hsat : IsMaximal s.top x)
+-    (i : Fin (s.length + 1)) : snoc s x hsat (Fin.castSucc i) = s i :=
+-  Fin.snoc_castSucc (α := fun _ => X) _ _ _
+-#align composition_series.snoc_cast_succ CompositionSeries.snoc_castSucc
+-
+-@[simp]
+-theorem bot_snoc (s : CompositionSeries X) (x : X) (hsat : IsMaximal s.top x) :
+-    (snoc s x hsat).bot = s.bot := by
+-  rw [bot, bot, ← snoc_castSucc s x hsat 0, Fin.castSucc_zero' (n := s.length + 1)]
+-#align composition_series.bot_snoc CompositionSeries.bot_snoc
+-
+-theorem mem_snoc {s : CompositionSeries X} {x y : X} {hsat : IsMaximal s.top x} :
+-    y ∈ snoc s x hsat ↔ y ∈ s ∨ y = x := by
+-  simp only [snoc, mem_def]
+-  constructor
+-  · rintro ⟨i, rfl⟩
+-    refine' Fin.lastCases _ (fun i => _) i
+-    · right
+-      simp
+-    · left
+-      simp
++    simp [last, Fin.ext_iff, ne_of_lt hi, -Set.mem_range, Set.mem_range_self, RelSeries.mem_def]
+   · intro h
+-    rcases h with (⟨i, rfl⟩ | rfl)
+-    · use Fin.castSucc i
+-      simp
+-    · use Fin.last _
+-      simp
+-#align composition_series.mem_snoc CompositionSeries.mem_snoc
+-
+-theorem eq_snoc_eraseTop {s : CompositionSeries X} (h : 0 < s.length) :
+-    s = snoc (eraseTop s) s.top (isMaximal_eraseTop_top h) := by
++    exact mem_eraseLast_of_ne_of_mem h.1 h.2
++
++theorem lt_last_of_mem_eraseLast {s : CompositionSeries X} {x : X} (h : 0 < s.length)
++    (hx : x ∈ s.eraseLast) : x < s.last :=
++  lt_of_le_of_ne (le_last_of_mem ((mem_eraseLast h).1 hx).2) ((mem_eraseLast h).1 hx).1
++
++theorem isMaximal_eraseLast_last {s : CompositionSeries X} (h : 0 < s.length) :
++    IsMaximal s.eraseLast.last s.last := by
++  convert s.step ⟨s.length - 1, Nat.pred_lt (by simpa using by omega)⟩
++  refine congr_arg s <| Fin.ext ?_
++  simp only [Fin.val_last, Fin.succ_mk]
++  omega
++#align composition_series.is_maximal_erase_last_last CompositionSeries.isMaximal_eraseLast_last
++
++theorem eq_snoc_eraseLast {s : CompositionSeries X} (h : 0 < s.length) :
++    s = snoc (eraseLast s) s.last (isMaximal_eraseLast_last h) := by
+   ext x
+-  simp only [mem_snoc, mem_eraseTop h, ne_eq]
+-  by_cases h : x = s.top <;> simp [*, s.top_mem]
+-#align composition_series.eq_snoc_erase_top CompositionSeries.eq_snoc_eraseTop
++  simp only [mem_snoc, mem_eraseLast h, ne_eq]
++  by_cases h : x = s.last <;> simp [*, s.last_mem]
++#align composition_series.eq_snoc_erase_last CompositionSeries.eq_snoc_eraseLast
+ 
+ @[simp]
+-theorem snoc_eraseTop_top {s : CompositionSeries X} (h : IsMaximal s.eraseTop.top s.top) :
+-    s.eraseTop.snoc s.top h = s :=
++theorem snoc_eraseLast_last {s : CompositionSeries X} (h : IsMaximal s.eraseLast.last s.last) :
++    s.eraseLast.snoc s.last h = s :=
+   have h : 0 < s.length :=
+     Nat.pos_of_ne_zero
+       (by
+         intro hs
+         refine' ne_of_gt (lt_of_isMaximal h) _
+-        simp [top, Fin.ext_iff, hs])
+-  (eq_snoc_eraseTop h).symm
+-#align composition_series.snoc_erase_top_top CompositionSeries.snoc_eraseTop_top
++        simp [last, Fin.ext_iff, hs])
++  (eq_snoc_eraseLast h).symm
++#align composition_series.snoc_erase_last_last CompositionSeries.snoc_eraseLast_last
+ 
+ /-- Two `CompositionSeries X`, `s₁` and `s₂` are equivalent if there is a bijection
+ `e : Fin s₁.length ≃ Fin s₂.length` such that for any `i`,
+@@ -625,36 +300,35 @@ theorem trans {s₁ s₂ s₃ : CompositionSeries X} (h₁ : Equivalent s₁ s
+     fun i => iso_trans (h₁.choose_spec i) (h₂.choose_spec (h₁.choose i))⟩
+ #align composition_series.equivalent.trans CompositionSeries.Equivalent.trans
+ 
+-theorem append {s₁ s₂ t₁ t₂ : CompositionSeries X} (hs : s₁.top = s₂.bot) (ht : t₁.top = t₂.bot)
++theorem smash {s₁ s₂ t₁ t₂ : CompositionSeries X} (hs : s₁.last = s₂.head) (ht : t₁.last = t₂.head)
+     (h₁ : Equivalent s₁ t₁) (h₂ : Equivalent s₂ t₂) :
+-    Equivalent (append s₁ s₂ hs) (append t₁ t₂ ht) :=
++    Equivalent (smash s₁ s₂ hs) (smash t₁ t₂ ht) :=
+   let e : Fin (s₁.length + s₂.length) ≃ Fin (t₁.length + t₂.length) :=
+     calc
+       Fin (s₁.length + s₂.length) ≃ Sum (Fin s₁.length) (Fin s₂.length) := finSumFinEquiv.symm
+       _ ≃ Sum (Fin t₁.length) (Fin t₂.length) := Equiv.sumCongr h₁.choose h₂.choose
+       _ ≃ Fin (t₁.length + t₂.length) := finSumFinEquiv
+-
+   ⟨e, by
+     intro i
+     refine' Fin.addCases _ _ i
+     · intro i
+-      simpa [e, top, bot] using h₁.choose_spec i
++      simpa [-smash_toFun, e, smash_castAdd, smash_succ_castAdd] using h₁.choose_spec i
+     · intro i
+-      simpa [e, top, bot] using h₂.choose_spec i⟩
+-#align composition_series.equivalent.append CompositionSeries.Equivalent.append
++      simpa [-smash_toFun, e, smash_natAdd, smash_succ_natAdd] using h₂.choose_spec i⟩
+ 
+-protected theorem snoc {s₁ s₂ : CompositionSeries X} {x₁ x₂ : X} {hsat₁ : IsMaximal s₁.top x₁}
+-    {hsat₂ : IsMaximal s₂.top x₂} (hequiv : Equivalent s₁ s₂)
+-    (htop : Iso (s₁.top, x₁) (s₂.top, x₂)) : Equivalent (s₁.snoc x₁ hsat₁) (s₂.snoc x₂ hsat₂) :=
++protected theorem snoc {s₁ s₂ : CompositionSeries X} {x₁ x₂ : X} {hsat₁ : IsMaximal s₁.last x₁}
++    {hsat₂ : IsMaximal s₂.last x₂} (hequiv : Equivalent s₁ s₂)
++    (hlast : Iso (s₁.last, x₁) (s₂.last, x₂)) : Equivalent (s₁.snoc x₁ hsat₁) (s₂.snoc x₂ hsat₂) :=
+   let e : Fin s₁.length.succ ≃ Fin s₂.length.succ :=
+     calc
+       Fin (s₁.length + 1) ≃ Option (Fin s₁.length) := finSuccEquivLast
+       _ ≃ Option (Fin s₂.length) := Functor.mapEquiv Option hequiv.choose
+       _ ≃ Fin (s₂.length + 1) := finSuccEquivLast.symm
+-
+   ⟨e, fun i => by
+-    refine' Fin.lastCases _ _ i
+-    · simpa [e, top] using htop
++    refine Fin.lastCases ?_ ?_ i
++    · simpa [e, show (snoc s₁ x₁ hsat₁).toFun (Fin.last (s₁.length + 1)) = _ from last_snoc _ _ _,
++        show (snoc s₂ x₂ hsat₂).toFun (Fin.last (s₂.length + 1)) = _ from last_snoc _ _ _]
++        using hlast
+     · intro i
+       simpa [e, Fin.succ_castSucc] using hequiv.choose_spec i⟩
+ #align composition_series.equivalent.snoc CompositionSeries.Equivalent.snoc
+@@ -663,10 +337,10 @@ theorem length_eq {s₁ s₂ : CompositionSeries X} (h : Equivalent s₁ s₂) :
+   simpa using Fintype.card_congr h.choose
+ #align composition_series.equivalent.length_eq CompositionSeries.Equivalent.length_eq
+ 
+-theorem snoc_snoc_swap {s : CompositionSeries X} {x₁ x₂ y₁ y₂ : X} {hsat₁ : IsMaximal s.top x₁}
+-    {hsat₂ : IsMaximal s.top x₂} {hsaty₁ : IsMaximal (snoc s x₁ hsat₁).top y₁}
+-    {hsaty₂ : IsMaximal (snoc s x₂ hsat₂).top y₂} (hr₁ : Iso (s.top, x₁) (x₂, y₂))
+-    (hr₂ : Iso (x₁, y₁) (s.top, x₂)) :
++theorem snoc_snoc_swap {s : CompositionSeries X} {x₁ x₂ y₁ y₂ : X} {hsat₁ : IsMaximal s.last x₁}
++    {hsat₂ : IsMaximal s.last x₂} {hsaty₁ : IsMaximal (snoc s x₁ hsat₁).last y₁}
++    {hsaty₂ : IsMaximal (snoc s x₂ hsat₂).last y₂} (hr₁ : Iso (s.last, x₁) (x₂, y₂))
++    (hr₂ : Iso (x₁, y₁) (s.last, x₂)) :
+     Equivalent (snoc (snoc s x₁ hsat₁) y₁ hsaty₁) (snoc (snoc s x₂ hsat₂) y₂ hsaty₂) :=
+   let e : Fin (s.length + 1 + 1) ≃ Fin (s.length + 1 + 1) :=
+     Equiv.swap (Fin.last _) (Fin.castSucc (Fin.last _))
+@@ -680,14 +354,18 @@ theorem snoc_snoc_swap {s : CompositionSeries X} {x₁ x₂ y₁ y₂ : X} {hsat
+     intro i
+     dsimp only [e]
+     refine' Fin.lastCases _ (fun i => _) i
+-    · erw [Equiv.swap_apply_left, snoc_castSucc, snoc_last, Fin.succ_last, snoc_last,
+-        snoc_castSucc, snoc_castSucc, Fin.succ_castSucc, snoc_castSucc, Fin.succ_last,
+-        snoc_last]
++    · erw [Equiv.swap_apply_left, snoc_castSucc,
++      show (snoc s x₁ hsat₁).toFun (Fin.last _) = x₁ from last_snoc _ _ _, Fin.succ_last,
++      show ((s.snoc x₁ hsat₁).snoc y₁ hsaty₁).toFun (Fin.last _) = y₁ from last_snoc _ _ _,
++      snoc_castSucc, snoc_castSucc, Fin.succ_castSucc, snoc_castSucc, Fin.succ_last,
++      show (s.snoc _ hsat₂).toFun (Fin.last _) = x₂ from last_snoc _ _ _]
+       exact hr₂
+     · refine' Fin.lastCases _ (fun i => _) i
+       · erw [Equiv.swap_apply_right, snoc_castSucc, snoc_castSucc, snoc_castSucc,
+-          Fin.succ_castSucc, snoc_castSucc, Fin.succ_last, snoc_last, snoc_last,
+-          Fin.succ_last, snoc_last]
++          Fin.succ_castSucc, snoc_castSucc, Fin.succ_last,
++          show (snoc s x₁ hsat₁).toFun (Fin.last _) = x₁ from last_snoc _ _ _, Fin.succ_last,
++        show ((s.snoc x₂ hsat₂).snoc y₂ hsaty₂).toFun (Fin.last _) = y₂ from last_snoc _ _ _,
++          show (snoc s x₂ hsat₂).toFun (Fin.last _) = x₂ from last_snoc _ _ _]
+         exact hr₁
+       · erw [Equiv.swap_apply_of_ne_of_ne h2 h1, snoc_castSucc, snoc_castSucc,
+           snoc_castSucc, snoc_castSucc, Fin.succ_castSucc, snoc_castSucc,
+@@ -697,97 +375,101 @@ theorem snoc_snoc_swap {s : CompositionSeries X} {x₁ x₂ y₁ y₂ : X} {hsat
+ 
+ end Equivalent
+ 
+-theorem length_eq_zero_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero {s₁ s₂ : CompositionSeries X}
+-    (hb : s₁.bot = s₂.bot) (ht : s₁.top = s₂.top) (hs₁ : s₁.length = 0) : s₂.length = 0 := by
+-  have : s₁.bot = s₁.top := congr_arg s₁ (Fin.ext (by simp [hs₁]))
++theorem length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero
++    {s₁ s₂ : CompositionSeries X} (hb : s₁.head = s₂.head)
++    (ht : s₁.last = s₂.last) (hs₁ : s₁.length = 0) : s₂.length = 0 := by
++  have : s₁.head = s₁.last := congr_arg s₁ (Fin.ext (by simp [hs₁]))
+   have : Fin.last s₂.length = (0 : Fin s₂.length.succ) :=
+     s₂.injective (hb.symm.trans (this.trans ht)).symm
+   -- Porting note: Was `simpa [Fin.ext_iff]`.
+   rw [Fin.ext_iff] at this
+   simpa
+-#align composition_series.length_eq_zero_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero CompositionSeries.length_eq_zero_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero
++#align composition_series.length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero CompositionSeries.length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero
+ 
+-theorem length_pos_of_bot_eq_bot_of_top_eq_top_of_length_pos {s₁ s₂ : CompositionSeries X}
+-    (hb : s₁.bot = s₂.bot) (ht : s₁.top = s₂.top) : 0 < s₁.length → 0 < s₂.length :=
++theorem length_pos_of_head_eq_head_of_last_eq_last_of_length_pos {s₁ s₂ : CompositionSeries X}
++    (hb : s₁.head = s₂.head) (ht : s₁.last = s₂.last) : 0 < s₁.length → 0 < s₂.length :=
+   not_imp_not.1
+     (by
+-      simp only [pos_iff_ne_zero, Ne, not_iff_not, Classical.not_not]
+-      exact length_eq_zero_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero hb.symm ht.symm)
+-#align composition_series.length_pos_of_bot_eq_bot_of_top_eq_top_of_length_pos CompositionSeries.length_pos_of_bot_eq_bot_of_top_eq_top_of_length_pos
+-
+-theorem eq_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero {s₁ s₂ : CompositionSeries X}
+-    (hb : s₁.bot = s₂.bot) (ht : s₁.top = s₂.top) (hs₁0 : s₁.length = 0) : s₁ = s₂ := by
+-  have : ∀ x, x ∈ s₁ ↔ x = s₁.top := fun x =>
+-    ⟨fun hx => forall_mem_eq_of_length_eq_zero hs₁0 hx s₁.top_mem, fun hx => hx.symm ▸ s₁.top_mem⟩
+-  have : ∀ x, x ∈ s₂ ↔ x = s₂.top := fun x =>
++      simp only [pos_iff_ne_zero, ne_eq, Decidable.not_not]
++      exact length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero hb.symm ht.symm)
++#align composition_series.length_pos_of_head_eq_head_of_last_eq_last_of_length_pos CompositionSeries.length_pos_of_head_eq_head_of_last_eq_last_of_length_pos
++
++theorem eq_of_head_eq_head_of_last_eq_last_of_length_eq_zero {s₁ s₂ : CompositionSeries X}
++    (hb : s₁.head = s₂.head) (ht : s₁.last = s₂.last) (hs₁0 : s₁.length = 0) : s₁ = s₂ := by
++  have : ∀ x, x ∈ s₁ ↔ x = s₁.last := fun x =>
++    ⟨fun hx => forall_mem_eq_of_length_eq_zero hs₁0 hx s₁.last_mem, fun hx => hx.symm ▸ s₁.last_mem⟩
++  have : ∀ x, x ∈ s₂ ↔ x = s₂.last := fun x =>
+     ⟨fun hx =>
+       forall_mem_eq_of_length_eq_zero
+-        (length_eq_zero_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero hb ht hs₁0) hx s₂.top_mem,
+-      fun hx => hx.symm ▸ s₂.top_mem⟩
++        (length_eq_zero_of_head_eq_head_of_last_eq_last_of_length_eq_zero hb ht
++          hs₁0) hx s₂.last_mem,
++      fun hx => hx.symm ▸ s₂.last_mem⟩
+   ext
+   simp [*]
+-#align composition_series.eq_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero CompositionSeries.eq_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero
++#align composition_series.eq_of_head_eq_head_of_last_eq_last_of_length_eq_zero CompositionSeries.eq_of_head_eq_head_of_last_eq_last_of_length_eq_zero
+ 
+ /-- Given a `CompositionSeries`, `s`, and an element `x`
+-such that `x` is maximal inside `s.top` there is a series, `t`,
+-such that `t.top = x`, `t.bot = s.bot`
+-and `snoc t s.top _` is equivalent to `s`. -/
+-theorem exists_top_eq_snoc_equivalant (s : CompositionSeries X) (x : X) (hm : IsMaximal x s.top)
+-    (hb : s.bot ≤ x) :
++such that `x` is maximal inside `s.last` there is a series, `t`,
++such that `t.last = x`, `t.head = s.head`
++and `snoc t s.last _` is equivalent to `s`. -/
++theorem exists_last_eq_snoc_equivalent (s : CompositionSeries X) (x : X) (hm : IsMaximal x s.last)
++    (hb : s.head ≤ x) :
+     ∃ t : CompositionSeries X,
+-      t.bot = s.bot ∧ t.length + 1 = s.length ∧
+-      ∃ htx : t.top = x, Equivalent s (snoc t s.top (htx.symm ▸ hm)) := by
++      t.head = s.head ∧ t.length + 1 = s.length ∧
++      ∃ htx : t.last = x,
++        Equivalent s (snoc t s.last (show IsMaximal t.last _ from htx.symm ▸ hm)) := by
+   induction' hn : s.length with n ih generalizing s x
+   · exact
+       (ne_of_gt (lt_of_le_of_lt hb (lt_of_isMaximal hm))
+-          (forall_mem_eq_of_length_eq_zero hn s.top_mem s.bot_mem)).elim
++          (forall_mem_eq_of_length_eq_zero hn s.last_mem s.head_mem)).elim
+   · have h0s : 0 < s.length := hn.symm ▸ Nat.succ_pos _
+-    by_cases hetx : s.eraseTop.top = x
+-    · use s.eraseTop
++    by_cases hetx : s.eraseLast.last = x
++    · use s.eraseLast
+       simp [← hetx, hn]
+       -- Porting note: `rfl` is required.
+       rfl
+-    · have imxs : IsMaximal (x ⊓ s.eraseTop.top) s.eraseTop.top :=
+-        isMaximal_of_eq_inf x s.top rfl (Ne.symm hetx) hm (isMaximal_eraseTop_top h0s)
+-      have := ih _ _ imxs (le_inf (by simpa) (le_top_of_mem s.eraseTop.bot_mem)) (by simp [hn])
++    · have imxs : IsMaximal (x ⊓ s.eraseLast.last) s.eraseLast.last :=
++        isMaximal_of_eq_inf x s.last rfl (Ne.symm hetx) hm (isMaximal_eraseLast_last h0s)
++      have := ih _ _ imxs (le_inf (by simpa) (le_last_of_mem s.eraseLast.head_mem)) (by simp [hn])
+       rcases this with ⟨t, htb, htl, htt, hteqv⟩
+-      have hmtx : IsMaximal t.top x :=
+-        isMaximal_of_eq_inf s.eraseTop.top s.top (by rw [inf_comm, htt]) hetx
+-          (isMaximal_eraseTop_top h0s) hm
++      have hmtx : IsMaximal t.last x :=
++        isMaximal_of_eq_inf s.eraseLast.last s.last (by rw [inf_comm, htt]) hetx
++          (isMaximal_eraseLast_last h0s) hm
+       use snoc t x hmtx
+       refine' ⟨by simp [htb], by simp [htl], by simp, _⟩
+-      have : s.Equivalent ((snoc t s.eraseTop.top (htt.symm ▸ imxs)).snoc s.top
+-          (by simpa using isMaximal_eraseTop_top h0s)) := by
+-        conv_lhs => rw [eq_snoc_eraseTop h0s]
+-        exact Equivalent.snoc hteqv (by simpa using (isMaximal_eraseTop_top h0s).iso_refl)
++      have : s.Equivalent ((snoc t s.eraseLast.last <| show IsMaximal t.last _ from
++        htt.symm ▸ imxs).snoc s.last
++          (by simpa using isMaximal_eraseLast_last h0s)) := by
++        conv_lhs => rw [eq_snoc_eraseLast h0s]
++        exact Equivalent.snoc hteqv (by simpa using (isMaximal_eraseLast_last h0s).iso_refl)
+       refine' this.trans _
+       refine' Equivalent.snoc_snoc_swap _ _
+       · exact
+           iso_symm
+             (second_iso_of_eq hm
+-              (sup_eq_of_isMaximal hm (isMaximal_eraseTop_top h0s) (Ne.symm hetx)) htt.symm)
++              (sup_eq_of_isMaximal hm (isMaximal_eraseLast_last h0s) (Ne.symm hetx)) htt.symm)
+       · exact
+-          second_iso_of_eq (isMaximal_eraseTop_top h0s)
+-            (sup_eq_of_isMaximal (isMaximal_eraseTop_top h0s) hm hetx) (by rw [inf_comm, htt])
+-#align composition_series.exists_top_eq_snoc_equivalant CompositionSeries.exists_top_eq_snoc_equivalant
++          second_iso_of_eq (isMaximal_eraseLast_last h0s)
++            (sup_eq_of_isMaximal (isMaximal_eraseLast_last h0s) hm hetx) (by rw [inf_comm, htt])
+ 
+ /-- The **Jordan-Hölder** theorem, stated for any `JordanHolderLattice`.
+ If two composition series start and finish at the same place, they are equivalent. -/
+-theorem jordan_holder (s₁ s₂ : CompositionSeries X) (hb : s₁.bot = s₂.bot) (ht : s₁.top = s₂.top) :
++theorem jordan_holder (s₁ s₂ : CompositionSeries X)
++    (hb : s₁.head = s₂.head) (ht : s₁.last = s₂.last) :
+     Equivalent s₁ s₂ := by
+   induction' hle : s₁.length with n ih generalizing s₁ s₂
+-  · rw [eq_of_bot_eq_bot_of_top_eq_top_of_length_eq_zero hb ht hle]
++  · rw [eq_of_head_eq_head_of_last_eq_last_of_length_eq_zero hb ht hle]
+   · have h0s₂ : 0 < s₂.length :=
+-      length_pos_of_bot_eq_bot_of_top_eq_top_of_length_pos hb ht (hle.symm ▸ Nat.succ_pos _)
+-    rcases exists_top_eq_snoc_equivalant s₁ s₂.eraseTop.top
+-        (ht.symm ▸ isMaximal_eraseTop_top h0s₂)
+-        (hb.symm ▸ s₂.bot_eraseTop ▸ bot_le_of_mem (top_mem _)) with
++      length_pos_of_head_eq_head_of_last_eq_last_of_length_pos hb ht (hle.symm ▸ Nat.succ_pos _)
++    rcases exists_last_eq_snoc_equivalent s₁ s₂.eraseLast.last
++        (ht.symm ▸ isMaximal_eraseLast_last h0s₂)
++        (hb.symm ▸ s₂.head_eraseLast ▸ head_le_of_mem (last_mem _)) with
+       ⟨t, htb, htl, htt, hteq⟩
+-    have := ih t s₂.eraseTop (by simp [htb, ← hb]) htt (Nat.succ_inj'.1 (htl.trans hle))
++    have := ih t s₂.eraseLast (by simp [htb, ← hb]) htt (Nat.succ_inj'.1 (htl.trans hle))
+     refine' hteq.trans _
+-    conv_rhs => rw [eq_snoc_eraseTop h0s₂]
++    conv_rhs => rw [eq_snoc_eraseLast h0s₂]
+     simp only [ht]
+-    exact Equivalent.snoc this (by simp [htt, (isMaximal_eraseTop_top h0s₂).iso_refl])
++    exact Equivalent.snoc this (by simpa [htt] using (isMaximal_eraseLast_last h0s₂).iso_refl)
+ #align composition_series.jordan_holder CompositionSeries.jordan_holder
+ 
+ end CompositionSeries
+diff --git a/Mathlib/Order/KrullDimension.lean b/Mathlib/Order/KrullDimension.lean
+index d0dfdea201ec52..cff5cddf8f9b9d 100644
+--- a/Mathlib/Order/KrullDimension.lean
++++ b/Mathlib/Order/KrullDimension.lean
+@@ -26,7 +26,20 @@ to product of varieties so that `-∞` being the Krull dimension of empty variet
+ sum of `-∞` and the Krull dimension of any other varieties.
+ -/
+ 
+-variable (α : Type*) [Preorder α]
++section definitions
++
++variable (α : Type _) [Preorder α]
++variable {β : Type _} (r : Rel β β)
++
++/--
++Krull dimension of a set `α` with a binary relation `r` is the supremum of the rightmost index of
++all relation series of `r`. If there is no relation series `a₀, a₁, ..., aₙ` in `α`, then its Krull
++dimension is defined to be negative infinity; if the length of all relation series `a₀, a₁, ..., aₙ`
++is unbounded, its Krull dimension is defined to be positive infinity. (Not sure if this definition
++is useful.)
++-/
++noncomputable def krullDimOfRel : WithBot (WithTop ℕ) :=
++  ⨆ (p : RelSeries r), p.length
+ 
+ /--
+ Krull dimension of a preorder `α` is the supremum of the rightmost index of all relation
+@@ -37,6 +50,8 @@ unbounded, its Krull dimension is defined to be positive infinity.
+ noncomputable def krullDim : WithBot (WithTop ℕ) :=
+   ⨆ (p : LTSeries α), p.length
+ 
++lemma krullDim_eq_krullDimOfRel : krullDim α = krullDimOfRel (. < . : α → _) := rfl
++
+ /--
+ Height of an element `a` of a preordered set `α` is the Krull dimension of the subset `(-∞, a]`
+ -/
+@@ -46,3 +61,110 @@ noncomputable def height (a : α) : WithBot (WithTop ℕ) := krullDim (Set.Iic a
+ Coheight of an element `a` of a pre-ordered set `α` is the Krull dimension of the subset `[a, +∞)`
+ -/
+ noncomputable def coheight (a : α) : WithBot (WithTop ℕ) := krullDim (Set.Ici a)
++
++end definitions
++
++namespace krullDimOfRel
++
++variable {α β : Type _} (r : Rel α α) (s : Rel β β)
++
++lemma nonneg_of_Nonempty [Nonempty α] : 0 ≤ krullDimOfRel r :=
++  le_sSup ⟨⟨0, λ _ ↦ @Nonempty.some α inferInstance, λ f ↦ f.elim0⟩, rfl⟩
++
++lemma eq_bot_of_isEmpty [IsEmpty α] : krullDimOfRel r = ⊥ := WithBot.ciSup_empty _
++
++variable {r s}
++lemma le_of_map (f : α → β) (map : ∀ (x y : α), r x y → s (f x) (f y)) :
++    krullDimOfRel r ≤ krullDimOfRel s :=
++  iSup_le $ fun p => le_sSup ⟨p.map ⟨f, fun {_ _} ↦ map _ _⟩, by simp⟩
++
++lemma eq_of_relIso (f : r ≃r s) : krullDimOfRel r = krullDimOfRel s :=
++  le_antisymm (le_of_map f fun _ _ h => f.2.mpr h) $ le_of_map f.symm fun _ _ h => f.2.mp $ by
++    convert h <;> exact f.toEquiv.eq_symm_apply.mp rfl
++
++variable (r)
++lemma eq_top_of_infiniteDimensional [r.InfiniteDimensional] :
++    krullDimOfRel r = ⊤ :=
++le_antisymm le_top $ le_iSup_iff.mpr $ fun m hm => match m, hm with
++| ⊥, hm => False.elim $ by
++  haveI : Inhabited α := ⟨RelSeries.withLength r 0 0⟩
++  exact not_le_of_lt (WithBot.bot_lt_coe _ : ⊥ < (0 : WithBot (WithTop ℕ))) $ hm default
++| some ⊤, _ => le_refl _
++| some (some m), hm => by
++  specialize hm (RelSeries.withLength r (m + 1))
++  refine (not_lt_of_le hm ?_).elim
++  erw [WithBot.coe_lt_coe, WithTop.coe_lt_coe]
++  simp
++
++lemma eq_len_of_finiteDimensional [r.FiniteDimensional] :
++    krullDimOfRel r = (RelSeries.longestOf r).length :=
++le_antisymm
++  (iSup_le $ fun _ => WithBot.coe_le_coe.mpr $ WithTop.coe_le_coe.mpr $
++    RelSeries.length_le_length_longestOf _ _) $
++  le_iSup (fun (i : RelSeries r) => (i.length : WithBot (WithTop ℕ))) $ RelSeries.longestOf _
++
++end krullDimOfRel
++
++namespace krullDim
++
++variable {α β : Type _}
++
++variable [Preorder α] [Preorder β]
++
++lemma nonneg_of_Nonempty [Nonempty α] : 0 ≤ krullDim α :=
++  krullDimOfRel.nonneg_of_Nonempty _
++
++lemma eq_bot_of_isEmpty [IsEmpty α] : krullDim α = ⊥ := krullDimOfRel.eq_bot_of_isEmpty _
++
++lemma eq_top_of_infiniteDimensionalType [InfiniteDimensionalOrder α] :
++    krullDim α = ⊤ := krullDimOfRel.eq_top_of_infiniteDimensional _
++
++lemma eq_len_of_finiteDimensionalType [FiniteDimensionalOrder α] :
++    krullDim α = (LTSeries.longestOf α).length := krullDimOfRel.eq_len_of_finiteDimensional _
++
++/-- If `f : α → β` is a strictly monotonic function and `α` is an infinite dimensional type then so
++  is `β`. -/
++lemma infiniteDimensional_of_strictMono
++    (f : α → β) (hf : StrictMono f) [InfiniteDimensionalOrder α] :
++    InfiniteDimensionalOrder β :=
++  ⟨fun n ↦ ⟨(LTSeries.withLength _ n).map f hf, LTSeries.length_withLength α n⟩⟩
++
++lemma eq_zero_of_unique [Unique α] : krullDim α = 0 := by
++  rw [eq_len_of_finiteDimensionalType (α := α), Nat.cast_eq_zero]
++  refine (LTSeries.longestOf_len_unique (default : LTSeries α) fun q ↦ show _ ≤ 0 from ?_).symm
++  by_contra r
++  rw [not_le] at r
++  exact ne_of_lt (q.step ⟨0, r⟩) <| Subsingleton.elim _ _
++
++lemma le_of_strictMono (f : α → β) (hf : StrictMono f) : krullDim α ≤ krullDim β :=
++  krullDimOfRel.le_of_map f hf
++
++lemma height_mono {a b : α} (h : a ≤ b) : height α a ≤ height α b :=
++  le_of_strictMono (λ x ↦ ⟨x, le_trans x.2 h⟩) $ λ _ _ h ↦ h
++
++lemma le_of_strictComono_and_surj
++    (f : α → β) (hf : StrictComono f) (hf' : Function.Surjective f) :
++    krullDim β ≤ krullDim α :=
++iSup_le $ λ p ↦ le_sSup ⟨p.comap _ hf hf', rfl⟩
++
++lemma eq_of_orderIso (f : α ≃o β) : krullDim α = krullDim β := krullDimOfRel.eq_of_relIso
++  ⟨f, fun {_ _} => f.lt_iff_lt⟩
++
++lemma eq_iSup_height : krullDim α = ⨆ (a : α), height α a := by
++{ refine' le_antisymm (iSup_le $ λ i ↦ le_iSup_of_le (i ⟨i.length, lt_add_one _⟩)
++    $ le_sSup ⟨⟨?_, λ m ↦ ⟨i m, i.strictMono.monotone $ by
++      rw [show m = ⟨m.1, m.2⟩ by cases m; rfl, Fin.mk_le_mk]; linarith [m.2]⟩,
++        λ j ↦ i.step j⟩, rfl⟩) $ iSup_le $ λ a ↦ le_of_strictMono Subtype.val $
++          λ _ _ h ↦ h }
++
++lemma le_orderDual : krullDim α ≤ krullDim αᵒᵈ :=
++  iSup_le $ λ i ↦ le_sSup $ ⟨i.reverse, rfl⟩
++
++lemma orderDual_le : krullDim αᵒᵈ ≤ krullDim α :=
++  le_orderDual.trans $ le_of_strictMono
++    (OrderDual.ofDual ∘ OrderDual.ofDual) $ λ _ _ h ↦ h
++
++lemma eq_orderDual : krullDim α = krullDim αᵒᵈ :=
++  le_antisymm le_orderDual $ orderDual_le
++
++end krullDim
+diff --git a/Mathlib/Order/ListOnPartialOrderTypes.lean b/Mathlib/Order/ListOnPartialOrderTypes.lean
+new file mode 100644
+index 00000000000000..42e35998ac290b
+--- /dev/null
++++ b/Mathlib/Order/ListOnPartialOrderTypes.lean
+@@ -0,0 +1,134 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang
++-/
++
++import Mathlib.Data.List.Chain
++import Mathlib.Data.List.Dedup
++import Mathlib.Data.List.Sort
++import Mathlib.Order.Cover
++
++/-!
++This file mainly contains some lemmas about lists of type with partial orders
++
++The reason a separate file is needed is to avoid import cycles
++-/
++
++variable {α : Type _} [PartialOrder α]
++
++namespace List
++
++lemma le_of_chain'_le
++    (x : α) (l : List α) (l_chain : (x :: l).Chain' (. ≤ .)) (y : α) (hy : y ∈ (x :: l)) :
++    x ≤ y := by
++  rw [List.mem_cons] at hy
++  refine hy.elim (by rintro rfl; rfl) (fun hy => ?_)
++  rw [List.mem_iff_get] at hy
++  obtain ⟨n, hn, rfl⟩ := hy
++  have s' : (x :: l).Sorted (. ≤ .) := by
++    rw [List.chain'_iff_pairwise] at l_chain
++    exact l_chain
++  rw [show x = (x :: l).get ⟨0, (Nat.zero_lt_succ _)⟩ from rfl,
++    show l.get n = (x :: l).get n.succ from rfl]
++  exact s'.rel_get_of_le (Nat.zero_le _ : (⟨0, _⟩ : Fin (x :: l).length) ≤ n.succ)
++
++lemma le_getLast_of_chain'_le
++    (x : α) (l : List α) (l_chain : (x :: l).Chain' (. ≤ .)) (y : α) (hy : y ∈ (x :: l)) :
++    y ≤ List.getLast (x :: l) (List.cons_ne_nil _ _)  := by
++  have s' : (x :: l).Sorted (. ≤ .) := by
++    rw [List.chain'_iff_pairwise] at l_chain
++    exact l_chain
++  rw [List.mem_iff_get] at hy
++  obtain ⟨m, hm, rfl⟩ := hy
++  rw [List.getLast_eq_get]
++  refine s'.rel_get_of_le (Nat.lt_succ_iff.mp m.2 : (⟨_, _⟩ : Fin _) ≤ ⟨_, _⟩)
++
++lemma dedup_head?_of_chain'_wcovby [DecidableEq α]
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) : l.dedup.head? = l.head? :=
++match l, l_chain with
++| [], _ => by simp
++| x0::l, l_chain => by
++  have ne_nil : (x0 :: l).dedup ≠ List.nil :=
++    List.dedup_ne_nil_of_ne_nil _ <| List.cons_ne_nil _ _
++  obtain ⟨y, l', h⟩ : ∃ (y : α) (l' : List α), (x0 :: l).dedup = y :: l'
++  · set L := dedup (x0 :: l); clear_value L; revert ne_nil
++    induction L with
++    | nil => intro h; cases h rfl
++    | cons y l' _ => exact fun _ => ⟨_, _, rfl⟩
++  have h1 : ∀ (x : α) (_ : x ∈ y :: l'), y ≤ x := by
++    apply List.le_of_chain'_le
++    rw [← h]
++    exact List.Chain'.sublist (l_chain.imp $ fun {_ _} => WCovBy.le) (List.dedup_sublist _)
++  have h2 : ∀ (x : α) (_ : x ∈ x0 :: l), x0 ≤ x := fun x hx =>
++    List.le_of_chain'_le _ l (l_chain.imp $ fun {_ _} => WCovBy.le) _ hx
++  specialize h1 x0 (by rw [← h, List.mem_dedup]; exact List.mem_cons_self _ _)
++  specialize h2 y (by
++      have mem1 : y ∈ y :: l' := List.mem_cons_self _ _
++      rwa [← h, List.mem_dedup] at mem1)
++  rw [h, _root_.le_antisymm h1 h2]
++  rfl
++
++lemma dedup_head!_of_chain'_wcovby [DecidableEq α] [Inhabited α]
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) : l.dedup.head! = l.head! :=
++  by rwa [List.head!_eq_head?, List.head!_eq_head?, List.dedup_head?_of_chain'_wcovby]
++
++lemma dedup_getLast_eq_getLast_of_chain'_wcovby [DecidableEq α] [PartialOrder α]
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) (l_ne_nil : l ≠ []) :
++    l.dedup.getLast (List.dedup_ne_nil_of_ne_nil _ l_ne_nil) = l.getLast l_ne_nil := by
++  obtain ⟨y, l', rfl⟩ : ∃ (y : α) (l' : List α), l = y :: l'
++  · induction l with | nil => ?_ | cons y l' _ => ?_
++    · cases l_ne_nil rfl
++    · exact ⟨y, l', rfl⟩
++
++  refine _root_.le_antisymm ?_ ?_
++
++  · apply List.le_getLast_of_chain'_le _ _ (l_chain.imp $ λ _ _ ↦ WCovBy.le)
++    rw [← List.mem_dedup]
++    exact List.getLast_mem _
++
++  · have ne_nil2 : (y :: l').dedup ≠ [] := List.dedup_ne_nil_of_ne_nil _ l_ne_nil
++    obtain ⟨x, l, hl⟩ : ∃ (x : α) (l : List α), x :: l = (y :: l').dedup
++    · set L := dedup (y :: l'); clear_value L
++      induction L with | nil => ?_ | cons y l' _ => ?_
++      · cases ne_nil2 rfl
++      · exact ⟨_, _, rfl⟩
++    simp_rw [← hl]
++    refine List.le_getLast_of_chain'_le x l ?_ _ ?_
++    · rw [hl]
++      exact List.Chain'.sublist (l_chain.imp $ λ _ _ ↦ WCovBy.le) (List.dedup_sublist _)
++    rw [hl, List.mem_dedup]
++    exact List.getLast_mem _
++
++lemma dedup_chain'_wcovby_of_chain'_wcovby [DecidableEq α]
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) : l.dedup.Chain' (. ⩿ .) := by
++  induction l with
++  | nil => simp only [dedup_nil, chain'_nil]
++  | cons x l ih => ?_
++  rw [List.chain'_cons'] at l_chain
++  by_cases hx : x ∈ l
++  · rw [List.dedup_cons_of_mem hx]
++    exact ih l_chain.2
++  · rw [List.dedup_cons_of_not_mem hx, List.chain'_cons']
++    refine ⟨?_, ih l_chain.2⟩
++    rintro y (hy : _ = _)
++    exact l_chain.1 y (Eq.trans (l.dedup_head?_of_chain'_wcovby l_chain.2).symm hy)
++
++lemma dedup_chain'_covby_of_chain'_wcovby [DecidableEq α]
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) : l.dedup.Chain' (. ⋖ .) := by
++  have c := dedup_chain'_wcovby_of_chain'_wcovby l l_chain
++  rw [chain'_iff_get] at c ⊢
++  simp_rw [wcovBy_iff_covBy_or_eq] at c
++  intros i hi
++  refine (c i hi).resolve_right (fun h => ?_)
++  simpa only [Fin.mk.injEq, self_eq_add_right] using List.nodup_iff_injective_get.mp l.nodup_dedup h
++
++lemma chain'_covby_of_chain'_wcovby_of_nodup
++    (l : List α) (l_chain : l.Chain' (. ⩿ .)) (l_nodup : l.Nodup) :
++    List.Chain' (. ⋖ .) l := by
++  classical
++  rw [← List.dedup_eq_self] at l_nodup
++  rw [← l_nodup]
++  exact dedup_chain'_covby_of_chain'_wcovby _ l_chain
++
++end List
+diff --git a/Mathlib/Order/Monotone/Basic.lean b/Mathlib/Order/Monotone/Basic.lean
+index 29acc26109e2bb..2f4ca20dd50bba 100644
+--- a/Mathlib/Order/Monotone/Basic.lean
++++ b/Mathlib/Order/Monotone/Basic.lean
+@@ -98,6 +98,12 @@ def StrictMono (f : α → β) : Prop :=
+   ∀ ⦃a b⦄, a < b → f a < f b
+ #align strict_mono StrictMono
+ 
++/--
++A function `f : α → β` is said to be strictly comonotonic (dual to strictly monotonic)
++if and only if `a < b` is implied by `f a < f b` for all `a, b : β`.
++-/
++def StrictComono (f : α → β) : Prop := ∀ ⦃a b⦄, f a < f b → a < b
++
+ /-- A function `f` is strictly antitone if `a < b` implies `f b < f a`. -/
+ def StrictAnti (f : α → β) : Prop :=
+   ∀ ⦃a b⦄, a < b → f b < f a
+diff --git a/Mathlib/Order/RelSeries.lean b/Mathlib/Order/RelSeries.lean
+index bf7f0ae3d8cc93..209827b6da857d 100644
+--- a/Mathlib/Order/RelSeries.lean
++++ b/Mathlib/Order/RelSeries.lean
+@@ -8,6 +8,7 @@ import Mathlib.Data.List.Chain
+ import Mathlib.Data.List.OfFn
+ import Mathlib.Data.Rel
+ import Mathlib.Tactic.Abel
++import Mathlib.Tactic.ApplyFun
+ import Mathlib.Tactic.Linarith
+ 
+ /-!
+@@ -165,6 +166,28 @@ instance membership : Membership α (RelSeries r) :=
+ theorem mem_def {x : α} {s : RelSeries r} : x ∈ s ↔ x ∈ Set.range s :=
+   Iff.rfl
+ 
++variable {r}
++
++lemma mem_toList (s : RelSeries r) {x : α} : x ∈ s.toList ↔ x ∈ s := by
++  rw [List.mem_ofFn, mem_def]
++
++theorem length_pos_of_mem_ne {s : RelSeries r} {x y : α} (hx : x ∈ s) (hy : y ∈ s)
++    (hxy : x ≠ y) : 0 < s.length := by
++  obtain ⟨i, rfl⟩ := hx
++  obtain ⟨j, rfl⟩ := hy
++  contrapose! hxy
++  congr!
++  apply_fun Fin.castIso (by rw [show s.length = 0 by simpa using hxy, zero_add] : s.length + 1 = 1)
++  exact Subsingleton.elim (α := Fin 1) _ _
++
++theorem forall_mem_eq_of_length_eq_zero {s : RelSeries r} (hs : s.length = 0) {x y}
++    (hx : x ∈ s) (hy : y ∈ s) : x = y := by
++  rcases hx with ⟨i, rfl⟩
++  rcases hy with ⟨j, rfl⟩
++  congr!
++  apply_fun Fin.castIso (by rw [hs, zero_add] : s.length + 1 = 1)
++  exact Subsingleton.elim (α := Fin 1) _ _
++
+ /-- Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
+ 
+ Since a relation series is assumed to be non-empty, this is well defined. -/
+@@ -179,7 +202,7 @@ lemma head_mem (x : RelSeries r) : x.head ∈ x := ⟨_, rfl⟩
+ 
+ lemma last_mem (x : RelSeries r) : x.last ∈ x := ⟨_, rfl⟩
+ 
+-variable {r s}
++variable {s}
+ 
+ /--
+ If `a₀ -r→ a₁ -r→ ... -r→ aₙ` and `b₀ -r→ b₁ -r→ ... -r→ bₘ` are two strict series
+@@ -358,6 +381,38 @@ def cons (p : RelSeries r) (newHead : α) (rel : r newHead p.head) : RelSeries r
+   delta cons
+   rw [last_append]
+ 
++/--
++Given a series `a₀ -r→ a₁ -r→ ... -r→ aₙ` and an `a` such that `aₙ -r→ a` holds, there is
++a series of length `n+1`: `a₀ -r→ a₁ -r→ ... -r→ aₙ -r→ a`.
++-/
++@[simps! length]
++def snoc (p : RelSeries r) (newLast : α) (rel : r p.last newLast) : RelSeries r :=
++  p.append (singleton r newLast) rel
++
++@[simp] lemma head_snoc (p : RelSeries r) (newLast : α) (rel : r p.last newLast) :
++    (p.snoc newLast rel).head = p.head := by
++  delta snoc; rw [head_append]
++
++@[simp] lemma last_snoc (p : RelSeries r) (newLast : α) (rel : r p.last newLast) :
++    (p.snoc newLast rel).last = newLast := last_append _ _ _
++
++@[simp] lemma snoc_castSucc (s : RelSeries r) (a : α) (connect : r s.last a)
++    (i : Fin (s.length + 1)) : snoc s a connect (Fin.castSucc i) = s i :=
++  Fin.append_left _ _ i
++
++lemma mem_snoc (p : RelSeries r) (newLast : α) (rel : r p.last newLast) (x : α) :
++    x ∈ p.snoc newLast rel ↔ x ∈ p ∨ x = newLast := by
++  simp only [snoc, append, singleton_length, Nat.add_zero, Nat.reduceAdd, Fin.cast_refl,
++    Function.comp_id, mem_def, id_eq, Set.mem_range]
++  constructor
++  · rintro ⟨i, rfl⟩
++    exact Fin.lastCases (Or.inr <| Fin.append_right _ _ 0) (fun i => Or.inl ⟨⟨i.1, i.2⟩,
++      (Fin.append_left _ _ _).symm⟩) i
++  · intro h
++    rcases h with (⟨i, rfl⟩ | rfl)
++    · exact ⟨i.castSucc, Fin.append_left _ _ _⟩
++    · exact ⟨Fin.last _, Fin.append_right _ _ 0⟩
++
+ /--
+ If a series `a₀ -r→ a₁ -r→ ...` has positive length, then `a₁ -r→ ...` is another series
+ -/
+@@ -398,6 +453,54 @@ def eraseLast (p : RelSeries r) : RelSeries r where
+ 
+ @[simp] lemma last_eraseLast (p : RelSeries r) :
+     p.eraseLast.last = p ⟨p.length.pred, Nat.lt_succ_iff.2 (Nat.pred_le _)⟩ := rfl
++
++@[elab_as_elim]
++lemma snoc_induction {motive : (x : RelSeries r) → Prop}
++    (x : RelSeries r)
++    (singleton_ : ∀ (a : α), motive (singleton r a))
++    (snoc_ : ∀ (x : RelSeries r) (a : α) (ha : r x.last a), motive x → motive (x.snoc a ha)) :
++    motive x := by
++  induction' hn : x.length with n ih generalizing x
++  · have x_eq : x = singleton r (x 0) := by
++      ext i
++      · exact hn
++      · simp only [singleton_length, Function.comp_apply, singleton_toFun]
++        congr
++        ext
++        have hi := i.2
++        simp_rw [hn] at hi
++        simpa using hi
++    rw [x_eq]
++    apply singleton_
++  · have x_eq : x = x.eraseLast.snoc x.last (by
++      simp only [eraseLast_length, eraseLast, Fin.val_last]
++      convert x.step ⟨x.length - 1, Nat.pred_lt (show x.length ≠ 0 by rw [hn]; norm_num)⟩
++      delta last; congr; ext
++      simpa using Nat.succ_pred_eq_of_pos (by rw [hn]; norm_num) |>.symm) := by
++      ext i
++      · simpa using Nat.succ_pred_eq_of_pos (by rw [hn]; norm_num) |>.symm
++      · rw [Function.comp_apply]
++        generalize_proofs h1 h2
++        by_cases ineq1 : i = Fin.last _
++        · subst ineq1
++          have eq1 : Fin.cast h2 (Fin.last _) = Fin.last _ := by ext; simp
++          rw [eq1]
++          change _ = (snoc _ _ _).last
++          rw [last_snoc]
++          rfl
++        have eq1 : Fin.cast h2 i = Fin.castSucc ⟨i.1, by
++          simp only [snoc_length, eraseLast_length]
++          rw [show x.length - 1 + 1 = x.length from
++            @Nat.succ_pred_eq_of_ne_zero x.length (by rw [hn]; norm_num)]
++          change i < ⊤
++          rw [lt_top_iff_ne_top]
++          exact ineq1⟩ := by ext; rfl
++        rw [eq1]
++        erw [snoc_castSucc]
++        rfl
++    rw [x_eq]
++    exact snoc_ _ _ _ (ih _ <| by simp [hn])
++
+ /--
+ Given two series of the form `a₀ -r→ ... -r→ X` and `X -r→ b ---> ...`,
+ then `a₀ -r→ ... -r→ X -r→ b ...` is another series obtained by combining the given two.
+@@ -535,6 +638,14 @@ lemma longestOf_len_unique [FiniteDimensionalOrder α] (p : LTSeries α)
+     p.length = (LTSeries.longestOf α).length :=
+   le_antisymm (longestOf_is_longest _) (is_longest _)
+ 
++lemma longestOf_covBy [FiniteDimensionalOrder α]
++    (i : Fin (LTSeries.longestOf α).length) :
++    LTSeries.longestOf α i.castSucc ⋖ LTSeries.longestOf α i.succ := by
++  refine ⟨(LTSeries.longestOf α).step i, ?_⟩
++  by_contra! rid
++  obtain ⟨a, ha1, ha2⟩ := rid
++  simpa [RelSeries.insertNth_length, add_le_iff_nonpos_right, nonpos_iff_eq_zero] using
++    LTSeries.longestOf_is_longest <| (LTSeries.longestOf α).insertNth i a ha1 ha2
+ 
+ lemma strictMono (x : LTSeries α) : StrictMono x :=
+   fun _ _ h => x.rel_of_lt h
+diff --git a/Mathlib/RingTheory/Artinian.lean b/Mathlib/RingTheory/Artinian.lean
+index 295365c2ab82b2..862050cdde1b50 100644
+--- a/Mathlib/RingTheory/Artinian.lean
++++ b/Mathlib/RingTheory/Artinian.lean
+@@ -8,6 +8,8 @@ import Mathlib.Algebra.Divisibility.Prod
+ import Mathlib.RingTheory.Nakayama
+ import Mathlib.RingTheory.SimpleModule
+ import Mathlib.Tactic.RSuffices
++import Mathlib.Algebra.BigOperators.Fin
++import Mathlib.RingTheory.Ideal.Prod
+ 
+ #align_import ring_theory.artinian from "leanprover-community/mathlib"@"210657c4ea4a4a7b234392f70a3a2a83346dfa90"
+ 
+@@ -440,6 +442,62 @@ instance isArtinianRing_range {R} [Ring R] {S} [Ring S] (f : R →+* S) [IsArtin
+   f.rangeRestrict_surjective.isArtinianRing
+ #align is_artinian_ring_range isArtinianRing_range
+ 
++lemma isArtinianRing_of_ringEquiv {R} [Ring R] {S} [Ring S] (e : R ≃+* S) [IsArtinianRing R] :
++    IsArtinianRing S :=
++  Function.Surjective.isArtinianRing (hf := e.surjective)
++
++instance isArtinianRing_prod {R} [Ring R] {S} [Ring S]
++    [hR : IsArtinianRing R] [hS : IsArtinianRing S] : IsArtinianRing (R × S) := by
++  change IsArtinian _ _ at hR hS ⊢
++  rw [← monotone_stabilizes_iff_artinian] at hR hS ⊢
++  intro f
++  let fR : ℕ →o (Ideal R)ᵒᵈ :=
++  { toFun := fun n ↦ Ideal.idealProdEquiv (f n) |>.1
++    monotone' := by
++      intros m n hmn x hx
++      exact Ideal.map_mono (f.monotone hmn) hx }
++  let fS : ℕ →o (Ideal S)ᵒᵈ :=
++  { toFun := fun n ↦ Ideal.idealProdEquiv (f n) |>.2
++    monotone' := by
++      intros m n hmn x hx
++      exact Ideal.map_mono (f.monotone hmn) hx }
++  obtain ⟨nR, hR⟩ := hR fR
++  obtain ⟨nS, hS⟩ := hS fS
++  refine ⟨nR.max nS, fun m hm ↦ ?_⟩
++  apply_fun Ideal.idealProdEquiv
++  ext1
++  · change fR _ = fR _
++    simp only [max_le_iff] at hm
++    rw [← hR (nR.max nS), ← hR m] <;>
++    linarith [hm.1, hm.2, Nat.le_max_left nR nS]
++  · change fS _ = fS _
++    simp only [max_le_iff] at hm
++    rw [← hS (nR.max nS), ← hS m] <;>
++    linarith [hm.1, hm.2, Nat.le_max_right nR nS]
++
++instance isArtinianRing_pi {ι : Type*} [Finite ι] (R : ι → Type*)
++    [∀ i, Ring (R i)] [∀ i, IsArtinianRing (R i)] :
++    IsArtinianRing (∀ i, R i) := by
++  revert R
++  apply Finite.induction_empty_option _ _ _ ι
++  · intro α β e hα R _ _
++    refine isArtinianRing_of_ringEquiv
++      (?_ : (∀ (i : α), R (e i)) ≃+* ∀ (i : β), R i)
++    · refine' { Equiv.piCongrLeft R e with .. } <;>
++      · intros x y
++        ext i
++        have eq1 : i = e (e.symm i) := e.apply_symm_apply i |>.symm
++        simp only [Equiv.toFun_as_coe, Pi.mul_apply, Pi.add_apply]
++        rw [eq1, Equiv.piCongrLeft_apply_apply, Equiv.piCongrLeft_apply_apply,
++          Equiv.piCongrLeft_apply_apply]
++        rfl
++  · intros
++    infer_instance
++  · intro α _ ih R _ _
++    refine isArtinianRing_of_ringEquiv (⟨Equiv.piOptionEquivProd (β := R), ?_, ?_⟩ :
++      ((a : Option α) → R a) ≃+* R none × ((a : α) → R (some a))).symm <;>
++    aesop
++
+ namespace IsArtinianRing
+ 
+ open IsArtinian
+@@ -574,4 +632,41 @@ theorem isSemisimpleRing_of_isReduced [IsReduced R] : IsSemisimpleRing R :=
+ 
+ proof_wanted IsSemisimpleRing.isArtinianRing [IsSemisimpleRing R] : IsArtinianRing R
+ 
++/--
++collection of all maximal ideals in artinian ring
++-/
++noncomputable def maximalSpectrum : Finset (Ideal R) :=
++  (maximal_ideals_finite R).toFinset
++
++lemma mem_maximalSpectrum (I : Ideal R) :
++    I.IsMaximal ↔ I ∈ maximalSpectrum R := by
++  simp only [maximalSpectrum, Finite.mem_toFinset, mem_setOf_eq]
++
++lemma maximalSpectrum_card_pos [Nontrivial R] : 0 < (maximalSpectrum R).card := by
++  rw [Finset.card_pos]
++  obtain ⟨J, hJ⟩ := Ideal.exists_maximal R
++  exact ⟨J, mem_maximalSpectrum _ _ |>.mp hJ⟩
++
++lemma jacobson_bot_eq_inf : (maximalSpectrum R).inf id = Ideal.jacobson ⊥ := by
++  classical
++  delta Ideal.jacobson
++  simp only [bot_le, true_and]
++  refine le_antisymm ?_ ?_
++  · rw [le_sInf_iff]
++    intro J (hJ : J.IsMaximal)
++    apply Finset.inf_le
++    rwa [← mem_maximalSpectrum]
++  · rw [sInf_le_iff]
++    intro J (hJ : ∀_, _)
++    refine Finset.le_inf fun K hK ↦ hJ _ <| by simpa [mem_maximalSpectrum]
++
++lemma jacobson_bot_eq_prod : (maximalSpectrum R).prod id = Ideal.jacobson ⊥ := by
++  rw [← jacobson_bot_eq_inf, Ideal.prod_eq_inf_of_pairwise_coprime]
++  intro I hI J hJ hIJ
++  simp only [Finset.mem_coe, ← mem_maximalSpectrum] at hI hJ
++  contrapose! hIJ
++  conv_lhs => rw [hI.eq_of_le hIJ le_sup_left]
++  conv_rhs => rw [hJ.eq_of_le hIJ le_sup_right]
++
++
+ end IsArtinianRing
+diff --git a/Mathlib/RingTheory/Finiteness.lean b/Mathlib/RingTheory/Finiteness.lean
+index 98a698d45b1c30..996c83787996a7 100644
+--- a/Mathlib/RingTheory/Finiteness.lean
++++ b/Mathlib/RingTheory/Finiteness.lean
+@@ -208,6 +208,14 @@ theorem FG.map {N : Submodule R M} (hs : N.FG) : (N.map f).FG :=
+   fg_def.2 ⟨f '' t, ht.1.image _, by rw [span_image, ht.2]⟩
+ #align submodule.fg.map Submodule.FG.map
+ 
++theorem FG.map' {S : Type*} [Semiring S]  {P : Type*} [AddCommMonoid P] [Module S P]
++    {σ : R →+* S} [RingHomSurjective σ]
++    (f : M →ₛₗ[σ] P)
++    {N : Submodule R M} (hs : N.FG) : (N.map f).FG :=
++  let ⟨t, ht⟩ := fg_def.1 hs
++  fg_def.2 ⟨f '' t, ht.1.image _, by rw [span_image, ht.2]⟩
++
++
+ variable {f}
+ 
+ theorem fg_of_fg_map_injective (f : M →ₗ[R] P) (hf : Function.Injective f) {N : Submodule R M}
+@@ -587,6 +595,42 @@ theorem of_surjective [hM : Finite R M] (f : M →ₗ[R] N) (hf : Surjective f)
+     exact hM.1.map f⟩
+ #align module.finite.of_surjective Module.Finite.of_surjective
+ 
++theorem of_surjective' [hM : Finite R M]
++    {S : Type*} [Semiring S] {σ : R →+* S} [RingHomSurjective σ]
++    {N : Type*} [AddCommMonoid N] [Module S N]
++    (f : M →ₛₗ[σ] N) (hf : Surjective f) : Finite S N :=
++  ⟨by
++    rw [← LinearMap.range_eq_top.2 hf, ← Submodule.map_top]
++    exact hM.1.map' f⟩
++
++lemma exists_strictMono_of_not_finite.aux (h : ¬ Finite R M) :
++    ∀ (S : Finset M), ∃ (m : M), m ∉ S ∧ m ∉ span R S:= by
++  classical
++  rw [finite_def] at h
++  delta FG at h
++  push_neg at h
++  replace h : ∀ (S : Finset M), ∃ (m : M), m ∉ S ∧ m ∉ span R S := by
++    intro S
++    specialize h S
++    contrapose! h
++    rw [eq_top_iff]
++    intro x _
++    by_cases hx : x ∈ S
++    · refine subset_span hx
++    apply h; assumption
++  exact h
++
++lemma exists_strictMono_of_not_finite (h : ¬ Finite R M) :
++    ∃ f : ℕ → Submodule R M, StrictMono f := by
++  classical
++  have h (S : Finset M) : ∃ (S' : Finset M), S ⊂ S' ∧ (span R S : Submodule R M) < span R S' := by
++    obtain ⟨m, hm1, hm2⟩ := exists_strictMono_of_not_finite.aux h S
++    exact ⟨insert m S, Finset.ssubset_insert hm1, lt_of_le_of_ne (span_mono <|
++      Finset.subset_insert _ _) <| by contrapose! hm2; exact hm2.symm ▸ subset_span <| by simp⟩
++  choose S _ hS using h
++  refine ⟨fun m : ℕ ↦ span R <| S^[m] ∅, strictMono_nat_of_lt_succ fun n ↦ ?_⟩
++  simpa only [Function.iterate_succ', Function.comp_apply] using hS _
++
+ instance quotient (R) {A M} [Semiring R] [AddCommGroup M] [Ring A] [Module A M] [Module R M]
+     [SMul R A] [IsScalarTower R A M] [Finite R M]
+     (N : Submodule A M) : Finite R (M ⧸ N) :=
+diff --git a/Mathlib/RingTheory/Ideal/Operations.lean b/Mathlib/RingTheory/Ideal/Operations.lean
+index 0b2c9de8d0fe1a..f4986e0c04a913 100644
+--- a/Mathlib/RingTheory/Ideal/Operations.lean
++++ b/Mathlib/RingTheory/Ideal/Operations.lean
+@@ -705,6 +705,17 @@ theorem iInf_sup_eq_top {s : Finset ι} {J : ι → Ideal R} (h : ∀ i, i ∈ s
+     (⨅ i ∈ s, J i) ⊔ I = ⊤ := by rw [sup_comm, sup_iInf_eq_top]; intro i hi; rw [sup_comm, h i hi]
+ #align ideal.infi_sup_eq_top Ideal.iInf_sup_eq_top
+ 
++theorem prod_eq_inf_of_pairwise_coprime {s : Finset (Ideal R)}
++    (h : Set.Pairwise s (fun I J : Ideal R ↦ I ⊔ J = ⊤))  : s.prod id = s.inf id := by
++  classical
++  induction' s using Finset.induction_on with I s hI ih
++  · simp only [id_eq, Finset.prod_empty, one_eq_top, Finset.inf_empty]
++  · rw [Finset.prod_insert hI, id, Finset.inf_insert, id, ih (h.mono <| by simp),
++      mul_eq_inf_of_coprime]
++    rw [Finset.inf_eq_iInf]
++    exact sup_iInf_eq_top fun J hJ ↦ @h I (Finset.mem_insert_self _ _) J
++      (Finset.mem_insert_of_mem hJ) fun r ↦ hI <| r ▸ hJ
++
+ theorem sup_pow_eq_top {n : ℕ} (h : I ⊔ J = ⊤) : I ⊔ J ^ n = ⊤ := by
+   rw [← Finset.card_range n, ← Finset.prod_const]
+   exact sup_prod_eq_top fun _ _ => h
+@@ -1084,6 +1095,10 @@ theorem IsPrime.multiset_prod_map_le {s : Multiset ι} (f : ι → Ideal R) {P :
+   simp_rw [hp.multiset_prod_le, Multiset.mem_map, exists_exists_and_eq_and]
+ #align ideal.is_prime.multiset_prod_map_le Ideal.IsPrime.multiset_prod_map_le
+ 
++theorem IsPrime.list_prod_le (l : List (Ideal R)) {P : Ideal R} (hp : IsPrime P) :
++    l.prod ≤ P ↔ ∃ i ∈ l, i ≤ P := by
++  simp_rw [← Multiset.prod_coe, hp.multiset_prod_le, Multiset.mem_coe]
++
+ theorem IsPrime.multiset_prod_mem_iff_exists_mem {I : Ideal R} (hI : I.IsPrime) (s : Multiset R) :
+     s.prod ∈ I ↔ ∃ p ∈ s, p ∈ I := by
+   simpa [span_singleton_le_iff_mem] using (hI.multiset_prod_map_le (span {·}))
+diff --git a/Mathlib/RingTheory/Ideal/Pi.lean b/Mathlib/RingTheory/Ideal/Pi.lean
+new file mode 100644
+index 00000000000000..b2e875e280b0e8
+--- /dev/null
++++ b/Mathlib/RingTheory/Ideal/Pi.lean
+@@ -0,0 +1,141 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang
++-/
++
++import Mathlib.RingTheory.Ideal.Operations
++import Mathlib.RingTheory.Finiteness
++import Mathlib.Data.Fintype.BigOperators
++
++/-!
++# Ideals of products of a ring
++-/
++
++universe u v
++
++variable {ι : Type u} [DecidableEq ι] [Fintype ι] (f : ι → Type v) [∀ i, Semiring (f i)]
++
++namespace Ideal
++
++variable {f}
++
++/--
++Construct an ideal in the product of a family of rings `Rᵢ` from a family of `Iᵢ : Ideal Rᵢ`
++-/
++def Pi (I : (Π i, Ideal (f i))) : Ideal (Π i, f i) where
++  carrier := { f | ∀ i, f i ∈ I i }
++  add_mem' h h' i := (I i).add_mem (h i) (h' i)
++  zero_mem' i := (I i).zero_mem
++  smul_mem' r _ h i := (I i).smul_mem (r i) (h i)
++
++@[simp] lemma mem_Pi (I : (Π i, Ideal (f i))) (x : Π i, f i) : x ∈ Pi I ↔ ∀ i, x i ∈ I i :=
++  Iff.rfl
++
++open BigOperators in
++lemma Pi_eq (I : Ideal (Π i, f i)) :
++    I = Pi fun i ↦ map (Pi.evalRingHom f i) I := by
++  classical
++  ext x
++  fconstructor
++  · intro hx i
++    rw [mem_map_iff_of_surjective (hf := fun z ↦ ⟨Pi.single i z, by simp⟩)]
++    exact ⟨x, hx, rfl⟩
++  · intro hx
++    replace hx i : ∃ y, y ∈ I ∧ y i = x i :=
++      mem_map_iff_of_surjective _ (fun z ↦ ⟨Pi.single i z, by simp⟩) |>.mp <| hx i
++    choose y hy1 hy2 using hx
++    rw [show x = ∑ i, Pi.single i 1 * y i by
++      ext j
++      trans ∑ i, if i = j then y i j else 0
++      · simpa only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] using (hy2 j).symm
++      · simpa only [Finset.sum_apply, Pi.mul_apply] using Finset.sum_congr rfl fun i _ ↦ by aesop]
++    exact I.sum_mem fun j _ ↦ Ideal.mul_mem_left _ _ (hy1 j)
++
++/--
++Given an ideal of the product of a family of rings, we can obtain a family of ideals of each ring.
++-/
++def unPi (I : Ideal (Π i, f i)) (i : ι) : Ideal (f i) :=
++  map (Pi.evalRingHom f i) I
++
++lemma mem_unPi (I : Ideal (Π i, f i)) {i : ι} (x : f i) :
++    x ∈ unPi I i ↔ ∃ y ∈ I, y i = x :=
++  mem_map_iff_of_surjective (hf := fun z ↦ ⟨Pi.single i z, by simp⟩)
++
++lemma mem_prod_of_ideals (I : Ideal (Π i, f i)) (x : Π i, f i) :
++    x ∈ I ↔ ∀ i, x i ∈ unPi I i :=
++  ⟨fun H i ↦ mem_unPi _ _ |>.mpr ⟨_, H, rfl⟩, Pi_eq I ▸ fun H i ↦ by
++    obtain ⟨y, hy1, hy2⟩ := mem_unPi _ _ |>.mp <| H i; exact hy2 ▸ hy1 i⟩
++
++/--
++The ideals in product ring are just products of ideals.
++-/
++def PiEquiv : (Π i, Ideal (f i)) ≃ Ideal (Π i, f i) where
++  toFun := Pi
++  invFun := unPi
++  left_inv I := (Pi_eq (Pi I)).symm ▸ funext fun i ↦ ext fun r ↦ mem_unPi _ _ |>.trans <| by
++    simp only [mem_Pi]
++    fconstructor
++    · rintro ⟨x, hx1, rfl⟩
++      specialize hx1 i
++      rw [mem_map_iff_of_surjective (hf := fun z ↦ ⟨Pi.single i z, by simp⟩)] at hx1
++      obtain ⟨y, hy1, hy2⟩ := hx1
++      exact hy2 ▸ hy1 i
++    · intro H
++      refine ⟨Pi.single i r, fun j ↦ mem_map_iff_of_surjective _
++        (fun z ↦ ⟨Pi.single j z, by simp⟩) |>.mpr ⟨Pi.single i r, fun k ↦ ?_, rfl⟩, by simp⟩
++      by_cases eq1 : i = k <;> aesop
++  right_inv I := ext fun x ↦ by
++    simp only [mem_Pi, mem_unPi]
++    rw [Pi_eq I]
++    fconstructor
++    · intro H i
++      specialize H i
++      obtain ⟨y, hy1, hy2⟩ := H
++      exact hy2 ▸ hy1 i
++    · intro H i
++      specialize H i
++      rw [mem_map_iff_of_surjective (hf := fun z ↦ ⟨Pi.single i z, by simp⟩)] at H
++      obtain ⟨y, hy1, hy2⟩ := H
++      exact ⟨y, Pi_eq I ▸ hy1, hy2⟩
++
++open BigOperators in
++lemma Pi_fg_of_unPi_fg (I : Ideal (Π i, f i)) (H : ∀ i, (unPi I i).FG) : I.FG := by
++  choose s hs using H
++  classical
++  let S : Finset (Π i, f i) := Finset.biUnion (@Finset.univ ι _) <| fun i ↦ s i |>.map
++    { toFun := Pi.single _
++      inj' := Pi.single_injective _ _ }
++  refine ⟨S, ?_⟩
++  simp only [Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Finset.coe_map,
++    Function.Embedding.coeFn_mk, Set.iUnion_true, S, Ideal.span_iUnion]
++  refine le_antisymm ?_ ?_
++  · simp_rw [iSup_le_iff, Ideal.span_le]
++    rintro i - ⟨x, hx, rfl⟩
++    rw [show I = Pi (unPi I) from (PiEquiv.apply_symm_apply I).symm]
++    intro j
++    by_cases eq1 : i = j
++    · subst eq1
++      simpa using hs i ▸ Ideal.subset_span hx
++    · simp [Pi.single_eq_of_ne' eq1]
++  · intro x hx
++    simp_rw [mem_prod_of_ideals, mem_unPi] at hx
++    choose y hy1 hy2 using hx
++    replace hy1 : ∀ i, Pi.single i 1 * y i ∈ I := fun i ↦ Ideal.mul_mem_left _ _ (hy1 i)
++    rw [show x = ∑ i, Pi.single i 1 * y i by
++    · ext j
++      trans ∑ i, if i = j then y i j else 0
++      · simpa only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] using (hy2 j).symm
++      · simpa only [Finset.sum_apply, Pi.mul_apply] using Finset.sum_congr rfl fun i _ ↦ by aesop]
++    refine Ideal.sum_mem _ fun i _ ↦ Ideal.mem_iSup_of_mem i <| ?_
++    simp_rw [show ∀ i, Pi.single i 1 * y i = Pi.single i (y i i) by
++      intro i; ext j; by_cases eq1 : i = j <;> aesop]
++    specialize hs i
++    have mem1 : (y i i) ∈ unPi I i := mem_unPi _ _ |>.mpr <| ⟨_, hy1 i, by simp⟩
++    rw [← hs] at mem1
++    refine Submodule.span_induction mem1 (fun _ h ↦ Ideal.subset_span <| by simpa using h)
++      (by simp) (fun x y h₁ h₂ ↦ Pi.single_add i x y ▸ Submodule.add_mem _ h₁ h₂) fun _ _ h ↦ ?_
++    rw [smul_eq_mul, Pi.single_mul]
++    exact Ideal.mul_mem_left _ _ h
++
++end Ideal
+diff --git a/Mathlib/RingTheory/KrullDimension.lean b/Mathlib/RingTheory/KrullDimension.lean
+new file mode 100644
+index 00000000000000..4bf1042934f1bc
+--- /dev/null
++++ b/Mathlib/RingTheory/KrullDimension.lean
+@@ -0,0 +1,322 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Fangming Li, Jujian Zhang
++-/
++
++import Mathlib.Order.KrullDimension
++import Mathlib.AlgebraicGeometry.PrimeSpectrum.Noetherian
++import Mathlib.RingTheory.Ideal.Basic
++import Mathlib.RingTheory.Artinian
++import Mathlib.Topology.KrullDimension
++import Mathlib.RingTheory.Localization.Ideal
++import Mathlib.Topology.NoetherianSpace
++import Mathlib.Tactic.IntervalCases
++
++/-!
++# Krull dimension of a (commutative) ring
++
++The ring theoretic krull dimension is the order theoretic krull dimension applied to its prime
++spectrum. Unfolding this definition, it is the length of longest series of prime ideals ordered by
++inclusion.
++
++## Results
++- `ringKrullDim.eq_of_ringEquiv` : isomorphic rings have equal krull dimension
++- `primeIdealHeight_eq_ringKrullDim_of_Localization` : the height of a prime ideal `𝔭` is equal to
++  krull dimension of `R_𝔭`
++-/
++
++/--
++The ring theoretic Krull dimension is the Krull dimension of prime spectrum ordered by inclusion.
++-/
++noncomputable abbrev ringKrullDim (R : Type _) [CommRing R] : WithBot (WithTop ℕ) :=
++  krullDim (PrimeSpectrum R)
++
++namespace ringKrullDim
++
++open PrimeSpectrum OrderDual in
++lemma eq_topologicalKrullDim (R : Type _) [CommRing R] :
++    ringKrullDim R = topologicalKrullDim (PrimeSpectrum R) :=
++  Eq.symm $ krullDim.eq_orderDual.trans $ krullDim.eq_of_orderIso $ OrderIso.symm {
++    toFun := fun p ↦ ⟨zeroLocus p.asIdeal, isClosed_zeroLocus p.asIdeal,
++      isIrreducible_zeroLocus_iff _ |>.mpr <| by simpa only [p.IsPrime.radical] using p.IsPrime⟩
++    invFun := (fun s ↦ ⟨vanishingIdeal s.1, isIrreducible_iff_vanishingIdeal_isPrime.mp s.2.2⟩)
++    left_inv := fun p ↦ PrimeSpectrum.ext _ _ <|
++      by simp [PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, p.IsPrime.radical]
++    right_inv := fun s ↦ Subtype.ext <|
++      by simpa [zeroLocus_vanishingIdeal_eq_closure] using s.2.1.closure_eq
++    map_rel_iff' := by
++      intro p q
++      change zeroLocus _ ≤ zeroLocus _ ↔ _
++      simp [zeroLocus_subset_zeroLocus_iff, q.IsPrime.radical] }
++
++/--
++If `R ⟶ S` is a surjective ring homomorphism, then `ringKrullDim S ≤ ringKrullDim R`.
++-/
++theorem le_of_surj (R S : Type _) [CommRing R] [CommRing S] (f : R →+* S)
++    (hf : Function.Surjective f) : ringKrullDim S ≤ ringKrullDim R :=
++  krullDim.le_of_strictMono (PrimeSpectrum.comap f) (Monotone.strictMono_of_injective
++    (fun _ _ hab ↦ Ideal.comap_mono hab) (PrimeSpectrum.comap_injective_of_surjective f hf))
++
++/--
++If `I` is an ideal of `R`, then `ringKrullDim (R ⧸ I) ≤ ringKrullDim R`.
++-/
++theorem le_of_quot (R : Type _) [CommRing R] (I : Ideal R) :
++    ringKrullDim (R ⧸ I) ≤ ringKrullDim R :=
++  le_of_surj _ _ (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
++
++/--
++If `R` and `S` are isomorphic, then `ringKrullDim R = ringKrullDim S`.
++-/
++theorem eq_of_ringEquiv (R S : Type _) [CommRing R] [CommRing S] (e : R ≃+* S) :
++    ringKrullDim R = ringKrullDim S :=
++  le_antisymm (le_of_surj S R (RingEquiv.symm e) (EquivLike.surjective (RingEquiv.symm e)))
++    (le_of_surj R S e (EquivLike.surjective e))
++
++section field
++
++instance primeSpectrum_unique_of_field (F : Type _) [Field F] : Unique (PrimeSpectrum F) where
++  default := ⟨⊥, Ideal.bot_prime⟩
++  uniq := fun p ↦ PrimeSpectrum.ext _ _ $ Ideal.ext $ fun x ↦ by
++    refine ⟨fun h ↦ ?_, fun h ↦ h.symm ▸ Submodule.zero_mem _⟩
++    rwa [p.asIdeal.eq_bot_of_prime] at h
++
++instance finiteDimensionalType_of_field (F : Type _) [Field F] :
++  FiniteDimensionalOrder (PrimeSpectrum F) := inferInstance
++
++lemma eq_zero_of_Field (F : Type _) [Field F] : ringKrullDim F = 0 :=
++  krullDim.eq_zero_of_unique
++
++end field
++
++section dimension_0
++
++variable {R : Type _} [CommRing R]
++
++lemma _root_.Ideal.IsPrime.isMaximal_of_dim_zero
++    {I : Ideal R} (h : I.IsPrime) (dim0 : ringKrullDim R = 0) :
++    I.IsMaximal := by
++  obtain ⟨J, hJ1, hJ2⟩ := I.exists_le_maximal h.1
++  by_cases hIJ : I = J
++  · subst hIJ; exact hJ1
++  let x : LTSeries (PrimeSpectrum R) :=
++  { length := 1
++    toFun := ![⟨I, h⟩, ⟨J, hJ1.isPrime⟩]
++    step := by
++      intro i
++      fin_cases i
++      simp only [Fin.zero_eta, Fin.castSucc_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
++        Matrix.cons_val_one, Matrix.head_cons, ← PrimeSpectrum.asIdeal_lt_asIdeal]
++      refine ⟨hJ2, fun r ↦ ?_⟩
++      exact hIJ <| Eq.symm <| hJ1.eq_of_le h.1 r }
++  have : 1 ≤ ringKrullDim R :=
++    le_iSup (α := WithBot (WithTop ℕ)) (f := fun x : LTSeries _ ↦ x.length) x
++  rw [dim0] at this
++  norm_num at this
++
++lemma _root_.Ideal.IsPrime.isMinimal_of_dim_zero
++    {I : Ideal R} (h : I.IsPrime) (dim0 : ringKrullDim R = 0) :
++    I ∈ minimalPrimes R := by
++  obtain ⟨p, hp, le⟩ := Ideal.exists_minimalPrimes_le (I := ⊥) (J := I) bot_le
++  by_cases hIp : I = p
++  · subst hIp; exact hp
++  let x : LTSeries (PrimeSpectrum R) :=
++  { length := 1
++    toFun := ![⟨p, hp.1.1⟩, ⟨I, h⟩]
++    step := by
++      intro i
++      fin_cases i
++      simp only [Fin.zero_eta, Fin.castSucc_zero, Matrix.cons_val_zero, Fin.succ_zero_eq_one,
++        Matrix.cons_val_one, Matrix.head_cons, ← PrimeSpectrum.asIdeal_lt_asIdeal]
++      refine ⟨le, ?_⟩
++      contrapose! hIp
++      exact le_antisymm hIp le }
++  have : 1 ≤ ringKrullDim R :=
++    le_iSup (α := WithBot (WithTop ℕ)) (f := fun x : LTSeries _ ↦ x.length) x
++  rw [dim0] at this
++  norm_num at this
++
++lemma Ideal.eq_of_le (p q : Ideal R) [hp : p.IsPrime] [hq : q.IsPrime] (hpq : p ≤ q)
++    (dim_0 : ringKrullDim R = 0) : p = q :=
++  hp.isMaximal_of_dim_zero dim_0 |>.eq_of_le hq.1 hpq
++
++lemma zero_dimensional_of_isMaximal_eq_mem_minimalPrimes [Nontrivial R]
++    (h : Ideal.IsMaximal (α := R) = (· ∈ minimalPrimes R)) : ringKrullDim R = 0 :=
++  le_antisymm
++    (iSup_le fun x ↦ by
++      by_contra! rid
++      replace rid : 0 < x.length := by
++        norm_num at rid; exact rid
++      obtain ⟨y, hy1, hy2⟩ := Ideal.exists_le_maximal (x 0).asIdeal (x 0).IsPrime.1
++      have hy0 := hy1
++      rw [h] at hy1
++      have x_0_eq := le_antisymm (hy1.2 ⟨(x 0).IsPrime, bot_le⟩ hy2) hy2
++      have ineq1 : (x 0) < (x 1) := by
++        convert x.step ⟨0, rid⟩ using 1
++        congr
++        ext
++        simp only [Fin.val_one', Fin.succ_mk, zero_add, Nat.mod_succ_eq_iff_lt]
++        linarith
++      replace ineq1 : (x 0).asIdeal < (x 1).asIdeal := ineq1
++      rw [← x_0_eq, hy0.eq_of_le (x 1).IsPrime.1 ineq1.1] at ineq1
++      exact lt_irrefl _ ineq1) krullDim.nonneg_of_Nonempty
++
++end dimension_0
++
++section artinian_and_noetherian
++
++variable (R : Type _) [CommRing R] [Nontrivial R]
++
++lemma eq_zero_of_isArtinianRing [IsArtinianRing R] : ringKrullDim R = 0 := by
++  rw [ringKrullDim, krullDim.eq_iSup_height]
++  suffices ∀ (a : PrimeSpectrum R), height (PrimeSpectrum R) a = 0 by
++    simp_rw [this]; rw [iSup_const]
++  · intro p
++    refine le_antisymm (iSup_le fun x ↦ ?_) krullDim.nonneg_of_Nonempty
++    erw [WithBot.coe_le_coe, WithTop.coe_le_coe]
++    by_contra! r
++    have : x 0 < x 1 := by
++      let hx := x.step ⟨0, r⟩
++      rw [show (Fin.castSucc { val := 0, isLt := r }) = 0 by exact rfl,
++        show (Fin.succ { val := 0, isLt := r }) = 1 by
++        rw [show (Fin.succ { val := 0, isLt := r }) = 0 + 1 by
++        exact Fin.ext $ Eq.symm (Fin.val_add_one_of_lt r)];
++        exact Fin.zero_add 1] at hx
++      exact hx
++    haveI H0 : (x 0).1.asIdeal.IsMaximal := inferInstance
++    exact ne_of_lt this (show x 0 = x 1 by
++      rw [Subtype.ext_iff_val, PrimeSpectrum.ext_iff];
++      exact H0.eq_of_le (x 1).1.IsPrime.1 (le_of_lt this))
++
++variable {R} in
++/--
++A noetherian ring of dimension `0` has finitely many prime ideals.
++-/
++noncomputable def _root_.PrimeSpectrum.finTypeOfNoetherian
++    [IsNoetherianRing R] (h : ringKrullDim R = 0) :
++    Fintype (PrimeSpectrum R) :=
++  letI fin1 : Fintype (minimalPrimes R) := @Fintype.ofFinite _ <|
++    Set.finite_coe_iff.mpr <| minimalPrimes.finite_of_isNoetherianRing R
++  Fintype.ofInjective
++    (fun p ↦ ⟨p.asIdeal, p.IsPrime.isMinimal_of_dim_zero h⟩ : PrimeSpectrum R → minimalPrimes R)
++    (fun _ _ H ↦ PrimeSpectrum.ext _ _ <| Subtype.ext_iff.mp H)
++
++end artinian_and_noetherian
++
++section PID
++
++variable (R : Type _) [CommRing R] [IsPrincipalIdealRing R] [IsDomain R] (hR : ¬ IsField R)
++
++/--
++`0 < 𝓂` is a series of prime ideal in a PID.
++-/
++noncomputable def _root_.LTSeries.ofPID : LTSeries (PrimeSpectrum R) where
++  length := 1
++  toFun :=
++    ![⟨⊥, Ideal.bot_prime⟩,
++      ⟨(Ideal.exists_maximal R).choose, (Ideal.exists_maximal R).choose_spec.isPrime⟩]
++  step := by
++   intro i
++   fin_cases i
++   rw [show ⟨⊥, _⟩ = (⊥ : PrimeSpectrum R) by rfl]
++   exact @Ideal.bot_lt_of_maximal R _ _ (Ideal.exists_maximal R).choose
++     (Ideal.exists_maximal R).choose_spec hR
++
++lemma _root_.LTSeries.ofPID_isLongest (x : LTSeries (PrimeSpectrum R)) : x.length ≤ 1 := by
++  by_contra! rid
++  have m := LTSeries.strictMono x
++  rcases x with ⟨l, f, s⟩
++  let a := Submodule.IsPrincipal.generator (f 1).asIdeal
++  let b := Submodule.IsPrincipal.generator (f 2).asIdeal
++  have hf1 : (f 1).asIdeal ≠ ⊥ := fun h ↦ by
++    have : (f 0).asIdeal < (f 1).asIdeal := by
++      simpa only [show 0 = Fin.castSucc ⟨0, Nat.lt_of_succ_lt rid⟩ by rfl, show 1 = Fin.succ
++        ⟨0, Nat.lt_of_succ_lt rid⟩ from Fin.ext <| Nat.mod_eq_of_lt <| by linarith] using
++        s ⟨0, Nat.lt_of_succ_lt rid⟩
++    rw [h] at this
++    exact (not_le_of_lt this bot_le).elim
++  have hf12 : (f 1).asIdeal < (f 2).asIdeal := by
++    simpa only [show 1 = Fin.castSucc ⟨1, rid⟩ from Fin.ext <| Nat.mod_eq_of_lt <| by linarith,
++      show 2 = Fin.succ ⟨1, rid⟩ from Fin.ext <| Nat.mod_eq_of_lt <| by linarith] using
++      s ⟨1, rid⟩
++  have lt1 : Ideal.span {a} < Ideal.span {b} := by
++    rw [Ideal.span_singleton_generator, Ideal.span_singleton_generator]
++    exact hf12
++  rw [Ideal.span_singleton_lt_span_singleton] at lt1
++  rcases lt1 with ⟨h, ⟨r, hr1, hr2⟩⟩
++  have ha : Prime a := Submodule.IsPrincipal.prime_generator_of_isPrime (f 1).asIdeal hf1
++  have hb : Prime b := Submodule.IsPrincipal.prime_generator_of_isPrime (f 2).asIdeal $
++    Iff.mp bot_lt_iff_ne_bot (lt_trans (Ne.bot_lt hf1) hf12)
++  obtain ⟨x, hx⟩ := (hb.dvd_prime_iff_associated ha).mp ⟨r, hr2⟩
++  rw [← hx] at hr2
++  rw [← mul_left_cancel₀ h hr2] at hr1
++  exact (hr1 x.isUnit).elim
++
++/--
++Any PID that is not a field is finite dimensional with dimension 1.
++-/
++lemma PID_finiteDimensional (R : Type _) [CommRing R] [IsPrincipalIdealRing R]
++    [IsDomain R] (hR : ¬ IsField R) :
++    FiniteDimensionalOrder (PrimeSpectrum R) where
++  exists_longest_relSeries :=
++    ⟨LTSeries.ofPID R hR, LTSeries.ofPID_isLongest R⟩
++
++lemma PID_eq_one_of_not_isField (R : Type _) [CommRing R] [IsPrincipalIdealRing R] [IsDomain R]
++    (hR : ¬ IsField R) : ringKrullDim R = 1 := by
++  rw [ringKrullDim, @krullDim.eq_len_of_finiteDimensionalType _ _ (PID_finiteDimensional _ hR)]
++  have := PID_finiteDimensional R hR
++  simp only [Nat.cast_eq_one]
++  exact Eq.symm <| LTSeries.longestOf_len_unique (α := (PrimeSpectrum R))
++    (LTSeries.ofPID R hR) <| LTSeries.ofPID_isLongest R
++
++end PID
++
++/--
++https://stacks.math.columbia.edu/tag/00KG
++-/
++lemma eq_iSup_height_maximal_ideals (R : Type _) [CommRing R] : ringKrullDim R =
++    ⨆ (p : PrimeSpectrum R) (_ : p.asIdeal.IsMaximal), height (PrimeSpectrum R) p := by
++  refine' krullDim.eq_iSup_height.trans $ le_antisymm ?_ ?_
++  · exact iSup_le $ fun p ↦ by
++      rcases (p.asIdeal.exists_le_maximal p.IsPrime.1) with ⟨q, ⟨h1, h2⟩⟩
++      refine' le_trans ?_ (le_sSup ⟨⟨q, Ideal.IsMaximal.isPrime h1⟩, iSup_pos h1⟩)
++      exact krullDim.height_mono h2
++  · rw [show (⨆ (a : PrimeSpectrum R), height (PrimeSpectrum R) a) = ⨆ (a : PrimeSpectrum R)
++      (_ : true), height (PrimeSpectrum R) a by simp only [iSup_pos]]
++    exact iSup_le_iSup_of_subset $ fun _ _ ↦ rfl
++
++/-
++Here we aim to show that for any prime ideal `𝔭` of a commutative ring `R`, the
++height of `𝔭` equals the Krull dimension of `Localization.AtPrime 𝔭.asIdeal`.
++-/
++section aboutHeightAndLocalization
++
++variable {R : Type _} [CommRing R] (𝔭 : PrimeSpectrum R)
++
++/--
++The height of `𝔭` is equal to the Krull dimension of `localization.at_prime 𝔭.as_ideal`.
++-/
++theorem primeIdealHeight_eq_ringKrullDim_of_Localization :
++    height (PrimeSpectrum R) 𝔭 = ringKrullDim (Localization.AtPrime 𝔭.asIdeal) :=
++  let e := (IsLocalization.orderIsoOfPrime (𝔭.asIdeal.primeCompl)
++      (Localization.AtPrime 𝔭.asIdeal))
++  krullDim.eq_of_orderIso
++  { toFun := fun I ↦ let J := e.symm ⟨I.1.1, I.1.2, by
++        rw [Set.disjoint_iff_inter_eq_empty, Set.eq_empty_iff_forall_not_mem]
++        rintro r ⟨h1, h2⟩
++        exact h1 $ I.2 h2⟩
++      ⟨J.1, J.2⟩
++    invFun := fun J ↦ let I := e ⟨J.1, J.2⟩
++      ⟨⟨I.1, I.2.1⟩, fun r (hr : r ∈ I.1) ↦ not_not.mp $ Set.disjoint_right.mp I.2.2 hr⟩
++    left_inv := fun I ↦ by simp only [Subtype.coe_eta, OrderIso.apply_symm_apply]
++    right_inv := fun J ↦ by simp only [Subtype.coe_eta, OrderIso.symm_apply_apply]
++    map_rel_iff' := fun {I₁ I₂} ↦ by
++      convert e.symm.map_rel_iff (a := ⟨I₁.1.1, I₁.1.2, ?_⟩) (b := ⟨I₂.1.1, I₂.1.2, ?_⟩) using 1 <;>
++      rw [Set.disjoint_iff_inter_eq_empty, Set.eq_empty_iff_forall_not_mem] <;>
++      rintro r ⟨h1, h2⟩
++      · exact h1 $ I₁.2 h2
++      · exact h1 $ I₂.2 h2 }
++
++end aboutHeightAndLocalization
++
++end ringKrullDim
+diff --git a/Mathlib/RingTheory/Noetherian.lean b/Mathlib/RingTheory/Noetherian.lean
+index 7efc34d64c4e4a..e74ca1351639a7 100644
+--- a/Mathlib/RingTheory/Noetherian.lean
++++ b/Mathlib/RingTheory/Noetherian.lean
+@@ -6,6 +6,8 @@ Authors: Mario Carneiro, Kevin Buzzard
+ import Mathlib.Order.Filter.EventuallyConst
+ import Mathlib.RingTheory.Finiteness
+ import Mathlib.RingTheory.Nilpotent.Lemmas
++import Mathlib.RingTheory.Localization.Ideal
++import Mathlib.RingTheory.Ideal.Pi
+ 
+ #align_import ring_theory.noetherian from "leanprover-community/mathlib"@"210657c4ea4a4a7b234392f70a3a2a83346dfa90"
+ 
+@@ -626,3 +628,25 @@ theorem IsNoetherianRing.isNilpotent_nilradical (R : Type*) [CommRing R] [IsNoet
+   obtain ⟨n, hn⟩ := Ideal.exists_radical_pow_le_of_fg (⊥ : Ideal R) (IsNoetherian.noetherian _)
+   exact ⟨n, eq_bot_iff.mpr hn⟩
+ #align is_noetherian_ring.is_nilpotent_nilradical IsNoetherianRing.isNilpotent_nilradical
++
++lemma IsNoetherianRing.Pi {ι : Type*} [Fintype ι] (f : ι → Type*)
++    [(i : ι) → CommRing (f i)] [noetherian : (i : ι) → IsNoetherianRing (f i)] :
++    IsNoetherianRing ((i : ι) → f i) := by
++  classical
++  simp_rw [isNoetherianRing_iff_ideal_fg] at noetherian ⊢
++  intro I
++  apply Ideal.Pi_fg_of_unPi_fg
++  intro i
++  exact noetherian i _
++
++lemma IsNoetherianRing.Localization
++    {R : Type*} [CommRing R] [noeth : IsNoetherianRing R] (s : Submonoid R)
++    (S : Type*) [CommRing S] [Algebra R S] [IsLocalization s S] :
++    IsNoetherianRing S := by
++  change IsNoetherian _ _ at noeth ⊢
++  rw [← monotone_stabilizes_iff_noetherian] at noeth ⊢
++  intro f
++  obtain ⟨n, hn⟩ := noeth <| OrderHom.comp (IsLocalization.orderEmbedding s S) f
++  refine ⟨n, fun m hm ↦ ?_⟩
++  specialize hn m hm
++  simpa using hn
+diff --git a/Mathlib/RingTheory/SimpleModule.lean b/Mathlib/RingTheory/SimpleModule.lean
+index 45c769eb273c6e..76147f1e909380 100644
+--- a/Mathlib/RingTheory/SimpleModule.lean
++++ b/Mathlib/RingTheory/SimpleModule.lean
+@@ -137,6 +137,43 @@ theorem ker_toSpanSingleton_isMaximal {m : M} (hm : m ≠ 0) :
+   rw [Ideal.isMaximal_def, ← isSimpleModule_iff_isCoatom]
+   exact congr (quotKerEquivOfSurjective _ <| toSpanSingleton_surjective R hm)
+ 
++/-- if `X` is isomorphic to a submodule of a simple module, then either `X` is trivial or it is that
++  simple module-/
++noncomputable def equiv_punit_sum_equiv_of_equiv_submodule
++    {m : Type*} [AddCommGroup m] [Module R m] [hm : IsSimpleModule R m]
++    (X : Type*) [AddCommGroup X] [Module R X] (x : Submodule R m)
++    (e : X ≃ₗ[R] x) : (X ≃ₗ[R] (PUnit : Type*)) ⊕ (X ≃ₗ[R] m) := by
++  classical
++  refine Or.by_cases (hm.2 x) (λ EQ ↦ Sum.inl {
++    toFun := λ _ ↦ PUnit.unit
++    map_add' := λ _ _ ↦ rfl
++    map_smul' := λ _ _ ↦ rfl
++    invFun := λ _ ↦ 0
++    left_inv := ?_
++    right_inv := λ _ ↦ rfl
++  }) $ λ EQ ↦ Sum.inr {
++    toFun := Subtype.val ∘ e
++    map_add' := ?_
++    map_smul' := ?_
++    invFun := e.symm ∘ λ x ↦ ⟨x, EQ.symm ▸ ⟨⟩⟩
++    left_inv := ?_
++    right_inv := ?_
++  }
++  · subst EQ
++    exact λ _ ↦ Subsingleton.elim (h := Equiv.subsingleton e.toEquiv) _ _
++  all_goals
++  · intro; aesop
++
++/-- if `X` is isomorphic to a submodule of a simple module, then either `X` is trivial or it is that
++  simple module, a version of `Prop`-/
++lemma equiv_punit_sum_equiv_of_equiv_submodule'
++    {m : Type*} [AddCommGroup m] [Module R m] [hm : IsSimpleModule R m]
++    (X : Type*) [AddCommGroup X] [Module R X] (x : Submodule R m)
++    (e : X ≃ₗ[R] x) : (Nonempty $ X ≃ₗ[R] (PUnit : Type*)) ∨ (Nonempty $ X ≃ₗ[R] m) := by
++  classical
++  exact (equiv_punit_sum_equiv_of_equiv_submodule R X x e).elim (Or.inl ∘ Nonempty.intro)
++    (Or.inr ∘ Nonempty.intro)
++
+ end IsSimpleModule
+ 
+ open IsSimpleModule in
+diff --git a/Mathlib/Topology/KrullDimension.lean b/Mathlib/Topology/KrullDimension.lean
+new file mode 100644
+index 00000000000000..c7a53168cb4417
+--- /dev/null
++++ b/Mathlib/Topology/KrullDimension.lean
+@@ -0,0 +1,24 @@
++/-
++Copyright (c) 2023 Jujian Zhang. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: Jujian Zhang, Fangming Li
++-/
++
++import Mathlib.Topology.Irreducible
++import Mathlib.Order.KrullDimension
++
++/-!
++# Krull dimension of a topological space
++
++The Krull dimension of a topological space is the order theoretic Krull dimension applied to the
++collection of all its subsets that are closed and irreducible. Unfolding this definition, it is
++the length of longest series of closed irreducible subsets ordered by inclusion.
++-/
++
++/--
++The Krull dimension of a topological space is the supremum of length of chains of
++closed irreducible sets.
++-/
++noncomputable def topologicalKrullDim (T : Type _) [TopologicalSpace T] :
++  WithBot (WithTop ℕ) :=
++krullDim { s : Set T | IsClosed s ∧ IsIrreducible s }
+diff --git a/Mathlib/Topology/Sheaves/SheafCondition/EqualizerProducts.lean b/Mathlib/Topology/Sheaves/SheafCondition/EqualizerProducts.lean
+index dd194bd89da6c0..0352c29a8ce80e 100644
+--- a/Mathlib/Topology/Sheaves/SheafCondition/EqualizerProducts.lean
++++ b/Mathlib/Topology/Sheaves/SheafCondition/EqualizerProducts.lean
+@@ -543,4 +543,16 @@ set_option linter.uppercaseLean3 false in
+ 
+ end Presheaf
+ 
++open Presheaf.SheafConditionEqualizerProducts in
++lemma Sheaf.sections_on_disjoint_opens_iso_product (F : Sheaf.{v', v, u} C X)
++    {ι : Type v'} (U : ι → Opens X) (hU : ∀ i j, i ≠ j → U i ⊓ U j = ⊥) :
++    Nonempty <| F.presheaf.obj (op <| iSup U) ≅ ∏ fun i : ι ↦ F.presheaf.obj (op <| U i) := by
++  refine (F.presheaf.isSheaf_iff_isSheafEqualizerProducts |>.mp F.2 U).map
++    fun (H : IsLimit <| Fork.ofι _ _) ↦ @CategoryTheory.asIso (f := _) <|
++      Limits.isIso_limit_cone_parallelPair_of_eq ?_ H
++  delta leftRes rightRes; congr; ext ⟨i, j⟩
++  by_cases eq1 : i = j
++  · subst eq1; rfl
++  · exact (F.isTerminalOfEqEmpty (hU _ _ eq1)).hom_ext _ _
++
+ end TopCat
