@@ -434,3 +434,44 @@ open `V ⊆ interior T` is open in `T` (homeomorphism `e`) and contained in `int
 (needs `Φ t (interior H) ⊆ interior H` and `e '' interior T = interior H`), hence open in
 `M`. These two interior/boundary matching hypotheses must be added to the conjugation
 contract; they hold for the actual geometric tube data.
+
+## 14. Addendum 8 (round 8): interior preservation
+
+Commit **`6f716f99`** adds
+
+```lean
+def LashofTubeAssembly.InteriorMatching
+    {M} [TopologicalSpace M] {k} {T : Set M} (e : T ≃ₜ ↥(HalfSpace k)) : Prop :=
+  ∀ y : T, (y : M) ∈ interior T ↔ ((e y : ↥(HalfSpace k)) : ℝ × ℝ^k).1 > 0
+
+lemma LashofTubeAssembly.tubePush_mapsTo_interior
+    ... (hint : InteriorMatching e) (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1) (t) :
+    MapsTo (tubePush e Φ hΦmap t) (interior T) (interior T)
+```
+
+This is the interior/boundary matching hypothesis in the form the open-embedding proof needs,
+and the first half of that proof: the conjugated push preserves the interior.
+
+Verification: official Lean 4.35.0, exit 0; **86** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256 `aa58f3aa4d22165784b770202a4e71eecf70511f30c08c59f0438ea98b34e32c`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101535Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining conjugation step: the open embedding.** The proof splits into two halves.
+
+1. *Interior open-map.* For `S = U ∩ interior T` (open, contained in `T`), show
+   `F '' S` is open in `M`. Three layers:
+   (a) `e '' S` is open in `H` (`e` is a homeomorphism) and contained in `interior H`
+       (by `InteriorMatching`), so its ambient coercion is open;
+   (b) `Φ t '' (e '' S)` is ambient-open (`hΦemb t`) and contained in `interior H`
+       (`hΦint`), hence open in `H`;
+   (c) applying `e.symm` gives a set open in `T` and contained in `interior T`, hence
+       ambient-open.
+2. *Pointwise frontier/outside.* For `x ∉ interior T`, the map is the identity on a
+   neighbourhood: if `x ∉ T` this is `Tᶜ` (open, `T` closed); if `x ∈ frontier T`, use
+   `hfixfront` (so `e x ∈ {p.1 < 1/2}`), continuity of `e` and `hΦfix` to get an open
+   `W ∋ x` with `F = id` on `W` (the same pullback-of-the-fixed-region argument as in
+   `tubePush_continuous`).
+Then `IsOpenMap F` follows by the pointwise criterion, and `IsOpenEmbedding` from
+`IsOpenEmbedding.of_continuous_injective_isOpenMap` with `tubePush_continuous` and
+`tubePush_injective`.
