@@ -1,5 +1,14 @@
 # Lashof p306 comparison lifting: source-checked contract
 
+Implementation update, 2026-10-19: `GeneralComparison.lean` now proves the §2
+conclusion for arbitrary original parameter simplicial sets, using internal hom
+and the exact point comparison. Its actual official Lean 4.35 build is
+`build-general/run-06.json` (exit 0; terminal transitive axioms only the standard
+three). The source-check and proposed mapping-path route below are retained as
+historical provenance; the implemented proof uses the groupoid route followed by
+internal hom instead. The concrete regular/formal germ application in §5 remains
+unproved by this abstract theorem.
+
 2026-10-19. Read-only primary-source check; no Lean build or new mathematical axiom. Only this Markdown file is written. The lemma below remains a proof target, not an accepted implementation.
 
 ## 1. Primary page, context, and the actual printing error
