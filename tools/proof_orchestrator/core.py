@@ -336,6 +336,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                         t['next_step']=answer.get('next_step',t['next_step']);continue
                     sha=answer.get('candidate_sha','');base=answer.get('base_sha','')
                     if not SHA.fullmatch(sha) or not SHA.fullmatch(base): raise ValueError('Missing exact committed proof SHA')
+                    if base!=j['start_head']: raise ValueError('Submission base differs from the scheduler-owned starting commit')
                     if git(j['cwd'],'rev-parse',sha)!=sha: raise ValueError('Unknown candidate')
                     t['candidate_sha']=sha;t['base_sha']=base
                     t['sources']=[p for p in git(j['cwd'],'diff','--name-only',base,sha,'--').splitlines() if p.endswith('.lean')]

@@ -82,6 +82,8 @@ def main():
                 job={'id':jid,'task':t['id'],'kind':kind,'agent':'claude','cwd':str(w),'out':str(out),
                      'candidate_sha':t.get('candidate_sha'),'created':now(),'deadline':time.time()+e.cfg['worker_timeout_seconds'],
                      'transport':'desktop-pull','lease_token':uuid.uuid4().hex}
+                from proof_orchestrator.core import git
+                job['start_head']=git(w,'rev-parse','HEAD')
                 atomic(out/'job.json',job);(out/'prompt.txt').write_text(e.prompt(t,kind,'claude'))
                 e.state['jobs'][jid]=job
                 day=now()[:10];d=e.state['daily_calls'].setdefault(day,{});d['claude']=d.get('claude',0)+1
