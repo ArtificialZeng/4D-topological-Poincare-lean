@@ -88,9 +88,10 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   The germ equality `germ ((Gdef …).reparam atZero) = germ F` is **also DONE** (receipt
   `DS-027-GERM0`) via `germ_eq_iff` and the symmetry of `UniformlyAgree`.  The packet's
   orientation is the same statement;
-* relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
-  ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
-  `totalInclusion` witness.  The tools are drafted: `Lmap_eq_of_mem_open` (the total-space map is
+* relative: **DONE** — `Gdef_relative_agree` (receipt `DS-027-RELATIVE`, 3 declarations) proves
+  `UniformlyAgree (restrictRepresentative hAX (Gdef …)) ((restrictRepresentative hAX F).reparam
+  forgetTime)` with the single spatial witness `U ⊓ O` and the open source `S` (both coordinates in
+  `O` and membership in the pulled-back actual sources).  The tools are drafted: `Lmap_eq_of_mem_open` (the total-space map is
   the identity when both physical coordinates lie in the fixed open set `O`) and `forgetTime :
   C(P × I, P)`.  The remaining clause comparison needs
   `parameterTotal forgetTime F.domain z = Lmap … z` on the `O`-region (both have the same spatial
