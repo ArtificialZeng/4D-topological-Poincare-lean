@@ -1,0 +1,41 @@
+# DS-010 progress: claim + first compiled core (single-vertex complex)
+
+**Claimed scope**: `research/git_deepseek/DS-010-finite-point-cell/` only (contract
+`coord/tasks/DS-010-FINITE-POINT-CELL.md`, integration `f7ae0ee9`/`DS-010-FINITE-POINT-CELL.md`;
+readiness handoff `DS-010-ready-for-desktop.md`).  Source preserved; DS-009 untouched.
+
+## Compiled (official Lean 4.35, contract bank `fresh_gate_02/objects`)
+
+`FinitePointCell.lean`, receipt `coord/milestones/DS-010-CORE/20261018T162024Z/`
+(`AUTHOR_KERNEL_PASS_PENDING_PEER`, **9 owned declarations**, standard three axioms):
+
+| declaration | content |
+|---|---|
+| `stdVertex` | the abstract 1-point complex on `Fin 1` (nonempty subsets) |
+| `vertexMap` | its image at a single vertex `v : E4` |
+| `vertexMap_union` | `⋃ s ∈ (vertexMap v).faces, ↑s = {v}` |
+| `singleVertexComplex` | the **0-dimensional simplicial complex at `v`** via `ofAffineIndependent` |
+
+This was the first blocking obligation: DS-005 needs a finite complex whose image contains the
+new point; the 0-simplex at the point is exactly it.  The `space` lemma
+(`(singleVertexComplex v).space = {v}`) is the immediate next step (the face `{v}` has convex hull
+`{v}`); it is deliberately **not** stated in this commit so the source stays strictly compiled.
+
+## Plan (from the contract and the consumer review)
+
+1. `singleVertexComplex_space`; `faces_finite`; `card ≤ 2`.
+2. `chartCellAt (x : M)`: an open embedding `E4 → M` through `x` (the chart at `x` composed with a
+   small ball parametrisation; this is the base cell of the induction).
+3. **Singleton-target induction via DS-005**: for `S : Finset M`, repeatedly add one point `s`:
+   apply `exists_contractible_cell_engulfing_retaining_compact` with the current cell `u`, the
+   current finite set as `B` (compact, fixed), `j` = the chart at `s`, and `K` = the 0-simplex at
+   `j⁻¹ s`; the conclusion `{s} ⊆ H '' range u` gives the new cell `H ∘ u`, retaining the old
+   points.
+4. **Bounded coordinate-ball shrink**: from the final cell `u` and finite `A ⊆ range u`, take
+   `R > ‖u⁻¹ x‖` for all `x ∈ A`, and use `u ∘ (ball parametrisation)`; its closure is inside the
+   compact `u '' closedBall 0 R`.
+5. Terminal theorem `exists_precompact_open_cell_containing_finite` + the calibration
+   (`M = E4`, `a = 0`, `S = {2e₀}`, `2e₀ ≠ 0`).
+
+No acceptance claim; the terminal theorem is not yet proved.  Next commits continue the plan in
+order.
