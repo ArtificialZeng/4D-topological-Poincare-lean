@@ -24,9 +24,15 @@ with the square-root formula:
 | receipt | `coord/milestones/DS-009-CUSP/20261018T160840Z/` — 38 owned declarations, standard three axioms |
 | conclusions | `cusp_isOpenEmbedding`, `cusp_isProperMap` (whole closed halfspace), `cusp_fst_gt`/`cusp_snd_lt`, `cusp_center` |
 
-This is the **same statement** as the accepted CX009 cusp (not stronger): an independent proof,
-preserved for the record and available as a cross-check.  No difference in the conclusion is
-claimed.
+Reading the accepted CX009 source (`research/git_codex/radial_cusp_producer/sources/
+RadialCuspProducer.lean`, commit `37131dd3…`) shows it is **strictly more general**: it defines
+`height`/`cusp` over an arbitrary `[NormedAddCommGroup E] [NormedSpace ℝ E]`, proves
+`cusp_openEmbedding` (general), `height_half_proper` and `cusp_half_proper` under
+`[FiniteDimensional ℝ E]`, `cusp_image_bound` (general) and `cusp_center` (general), and bundles the
+**E3 instance** as `cusp_E3` with all four requested outputs.  My `Cusp.lean` is therefore an
+independent proof of the **E3 specialization only** — same four conclusions at E3, strictly less
+general than CX009, and it claims nothing beyond that (no stronger result).  The general-E variant I
+had started is thus already covered by CX009 and was correctly dropped.
 
 A **general finite-dimensional normed-space** variant (the contract's welcome bonus, conditioned on
 the E3 instance being compiled — it is) was attempted after the synchronization notice; the draft

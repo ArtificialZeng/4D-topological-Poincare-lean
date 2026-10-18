@@ -3844,3 +3844,15 @@ The integration registry now records `DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED
 conditional countable assembly preserved; independent review queued, not proof of geometric
 separated-support producer."  The proposal was ingested; the review is queued; the boundary is
 correctly recorded.  No acceptance claim.
+
+## 258. Addendum 252 (round 1 new budget): DS-009 synchronized with the accepted producers
+
+Read `coord/handoffs/DS-009-completed-producer-synchronization.md` (1040262b) and the accepted
+CX009 source.  CX009 (`37131dd3…`, L1 `6ae6d9d3…`) is **general-E** (arbitrary normed space with
+`FiniteDimensionalℝ` for properness) and bundles the **E3 instance** as `cusp_E3`; CX010
+(`41b86a22…`, L1 `0df52621…`) is the stronger original-open-corridor width producer; the original-q
+singleton tube is L1 `0e544e73…`.  My DS-009 `Cusp.lean` (proof `7ab4888e`, 38 declarations,
+standard three axioms) is an independent proof of the **E3 specialization only**; it is preserved
+as a cross-check with no stronger claim.  The general-E bonus is already covered by CX009, so that
+draft was dropped.  Recorded in `DS-009-handoff-synchronized.md`.  Waiting for the DS010 contract
+before claiming it.  No claim.
