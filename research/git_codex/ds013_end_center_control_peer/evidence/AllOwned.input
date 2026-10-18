@@ -1,0 +1,51 @@
+import EndCenterControl
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  if env.header.moduleNames[idx]! == `EndCenterControl then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if env.header.moduleNames[i.toNat]! == `EndCenterControl then indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Stored/indexed ownership mismatch"
+ liftIO <| IO.println s!"COVERAGE	{stored.size}	{indexed.size}"
+open Set Metric Topology DSEndCenterControl
+#check isCompact_complement_image_ball
+#check finite_bad_centers
+#check exists_lift_coordinates
+#check calibration_two_centers
+#check calibration_empty_index
+#print axioms exists_lift_coordinates
+#print axioms calibration_two_centers
+example {M ι : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+ (u : E4 → M) (hu : Topology.IsOpenEmbedding u)
+ (f : ι → ({u 0}ᶜ : Set M))
+ (hf : LocallyFinite (fun i => ({f i} : Set ({u 0}ᶜ : Set M))))
+ (r : ℝ) (hr : 0 < r) : {i : ι | (f i : M) ∉ u '' ball 0 r}.Finite :=
+ finite_bad_centers u hu f hf r hr
+example {M ι : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+ (u : E4 → M) (hu : Topology.IsOpenEmbedding u)
+ (f : ι → ({u 0}ᶜ : Set M)) (hi : Function.Injective f)
+ (hf : LocallyFinite (fun i => ({f i} : Set ({u 0}ᶜ : Set M))))
+ (R : ℝ) (hR : 0 < R) (hb : ∀ i, (f i : M) ∈ u '' ball 0 R) :
+ ∃ q : ι → ({0}ᶜ : Set E4),
+   (∀ i, punctureMap u hu (q i) = f i) ∧ Function.Injective q ∧
+   LocallyFinite (fun i => ({q i} : Set ({0}ᶜ : Set E4))) ∧
+   (∀ i, ‖(q i : E4)‖ < R) ∧
+   (∀ ε : ℝ, 0 < ε → {i : ι | ε ≤ ‖(q i : E4)‖}.Finite) :=
+ exists_lift_coordinates u hu f hi hf R hR hb
