@@ -1,13 +1,14 @@
-# DS-026 — same original shell ambient isotopy
+# DS026 — same original shell ambient isotopy
 
-Owner: DeepSeek; worktree /Users/zeng/Lean4D-worktrees/deepseek, agent/deepseek.
-Status: READY, root-approved bounded original-input contract; author ACK pending.
-Exact Lean target: topCellShellIsotopy E :
-LashofTopCellShellIsotopyContract.TopCellShellIsotopyContract E.
-Definition, checked proposition, concrete environment, source citations,
-consumer, minimal read/write scopes and delivery criteria are in
-coord/dispatch/deepseek-top-cell-isotopy/BRIEF.md and Spec.lean.
-Dependency: author-compiled DS025 at 71be4ba9; no routine repeated review wait.
-Proof commit: null. Compile: proposition-only exit0, unused-binder warnings.
-Axiom audit: no proof yet. Next: retain current WIP, ACK, then bounded proof.
-Milestone acceptance and original Poincare closure are not claimed.
+Owner DeepSeek, agent/deepseek. Status SUBMITTED / HANDED_OFF.
+Exact terminal: topCellShellIsotopy E : TopCellShellIsotopyContract E,
+with original input definition in coord/dispatch/deepseek-top-cell-isotopy/Spec.lean.
+Mathematical source and consumer: same packet BRIEF.md and NEXT-CANDIDATE.md.
+Proof 3992e49fc021ae41118aa6b04dcaf3d3a79de47c; self-contained import repair
+fedd5d67, fresh-build environment c025c70d. Author official435 compilation and
+terminal standard-three axiom receipts supplied. Scoped milestone review is
+being completed; Contract still needs import Spec renamed to its committed
+TopCellShellIsotopySpec module and the envelope repinned to that exact commit.
+No mathematical reproof is requested. Next development task DS027 is assigned;
+this packaging/review boundary must not cause repeated shell/isotopy work.
+Original Poincare formalization is not claimed.
