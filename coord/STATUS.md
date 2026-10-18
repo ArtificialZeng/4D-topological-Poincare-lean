@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T12:15:19.836213+00:00
+Updated: 2026-10-18T12:17:23.324038+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -124,7 +124,7 @@ External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual 
 External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
 External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative-level formal disk contraction author + independent Codex peer PASS; no mapping-space equivalence, reciprocal acceptance or mathematics integration asserted.
 External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
-External reservation DS-003-DISJOINT-CORRIDORS: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
+External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corridor theorem integrated after independent Codex semantic/kernel verification and another actual integration compilation; ray flatness and normal tubes remain open.
 External reservation DS-002-SEGMENT-REPAIR: AWAITING_HANDOFF — Repair an immutable copied DeepSeek whole-segment draft in Codex worktree after bounded DeepSeek workers terminated; preserve original tree/draft. Joint attribution. No global ray producer credit.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
