@@ -166,3 +166,15 @@ pullback proof, where the target projection is `(leftBase …).1` (a `((P × I) 
 the rebuild's `.val.1` is the same pair — the proof needs the two sides stated in the same
 `(P × I) × W` spelling and closed by `Prod.ext` with the source `pullback_property` equality.  That
 is the last elaboration item before `transportBMR`.
+
+## Round 246 — the transport compiles
+
+`Transport.lean` now compiles as one unit (receipt `DS-028-TRANSPORT`, 13 declarations, standard
+three axioms): the half inclusions `leftInto`/`rightInto`, the base maps `leftBase`/`rightBase`, the
+total rebuild `rebuildTotal` with `continuous_rebuildTotal`, and `totalIntoLeft` (the half family
+total transported to the full family total over the lifted cover, with its pullback proof).
+
+The earlier records of "residuals" in this handoff are superseded by this receipt.  The remaining
+chain is now: `transportBMR` (the eight-field transport of the piece along the parameter
+identification, the `reindexBMR` pattern) → the pasting application → the time-reversal endpoint
+laws → the germ-level terminal.  Totals: **75 audited declarations in five receipts**.
