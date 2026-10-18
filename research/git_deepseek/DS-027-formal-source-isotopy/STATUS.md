@@ -96,7 +96,14 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   `parameterTotal forgetTime F.domain z = Lmap … z` on the `O`-region (both have the same spatial
   base and fibre point there, `parameterTotal` keeps the fibre point by construction); that
   identity, the open witness `S` (both coordinates in `O` and in the two pulled-back sources) and
-  the `totalInclusion` bookkeeping are the remaining steps;
+  the `totalInclusion` bookkeeping are the remaining steps.  The identity is now stated correctly as
+  `Lmap_eq_parameterTotal : Lmap … z = parameterTotal forgetTime F.domain z` (both are P-totals):
+  the values are `((p, Ht t x), (Ht t x, Ht t y))` versus `((p, x), (m, y))` with `m = x` from the
+  pullback property, so on the `O`-region the equality is `hfixO` plus `rebasePoint_val`.  The
+  remaining work is the dependent rewrite (`rw [hx']` fails because the coordinate occurs in the
+  subtype proof), for which the standard fix is to build the equality by `Subtype.ext` and prove
+  the pair equality with the `O`-values substituted **before** the `Subtype` packaging (e.g. via
+  `Prod.ext` on the raw pairs and `dif`-free rewriting), not by rewriting inside the packed term;
 * the actual DS026 instantiation retaining the endpoint shell inclusion.
 
 ## Historical: concrete obstacle reached (round 200)
