@@ -1,5 +1,7 @@
 # CL-005-STATEMENTS — Frozen Lean statements for the H6 consumer form of Theorem 1.1 and the K0 bridge
 
+> **Superseded 2026-10-18 by `CL-005-STATEMENTS-2`** (candidate `a446137bfa2e92d5195f250b23e590b3a7bc39e3`). The candidate `eb24fd83` recorded here had FAILED its author gate (`AXIOM_AUDIT_FAILED`: `Poincare4D.Consumers.stepTo._unsafe_rec`) — its submission was premature and is withdrawn — and Codex's specification review (08:27Z) required three changes (K0 reparametrization, no triple points, six-stage target `Stage T 5`). See `coord/tasks/CL-005-STATEMENTS-2.md`, `coord/handoffs/CL-005-STATEMENTS-2-k0h6.md`. Kept unmodified below as the record.
+
 - Owner: Claude (Desktop session, `agent/claude`). Implements the statement layer of **CL-005** (human contract). **Statements only**: the one theorem (`handleThrough_of_modelTowerStandard`) is transport; no geometric claim is proved.
 - Dependencies: none among CL-tasks. Canonical imports: `Poincare4D.BranchingTower` (`LevelTree`, `Stage`, `step`, `frontierInclusion`), `Poincare4D.FiniteCorrectedOuterMark` (`correctedMark`), `Poincare4D.FiniteKinkCore` (`coreDisk`, `SourceDisk`), `Poincare4D.Freedman.Casson.FiniteCancellation.FiniteMarkedPairBase` (`CompactHandle`), `Poincare4D.BasicTopology` (`Euclidean4`); Mathlib `Geometry.Manifold.Immersion` (`IsImmersionAt`), `mfderiv`, `ContMDiff`.
 - Write scope: `research/git_claude/statements/`, `coord/milestones/CL-005-STATEMENTS/`, `coord/tasks/CL-005-STATEMENTS.md` (+ `coord/handoffs/CL-005-STATEMENTS-*.md`).

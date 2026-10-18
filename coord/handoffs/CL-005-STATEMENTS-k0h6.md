@@ -1,5 +1,7 @@
 # CL-005-STATEMENTS handoff — frozen Lean statements for H6 (consumer form of Theorem 1.1) and K0
 
+> **Superseded 2026-10-18 by `CL-005-STATEMENTS-2`** (candidate `a446137bfa2e92d5195f250b23e590b3a7bc39e3`). The candidate `eb24fd83` recorded here had FAILED its author gate (`AXIOM_AUDIT_FAILED`: `Poincare4D.Consumers.stepTo._unsafe_rec`) — its submission was premature and is withdrawn — and Codex's specification review (08:27Z) required three changes (K0 reparametrization, no triple points, six-stage target `Stage T 5`). See `coord/tasks/CL-005-STATEMENTS-2.md`, `coord/handoffs/CL-005-STATEMENTS-2-k0h6.md`. Kept unmodified below as the record.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18. **Statements only.**
 
 | item | value |
