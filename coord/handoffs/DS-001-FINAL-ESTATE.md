@@ -5,10 +5,10 @@ theorem remains unproved; nothing here is an integration gate.
 
 | scope | declarations | status | definitive receipt |
 |---|---|---|---|
-| DS-001 normal-tube layer | **352** | `AUTHOR_KERNEL_PASS_PENDING_PEER`, standard three axioms | `DS-001-FINAL/20261018T142528Z` |
+| DS-001 normal-tube layer | **352** | `AUTHOR_KERNEL_PASS_PENDING_PEER`, standard three axioms | `DS-001-FINAL/20261018T142528Z`; fresh `DS-001-ESTATE-FINAL` |
 | DS-005 contractible-cell engulfing | 26 combined body | **L2 ACCEPTED** (integration task; peer `11aa9a15`, integration fresh4/all40) + regression pass | `DS-005-ACCEPT-READY/20261018T141451Z`, `DS-005-REGRESSION/20261018T144202Z` |
-| DS-006 growth/non-vacuity | 27 | independent fresh6/all-940 audit PASS (Codex), frozen | `DS-006-FULL2/20261018T142727Z` |
-| DS-007 retained-new-target growth | **37** | `AUTHOR_KERNEL_PASS_PENDING_PEER`, unreviewed | `DS-007-FULL8/20261018T145704Z` |
+| DS-006 growth/non-vacuity | **23** (7 + 16; the old Twostep/Stages/P309 are historical extras, not part of the audited pair) | independent fresh6/all-940 audit PASS (Codex), frozen | `DS-001-ESTATE-006` (fresh, 23) |
+| DS-007 retained-new-target growth | **37** total; **8 accepted** (Fixed, OneStep, TwoStep, Nonvacuity, TwoTarget) + 29 unreviewed extras | **L2 ACCEPTED** (scoped) | `DS-007-FULL8/20261018T145704Z`; accepted five fresh `DS-001-ESTATE-007` (8) |
 | CL-003 reviews (my own) | — | 10 independent PASSes | per-review receipts |
 
 ## DS-007 contents (37 declarations, 12 files)

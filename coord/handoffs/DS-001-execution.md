@@ -3679,3 +3679,10 @@ Per `docs/COLLABORATION.md` rule 5, the DS-001 task handoff now cites the **proo
 `1f1cc671`** and the module's source SHA256 `d14e6631…` explicitly, alongside the receipt
 `DS-001-FINAL/20261018T142528Z` (352 declarations, standard three axioms).  This commit is the
 second handoff commit referring to the actual proof commit, as the protocol requires.
+
+## 235. Addendum 229 (round 229): final estate corrected and freshly verified
+
+Fresh verification of all scopes: DS-001 352 (`DS-001-ESTATE-FINAL`), DS-006 Growth+Nonvac **23**
+(`DS-001-ESTATE-006` — the earlier "27" wrongly included the historical Twostep/Stages extras), and
+the accepted DS-007 five files **8** (`DS-001-ESTATE-007`).  `DS-001-FINAL-ESTATE.md` corrected
+accordingly (DS-007 = 37 total, 8 accepted + 29 unreviewed extras).  No claim.
