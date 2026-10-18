@@ -173,3 +173,25 @@ The model layer is complete (slide + trumpet chart).  The manifold-level pieces 
 (`RayChart`, the transplant of a chart-supported homeomorphism, `extend_one`/`extend_rel`, and the
 countable assembly) are the next engineering layer; they were the subject of the DS-001 handoff and
 are not part of this model-layer deliverable.
+
+## Manifold layer status (round 43)
+
+Started the transplant (conjugating a chart-supported model homeomorphism through the open embedding
+`u`, the `exists_transplant` of the assembly).  The mathematical plan is complete and the local
+structure is the same as DS-010's cell construction:
+
+* `e := hu.toOpenPartialHomeomorph`; `χ := e.symm` on `range u` with
+  `u (χ y) = y` (from `e.right_inv`) and `χ (u z) = z` (from `e.left_inv`);
+* `F y = u (h (χ y))` on `range u`, `y` outside; `G` the same with `h.symm`; `G ∘ F = F ∘ G = id`;
+* continuity: on the open `u '' U` (any open `U ⊇ K`) `F` is the conjugation (continuous), and on
+  the open complement of the compact/closed `u '' K` it is the identity; the two open sets cover `M`,
+  so `ContinuousAt` at every point gives `Continuous F`; symmetric for `G`;
+* `Homeomorph.mk` assembles the result, with `H (u z) = u (h z)` and `H = id` outside `u '' K`.
+
+**API friction encountered** (not yet resolved): the `Topology.IsOpenEmbedding
+.toOpenPartialHomeomorph_{apply,source,target}` lemmas take explicit `(f) (h)` arguments, and with a
+`set e := hu.toOpenPartialHomeomorph` binding the rewrites did not fire (`he_target`/`he_apply` were
+not `rfl`).  The next attempt should avoid the `set` and use the lemmas with explicit `u hu`
+arguments throughout, or use `Topology.IsEmbedding.invFun`-style API.
+
+No uncompiled source is kept; the model layer (slide + trumpet) is compiled and committed.
