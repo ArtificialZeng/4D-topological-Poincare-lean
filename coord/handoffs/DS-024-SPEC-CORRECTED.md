@@ -119,3 +119,20 @@ This is the **metric** form.  The corrected contract's holes are the **chart** f
 (`c : Fin m → OpenPartialHomeomorph E4 P` with `closedBall 0 2 ⊆ (c i).source`, radius-2 carriers
 pairwise disjoint, omitted set the whole `⋃ c i '' closedBall 0 1`); the metric producer is a
 supporting ingredient, not the deliverable, and will not be expanded further.
+
+## Verification of the gap against the existing lifting tasks (round 116)
+
+Checked the registry's existing lifting-related deliverables before claiming the gap:
+
+* `CX103-LIFTING` / `all_local_horn_lifting` — `HornExtensionOn`, `of_cubical`, `index_zero`: *cubical
+  horn extension*, not fibration comparison lifting;
+* `CX106-HANDLE-NEIGHBORHOOD-LIFTING` / `handle_neighborhood_lifting` — `exists_compression`,
+  `cubical_extension`: handle-neighbourhood compression and cubical extension, not a fibration
+  homotopy-lifting square;
+* `CX114-FORMAL-DISK-COMPARISON` — representative-level formal disk contraction, not the lifting of a
+  homotopy through two fibrations.
+
+None of them states or proves Phillips' Lemma 21.2.  The gap report therefore stands: the comparison
+lifting is genuinely absent, and it is the single obstruction to the formal-comparison half of
+`exists_chart_relative_partial_step`.  The geometric half (finite chart holes, the new domain and the
+old-value preservation) does not need it and is being implemented separately.
