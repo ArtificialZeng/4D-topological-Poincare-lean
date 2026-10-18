@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:10:04.303302+00:00
+Updated: 2026-10-18T05:14:04.915526+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -18,12 +18,12 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | PRE-CX001-TIME-PASTING | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
 | CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
 | CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX-101-SPATIAL | codex | SUBMITTED | Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified. |
+| CX-101-SPATIAL | codex | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 | RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
 
-Active jobs: 1. Milestones: 3.
+Active jobs: 0. Milestones: 3.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
