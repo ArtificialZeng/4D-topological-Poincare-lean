@@ -355,7 +355,10 @@ inhabitant in `ℝ × ℝ^k` (one slab tube `{p.1 ≤ 0}`, flipping coordinate, 
 `(p.1+1)² + ‖p.2‖² ≤ 1/64`), and `LashofTubeAssembly.slab_p309_instance` runs the reduction
 on it. The remaining mathematical input is the *multi-tube* p. 308 construction (locally
 finite disjoint tubes in a general 4-manifold), which is the geometric content, not the
-interface.
+interface. The right-slab coordinate `shiftRightHalfSpace` is now compiled as well, so a
+two-tube compiled inhabitant is the next small target; Mathlib already supplies
+`LocallyFinite.finite_nonempty_inter_compact` for the “finitely many tubes meet a compact
+set” step.
 
 ## 6. Interface rules for the next implementer
 

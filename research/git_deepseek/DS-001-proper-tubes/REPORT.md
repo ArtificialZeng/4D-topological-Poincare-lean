@@ -577,6 +577,16 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Right-slab tube coordinate (commit `PLACEHOLDER2`).** The producer-side pieces are extended for the
+second slab: `interior_right_slab` (`interior {p.1 ≥ 1} = {p.1 > 1}`) and
+`shiftRightHalfSpace`, the homeomorphism `↥{p.1 ≥ 1} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (s-1,x)`.
+With the left-slab `flipLeftHalfSpace` these are the two tube coordinates needed for a
+compiled two-tube inhabitant of `TubeFamilyData`. Also noted: Mathlib already provides
+`LocallyFinite.finite_nonempty_inter_compact`, the p. 309 phrase “only a finite number of
+tubes meet any compact set”, so that producer-side fact need not be reproved. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103356Z/` (155 owned declarations, same axiom
+result).
+
 **Compiled inhabitant of the tube datum (commit `3f3d9628`).** `TubeFamilyData` is not vacuous:
 `slabTubeData` inhabits it in `ℝ × ℝ^k` with one closed slab tube `{p.1 ≤ 0}`, the flipping
 half-space coordinate `(s,x) ↦ (-s,x)` (`interior_slab` identifies the slab interior), the

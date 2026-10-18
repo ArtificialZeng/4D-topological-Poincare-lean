@@ -167,3 +167,13 @@ concrete global isotopy omitting that disc. 143 owned declarations, standard thr
 receipt `.../20261018T103159Z/`. The remaining input is the *multi-tube* p. 308 geometry in a
 general 4-manifold (the local-finiteness/disjointness construction), not the interface. New
 results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 16 update: right-slab tube coordinate
+
+`interior_right_slab` (`interior {p.1 ≥ 1} = {p.1 > 1}`) and `shiftRightHalfSpace`
+(`↥{p.1 ≥ 1} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (s-1,x)`) are compiled. Together with
+`flipLeftHalfSpace` these are the two tube coordinates for a two-tube `TubeFamilyData`
+inhabitant in `ℝ × ℝ^k`; that inhabitant is the next small target. 155 owned declarations,
+standard three axioms, receipt `.../20261018T103356Z/`. Mathlib's
+`LocallyFinite.finite_nonempty_inter_compact` already supplies the p.309
+"only finitely many tubes meet a compact set" fact.

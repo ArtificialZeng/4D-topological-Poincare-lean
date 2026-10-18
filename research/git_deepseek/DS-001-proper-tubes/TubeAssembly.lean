@@ -1757,6 +1757,59 @@ theorem slab_p309_instance (k : ℕ) :
   rw [hunion] at hmiss
   exact ⟨Ψ, h0, hemb', hmiss⟩
 
+/-- The interior of the closed right half-space `{p | 1 ≤ p.1}` is `{p | 1 < p.1}`. -/
+lemma interior_right_slab (k : ℕ) :
+    interior {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 < p.1} := by
+  have h : {p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} =
+      Prod.fst ⁻¹' (Ici (1 : ℝ)) := rfl
+  rw [h, ← IsOpenMap.preimage_interior_eq_interior_preimage (f := Prod.fst)
+    isOpenMap_fst continuous_fst (Ici (1 : ℝ)), interior_Ici]
+  rfl
+
+/-- Shifting the first coordinate identifies the closed right half-space `{p | 1 ≤ p.1}`
+with the closed positive half-space. -/
+noncomputable def shiftRightHalfSpace (k : ℕ) :
+    ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} ≃ₜ ↥(HalfSpace k) where
+  toFun p := ⟨(p.1.1 - 1, p.1.2), by
+    have hp : (1 : ℝ) ≤ p.1.1 := p.2
+    show (0 : ℝ) ≤ p.1.1 - 1
+    linarith⟩
+  invFun q := ⟨(q.1.1 + 1, q.1.2), by
+    have hq : (0 : ℝ) ≤ q.1.1 := q.2
+    show (1 : ℝ) ≤ q.1.1 + 1
+    linarith⟩
+  left_inv p := by
+    apply Subtype.ext
+    simp
+  right_inv q := by
+    apply Subtype.ext
+    simp
+  continuous_toFun := by
+    have h1 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | 1 ≤ p.1} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk ((h1.sub continuous_const).prodMk h2)
+      (fun p => by
+        have hp : (1 : ℝ) ≤ p.1.1 := p.2
+        show (0 : ℝ) ≤ p.1.1 - 1
+        linarith)
+  continuous_invFun := by
+    have h1 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk ((h1.add continuous_const).prodMk h2)
+      (fun q => by
+        have hq : (0 : ℝ) ≤ q.1.1 := q.2
+        show (1 : ℝ) ≤ q.1.1 + 1
+        linarith)
+
 end Conjugation
 
 end LashofTubeAssembly
