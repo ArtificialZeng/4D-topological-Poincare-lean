@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T11:55:24.516083+00:00
+Updated: 2026-10-18T12:05:06.514733+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -122,7 +122,7 @@ External reservation CX110-CAP-FREE-BOUNDARY: AWAITING_HANDOFF — Actual correc
 External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
 External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual differential parameter naturality proof and internal nonauthor gate handed off; no reciprocal integration acceptance or S2 claim.
 External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
-External reservation CX114-FORMAL-DISK-COMPARISON: AWAITING_HANDOFF — Actual representative-level formal disk-to-point contraction on convex Euclidean open source with original F, full section source and exact endpoints/fixed point-fibre; Lashof pp298-300. geometry_replacement author. No assumed immersion of contraction and no mapping-space equivalence claim.
+External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative-level formal disk contraction author + independent Codex peer PASS; no mapping-space equivalence, reciprocal acceptance or mathematics integration asserted.
 External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
 External reservation DS-003-DISJOINT-CORRIDORS: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
