@@ -1,5 +1,7 @@
 # CL-003-BOXSHRINK handoff — piecewise-linear box shrink of the standard solid torus
 
+> **Superseded 2026-10-18 by `CL-003-BOXSHRINK-2`** (candidate `3d398ef8056b44237b5e83d218abec30035cdc4d`): Codex's review found the support claim unspecified for `R₂ ≤ 0`; fixed by a `0 < R₂` binder and `boxShrink_apply_of_notMem_box`. See `coord/handoffs/CL-003-BOXSHRINK-2-shrink.md`. Kept unmodified below.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈11:05Z).
 
 | item | value |
