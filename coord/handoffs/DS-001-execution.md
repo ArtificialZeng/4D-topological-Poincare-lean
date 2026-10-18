@@ -3600,3 +3600,11 @@ targets are arbitrary (j₁,j₂ arbitrary; no target-in-old-tube premise), so `
 conclusion for a target outside the old tube; the compiled witnesses exhibit the concrete edge
 with `r.F(-1,0) ∉ r.tube` in the target and `H ≠ id`, and `retained_growth_moves_target` proves the
 first stage genuinely moves that point.  No claim beyond the compiled facts.
+
+## 225. Addendum 219 (round 218): assembly from the protection mechanism
+
+`exists_retained_growth_of_index_of_fixes` (4 owned declarations in the countable file, receipt
+`DS-007-COUNTABLE/20261018T145633Z`, standard three axioms): the countable/general assembly holds
+with the finite-n's increasing-protection hypothesis (every stage fixes all other targets) in
+place of the explicit separation hypothesis.  This unifies the finite-n's mechanism with the
+countable composition side.

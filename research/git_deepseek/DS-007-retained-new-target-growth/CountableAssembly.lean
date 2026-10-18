@@ -181,3 +181,32 @@ theorem exists_countable_retained_growth_of_handles (r : RegularRayChart M 3)
   exact exists_countable_retained_growth r C H hdisj hlf j K hengulf hsep hfixC
 
 end DSInteriorGrowth
+
+namespace DSInteriorGrowth
+
+variable {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+  [ContractibleSpace M]
+
+/-- **Assembly from the increasing-protection mechanism**: if every stage fixes all *other*
+stages' target images (the finite-n's protection carried to the countable setting), then the
+separation hypothesis is automatic. -/
+theorem exists_retained_growth_of_index_of_fixes (ι : Type*) (r : RegularRayChart M 3)
+    (C : Set M)
+    (H : ι → M ≃ₜ M)
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun n => support (H n))
+    (j : ι → EuclideanSpace ℝ (Fin 4) → M)
+    (K : ι → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4)))
+    (hengulf : ∀ n, j n '' (K n).space ⊆ H n '' (r.F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1}))
+    (hprot : ∀ n i, i ≠ n → ∀ y ∈ j n '' (K n).space, H i y = y)
+    (hfixC : ∀ n x, x ∈ C → H n x = x) :
+    ∃ G : M ≃ₜ M,
+      (∀ x ∈ C, G x = x) ∧
+      (⋃ n, j n '' (K n).space) ⊆ (r.ambientExtend G).F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1} ∧
+      support G = ⋃ n, support (H n) := by
+  have hsep : ∀ n i, i ≠ n → ∀ y ∈ j n '' (K n).space, y ∉ support (H i) := by
+    intro n i hne y hy hmem
+    exact hmem (hprot n i hne y hy)
+  exact exists_retained_growth_of_index ι r C H hdisj hlf j K hengulf hsep hfixC
+
+end DSInteriorGrowth

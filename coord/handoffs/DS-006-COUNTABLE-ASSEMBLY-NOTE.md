@@ -126,3 +126,12 @@ declarations): the retained-target assembly holds for an **arbitrary index type*
 uses countability, only the pairwise-disjoint locally-finite support structure.  The ℕ (countable)
 and `Fin n` (finite handles) forms are instances; the contract's finite-n theorem is the
 nested-collar method, complementary to this disjoint-handle method.
+
+## Assembly from the protection mechanism (round 218)
+
+`exists_retained_growth_of_index_of_fixes` (same file, receipt
+`DS-007-COUNTABLE/20261018T145633Z`, 4 owned declarations): instead of the separation hypothesis,
+it suffices that **every stage fixes all other stages' target images** — the finite-n's
+*increasing-protection* mechanism carried to the countable setting.  This is the natural
+geometric form: later moves avoid the earlier targets by fixing them, exactly as in the finite-n
+induction.
