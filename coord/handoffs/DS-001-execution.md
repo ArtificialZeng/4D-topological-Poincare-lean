@@ -1658,3 +1658,21 @@ declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112732Z/`).
 
 The ambient-isotopy strengthening remains at part 2 (bump push core and properties compiled;
 strict monotonicity/surjectivity of each slice still open).
+
+## 62. Addendum 56 (round 56): bump push strict monotonicity (part 3)
+
+Commit **`1c66f1c0`** proves the analytical core of the ambient-isotopy strengthening:
+
+* `bumpP = bumpL * bumpR` with cell formulas (left taper `(8/5)(s-1/4)`, plateau `1`, right
+  taper `(8/7)(2-s)`, zero outside) and the one-sided increase bound
+  `bumpP s' - bumpP s ≤ (8/5)(s' - s)` for `s ≤ s'` (finite cell analysis);
+* `bumpF_lt`: the slice `s ↦ s + bumpφ t s` strictly increases for `0 ≤ t ≤ 1`, with the
+  quantitative growth `(7/15)(s' - s)`;
+* `bumpF_strictMono`: the `StrictMono` wrapper.
+
+Remaining for the homeomorphism: surjectivity of each slice onto `[0, ∞)` (IVT), then the
+half-space homeomorphism and the per-tube/global assembly.
+
+Records updated to proof HEAD `1c66f1c0` (source SHA256
+`a2094c0cfcd64203a1325d201deb5ed19e6daa5b9b9790f557c6cffa21a46a59`, **473** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112951Z/`).

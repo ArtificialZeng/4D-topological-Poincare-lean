@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`3ee7c401` (`TubeAssembly.lean` SHA256
-`8733cbdf41e70d8535d9a5a2fc712f84b0fec61edb51f8e20e4b1f096a3f6714`), **450 owned
-declarations** total (the 143 reviewed plus 307 added). The added proof commits are:
+`1c66f1c0` (`TubeAssembly.lean` SHA256
+`a2094c0cfcd64203a1325d201deb5ed19e6daa5b9b9790f557c6cffa21a46a59`), **473 owned
+declarations** total (the 143 reviewed plus 330 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -59,6 +59,7 @@ declarations** total (the 143 reviewed plus 307 added). The added proof commits 
 | `1802b405` | `bumpL`, `bumpR`, `bumpφ`, `bumpPush` and `disjoint_bumpPush_modelDisc` (bump push core for the ambient-isotopy strengthening; each-slice homeomorphism still open) |
 | `4c4efaae` | `bumpL_of_mem`, `bumpR_of_mem`, `bumpφ_of_mem_left/right`, `bumpPush_mapsTo_halfSpace`, `bumpPush_mapsTo_interior` (bump push properties; monotonicity/surjectivity still open) |
 | `3ee7c401` | `ChartFamilyData` weakened to locally finite chart domains; `toProducer` derives tube local finiteness |
+| `1c66f1c0` | `bumpP` cell formulas and one-sided bound, `bumpF_lt`/`bumpF_strictMono` (bump push strict monotonicity; surjectivity still open) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -118,8 +119,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T112732Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 450 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T112951Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 473 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

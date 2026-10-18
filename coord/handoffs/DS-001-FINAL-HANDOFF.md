@@ -15,8 +15,8 @@ remains **unproved**.
 ## 1. Exactly what is proved
 
 Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
-`LashofTubeAssembly`, proof HEAD **`3ee7c401`**, source SHA256
-**`8733cbdf41e70d8535d9a5a2fc712f84b0fec61edb51f8e20e4b1f096a3f6714`**, **450 owned
+`LashofTubeAssembly`, proof HEAD **`1c66f1c0`**, source SHA256
+**`a2094c0cfcd64203a1325d201deb5ed19e6daa5b9b9790f557c6cffa21a46a59`**, **473 owned
 declarations**.
 
 ### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
@@ -91,10 +91,10 @@ declarations**.
 ## 3. Build and axiom results
 
 Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
-**450 owned declarations** (public, private and generated), all transitive axioms exactly
+**473 owned declarations** (public, private and generated), all transitive axioms exactly
 `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
 `unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
-`coord/milestones/DS-001-PROPER-TUBES/20261018T112732Z/` (`verification.json`,
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112951Z/` (`verification.json`,
 `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
 `coord/handoffs/DS-001-execution.md`.
 
@@ -145,8 +145,9 @@ isotopy must not rely on the current theorem.
 A concrete strengthening is **under way**: the bump push core is compiled (taper clamps
 `bumpL`/`bumpR`, profile `bumpφ` equal to `-t/3` on the disc interval with linear tapers and
 zero on `[0, 1/4]` and `[2, ∞)`, the push `bumpPush`, collar fix, `bumpPush 0 = id`, and
-`disjoint_bumpPush_modelDisc`); the strict monotonicity/surjectivity of each slice is the next
-step. The plan: replace the axial compression by
+`disjoint_bumpPush_modelDisc`), and the slice `s ↦ s + bumpφ t s` is now proved **strictly
+monotone** (growth at least `(7/15)(s' - s)`); the surjectivity onto `[0, ∞)` (IVT) is the
+next step. The plan: replace the axial compression by
 a compactly supported **bump push** `s ↦ s + φ t s` with `φ = 0` on `[0, 1/4]`, `φ = -δ t` on
 the disc interval `[7/8, 9/8]`, linear tapers in between and back to `0` at `2`, and
 `δ = 1/3`. Then `s + φ t s` is continuous, strictly increasing (slopes `1 - 8/15` and

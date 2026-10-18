@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Bump push strict monotonicity (commit `PLACEHOLDER26`).**  The analytical core of the
+**Bump push strict monotonicity (commit `1c66f1c0`).**  The analytical core of the
 ambient-isotopy strengthening is compiled: the product profile `bumpP = bumpL * bumpR` with
 its cell formulas, the one-sided increase bound `bumpP s' - bumpP s ≤ (8/5)(s' - s)` for
 `s ≤ s'` (a finite cell analysis), the strict monotonicity `bumpF_lt` of the slice
