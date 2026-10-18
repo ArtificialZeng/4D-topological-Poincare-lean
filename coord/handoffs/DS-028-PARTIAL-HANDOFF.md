@@ -216,3 +216,25 @@ the concrete next step; it was identified at the end of this session's budget.
 
 **75 audited declarations in five receipts**, all standard three axioms, no sorry, all re-audited at
 the current head.  No mathematical obstruction.  No acceptance claimed.
+
+## Round 251 — final consolidation
+
+**78 audited declarations in six receipts**, all standard three axioms, no sorry:
+`DS-028-TIMEMAPS` (23), `DS-028-PIECES` (20), `DS-028-LIFTEDCOVER` (10), `DS-028-REINDEX` (9),
+`DS-028-TRANSPORT` (13), `DS-028-PROJECTION` (3).
+
+The two lemmas that make the pasting representatives expressible are now in place:
+
+* `leftBase_property : ((z.val.1.val.1, z.val.1.val.2) : (P × I) × W) = z.val.2.val.1` — the
+  base/total agreement of a pasting point, in the spelling `projectHalf` needs;
+* `projectHalf` — the half-tagged family total from a full one, with the base point's half
+  membership and the explicit agreement.
+
+The remaining construction is the two `BundleMapRepresentative`s for the pasting (`Rleft`,
+`Rright`) — `source := projectHalf … ⁻¹' R.source`, `toFun := R.toFun ∘ projectHalf`, and the six
+remaining fields following `reindexBMR` (their proofs reduce to `R`'s fields composed with the
+projection, plus the base identification) — then the pasting application, the time-reversal endpoint
+laws and the germ-level terminal.  The `Rleft` skeleton with its six field goals is written in the
+scratch for the next worker.
+
+No mathematical obstruction.  No acceptance claimed; no `d` homotopy equivalence or S2 claim.
