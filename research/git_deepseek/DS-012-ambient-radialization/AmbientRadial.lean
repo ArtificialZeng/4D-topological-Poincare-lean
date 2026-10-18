@@ -450,6 +450,35 @@ theorem exists_paste (U : ι → Set P0) (hU : ∀ i, IsOpen (U i))
     fun i x hx => hF_apply x i hx, fun x hx => hF_out x hx⟩
 
 
+/-- **The fourth conclusion's engine**: a compact set avoiding the origin meets only finitely many
+members of a locally finite family of `P0`-sets.  (The statement uses explicit set-builders rather
+than `Subtype.val ⁻¹' K`, which costs a `whnf` blow-up.) -/
+theorem finite_of_isCompact_of_locallyFinite {S : ι → Set P0} (hLF : LocallyFinite S)
+    {K : Set E4} (hK : IsCompact K) (hK0 : ∀ x ∈ K, x ≠ 0) :
+    {i | ∃ z : P0, z ∈ S i ∧ (z : E4) ∈ K}.Finite := by
+  classical
+  have hcover : ∀ x ∈ K, ∃ r : ℝ, 0 < r ∧
+      {i | ∃ z : P0, z ∈ S i ∧ (z : E4) ∈ Metric.ball x r}.Finite := by
+    intro x hxK
+    have hxP : x ≠ 0 := hK0 x hxK
+    obtain ⟨O, hO, hfin⟩ := hLF (⟨x, by simpa using hxP⟩ : P0)
+    obtain ⟨O'', hsub, hO''open, hxO''⟩ := _root_.mem_nhds_iff.mp hO
+    obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hO''open (⟨x, by simpa using hxP⟩ : P0) hxO''
+    refine ⟨r, hr, hfin.subset ?_⟩
+    rintro i ⟨z, hzS, hzball⟩
+    refine ⟨z, hzS, hsub (hball ?_)⟩
+    rw [Metric.mem_ball, Subtype.dist_eq]
+    rwa [Metric.mem_ball] at hzball
+  choose r hr hfin using hcover
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun x : K => Metric.ball (x : E4) (r x.1 x.2))
+    (fun x => Metric.isOpen_ball)
+    (fun x hxK => Set.mem_iUnion.mpr ⟨⟨x, hxK⟩, Metric.mem_ball_self (hr x hxK)⟩)
+  refine (t.finite_toSet.biUnion fun x _ => hfin x.1 x.2).subset ?_
+  rintro i ⟨z, hzS, hzK⟩
+  obtain ⟨x, hxt, hzx⟩ := Set.mem_iUnion₂.mp (ht hzK)
+  exact Set.mem_iUnion₂.mpr ⟨x, hxt, ⟨z, hzS, hzx⟩⟩
+
+
 /-- **Step 7 (core)**: the ambient radialization, with the bound-fixing, the inside-bound and the
 disjoint-ray conclusions. -/
 theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injective q)
@@ -458,7 +487,8 @@ theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injec
     ∃ H : P0 ≃ₜ P0,
       (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
       (∀ i, ‖(H (q i) : E4)‖ < bound) ∧
-      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) := by
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite) := by
   classical
   -- step 1: separated locally finite neighborhoods inside the bound
   obtain ⟨U, hU, hqU, hcl, hUdisj, hLFU⟩ := exists_neighborhoods q hinj hLF hbound
@@ -493,7 +523,7 @@ theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injec
     (fun i => {x : P0 | (x : E4) ∈ ball (q i : E4) (ε i)})
     (fun i z hz => hεU i z hz) h
     (fun i z hz => hhfix i z hz)
-  refine ⟨H, ?_, ?_, ?_⟩
+  refine ⟨H, ?_, ?_, ?_, ?_⟩
   · -- the bound exterior is fixed
     intro x hx
     apply hHout
@@ -518,6 +548,35 @@ theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injec
     have h2 : H (q j) = h j (q j) := hHsupp j (q j) hqmemj
     rw [h1, h2, hhq i, hhq j]
     exact hbdisj i j hij
+  · -- finitely many images outside any `ε`-ball
+    intro ε hε
+    have himg : ∀ i, (H (q i) : E4) = b i := by
+      intro i
+      have hqmem : q i ∈ closure (U i) := subset_closure (hqU i)
+      rw [hHsupp i (q i) hqmem, hhq i]
+    -- the singleton family of the selected points is locally finite
+    have hLFb : LocallyFinite (fun i => ({(⟨b i, hb0 i⟩ : P0)} : Set P0)) :=
+      hLFU.closure.subset (fun i z hz => by
+        rw [mem_singleton_iff] at hz
+        rw [hz]
+        exact subset_closure (hεU i ⟨b i, hb0 i⟩ (hbB i)))
+    -- the punctured annulus is compact and avoids the origin
+    have hK : IsCompact (closedBall (0 : E4) bound ∩ {x : E4 | ε ≤ ‖x‖}) :=
+      (isCompact_closedBall (0 : E4) bound).inter_right
+        (isClosed_le continuous_const continuous_norm)
+    have hK0 : ∀ x ∈ closedBall (0 : E4) bound ∩ {x : E4 | ε ≤ ‖x‖}, x ≠ 0 := by
+      rintro x ⟨-, hx⟩ h0
+      have h1 : ε ≤ ‖(0 : E4)‖ := by rw [← h0]; exact hx
+      rw [norm_zero] at h1
+      linarith
+    refine (finite_of_isCompact_of_locallyFinite hLFb hK hK0).subset ?_
+    intro i hi
+    refine ⟨⟨b i, hb0 i⟩, Set.mem_singleton _, ?_⟩
+    constructor
+    · rw [Metric.mem_closedBall, dist_zero_right]
+      exact le_of_lt (hεb i (b i) (hbB i))
+    · have hnorm : ε ≤ ‖(H (q i) : E4)‖ := hi
+      simpa only [himg i, Set.mem_setOf_eq] using hnorm
 /-- A locally finite family of sets meets a compact set in only finitely many members. -/
 theorem finite_of_locallyFinite_of_isCompact {X : Type*} [TopologicalSpace X] {f : ι → Set X}
     (hLF : LocallyFinite f) {K : Set X} (hK : IsCompact K) :
@@ -541,6 +600,8 @@ theorem finite_of_locallyFinite_of_isCompact {X : Type*} [TopologicalSpace X] {f
   have hzcover : z ∈ ⋃ x ∈ t, O x := ht hzK
   obtain ⟨x, hxt, hzx⟩ := Set.mem_iUnion₂.mp hzcover
   exact Set.mem_iUnion₂.mpr ⟨x, hxt, ⟨z, hzf, hzx⟩⟩
+
+
 
 end DSTubeModel
 
