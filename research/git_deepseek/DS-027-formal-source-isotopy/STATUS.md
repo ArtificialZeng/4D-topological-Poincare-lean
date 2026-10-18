@@ -117,7 +117,12 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   intersections), and (c) the value clause, where after unfolding the reparam's `toFun` with
   `reparam_apply` the two sides are `F.map.toFun (Lmap …)` and `F.map.toFun (parameterTotal …)`
   and the rewrite needs the argument coerced to the same `F.domain` total (the error is a type
-  mismatch between the two `FamilyTotal` spellings, not a mathematical one).  The remaining work (`rw [hx']` fails because the coordinate occurs in the
+  mismatch between the two `FamilyTotal` spellings, not a mathematical one).  Round 212 progress:
+  the `TopologicalSpace` metavariable was `totalInclusion`'s implicit parameter (fixed by
+  `(P := P × I)`), `S` is now an explicit intersection of four preimages, and the remaining
+  residual is only the **membership bookkeeping** for that intersection (the `show … ∈ S` goal is
+  the nested `And` of the four preimages, so the section and clause bullets need
+  `Set.mem_inter_iff`-unfolding before `refine`).  The remaining work (`rw [hx']` fails because the coordinate occurs in the
   subtype proof), for which the standard fix is to build the equality by `Subtype.ext` and prove
   the pair equality with the `O`-values substituted **before** the `Subtype` packaging (e.g. via
   `Prod.ext` on the raw pairs and `dif`-free rewriting), not by rewriting inside the packed term;
