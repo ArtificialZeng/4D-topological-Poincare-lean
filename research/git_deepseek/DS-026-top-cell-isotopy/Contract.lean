@@ -1,5 +1,5 @@
 import Spec
-import Main
+import TopCellIsotopy
 
 noncomputable section
 open Set Metric Classical

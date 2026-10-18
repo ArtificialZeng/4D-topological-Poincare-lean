@@ -1,0 +1,53 @@
+{
+ "schema": "proof_submission",
+ "version": 1,
+ "task_id": "DS-026",
+ "owner": "deepseek",
+ "candidate_sha": "3992e49fc021ae41118aa6b04dcaf3d3a79de47c",
+ "base_sha": "b5eec7249081e487de4133882a63f8ce56ef7b80",
+ "contract": {
+  "theorem_statement": "topCellShellIsotopy (E) [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E] : LashofTopCellShellIsotopyContract.TopCellShellIsotopyContract E \u2014 the same original shell ambient isotopy with joint forward/inverse continuity, identity at time zero, all-time same-cell preservation, endpoint shell inclusion, one common compact support inside the cell interior, and one common open trace neighbourhood fixed for every time.",
+  "mathematical_source": "coord/dispatch/deepseek-top-cell-isotopy/ (integration 616467f4), task coord/tasks/DS-026-TOP-CELL-ISOTOPY.md",
+  "dependencies": [
+   "frozen DS025 TopCellShell (71be4ba9)",
+   "Homeomorph.alexander_trick",
+   "exists_homeomorph_extension_family_of_isOpenEmbedding"
+  ],
+  "allowed_paths": [
+   "research/git_deepseek/DS-026-top-cell-isotopy/",
+   "coord/handoffs/DS-026-*",
+   "coord/milestones/DS-026-*"
+  ],
+  "sources": [
+   {
+    "path": "research/git_deepseek/DS-026-top-cell-isotopy/TopCellIsotopy.lean",
+    "sha256": "53a2ecd3d50fb9b5fbf35482752c13c7cd0558ab22956ac17e185b3b3f034047"
+   },
+   {
+    "path": "research/git_deepseek/DS-026-top-cell-isotopy/Contract.lean",
+    "sha256": "736a9fdc6738dd7dd7c2f3f5b2dec9a09c92f1f8e2626adbad234bd4d64c4efc"
+   },
+   {
+    "path": "research/git_deepseek/DS-026-top-cell-isotopy/ModelIsotopy.lean",
+    "sha256": "3d37105a4223e5f5999a52a9076eb08d09d7dbaa322abbba73336743ba069516"
+   }
+  ],
+  "environment": "coord/handoffs/DS-026-environment.json (the DS-025 development environment; the packet Spec is kept verbatim as TopCellShellIsotopySpec.lean and imported)",
+  "evidence": {
+   "receipts": [
+    "DS-026-CONTRACT (1 declaration)",
+    "DS-026-PROOF (11)",
+    "DS-026-MODEL (2)"
+   ],
+   "terminal_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sorries": 0,
+   "check": "topCellShellIsotopy : \u2200 (E) [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E], LashofTopCellShellIsotopyContract.TopCellShellIsotopyContract E",
+   "rebuild": "from the committed sources alone in a fresh directory: all five modules compile with zero errors"
+  },
+  "notes": "The packet's Spec.lean is kept verbatim (TopCellShellIsotopySpec.lean) and recompiled against the frozen DS025 module, so the official contract type is the one proved. The DS-025 ShellConsumer description correction is incorporated (CONSUMER-CORRECTION.md)."
+ }
+}

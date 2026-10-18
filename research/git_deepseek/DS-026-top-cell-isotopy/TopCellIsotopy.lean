@@ -1,5 +1,5 @@
 import TopCellShell
-import Iso
+import ModelIsotopy
 import Mathlib.Topology.UnitInterval
 
 noncomputable section
