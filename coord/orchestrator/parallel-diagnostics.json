@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CHECK-INITIAL-PATCH",
+    "owner": "codex",
+    "state": "READY",
+    "spec_approved": true,
+    "dependencies": [],
+    "theorem_statement": "Read-only acceptance diagnosis for the unchanged parent statement:\ntheorem exists_initial_collar_patch {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩)\n    (K : Set collar) (hK : IsCompact K) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          (∀ x : N, 13 / 16 < |x.val 0|) ∧\n          ∃ F : RegularFamily (Cube k × unitInterval) M₁ Q,\n            ∃ H : (Cube k × collar) ≃ₜ (Cube k × collar),\n              (∀ z, (H z).1 = z.1) ∧\n              ∃ hnew : RegularFamily (Cube k) innerAnnulus collar,\n                (∀ p (x : innerAnnulus), hnew.eval (p,x) =\n                  (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2) ∧\n                (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n                (∀ p (x : innerAnnulus),\n                  F.eval ((p,1),⟨x.val,x.property.2⟩) = τ (hnew.eval (p,x))) ∧\n                (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n                  τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                    hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : N), (H (p,⟨x.val,hW (hNW x.property)⟩)).2 =\n                  ⟨h ((p,ε),⟨x.val,hNW x.property⟩),\n                    hland (p,ε) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : collar), |x.val 0| = 3 / 4 →\n                  ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ K)",
+    "mathematical_source": "Lashof printed315–317 actual sample spatial patch, full front and same attaching germ.",
+    "allowed_paths": [
+      "coord/diagnostics/CHECK-INITIAL-PATCH/"
+    ],
+    "sources": [],
+    "attempts": {},
+    "history": [],
+    "diagnostic_only": true,
+    "parent_task": "PRE-CX001-INITIAL-PATCH",
+    "next_step": "Read the exact InitialCollarPatch theorem and existing non-author initial_patch018 review/root records; identify whether any mathematical premise or complete native gate is missing. Distinguish real existing non-author evidence from author reproduction. Do not re-prove or change the theorem. Return exact source/receipt paths and hashes and the minimum sound next acceptance action. No edits, no acceptance or milestone."
+  },
+  {
+    "id": "CHECK-SEAM",
+    "owner": "codex",
+    "state": "READY",
+    "spec_approved": true,
+    "dependencies": [],
+    "theorem_statement": "Read-only acceptance diagnosis for the unchanged parent statement:\ntheorem exists_extension_of_seam_avoidance\n    {P Q : Type*} [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Q]\n    (f : RegularFamily P M₁ Q) (h : RegularFamily P innerAnnulus collar)\n    (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (hfactor : ∀ p (x : innerAnnulus),\n      f.eval (p,⟨x.val,x.property.2⟩) = τ (h.eval (p,x)))\n    (H : (P × collar) ≃ₜ (P × collar))\n    (hH : ∀ p (x : innerAnnulus), h.eval (p,x) =\n      (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2)\n    (K : ((P × unitInterval) × collar) ≃ₜ ((P × unitInterval) × collar))\n    (hp : ∀ z, (K z).1 = z.1) (D : Set collar) (hD : IsCompact D)\n    (hfix : ∀ (q : P × unitInterval) x, x ∉ D → (K (q,x)).2 = x)\n    (hseam : ∀ p (x : collar), |x.val 0| = 3 / 4 →\n      ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ D) :\n    ∃ F : RegularFamily (P × unitInterval) M₁ Q,\n      (∀ p x, F.eval ((p,0),x) = f.eval (p,x)) ∧\n      (∀ q (x : innerAnnulus), F.eval (q,⟨x.val,x.property.2⟩) =\n        τ (LashofGoodPosition.adjustment K hp q (h.eval (q.1,x))))",
+    "mathematical_source": "Lashof printed315–317 actual seam avoidance and good-position open-cover consumer.",
+    "allowed_paths": [
+      "coord/diagnostics/CHECK-SEAM/"
+    ],
+    "sources": [],
+    "attempts": {},
+    "history": [],
+    "diagnostic_only": true,
+    "parent_task": "PRE-CX001-SEAM",
+    "next_step": "Independently read the complete SeamGoodPosition proof against its exact contract and actual original full front/inner annulus seam. Check mixed-coordinate regularity, compact support and union local-homeomorphism argument, not merely slice continuity. Identify whether proof code or only fresh/source-bound non-author evidence is missing. Existing helpers and old proofs are read-only. Do not repeat time-pasting or local-germ work already in progress. No edits, no acceptance or milestone."
+  }
+]
