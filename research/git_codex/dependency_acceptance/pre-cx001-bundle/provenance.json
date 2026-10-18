@@ -1,0 +1,145 @@
+{
+  "task": "PRE-CX001-BUNDLE",
+  "base_commit_at_copy": "6dd6211462804ad082f399a1d00610a224d524e9",
+  "sources_in_dependency_order": [
+    {
+      "module": "SampleCollarRegions",
+      "original": "research/parallel_codex/lashof_initial_collar_patch/SampleCollarRegions.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/SampleCollarRegions.lean",
+      "sha256": "e311b7341fc8a046c6e5470535f653d81d138c4684c448c0198e1c239f0a1ec5",
+      "bytes": 5825,
+      "explicit_imports": [
+        "CollarDisplacement"
+      ]
+    },
+    {
+      "module": "InitialCollarPatch",
+      "original": "research/parallel_codex/lashof_initial_collar_patch/InitialCollarPatch.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/InitialCollarPatch.lean",
+      "sha256": "391d351bcb3234723a41f6230f3913c3e383a211d3281179fa3ce9732ececaa6",
+      "bytes": 12451,
+      "explicit_imports": [
+        "SampleCollarRegions",
+        "InitialCollarExtension",
+        "RegularFamilyOperations"
+      ]
+    },
+    {
+      "module": "SeamGoodPosition",
+      "original": "research/parallel_codex/lashof_seam_good_position/SeamGoodPosition.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/SeamGoodPosition.lean",
+      "sha256": "80edd80e91c173bc42cded67006a92a2e80d4dc473744e13864ddc5aa2b00f5a",
+      "bytes": 4764,
+      "explicit_imports": [
+        "SampleCollarRegions",
+        "GoodPositionGluing",
+        "Mathlib.Topology.Maps.Proper.Basic"
+      ]
+    },
+    {
+      "module": "ParameterBaseChange",
+      "original": "research/parallel_codex/regular_family_time_pasting/ParameterBaseChange.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/ParameterBaseChange.lean",
+      "sha256": "022023640ff0e131041285aec0daf0893f317cc1ae50d750aca657b123c4e3df",
+      "bytes": 4095,
+      "explicit_imports": [
+        "RegularFamilyOperations",
+        "Mathlib.Topology.Constructions.SumProd"
+      ]
+    },
+    {
+      "module": "ClosedCoverLocalHomeomorph",
+      "original": "research/parallel_codex/regular_family_time_pasting/ClosedCoverLocalHomeomorph.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/ClosedCoverLocalHomeomorph.lean",
+      "sha256": "ef12382e6e340d3d63bdedfc1af37d69746eabea89a0c250402ba332516a07c1",
+      "bytes": 4043,
+      "explicit_imports": [
+        "Mathlib.Topology.IsLocalHomeomorph",
+        "Mathlib.Topology.Constructions"
+      ]
+    },
+    {
+      "module": "RegularFamilyTimePasting",
+      "original": "research/parallel_codex/regular_family_time_pasting/RegularFamilyTimePasting.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/RegularFamilyTimePasting.lean",
+      "sha256": "dac96287f6bd999e29125e2d543cfcfb037158f5bc06e64a9152974f7e61b7d5",
+      "bytes": 8910,
+      "explicit_imports": [
+        "ParameterBaseChange",
+        "ClosedCoverLocalHomeomorph",
+        "Mathlib.Topology.Order.ProjIcc",
+        "Mathlib.Topology.UnitInterval"
+      ]
+    },
+    {
+      "module": "TwoStageHandleExtension",
+      "original": "research/parallel_codex/lashof_two_stage_handle_extension/TwoStageHandleExtension.lean",
+      "copy": "research/git_codex/dependency_acceptance/pre-cx001-bundle/TwoStageHandleExtension.lean",
+      "sha256": "478a7466471cce5cbd793cad84e91b7601eafeb8b2a8671559a18736471bf3f5",
+      "bytes": 6330,
+      "explicit_imports": [
+        "InitialCollarPatch",
+        "SeamGoodPosition",
+        "ParameterBaseChange",
+        "CubeExtension"
+      ]
+    }
+  ],
+  "control_sha256": {
+    "AGENTS.md": "94ec42df251904dd7ecb1eb4eb39d1e6ea14629e966052a79f0d8fa974cb0fec",
+    "CLAUDE.md": "9e22f39ce3eb2f359a9e9364543134cbadde111115b5bba3c5c24914365258ae",
+    "docs/GOAL_AND_RULES.md": "b63a6826bf6a28512ae41d7da2117fbd8ea10c4b205800c832e0167ad9129c4b",
+    "docs/COLLABORATION.md": "f335638008c5ec46af00570a87d782eef5df368c8e1196cfe221befc59b287d2",
+    "docs/PROJECT_STATE.md": "361a163bd42f4b226dff5fb69bc3ed64e8d023c8f81063c571fc4f842c9703ff",
+    "docs/PROOF_DAG.md": "f673d1b93151c372fd7d4643ae395212f42485b3fd05554c679c8a1bf89010fe",
+    "coord/tasks/PRE-CX001-BUNDLE.md": "39915185a0ac5c4a08ecb47cea0e7478d022f97137ed2332923937aae87ed433",
+    "coord/orchestrator/receipts/CHECK-INITIAL-PATCH-diagnostic-fd7938ba52.json": "bd3b0e4c6664bbd2b0981ae95d8344fef522d2455c42a7bea32cfd96f33c4f86",
+    "coord/orchestrator/receipts/CHECK-SEAM-diagnostic-00d4560531.json": "d48d4ae11789f431c67fe442d20e776112b93e9c5d7013ac4ceb5fb28fb374ed",
+    "research/parallel_codex/lashof_two_stage_handle_extension/development-environment.json": "cd2d1ddca6c5e6e5342c4c4f01bd0e929b0dcd9ff6ebb088cea6ac3ab13c694e",
+    "research/parallel_codex/lashof_initial_collar_patch/environment.json": "c31a2f88e9adc22b2811d059b14997fc83ea45f319a77812954a943c7e5016ec",
+    "research/parallel_codex/regular_family_time_pasting/environment.json": "e1684ec837ec3d11bb95936c9b7cf031f7dc5a4c00f38f3ce1edc6d62719dbb4",
+    "tools/lean_check.py": "cc8c14515e165088b42bb4096a8c4ae681f2bfe6dc0c155396aa1b469afa68ef"
+  },
+  "retained_readonly_paths": [
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-016/objects",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_initial_collar_patch/accepted-objects"
+  ],
+  "excluded_target_directories": [
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_two_stage_handle_extension/development-objects",
+      "target_modules": [
+        "TwoStageHandleExtension"
+      ],
+      "all_objects_are_targets": true
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_seam_good_position/development-objects",
+      "target_modules": [
+        "SeamGoodPosition"
+      ],
+      "all_objects_are_targets": true
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/regular_family_time_pasting/development-objects",
+      "target_modules": [
+        "RegularFamilyTimePasting",
+        "ParameterBaseChange",
+        "ClosedCoverLocalHomeomorph"
+      ],
+      "all_objects_are_targets": true
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_initial_collar_patch/evidence/objects",
+      "target_modules": [
+        "InitialCollarPatch",
+        "SampleCollarRegions"
+      ],
+      "all_objects_are_targets": true
+    }
+  ],
+  "new_mathematical_credit": false,
+  "four_separate_parent_nodes_remain": "BLOCKED; no task/integration edits",
+  "absent_receipt": "research/terminal_codex_wave_20261018/periodic_lift/resume-018/root-acceptance.json",
+  "absent_receipt_exists_in_own_worktree": false,
+  "absent_receipt_exists_in_legacy_root": false
+}

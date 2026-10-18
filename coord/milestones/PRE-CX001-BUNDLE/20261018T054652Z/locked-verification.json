@@ -1,0 +1,97 @@
+{
+  "status": "LOCKED_AUTHOR_KERNEL_PASS_PENDING_PEER",
+  "reader_compile_command": [
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "-DautoImplicit=false",
+    "-DmaxHeartbeats=8000000",
+    "--root=/Users/zeng/Lean4D-worktrees/auto-codex/coord/milestones/PRE-CX001-BUNDLE/20261018T054652Z",
+    "/Users/zeng/Lean4D-worktrees/auto-codex/coord/milestones/PRE-CX001-BUNDLE/20261018T054652Z/AllOwned.lean",
+    "-o",
+    "/Users/zeng/Lean4D-worktrees/auto-codex/.lake/collaboration/PRE-CX001-BUNDLE/20261018T054652Z/objects/AllOwned.olean"
+  ],
+  "reader_compile_exit": 0,
+  "reader_compile_output_sha256": "260298465a779a8fc34f2fff320d1932d8af73a5c481405f8a632b9acc126763",
+  "native_audit_command": [
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "--stdin"
+  ],
+  "native_audit_stdin": "import SampleCollarRegions\nimport InitialCollarPatch\nimport SeamGoodPosition\nimport ParameterBaseChange\nimport ClosedCoverLocalHomeomorph\nimport RegularFamilyTimePasting\nimport TwoStageHandleExtension\nimport AllOwned\nimport Lean\nopen Lean Elab Command in\nrun_cmd do\n let env := (\u2190 getEnv).setExporting false\n let targets : Array Name := #[`AllOwned,`SampleCollarRegions,`InitialCollarPatch,`SeamGoodPosition,`ParameterBaseChange,`ClosedCoverLocalHomeomorph,`RegularFamilyTimePasting,`TwoStageHandleExtension]\n let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]\n for m in env.header.moduleNames do\n  liftIO <| IO.println s!\"LOAD\\t{m}\\t{\u2190 findOLean m}\"\n for (n,ci) in env.constants.toList do\n  if let some i := env.getModuleIdxFor? n then\n   let owner := env.header.moduleNames[i.toNat]!\n   if targets.contains owner then\n    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then\n     throwError \"Rejected declaration {n}\"\n    let axs \u2190 collectAxioms n\n    unless axs.all allowed.contains do throwError \"Bad axioms {n}: {axs}\"\n    liftIO <| IO.println s!\"DECL\\t{owner}\\t{n}\\t{n.isInternalDetail}\\t{isPrivateName n}\\t{axs.toList}\"\n",
+  "native_audit_exit": 0,
+  "all_owned_count": 125,
+  "module_counts": {
+    "RegularFamilyTimePasting": 34,
+    "SampleCollarRegions": 37,
+    "SeamGoodPosition": 19,
+    "TwoStageHandleExtension": 14,
+    "ParameterBaseChange": 8,
+    "ClosedCoverLocalHomeomorph": 6,
+    "InitialCollarPatch": 7
+  },
+  "compiled_reader_owned_count": 0,
+  "compiled_reader_sha256": "0e4f4e1fac8875e46fefa9baece58d3a1dec97dc850925dc4cef7d90c0c1df35",
+  "compiled_reader_object_sha256": "5970e4550dd0a61904a7a22adc49c1e67b70d424bfc6177da371af37003530d1",
+  "dependency_file_count": 65632,
+  "inherited_expected_hashes_checked": 60541,
+  "dependency_coverage": {
+    "inherited_pair_rechecked": 6121,
+    "fresh_bundle_target": 7,
+    "pinned_toolchain_audit_dependency_current_hash_lock": 721
+  },
+  "all_seven_loaded_from_fresh_prefix": true,
+  "loaded_modules": 6849,
+  "loaded_modules_with_reader": 6850,
+  "sources_and_dependency_hashes_unchanged": true,
+  "original_receipt_controls": [
+    {
+      "path": "research/parallel_codex/lashof_initial_collar_extension/independent-review/root-acceptance.json",
+      "sha256": "67d98e67080443743ad43cd5279acacc3554c12e0e8467e92e50adb0c4545a04",
+      "bound_controls": {
+        "research/parallel_codex/lashof_initial_collar_extension/independent-review/verification.json": "b8fa79b24e927be2839b058ac4d0109ca10c708ad8b20c2378fb15e622599915",
+        "research/parallel_codex/lashof_initial_collar_extension/independent-review/REPORT.md": "7aebef171416e38f8c2fd3b7c8660418f8cf25dfd1456d300413fadc7907ab9d",
+        "research/parallel_codex/lashof_initial_collar_extension/independent-review/FINAL_REVIEW_FREEZE.json": "3bbaec389016d86b221250e7291a7c5ce01dfd41d83f621d7b895ef0397fb642"
+      },
+      "scope": "Actual retained-support initial family with whole-I positive epsilon rescaling, same T/Nb/N/S, whole-Nb front agreement and relative stationarity off T; no full initial collar patch or B.",
+      "complete_old_envelope_revalidated": false
+    },
+    {
+      "path": "research/parallel_codex/lashof_vertical_coordinates/independent-review/root-acceptance.json",
+      "sha256": "1c0ad95e79012c8bfa47c4bb2f9467dcf75965197acc91822198edc6700bc1dd",
+      "bound_controls": {
+        "research/parallel_codex/lashof_vertical_coordinates/independent-review/verification.json": "4a52f70f1fa3de3e488ea7245c45b0ae29fb36d1094a0995bbfe43514d9d0510",
+        "research/parallel_codex/lashof_vertical_coordinates/independent-review/REPORT.md": "b12ad52595079c66f04b3c84649aa63575b187f0490954f795872b963a2ff10c",
+        "research/parallel_codex/lashof_vertical_coordinates/independent-review/FINAL_REVIEW_FREEZE.json": "8f2943fc58f0a9c1d0cb37b5950fc5bc2db1418edb5e1505e245dc289034ac6f"
+      },
+      "scope": "Actual original collar coordinates and whole-I displacement preserving x0, fixing both full radial bands, and moving whole closed inner section off same arbitrary compact obstacle; not arbitrary attaching germs or full B.",
+      "complete_old_envelope_revalidated": false
+    },
+    {
+      "path": "research/terminal_codex_wave_20261018/periodic_lift/resume-016/root-acceptance.json",
+      "sha256": "fa0088745dfd1b9b56328a80d8da8e54e63cd75367c94bd283eb0f243e4df742",
+      "bound_controls": {
+        "research/terminal_codex_wave_20261018/periodic_lift/resume-016/verification.json": "fd938917fd3cac6e880e8233fb6493dcaa2115f6e18efa506473b14b980d38b5",
+        "research/terminal_codex_wave_20261018/periodic_lift/resume-016/REPORT.md": "4dd32d65d39fab3d0022baaebceacb7db613510baa80433b07ac0df744e3aaac",
+        "research/terminal_codex_wave_20261018/periodic_lift/resume-016/FINAL_REVIEW_FREEZE.json": "7737d812be4510cb68f045c5e5b0f023d3262898025de7c6e32f2cb4e906b9e4"
+      },
+      "scope": "Actual good-position gluing consumer, including total regularity, whole front, normalized local formula and same-F direct attaching match. Good-position geometry remains supplied; no B or geometric producer claim.",
+      "complete_old_envelope_revalidated": false
+    },
+    {
+      "path": "research/parallel_codex/lashof_cube_extension/independent-review/root-acceptance.json",
+      "sha256": "c05deba174c5c11eea28f5a309deadbc26fec72f4f48f9cfcdd64f2b7b4747af",
+      "bound_controls": {
+        "research/parallel_codex/lashof_cube_extension/independent-review/verification.json": "40a3a449e093a721e7bc135bb59835a13d7aac203b26bf17e79d66d07aa7b49e",
+        "research/parallel_codex/lashof_cube_extension/independent-review/REPORT.md": "072b3602fc49e5fbbc7b138f2a3631302e59e34c8df6630e50494e8463690e8f",
+        "research/parallel_codex/lashof_cube_extension/independent-review/FINAL_REVIEW_FREEZE.json": "2bab5e0549ce13a41f833a12788ae3ba49b720064ef699bee26cfb90bfd79206"
+      },
+      "scope": "Actual normalized open Euclidean4 ambient isotopy-extension Theorem C for all finite cubical parameter dimensions. No cubical/ambient extension input remains.",
+      "complete_old_envelope_revalidated": false
+    }
+  ],
+  "whole_old_cache_rebuilt": false,
+  "whole_old_declarations_reaudited": false,
+  "complete_old_acceptance_envelopes_revalidated": false,
+  "independent_review_complete": false,
+  "integration_performed": false,
+  "four_separate_parent_nodes_remain": "BLOCKED",
+  "elapsed_seconds": 145.387
+}
