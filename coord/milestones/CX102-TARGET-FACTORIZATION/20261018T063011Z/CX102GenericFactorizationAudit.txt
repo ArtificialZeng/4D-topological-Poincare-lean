@@ -1,0 +1,64 @@
+LashofGenericRegularAmbient.exists_local_regular_ambient_factorization.{u_1, u_2, u_3} {P : Type u_1} {E : Type u_2}
+  {Q : Type u_3} [TopologicalSpace P] [T2Space P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [LocallyCompactSpace E] [TopologicalSpace Q] [T2Space Q] (h4 : Module.finrank ℝ E = 4) (U : TopologicalSpace.Opens E)
+  (g : LashofHandleContract.RegularFamily P (↥U) Q) (p₀ : P) (C : Set E) (hC : IsCompact C) (hCU : C ⊆ ↑U) :
+  ∃ V,
+    ∃ (hp₀ : p₀ ∈ V),
+      ∃ S,
+        IsCompact S ∧
+          ∃ R,
+            (Continuous fun z => (R z.1) z.2) ∧
+              (Continuous fun z => (R z.1).symm z.2) ∧
+                R ⟨p₀, hp₀⟩ = Homeomorph.refl ↥U ∧
+                  (∀ (p : ↥V), ∀ x ∉ S, (R p) x = x ∧ (R p).symm x = x) ∧
+                    ∃ N,
+                      C ⊆ ↑N ∧ ∃ (hNU : ↑N ⊆ ↑U), ∀ (p : ↥V) (x : ↥N), g.eval (p₀, (R p) ⟨↑x, ⋯⟩) = g.eval (↑p, ⟨↑x, ⋯⟩)
+LashofGenericRegularAmbient.exists_centered_chart.{u_1, u_2, u_3} {P : Type u_1} {E : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [LocallyCompactSpace E]
+  [TopologicalSpace Q] [T2Space Q] {U : TopologicalSpace.Opens E} [T2Space P]
+  (g : LashofHandleContract.RegularFamily P (↥U) Q) (h4 : Module.finrank ℝ E = 4) (p₀ : P) (C : Set E)
+  (hC : IsCompact C) (hCU : C ⊆ ↑U) : ∃ c, c.center = p₀
+LashofGenericRegularAmbient.exists_finite_fixed_factorization_cover.{u_1, u_2, u_3} {P : Type u_1} {E : Type u_2}
+  {Q : Type u_3} [TopologicalSpace P] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [LocallyCompactSpace E] [TopologicalSpace Q] [T2Space Q] {U : TopologicalSpace.Opens E} [T2Space P] [CompactSpace P]
+  (h4 : Module.finrank ℝ E = 4) (g : LashofHandleContract.RegularFamily P (↥U) Q) (C : Set E) (hC : IsCompact C)
+  (hCU : C ⊆ ↑U) : ∃ s c, (∀ (j : ↥s), (c j).center = ↑j) ∧ ∀ (p : P), ∃ j, p ∈ (c j).V
+LashofGenericRegularAmbient.unit_euclidean4_inclusion_witness :
+  {0}.Nonempty ∧ ∃ s c, (∀ (j : ↥s), (c j).center = ↑j) ∧ ∀ (p : Unit), ∃ j, p ∈ (c j).V
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk.injEq	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart._sizeOf_1	true	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.inclusion_unit_nonvacuity	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.continuous_forward	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.compact_support	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.fixed_off_support	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.tau	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart._sizeOf_inst	true	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.exists_centered_chart	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.tau_isLocalHomeomorph	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.factorization	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.recOn	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk.inj	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk.sizeOf_spec	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.unit_euclidean4_inclusion_witness	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericLocalRegularFactorization	LashofGenericRegularAmbient.exists_local_regular_ambient_factorization	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.V	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.base_identity	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.window_subset	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.L	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.R	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.ctorIdx	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.center	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.support	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.exists_finite_fixed_factorization_cover	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.noConfusion	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk.noConfusion	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.center_mem	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.source_subset	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.noConfusionType	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.tau_factorization	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.mk._flat_ctor	true	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.rec	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.casesOn	false	false	[propext, Classical.choice, Quot.sound]
+DECL	GenericFiniteFactorizationCover	LashofGenericRegularAmbient.FixedChart.continuous_inverse	false	false	[propext, Classical.choice, Quot.sound]
