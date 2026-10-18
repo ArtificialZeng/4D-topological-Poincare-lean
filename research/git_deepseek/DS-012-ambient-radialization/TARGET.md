@@ -101,4 +101,14 @@ remain, all in the same pattern:
    explicit `LocallyFinite.subtype` form.
 
 No `sorry` is committed; the file's compiled state (19 declarations, steps 1–5 plus the closed-union
-lemma) is intact and re-verified (receipt `DS-012-STEP6A-REG/20261018T172741Z`).
+lemma) is intact and re-verified (receipts `DS-012-STEP6A-REG/20261018T172741Z` and
+`DS-012-STEP6B-REG/20261018T172837Z`).
+
+Round 71 refined the recipe: the support invariance is a general lemma
+(`g '' B = B` from `∀ x ∉ B, g x = x`, by injectivity), the membership of images both ways is
+`mem_image`/`mem_symm` (via `Set.mem_image_of_mem` + the invariance rewrite), and the "other
+supports avoid a neighbourhood" step needs the subtype-indexed family with
+`LocallyFinite.comp_injective (Subtype.val_injective)`.  Remaining: the two inclusions of `hinv_cl`
+(the rewritten `hmem : h i x ∈ B i` then yields the closure membership) and the `huniq_near`
+statement's membership form; the continuity skeleton (`ContinuousWithinAt.union` on `S` and `Sᶜ`) is
+in place.
