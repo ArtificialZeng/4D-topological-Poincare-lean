@@ -1,0 +1,26 @@
+import FormalSpatialGerms
+
+#print axioms LashofFormalSpatialGerms.spatialProjection
+#print axioms LashofFormalSpatialGerms.FamilyBundle
+#print axioms LashofFormalSpatialGerms.FamilyTotal
+#print axioms LashofFormalSpatialGerms.baseInclusion
+#print axioms LashofFormalSpatialGerms.totalInclusion
+#print axioms LashofFormalSpatialGerms.totalInclusion_section
+#print axioms LashofFormalSpatialGerms.totalInclusion_id
+#print axioms LashofFormalSpatialGerms.totalInclusion_comp
+#print axioms LashofFormalSpatialGerms.FormalRepresentative
+#print axioms LashofFormalSpatialGerms.UniformlyAgree
+#print axioms LashofFormalSpatialGerms.UniformlyAgree.refl
+#print axioms LashofFormalSpatialGerms.UniformlyAgree.symm
+#print axioms LashofFormalSpatialGerms.UniformlyAgree.trans
+#print axioms LashofFormalSpatialGerms.formalSetoid
+#print axioms LashofFormalSpatialGerms.FormalGerm
+#print axioms LashofFormalSpatialGerms.germ
+#print axioms LashofFormalSpatialGerms.germ_eq_iff
+#print axioms LashofFormalSpatialGerms.exists_representative
+#print axioms LashofFormalSpatialGerms.exists_common_base_agreement
+#print axioms LashofFormalSpatialGerms.exists_common_base_agreement_of_eq
+#print axioms LashofFormalSpatialGerms.restrictRepresentative
+#print axioms LashofFormalSpatialGerms.restrict_agrees
+#print axioms LashofFormalSpatialGerms.restrict
+#print axioms LashofFormalSpatialGerms.restrict_germ
