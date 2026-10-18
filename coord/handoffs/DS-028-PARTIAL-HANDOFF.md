@@ -111,3 +111,14 @@ Given the remaining session budget, DS-028 is handed off with:
   and the endpoint assumptions are exactly `hjoin` at the germ level.
 
 No `d` homotopy equivalence or S2 claim; no acceptance claimed.
+
+## Round 242 — transport progress
+
+The two half-inclusions now compile in the scratch (the continuity was fixed by stating the pair
+component-wise: `Continuous.subtype_val.comp continuous_fst` paired with `continuous_snd`, then
+`Continuous.subtype_mk`).  The remaining residual is `totalIntoLeft`, where the piece total's first
+coordinate has the piece's product shape (`↥leftHalf × W`) while `leftInto` expects exactly that —
+the type annotation in the `C(...)` signature was written for the identity base map rather than for
+the piece's own base; the fix is to apply `leftInto` to `z.val.1` with the piece bundle's base
+projection made explicit.  This is the last elaboration item before `transportBMR` itself, which is
+then the same eight-field pattern as `reindexBMR`.
