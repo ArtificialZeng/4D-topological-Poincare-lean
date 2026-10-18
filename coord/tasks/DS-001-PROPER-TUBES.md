@@ -219,3 +219,17 @@ using the Option insertion lemmas. The p.308 construction is now exactly an iter
 "produce one new tube" — the family-level bookkeeping is proved; the remaining geometric
 obligation is the existence of that one tube at each stage. 201 owned declarations, standard
 three axioms, receipt `.../20261018T104028Z/`.
+
+## Round 21 update: consolidated review request filed
+
+The later DS-001 work (all proof commits after the reviewed `1e4f32c1`) is submitted for
+independent nonauthor review in `coord/handoffs/DS-001-REVIEW-REQUEST.md`. Scope: HEAD
+`501d6b9c`, 201 owned declarations, standard three axioms, with the 18 proof commits listed
+and a recommended checklist (conjugation statement/hypotheses, open-embedding proof, the
+`TubeFamilyData` contract and reduction, non-vacuity instances, transport, induction) plus
+the exact reproduction command and the fresh receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104122Z/`. The integration STATUS now records
+that the earlier conditional assembly was independently reviewed and that the later
+pushes/conjugation require their own review. Status remains
+`AUTHOR_KERNEL_PASS_PENDING_PEER`; nothing is merged, and the original theorem is not claimed.
+The remaining mathematical gap is the single-tube general-position existence step of p. 308.
