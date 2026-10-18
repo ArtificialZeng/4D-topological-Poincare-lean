@@ -1,0 +1,33 @@
+{
+  "independently_reconstructed_patch_exact_match": true,
+  "exact_original_snapshot_sha256": "74828db212b3f3820971ed7635c84f2c9192546bdc52ea92f0d250025f0eaa26",
+  "current_original_file_same_hash": true,
+  "repaired_source_sha256": "2177a8921d41b4e806e44a87cfdeb7d692e863cb2daa55c214eec6e377afde2a",
+  "all11_headers_byte_identical": true,
+  "headers": {
+    "E4": "abbrev E4 : Type ",
+    "finrank_direction_affineSpan_three_le": "theorem finrank_direction_affineSpan_three_le (x y z : E4) :\n    Module.finrank \u211d (affineSpan \u211d ({x, y, z} : Set E4)).direction \u2264 2 ",
+    "finrank_direction_affineSpan_two_le": "theorem finrank_direction_affineSpan_two_le (x y : E4) :\n    Module.finrank \u211d (affineSpan \u211d ({x, y} : Set E4)).direction \u2264 1 ",
+    "finrank_direction_affineSpan_four_le": "theorem finrank_direction_affineSpan_four_le (x\u2081 x\u2082 x\u2083 x\u2084 : E4) :\n    Module.finrank \u211d (affineSpan \u211d ({x\u2081, x\u2082, x\u2083, x\u2084} : Set E4)).direction \u2264 3 ",
+    "affineSubspace_interior_eq_empty_of_finrank_lt_four": "theorem affineSubspace_interior_eq_empty_of_finrank_lt_four\n    (s : AffineSubspace \u211d E4) (h : Module.finrank \u211d s.direction < 4) :\n    interior (s : Set E4) = \u2205 ",
+    "exists_mem_open_forall_notMem_finset": "theorem exists_mem_open_forall_notMem_finset\n    {\u03b9 : Type*} {U : Set E4} (hUopen : IsOpen U) (hUne : U.Nonempty)\n    (S : \u03b9 \u2192 Set E4) (hSclosed : \u2200 i, IsClosed (S i))\n    (hSint : \u2200 i, interior (S i) = \u2205) (s : Finset \u03b9) :\n    \u2203 z, z \u2208 U \u2227 \u2200 i \u2208 s, z \u2209 S i ",
+    "exists_generalPosition_point": "theorem exists_generalPosition_point\n    {\u03b9 : Type*} [Fintype \u03b9]\n    {U : Set E4} (hUopen : IsOpen U)\n    (u v : \u03b9 \u2192 E4) {a b : E4} (haU : a \u2208 U) (_hbU : b \u2208 U) :\n    \u2203 z, z \u2208 U \u2227 z \u2209 affineSpan \u211d ({a, b} : Set E4) \u2227\n      \u2200 i, z \u2209 affineSpan \u211d ({a, b, u i, v i} : Set E4) ",
+    "segment_subset_affineSpan_pair": "theorem segment_subset_affineSpan_pair (x y : E4) :\n    segment \u211d x y \u2286 affineSpan \u211d ({x, y} : Set E4) ",
+    "segment_inter_eq_empty_left": "theorem segment_inter_eq_empty_left\n    {a z x y : E4} (haz : a \u2209 segment \u211d x y)\n    (hz : z \u2209 affineSpan \u211d ({a, x, y} : Set E4)) :\n    segment \u211d a z \u2229 segment \u211d x y = \u2205 ",
+    "segment_inter_eq_empty_right": "theorem segment_inter_eq_empty_right\n    {b z x y : E4} (hbz : b \u2209 segment \u211d x y)\n    (hz : z \u2209 affineSpan \u211d ({b, x, y} : Set E4)) :\n    segment \u211d z b \u2229 segment \u211d x y = \u2205 ",
+    "exists_vertex_avoiding_forbidden_segments": "theorem exists_vertex_avoiding_forbidden_segments\n    {\u03b9 : Type*} [Fintype \u03b9]\n    {U : Set E4} (hUopen : IsOpen U) (hUconv : Convex \u211d U)\n    (u v : \u03b9 \u2192 E4) {a b : E4} (haU : a \u2208 U) (hbU : b \u2208 U) (hab : a \u2260 b)\n    (ha_forbid : \u2200 i, a \u2209 segment \u211d (u i) (v i))\n    (hb_forbid : \u2200 i, b \u2209 segment \u211d (u i) (v i)) :\n    \u2203 z, z \u2208 U \u2227\n      segment \u211d a z \u2286 U \u2227\n      segment \u211d z b \u2286 U \u2227\n      z \u2209 affineSpan \u211d ({a, b} : Set E4) \u2227\n      (\u2200 i, z \u2209 affineSpan \u211d ({a, u i, v i} : Set E4)) \u2227\n      (\u2200 i, z \u2209 affineSpan \u211d ({b, u i, v i} : Set E4)) \u2227\n      (\u2200 i, segment \u211d a z \u2229 segment \u211d (u i) (v i) = \u2205) \u2227\n      (\u2200 i, segment \u211d z b \u2229 segment \u211d (u i) (v i) = \u2205) \u2227\n      segment \u211d a z \u2229 segment \u211d z b = {z} \u2227\n      \u00ac Collinear \u211d ({a, z, b} : Set E4) "
+  },
+  "imports_byte_identical": true,
+  "imports": [
+    "import Mathlib.Analysis.Convex.PathConnected",
+    "import Mathlib.Analysis.InnerProductSpace.PiL2",
+    "import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+    "import Mathlib.Analysis.Normed.Module.FiniteDimension"
+  ],
+  "geometry_inputs_and_outputs_unchanged": true,
+  "attribution": {
+    "draft": "DeepSeek DS002 worker",
+    "minimal_Lean_repairs": "Codex",
+    "geometric_proof_plan": "root/Codex original guidance: avoid finite affine spans"
+  }
+}
