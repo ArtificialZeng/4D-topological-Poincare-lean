@@ -705572,7 +705572,7 @@
     "CL-003-RELNULL-2": {
       "id": "CL-003-RELNULL-2",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- Lemma 7.1's conclusion for the fibre over `y`, with the shrinking homeomorphism fixing `A`. -/\ndef FibreLocallyShrinkableRel (π : X → Y) (y : Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\ntheorem shrinkableRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hsurj : Function.Surjective π) (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : NearHomeomorphismRel π A\n\nstructure DefiningSequenceData (π : X → Y) (T : ℕ → Set X) : Prop where\n  fibre_subset : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x\n  singleton_of_notMem : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x\n  small : ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ndef ShrinksInside (T : ℕ → Set X) (A : Set X) : Prop :=\n  ∀ i, ∀ ε : ℝ, 0 < ε → ∃ j, ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧ (∀ x, x ∉ T i → h x = x) ∧\n    (∀ x ∈ T i, h x ∈ connectedComponentIn (T i) x) ∧\n    ∀ x ∈ T j, ∀ x' ∈ connectedComponentIn (T j) x, dist (h x) (h x') < ε\n\ntheorem shrinkableRel_of_definingSequence {π : X → Y} {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_definingSequence [CompactSpace X] [CompactSpace Y] {π : X → Y}\n    (hπ : Continuous π) (hsurj : Function.Surjective π) {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : NearHomeomorphismRel π A\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- In a compact Hausdorff space, \"lying in the same connected component\" is a closed relation. -/\ntheorem isClosed_sameComponent [CompactSpace X] [T2Space X] :\n    IsClosed {p : X × X | p.2 ∈ connectedComponent p.1}\n\ntheorem isClosed_sameComponentIn [CompactSpace X] [T2Space X] {K : Set X} (hK : IsClosed K) :\n    IsClosed {p : X × X | p.1 ∈ K ∧ p.2 ∈ connectedComponentIn K p.1}\n\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X]\n\ntheorem small_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x) :\n    ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ntheorem definingSequenceData_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x)\n    (hsub : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x)\n    (hsing : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x) : DefiningSequenceData π T\n",
       "mathematical_source": "Freedman 1982 §7-§8, compact constant-ε forms. Supersedes CL-003-RELNULL (7ec98c1c, NEEDS_HUMAN: Codex's specification review of 2026-10-18 08:09Z found the consumer line for Lemma 8.1 wrong) and CL-003-DEFSEQ (82adfe54, review PASS, BLOCKED on it); the Lean statements and proofs are unchanged (DefiningSequence.lean and DefiningSequenceCompact.lean byte-identical), only the module docstring of NullShrinkingRel.lean and the contract's Lemma 8.1 routing are corrected. pp. 423-424 (Theorem 7.4 Addenda A, B, D: nondegenerate elements are the components of ⋂ T_i; 'T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'). p. 425 (Cantor-many generalized Whitehead continua meet d). p. 427 (proof of Lemma 8.1: S is the closed subdecomposition of the continua meeting d, with a defining sequence {S_n}; α_{1/3} : Y → Y/S is approximable by homeomorphisms of pairs agreeing with it on d and near ∂d, by the Addendum to Theorem 7.1 once the shrinking homeomorphisms of Theorem 7.4 Addendum D are chosen to be the identity on d and near ∂d). Lemma 8.1 is routed through nearHomeomorphismRel_of_definingSequence (X a compact sub-slab D²×S¹×[a,b] containing S, π the quotient by S, T n = S_n, A = d ∪ a closed neighbourhood of ∂d), with DefiningSequenceData supplied by definingSequenceData_of_nested; the hypotheses for {S_n} (nestedness/closedness/components of ⋂ S_n are the elements; ShrinksInside: homotopy implies isotopy for circles in 4-manifolds, unclasping away from d followed by an ambient isotopy fixed near d, Diagram 8.2) are NOT proved, nor is the passage from the compact sub-slab to Y (CL-003-MAJORANT). The relative countable-null theorem (p. 418, relative form of the merged CL-003-NULL) has no registered §8 consumer. small_of_nested derives the quantitative 'small' from compactness (components of compact Hausdorff spaces are intersections of clopen sets). Consumers: Lemma 8.1; Theorem 7.4 Addenda B/D and §8 Step 1 once the solid-torus shrinking input exists.",
@@ -705665,6 +705665,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T10:50:34.899978+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Assembled integration kernel gate failed",
+          "at": "2026-10-18T10:50:44.324825+00:00"
         }
       ],
       "intake": {
@@ -705695,7 +705701,7 @@
         "inbox_blob": "9a5637e8dcf7e2c53f7d12d45367f8336541b661",
         "receipt_key": "da61fb11fa42a17c0e4e8dc76e6c635c04abd0df4e97e0f82b727fe660f0d808"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Assembled integration kernel gate failed",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "4bbadcc0b93910779d6b9b1c83946f413dee02e0",
@@ -705709,7 +705715,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T10:50:34.899959+00:00",
+      "updated_at": "2026-10-18T10:50:44.324814+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -730158,6 +730164,14 @@
         "worktree": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/merge-probe-_2h904u2/worktree",
         "worktree_retained": true,
         "already_present_identical_contracts": []
+      },
+      "union_validation": {
+        "schema": "proof-orchestrator/lean-gate/v1",
+        "status": "FAIL",
+        "candidate_sha": "07e9b1d35509d072313b8ca6c3b0f73e84016ab1",
+        "errors": [
+          "Resource budget: retained verification worktree limit reached; preserve all evidence"
+        ]
       }
     },
     "CL-005-STATEMENTS-2": {
@@ -849893,7 +849907,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T10:50:34.920795+00:00",
+  "updated_at": "2026-10-18T10:50:44.324870+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
