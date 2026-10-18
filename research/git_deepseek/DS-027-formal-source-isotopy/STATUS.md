@@ -82,7 +82,7 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
 
 ## Remaining
 
-* time-zero: `UniformlyAgree ((Gdef …).reparam atZero) F` and the germ equality;
+* time-zero: `UniformlyAgree ((Gdef …).reparam atZero) F` and the germ equality — the zero-time identity `Jmap_atZero : Jmap (atZero b) = b` is proved (receipt `DS-027-ZERO`);
 * relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
   ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
   `totalInclusion` witness;
