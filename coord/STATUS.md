@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:49:58.250690+00:00
+Updated: 2026-10-18T07:56:42.917233+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -33,14 +33,14 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CX101-CLOSED-PACKAGE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-004-STARCELL | claude | PEER_REVIEWED | Existing Codex semantic PASS retained; bounded evidence capacity restored; rerun actual candidate/union gates without bypass |
+| CL-004-STARCELL | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 | DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-RELATIVE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 1. Milestones: 9.
+Active jobs: 1. Milestones: 10.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
