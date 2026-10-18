@@ -91,3 +91,23 @@
   disk) and `nearHomeomorphism_of_chartStage₀`.
 - Unresolved: the decomposition map `f` is a hypothesis (its fibre conditions are to be discharged by its
   constructor); the full design (Cantor levels, ramification, ± clasps) and the threading-disk family are next.
+
+## 2026-10-19 UTC — DesignTree.lean (the design's ramified, signed, Cantor-level Whitehead stages)
+
+- Source: `research/git_claude/shrinking/DesignTree.lean` (743 lines, sha256 prefix `da8195f32398c118`). Dependency:
+  WhiteheadChartStages (`210e932d`).
+- Command: author compile (`leancheck.sh`): exit 0, zero errors, zero warnings. `#print axioms`:
+  `DesignTree.shrinksInside_rel_stage`, `DesignTree.shrinksInside_stage`, `shrinksInside_rel_uniformTree`,
+  `connectedComponentIn_iUnion_subset` depend only on `propext`, `Classical.choice`, `Quot.sound`.
+- Theorems: children `childD (lvlC b)` (tube chart times a level map onto the lower/upper free sub-interval, strand
+  shift) with plane, slice and disjointness lemmas; placements `subTorus` (parallel sub-tori) and `reflW` (sign `-`);
+  `DesignTree` (tori `N k`, ramification `r`, signs, injective parent map to (sub-torus, level half));
+  model charts `χ`, sub-torus charts `ξ`; disjointness of all tori of one depth; plane incidence through the tree;
+  contraction of the meridional slice; `connectedComponentIn_iUnion_subset`; **`shrinksInside_rel_stage`**:
+  for every design tree and every root chart `e` with `solidTorus 2 ⊆ e.source`, the design stages shrink inside
+  each other relative to the root plane disk (all hypotheses of `shrinksInside_rel_of_localLevelStages`
+  discharged); `shrinksInside_stage` (no fixed set); nonvacuity `uniformTree r s` (words in `Fin r × Bool`).
+- Freedman 1982 §5–§8: this is the model's "X_n = ⋃ X^e_n × I_e" with ramification and ± clasps; the CH-side
+  identification of an actual design with a `DesignTree` and root chart is not part of this file.
+- Unresolved: threading disks beyond the root plane (one disk per box), Step 2 nullity/flatness of the disk family,
+  Step 3, the decomposition map, and the CH-side datum.
