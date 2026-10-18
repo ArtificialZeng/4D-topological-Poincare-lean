@@ -511,15 +511,16 @@ multi-tube patching; the two-tube example is the next instance target. Receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T095939Z/` (28 owned declarations, same
 axiom result).
 
-**Two-tube ingredients (proved; the two-tube assembly itself is deferred).** The reflected
-compression `pushLeft` (left tube `{s ≤ 0}`) and the shifted compression `pushRight` (right
-tube `{1 ≤ s}`) are proved continuous, strictly monotone, open embeddings, identity at time
-zero and outside their half-space, tube-preserving, fixed on the collar, and with time-one
-image contained in the strips `(-2ε, ∞)` and `(-∞, 1+2ε)` respectively. These are exactly the
-per-tube hypotheses of `exists_simultaneous_isotopy` for `T₁ = {s ≤ 0}`, `T₂ = {1 ≤ s}`. The
-two-tube assembly theorem itself is not yet compiled (only a definitional-unfolding issue
-with the `Bool`-indexed data; no mathematical obstruction). Receipt
-`coord/milestones/DS-001-PROPER-TUBES/20261018T100348Z/` (52 owned declarations, same axiom
+**Two-tube instance (proved).** `LashofTubeAssembly.exists_two_tube_euclidean_omission (k : ℕ)`
+is compiled: in `ℝ × ℝ^k` the two closed half-space tubes `{s ≤ 0}` and `{1 ≤ s}`, with
+the reflected compression `pushLeft` and the shifted compression `pushRight`, produce one
+global isotopy through open embeddings whose time-one image misses both genuine closed discs
+`(s+1)² + ‖x‖² ≤ 1/64` and `(s-2)² + ‖x‖² ≤ 1/64`. This instance exercises
+`exists_isOpen_meets_at_most_one`: the tubes are closed, pairwise disjoint and locally
+finite, and each carries a nontrivial compression push. The proof uses top-level
+pattern-matching definitions `Ttwo`, `Dtwo`, `Ftwo` (a `Bool.rec` bound by `let` did not
+reduce definitionally in `change`). Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T100538Z/` (66 owned declarations, same axiom
 result).
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube

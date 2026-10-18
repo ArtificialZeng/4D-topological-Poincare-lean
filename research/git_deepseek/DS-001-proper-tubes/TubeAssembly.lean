@@ -738,4 +738,188 @@ lemma pushRight_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushRight ε 1 s < 
 
 end TwoTube
 
+/-! ## Two-tube assembly
+
+Top-level pattern-matching data for the two-tube instance, so that the `Bool` cases reduce
+definitionally (a `let`-bound `Bool.rec` does not). -/
+
+def Ttwo (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => {p | 1 ≤ p.1}
+  | true => {p | p.1 ≤ 0}
+
+def Dtwo (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  | true => {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+
+noncomputable def Ftwo (k : ℕ) :
+    Bool → unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+      (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushRight (1 / 4) (t : ℝ) p.1, p.2)
+  | true => fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushLeft (1 / 4) (t : ℝ) p.1, p.2)
+
+@[simp] lemma Ttwo_false (k : ℕ) : Ttwo k false = {p | 1 ≤ p.1} := rfl
+@[simp] lemma Ttwo_true (k : ℕ) : Ttwo k true = {p | p.1 ≤ 0} := rfl
+@[simp] lemma Dtwo_false (k : ℕ) :
+    Dtwo k false = {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+@[simp] lemma Dtwo_true (k : ℕ) :
+    Dtwo k true = {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+lemma Ftwo_false (k : ℕ) :
+    Ftwo k false = fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushRight (1 / 4) (t : ℝ) p.1, p.2) := rfl
+lemma Ftwo_true (k : ℕ) :
+    Ftwo k true = fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushLeft (1 / 4) (t : ℝ) p.1, p.2) := rfl
+
+theorem exists_two_tube_euclidean_omission (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        ({p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} ∪
+         {p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  obtain ⟨Ψ, h0, hemb, hmiss⟩ := exists_simultaneous_isotopy (Ttwo k) (Dtwo k) (Ftwo k)
+    (by
+      intro b
+      cases b
+      · rw [Ttwo_false]; exact isClosed_Ici.preimage continuous_fst
+      · rw [Ttwo_true]; exact isClosed_Iic.preimage continuous_fst)
+    (by
+      intro b1 b2 hne
+      cases b1 <;> cases b2
+      · exact absurd rfl hne
+      · rw [Ttwo_false, Ttwo_true, Set.disjoint_left]
+        intro p hp1 hp2
+        simp only [Set.mem_setOf_eq] at hp1 hp2
+        linarith
+      · rw [Ttwo_true, Ttwo_false, Set.disjoint_left]
+        intro p hp1 hp2
+        simp only [Set.mem_setOf_eq] at hp1 hp2
+        linarith
+      · exact absurd rfl hne)
+    (locallyFinite_of_finite _)
+    (by
+      intro b
+      cases b
+      · rw [Dtwo_false, Ttwo_false]
+        intro p hp
+        simp only [Set.mem_setOf_eq] at hp ⊢
+        nlinarith [sq_nonneg ‖p.2‖]
+      · rw [Dtwo_true, Ttwo_true]
+        intro p hp
+        simp only [Set.mem_setOf_eq] at hp ⊢
+        nlinarith [sq_nonneg ‖p.2‖])
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false]
+        change Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+            (pushRight (1 / 4) (q.1 : ℝ) q.2.1, q.2.2))
+        apply Continuous.prodMk
+        · have h0 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              (q.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+          have h1 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              q.2.1) := continuous_fst.comp continuous_snd
+          exact (continuous_pushRight hε).comp (h0.prodMk h1)
+        · exact continuous_snd.comp continuous_snd
+      · rw [Ftwo_true]
+        change Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+            (pushLeft (1 / 4) (q.1 : ℝ) q.2.1, q.2.2))
+        apply Continuous.prodMk
+        · have h0 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              (q.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+          have h1 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              q.2.1) := continuous_fst.comp continuous_snd
+          exact (continuous_pushLeft hε).comp (h0.prodMk h1)
+        · exact continuous_snd.comp continuous_snd)
+    (by
+      intro b t
+      cases b
+      · rw [Ftwo_false]
+        exact IsOpenEmbedding.prodMap
+          (isOpenEmbedding_pushRight hε t.property.left t.property.right) IsOpenEmbedding.id
+      · rw [Ftwo_true]
+        exact IsOpenEmbedding.prodMap
+          (isOpenEmbedding_pushLeft hε t.property.left t.property.right) IsOpenEmbedding.id)
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false]
+        funext p
+        change (pushRight (1 / 4) (0 : ℝ) p.1, p.2) = p
+        rw [pushRight_zero_time hε.le]
+      · rw [Ftwo_true]
+        funext p
+        change (pushLeft (1 / 4) (0 : ℝ) p.1, p.2) = p
+        rw [pushLeft_zero_time hε.le])
+    (by
+      intro b t p hp
+      cases b
+      · rw [Ttwo_false] at hp
+        rw [Ftwo_false]
+        simp only [Set.mem_setOf_eq] at hp
+        change (pushRight (1 / 4) (t : ℝ) p.1, p.2) = p
+        rw [pushRight_of_lt_one (by linarith)]
+      · rw [Ttwo_true] at hp
+        rw [Ftwo_true]
+        simp only [Set.mem_setOf_eq] at hp
+        change (pushLeft (1 / 4) (t : ℝ) p.1, p.2) = p
+        rw [pushLeft_of_pos (by linarith)])
+    (by
+      intro b t p hp
+      cases b
+      · rw [Ttwo_false] at hp
+        rw [Ftwo_false]
+        simp only [Set.mem_setOf_eq] at hp
+        change 1 ≤ pushRight (1 / 4) (t : ℝ) p.1
+        exact pushRight_map hε t.property.left t.property.right hp
+      · rw [Ttwo_true] at hp
+        rw [Ftwo_true]
+        simp only [Set.mem_setOf_eq] at hp
+        change pushLeft (1 / 4) (t : ℝ) p.1 ≤ 0
+        exact pushLeft_map hε t.property.left t.property.right hp)
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false, Dtwo_false, Set.disjoint_left]
+        rintro q ⟨p, rfl⟩ hq
+        simp only [Set.mem_setOf_eq] at hq
+        have h1 : pushRight (1 / 4) 1 p.1 < 1 + 2 * (1 / 4 : ℝ) := pushRight_one_lt hε p.1
+        norm_num at h1
+        have h2 : (1 / 4 : ℝ) < (pushRight (1 / 4) 1 p.1 - 2) ^ 2 := by
+          have hlt : pushRight (1 / 4) 1 p.1 - 2 < -(1 / 2) := by linarith
+          nlinarith [sq_nonneg (pushRight (1 / 4) 1 p.1 - 2 + 1 / 2)]
+        have hq' : (pushRight (1 / 4) (1 : ℝ) p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+          simpa using hq
+        nlinarith [h2, hq', sq_nonneg ‖p.2‖]
+      · rw [Ftwo_true, Dtwo_true, Set.disjoint_left]
+        rintro q ⟨p, rfl⟩ hq
+        simp only [Set.mem_setOf_eq] at hq
+        have h1 : -2 * (1 / 4 : ℝ) < pushLeft (1 / 4) 1 p.1 := pushLeft_one_gt hε p.1
+        norm_num at h1
+        have h2 : (1 / 4 : ℝ) < (pushLeft (1 / 4) 1 p.1 + 1) ^ 2 := by
+          have hlt : (1 / 2 : ℝ) < pushLeft (1 / 4) 1 p.1 + 1 := by linarith
+          nlinarith [sq_nonneg (pushLeft (1 / 4) 1 p.1 + 1 - 1 / 2)]
+        have hq' : (pushLeft (1 / 4) (1 : ℝ) p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+          simpa using hq
+        nlinarith [h2, hq', sq_nonneg ‖p.2‖])
+  have hunion : (⋃ b : Bool, Dtwo k b) = Dtwo k true ∪ Dtwo k false := by
+    ext p
+    simp only [Set.mem_iUnion, Set.mem_union]
+    constructor
+    · rintro ⟨b, hb⟩
+      cases b
+      · exact Or.inr hb
+      · exact Or.inl hb
+    · rintro (h | h)
+      · exact ⟨true, h⟩
+      · exact ⟨false, h⟩
+  rw [hunion, Dtwo_true, Dtwo_false] at hmiss
+  exact ⟨Ψ, h0, hemb, hmiss⟩
+
 end LashofTubeAssembly
