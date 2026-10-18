@@ -3403,3 +3403,12 @@ My own `#print axioms` on the four DS-007 theorems (one-step, retained growth, s
 non-vacuity, two-target non-vacuity) reports exactly `propext, Classical.choice, Quot.sound`.
 Recorded in `DS-007-PROOF-RECORD.md`.  DS-007 remains READY; the finite-n generalization stays
 gated by the contract.
+
+## 201. Addendum 195 (round 194): DS-007 line-by-line contract compliance table
+
+Added the compliance table to `DS-007-PROOF-RECORD.md`: every clause of contract `cddcc8c4`
+(header hypotheses, no forbidden premises, original charts retained, one-step interior
+conclusion, `C₁` construction/compactness/interior, second step fixing `C₁` with original `j₂/K₂`,
+composite retention, support argument, API citation, non-vacuity with no new premises, DS-006
+fixed-vertex specialization, scope/freeze) maps to a named declaration.  Finite-n still not
+attempted.  DS-007 remains READY pending review.

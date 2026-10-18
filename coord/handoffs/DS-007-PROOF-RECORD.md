@@ -148,3 +148,29 @@ empty.  The five DS-007 sources import only the frozen modules (`import Nonvac`,
 ```
 
 This is in addition to the driver receipts' per-declaration audit.
+
+## Contract compliance, line by line (DS-007, contract `cddcc8c4`)
+
+| contract requirement | where discharged |
+|---|---|
+| header includes hC, hCint, hj₁, hj₂, finite faces, dimension bounds | `TwoStep.lean`, exact type recorded above |
+| no target-in-C / target-in-old-tube premise | statement has none (checked verbatim) |
+| no `H` or fitted open cell input | statement has none |
+| charts j₁,j₂ and both images remain ORIGINAL; no `H₁∘j₂` in the conclusion | conclusion uses `j₁ '' K₁.space ∪ j₂ '' K₂.space` |
+| one-step: arbitrary original open embedding `j`, conclusion in the new **positive halfspace image** | `exists_one_step_growth` (`OneStep.lean`), via DS-005 with `u := expu r e` and the exact `expu_range` |
+| after `H₁`, construct `C₁ := C ∪ j₁ '' K₁.space`, prove compactness | `hA₁`, `hC₁` (`isCompact_complex_space` + open-embedding image) |
+| `C₁` inside the new interior | `hC₁int` (C fixed by `H₁`; `A₁` is the first engulfing output) |
+| second step uses updated `r`, `C₁`, ORIGINAL `j₂,K₂`; fixes the first target pointwise | `exists_one_step_growth (r.ambientExtend H₁) ... hC₁ ... j₂ K₂`; `hfix₂` on `C₁` |
+| composite fixes `C` and retains both original target images | `hHfix`; the two-branch containment proof |
+| reuse the compact-support composition argument | `hsub`/`hcl` + `closure_union` + `Homeomorphism.preimage_closure` + proper preimage |
+| compactness APIs cited by exact source and hash | "Compactness API cited" section above (Mathlib `Analysis/Convex/SimplicialComplex/Basic.lean` in the frozen bank) |
+| non-vacuity: concrete edge containing `r.F (-1,0)`, second vertex `e.symm (-2,0)`, proved distinctness | `retained_new_target_nonidentity`; `edgeNe_fixed` |
+| derive `H ≠ identity` with no new membership/distinctness premise | `hnew` + `RF_neg_one_notMem_tube`; both premises are derived |
+| DS-006's same small specialization first | `Fixed.lean` (`growth_nonidentity_fixed`) |
+| scope: new disjoint directory only; DS-006 frozen; drafts preserved | five sources under `research/git_deepseek/DS-007-retained-new-target-growth/`; hash-level freeze check above |
+
+## What is deliberately NOT done yet
+
+The finite-n generalization is **not** attempted (contract: only after this passes review).  The
+old iterations (`Twostep`/`Stages`/`P309` in DS-006) remain as historical, correctly scoped lemmas
+and are not counted as progress on countable assembly.
