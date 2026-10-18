@@ -18,6 +18,7 @@ contract) — not a from-source rebuild, and not acceptance.  Integration owns t
 | 10 | `LashofChartHandleAssembly` protected handle adjoining | — | `5b243c1c…` | `protected_adjoining`, `index_zero`..`index_three` — std3 | clean; the middle of the assembly chain, with the 0..3 per-index instances | `REVIEW-PROTECTED-ADJOINING-20261019.md` |
 | 11 | `LashofSpatialPasting` partial stage globalization | — | `79b4feb7…` | the four partial-limit declarations — std3 | clean; the partial-limit dependency of the ordered globalization | `REVIEW-PARTIAL-STAGE-20261019.md` |
 | 12 | `LashofNeighborhoodLiftTransport` | — | `11232e5d…` | `of_compression` — std3 | clean; the compression-to-neighborhood-lift conversion, the last link of the assembly chain | `REVIEW-NEIGHBORHOOD-LIFT-20261019.md` |
+| 13 | Edwards–Kirby cell selection / order / protection (the real finite-handle machinery named in `FiniteHandleConsumer.md`) | — | — | `exists_ambient_protected_cell_selection`, `exists_relative_face_order`, `isClosed_protectedCarrier`, `protectedCarrier_mono`, `final_protectedCarrier_covers`, `proper_faces_previous` — std3 | clean; mainline build; the W/Y geometry, the card-monotone ordering and the protection lemmas match the spec §2–§3 literally | `REVIEW-EDWARDS-KIRBY-SELECTION-20261019.md` |
 
 ## Notes for the integrator
 
