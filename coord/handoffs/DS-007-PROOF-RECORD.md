@@ -297,3 +297,20 @@ assembly with the explicit escaping hypothesis plus its handle-structure form.
 grows monotonically.  (The iterated form needs the hypothesis relative to each *intermediate*
 interior, so it is deliberately not stated.)  This is the natural invariant for chaining growth
 steps whose moves avoid the established tube.
+
+## Definitive full-chain receipt (12 files, 36 declarations)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined → FiniteN → FiniteNNonvac
+      → LocallyFiniteComposition → CountableAssembly → Monotone
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **36 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-FULL7/20261018T145521Z/`.
+
+DS-007 scope: the contract theorem, the fixed-vertex specialization, the generalized one-step
+(arbitrary original `j`, interior conclusion), the retained-new-target two-step (increasing
+`C₁ = C ∪ A₁`, no `A₂ ⊆ C₁`), the single/two-target non-vacuities and movement witness, the
+finite-n growth and its non-vacuity, the general locally-finite disjoint-support composition, the
+retained-target assembly for an arbitrary index type (ℕ and `Fin n` as instances) and its handle
+form, and growth monotonicity.

@@ -3586,3 +3586,9 @@ consolidation.  No claim.
 `DS-007-COUNTABLE/20261018T145456Z`, standard three axioms): the assembly holds for an arbitrary
 index type — the proof uses only the disjoint locally-finite support structure, so ℕ and `Fin n`
 are instances.  Complements the nested-collar finite-n theorem with the disjoint-handle method.
+
+## 223. Addendum 217 (round 216): definitive 12-file chain (36 declarations)
+
+Fresh compile of the whole DS-007 scope (12 files) in dependency order: 36 owned declarations,
+standard three axioms, receipt `DS-007-FULL7/20261018T145521Z`.  Unreviewed pending Codex; no
+claim.
