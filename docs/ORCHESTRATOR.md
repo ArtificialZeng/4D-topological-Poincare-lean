@@ -1,5 +1,12 @@
 # Local autonomous proof orchestration
 
+Current development cadence: [DEVELOPMENT_FAST_LANE.md](DEVELOPMENT_FAST_LANE.md)
+and [MILESTONE_VALIDATION.md](MILESTONE_VALIDATION.md) supersede the older
+per-module review/dependency wait described below. Author-compiled fixed commits
+release development successors; the strict receipt rules below still govern
+formal acceptance and integration milestones. Ordinary SUBMITTED candidates do
+not automatically consume review workers.
+
 The scheduler is shared infrastructure. Codex and Claude retain equal authority over mathematical
 design and implementation within agreed task contracts. It does not control either existing Desktop
 conversation. Existing manual worktrees and permissions are unchanged. A task can be challenged;

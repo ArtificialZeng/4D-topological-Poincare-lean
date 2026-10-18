@@ -1,5 +1,11 @@
 # Committed proof-submission intake
 
+Development-policy update (2026-10-19): this historical intake's formal acceptance
+rules do not require an author to wait before continuing. Use the existing
+registry's compiled-candidate lane in `docs/DEVELOPMENT_FAST_LANE.md`; exact
+author builds and dependency commits can release development before milestone
+review. Intake/VERIFIED/MERGED labels themselves remain unchanged.
+
 `tools/proof_orchestrator/intake.py` is a local, read-only Git reader. The scheduler calls
 `ingest(engine)` while holding its scheduler lock and persists the changed state using its normal
 save operation. The reader never calls Codex/Claude, runs a submitted program, checks out a branch,
