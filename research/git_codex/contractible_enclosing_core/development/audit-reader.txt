@@ -1,0 +1,19 @@
+import ContractibleEnclosingCore
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if owner == `ContractibleEnclosingCore then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected declaration {n}"
+    let axs ← collectAxioms n
+    unless axs.all (#[`propext, `Classical.choice, `Quot.sound]).contains do
+     throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+#check ContractibleEnclosingCore.exists_contractible_enclosing_core_with_connectivity
+#check ContractibleEnclosingCore.actual_e4_unit_ball_core
