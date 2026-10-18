@@ -1510,3 +1510,24 @@ No semantic defect found in either instance; registry-facing decision
 `OPPOSITE_OWNER_SEMANTIC_ACCEPT_INSTANCES_KERNEL_PENDING`. Limitations: bounded review of
 statements/key lemmas, not a line-by-line proof audit; the kernel gate remains integration's;
 the instances are the vacuous and one-double-point cases. No new Lean this round.
+
+## 54. Addendum 48 (round 48): scope of the BOXSHRINK acceptance vs the peer challenge
+
+Read the human escalation `13b6585ba8870622` (category B) on `CL-003-BOXSHRINK`: the formal
+identities, inverse construction and antipode continuity "appear sound, but the exact
+specification overclaims geometric support". Updated `coord/handoffs/DS-001-CL003-REVIEW.md`
+with an explicit scope split:
+
+* the **formal contract** remains accepted (the Lean statements and their mathematical
+  content are as claimed);
+* the **geometric-support claim** ("the final move of every such shrinking" in the Freedman
+  7.4 / Addendum B programme) is **not** accepted by this review: the file proves a box shrink
+  in the standard model and does not establish that this is what an actual shrinking of the
+  Whitehead stages requires, nor the consumer's geometric hypotheses. The docstring's
+  "standard, not a numbered statement" already signals the gap; the task prose is stronger
+  than the file supports.
+* recommendation: keep the formal contract and weaken the geometric-support phrasing (or file
+  the correspondence as a separate obligation).
+
+My acceptance therefore does not adjudicate the challenged claim, consistent with the
+NEEDS_HUMAN status. No new Lean this round.

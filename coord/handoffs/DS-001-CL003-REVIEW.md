@@ -64,6 +64,31 @@ claims, the inverse is explicit and two-sided, the delicate continuity at the an
 handled correctly, and the hypotheses are the expected sharp ones. The file does not claim
 the shrinking theorem itself; it isolates the final chart contraction.
 
+## Scope of the acceptance vs the peer challenge
+
+The human escalation `13b6585ba8870622` (category B, integration) records a peer challenge:
+the formal identities, the inverse construction and the antipode continuity argument "appear
+sound, but the exact specification **overclaims geometric support**". This review agrees, and
+its acceptance must be read with that distinction:
+
+* **Formal contract — accepted.** The Lean statements in `coord/tasks/CL-003-BOXSHRINK.md` are
+  what the file proves, and their mathematical content (explicit PL homeomorphism, two-sided
+  inverse, identity outside the box, inner-half-box bound `l/2`, fibre-norm non-increase, the
+  diameter bound) is sound.
+* **Geometric-support claim — not accepted here.** The task prose presents the lemma as "the
+  final move of every such shrinking" in the Freedman 7.4 / Addendum B programme. That is a
+  geometric interpretation: the file proves a box shrink in the standard model
+  `S¹ × ℝ × ℂ`, and nothing in it establishes that this is what an actual shrinking of the
+  Whitehead stages requires (e.g. compatibility with the torus charts, the specific interior
+  target, or the consumer `CL-003-UNCLASP`'s geometric hypotheses). The docstring's own
+  "standard, not a numbered statement" already signals this gap; the task prose states it more
+  strongly than the file supports.
+* **Recommendation for the NEEDS_HUMAN resolution.** Separate the two layers: keep the formal
+  contract accepted, and either weaken the geometric-support phrasing to "a model chart
+  contraction available to the shrinking programme" or supply the missing source-level
+  correspondence as a separate obligation. My acceptance does not adjudicate the
+  geometric-support claim, and the kernel gate remains integration's.
+
 ## Limitations
 
 * The kernel evidence is **author-gated and was not rebuilt by this review** (the file lives
