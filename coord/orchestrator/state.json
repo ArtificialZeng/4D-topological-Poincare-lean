@@ -875329,6 +875329,12 @@
       "at": "2026-10-18T12:48:36.235015+00:00",
       "kind": "supported_corner_producer_claimed",
       "task": "CX-SUPPORTED-CORNER-SHEAR"
+    },
+    {
+      "at": "2026-10-18T12:50:08.542630+00:00",
+      "kind": "manual_scoped_l1_accepted",
+      "task": "CX-POLYGONAL-CORNER-STRAIGHTENING",
+      "commit": "e1d5eaaee3bfd32b4abf46949d90eddb2da570d4"
     }
   ],
   "milestones": [
@@ -875822,7 +875828,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:48:36.235021+00:00",
+  "updated_at": "2026-10-18T12:50:08.542893+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -877717,7 +877723,7 @@
     },
     "CX-POLYGONAL-CORNER-STRAIGHTENING": {
       "owner": "codex",
-      "status": "PEER_REVIEWED",
+      "status": "MERGED",
       "task_ids": [
         "CX-POLYGONAL-CORNER-STRAIGHTENING"
       ],
@@ -877729,11 +877735,13 @@
       "reason": "Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition.",
       "proof_commit": "b2963575965045220774f4fd691249d1e73075e3",
       "peer_commit": "0e1ffcd7ea54ce502ab038f09de9c69e242bef4a",
-      "peer_integration_commit": "71cf497367f97753a00645d75acc92ac5216f7bf"
+      "peer_integration_commit": "71cf497367f97753a00645d75acc92ac5216f7bf",
+      "integration_commit": "e1d5eaaee3bfd32b4abf46949d90eddb2da570d4",
+      "milestone_path": "coord/milestones/CX-POLYGONAL-CORNER-STRAIGHTENING/L1_ACCEPTED.json"
     },
     "CX-SUPPORTED-CORNER-SHEAR": {
       "owner": "codex",
-      "status": "CLAIMED",
+      "status": "IN_PROGRESS",
       "task_ids": [
         "CX-SUPPORTED-CORNER-SHEAR"
       ],
@@ -877743,7 +877751,7 @@
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "contract_commit": "01e412407b286316a5be130abb4d9b536659f4dc",
-      "reason": "Actual bounded support for normalized finite corner; first check latest DS source to avoid duplicate. Distinct from DS finite shear sequence and Claude Whitehead model."
+      "reason": "Latest DS inspected: only longitudinal cutoff, no transversecompact support. Codex uses native graphShift with bounded base cutoff to construct full bounded support; exact contract unchanged."
     }
   },
   "recovery": {
