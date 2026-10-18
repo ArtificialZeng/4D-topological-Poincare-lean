@@ -1642,3 +1642,19 @@ yet.
 Records updated to proof HEAD `4c4efaae` (source SHA256
 `57abbca3e54a0f30860e01e2fab520703569fa58e848a913d2032e86f1226059`, **448** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112523Z/`).
+
+## 61. Addendum 55 (round 55): weakened producer requirement
+
+Commit **`3ee7c401`** reduces the `ChartFamilyData` burden: the structure now asks for
+**local finiteness of the chart domains** `U` instead of local finiteness of the tubes, and
+`ChartFamilyData.toProducer` derives `LocallyFinite T` from `T i ⊆ U i` via Mathlib's
+`LocallyFinite.subset`. Both inhabitants (Euclidean and two-slab) are updated. This is the
+form a locally flat / general-position construction naturally supplies: a locally finite
+family of charts, with tube local finiteness automatic.
+
+Records updated to proof HEAD `3ee7c401` (source SHA256
+`8733cbdf41e70d8535d9a5a2fc712f84b0fec61edb51f8e20e4b1f096a3f6714`, **450** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112732Z/`).
+
+The ambient-isotopy strengthening remains at part 2 (bump push core and properties compiled;
+strict monotonicity/surjectivity of each slice still open).

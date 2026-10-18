@@ -624,7 +624,7 @@ half-space tube, the coordinate-preimage disc, all family fields proved), and
 `coord/milestones/DS-001-PROPER-TUBES/20261018T111435Z/` (378 owned declarations, same axiom
 result).
 
-**Weakened producer requirement (commit `PLACEHOLDER25`).**  `ChartFamilyData` no longer asks for the
+**Weakened producer requirement (commit `3ee7c401`).**  `ChartFamilyData` no longer asks for the
 tube family's local finiteness: it asks for **local finiteness of the chart domains** `U`, and
 `ChartFamilyData.toProducer` derives the tube local finiteness from `T i ⊆ U i` by Mathlib's
 `LocallyFinite.subset`. Both inhabitants (Euclidean and two-slab) are updated. This reduces
