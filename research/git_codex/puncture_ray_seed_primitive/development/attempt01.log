@@ -1,0 +1,77 @@
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:137:11: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:138:12: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:151:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖inv4 ?x‖
+in the target expression
+  inv4 ↑↑x ∈ Exterior
+
+x : PuncturedDisk
+⊢ inv4 ↑↑x ∈ Exterior
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:172:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  1 < 0
+but is expected to have type
+  False
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:180:12: error: Application type mismatch: The argument
+  IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding escape_openEmbedding) ?m.41 ?m.42
+has type
+  @IsEmbedding Model (↑?m.41) instTopologicalSpaceProd instTopologicalSpaceSubtype (codRestrict escape ?m.41 ?m.42)
+but is expected to have type
+  @IsEmbedding Model (↑{0}ᶜ) instTopologicalSpaceProd instTopologicalSpaceSubtype e
+in the application
+  IsOpenEmbedding.mk (IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding escape_openEmbedding) ?m.41 ?m.42)
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:177:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:195:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.PunctureRaySeedPrimitive.exists_point_chart`:
+  [T2Space M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:221:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:219:54: error: unsolved goals
+M : Type u_1
+inst✝² : TopologicalSpace M
+inst✝¹ : T2Space M
+inst✝ : ChartedSpace E4 M
+p : M
+ψ : E4 → M
+hψ : IsOpenEmbedding ψ
+hp : ψ 0 = p
+d : ↑Disk → M := fun x => ψ ↑x
+this : CompactSpace ↑Disk := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
+hd : IsClosedEmbedding d
+hs : d ⁻¹' {p}ᶜ = {x | ↑x ≠ 0}
+e : PuncturedDisk ≃ₜ ↑(d ⁻¹' {p}ᶜ) := Homeomorph.setCongr ⋯
+⊢ diskIntoPuncture p ψ hψ hp = {p}ᶜ.restrictPreimage d ∘ ⇑e
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:243:10: error: Application type mismatch: The argument
+  IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding h) ?m.50 ?m.51
+has type
+  @IsEmbedding Model (↑?m.50) instTopologicalSpaceProd instTopologicalSpaceSubtype
+    (codRestrict (ψ ∘ invertedEscape) ?m.50 ?m.51)
+but is expected to have type
+  @IsEmbedding Model (↑{p}ᶜ) instTopologicalSpaceProd instTopologicalSpaceSubtype (seed p ψ hψ hp)
+in the application
+  IsOpenEmbedding.mk (IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding h) ?m.50 ?m.51)
+research/git_codex/puncture_ray_seed_primitive/PunctureRaySeedPrimitive.lean:240:8: error: (kernel) unknown constant '_private.PunctureRaySeedPrimitive.0.Poincare4D.PunctureRaySeedPrimitive.invertedEscape_openEmbedding'

@@ -112,3 +112,39 @@ its CONTRACT and STAGEWISE packages also passed actual native integration
 gates at4a5ab315 andf11030fb. Full Casson/DET/recognition/Poincare remain open.
 See coord/handoffs/DS-005-L2-and-next-disjoint-producers.md and the exact
 L2 milestone for attribution, diagnostics and acceptance boundaries.
+
+## Verified finite tube-growth update (2026-10-18 14:55 UTC)
+
+DeepSeek's DS006 and corrected DS007 now pass independent semantic/native
+review and an actual seven-source integration build (31 owned declarations,
+standard-three axioms and strict safety). DS006 constructs the exp interior
+cell and swallows an original finite1-target; DS007 retains an arbitrary
+first original target while swallowing a second, with increasing compact
+protection. Fixed concrete vertices and two actual edges force H≠identity.
+See their scoped L2 receipts. Later finite/countable author variants are not
+blanket accepted. Older Twostep/Stages admit identity from their hypotheses
+and are preserved without credit for iterative enlargement.
+
+Codex's primitive original-puncture seed has independent fresh2/all123 PASS
+with zero unpaired old dependencies; root integration is pending. Its earlier
+TailInversion-based version remains pending the821 inherited-pair provenance
+boundary, unchanged. Actual recentering preserves the whole tube/range and
+sets the original point as center, with separate fresh1/all15 peer PASS.
+The combined original-center singleton producer is underway. Locally finite
+disjoint families and proper countable assembly remain OPEN. Claude's exact
+relative unclasping has opposite semantic and candidate-kernel PASS; its
+assembled integration gate remains separate. Original Poincare is incomplete.
+
+## Verified dispatch and original-puncture delta, 2026-10-18 15:20 UTC
+
+DeepSeek's actual DS006/DS007 finite tube growth is accepted at 34e0b5a2. One precise guidance round led to the genuine original-target proof; status-only commits and conditional countable wrappers do not count as further geometric closure.
+
+Codex's primitive original-puncture escape seed is now scoped L1 accepted: original T2/charted M,p produce the actual open F and whole-halfspace properness. Author 46e966c1, independent peer fa08a00d, actual integration fresh1/all65 with 4,858 loaded modules and 34,072 unchanged controls. This primitive route has no unresolved old source/main pairs.
+
+The subsequent arbitrary-original-q tube and omitted-neighborhood theorem is authored at 33457e09 and passes its source/kernel test. Its independent review found 277 historical inherited source/main pairs lacking a fresh production receipt; genuine recompilation is now assigned to a separate Codex scope. Keep that stronger consumer acceptance pending; preserve earlier historical cache-reuse acceptance records unchanged.
+
+Claude RELUNCLASP and RELSTAGES are actually native MERGED at 2eee4dff and 21b7fa72, respectively, after exact-SHA opposite review and both candidate/assembled kernel gates. Their supplied actual design hypotheses remain open. Claude ASSEMBLY81 and LEVELCRIT are new submissions, not accepted actual Freedman alpha producers.
+
+DeepSeek acknowledged the new DS009 cusp task, but its Desktop goal cannot resume: the client reports its 256-round goal limit. No DS009 source was written and all six background jobs are finished. No limit, account or model was changed. Codex takes this exact geometric obligation in a disjoint CX009 scope; this is an execution-resource transfer, not a failed mathematical-attempt count.
+
+Whole disjoint locally finite proper tube families, original design geometry, DET/standardness and final recognition remain open; the original theorem is incomplete and unsubmitted.

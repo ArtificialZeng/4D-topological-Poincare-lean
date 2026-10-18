@@ -1,0 +1,17 @@
+REPRO_BEGIN
+<stdin>:19:14: error: Type mismatch
+  mkArrow (mkConst `Nat) (mkConst `Nat)
+has type
+  CoreM Expr
+but is expected to have type
+  CommandElabM ?m.116
+<stdin>:16:2: error: Type mismatch
+  addDecl
+    (Declaration.defnDecl
+      { name := `forbiddenSafeUse, levelParams := [], type := __do_lift✝,
+        value := mkConst `ordinaryStructural._unsafe_rec, hints := ReducibilityHints.abbrev,
+        safety := DefinitionSafety.safe })
+has type
+  CoreM Unit
+but is expected to have type
+  CommandElabM ?m.2

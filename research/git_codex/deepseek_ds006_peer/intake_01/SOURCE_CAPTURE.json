@@ -1,0 +1,86 @@
+{
+  "Growth": {
+    "commit": "a39d2080c96ac3b5ce89a02ea1f07b371d099e0f",
+    "git_path": "research/git_deepseek/DS-006-interior-tube-growth/Growth.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/Growth.lean",
+    "source_sha256": "e9ee9ec0307d8c871682762452fa0c23c61ae3d639c6b5ee6b7eea232ed7df58",
+    "lines": 103,
+    "imports": [
+      "DS005",
+      "AnchoredTubeGeometry",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+    ],
+    "role": "TARGET"
+  },
+  "Nonvac": {
+    "commit": "b3f010ee9a9f916738dd5332268fdf314e243d6a",
+    "git_path": "research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/Nonvac.lean",
+    "source_sha256": "0e59d39e322c4947598862dba643444e5e13fd02ce0e0b38702d9d6d771191a5",
+    "lines": 120,
+    "imports": [
+      "Growth",
+      "Calibration"
+    ],
+    "role": "TARGET"
+  },
+  "AnchoredTubeGeometry": {
+    "commit": "1f1cc671500571caf3f2cef82695e11c81b99d0f",
+    "git_path": "research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/AnchoredTubeGeometry.lean",
+    "source_sha256": "d14e663190bbd8806f51db0084d62218e8121c5f16bff2d68320315698e0db3a",
+    "lines": 2438,
+    "imports": [
+      "TubeAssembly",
+      "DS003CorridorsReview",
+      "DifferentialGeometry.Topology.ClosedCover",
+      "Mathlib.Topology.Homeomorph.Lemmas"
+    ],
+    "role": "ACTUAL_DEPENDENCY"
+  },
+  "TubeAssembly": {
+    "commit": "1f1cc671500571caf3f2cef82695e11c81b99d0f",
+    "git_path": "research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/TubeAssembly.lean",
+    "source_sha256": "bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f",
+    "lines": 4419,
+    "imports": [
+      "Mathlib.Topology.LocallyFinite",
+      "Mathlib.Topology.Maps.Basic",
+      "Mathlib.Topology.UnitInterval",
+      "Mathlib.Topology.ContinuousMap.Basic",
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+      "Mathlib.Analysis.InnerProductSpace.Orthogonal",
+      "Mathlib.Analysis.Convex.Topology",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "Mathlib.Topology.Compactness.Paracompact",
+      "Mathlib.Tactic"
+    ],
+    "role": "ACTUAL_DEPENDENCY"
+  },
+  "DS003CorridorsReview": {
+    "commit": "1f1cc671500571caf3f2cef82695e11c81b99d0f",
+    "git_path": "research/git_deepseek/DS-001-normal-tube-geometry/DS003CorridorsReview.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/DS003CorridorsReview.lean",
+    "source_sha256": "2ae3af06aaee1cd1a03894a290d511e018292db6223f1fde785b93d5dca0aeda",
+    "lines": 225,
+    "imports": [
+      "Mathlib.Topology.PartitionOfUnity",
+      "Mathlib.Topology.Maps.Basic"
+    ],
+    "role": "ACTUAL_DEPENDENCY"
+  },
+  "ModelEquiv": {
+    "commit": "4a57cd900a4312d4eddab3ee08bdd9e64de19788",
+    "git_path": "research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean",
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds006_peer/intake_01/ModelEquiv.lean",
+    "source_sha256": "b0c91d523bba38f4da192c5fdb1085189eb73283203f4b6cf0bd0185ec738f0e",
+    "lines": 36,
+    "imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2"
+    ],
+    "role": "HANDOFF_MENTIONED_NOT_IMPORTED_BY_TARGETS"
+  }
+}

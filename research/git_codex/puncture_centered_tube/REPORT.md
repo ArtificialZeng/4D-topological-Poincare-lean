@@ -1,0 +1,19 @@
+# Original-puncture centered tube and omitted neighborhood — AUTHOR FINAL PASS
+
+The complete99-line `PunctureCenteredTube.lean` genuinely proves three outputs for arbitrary ORIGINAL q in the ORIGINAL puncture `{p}ᶜ`:
+
+1. `exists_centered_puncture_chart`: an actual `RegularRayChart ({p}ᶜ:Set M) 3` with center exactly q.
+2. `exists_original_point_omission`: a joint continuous isotopy of open embeddings of that same puncture, initially identity, whose final whole range omits q.
+3. `exists_original_neighborhood_omission`: a genuine open U containing that same original q and such an isotopy whose final whole range is disjoint from U. U is the interior of the actual derived disk, not a requested hole supplied as input.
+
+Inputs on original M are `[TopologicalSpace M] [T2Space M] [ChartedSpace E4 M]`. The ORIGINAL puncture explicitly has `[MetrizableSpace P] [ContractibleSpace P]`. Its compatible metric is actually chosen with metrizableSpaceMetric; its atlas is inherited through the real open-subspace instance. No r, F, global chart, H, e, target complex, or assertion that q was already in a seed tube is a terminal input. The source preserves the original subtype topology.
+
+The proof composes genuine prior producers: independently verified primitive puncture seed; an actual chart centered at q; the concrete nondegenerate finite edge through0; DeepSeek DS007 growth with EMPTY protected set; actual positive-image recentering; and the accepted singleton tube isotopy consumer. Every seam is explicit: j0=q,0∈K, strictpositiveimage membership, r.center=q, and q∈interiorD. Detailed reasoning is in PROOF_NOTES.md. Credit for the DeepSeek growth, existing reference engulfing, root recenter and old tube assembly is retained; they were not rewritten or counted as newly proved here.
+
+Official Lean4.35 complete-source author fresh1 exited0 with zero diagnostics. The native ownership audit checked all5 owned declarations: three public theorems plus the private inherited-atlas definition and its generated private proof. All transitive axioms are the standard three; own axioms, unsafe, partial and implemented_by were rejected. The real loader has6376 modules, with6375 OLD selected inputs. All43572 formal input hashes stayed fixed. Every OLD selected source/main matches the explicit composite prerequisite ledger; no unpaired current-only source/main or author/development target fallback was allowed. All selected compiler companions, including `.ir.sig`, are locked.
+
+Actual OLD roles are6370 modules from the frozen independent DS006 bank, two independently rebuilt primitive-peer modules, two actually imported DS007 root-peer modules (Fixed/OneStep; the broader five-source gate is reused rather than rerun), and one root independently checked recenter module. The explicit recenter-root-peer postcheck validates its complete nine-artifact anchor, including the same actual main object used here. Tool-version postcheck confirms the unchanged official4.35 binary. This is exact OLD reuse, not a claim to freshly rebuild or newly re-review the old6375 modules.
+
+The original79-line proof and its passed fresh1/all4 gate are retained in `development/formal-before-neighborhood/`. Root requested the tiny genuine open-neighborhood companion before any FINAL freeze existed. The old mathematical source, source freeze, runner, logs and receipt were preserved; then the99-line complete source was fresh-compiled and all5 declarations rechecked in another empty prefix. The final run itself passed; earlier development style diagnostics are retained. No old package or old source was edited.
+
+This is AUTHOR FINAL, with separate non-author review/root acceptance still required. It is one centered tube and actual singleton-neighborhood omission, not a simultaneous tube family, full B/S2, or Poincare. No Git mutation, model call, shared-cache edit or other-scope write occurred.

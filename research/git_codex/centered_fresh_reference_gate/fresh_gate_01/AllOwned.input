@@ -1,0 +1,47 @@
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff
+import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement
+import DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity
+import ContractibleEnclosingCore
+import Assembly
+import DS005
+import Growth
+import Nonvac
+import Fixed
+import OneStep
+import PunctureCenteredTube
+import Lean
+set_option maxRecDepth 10000
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff,`DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling,`DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement,`DifferentialGeometry.Topology.Manifold.GeneralPosition.PuncturedCellConnectivity,`ContractibleEnclosingCore,`Assembly,`DS005,`Growth,`Nonvac,`Fixed,`OneStep,`PunctureCenteredTube]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in targets do
+  unless env.header.moduleNames.contains m do throwError "Missing owned module {m}"
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ let mut seen : Std.HashMap Name ConstantInfo := {}
+ for idx in [:env.header.moduleNames.size] do
+  let owner := env.header.moduleNames[idx]!
+  if targets.contains owner then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    if let some previous := seen[n]? then
+     let eqInfo := previous == ci
+     let eqType := reprStr previous.type == reprStr ci.type
+     let eqValue := reprStr (previous.value? true) == reprStr (ci.value? true)
+     liftIO <| IO.println s!"DUPLICATE\t{n}\t{eqInfo}\t{eqType}\t{eqValue}"
+     unless eqInfo && eqType && eqValue do throwError "Nonidentical duplicate {n}"
+    else seen := seen.insert n ci
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Strict target safety rejected {owner}: {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+#print Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart
+#print Poincare4D.PunctureCenteredTube.exists_original_point_omission
+#print Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission
+#print axioms Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart
+#print axioms Poincare4D.PunctureCenteredTube.exists_original_point_omission
+#print axioms Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission

@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T14:26:41.452458+00:00
+Updated: 2026-10-18T16:52:06.730857+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -70,11 +70,12 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-FLATPERSIST | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-CONTRACT | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-STAGEWISE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003-RELSTAGES | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
-| CL-003-RELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-RELSTAGES | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELUNCLASP | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-ASSEMBLY81 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELCRIT | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 0. Milestones: 29.
+Active jobs: 0. Milestones: 31.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -147,8 +148,19 @@ External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: MERGED — Actual finit
 External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED — 
 External reservation CX-DS005-EDGE-FIXTURE: REVIEW_COMPLETE — AllproofcreditDeepSeek; independentactualedgepeerfresh4/all532PASS, includedinDS005L2.
 External reservation CX-NEWMAN-REFERENCE-BUILD: VERIFIED_REFERENCE_BUILD — 108 verbatim reference sources, true4/1/2 consumers, all2136 strictsafe/std3; source unchanged, referenceauthor credit.
-External reservation DS-006-INTERIOR-TUBE-GROWTH: IN_PROGRESS — Actual positive-coordinate oldcell with range in oldtube. DS visibly acknowledged contract and is implementing, not conditional H wrapper. Initial seed independently Codex-owned.
-External reservation CX-PUNCTURE-RAY-SEED: IN_PROGRESS — Actual F/openembedding/properHalf from original puncture end, using canonical TailInversion; no supplied global r/F/properHalf.
+External reservation DS-006-INTERIOR-TUBE-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
+External reservation CX-PUNCTURE-RAY-SEED: BLOCKED — HistoricalTailInversionseed preserves821unconfirmedsource/mainproductionpairs; newprimitiveproof separatelyaccepted withoutthoseinputs.
+External reservation DS-007-RETAINED-NEW-TARGET-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
+External reservation DS-009-RADIAL-CUSP-PRODUCER: SUBMITTED — Desktop resumed and submitted7ab4888e: author fresh38/std3 with one deprecated-name warning (handoff incorrectly says zero diagnostics); independent comparison pending. Same scope already accepted CX009, no duplicate progress credit.
+External reservation DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and conditional countable assembly preserved; independent review queued, not proof of geometric separated-support producer.
+External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cusp four outputs accepted; global original-center tube family remains open.
+External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED — 
+External reservation CX-PUNCTURE-CENTERED-TUBE: MERGED — Original-q singleton producer independently reviewed and fresh affected closure accepted; exact reference compiler-companion disposition preserved; global family/S2 still open.
+External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
+External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
+External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
+External reservation CX-ORIGINAL-CENTER-COMPRESSION: IN_PROGRESS — Actual original locallyfinite centers into chosen nonemptyopenend with finite exceptions. Fresh target selection independent; finalproducer waits actualDS010+boundedmover and semantic/kernel checks.
+External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
