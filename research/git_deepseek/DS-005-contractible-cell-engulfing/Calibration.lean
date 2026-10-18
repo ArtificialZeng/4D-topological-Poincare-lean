@@ -105,4 +105,24 @@ theorem affineIndependent_pair_of_ne {a b : E4} (h : a ≠ b) :
   have hb : b -ᵥ a = 0 := hdef.symm.trans hval
   exact h (vsub_eq_zero_iff_eq.mp hb).symm
 
+/-- **The non-identity test (logical core)**: for any complex whose space contains `2e0`, any `H`
+satisfying the retained engulfing inclusion `id '' K.space ⊆ H '' range u` is not the identity:
+`2e0` is outside `range u` (part 1) but inside `K.space`. -/
+theorem any_H_ne_id_of_mem {K : Geometry.SimplicialComplex ℝ E4}
+    (hmem : (2 : ℝ) • e0 ∈ K.space) (H : E4 ≃ₜ E4)
+    (hincl : id '' K.space ⊆ H '' Set.range u) : H ≠ Homeomorph.refl E4 := by
+  intro hid
+  have h2 : (2 : ℝ) • e0 ∈ id '' K.space := ⟨_, hmem, rfl⟩
+  have h3 : (2 : ℝ) • e0 ∈ H '' Set.range u := hincl h2
+  rw [hid] at h3
+  exact two_e0_not_mem_range (by simpa using h3)
+
+/-- The same test from a face containing `2e0`. -/
+theorem any_H_ne_id_of_face {K : Geometry.SimplicialComplex ℝ E4}
+    {s : Finset E4} (hs : s ∈ K.faces) (h2 : (2 : ℝ) • e0 ∈ s)
+    (H : E4 ≃ₜ E4) (hincl : id '' K.space ⊆ H '' Set.range u) : H ≠ Homeomorph.refl E4 := by
+  refine any_H_ne_id_of_mem ?_ H hincl
+  refine Set.mem_iUnion.mpr ⟨s, Set.mem_iUnion.mpr ⟨hs, ?_⟩⟩
+  exact subset_convexHull ℝ (↑s : Set E4) h2
+
 end DSCalibration

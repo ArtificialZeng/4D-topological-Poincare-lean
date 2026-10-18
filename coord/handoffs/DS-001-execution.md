@@ -2929,3 +2929,11 @@ via the vsub criterion + image identity + explicit `Unique` + `linearIndependent
 The pinned Mathlib has no `affineIndependent_pair`.  The edge-complex structure literal remains
 next, with the exact remaining issues recorded in the handoff (`faces` set-builder unfolding via
 `change`; `mono`'s `(t := ...)`; `convexHull_inter`'s single `(s := s ∪ t)`).
+
+## 149. Addendum 143 (round 142): DS-005 calibration non-identity test compiled
+
+`any_H_ne_id_of_mem` and `any_H_ne_id_of_face` are compiled (18 owned declarations, receipt
+`20261018T135138Z`, standard three axioms): for any complex whose space contains `2e0`, any `H`
+with `id '' K.space ⊆ H '' range u` is not the identity homeomorphism (`Homeomorph.refl E4`;
+there is no `id` at homeomorphism type).  The concrete `edgeComplex` structure literal remains
+(set-builder elaboration friction); the next route is an explicit Finset-powerset faces set.

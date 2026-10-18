@@ -96,3 +96,29 @@ starts with `change s.Nonempty ∧ ∀ x ∈ s, ... at hs`; `AffineIndependent.m
 `(t := {2e0, 3e0})` annotation; `AffineIndependent.convexHull_inter` takes only `(s := s ∪ t)`
 (its implicit `t` is the same union); and the singleton-face/`subset_convexHull` steps use
 `Finset.singleton_nonempty` / `Finset.mem_singleton_self` instead of `simp`.
+
+## The non-identity test compiled (proof commit `b43033b0`)
+
+`any_H_ne_id_of_mem` and `any_H_ne_id_of_face` are compiled (receipt
+`coord/milestones/DS-005-CALIBRATION/20261018T135138Z/`, 18 owned declarations, standard three
+axioms):
+
+```lean
+theorem any_H_ne_id_of_mem {K : Geometry.SimplicialComplex ℝ E4}
+    (hmem : 2e0 ∈ K.space) (H : E4 ≃ₜ E4)
+    (hincl : id '' K.space ⊆ H '' Set.range u) : H ≠ Homeomorph.refl E4
+
+theorem any_H_ne_id_of_face {K} {s : Finset E4} (hs : s ∈ K.faces) (h2 : 2e0 ∈ s)
+    (H) (hincl) : H ≠ Homeomorph.refl E4
+```
+
+So: **any** `H` satisfying the retained engulfing inclusion is not the identity homeomorphism —
+`2e0 ∈ K.space` (from a face through `subset_convexHull`) contradicts `2e0 ∉ range u` (part 1).
+Note the identity must be written `Homeomorph.refl E4` (there is no `id` at homeomorphism type).
+
+Remaining: the concrete `edgeComplex` structure literal (the set-builder elaboration issues
+persist: the `faces` predicate does not unfold for projections even after `change`); next route
+is to define the faces as an explicit `Finset`-image/powerset set (`{(2e0,3e0)}.powerset.erase ∅`
+mapped through the condition) so that `IsRelLowerSet`, `indep` (via the pair lemma) and
+`inter_subset_convexHull` reduce by `Finset` lemmas.  Once it exists, the calibration is
+`any_H_ne_id_of_mem (by ... : 2e0 ∈ edgeComplex.space) H hincl`.
