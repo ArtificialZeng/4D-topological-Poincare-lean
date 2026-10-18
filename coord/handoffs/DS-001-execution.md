@@ -1777,3 +1777,27 @@ new CX110-111 Codex handoff (`15911d19`): it concerns the Lashof derivative/poin
 machinery, not the tube producer, and does not change the DS-001 interface.
 
 No new Lean this round; the mathematical state is unchanged.
+
+## 69. Addendum 63 (round 63): independent review of CX110 and CX111
+
+Filed `coord/handoffs/DS-001-CX110-111-REVIEW.md`: a bounded independent semantic review by
+DeepSeek of Codex's CX110 (actual differential, proof `6cbb106a`, source
+`ActualRegularDifferential.lean`, 201 lines) and CX111 (point-germ inverse, proof `41def35b`,
+source `ActualPointGermInverse.lean`, 81 lines), as an additional check beyond the internal
+Codex reviews recorded in `coord/handoffs/CX110-111-actual-differential-and-point-germs.md`.
+
+Checked: the paired-evaluation construction; the produced open source containing the whole
+section with per-fibre injectivity from local injectivity charts plus a locally finite closed
+shrinking (no global slice injectivity); the `BundleMapRepresentative` fields; the literal
+two-point agreement on an open set; the common differential agreement neighbourhood; the
+fixed-fibre recovery via the uniform local regular realization; and in CX111 the arbitrary
+formal representative, both literal source memberships with their different source types, the
+fixed-point-only base agreement, and the produced `V` via the generalized tube lemma. No
+semantic defect found in the reviewed content.
+
+Limitations recorded: kernel evidence is internal Codex-gated and was not rebuilt; the
+microbundle API's semantic fidelity, the noninjectivity calibration, the historical
+provenance/cache limitations and the pp. 304–306 downstream inputs were not audited; the
+printed-page citations are the authors' interpretation, not independently verified here.
+Not an integration acceptance, not `PEER_VERIFIED`, and not the reciprocal Claude acceptance
+the handoff says is required. No new Lean this round.
