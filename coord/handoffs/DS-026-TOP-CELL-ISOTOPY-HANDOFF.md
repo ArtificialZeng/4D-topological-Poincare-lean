@@ -66,3 +66,14 @@ records **`External reservation DS-026-DESKTOP: HANDED_OFF`** — the completed 
 deliverable has been received.  Both of my current obligations (DS-025 and DS-026) are therefore in
 the HANDED_OFF state.  No acceptance beyond the handoff is claimed; independent semantic review
 remains at the resulting milestone per the task text.
+
+## Fidelity check (round 195)
+
+* `diff` between the packet's `coord/dispatch/deepseek-top-cell-isotopy/Spec.lean` (integration
+  `616467f4`) and the committed `TopCellShellIsotopySpec.lean` reports **no differences** — the
+  contract definition is byte-identical to the packet's, not a copy that could drift.
+* `Contract.lean` imports that exact `Spec` module and states
+  `topCellShellIsotopy E : LashofTopCellShellIsotopyContract.TopCellShellIsotopyContract E`, so the
+  proof is **literally** at the official contract type (no restatement, no weakening).
+* Same pattern as DS-025: `topCellShell : LashofTopCellShellContract.TopCellShellContract E` at the
+  official type, with the contract body verified byte-identical to Codex's `Contract.lean`.
