@@ -4303,6 +4303,26 @@ theorem lashof_p309_homeomorphism_companion
   · intro i
     exact tubePush_disc_disjoint_bump data i
 
+/-- Non-vacuity of the companion on the single slab tube. -/
+theorem slab_p309_homeomorphism_companion (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (slabTubeData k).D i))
+        (⋃ i, (slabTubeData k).D i) :=
+  lashof_p309_homeomorphism_companion (slabTubeData k)
+
+/-- Non-vacuity of the companion on the two-slab family (two disjoint tubes). -/
+theorem twoSlab_p309_homeomorphism_companion (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (twoSlabTubeData k).D i))
+        (⋃ i, (twoSlabTubeData k).D i) :=
+  lashof_p309_homeomorphism_companion (twoSlabTubeData k)
+
 end EuclideanGeometry
 
 end Conjugation
