@@ -23,6 +23,14 @@ The `PreHoles.lean` producer (283 lines, `exists_model_pre_holes_of_finite` and 
 composition) is preserved as-is; it is **not** extended further, and it addresses the substitute
 covering target, not the original contract.
 
+> **SUPERSEDED (Codex allocation check, `LatestAllocationCheck.md`)**: this section is the stale
+> ellipsis-bearing consumer.  The current next-task authority is
+> `comparison_lifting/FiniteHandleConsumer.md §5`, which isolates exactly two remaining consumers:
+> (1) the old actual regular germ + the *same selected* formal comparison → larger actual germ with
+> the prescribed formal datum and a comparison restricting to that same old one (Codex-owned), and
+> (2) a separate actual top-cell shell-to-old-trace-neighborhood geometry (a proposal needing a fresh
+> exact lease).  Do not treat the statement below as an elaborated universal contract.
+
 ## 2. The precise remaining consumer (honest: not derivable without the comparison lifting)
 
 The original contract wants the actual **extension** of `g₀` over the finite low-index handle list,
@@ -131,3 +139,18 @@ With `N := expanded` fixed and the identity regular families, the full conclusio
 `AgreeNear attaching` agreement — holds.  This is a **true instance** of the step's conclusion, so the
 contract is satisfiable and consistent; it is not the general step (which needs the comparison
 lifting), and it is not a new specification.
+
+
+## 7. Boundary acceptance (round 139, after the allocation check)
+
+* The two new theorems (`DS-024-STEPCAL` `exists_step_premises`, `DS-024-STEPINST`
+  `identity_instance`) are recorded as **completed calibration only** — one non-vacuity witness and
+  one identity instance.  No further identity/empty/renamed instances will be produced, and they are
+  not counted as extension geometry.
+* `DS-024-DESKTOP` stays BLOCKED; the arbitrary compact-set `HandleList` and `Nplus = N \ holes` are
+  preserved artifacts, not obligations discharged.
+* The **next-task authority** is `comparison_lifting/FiniteHandleConsumer.md §5`.  Its item (2), the
+  top-cell shell geometry, is a proposal requiring a fresh exact lease; no implementation is started
+  before that lease.  Its item (1), the formal-comparison consuming edge, is Codex's.
+* The eight-to-thirteen artifact reviews are documented as reviews (delivered-object imports, source
+  hashes, terminal axiom queries), not as deep proof advances.
