@@ -1,0 +1,99 @@
+# DS-024 (desktop) — corrected contract after the spec feedback
+
+Supersedes the draft in `DS-024-FORMAL-TO-PARTIAL.md`.  Reads: integration `a9700a8c`
+`coord/handoffs/DS024-SPEC-FEEDBACK-20261019.md`; source
+`research/parallel_codex/open_smoothing_source/sources/lashof_aarhus1970_pp282_355.txt`.
+
+## Corrections accepted (all five)
+
+1. **Parameter space is fixed**, `A := Unit`, unchanged across every spatial stage; `Fin n` is *not*
+   a parameter space and `n = 0` would be vacuous.  Spatial stages are indexed `j`, never used as the
+   parameter.
+2. **Holes are finite families of whole closed 4-balls**, not finite point sets: each chart stage
+   produces `m : ℕ`, `c : Fin m → OpenPartialHomeomorph E4 P` with `closedBall 0 2 ⊆ (c i).source`,
+   the radius-2 carriers pairwise disjoint, and the omitted set is the whole
+   `⋃ i, c i '' closedBall 0 1`.  Per-stage finiteness is not global local finiteness — the union over
+   all stages must be locally finite.  Holes do **not** need to avoid their own centres (the centre
+   lies in its own hole); what must be avoided is the already-protected old domain/old holes/other
+   prescribed sets.
+3. **The domain story**: `⋃ K_n = univ` together with "U_n is the holed domain" is wrong as stated.
+   The correct form is `K_n \ (已产生洞) ⊆ U_n`, or the domain covers the actual final punctured open
+   space, with the guarantee that every surviving point enters the domain at a late enough stage.
+   CX108 additionally needs the chart-outside **domain inclusion** and **whole-parameter value
+   preservation**, not a generic "compatible on overlaps".
+4. **Formal comparison is an inductive invariant**; it cannot be extracted from CX109.  The
+   single-step input must carry the old partial family *and* its real formal homotopy `H₂`; the output
+   must extend the comparison and preserve the old values on one common old neighbourhood.  Lashof
+   305–306 uses the comparison lifting lemma (Phillips, Lemma 21.2, source lines 749–779): two
+   fibrations, two vertical homotopy equivalences, and the lifted homotopy square.
+5. **Literature and chart meaning**: the holes come from **Lashof pp. 304–306** — locally finite
+   coordinate cover, compact shrunken cores, finite PL patches inside a chart, handles added in
+   increasing index relative to the old domain, the top-index handle leaving a small disc — *not* from
+   Freedman's designs/Casson handles.  p. 306 is the comparison/stable common neighbourhood; pp.
+   307–309 are the rays/tubes/simultaneous source omission (already implemented in `2da3633f`).  The
+   charts are the many actual local coordinate charts of the original `M`/`P`, not one puncture-end
+   chart covering all of `P`.
+
+## Narrowed task: `exists_chart_relative_partial_step` (fixed `A := Unit`)
+
+The step is one real finite chart stage of pp. 305–306, step 3–4, relative to one actual chart
+`χ : OpenPartialHomeomorph E4 P`.  Inputs (all actual, none assumed as the desired output):
+
+* the fixed punctured source `P` (original T2, second-countable, E4-charted topology);
+* `f : C(P, E4)` and its actual `F : BundleMapRepresentative (tangentMicrobundle P)
+  (tangentMicrobundle E4) f`;
+* the old domain `N : Opens P`, the old regular family `g₀ : RegularFamily Unit N E4`;
+* the actual chart `χ : OpenPartialHomeomorph E4 P`;
+* compact sets `C K : Set P` with `hC : IsCompact C`, `hK : IsCompact K`, `hCχ : C ⊆ χ.target`,
+  `hKN : K ⊆ N`;
+* **the old formal comparison, separately supplied**: `b₂ : C(I × N, E4)` and
+  `H₂ : BundleMapRepresentative (pullback (tangentMicrobundle N) snd) (tangentMicrobundle E4) b₂`,
+  with the endpoint equations `b₂ (0,x) = g₀ ((), x)`, `b₂ (1,x) = f x`, and the endpoint
+  differentials agreeing with `d g₀` and `F|N` on the actual open section neighbourhoods.
+
+Outputs (the actual finite geometry and functions):
+
+* `m : ℕ`, `c : Fin m → OpenPartialHomeomorph E4 P` with `closedBall 0 2 ⊆ (c i).source`, the
+  radius-2 carriers pairwise disjoint, and `∀ i, c i '' closedBall 0 2 ⊆ χ.target \ K`;
+* `Nplus O : Opens P` with `K ⊆ O`, `O ≤ N`, `O ≤ Nplus`, and the **old-value preservation**
+  `gplus ((), x) = g₀ ((), x)` for `x : O`;
+* `gplus : RegularFamily Unit Nplus E4`;
+* `C \ (⋃ i, c i '' closedBall 0 1) ⊆ Nplus` (the new domain covers the part of `C` outside the new
+  holes);
+* the **new formal comparison** `bplus : C(I × Nplus, E4)` and
+  `Hplus : BundleMapRepresentative (pullback (tangentMicrobundle Nplus) snd)
+  (tangentMicrobundle E4) bplus` with endpoints `d gplus` (time 0) and `F|Nplus` (time 1),
+  compared on actual common section neighbourhoods, and agreeing with `b₂/H₂` on `O`;
+* the **CX108 inputs**: the chart-outside domain inclusion and the whole-parameter value
+  preservation (`N \ Nplus` behaviour), so a later chart can continue the induction.
+
+No new family, no whole-collar extension, no global `g` and no desired chart is taken as an input.
+
+## The one precise gap (to be split by the integrator)
+
+The step's formal-comparison output requires the **comparison lifting lemma of Phillips** (quoted in
+Lashof p. 306, source lines 749–779):
+
+> Let `p : A₁ → A₂` and `p : B₁ → B₂` be fibrations and `d₁ : A₁ → B₁`, `d₂ : A₂ → B₂` homotopy
+> equivalences commuting with `p`.  Given `f₂ : S^p → B₂`, `g₁ : S^p → A₁` and a homotopy `h₂` of
+> `d₂ f₂` to `p g₁`, there exist `g₂ : S^p → A₂` and a homotopy `h₁` of `d₁ g₁` to `g₂` with
+> `p g₂ = g₁` and `p ∘ h₁ = h₂`.
+
+**The library contains no fibration/homotopy-lifting API**: no `IsFibration`/`SerreFibration`, no
+`HomotopyLifting` structure, no comparison-lifting lemma anywhere in the shared formal trees (grep
+over all `stable435/formal` and the research trees finds none).  The microbundle API has
+`BundleMapRepresentative`, `Microbundle.IsTrivial`, `tangentMicrobundle`, pullbacks and germs, but no
+lifting property.
+
+Decision requested: either (a) the integrator/Codex supplies the comparison lifting as its own task
+(with the exact statement above and the Lashof p. 306 citation), or (b) DS-024 states the single-step
+producer **conditionally** on a comparison-lifting parameter and keeps everything else actual.  I will
+not assume the lifting property as a black box inside the step, and I will not restate the desired
+extension as an input.
+
+## Nonempty calibration
+
+The calibration must be a real one: the original Euclidean chart `χ = id` on an open ball, one compact
+4-ball core `C`, an old domain `N` containing a neighbourhood of its boundary, the identity germ as the
+old `g₀` (on the corresponding identity regular family) and the identity old comparison — with the
+inputs checked explicitly, not asserted.
