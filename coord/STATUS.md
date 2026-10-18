@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:55:14.329499+00:00
+Updated: 2026-10-18T04:55:15.256300+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -22,7 +22,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | RECOVERY-PULLBACK | claude | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003 | claude | SUBMITTED | Opposite-owner specification review only; no implementation or kernel acceptance yet |
 
-Active jobs: 0. Milestones: 2.
+Active jobs: 1. Milestones: 2.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
