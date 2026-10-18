@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Ambient-isotopy companion, global assembly (commit `PLACEHOLDER32`).**
+**Ambient-isotopy companion, global assembly (commit `7b6cf8cf`).**
 `exists_simultaneous_homeomorphism_isotopy`: for pairwise disjoint closed tubes with locally
 finite family, bijective per-tube pushes that fix the complement, map the tube into itself and
 move the tube's disc off itself, the patched simultaneous map is a **family of bijections**

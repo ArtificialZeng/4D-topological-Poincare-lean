@@ -1906,3 +1906,26 @@ moving the discs off themselves); the global assembly is next.
 Records updated to proof HEAD `6cde4ff8` (source SHA256
 `d1453535461e4c5c09cac7db88b4f85a644a5d07266e966c38a4ef256723f702`, **534** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114317Z/`).
+
+## 75. Addendum 69 (round 69): ambient-isotopy companion, global assembly
+
+Commit **`7b6cf8cf`** proves `exists_simultaneous_homeomorphism_isotopy`: for pairwise
+disjoint closed tubes with a locally finite family, per-tube pushes that are **bijective** at
+every time, fix the complement of their tube, map the tube into itself and move the tube's disc
+off itself, the patched simultaneous map Ψ is continuous, has `Ψ 0 = id`, **bijective slices**,
+and its time-one image of the union of discs is **disjoint from the union**.
+
+Proof: the same patched map as the push-off assembly (choice over the unique tube containing
+the point, local finiteness for continuity); bijectivity from the per-tube bijectivity and the
+disjointness (a mixed in/out pair is impossible because the in-tube image stays in the tube);
+the displacement conclusion from `F i 1 '' D i` disjoint `D i`, the tube invariance
+`F i t (T i) ⊆ T i` and the pairwise disjointness. This is the **companion** to the push-off
+form (an isotopy through homeomorphisms moving the discs off themselves), not a replacement:
+the range-omission conclusion of `lashof_p309_reduction` needs non-surjective slices.
+
+Remaining: connect this assembly to `FlatChartFamily` and the packaged bump push for the
+end-to-end companion statement.
+
+Records updated to proof HEAD `7b6cf8cf` (source SHA256
+`4899c51333055e4bcd3ca27ee3c569c012bada48d234bc71360861539ddb9dfd`, **536** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T114439Z/`).
