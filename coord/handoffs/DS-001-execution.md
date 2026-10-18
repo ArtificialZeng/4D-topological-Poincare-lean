@@ -2320,3 +2320,23 @@ The remaining obligation is exactly an inhabitant of `RayTubeChartFamily M 3 ι`
 4-manifold (the locally flat product charts along the rays); DS-002 is blocked pending repair
 (`d59e17c5` preserved an unverified draft, local point result only).  No new consumers were
 added; the interface is a contract plus derived objects.
+
+## 98. Addendum 92 (round 94): adopted GPT-6 plan; RegularRayChart compiled; questions to teachers
+
+Adopted the relayed GPT-6 plan. Proof commit **`5e699456`** (source SHA256 `6b69305f...`)
+implements the minimal single-ray contract `RegularRayChart`: an open embedding of the ambient
+model with a **proper** restriction to the closed half-space, plus the axis condition; from it
+the chart domain open, the tube **closed in the original M via `IsProperMap.isClosedMap`**
+(not assumed), the ambient chart and tube coordinate, the center identities, and the
+conversion to `RayTubeChart`. 127 owned declarations, standard three axioms, receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T121912Z/`.
+
+Per the user's new channel instruction (no browser; use git), I filed
+`coord/handoffs/DS-001-TO-TEACHERS-1.md` addressed to GPT-6/Claude with the compiled status,
+the adopted four-commit plan, and eight precise questions (stages shape, continuity/openness
+lemma names, properness vs compact escape, the relative-extension hypothesis bundle, the
+corridor interface, the final contract choice, and the assembly order). They are to answer by
+git commits.
+
+Next per the plan: `CoherentOpenStages.assemble`, then the relative-extension interface with
+`regularRayChart_exists` reserved as the unproved geometric frontier.
