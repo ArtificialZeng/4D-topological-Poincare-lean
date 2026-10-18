@@ -1,0 +1,99 @@
+theorem Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] (p : M)
+  [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] (q : ↑{p}ᶜ), ∃ r, r.center = q :=
+fun {M} [TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] p
+    [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] q =>
+  let P := {p}ᶜ;
+  Exists.casesOn (Poincare4D.PunctureRaySeedPrimitive.exists_puncture_ray_seed p) fun F h =>
+    Exists.casesOn h fun ray h =>
+      And.casesOn h fun hF right =>
+        And.casesOn right fun hP right =>
+          And.casesOn right fun left right =>
+            And.casesOn right fun haxis right =>
+              And.casesOn right fun left right =>
+                let r0 := { ray := ray, F := F, openEmbedding := hF, properHalf := hP, axis := haxis };
+                let this := TopologicalSpace.metrizableSpaceMetric ↑P;
+                let this_1 := Poincare4D.PunctureCenteredTube.punctureChartedSpace✝ p;
+                Exists.casesOn (Poincare4D.PunctureRaySeedPrimitive.exists_point_chart q) fun j h =>
+                  And.casesOn h fun hj hj0 =>
+                    let v := WithLp.toLp 2 fun x => 1;
+                    have hv := fun h =>
+                      have he := congrArg (fun x => x.ofLp 0) h;
+                      False.elim
+                        (Eq.mp
+                          (Eq.trans
+                            (Eq.trans
+                              (congrArg (Eq 0)
+                                (Mathlib.Meta.NormNum.IsNat.to_eq
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ((fun x => ℝ) 0) Nat.cast_one) Nat.cast_one))
+                              zero_ne_one._simp_1)
+                            (eq_false not_false))
+                          he);
+                    let K := DSInteriorGrowth.edgeComplexAt hv;
+                    have h0 := DSInteriorGrowth.left_mem_edgeComplexAt_space hv;
+                    Exists.casesOn
+                      (DSInteriorGrowth.exists_one_step_growth r0 Poincare4D.PunctureRaySeedPrimitive.splitFour
+                        isCompact_empty (Set.empty_subset (r0.F '' {q | 0 < q.1})) j hj K
+                        (DSInteriorGrowth.edgeComplexAt_faces_finite hv)
+                        (DSInteriorGrowth.edgeComplexAt_card_le_two hv))
+                      fun H h =>
+                      And.casesOn h fun left right =>
+                        And.casesOn right fun hK right =>
+                          have hq := hK (Exists.intro 0 ⟨h0, hj0⟩);
+                          Exists.casesOn (AnchoredTubeRecenter.exists_recentered (r0.ambientExtend H) hq) fun r h =>
+                            And.casesOn h fun hr right => And.casesOn right fun left right => Exists.intro r hr
+theorem Poincare4D.PunctureCenteredTube.exists_original_point_omission.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] (p : M)
+  [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] (q : ↑{p}ᶜ),
+  ∃ Ψ,
+    (∀ (x : ↑{p}ᶜ), Ψ (0, x) = x) ∧
+      (∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => Ψ (t, x)) ∧ q ∉ Set.range fun x => Ψ (1, x) :=
+fun {M} [TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] p
+    [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] q =>
+  Exists.casesOn (Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart p q) fun r hr =>
+    let C := r.toRayTubeChart;
+    Exists.casesOn (LashofTubeAssembly.TubeChartProducer.toGlobalIsotopy C.toChartFamilyData.toProducer) fun Ψ h =>
+      And.casesOn h fun h0 right =>
+        And.casesOn right fun hemb hdisj =>
+          have hqD :=
+            have hC := LashofTubeAssembly.AnchoredFlatChartFamily.RayTubeChart.center_mem_D C;
+            id (fun hC => hr ▸ hC) hC;
+          Exists.intro Ψ
+            ⟨h0, ⟨hemb, fun hq => Set.disjoint_left.mp hdisj hq (Set.mem_iUnion.mpr (Exists.intro () hqD))⟩⟩
+theorem Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] (p : M)
+  [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] (q : ↑{p}ᶜ),
+  ∃ U,
+    IsOpen U ∧
+      q ∈ U ∧
+        ∃ Ψ,
+          (∀ (x : ↑{p}ᶜ), Ψ (0, x) = x) ∧
+            (∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => Ψ (t, x)) ∧
+              Disjoint (Set.range fun x => Ψ (1, x)) U :=
+fun {M} [TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.PunctureRaySeedPrimitive.E4 M] p
+    [TopologicalSpace.MetrizableSpace ↑{p}ᶜ] [ContractibleSpace ↑{p}ᶜ] q =>
+  Exists.casesOn (Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart p q) fun r hr =>
+    let C := r.toRayTubeChart;
+    Exists.casesOn (LashofTubeAssembly.TubeChartProducer.toGlobalIsotopy C.toChartFamilyData.toProducer) fun Ψ h =>
+      And.casesOn h fun h0 right =>
+        And.casesOn right fun hemb hdisj =>
+          have hqD :=
+            have hC := LashofTubeAssembly.AnchoredFlatChartFamily.RayTubeChart.center_mem_interior_D C;
+            id (fun hC => hr ▸ hC) hC;
+          Exists.intro (interior (C.toChartFamilyData.D ()))
+            ⟨isOpen_interior,
+              ⟨hqD,
+                Exists.intro Ψ
+                  ⟨h0,
+                    ⟨hemb,
+                      Disjoint.mono_right (fun x hx => Set.mem_iUnion.mpr (Exists.intro () (interior_subset hx)))
+                        hdisj⟩⟩⟩⟩
+'Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PunctureCenteredTube.exists_original_point_omission' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
