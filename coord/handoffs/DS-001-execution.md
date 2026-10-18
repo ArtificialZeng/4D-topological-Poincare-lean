@@ -3512,3 +3512,11 @@ Fresh compile of all nine DS-007 files (including the composition lemma) in depe
 countable-assembly note: the composition core is compiled; the remaining gap is the geometric
 escaping/disjointness hypothesis (the DS-007 growth supports nest) and the retention transport.
 No claim beyond the compiled declarations.
+
+## 214. Addendum 208 (round 207): composition structural corollaries
+
+`LocallyFiniteComposition.lean` (+3 declarations: `supportHomeomorph_apply_of_notMem`,
+`support_supportHomeomorph` — composite support = union of supports,
+`supportHomeomorph_apply_of_forall_fixed`; 17 owned declarations, receipt
+`DS-007-LF/20261018T144832Z`, standard three axioms).  These are the countable assembly's
+structural interface.  No claim beyond the declarations.

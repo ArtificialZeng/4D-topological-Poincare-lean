@@ -96,3 +96,17 @@ The three previously recorded blockers are resolved: the subset application is `
 (implicit point), the local-finiteness's finite set uses the `support ∩ t` order (so the
 membership tuple is `⟨y, hy.2, hU hy.1⟩`), and the inverse proofs rewrite the inner composition
 through a **named** `pointwiseCompose_of_mem` before the outer one.
+
+## Structural corollaries (round 207)
+
+`LocallyFiniteComposition.lean` now also has (receipt `DS-007-LF/20261018T144832Z`, 17 owned
+declarations, standard three axioms):
+
+* `supportHomeomorph_apply_of_notMem` — outside all supports the composite is the identity;
+* `support_supportHomeomorph` — **the composite's support is exactly the union of the supports**;
+* `supportHomeomorph_apply_of_forall_fixed` — a set fixed pointwise by every move is fixed by the
+  composite.
+
+These are the countable assembly's exact structural interface: the composite moves exactly the
+union of the stage regions, and any set protected by all stages survives the whole countably
+supported composition.

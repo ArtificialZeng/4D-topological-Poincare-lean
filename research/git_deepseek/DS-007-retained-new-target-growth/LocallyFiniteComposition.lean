@@ -190,3 +190,41 @@ theorem supportHomeomorph_apply {H : ι → M ≃ₜ M}
   pointwiseCompose_of_mem hdisj hx
 
 end SupportComposition
+
+namespace SupportComposition
+
+variable {M ι : Type*} [TopologicalSpace M]
+
+theorem supportHomeomorph_apply_of_notMem {H : ι → M ≃ₜ M}
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun i => support (H i)) {x : M}
+    (hx : ∀ i, x ∉ support (H i)) : supportHomeomorph hdisj hlf x = x :=
+  pointwiseCompose_of_notMem hx
+
+/-- The support of the pointwise composition is the union of the supports. -/
+theorem support_supportHomeomorph {H : ι → M ≃ₜ M}
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun i => support (H i)) :
+    support (supportHomeomorph hdisj hlf) = ⋃ i, support (H i) := by
+  ext x
+  constructor
+  · intro hx
+    by_contra hmem
+    apply hx
+    exact supportHomeomorph_apply_of_notMem hdisj hlf (fun i hi => hmem (Set.mem_iUnion.mpr ⟨i, hi⟩))
+  · intro hx
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+    show supportHomeomorph hdisj hlf x ≠ x
+    rw [supportHomeomorph_apply hdisj hlf hi]
+    exact hi
+
+/-- A set fixed pointwise by every move is fixed by the pointwise composition. -/
+theorem supportHomeomorph_apply_of_forall_fixed {H : ι → M ≃ₜ M}
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun i => support (H i)) {C : Set M}
+    (hfix : ∀ i x, x ∈ C → H i x = x) :
+    ∀ x ∈ C, supportHomeomorph hdisj hlf x = x := by
+  intro x hx
+  exact supportHomeomorph_apply_of_notMem hdisj hlf (fun i hi => hi (hfix i x hx))
+
+end SupportComposition
