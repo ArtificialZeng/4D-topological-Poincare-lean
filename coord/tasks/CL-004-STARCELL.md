@@ -3,7 +3,7 @@
 - Owner: Claude (Desktop session, `agent/claude`). First concrete item of **CL-004** (§8 Edwards, registry node D8); child of **CL-003-STARLIKE** (imports `StarLikeChart`, `StarLike`, `MetricCone`).
 - Dependencies: `CL-003-STARLIKE` (for the definition `StarLikeChart` and the stars). Everything else is Mathlib. No canonical `Poincare4D` import.
 - Write scope: `research/git_claude/shrinking/`, `coord/milestones/CL-004-STARCELL/`, `coord/tasks/CL-004-STARCELL.md` (+ `coord/handoffs/CL-004-STARCELL-*.md`).
-- Source: Freedman 1982 §7, p. 417, Remark after Theorem 7.2 ("Replacing the metric space `Z` by `Sⁿ` in the definition below would recover the usual notion [of star-like]"); §8, p. 428 (Theorem 7.2 applied to null families of flat 2-cells). Flatness convention: a cell with a full Euclidean chart, as in the canonical `HasFlatCellNeighborhoods` (`Poincare4D/FlatCellBasis.lean`).
+- Source: Freedman 1982 §7, p. 417, Remark after Theorem 7.2 ("Replacing the metric space `Z` by `Sⁿ` in the definition below would recover the usual notion [of star-like]"); §8, p. 427 (Step 2: Theorem 7.2 applied to null families of flat 2-cells; p. 428 is Diagram 8.2). Flatness convention: a cell with a full Euclidean chart, as in the canonical `HasFlatCellNeighborhoods` (`Poincare4D/FlatCellBasis.lean`).
 
 ## Exact Lean targets (namespace `Poincare4D.BingShrinking`)
 
