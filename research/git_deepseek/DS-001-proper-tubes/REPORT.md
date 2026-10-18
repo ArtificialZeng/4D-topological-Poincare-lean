@@ -548,8 +548,16 @@ disc; it uses `e '' (T ∩ D) = modelDisc` and `range (Φ 1) ∩ modelDisc = ∅
 `tubePush_injective` (injectivity at each time, from the closed tube separating inside from
 outside and injectivity of `Φ t`), together with the value lemma `tubePush_e_val`.
 Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T101206Z/` (81 owned declarations,
-same axiom result). Remaining: joint continuity on `I × T` and the open-embedding step
-(which needs the interior/boundary matching hypotheses recorded in handoff addendum 5).
+same axiom result).
+
+Joint continuity is now also proved (`tubePush_continuous`): if `T` is closed, `Φ` is
+jointly continuous, and every frontier point `y` of `T` has `(e y).1 < 1/2` (so the model
+push fixes it), then `Function.uncurry (tubePush e Φ hΦmap)` is continuous. The proof covers
+`I × M` by the two closed preimage sets `{q | q.2 ∈ T}` and `{q | q.2 ∉ interior T}`; on the
+first the map is the continuous conjugate, on the second it is the identity. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101429Z/` (84 owned declarations, same axiom
+result). Remaining for the conjugation: only the open-embedding step, which needs the
+interior/boundary matching hypotheses recorded in handoff addendum 5.
 
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation

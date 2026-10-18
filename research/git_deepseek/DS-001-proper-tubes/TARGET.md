@@ -235,9 +235,9 @@ matching `hdisc`. The conjugation's model data are now partly formalized:
 `LashofTubeAssembly.HalfSpace` and `LashofTubeAssembly.tubePush` are defined, and
 `tubePush_of_mem`, `tubePush_of_not_mem`, `tubePush_mapsTo`, `tubePush_zero` are proved;
 `continuous_of_closed_pasting` proves the continuity core; `tubePush_disc` proves the
-disc avoidance and `tubePush_injective` the injectivity. The remaining pieces are joint
-continuity on `I × T` and the local-homeomorphism/open-embedding step (which needs the
-interior/boundary matching hypotheses `e '' interior T = interior H` and
+disc avoidance, `tubePush_injective` the injectivity, and `tubePush_continuous` the joint
+continuity. The only remaining piece is the local-homeomorphism/open-embedding step (which
+needs the interior/boundary matching hypotheses `e '' interior T = interior H` and
 `Φ t (interior H) ⊆ interior H`).
 
 ---

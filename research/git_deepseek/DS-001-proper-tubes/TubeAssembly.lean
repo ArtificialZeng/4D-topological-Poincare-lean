@@ -1143,6 +1143,90 @@ lemma tubePush_injective
           tubePush_of_not_mem e Φ hΦmap t hy] at hxy
       exact hxy
 
+lemma tubePush_continuous
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2) :
+    Continuous (Function.uncurry (tubePush e Φ hΦmap)) := by
+  classical
+  let F : unitInterval × M → M := Function.uncurry (tubePush e Φ hΦmap)
+  have h1 : ContinuousOn F {q : unitInterval × M | q.2 ∈ T} := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    change Continuous (fun q : {q : unitInterval × M // q.2 ∈ T} => F q.1)
+    have hL : Continuous (fun q : {q : unitInterval × M // q.2 ∈ T} =>
+        (q.1.1, (⟨q.1.2, q.2⟩ : T))) := by
+      apply Continuous.prodMk
+      · exact continuous_fst.comp continuous_subtype_val
+      · exact (continuous_snd.comp continuous_subtype_val).subtype_mk (fun q => q.2)
+    have hK : Continuous (fun p : unitInterval × T =>
+        ((e.symm ⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩ : T) : M)) := by
+      have h1' : Continuous (fun p : unitInterval × T =>
+          (p.1, ((e p.2 : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)))) :=
+        continuous_fst.prodMk
+          ((continuous_subtype_val.comp e.continuous).comp continuous_snd)
+      have h2' : Continuous (fun p : unitInterval × T => Φ p.1 (e p.2)) :=
+        hΦcont.comp h1'
+      have h3' : Continuous (fun p : unitInterval × T =>
+          (⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩ : ↥(HalfSpace k))) :=
+        h2'.subtype_mk _
+      have h4' : Continuous (fun p : unitInterval × T =>
+          e.symm ⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩) :=
+        e.symm.continuous.comp h3'
+      exact continuous_subtype_val.comp h4'
+    have hfun : (fun q : {q : unitInterval × M // q.2 ∈ T} => F q.1) =
+        (fun q : {q : unitInterval × M // q.2 ∈ T} =>
+          ((e.symm ⟨Φ q.1.1 (e ⟨q.1.2, q.2⟩),
+            hΦmap q.1.1 (e ⟨q.1.2, q.2⟩) (e ⟨q.1.2, q.2⟩).2⟩ : T) : M)) := by
+      funext q
+      rw [show F q.1 = tubePush e Φ hΦmap q.1.1 q.1.2 from rfl,
+        tubePush_of_mem e Φ hΦmap q.1.1 q.2]
+    rw [hfun]
+    exact hK.comp hL
+  have h2 : ContinuousOn F {q : unitInterval × M | q.2 ∉ interior T} := by
+    have hid : ContinuousOn (fun q : unitInterval × M => q.2)
+        {q : unitInterval × M | q.2 ∉ interior T} := continuous_snd.continuousOn
+    refine ContinuousOn.congr hid ?_
+    intro q hq
+    show F q = q.2
+    rw [show F q = tubePush e Φ hΦmap q.1 q.2 from rfl]
+    by_cases hqT : q.2 ∈ T
+    · have hfront : q.2 ∈ frontier T := by
+        change q.2 ∈ closure T \ interior T
+        rw [hT.closure_eq]
+        exact ⟨hqT, hq⟩
+      have hmem : ((e ⟨q.2, hqT⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 2 :=
+        hfixfront ⟨q.2, hqT⟩ hfront
+      have hfix := hΦfix q.1 (e ⟨q.2, hqT⟩) hmem
+      rw [tubePush_of_mem e Φ hΦmap q.1 hqT]
+      have hP : (⟨Φ q.1 (e ⟨q.2, hqT⟩),
+          hΦmap q.1 (e ⟨q.2, hqT⟩) (e ⟨q.2, hqT⟩).2⟩ : ↥(HalfSpace k)) = e ⟨q.2, hqT⟩ :=
+        Subtype.ext hfix
+      rw [hP, e.symm_apply_apply]
+    · rw [tubePush_of_not_mem e Φ hΦmap q.1 hqT]
+  have hclosed1 : IsClosed {q : unitInterval × M | q.2 ∈ T} :=
+    hT.preimage continuous_snd
+  have hclosed2 : IsClosed {q : unitInterval × M | q.2 ∉ interior T} :=
+    isOpen_interior.isClosed_compl.preimage continuous_snd
+  have hunion : ContinuousOn F
+      ({q : unitInterval × M | q.2 ∈ T} ∪ {q : unitInterval × M | q.2 ∉ interior T}) :=
+    h1.union_of_isClosed h2 hclosed1 hclosed2
+  have hcover : ({q : unitInterval × M | q.2 ∈ T} ∪
+      {q : unitInterval × M | q.2 ∉ interior T}) = univ := by
+    ext q
+    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    by_cases h : q.2 ∈ interior T
+    · exact Or.inl (interior_subset h)
+    · exact Or.inr h
+  rw [hcover] at hunion
+  exact continuousOn_univ.mp hunion
+
 end Conjugation
 
 end LashofTubeAssembly
