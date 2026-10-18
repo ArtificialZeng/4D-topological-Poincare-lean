@@ -795,6 +795,49 @@ theorem calibration_infinite :
   rw [hray 0, hray 1] at hdisj
   exact Set.disjoint_left.mp hdisj ⟨1, one_pos, by rw [one_smul]⟩ ⟨1, one_pos, by rw [one_smul]⟩
 
+
+
+/-- The general positive-scaling ray identity: positive multiples have the same whole ray. -/
+theorem posRay_smul {c : ℝ} (hc : 0 < c) (x : E4) : posRay (c • x) = posRay x := by
+  ext y
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    exact ⟨t * c, by positivity, by rw [smul_smul]⟩
+  · rintro ⟨t, ht, rfl⟩
+    refine ⟨t / c, by positivity, ?_⟩
+    rw [smul_smul]
+    congr 1
+    field_simp
+
+/-- A locally finite family of sets is carried to a locally finite family by a homeomorphism. -/
+theorem LocallyFinite.image_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {f : ι → Set X} (hLF : LocallyFinite f) (S : X ≃ₜ Y) :
+    LocallyFinite (fun i => S '' f i) := by
+  intro y
+  obtain ⟨O, hO, hfin⟩ := hLF (S.symm y)
+  obtain ⟨O', hsub, hO'open, hyO'⟩ := _root_.mem_nhds_iff.mp hO
+  have hopen : IsOpen (S '' O') := S.isOpenMap O' hO'open
+  have hmem : y ∈ S '' O' := ⟨S.symm y, hyO', S.apply_symm_apply y⟩
+  refine ⟨S '' O', hopen.mem_nhds hmem, ?_⟩
+  refine hfin.subset ?_
+  rintro i ⟨w, hwi, hwO⟩
+  obtain ⟨a, ha, rfl⟩ := hwi
+  obtain ⟨b, hb, hbeq⟩ := hwO
+  have hba : b = a := S.injective hbeq
+  rw [hba] at hb
+  exact ⟨a, ha, hsub hb⟩
+
+/-- Positive scaling of `E4`. -/
+def scaleE4 (c : ℝ) (hc : c ≠ 0) : E4 ≃ₜ E4 := Homeomorph.smul (Units.mk0 c hc)
+
+theorem scaleE4_apply (c : ℝ) (hc : c ≠ 0) (x : E4) : scaleE4 c hc x = c • x := by
+  simp [scaleE4, Homeomorph.smul_apply, Units.val_mk0]
+
+theorem scaleE4_zero (c : ℝ) (hc : c ≠ 0) : scaleE4 c hc 0 = (0 : E4) := by
+  rw [scaleE4_apply, smul_zero]
+
 end DSTubeModel
+
+
 
 

@@ -213,7 +213,13 @@ construction:
    the four conclusions transfer because scaling preserves rays, norms up to `c`, and the bound
    `R ↔ 5/16`.
 
-The Lean wiring of `scaleFun`'s continuity (`Continuous.subtype_mk` with the subtype's nonvanishing
-membership proof) and of `LocallyFinite.image_homeomorph`'s neighbourhood is *not* yet in the file;
-the block was reverted to keep the compiled state intact (`DS-012-SCALE-REG/20261018T174821Z`, 51
-declarations).  No `sorry` committed.
+Wired and compiled (receipt `DS-012-GEN1/20261018T175014Z`, 58 declarations):
+
+* `posRay_smul`: positive multiples have the same whole ray;
+* `LocallyFinite.image_homeomorph`: a homeomorphism carries locally finite families to locally
+  finite families (the injective-image/open-map argument);
+* `scaleE4 c hc := Homeomorph.smul (Units.mk0 c hc)` (the `Homeomorph.smul` takes a **unit**, not a
+  nonzero scalar), with `scaleE4_apply = c • x` and `scaleE4_zero`.
+
+Remaining: the `P0` scaling via `exists_punctured` (the scaling fixes the origin), its norm/ray
+properties, and the general theorem `exists_ambient_radialization_gen (R)`.  No `sorry` committed.
