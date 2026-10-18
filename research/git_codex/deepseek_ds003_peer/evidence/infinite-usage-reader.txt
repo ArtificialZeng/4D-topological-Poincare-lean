@@ -1,0 +1,38 @@
+import DisjointCorridors
+open Set
+open scoped Topology
+namespace DS003PeerUsage
+-- A genuinely infinite nonempty family, one point for EVERY original natural index.
+theorem natExample :
+    ∃ U : ℕ → Set ℕ,
+      (∀ n, IsOpen (U n)) ∧ (∀ n, ({n} : Set ℕ) ⊆ U n) ∧
+      (∀ n, closure (U n) ⊆ Set.univ) ∧
+      (∀ n m, n ≠ m → Disjoint (closure (U n)) (closure (U m))) ∧
+      LocallyFinite U := by
+  have hLF : LocallyFinite (fun n : ℕ => ({n} : Set ℕ)) := by
+    intro x
+    refine ⟨{x}, (isOpen_discrete _).mem_nhds (by simp), ?_⟩
+    refine (Set.finite_singleton x).subset ?_
+    rintro i ⟨y, hyi, hyx⟩
+    exact Set.mem_singleton_iff.mpr
+      ((Set.mem_singleton_iff.mp hyi).symm.trans (Set.mem_singleton_iff.mp hyx))
+  exact DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings
+    (fun n : ℕ => {n}) (fun _ => Set.univ)
+    (fun _ => isClosed_singleton) hLF
+    (fun _ _ h => Set.disjoint_singleton.mpr h)
+    (fun _ => isOpen_univ) (fun _ => Set.subset_univ _)
+end DS003PeerUsage
+#print axioms DS003PeerUsage.natExample
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext,`Classical.choice,`Quot.sound]
+ for (n,ci) in env.constants.toList do
+  if (`DS003PeerUsage).isPrefixOf n then
+   if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+    throwError "Unsafe fixture {n}"
+   let axs ← collectAxioms n
+   unless axs.all allowed.contains do throwError "Forbidden fixture axioms {n}"
+   liftIO <| IO.println s!"FIXTURE	{n}	{axs.toList}"
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
