@@ -66,3 +66,47 @@ sequence; with the connectors kept away from a disk `d` (Lemma 8.1) the same mov
 Requests to Codex (D6): state the §6 solid tori `X_n` (Addendum D) and the type II data (`B_i`, `d_i`, hairs)
 in a form admitting a homeomorphism of pairs with the standard model, or name the intended comparison; no
 duplication: Claude does not build the design, Codex does not build the standard-model shrinking.
+
+## Unclasping plan — explicit Addendum B on the standard model (Claude, 2026-10-18 ≈12:40Z)
+
+Target theorem (`CL-003-UNCLASP`, file `Unclasp.lean`): for the explicit rectilinear clasped loop `γ ⊂ int T(0)`
+below there is `g : Ambient ≃ₜ Ambient`, the identity outside `T(0) = solidTorus 1`, with `g '' γ` inside the
+inner half-box of an explicit box chart (identity chart, closed box ⊆ `int T(0)`); by compactness
+(`IsCompact.exists_cthickening_subset_open`) the same holds for the tube `cthickening r₀ γ` for small `r₀`, and
+`cthickening r₀ γ ⊆ int T(0)`. Through `shrinksInside_of_boxCharts_of_move` (CL-003-BOXCHART) this is exactly
+"`T_{i+1}` may be shrunk small inside `T_i`" (p. 424) for a stage whose components are such tubes.
+
+**The loop `γ`** (coordinates `(θ, y₁, w = y₂ + i y₃)`, sup norm on the fibre; all pieces axis-parallel, `y₃ = 0`):
+strands `P`, `Q` at `y = (±1/2, 0)` for `θ ∈ [b, 2π − a]`; hook 1 in the plane `y₂ = 0`: legs at `y₁ = ±1/2` for
+`θ ∈ [−a, θ₁]`, crossbar `{θ₁} × [−1/2, 1/2] × {0}`; hook 2 in the plane `y₁ = 0`: legs at `y₂ = ±1/2` for
+`θ ∈ [θ₂, b]`, crossbar `{θ₂} × {0} × [−1/2, 1/2]`; L-shaped connectors at `θ = b` in the fibre plane joining
+`(±1/2, 0)` to `(0, ±1/2)`. Parameters: `a = π/4`, `θ₁ = −π/8`, `θ₂ = θ₁ − ov` with `ov = π/16`, `b = π/4`.
+Clasp: hook 2's crossbar pierces the rectangle `[−a, θ₁] × [−1/2, 1/2] × {0}` bounded by hook 1 exactly once,
+at `(θ₂, 0, 0)`; the two hooks are at sup-distance `ov` from each other. `γ` is null-homotopic in `T(0)`
+(winding number `0`: `P` runs positively, `Q` negatively).
+
+**The moves** (all explicit homeomorphisms of the model with explicit inverses, supported in `solidTorus (3/4)`):
+1. *Lift* (Freedman: "shears in the fourth coordinate"): `fibreShear φ : (θ, y₁, w) ↦ (θ, y₁, w + i·h·φ(θ, y₁, y₂))`
+   with `h = 1/2` and a PL bump `φ ∈ [0, 1]` equal to `1` on hook 2 for `θ ≤ b − η` (`η = π/4`), tapering to `0`
+   on `[b − η, b]`, and `0` on a neighbourhood of hook 1, of the strands, and of the connectors
+   (`φ = max(φ_cross, φ_legs)`, products of one-variable PL cutoffs in `θ` (through the lift about `θ₂`), `y₁`, `y₂`).
+2. *Twist* (Freedman: "the twist places each `T_{i+1}` in a fixed rod"): `circleShear ρ`, `ρ(y) = ρ_max · clamp(2y₃/h − 1)`
+   with `ρ_max = 3π/32` (`ov < ρ_max ≤ η/2`): the lifted part of hook 2 moves forward by `ρ_max`, so hook 2 lands in
+   `θ ∈ (θ₁, b]` and the moved loop `λ` misses the open arc `(θ₁, θ₂ + ρ_max)` of length `ρ_max − ov = π/32`.
+   Nothing else moves (`φ = 0` there). Monotonicity of the sheared legs holds because `ρ_max ≤ η/2`.
+3. *Iterated box shrink*: box chart with centre `θ₀ = θ_gap + π` (`θ_gap` the centre of the missed arc),
+   `R₁ = π − π/128`, `R₂ = 1`: every point of `λ` has `boxNorm ≤ 126/127 < 1`; `boxShrink` with `l = 1/2` iterated
+   `k` times (`1 − profile r = (3/2)(1 − r)` on `[1/2, 1]`) brings `λ` into the half-box. The composite
+   `g = shrink^k ∘ twist ∘ lift` is the move of `shrinksInside_of_boxCharts_of_move`.
+
+**Why this is Freedman's proof.** Diagram 7.4: the lift exchanges the self-clasping for a clasp between two
+different levels of the fourth coordinate (here: hook 2 raised to `y₃ = h`), and the twist slides the raised
+part along the circle into a region disjoint from the rest; the radial shrink is the standard last step. No
+general-position, isotopy-extension or tubular-neighbourhood theorem is used: everything is an explicit
+formula, and the only non-constructive step is the choice of `r₀` by compactness.
+
+**Files**: `FibreShear.lean` (CL-003-SHEAR: `fibreShear`, iterated `boxShrink`, image of a thickening under a
+homeomorphism), `WhiteheadCurve.lean` (CL-003-WHCURVE: the loop and its pieces, bounds), `Unclasp.lean`
+(CL-003-UNCLASP: `φ`, `ρ`, the main theorem and the thickening corollary). The self-similar sequence
+`T(i) = ιⁱ(T(0))` (which needs a parametrisation of the tube) is deferred; the design application only needs the
+single-stage statement transported along the component charts (`exists_transport`).
