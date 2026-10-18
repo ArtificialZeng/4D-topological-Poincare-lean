@@ -385,7 +385,9 @@ class Engine:
             if overlaps(t['allowed_paths'],lease.get('allowed_paths',[])): return False
         return True
     def quota_ok(self,a):
-        day=now()[:10]; return self.state['daily_calls'].get(day,{}).get(a,0)<self.cfg['daily_calls_per_worker']
+        day=now()[:10]
+        cap=self.cfg.get('agents',{}).get(a,{}).get('daily_calls',self.cfg['daily_calls_per_worker'])
+        return self.state['daily_calls'].get(day,{}).get(a,0)<cap
     def prepare_worktree(self,a,task,kind):
         if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
         w=Path(self.cfg['agents'][a]['worktree'])
@@ -708,6 +710,9 @@ def run_job(engine,jid):
     # A lifetime lock, distinct from scheduler transitions, survives scheduler restarts.
     with (engine.runtime/(j['agent']+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        current=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
+        if current!=active or (out/'result.json').exists():
+            raise ValueError('CLI lease completed or changed before lifetime lock')
         capability=capability_probe(j['agent'],engine.cfg)
         if not capability.get('available'):
             atomic(out/'result.json',{'exit_code':1,'classification':'authentication_required',
