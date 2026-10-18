@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T08:51:43.640950+00:00
+Updated: 2026-10-18T08:53:49.218955+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -82,8 +82,13 @@ External reservation CX104-GENERIC-INDEX-ONE: HANDED_OFF — Actual proof and in
 External reservation CX104-ZERO-HANDLE: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
 External reservation CX104-HORN-HANDLE-TRANSPORT: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
 External reservation CX105-GERM-REPRESENTATIVES: HANDED_OFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
-External reservation CX105-GENERIC-HIGHER: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-GENERIC-HIGHER: HANDED_OFF — Exact source/evidence commits and formal handoff published; no inferred full theorem acceptance
 External reservation CX105-HORN-FACE-PASTING: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
-External reservation CX105-K0-SOURCE-MARKING: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-K0-SOURCE-MARKING: HANDED_OFF — Exact source/evidence commits and formal handoff published; no inferred full theorem acceptance
+External reservation CX105-ALL-LOCAL-HORNS: HANDED_OFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
+External reservation CX106-HANDLE-NEIGHBORHOOD-LIFTING: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
+External reservation CX106-NEIGHBORHOOD-TRANSPORT: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
+External reservation CX106-HORN-GERM-REPRESENTATIVES: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
+External reservation CX106-SPATIAL-GLOBALIZATION: AWAITING_HANDOFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
