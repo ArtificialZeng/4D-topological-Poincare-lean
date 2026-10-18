@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Generic chart transfer compiled (shared interface).**  `halfHomeomorphOf` restricts any
+tube-preserving ambient model homeomorphism to the closed half-space, and
+`RegularRayChart.compHom`: composing a `RegularRayChart` with **any** model homeomorphism that
+preserves the closed half-space gives another `RegularRayChart` with the **same tube** (and the
+transformed ray).  This is the interoperability interface for a geometric correction map
+supplied by another worker (e.g. Codex's corner homeomorphism): no shear-specific argument is
+needed.
+
 **Quantitative deviation bound compiled.**  `shearSeq_deviation_bound`: the transverse
 displacement of the finite shear sequence is bounded by `Σ_j max 0 (x₁ - c_j) * ‖v_j‖`.  So the
 polygonal transition is a **controlled perturbation** of the axis (small shears ⇒ small

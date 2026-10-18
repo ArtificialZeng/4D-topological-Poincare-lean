@@ -1722,6 +1722,74 @@ theorem shearSeq_deviation_lt (k : ℕ) (c : ℕ → ℝ)
     ‖(shearSeq k c v n p).2 - p.2‖ < r :=
   lt_of_le_of_lt (shearSeq_deviation_bound k c v n p) h
 
+/-- The restriction of a tube-preserving ambient model homeomorphism to the closed half-space. -/
+noncomputable def halfHomeomorphOf {k : ℕ}
+    (h : (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hH : h '' HalfSpace k = HalfSpace k) : ↥(HalfSpace k) ≃ₜ ↥(HalfSpace k) where
+  toFun := fun p => ⟨h p.1, by
+    have hm : h p.1 ∈ h '' HalfSpace k := ⟨p.1, p.2, rfl⟩
+    rwa [hH] at hm⟩
+  invFun := fun p => ⟨h.symm p.1, by
+    have hinj : Function.Injective h := h.injective
+    have hpre : h ⁻¹' HalfSpace k = HalfSpace k := by
+      ext x
+      constructor
+      · intro hx
+        have hx' : h x ∈ h '' HalfSpace k := by rw [hH]; exact hx
+        obtain ⟨y, hy, hyx⟩ := hx'
+        have : y = x := hinj hyx
+        rwa [this] at hy
+      · intro hx
+        have hx' : h x ∈ h '' HalfSpace k := ⟨x, hx, rfl⟩
+        rwa [hH] at hx'
+    have hm : h (h.symm p.1) ∈ HalfSpace k := by
+      rw [Homeomorph.apply_symm_apply]
+      exact p.2
+    have hx : h.symm p.1 ∈ h ⁻¹' HalfSpace k := hm
+    rwa [hpre] at hx⟩
+  left_inv := by
+    intro p
+    apply Subtype.ext
+    exact h.symm_apply_apply p.1
+  right_inv := by
+    intro p
+    apply Subtype.ext
+    exact h.apply_symm_apply p.1
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact h.continuous.comp continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact h.symm.continuous.comp continuous_subtype_val
+
+/-- **Tube-preserving model homeomorphisms transfer ambient charts**: composing a
+`RegularRayChart` with any model homeomorphism that preserves the closed half-space gives
+another `RegularRayChart` with the **same tube** (and the transformed ray).  This is the
+interoperability interface for any geometric correction map supplied by another worker. -/
+theorem RegularRayChart.compHom (r : RegularRayChart M k)
+    (h : (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hH : h '' HalfSpace k = HalfSpace k) :
+    ∃ r' : RegularRayChart M k, r'.F = r.F ∘ h ∧ r'.tube = r.tube := by
+  refine ⟨{ ray := fun t => r.F (h (1 + (t : ℝ), 0))
+            F := r.F ∘ h
+            openEmbedding := ?_
+            properHalf := ?_
+            axis := by intro t ht; rfl }, rfl, ?_⟩
+  · refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact r.openEmbedding.continuous.comp h.continuous
+    · exact r.openEmbedding.injective.comp h.injective
+    · exact r.openEmbedding.isOpenMap.comp h.isOpenMap
+  · have hcomp : IsProperMap ((fun x : ↥(HalfSpace k) => r.F x.1) ∘
+        halfHomeomorphOf h hH) :=
+      r.properHalf.comp (halfHomeomorphOf h hH).isProperMap
+    convert hcomp using 2
+    simp only [halfHomeomorphOf]
+    rfl
+  · show Set.range (fun x : ↥(HalfSpace k) => (r.F ∘ h) x.1) = r.tube
+    rw [← Set.image_eq_range (fun y => (r.F ∘ h) y) (HalfSpace k)]
+    rw [Set.image_comp, hH]
+    exact Set.image_eq_range r.F (HalfSpace k)
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
