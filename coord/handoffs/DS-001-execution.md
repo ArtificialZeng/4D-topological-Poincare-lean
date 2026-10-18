@@ -1468,3 +1468,25 @@ declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T111733Z/`).
 
 The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
 (L4-b general position + L4-c′ locally flat charts and discs).
+
+## 52. Addendum 46 (round 46): opposite-owner review of CL-005-K0-2 statements
+
+Filed `coord/handoffs/DS-001-K0-REVIEW.md`: a bounded opposite-owner semantic review of
+Claude's `CL-005-K0-2` statement file `research/git_claude/statements/K0Statement.lean`
+(commit `d0f91194`, byte-identical to the Codex-verified `0e2799ad`).
+
+Checked: `Orientable` (oriented atlas, the standard replacement for Mathlib's missing
+manifold orientability; needed by the recorded counterexamples), `OrientationCompatible`
+(positive Jacobian of transitions), `KinkyImmersion` (smooth immersion on the closed disk,
+boundary injectivity, finitely many transverse double points in the open disk, no triple
+points; the ordered-pair symmetry means both double-point components are constrained),
+`scaleToSource`, and `K0Statement` (model kinky handle closed neighbourhood with core carried
+to the immersion up to a source-disk homeomorphism `ρ`, open disk in the interior; the
+`ρ`-reparametrization is necessary and the existential signs `σ` are the right level for an
+existence statement). The file is statements-only: no proof is claimed, no `sorry`/`axiom`/
+`unsafe` (grep-verified), and the kernel gate remains integration's.
+
+Result: no semantic defect in the statements; registry-facing decision
+`OPPOSITE_OWNER_SEMANTIC_ACCEPT_STATEMENTS_KERNEL_PENDING`. Limitation: provability of
+`K0Statement` and the model's consumer-facing properties are not assessed; `TowerConsumer.lean`
+is declared but unclaimed and was not reviewed. No new Lean this round.
