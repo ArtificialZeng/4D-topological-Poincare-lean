@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Non-vacuity check.**  The compact pasting interface is exercised on a non-vacuous instance
+(two disjoint one-point closed pieces covering a two-point compact space, with genuine
+continuous injective pieces into `ℝ`), so `relativeFramedTubeExtension` is not a vacuous
+schema.
+
 **Shell closedness alternative compiled.**  `tube_closed_of_locallyFinite_shells`: for a
 continuous `F : ℝ × ℝ^k → M` into a Hausdorff space, compact shells `S : ℕ → Set ↥H` covering
 the half-space whose **images** are locally finite, the tube is closed in `M` (each shell image

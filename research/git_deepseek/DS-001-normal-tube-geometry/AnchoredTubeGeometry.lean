@@ -968,6 +968,47 @@ theorem tube_closed_of_locallyFinite_shells
   rw [hcover]
   exact hlf.isClosed_iUnion hclosed
 
+/-- **Non-vacuity of the compact pasting lemma**: two disjoint one-point closed pieces
+covering a two-point compact space, with genuine continuous injective pieces into `ℝ`. -/
+example : ∃ F : Bool → ℝ,
+    Topology.IsClosedEmbedding F ∧ F false = 0 ∧ F true = 1 := by
+  have hA : IsClosed ({false} : Set Bool) := isClosed_singleton
+  have hB : IsClosed ({true} : Set Bool) := isClosed_singleton
+  have hcover : ({false} : Set Bool) ∪ {true} = univ := by
+    ext x; cases x <;> simp
+  let f : ↥({false} : Set Bool) → ℝ := fun _ => 0
+  let g : ↥({true} : Set Bool) → ℝ := fun _ => 1
+  have hf : Continuous f := continuous_of_discreteTopology
+  have hg : Continuous g := continuous_of_discreteTopology
+  have hfi : Function.Injective f := by
+    intro x y _
+    apply Subtype.ext
+    have hx : (x.1 : Bool) = false := Set.mem_singleton_iff.mp x.2
+    have hy : (y.1 : Bool) = false := Set.mem_singleton_iff.mp y.2
+    rw [hx, hy]
+  have hgi : Function.Injective g := by
+    intro x y _
+    apply Subtype.ext
+    have hx : (x.1 : Bool) = true := Set.mem_singleton_iff.mp x.2
+    have hy : (y.1 : Bool) = true := Set.mem_singleton_iff.mp y.2
+    rw [hx, hy]
+  have hmatch : ∀ x : ↥(({false} : Set Bool) ∩ {true}), f ⟨x.1, x.2.1⟩ = g ⟨x.1, x.2.2⟩ := by
+    intro x
+    have h1 : (x.1 : Bool) = false := Set.mem_singleton_iff.mp x.2.1
+    have h2 : (x.1 : Bool) = true := Set.mem_singleton_iff.mp x.2.2
+    exact absurd (h1.symm.trans h2) (by decide)
+  have hno : ∀ (x : ↥({false} : Set Bool)) (y : ↥({true} : Set Bool)),
+      f x = g y → (x.1 : Bool) = y.1 := by
+    intro x y hxy
+    exact absurd hxy (by norm_num [f, g])
+  obtain ⟨F, hF, hFA, hFB⟩ :=
+    exists_closedEmbedding_paste hA hB hcover f g hf hfi hg hgi hmatch hno
+  refine ⟨F, hF, ?_, ?_⟩
+  · have h := hFA false (by simp)
+    simpa [f] using h
+  · have h := hFB true (by simp)
+    simpa [g] using h
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
