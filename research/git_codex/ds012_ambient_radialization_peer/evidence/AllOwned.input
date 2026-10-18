@@ -1,0 +1,42 @@
+import AmbientRadial
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  if env.header.moduleNames[idx]! == `AmbientRadial then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected target safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected target axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\tAmbientRadial\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if env.header.moduleNames[i.toNat]! == `AmbientRadial then indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Target native stored/indexed declaration mismatch {stored.size}/{indexed.size}"
+ liftIO <| IO.println s!"COVERAGE\t{stored.size}\t{indexed.size}"
+#check @DSTubeModel.exists_ambient_radialization_core
+#check @DSTubeModel.exists_ambient_radialization_gen
+#check @DSTubeModel.exists_ambient_radialization
+#check DSTubeModel.calibration_fin2
+#check DSTubeModel.calibration_infinite
+#check DSTubeModel.calibration_general
+#print axioms DSTubeModel.exists_ambient_radialization_gen
+#print axioms DSTubeModel.exists_ambient_radialization
+#print axioms DSTubeModel.calibration_fin2
+#print axioms DSTubeModel.calibration_infinite
+#print axioms DSTubeModel.calibration_general
+example : Nonempty (DSTubeModel.AmbientRadialization (fun i : Fin 0 => (Fin.elim0 i : DSTubeModel.P0))) := by
+ apply DSTubeModel.exists_ambient_radialization
+ · intro i; exact Fin.elim0 i
+ · exact locallyFinite_of_finite _
+ · intro i; exact Fin.elim0 i
