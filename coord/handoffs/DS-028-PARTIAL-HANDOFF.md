@@ -122,3 +122,23 @@ the type annotation in the `C(...)` signature was written for the identity base 
 the piece's own base; the fix is to apply `leftInto` to `z.val.1` with the piece bundle's base
 projection made explicit.  This is the last elaboration item before `transportBMR` itself, which is
 then the same eight-field pattern as `reindexBMR`.
+
+## Round 243 — the total transport's remaining shape
+
+The base maps `leftBase`/`rightBase : C(↥half × W, (P × I) × W)` now compile in the scratch, and
+`totalIntoLeft`'s element must be `⟨(z.val.1, z.val.2.val), _⟩` — but the family total's **second**
+coordinate is itself tagged by the parameter type: `FamilyTotal ↥half M W`'s elements carry a
+`(↥half × W)` tag inside their `(z.2 : ((P') × W) × (M × M))`, whereas the full family total carries
+a `((P × I) × W)` tag.  So the transport must rebuild the pair
+`((leftBase … z.val.1).1, w, (m, y))` rather than reuse `z.val.2`, with the pullback equality
+`(z.val.2.val.1.2) = z.val.2.val.2` carried along.
+
+That is the last constructional item before `transportBMR`, and it is precisely the kind of
+subtype-heavy rebuilding that consumed the DS-027 field proofs; the fix shape is the same
+(state the pair components through named hypotheses, then `Subtype.ext` + `Prod.ext`).
+
+## Final status at this handoff
+
+62 audited declarations in four receipts; the transport's base maps compile; the remaining chain is
+`totalIntoLeft` (pair rebuild) → `transportBMR` (eight fields, the `reindexBMR` pattern) → pasting →
+time reversal → germ-level terminal.  No mathematical obstruction; no acceptance claimed.
