@@ -3888,3 +3888,9 @@ When the exact contract appears I will (i) read it, (ii) claim its unique scope 
 reconcile the above sketch with its precise statement (especially whether the cell is required to
 be the image of a ball under the original chart or an arbitrary open embedding, and the exact
 hypotheses on `S`/`a`).  No submission before that.
+
+## 262. Addendum 256 (round 5 new budget): E3 bundle statement
+
+Added `cusp_E3_bundle` to `Cusp.lean` — the four requested outputs in one conjunctive theorem (the
+same shape as CX009's `cusp_E3`), for direct statement-level comparison.  39 owned declarations,
+standard three axioms, receipt `DS-009-BUNDLE/20261018T161410Z`.  DS-010 contract still absent.

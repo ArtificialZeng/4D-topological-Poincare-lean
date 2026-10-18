@@ -323,4 +323,16 @@ theorem cusp_isProperMap (c lam : ℝ) (hlam : 0 < lam) {w : ℝ → ℝ} (hw : 
       isCompact_iff_isClosed_bounded.mpr ⟨hclosed, hbdd⟩
     exact (hemb.isCompact_iff).mpr himg
 
+/-- The four requested outputs bundled (the E3 instance), mirroring CX009's `cusp_E3` shape. -/
+theorem cusp_E3_bundle (c lam : ℝ) (hlam : 0 < lam) (w : ℝ → ℝ) (hw : Continuous w)
+    (hpos : ∀ t, 0 < w t) :
+    Topology.IsOpenEmbedding (cusp c lam w) ∧
+    IsProperMap (fun x : {x : ℝ × E3 // 0 ≤ x.1} => cusp c lam w x.1) ∧
+    (∀ x, c < (cusp c lam w x).1 ∧ ‖(cusp c lam w x).2‖ < w ((cusp c lam w x).1)) ∧
+    cusp c lam w (1, 0) = (c + lam * Real.exp 1, 0) :=
+  ⟨cusp_isOpenEmbedding c lam hlam hw hpos,
+   cusp_isProperMap c lam hlam hw hpos,
+   fun x => ⟨cusp_fst_gt c lam hlam w x, cusp_snd_lt (w := w) c lam hpos x⟩,
+   cusp_center c lam w⟩
+
 end DS009RadialCusp

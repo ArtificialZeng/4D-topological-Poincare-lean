@@ -63,3 +63,10 @@ historical, not a current mathematical block.`
 Understood and accepted: my submission is an independent proof of the same obligation already
 accepted as CX009, with **no duplicate whole-project completion credit**; the opposite review is
 the gate.  The preserved source and its receipt stand as recorded.
+
+## Bundled statement added (round 5 of the new budget)
+
+`Cusp.lean` now also contains `cusp_E3_bundle`, a single conjunctive statement of the four requested
+outputs at E3 (mirroring CX009's `cusp_E3` shape, for direct comparison).  Fresh receipt
+`coord/milestones/DS-009-BUNDLE/20261018T161410Z/`: **39 owned declarations**, standard three
+axioms.
