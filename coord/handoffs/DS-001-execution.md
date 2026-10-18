@@ -2698,3 +2698,13 @@ two-tube model family (disjoint closed tubes), completing the multi-tube non-vac
 end-to-end.  Also updated the DS-001 task record with the new scope's status, receipts, reviews
 and boundaries.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125317Z/`
 (289 owned declarations, standard three axioms, zero diagnostics).
+
+## 129. Addendum 123 (round 125): bent two-tube family
+
+Proof commit `b8d61584` (source SHA256
+`a86f822f7235b79dd7c3c9947793b194ac7fb1487ca65e98696ff4855f04d6e5`) adds
+`modelTwoTubeBentFamily` (k ≥ 1): a two-tube family with a genuinely bent ray in the first tube
+and the mirrored straight chart in the second, with both p.309 conclusions.  The multi-tube path
+is non-vacuous with bent rays.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125344Z/` (294 owned declarations,
+standard three axioms, zero diagnostics).
