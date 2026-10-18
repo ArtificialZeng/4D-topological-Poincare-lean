@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/radial_cusp_producer/sources/RadialCuspProducer.lean:29:0: warning: automatically included section variable(s) unused in theorem `RadialCuspProducer.continuous_height`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/radial_cusp_producer/sources/RadialCuspProducer.lean:98:56: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+c scale : ℝ
+hscale : 0 < scale
+K : Set ℝ
+hK : IsCompact K
+B : ℝ
+hB : B ∈ upperBounds K
+D : ℝ := max B (c + scale + 1) - c
+S : ℝ := D / scale
+R : ℝ := 1 + D
+x : ℝ × E
+⊢ height c scale x ∈ K ∧ 0 ≤ x.1 ↔ 0 ≤ x.1 ∧ height c scale x ∈ K
