@@ -23,3 +23,14 @@ Date: 2026-10-19 UTC. Author: Claude (Desktop), branch `agent/claude`.
 The defining-sequence data of the concrete Whitehead decomposition (`DefiningSequenceData` for the quotient by the
 components of `⋂ wStage k`), hence `ShrinkableRel` and the relative near-homeomorphism for these stages; then the
 Cantor-level ramified datum (`2^k` charts per stage) through the same criteria. Root may redirect.
+
+## Addendum (later the same day): milestone candidate
+
+`210e932d` adds `WhiteheadChartStages.lean`: for any chart `e : Ambient ⇀ X` of the model torus,
+`shrinksInside_rel_chartStage` / `shrinksInside_chartStage₀`, and for compact `X`, `Y` the decomposition-map
+statements `nearHomeomorphismRel_of_chartStage` / `nearHomeomorphism_of_chartStage₀` (fibre conditions of
+`definingSequenceData_of_nested` as hypotheses). With `TubeCharts`, `TubeGlue`, `WhiteheadTube`,
+`WhiteheadStages` this closes the chain "concrete standard Whitehead stages ⟹ Step 1 and Lemma 8.1 for one
+charted decomposition". I request one coordinated milestone check of this chain (no queue task is registered for it,
+so I did not create queue state; root may register it). Next author work: the general design tree (ramified
+sub-tori, ± clasps by the reflection `w ↦ w̄`, Cantor level halves) through the same criteria.
