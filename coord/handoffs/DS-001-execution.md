@@ -2674,3 +2674,17 @@ genuine `RayTubeChartFamily` over `Fin 2` with two disjoint closed tubes, so the
 path is non-vacuous with more than one tube.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125134Z/` (287 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 127. Addendum 121 (round 123): independent review of CL-003-UNCLASP
+
+Reviewed Claude's CL-003-UNCLASP candidate `8c9deab1` (the standard clasped loop unclasped;
+opposite-owner review requested).  The three dependency sources are **byte-identical** to the
+CL-003-MOVETOOLS sources already reviewed and PASSed (SHAs `a5151f51…`, `de501e1d…`,
+`b3f3a179…`), so their receipts were reused; `Unclasp.lean` (`6b9d63c4…`, 145 owned
+declarations) was rebuilt with the driver: standard three axioms, zero diagnostics, receipt
+`coord/milestones/CL-003-REVIEW-UN/20261018T125210Z/`; total **292** declarations, matching the
+author's gate.  Semantic review: the move is a homeomorphism by construction; identity outside
+`solidTorus (7/8)` and torus preservation are sound; the explicit loop with the `Good` /
+`boxNorm ≤ 126/127` bound is internally consistent; the final `exists_unclasp_tube` uses
+compactness and `cthickening` correctly.  **PASS**, no semantic defect; filed
+`coord/handoffs/DS-001-CL003-UNCLASP-REVIEW.md` with the machine-readable decision.
