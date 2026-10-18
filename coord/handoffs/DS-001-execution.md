@@ -845,3 +845,30 @@ from the prescribed point, avoiding the exhaustion set and the previous tubes, w
 half-space coordinate and disc/interior/boundary matching. This is the general-position
 geometry; the interface, conjugation, assembly, reduction, transport and induction bookkeeping
 are all proved.
+
+## 26. Addendum 20 (round 20): datum-level induction (empty + insert)
+
+Commit **`43883c98`** adds the two halves of the p. 308 induction at the contract level:
+
+* `LashofTubeAssembly.TubeFamilyData.empty`: the empty tube datum over `Empty` (base case);
+* `LashofTubeAssembly.TubeFamilyData.insert`: given a datum and **one more tube** with its
+  own closedness, disc containment, coordinate `e₀`, disc matching, interior matching,
+  boundary collar, and disjointness from the family, the enlarged family over `Option ι` is
+  again a tube datum. The proof uses `locallyFinite_option_insert` and
+  `pairwiseDisjoint_option_insert`; the coordinate is the dependent match.
+
+So the p. 308 construction is now **exactly an iteration of “produce one new tube”**: the
+family-level bookkeeping (local finiteness, disjointness, the whole contract) is proved, and
+the remaining geometric obligation is the existence, at each stage, of a single new tube
+avoiding the exhaustion set and the current family, with its coordinate and matching data.
+It also fixes a REPORT placeholder to the real SHA.
+
+Verification: official Lean 4.35.0, exit 0; **201** owned declarations, all with only
+`propext, Classical.choice, Quot.sound` (the generated `match_*` helpers have no axioms);
+source SHA256 `716ddd4d1604382174b68bf5c49082e708b3d09967de2f89ef5fe024a9fdc64d`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T104028Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining: the single-tube geometric existence step** (the general-position content of
+p. 308). Everything around it — interface, conjugation, assembly, reduction, transport,
+exhaustion criterion, insertion, base case — is proved and compiled.

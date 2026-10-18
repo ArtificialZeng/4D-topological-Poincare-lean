@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Datum-level induction (commit `PLACEHOLDER6`).** The p. 308 induction is now formalized at the
+**Datum-level induction (commit `43883c98`).** The p. 308 induction is now formalized at the
 contract level: `TubeFamilyData.empty` is the base case (the empty family over `Empty`), and
 `TubeFamilyData.insert` adds one tube with its own coordinate, disc, interior and collar data,
 disjoint from the family, using the Option insertion lemmas. So the construction reduces to a
