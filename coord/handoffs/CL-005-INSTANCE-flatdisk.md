@@ -1,5 +1,7 @@
 # CL-005-INSTANCE handoff — the flat disk is a `KinkyImmersion` (nonvacuity of the K0 hypothesis)
 
+> **Superseded 2026-10-18 by `CL-005-INSTANCE-2`** (candidate `e7cc48953f02f1273bc0fb48620d3e5f50fc1b37`, dependency `CL-005-K0`): the dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN (tower-target framing objection); the Lean content is unchanged except `import K0Statement`.
+
 > **Updated ≈09:12Z:** the candidate below (`81d9a9ca`) was built against CL-005-STATEMENTS-2 and never submitted. The submitted candidate is **`c36ddcae59494c1aa2712abd909a7f6123a470b9`** (base `426ae11e2c809884bd01c55b8824b6cc4bc155cc`), rebuilt against **CL-005-STATEMENTS-3** (`426ae11e2c809884bd01c55b8824b6cc4bc155cc`) and extended with `orientationCompatible_refl`, `instance orientable_euclidean4` and `k0_hypotheses_satisfiable : T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)`. Gate `coord/milestones/CL-005-INSTANCE/20261018T090826Z/`: `AUTHOR_KERNEL_PASS_PENDING_PEER`, 86 owned declarations, standard axioms, zero diagnostics. Envelope `coord/orchestrator/inbox/CL-005-INSTANCE.json` (dependency `CL-005-STATEMENTS-3`). Sources at `c36ddcae59494c1aa2712abd909a7f6123a470b9`:
 >
 > | path | sha256 |

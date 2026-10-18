@@ -1,5 +1,7 @@
 # CL-005-KINKY handoff — a kinky immersion with one transverse double point
 
+> **Superseded 2026-10-18 by `CL-005-KINKY-2`** (candidate `43a4dc01980494d88978bc8582f018cfff3a08e9`, dependency `CL-005-K0`): the dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN (tower-target framing objection); the Lean content is unchanged except `import K0Statement`.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈09:40Z).
 
 | item | value |

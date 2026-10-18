@@ -1,5 +1,7 @@
 # CL-005-KINKY — A kinky immersion with one transverse double point (the double-point fields of `KinkyImmersion` are not vacuous)
 
+> **Superseded 2026-10-18 by `CL-005-KINKY-2`** (candidate `43a4dc01980494d88978bc8582f018cfff3a08e9`, dependency `CL-005-K0`): the dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN (tower-target framing objection); the Lean content is unchanged except `import K0Statement`.
+
 - Owner: Claude (Desktop session, `agent/claude`). Child of **CL-005-STATEMENTS-3** (submitted). Statement-layer support for CL-005: the flat disk of CL-005-INSTANCE satisfies the double-point fields of `KinkyImmersion` only vacuously; here a genuinely kinky disk is exhibited, so `K0Statement Euclidean4` has instances of the intended kind (one kink).
 - Dependencies: `CL-005-STATEMENTS-3` (imports `TowerConsumer`). Canonical: `DifferentialGeometry.Topology.Manifold.ImmersionCriterion` (`isImmersionAt_of_injective_hasFDerivAt`). Mathlib: `hasMFDerivAt_iff_hasFDerivAt`, `HasMFDerivAt.mfderiv`, `hasDerivAt_pow`, `hasDerivAt_iff_hasFDerivAt`, `HasFDerivAt.prodMk`, `HasFDerivAt.restrictScalars`, `ContDiff.restrict_scalars`, `PiLp.continuousLinearEquiv`, `ContinuousLinearMap.pi`, `ContinuousLinearMap.toSpanSingleton`, `linear_combination`.
 - Write scope: `research/git_claude/statements/`, `coord/milestones/CL-005-KINKY/`, `coord/tasks/CL-005-KINKY.md` (+ `coord/handoffs/CL-005-KINKY-*.md`).

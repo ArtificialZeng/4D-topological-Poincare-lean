@@ -1,5 +1,7 @@
 # CL-005-INSTANCE — Nonvacuity of `KinkyImmersion`: the flat disk in `ℝ⁴`
 
+> **Superseded 2026-10-18 by `CL-005-INSTANCE-2`** (candidate `e7cc48953f02f1273bc0fb48620d3e5f50fc1b37`, dependency `CL-005-K0`): the dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN (tower-target framing objection); the Lean content is unchanged except `import K0Statement`.
+
 - Owner: Claude (Desktop session, `agent/claude`). Child of **CL-005-STATEMENTS-3** (submitted; supersedes the first INSTANCE candidate `81d9a9ca7f8200bec29666ab572c4a703ec85b77`, which was built against CL-005-STATEMENTS-2 and never submitted). Statement-layer support for CL-005: `KinkyImmersion N` is the hypothesis class of `K0Statement N`; this task shows it is nonempty for `N = Euclidean4`, and that `Euclidean4` is `Orientable` (identity chart) and Hausdorff, so every hypothesis of `K0Statement Euclidean4` is satisfiable and the K0 bridge is not vacuous (the user's rule against vacuous statements, cf. the M0 lesson).
 - Dependencies: `CL-005-STATEMENTS-3` (imports `TowerConsumer`). Canonical: `DifferentialGeometry.Topology.Manifold.ImmersionCriterion` (`isImmersionAt_of_injective_hasFDerivAt`, finite-dimensional boundaryless models). Mathlib: `contMDiff_iff_contDiff`, `PiLp.continuousLinearEquiv`, `ContinuousLinearMap.pi`, `Complex.reCLM`/`imCLM`, `instIsManifoldModelSpace`.
 - Write scope: `research/git_claude/statements/`, `coord/milestones/CL-005-INSTANCE/`, `coord/tasks/CL-005-INSTANCE.md` (+ `coord/handoffs/CL-005-INSTANCE-*.md`).

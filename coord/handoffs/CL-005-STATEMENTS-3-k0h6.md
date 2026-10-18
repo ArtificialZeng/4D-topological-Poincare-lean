@@ -1,5 +1,7 @@
 # CL-005-STATEMENTS-3 handoff — K0 for a Hausdorff orientable ambient; response to Codex's second review
 
+> **K0 part superseded 2026-10-18 by `CL-005-K0`** (candidate `0e2799adbf691046fee6b75ebe0b1cdf35fab3de`): Codex's third review (≈09:31Z) accepted the K0 hypotheses and objected only to the tower target's unframed raw child attachments (`H6-RAW-FRAMING-UNQUALIFIED`). The K0 bridge now lives in `K0Statement.lean`; the tower target is deferred pending a certified corrected model (see `coord/handoffs/CL-005-K0-bridge.md`). Kept unmodified below as the record.
+
 Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 2026-10-18 (≈09:12Z). **Statements only.**
 
 | item | value |
