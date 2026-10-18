@@ -272,13 +272,13 @@
     "root_counter_review": "research/claude_coordination/consultation-015-independent-review.md"
   },
   "status_metadata_reconciled_utc": "2026-10-17T23:40:26.383010+00:00",
-  "updated_utc": "2026-10-18T02:50:42.378927+00:00",
-  "status": "017_completed_and_counter_reviewed_await_next_two_hour_review",
+  "updated_utc": "2026-10-18T03:10:16.192759+00:00",
+  "status": "legacy_reviews_retired_equal_git_collaboration",
   "current_consultation": "017",
   "current_request_sha256": "04cf461e3b29ba539ac8a1335ab2027527a378111ec6686d7e98111397f7f52d",
   "last_request_sent_utc": "2026-10-18T01:45:04.732994+00:00",
   "current_response_expected": "research/claude_guidance/consultation-017.md",
-  "current_model_ui_verified": "Opus 5.5",
+  "current_model_ui_verified": "Fable 5.1 最高 (observed before user prohibited further GUI actions)",
   "current_effort_ui_verified": "最高",
   "fast_mode_ui_verified": "off",
   "current_quota_ui_observed": "weekly all models66%; existing Pro; no extra billing",
@@ -316,16 +316,11 @@
     "reviewed_utc": "2026-10-18T01:58:59.322016+00:00"
   },
   "review_schedule": {
-    "interval_hours": 2,
+    "status": "CANCELLED_BY_USER",
+    "automation_deleted": true,
     "automation_id": "claude",
-    "status": "ACTIVE",
-    "changed_by_user": true,
-    "updated_utc": "2026-10-18T02:30:09.868031+00:00",
-    "policy": "No duplicate consultation before two hours; consolidate substantive progress for next review. During account switch or limit, continue Lean independently.",
-    "model": "Fabel 5.1",
-    "thinking": "highest",
-    "fast_mode": false,
-    "next_dispatch_not_before_utc": "2026-10-18T03:45:04.732994+00:00"
+    "updated_utc": "2026-10-18T03:10:16.192759+00:00",
+    "no_gui_or_automatic_chat_authorization": true
   },
   "requested_collaboration_configuration": {
     "model": "Fabel 5.1",
@@ -337,11 +332,15 @@
     "next_dispatch_requires_current_ui_verification": true
   },
   "collaboration_policy_current": {
-    "recorded_utc": "2026-10-18T02:27:49.987485+00:00",
-    "Claude": "Overall direction and bounded review; accept grounded recommendations; discuss disagreements using concrete sources and Lean statements.",
-    "Codex": "Implementation, integration, kernel validation and final responsibility.",
-    "duplicate_work": "Check active assignments and accepted receipts before dispatch; reuse established proofs and reviews.",
-    "cadence_hours": 2
+    "recorded_utc": "2026-10-18T03:10:16.192759+00:00",
+    "mode": "Equal independent core proof engineers",
+    "Codex": "Independent implementation on agent/codex; initial administrative integration only",
+    "Claude": "Independent design, implementation, Bash/Lean/Git and commits on agent/claude; not restricted to reviews",
+    "authority": "integration docs/GOAL_AND_RULES.md and docs/COLLABORATION.md plus tasks/handoffs",
+    "temporary_wait_lifted": true,
+    "permissions_changed": false,
+    "desktop_GUI_or_session_injection": "Forbidden without new explicit human authorization",
+    "formal_communication": "Git commits, branches, task contracts, handoffs; inspect at task start/end and before integration"
   },
   "current_account_ui_verified_after_user_switch": false,
   "last_dispatch_model_ui": "Opus 5.5 最高 (historical consultation017; user has since changed account/model)",
@@ -364,6 +363,8 @@
       "Original Casson simultaneous target placement"
     ],
     "no_duplicate_implementation": "Read current task ownership and exact root receipts before proposing/implementing overlapping work.",
-    "route_policy": "Accept source/Lean-grounded advice; discuss concrete disagreement in same consultation; final claims require kernel verification."
-  }
+    "route_policy": "Accept source/Lean-grounded advice; discuss concrete disagreement in same consultation; final claims require kernel verification.",
+    "status": "retired; move useful obligations into shared Git task proposals"
+  },
+  "legacy_review_fields_notice": "All recurring_review/observed_model/review history fields below are historical, not current permissions or future tasks."
 }
