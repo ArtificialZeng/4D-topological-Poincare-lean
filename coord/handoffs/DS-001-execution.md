@@ -3335,3 +3335,12 @@ Fresh compile of all five DS-006 files in dependency order (Growth â†’ Nonvac â†
 P309): 28 owned declarations, standard three axioms, receipt `DS-006-FULL2/20261018T142727Z`.
 The scope covers the contract theorem, non-vacuity, two-step, n-step and the p.309 bridge; the
 countable limit remains open.  Proof record updated.
+
+## 193. Addendum 187 (round 186): countable-assembly obstruction note
+
+Filed `coord/handoffs/DS-006-COUNTABLE-ASSEMBLY-NOTE.md`: the finite-stage machinery is complete,
+but the naive countable limit fails for three precise reasons (supports nest rather than being
+disjoint; the moved region is not annulus-confined; the innermost-collar hypothesis is finite by
+nature).  Recorded the candidate routes (escaping supports with a general locally-finite
+composition lemma; direct limit of charts/homeomorphisms; reformulation with disjoint handles)
+and the boundary.  No new claim.
