@@ -809963,8 +809963,8 @@
     "CL-003-RELSTAR": {
       "id": "CL-003-RELSTAR",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\ntheorem FibreLocallyShrinkable.rel_of_disjoint {π : X → Y} {y : Y} (h : FibreLocallyShrinkable π y)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y}) A) : FibreLocallyShrinkableRel π y A\n\ntheorem fibreLocallyShrinkableRel_of_subsingleton (π : X → Y) (y : Y) (hs : (π ⁻¹' {y}).Subsingleton)\n    (A : Set X) : FibreLocallyShrinkableRel π y A\n\n/-- image of the closed unit ball under an open embedding of ℝ⁴ (type III element `D' × D'`, p. 426) -/\ndef IsFlatFourCell {X : Type*} [TopologicalSpace X] (C : Set X) : Prop := IsFlatCellOf (univ : Set E4) C\ntheorem IsFlatFourCell.nonempty_starLikeChart {X : Type*} [TopologicalSpace X] {C : Set X}\n    (hC : IsFlatFourCell C) : Nonempty (StarLikeChart C)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\n/-- Theorem 7.2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_starLike\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y})))\n    {A : Set X} (hA : IsClosed A) (hdisj : ∀ y, (π ⁻¹' {y}).Nontrivial → Disjoint (π ⁻¹' {y}) A) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_starLike (hsurj : Surjective π) (hnull …) (hstar …)\n    {A : Set X} (hA : IsClosed A) (hdisj …) : NearHomeomorphismRel π A\n\n/-- §8 Step 2, relative form -/\ntheorem shrinkableRel_of_countableNull_of_flatTwoCells (hnull …)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) {A : Set X} (hA) (hdisj …) :\n    ShrinkableRel π A\ntheorem nearHomeomorphismRel_of_countableNull_of_flatTwoCells (hsurj) (hnull …) (hflat …) {A} (hA) (hdisj …) :\n    NearHomeomorphismRel π A\n\n/-- the type III element, relative to the attaching region -/\ntheorem nearHomeomorphismRel_of_single_flatFourCell (hsurj : Surjective π) {y₀ : Y}\n    (hcell : IsFlatFourCell (π ⁻¹' {y₀})) (hsing : ∀ y, y ≠ y₀ → (π ⁻¹' {y}).Subsingleton)\n    {A : Set X} (hA : IsClosed A) (hdisj : Disjoint (π ⁻¹' {y₀}) A) : NearHomeomorphismRel π A\n",
       "mathematical_source": "Freedman 1982 §8 pp. 426–431 (Step 2 p. 427: 'apply Theorem 7.2 to conclude that α₂ is ABH'; Step 3 p. 431: 'apply Theorem 7.2 to approximate α₃ … type II elements were countable null'; p. 431: 'we have really proved the analogous relative boundary statement'; p. 426: the type III element D'×D' is a smooth 4-cell whose collapse is ABH 'since its only nondegenerate preimage is cellular'), Theorem 7.2 p. 417, Lemma 7.1 pp. 418–419. Theorem 7.2 in relative form (compact, constant ε): if every nondegenerate fibre of a countable-null decomposition is star-like equivalent and disjoint from the closed set A, the quotient map is approximable by homeomorphisms agreeing with it on A. Proof: Lemma 7.1's local shrinking homeomorphism is supported in any prescribed neighbourhood U of the fibre, so U ∩ Aᶜ makes it the identity on A (FibreLocallyShrinkable.rel_of_disjoint); singleton fibres, including points of A, use the identity; then the relative countable-null induction (CL-003-RELNULL-2) and the relative Bing criterion (CL-003-RELATIVE). Flat 2-cell version (§8 Step 2 producer). IsFlatFourCell = IsFlatCellOf univ: flat 4-cells are star-like equivalent via the polar chart (CL-004-STARCELL), giving the type III element relative to the attaching region (nearHomeomorphismRel_of_single_flatFourCell; LargeFiberValues ⊆ {y₀} since all other fibres are points). Not proved: the geometric inputs hstar for the Q_i (Theorem 7.4 Addenda C/E, mapping cylinders), hflat for the α₁(d_i) (Lemma 8.1 and §6 nullity/flatness), and Step 1's ShrinksInside. Consumers: the Theorem 8.1 assembly (Steps 2, 3, type III), together with nearHomeomorphismRel_of_definingSequence (Step 1) and NearHomeomorphismRel.comp (Fact 7.1).",
       "dependencies": [
@@ -810001,7 +810001,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T10:26:09.679251+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T10:26:10.309390+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "43912cff690dbfde61eed047219c380339435a9811b0f2e91ed21a6f4cb1e76c",
         "source_sha256": {
@@ -810046,26 +810059,25 @@
         "inbox_blob": "586006fb32e1d7b3a1745c2796ed0d192748d96e",
         "receipt_key": "15cbc25efa586b96a9f0873b2bb08e62b20123cba8076b5b1b36b8466badabef"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "06fc9d3125ed1a7298e87408631d318beaf95f09",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact compact, constant-ε specification and proof. Contract digest and all 15 source bindings match intake; inherited modules match reviewed dependency commits. NullStarLikeRel.lean correctly restricts shrinking to U ∩ Aᶜ, preserves the touched-fibre bound, handles singleton fibres by identity, and applies the relative countable-null and Bing criteria. The conclusions require actual homeomorphisms agreeing pointwise with π on A. The polar-chart construction supplies the stated flat-cell meaning; the single-cell proof correctly bounds LargeFiberValues by {y₀}. An interior-ball radial collapse provides nontrivial nonvacuity. Acceptance covers the compact toolbox: actual §8 geometric inputs and justified passage to noncompact consumers remain obligations. CL-003-RELNULL-2 remains integration-blocked despite its recorded semantic acceptance. Fresh Lean and transitive axiom/safety verification remain with the orchestrator. No forbidden source shortcuts found; no files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-003-RELSTAR-review-eaf25c4689",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T10:26:10.309364+00:00",
+      "auto_unblock": true
     }
   },
-  "jobs": {
-    "CL-003-RELSTAR-review-eaf25c4689": {
-      "id": "CL-003-RELSTAR-review-eaf25c4689",
-      "task": "CL-003-RELSTAR",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-RELSTAR-review-eaf25c4689",
-      "created": "2026-10-18T10:17:22.894042+00:00",
-      "candidate_sha": "06fc9d3125ed1a7298e87408631d318beaf95f09",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792319902.9539452,
-      "pid": 97128
-    }
-  },
+  "jobs": {},
   "workers": {
     "codex": {
       "status": "AVAILABLE",
@@ -811973,6 +811985,12 @@
       "kind": "manual_producer_handoffs_and_scope_reservations",
       "commit": "72af1d7ecfbacb7f6711bba4cadc9ef80fd2b373",
       "proof_acceptance_inferred": false
+    },
+    {
+      "at": "2026-10-18T10:26:09.680292+00:00",
+      "kind": "job_completed",
+      "task": "CL-003-RELSTAR",
+      "job": "CL-003-RELSTAR-review-eaf25c4689"
     }
   ],
   "milestones": [
@@ -812404,7 +812422,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T10:22:27.588595+00:00",
+  "updated_at": "2026-10-18T10:26:10.309398+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
