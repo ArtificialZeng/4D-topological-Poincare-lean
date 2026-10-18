@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Companion at the chart interface (commit `PLACEHOLDER35`).**
+`lashof_p309_homeomorphism_companion_from_tube_charts` states the companion on the same
+`TubeChart` family (and the same disjointness/local-finiteness hypotheses) as
+`lashof_p309_from_tube_charts`, so a consumer of the chart data can choose either the
+push-off conclusion (open embeddings, range omission) or the companion conclusion
+(homeomorphisms, in-place disc displacement). Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T115127Z/` (542 owned declarations, same axiom
+result).
+
 **Companion non-vacuity (commit `7031718f`).**  `slab_p309_homeomorphism_companion` and
 `twoSlab_p309_homeomorphism_companion` instantiate the end-to-end companion on the single
 slab tube and on the two disjoint slab tubes, so the homeomorphism-level isotopy with the

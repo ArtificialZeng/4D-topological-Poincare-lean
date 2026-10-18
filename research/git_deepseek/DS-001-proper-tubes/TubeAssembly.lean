@@ -4323,6 +4323,32 @@ theorem twoSlab_p309_homeomorphism_companion (k : ℕ) :
         (⋃ i, (twoSlabTubeData k).D i) :=
   lashof_p309_homeomorphism_companion (twoSlabTubeData k)
 
+/-- **Ambient-isotopy companion at the chart interface.**  The same `TubeChart` family consumed
+by `lashof_p309_from_tube_charts` also yields the homeomorphism-level isotopy whose time-one
+image of the union of discs is disjoint from the union.  Consumers can use either conclusion
+with the same chart data. -/
+theorem lashof_p309_homeomorphism_companion_from_tube_charts
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (charts : ι → TubeChart M k)
+    (hdisj : ∀ i j, i ≠ j → Disjoint (charts i).T (charts j).T)
+    (hlf : LocallyFinite fun i => (charts i).T) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (charts i).D)) (⋃ i, (charts i).D) := by
+  let data : TubeFamilyData M k ι :=
+    { T := fun i => (charts i).T
+      D := fun i => (charts i).D
+      hclosed := fun i => (charts i).hclosed
+      hdisj := hdisj
+      hlf := hlf
+      hDsub := fun i => (charts i).hDsub
+      e := fun i => (charts i).e
+      hdisc := fun i => (charts i).hdisc
+      hint := fun i => (charts i).hint
+      hfront := fun i => (charts i).hfront }
+  exact lashof_p309_homeomorphism_companion data
+
 end EuclideanGeometry
 
 end Conjugation
