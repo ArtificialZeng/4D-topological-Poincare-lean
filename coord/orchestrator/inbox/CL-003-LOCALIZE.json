@@ -1,0 +1,39 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-LOCALIZE",
+  "owner": "claude",
+  "candidate_sha": "01395dbb162b0142dffb8386475db9bf2dcd68f5",
+  "base_sha": "a669bbe12aa1c2872463ed0d9d0005d7d2245636",
+  "contract": {
+    "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- The decomposition into fibres of `π` is supported in the compact set `K`. -/\nstructure SupportedIn (π : X → Y) (K : Set X) : Prop where\n  isCompact : IsCompact K\n  saturated : ∀ x ∈ K, π ⁻¹' {π x} ⊆ K\n  singleton_of_notMem : ∀ x, x ∉ K → ∀ x', π x' = π x → x' = x\n\ntheorem SupportedIn.notMem_image {π : X → Y} {K : Set X} (hK : SupportedIn π K) {x : X} (hx : x ∉ K) :\n    π x ∉ π '' K\n\n/-- Gluing: `h` on `K`, `π` off `K`, is a homeomorphism. -/\ntheorem glue_homeomorph (π : X → Y) (hπ : Continuous π) (hsurj : Surjective π) (hclosed : IsClosedMap π)\n    {K : Set X} (hK : SupportedIn π K) (h : X → Y) (hcont : ContinuousOn h K) (hinj : InjOn h K)\n    (himg : h '' K = π '' K) (hfr : ∀ x ∈ frontier K, h x = π x) :\n    ∃ e : X ≃ₜ Y, (∀ x ∈ K, e x = h x) ∧ ∀ x, x ∉ K → e x = π x\n\ntheorem nearHomeomorphism_of_supportedIn (π : X → Y) (hπ : Continuous π) (hsurj : Surjective π)\n    (hclosed : IsClosedMap π) {K : Set X} (hK : SupportedIn π K)\n    (happrox : ∀ ε : ℝ, 0 < ε → ∃ h : X → Y, ContinuousOn h K ∧ InjOn h K ∧ h '' K = π '' K ∧\n      (∀ x ∈ frontier K, h x = π x) ∧ ∀ x ∈ K, dist (π x) (h x) < ε) :\n    NearHomeomorphism π\n\ndef restrictPiece (π : X → Y) (K : Set X) (x : K) : π '' K := ⟨π x, mem_image_of_mem π x.2⟩\n\n/-- Compact relative shrinking of the piece (relative to its frontier) ⇒ global near-homeomorphism. -/\ntheorem nearHomeomorphism_of_nearHomeomorphismRel_subtype (π : X → Y) (hπ : Continuous π)\n    (hsurj : Surjective π) (hclosed : IsClosedMap π) {K : Set X} (hK : SupportedIn π K)\n    (hrel : NearHomeomorphismRel (restrictPiece π K) {x : K | (x : X) ∈ frontier K}) :\n    NearHomeomorphism π\n",
+    "mathematical_source": "Freedman 1982 §7–§8, localization (standard decomposition-space topology, not a numbered statement of the paper): the shrinking arguments are applied in the noncompact Y = D²×S¹×(0,1) (Theorem 7.4 Addenda A–D pp. 423–424; Lemma 8.1 and Step 1 of §8 pp. 426–427) with shrinking homeomorphisms supported in compact sets ('ambient isotopy which may be taken to be the identity near d', approximations 'agree with α_{1/3} on d and near ∂d'). SupportedIn π K: K compact and saturated, fibres off K are points. glue_homeomorph: a continuous injection h on K with h '' K = π '' K agreeing with π on frontier K, extended by π off K, is a homeomorphism X ≃ₜ Y — continuity by frontier agreement (ContinuousOn.piecewise), bijectivity from saturation, and the closed-map property: a limit point of π '' (C \\ K) in π '' K has its fibre in K and, π being a closed map, the fibre meets closure (C \\ K) ⊆ C ∩ closure Kᶜ, i.e. C ∩ frontier K where H = π; a closed continuous bijection is open. nearHomeomorphism_of_supportedIn / nearHomeomorphism_of_nearHomeomorphismRel_subtype: compact relative shrinking of the piece K → π '' K relative to its frontier (the conclusion of RelativeBing / NullShrinkingRel / DefiningSequence applied to the piece) gives the canonical uniform NearHomeomorphism π on all of X; approximations agree with π off K so no majorant version is needed for compactly supported decompositions. Only global hypothesis: IsClosedMap π (true for proper maps). This is the 'compact-to-global extension' listed as open in Codex's review of CL-003-RELNULL-2. Not claimed: the majorant criterion (CL-003-MAJORANT), the geometric inputs ShrinksInside and the defining-sequence properties of {S_n}.",
+    "dependencies": [
+      "CL-003",
+      "CL-003-RELATIVE"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-LOCALIZE/",
+      "coord/tasks/CL-003-LOCALIZE.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "research/git_claude/shrinking/Localization.lean",
+        "sha256": "32cd5f4693e95075b27ff94d7f2040594ed21eb2612998f88920532457784287"
+      },
+      {
+        "path": "coord/milestones/CL-003-LOCALIZE/20261018T095758Z/AllOwned.lean",
+        "sha256": "8a8a0608da78ee5876d953efa06c22ace9a527ee43f17431899a274d1b3cf71e"
+      }
+    ]
+  }
+}
