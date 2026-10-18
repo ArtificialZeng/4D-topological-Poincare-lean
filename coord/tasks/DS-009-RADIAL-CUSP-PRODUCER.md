@@ -13,15 +13,15 @@ status-only commits are needed while DS009 has an unproved obligation.
 
 ## Exact mathematical data and target
 
-Let `E3 := EuclideanSpace ℝ (Fin 3)`. For `c λ : ℝ`, `0 < λ`, and a
+Let `E3 := EuclideanSpace ℝ (Fin 3)`. For `c scale : ℝ`, `0 < scale`, and a
 continuous `w : ℝ → ℝ` with `∀ t, 0 < w t`, define the ACTUAL maps
 
 ```lean
-def height (c λ : ℝ) (x : ℝ × E3) : ℝ :=
-  c + λ * Real.exp x.1 + ‖x.2‖ ^ 2
+def height (c scale : ℝ) (x : ℝ × E3) : ℝ :=
+  c + scale * Real.exp x.1 + ‖x.2‖ ^ 2
 
-def cusp (c λ : ℝ) (w : ℝ → ℝ) (x : ℝ × E3) : ℝ × E3 :=
-  (height c λ x, (w (height c λ x) / (1 + ‖x.2‖)) • x.2)
+def cusp (c scale : ℝ) (w : ℝ → ℝ) (x : ℝ × E3) : ℝ × E3 :=
+  (height c scale x, (w (height c scale x) / (1 + ‖x.2‖)) • x.2)
 ```
 
 API-verified implementation choice: Mathlib's `univUnitBall` uses
@@ -34,14 +34,14 @@ must hold for that same formula. No abstract chosen chart is allowed.
 Prove all of the following from precisely those elementary hypotheses:
 
 ```lean
-IsOpenEmbedding (cusp c λ w)
+IsOpenEmbedding (cusp c scale w)
 
-IsProperMap (fun x : {x : ℝ × E3 // 0 ≤ x.1} => cusp c λ w x.1)
+IsProperMap (fun x : {x : ℝ × E3 // 0 ≤ x.1} => cusp c scale w x.1)
 
-∀ x, c < (cusp c λ w x).1 ∧
-  ‖(cusp c λ w x).2‖ < w ((cusp c λ w x).1)
+∀ x, c < (cusp c scale w x).1 ∧
+  ‖(cusp c scale w x).2‖ < w ((cusp c scale w x).1)
 
-cusp c λ w (1, 0) = (c + λ * Real.exp 1, 0)
+cusp c scale w (1, 0) = (c + scale * Real.exp 1, 0)
 ```
 
 The properness statement is for the WHOLE closed halfspace, including
@@ -55,9 +55,9 @@ chosen object.
 ## Suggested proof and actual consumer
 
 For openness/injectivity, first send `(s,z)` to
-`(c + λ*exp(s) + ‖z‖², z)`. Its image is the open region
+`(c + scale*exp(s) + ‖z‖², z)`. Its image is the open region
 `t > c + ‖z‖²`, with inverse first coordinate
-`log ((t-c-‖z‖²)/λ)`. Next use the radial homeomorphism
+`log ((t-c-‖z‖²)/scale)`. Next use the radial homeomorphism
 `z ↦ z/(1+‖z‖)` into the open unit ball, followed by multiplication by the
 positive continuous width `w(t)`. This is an outline to verify, not a
 supplied proof hypothesis. Existing Mathlib ball homeomorphism and proper
@@ -74,7 +74,7 @@ Codex separately owns the original-center radialization and corridor
 selection plan. The intended consumer chooses `c > 0` and a corridor
 width, rotates coordinates and inverts this cusp toward the deleted
 point, then transports it by a genuine ambient homeomorphism. The exact
-center formula permits `λ = (T₀-c)/exp(1)` with `T₀>c`. This task supplies
+center formula permits `scale = (T₀-c)/exp(1)` with `T₀>c`. This task supplies
 the missing explicit local geometry; it does not assert the existence of
 the global disjoint family or the whole Freedman theorem.
 
@@ -106,3 +106,5 @@ Record attempts by exact obligation, not shell command. After three
 guided attempts without a discharged obligation or a justified new route,
 hand the precise blocker to Codex; at most five only with a documented
 new approach. Preserve every draft and its authorship.
+
+The scalar is spelled `scale` in Lean; the earlier mathematical glyph lambda is reserved syntax and is not a valid binder. This is a spelling correction, with no change to the formula, hypotheses or conclusions.

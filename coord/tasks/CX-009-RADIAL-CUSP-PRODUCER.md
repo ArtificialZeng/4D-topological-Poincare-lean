@@ -11,11 +11,11 @@ criteria are those of DS009 at contract commit
 `29c8eca0cf85596453af496c3ba1d19a1597b48e`. The selected explicit formula is
 
 ```lean
-T x = c + λ * Real.exp x.1 + ‖x.2‖ ^ 2
+T x = c + scale * Real.exp x.1 + ‖x.2‖ ^ 2
 G x = (T x, (w (T x) / Real.sqrt (1 + ‖x.2‖ ^ 2)) • x.2)
 ```
 
-For `λ>0`, continuous positive `w`, and the actual
+For `scale>0`, continuous positive `w`, and the actual
 `E3 = EuclideanSpace ℝ (Fin 3)`, prove full-domain open embedding, properness
 on the whole closed halfspace, the stated width/height bounds and exact
 center. This is the permitted Mathlib `univUnitBall` option, not an abstract
@@ -35,3 +35,5 @@ Proof commit: pending. Official Lean build/all-owned strict standard-three
 audit: pending. Independent semantic/kernel review: pending. Integration:
 pending. Stop and report a precise failed obligation after a bounded attempt;
 do not replace this producer by more conditional wrappers.
+
+The scalar is spelled `scale` in Lean; the earlier mathematical glyph lambda is reserved syntax and is not a valid binder. This is a spelling correction, with no change to the formula, hypotheses or conclusions.
