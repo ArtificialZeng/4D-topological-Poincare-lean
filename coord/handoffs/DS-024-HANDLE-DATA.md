@@ -79,3 +79,20 @@ This is a **specification**, not a proof.  It is provided so the comparison lift
 has a concrete consumer shape to attach to.  No Lean file is committed for it yet; if the integrator
 wants it as real Lean data, the structure above compiles in the Mathlib-only environment modulo the
 `Finset`/`IsCompact` API.
+
+## Author-compiled Lean data (round 119)
+
+`Handles.lean` (receipt `DS-024-HANDLES/20261018T195326Z`, 48 owned declarations, standard three
+axioms; environment `coord/handoffs/DS-024-handles-environment.json`): the `HandleData` and
+`HandleList` structures exactly as specified above, plus their API:
+
+* `HandleData.newPart := core \ attaching`, `newPart_subset_core`, `newPart_nonempty`;
+* `HandleList.newParts`, `HandleList.cores`, `newParts_subset_cores`;
+* `HandleList.pairwiseDisjoint_newParts` — the new parts of pairwise distinct handles are disjoint;
+* `HandleList.index_lt_four` — every index is below the ambient dimension.
+
+This is real, compilable data for the extension consumer (`DS-024-CLOSING.md` §2): the consumer's
+`handles : Finset HandleData` is now `HandleList E`, and the list invariants it needs
+(pairwise disjoint cores, low index) are available as fields/theorems.  The remaining consumer input
+is the comparison lifting (Codex's Kan-fibration delivery); the pasting over the finitely many
+disjoint handles is the `DSCompose`-style disjoint-support pasting already present in the estate.
