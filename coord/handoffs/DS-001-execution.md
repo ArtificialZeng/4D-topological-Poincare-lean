@@ -2423,3 +2423,14 @@ External state: DS-002's whole-segment avoidance repaired (`7141b94f`) and indep
 validated (`08fba8ca`); DS-004 embedded polygonal arc assigned to worker3 (not my scope; not
 touched).  The teachers' git handoff still has no reply; the two asks remain.  The DS-001
 geometric frontier is unchanged (`RayStraighteningExists`).
+
+## 105. Addendum 99 (round 101): compact escape implies properness
+
+Proof commit **`b4870e96`** (source SHA256 `9455e327...`) adds `CompactEscape` and
+`isProperMap_of_compactEscape`: a continuous ambient map whose half-restriction escapes every
+compact set is proper when the target is Hausdorff and compactly coherent (automatic for
+manifolds).  The producer contract may now supply either `IsProperMap` or `CompactEscape`;
+step 3 of GPT-6's plan is complete on both forms, with both closedness routes (properness and
+shell local finiteness) compiled.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122813Z/` (170 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 14 filed.
