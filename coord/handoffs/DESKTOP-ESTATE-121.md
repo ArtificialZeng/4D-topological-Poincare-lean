@@ -11,7 +11,7 @@
 | `DS-024/ChartHoles.lean` (chart transfer, domain/old-values, calibration — real structure) | 37 | `DS-024-REAL-RF` |
 | `DS-024/Exhaustion.lean`, `PreHoles.lean`, `SameHolePushoff.lean`, `Composition.lean`, `WholeOriginalFamily.lean`, `PushoffBridge.lean`, `L4Corner.lean`, `workers/*` | various | earlier receipts |
 
-All are author-kernel-pass with only `propext, Classical.choice, Codex.choice-free choice` (the
+All are author-kernel-pass with only `propext, Classical.choice, Quot.sound` (the
 standard three axioms), no `sorry`.  Nothing was deleted.
 
 ## Status of my assignments
