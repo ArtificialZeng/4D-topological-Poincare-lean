@@ -72,3 +72,31 @@ theorem isOpenEmbedding_subtype_val : Topology.IsOpenEmbedding (fun x : P0 => (x
 compiles in the bank, and so does its composition `hu.comp isOpenEmbedding_subtype_val`; the missing
 Mathlib names here are `IsClosed.image`/`Metric.isCompact_closedBall`, while `isCompact_closedBall`
 and `IsCompact.of_isClosed_subset` are available.
+
+## Full-chain stage 1 (round 109): the punctured chart cell and its coordinates
+
+`ChainPart.lean` (audited, receipt `DS-012-CHAIN1/20261018T183626Z`, 9 owned declarations, standard
+three axioms; environment `coord/handoffs/DS-012-chain-environment.json`):
+
+```
+cell (u)          := u '' (ball 0 (5/16) ∩ P0)        -- the small punctured chart cell
+isOpen_cell, cell_nonempty
+coordsOfCell y hy : P0                                 -- the coordinate of a cell point (avoids 0)
+coordsOfCell_mem_ball, coordsOfCell_val
+```
+
+This is the first stage of the full chain `compression → radialization → charts → original manifold`:
+the cell avoids the puncture (`({0}ᶜ)`) so coordinates stay in `P0`, is open (the chart is an open
+embedding) and nonempty (via `e0` scaled into the ball), and `Classical.choose` supplies the
+coordinates with their two properties.
+
+Remaining stage (next): feed `OriginalCenterCompression.exists_original_center_compression` with this
+cell (its `hbad : {i | f i ∉ cell}.Finite` hypothesis is the input), obtain `H_M` with
+`∀ i, H_M (f i) ∈ cell`, form `q i := coordsOfCell (H_M (f i)) _`, prove `Function.Injective q`,
+`LocallyFinite (fun i => {q i})` (via `LocallyFinite.preimage_openEmbedding` on the subtype chart and
+the injectivity of `u`), the bound `‖q i‖ < 5/16`, then apply `DSCompose.whole_original_family` and
+state the centre formula `u (H (q i))`.
+
+Build note: `Classical.choose_spec` projection on the dependent pair needs the *two-step* form
+(`have h := (Classical.choose_spec hy).1; exact h.1`) and `simpa [coordsOfCell, Metric.mem_ball,
+dist_zero_right]`; the dependent `obtain` fails with "Dependent elimination failed".

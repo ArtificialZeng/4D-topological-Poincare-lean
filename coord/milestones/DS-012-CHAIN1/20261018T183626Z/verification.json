@@ -1,0 +1,53 @@
+{
+  "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+  "task": "DS-012-CHAIN1",
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
+  "branch": "agent/deepseek",
+  "source_commit_at_start": "0f90e6fc78e636916bd951b2b3f400a2513a3911",
+  "driver_sha256_at_start": "cc8c14515e165088b42bb4096a8c4ae681f2bfe6dc0c155396aa1b469afa68ef",
+  "source_commit_at_end": "0f90e6fc78e636916bd951b2b3f400a2513a3911",
+  "target_object_hashes": {
+    ".lake/collaboration/DS-012-CHAIN1/20261018T183626Z/objects/ChainPart.olean": "0cc8a3e13113a6a590401291f4a346651cd93ddbe47b60694b4fe930452d5580"
+  },
+  "loaded_module_count": 6388,
+  "dependency_cache_hash_lock": "Not provided by this scoped driver; inherit only with separate verified provenance receipt",
+  "tool_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "tool_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean",
+      "sha256": "4f54b760ba228080dfa1f6e8e50a73a39c5a127ec57dc6019593ab4ef2619705",
+      "module": "ChainPart"
+    }
+  ],
+  "runs": [
+    {
+      "module": "ChainPart",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-CHAIN1/20261018T183626Z/objects/ChainPart.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+      "exit_code": 0,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean:19:0: warning: automatically included section variable(s) unused in theorem `DSCenterChain.isOpen_cell`:\n  [ChartedSpace DSTubeModel.E4 M]\n  [ContractibleSpace M]\n  [T2Space M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ChartedSpace DSTubeModel.E4 M] [ContractibleSpace M] [T2Space M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean:22:0: warning: automatically included section variable(s) unused in theorem `DSCenterChain.cell_nonempty`:\n  [ChartedSpace DSTubeModel.E4 M]\n  [ContractibleSpace M]\n  [T2Space M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ChartedSpace DSTubeModel.E4 M] [ContractibleSpace M] [T2Space M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean:22:23: warning: Variable name `hu` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hu\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean:42:0: warning: automatically included section variable(s) unused in theorem `DSCenterChain.coordsOfCell_mem_ball`:\n  [MetricSpace M]\n  [ChartedSpace DSTubeModel.E4 M]\n  [ContractibleSpace M]\n  [T2Space M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [MetricSpace M] [ChartedSpace DSTubeModel.E4 M] [ContractibleSpace M] [T2Space M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/ChainPart.lean:49:0: warning: automatically included section variable(s) unused in theorem `DSCenterChain.coordsOfCell_val`:\n  [MetricSpace M]\n  [ChartedSpace DSTubeModel.E4 M]\n  [ContractibleSpace M]\n  [T2Space M]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [MetricSpace M] [ChartedSpace DSTubeModel.E4 M] [ContractibleSpace M] [T2Space M] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+    }
+  ],
+  "all_owned_count": 9,
+  "axiom_audit_exit": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_scope": "DS-012 full-chain first stage: needs OriginalCenterCompression (codex evidence objects), DS-010 FinitePointCell (my DS-010-REG89 objects), BoundedFinitePointMove peer objects, my DS-012 objects (AmbientRadial, Composition, WholeOriginalFamily, LFBackward) FIRST, the puncture closed-margin peer objects, the DS-015 worker objects, the DS-012 environment (bank etc.) and the pinned bank LAST.",
+  "objects": "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-CHAIN1/20261018T183626Z/objects",
+  "source_compiled_from_own_worktree": true,
+  "outputs_isolated": true,
+  "peer_review_complete": false,
+  "full_original_theorem_proved": false
+}
