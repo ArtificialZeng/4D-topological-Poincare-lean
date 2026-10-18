@@ -705572,7 +705572,7 @@
     "CL-003-RELNULL-2": {
       "id": "CL-003-RELNULL-2",
       "owner": "claude",
-      "state": "BLOCKED",
+      "state": "VERIFIED",
       "spec_approved": true,
       "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- Lemma 7.1's conclusion for the fibre over `y`, with the shrinking homeomorphism fixing `A`. -/\ndef FibreLocallyShrinkableRel (π : X → Y) (y : Y) (A : Set X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π) [CompactSpace X] [CompactSpace Y]\n\ntheorem shrinkableRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_countableNull_of_locallyShrinkableRel {A : Set X}\n    (hsurj : Function.Surjective π) (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkableRel π y A) : NearHomeomorphismRel π A\n\nstructure DefiningSequenceData (π : X → Y) (T : ℕ → Set X) : Prop where\n  fibre_subset : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x\n  singleton_of_notMem : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x\n  small : ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ndef ShrinksInside (T : ℕ → Set X) (A : Set X) : Prop :=\n  ∀ i, ∀ ε : ℝ, 0 < ε → ∃ j, ∃ h : X ≃ₜ X, (∀ x ∈ A, h x = x) ∧ (∀ x, x ∉ T i → h x = x) ∧\n    (∀ x ∈ T i, h x ∈ connectedComponentIn (T i) x) ∧\n    ∀ x ∈ T j, ∀ x' ∈ connectedComponentIn (T j) x, dist (h x) (h x') < ε\n\ntheorem shrinkableRel_of_definingSequence {π : X → Y} {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : ShrinkableRel π A\n\ntheorem nearHomeomorphismRel_of_definingSequence [CompactSpace X] [CompactSpace Y] {π : X → Y}\n    (hπ : Continuous π) (hsurj : Function.Surjective π) {T : ℕ → Set X}\n    (hT : DefiningSequenceData π T) {A : Set X} (hsh : ShrinksInside T A) : NearHomeomorphismRel π A\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- In a compact Hausdorff space, \"lying in the same connected component\" is a closed relation. -/\ntheorem isClosed_sameComponent [CompactSpace X] [T2Space X] :\n    IsClosed {p : X × X | p.2 ∈ connectedComponent p.1}\n\ntheorem isClosed_sameComponentIn [CompactSpace X] [T2Space X] {K : Set X} (hK : IsClosed K) :\n    IsClosed {p : X × X | p.1 ∈ K ∧ p.2 ∈ connectedComponentIn K p.1}\n\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X]\n\ntheorem small_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x) :\n    ∀ ε : ℝ, 0 < ε → ∃ i, ∀ x ∈ T i, ∀ x' ∈ connectedComponentIn (T i) x, dist (π x) (π x') < ε\n\ntheorem definingSequenceData_of_nested {π : X → Y} (hπ : Continuous π) {T : ℕ → Set X}\n    (hTc : ∀ i, IsClosed (T i)) (hTa : ∀ i, T (i + 1) ⊆ T i)\n    (hfib : ∀ x, ∀ x' ∈ ⋂ i, connectedComponentIn (T i) x, π x' = π x)\n    (hsub : ∀ i, ∀ x ∈ T i, π ⁻¹' {π x} ⊆ connectedComponentIn (T i) x)\n    (hsing : ∀ i, ∀ x, x ∉ T i → ∀ x', π x' = π x → x' = x) : DefiningSequenceData π T\n",
       "mathematical_source": "Freedman 1982 §7-§8, compact constant-ε forms. Supersedes CL-003-RELNULL (7ec98c1c, NEEDS_HUMAN: Codex's specification review of 2026-10-18 08:09Z found the consumer line for Lemma 8.1 wrong) and CL-003-DEFSEQ (82adfe54, review PASS, BLOCKED on it); the Lean statements and proofs are unchanged (DefiningSequence.lean and DefiningSequenceCompact.lean byte-identical), only the module docstring of NullShrinkingRel.lean and the contract's Lemma 8.1 routing are corrected. pp. 423-424 (Theorem 7.4 Addenda A, B, D: nondegenerate elements are the components of ⋂ T_i; 'T_{i+1} may be shrunk small inside T_i. Now the BSC (Theorem 7.1) applies'). p. 425 (Cantor-many generalized Whitehead continua meet d). p. 427 (proof of Lemma 8.1: S is the closed subdecomposition of the continua meeting d, with a defining sequence {S_n}; α_{1/3} : Y → Y/S is approximable by homeomorphisms of pairs agreeing with it on d and near ∂d, by the Addendum to Theorem 7.1 once the shrinking homeomorphisms of Theorem 7.4 Addendum D are chosen to be the identity on d and near ∂d). Lemma 8.1 is routed through nearHomeomorphismRel_of_definingSequence (X a compact sub-slab D²×S¹×[a,b] containing S, π the quotient by S, T n = S_n, A = d ∪ a closed neighbourhood of ∂d), with DefiningSequenceData supplied by definingSequenceData_of_nested; the hypotheses for {S_n} (nestedness/closedness/components of ⋂ S_n are the elements; ShrinksInside: homotopy implies isotopy for circles in 4-manifolds, unclasping away from d followed by an ambient isotopy fixed near d, Diagram 8.2) are NOT proved, nor is the passage from the compact sub-slab to Y (CL-003-MAJORANT). The relative countable-null theorem (p. 418, relative form of the merged CL-003-NULL) has no registered §8 consumer. small_of_nested derives the quantitative 'small' from compactness (components of compact Hausdorff spaces are intersections of clopen sets). Consumers: Lemma 8.1; Theorem 7.4 Addenda B/D and §8 Step 1 once the solid-torus shrinking input exists.",
@@ -705653,6 +705653,18 @@
           "to": "BLOCKED",
           "reason": "Integration conflict preserved in isolated probe",
           "at": "2026-10-18T10:49:40.426467+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "PEER_REVIEWED",
+          "reason": "Exact existing full-source review retained; resolve absent file in isolated snapshot only",
+          "at": "2026-10-18T10:50:02.815305+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "VERIFIED",
+          "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+          "at": "2026-10-18T10:50:34.899978+00:00"
         }
       ],
       "intake": {
@@ -705683,7 +705695,7 @@
         "inbox_blob": "9a5637e8dcf7e2c53f7d12d45367f8336541b661",
         "receipt_key": "da61fb11fa42a17c0e4e8dc76e6c635c04abd0df4e97e0f82b727fe660f0d808"
       },
-      "next_step": "Integration conflict preserved in isolated probe",
+      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "4bbadcc0b93910779d6b9b1c83946f413dee02e0",
@@ -705697,7 +705709,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T10:49:40.425770+00:00",
+      "updated_at": "2026-10-18T10:50:34.899959+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -705796,8 +705808,8 @@
           "research/git_claude/shrinking/DefiningSequenceCompact.lean": "24d34756d665b1487073c4bc2b8d698b52cc2f03645c85c78233496b3a82553e",
           "coord/milestones/CL-003-RELNULL-2/20261018T083323Z/AllOwned.lean": "bd07e64e2291cb17d5a93bfa93644ce9e34058592e7e8b32015c761dce10e8bd"
         },
-        "worktree": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree",
-        "objects": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects",
+        "worktree": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree",
+        "objects": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects",
         "outputs_isolated": true,
         "source_compiled_from_candidate_worktree": true,
         "changed_paths": [
@@ -705832,10 +705844,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/BingShrinking.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/BingShrinking.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/BingShrinking.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/BingShrinking.olean"
               ],
               "exit_code": 0,
               "log": "BingShrinking.txt",
@@ -705847,10 +705859,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/NullShrinking.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/NullShrinking.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/NullShrinking.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/NullShrinking.olean"
               ],
               "exit_code": 0,
               "log": "NullShrinking.txt",
@@ -705862,10 +705874,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/RelativeBing.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/RelativeBing.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/RelativeBing.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/RelativeBing.olean"
               ],
               "exit_code": 0,
               "log": "RelativeBing.txt",
@@ -705877,10 +705889,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/NullShrinkingRel.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/NullShrinkingRel.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/NullShrinkingRel.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/NullShrinkingRel.olean"
               ],
               "exit_code": 0,
               "log": "NullShrinkingRel.txt",
@@ -705892,10 +705904,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/DefiningSequence.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/DefiningSequence.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/DefiningSequence.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/DefiningSequence.olean"
               ],
               "exit_code": 0,
               "log": "DefiningSequence.txt",
@@ -705907,10 +705919,10 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/research/git_claude/shrinking/DefiningSequenceCompact.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/research/git_claude/shrinking/DefiningSequenceCompact.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/DefiningSequenceCompact.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/DefiningSequenceCompact.olean"
               ],
               "exit_code": 0,
               "log": "DefiningSequenceCompact.txt",
@@ -705922,14 +705934,14 @@
                 "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
                 "-DautoImplicit=false",
                 "-DmaxHeartbeats=8000000",
-                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/coord/milestones/CL-003-RELNULL-2/20261018T083323Z",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/worktree/coord/milestones/CL-003-RELNULL-2/20261018T083323Z/AllOwned.lean",
+                "--root=/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/coord/milestones/CL-003-RELNULL-2/20261018T083323Z",
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/worktree/coord/milestones/CL-003-RELNULL-2/20261018T083323Z/AllOwned.lean",
                 "-o",
-                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/AllOwned.olean"
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/AllOwned.olean"
               ],
               "exit_code": 0,
               "log": "AllOwned.txt",
-              "diagnostics_sha256": "3fc011b123ad63e792af2323d25c8756fdf90976e318915743efacefd29a9d68"
+              "diagnostics_sha256": "0aa30a709d717890943c9efcae17a7869530a92c98799e7231c96b45d34651e6"
             }
           ]
         },
@@ -727142,7 +727154,7 @@
           ],
           [
             "BingShrinking",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/BingShrinking.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/BingShrinking.olean"
           ],
           [
             "Poincare4D.SingularFiltration",
@@ -727150,23 +727162,23 @@
           ],
           [
             "NullShrinking",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/NullShrinking.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/NullShrinking.olean"
           ],
           [
             "RelativeBing",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/RelativeBing.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/RelativeBing.olean"
           ],
           [
             "NullShrinkingRel",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/NullShrinkingRel.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/NullShrinkingRel.olean"
           ],
           [
             "DefiningSequence",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/DefiningSequence.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/DefiningSequence.olean"
           ],
           [
             "DefiningSequenceCompact",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/DefiningSequenceCompact.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/DefiningSequenceCompact.olean"
           ],
           [
             "Lean.Data.NameMap.AdditionalOperations",
@@ -730054,11 +730066,11 @@
           ],
           [
             "AllOwned",
-            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/objects/AllOwned.olean"
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/objects/AllOwned.olean"
           ]
         ],
         "worktree_head_after": "4bbadcc0b93910779d6b9b1c83946f413dee02e0",
-        "gate_elapsed_seconds": 29.517127042,
+        "gate_elapsed_seconds": 28.799527917000002,
         "artifacts": [
           {
             "path": "AllOwned.lean",
@@ -730066,7 +730078,7 @@
           },
           {
             "path": "AllOwned.txt",
-            "sha256": "3fc011b123ad63e792af2323d25c8756fdf90976e318915743efacefd29a9d68"
+            "sha256": "0aa30a709d717890943c9efcae17a7869530a92c98799e7231c96b45d34651e6"
           },
           {
             "path": "BingShrinking.txt",
@@ -730094,7 +730106,7 @@
           },
           {
             "path": "axioms.txt",
-            "sha256": "b39cdab6bd8f681b87be3f44ae9067bc95fd958d26d32d0461b38ce14e1fc039"
+            "sha256": "c96a20dbda3758f72cb1d8af141b3456476952249fc109db1d99ba477e1d196c"
           },
           {
             "path": "objects/AllOwned.olean",
@@ -730126,12 +730138,12 @@
           }
         ],
         "worktree_retained": true,
-        "receipt_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-dr63teqt/receipt.json",
-        "receipt_sha256": "c642159c53b63e22b93662206cb02feb4e10adb57c3e4412755a42b15dbf4dbf"
+        "receipt_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-RELNULL-2-2cxvnrqi/receipt.json",
+        "receipt_sha256": "fad692cce7a07352bac4644cb9fe8cc620fc5847051a12c059e5d85ddfa1dcdb"
       },
       "acceptance": {
-        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-RELNULL-2-8ad3206c711443fe859d67c49bd9e49c.json",
-        "sha256": "4c0d5a65f59a041cb09f1c8eb43b607a2ed19526a89c513311d6bd016ae38774"
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-RELNULL-2-ff1a959b4a3b47529881574d21d0d78c.json",
+        "sha256": "ccbb045aea9a8cd0dbd0501faee47d9064af8c563eb1873dbb0ad52df1512e98"
       },
       "merge_probe": {
         "status": "FAIL",
@@ -849409,6 +849421,24 @@
       "kind": "verified",
       "task": "CL-003-RELNULL-2",
       "candidate_sha": "4bbadcc0b93910779d6b9b1c83946f413dee02e0"
+    },
+    {
+      "at": "2026-10-18T10:50:02.815314+00:00",
+      "kind": "reviewed_snapshot_resolution_requested",
+      "task": "CL-003-RELNULL-2",
+      "candidate_sha": "4bbadcc0b93910779d6b9b1c83946f413dee02e0",
+      "missing_paths": [
+        "research/git_claude/shrinking/NullShrinkingRel.lean",
+        "research/git_claude/shrinking/DefiningSequence.lean",
+        "research/git_claude/shrinking/DefiningSequenceCompact.lean"
+      ],
+      "mathematics_changed": false
+    },
+    {
+      "at": "2026-10-18T10:50:34.920789+00:00",
+      "kind": "verified",
+      "task": "CL-003-RELNULL-2",
+      "candidate_sha": "4bbadcc0b93910779d6b9b1c83946f413dee02e0"
     }
   ],
   "milestones": [
@@ -849863,7 +849893,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T10:49:40.570453+00:00",
+  "updated_at": "2026-10-18T10:50:34.920795+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
