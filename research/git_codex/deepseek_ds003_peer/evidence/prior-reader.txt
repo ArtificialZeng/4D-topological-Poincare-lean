@@ -1,0 +1,8 @@
+import Mathlib.Topology.PartitionOfUnity
+import Mathlib.Topology.Maps.Basic
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+#check Lean.collectAxioms
+#check Lean.Compiler.getImplementedBy?

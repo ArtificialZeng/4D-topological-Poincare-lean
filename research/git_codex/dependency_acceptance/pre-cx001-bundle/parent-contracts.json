@@ -1,0 +1,68 @@
+{
+  "registry_commit": "9b687d1c2507847e2547ee48db3d644c92e5d1c8",
+  "registry_sha256": "263e477c573e868a6fedabd688bb34db5602143e9f4bae2e900a7f2ec7b697ed",
+  "parent_contracts": {
+    "PRE-CX001-INITIAL-PATCH": {
+      "id": "PRE-CX001-INITIAL-PATCH",
+      "owner": "codex",
+      "state": "BLOCKED",
+      "theorem_statement": "theorem exists_initial_collar_patch {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩)\n    (K : Set collar) (hK : IsCompact K) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          (∀ x : N, 13 / 16 < |x.val 0|) ∧\n          ∃ F : RegularFamily (Cube k × unitInterval) M₁ Q,\n            ∃ H : (Cube k × collar) ≃ₜ (Cube k × collar),\n              (∀ z, (H z).1 = z.1) ∧\n              ∃ hnew : RegularFamily (Cube k) innerAnnulus collar,\n                (∀ p (x : innerAnnulus), hnew.eval (p,x) =\n                  (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2) ∧\n                (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n                (∀ p (x : innerAnnulus),\n                  F.eval ((p,1),⟨x.val,x.property.2⟩) = τ (hnew.eval (p,x))) ∧\n                (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n                  τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                    hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : N), (H (p,⟨x.val,hW (hNW x.property)⟩)).2 =\n                  ⟨h ((p,ε),⟨x.val,hNW x.property⟩),\n                    hland (p,ε) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : collar), |x.val 0| = 3 / 4 →\n                  ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ K)",
+      "mathematical_source": "Lashof printed315–317 actual sample spatial patch, full front and same attaching germ.",
+      "dependencies": [],
+      "source_hashes": {
+        "research/parallel_codex/lashof_initial_collar_patch/SampleCollarRegions.lean": "e311b7341fc8a046c6e5470535f653d81d138c4684c448c0198e1c239f0a1ec5",
+        "research/parallel_codex/lashof_initial_collar_patch/InitialCollarPatch.lean": "391d351bcb3234723a41f6230f3913c3e383a211d3281179fa3ce9732ececaa6"
+      },
+      "historical_author_claim": "AUTHOR_FRESH2_ALL44_PASS_PENDING_NONAUTHOR_DISPOSITION",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR"
+    },
+    "PRE-CX001-SEAM": {
+      "id": "PRE-CX001-SEAM",
+      "owner": "codex",
+      "state": "BLOCKED",
+      "theorem_statement": "theorem exists_extension_of_seam_avoidance\n    {P Q : Type*} [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Q]\n    (f : RegularFamily P M₁ Q) (h : RegularFamily P innerAnnulus collar)\n    (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (hfactor : ∀ p (x : innerAnnulus),\n      f.eval (p,⟨x.val,x.property.2⟩) = τ (h.eval (p,x)))\n    (H : (P × collar) ≃ₜ (P × collar))\n    (hH : ∀ p (x : innerAnnulus), h.eval (p,x) =\n      (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2)\n    (K : ((P × unitInterval) × collar) ≃ₜ ((P × unitInterval) × collar))\n    (hp : ∀ z, (K z).1 = z.1) (D : Set collar) (hD : IsCompact D)\n    (hfix : ∀ (q : P × unitInterval) x, x ∉ D → (K (q,x)).2 = x)\n    (hseam : ∀ p (x : collar), |x.val 0| = 3 / 4 →\n      ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ D) :\n    ∃ F : RegularFamily (P × unitInterval) M₁ Q,\n      (∀ p x, F.eval ((p,0),x) = f.eval (p,x)) ∧\n      (∀ q (x : innerAnnulus), F.eval (q,⟨x.val,x.property.2⟩) =\n        τ (LashofGoodPosition.adjustment K hp q (h.eval (q.1,x))))",
+      "mathematical_source": "Lashof printed315–317 actual seam avoidance and good-position open-cover consumer.",
+      "dependencies": [
+        "PRE-CX001-INITIAL-PATCH"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/lashof_seam_good_position/SeamGoodPosition.lean": "80edd80e91c173bc42cded67006a92a2e80d4dc473744e13864ddc5aa2b00f5a"
+      },
+      "historical_author_claim": "FROZEN_DEVELOPMENT_COMPILE_ONLY",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR"
+    },
+    "PRE-CX001-TIME-PASTING": {
+      "id": "PRE-CX001-TIME-PASTING",
+      "owner": "codex",
+      "state": "BLOCKED",
+      "theorem_statement": "def concatAt (f g : LashofHandleContract.RegularFamily (P × unitInterval) M Q)\n    (c : ℝ) (hc0 : 0 < c) (hc1 : c < 1)\n    (hjoin : ∀ p x, f.eval ((p,1),x) = g.eval ((p,0),x)) :\n    LashofHandleContract.RegularFamily (P × unitInterval) M Q",
+      "mathematical_source": "Topological parameter base change and arbitrary interior-cut concatenation; actual total local-homeomorphism regularity at the seam.",
+      "dependencies": [],
+      "source_hashes": {
+        "research/parallel_codex/regular_family_time_pasting/ParameterBaseChange.lean": "022023640ff0e131041285aec0daf0893f317cc1ae50d750aca657b123c4e3df",
+        "research/parallel_codex/regular_family_time_pasting/ClosedCoverLocalHomeomorph.lean": "ef12382e6e340d3d63bdedfc1af37d69746eabea89a0c250402ba332516a07c1",
+        "research/parallel_codex/regular_family_time_pasting/RegularFamilyTimePasting.lean": "dac96287f6bd999e29125e2d543cfcfb037158f5bc06e64a9152974f7e61b7d5"
+      },
+      "historical_author_claim": "AUTHOR_FRESH3_ALL48_PASS_PENDING_NONAUTHOR_DISPOSITION",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR"
+    },
+    "PRE-CX001-TWO-STAGE": {
+      "id": "PRE-CX001-TWO-STAGE",
+      "owner": "codex",
+      "state": "BLOCKED",
+      "theorem_statement": "theorem exists_two_stage_handle_extension {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          ∃ F G : RegularFamily (Cube k × unitInterval) M₁ Q,\n            (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n            (∀ p (x : M₁), G.eval ((p,0),x) = F.eval ((p,1),x)) ∧\n            (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n            (∀ p t (x : N), G.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,remainingTime ε t),⟨x.val,hNW x.property⟩),\n                hland (p,remainingTime ε t) ⟨x.val,hNW x.property⟩⟩)",
+      "mathematical_source": "Lashof printed315–317 actual first/remaining regular stages from original sample inputs.",
+      "dependencies": [
+        "PRE-CX001-INITIAL-PATCH",
+        "PRE-CX001-SEAM",
+        "PRE-CX001-TIME-PASTING"
+      ],
+      "source_hashes": {
+        "research/parallel_codex/lashof_two_stage_handle_extension/TwoStageHandleExtension.lean": "478a7466471cce5cbd793cad84e91b7601eafeb8b2a8671559a18736471bf3f5"
+      },
+      "historical_author_claim": "FROZEN_DEVELOPMENT_COMPILE_ONLY_127_LINES",
+      "mathematical_acceptance": "NOT_VERIFIED_IN_ORCHESTRATOR"
+    }
+  },
+  "boundary": "Reference snapshot only. No state, acceptance or integration edit."
+}

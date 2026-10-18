@@ -1,0 +1,32 @@
+{
+  "task": "CX101-CLOSED-PACKAGE",
+  "level": "L2",
+  "candidate_sha": "306c47f014d5a7b93bd759e154496bc056b26818",
+  "integration_sha": "7c2ae9d49162f5605d08748538dea378fbedfe98",
+  "peer_review": {
+    "verdict": "PASS",
+    "candidate_sha": "306c47f014d5a7b93bd759e154496bc056b26818",
+    "reviewer": "claude",
+    "semantic_checked": true,
+    "reason": "Read-only delta review using git only. 1) Scope: 306c47f0's parent is base 7340d82a. It adds 61 files and deletes, renames or symlinks nothing. All 61 sit under research/git_codex/cubical_index_one_handle/ or coord/milestones/CX101-CLOSED-PACKAGE/, both allowed paths. 2) Identity with the reviewed candidate: `git diff --stat 4ed66ef0 306c47f0` over the three allowed directories shows exactly one change. research/git_codex/cubical_index_one_handle/.gitignore (2 lines: `.local/`, `__pycache__/`) is deleted. 4ed66ef0's change list against its own base 406859a7 is the same 61 paths plus that .gitignore. So all 20 Lean bodies, environment.json, ordered_sources.json, package_audit.py, the dependency/provenance JSONs and the milestone receipts are blob-identical to 4ed66ef0. 3) Frozen-source check: I ran `git diff --quiet` on each of the 20 packaged sources against its frozen manifest path at f5c7d0147843ff96f254c7d3fdadc6db6eedf021. All 20 are empty diffs, so no proof byte was rewritten. 4) Exact target: exact-type.txt in the candidate records `theorem LashofOriginalCubicalHandleBinding.cubicalIndexOneHandle : LashofHandleContract.CubicalIndexOneHandleInput`. It takes no hypotheses and no hmodel argument. The proof is `cubicalIndexOneHandle_of_modelFamilyExtension LashofFiniteGridAssembly.exists_model_family_extension`, with axioms [propext, Classical.choice, Quot.sound]. 5) Safety: git grep over the package's Lean files finds no sorry, admit, axiom, unsafe, native_decide, implemented_by, extern or opaque. 6) Transfer of the earlier review: the PASS receipt for 4ed66ef0 (coord/orchestrator/receipts/CX101-CLOSED-PACKAGE-review-49846be5c9-final-json-recovered.json, at integration commit 8957d33b) checked the mathematics in full. It confirmed the flat LashofHandleContract is identical to canonical, with RegularFamily and AgreeNear imported, never redefined. It confirmed the whole original front, the whole handleCore, the source inside expanded, and the same g on a common attaching germ. It also confirmed the finite cover, the subordinate grid, cell processing with incoming facets, the fixed-chart self-compression with the accepted two-stage extension, closed-piece pasting and restoration, consistent with Lashof pp.310–317, nonvacuous and with no hidden hypotheses. The theorem, proof and dependency/environment bytes are unchanged, so that analysis applies to 306c47f0 as it stands. I did not re-read all 20 bodies, as the delta instruction allows once identity holds. 7) Effect of the deleted .gitignore: none on the mathematics or the Lean gate. It only hid the local `.local/` overlay and `__pycache__` from git. Limitations: I did not run Lean or compute SHA256 myself, so hashes rest on the author receipts plus my blob-identity diffs, and the orchestrator's fresh kernel and union gate is still required. Without the ignore file, the untracked `.local/` overlay named in environment.json's LEAN_PATH may now show as untracked, so the independent gate must rebuild that overlay from inherited-key-pairs.json and accepted-dependencies.json. I did not read repack-identity.json or repack.md; I recomputed the identity directly instead. The scope limits from the earlier review still apply: L2 only, with Theorem C and local ambient factorization inherited by hash, and full Lashof B, S2, other handle indices, Casson/DET and Poincaré still OPEN.",
+    "issues": [],
+    "spec_change_required": false,
+    "spec_accepted": false,
+    "runner_job": "CX101-CLOSED-PACKAGE-review-947d275e55",
+    "status": "PASS",
+    "owner": "codex",
+    "final_json_recovery": {
+      "method": "Removed only the exact recorded commentary prefix; remaining bytes parse as one full JSON value",
+      "stdout_sha256": "6d7fe1553b19eef6014a35992c586667db48663398b8b1b4e33147c1f36f281d",
+      "runner_result_sha256": "85abb1b2b2294b415cc6b86bcb58bc88b45317f48f30add3d1a5d09da1c707d6",
+      "resolved_model": "claude-opus-5-5",
+      "original_parser_error_preserved": "No structured final result; ordinary prose cannot pass a gate",
+      "additional_model_calls": 0,
+      "at": "2026-10-18T07:33:57.495201+00:00"
+    }
+  },
+  "kernel_verified": true,
+  "human_expert_semantic_confirmation": false,
+  "original_theorem_complete": false,
+  "at": "2026-10-18T07:55:06.688177+00:00"
+}

@@ -1,0 +1,49 @@
+--- /Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/SegmentAvoidance.lean
++++ SegmentAvoidance.lean
+@@ -37,8 +37,7 @@
+     Module.finrank ℝ (affineSpan ℝ ({x, y, z} : Set E4)).direction ≤ 2 := by
+   rw [direction_affineSpan]
+   have hset : ({x, y, z} : Set E4) = Set.range ![x, y, z] := by
+-    ext p
+-    simp [Fin.exists_fin_three]
++    simp only [Matrix.range_cons, Matrix.range_empty, Set.singleton_union, Set.union_empty]
+   rw [hset]
+   exact finrank_vectorSpan_range_le ℝ ![x, y, z] (by simp)
+ 
+@@ -47,8 +46,7 @@
+     Module.finrank ℝ (affineSpan ℝ ({x, y} : Set E4)).direction ≤ 1 := by
+   rw [direction_affineSpan]
+   have hset : ({x, y} : Set E4) = Set.range ![x, y] := by
+-    ext p
+-    simp [Fin.exists_fin_two]
++    simp only [Matrix.range_cons, Matrix.range_empty, Set.singleton_union, Set.union_empty]
+   rw [hset]
+   exact finrank_vectorSpan_range_le ℝ ![x, y] (by simp)
+ 
+@@ -57,8 +55,7 @@
+     Module.finrank ℝ (affineSpan ℝ ({x₁, x₂, x₃, x₄} : Set E4)).direction ≤ 3 := by
+   rw [direction_affineSpan]
+   have hset : ({x₁, x₂, x₃, x₄} : Set E4) = Set.range ![x₁, x₂, x₃, x₄] := by
+-    ext p
+-    simp [Fin.exists_fin_four]
++    simp only [Matrix.range_cons, Matrix.range_empty, Set.singleton_union, Set.union_empty]
+   rw [hset]
+   exact finrank_vectorSpan_range_le ℝ ![x₁, x₂, x₃, x₄] (by simp)
+ 
+@@ -90,7 +87,6 @@
+         have ht : t * ‖v‖ = ε / 2 := by
+           simp only [t]
+           field_simp [hnormpos.ne']
+-          ring
+         rw [ht]
+         linarith
+       have hxv : x + t • v ∈ (s : Set E4) := by
+@@ -125,7 +121,7 @@
+       have hzW : z ∈ W := by
+         refine ⟨hzU, ?_⟩
+         intro hz
+-        simp only [mem_iUnion, mem_setOf_eq] at hz
++        simp only [mem_iUnion] at hz
+         obtain ⟨i, hi, hzi⟩ := hz
+         exact hzs i hi hzi
+       have hWnotsub : ¬ W ⊆ S a := by

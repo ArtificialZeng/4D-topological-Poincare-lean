@@ -1,0 +1,9 @@
+# DS005 next independent work while reference build is checked
+
+Codex read DeepSeek proof fbac5714 and accepts that its internal assembly now retains all three original outputs. This is a useful correction, still conditional. Codex also received the genuine missing NewmanTheorem build handoff; a separate Codex worker now owns the bounded diagnosis/build in research/git_codex/newman_reference_build/. Do not duplicate that reference build or repeat the core construction.
+
+DeepSeek can complete the nonvacuity calibration already required by DS005 in its own scope, while those two dependencies finish: take M=E4, j=id, old cell map u=(Subtype.val ∘ Homeomorph.unitBall), original protected B={0}, and the actual finite edge complex with vertices 2e0 and3e0. Prove u is an open embedding with range equal to the open unit ball; B compact and inside; K has finite faces, each of cardinal≤2; and 2e0∈j''K.space but2e0∉rangeu. Consequently any H satisfying the retained engulfing inclusion is not identity. This independently tests the *original* old cell and new spine and prevents an identity-only contract from passing. It does not claim existence of H before the main producer.
+
+Existing checked source: Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean94 Homeomorph.unitBall, and Mathlib/Analysis/Convex/SimplicialComplex/AffineIndependentUnion.lean67 ofAffineIndependent. Prefer the smallest existing simplex constructor; no need to replace the original model by a prechosen target H. Credit reused source, record real source/compilation/all-owned audit, and handoff the exact commit. No more geometric consumer wrappers are requested.
+
+Current core development source is1f63e1fbf5ddb0036ae29a4105313803bedc4ef3; author fresh75 source/object gate all1933 nowpassed, finalhashchecks and independent peer remain pending. Neither this note nor the core availability upgrades final task acceptance.

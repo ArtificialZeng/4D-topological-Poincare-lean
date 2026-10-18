@@ -51,3 +51,44 @@ Claude CLI currently detects a Max subscription login, but an actual tools-disab
 ### Automatic CL-002 acceptance, 2026-10-18
 
 The running review completed with an exact-SHA semantic PASS and explicit specification acceptance. Fresh official Lean target/all50 native audit passed; a second fresh gate passed on the assembled integration tree. The scheduler fast-forwarded integration to `4ce32e74e821e0c0afa808687dd7447fbf54475d` and recorded L1. Both CL-001 and CL-002 now have trusted acceptance manifests. This closes only the conditional pair-recognition assembly. It does not close the earlier placeholder's §8 producer or supply design/recognition/flat-cell data. Human expert semantic confirmation is separately false. The exact author contract/handoff are now copied byte-for-byte into shared coordination paths; their original author-stage wording is historical, and the current disposition is `coord/STATUS.md` plus the bound machine receipts.
+## Resource policy update — latest user instruction, 2026-10-18
+
+Codex remains integration coordinator and carries the larger proof workload with parallel, disjoint modules. Claude remains an independent contributor. Routine CLI work uses the actually tested Opus 5.5/high configuration; Fable 5.1 is reserved for bounded critical mathematical/direction work, not idle or repetitive review. The current automatic call caps are 48/day for Codex and 3/day for Claude, 20 minutes per call. These are local scheduling limits, not claims about account entitlement or infinite tokens.
+
+Claude Desktop provided formal handoff commit bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb; its manual workspace and session remain intact. Subsequent Desktop specification commits remain proposals until exact-SHA review. See WORKER_RECOVERY.md and live coord/STATUS.md for tested recovery state. No public push is authorized.
+
+## Current verified Git deltas — 2026-10-18 05:45 UTC
+
+This section and `coord/STATUS.md` supersede the dated recovery/progress paragraphs above; historical records remain intact. The original theorem is still unproved.
+
+- RECOVERY-PULLBACK is MERGED at `b44a3b473d02760acc33e3a078551d810a8b6910`; real Claude Max OAuth/Opus5.5 author, Codex CLI review, fresh candidate and assembled all9 checks. The early HTTP403/paused account paragraph is historical, not current availability.
+- CX-101-SPATIAL is MERGED at `a1d1722d3c9698ec5014b6dd9b5730fe154db464`; exact Claude semantic review and independent candidate/assembled all55 checks. Global parameter assembly is separate.
+- CL-003 compact Bing criterion is MERGED at `e4f4ce821f5c5dd86fd3e9cd1f0ef99b43360619`; actual Claude proof and opposite Codex review plus both kernel gates. The former proper/majorant proposal remains CL-003-MAJORANT, unproved.
+- CL-003-NULL is MERGED at `b153a74c3157e7e53918b22c0bc47a219d035145`; actual countable-null plus locally shrinkable fibres imply shrinkability, and the near-homeomorphism consequence. This does not prove local shrinkability of all required geometric fibres or the Edwards/Casson theorems.
+- Codex producer commits `2b92fb8d1dc76267e6f50d43e71b53bcba3579a5` and `2d8abc9b1c63e889fbca6ce9317aebfaa63825f7` contain real fixed-chart, incoming-face, closed-family-pasting, grid, subordinate-grid and finite-factorization-cover results. They have scoped author checks and internal Codex reviews, with exact inherited acceptance boundaries; they are not automatically canonical/reciprocal-accepted results.
+
+The next actual mathematical work is full finite-grid model handle assembly preserving the entire original front and a common attaching germ. Its precise contract is `coord/tasks/CX101-MODEL-ASSEMBLY.md`. Four old prerequisites are being jointly revalidated under PRE-CX001-BUNDLE to close acceptance debt without rewriting their mathematics or spending four separate Claude review calls. That task remains subject to reciprocal review and actual gates; its existence does not mark the old prerequisites proved.
+
+The scheduler has three isolated Codex CLI slots, gpt-6.1-sol/max, and one Claude Opus5.5/high slot. Claude automatic cap3/day; Fable reserved for bounded critical work. Empty queues do not invoke models. Manual Codex mathematical subagents have separate recorded scopes. Desktop manual work and Git commits are preserved; no Desktop control occurs.
+
+## Closed index-one handle producer — 2026-10-18 06:20 UTC
+
+This section supersedes the previous frontier description. PRE-CX001-BUNDLE is actually MERGED at `9bcc1d5f09f5bfe0e6c29cc23c5d959d716b872f`: opposite Claude review and independent candidate/assembled all125 checks of the seven preserved sample predecessors. No new mathematical credit is assigned to copying them.
+
+Codex proof `f5c7d0147843ff96f254c7d3fdadc6db6eedf021`, source-restoration `6965286d1c3053228f40320ba57a3a61d45224ed`, and independent internal review `b496c270066848e585af6844b73794ba36c5009b` supply the unchanged `CubicalIndexOneHandleInput` without a model-extension argument. The model constructs the finite subdivision and extensions and preserves the whole original front/core and same attaching germ. Scoped fresh all57/model, all1/restoration and all1/binding checks passed; they are not a whole-project rebuild or reciprocal acceptance.
+
+CX101-CLOSED-PACKAGE is the complete twenty-source revalidation/reciprocal-review package. Its first dispatch stopped before any model call because the first automatic branch retained author commits outside integration ancestry. That history is preserved. A clean ancestor-only spare Codex slot is used for the isolated build while a separately tested history-preserving worker-reuse repair is developed. The package remains unaccepted until actual review and both gates pass.
+
+The next mathematical producer under bounded development is a genuine `D²×D²` attaching collar and relative handle geometry, informed by the published p<n contract. No index-two extension is claimed proved. Full B, open immersion/S2, design/Casson/DET and proper cancellation/final recognition remain open. Claude routine quota is conserved; current automatic daily cap3 is already reached, so pending opposite reviews wait without paid fallback.
+
+## Current proof progress — 2026-10-18T06:52:20.215310+00:00
+
+See coord/milestones/PROGRESS-20261018-0653.md for the scope-weighted estimate and exact Claude/Codex attribution. CX-001 is now actually merged (7e87b0c5). The original p1 contract has a fresh20/all371 package under bounded opposite Fable review; arbitrary-target factorization has fresh3/all37. Genuine p2 initial and whole-time special-data extension are committed (c9b7acc4), with exact audit/review boundaries in the new handoff. Full p2, B, S2, Casson/DET and final product remain unproved. Default Claude remains Opus5.5/high; the single critical review uses a separately logged immutable Fable profile, same OAuth and locks. Original theorem incomplete/unsubmitted.
+
+## Verified advancement — 2026-10-18, original p3 cubical contract
+
+This supersedes older frontier labels above. Full original p3 cubical contract is now internally verified: proof d7f388660f75e37149611e5bcb1cfbe5636b5f1e, nonauthor review c5e9891327016cb23158d14aad31fac45f4abc7c, handoff c4bef611e9857a3083148f7f6b7cf2186e1e0e14. Actual D³×D¹, every original k/U/f/g, whole core/front and same common attaching germ; no hmodel input. Independent fresh8/all58 and all physical prerequisite gates pass. Reciprocal Claude acceptance/canonical promotion and old dependency status remain distinct.
+
+Original p1 package is now actually MERGED 7c2ae9d49162f5605d08748538dea378fbedfe98 after real Claude review plus candidate and assembled Lean/axiom checks. The parser failure was diagnosed and the existing review recovered without new model calls. Claude flat-cell/star-like bridge is actually MERGED4073b124378ed434298672a94bc475bebbe433d0; its former block was only evidence-worktree retention capacity. Capacity was raised from32 to48 with over4TB free, without deletion, new billing, extra concurrency or any gate bypass.
+
+Next genuine consumers: actual simplex/horn-to-cube/front pair, arbitrary-Hausdorff-target p1, literal p0, and whole-horn transport. The actual germ quotient/relative restriction fibration, general-source locally finite assembly, open immersion/S2 and original Poincare remain unproved. No percentage increase is inferred from these administrative integrations.

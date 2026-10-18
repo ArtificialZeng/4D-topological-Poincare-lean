@@ -1,0 +1,277 @@
+{
+  "schema": "claude-new-shrinking-read-only-intake/v1",
+  "created_utc": "2026-10-18T13:34:32.911207+00:00",
+  "integration_snapshot": "b01da5c2ad5d29a69fd16586221efc8b5d4fde34",
+  "claude_branch_snapshot": "ef5fa57fb63d65fc62bc36f7f832c4acdce2ea62",
+  "semantic_read_scope": [
+    "MoveTools whole222 lines",
+    "Unclasp whole637 lines",
+    "StandardStages transport and exact terminal",
+    "FlatPersistence whole source",
+    "exact task/handoff and native Codex review records"
+  ],
+  "no_fresh_compile_or_model_calls": true,
+  "no_git_mutations": true,
+  "records": [
+    {
+      "id": "CL-003-MOVETOOLS",
+      "candidate": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
+      "base": "1d226eb51011afa4b16f7dc07a2f403eee45117a",
+      "sources": [
+        {
+          "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+          "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "module": "WhiteheadModel",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        },
+        {
+          "path": "research/git_claude/shrinking/BoxShrink.lean",
+          "sha256": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "module": "BoxShrink",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        },
+        {
+          "path": "research/git_claude/shrinking/MoveTools.lean",
+          "sha256": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+          "module": "MoveTools",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        }
+      ],
+      "task_sources_including_reader": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "research/git_claude/shrinking/MoveTools.lean",
+        "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/AllOwned.lean"
+      ],
+      "historical_author_verification": {
+        "path": "coord/milestones/CL-003-MOVETOOLS/20261018T123932Z/verification.json",
+        "sha256": "ee78c7171b47333f10363f4b45b8b7f5792c994d4ef89e5e141de381c20c4ebf",
+        "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+        "all_owned_count": 147,
+        "raw_census_by_module": {
+          "BoxShrink": 73,
+          "WhiteheadModel": 44,
+          "MoveTools": 30
+        },
+        "raw_audit_sha256": "754682f2b5248812a0e2ac093f240f23445724750d253c511759eb7add0fbd21",
+        "runs_exit": [
+          0,
+          0,
+          0
+        ],
+        "axiom_audit_exit": 0,
+        "fresh_in_this_audit": false
+      },
+      "integration_codex_semantic_review": {
+        "commit": "6fe957685c5bd04baa3b2f004d1e49a95712119d",
+        "path": "coord/handoffs/auto/CL-003-MOVETOOLS-peer-review.md",
+        "sha256": "47ec681baa8214b39c187056c159db7095aa87f8751ad992587c0c38c1685323",
+        "candidate_matches": true,
+        "status": "PASS",
+        "spec_accepted": true,
+        "runner_job": "CL-003-MOVETOOLS-review-1a116583d3"
+      },
+      "live_task_snapshot": {
+        "state": "BLOCKED",
+        "dependencies": [
+          "CL-003-BOXSHRINK-2",
+          "CL-003-TWISTS"
+        ],
+        "next_step": "Verification resource budget reached",
+        "integration_sha": null
+      },
+      "has_fresh_kernel_receipt_in_state": false
+    },
+    {
+      "id": "CL-003-UNCLASP",
+      "candidate": "8c9deab115013258ba7398e2245bb27aa2508c6b",
+      "base": "ece9a4bc584aa9356e525b9227aafc2bf134e91d",
+      "sources": [
+        {
+          "path": "research/git_claude/shrinking/WhiteheadModel.lean",
+          "sha256": "a5151f51221c1a852828589e752fb547e1cff565179e83a6fb008aaafa0a1298",
+          "module": "WhiteheadModel",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        },
+        {
+          "path": "research/git_claude/shrinking/BoxShrink.lean",
+          "sha256": "de501e1d49875d4822b7118feb612a367229156ffb40901e6c1e53db2a8b9569",
+          "module": "BoxShrink",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        },
+        {
+          "path": "research/git_claude/shrinking/MoveTools.lean",
+          "sha256": "b3f3a179098ba2fc5871a6f8be03ab010791c75c0283a3b4ae3b52b845d97fea",
+          "module": "MoveTools",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        },
+        {
+          "path": "research/git_claude/shrinking/Unclasp.lean",
+          "sha256": "6b9d63c4b8a31ab17a55ff93fcae5a676d855adbfb3a6e1d6222252c151f4be5",
+          "module": "Unclasp",
+          "exact_commit_matches": true,
+          "latest_claude_matches": true
+        }
+      ],
+      "task_sources_including_reader": [
+        "research/git_claude/shrinking/WhiteheadModel.lean",
+        "research/git_claude/shrinking/BoxShrink.lean",
+        "research/git_claude/shrinking/MoveTools.lean",
+        "research/git_claude/shrinking/Unclasp.lean",
+        "coord/milestones/CL-003-UNCLASP/20261018T124849Z/AllOwned.lean"
+      ],
+      "historical_author_verification": {
+        "path": "coord/milestones/CL-003-UNCLASP/20261018T124849Z/verification.json",
+        "sha256": "8da4df860b1fbb518de68fd71362a15af13509fe16f1a29083cd3abae690a3b5",
+        "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+        "all_owned_count": 292,
+        "raw_census_by_module": {
+          "BoxShrink": 73,
+          "Unclasp": 145,
+          "WhiteheadModel": 44,
+          "MoveTools": 30
+        },
+        "raw_audit_sha256": "b744e7e6b63b9052944a2f61bed89eeade3eeabd576c86e01215d1fd81a8e06d",
+        "runs_exit": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "axiom_audit_exit": 0,
+        "fresh_in_this_audit": false
+      },
+      "integration_codex_semantic_review": {
+        "commit": "6bacc3621a148c45bba333ff0c798211fc6ad537",
+        "path": "coord/handoffs/auto/CL-003-UNCLASP-peer-review.md",
+        "sha256": "542523a836ab7f1b8c9cdf21fd8f69cc014af875f5910f48da1a5f912d9dede2",
+        "candidate_matches": true,
+        "status": "PASS",
+        "spec_accepted": true,
+        "runner_job": "CL-003-UNCLASP-review-f416e467e6"
+      },
+      "live_task_snapshot": {
+        "state": "BLOCKED",
+        "dependencies": [
+          "CL-003-MOVETOOLS",
+          "CL-003-BOXSHRINK-2",
+          "CL-003-TWISTS"
+        ],
+        "next_step": "Peer checked, but prerequisite acceptance still open",
+        "integration_sha": null
+      },
+      "has_fresh_kernel_receipt_in_state": false
+    }
+  ],
+  "newer_tasks": [
+    {
+      "id": "CL-003-STDSTAGES",
+      "state": "BLOCKED",
+      "candidate_sha": "82ff733af021d65facf36e2ea0398ee2fb8705e1",
+      "dependencies": [
+        "CL-003-BOXCHART",
+        "CL-003-UNCLASP",
+        "CL-003-MOVETOOLS",
+        "CL-003-BOXSHRINK-2",
+        "CL-003-RELNULL-2",
+        "CL-003-TWISTS"
+      ],
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "integration_sha": null,
+      "review_status": "PASS",
+      "spec_accepted": true,
+      "fresh_kernel_receipt_in_state": false
+    },
+    {
+      "id": "CL-003-FLATPERSIST",
+      "state": "BLOCKED",
+      "candidate_sha": "d3318ff3fca58ea37fc9b01e5a7926b1a753c123",
+      "dependencies": [
+        "CL-003-RELSTAR-3",
+        "CL-004-STARCELL",
+        "CL-003-RELATIVE"
+      ],
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "integration_sha": null,
+      "review_status": "PASS",
+      "spec_accepted": true,
+      "fresh_kernel_receipt_in_state": false
+    }
+  ],
+  "audit_reader_restoration_checks": [
+    {
+      "task": "CL-003-BOXSHRINK-2",
+      "candidate": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "base": "f123baf6950b28087061b40a26c4d7c337036950",
+      "reader": "coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/AllOwned.lean",
+      "mode_blob": "100644 blob 883e2d8250dfa2d7a91a1ff18d74b3cb97854c59",
+      "sha256": "81c4babd369dcf6f57222a26e5b3f18e06944b0ef1ad6703616ad93801b31d76",
+      "unchanged_base_candidate": true,
+      "only_imports_open_run_cmd_environment_inspection_output_and_checks": true,
+      "actual_new_native_zero_owned_required": true,
+      "candidate_source_list_or_peer_review_not_changed": true
+    },
+    {
+      "task": "CL-003-RELSTAR-3",
+      "candidate": "8613c5a0eb8c3149c9d2a581632d484376c376de",
+      "base": "1671775c27610b152263db8bf3247efbebfe0959",
+      "reader": "coord/milestones/CL-003-RELSTAR-3/20261018T121240Z/AllOwned.lean",
+      "mode_blob": "100644 blob 919b362bbe49373120197014884c8e6233184ca5",
+      "sha256": "9a36ccd6d19130a693ac18a1d164b46881154ee5f6375ee69cefbc49c0a52e1f",
+      "unchanged_base_candidate": true,
+      "only_imports_open_run_cmd_environment_inspection_output_and_checks": true,
+      "actual_new_native_zero_owned_required": true,
+      "candidate_source_list_or_peer_review_not_changed": true
+    },
+    {
+      "task": "CL-003-BOXCHART",
+      "candidate": "1671775c27610b152263db8bf3247efbebfe0959",
+      "base": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+      "reader": "coord/milestones/CL-003-BOXCHART/20261018T120438Z/AllOwned.lean",
+      "mode_blob": "100644 blob e07835173e6c4283ebb5f21127a1ba7a9ecfe87f",
+      "sha256": "5aba220fe9358a8c7dca9edc6a62938222180a03752a06beb70d1dd554a69252",
+      "unchanged_base_candidate": true,
+      "only_imports_open_run_cmd_environment_inspection_output_and_checks": true,
+      "actual_new_native_zero_owned_required": true,
+      "candidate_source_list_or_peer_review_not_changed": true
+    }
+  ],
+  "primary_source": {
+    "path": "research/sources/freedman1982.txt",
+    "sha256": "c193ad29becf7f8e5b9976b27db82086e5653db5fd7cf5ac55f31d8f0de875cf",
+    "read_ranges": [
+      [
+        1572,
+        1625
+      ],
+      [
+        2715,
+        2822
+      ]
+    ],
+    "printed_pages": [
+      394,
+      395,
+      422,
+      423,
+      424
+    ]
+  },
+  "repair_actual_box_v2_receipt": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/blob-snapshots/CL-003-BOXSHRINK-2-by7chfqp/receipt.json",
+    "sha256": "1d7ccbb967c2a7a3de9db682c9b1737e426beeed07ac4dfe8a2601f4a8a82f6c",
+    "observed_native_counts": {
+      "WhiteheadModel": 44,
+      "BoxShrink": 73,
+      "AllOwned": 0
+    },
+    "not_recompiled_in_this_audit": true
+  },
+  "restoration_scope_note": "BOX reader check occurred before its successful root integration. RELSTAR3/BOXCHART checks at integration564c514a found only reader unchanged-base omissions plus genuine new math files in patches; future status may advance."
+}

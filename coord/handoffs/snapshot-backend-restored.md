@@ -1,0 +1,5 @@
+# Actual validation recovery
+
+The opt-in bounded immutable Git source snapshot backend passed author170 and independent87 software tests and a real exact-Claude candidate plus independent assembled-union Lean gate. CL-003-BOXSHRINK-2 merged at f4add4fe1760f067e95d629386a1413f9130e127 (117 owned declarations, standard axioms). The first union failed because an unchanged zero-owned audit reader existed only in the candidate base; that failure is retained. The exact original reader blob was restored, then full gates rerun. Two analogous audit readers are restored here without modifying proof candidates or reviews; their own gates remain mandatory.
+
+Old64 retained validation worktrees, indexes, HEADs and receipts remain untouched. No model, credentials, worker call budgets or permissions changed. New snapshots are capped at32 and aggregate1GiB with3GiB free floor; failures retain evidence. Opposite-engineer semantic review, dependency checks, original source lists and fresh candidate+union gates remain required. This restores bounded validation capacity; it does not prove any missing geometry.

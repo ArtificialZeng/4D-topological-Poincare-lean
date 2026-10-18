@@ -11,7 +11,7 @@
 
 All four belong to one Git repository. Original nested reference repositories remain intact. Main is the preservation baseline, not a disposable development branch. Integration records accepted task allocation and accepted mathematics; baseline research drafts in it remain explicitly unaccepted historical material.
 
-Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. Aim at half of remaining mathematical difficulty and engineering effort each; rebalance at milestones using discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
+Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. The latest user instruction supersedes the initial half-and-half split: Codex coordinates integration and carries most implementation and heavy proof work through disjoint parallel workers. Claude retains independent mathematical design rights and handles selected high-value proofs and reviews; evaluate outcomes by discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
 
 ## Routine
 
@@ -38,3 +38,13 @@ Both engineers may challenge a route with source/Lean evidence and propose a dif
 The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
 
 Current committed task/proposal intake, including separate proof and handoff commits, is specified in `docs/GIT_TASK_INTAKE.md`. Both author refs are read without editing their worktrees. A proposal is reviewed for its specification before it can enter READY, and is never a proof result. Explicit per-job Git permission profiles affect only new automated workers; existing Claude/Codex sessions and global permissions remain unchanged.
+
+## Bounded proof dispatch supplement
+
+The latest user authorizes Codex to coordinate DeepSeek/Codex/Claude allocation
+by actual discharged proof obligations. Follow [BOUNDED_PROOF_DISPATCH.md](BOUNDED_PROOF_DISPATCH.md): reassess after three guided exchanges without
+substantive progress, normally transfer then, and never exceed five unchanged
+rounds without a justified new route. Preserve drafts and joint attribution,
+independent review and exact task scopes. Active Desktop work is not forcibly
+stopped or overwritten. Claude keeps independent design authority and its
+current hard proof responsibilities; no duplicate assignments or GUI control.

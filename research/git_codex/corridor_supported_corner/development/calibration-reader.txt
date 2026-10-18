@@ -1,0 +1,34 @@
+import CorridorSupportedCorner
+import Lean
+open Set Topology TopologicalSpace
+open LashofPolygonalCorner LashofCorridorSupportedCorner
+
+-- An actual arbitrarily small physical Euclidean corridor, not the whole space.
+theorem actual_tiny_original_corridor :
+    ∃ (ε : ℝ) (H : E4 ≃ₜ E4), 0 < ε ∧ H 0 = 0 ∧
+      H (-ε • e0) = ε • e1 ∧ H ≠ Homeomorph.refl E4 ∧
+      IsCompact (closure {x : E4 | H x ≠ x}) ∧
+      ∀ x : E4, (1/10 : ℝ) ≤ ‖x‖ → H x = x := by
+  let O : Opens E4 := ⟨Metric.ball 0 (1/10 : ℝ),Metric.isOpen_ball⟩
+  have hz : (0 : E4) ∈ O := by norm_num [O]
+  obtain ⟨ε,B,H,hε,hB0,hB1,hout,hcompact,hsupp,hbend,hkeep,hzero,hne⟩ :=
+    exists_corridor_supported_corner (id : E4 → E4) IsOpenEmbedding.id
+      0 e0 e1 standard_pair_independent O hz
+  refine ⟨ε,H,hε,by simpa using hzero,?_,hne,hcompact,?_⟩
+  · simpa using hbend ε hε.le le_rfl
+  · intro x hx
+    apply hout x
+    change x ∉ Metric.ball 0 (1/10 : ℝ)
+    simpa only [Metric.mem_ball,dist_zero_right] using not_lt.mpr hx
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let n := `actual_tiny_original_corridor
+ let ci ← getConstInfo n
+ if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+  throwError "Unsafe calibration {n}"
+ let axs ← collectAxioms n
+ unless axs.all (#[`propext, `Classical.choice, `Quot.sound]).contains do
+  throwError "Forbidden calibration axioms {n}: {axs}"
+ liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

@@ -1,0 +1,85 @@
+import SegmentAvoidance
+import Lean
+open Set Metric
+open Freedman4D
+noncomputable section
+
+namespace SegmentRepairCalibration
+
+def u : E4 := EuclideanSpace.single 0 2 + EuclideanSpace.single 1 1
+def v : E4 := EuclideanSpace.single 0 2 - EuclideanSpace.single 1 1
+
+theorem obstacle_nondegenerate : u ≠ v := by
+  intro h
+  have bad := congrArg (fun x : E4 => x 1) h
+  norm_num [u,v] at bad
+
+theorem obstacle_first (x : E4) (hx : x ∈ segment ℝ u v) : x 0 = 2 := by
+  rw [segment_eq_image_lineMap] at hx
+  obtain ⟨t,_ht,rfl⟩ := hx
+  simp [AffineMap.lineMap_apply,u,v]
+
+/-- A genuine full forbidden segment with distinct endpoints; BOTH new legs
+stay in the actual ball and avoid all of this segment, meeting only at z. -/
+theorem actual_full_segment_calibration :
+    ∃ z : E4, z ∈ ball 0 4 ∧
+      segment ℝ 0 z ⊆ ball 0 4 ∧
+      segment ℝ z (EuclideanSpace.single 0 1) ⊆ ball 0 4 ∧
+      segment ℝ 0 z ∩ segment ℝ u v = ∅ ∧
+      segment ℝ z (EuclideanSpace.single 0 1) ∩ segment ℝ u v = ∅ ∧
+      segment ℝ 0 z ∩ segment ℝ z (EuclideanSpace.single 0 1) = {z} ∧
+      ¬ Collinear ℝ ({0,z,EuclideanSpace.single 0 1}:Set E4) := by
+  have h0 : (0:E4) ∈ ball 0 4 := mem_ball_self (by norm_num)
+  have h1 : EuclideanSpace.single (0:Fin 4) (1:ℝ) ∈ ball (0:E4) 4 := by
+    rw [mem_ball_zero_iff,PiLp.norm_single]
+    norm_num
+  have h01 : (0:E4) ≠ EuclideanSpace.single 0 1 := by
+    intro h
+    have bad := congrArg (fun x : E4 => x 0) h
+    norm_num at bad
+  have ha : (0:E4) ∉ segment ℝ u v := by
+    intro h
+    have bad := obstacle_first 0 h
+    norm_num at bad
+  have hb : EuclideanSpace.single (0:Fin 4) (1:ℝ) ∉ segment ℝ u v := by
+    intro h
+    have bad := obstacle_first _ h
+    norm_num at bad
+  obtain ⟨z,hzU,haz,hzb,_hzline,_hzA,_hzB,hA,hB,hmeet,hncol⟩ :=
+    exists_vertex_avoiding_forbidden_segments (ι := Unit) isOpen_ball (convex_ball 0 4)
+      (fun _ => u) (fun _ => v) h0 h1 h01 (fun _ => ha) (fun _ => hb)
+  exact ⟨z,hzU,haz,hzb,hA (),hB (),hmeet,hncol⟩
+
+/-- The finite-family theorem also keeps its real content for an empty index. -/
+theorem actual_empty_obstacle_calibration :
+    ∃ z : E4, z ∈ ball 0 4 ∧
+      ¬ Collinear ℝ ({0,z,EuclideanSpace.single 0 1}:Set E4) := by
+  have h1 : EuclideanSpace.single (0:Fin 4) (1:ℝ) ∈ ball (0:E4) 4 := by
+    rw [mem_ball_zero_iff,PiLp.norm_single]
+    norm_num
+  have h01 : (0:E4) ≠ EuclideanSpace.single 0 1 := by
+    intro h
+    have bad := congrArg (fun x : E4 => x 0) h
+    norm_num at bad
+  obtain ⟨z,hzU,_haz,_hzb,_hzline,_hzA,_hzB,_hA,_hB,_hmeet,hncol⟩ :=
+    exists_vertex_avoiding_forbidden_segments (ι := Empty) isOpen_ball (convex_ball 0 4)
+      (fun e => isEmptyElim e) (fun e => isEmptyElim e)
+      (mem_ball_self (by norm_num)) h1 h01 (fun e => isEmptyElim e) (fun e => isEmptyElim e)
+  exact ⟨z,hzU,hncol⟩
+
+end SegmentRepairCalibration
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`SegmentRepairCalibration.u, `SegmentRepairCalibration.v,
+   `SegmentRepairCalibration.obstacle_nondegenerate, `SegmentRepairCalibration.obstacle_first,
+   `SegmentRepairCalibration.actual_full_segment_calibration,
+   `SegmentRepairCalibration.actual_empty_obstacle_calibration] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Rejected calibration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+   throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

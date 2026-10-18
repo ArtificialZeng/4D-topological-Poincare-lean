@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -85,7 +86,12 @@ def _kernel_binding(receipt, candidate, base, runtime):
     if not isinstance(receipt, dict): return False
     payload = _read_bound(receipt.get('receipt_path', ''), receipt.get('receipt_sha256'), runtime)
     claimed = {k:v for k,v in receipt.items() if k not in {'receipt_path', 'receipt_sha256'}}
-    return (payload == claimed and payload.get('schema') == 'proof-orchestrator/lean-gate/v1'
+    schema_ok = (payload.get('schema') == 'proof-orchestrator/lean-gate/v1'
+                 or (payload.get('schema') == 'proof-orchestrator/lean-gate/v2'
+                     and payload.get('backend') == 'git_blob_snapshot'
+                     and payload.get('source_compiled_from_git_snapshot') is True
+                     and payload.get('snapshot_verified_after') is True))
+    return (payload == claimed and schema_ok
             and payload.get('status') == 'PASS' and payload.get('candidate_sha') == candidate
             and payload.get('base_sha') == base and payload.get('kernel', {}).get('status') == 'PASS'
             and payload.get('axioms', {}).get('all_owned') is True
@@ -170,9 +176,31 @@ def parse_answer(raw):
         if x.startswith('```'): x='\n'.join(x.splitlines()[1:-1])
         try:
             d=json.loads(x)
-            if isinstance(d,dict): return d
+            if isinstance(d,dict) and any(k in d for k in ('verdict','candidate_sha','outcome')):
+                return d
         except ValueError: pass
     raise ValueError('No structured final result; ordinary prose cannot pass a gate')
+
+def worker_slots(config, agent):
+    """Execution slots share one engineer identity, quota and task registry."""
+    primary = config['agents'][agent]
+    result = {agent: primary}
+    for slot in config.get('codex_slots', []) if agent == 'codex' else []:
+        ident = slot.get('id', '')
+        if (not re.fullmatch(r'codex-[a-z0-9]+', ident) or ident in result
+                or set(slot) != {'id', 'worktree', 'branch'}):
+            raise ValueError('Invalid or duplicate Codex execution slot')
+        result[ident] = {**primary, 'worktree': slot['worktree'], 'branch': slot['branch']}
+    return result
+
+
+def slot_config(config, agent, slot):
+    """A slot may change only its directory/branch, never model/auth/permissions."""
+    selected = worker_slots(config, agent).get(slot)
+    if selected is None:
+        raise ValueError('Unconfigured worker slot')
+    return {**config, 'agents': {**config['agents'], agent: selected}}
+
 
 class Engine:
     def __init__(self,config_path):
@@ -300,6 +328,13 @@ class Engine:
               f"Scheduler enabled: {self.state['enabled']}. Original theorem complete: **false**.",'',
               '| Worker | Availability | Reason |','|---|---|---|']
         for n,w in self.state['workers'].items(): rows.append(f"| {n} | {w.get('status','UNKNOWN')} | {w.get('reason','')} |")
+        rows += ['', '| Execution slot | Engineer | Worktree | Active task |',
+                 '|---|---|---|---|']
+        for a in self.cfg.get('agents',{}):
+            for slot,c in worker_slots(self.cfg,a).items():
+                active=[j['task'] for j in self.state['jobs'].values()
+                        if j.get('worker_slot',j.get('agent'))==slot]
+                rows.append(f"| {slot} | {a} | {c['worktree']} | {', '.join(active) or 'Idle'} |")
         rows += ['', '| Task | Owner | State | Next step |','|---|---|---|---|']
         for t in self.state['tasks'].values(): rows.append(f"| {t['id']} | {t['owner']} | {t['state']} | {t.get('next_step','').replace('|','/')} |")
         rows+=['',f"Active jobs: {len(self.state['jobs'])}. Milestones: {len(self.state['milestones'])}.",
@@ -353,9 +388,10 @@ class Engine:
         self.state['tasks'][t['id']]=t;self.event('task_registered',task=t['id'])
     def preflight(self):
         if git(self.root,'branch','--show-current')!='integration': raise RuntimeError('Scheduler must own integration worktree')
-        locations=[Path(c['worktree']).resolve() for c in self.cfg['agents'].values()]
+        slots={key:c for a in self.cfg['agents'] for key,c in worker_slots(self.cfg,a).items()}
+        locations=[Path(c['worktree']).resolve() for c in slots.values()]
         if self.root in locations or len(set(locations))!=len(locations): raise RuntimeError('Worker directories must be distinct and separate from integration')
-        for agent,c in self.cfg['agents'].items():
+        for agent,c in slots.items():
             w=Path(c['worktree'])
             if not w.exists(): raise RuntimeError('Missing dedicated automatic worktree '+str(w))
             common=Path(git(w,'rev-parse','--git-common-dir')); common=(w/common).resolve() if not common.is_absolute() else common
@@ -371,6 +407,9 @@ class Engine:
     def worker_available(self,a):
         return self.state['workers'].get(a,{}).get('status')=='AVAILABLE'
     def busy(self,a): return any(j.get('agent')==a for j in self.state['jobs'].values())
+    def free_slot(self,a):
+        occupied={j.get('worker_slot',j.get('agent')) for j in self.state['jobs'].values()}
+        return next((s for s in worker_slots(self.cfg,a) if s not in occupied),None)
     def task_dispatch_allowed(self,t):
         """Recovery allowlist and observed Desktop reservations fail closed.
 
@@ -388,9 +427,121 @@ class Engine:
         day=now()[:10]
         cap=self.cfg.get('agents',{}).get(a,{}).get('daily_calls',self.cfg['daily_calls_per_worker'])
         return self.state['daily_calls'].get(day,{}).get(a,0)<cap
-    def prepare_worktree(self,a,task,kind):
+    def _retained_worker_handoff(self,a,head,base,tree,path):
+        from .validation import _blob, _git, _tree_entry, _in_scope, _scopes
+        parts=path.split('/')
+        if (len(parts)!=4 or parts[:2]!=['coord','handoffs'] or parts[3]!='submission.json'
+            or not ID.fullmatch(parts[2])):
+            raise RuntimeError('Worker merge would retain unaccepted source/code or bookkeeping: '+path)
+        t=self.state['tasks'].get(parts[2],{})
+        try:
+            accepted=(t.get('id')==parts[2] and t.get('owner')==a and t.get('state')=='MERGED'
+                      and _accepted(t,self.runtime) and self.ready(t))
+        except (OSError,ValueError,TypeError,KeyError,AttributeError):
+            accepted=False
+        if not accepted: raise RuntimeError('Worker handoff lacks exact sealed merged acceptance: '+path)
+        if (_git(self.root,'merge-base','--is-ancestor',t['candidate_sha'],head,check=False).returncode
+            or _git(self.root,'merge-base','--is-ancestor',t['integration_sha'],base,check=False).returncode):
+            raise RuntimeError('Accepted worker/integration history is not ancestral')
+        entry=_tree_entry(self.root,tree,path)
+        if (not entry or entry[:2]!=('100644','blob') or _tree_entry(self.root,base,path) is not None
+            or entry!=_tree_entry(self.root,head,path)
+            or not _in_scope(path,_scopes(t['allowed_paths']))):
+            raise RuntimeError('Worker handoff must be a literal scoped new regular file')
+        raw=_blob(self.root,tree,path)
+        if len(raw)>65536: raise RuntimeError('Worker handoff exceeds bounded metadata size')
+        try: envelope=json.loads(raw)
+        except (ValueError,UnicodeError): raise RuntimeError('Worker handoff is not JSON')
+        binding={'task_id':t['id'],'owner':a,'candidate_sha':t['candidate_sha'],
+                 'base_sha':t['base_sha'],'outcome':'SUBMITTED'}
+        if not isinstance(envelope,dict) or any(envelope.get(k)!=v for k,v in binding.items()):
+            raise RuntimeError('Worker handoff is not bound to the accepted submission')
+        return {'path':path,'task':t['id'],'candidate_sha':t['candidate_sha'],
+                'sha256':hashlib.sha256(raw).hexdigest()}
+
+    def _assert_worker_writes_preserved(self,w,head,tree):
+        from .validation import _blob, _git, _tree_entry
+        writes=_git(w,'diff-tree','--no-commit-id','-r','--name-only','-z',head,tree,'--').stdout
+        for raw in writes.split(b'\0'):
+            if not raw: continue
+            name=raw.decode();dest=w/name;parent=w
+            for part in Path(name).parts[:-1]:
+                parent=parent/part
+                if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+                    raise RuntimeError('Worker merge has a physical path obstruction: '+name)
+            old=_tree_entry(w,head,name)
+            if old is not None:
+                # Status may hide WIP under assume-unchanged/skip-worktree.
+                # Compare raw bytes, without clean/smudge filters, even for deletion.
+                if old[:2] not in [('100644','blob'),('100755','blob')]:
+                    raise RuntimeError('Worker changed tracked path is not a regular blob: '+name)
+                try:
+                    fd=os.open(dest,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+                    with os.fdopen(fd,'rb') as stream:
+                        mode=os.fstat(stream.fileno()).st_mode
+                        if (not stat.S_ISREG(mode) or bool(mode&0o111)!=(old[0]=='100755')
+                            or stream.read()!=_blob(w,head,name)):
+                            raise RuntimeError('Worker changed tracked content/mode differs from HEAD: '+name)
+                except OSError as error:
+                    raise RuntimeError('Worker changed tracked path cannot be safely read: '+name) from error
+            elif dest.exists() or dest.is_symlink():
+                raise RuntimeError('Worker merge would overwrite ignored/untracked material: '+name)
+
+    def _reuse_worker_history(self,a,slot,w,head,base):
+        """Only reconcile already integrated content plus sealed submission bookkeeping.
+
+        merge-tree may create unreachable preview objects; it never changes the
+        index/worktree. The subsequent normal merge preserves both histories.
+        """
+        from .validation import _common, _git, _repo
+        cfg=worker_slots(self.cfg,a)[slot]
+        def actual(path,*args): return _git(path,*args).stdout.decode().strip()
+        if (not cfg['branch'].startswith('auto/') or _repo(w)!=w.resolve()
+            or _common(w)!=self.common or actual(w,'branch','--show-current')!=cfg['branch']
+            or actual(self.root,'branch','--show-current')!='integration'):
+            raise RuntimeError('Worker reuse requires the exact dedicated automatic branch/repository')
+        with (self.runtime/(slot+'.lock')).open('a+') as lock:
+            try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError: raise RuntimeError('Worker slot lock is busy; history preserved')
+            def unchanged():
+                if not self.claiming_allowed():
+                    raise RuntimeError('Durable pause forbids worker history reconciliation')
+                busy=any(j.get('worker_slot',j.get('agent'))==slot
+                         or (j.get('cwd') and Path(j['cwd']).resolve()==w.resolve())
+                         for j in self.state['jobs'].values())
+                if (busy or actual(w,'status','--porcelain') or actual(w,'rev-parse','HEAD')!=head
+                    or actual(self.root,'rev-parse','HEAD')!=base
+                    or actual(w,'branch','--show-current')!=cfg['branch']):
+                    raise RuntimeError('Worker reuse needs an idle clean slot and unchanged pinned heads')
+                for marker in ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply','sequencer']:
+                    raw=actual(w,'rev-parse','--git-path',marker);p=Path(raw)
+                    if (p if p.is_absolute() else w/p).exists():
+                        raise RuntimeError('Unfinished worker Git operation; preserve and diagnose')
+            unchanged()
+            preview=_git(w,'merge-tree','--write-tree',head,base,check=False)
+            if preview.returncode: raise RuntimeError('Worker merge preview conflicts; history and edits preserved')
+            tree=preview.stdout.decode().splitlines()[0]
+            if not SHA.fullmatch(tree): raise RuntimeError('Invalid native worker merge preview')
+            changed=_git(w,'diff-tree','--no-commit-id','-r','--name-only','-z',base,tree,'--').stdout
+            retained=[self._retained_worker_handoff(a,head,base,tree,p.decode())
+                      for p in changed.split(b'\0') if p]
+            unchanged()
+            self._assert_worker_writes_preserved(w,head,tree)
+            unchanged()
+            result=_git(w,'-c','user.name=Proof orchestrator','-c','user.email=orchestrator@local.invalid',
+                        'merge','--no-edit','--no-autostash','--no-overwrite-ignore',base,check=False)
+            if result.returncode: raise RuntimeError('Worker merge failed; preserve Git state for diagnosis')
+            after=actual(w,'rev-parse','HEAD')
+            if (actual(w,'rev-parse','HEAD^{tree}')!=tree or actual(w,'status','--porcelain')
+                or actual(self.root,'rev-parse','HEAD')!=base or actual(w,'branch','--show-current')!=cfg['branch']
+                or any(_git(w,'merge-base','--is-ancestor',old,after,check=False).returncode for old in [head,base])):
+                raise RuntimeError('Unexpected worker merge result; retain all history for diagnosis')
+            self.event('worker_history_reconciled',worker_slot=slot,previous_head=head,
+                       integration_sha=base,merged_head=after,merged_tree=tree,retained_handoffs=retained)
+
+    def prepare_worktree(self,a,task,kind,worker_slot=None):
         if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
-        w=Path(self.cfg['agents'][a]['worktree'])
+        w=Path(worker_slots(self.cfg,a)[worker_slot or a]['worktree'])
         dirty=git(w,'status','--porcelain')
         if dirty:
             if kind in {'review','diagnostic'}: return w  # read only; immutable review still uses git show
@@ -405,17 +556,25 @@ class Engine:
         head=git(w,'rev-parse','HEAD')
         if head!=base:
             p=subprocess.run(['git','merge-base','--is-ancestor',head,base],cwd=w,capture_output=True)
-            if p.returncode==0: git(w,'merge','--ff-only',base)
+            if p.returncode==0:
+                from .validation import _git
+                self._assert_worker_writes_preserved(w,head,base)
+                if not self.claiming_allowed() or git(w,'rev-parse','HEAD')!=head:
+                    raise RuntimeError('Pause or changed worker HEAD forbids fast-forward')
+                _git(w,'merge','--ff-only','--no-autostash','--no-overwrite-ignore',base)
             elif kind=='proof':
-                # Keep all commits, only a conflict-free merge in this dedicated worker tree.
-                raise RuntimeError('Worker branch diverged; diagnostic integration required, no reset')
+                if task.get('candidate_sha'):
+                    raise RuntimeError('Worker diverged from an existing candidate; preserve for diagnosis')
+                self._reuse_worker_history(a,worker_slot or a,w,head,base)
         return w
     def prompt(self,t,kind,a):
         common=('You are an equal core proof engineer, not a subordinate. Obey AGENTS.md, CLAUDE.md and '
                 'docs/GOAL_AND_RULES.md. Work only in this dedicated automatic worktree. Never touch other '
                 'worktrees or desktop sessions, change permissions, push, reset --hard, clean -fd, or use '
                 'paid APIs/account switching. No sorry/admit/axiom/unsafe shortcuts. Ordinary failure is a '
-                'recorded outcome, never proof. Return one final JSON object, no markdown.\n')
+                'recorded outcome, never proof. Do not dump full coord/orchestrator/state.json or kernel receipts; '
+                'parse JSON and select only id/state/owner/paths/SHA/next_step for the relevant task, then '
+                'read any specific bound artifact separately. Return one final JSON object, no markdown.\n')
         if kind=='diagnostic':
             return common+'''Read the failed task and its Git evidence. Do not edit files or change its theorem.
 Return {"outcome":"DIAGNOSED", "reason":"root cause with evidence", "next_step":"bounded repair or independent alternative",
@@ -458,16 +617,21 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
     def launch(self,t,kind,a):
         if not self.claiming_allowed(): return False
         if not self.task_dispatch_allowed(t): return False
-        if self.busy(a) or not self.quota_ok(a): return False
+        if any(j['task']==t['id'] for j in self.state['jobs'].values()): return False
+        slot=self.free_slot(a)
+        if slot is None or not self.quota_ok(a): return False
         if len(self.state['jobs'])>=self.cfg['max_concurrency']: return False
         for j in self.state['jobs'].values():
             other=self.state['tasks'][j['task']]
             if kind=='proof' and j['kind']=='proof' and overlaps(t['allowed_paths'],other['allowed_paths']): return False
-        w=self.prepare_worktree(a,t,kind)
+        w=(self.prepare_worktree(a,t,kind) if slot==a else
+           self.prepare_worktree(a,t,kind,worker_slot=slot))
         if not self.claiming_allowed(): return False
         jobid=t['id']+'-'+kind+'-'+uuid.uuid4().hex[:10]; out=self.runtime/'jobs'/jobid;out.mkdir(parents=True)
         (out/'prompt.txt').write_text(self.prompt(t,kind,a))
-        job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'cwd':str(w),'out':str(out),'created':now(),
+        job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'worker_slot':slot,
+             'worker_branch':worker_slots(self.cfg,a)[slot]['branch'],
+             'cwd':str(w),'out':str(out),'created':now(),
              'candidate_sha':t.get('candidate_sha'),'start_head':git(w,'rev-parse','HEAD'),
              'deadline':time.time()+self.cfg['worker_timeout_seconds']+60}
         if not self.claiming_allowed(): return False
@@ -697,31 +861,40 @@ def run_job(engine,jid):
     from .workers import build_command,run_bounded,capability_probe,worker_environment
     if not ID.fullmatch(jid): raise ValueError('unsafe job id')
     out=engine.runtime/'jobs'/jid;j=json.loads((out/'job.json').read_text())
+    slot=j.get('worker_slot',j['agent'])
+    cfg=slot_config(engine.cfg,j['agent'],slot)
     # Jobs are published atomically before spawn. A Desktop lease, expired job,
     # or already completed transcript cannot be replayed as a CLI invocation.
     active=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
-    if (not active or any(active.get(k)!=j.get(k) for k in
-            ('id','task','agent','kind','cwd','out','candidate_sha','start_head','transport'))
+    without_pid=lambda lease: {k:v for k,v in lease.items() if k!='pid'}
+    if (not active or without_pid(active)!=without_pid(j)
             or j.get('transport','cli')!='cli' or (out/'result.json').exists()
             or j.get('deadline',0)<=time.time()
+            or ('worker_branch' in j and j['worker_branch']!=cfg['agents'][j['agent']]['branch'])
             or Path(j['out']).resolve()!=out.resolve()
-            or Path(j['cwd']).resolve()!=Path(engine.cfg['agents'][j['agent']]['worktree']).resolve()):
+            or Path(j['cwd']).resolve()!=Path(cfg['agents'][j['agent']]['worktree']).resolve()):
         raise ValueError('No live matching CLI lease; Desktop and finished jobs cannot be replayed')
     # A lifetime lock, distinct from scheduler transitions, survives scheduler restarts.
-    with (engine.runtime/(j['agent']+'.lock')).open('a+') as lock:
+    with (engine.runtime/(slot+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         current=json.loads(engine.statepath.read_text()).get('jobs',{}).get(jid)
-        if current!=active or (out/'result.json').exists():
+        # launch records the runner PID after spawning; that bookkeeping field
+        # may legitimately appear between the two reads. All lease identity,
+        # task, path, branch and deadline fields must remain exactly unchanged.
+        if (not current or without_pid(current)!=without_pid(active)
+                or (out/'result.json').exists()):
             raise ValueError('CLI lease completed or changed before lifetime lock')
-        capability=capability_probe(j['agent'],engine.cfg)
+        capability=capability_probe(j['agent'],cfg)
         if not capability.get('available'):
-            atomic(out/'result.json',{'exit_code':1,'classification':'authentication_required',
+            transient=capability.get('reason') in {'cli_help_failed','cli_probe_failed','auth_status_timeout'}
+            atomic(out/'result.json',{'exit_code':1,'classification':
+                                     'local_probe_error' if transient else 'authentication_required',
                                      'error':capability.get('reason'),'capability':capability})
             return
         final=out/'final.json'
-        argv=build_command(j['agent'],engine.cfg,out/'prompt.txt',final,mode=j['kind'])
+        argv=build_command(j['agent'],cfg,out/'prompt.txt',final,mode=j['kind'])
         r=run_bounded(argv,j['cwd'],out,engine.cfg['worker_timeout_seconds'],
-                      env=worker_environment(j['agent'],engine.cfg))
+                      env=worker_environment(j['agent'],cfg))
         r['authentication']=capability
         try:
             raw=final.read_text() if final.exists() else Path(r.get('stdout_path',out/'stdout.log')).read_text()

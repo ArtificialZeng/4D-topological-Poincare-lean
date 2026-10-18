@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "root": "/Users/zeng/Lean4D-worktrees/integration",
+  "agents": {
+    "codex": {
+      "executable": "/Users/zeng/.npm-global/bin/codex",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "max",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex",
+      "branch": "auto/codex",
+      "daily_calls": 48,
+      "probe_timeout_seconds": 20,
+      "env": {
+        "PATH": "/Users/zeng/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    },
+    "claude": {
+      "executable": "/Users/zeng/.npm-global/bin/claude",
+      "model": "opus",
+      "effort": "high",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-claude",
+      "branch": "auto/claude",
+      "transport": "cli",
+      "env": {
+        "HTTP_PROXY": "http://127.0.0.1:7897",
+        "HTTPS_PROXY": "http://127.0.0.1:7897",
+        "http_proxy": "http://127.0.0.1:7897",
+        "https_proxy": "http://127.0.0.1:7897",
+        "ALL_PROXY": "",
+        "all_proxy": ""
+      },
+      "require_explicit_proxy": true,
+      "daily_calls": 5
+    }
+  },
+  "max_concurrency": 4,
+  "worker_timeout_seconds": 420,
+  "validation_timeout_seconds": 900,
+  "max_attempts": 2,
+  "retry_backoff_seconds": 300,
+  "daily_calls_per_worker": 12,
+  "max_retained_gate_worktrees": 32,
+  "minimum_free_disk_bytes": 3221225472,
+  "desktop_notifications": true,
+  "no_api_billing": true,
+  "no_public_push": true,
+  "poll_seconds": 60,
+  "desktop_auto_claims_enabled": false,
+  "codex_slots": [
+    {
+      "id": "codex-2",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
+      "branch": "auto/codex-2"
+    },
+    {
+      "id": "codex-3",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex-3",
+      "branch": "auto/codex-3"
+    }
+  ],
+  "recovery_task_ids": [
+    "CX101-CLOSED-PACKAGE"
+  ]
+}

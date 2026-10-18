@@ -39,6 +39,7 @@ if '--stdin' in sys.argv:
  print('LOAD\tInit\t/fixture/toolchain/Init.olean')
  for m in modules:print('LOAD\t'+m+'\t'+str(objects/(m+'.olean')))
  for m in modules:
+  if b'audit_reader_zero' in (objects/(m+'.olean')).read_bytes():continue
   print('DECL\t'+m+'\t'+m+'.proof\tfalse\tfalse\t[propext]')
   print('DECL\t'+m+'\t_private.'+m+'.0.helper\ttrue\ttrue\t[Classical.choice]')
   print('DECL\t'+m+'\t'+m+'.proof._eq_1\ttrue\tfalse\t[Quot.sound]')
@@ -48,6 +49,8 @@ body=source.read_bytes()
 if b'compile_fail' in body:
  print('error: fixture compilation failed');sys.exit(1)
 output=Path(sys.argv[sys.argv.index('-o')+1])
+if b'fail_duplicate_compile' in body and 'duplicate-objects' in output.parts:
+ print('error: duplicate fixture compilation failed');sys.exit(1)
 output.write_bytes(b'fixture-object:'+body)
 '''
 
@@ -329,11 +332,211 @@ class RepositoryTest(unittest.TestCase):
         union = self.gate(sha=assembled, task=self.task(sha=assembled, base=result["integration_head"]))
         self.assertTrue(self.validate(union, review=review, sha=assembled)["ok"])
 
+    def test_verbatim_prepublished_contract_is_idempotent_but_not_proof(self):
+        path = 'coord/tasks/T.md'
+        local = self.commit({path: b'exact previously published contract\n'}, self.base)
+        candidate = self.commit({path: b'exact previously published contract\n',
+                                'proofs/Proof.lean': b'theorem proof : True := by trivial\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'PASS', result)
+        self.assertEqual(result['already_present_identical_contracts'][0]['path'], path)
+        self.assertTrue(result['requires_union_gate'])
+        self.assertEqual(self.git('rev-parse', 'HEAD').decode().strip(), local)
+        self.assertEqual(self.git('show', result['assembled_sha'] + ':' + path),
+                         self.git('show', candidate + ':' + path))
+
+    def test_changed_prepublished_contract_remains_a_conflict(self):
+        path = 'coord/tasks/T.md'
+        local = self.commit({path: b'another contract\n'}, self.base)
+        candidate = self.commit({path: b'candidate contract\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertEqual(result.get('already_present_identical_contracts'), [])
+
+    def test_identical_added_lean_source_is_not_omitted(self):
+        path = 'proofs/Extra.lean'
+        local = self.commit({path: b'theorem extra : True := True.intro\n'}, self.base)
+        candidate = self.commit({path: b'theorem extra : True := True.intro\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertEqual(result.get('already_present_identical_contracts'), [])
+
     def test_dirty_integration_does_not_get_probed(self):
         (self.repo / "proofs/Proof.lean").write_text("uncommitted integration work")
         result = v.probe_cherry_pick(self.repo, self.candidate, self.base, self.config)
         self.assertEqual(result["status"], "FAIL")
         self.assertIn("dirty", " ".join(result["errors"]))
+
+    def duplicate_audit_task(self, body=b"import Proof\n-- audit_reader_zero\n", second=None,
+                             first_path=None, second_path=None):
+        first_path = first_path or "coord/milestones/CX-TEST/first/AllOwned.lean"
+        second_path = second_path or "coord/milestones/CX-TEST/second/AllOwned.lean"
+        candidate = self.commit({first_path: body, second_path: body if second is None else second}, self.candidate)
+        task = self.task(candidate, sources=["proofs/Proof.lean", first_path, second_path])
+        task["allowed_paths"] = ["proofs/", "coord/milestones/"]
+        review = dict(self.review, candidate_sha=candidate)
+        return candidate, task, review
+
+    def reseal_fixture_receipt(self, receipt):
+        # Test structural checks beyond the outer receipt/artifact hash boundary.
+        value = {k: x for k, x in receipt.items() if k not in ("receipt_path", "receipt_sha256")}
+        path = Path(receipt["receipt_path"])
+        payload = v._json_bytes(value)
+        path.write_bytes(payload)
+        return dict(value, receipt_path=str(path), receipt_sha256=hashlib.sha256(payload).hexdigest())
+
+    def refresh_fixture_artifact(self, receipt, name):
+        path = Path(receipt["receipt_path"]).parent / name
+        next(a for a in receipt["artifacts"] if a["path"] == name)["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def test_existing_noncollision_v1_receipt_still_validates_without_new_fields(self):
+        receipt = self.gate()
+        receipt.pop("source_plan")
+        receipt.pop("zero_owned_audits")
+        self.assertTrue(self.validate(self.reseal_fixture_receipt(receipt))["ok"])
+
+    def test_byte_identical_milestone_audits_both_compile_and_validate(self):
+        candidate, task, review = self.duplicate_audit_task()
+        receipt = self.gate(candidate, task)
+        self.assertEqual(len(receipt["kernel"]["runs"]), 3)
+        self.assertEqual(receipt["axioms"]["modules"], ["Proof", "AllOwned"])
+        self.assertEqual(len(receipt["zero_owned_audits"]), 2)
+        self.assertEqual(len({r["object"] for r in receipt["source_plan"]}), 3)
+        self.assertEqual(len({r["log"] for r in receipt["source_plan"]}), 3)
+        self.assertFalse(any("duplicate-objects" in p for _, p in receipt["actual_loader"]))
+        self.assertEqual(receipt["axioms"]["count"], 3)
+        self.assertTrue(self.validate(receipt, review, candidate, scopes=task["allowed_paths"])["ok"])
+
+    def test_audit_duplicates_reject_nonidentical_or_wrong_task_or_nonmilestone(self):
+        cases = [dict(second=b"import Proof\n-- different bytes audit_reader_zero\n"),
+                 dict(first_path="proofs/AllOwned.lean"),
+                 dict(second_path="coord/milestones/ANOTHER/second/AllOwned.lean")]
+        for kwargs in cases:
+            with self.subTest(kwargs=kwargs):
+                candidate, task, _ = self.duplicate_audit_task(**kwargs)
+                result = v.run_lean_gate(self.repo, candidate, task, self.config)
+                self.assertEqual(result["status"], "FAIL", result)
+                self.assertIn("Duplicate module", " ".join(result["errors"]))
+
+    def test_identical_audits_with_private_or_generated_owners_are_rejected(self):
+        candidate, task, _ = self.duplicate_audit_task(b"private theorem exported_by_accident : True := True.intro\n")
+        result = v.run_lean_gate(self.repo, candidate, task, self.config)
+        self.assertEqual(result["status"], "FAIL", result)
+        self.assertIn("owns declarations", " ".join(result["errors"]))
+
+    def test_second_identical_audit_compile_failure_is_not_skipped(self):
+        candidate, task, _ = self.duplicate_audit_task(b"import Proof\n-- audit_reader_zero fail_duplicate_compile\n")
+        result = v.run_lean_gate(self.repo, candidate, task, self.config)
+        self.assertEqual(result["status"], "FAIL", result)
+        self.assertEqual(len(result["kernel"]["runs"]), 3)
+        self.assertEqual(result["kernel"]["runs"][-1]["exit_code"], 1)
+        self.assertTrue((Path(result["receipt_path"]).parent / "objects/AllOwned.olean").is_file())
+
+    def test_duplicate_copy_object_log_command_and_zero_audit_are_receipt_bound(self):
+        for kind in ["object", "log", "command", "missing_run", "missing_zero", "forged_zero", "zero_fallback", "false_zero_exit", "missing_object"]:
+            with self.subTest(kind=kind):
+                candidate, task, review = self.duplicate_audit_task()
+                receipt = self.gate(candidate, task)
+                run = Path(receipt["receipt_path"]).parent
+                row = receipt["source_plan"][-1]
+                if kind == "object":
+                    (run / row["object"]).write_bytes(b"replacement")
+                elif kind == "log":
+                    receipt["kernel"]["runs"][-1]["log"] = receipt["kernel"]["runs"][-2]["log"]
+                elif kind == "command":
+                    receipt["kernel"]["runs"][-1]["command"] = receipt["kernel"]["runs"][-2]["command"]
+                elif kind == "missing_run":
+                    receipt["kernel"]["runs"].pop()
+                elif kind == "missing_zero":
+                    receipt["zero_owned_audits"].pop()
+                elif kind == "false_zero_exit":
+                    receipt["zero_owned_audits"][-1]["exit_code"] = False
+                elif kind == "zero_fallback":
+                    name = row["zero_audit"] + ".txt"
+                    path = run / name
+                    path.write_text(path.read_text().replace(str(run / row["object"]),
+                                    str(run / receipt["source_plan"][-2]["object"])))
+                    self.refresh_fixture_artifact(receipt, name)
+                elif kind == "missing_object":
+                    receipt["artifacts"] = [a for a in receipt["artifacts"] if a["path"] != row["object"]]
+                else:
+                    name = row["zero_audit"] + ".txt"
+                    with (run / name).open("a") as stream:
+                        stream.write("DECL\tAllOwned\t_private.AllOwned.0.hidden\ttrue\ttrue\t[propext]\n")
+                    self.refresh_fixture_artifact(receipt, name)
+                forged = self.reseal_fixture_receipt(receipt)
+                self.assertFalse(self.validate(forged, review, candidate, scopes=task["allowed_paths"])["ok"])
+
+    def test_duplicate_prefix_cannot_replace_primary_in_mathematical_loader(self):
+        candidate, task, review = self.duplicate_audit_task()
+        receipt = self.gate(candidate, task)
+        run = Path(receipt["receipt_path"]).parent
+        primary, duplicate = receipt["source_plan"][-2:]
+        old, new = str(run / primary["object"]), str(run / duplicate["object"])
+        log = run / "axioms.txt"
+        log.write_text(log.read_text().replace(old, new))
+        receipt["actual_loader"] = [[m, new if p == old else p] for m, p in receipt["actual_loader"]]
+        self.refresh_fixture_artifact(receipt, "axioms.txt")
+        self.assertFalse(self.validate(self.reseal_fixture_receipt(receipt), review, candidate,
+                                       scopes=task["allowed_paths"])["ok"])
+
+    def test_primary_milestone_audit_object_is_not_allowed_to_own_constants(self):
+        # A zero sibling does not excuse declarations from the primary copy.
+        original = v._parse_audit
+        calls = []
+        def primary_nonzero(log, modules, allow_empty=False):
+            rows, loaded = original(log, modules, allow_empty=allow_empty)
+            if allow_empty:
+                calls.append(True)
+                if len(calls) == 1:
+                    rows.append({"module": "AllOwned", "name": "hidden", "internal": True, "private": True, "axioms": []})
+            return rows, loaded
+        candidate, task, _ = self.duplicate_audit_task()
+        try:
+            v._parse_audit = primary_nonzero
+            result = v.run_lean_gate(self.repo, candidate, task, self.config)
+        finally:
+            v._parse_audit = original
+        self.assertEqual(result["status"], "FAIL", result)
+        self.assertIn("owns declarations", " ".join(result["errors"]))
+
+    def test_real_pinned_lean_duplicate_audit_readers_have_zero_owners(self):
+        local_path = ROOT / "coord/LOCAL_ENVIRONMENT.json"
+        if not local_path.is_file():
+            self.skipTest("Pinned environment not present")
+        local = json.loads(local_path.read_text())
+        if not Path(local.get("lean", "")).is_file():
+            self.skipTest("Pinned Lean unavailable")
+        base = self.commit({"coord/LOCAL_ENVIRONMENT.json": json.dumps(local).encode()}, self.base)
+        (self.repo / "coord/LOCAL_ENVIRONMENT.json").write_text(json.dumps(local))
+        reader = (b"import Proof\nimport Lean\nopen Lean Elab Command in\nrun_cmd do\n"
+                  b" let env := (\xe2\x86\x90 getEnv).setExporting false\n"
+                  b" unless env.header.moduleNames.contains `Proof do throwError \"Missing actual proof\"\n")
+        first = "coord/milestones/CX-TEST/first/AllOwned.lean"
+        second = "coord/milestones/CX-TEST/second/AllOwned.lean"
+        candidate = self.commit({"proofs/Proof.lean": b"theorem native_duplicate_smoke : True := True.intro\n",
+                                 first: reader, second: reader}, base)
+        task = self.task(candidate, base, ["proofs/Proof.lean", first, second])
+        task["allowed_paths"] = ["proofs/", "coord/milestones/"]
+        result = self.gate(candidate, task)
+        self.assertEqual(result["axioms"]["count"], 1)
+        self.assertEqual(len(result["zero_owned_audits"]), 2)
+        print("REAL_DUPLICATE_AUDIT_FIXTURE " + json.dumps({
+            "tool_version": result["tool_version"], "source_sha256": result["source_sha256"],
+            "compile_exit_codes": [r["exit_code"] for r in result["kernel"]["runs"]],
+            "native_math_owned": result["axioms"]["count"],
+            "zero_owned_exit_codes": [z["exit_code"] for z in result["zero_owned_audits"]],
+            "zero_owned_modules": [z["module"] for z in result["zero_owned_audits"]],
+            "temporary_fixture_only": True}, sort_keys=True))
+        self.assertEqual([r["exit_code"] for r in result["kernel"]["runs"]], [0, 0, 0])
+        review = dict(self.review, candidate_sha=candidate)
+        self.assertTrue(self.validate(result, review, candidate, base, task["allowed_paths"])["ok"])
 
     def test_python39_syntax(self):
         ast.parse((ROOT / "tools/proof_orchestrator/validation.py").read_text(), feature_version=(3, 9))

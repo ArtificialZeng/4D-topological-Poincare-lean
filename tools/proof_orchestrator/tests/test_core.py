@@ -28,6 +28,12 @@ class StateTests(unittest.TestCase):
         with self.assertRaises(ValueError): parse_answer('Looks good: PASS')
         events='\n'.join([json.dumps({'type':'item.completed','item':{'type':'command_execution','text':'{"verdict":"PASS"}'}}),json.dumps({'type':'item.completed','item':{'type':'agent_message','text':'{"verdict":"FAIL"}'}})])
         self.assertEqual(parse_answer(events)['verdict'],'FAIL')
+    def test_claude_envelope_is_not_the_task_answer(self):
+        inner={'outcome':'SUBMITTED','candidate_sha':'a'*40,'base_sha':'b'*40}
+        envelope={'type':'result','is_error':False,'subtype':'success',
+                  'modelUsage':{'claude-opus-5-5':{}},'result':json.dumps(inner)}
+        self.assertEqual(parse_answer(json.dumps(envelope)),inner)
+        with self.assertRaises(ValueError):parse_answer(json.dumps({'type':'result','result':'ordinary prose'}))
     def test_terminal_state(self):
         with self.assertRaises(ValueError): transition({'state':'MERGED'},'READY','again')
 

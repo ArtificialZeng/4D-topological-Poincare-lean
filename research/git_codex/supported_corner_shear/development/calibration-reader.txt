@@ -1,0 +1,35 @@
+import SupportedCornerShear
+import Lean
+open LashofSupportedCornerShear LashofPolygonalCorner
+
+theorem actual_nonidentity : supportedShear e0 = e0+e1 ∧
+    supportedShear ≠ Homeomorph.refl E4 := by
+  have he : supportedShear e0 = e0+e1 := by
+    simpa using supportedShear_axis 1 (by norm_num) (by norm_num)
+  refine ⟨he,?_⟩
+  intro h
+  have hi := congrArg (fun x : E4 => x 1) he
+  norm_num [h,e0,e1] at hi
+
+theorem actual_far_exterior : supportedShear ((10 : ℝ) • e0) = (10 : ℝ) • e0 ∧
+    supportedShear.symm ((10 : ℝ) • e0) = (10 : ℝ) • e0 := by
+  have hx : (10 : ℝ) • e0 ∉ box := by
+    norm_num [mem_box_iff,e0]
+  exact ⟨supportedShear_fixed_outside hx,supportedShear_symm_fixed_outside hx⟩
+
+theorem actual_whole_incoming : ∀ x : E4, x 0 ≤ 0 →
+    supportedShear x = x ∧ supportedShear.symm x = x := by
+  intro x hx
+  exact ⟨supportedShear_fixed_nonpos hx,supportedShear_symm_fixed_nonpos hx⟩
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for n in #[`actual_nonidentity, `actual_far_exterior, `actual_whole_incoming] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Unsafe calibration {n}"
+  let axs ← collectAxioms n
+  unless axs.all allowed.contains do throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

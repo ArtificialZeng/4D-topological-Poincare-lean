@@ -220,3 +220,7 @@ whole regular slab 的独审 receipt：[proper_flow resume-002](/Users/zeng/.cod
 本快照实际 **861 个 source files = 860 个非 umbrella 源 + 1 个 umbrella**；2426 次 explicit imports、1917 条去重内部直接边、240 个 external direct targets（含 implicit `Init`）。内部无环、无缺失 `Poincare4D` 目标，全部源可从 umbrella 到达。数字仅用于库存覆盖检查；不据此评价完成度或按 declaration 数分配难度。
 
 JSON 没有递归展开外部 Mathlib/reference 的 import 图，也没有声称本次重新检查其对象 loader / axioms。其 accepted receipt 指向既有实际 build 证据；本次仅做 comment-aware header extraction、全源 hash 前后固定与图一致性检查。source inventory digest 为 `3c7947eff21e01131cbda14a36fe88b1006ca9f8e2338d41feb42a39d20f51d5`。原题是否完成须看第1节完整声明的无额外假设证明，而非源码图是否闭合。
+
+## 9. 当前资源分配补充
+
+最新用户指令由 Codex 继续承担主控集成及更多实质证明，实现多个互不冲突的 Codex 模块并行。上文主线是数学接口分工，不再表示 50/50 工作量配额；Claude 的研究设计独立性保留。日常 Claude CLI 使用已实测的 Opus 5.5，Fable 5.1 仅用于关键几何/路线争议及高价值检查，不按时间自动复核。正式成果仍须 Git 提交、精确陈述、实际 kernel/axiom 证据及非作者审查。
