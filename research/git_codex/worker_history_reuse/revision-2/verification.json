@@ -1,0 +1,65 @@
+{
+  "actual_hidden_wip_negative_cases": {
+    "checks": "no native merge call; exact all fixture file bytes/modes plus both HEADs and raw index bytes unchanged",
+    "combinations": "reuse/fast-forward x assume-unchanged/skip-worktree x replace/delete",
+    "count": 8
+  },
+  "additional_new_tests": [
+    "hidden executable mode(core.filemode=false)",
+    "fast-forward ignored write collision",
+    "normal clean fast-forward success"
+  ],
+  "before_fix_fast_forward_probe": {
+    "all_wip_preserved": true,
+    "cases": 4,
+    "meaning": "No fast-forward loss reproduced in this Git version; active guard still required and regression-tested.",
+    "sha256": "c1feaeb107420e287f7b400faf9b386dc3079533b798a921e5dced3600e6350e"
+  },
+  "fixture_scope": "All native Git mutations occur in disposable repositories; synthetic seals are software fixtures, not mathematical proof acceptance.",
+  "historical_integrity_sha256": "8f0dd7dbb3091dd87954d895ca618e0617ba9d983b2a1bca883b81fdfc33e80a",
+  "limitations": [
+    "No independent acceptance or deployment is asserted.",
+    "Scheduler/slot locks and final checks are not an OS transaction against arbitrary external writers.",
+    "Existing unrelated Lean fixture rerun by the suite is old software coverage, not a new mathematical theorem."
+  ],
+  "pass": true,
+  "peer_counterexample": {
+    "path": "research/git_codex/worker_history_reuse_peer/evidence/hidden-index-wip-probe/observations.json",
+    "sha256": "0850168f0d134160469324bbdec41097b26f1290324cebce8531ccad3f12b68a"
+  },
+  "production_diff": {
+    "added": 125,
+    "removed": 4
+  },
+  "python39_ast_parse": true,
+  "role": "author software verification only; independent peer acceptance and deployment separate",
+  "runs": [
+    {
+      "command": "python3 -B -m unittest tests.test_worker_reuse -v",
+      "duration_seconds": 35.151,
+      "exit_code": 0,
+      "log": "research/git_codex/worker_history_reuse/revision-2/author-target-tests.log",
+      "sha256": "8b98a392eda1f685235ee32bef8aaf1204d318a3e588981c409a3e7081a19b26",
+      "tests": 27,
+      "unified_exec_session_id": 6803
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tests -v",
+      "duration_seconds": 131.835,
+      "exit_code": 0,
+      "log": "research/git_codex/worker_history_reuse/revision-2/author-full-tests.log",
+      "sha256": "8874d5744d570d09a9c89b412786268ac0d193d10d41f57ece70f2d91853af41",
+      "tests": 150,
+      "unified_exec_session_id": 61514
+    }
+  ],
+  "schema": "orch-worker-reuse/revision2-author-verification/v1",
+  "source_and_dependency_hashes_unchanged_after_final_suite": true,
+  "source_freeze_sha256": "e8feb037963d91e850c8b78c0983427de6af77d9236bb20d26acf1759977ab86",
+  "sources": {
+    "tests/test_worker_reuse.py": "73c46b5572247fa5678414d5898875be842f6a011140543273e8af4d399222f4",
+    "tools/proof_orchestrator/core.py": "caedf782e201b711c62269cbac83aaec0eca615b098111900560b5fa328d790d"
+  },
+  "superseded_revision_status": "AUTHOR_PASS_SUPERSEDED_BY_REAL_PEER_WIP_BLOCKER; NOT ACCEPTED OR DEPLOYED",
+  "task_performed_no_actual_worker_git_state_config_deployment_or_model_operations": true
+}
