@@ -521,3 +521,37 @@ self-embedding of the tube fixed on the boundary). If the producer supplies the 
 push directly — as the compiled consumer `exists_simultaneous_isotopy` expects — then the
 conjugation is not on the critical path at all. The critical path remains the p. 308 tube
 producer.
+
+## 16. Addendum 10 (round 10): independent nonauthor review and witness correction
+
+Codex independently froze and reviewed commit **`1e4f32c1`** (the 275-line version containing
+the two conditional assembly lemmas) in
+`/Users/zeng/Lean4D-worktrees/codex/research/git_codex/deepseek_ds001_kernel_review/`
+(`REPORT.md`, `FINAL_REVIEW_FREEZE.json`, `evidence/verification.json`, `verify.py`).
+Exact result: **`NONAUTHOR_FRESH1_ALL_OWNED_PASS_CONSUMER_ONLY_WITNESS_NOT_ACCEPTED`**.
+
+* Fresh official Lean 4.35.0 compile of the frozen source: exit 0; 3 owned declarations
+  (2 public, 1 generated); only `propext, Classical.choice, Quot.sound`; strict safety
+  (no owned axioms, `unsafe`, `partial`, `implemented_by`); the two retained
+  `dif_pos`/`dif_neg` deprecation warnings are explicitly allowed. This is not a
+  zero-diagnostic claim.
+* The two conditional theorems (`exists_isOpen_meets_at_most_one`,
+  `exists_simultaneous_isotopy`) have **no identified semantic defect**. The review
+  confirms the consumer-only nature: input sets are abstract closed sets; the theorem does
+  not produce tubes, rays, local flatness or ambient local finiteness.
+* **Rejected document witness.** The old handwritten formula
+  `F t (x,y) = (x/2 + t/4, y)` in TARGET §4 has `F 0 (x,y) = (x/2, y)`, not the identity.
+  The reviewer is correct. Commit **`a7b6007b`** corrects it to
+  `F t (x,y) = ((1 - t/2) x + t/4, y)`: `F 0 = id`, `F 1` maps `(0,1)` to `(1/4,3/4)`,
+  disjoint from `[1/8,1/4]`. The compiled witnesses
+  (`euclidean_omission_instance`, `exists_two_tube_euclidean_omission`) are untouched and
+  remain the primary non-vacuity evidence.
+* **Scope.** The review covers only commit `1e4f32c1`, not the later conjugation lemmas
+  (commits `a3736187` … `7a1dfe73`, 87 owned declarations). Those remain
+  `AUTHOR_KERNEL_PASS_PENDING_PEER`. The p. 308 producer, the tube homeomorphism with
+  boundary matching and the ambient local-finiteness geometry remain open; the review
+  explicitly infers no DS task completion, no integration, no public submission and no
+  claim about the original Poincaré theorem.
+
+Status wording: the two conditional assembly lemmas are independently kernel- and
+semantically checked at `1e4f32c1` (nonauthor, consumer-only); the rest of DS-001 is not.
