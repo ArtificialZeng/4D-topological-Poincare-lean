@@ -2109,6 +2109,69 @@ noncomputable def TubeFamilyData.mapHomeomorph
     rw [show ((homeomorphImageSubtype c (data.T i)) y) = z' from Subtype.ext hyval]
     exact data.hfront i z' hz
 
+/-- **Local finiteness from an exhaustion.**  If the n-th tube avoids the n-th member of a
+compact exhaustion `K` (`K n ⊆ interior (K (n+1))`, covering), then the tube family is
+locally finite: a point in `K N` has the neighbourhood `interior (K (N+1))`, which meets only
+the first `N+1` tubes.  This is the mechanism by which Lashof p. 308's inductive construction
+obtains local finiteness (choose the n-th ray outside `K n`); the remaining geometric input is
+the existence of the tubes themselves. -/
+lemma locallyFinite_of_avoids_exhaustion
+    {M : Type*} [TopologicalSpace M] {T K : ℕ → Set M}
+    (hKcov : ∀ x : M, ∃ n, x ∈ K n)
+    (hKint : ∀ n, K n ⊆ interior (K (n + 1)))
+    (hT : ∀ n, Disjoint (T n) (K n)) :
+    LocallyFinite T := by
+  intro x
+  obtain ⟨N, hxN⟩ := hKcov x
+  refine ⟨interior (K (N + 1)), isOpen_interior.mem_nhds (hKint N hxN), ?_⟩
+  have hmono : ∀ m, K m ⊆ K (m + 1) := fun m => (hKint m).trans interior_subset
+  have hKmono : ∀ {m n : ℕ}, m ≤ n → K m ⊆ K n := by
+    intro m n hmn
+    induction n, hmn using Nat.le_induction with
+    | base => exact subset_rfl
+    | succ k _ ih => exact ih.trans (hmono k)
+  apply Set.Finite.subset (Set.finite_lt_nat (N + 1))
+  intro n hn
+  by_contra hlt
+  have hge : N + 1 ≤ n := Nat.le_of_not_lt hlt
+  obtain ⟨y, hyT, hyU⟩ := hn
+  have hyK : y ∈ K n := hKmono hge (interior_subset hyU)
+  exact (Set.disjoint_left.mp (hT n)) hyT hyK
+
+/-- Adding one more tube preserves local finiteness (the inductive bookkeeping of the p. 308
+construction). -/
+lemma locallyFinite_option_insert
+    {M : Type*} [TopologicalSpace M] {ι : Type*} {f : ι → Set M}
+    (hlf : LocallyFinite f) (s : Set M) :
+    LocallyFinite (fun i : Option ι => match i with | none => s | some j => f j) := by
+  intro x
+  obtain ⟨U, hU, hfin⟩ := hlf x
+  refine ⟨U, hU, ?_⟩
+  have hfin' : ({none} ∪ Option.some '' {i : ι | (f i ∩ U).Nonempty}).Finite :=
+    (hfin.image some).insert none
+  apply Set.Finite.subset hfin'
+  intro i hi
+  cases i with
+  | none => exact Set.mem_union_left _ (Set.mem_singleton none)
+  | some j =>
+    have hj : (f j ∩ U).Nonempty := hi
+    exact Set.mem_union_right _ ⟨j, hj, rfl⟩
+
+/-- Adding one more tube disjoint from all previous ones preserves pairwise disjointness. -/
+lemma pairwiseDisjoint_option_insert
+    {M : Type*} [TopologicalSpace M] {ι : Type*} {f : ι → Set M}
+    (hdisj : ∀ i j, i ≠ j → Disjoint (f i) (f j))
+    {s : Set M} (hs : ∀ i, Disjoint s (f i)) :
+    ∀ i j : Option ι, i ≠ j →
+      Disjoint (match i with | none => s | some k => f k)
+        (match j with | none => s | some k => f k) := by
+  intro i j hij
+  rcases i with _ | i <;> rcases j with _ | j
+  · exact absurd rfl hij
+  · exact hs j
+  · exact (hs i).symm
+  · exact hdisj i j (fun h => hij (congrArg some h))
+
 end Conjugation
 
 end LashofTubeAssembly

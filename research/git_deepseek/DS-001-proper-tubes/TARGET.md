@@ -361,7 +361,11 @@ coordinates and genuine discs). Mathlib already supplies
 `LocallyFinite.finite_nonempty_inter_compact` for the “finitely many tubes meet a compact
 set” step. What remains is the *general* multi-tube p. 308 construction in a 4-manifold. The datum is
 homeomorphism-invariant (`TubeFamilyData.mapHomeomorph`), so a model construction can be
-transported to any homeomorphic ambient space.
+transported to any homeomorphic ambient space. The induction bookkeeping is also formalized:
+`locallyFinite_of_avoids_exhaustion` (choosing the n-th tube outside the n-th exhaustion set
+gives local finiteness) and `locallyFinite_option_insert`/`pairwiseDisjoint_option_insert`
+(adding one tube preserves the invariant). The remaining geometric input is the existence of
+each new tube with its coordinate and matching data.
 
 ## 6. Interface rules for the next implementer
 

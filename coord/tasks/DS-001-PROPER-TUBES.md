@@ -200,3 +200,13 @@ producer-side tool (models can be moved between homeomorphic spaces) and confirm
 invariance of the contract. 179 owned declarations, standard three axioms, receipt
 `.../20261018T103733Z/`. The remaining mathematical input is still the general multi-tube
 p.308 construction in a 4-manifold. New results remain `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## Round 19 update: producer-side inductive bookkeeping
+
+Three lemmas formalize the p.308 inductive mechanism:
+`locallyFinite_of_avoids_exhaustion` (a tube family whose n-th member avoids the n-th set of
+an exhaustion `K n ⊆ interior (K (n+1))` is locally finite),
+`locallyFinite_option_insert` and `pairwiseDisjoint_option_insert` (adding one tube preserves
+local finiteness and pairwise disjointness). 183 owned declarations, standard three axioms,
+receipt `.../20261018T103910Z/`. The remaining geometric input is the existence of each new
+tube with its coordinate and matching data (general position), not the bookkeeping.

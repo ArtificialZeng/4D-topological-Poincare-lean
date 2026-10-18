@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Producer-side bookkeeping for the inductive construction (commit `PLACEHOLDER5`).** Three lemmas
+formalize the mechanism by which Lashof p. 308's induction achieves local finiteness:
+`locallyFinite_of_avoids_exhaustion` (if the n-th tube avoids the n-th member of an exhaustion
+`K n ⊆ interior (K (n+1))` that covers, then the family is locally finite — the point in
+`K N` gets the neighbourhood `interior (K (N+1))`, which meets only the first `N+1` tubes);
+`locallyFinite_option_insert` and `pairwiseDisjoint_option_insert` (adding one more tube
+preserves local finiteness and pairwise disjointness, i.e. the inductive invariant). What
+remains geometric is the *existence* of each new tube with its matching data, not the
+bookkeeping. Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T103910Z/` (183 owned
+declarations, same axiom result).
+
 **Homeomorphism invariance of the tube datum (commit `f94b8bc3`).** `TubeFamilyData.mapHomeomorph`
 transports a tube datum along a homeomorphism `c : M ≃ₜ N`: closedness, pairwise disjointness,
 local finiteness (the non-trivial part), disc containment, the conjugated tube coordinates
