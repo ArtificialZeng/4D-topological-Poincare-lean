@@ -3884,6 +3884,38 @@ theorem FlatChartFamily.toGlobalIsotopy
       Disjoint (range fun x => Ψ (1, x)) (⋃ i, F.toChartFamilyData.D i) :=
   F.toChartFamilyData.toProducer.toGlobalIsotopy
 
+/-- The Euclidean L1 tube as chart-level geometric output (non-vacuity of `FlatChartFamily`,
+inherited from `euclideanChartFamilyData`). -/
+noncomputable def euclideanFlatChartFamily
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    FlatChartFamily E k Unit where
+  U := (euclideanChartFamilyData hn hk p r).U
+  hUopen := (euclideanChartFamilyData hn hk p r).hUopen
+  φ := (euclideanChartFamilyData hn hk p r).φ
+  T := (euclideanChartFamilyData hn hk p r).T
+  hTU := (euclideanChartFamilyData hn hk p r).hTU
+  hTclosed := (euclideanChartFamilyData hn hk p r).hTclosed
+  hT := (euclideanChartFamilyData hn hk p r).hT
+  hcov := (euclideanChartFamilyData hn hk p r).hcov
+  hdisj := (euclideanChartFamilyData hn hk p r).hdisj
+  hUlf := (euclideanChartFamilyData hn hk p r).hUlf
+
+/-- The two-slab family as chart-level geometric output (non-vacuity of `FlatChartFamily` with
+more than one tube, inherited from `twoSlabChartFamilyData`). -/
+noncomputable def twoSlabFlatChartFamily (k : ℕ) :
+    FlatChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Bool where
+  U := (twoSlabChartFamilyData k).U
+  hUopen := (twoSlabChartFamilyData k).hUopen
+  φ := (twoSlabChartFamilyData k).φ
+  T := (twoSlabChartFamilyData k).T
+  hTU := (twoSlabChartFamilyData k).hTU
+  hTclosed := (twoSlabChartFamilyData k).hTclosed
+  hT := (twoSlabChartFamilyData k).hT
+  hcov := (twoSlabChartFamilyData k).hcov
+  hdisj := (twoSlabChartFamilyData k).hdisj
+  hUlf := (twoSlabChartFamilyData k).hUlf
+
 end EuclideanGeometry
 
 end Conjugation
