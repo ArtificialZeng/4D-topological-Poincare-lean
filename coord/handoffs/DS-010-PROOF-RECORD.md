@@ -80,3 +80,18 @@ remain.
 a `Set M` with a `Finite` proof (`A ∪ {a}` in one precompact open cell).  Receipt
 `coord/milestones/DS-010-VARIANT/20261018T163151Z` — 29 owned declarations, standard three axioms.
 The contract's terminal theorem is unchanged; this is an API convenience for consumers.
+
+## Statement-fidelity check (round 17)
+
+The compiled theorem's type is character-for-character the contract's permitted spelling:
+
+```lean
+theorem exists_precompact_open_cell_containing_finite {M : Type*} [MetricSpace M]
+    [ChartedSpace E4 M] [ContractibleSpace M] (a : M) (S : Finset M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧
+      ((S : Set M) ∪ {a}) ⊆ Set.range u ∧ IsCompact (closure (Set.range u))
+```
+
+(the only differences from the contract text are line breaks).  The calibration theorem's source
+`twoE0 := 2 • EuclideanSpace.single 0 1` is the actual vector with coordinate `0` equal to `2` and
+all others `0`, and `twoE0_ne_zero` is proved from that coordinate.
