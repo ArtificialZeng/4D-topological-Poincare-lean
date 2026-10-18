@@ -1,0 +1,49 @@
+import OriginalCenterRayFamily
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let owned : Array Name := #[`RegularRayHomeomorphTransport, `OriginalCenterRayFamily]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let owner := env.header.moduleNames[idx]!
+  if owned.contains owner then
+   let cs := env.header.moduleData[idx]!.constants
+   let mut stored : Array Name := #[]
+   for ci in cs do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected strict own target {owner}: {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected target axioms {owner}: {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+   let mut indexed : Array Name := #[]
+   for (n, _) in env.constants.toList do
+    if let some i := env.getModuleIdxFor? n then
+     if env.header.moduleNames[i.toNat]! == owner then indexed := indexed.push n
+   unless indexed.size == stored.size && stored.all indexed.contains do
+    throwError "Stored/indexed owner mismatch {owner}: {stored.size}/{indexed.size}"
+   liftIO <| IO.println s!"COVERAGE\t{owner}\t{stored.size}\t{indexed.size}"
+   for i in env.header.moduleData[idx]!.imports do
+    liftIO <| IO.println s!"NATIVEIMPORT\t{owner}\t{i.module}\t{i.isMeta}\t{i.isExported}\t{i.importAll}"
+#print OriginalCenterRayFamily.exists_original_regular_family
+#print OriginalCenterRayFamily.exists_original_chart_regular_family
+#print OriginalCenterRayFamily.exists_original_anchored_family
+#print OriginalCenterRayFamily.infinite_original_centers_calibration
+#print axioms OriginalCenterRayFamily.exists_original_regular_family
+#print axioms OriginalCenterRayFamily.exists_original_chart_regular_family
+#print axioms OriginalCenterRayFamily.exists_original_anchored_family
+#print axioms OriginalCenterRayFamily.infinite_original_centers_calibration
+#check LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.translated_model_center_ne_original
+example : ∃ A : LashofTubeAssembly.AnchoredFlatChartFamily OriginalCenterRayFamily.P0 3 (Fin 0),
+    (∀ i, A.p i = (Fin.elim0 i : OriginalCenterRayFamily.P0)) ∧
+    (∀ i j, i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U := by
+ apply OriginalCenterRayFamily.exists_original_anchored_family
+   (id : OriginalCenterRayFamily.E4 → OriginalCenterRayFamily.E4) IsOpenEmbedding.id 1 (by norm_num)
+   (fun i : Fin 0 => Fin.elim0 i)
+ · intro i; exact Fin.elim0 i
+ · exact locallyFinite_of_finite _
+ · intro i; exact Fin.elim0 i

@@ -1,0 +1,105 @@
+fresh-RegularRayHomeomorphTransport 0 0
+fresh-OriginalCenterRayFamily 0 0
+native-own2-all-stored-and-literal-consumers 1 1028434
+Traceback (most recent call last):
+  File "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_center_ray_family_peer/verify.py", line 110, in <module>
+    text=run('native-own2-all-stored-and-literal-consumers',[str(T),'-DautoImplicit=false','-DmaxHeartbeats=20000000','--stdin'],reader.read_bytes())
+  File "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_center_ray_family_peer/verify.py", line 100, in run
+    assert r.returncode==0 and not re.search(r'\berror:|sorryAx|declaration uses .sorry.',text),text[-6000:]
+AssertionError: um.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false)))
+                                  (Mathlib.Tactic.Linarith.sub_neg_of_lt a))))
+                          hfix hfull',
+                        ⟨LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.disjoint_mapHomeomorph_chartDomain r
+                            H.symm hdisj,
+                          LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.locallyFinite_mapHomeomorph_chartDomain
+                            r H.symm hlocal⟩⟩⟩
+theorem OriginalCenterRayFamily.exists_original_chart_regular_family.{u_1, u_2} : ∀ {ι : Type u_1} [Countable ι]
+  {M : Type u_2} [inst : TopologicalSpace M] [T2Space M] (u : OriginalCenterRayFamily.E4 → M)
+  (hu : Topology.IsOpenEmbedding u) (R : ℝ),
+  0 < R →
+    ∀ (q : ι → ↑OriginalCenterRayFamily.P0),
+      Function.Injective q →
+        (LocallyFinite fun i => {q i}) →
+          (∀ (i : ι), ‖↑(q i)‖ < R) →
+            ∃ r,
+              (∀ (i : ι), (r i).center = PunctureClosedMargin.punctureMap u hu (q i)) ∧
+                (∀ (i j : ι), i ≠ j → Disjoint (r i).chartDomain (r j).chartDomain) ∧
+                  LocallyFinite fun i => (r i).chartDomain :=
+fun {ι} [Countable ι] {M} [TopologicalSpace M] [T2Space M] u hu R hR q hinj hLF hbound =>
+  Exists.casesOn (OriginalCenterRayFamily.exists_original_regular_family R hR q hinj hLF hbound) fun r h =>
+    And.casesOn h fun hc right =>
+      And.casesOn right fun hb right =>
+        And.casesOn right fun hd hl =>
+          let s := fun i => PunctureClosedMargin.transportRegularRayChart u hu (3 * R) (r i) fun x => hb i ↑x;
+          have he := fun i => id (Set.range_comp (PunctureClosedMargin.punctureMap u hu) (r i).F);
+          Exists.intro s
+            ⟨fun i =>
+              id
+                (Eq.mpr
+                  (id
+                    (congrArg
+                      (fun _a => PunctureClosedMargin.punctureMap u hu _a = PunctureClosedMargin.punctureMap u hu (q i))
+                      (hc i)))
+                  (Eq.refl (PunctureClosedMargin.punctureMap u hu (q i)))),
+              ⟨fun i j hij =>
+                Eq.mpr (id (congrArg (fun _a => Disjoint _a (s j).chartDomain) (he i)))
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => Disjoint (PunctureClosedMargin.punctureMap u hu '' (r i).chartDomain) _a)
+                        (he j)))
+                    (Eq.mpr (id (congrArg (fun _a => _a) (propext Set.disjoint_left))) fun ⦃a⦄ a_1 =>
+                      Exists.casesOn a_1 fun x h =>
+                        And.casesOn h fun hx right =>
+                          right ▸ fun a =>
+                            Exists.casesOn a fun y h =>
+                              And.casesOn h fun hy hyx =>
+                                Set.disjoint_left.mp (hd i j hij) hx
+                                  ((PunctureClosedMargin.isOpenEmbedding_punctureMap u hu).injective hyx ▸ hy))),
+                have h :=
+                  PunctureClosedMargin.locallyFinite_transfer u hu (3 * R) (fun i => (r i).chartDomain) hl fun i x a =>
+                    Exists.casesOn a fun z h => h ▸ hb i z;
+                Eq.mpr (id (congrArg LocallyFinite (funext fun i => (fun i => he i) i))) h⟩⟩
+theorem OriginalCenterRayFamily.exists_original_anchored_family.{u_1, u_2} : ∀ {ι : Type u_1} [Countable ι]
+  {M : Type u_2} [inst : TopologicalSpace M] [T2Space M] (u : OriginalCenterRayFamily.E4 → M)
+  (hu : Topology.IsOpenEmbedding u) (R : ℝ),
+  0 < R →
+    ∀ (q : ι → ↑OriginalCenterRayFamily.P0),
+      Function.Injective q →
+        (LocallyFinite fun i => {q i}) →
+          (∀ (i : ι), ‖↑(q i)‖ < R) →
+            ∃ A,
+              (∀ (i : ι), A.p i = PunctureClosedMargin.punctureMap u hu (q i)) ∧
+                (∀ (i j : ι), i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U :=
+fun {ι} [Countable ι] {M} [TopologicalSpace M] [T2Space M] u hu R hR q hinj hLF hbound =>
+  Exists.casesOn (OriginalCenterRayFamily.exists_original_chart_regular_family u hu R hR q hinj hLF hbound) fun r h =>
+    And.casesOn h fun hc right =>
+      And.casesOn right fun hd hl =>
+        let F :=
+          { chart := fun i => (r i).toRayTubeChart,
+            hdisj := fun i j hij =>
+              Disjoint.mono (LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.tube_subset_chartDomain (r i))
+                (LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.tube_subset_chartDomain (r j)) (hd i j hij),
+            hlf :=
+              LocallyFinite.subset hl fun i =>
+                LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.tube_subset_chartDomain (r i) };
+        Exists.intro (F.toAnchoredFlatChartFamily hl) ⟨hc, ⟨hd, hl⟩⟩
+theorem OriginalCenterRayFamily.infinite_original_centers_calibration : ∃ A,
+  (∀ (n : ℕ), A.p n = DSTubeModel.qInf n) ∧ (∀ (m n : ℕ), m ≠ n → Disjoint (A.U m) (A.U n)) ∧ LocallyFinite A.U :=
+have h :=
+  OriginalCenterRayFamily.exists_original_anchored_family id Topology.IsOpenEmbedding.id DSTubeModel.bound
+    DSTubeModel.bound_pos DSTubeModel.qInf DSTubeModel.qInf_inj DSTubeModel.qInf_locallyFinite DSTubeModel.qInf_bound;
+h
+'OriginalCenterRayFamily.exists_original_regular_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalCenterRayFamily.exists_original_chart_regular_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OriginalCenterRayFamily.exists_original_anchored_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalCenterRayFamily.infinite_original_centers_calibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart.translated_model_center_ne_original (k : ℕ) :
+  ((LashofTubeAssembly.AnchoredFlatChartFamily.modelRegularRayChart k).mapHomeomorph
+        (Homeomorph.addRight (2, 0))).center ≠
+    (LashofTubeAssembly.AnchoredFlatChartFamily.modelRegularRayChart k).center
+<stdin>:45:66: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.id`
+
