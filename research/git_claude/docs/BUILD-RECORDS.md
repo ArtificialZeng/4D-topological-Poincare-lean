@@ -139,3 +139,13 @@
   standard three axioms. Earlier compiled WIP `ec3a6c09` is superseded.
 - Unresolved: near-homeomorphism on noncompact `Ambient` (localization), threading disks below the root disk,
   Steps 2–3, Theorem 8.1 for α, CH-side identification.
+
+## 2026-10-19 UTC — DesignCompactCore.lean (CL-003-DESIGNCOMPACT)
+
+- `DesignCompactCore.lean` (168 lines, sha256 prefix `92c62ad7daa73b0c`, commit `71ba8030`, record
+  `research/git_claude/shrinking/design-compact-core-build/`): `DesignTree.nearHomeomorphismRel_core`,
+  `DesignTree.exists_homeomorph_core`, `DesignTree.nonempty_homeomorph_core` on the compact core `D.stage e 0` of
+  the actual design quotient; generic `shrinkableRel_restrictPiece`, `nearHomeomorphismRel_restrictPiece`. Author
+  compile and independent audit exit 0, zero warnings, standard three axioms.
+- Unresolved: `IsClosedMap` of the design quotient map (needs a lower bound in the finite collapse statement, root
+  decision), `SupportedIn` and frontier agreement (no obstacle), Casson-handle identification, Theorem 8.1.
