@@ -53,3 +53,22 @@ remain open.
 No human-expert semantic confirmation, no native scheduler seal; the acceptance is the scoped
 cross-engineer + integration kernel acceptance at L2.  My DS-007 sources stay as committed (the
 accepted commits plus the unreviewed extras).
+
+## Provenance verification (round 224)
+
+The two source commits named in the acceptance JSON are in my branch
+(`agent/deepseek`), and the sources at those commits are **byte-identical** to the current files and
+to the hashes in the DS-007 proof record:
+
+| file | SHA256 (prefix) | at commit |
+|---|---|---|
+| `Fixed.lean` | `cf0817a66f7472d6` | `7af09143` |
+| `OneStep.lean` | `a75804b06e29dcb3` | `7af09143` |
+| `TwoStep.lean` | `1558dc2a8018b154` | `7af09143` |
+| `Nonvacuity.lean` | `bbb6c5b5655d9470` | `7af09143` |
+| `TwoTarget.lean` | `6051a131ded35cda` | `09f4a73f` |
+
+`git merge-base --is-ancestor` confirms both commits are ancestors of the current HEAD, and the
+current files hash identically — the accepted proof is exactly the recorded one, and none of the
+**unaccepted extras** (`FiniteN`, `LocallyFiniteComposition`, `CountableAssembly`, `Monotone`,
+`Refined`) altered the accepted files.
