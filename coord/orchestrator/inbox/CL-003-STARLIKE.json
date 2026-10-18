@@ -1,0 +1,59 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-STARLIKE",
+  "owner": "claude",
+  "candidate_sha": "9a59edf565acd7c0f371e4ba4d0f104ed77e0643",
+  "base_sha": "d56af1a393325a2eec1b03de5d72b37af7478852",
+  "contract": {
+    "theorem_statement": "namespace Poincare4D.BingShrinking\n\n/-- Freedman p. 417: `T` is \"star-like\"-equivalent. `Cone Z` is the open cone over the compact metric space\n`Z` (MetricCone.lean); `starLike q = closedStar q = Cone.mk '' {p | p.2 ≤ q p.1}` (StarLike.lean). -/\nstructure StarLikeChart {X : Type*} [TopologicalSpace X] (T : Set X) where\n  Z : Type\n  [metricZ : MetricSpace Z]\n  [compactZ : CompactSpace Z]\n  k : PartialHomeomorph X (Cone Z)\n  isOpen_source : IsOpen k.source\n  isOpen_target : IsOpen k.target\n  q : Z → ℝ\n  usc_q : UpperSemicontinuous q\n  nonneg_q : ∀ z, 0 ≤ q z\n  subset_source : T ⊆ k.source\n  image_eq : k '' T = starLike q\n\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] {π : X → Y} (hπ : Continuous π)\n\n-- FibreLocallyShrinkable, Shrinkable: as in CL-003-NULL / CL-003 (unchanged);\n-- LargeFiberValues, NearHomeomorphism: canonical (Poincare4D.SingularFiltration, Poincare4D.FiniteShrinking).\n\n/-- Freedman, Lemma 7.1 (pp. 418–419), compact form. -/\ntheorem fibreLocallyShrinkable_of_starLikeChart\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite) (y₀ : Y)\n    (c₀ : StarLikeChart (π ⁻¹' {y₀})) : FibreLocallyShrinkable π y₀\n\nvariable [CompactSpace Y]\n\n/-- Freedman, Theorem 7.2 (p. 417), compact constant-ε form. -/\ntheorem shrinkable_of_countableNull_of_starLike\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y}))) : Shrinkable π\n\ntheorem nearHomeomorphism_of_countableNull_of_starLike (hsurj : Function.Surjective π)\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hstar : ∀ y, (π ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (π ⁻¹' {y}))) : NearHomeomorphism π\nend Poincare4D.BingShrinking",
+    "mathematical_source": "Freedman 1982 §7, printed pp. 417-419: definitions of the open cone C(Z), 'star-like' sets with upper semicontinuous radius and 'star-like'-equivalent subsets (p. 417); Theorem 7.2 (p. 417); Lemma 7.1 and its proof for star-like-equivalent elements (pp. 418-419): metric on C(Z) with properties (1)-(3), nested star-like neighbourhoods V_j chosen by upper semicontinuity, balls B_j of radius j/n, the piecewise linear radial homeomorphism g fixed off V_n carrying V_j ∪ B_j onto B_j, the Claim and the diameter estimate. Compact metric spaces, constant ε (as CL-003, CL-003-NULL); the majorant/proper form is CL-003-MAJORANT. The cone is presented as Z × ℝ with heights ≤ 0 collapsed (homeomorphic to Freedman's Z × [0,∞)/Z × 0), with the quotient topology and a compatible metric. Consumers: CL-004 §8 (Theorem 7.2 for null flat 2-cells p. 428; type-II elements of Theorem 8.3 pp. 430-431); Freedman's three-case estimate is replaced by the pointwise bound pl_pair_estimate.",
+    "dependencies": [
+      "CL-003",
+      "CL-003-NULL"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-STARLIKE/",
+      "coord/tasks/CL-003-STARLIKE.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinking.lean",
+        "sha256": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105"
+      },
+      {
+        "path": "research/git_claude/shrinking/MetricCone.lean",
+        "sha256": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLike.lean",
+        "sha256": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823"
+      },
+      {
+        "path": "research/git_claude/shrinking/RadialPL.lean",
+        "sha256": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeChart.lean",
+        "sha256": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeLevels.lean",
+        "sha256": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeShrinking.lean",
+        "sha256": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610"
+      },
+      {
+        "path": "coord/milestones/CL-003-STARLIKE/20261018T071101Z/AllOwned.lean",
+        "sha256": "d17b43267a1370feb2317ae87fb3aa7377394dfba2167b312f73e7beca1dd60a"
+      }
+    ]
+  }
+}
