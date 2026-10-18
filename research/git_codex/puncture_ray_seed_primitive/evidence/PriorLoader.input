@@ -1,0 +1,14 @@
+import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.LocalAtTarget
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
