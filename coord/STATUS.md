@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T03:38:12.945735+00:00
+Updated: 2026-10-18T03:39:00.774026+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -11,7 +11,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | Task | Owner | State | Next step |
 |---|---|---|---|
 | CX-001 | codex | SUBMITTED |  |
-| CL-001 | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-INITIAL-PATCH | codex | BLOCKED |  |
 | PRE-CX001-SEAM | codex | BLOCKED |  |
 | PRE-CX001-TWO-STAGE | codex | BLOCKED |  |
@@ -19,7 +19,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX-101 | codex | BLOCKED |  |
 | CL-002 | claude | BLOCKED |  |
 
-Active jobs: 0. Milestones: 0.
+Active jobs: 0. Milestones: 1.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
