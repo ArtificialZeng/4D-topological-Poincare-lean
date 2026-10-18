@@ -110,7 +110,14 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   `(F.domain ⊓ O)`-bundle's section, so the base map must be composed with the inclusion before
   `Jmap`; (c) the value clause must unfold the **reparametrised** source
   (`((restrict F).reparam forgetTime).map.source`) — the mathematical content of all three is
-  already the proved `Lmap_eq_parameterTotal`.  The remaining work (`rw [hx']` fails because the coordinate occurs in the
+  already the proved `Lmap_eq_parameterTotal`.  Round 211 fixed (b) (the section membership now
+  uses `totalInclusion_section` and `baseInclusion (P := P × I)`) ; after the fixes two residuals
+  remain: (a) the `IsOpen` proof of `S` (a `TopologicalSpace` metavariable in the intersection
+  chain — the fix is to state `S` by `Set.preimage` and use `isOpen_iInter`-free explicit
+  intersections), and (c) the value clause, where after unfolding the reparam's `toFun` with
+  `reparam_apply` the two sides are `F.map.toFun (Lmap …)` and `F.map.toFun (parameterTotal …)`
+  and the rewrite needs the argument coerced to the same `F.domain` total (the error is a type
+  mismatch between the two `FamilyTotal` spellings, not a mathematical one).  The remaining work (`rw [hx']` fails because the coordinate occurs in the
   subtype proof), for which the standard fix is to build the equality by `Subtype.ext` and prove
   the pair equality with the `O`-values substituted **before** the `Subtype` packaging (e.g. via
   `Prod.ext` on the raw pairs and `dif`-free rewriting), not by rewriting inside the packed term;
