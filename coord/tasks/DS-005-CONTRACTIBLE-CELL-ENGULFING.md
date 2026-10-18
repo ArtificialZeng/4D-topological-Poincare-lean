@@ -1,10 +1,10 @@
 # DS-005-CONTRACTIBLE-CELL-ENGULFING
 
-Owner proposed: DeepSeek, after its active DS001 missing-cache build handoff.
-State PROPOSED_DEPENDENCY_BUILD_PENDING, not auto-READY or accepted. Suggested
-new disjoint scope research/git_deepseek/DS-005-contractible-cell-engulfing/;
-original DeepSeek chooses its own implementation. Do not edit frozenDS001.
-Proof SHA null; all compilation/axiom/peer gates NOT_RUN.
+Owner: DeepSeek (assembly and concrete edge); Codex supplies separately reviewed compact core.
+Status: scoped L2 accepted after independent Codex semantic/kernel review and actual
+fresh integration4/all40. Exact proof804ecf4f, concrete9e60041b, peer11aa9a15;
+full provenance in coord/milestones/DS-005-CONTRACTIBLE-CELL-ENGULFING/L2_ACCEPTED.json.
+Native two-owner scheduler seal is separate; original theorem remains incomplete.
 
 ## Exact new result (source-equivalent Lean target)
 
