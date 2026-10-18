@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:56:27.553322+00:00
+Updated: 2026-10-18T11:00:41.660452+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -44,7 +44,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-004-FLATSHRINK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELFACTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-005-STATEMENTS | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
-| CL-003-RELNULL-2 | claude | BLOCKED | Assembled integration kernel gate failed |
+| CL-003-RELNULL-2 | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 | CL-005-STATEMENTS-2 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 | CL-005-INSTANCE | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-STATEMENTS-3 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
