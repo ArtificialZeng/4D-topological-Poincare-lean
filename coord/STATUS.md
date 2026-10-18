@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T11:01:18.973752+00:00
+Updated: 2026-10-18T11:01:53.235068+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -53,7 +53,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-KINKY-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
 | CL-003-LOCALIZE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003-RELSTAR | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-003-RELSTAR | claude | BLOCKED | Verification resource budget reached |
 | CL-003-TWISTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 
 Active jobs: 0. Milestones: 17.
@@ -117,3 +117,4 @@ External reservation CX110-CAP-FREE-BOUNDARY: AWAITING_HANDOFF — Actual correc
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
 - B: CL-005-STATEMENTS-3 — Verified the immutable sources and contract bindings. The transport proof is valid, and the revised K0 hypotheses and oriented-atlas definition address the previous objections. However, I cannot independently accept the unqualified raw-tower target as Freedman's six-stage target: its inherited attachments lack the required framing qualification. This is a source-alignment objection, not a demonstrated counterexample to the revised K0Statement. No files were modified; fresh Lean verification remains with the orchestrator.
+- E: Verification resource budget — ['Resource budget: retained verification worktree limit reached; preserve all evidence']

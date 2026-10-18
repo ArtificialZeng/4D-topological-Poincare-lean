@@ -834501,6 +834501,18 @@
           "to": "BLOCKED",
           "reason": "Peer checked, but prerequisite acceptance still open",
           "at": "2026-10-18T10:26:10.309390+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "PEER_REVIEWED",
+          "reason": "Prerequisite gates closed",
+          "at": "2026-10-18T11:01:31.250251+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Verification resource budget reached",
+          "at": "2026-10-18T11:01:51.284096+00:00"
         }
       ],
       "intake": {
@@ -834547,7 +834559,7 @@
         "inbox_blob": "586006fb32e1d7b3a1745c2796ed0d192748d96e",
         "receipt_key": "15cbc25efa586b96a9f0873b2bb08e62b20123cba8076b5b1b36b8466badabef"
       },
-      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "next_step": "Verification resource budget reached",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "06fc9d3125ed1a7298e87408631d318beaf95f09",
@@ -834561,8 +834573,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T10:26:10.309364+00:00",
-      "auto_unblock": true
+      "updated_at": "2026-10-18T11:01:51.284060+00:00"
     },
     "CL-003-TWISTS": {
       "id": "CL-003-TWISTS",
@@ -873932,6 +873943,15 @@
       "task": "CL-003-RELNULL-2",
       "sha": "d019a75443fff51e80b6e9b105817e427eecd487",
       "level": "L1"
+    },
+    {
+      "at": "2026-10-18T11:01:51.284171+00:00",
+      "kind": "human_escalation",
+      "id": "1d4e5d7f8b93906a",
+      "category": "E",
+      "subject": "Verification resource budget",
+      "detail": "['Resource budget: retained verification worktree limit reached; preserve all evidence']",
+      "status": "OPEN"
     }
   ],
   "milestones": [
@@ -874400,6 +874420,14 @@
       "detail": "Verified the immutable sources and contract bindings. The transport proof is valid, and the revised K0 hypotheses and oriented-atlas definition address the previous objections. However, I cannot independently accept the unqualified raw-tower target as Freedman's six-stage target: its inherited attachments lack the required framing qualification. This is a source-alignment objection, not a demonstrated counterexample to the revised K0Statement. No files were modified; fresh Lean verification remains with the orchestrator.",
       "at": "2026-10-18T09:25:19.295836+00:00",
       "status": "OPEN"
+    },
+    {
+      "id": "1d4e5d7f8b93906a",
+      "category": "E",
+      "subject": "Verification resource budget",
+      "detail": "['Resource budget: retained verification worktree limit reached; preserve all evidence']",
+      "at": "2026-10-18T11:01:51.284171+00:00",
+      "status": "OPEN"
     }
   ],
   "enabled": true,
@@ -874409,7 +874437,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:01:18.507728+00:00",
+  "updated_at": "2026-10-18T11:01:51.623920+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
