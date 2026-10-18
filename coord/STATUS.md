@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:18:55.258913+00:00
+Updated: 2026-10-18T07:24:51.643499+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,7 +10,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003-STARLIKE |
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | CX101-CLOSED-PACKAGE |
@@ -35,9 +35,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX101-CLOSED-PACKAGE | codex | SUBMITTED | Byte-identical repack removes only protected ignore metadata; exact new-SHA reciprocal delta review required |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
-| CL-003-STARLIKE | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-STARLIKE | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 
-Active jobs: 2. Milestones: 8.
+Active jobs: 1. Milestones: 8.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
