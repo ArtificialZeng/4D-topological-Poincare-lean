@@ -1026,3 +1026,22 @@ Verification: official Lean 4.35.0, exit 0; **210** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `b6e9f8dd31b3766884d0b233bd1751b8966f506c9e564bc9ec9f82469f5baecb`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T104956Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 33. Addendum 27 (round 27): orthogonal decomposition homeomorphism
+
+Commit **`566f66f2`** adds `LashofTubeAssembly.orthonormalSplitHomeomorph`: for a unit
+vector `n` in a real inner product space,
+`E ≃ₜ ℝ × (ℝ ∙ n)ᗮ`, given by `x ↦ (⟪n, x⟫, x - ⟪n, x⟫ • n)` with inverse
+`(s, v) ↦ v + s • n`. It is a homeomorphism rather than an isometry because the product
+carries the sup norm; that is all the tube coordinate needs, since only the topology matters.
+This is the first half of the L1 half-space coordinate.
+
+Remaining for L1's coordinate: a homeomorphism `(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` (dimension count plus the
+finite-dimensional linear homeomorphism) and the alignment of
+`{⟪x - p, n⟫ ≤ r}` with the standard half-space model (via the compiled
+`flipLeftHalfSpace`/`shiftRightHalfSpace` once the split is aligned).
+
+Verification: official Lean 4.35.0, exit 0; **219** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `9e8bb99f544dd0a791382017cd1f4f31c1f3123db5cc941c81eea1708211a666`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T105221Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

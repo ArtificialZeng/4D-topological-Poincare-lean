@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Orthogonal decomposition homeomorphism (commit `PLACEHOLDER10`).**  The first half of the L1
+**Orthogonal decomposition homeomorphism (commit `566f66f2`).**  The first half of the L1
 half-space coordinate is compiled: `orthonormalSplitHomeomorph` gives
 `E ≃ₜ ℝ × (ℝ ∙ n)ᗮ` for a unit vector `n`, by `x ↦ (⟪n, x⟫, x - ⟪n, x⟫ • n)` with the inverse
 `(s, v) ↦ v + s • n` (a homeomorphism, not an isometry, because the product carries the sup
