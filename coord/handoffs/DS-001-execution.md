@@ -2823,3 +2823,12 @@ Proof commit `f5651d5f` (source SHA256
 collar-extension interface concrete (the extended tube contains the protected collar).
 Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133012Z/` (334 owned
 declarations, standard three axioms, zero diagnostics).
+
+## 140. Addendum 134 (round 136): locally finite image lemma
+
+Proof commit `b9c13ff2` (source SHA256
+`a8b57ac5472866ab260aac4528615e23c4878f119fd9292690e94e612e0f76de`) adds
+`LocallyFinite.image_homeomorph` (locally finite families push forward under homeomorphisms),
+the tool for the family-level ambient transfer.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133148Z/` (335 owned declarations,
+standard three axioms, zero diagnostics).
