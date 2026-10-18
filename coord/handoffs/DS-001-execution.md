@@ -2397,3 +2397,16 @@ for the geometric gap.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122403Z/` (166 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 11 filed; the teachers' handoff
 `DS-001-TO-TEACHERS-1` was updated with the compiled state and two remaining asks.
+
+## 103. Addendum 97 (round 99): shell local finiteness gives tube closedness
+
+Proof commit **`088d62fd`** (source SHA256 `dfca945a...`) adds
+`tube_closed_of_locallyFinite_shells`: a continuous ambient map from `ℝ × ℝ^k` into a
+Hausdorff space, with compact shells covering the half-space and locally finite images, has a
+closed tube (each shell image is compact hence closed; the locally finite union is closed).
+This is GPT-6's step-3 alternative to properness, with the annular-shell caveat respected.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122611Z/` (167 owned
+declarations, standard three axioms, zero diagnostics).  Handoff 12 filed.
+
+Step 3 now has both routes compiled; step 4's interface/finite assembly is done, with the
+geometric correction map and `RayStraighteningExists` as the open frontier.
