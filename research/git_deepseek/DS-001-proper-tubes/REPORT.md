@@ -577,6 +577,17 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Refined local-finiteness criterion (commit `PLACEHOLDER7`).**  A subtlety in the previous
+exhaustion criterion: a tube starting at a prescribed point `p_i` cannot avoid an exhaustion
+set `K n` that contains `p_i`, so `locallyFinite_of_avoids_exhaustion` is not directly
+applicable.  The source's actual structure is heads plus tails: the prescribed discs are
+locally finite (they lie in a locally finite chart cover), while each tube's tail avoids
+`K n`.  `locallyFinite_of_heads_and_tails` proves that if `T n ⊆ H n ∪ (K n)ᶜ`, the heads `H`
+are locally finite, and `K` is a covering exhaustion, then the tubes are locally finite.  This
+matches Lashof p. 308's construction and does not require the whole tube to avoid `K n`.
+Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T104224Z/` (202 owned declarations, same
+axiom result).
+
 **Datum-level induction (commit `43883c98`).** The p. 308 induction is now formalized at the
 contract level: `TubeFamilyData.empty` is the base case (the empty family over `Empty`), and
 `TubeFamilyData.insert` adds one tube with its own coordinate, disc, interior and collar data,

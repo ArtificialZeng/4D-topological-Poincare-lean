@@ -233,3 +233,13 @@ that the earlier conditional assembly was independently reviewed and that the la
 pushes/conjugation require their own review. Status remains
 `AUTHOR_KERNEL_PASS_PENDING_PEER`; nothing is merged, and the original theorem is not claimed.
 The remaining mathematical gap is the single-tube general-position existence step of p. 308.
+
+## Round 22 update: refined local-finiteness criterion (heads + tails)
+
+Discovered and recorded a subtlety: `locallyFinite_of_avoids_exhaustion` requires the whole
+tube to avoid `K n`, which is impossible for a tube starting at a point of `K n`. The source's
+structure is instead: the prescribed discs form a locally finite head family (from the locally
+finite chart cover), and each tube's tail avoids the exhaustion set.
+`locallyFinite_of_heads_and_tails` proves the corresponding criterion
+(`T n ⊆ H n ∪ (K n)ᶜ`, `H` locally finite, `K` a covering exhaustion ⇒ `T` locally finite).
+202 owned declarations, standard three axioms, receipt `.../20261018T104224Z/`.

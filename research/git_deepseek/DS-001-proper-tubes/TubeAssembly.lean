@@ -2236,6 +2236,43 @@ noncomputable def TubeFamilyData.empty (M : Type*) [TopologicalSpace M] (k : ℕ
   hint := fun i => nomatch i
   hfront := fun i => nomatch i
 
+/-- **Refined local-finiteness criterion matching Lashof p. 308.**  Each tube consists of a
+head `H n` (the prescribed disc) together with a tail avoiding the exhaustion set `K n`;
+if the heads are locally finite and `K` is a covering exhaustion, then the tubes are locally
+finite.  This does not require the whole tube to avoid `K n` (impossible for a tube starting at
+a point of `K n`). -/
+lemma locallyFinite_of_heads_and_tails
+    {M : Type*} [TopologicalSpace M] {T H K : ℕ → Set M}
+    (hT : ∀ n, T n ⊆ H n ∪ (K n)ᶜ)
+    (hheads : LocallyFinite H)
+    (hKcov : ∀ x : M, ∃ n, x ∈ K n)
+    (hKint : ∀ n, K n ⊆ interior (K (n + 1))) :
+    LocallyFinite T := by
+  intro x
+  obtain ⟨V, hVmem, hVfin⟩ := hheads x
+  obtain ⟨N, hxN⟩ := hKcov x
+  refine ⟨V ∩ interior (K (N + 1)), Filter.inter_mem hVmem (isOpen_interior.mem_nhds (hKint N hxN)), ?_⟩
+  have hmono : ∀ m, K m ⊆ K (m + 1) := fun m => (hKint m).trans interior_subset
+  have hKmono : ∀ {m n : ℕ}, m ≤ n → K m ⊆ K n := by
+    intro m n hmn
+    induction n, hmn using Nat.le_induction with
+    | base => exact subset_rfl
+    | succ k _ ih => exact ih.trans (hmono k)
+  have hfin : ({n : ℕ | n < N + 1} ∪ {n : ℕ | (H n ∩ V).Nonempty}).Finite :=
+    (Set.finite_lt_nat (N + 1)).union hVfin
+  apply Set.Finite.subset hfin
+  intro n hn
+  by_contra hmem
+  rw [Set.mem_union, not_or] at hmem
+  obtain ⟨hge, hHM⟩ := hmem
+  have hge' : N + 1 ≤ n := Nat.le_of_not_lt hge
+  obtain ⟨y, hyT, hyV, hyK⟩ := hn
+  have hyKn : y ∈ K n := hKmono hge' (interior_subset hyK)
+  have hy : y ∈ H n ∪ (K n)ᶜ := hT n hyT
+  rcases hy with hyH | hyKc
+  · exact hHM ⟨y, hyH, hyV⟩
+  · exact hyKc hyKn
+
 end Conjugation
 
 end LashofTubeAssembly
