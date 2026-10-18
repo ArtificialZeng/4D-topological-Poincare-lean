@@ -1,0 +1,31 @@
+import CuspInOpenRay
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  if env.header.moduleNames[idx]! == `CuspInOpenRay then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+#check CuspInOpenRay.continuous_width
+#check CuspInOpenRay.width_pos
+#check CuspInOpenRay.cusp_range_subset
+#print CuspInOpenRay.G
+#print CuspInOpenRay.G_properties
+#print axioms CuspInOpenRay.G_properties
+#check CuspInOpenRay.positive_halfspace_calibration
+example (V : Set (ℝ × EuclideanSpace ℝ (Fin 3))) (hV : IsOpen V)
+    (h0 : (0,0) ∉ V) (hray : ∀ t, 3/4 ≤ t → (t,0) ∈ V) :
+    Topology.IsOpenEmbedding (CuspInOpenRay.G V) ∧
+    IsProperMap (fun x : {x : ℝ × EuclideanSpace ℝ (Fin 3) // 0 ≤ x.1} =>
+      CuspInOpenRay.G V x.1) ∧
+    Set.range (CuspInOpenRay.G V) ⊆ V ∧ CuspInOpenRay.G V (1,0) = (1,0) :=
+  CuspInOpenRay.G_properties V hV h0 hray
