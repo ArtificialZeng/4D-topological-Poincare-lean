@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:22:35.497285+00:00
+Updated: 2026-10-18T06:22:36.713316+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -12,7 +12,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CX101-CLOSED-PACKAGE |
-| codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
+| codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | CX102-TARGET-FACTORIZATION |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
 | Task | Owner | State | Next step |
@@ -34,9 +34,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
-| CX102-TARGET-FACTORIZATION | codex | READY | Prove exact target-generic source factorization and fixed finite cover; author check before opposite review. |
+| CX102-TARGET-FACTORIZATION | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 
-Active jobs: 1. Milestones: 7.
+Active jobs: 2. Milestones: 7.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
