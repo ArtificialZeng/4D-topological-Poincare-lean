@@ -1,0 +1,221 @@
+{
+  "proof_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+  "ordered_sources": [
+    {
+      "module": "FlatSourceOpenTransport",
+      "source_path": "research/git_codex/parameter_local_germ/compat/FlatSourceOpenTransport.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "d7949ab4a60ca242c66cbffa4f99d16e476b2d7e90dc3ded49dfecdc19eebea9",
+      "imports": [
+        "Init",
+        "LashofHandleContract",
+        "Mathlib.Topology.Homeomorph.Lemmas"
+      ]
+    },
+    {
+      "module": "FlatCollarGermCompression",
+      "source_path": "research/git_codex/parameter_local_germ/compat/FlatCollarGermCompression.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "627d3b6abc45843502a62f30a2aceed3c0d70a6565cd14295ee589d412148037",
+      "imports": [
+        "Init",
+        "LashofHandleContract",
+        "DifferentialGeometry.Topology.ClosedBall.RadialCompression"
+      ]
+    },
+    {
+      "module": "FlatCollarGermTransport",
+      "source_path": "research/git_codex/parameter_local_germ/compat/FlatCollarGermTransport.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "c37eaa3d98c412df26a54f6aa47a82dde11e4cbb6e8d8709d87436d644f8a8a8",
+      "imports": [
+        "Init",
+        "FlatSourceOpenTransport",
+        "FlatCollarGermCompression"
+      ]
+    },
+    {
+      "module": "OriginalCubicalHandleRestoration",
+      "source_path": "research/git_codex/original_cubical_handle_restoration/OriginalCubicalHandleRestoration.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "bbdb413d750aec89bbb253cd840cf57569baec713a1514c370476836b6f4dc0a",
+      "imports": [
+        "FlatCollarGermTransport"
+      ]
+    },
+    {
+      "module": "CubicalGridIncoming",
+      "source_path": "research/git_codex/cubical_grid_incoming/CubicalGridIncoming.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "28e90b401e94829cc6f69ef7f8217a452956ef5f3fe14eedf498a17747b26b47",
+      "imports": [
+        "Init",
+        "LashofHandleContract"
+      ]
+    },
+    {
+      "module": "GridCellParameterization",
+      "source_path": "research/git_codex/cubical_grid_incoming/GridCellParameterization.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "4d8ba1ad127cf7f72892ec528ba00e0a1f488944e5d43db39b889dbf0f003703",
+      "imports": [
+        "Init",
+        "CubicalGridIncoming"
+      ]
+    },
+    {
+      "module": "SquareIncomingFaces",
+      "source_path": "research/git_codex/cubical_incoming_faces/SquareIncomingFaces.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "27d140cf43963a379257a3df80a8f7ae1c181a92ca418548d7f2693a167450f4",
+      "imports": [
+        "Init",
+        "LashofHandleContract"
+      ]
+    },
+    {
+      "module": "CubicalIncomingFaces",
+      "source_path": "research/git_codex/cubical_incoming_faces/CubicalIncomingFaces.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "e7168c06e20f7ba5cf8cad95438adcc905e10978c64a4418812bcc6c44159995",
+      "imports": [
+        "Init",
+        "SquareIncomingFaces"
+      ]
+    },
+    {
+      "module": "GridProcessing",
+      "source_path": "research/git_codex/finite_grid_handle_assembly/GridProcessing.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "a58cb96a1c63c4ceafe5e6d3c2076992e04142c9d30c854d7952b76ec2c04aae",
+      "imports": [
+        "Init",
+        "GridCellParameterization",
+        "CubicalIncomingFaces"
+      ]
+    },
+    {
+      "module": "CompactModelWindow",
+      "source_path": "research/git_codex/parameter_local_germ/CompactModelWindow.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "9766fd2922ba22d8d6dceadd57740137de546aa39206ec504096cf5fd73b70ca",
+      "imports": [
+        "Init",
+        "SampleCollarRegions"
+      ]
+    },
+    {
+      "module": "ModelWindowSelfCompression",
+      "source_path": "research/git_codex/model_window_self_compression/ModelWindowSelfCompression.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "fb2d6e28d62a50864fc04c8641c003357d52b4c4c70b64c63cbb828d6e1af2e3",
+      "imports": [
+        "Init",
+        "CompactModelWindow",
+        "DifferentialGeometry.Topology.ClosedBall.RadialCompression"
+      ]
+    },
+    {
+      "module": "NormalizedHandleExtension",
+      "source_path": "research/git_codex/normalized_handle_extension/NormalizedHandleExtension.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "eb4b2ad71d3dda85d061ae8673f80d21ab1fd99dcf25ce67031b914ed6934b54",
+      "imports": [
+        "Init",
+        "TwoStageHandleExtension",
+        "RegularFamilyTimePasting"
+      ]
+    },
+    {
+      "module": "FixedFactorizationChartExtension",
+      "source_path": "research/git_codex/model_window_self_compression/FixedFactorizationChartExtension.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "f345e203cca44113a686c384b3ca6163dc038d19239ebf6d32d8c3509eeb9f14",
+      "imports": [
+        "Init",
+        "ModelWindowSelfCompression",
+        "FlatCollarGermTransport",
+        "NormalizedHandleExtension"
+      ]
+    },
+    {
+      "module": "FixedChartIncomingExtension",
+      "source_path": "research/git_codex/fixed_chart_incoming_extension/FixedChartIncomingExtension.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "06d1ff7e43a69f172c51df8f9a87a06aa40a4134e4598781f8056f98b22cb7f8",
+      "imports": [
+        "Init",
+        "CubicalIncomingFaces",
+        "FixedFactorizationChartExtension"
+      ]
+    },
+    {
+      "module": "FiniteFixedFactorizationCover",
+      "source_path": "research/git_codex/finite_fixed_factorization_cover/FiniteFixedFactorizationCover.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "99219bf34b71d4cdd18f591dee0b453c4592d2855873be94dcebacc7fd1a8c59",
+      "imports": [
+        "Init",
+        "LocalRegularAmbientFactorization",
+        "Mathlib.Topology.Compactness.Compact"
+      ]
+    },
+    {
+      "module": "FiniteParameterFamilyPasting",
+      "source_path": "research/git_codex/finite_parameter_family_pasting/FiniteParameterFamilyPasting.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "e3ea3485684fcef8f21e89a05decb59a0674627a27c5bed6c8fa4e044f39cd5a",
+      "imports": [
+        "Init",
+        "ParameterBaseChange",
+        "ClosedCoverLocalHomeomorph",
+        "Mathlib.Data.Fintype.Option"
+      ]
+    },
+    {
+      "module": "GridStage",
+      "source_path": "research/git_codex/finite_grid_handle_assembly/GridStage.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "e319d7bc98b2ba2865b2f7eca1fdefa19280338ad989d009a96e14a660529fac",
+      "imports": [
+        "Init",
+        "GridProcessing",
+        "FixedChartIncomingExtension",
+        "FiniteFixedFactorizationCover",
+        "FiniteParameterFamilyPasting"
+      ]
+    },
+    {
+      "module": "SubordinateCubicalGrid",
+      "source_path": "research/git_codex/subordinate_cubical_grid/SubordinateCubicalGrid.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "905159d75d0f3d248232b42e6662743062eb36d57598be7e691ce9929832e45e",
+      "imports": [
+        "Init",
+        "GridCellParameterization"
+      ]
+    },
+    {
+      "module": "FiniteGridHandleAssembly",
+      "source_path": "research/git_codex/finite_grid_handle_assembly/FiniteGridHandleAssembly.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "6864da03548b27e612f0b4ef70fee48988b6af14484628b1034fec72571b52fb",
+      "imports": [
+        "Init",
+        "GridStage",
+        "SubordinateCubicalGrid"
+      ]
+    },
+    {
+      "module": "OriginalCubicalHandleBinding",
+      "source_path": "research/git_codex/original_cubical_handle_binding/OriginalCubicalHandleBinding.lean",
+      "source_commit": "f5c7d0147843ff96f254c7d3fdadc6db6eedf021",
+      "sha256": "1a41e0964851fa26b3e8c37e84ad1b7a3fff434cfcf52bd9a385b8712a7653ad",
+      "imports": [
+        "OriginalCubicalHandleRestoration",
+        "FiniteGridHandleAssembly"
+      ]
+    }
+  ],
+  "existing_proof_not_new_credit": true
+}
