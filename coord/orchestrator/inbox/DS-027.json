@@ -1,0 +1,59 @@
+{
+ "schema": "proof_submission",
+ "version": 1,
+ "task_id": "DS-027",
+ "owner": "deepseek",
+ "candidate_sha": "4e884092874cd48a24ce5a67eb9ff711917d8f91",
+ "base_sha": "b5eec7249081e487de4133882a63f8ce56ef7b80",
+ "contract": {
+  "theorem_statement": "DS027.ds026_instantiation \u2014 on the original derived cell (C = (derivedNeighborhoodCell R s).space, A = lowerTrace R s) with the actual DS026 isotopy data, the pulled-back FormalRepresentative G : FormalRepresentative (P \u00d7 I) E Q C with G.domain = F.domain, the time-zero agreement UniformlyAgree (G.reparam atZero) F, and the relative agreement UniformlyAgree (restrictRepresentative hAX G) ((restrictRepresentative hAX F).reparam forgetTime); the actual endpoint shell inclusion is retained by the caller.",
+  "mathematical_source": "coord/dispatch/deepseek-formal-isotopy/ (integration 47538cb9), NEXT-CANDIDATE.md",
+  "dependencies": [
+   "DS026 terminal (afdaaf49)",
+   "Codex formal_spatial_germs and natural differential (b185fdd8)"
+  ],
+  "allowed_paths": [
+   "research/git_deepseek/DS-027-formal-source-isotopy/",
+   "coord/handoffs/DS-027-*",
+   "coord/milestones/DS-027-*"
+  ],
+  "sources": [
+   {
+    "path": "research/git_deepseek/DS-027-formal-source-isotopy/Instantiation.lean",
+    "sha256": "02a110e061e82e6427729cbf3b0b3bf53d04e416cd18e00ebee18ff15f2138b6"
+   },
+   {
+    "path": "research/git_deepseek/DS-027-formal-source-isotopy/RelativeAgree.lean",
+    "sha256": "74474a576749cd1aeb8f4818385bb1b34da44b5ec31b92e6e32f6ebfc6241d88"
+   },
+   {
+    "path": "research/git_deepseek/DS-027-formal-source-isotopy/Representative.lean",
+    "sha256": "edae06c888e9120310c880c1f8ca0f768c0775960b94946feaf6e132b5685320"
+   }
+  ],
+  "environment": "coord/handoffs/DS-027-environment.json",
+  "environment_note": "the DS026 modules plus Codex formal_spatial_germs and its integration dependencies on the mainline 4.35 build",
+  "evidence": {
+   "receipts": [
+    "DS-027-PART1 (5)",
+    "DS-027-TOTALMAP (5)",
+    "DS-027-FORMULAS (5)",
+    "DS-027-CORE (6)",
+    "DS-027-ZERO (3)",
+    "DS-027-ZERO2 (1)",
+    "DS-027-ZEROAGREE (2)",
+    "DS-027-GERM0 (1)",
+    "DS-027-OPENREGION (3)",
+    "DS-027-RELATIVE (3)",
+    "DS-027-INSTANTIATION (1)"
+   ],
+   "terminal_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sorries": 0
+  },
+  "notes": "The construction moves BOTH physical tangent coordinates; the common spatial domain is exactly F.domain (the packet's key simplification); no new geometric premise, no reproof of DS025/026 or of the Codex d/SSet laws. No S2, B, DET or Poincare claim."
+ }
+}
