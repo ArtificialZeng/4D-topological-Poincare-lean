@@ -1440,6 +1440,62 @@ theorem positiveShearAtComp_preserves_tube (r : RegularRayChart M k) {c₁ c₂ 
   · rw [Set.image_comp, positiveShearAtComp_image_HalfSpace]
     exact Set.image_eq_range r.F (HalfSpace k)
 
+/-- **A finite sequence of buffered shears**: the transition with `n` bends, composing
+`positiveShearAt k (c j) (v j)` for `j < n`. -/
+def shearSeq (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) :
+    ℕ → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun n => Nat.rec (fun p => p)
+    (fun n rec => fun p => positiveShearAt k (c n) (v n) (rec p)) n
+
+/-- **Closed form of the finite shear sequence**: the first coordinate is unchanged and the
+transverse coordinate is translated by the sum of the active cutoff terms.  This is the
+polygonal axis formula. -/
+theorem shearSeq_apply (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    (shearSeq k c v n p).1 = p.1 ∧
+    (shearSeq k c v n p).2 =
+      p.2 - ∑ j ∈ Finset.range n, (max 0 (p.1 - c j)) • v j := by
+  induction n with
+  | zero => simp [shearSeq]
+  | succ n ih =>
+      have h1 := ih
+      have hstep : shearSeq k c v (n + 1) p =
+          positiveShearAt k (c n) (v n) (shearSeq k c v n p) := rfl
+      rw [hstep]
+      constructor
+      · simp only [positiveShearAt]
+        exact h1.1
+      · simp only [positiveShearAt]
+        rw [h1.1, h1.2, Finset.sum_range_succ]
+        exact sub_sub ..
+
+/-- The finite shear sequence preserves the closed half-space tube. -/
+theorem shearSeq_image_HalfSpace (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) :
+    ∀ n, shearSeq k c v n '' HalfSpace k = HalfSpace k
+  | 0 => by simp [shearSeq]
+  | n + 1 => by
+      have hstep : (fun p => positiveShearAt k (c n) (v n) (shearSeq k c v n p)) ''
+          HalfSpace k =
+          positiveShearAt k (c n) (v n) '' (shearSeq k c v n '' HalfSpace k) :=
+        (Set.image_image (positiveShearAt k (c n) (v n)) (shearSeq k c v n)
+          (HalfSpace k)).symm
+      change (fun p => positiveShearAt k (c n) (v n) (shearSeq k c v n p)) ''
+        HalfSpace k = HalfSpace k
+      rw [hstep, shearSeq_image_HalfSpace k c v n, positiveShearAt_image_HalfSpace]
+
+/-- The finite shear sequence fixes the collar `{x₁ ≤ c 0}` pointwise when the first cutoff is
+minimal. -/
+theorem shearSeq_fixes_collar (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k))
+    (hc : ∀ j, c 0 ≤ c j) (n : ℕ) {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ c 0) :
+    shearSeq k c v n p = p := by
+  have h := shearSeq_apply k c v n p
+  refine Prod.ext h.1 ?_
+  rw [h.2]
+  have hzero : ∀ j ∈ Finset.range n, (max 0 (p.1 - c j)) • v j = 0 := by
+    intro j hj
+    rw [max_eq_left (sub_nonpos.mpr (le_trans hp (hc j))), zero_smul]
+  rw [Finset.sum_eq_zero hzero, sub_zero]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

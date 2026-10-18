@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Finite shear sequence compiled (polygonal axis, any number of bends).**  `shearSeq`
+composes `n` buffered shears; `shearSeq_apply` gives the closed form (first coordinate fixed,
+transverse coordinate shifted by `Σ_j (max 0 (x₁ - c_j)) • v_j` — the polygonal axis formula);
+`shearSeq_image_HalfSpace` preserves the closed half-space; `shearSeq_fixes_collar` fixes the
+collar `{x₁ ≤ c 0}` pointwise when the first cutoff is minimal.  Kernel note: the higher-order
+recursion initially compiled to `shearSeq._unsafe_rec` (rejected by the axiom audit); defining
+the sequence with the safe `Nat.rec` fixes it — a real audit finding, recorded in handoff 22.
+
 **Two-bend (polygonal) transition compiled.**  `positiveShearAtComp` composes two buffered
 shears with ordered cutoffs `c₁ ≤ c₂`: the collar `{x₁ ≤ c₁}` is still fixed pointwise
 (`positiveShearAtComp_fixes_le`), the closed half-space tube is preserved
