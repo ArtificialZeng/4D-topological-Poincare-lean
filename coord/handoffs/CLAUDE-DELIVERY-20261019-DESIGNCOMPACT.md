@@ -20,3 +20,11 @@ current existential statement of `exists_finiteCollapse`. Option A: extend that 
 quotient theorems are re-checked). Option B: leave the ambient extension open. The other two inputs
 (`SupportedIn`, agreement on `frontier C`) have no obstacle. Milestone review of `29d7dd61`, `a9d37700` and
 `71ba8030` requested.
+
+## Addendum — author work after the packet (`19af4a5c`, record `design-core-boundary-build/`)
+
+Residuals 1 and 2 are closed: `supportedIn_core`, `nearHomeomorphismRel_core_frontier`, and `lemma81_root_disk`
+(Lemma 8.1 form: agreement on the root disk and on an open neighbourhood of the frontier, which contains `∂d`).
+`nearHomeomorphism_designQuotMap_of_isClosedMap` reduces the ambient statement to the single explicit hypothesis
+`IsClosedMap π`, which stays open pending the Option A/B decision above. Compile and audit exit 0, zero warnings,
+standard three axioms.

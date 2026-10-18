@@ -149,3 +149,10 @@
   compile and independent audit exit 0, zero warnings, standard three axioms.
 - Unresolved: `IsClosedMap` of the design quotient map (needs a lower bound in the finite collapse statement, root
   decision), `SupportedIn` and frontier agreement (no obstacle), Casson-handle identification, Theorem 8.1.
+
+## 2026-10-19 UTC — DesignCoreBoundary.lean (author work after CL-003-DESIGNCOMPACT)
+
+- `DesignCoreBoundary.lean` (216 lines, sha256 prefix `016bff70185bc52f`, commit `19af4a5c`, record
+  `research/git_claude/shrinking/design-core-boundary-build/`): `lemma81_root_disk`, `nearHomeomorphismRel_core_frontier`,
+  `supportedIn_core`, conditional `nearHomeomorphism_designQuotMap_of_isClosedMap` (explicit `IsClosedMap`
+  hypothesis). Author compile and independent audit exit 0, zero warnings, standard three axioms.
