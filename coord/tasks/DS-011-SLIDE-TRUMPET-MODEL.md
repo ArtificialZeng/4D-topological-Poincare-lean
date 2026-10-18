@@ -285,3 +285,14 @@ Remaining for a full `∃ f : ℝ ≃o ℝ` (identity off `(mm, e)`, strictly in
 
 These are elementary but case-heavy; the interface (`IsRay`, `pl`) is delivered and the rest is the
 next step.  No `sorry` is committed.
+
+## Ramp: right identity (round 50)
+
+`pl_of_e_le`: the ramp is the identity on `[e, ∞)` (16 declarations, receipt
+`DS-011-RAMP3/20261018T170158Z`).  The boundary `x = e` is handled separately (the third piece
+evaluates to `e` there, not the fourth), which is exactly the sort of case the remaining continuity
+proof must also handle.
+
+Remaining for `∃ f : ℝ ≃o ℝ`: continuity at `mm`, `dd`, `e` (the three pieces match under the slope
+conditions), strict monotonicity (positive slopes), and surjectivity (identity outside `[mm, e]` plus
+the intermediate value theorem on the closed interval — the plan is in the previous note).

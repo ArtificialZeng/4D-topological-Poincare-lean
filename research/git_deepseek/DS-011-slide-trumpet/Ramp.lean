@@ -53,4 +53,18 @@ theorem pl_at_dd {mm e dd bb : ℝ} (hmd : mm < dd) :
   field_simp
   ring
 
+
+theorem pl_of_e_le {mm e dd bb x : ℝ} (hmd : mm < dd) (hde : dd < e) (h : e ≤ x) :
+    pl mm e dd bb x = x := by
+  rcases eq_or_lt_of_le h with rfl | hlt
+  · have h1 : ¬ e ≤ mm := by linarith
+    have h2 : ¬ e ≤ dd := by linarith
+    simp only [pl, if_neg h1, if_neg h2, if_pos le_rfl]
+    field_simp
+    ring
+  · have h1 : ¬ x ≤ mm := by linarith
+    have h2 : ¬ x ≤ dd := by linarith
+    have h3 : ¬ x ≤ e := by linarith
+    simp only [pl, if_neg h1, if_neg h2, if_neg h3]
+
 end DSTubeModel
