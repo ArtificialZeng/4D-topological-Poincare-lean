@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Buffered collar shear compiled.**  `positiveShearAt k c v` translates the transverse
+coordinate by `-(max 0 (x₁ - c)) • v`: a homeomorphism of the model that fixes the **entire
+collar `{x₁ ≤ c}` pointwise** (a positive buffer before the bend, exactly the elbow
+condition), preserves the closed half-space tube, and reduces to `positiveShear` at `c = 0`.
+
 **Shear group law compiled.**  `positiveShear_zero` (the zero shear is the identity),
 `positiveShear_comp` (shears compose additively in their vector parameter) and
 `positiveShear_ne_self_of_pos` (a nonzero shear moves every point of the open positive part)

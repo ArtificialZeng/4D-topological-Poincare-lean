@@ -1304,6 +1304,69 @@ theorem positiveShear_ne_self_of_pos (k : ℕ) (v : EuclideanSpace ℝ (Fin k))
     simpa using (sub_eq_self.mp h2)
   exact hv ((smul_eq_zero.mp h3).resolve_left (ne_of_gt hp))
 
+/-- **The buffered positive-part shear**: translate the transverse coordinate by
+`-(max 0 (x₁ - c)) • v`.  It is the identity on the entire collar `{x₁ ≤ c}` (a positive buffer
+before the bend), preserves the closed half-space tube, and is a homeomorphism of the model.
+This is the collar condition of the ambient elbow/transition construction: the collar is fixed
+pointwise **before** the bend, not in an open neighborhood of it. -/
+def positiveShearAt (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun p => (p.1, p.2 - (max 0 (p.1 - c)) • v)
+
+/-- The inverse buffered shear. -/
+def positiveShearAtInv (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun p => (p.1, p.2 + (max 0 (p.1 - c)) • v)
+
+theorem continuous_positiveShearAt (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    Continuous (positiveShearAt k c v) := by
+  apply Continuous.prodMk
+  · exact continuous_fst
+  · exact continuous_snd.sub
+      ((continuous_const.max (continuous_fst.sub continuous_const)).smul continuous_const)
+
+theorem continuous_positiveShearAtInv (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    Continuous (positiveShearAtInv k c v) := by
+  apply Continuous.prodMk
+  · exact continuous_fst
+  · exact continuous_snd.add
+      ((continuous_const.max (continuous_fst.sub continuous_const)).smul continuous_const)
+
+/-- The buffered positive-part shear is a homeomorphism of the ambient model. -/
+noncomputable def positiveShearAtHomeomorph (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) where
+  toFun := positiveShearAt k c v
+  invFun := positiveShearAtInv k c v
+  left_inv := by
+    intro p
+    simp only [positiveShearAt, positiveShearAtInv, Prod.mk.injEq, true_and]
+    rw [sub_add_cancel]
+  right_inv := by
+    intro p
+    simp only [positiveShearAt, positiveShearAtInv, Prod.mk.injEq, true_and]
+    rw [add_sub_cancel_right]
+  continuous_toFun := continuous_positiveShearAt k c v
+  continuous_invFun := continuous_positiveShearAtInv k c v
+
+/-- The buffered shear fixes the entire collar `{x₁ ≤ c}` pointwise. -/
+theorem positiveShearAt_fixes_le (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k))
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ c) :
+    positiveShearAt k c v p = p := by
+  simp only [positiveShearAt, Prod.mk.injEq, true_and]
+  rw [max_eq_left (sub_nonpos.mpr hp), zero_smul, sub_zero]
+
+/-- The buffered shear preserves the closed half-space tube. -/
+theorem positiveShearAt_image_HalfSpace (k : ℕ) (c : ℝ) (v : EuclideanSpace ℝ (Fin k)) :
+    positiveShearAt k c v '' HalfSpace k = HalfSpace k := by
+  ext q
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    simpa [positiveShearAt, HalfSpace] using hp
+  · intro hq
+    refine ⟨positiveShearAtInv k c v q, ?_, ?_⟩
+    · simpa [positiveShearAtInv, HalfSpace] using hq
+    · simp [positiveShearAt, positiveShearAtInv]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
