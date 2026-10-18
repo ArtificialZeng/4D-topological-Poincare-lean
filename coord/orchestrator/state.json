@@ -730311,8 +730311,8 @@
     "CL-005-KINKY": {
       "id": "CL-005-KINKY",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
       "mathematical_source": "Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-STATEMENTS-3 fields) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
       "dependencies": [
@@ -730333,7 +730333,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T09:44:56.120338+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T09:44:56.347085+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "4ff0896e3cb93e6a30a72ca63e2b9085a6c0fd7c79bb9f7368efe7e33cb1d6f4",
         "source_sha256": {
@@ -730354,7 +730367,22 @@
         "inbox_blob": "f6750f9fddc542a5efc36711a329a12ba5b8eb2b",
         "receipt_key": "95381e845656e64e86a5c111dba0c99b358ace6c4626b4cb5cacb2fce83c5980"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "ec2c0fb4a3aba58c87f2871b77f7cadc9383d3d2",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact CL-005-KINKY specification as a concrete nonvacuity result. Immutable contract and source hashes match intake; TowerConsumer is unchanged from dependency candidate 426ae11e. The fibre factorization gives exactly the distinct preimages ±1/2, both interior. The derivative coefficients cannot vanish simultaneously, and the combined derivative has explicit inverse (a,b) ↦ (a/2+b,b−a/2). The constructor supplies every KinkyImmersion field, including boundary injectivity, no triples, transversality and nonempty double points, without additional hypotheses or proof shortcuts. This acceptance does not prove K0 or accept the broader CL-005-STATEMENTS-3 specification, which remains NEEDS_HUMAN and blocks integration. Fresh Lean and transitive axiom/safety verification remain the orchestrator’s separate gate; inherited reference objects were not rebuilt here.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-005-KINKY-review-490e8fd0ac",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T09:44:56.347061+00:00",
+      "auto_unblock": true
     },
     "CL-005-INSTANCE-2": {
       "id": "CL-005-INSTANCE-2",
@@ -730454,21 +730482,6 @@
     }
   },
   "jobs": {
-    "CL-005-KINKY-review-490e8fd0ac": {
-      "id": "CL-005-KINKY-review-490e8fd0ac",
-      "task": "CL-005-KINKY",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-005-KINKY-review-490e8fd0ac",
-      "created": "2026-10-18T09:36:52.433338+00:00",
-      "candidate_sha": "ec2c0fb4a3aba58c87f2871b77f7cadc9383d3d2",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792317472.4751868,
-      "pid": 82127
-    },
     "CL-005-INSTANCE-2-review-d8313bc2ab": {
       "id": "CL-005-INSTANCE-2-review-d8313bc2ab",
       "task": "CL-005-INSTANCE-2",
@@ -732259,6 +732272,12 @@
       "job": "CL-005-KINKY-2-review-7394e9b95c",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T09:44:56.120758+00:00",
+      "kind": "job_completed",
+      "task": "CL-005-KINKY",
+      "job": "CL-005-KINKY-review-490e8fd0ac"
     }
   ],
   "milestones": [
@@ -732667,7 +732686,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T09:43:51.872233+00:00",
+  "updated_at": "2026-10-18T09:44:56.347093+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -733208,7 +733227,8 @@
         "coord/milestones/CL-005-INSTANCE-2/20261018T094008Z/AllOwned.lean": "3b52c2c2fd74b5144ac8c7330b6ccbb33cc7855f"
       },
       "submission_kind": "proof_submission",
-      "proposal_only": false
+      "proposal_only": false,
+      "duplicate_seen": true
     },
     "df367d15afc4078551e86869493eca0a2a0868d1fa34ad21e3e6c1adebe61767": {
       "at": "2026-10-18T09:43:39.125214+00:00",
@@ -733219,7 +733239,8 @@
       "inbox_blob": "c071401dc826a24743177f06e61802d97406ecf1",
       "task_id": "CL-005-K0",
       "status": "REJECTED",
-      "reason": "every changed Lean file must be declared for the gate"
+      "reason": "every changed Lean file must be declared for the gate",
+      "duplicate_seen": true
     },
     "1e0f51db5f5c5202d0cd6983c10176ef0d2ada10f306bc53eab15ab97bbf64b8": {
       "at": "2026-10-18T09:43:40.347041+00:00",
@@ -733244,7 +733265,8 @@
         "coord/milestones/CL-005-KINKY-2/20261018T094017Z/AllOwned.lean": "e24ef44b2fd87611704dc8fbf06af901c876cd48"
       },
       "submission_kind": "proof_submission",
-      "proposal_only": false
+      "proposal_only": false,
+      "duplicate_seen": true
     }
   },
   "external_reservations": {
