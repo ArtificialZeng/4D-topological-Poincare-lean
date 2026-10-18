@@ -1580454,6 +1580454,20 @@
       "candidate": "d5466ecb",
       "issue": "Final helper still assumes isotopy and omits shell endpoint; generic core retained.",
       "successor": "DS-028"
+    },
+    {
+      "at": "2026-10-18T21:51:58.050973+00:00",
+      "kind": "manual_l2_mathematical_milestone",
+      "task": "CX-ACTUAL-POINT-SPAN",
+      "candidate_sha": "e1a5cd132c75ae136bac000f79a80f2458a39a89",
+      "integration_sha": "7c85ec30719faede3c6e5d5b57d18f59cbebfe7f"
+    },
+    {
+      "at": "2026-10-18T21:51:58.050979+00:00",
+      "kind": "bounded_task_actual_delivery",
+      "task": "DS-028",
+      "ack": "ea537a42",
+      "prior_correction": "a6d01709"
     }
   ],
   "milestones": [
@@ -1581245,6 +1581259,41 @@
       },
       "original_theorem_complete": false,
       "integration_source_hash_match": true
+    },
+    {
+      "task": "CX-ACTUAL-POINT-SPAN",
+      "level": "L2",
+      "candidate_sha": "e1a5cd132c75ae136bac000f79a80f2458a39a89",
+      "integration_sha": "7c85ec30719faede3c6e5d5b57d18f59cbebfe7f",
+      "kernel_verified": true,
+      "human_expert_semantic_confirmation": false,
+      "original_theorem_complete": false,
+      "source_freeze": "research/git_codex/formal_point_comparison/SPAN_FREEZE.json",
+      "source_freeze_sha256": "8f95839cb2e4702e8788d533b354cd61def0e6a6bf44988ae1763f03397d0c58",
+      "semantic_reviews": [
+        {
+          "path": "research/git_codex/formal_point_comparison/domain/REVIEW.md",
+          "sha256": "765083d302f3539ee954bdd8105cb1e51a903f591639288bd1a9d81124328e64"
+        },
+        {
+          "path": "research/git_codex/formal_point_comparison/contraction/ROOT-REVIEW.md",
+          "sha256": "26a7365fef254a0ef903ee8d64be856e42246dea64d06eb482ff6ab14164e54e"
+        },
+        {
+          "path": "research/git_codex/formal_point_comparison/PEER-REVIEW.md",
+          "sha256": "5b50e195c0f9181b7c08fb8f6f7e037aff0ce885c5e94674acabd36e3a575958"
+        }
+      ],
+      "proved_scope": "For arbitrary original compact-parameter formal point germ F, produce actual regular germ g and two actual formal paths with starts F and d(g) and common whole-germ endpoint.",
+      "open": [
+        "path concatenation (DS028 in progress)",
+        "canonical inverse/descent/naturality",
+        "simplicial homotopy equivalence",
+        "full cell/trace comparison",
+        "S2 or Poincare"
+      ],
+      "evidence_scope": "Reused new-source official435 executions plus scoped nonauthor semantic reviews; not an old-library rebuild.",
+      "at": "2026-10-18T21:51:58.050047+00:00"
     }
   ],
   "human_reports": [
@@ -1581324,7 +1581373,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-18T21:45:00.804587+00:00",
+  "updated_at": "2026-10-18T21:51:58.051303+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1585115,8 +1585164,8 @@
       "id": "DS-027",
       "owner": "deepseek",
       "transport": "desktop-existing-git-packet",
-      "state": "IN_PROGRESS",
-      "status": "AWAITING_HANDOFF",
+      "state": "SUBMITTED",
+      "status": "HANDED_OFF",
       "task_ids": [
         "DS-027"
       ],
@@ -1585133,14 +1585182,15 @@
       "worker_started_by_root": false,
       "packet_commit": "47538cb98dde98705ad6b40d8d4949dbe2db29f3",
       "packet": "coord/dispatch/deepseek-formal-isotopy/BRIEF.md",
-      "next_step": "One original-input DS026 invocation and shell-retaining conclusion remains; FINAL-CONSUMER.md. Core BMR/relative result preserved.",
+      "next_step": "Author original-input correction received; one scoped assembled milestone review pending, no blocking DS028.",
       "at": "2026-10-18T21:20:55.862228+00:00",
       "delivery_observed": true,
       "delivery_mechanism": "Authorized existing DeepSeek Harness native macOS accessibility: queued task-pointer message, then Steer queued message; queue removal observed.",
       "updated_at": "2026-10-18T21:40:13.328036+00:00",
       "author_ack_commit": "4f9044ad",
-      "last_observed_commit": "d5466ecb",
-      "current_observation": "Actual BMR and zero-time UniformlyAgree/germ equality author progress; relative agreement and DS026 specialization remain."
+      "last_observed_commit": "432932ab",
+      "current_observation": "Actual BMR and zero-time UniformlyAgree/germ equality author progress; relative agreement and DS026 specialization remain.",
+      "final_consumer_proof_commit": "a6d01709"
     },
     "CL-003-WHDEFINING": {
       "id": "CL-003-WHDEFINING",
@@ -1585183,7 +1585233,7 @@
       "id": "DS-028",
       "owner": "deepseek",
       "transport": "desktop-existing-git-packet",
-      "state": "BLOCKED",
+      "state": "IN_PROGRESS",
       "status": "AWAITING_HANDOFF",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
       "branch": "agent/deepseek",
@@ -1585195,8 +1585245,13 @@
       "development_dependency": "DS027 original-input final consumer author compile, not peer acceptance",
       "spec_approved": true,
       "proof_accepted": false,
-      "author_ack_received": false,
-      "worker_started_by_root": false
+      "author_ack_received": true,
+      "worker_started_by_root": false,
+      "author_ack_commit": "ea537a42",
+      "last_observed_commit": "69b5abd2",
+      "delivery_observed": true,
+      "delivery_mechanism": "Authorized DeepSeek Harness native task pointer queued then steered, queue removal observed; subsequent Git ACK received.",
+      "next_step": "Actual formal homotopy concatenation; no repeated estate or unrelated review."
     },
     "CX-ACTUAL-POINT-COMPARISON": {
       "owner": "codex",
@@ -1585209,7 +1585264,8 @@
       ],
       "obligation_key": "s2.actual-point-germ.formal-regular-path",
       "proof_accepted": false,
-      "next_step": "Root common-domain/assembly; corridor_peer ambient contraction; supported_avoidance actual local inverse; DS028 supplies generic concatenation."
+      "next_step": "Contraction quotient descent and local-inverse uniqueness in Codex; DS028 generic concatenation; then naturality/simplicial homotopy.",
+      "last_milestone": "7c85ec30719faede3c6e5d5b57d18f59cbebfe7f"
     }
   },
   "recovery": {
@@ -1585286,6 +1585342,12 @@
       "integration_sha": "8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe",
       "receipt": "coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json",
       "differential_homotopy_equivalence": false
+    },
+    "s2.actual-point-germ.comparison-span": {
+      "status": "MERGED",
+      "candidate_sha": "e1a5cd132c75ae136bac000f79a80f2458a39a89",
+      "integration_sha": "7c85ec30719faede3c6e5d5b57d18f59cbebfe7f",
+      "receipt": "coord/milestones/CX-ACTUAL-POINT-SPAN/L2_ACCEPTED.json"
     }
   },
   "dispatch_context_policy": {
