@@ -36,6 +36,10 @@ images in the final interior; support = the union of supports.  ℕ and `Fin n` 
 
 **4. Monotonicity** (`Monotone.lean`): a move supported away from the old interior preserves it.
 
+**5. Pipeline** (`Pipeline.lean`): the accepted two-step followed by the DS-001 p.309 consumer — the
+grown chart's ray (with its range as corridor) has the global isotopy with the p.309 properties.
+One declaration, receipt `DS-007-PIPELINE/20261018T150453Z`.
+
 ## Non-vacuity
 
 `FiniteNNonvac.lean`: for every `n ≥ 1`, the concrete edges `stageEdge e k`

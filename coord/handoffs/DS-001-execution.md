@@ -3722,3 +3722,12 @@ the integration kernel gate.  Recorded in my review file.  No new claim.
 Printed the compiled statements and compared them to the DS-008 task file's written versions —
 they match (finite-n, non-vacuity, supportHomeomorph).  Recorded in `DS-008-PROOF-RECORD.md`.
 No claim.
+
+## 241. Addendum 235 (round 235): §5 pipeline link compiled
+
+`Pipeline.lean` (`retained_growth_p309`, 1 owned declaration, receipt
+`DS-007-PIPELINE/20261018T150453Z`, standard three axioms): the accepted DS-007 two-step followed
+by the DS-001 p.309 consumer — the grown chart's family has the global isotopy.  Added to the
+DS-008 proposed scope (now six files, 28 declarations with the scope receipt re-run) and recorded
+in its proof record.  The P309 boundary (producer's discs vs original discs) is explicitly
+unchanged.  No claim.

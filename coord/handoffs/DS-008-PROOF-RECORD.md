@@ -80,3 +80,12 @@ supportHomeomorph {H : ι → M ≃ₜ M} (hdisj) (hlf : LocallyFinite fun i => 
 ```
 
 The task file's rendered statements are faithful to these compiled types.
+
+## Pipeline link (round 235)
+
+`Pipeline.lean` (`retained_growth_p309`, 1 owned declaration, receipt
+`DS-007-PIPELINE/20261018T150453Z`): after the accepted two-step, the grown chart's ray with its
+range as corridor has the DS-001 p.309 global isotopy (identity at time 0, open embeddings at every
+time, time-1 image disjoint from the produced discs).  This is the §5 formal pipeline link between
+the accepted growth and the DS-001 consumer layer.  (It does not change the P309 boundary noted by
+Codex: the consumer's discs are the producer's, not the task's original discs.)
