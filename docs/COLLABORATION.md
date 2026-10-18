@@ -36,3 +36,13 @@ Both engineers may challenge a route with source/Lean evidence and propose a dif
 ## Autonomous scheduler supplement (2026-10-18)
 
 The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
+
+## Bounded proof dispatch supplement
+
+The latest user authorizes Codex to coordinate DeepSeek/Codex/Claude allocation
+by actual discharged proof obligations. Follow [BOUNDED_PROOF_DISPATCH.md](BOUNDED_PROOF_DISPATCH.md): reassess after three guided exchanges without
+substantive progress, normally transfer then, and never exceed five unchanged
+rounds without a justified new route. Preserve drafts and joint attribution,
+independent review and exact task scopes. Active Desktop work is not forcibly
+stopped or overwritten. Claude keeps independent design authority and its
+current hard proof responsibilities; no duplicate assignments or GUI control.
