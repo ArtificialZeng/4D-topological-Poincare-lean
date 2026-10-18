@@ -1,0 +1,10 @@
+import AnchoredTubeGeometry
+import PunctureRaySeedPrimitive
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.LocallyFinite
+import Mathlib.Topology.Maps.Proper.Basic
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"

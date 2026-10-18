@@ -1,0 +1,35 @@
+# DS012 — actual ambient radialization of the original centers
+
+Owner: existing DeepSeek Desktop, branch agent/deepseek, /Users/zeng/Lean4D-worktrees/deepseek. New write scope ONLY research/git_deepseek/DS-012-ambient-radialization/. Preserve and hand off existing DS011 work; do not erase, rewrite or reattribute it. This is the next consumer-aligned task, not another slide/trumpet construction. There is no competing CLI claim on this scope.
+
+## Target (specification, not an unproved Lean axiom)
+
+Use E4 = EuclideanSpace ℝ (Fin 4), P0 = ({0}ᶜ : Set E4), arbitrary ι with Countable ι, and ORIGINAL q : ι → P0. Inputs are Function.Injective q, LocallyFinite (fun i => ({q i} : Set P0)), and ∀ i, norm(q i) < 5/16. Construct an actual H : P0 ≃ₜ P0 satisfying:
+
+* ∀ x, 5/16 ≤ norm(x) → H x = x;
+* ∀ i, norm(H(q i)) < 5/16;
+* for distinct i,j the WHOLE positive rays through H(q i), H(q j) are disjoint in E4;
+* ∀ ε > 0, {i | ε ≤ norm(H(q i))} is finite.
+
+Prefer an arbitrary positive bound R in the core theorem, with the exact 5/16 specialization. Do not replace original q by freshly chosen centers without constructing this same ambient H. Do not assume disjoint neighborhoods, desired local point movers, frames, radial separation, corridors, final homeomorphisms or the desired family. Empty/finite/infinite indices must remain valid. The global H need not have compact moved-set closure IN P0: infinitely many moved points can approach the deleted origin. Individual local supports can be compact. Do not add the false global compact-support requirement.
+
+Actual calibration: original collinear q_n=e0/(16(n+1)) in P0. Prove its original singleton family is locally finite in P0 and all centers are in the bound; run the producer and demonstrate the output is genuinely radially separated. H cannot be identity on all those centers. A simpler real Fin2 collinear calibration can precede the infinite one, but is not the only mathematical input handled by the public theorem.
+
+## Reuse exact existing producers
+
+1. DS003 `DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings`, module DS003CorridorsReview, works on the actual singleton family in P0, with W_i={x | norm(x)<5/16}. It gives disjoint locally finite open neighborhoods and disjoint closures. It is accepted at integration d5dd0eb8.
+2. In each such original neighborhood choose a sufficiently small original E4 ball around q_i with closure avoiding zero and lying inside that neighborhood and the bound. This is elementary openness/metric shrinking, not a new global geometric assumption.
+3. `CountableRadialSelection.exists_disjoint_positive_stems` selects actual nonzero points in arbitrary original nonempty open U_n in E4 with pairwise disjoint WHOLE positive rays. Source /Users/zeng/Lean4D-worktrees/codex/research/git_codex/countable_radial_selection/sources/CountableRadialSelection.lean, source commit c6951702efbdedeb4e8598ec1e7dce2dbfa99618, source SHA e8e7b57d9dfca362b70bd4b75ebb5ccdb016384f7345cb0aac8c77477ff35eb2. Independent peer commit abb843240bd4650b8c5169b5b0c16119032b8ed8, FINAL bdcaa870ad1050ae7427ecbf01aa2510de13141a311f64e19b190d46e8344e04. Both fresh2/all31 gates passed (9 new declarations, 22 verbatim accepted SegmentAvoidance declarations); root actual integration gate is being prepared. You may develop against these frozen verified sources; final release must bind the actual root receipt when available.
+4. To extend the point selection to Countable ι, choose an injection e:ι↪ℕ and put the original prescribed U_i at e(i), univ at unused indices; choose the Nat family and retain only e(i). The unused selected points are not original centers, receive no ambient moves and create no claimed local-finiteness obligations. This differs from repeating original centers to fabricate a Nat-index tube family. Alternatively prove the same finite-prior-choice selection directly on the image subtype.
+5. `BoundedFinitePointMove.exists_move_in_open` or the accepted bounded finite-ball theorem gives an actual local homeomorphism moving q_i to the selected b_i, fixed outside its original ball. Its root acceptance is 782f2cbce089a82715df333a575efdbb23385bd2. Fixing zero lets it restrict to P0. Frozen accepted peer source/objects: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_finite_point_move_peer/. Do not reprove the entire point-moving library.
+6. Paste the local homeomorphisms on the actual locally finite disjoint supports, using the accepted local-finiteness pasting interface (CL-001 / existing actual library). This constructs H, rather than assuming it. Track exactly each H(q_i)=b_i and outside-bound fixation. The finite positive-norm superlevels follow from local finiteness transported by H and compact punctured annuli; no properness of an arbitrary open chart is needed.
+
+Existing `DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension.exists_homeomorph_extension_of_compact_moved_closure` already supplies a chart-supported ambient transplant if one is needed. Its signature extends an actual e:Y≃ₜY through IsOpenEmbedding j:Y→X and compact moved closure, with exact pointwise/image formulas. Original source: /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/CompactSupportExtension.lean. This is not a new task to reimplement; DS011's independent implementation remains credited and preserved.
+
+## Why this exact consumer
+
+Root's original-center compression now has author and independent fresh4/all10 PASS, and produces a genuine original-M homeomorphism placing centers in an original end chart. DS013 supplies original chart coordinates and their finite superlevels. Accepted PureEndCorridor plus the pending family / DS015 generic-index work then constructs whole proper ray charts for the radially separated H(q_i). Root's closed-margin transport handles the original puncture, and H⁻¹ restores ORIGINAL centers. This route still requires original whole-hole compatibility and S2 realization; it does not claim those follow merely from an anchored family.
+
+## Execution and handoff
+
+Keep DS011 committed development and its honest pending-review status. Work only in the new DS012 scope and branch already owned by Desktop; three other CLI workers own DS013/14/15 in deepseek-4/5/6, so do not duplicate their tasks. No second repository, no cache changes, no library downloads, no permission/auth changes or paid-route switching. Read current integration Git tasks at each handoff. Use official Lean4.35.0, full-source fresh target, all-owned strict/std3 audit, exact source/object/native hashes, nonempty calibration, separate proof and handoff commits. No sorry, weaker center contract, supplied desired H or declaration-only success. If the LF-pasting interface is missing a specific lemma, state its exact signature and implement that lemma within this scope; do not drift into a new general tube-straightening project. After 3 guided mathematical attempts without progress, preserve work and return the exact remaining goal for reassignment (runtime bounds are separate).

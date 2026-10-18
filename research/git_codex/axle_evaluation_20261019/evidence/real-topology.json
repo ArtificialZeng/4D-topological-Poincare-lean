@@ -1,0 +1,44 @@
+{
+  "operation": "check",
+  "elapsed_seconds": 3.2478883750154637,
+  "authentication": "anonymous/no key",
+  "response": {
+    "okay": true,
+    "content": "import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\nset_option autoImplicit false\nopen Set Topology\n\n/-- A closed embedding preserves locally finite families of arbitrary sets. -/\ntheorem locallyFinite_image_closedEmbedding {X Y ι : Type*}\n    [TopologicalSpace X] [TopologicalSpace Y] {g : X → Y}\n    (hg : IsClosedEmbedding g) (A : ι → Set X) (hA : LocallyFinite A) :\n    LocallyFinite (fun i => g '' A i) := by\n  intro y\n  by_cases hy : y ∈ range g\n  · obtain ⟨x, rfl⟩ := hy\n    obtain ⟨U, hxU, hfin⟩ := hA x\n    obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.mp hxU\n    refine ⟨(g '' Vᶜ)ᶜ, (hg.isClosedMap _ hV.isClosed_compl).isOpen_compl.mem_nhds ?_,\n      hfin.subset ?_⟩\n    · rintro ⟨z, hz, hzx⟩\n      exact hz (hg.injective hzx ▸ hxV)\n    · rintro i ⟨z, ⟨x', hxA, rfl⟩, hz⟩\n      refine ⟨x', hxA, hVU ?_⟩\n      by_contra h\n      exact hz ⟨x', h, rfl⟩\n  · refine ⟨(range g)ᶜ, hg.isClosed_range.isOpen_compl.mem_nhds hy, ?_⟩\n    apply Set.finite_empty.subset\n    rintro i ⟨z, ⟨x, hx, rfl⟩, hz⟩\n    exact (hz (mem_range_self x)).elim\n\n#print axioms locallyFinite_image_closedEmbedding\n\n",
+    "lean_messages": {
+      "errors": [],
+      "warnings": [],
+      "infos": [
+        "-:29:0-29:6: info: 'locallyFinite_image_closedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ]
+    },
+    "tool_messages": {
+      "errors": [],
+      "warnings": [
+        "Note: you are not using the default header. Expected 'import Mathlib\n', got 'import Mathlib.Topology.LocallyFinite\nimport Mathlib.Tactic\n'. You may experience significant slowdowns. We encourage you to use the cached default header if possible, which will significantly speed up execution. Please enable `ignoreImports` to automatically override imports with the default header."
+      ],
+      "infos": []
+    },
+    "failed_declarations": [],
+    "timings": {
+      "parse_ms": 2730,
+      "total_ms": 2731
+    },
+    "info": {
+      "request_id": "30f13b80-f911-4b65-b87a-ed6d4b58a88c",
+      "environment": "lean-4.35.0",
+      "total_request_time_ms": 2920,
+      "queue_time_ms": 0,
+      "execution_time_ms": 2920,
+      "cached_response": false,
+      "_executor_commit_sha": "a1c7cfcab0a878791ac3fbae13ec37d0bc73c4e2",
+      "_executor_docker_image_id": "sha256:c92973993b3292a8095e1245ef33dc02542d78584fb4a2fa2cccfaad563ae10b",
+      "_executor_artifact_sha256": "4c042e7e98a6477fdad79b73c34bcfbd1ac20b99024bcc53d358fa882749523a",
+      "environment_wait_time_us": 8,
+      "environment_total_time_us": 2918443,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

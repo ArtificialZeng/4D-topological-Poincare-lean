@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T16:52:06.730857+00:00
+Updated: 2026-10-18T19:02:29.373463+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -74,6 +74,8 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-RELUNCLASP | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-ASSEMBLY81 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-LEVELCRIT | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 31.
 
@@ -159,8 +161,20 @@ External reservation CX-PUNCTURE-CENTERED-TUBE: MERGED — Original-q singleton 
 External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
 External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
 External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
-External reservation CX-ORIGINAL-CENTER-COMPRESSION: IN_PROGRESS — Actual original locallyfinite centers into chosen nonemptyopenend with finite exceptions. Fresh target selection independent; finalproducer waits actualDS010+boundedmover and semantic/kernel checks.
+External reservation CX-ORIGINAL-CENTER-COMPRESSION: MERGED — Original metric contractible E4-manifold M, injective LF original centers f, nonempty open E, finite actual bad indices produce actual H on original M, compact whole moved closure, all centers in same E and every good center fixed. No fitted u/mover input; not isotopy, whole-hole/tube or S2.
 External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
+External reservation DS-013-END-CENTER-CONTROL: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-014-PUNCTURED-FAMILY-REVIEW: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-015-GENERIC-PUNCTURED-FAMILY: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
+External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
+External reservation CX-PUNCTURE-CLOSED-MARGIN: MERGED — Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2.
+External reservation DS-016-PUSHOFF-CONJUGATION: PEER_REVIEWED — 
+External reservation DS-017-RAY-TRANSPORT-REVIEW: SUBMITTED — 
+External reservation DS-018-ORIGINAL-CHART-COMPRESSION: PEER_REVIEWED — 
+External reservation DS-019-END-NORMALIZATION: SUBMITTED — 
+External reservation DS-020-POINT-END-AND-COUNTABILITY: SUBMITTED — 
+External reservation DS-021-WHOLE-HOLE-REVIEW: SUBMITTED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

@@ -1,0 +1,49 @@
+import OriginalCenterCompression
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`FreshCoordinateTargets, `PrecompactChartCenters, `ChartCenterCompression, `OriginalCenterCompression]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let m := env.header.moduleNames[idx]!
+  if targets.contains m then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{m}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if targets.contains env.header.moduleNames[i.toNat]! then indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Native declaration coverage mismatch"
+ liftIO <| IO.println s!"COVERAGE\t{stored.size}\t{indexed.size}"
+#check @OriginalCenterCompression.exists_original_center_compression
+#check OriginalCenterCompression.zero_and_positive_center_calibration
+#print axioms OriginalCenterCompression.exists_original_center_compression
+#print axioms OriginalCenterCompression.zero_and_positive_center_calibration
+example {M ι : Type*} [MetricSpace M]
+ [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [ContractibleSpace M]
+ (f : ι → M) (hf : Function.Injective f)
+ (hLF : LocallyFinite (fun i => ({f i} : Set M)))
+ (E : Set M) (hE : IsOpen E) (hne : E.Nonempty) (hbad : {i | f i ∉ E}.Finite) :
+ ∃ H : M ≃ₜ M, IsCompact (closure {x : M | H x ≠ x}) ∧
+   (∀ i, H (f i) ∈ E) ∧ (∀ i, f i ∈ E → H (f i) = f i) :=
+ OriginalCenterCompression.exists_original_center_compression f hf hLF E hE hne hbad
+example : ∃ H : OriginalCenterCompression.E4 ≃ₜ OriginalCenterCompression.E4,
+    IsCompact (closure {x | H x ≠ x}) ∧
+    (∀ i : Fin 0, H ((fun _ : Fin 0 => (0 : OriginalCenterCompression.E4)) i) ∈ (Set.univ : Set OriginalCenterCompression.E4)) ∧
+    (∀ i : Fin 0, ((fun _ : Fin 0 => (0 : OriginalCenterCompression.E4)) i) ∈ (Set.univ : Set OriginalCenterCompression.E4) →
+      H ((fun _ : Fin 0 => (0 : OriginalCenterCompression.E4)) i) = (0 : OriginalCenterCompression.E4)) := by
+  exact OriginalCenterCompression.exists_original_center_compression
+    (fun _ : Fin 0 => (0 : OriginalCenterCompression.E4))
+    (by intro i; exact Fin.elim0 i) (locallyFinite_of_finite _)
+    Set.univ isOpen_univ ⟨0, Set.mem_univ _⟩ (Set.toFinite _)

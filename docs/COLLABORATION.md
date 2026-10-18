@@ -18,10 +18,10 @@ Codex initially coordinates merges and conflicts. This does not give it authorit
 1. Start by checking `git status --short --branch`, `git worktree list`, `git log --oneline --all -12`, the other branch's new commits and integration task contracts. The old two-hour review timer is cancelled; the shared scheduler checks Git events and performs a lightweight 60-second recovery poll. There is no GUI messaging.
 2. Claim/propose a task with exact Lean statement, source citation, inputs, nonvacuity/consumer, owner and allowed paths. Integration registry is shared authority. Small independent proposals may start in the proposer’s own new namespace while status is explicitly proposed; core interfaces and overlapping paths require coordination by handoff. No simultaneous edits to the same core Lean file without an explicit joint task.
 3. Develop only in your own worktree. Frozen historical source/evidence are read-only by convention. Reuse them via import/provenance; do not silently replace their definitions. Outputs/caches belong to your worktree.
-4. Compile actual local source using pinned official Lean. Audit all target-owned declarations, including private/generated names, and transitive axioms. Record exact command, tool version, source SHA, output, exit status and residual mathematical assumptions.
+4. Compile actual local source using pinned official Lean. For ordinary development record the exact source commit, command, successful result and residual assumptions. Reuse author compilation; independent semantic and transitive axiom checks are grouped at substantive milestones. Do not require a repeated all-library census, native-object hash census or fresh reference rebuild to start the next proof.
 5. Commit code and evidence. Then create a second handoff commit referring to the actual proof commit SHA (no impossible self-referential commit hashes). Include task ID, exact proved result, unresolved obligations, build/axiom results and recommended next consumer.
-6. The other engineer reads `git show <sha>` and the source, independently checks semantics and required kernel gate, and records an accept/reject review commit. Never decide correctness solely because compilation passed or two models agree.
-7. The integration coordinator merges/cherry-picks only the reviewed scoped commits. Resolve real conflicts jointly; no forced overwrites. Update task and milestone with proof SHA, review SHA and integration SHA; a follow-up metadata commit may record the previous merge SHA. Tag only an accepted milestone.
+6. An author-compiled committed candidate is immediately usable for development under its exact SHA, with review explicitly pending. The author may continue a nonconflicting registered successor without waiting for the coordinator's review. At a substantive milestone the other engineer checks the assembled target's semantics and required kernel/axiom gate and records a review commit. A concrete defect may be investigated earlier. Compilation alone does not constitute final mathematical acceptance.
+7. Keep candidate development separate from the accepted integration baseline. Scope-selected candidate imports or commits may be used on development branches before review. Formal integration milestones still require the coordinated milestone check. Preserve candidate and dependency SHAs; if a defect is found, quarantine that candidate and its dependent development tasks, repair with a new commit, and retain unaffected work. Never reset/clean/erase history. No review wait is an agent-wide lock.
 
 Each task has: ID; precise theorem; literature; prerequisites; owner; write scope; status; completion criteria; commit SHA (null until real); compile/axiom audit status. Statuses: proposed, active, development, author_verified, peer_verified, integrated, blocked. An open mathematical hypothesis never becomes proved by changing a status label.
 
@@ -48,3 +48,16 @@ rounds without a justified new route. Preserve drafts and joint attribution,
 independent review and exact task scopes. Active Desktop work is not forcibly
 stopped or overwritten. Claude keeps independent design authority and its
 current hard proof responsibilities; no duplicate assignments or GUI control.
+
+## Shared optional Lean assistance
+
+Codex, Claude and DeepSeek may use the tested AXLE standalone-snippet assistant
+under [AXLE.md](AXLE.md) when proof states, signature comparison or bounded
+terminal-tactic repair help. Read that common policy rather than creating
+different per-agent defaults. Its cloud result never replaces local kernel,
+all-owned provenance/axiom checks, independent mathematical review or Git
+acceptance. Existing workers and their writable directories are not reconfigured.
+
+## User-directed validation cadence — 2026-10-19
+
+[Milestone validation](MILESTONE_VALIDATION.md) now supersedes the per-module repeated author/peer/root gates described above. Author-compiled candidates may be used immediately in development, with their status and residual premises explicit. Concentrate independent semantic and transitive-axiom review on substantive closed dependency chains, integration milestones and final delivery; do not repeatedly recompile/hash unchanged libraries. This applies equally to Codex, Claude and DeepSeek.
