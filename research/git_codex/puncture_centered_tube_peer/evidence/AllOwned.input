@@ -1,0 +1,39 @@
+import PunctureCenteredTube
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if owner == `PunctureCenteredTube then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected declaration {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+#print Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart
+#print Poincare4D.PunctureCenteredTube.exists_original_point_omission
+#print Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission
+#print axioms Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission
+open Set Topology TopologicalSpace LashofTubeAssembly.AnchoredFlatChartFamily in
+example {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] (p : M)
+    [MetrizableSpace ({p}ᶜ : Set M)] [ContractibleSpace ({p}ᶜ : Set M)]
+    (q : ({p}ᶜ : Set M)) :
+    ∃ r : RegularRayChart ({p}ᶜ : Set M) 3, r.center = q :=
+  Poincare4D.PunctureCenteredTube.exists_centered_puncture_chart p q
+open Set Topology TopologicalSpace in
+example {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] (p : M)
+    [MetrizableSpace ({p}ᶜ : Set M)] [ContractibleSpace ({p}ᶜ : Set M)]
+    (q : ({p}ᶜ : Set M)) :
+    ∃ U : Set ({p}ᶜ : Set M), IsOpen U ∧ q ∈ U ∧
+      ∃ Ψ : C(unitInterval × ({p}ᶜ : Set M), ({p}ᶜ : Set M)),
+        (∀ x, Ψ (0, x) = x) ∧
+        (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+        Disjoint (range fun x => Ψ (1, x)) U :=
+  Poincare4D.PunctureCenteredTube.exists_original_neighborhood_omission p q
