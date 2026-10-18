@@ -3485,3 +3485,12 @@ Fresh compile of all eight DS-007 files in dependency order: 15 owned declaratio
 axioms, receipt `DS-007-FULL4/20261018T144447Z`.  Scope: fixed-vertex specialization, generalized
 one-step, retained two-step, single/two-target non-vacuities, movement witness, finite-n and its
 non-vacuity.  Unreviewed status shared; no claim; DS-006 frozen.
+
+## 211. Addendum 205 (round 204): composition tail second attempt stopped (three precise blockers)
+
+Re-attempted the locally-finite disjoint-support composition tail in a new DS-007 file (importing
+the frozen `Support` core) and removed it before commit after three iterations.  Precise blockers
+recorded: the `mem_nhds_iff` subset is a two-argument function (`hU y hy.1`); the inverse needs
+`rw [pointwiseComposeInv]` + family-explicit `pointwiseCompose_of_mem` rather than a `show`
+pattern; and the left/right inverse must rewrite the inner composition via a named hypothesis.
+DS-007 main deliverables (15 declarations) unaffected.

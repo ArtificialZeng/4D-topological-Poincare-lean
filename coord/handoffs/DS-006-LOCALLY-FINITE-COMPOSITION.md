@@ -47,3 +47,26 @@ The finite-list agreement lemmas (`composeList_apply_of_forall_notMem`,
 local-finiteness extraction are drafted and were the last blockers.  A future round can finish
 them; the countable tube assembly still additionally needs the escaping/disjointness hypothesis
 (see `DS-006-COUNTABLE-ASSEMBLY-NOTE.md`).
+
+## Second attempt (round 204): tail still not compiled; precise remaining blockers
+
+Re-attempted the tail in a new file (`research/git_deepseek/DS-007-retained-new-target-growth/`,
+importing the frozen `Support` core); removed before commit again.  The three remaining errors,
+now precisely diagnosed:
+
+1. **`mem_nhds_iff` component order**: `s ∈ 𝓝 x ↔ ∃ t ⊆ s, IsOpen t ∧ x ∈ t`, so `hU : U ⊆ t` is a
+   *two-argument* subset function: the correct use is `hU y hy.1` (point first, then membership),
+   not `hU ⟨..⟩`.  My `obtain` naming was right on the second pass; the *application* was wrong.
+2. **`show` pattern for the inverse**: `pointwiseComposeInv H y` is definitionally
+   `pointwiseCompose (fun i => (H i).symm) y`, but the `show` pattern with the lambda failed to
+   match (the displayed goal keeps the `pointwiseComposeInv` wrapper).  The workable route is
+   `rw [pointwiseComposeInv]` (unfold) followed by the family-explicit lemma
+   `pointwiseCompose_of_mem (H := fun i => (H i).symm)`.
+3. **left/right inverse rw ordering**: after unfolding, the inner `pointwiseCompose H x` must be
+   rewritten by `pointwiseCompose_of_mem (H := H) hdisj hxi` *as a named hypothesis* (not a bare
+   `rw` with an implicit family), then the outer inverse composition.
+
+The finite-list agreement lemmas (`composeList_apply_of_forall_notMem`,
+`composeList_apply_of_mem`, `pointwiseCompose_eq_composeList`) and the continuity proof's
+local-finiteness extraction are unchanged and drafted; these three points are the last blockers.
+The DS-007 main deliverables are unaffected and complete (15 declarations).
