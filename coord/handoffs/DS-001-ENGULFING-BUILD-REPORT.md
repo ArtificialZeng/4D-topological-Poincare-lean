@@ -128,3 +128,27 @@ merged farm, and the collar-fixing chart extension—the consumer step identifie
 the reuse audit—is now a compiled, audited theorem.  Remaining: build `NewmanTheorem`'s larger
 closure (96 modules, one failure `SimplicialGluing` to diagnose) to discharge `hnewman`
 unconditionally; then instantiate the producer for the actual collar data of the tube producer.
+
+## NewmanTheorem closure: infeasible (final resolution of the engulfing question)
+
+To discharge the colloar-extension corollary's `hnewman` unconditionally one needs
+`relative_newman_at`, which lives only in `DifferentialGeometry.Topology.Engulfing.NewmanTheorem`.
+I ran the general two-tree closure builder (`build_all.py`: differential-geometry **and**
+Mathlib sources, merged-farm environment).  Result: the `NewmanTheorem` closure requires
+**4,708 modules that are missing from the pinned Mathlib** (e.g. `Mathlib.Data.Nat.Bitwise`,
+`Mathlib.Data.Num.*`), and the build stops at the first such failure.  Building ~4,700 Mathlib
+modules is not feasible here (and the pinned Mathlib is deliberately incomplete), so
+`relative_newman_at` cannot be discharged in this environment.
+
+**Final resolution.**
+* The engulfing **producer** is importable and usable: `ProtectedPolyhedron` plus its 66-module
+  closure built (66/66), and the audited corollary
+  `exists_collar_fixing_chart_extension` compiles against it (receipt
+  `coord/milestones/DS-001-ENGULFING/20261018T132409Z/`).
+* The **Newman input** `hnewman : relativeNewmanAt …` must remain an **explicit hypothesis** —
+  which is exactly how the reference producer `exists_protected_chart_polyhedron_engulfing`
+  itself is stated (and how `NewmanProblem`'s data are stated).  No axiom is introduced; the
+  corollary is conditional, and this matches the reference structure.
+* So the engulfing route is available for the relative-extension step **modulo the Newman
+  input**, which the pinned environment cannot supply.  The DS-001 formal layer is unchanged
+  (326 declarations) and the geometric gap remains `RayStraighteningExists`.

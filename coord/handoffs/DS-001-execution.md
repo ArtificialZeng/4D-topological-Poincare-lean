@@ -2791,3 +2791,14 @@ composes with an ambient chart to an open embedding agreeing with it on `j ⁻¹
 consumer step identified as missing in Codex's reuse audit, now a real Lean theorem
 (conditional on `hnewman`, which `relative_newman_at` supplies once `NewmanTheorem`'s larger
 closure—96 modules—is built; one failure `SimplicialGluing` remains to diagnose).
+
+## 137. Addendum 131 (round 133): NewmanTheorem closure infeasible — final engulfing resolution
+
+Ran the two-tree closure builder for `NewmanTheorem` (the module proving
+`relative_newman_at`): its closure requires **4,708 modules missing from the pinned Mathlib**
+(e.g. `Mathlib.Data.Nat.Bitwise`, `Mathlib.Data.Num.*`); the build stops at the first such
+failure and building ~4,700 Mathlib modules is infeasible with the deliberately incomplete
+pinned Mathlib.  Final resolution: the engulfing **producer** is importable (66/66 closure) and
+the audited `exists_collar_fixing_chart_extension` compiles against it, but the **Newman input
+`hnewman` remains an explicit hypothesis** — matching the reference producer's own statement
+(no axiom introduced).  Log/evidence: `all_build.txt`, `build_all.py`; report updated.
