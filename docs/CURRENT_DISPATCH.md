@@ -1,15 +1,13 @@
 # Current bounded work allocation
 
-Root Codex coordinates priorities, disjoint scopes and integration under the latest user instruction. Each packet names the actual mathematical consumer, fixed input commits, a short initial reading list and exact output. Authors challenge defective specifications; no whole-project census or repeated old-library audit is required.
+Root Codex coordinates exact obligations, disjoint writers and integration. Read the assigned packet and its named APIs first; expand reading only for a concrete dependency/compiler error. Author-compiled fixed-SHA candidates are usable now; one coordinated semantic/axiom gate belongs at a substantial assembled milestone.
 
-| Engineer | Current scope | Actual evidence and boundary |
+| Engineer | Current scope | Evidence and boundary |
 |---|---|---|
-| Codex root and proof subagents | Point comparison closed; next source-chart and whole spatial cell/trace consumer | Actual formal Kan/fibration `8a0c2ee6`; Euclidean point inverse `c00fbcd4`; arbitrary target manifold point inverse `d9a5ab86`. Official4.35 and scoped reciprocal review passed. General-Q source is E at origin, not a whole manifold/cell realization. |
-| Claude existing author | Whitehead defining-sequence and shrinking geometry | Actual chart-stage candidate `210e932d`, handoff `9cf6954d`; author still retains decomposition fibre conditions. Root's exact defining-sequence packet is published; no direct receipt yet. Claude's own proposed direction agrees. No duplicate CLI or GUI control. |
-| DeepSeek existing author | DS028 actual formal path concatenation | Partial delivery through `dcba0517`, exact existing-adapter correction acknowledged. Its configured goal reached 256-round limit; background jobs left intact. Root published exact doubleLeft/doubleRight correction at `e86ba2ec` and delivered one bounded ordinary closure turn (UI turn539), at most three new compile attempts; configured Goal limit unchanged. No duplicate writer. DS027 final consumer `a6d01709` has author compile and scoped root semantic review, integration candidate. |
+| Codex root | Regular source-chart transport; cell/trace consumer | General-target point differential homotopy equivalence integrated at `d9a5ab86`; source is E at 0. Whole-cell/global realization remains open. |
+| Codex corridor_peer | Genuine formal path concatenation | Takes exact remaining DS028 gluing from handoff `b1cff45b`, credits DS adapter `46f0744f`; separate `formal_path_concat/`. |
+| Codex supported_avoidance | Formal source-chart transport | Actual original ambient tangent-germ pullback, quotient and parameter naturality; separate `formal_source_chart/`. |
+| Claude existing author | Concrete Whitehead continuum and defining-sequence fibre conditions | **Packet ACK `17fbdbdc` received.** Exact scope `WhiteheadDefining.lean`; new signed DesignTree candidate `d07d4d52` is preserved, not full Casson standardness. No duplicate CLI or GUI control. |
+| DeepSeek existing author | DS029 formal time reversal and restriction/parameter laws | DS028 bounded turn handed off partial result; new small packet `coord/dispatch/deepseek-formal-reversal/BRIEF.md`, delivery/ACK recorded separately. No duplicate gluing writer; no configured Goal-limit override. |
 
-Packets: `coord/dispatch/claude-whitehead-defining/BRIEF.md`; `coord/dispatch/deepseek-formal-concat/BRIEF.md`, `REUSE-NOTE.md`, `ACK-CORRECTION.md`. Git publication and actual receipt are recorded separately. Preserve existing WIP and branch ownership.
-
-Author-compiled candidates may be consumed immediately under exact SHA. Independent semantic/kernel checks occur at substantive assembled milestones. Do not count module/line growth as theorem closure. No public push, account/model/permissions change or configured-goal limit override occurred.
-
-Pure PHE / same actual W / end control is closed; compatible smoothing and actual W product are separate pending dependencies. Global S2, Casson standardness, DET and full original 4D topological Poincare remain incomplete/unsubmitted.
+Pure PHE/same actual W/end control is closed. Compatible smoothing, actual W product, whole-cell S2, arbitrary Casson standardness, DET and the original 4D topological Poincare theorem remain incomplete/unsubmitted. No percentages are inferred from module counts.
