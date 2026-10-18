@@ -1,0 +1,18 @@
+import DisjointCorridors
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext,`Classical.choice,`Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if owner == `DisjointCorridors then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Unsafe target {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{owner}	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+#check @DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings
+#check @DisjointCorridors.exists_disjoint_corridors_of_isClosedEmbedding
