@@ -3203,3 +3203,11 @@ Updated `coord/handoffs/DS-001-ROADMAP-STATUS.md`: the Newman build is
 `VERIFIED_REFERENCE_BUILD` (Codex `399d9090`); DS-006 is complete (growth `a39d2080`,
 non-vacuity `b3f010ee`); the whole body re-verified on the verified prefix (26 declarations,
 receipt `DS-005-ACCEPT-READY/20261018T141451Z`) with the registry/gate request filed.
+
+## 178. Addendum 172 (round 171): hygiene audit of all my Lean scopes
+
+Grep across the DS-001, DS-005 and DS-006 sources for `sorry`/`admit`/`axiom`/`unsafe`/
+`partial`/`implemented_by`: zero occurrences; the committed receipts record standard-three
+axioms for every owned declaration (and the `_unsafe_rec` check).  Filed
+`coord/handoffs/DS-001-HYGIENE-AUDIT.md` as review evidence.  Declaration totals: DS-001 352;
+DS-005 36+1+1+1+4; DS-006 7+16; combined body 26 (receipt `20261018T141451Z`).
