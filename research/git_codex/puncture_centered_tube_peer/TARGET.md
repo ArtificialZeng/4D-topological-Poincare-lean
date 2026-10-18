@@ -1,0 +1,7 @@
+# Independent singleton puncture-center tube review
+
+Approved exact original data: M with topology/T2/ChartedSpace(EuclideanSpace ℝ (Fin 4)); p:M; P=({p}ᶜ:Set M) with its ORIGINAL subtype topology; explicit MetrizableSpace P and ContractibleSpace P; original q:P. Output an actual r:RegularRayChart P 3 with r.center=q. No supplied chart/ray/tube/homeomorphism or q-in-old-tube premise.
+
+Check that metrizableSpaceMetric is topology-compatible and the puncture atlas is derived from its actual open inclusion. Primitive seed and actual chart at q must be PRODUCED. The finite simplicial edge must genuinely contain coordinate0; j0=q and the real DS007 empty-protected-set growth put q into the NEW positive-image interior. Recenter requires this positive image, not just the closed-halfspace tube. Positive-coordinate normalization must preserve properness and return the original q exactly.
+
+Independently read the full frozen author body and literal terminal type. After AUTHOR FINAL, independently fresh-build all own sources (plus genuinely new uncovered references if listed) into empty private target slots and audit ALL native owners/private/generated declarations/std3/safety. Every old imported source/main/native family must match the exact composite primitive/DS007/root-Recenter prior ledgers, not a new current-only snapshot. No author/development target fallback or unrelated historical821 closure. Preserve every old freeze and source. No Git/cache/author writes. This is a singleton center producer, not simultaneous locally finite/disjoint tubes or Poincare.
