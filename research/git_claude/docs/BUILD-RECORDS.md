@@ -156,3 +156,12 @@
   `research/git_claude/shrinking/design-core-boundary-build/`): `lemma81_root_disk`, `nearHomeomorphismRel_core_frontier`,
   `supportedIn_core`, conditional `nearHomeomorphism_designQuotMap_of_isClosedMap` (explicit `IsClosedMap`
   hypothesis). Author compile and independent audit exit 0, zero warnings, standard three axioms.
+
+## 2026-10-19 UTC — DesignProperQuotient.lean and DesignAmbientEquivalence.lean (CL-003-DESIGNAMBIENT)
+
+- Commit `063f21a3`, record `research/git_claude/shrinking/design-ambient-build/`: `isClosedMap_of_modulus`,
+  `isClosedMap_collapseMap`, `isClosedMap_whQuotMap`, `exists_homeomorph_glue_rel`, unconditional
+  `Whitehead.nearHomeomorphism_whQuotMap` and `Whitehead.exists_homeomorph_whQuot`, conditional
+  `DesignTree.exists_ambient_homeomorph_of_isClosedMap`. Author compiles and independent audit exit 0, zero warnings,
+  standard three axioms.
+- Proposed, not applied: lower-bound patch to `DesignQuotient.lean`, validated in scratch end to end.
