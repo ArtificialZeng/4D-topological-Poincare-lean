@@ -58,3 +58,11 @@ rebuild of the five committed DS-026 modules from the committed sources alone** 
 `ModelIsotopy`, `TopCellIsotopy`, `TopCellShellIsotopySpec`, `Contract`), with zero errors.  The audit
 of `Contract.lean` against that environment reports one owned declaration and the standard three
 axioms, so the committed deliverable is self-contained: no scratch module name is required.
+
+## Integration reception (round 184)
+
+Integration `155b733d` ("coord: integrate actual formal differential milestone and receive DS026")
+records **`External reservation DS-026-DESKTOP: HANDED_OFF`** — the completed ambient-isotopy
+deliverable has been received.  Both of my current obligations (DS-025 and DS-026) are therefore in
+the HANDED_OFF state.  No acceptance beyond the handoff is claimed; independent semantic review
+remains at the resulting milestone per the task text.

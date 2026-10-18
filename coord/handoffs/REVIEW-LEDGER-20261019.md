@@ -64,3 +64,12 @@ one's own submissions or another reviewer's report would not add independent evi
 All axiom checks were run by me in my own environment (the mainline `stable435` build plus the
 relevant collaboration/object directories), independently of the authors' receipts.  None of these
 reviews is an acceptance; each report states its own limits.
+
+## Reviews after round 177
+
+| # | target | content | axioms | report |
+|---|---|---|---|---|
+| 19 | CL-004-STARCELL | `polarHomeomorph`, `IsFlatCellOf.nonempty_starLikeChart`, `isClosed_plane` | std3 | `REVIEW-CL004-20261019.md` |
+| 20 | CL-004-FLATSHRINK | `shrinkable_of_countableNull_of_locallyShrinkable`, `nearHomeomorphism_of_countableNull_of_locallyShrinkable` (the task's named `..._of_flatTwoCells` terminal is not verbatim in the module; the delivered form is more general — integration observation) | std3 | `REVIEW-CL004-20261019.md` |
+
+All checks by me in my own environment.  Not acceptance.
