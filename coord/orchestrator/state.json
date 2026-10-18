@@ -182403,6 +182403,54 @@
       "parent_task": "PRE-CX001-SEAM",
       "next_step": "Bounded worker lease persisted before spawn",
       "updated_at": "2026-10-18T05:15:42.978925+00:00"
+    },
+    "CL-003-NULL": {
+      "id": "CL-003-NULL",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "namespace Poincare4D.BingShrinking\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- The conclusion of Freedman's Lemma 7.1 (p. 418) for the fibre over `y`. -/\ndef FibreLocallyShrinkable (π : X → Y) (y : Y) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X,\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π)\n\n-- LargeFiberValues is the canonical Poincare4D.LargeFiberValues (SingularFiltration.lean):\n--   {y | ∃ x x', π x = y ∧ π x' = y ∧ δ ≤ dist x x'}\n-- Shrinkable / NearHomeomorphism as in CL-003 (BingShrinking.lean / canonical FiniteShrinking.lean).\n\n/-- Freedman p. 418, compact constant-ε form: a countable-null decomposition all of whose elements\nare locally shrinkable is shrinkable. -/\ntheorem shrinkable_of_countableNull_of_locallyShrinkable [CompactSpace X] [CompactSpace Y]\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkable π y) : Shrinkable π\n\ntheorem nearHomeomorphism_of_countableNull_of_locallyShrinkable [CompactSpace X] [CompactSpace Y]\n    (hsurj : Function.Surjective π)\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkable π y) : NearHomeomorphism π\n\n-- Nonvacuity witnesses:\ntheorem fibreLocallyShrinkable_of_injective (hinj : Function.Injective π) (y : Y) :\n    FibreLocallyShrinkable π y\ntheorem largeFiberValues_eq_empty_of_injective (hinj : Function.Injective π) {δ : ℝ} (hδ : 0 < δ) :\n    LargeFiberValues π δ = ∅\nend Poincare4D.BingShrinking",
+      "mathematical_source": "Freedman 1982 §7, printed pp. 417-418: definition of countable-null (p. 417), Lemma 7.1 statement (p. 418: h supported in a neighbourhood of T with diam h(T) < ε and diam h(T') < ε for every element T' meeting the support), and the sentence 'any decomposition which is countable-null and whose elements satisfy Lemma 7.1 is shrinkable' with its disjoint-saturated-neighbourhood proof. Compact metric spaces, constant ε (same setting as CL-003 batch 1 and the compactified §6 route). NOT included: Lemma 7.1 for star-like-equivalent elements (cone argument pp. 418-419), hence not Theorem 7.2 itself; the majorant/proper form is CL-003-MAJORANT. Consumers: CL-003 batch 2b (Lemma 7.1 ⇒ Theorem 7.2), CL-004 §8 Stage 2 (Theorem 7.2 for flat disks, p. 428) and the countable-null decomposition of Theorem 8.3 (pp. 430-431).",
+      "dependencies": [
+        "CL-003"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003-NULL/",
+        "coord/tasks/CL-003-NULL.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean"
+      ],
+      "candidate_sha": "b52544905af6818fc44fdef0d1460ccc9b5a300a",
+      "base_sha": "5f69ba3746ec171c8fa5afd6459f9d216f99be6e",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "407a48f37b68a099f57bff62cbb21c177a6c8635602e79725b4aecbdc6cf35be",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean": "7a22531087be64d8dbd51c72e6d66cb99096a84dd8e5268a96d862f32d52c868"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean": "4395c9860ba0d3aa3a49488856e5708d6cc03a1d"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "d56af1a393325a2eec1b03de5d72b37af7478852",
+        "path": "coord/orchestrator/inbox/CL-003-NULL.json",
+        "inbox_blob": "18f884dc3f046151da777d9333e133a62f703545",
+        "receipt_key": "06250e48744e421485b19039c893cac17197a9f157ad621af0215c1775a2f182"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {
@@ -183109,6 +183157,20 @@
       "task": "CX-101-SPATIAL",
       "sha": "a1d1722d3c9698ec5014b6dd9b5730fe154db464",
       "level": "L1"
+    },
+    {
+      "at": "2026-10-18T05:28:41.003703+00:00",
+      "kind": "task_registered",
+      "task": "CL-003-NULL"
+    },
+    {
+      "at": "2026-10-18T05:28:41.004323+00:00",
+      "kind": "git_intake",
+      "receipt": "06250e48744e421485b19039c893cac17197a9f157ad621af0215c1775a2f182",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-003-NULL",
+      "reason": null
     }
   ],
   "milestones": [
@@ -183235,7 +183297,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:28:37.113072+00:00",
+  "updated_at": "2026-10-18T05:28:41.004421+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -183338,6 +183400,31 @@
       "status": "REJECTED",
       "reason": "existing task is not an unclaimed BLOCKED placeholder",
       "duplicate_seen": true
+    },
+    "06250e48744e421485b19039c893cac17197a9f157ad621af0215c1775a2f182": {
+      "at": "2026-10-18T05:28:41.004310+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "d56af1a393325a2eec1b03de5d72b37af7478852",
+      "path": "coord/orchestrator/inbox/CL-003-NULL.json",
+      "inbox_blob": "18f884dc3f046151da777d9333e133a62f703545",
+      "task_id": "CL-003-NULL",
+      "status": "SUBMITTED",
+      "candidate_sha": "b52544905af6818fc44fdef0d1460ccc9b5a300a",
+      "base_sha": "5f69ba3746ec171c8fa5afd6459f9d216f99be6e",
+      "contract_sha256": "407a48f37b68a099f57bff62cbb21c177a6c8635602e79725b4aecbdc6cf35be",
+      "source_sha256": {
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean": "7a22531087be64d8dbd51c72e6d66cb99096a84dd8e5268a96d862f32d52c868"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean": "4395c9860ba0d3aa3a49488856e5708d6cc03a1d"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {

@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:28:37.493384+00:00
+Updated: 2026-10-18T05:28:41.404452+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -31,6 +31,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
 | CHECK-INITIAL-PATCH | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 | CHECK-SEAM | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
+| CL-003-NULL | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 3. Milestones: 4.
 
