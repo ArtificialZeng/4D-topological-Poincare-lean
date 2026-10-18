@@ -57,3 +57,7 @@ terminal-tactic repair help. Read that common policy rather than creating
 different per-agent defaults. Its cloud result never replaces local kernel,
 all-owned provenance/axiom checks, independent mathematical review or Git
 acceptance. Existing workers and their writable directories are not reconfigured.
+
+## User-directed validation cadence — 2026-10-19
+
+[Milestone validation](MILESTONE_VALIDATION.md) now supersedes the per-module repeated author/peer/root gates described above. Author-compiled candidates may be used immediately in development, with their status and residual premises explicit. Concentrate independent semantic and transitive-axiom review on substantive closed dependency chains, integration milestones and final delivery; do not repeatedly recompile/hash unchanged libraries. This applies equally to Codex, Claude and DeepSeek.
