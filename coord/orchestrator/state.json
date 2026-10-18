@@ -874770,6 +874770,18 @@
       "kind": "bounded_dispatch_contract",
       "task": "DS-004-EMBEDDED-POLYGONAL-ARC",
       "policy": "docs/BOUNDED_PROOF_DISPATCH.md"
+    },
+    {
+      "at": "2026-10-18T12:26:17.774609+00:00",
+      "kind": "scoped_peer_proof_integration",
+      "task": "DS-002-SEGMENT-REPAIR",
+      "commit": "08fba8ca7c30633323fe2c6a0a526f3443e6c321"
+    },
+    {
+      "at": "2026-10-18T12:26:17.775299+00:00",
+      "kind": "external_worker_started",
+      "task": "DS-004-EMBEDDED-POLYGONAL-ARC",
+      "pid": 51628
     }
   ],
   "milestones": [
@@ -875263,7 +875275,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T12:25:28.913888+00:00",
+  "updated_at": "2026-10-18T12:26:17.775306+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -876940,7 +876952,7 @@
       "observed_worker_state": "STOPPED_OR_FAILED",
       "local_point_proof": "172499ab4c7e725609bfb1a9fcd9ba58ff7fb0a6",
       "local_point_codex_peer": "d1f670f1921a2d23b47a4201828e6d08dcbde798",
-      "whole_segment_status": "DRAFT_COMPILE_ERRORS_PRESERVED; isolated Codex repair proposed"
+      "whole_segment_status": "SCOPED_PROOF_PEER_PASS; integration compile pending; GLOBAL_PRODUCER_OPEN"
     },
     "DS-003-DISJOINT-CORRIDORS": {
       "status": "MERGED",
@@ -876968,18 +876980,21 @@
     },
     "DS-002-SEGMENT-REPAIR": {
       "owner": "codex",
-      "status": "AWAITING_HANDOFF",
+      "status": "PEER_REVIEWED",
       "task_ids": [
         "DS-002-SEGMENT-REPAIR"
       ],
       "allowed_paths": [
         "research/git_codex/deepseek_ds002_segment_repair/"
       ],
-      "reason": "Repair an immutable copied DeepSeek whole-segment draft in Codex worktree after bounded DeepSeek workers terminated; preserve original tree/draft. Joint attribution. No global ray producer credit."
+      "reason": "Exact original theorem unchanged; independent actual fresh1/all22 and semantic PASS. Integration compilation pending.",
+      "proof_commit": "ca5c997a80a931f44fae8ee629ecb382692d98ec",
+      "peer_commit": "ffd1bc43f3fa332f9c322b8d2f027659e8255052",
+      "peer_integration_commit": "08fba8ca7c30633323fe2c6a0a526f3443e6c321"
     },
     "DS-004-EMBEDDED-POLYGONAL-ARC": {
       "owner": "deepseek",
-      "status": "CLAIMED",
+      "status": "IN_PROGRESS",
       "task_ids": [
         "DS-004-EMBEDDED-POLYGONAL-ARC"
       ],
@@ -876989,7 +877004,10 @@
         "research/git_deepseek/DS-004-embedded-polygonal-arc/"
       ],
       "contract_commit": "466a8b82313697e28e561df6a02f31a7e156f67f",
-      "reason": "Independent exact path assembly; old worker terminal. Original DS001 active scope remains protected. Bounded takeover policy applies."
+      "reason": "Independent exact path assembly; old worker terminal. Original DS001 active scope remains protected. Bounded takeover policy applies.",
+      "process_id": 51628,
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS004-run-001/state.json",
+      "observed_worker_state": "RUNNING"
     }
   },
   "recovery": {
