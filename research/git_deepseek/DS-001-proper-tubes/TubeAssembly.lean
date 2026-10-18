@@ -522,4 +522,220 @@ theorem euclidean_omission_instance (k : ℕ) :
     (fun _ => hmiss)
   simpa using hinst
 
+/-! ## A two-tube Euclidean instance
+
+Two disjoint closed half-space tubes in `ℝ × ℝ^k`, one pointing left and one pointing
+right, each with its own compression push and its own prescribed disc.  This exercises
+`exists_isOpen_meets_at_most_one` and the simultaneous patching with two nontrivial
+per-tube isotopies. -/
+
+section TwoTube
+
+/-- Compression of the left tube `{s ≤ 0}`, pushing towards `-∞`. -/
+noncomputable def pushLeft (ε t s : ℝ) : ℝ :=
+  if s ≤ 0 then -pushφ ε t (-s) else s
+
+/-- Compression of the right tube `{1 ≤ s}`, pushing towards `+∞`. -/
+noncomputable def pushRight (ε t s : ℝ) : ℝ :=
+  if 1 ≤ s then 1 + pushφ ε t (s - 1) else s
+
+lemma pushLeft_zero {ε t : ℝ} (hε : 0 ≤ ε) : pushLeft ε t 0 = 0 := by
+  simp only [pushLeft, if_pos le_rfl, neg_zero]
+  rw [pushφ_of_le hε, neg_zero]
+
+lemma pushLeft_of_pos {ε t s : ℝ} (hs : 0 < s) : pushLeft ε t s = s := by
+  simp only [pushLeft, if_neg (not_le.mpr hs)]
+
+lemma pushLeft_of_neg {ε t s : ℝ} (hs : s < 0) :
+    pushLeft ε t s = -pushφ ε t (-s) := by
+  simp only [pushLeft, if_pos (le_of_lt hs)]
+
+lemma pushRight_one {ε t : ℝ} (hε : 0 ≤ ε) : pushRight ε t 1 = 1 := by
+  simp only [pushRight, if_pos le_rfl, sub_self]
+  rw [pushφ_of_le hε]
+  ring
+
+lemma pushRight_of_lt_one {ε t s : ℝ} (hs : s < 1) : pushRight ε t s = s := by
+  simp only [pushRight, if_neg (not_le.mpr hs)]
+
+lemma pushRight_of_gt_one {ε t s : ℝ} (hs : 1 < s) :
+    pushRight ε t s = 1 + pushφ ε t (s - 1) := by
+  simp only [pushRight, if_pos (le_of_lt hs)]
+
+lemma continuous_pushLeft {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushLeft ε p.1 p.2) := by
+  have hbranch : Continuous (fun p : ℝ × ℝ => -pushφ ε p.1 (-p.2)) := by
+    have h : Continuous (fun p : ℝ × ℝ => pushφ ε p.1 (-p.2)) :=
+      (continuous_pushφ hε).comp (continuous_fst.prodMk continuous_snd.neg)
+    exact h.neg
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if p.2 ≤ 0 then -pushφ ε p.1 (-p.2) else p.2) := by
+    refine continuous_if_le (f := fun p : ℝ × ℝ => p.2) (g := fun _ => (0 : ℝ))
+      continuous_snd continuous_const ?_ continuous_snd.continuousOn ?_
+    · exact hbranch.continuousOn
+    · intro p hp
+      rw [hp, neg_zero, pushφ_of_le hε.le, neg_zero]
+  simpa only [pushLeft] using h
+
+lemma continuous_pushRight {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushRight ε p.1 p.2) := by
+  have hbranch : Continuous (fun p : ℝ × ℝ => 1 + pushφ ε p.1 (p.2 - 1)) := by
+    have h : Continuous (fun p : ℝ × ℝ => pushφ ε p.1 (p.2 - 1)) :=
+      (continuous_pushφ hε).comp (continuous_fst.prodMk (continuous_snd.sub continuous_const))
+    exact continuous_const.add h
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if 1 ≤ p.2 then 1 + pushφ ε p.1 (p.2 - 1) else p.2) := by
+    refine continuous_if_le (f := fun _ : ℝ × ℝ => (1 : ℝ)) (g := fun p : ℝ × ℝ => p.2)
+      continuous_const continuous_snd hbranch.continuousOn continuous_snd.continuousOn ?_
+    intro p hp
+    rw [hp]
+    simp [pushφ_of_le hε.le]
+  simpa only [pushRight] using h
+
+lemma pushLeft_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushLeft ε t) := by
+  intro a b hab
+  rcases le_or_gt b 0 with hb | hb
+  · rcases lt_or_eq_of_le hb with hb' | rfl
+    · have ha : a < 0 := hab.trans hb'
+      rw [pushLeft_of_neg ha, pushLeft_of_neg hb']
+      have hmono : pushφ ε t (-b) < pushφ ε t (-a) :=
+        pushφ_strictMono hε ht0 ht1 (by linarith)
+      linarith
+    · have ha : a < 0 := hab
+      rw [pushLeft_of_neg ha, pushLeft_zero hε.le]
+      have h0 : pushφ ε t 0 = 0 := pushφ_of_le hε.le
+      have hmono : pushφ ε t 0 < pushφ ε t (-a) :=
+        pushφ_strictMono hε ht0 ht1 (by linarith)
+      rw [h0] at hmono
+      linarith
+  · rcases le_or_gt a 0 with ha | ha
+    · rcases lt_or_eq_of_le ha with ha' | rfl
+      · rw [pushLeft_of_neg ha', pushLeft_of_pos hb]
+        have hnonneg : 0 ≤ pushφ ε t (-a) :=
+          pushφ_nonneg hε ht0 ht1 (by linarith)
+        have hle : -pushφ ε t (-a) ≤ 0 := by linarith
+        exact lt_of_le_of_lt hle hb
+      · rw [pushLeft_zero hε.le, pushLeft_of_pos hb]
+        exact hb
+    · rw [pushLeft_of_pos ha, pushLeft_of_pos hb]
+      exact hab
+
+lemma pushRight_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushRight ε t) := by
+  intro a b hab
+  rcases le_or_gt b 1 with hb | hb
+  · rcases lt_or_eq_of_le hb with hb' | rfl
+    · have ha : a < 1 := hab.trans hb'
+      rw [pushRight_of_lt_one ha, pushRight_of_lt_one hb']
+      exact hab
+    · have ha : a < 1 := hab
+      rw [pushRight_of_lt_one ha, pushRight_one hε.le]
+      exact ha
+  · rcases le_or_gt a 1 with ha | ha
+    · rcases lt_or_eq_of_le ha with ha' | rfl
+      · rw [pushRight_of_lt_one ha', pushRight_of_gt_one hb]
+        have hnonneg : 0 ≤ pushφ ε t (b - 1) :=
+          pushφ_nonneg hε ht0 ht1 (by linarith)
+        linarith
+      · rw [pushRight_one hε.le, pushRight_of_gt_one hb]
+        have hmono := pushφ_strictMono hε ht0 ht1 (show (0:ℝ) < b - 1 by linarith)
+        have h0 : pushφ ε t 0 = 0 := pushφ_of_le hε.le
+        have hpos : 0 < pushφ ε t (b - 1) := by
+          simpa [h0] using hmono
+        linarith
+    · rw [pushRight_of_gt_one ha, pushRight_of_gt_one hb]
+      have := pushφ_strictMono hε ht0 ht1 (show a - 1 < b - 1 by linarith)
+      linarith
+
+lemma isOpenEmbedding_pushLeft {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushLeft ε t) := by
+  have hcont : Continuous (pushLeft ε t) := by
+    have h := continuous_pushLeft hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushLeft_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma isOpenEmbedding_pushRight {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushRight ε t) := by
+  have hcont : Continuous (pushRight ε t) := by
+    have h := continuous_pushRight hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushRight_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma pushLeft_zero_time {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushLeft ε 0 s = s := by
+  rcases le_or_gt s 0 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushLeft_of_neg hs', pushφ_zero hε, neg_neg]
+    · rw [pushLeft_zero hε]
+  · exact pushLeft_of_pos hs
+
+lemma pushRight_zero_time {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushRight ε 0 s = s := by
+  rcases le_or_gt s 1 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushRight_of_lt_one hs']
+    · rw [pushRight_one hε]
+  · rw [pushRight_of_gt_one hs, pushφ_zero hε]
+    ring
+
+lemma pushLeft_fixed {ε : ℝ} (hε : 0 < ε) (t : ℝ) {s : ℝ} (hs : -ε ≤ s) :
+    pushLeft ε t s = s := by
+  rcases le_or_gt s 0 with h | h
+  · rcases lt_or_eq_of_le h with h' | rfl
+    · rw [pushLeft_of_neg h', pushφ_of_le (by linarith)]
+      ring
+    · rw [pushLeft_zero hε.le]
+  · exact pushLeft_of_pos h
+
+lemma pushRight_fixed {ε : ℝ} (hε : 0 < ε) (t : ℝ) {s : ℝ} (hs : s ≤ 1 + ε) :
+    pushRight ε t s = s := by
+  rcases le_or_gt s 1 with h | h
+  · rcases lt_or_eq_of_le h with h' | rfl
+    · rw [pushRight_of_lt_one h']
+    · rw [pushRight_one hε.le]
+  · rw [pushRight_of_gt_one h, pushφ_of_le (by linarith)]
+    ring
+
+lemma pushLeft_map {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : s ≤ 0) : pushLeft ε t s ≤ 0 := by
+  rcases lt_or_eq_of_le hs with h' | rfl
+  · rw [pushLeft_of_neg h']
+    exact neg_nonpos.mpr (pushφ_nonneg hε ht0 ht1 (by linarith))
+  · rw [pushLeft_zero hε.le]
+
+lemma pushRight_map {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 1 ≤ s) : 1 ≤ pushRight ε t s := by
+  rcases lt_or_eq_of_le hs with h' | rfl
+  · rw [pushRight_of_gt_one h']
+    have := pushφ_nonneg hε ht0 ht1 (show (0:ℝ) ≤ s - 1 by linarith)
+    linarith
+  · rw [pushRight_one hε.le]
+
+lemma pushLeft_one_gt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : -2 * ε < pushLeft ε 1 s := by
+  rcases le_or_gt s 0 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushLeft_of_neg hs']
+      have := pushφ_one_lt (ε := ε) hε (-s)
+      linarith
+    · rw [pushLeft_zero hε.le]
+      linarith
+  · rw [pushLeft_of_pos hs]
+    linarith
+
+lemma pushRight_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushRight ε 1 s < 1 + 2 * ε := by
+  rcases le_or_gt s 1 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushRight_of_lt_one hs']
+      linarith
+    · rw [pushRight_one hε.le]
+      linarith
+  · rw [pushRight_of_gt_one hs]
+    have := pushφ_one_lt (ε := ε) hε (s - 1)
+    linarith
+
+end TwoTube
+
 end LashofTubeAssembly

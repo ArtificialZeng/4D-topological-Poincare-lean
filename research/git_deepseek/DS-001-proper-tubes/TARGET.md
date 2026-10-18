@@ -271,9 +271,10 @@ Here `M = ℝ × ℝ^k` is a genuine `(k+1)`-manifold, the tube is the whole spa
 (so local finiteness and disjointness are trivial), the disc is the genuine closed ball
 `modelDisc k = {p | (p.1-1)² + ‖p.2‖² ≤ (1/8)²}`, and `Ψ` is the model push of §2.1 fed
 through the p. 309 assembly. This is a real omission, not an empty-index or empty-disc
-witness; it does not exercise the multi-tube patching. The next instance to compile is the
-two-tube example `T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}` with two copies of the compression, which
-does exercise `exists_isOpen_meets_at_most_one`.
+witness; it does not exercise the multi-tube patching. The two-tube example `T₁ = {s ≤ 0}`, `T₂ = {s ≥ 1}` with two copies of the compression,
+which does exercise `exists_isOpen_meets_at_most_one`, has all per-tube ingredients proved
+(`pushLeft`, `pushRight`, their continuity, strict monotonicity, openness, collar fixation,
+tube preservation and time-one strip bounds); only the `Bool`-indexed assembly is deferred.
 
 The following `Ioo 0 1 × E₃` model is a hand-verified, *not compiled* two-region illustration
 of the same conclusion:
