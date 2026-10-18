@@ -42,3 +42,12 @@ Registry: `DS-025-DESKTOP: AWAITING_HANDOFF`.  Author-compiled submission is imm
 downstream per the task text; independent semantic review occurs at the resulting milestone.
 Not acceptance.  The contract explicitly does not provide the formal-datum/source-isotopy
 compatibility, S2, or the Poincaré conclusion.
+
+## Integration reception (round 171)
+
+Integration `e8726405` ("coord: allocate exact Claude target and receive completed DeepSeek shell")
+records **`External reservation DS-025-DESKTOP: HANDED_OFF`** — the completed shell deliverable has
+been received by integration.  The same commit allocates the Claude target and advances the registry.
+My obligation key `s2.actual-top-cell.supported-shell-to-trace-neighborhood` is therefore in the
+HANDED_OFF state; independent semantic review remains at the resulting milestone as the task text
+states, and no acceptance beyond the handoff is claimed here.
