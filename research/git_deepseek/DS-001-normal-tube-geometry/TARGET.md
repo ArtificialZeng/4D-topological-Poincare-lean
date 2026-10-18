@@ -89,6 +89,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Locally finite image lemma compiled.**  `LocallyFinite.image_homeomorph`: a locally finite
+family of sets pushes forward under a homeomorphism (`{i | (e '' f i ∩ e '' W).Nonempty}` has the
+same index set as `{i | (f i ∩ W).Nonempty}` up to the homeomorphism), the tool needed for the
+family-level ambient transfer.
+
 **Collar-preservation corollaries compiled.**  `ambientExtend_agrees_on_collar` (the extended
 chart agrees with the original on a protected collar that `H` fixes) and
 `collar_subset_ambientExtend_tube` (a collar inside the original tube and fixed by `H` is still

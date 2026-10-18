@@ -2315,6 +2315,33 @@ theorem RegularRayChart.collar_subset_ambientExtend_tube (r : RegularRayChart M 
   rw [r.ambientExtend_tube]
   exact ⟨y, hCtube hy, hC y hy⟩
 
+/-- Locally finite families push forward under homeomorphisms. -/
+theorem LocallyFinite.image_homeomorph {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {f : ι → Set X} (hf : LocallyFinite f) (e : X ≃ₜ Y) :
+    LocallyFinite fun i => e '' f i := by
+  intro y
+  obtain ⟨V, hV, hfin⟩ := hf (e.symm y)
+  obtain ⟨W, hWV, hWopen, heW⟩ := mem_nhds_iff.mp hV
+  have hmem : y ∈ e '' W := ⟨e.symm y, heW, e.apply_symm_apply y⟩
+  refine ⟨e '' W, (e.isOpenMap W hWopen).mem_nhds hmem, ?_⟩
+  have hsets : {i | (((fun i => e '' f i) i) ∩ e '' W).Nonempty} = {i | (f i ∩ W).Nonempty} := by
+    ext i
+    constructor
+    · rintro ⟨z, hzf, hzW⟩
+      obtain ⟨v, hv, rfl⟩ := hzW
+      obtain ⟨w, hw, hvw⟩ := hzf
+      have hvw' : w = v := e.injective hvw
+      exact ⟨v, by rwa [hvw'] at hw, hv⟩
+    · rintro ⟨v, hvf, hvW⟩
+      exact ⟨e v, ⟨v, hvf, rfl⟩, ⟨v, hvW, rfl⟩⟩
+  rw [hsets]
+  exact hfin.subset (fun i hi => by
+    obtain ⟨v, hvf, hvW⟩ := hi
+    exact ⟨v, hvf, hWV hvW⟩)
+
+
+
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
