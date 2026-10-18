@@ -1,0 +1,72 @@
+import Mathlib.Topology.UniformSpace.CompactConvergence
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.ContinuousMap.Star
+import Mathlib.Topology.ContinuousMap.Bounded.Star
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.MetricSpace.UniformConvergence
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+import Mathlib.NumberTheory.GaussSum
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic
+import TubeAssembly
+import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Topology.PartitionOfUnity
+import DS003CorridorsReview
+import AnchoredTubeGeometry
+import RadialCuspProducer
+import CuspInOpenRay
+import PureEndCorridor
+import GenericPuncturedRayFamily
+import AmbientRadial
+import PunctureClosedMargin
+import Lean
+set_option maxRecDepth 10000
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let owned : Array Name := #[`Mathlib.Topology.UniformSpace.CompactConvergence,`Mathlib.Topology.ContinuousMap.Algebra,`Mathlib.Topology.ContinuousMap.Bounded.Basic,`Mathlib.Topology.ContinuousMap.Bounded.Normed,`Mathlib.Topology.ContinuousMap.Star,`Mathlib.Topology.ContinuousMap.Bounded.Star,`Mathlib.Topology.ContinuousMap.Compact,`Mathlib.Topology.MetricSpace.UniformConvergence,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic,`Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming,`Mathlib.Topology.Algebra.Polynomial,`Mathlib.RingTheory.Polynomial.Cyclotomic.Eval,`Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots,`Mathlib.NumberTheory.LegendreSymbol.AddCharacter,`Mathlib.NumberTheory.GaussSum,`Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum,`Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity,`Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol,`Mathlib.Tactic.NormNum.LegendreSymbol,`Mathlib.Tactic,`TubeAssembly,`Mathlib.Topology.UrysohnsLemma,`Mathlib.Topology.PartitionOfUnity,`DS003CorridorsReview,`AnchoredTubeGeometry,`RadialCuspProducer,`CuspInOpenRay,`PureEndCorridor,`GenericPuncturedRayFamily,`AmbientRadial,`PunctureClosedMargin]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut seen : Std.HashMap Name ConstantInfo := {}
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  let owner := env.header.moduleNames[idx]!
+  if owned.contains owner then
+   let cs := env.header.moduleData[idx]!.constants
+   liftIO <| IO.println s!"MODULECOUNT\t{owner}\t{cs.size}"
+   for ci in cs do
+    let n := ci.name
+    if let some prior := seen[n]? then
+     let eqInfo := prior == ci
+     let eqType := reprStr prior.type == reprStr ci.type
+     let eqValue := reprStr (prior.value? true) == reprStr (ci.value? true)
+     liftIO <| IO.println s!"DUPLICATE\t{n}\t{eqInfo}\t{eqType}\t{eqValue}"
+     unless eqInfo && eqType && eqValue do throwError "Nonidentical duplicate {n}"
+    else seen := seen.insert n ci
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Strict fresh target safety rejected {owner}: {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden target axioms {owner}: {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{owner}\t{n}\t{n.isInternalDetail}\t{isPrivateName n}\t{axs.toList}"
+#check @DSTubeModel.exists_ambient_radialization_gen
+#check @DSTubeModel.exists_ambient_radialization
+#check @GenericPuncturedRayFamily.exists_regular_ray_family
+#check @PunctureClosedMargin.transportRegularRayChart
+#check @PunctureClosedMargin.transport_family_geometry
+#print axioms DSTubeModel.exists_ambient_radialization_gen
+#print axioms GenericPuncturedRayFamily.exists_regular_ray_family
+#print axioms PunctureClosedMargin.transportRegularRayChart
