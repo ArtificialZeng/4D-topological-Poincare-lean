@@ -41,7 +41,7 @@ theorem exists_precompact_open_cell_containing_finite
 
 | item | value |
 |---|---|
-| author audit | `coord/milestones/DS-010-FINAL/20261018T162921Z` — `AUTHOR_KERNEL_PASS_PENDING_PEER`, **28 owned declarations**, standard three axioms |
+| author audit | `coord/milestones/DS-010-FINAL/20261018T162921Z` (28 declarations) and, after the convenience variant, `coord/milestones/DS-010-VARIANT/20261018T163151Z` (**29 owned declarations**) — standard three axioms |
 | fresh-prefix compile | `research/git_deepseek/DS-010-finite-point-cell/final/objects/` (empty prefix, exact contract command) |
 | source SHA256 | `f8ea6ed0bfc38ccceacf0407708f5cef561903bf901955286d2097d9352a6cd0` (updated after the Set-variant) |
 | object SHA256 | `55a4f758073462410f2162a15823e5f8d6dcaa201d4a4ce6b52d82184d4a4161` |
