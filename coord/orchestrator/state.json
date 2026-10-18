@@ -1580398,6 +1580398,12 @@
       "packet_sha": "616467f483f91a3c78cf3e5649acbd180c81e8c7",
       "claude_active_glue_preserved": true,
       "deepseek_regular_total_map_correction": true
+    },
+    {
+      "at": "2026-10-18T21:07:52.713064+00:00",
+      "kind": "deepseek_ds026_actual_ack_received",
+      "claim_commit": "b8c6c5610616779b4fd5a2615acd43f61ae6f0bc",
+      "claude_gui_operated": false
     }
   ],
   "milestones": [
@@ -1581233,7 +1581239,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-18T21:04:53.955166+00:00",
+  "updated_at": "2026-10-18T21:07:52.713072+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1584881,7 +1584887,8 @@
       "updated_at": "2026-10-18T21:00:17.949892+00:00",
       "proof_commit": "71be4ba955ca12bc3626d7279f736defa861f7a9",
       "handoff_commit": "674ccabc77ee577979b5a73e01cb7f74a6c167e4",
-      "extra_consumer_note": "99ce9398 theorem valid for local-homeomorphic evaluation, but its claim to be the actual regular-family consumer is incorrect; real regularity is the parameter-preserving total map. Correction sent in DS026 packet."
+      "extra_consumer_note": "99ce9398 theorem valid for local-homeomorphic evaluation, but its claim to be the actual regular-family consumer is incorrect; real regularity is the parameter-preserving total map. Correction sent in DS026 packet.",
+      "extra_consumer_correction_commit": "b8c6c5610616779b4fd5a2615acd43f61ae6f0bc"
     },
     "CLAUDE-LEVEL-TUBE-DESKTOP": {
       "owner": "claude",
@@ -1584975,7 +1584982,7 @@
       "id": "DS-026",
       "owner": "deepseek",
       "transport": "desktop-existing",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "status": "AWAITING_HANDOFF",
       "task_ids": [
         "DS-026"
@@ -1584990,11 +1584997,15 @@
       "branch": "agent/deepseek",
       "packet_commit": "616467f483f91a3c78cf3e5649acbd180c81e8c7",
       "packet": "coord/dispatch/deepseek-top-cell-isotopy/BRIEF.md",
-      "author_ack_received": false,
+      "author_ack_received": true,
       "worker_started_by_root": false,
       "reason": "Root-approved exact continuation of completed DS025; reserved to existing DeepSeek, no duplicate CLI.",
-      "next_step": "ACK and prove actual joint forward/inverse isotopy fixing one whole trace neighborhood; preserve static endpoint.",
-      "at": "2026-10-18T21:04:53.942645+00:00"
+      "next_step": "Implement only DS026 original shell relative ambient isotopy; correction of evaluation-vs-total regularity acknowledged in Git.",
+      "at": "2026-10-18T21:04:53.942645+00:00",
+      "claim_commit": "b8c6c5610616779b4fd5a2615acd43f61ae6f0bc",
+      "last_observed_commit": "b8c6c5610616779b4fd5a2615acd43f61ae6f0bc",
+      "delivery": "Existing DeepSeek Harness native message, queued then steered; Git ACK subsequently observed",
+      "updated_at": "2026-10-18T21:07:52.711741+00:00"
     }
   },
   "recovery": {
