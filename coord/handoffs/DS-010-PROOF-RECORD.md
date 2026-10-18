@@ -106,3 +106,22 @@ kernel/integration accepted.`
 This is the semantic gate the earlier DS-007 corrections were about (no identity-satisfiable /
 fitted premise): the inspection found none.  The remaining gates are the independent kernel and
 integration acceptance.  No acceptance is claimed by the author.
+
+## Kernel-gate readiness (round 32)
+
+The variant receipt `coord/milestones/DS-010-VARIANT/20261018T163151Z/verification.json` already
+carries what the independent kernel gate needs:
+
+| field | value |
+|---|---|
+| status | `AUTHOR_KERNEL_PASS_PENDING_PEER` |
+| source commit (start/end) | `e8532706…` (unchanged) |
+| driver sha256 | `cc8c1451…` |
+| target object sha256 | `55a4f758…` (all-heavy `FinitePointCell.olean`) |
+| loaded module count | 6364 (the frozen bank closure) |
+| tool | Lean 4.35.0, commit `eb6cafb7…`, tool sha256 `d1d9c26a…` |
+| commands | the full driver `runs` entries with the exact commands |
+
+The fresh-prefix official compile (contract command) is separately recorded under `final/objects`
+with source/object hashes; `declarations.txt` lists all 29 owned declarations (including generated
+`_proof_*`, `eq_1`, `_simp_*` names) with their axioms.
