@@ -1,0 +1,9 @@
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.Maps.Basic
+import Mathlib.Tactic
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
