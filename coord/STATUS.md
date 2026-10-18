@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:39:44.271943+00:00
+Updated: 2026-10-18T10:46:41.301892+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -111,6 +111,7 @@ External reservation CX109-DERIVED-CELL: AWAITING_HANDOFF — Disjoint actual pr
 External reservation CX109-ORDERED-STAGES: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
 External reservation CX109-LOCAL-FORMAL: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
 External reservation CX109-LF-RAYS: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
+External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: AWAITING_HANDOFF — Source-faithful Lashof derivative d from actual RegularFamily to genuine tangent formal representative/germ; comparison lifting must retain relative formal homotopy. No arbitrary formal/old-family compatibility claim; geometry_replacement author.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
