@@ -81,4 +81,45 @@ theorem continuousOn_pl_Ici {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e) :
   intro x hx
   exact pl_of_e_le hmd hde hx
 
+
+/-- A closed continuous form of the ramp: the three slopes joined with `min`. -/
+def plClosed (mm e dd bb : ℝ) (x : ℝ) : ℝ :=
+  x + ((bb - mm) / (dd - mm) - 1) * (min x dd - min x mm)
+    + ((e - bb) / (e - dd) - 1) * (min x e - min x dd)
+
+theorem pl_eq_plClosed {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e) (x : ℝ) :
+    pl mm e dd bb x = plClosed mm e dd bb x := by
+  unfold pl plClosed
+  by_cases h1 : x ≤ mm
+  · rw [min_eq_left h1, min_eq_left (le_trans h1 (le_of_lt hmd)),
+      min_eq_left (le_trans h1 (le_trans (le_of_lt hmd) (le_of_lt hde)))]
+    simp only [if_pos h1]
+    ring
+  · push_neg at h1
+    by_cases h2 : x ≤ dd
+    · rw [min_eq_right (le_of_lt h1), min_eq_left h2,
+        min_eq_left (le_trans h2 (le_of_lt hde))]
+      simp only [if_neg (not_le.mpr h1), if_pos h2]
+      field_simp
+      ring
+    · push_neg at h2
+      by_cases h3 : x ≤ e
+      · rw [min_eq_right (le_of_lt h1), min_eq_right (le_of_lt h2), min_eq_left h3]
+        simp only [if_neg (not_le.mpr h1), if_neg (not_le.mpr h2), if_pos h3]
+        field_simp
+        ring
+      · push_neg at h3
+        rw [min_eq_right (le_of_lt h1), min_eq_right (le_of_lt h2), min_eq_right (le_of_lt h3)]
+        simp only [if_neg (not_le.mpr h1), if_neg (not_le.mpr h2), if_neg (not_le.mpr h3)]
+        field_simp
+        ring
+
+theorem pl_continuous {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e) :
+    Continuous (pl mm e dd bb) := by
+  have h : pl mm e dd bb = plClosed mm e dd bb :=
+    funext (pl_eq_plClosed hmd hde)
+  rw [h]
+  unfold plClosed
+  fun_prop
+
 end DSTubeModel
