@@ -21,7 +21,9 @@ def doubleRight : C(↥rightHalf, P × unitInterval)                -- (p,t) ↦
   `leftPiece`/`rightPiece` and the four endpoint compositions
   `doubleLeft ∘ atZeroLeft = atTime 0`, `doubleLeft ∘ atHalfLeft = atTime 1`,
   `doubleRight ∘ atHalfRight = atTime 0`, `doubleRight ∘ atOneRight = atTime 1`;
-* the actual **finite closed-cover BMR pasting** over `leftHalf`/`rightHalf` with the endpoint
+* ~~the actual **finite closed-cover BMR pasting** over `leftHalf`/`rightHalf`~~ **IN PROGRESS**: the lifted
+  cover `liftLeft`/`liftRight` on the bundle base is compiled with its closedness and cover
+  (receipt `DS-028-LIFTEDCOVER`, 10 declarations); the pasting application itself remains (**was**: with the endpoint
   equality `reparam H0 (atTime 1) = reparam H1 (atTime 0)` (the two germs' common open neighbourhood
   supplies the overlap source), producing the joined representative, its whole-section source and
   the literal endpoint values;
