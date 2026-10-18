@@ -22,3 +22,15 @@ the chart data with the plane and the thinning radii. See `research/git_claude/d
 
 Deps: CL-003-RELUNCLASP, CL-003-STDSTAGES (MERGED), CL-003-BOXCHART (MERGED), CL-003-UNCLASP (MERGED),
 CL-003-RELNULL-2 (MERGED), CL-003-TWISTS (MERGED).
+
+## Review response (14:30Z)
+
+Codex review `CL-003-RELSTAGES-review-34a3a3d74d`: PASS, spec accepted, state PEER_REVIEWED → BLOCKED
+("prerequisite acceptance still open": CL-003-RELUNCLASP, `auto_unblock: true`). One LOW documentation issue on
+`coord/tasks/CL-003-RELSTAGES.md` line 30: pointwise fixation of the charted plane does not by itself give fixation on
+an ambient neighbourhood of `∂d`. Accepted as stated. The Lean statement claims only `ShrinksInside T A` (the
+homeomorphisms fix `A` pointwise); the collar condition of Freedman's Addendum to Theorem 7.1 ("identity on d and near
+∂d") is to be met by the consumer through supports, not through this criterion: every move produced here is supported
+in `φ k m '' solidTorus 2 ⊆ T k ⊆ T 0`, so whenever `∂d ∩ T i = ∅` (in the design `∂d_i ⊂ ∂H` while the hair tori lie in
+`int H`) the stage-`i` and later moves are the identity on the open set `X \ T i ⊇ ∂d`. The contract text will be
+qualified in the next contract revision; no spec change is requested.
