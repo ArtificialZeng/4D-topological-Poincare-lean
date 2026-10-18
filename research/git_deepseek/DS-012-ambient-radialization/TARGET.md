@@ -82,3 +82,23 @@ care at the **support boundaries**:
   closed and avoid `x` by local finiteness), so for `y ∈ S` the value is `h i y → h i x = x` and for
   `y ∉ S` it is `y → x`, giving `ContinuousAt`.  This is the next implementation step;
   no `sorry` is committed.
+
+### Step 6 attempt status (round 70)
+
+The full pasting was attempted: the general invariance lemma (`h i '' B = B` from "fixes the
+complement"), the invariance of each `closure (U i)`, the choice-based `F`/`G` with their unfolding
+lemmas and round trips are all drafted, and the continuity route via
+`ContinuousWithinAt.union` (closed support `S` plus its open complement, using
+`ContinuousWithinAt.congr` against `h i` resp. `id`) is the right one.  Three mechanical obligations
+remain, all in the same pattern:
+
+1. the image witnesses `h i x ∈ h i '' closure (U i)` (rewriting `closure` via the invariance and
+   providing the witness) — `Set.mem_image_of_mem` was tried; the remaining mismatch is the
+   `EqOn`-style introduction under the rewrite;
+2. the membership side conditions of `hG_apply`/`hF_apply` (same witnesses);
+3. `isClosed_iUnion_of_locallyFinite` applied to the subtype-indexed family
+   `fun j : {j // j ≠ i} => closure (U j)` — the `LocallyFinite` subtype instance needs the
+   explicit `LocallyFinite.subtype` form.
+
+No `sorry` is committed; the file's compiled state (19 declarations, steps 1–5 plus the closed-union
+lemma) is intact and re-verified (receipt `DS-012-STEP6A-REG/20261018T172741Z`).
