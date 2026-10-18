@@ -974,3 +974,82 @@ theorem continuous_of_closed_pasting
 end Pasting
 
 end LashofTubeAssembly
+
+namespace LashofTubeAssembly
+
+/-! ## Conjugation of the model push to a tube
+
+Given a tube `T` with a homeomorphism `e : T ≃ₜ H` to the half-space model, the model push
+is conjugated to a self-map of the ambient space which is the identity outside `T`.  This
+section defines that map and proves the pointwise properties. -/
+
+section Conjugation
+
+/-- The closed half-space model `H^k = {p : ℝ × ℝ^k | 0 ≤ p.1}`. -/
+def HalfSpace (k : ℕ) : Set (ℝ × EuclideanSpace ℝ (Fin k)) := {p | 0 ≤ p.1}
+
+/-- The conjugated tube push: inside `T` apply the model push through `e`, outside `T` stay
+put. -/
+noncomputable def tubePush
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) (x : M) : M := by
+  classical
+  exact if hx : x ∈ T then
+    ((e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : T) : M)
+  else x
+
+lemma tubePush_of_mem
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∈ T) :
+    tubePush e Φ hΦmap t x =
+      ((e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : T) : M) := by
+  simp only [tubePush, dif_pos hx]
+
+lemma tubePush_of_not_mem
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∉ T) :
+    tubePush e Φ hΦmap t x = x := by
+  simp only [tubePush, dif_neg hx]
+
+lemma tubePush_mapsTo
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) :
+    MapsTo (tubePush e Φ hΦmap t) T T := by
+  intro x hx
+  rw [tubePush_of_mem e Φ hΦmap t hx]
+  exact (e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩).2
+
+lemma tubePush_zero
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦ0 : Φ 0 = id) :
+    tubePush e Φ hΦmap 0 = id := by
+  funext x
+  by_cases hx : x ∈ T
+  · rw [tubePush_of_mem e Φ hΦmap 0 hx]
+    have hpt : (⟨Φ 0 (e ⟨x, hx⟩), hΦmap 0 (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : ↥(HalfSpace k))
+        = e ⟨x, hx⟩ := by
+      apply Subtype.ext
+      exact congrFun hΦ0 (e ⟨x, hx⟩)
+    rw [hpt, e.symm_apply_apply]
+    rfl
+  · rw [tubePush_of_not_mem e Φ hΦmap 0 hx]
+    rfl
+
+end Conjugation
+
+end LashofTubeAssembly

@@ -533,10 +533,21 @@ subtype plumbing of the conjugated tube map and its injectivity/openness. Receip
 `coord/milestones/DS-001-PROPER-TUBES/20261018T100755Z/` (70 owned declarations, same axiom
 result).
 
+**Conjugation basics (proved).** `LashofTubeAssembly.HalfSpace` and
+`LashofTubeAssembly.tubePush` define the half-space model and the conjugated push
+`F t x = e.symm (Φ t (e x))` inside `T`, identity outside. Proved: the defining equations
+(`tubePush_of_mem`, `tubePush_of_not_mem`), tube preservation (`tubePush_mapsTo`) and the
+initial condition (`tubePush_zero`). Remaining for the full conjugation: disc avoidance,
+injectivity, joint continuity on `I × T` (the fixed-time continuity core is already
+`continuous_of_closed_pasting`), and the local-homeomorphism/open-embedding step. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101009Z/` (78 owned declarations, same axiom
+result).
+
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
-(`TARGET.md` §2.3, continuity core proved, injectivity/openness missing) → **model push
-(proved)** + **p. 309 assembly (proved)**.
+(`TARGET.md` §2.3: definitions, tube preservation and initial condition proved; continuity
+core proved; disc/injectivity/openness missing) → **model push (proved)** + **p. 309 assembly
+(proved)**.
 
 ---
 

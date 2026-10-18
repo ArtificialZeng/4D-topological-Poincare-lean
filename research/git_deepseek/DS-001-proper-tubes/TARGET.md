@@ -231,7 +231,11 @@ for this item is the subtype plumbing of the conjugated map and its injectivity/
 
 With `exists_halfspace_push` now proved, the only unproved input to this conjugation is the
 tube homeomorphism `e` together with the boundary matching `hfront` (from §2.2) and the disc
-matching `hdisc`.
+matching `hdisc`. The conjugation's model data are now partly formalized:
+`LashofTubeAssembly.HalfSpace` and `LashofTubeAssembly.tubePush` are defined, and
+`tubePush_of_mem`, `tubePush_of_not_mem`, `tubePush_mapsTo`, `tubePush_zero` are proved;
+`continuous_of_closed_pasting` proves the continuity core. The remaining pieces are the disc
+avoidance, injectivity, joint continuity and the local-homeomorphism/open-embedding step.
 
 ---
 
