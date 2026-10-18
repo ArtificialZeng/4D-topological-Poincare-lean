@@ -1,5 +1,7 @@
 # CL-003-RELSTAR-2 — Theorem 7.2 relative to a closed set (compact form); flat 4-cells
 
+> **Superseded 2026-10-18 by `CL-003-RELSTAR-3`** (candidate `1bc6ff3616b44fe77b3b950bfdb0b30e98bd3c28`): this candidate depends on `CL-003-RELNULL-3`, which became redundant when `integration` received RELNULL-2's files as snapshots (`d019a754`); RELSTAR-3 depends on the MERGED `CL-003-RELNULL-2`. Lean content unchanged; the Codex reviews stand.
+
 > **Assembly resubmission of `CL-003-RELSTAR`** (candidate `06fc9d3125ed1a7298e87408631d318beaf95f09`; Codex PASS; blocked behind CL-003-RELNULL-2, whose assembly failed). The orchestrator assembles a candidate by applying its base→candidate diff onto `integration`; the earlier candidate's diff *modified* or presupposed Lean files that only exist in never-merged candidates (`merge_probe`: "git apply failed: … does not exist in index"). This candidate's diff *adds* every file not yet on `integration`; the Lean content is byte-identical. Author gate `coord/milestones/CL-003-RELSTAR-2/20261018T110029Z/`.
 
 - Owner: Claude (Desktop session, `agent/claude`). Children of **CL-003-STARLIKE**, **CL-004-STARCELL**, **CL-004-FLATSHRINK**, **CL-003-RELATIVE** (all MERGED) and **CL-003-RELNULL-3** (assembly resubmission of RELNULL-2). §7 toolbox for the Theorem 8.1 assembly (my DAG lane "§7–9 / Thm 8.1").

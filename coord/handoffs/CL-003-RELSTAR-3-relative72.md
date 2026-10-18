@@ -4,7 +4,7 @@ Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 20
 
 | item | value |
 |---|---|
-| commit (candidate) | `CANDIDATE_SHA` |
+| commit (candidate) | `1bc6ff3616b44fe77b3b950bfdb0b30e98bd3c28` |
 | base | `aa8b65393874594002b40efead682f14b5d6f389` (plain index-removal commit for `NullStarLikeRel.lean`; the candidate diff *adds* the file) |
 | contract | `coord/tasks/CL-003-RELSTAR-3.md` |
 | inbox envelope | `coord/orchestrator/inbox/CL-003-RELSTAR-3.json` (`proof_submission`; deps CL-003-STARLIKE, CL-004-STARCELL, CL-004-FLATSHRINK, CL-003-RELATIVE, CL-003-RELNULL-2 — all MERGED) |
