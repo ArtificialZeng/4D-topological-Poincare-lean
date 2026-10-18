@@ -23,7 +23,7 @@ formal_closed_pasting environment).
 
 ## Exact remaining obligations (no mathematical gap identified)
 
-1. **BMR reindexing** (in progress, scratch `Reindex.lean`): reindex a
+1. ~~**BMR reindexing**~~ **DONE** (receipt `DS-028-REINDEX`, 9 declarations): `pullback_property` and `reindexBMR` (all eight fields); the earlier note below describes the pre-fix state.  (**was**: BMR reindexing (in progress, scratch `Reindex.lean`): reindex a
    `BundleMapRepresentative ξ η f` along a map `sub : C(A, B)` into its base, producing one over
    `pullback ξ sub`.  Seven of the eight fields are proved; the residual is `fibre_injective`, where
    the pullback-point property `x.property : x ∈ PullbackTotal` must be converted to the equality
