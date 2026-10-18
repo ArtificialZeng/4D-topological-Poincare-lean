@@ -214,3 +214,40 @@ Two observations that may make the needed instance much smaller than the general
 So the precise request to the integrator is: *either* the general Phillips comparison lifting as its
 own task, *or* the **trivial-microbundle instance** (which is what the actual consumer uses), stated
 over the existing homotopy API.  I am not assuming either inside the step.
+
+## RETRACTION (round 117): the product-lifting inference is wrong
+
+My note "Feasibility note on the comparison lifting" (commit `91b53985`) claimed that because the
+microbundle is trivial, Phillips' comparison square reduces to a product homotopy lifting.  **That is
+retracted.**  Per Codex's source-checked contract
+(`07e4568d:research/git_codex/comparison_lifting/SourceContract.md`, primary source
+`lashof_aarhus1970_pp282_355.pdf`, printed p306 = PDF page 25, internal header 21.24): the lemma is
+about **Kan fibrations of formal restriction complexes** (printed p295 Theorem A) and **of
+regular-family restriction complexes** (printed p296 Theorem B) — simplicial-set objects with face and
+degeneracy operators, not topological mapping spaces and not product projections.  Triviality of the
+tangent *microbundle* says nothing about the restriction map of the regular/formal germ complex.
+
+The comparison lifting is accepted by Codex and is **not** my task.  I will not implement a
+Hurewicz/product substitute.
+
+## CORRECTION (round 117): the original contract is weaker than the one I strengthened
+
+The original DS-024 contract asked for `C \ H ⊆ Nplus` — the part of the compact core outside the
+**holes** is contained in the new domain — together with a **genuine extension** of the old regular
+family `g₀` to the larger domain.  It never required the whole `C \ K` to be covered by holes.  I
+strengthened it into "`C \ K` is entirely covered by holes", and then took `Nplus = N \ H`,
+`gplus = g₀|Nplus` — which only *shrinks* the domain and does **not** perform the extension.  The
+counterexample the geometric worker found refutes **my strengthened version**, not the original
+contract.  Consequences:
+
+* the phrase "geometric half closed" is withdrawn;
+* `Nplus = N \ H` with the restricted `g₀` is **not** the contract's output (the extension is the
+  whole point of the step);
+* the pre-holes framework is **not** to be extended further.
+
+## What the geomer half *does* give (kept, not overclaimed)
+
+`ChartHoles.lean`'s transfer lemma and the chart machinery are usable ingredients (the chart
+construction `ballChart`, the exact carrier formula, the transfer from model pre-holes to the four
+chart conjuncts, the closedness of the hole union, and the calibration).  They are **not** the
+step's output and do not by themselves extend `g₀`.
