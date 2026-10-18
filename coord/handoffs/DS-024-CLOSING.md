@@ -92,3 +92,23 @@ the direction asked for: it shows the chart-domain machinery consumes the actual
 Together with §1 (the real-structure build) and §2 (the precise remaining finite-handle consumer),
 DS-024's bounded correction is complete.  The remaining obligation is the comparison lifting
 (Codex's Kan-fibration delivery) plus the per-handle extension built on it.
+
+## 5. Non-vacuity calibration of the real step's premises (round 130)
+
+`StepCalibration.lean` (receipt `DS-024-STEPCAL/20261018T200716Z`, 1 owned declaration, standard three
+axioms; environment `coord/handoffs/DS-024-calibration-environment.json`):
+
+```lean
+theorem DSCalibration.exists_step_premises (k : ℕ) :
+    ∃ (U : Opens Euclidean4) (_ : (U : Set Euclidean4) ⊆ expanded) (_ : outerAttaching ⊆ U)
+      (f : RegularFamily (Cube k) expanded Euclidean4)
+      (g : RegularFamily (Cube k × unitInterval) U Euclidean4),
+      AgreeNear attaching f.eval (g.along (front k))
+```
+
+with witness `U := expanded` and the identity regular families (`(RegularFamily.identity _ _).restrict
+expanded`), where both eval maps are the spatial projection and therefore agree on `expanded`, so the
+`AgreeNear attaching` hypothesis holds via `AgreeNear`'s open-neighbourhood form.  This is the
+calibration the task suggested ("至少显式检查输入可满足"): it checks that the premises of the real
+`CubicalIndexOneHandleInput` are jointly satisfiable, **without asserting its conclusion**.  It is a
+non-vacuity check of the existing contract, not a proof of the step and not a new specification.
