@@ -786,3 +786,32 @@ Verification: official Lean 4.35.0, exit 0; **168** owned declarations, all with
 pairwise disjoint tubes with coordinates). The Euclidean slab inhabitants are model tests, not
 that geometry. The interface, the conjugation, the assembly and the reduction are all proved
 and exercised.
+
+## 24. Addendum 18 (round 18): homeomorphism invariance of the tube datum
+
+Commit **`f94b8bc3`** adds:
+
+* `LashofTubeAssembly.homeomorphImageSubtype`: the restricted homeomorphism
+  `↥(c '' T) ≃ₜ ↥T` induced by `c : M ≃ₜ N`;
+* `LashofTubeAssembly.tubeFamilyBasicTransport`: closedness, pairwise disjointness, **local
+  finiteness** and disc containment transport along `c` (the local-finiteness step uses
+  `IsOpenMap.image_mem_nhds`, injectivity, and `Set.image_inter`);
+* `LashofTubeAssembly.TubeFamilyData.mapHomeomorph`: the whole datum transports —
+  conjugated coordinates `e i ∘ (c.symm restricted)`, disc matching (element chase),
+  interior matching (via `Homeomorph.image_interior`) and the frontier collar (via
+  `Homeomorph.image_frontier`).
+
+This is a producer-side tool: a tube model built in one space can be moved to any
+homeomorphic space, and it confirms topological invariance of the contract. It also fixes a
+REPORT placeholder to the real SHA.
+
+Verification: official Lean 4.35.0, exit 0; **179** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `6c38d04b829ea16f6456d41bc5373ad4a682d98b645075de23d24b91e7dda29e`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103733Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Honest limitation.** This transport is along *global* homeomorphisms. Charts are partial
+homeomorphisms, and a tube closed in the ambient manifold cannot in general be pushed through
+a chart (its image would be closed only in the chart's target, not in the ambient). So this
+does **not** solve the p. 308 geometry; it is a tool for model spaces. The remaining input is
+still the general multi-tube construction in a 4-manifold.

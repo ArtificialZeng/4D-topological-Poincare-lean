@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Homeomorphism invariance of the tube datum (commit `PLACEHOLDER4`).** `TubeFamilyData.mapHomeomorph`
+**Homeomorphism invariance of the tube datum (commit `f94b8bc3`).** `TubeFamilyData.mapHomeomorph`
 transports a tube datum along a homeomorphism `c : M ≃ₜ N`: closedness, pairwise disjointness,
 local finiteness (the non-trivial part), disc containment, the conjugated tube coordinates
 `e i ∘ c.symm`, disc matching, interior matching (via `Homeomorph.image_interior`) and the
