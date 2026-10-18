@@ -45,6 +45,7 @@ class RecoveryTests(unittest.TestCase):
             self.assertNotIn('ANTHROPIC_API_KEY',env)
             self.assertNotIn('ANTHROPIC_AUTH_TOKEN',env)
             self.assertNotIn('ANTHROPIC_BASE_URL',env)
+            self.assertEqual(env['GIT_AUTHOR_EMAIL'],'claude@local.invalid')
     def test_unregistered_or_expired_job_never_probes(self):
         self.job['deadline']=time.time()-1;self.write()
         with patch.object(workers,'capability_probe') as cap:

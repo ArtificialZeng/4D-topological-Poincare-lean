@@ -68,6 +68,10 @@ def worker_environment(agent, config):
     """
     settings = _settings(agent, config)
     values, _ = _safe_env(settings.get("env"))
+    # Machine commits must not inherit a human identity from global Git config.
+    values['GIT_AUTHOR_NAME'] = values['GIT_COMMITTER_NAME'] = (
+        'Claude proof engineer' if agent == 'claude' else 'Codex proof engineer')
+    values['GIT_AUTHOR_EMAIL'] = values['GIT_COMMITTER_EMAIL'] = agent + '@local.invalid'
     if agent == "claude" and settings.get("require_explicit_proxy"):
         for key in ("HTTP_PROXY", "HTTPS_PROXY"):
             proxy = settings.get("env", {}).get(key)
