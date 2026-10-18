@@ -1,0 +1,59 @@
+import CorridorSupportedCorner
+import Lean
+open Set Topology TopologicalSpace
+open LashofPolygonalCorner LashofCorridorSupportedCorner
+
+-- Independent literal-Set interface: no ambient metric/manifold and no fit hypothesis.
+theorem actual_original_set_contract {M : Type*} [TopologicalSpace M] [T2Space M]
+    (j : E4 → M) (hj : IsOpenEmbedding j) (z u v : E4)
+    (huv : LinearIndependent ℝ ![u,v]) (O : Set M) (hO : IsOpen O) (hz : j z ∈ O) :
+    ∃ (ε : ℝ) (B : E4 ≃L[ℝ] E4) (H : M ≃ₜ M),
+      0 < ε ∧ B e0 = -u ∧ B e1 = v+u ∧
+      (∀ x : M, x ∉ O → H x = x) ∧
+      IsCompact (closure {x : M | H x ≠ x}) ∧
+      closure {x : M | H x ≠ x} ⊆ O ∧
+      (∀ t : ℝ, 0 ≤ t → t ≤ ε → H (j (z-t • u)) = j (z+t • v)) ∧
+      (∀ x : E4, (B.symm (x-z)) 0 ≤ 0 → H (j x) = j x) ∧
+      H (j z) = j z ∧ H ≠ Homeomorph.refl M := by
+  obtain ⟨ε,B,H,hε,hB0,hB1,hout,hcompact,hsupp,hbend,hkeep,hzero,hne⟩ :=
+    exists_corridor_supported_corner j hj z u v huv ⟨O,hO⟩ hz
+  refine ⟨ε,B,H,hε,hB0,hB1,hout,hcompact,hsupp,hbend,?_,hzero,hne⟩
+  intro x hx
+  exact hkeep (j x) ⟨x,hx,rfl⟩
+
+-- Actual small ball; retains all times, all incoming points, closure containment,
+-- exterior fixation and universal nonidentity in one witness package.
+theorem actual_tiny_original_corridor_whole_interval_and_halfspace :
+    ∃ (ε : ℝ) (B : E4 ≃L[ℝ] E4) (H : E4 ≃ₜ E4),
+      0 < ε ∧ B e0 = -e0 ∧ B e1 = e1+e0 ∧
+      H 0 = 0 ∧ H ≠ Homeomorph.refl E4 ∧
+      (∀ t : ℝ, 0 ≤ t → t ≤ ε → H (-t • e0) = t • e1) ∧
+      (∀ x : E4, (B.symm x) 0 ≤ 0 → H x = x) ∧
+      IsCompact (closure {x : E4 | H x ≠ x}) ∧
+      closure {x : E4 | H x ≠ x} ⊆ Metric.ball 0 (1/10 : ℝ) ∧
+      (∀ x : E4, (1/10 : ℝ) ≤ ‖x‖ → H x = x) := by
+  have hz : (0 : E4) ∈ Metric.ball 0 (1/10 : ℝ) := by norm_num
+  obtain ⟨ε,B,H,hε,hB0,hB1,hout,hcompact,hsupp,hbend,hkeep,hzero,hne⟩ :=
+    actual_original_set_contract (id : E4 → E4) IsOpenEmbedding.id
+      0 e0 e1 standard_pair_independent (Metric.ball 0 (1/10 : ℝ)) Metric.isOpen_ball hz
+  refine ⟨ε,B,H,hε,hB0,hB1,by simpa using hzero,hne,?_,?_,hcompact,hsupp,?_⟩
+  · intro t ht0 ht1
+    simpa using hbend t ht0 ht1
+  · intro x hx
+    exact hkeep x (by simpa using hx)
+  · intro x hx
+    apply hout x
+    simpa only [Metric.mem_ball,dist_zero_right] using not_lt.mpr hx
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`actual_original_set_contract,
+     `actual_tiny_original_corridor_whole_interval_and_halfspace] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Unsafe independent calibration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound]).contains do
+   throwError "Forbidden independent calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"
