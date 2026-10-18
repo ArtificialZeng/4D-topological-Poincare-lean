@@ -3262,6 +3262,55 @@ theorem twoSlab_p309_via_chartFamily (k : ℕ) :
         (⋃ i, (twoSlabChartFamilyData k).D i) :=
   (twoSlabChartFamilyData k).toProducer.toGlobalIsotopy
 
+/-- Computation rule for the chart-to-coordinate bridge: the coordinate is the chart,
+restricted to the tube. -/
+@[simp] theorem halfspaceCoordinateOfChart_apply
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T) (x : ↥T) :
+    halfspaceCoordinateOfChart φ hTU hT hcov x = ⟨φ ⟨x.1, hTU x.2⟩, hT x⟩ := rfl
+
+/-- Projection rules for `TubeChart.ofChart`: the tube, the disc and the coordinate are
+exactly the supplied data. -/
+@[simp] theorem TubeChart.ofChart_T
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (hU : IsOpen U) (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U) (hTclosed : IsClosed T)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T)
+    (D : Set M) (hDsub : D ⊆ T)
+    (hdisc : (halfspaceCoordinateOfChart φ hTU hT hcov) '' (Subtype.val ⁻¹' D) = modelDisc k) :
+    (TubeChart.ofChart hU φ hTU hTclosed hT hcov D hDsub hdisc).T = T := rfl
+
+@[simp] theorem TubeChart.ofChart_D
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (hU : IsOpen U) (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U) (hTclosed : IsClosed T)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T)
+    (D : Set M) (hDsub : D ⊆ T)
+    (hdisc : (halfspaceCoordinateOfChart φ hTU hT hcov) '' (Subtype.val ⁻¹' D) = modelDisc k) :
+    (TubeChart.ofChart hU φ hTU hTclosed hT hcov D hDsub hdisc).D = D := rfl
+
+@[simp] theorem TubeChart.ofChart_e
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (hU : IsOpen U) (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U) (hTclosed : IsClosed T)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T)
+    (D : Set M) (hDsub : D ⊆ T)
+    (hdisc : (halfspaceCoordinateOfChart φ hTU hT hcov) '' (Subtype.val ⁻¹' D) = modelDisc k) :
+    (TubeChart.ofChart hU φ hTU hTclosed hT hcov D hDsub hdisc).e =
+      halfspaceCoordinateOfChart φ hTU hT hcov := rfl
+
+/-- Computation rule for `ChartFamilyData.toProducer`: the `i`-th chart is the chart built
+from the `i`-th chart-level data. -/
+@[simp] theorem ChartFamilyData.toProducer_chart
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : ChartFamilyData M k ι) (i : ι) :
+    (F.toProducer.chart i).T = F.T i := rfl
+
 end EuclideanGeometry
 
 end Conjugation

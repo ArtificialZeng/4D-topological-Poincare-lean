@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Computation rules for the chart interface (commit `PLACEHOLDER22`).**  Consumers can now compute the
+chart data: `halfspaceCoordinateOfChart_apply` (the coordinate is the chart restricted to the
+tube), `TubeChart.ofChart_T`/`_D`/`_e` (the tube, disc and coordinate of a chart built by
+`TubeChart.ofChart` are exactly the supplied data) and `ChartFamilyData.toProducer_chart`.
+All are definitional (`rfl`) rules, recorded with `@[simp]` so downstream proofs can reduce
+the interface to its data. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112020Z/` (416 owned declarations, same axiom
+result).
+
 **Two-tube inhabitant of the chart-level data (commit `86ce4865`).**  The two disjoint half-space
 tubes `{s ≤ 0}` and `{s ≥ 1}` are compiled as `ChartFamilyData (ℝ × ℝ^k) k Bool`
 (`twoSlabChartFamilyData`), with the flip chart `(-s, x)` and the shift chart `(s - 1, x)`,
