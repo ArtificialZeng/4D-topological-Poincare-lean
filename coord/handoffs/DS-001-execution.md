@@ -2832,3 +2832,14 @@ Proof commit `b9c13ff2` (source SHA256
 the tool for the family-level ambient transfer.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133148Z/` (335 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 141. Addendum 135 (round 137): family-level ambient transfer
+
+Proof commit `043d392f` (source SHA256
+`76153ff4fca4916377f5ac3aa1c1bc8b0ab63b6f9df2857432ae760d259f98ac`) adds
+`exists_family_rechartAmbient_of_regular`: one ambient homeomorphism conjugates a whole family
+of regular ray charts into a `RayTubeChartFamily` with tubes `H '' (R i).tube` (disjointness
+by injectivity, local finiteness by `LocallyFinite.image_homeomorph`).  This closes the
+family-level loop for the producer's ambient corrections.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T133317Z/` (336 owned declarations,
+standard three axioms, zero diagnostics).
