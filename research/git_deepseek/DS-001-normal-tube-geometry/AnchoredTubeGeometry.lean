@@ -1496,6 +1496,126 @@ theorem shearSeq_fixes_collar (k : ℕ) (c : ℕ → ℝ) (v : ℕ → Euclidean
     rw [max_eq_left (sub_nonpos.mpr (le_trans hp (hc j))), zero_smul]
   rw [Finset.sum_eq_zero hzero, sub_zero]
 
+/-- The finite shear sequence as a homeomorphism of the ambient model (recursively composed
+single-shear homeomorphisms). -/
+noncomputable def shearSeqHomeomorph (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) :
+    ℕ → (ℝ × EuclideanSpace ℝ (Fin k)) ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun n => Nat.rec (Homeomorph.refl _)
+    (fun n rec => rec.trans (positiveShearAtHomeomorph k (c n) (v n))) n
+
+/-- The pointwise function of the homeomorphism is the shear sequence. -/
+theorem shearSeqHomeomorph_apply (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k))
+    (n : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin k)) :
+    shearSeqHomeomorph k c v n p = shearSeq k c v n p := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      -- one step of both definitions
+      have hrec : shearSeqHomeomorph k c v (n + 1) =
+          (shearSeqHomeomorph k c v n).trans (positiveShearAtHomeomorph k (c n) (v n)) := rfl
+      rw [hrec, Homeomorph.trans_apply, ih]
+      rfl
+
+/-- The finite shear sequence as a homeomorphism of the closed half-space tube. -/
+noncomputable def shearSeqHalfHomeomorph (k : ℕ) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) :
+    ↥(HalfSpace k) ≃ₜ ↥(HalfSpace k) where
+  toFun := fun p => ⟨shearSeq k c v n p.1, by
+    have h : shearSeq k c v n p.1 ∈ shearSeq k c v n '' HalfSpace k := ⟨p.1, p.2, rfl⟩
+    rwa [shearSeq_image_HalfSpace k c v n] at h⟩
+  invFun := fun p => ⟨(shearSeqHomeomorph k c v n).symm p.1, by
+    have hinj : Function.Injective (shearSeq k c v n) := by
+      intro a b hab
+      have h' : shearSeqHomeomorph k c v n a = shearSeqHomeomorph k c v n b := by
+        rw [shearSeqHomeomorph_apply, shearSeqHomeomorph_apply]; exact hab
+      exact (shearSeqHomeomorph k c v n).injective h'
+    have hmem : shearSeq k c v n ((shearSeqHomeomorph k c v n).symm p.1) ∈ HalfSpace k := by
+      rw [← shearSeqHomeomorph_apply, Homeomorph.apply_symm_apply]
+      exact p.2
+    have hx : (shearSeqHomeomorph k c v n).symm p.1 ∈ shearSeq k c v n ⁻¹' HalfSpace k := hmem
+    have hpre : shearSeq k c v n ⁻¹' HalfSpace k = HalfSpace k := by
+      ext x
+      constructor
+      · intro hx
+        have hx' : shearSeq k c v n x ∈ shearSeq k c v n '' HalfSpace k := by
+          rw [shearSeq_image_HalfSpace k c v n]; exact hx
+        obtain ⟨y, hy, hyx⟩ := hx'
+        have : y = x := hinj hyx
+        rwa [this] at hy
+      · intro hx
+        have hx' : shearSeq k c v n x ∈ shearSeq k c v n '' HalfSpace k := ⟨x, hx, rfl⟩
+        rwa [shearSeq_image_HalfSpace k c v n] at hx'
+    rwa [hpre] at hx⟩
+  left_inv := by
+    intro p
+    apply Subtype.ext
+    show (shearSeqHomeomorph k c v n).symm (shearSeq k c v n p.1) = p.1
+    rw [← shearSeqHomeomorph_apply k c v n p.1]
+    exact (shearSeqHomeomorph k c v n).symm_apply_apply p.1
+  right_inv := by
+    intro p
+    apply Subtype.ext
+    show shearSeq k c v n ((shearSeqHomeomorph k c v n).symm p.1) = p.1
+    rw [← shearSeqHomeomorph_apply k c v n ((shearSeqHomeomorph k c v n).symm p.1)]
+    exact (shearSeqHomeomorph k c v n).apply_symm_apply p.1
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    have hcont : Continuous (shearSeq k c v n) := by
+      rw [show shearSeq k c v n = (shearSeqHomeomorph k c v n : _ → _) by
+        funext p; exact (shearSeqHomeomorph_apply k c v n p).symm]
+      exact (shearSeqHomeomorph k c v n).continuous
+    exact hcont.comp continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact (shearSeqHomeomorph k c v n).symm.continuous.comp continuous_subtype_val
+
+theorem continuous_shearSeq (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) :
+    Continuous (shearSeq k c v n) := by
+  rw [show shearSeq k c v n = (shearSeqHomeomorph k c v n : _ → _) by
+    funext p; exact (shearSeqHomeomorph_apply k c v n p).symm]
+  exact (shearSeqHomeomorph k c v n).continuous
+
+theorem injective_shearSeq (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) :
+    Function.Injective (shearSeq k c v n) := by
+  rw [show shearSeq k c v n = (shearSeqHomeomorph k c v n : _ → _) by
+    funext p; exact (shearSeqHomeomorph_apply k c v n p).symm]
+  exact (shearSeqHomeomorph k c v n).injective
+
+theorem isOpenMap_shearSeq (k : ℕ) (c : ℕ → ℝ) (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) :
+    IsOpenMap (shearSeq k c v n) := by
+  rw [show shearSeq k c v n = (shearSeqHomeomorph k c v n : _ → _) by
+    funext p; exact (shearSeqHomeomorph_apply k c v n p).symm]
+  exact (shearSeqHomeomorph k c v n).isOpenMap
+
+/-- **The polygonal ray tube chart**: an ambient chart whose ray is the polygonal axis obtained
+from a finite shear sequence, with the **same tube** as the original chart.  This is the
+finitely-bent locally flat ray inside a fixed closed normal tube. -/
+noncomputable def RegularRayChart.shearSeqChart (r : RegularRayChart M k) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) : RegularRayChart M k where
+  ray := fun t => r.F (shearSeq k c v n (1 + (t : ℝ), 0))
+  F := r.F ∘ shearSeq k c v n
+  openEmbedding := by
+    refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact r.openEmbedding.continuous.comp (continuous_shearSeq k c v n)
+    · exact r.openEmbedding.injective.comp (injective_shearSeq k c v n)
+    · exact r.openEmbedding.isOpenMap.comp (isOpenMap_shearSeq k c v n)
+  properHalf := by
+    show IsProperMap (fun x : ↥(HalfSpace k) => r.F (shearSeq k c v n x.1))
+    exact r.properHalf.comp (shearSeqHalfHomeomorph k c v n).isProperMap
+  axis := by
+    intro t ht
+    rfl
+
+/-- The polygonal chart has the same tube as the original chart. -/
+theorem RegularRayChart.shearSeqChart_tube (r : RegularRayChart M k) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) :
+    (r.shearSeqChart c v n).tube = r.tube := by
+  have h1 : (r.shearSeqChart c v n).tube =
+      (fun y => (r.F ∘ shearSeq k c v n) y) '' HalfSpace k :=
+    (Set.image_eq_range (fun y => (r.F ∘ shearSeq k c v n) y) (HalfSpace k)).symm
+  rw [h1, Set.image_comp, shearSeq_image_HalfSpace k c v n]
+  exact Set.image_eq_range r.F (HalfSpace k)
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

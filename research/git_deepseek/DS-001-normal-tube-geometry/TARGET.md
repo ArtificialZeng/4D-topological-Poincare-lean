@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Polygonal ray chart compiled.**  `RegularRayChart.shearSeqChart`: for any ambient chart and
+any finite shear sequence, the composite is again a `RegularRayChart` (same open-embedding and
+properness properties), whose ray is the **polygonal axis** and whose **tube is the same** as
+the original (`shearSeqChart_tube`).  This is the finitely-bent locally flat ray inside a fixed
+closed normal tube.  Supporting tools: `shearSeqHomeomorph` (the model homeomorphism),
+`shearSeqHalfHomeomorph` (its restriction to the closed half-space), and the
+continuity/injectivity/openness lemmas for the shear sequence.
+
 **Finite shear sequence compiled (polygonal axis, any number of bends).**  `shearSeq`
 composes `n` buffered shears; `shearSeq_apply` gives the closed form (first coordinate fixed,
 transverse coordinate shifted by `Σ_j (max 0 (x₁ - c_j)) • v_j` — the polygonal axis formula);
