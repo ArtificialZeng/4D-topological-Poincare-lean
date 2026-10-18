@@ -329,6 +329,41 @@ class RepositoryTest(unittest.TestCase):
         union = self.gate(sha=assembled, task=self.task(sha=assembled, base=result["integration_head"]))
         self.assertTrue(self.validate(union, review=review, sha=assembled)["ok"])
 
+    def test_verbatim_prepublished_contract_is_idempotent_but_not_proof(self):
+        path = 'coord/tasks/T.md'
+        local = self.commit({path: b'exact previously published contract\n'}, self.base)
+        candidate = self.commit({path: b'exact previously published contract\n',
+                                'proofs/Proof.lean': b'theorem proof : True := by trivial\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'PASS', result)
+        self.assertEqual(result['already_present_identical_contracts'][0]['path'], path)
+        self.assertTrue(result['requires_union_gate'])
+        self.assertEqual(self.git('rev-parse', 'HEAD').decode().strip(), local)
+        self.assertEqual(self.git('show', result['assembled_sha'] + ':' + path),
+                         self.git('show', candidate + ':' + path))
+
+    def test_changed_prepublished_contract_remains_a_conflict(self):
+        path = 'coord/tasks/T.md'
+        local = self.commit({path: b'another contract\n'}, self.base)
+        candidate = self.commit({path: b'candidate contract\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertEqual(result.get('already_present_identical_contracts'), [])
+
+    def test_identical_added_lean_source_is_not_omitted(self):
+        path = 'proofs/Extra.lean'
+        local = self.commit({path: b'theorem extra : True := True.intro\n'}, self.base)
+        candidate = self.commit({path: b'theorem extra : True := True.intro\n'}, self.base)
+        self.git('read-tree', '--reset', '-u', local)
+        self.git('update-ref', 'refs/heads/integration', local)
+        result = v.probe_cherry_pick(self.repo, candidate, self.base, self.config)
+        self.assertEqual(result['status'], 'FAIL', result)
+        self.assertEqual(result.get('already_present_identical_contracts'), [])
+
     def test_dirty_integration_does_not_get_probed(self):
         (self.repo / "proofs/Proof.lean").write_text("uncommitted integration work")
         result = v.probe_cherry_pick(self.repo, self.candidate, self.base, self.config)
