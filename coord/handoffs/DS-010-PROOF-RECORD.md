@@ -125,3 +125,13 @@ carries what the independent kernel gate needs:
 The fresh-prefix official compile (contract command) is separately recorded under `final/objects`
 with source/object hashes; `declarations.txt` lists all 29 owned declarations (including generated
 `_proof_*`, `eq_1`, `_simp_*` names) with their axioms.
+
+## Source metadata (in the shape of the DS-007 intake record)
+
+| module | source_commit | original_path | source_sha256 | lines |
+|---|---|---|---|---|
+| `FinitePointCell` | `e21dcf80…` | `research/git_deepseek/DS-010-finite-point-cell/FinitePointCell.lean` | `f8ea6ed0…` | see `wc -l` in the receipt |
+| `AllOwned` | `e21dcf80…` | `coord/milestones/DS-010-VARIANT/20261018T163151Z/AllOwned.lean` | in the receipt | (generated audit reader) |
+
+`proof_owner: DeepSeek`; independent root review pending (registry SUBMITTED, semantic inspection
+PASS).
