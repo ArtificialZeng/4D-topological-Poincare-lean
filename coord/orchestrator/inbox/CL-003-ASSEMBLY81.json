@@ -1,0 +1,96 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-ASSEMBLY81",
+  "owner": "claude",
+  "candidate_sha": "7efa3630f2dc41b7e4d7b9e4cfa82cf14c7e649a",
+  "base_sha": "c87f9be43df1e5b433c98b6cbd8465a3d4c16f36",
+  "contract": {
+    "theorem_statement": "def NullFamily {ι : Type*} (d : ι → Set X) : Prop :=\n  ∀ δ : ℝ, 0 < δ → {i | ∃ x ∈ d i, ∃ x' ∈ d i, δ ≤ dist x x'}.Finite\n\ntheorem largeFiberValues_finite_of_nullFamily {ι : Type*} {d : ι → Set X} (hd : NullFamily d) {f : X → X₁}\n    (hf : UniformContinuous f) {π : X₁ → X₂} (hfib : ∀ i, ∃ y, π ⁻¹' {y} = f '' d i)\n    (hnt : ∀ y, (π ⁻¹' {y}).Nontrivial → ∃ i, π ⁻¹' {y} = f '' d i) {δ : ℝ} (hδ : 0 < δ) :\n    (LargeFiberValues π δ).Finite\n\ntheorem nearHomeomorphismRel_comp₃ [CompactSpace X₁] [CompactSpace X₂] {α₁ : X → X₁} {α₂ : X₁ → X₂}\n    {α₃ : X₂ → Y} {A : Set X} (h₁ : NearHomeomorphismRel α₁ A) (h₂ : NearHomeomorphismRel α₂ (α₁ '' A))\n    (h₃ : NearHomeomorphismRel α₃ (α₂ '' (α₁ '' A))) : NearHomeomorphismRel (α₃ ∘ α₂ ∘ α₁) A\n\ntheorem theorem81_assembly [CompactSpace X] [CompactSpace X₁] [CompactSpace X₂] [CompactSpace Y]\n    {α₁ : X → X₁} {α₂ : X₁ → X₂} {α₃ : X₂ → Y} {A : Set X} (hα₁ : Continuous α₁)\n    (h₁ : NearHomeomorphismRel α₁ A)\n    (hα₂ : Continuous α₂) (hα₂s : Surjective α₂)\n    (hnull₂ : ∀ δ : ℝ, 0 < δ → (LargeFiberValues α₂ δ).Finite)\n    (hflat₂ : ∀ y, (α₂ ⁻¹' {y}).Nontrivial → IsFlatTwoCell (α₂ ⁻¹' {y}))\n    (hdisj₂ : ∀ y, (α₂ ⁻¹' {y}).Nontrivial → Disjoint (α₂ ⁻¹' {y}) (α₁ '' A))\n    (hα₃ : Continuous α₃) (hα₃s : Surjective α₃)\n    (hnull₃ : ∀ δ : ℝ, 0 < δ → (LargeFiberValues α₃ δ).Finite)\n    (hstar₃ : ∀ y, (α₃ ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (α₃ ⁻¹' {y})))\n    (hdisj₃ : ∀ y, (α₃ ⁻¹' {y}).Nontrivial → Disjoint (α₃ ⁻¹' {y}) (α₂ '' (α₁ '' A)))\n    (hA : IsClosed A) :\n    NearHomeomorphismRel (α₃ ∘ α₂ ∘ α₁) A\n\ntheorem theorem81_assembly_nearHomeomorphism [CompactSpace X] [CompactSpace X₁] [CompactSpace X₂]\n    [CompactSpace Y] {α₁ : X → X₁} {α₂ : X₁ → X₂} {α₃ : X₂ → Y} (hα₁ : Continuous α₁)\n    (h₁ : NearHomeomorphismRel α₁ ∅)\n    (hα₂ : Continuous α₂) (hα₂s : Surjective α₂)\n    (hnull₂ : ∀ δ : ℝ, 0 < δ → (LargeFiberValues α₂ δ).Finite)\n    (hflat₂ : ∀ y, (α₂ ⁻¹' {y}).Nontrivial → IsFlatTwoCell (α₂ ⁻¹' {y}))\n    (hα₃ : Continuous α₃) (hα₃s : Surjective α₃)\n    (hnull₃ : ∀ δ : ℝ, 0 < δ → (LargeFiberValues α₃ δ).Finite)\n    (hstar₃ : ∀ y, (α₃ ⁻¹' {y}).Nontrivial → Nonempty (StarLikeChart (α₃ ⁻¹' {y}))) :\n    NearHomeomorphism (α₃ ∘ α₂ ∘ α₁)\n",
+    "mathematical_source": "Freedman 1982 §8, pp. 426–431. Theorem 8.1 (p. 426) is proved by factoring the decomposition map in three stages — 'D(α⁻) will be divided out in three successive stages and each successive projection will be shown to be ABH' (p. 427) — so α = α₃ ∘ α₂ ∘ α₁: Step 1 (α₁, the type I Whitehead continua, by the Addendum to Theorem 7.1 relative to the disks d_i, Lemma 8.1), Step 2 (α₂, the null family of flat 2-cells α₁(d_i); p. 427: 'the collection {d_i} is null by construction; since α₁ is proper, {α₁(d_i)} is also null', then Theorem 7.2), Step 3 (α₃, the star-like Q_i, Theorem 7.2 via Addenda C/E), composed by Fact 7.1 (p. 421: a composition of ABH maps is ABH), with the relative boundary statement of p. 431 ('we have really proved the analogous relative boundary statement'). Formal content: NullFamily (only finitely many members of the family have diameter ≥ δ, for every δ > 0); largeFiberValues_finite_of_nullFamily: if the nontrivial fibres of π are exactly images under a uniformly continuous f of members of a null family (and every member's image is a fibre), then LargeFiberValues π δ is finite — Step 2's one-line nullity argument, with uniform continuity (automatic on the compact handle) in place of 'proper'; nearHomeomorphismRel_comp₃: Fact 7.1 (NearHomeomorphismRel.comp, CL-003-RELFACTS) applied twice with the fixed set carried along (A ↦ α₁ '' A ↦ α₂ '' (α₁ '' A)), closedness of the images from compactness; theorem81_assembly: given Step 1 as a relative near-homeomorphism, Step 2's data (α₂ continuous surjective with LargeFiberValues finite for every δ, nontrivial fibres flat 2-cells disjoint from α₁ '' A) and Step 3's data (α₃ likewise with star-like nontrivial fibres disjoint from α₂ '' (α₁ '' A)), the composite α₃ ∘ α₂ ∘ α₁ is a near-homeomorphism relative to A, by the relative Theorem 7.2 forms nearHomeomorphismRel_of_countableNull_of_flatTwoCells and nearHomeomorphismRel_of_countableNull_of_starLike (CL-003-RELSTAR-3); theorem81_assembly_nearHomeomorphism is the case A = ∅ (NearHomeomorphism, canonical BingShrinking definition). Every geometric input is an explicit hypothesis and is NOT claimed here: Step 1 for the §6 design (D6 chart data → shrinksInside_rel_of_standardWhiteheadStages, CL-003-RELSTAGES → nearHomeomorphismRel_of_definingSequence), flatness of the α₁(d_i) (NearHomeomorphismRel.image_flatTwoCell, CL-003-FLATPERSIST, from Step 1 relative to each d_i), and the star-like neighbourhoods of the Q_i (Theorem 7.4 Addenda C/E, Andrews–Rubin — open). Nonvacuity: identity maps on a compact metric space satisfy all hypotheses (no nontrivial fibres). Consumer: the Theorem 8.1 statement for the §6 design once D6 is available; the type III element (D' × D') enters as a further factor via nearHomeomorphismRel_of_single_flatFourCell; Fact 7.2 (nearHomeomorphismRel_of_comp_eq) recovers the steps' ABH-ness from composites.",
+    "dependencies": [
+      "CL-003-RELSTAR-3",
+      "CL-003-RELFACTS",
+      "CL-003-FLATPERSIST"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-ASSEMBLY81/",
+      "coord/tasks/CL-003-ASSEMBLY81.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinking.lean",
+        "sha256": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeBing.lean",
+        "sha256": "21622f6ba74e4f97d4209925fdd79d91a9fb55aa84b3191c0772222700348451"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinkingRel.lean",
+        "sha256": "a5ac5de6abe63c94138ace6d1b6329cba36b7a2eee896bba693cf809012efec6"
+      },
+      {
+        "path": "research/git_claude/shrinking/MetricCone.lean",
+        "sha256": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLike.lean",
+        "sha256": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeChart.lean",
+        "sha256": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3"
+      },
+      {
+        "path": "research/git_claude/shrinking/RadialPL.lean",
+        "sha256": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeLevels.lean",
+        "sha256": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1"
+      },
+      {
+        "path": "research/git_claude/shrinking/StarLikeShrinking.lean",
+        "sha256": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610"
+      },
+      {
+        "path": "research/git_claude/shrinking/ConePolar.lean",
+        "sha256": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207"
+      },
+      {
+        "path": "research/git_claude/shrinking/FlatCellStar.lean",
+        "sha256": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2"
+      },
+      {
+        "path": "research/git_claude/shrinking/FlatCellShrinking.lean",
+        "sha256": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullStarLikeRel.lean",
+        "sha256": "894ab9ca26368f2c9f05a8187843af44b549c18e378cb95c4ed4dc853e4484a2"
+      },
+      {
+        "path": "research/git_claude/shrinking/RelativeFacts.lean",
+        "sha256": "dce97f1e82827d3d9c1e52ed51b2a53dcc0758d17cfcf49f6b3351283e5a56e7"
+      },
+      {
+        "path": "research/git_claude/shrinking/FlatPersistence.lean",
+        "sha256": "7164c1fc844fdf1ad9e115c35500c3d309e9e7579547d33a386d25d798aa724f"
+      },
+      {
+        "path": "research/git_claude/shrinking/Theorem81Assembly.lean",
+        "sha256": "7834f2e94404676d493b88197f4a533b4dec43cae6744950346942f07d7adb78"
+      },
+      {
+        "path": "coord/milestones/CL-003-ASSEMBLY81/20261018T141759Z/AllOwned.lean",
+        "sha256": "06df6e749e15e548ca1611631fe26a0a4b5f5354a438dd6d4607ba8aae05e222"
+      }
+    ]
+  }
+}
