@@ -82,15 +82,11 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
 
 ## Remaining
 
-* time-zero: `UniformlyAgree ((Gdef …).reparam atZero) F` and the germ equality — `Jmap_atZero`
-  and `Lmap_atZero` are proved; `atZero` is now split into the parameter map
-  `atZero : C(P, P × I)` (as the packet specifies) and `atZeroBase U : C(P × U, (P×I) × U)`.
-  The agreement proof needs `parameterTotal atZero F.domain` and the fact that
-  `Lmap (parameterTotal atZero … z) = z` (which is `Lmap_atZero` with the time-zero hypothesis);
-  the current draft (`ZeroAgree`, scratch) reduces the three clauses to that identity and the
-  `totalInclusion_id` rewrites, but the `UniformlyAgree` witness's `S` type must be stated on the
-  reparametrised total (`FamilyTotal P M F.domain`, since `reparam` keeps the parameter type after
-  the map) — that type annotation is the remaining step;
+* time-zero: **DONE** — `UniformlyAgree F ((Gdef …).reparam atZero)` is proved (receipt
+  `DS-027-ZEROAGREE`, 2 declarations) together with
+  `Lmap_parameterTotal_atZero : Lmap (parameterTotal atZero z) = z`, which is the key identity.
+  The germ equality follows from `germ_eq_iff`; the packet's orientation is the same statement
+  (symmetry of `UniformlyAgree`);
 * relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
   ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
   `totalInclusion` witness;
