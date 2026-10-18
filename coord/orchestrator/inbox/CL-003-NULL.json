@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-003-NULL",
+  "owner": "claude",
+  "candidate_sha": "b52544905af6818fc44fdef0d1460ccc9b5a300a",
+  "base_sha": "5f69ba3746ec171c8fa5afd6459f9d216f99be6e",
+  "contract": {
+    "theorem_statement": "namespace Poincare4D.BingShrinking\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n\n/-- The conclusion of Freedman's Lemma 7.1 (p. 418) for the fibre over `y`. -/\ndef FibreLocallyShrinkable (π : X → Y) (y : Y) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∀ U : Set X, IsOpen U → π ⁻¹' {y} ⊆ U →\n    ∃ h : X ≃ₜ X,\n      (∀ x, x ∉ U → h x = x) ∧\n      (∀ x x', π x = y → π x' = y → dist (h x) (h x') < ε) ∧\n      (∀ y' x₀, π x₀ = y' → h x₀ ≠ x₀ →\n        ∀ x x', π x = y' → π x' = y' → dist (h x) (h x') < ε)\n\nvariable (π : X → Y) (hπ : Continuous π)\n\n-- LargeFiberValues is the canonical Poincare4D.LargeFiberValues (SingularFiltration.lean):\n--   {y | ∃ x x', π x = y ∧ π x' = y ∧ δ ≤ dist x x'}\n-- Shrinkable / NearHomeomorphism as in CL-003 (BingShrinking.lean / canonical FiniteShrinking.lean).\n\n/-- Freedman p. 418, compact constant-ε form: a countable-null decomposition all of whose elements\nare locally shrinkable is shrinkable. -/\ntheorem shrinkable_of_countableNull_of_locallyShrinkable [CompactSpace X] [CompactSpace Y]\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkable π y) : Shrinkable π\n\ntheorem nearHomeomorphism_of_countableNull_of_locallyShrinkable [CompactSpace X] [CompactSpace Y]\n    (hsurj : Function.Surjective π)\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hloc : ∀ y, FibreLocallyShrinkable π y) : NearHomeomorphism π\n\n-- Nonvacuity witnesses:\ntheorem fibreLocallyShrinkable_of_injective (hinj : Function.Injective π) (y : Y) :\n    FibreLocallyShrinkable π y\ntheorem largeFiberValues_eq_empty_of_injective (hinj : Function.Injective π) {δ : ℝ} (hδ : 0 < δ) :\n    LargeFiberValues π δ = ∅\nend Poincare4D.BingShrinking",
+    "mathematical_source": "Freedman 1982 §7, printed pp. 417-418: definition of countable-null (p. 417), Lemma 7.1 statement (p. 418: h supported in a neighbourhood of T with diam h(T) < ε and diam h(T') < ε for every element T' meeting the support), and the sentence 'any decomposition which is countable-null and whose elements satisfy Lemma 7.1 is shrinkable' with its disjoint-saturated-neighbourhood proof. Compact metric spaces, constant ε (same setting as CL-003 batch 1 and the compactified §6 route). NOT included: Lemma 7.1 for star-like-equivalent elements (cone argument pp. 418-419), hence not Theorem 7.2 itself; the majorant/proper form is CL-003-MAJORANT. Consumers: CL-003 batch 2b (Lemma 7.1 ⇒ Theorem 7.2), CL-004 §8 Stage 2 (Theorem 7.2 for flat disks, p. 428) and the countable-null decomposition of Theorem 8.3 (pp. 430-431).",
+    "dependencies": [
+      "CL-003"
+    ],
+    "allowed_paths": [
+      "research/git_claude/shrinking/",
+      "coord/milestones/CL-003-NULL/",
+      "coord/tasks/CL-003-NULL.md"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/shrinking/BingShrinking.lean",
+        "sha256": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b"
+      },
+      {
+        "path": "research/git_claude/shrinking/NullShrinking.lean",
+        "sha256": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105"
+      },
+      {
+        "path": "coord/milestones/CL-003-NULL/20261018T052352Z/AllOwned.lean",
+        "sha256": "7a22531087be64d8dbd51c72e6d66cb99096a84dd8e5268a96d862f32d52c868"
+      }
+    ]
+  }
+}
