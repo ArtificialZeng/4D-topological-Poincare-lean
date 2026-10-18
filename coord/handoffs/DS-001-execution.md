@@ -2726,3 +2726,12 @@ Proof commit `9ce6c480` (source SHA256
 (two genuinely bent rays in disjoint tubes) with both p.309 conclusions.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125541Z/` (312 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 132. Addendum 126 (round 128): family-to-anchored bridge
+
+Proof commit `3c4ed779` (source SHA256
+`cb3492792e0545c405b200a8b9c2565ab5440715178dc927485864c20796d13f`) adds
+`RayTubeChartFamily.toAnchoredFlatChartFamily` (given chart-domain local finiteness) and the
+family center lemmas, making the anchored path available for any tube family.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125617Z/` (324 owned declarations,
+standard three axioms, zero diagnostics).
