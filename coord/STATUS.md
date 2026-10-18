@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:15:48.377629+00:00
+Updated: 2026-10-18T05:17:10.690317+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | AVAILABLE | Local help timeout recovered; ChatGPT login rechecked; recent successful exact-SHA model review retained |
+| codex | AVAILABLE | ChatGPT login verified; explicit Node PATH fixes launchd CLI startup; recent successful model review retained |
 | claude | AVAILABLE | Authenticated model probe passed |
 
 | Execution slot | Engineer | Worktree | Active task |
