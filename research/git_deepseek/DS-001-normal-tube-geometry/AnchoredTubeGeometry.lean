@@ -932,6 +932,42 @@ theorem relativeFramedTubeExtension
       (∀ y (hy : y ∈ A), F y = g ⟨y, hy⟩) :=
   exists_closedEmbedding_paste hK₀ hA hcover f g hf hfi hg hgi hmatch hno
 
+/-- **Shell local finiteness gives tube closedness** (GPT-6's step-3 alternative to properness).
+Let `F : ℝ × ℝ^k → M` be continuous into a Hausdorff space, and let `S : ℕ → Set ↥(HalfSpace k)`
+be compact shells covering the half-space whose **images** `F '' S n` are locally finite.
+Then the tube `F '' HalfSpace` is closed in `M`.  Each shell image is compact hence closed;
+the union is the tube, and a locally finite union of closed sets is closed.  (The cumulative
+images `F '' (closedBall n)` are nested, hence never locally finite; the annular shells are the
+right objects.) -/
+theorem tube_closed_of_locallyFinite_shells
+    {M : Type*} [TopologicalSpace M] [T2Space M] {k : ℕ}
+    (F : ℝ × EuclideanSpace ℝ (Fin k) → M) (hF : Continuous F)
+    (S : ℕ → Set ↥(HalfSpace k))
+    (hScomp : ∀ n, IsCompact (S n))
+    (hScover : ⋃ n, S n = univ)
+    (hlf : LocallyFinite fun n => F '' (Subtype.val '' S n)) :
+    IsClosed (Set.range (fun x : ↥(HalfSpace k) => F x.1)) := by
+  have hclosed : ∀ n, IsClosed (F '' (Subtype.val '' S n)) := by
+    intro n
+    exact (((hScomp n).image continuous_subtype_val).image hF).isClosed
+  have hcover : Set.range (fun x : ↥(HalfSpace k) => F x.1) =
+      ⋃ n, F '' (Subtype.val '' S n) := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      have hx : x ∈ ⋃ n, S n := by rw [hScover]; exact Set.mem_univ x
+      obtain ⟨n, hn⟩ : ∃ n, x ∈ S n := by simpa using hx
+      exact Set.mem_iUnion.mpr ⟨n, ⟨x.1, ⟨x, hn, rfl⟩, rfl⟩⟩
+    · intro hy
+      obtain ⟨n, hn⟩ : ∃ n, y ∈ F '' (Subtype.val '' S n) := by simpa using hy
+      obtain ⟨a, ha, hEq⟩ : ∃ a ∈ (Subtype.val '' S n), F a = y := by simpa using hn
+      obtain ⟨z, hz, hza⟩ : ∃ z ∈ S n, (z : ℝ × EuclideanSpace ℝ (Fin k)) = a := by
+        simpa using ha
+      refine ⟨z, ?_⟩
+      simpa [hza] using hEq
+  rw [hcover]
+  exact hlf.isClosed_iUnion hclosed
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

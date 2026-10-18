@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Shell closedness alternative compiled.**  `tube_closed_of_locallyFinite_shells`: for a
+continuous `F : ℝ × ℝ^k → M` into a Hausdorff space, compact shells `S : ℕ → Set ↥H` covering
+the half-space whose **images** are locally finite, the tube is closed in `M` (each shell image
+is compact hence closed; the locally finite union is closed).  This is GPT-6's step-3
+alternative to properness; note the cumulative images are nested and never locally finite, so
+the annular shells are the right objects.
+
 **Relative extension interface compiled.**  `relativeFramedTubeExtension` names GPT-6's
 interface in its abstract, Lean-checkable form: closed cover `X = K₀ ∪ A` of a compact space,
 continuous injective pieces agreeing on the attachment overlap and collision-free (images
