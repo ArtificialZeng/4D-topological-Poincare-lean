@@ -3294,3 +3294,12 @@ complete DS-006 scope (growth/non-vacuity/two-step) awaiting Codex verification,
 layer (352 declarations), the nine independent reviews, the open research-level items and the
 environment notes.  A draft n-step induction was attempted and deleted before commit (the
 union/chart-sequence bookkeeping needs more care); recorded as a next step.  No new claim.
+
+## 188. Addendum 182 (round 181): n-step growth compiled
+
+`Stages.lean` (`exists_interior_tube_growth_stages` + the `AllInTube` predicate, 2 owned
+declarations, receipt `DS-006-STAGES/20261018T142418Z`, standard three axioms): for any finite
+number of stages, nested decreasing compact collars with every target image inside the innermost
+collar give one homeomorphism fixing the innermost collar, placing all targets in the tube of the
+n-fold extended chart, with compact moved closure.  This is the finite-stage assembly mechanism
+(the two-step is the n=2 case); the countable limit remains open.

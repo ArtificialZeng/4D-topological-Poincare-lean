@@ -163,3 +163,27 @@ then `closure` monotonicity + `closure_union` + `Homeomorph.preimage_closure`, a
 `IsCompact.of_isClosed_subset` over `IsCompact.union hcomp₁ (IsProperMap.isCompact_preimage
 H₁.isProperMap hcomp₂)`.  The n-step induction follows the same pattern; this two-step version
 is the composition mechanism the countable assembly iterates.
+
+## n-step growth compiled (finite stages)
+
+`Stages.lean` (receipt `coord/milestones/DS-006-STAGES/20261018T142418Z`, 2 owned declarations,
+standard three axioms) generalizes the two-step to any finite number of stages:
+
+```lean
+def AllInTube (r) (e) (K) (n) (H) : Prop :=
+  ∀ k, k ≤ n → (r.F ∘ e) '' (K k).space ⊆ (r.ambientExtend H).tube
+
+theorem exists_interior_tube_growth_stages (r) (e) :
+    ∀ n (C K), (∀ k, IsCompact (C k)) → (faces/card) →
+    (∀ k, C (k+1) ⊆ C k) → (C 0 ⊆ r.F '' {0 < q.1}) →
+    (∀ k ≤ n, (r.F ∘ e) '' (K k).space ⊆ C n) →
+    ∃ H, (∀ x ∈ C n, H x = x) ∧ AllInTube r e K n H ∧
+      IsCompact (closure {x : M | H x ≠ x})
+```
+
+Induction: at each step the first `n` stages use the innermost collar `C n` (bigger than
+`C (n+1)`), the final growth uses `C (n+1)` on the extended chart; the composition
+`H = H'.trans H''` fixes `C (n+1)`, the earlier targets are fixed by `H''` (their images lie in
+`C (n+1)`), the new target's original image is fixed by `H'` (also inside `C (n+1) ⊆ C n`), and
+the support is the union of the two supports as in the two-step.  This is the finite-stage
+assembly mechanism; the countable limit remains open.
