@@ -2947,3 +2947,12 @@ mathematics.  The requested non-identity conclusion is already compiled for **an
 space contains `2e0` (`any_H_ne_id_of_mem`/`any_H_ne_id_of_face`, 18-declaration receipt
 `20261018T135138Z`); the concrete fixture is optional plumbing with a recorded minimal next step
 (Fin 2-indexed abstract complex + `ofAffineIndependent` + `simp` union).  No acceptance claimed.
+
+## 151. Addendum 145 (round 144): third fixture route failure points
+
+`Fin 2` + `map` + `ofAffineIndependent` route reaches the constructor but hits three API
+issues: cross-case in `spine_injective`; `Finset.mem_image.mp` yielding `Quot.lift` membership;
+`Set.mem_image.mpr` not a constant in the pinned Mathlib.  Recorded in the calibration handoff
+with the anonymous-constructor fixes.  The mathematical content (non-identity for any complex
+containing 2e0) remains compiled at the 18-declaration receipt `20261018T135138Z`; no
+acceptance claimed.

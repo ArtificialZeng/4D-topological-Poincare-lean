@@ -145,3 +145,23 @@ plumbing: the non-identity conclusion no longer depends on it.  I am not adding 
 if the concrete fixture is still wanted for the final task file, the smallest next step is a
 `Fin 2`-indexed abstract complex (`faces := {s | s.Nonempty}`) mapped to `{2e0,3e0}` and fed to
 `ofAffineIndependent`, whose union is then `{2e0,3e0}` by `simp`.
+
+## Third fixture route (`Fin 2` + `map`): exact failure points
+
+The `Fin 2`-indexed abstract simplex (`faces := {s | s.Nonempty}`) mapped through
+`spine i = if i = 0 then 2e0 else 3e0` reaches `ofAffineIndependent` but the following steps need
+API corrections in the pinned Mathlib:
+
+* `spine_injective` via `fin_cases <;> simp_all` leaves the cross case unsolved (needs the
+  explicit `2e0 = 3e0 → False` from `three_e0_ne_two_e0`).
+* `Finset.mem_image.mp` on `x ∈ s'.image spine` reduces to a `Quot.lift` membership, because
+  `Finset.image` is quotiented; `rcases` cannot destruct it directly (use
+  `Finset.mem_image.mp` with the `Finset.mem_image` simp lemma kept out of `simp only`).
+* `Set.mem_image.mpr` does not exist as a constant in this Mathlib; use the anonymous
+  constructor `⟨a, ha, rfl⟩` for `f a ∈ f '' s` and `⟨s', hs', rfl⟩` for `t ∈ S.image f`
+  (with `Finset.mem_image`), or `Set.mem_image_iff` if present.
+
+The remaining structure is small (5 short lemmas + the pair-independence application) and the
+mathematical content is already compiled; this is purely API plumbing.  I will not spend more
+rounds on it unless the concrete fixture is required for acceptance of the final DS-005 file;
+the non-identity conclusion is compiled for any complex containing `2e0`.
