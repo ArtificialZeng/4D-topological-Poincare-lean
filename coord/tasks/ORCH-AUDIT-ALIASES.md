@@ -1,0 +1,7 @@
+# ORCH-AUDIT-ALIASES — software acceptance blocker
+
+This is infrastructure software, not a mathematical theorem or milestone. Owner: Codex. Exclusive files on agent/codex: tools/proof_orchestrator/validation.py, tests/test_validation.py; design/evidence: research/git_codex/duplicate_audit_module_design/. Live integration code is not changed by the active author.
+
+Existing exact CX-001 candidate and Claude review remain unchanged. Two preserved historical AllOwned.lean files have equal bytes but the flat validator currently rejects duplicate stems. Required behavior: only byte-identical audit readers under this task's coord/milestones paths may use independent duplicate-object prefixes; compile every source; independently audit each duplicate object with exporting false and require zero owned declarations including private/generated; never put the aliases on the normal mathematical loader path. Every path, source blob, compile command/log/object and native audit must be bound and revalidated by the receipt reader. Nonidentical, outside-task, mathematical/nonzero-owner or missing-evidence cases fail closed.
+
+Completion: bounded unit/negative tests and actual official Lean fixture, independent software review, scoped commit and then integration. No skipping duplicate sources or silently renaming/deleting old files. Git Commit SHA: pending. Verification: pending. CX-001 remains BLOCKED during this repair, with auto-unblock disabled.
