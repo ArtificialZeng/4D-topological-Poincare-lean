@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "isCompact_complement_image_ball": true,
+    "finite_bad_centers_arbitrary_index": true,
+    "exists_lift_coordinates": true,
+    "two_center_fixture": true,
+    "empty_index_boundary": true,
+    "no_properness_newman_or_supplied_q_in_terminals": true
+  },
+  "raw_checks": [
+    "DSEndCenterControl.isCompact_complement_image_ball.{u_1} {M : Type u_1} [TopologicalSpace M] [T2Space M]\n  [CompactSpace M] (u : DSEndCenterControl.E4 → M) (hu : Topology.IsOpenEmbedding u) (r : ℝ) (hr : 0 < r) :\n  IsCompact {x | ↑x ∉ u '' Metric.ball 0 r}\n",
+    "DSEndCenterControl.finite_bad_centers.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [T2Space M] [CompactSpace M]\n  (u : DSEndCenterControl.E4 → M) (hu : Topology.IsOpenEmbedding u) {ι : Type u_2} (f : ι → ↑{u 0}ᶜ)\n  (hLF : LocallyFinite fun i => {f i}) (r : ℝ) (hr : 0 < r) : {i | ↑(f i) ∉ u '' Metric.ball 0 r}.Finite\n",
+    "DSEndCenterControl.exists_lift_coordinates.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [T2Space M] [CompactSpace M]\n  (u : DSEndCenterControl.E4 → M) (hu : Topology.IsOpenEmbedding u) {ι : Type u_2} (f : ι → ↑{u 0}ᶜ)\n  (hinj : Function.Injective f) (hLF : LocallyFinite fun i => {f i}) (R : ℝ) (hR : 0 < R)\n  (hinside : ∀ (i : ι), ↑(f i) ∈ u '' Metric.ball 0 R) :\n  ∃ q,\n    (∀ (i : ι), DSEndCenterControl.punctureMap u hu (q i) = f i) ∧\n      Function.Injective q ∧\n        (LocallyFinite fun i => {q i}) ∧ (∀ (i : ι), ‖↑(q i)‖ < R) ∧ ∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite\n",
+    "DSEndCenterControl.calibration_two_centers.{u_1} {M : Type u_1} [TopologicalSpace M] [T2Space M] [CompactSpace M]\n  (u : DSEndCenterControl.E4 → M) (hu : Topology.IsOpenEmbedding u) :\n  ∃ f q,\n    Function.Injective f ∧\n      (LocallyFinite fun i => {f i}) ∧\n        {i | ↑(f i) ∉ u '' Metric.ball 0 1}.Finite ∧\n          1 ∈ {i | ↑(f i) ∉ u '' Metric.ball 0 1} ∧\n            (∀ (i : Fin 2), ↑(f i) ∈ u '' Metric.ball 0 3) ∧\n              (∀ (i : Fin 2), DSEndCenterControl.punctureMap u hu (q i) = f i) ∧\n                Function.Injective q ∧\n                  (LocallyFinite fun i => {q i}) ∧\n                    (∀ (i : Fin 2), ‖↑(q i)‖ < 3) ∧\n                      (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite) ∧\n                        ∀ (i : Fin 2),\n                          ↑(q i) = if i = 0 then (1 / 2) • DSEndCenterControl.e0 else 2 • DSEndCenterControl.e0\n",
+    "DSEndCenterControl.calibration_empty_index.{u_1} {M : Type u_1} [TopologicalSpace M] [T2Space M] [CompactSpace M]\n  (u : DSEndCenterControl.E4 → M) (hu : Topology.IsOpenEmbedding u) :\n  have f := fun i => i.elim;\n  (LocallyFinite fun i => {f i}) ∧\n    {i | ↑(f i) ∉ u '' Metric.ball 0 1}.Finite ∧\n      ∃ q,\n        (∀ (i : Empty), DSEndCenterControl.punctureMap u hu (q i) = f i) ∧\n          Function.Injective q ∧\n            (LocallyFinite fun i => {q i}) ∧\n              (∀ (i : Empty), ‖↑(q i)‖ < 3) ∧ ∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite\n'DSEndCenterControl.isCompact_complement_image_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DSEndCenterControl.finite_bad_centers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DSEndCenterControl.exists_lift_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DSEndCenterControl.calibration_two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DSEndCenterControl.calibration_empty_index' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "all_literal_contract_outputs_present": true
+}
