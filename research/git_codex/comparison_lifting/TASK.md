@@ -9,9 +9,10 @@ Inputs: two restriction Kan fibrations, two horizontal homotopy equivalences, a 
 
 Subtasks:
 - Codex root: ComparisonGroupoid.lean, categorical comparison using ordinary vertical isomorphism lifting and horizontal essential surjectivity/full faithfulness; compiled candidate, not the full target.
-- Codex supported_avoidance: KanPathLifting.lean, genuine 2-simplex lifting with prescribed boundary and projection. Reuse Mathlib horn lifts instead of duplicating them.
+- Codex supported_avoidance: KanPathLifting.lean, genuine 2-simplex lifting with prescribed boundary and projection. Actual official4.35 compilation passed, zero diagnostics; the three public results print only the standard three axioms. Existing general Mathlib horn filling is reused.
+- Codex root: KanGroupoidLifting.lean, actual Kan fibration implies HasIsoLifting for mapFundamentalGroupoid. Actual official4.35 compilation passed (kan-groupoid-05.json), terminal axioms std3. It uses hom_rec directly, so single-edge representation is not an additional prerequisite for this subresult.
 - Source/API notes are reference checks, not completed proof nodes.
 
 Remaining after these subtasks: connect actual Kan homotopy/groupoid data, recover precise selected simplex representative, establish the germ-complex interfaces for the concrete local handle pair. A groupoid equality alone does not close this target.
 
-Validation: author actual official Lean 4.35 compilation and terminal axiom query; independent mathematical review at the closed comparison milestone. Build receipts are local under groupoid-build/ and path-build/. Git SHA will be recorded in the handoff after commit. No public push.
+Validation: author actual official Lean 4.35 compilation and terminal axiom query; independent mathematical review at the closed comparison milestone. Build receipts are local under groupoid-build/ and build-kan-path/. Git SHA will be recorded in the handoff after commit. No public push.
