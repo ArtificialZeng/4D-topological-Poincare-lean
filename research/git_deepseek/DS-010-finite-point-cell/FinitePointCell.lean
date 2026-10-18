@@ -1,5 +1,6 @@
 import DS005
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 
 /-!
 # DS-010: a relatively compact open Euclidean cell through finitely many original points
@@ -97,5 +98,64 @@ theorem singleVertexComplex_dim (v : E4) :
   rw [Set.mem_singleton_iff] at hs
   subst hs
   simp
+
+
+/-- A chart cell through an arbitrary original point: an open embedding `E4 → M` whose range
+contains the point (the chart at the point composed with a small ball parametrisation). -/
+theorem chartCellAt {M : Type*} [MetricSpace M] [ChartedSpace E4 M] (x : M) :
+    ∃ u : E4 → M, Topology.IsOpenEmbedding u ∧ x ∈ Set.range u := by
+  let φ := chartAt E4 x
+  have hx_src : x ∈ φ.source := mem_chart_source E4 x
+  have hx_tgt : φ x ∈ φ.target := φ.map_source hx_src
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp φ.open_target (φ x) hx_tgt
+  have hε2 : 0 < ε / 2 := by positivity
+  have hε2ne : ε / 2 ≠ 0 := ne_of_gt hε2
+  let b : E4 → E4 := fun z => φ x + (ε / 2) • (Homeomorph.unitBall z : E4)
+  have hb_unit : Topology.IsOpenEmbedding (fun z : E4 => (Homeomorph.unitBall z : E4)) :=
+    (IsOpen.isOpenEmbedding_subtypeVal isOpen_ball).comp Homeomorph.unitBall.isOpenEmbedding
+  have hb_aff : Topology.IsOpenEmbedding (fun y : E4 => φ x + (ε / 2) • y) := by
+    have heq : (fun y : E4 => φ x + (ε / 2) • y) =
+        (⇑(Homeomorph.addLeft (φ x))) ∘
+          (⇑(Homeomorph.smul (Units.mk0 (ε / 2) hε2ne))) := by
+      funext y
+      simp [Homeomorph.smul_apply]
+    rw [heq]
+    exact (Homeomorph.addLeft (φ x)).isOpenEmbedding.comp
+      (Homeomorph.smul (Units.mk0 (ε / 2) hε2ne)).isOpenEmbedding
+  have hb : Topology.IsOpenEmbedding b := hb_aff.comp hb_unit
+  have hb_range : Set.range b ⊆ φ.target := by
+    rintro y ⟨z, rfl⟩
+    apply hball
+    rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+      abs_of_pos hε2]
+    have hu : ‖(Homeomorph.unitBall z : E4)‖ < 1 :=
+      mem_ball_zero_iff.mp (Homeomorph.unitBall z).2
+    nlinarith [hε, hu]
+  let u : E4 → M := fun z => φ.symm (b z)
+  have hu_cont : Continuous u :=
+    (φ.symm.continuousOn_toFun).comp_continuous hb.continuous
+      (by
+        intro z
+        have hz : b z ∈ φ.target := hb_range ⟨z, rfl⟩
+        simpa [OpenPartialHomeomorph.symm_source] using hz)
+  have hu_inj : Function.Injective u := by
+    intro z₁ z₂ h
+    have hb_inj : Function.Injective b := hb.isEmbedding.injective
+    apply hb_inj
+    have h1 : b z₁ ∈ φ.target := hb_range ⟨z₁, rfl⟩
+    have h2 : b z₂ ∈ φ.target := hb_range ⟨z₂, rfl⟩
+    have := congrArg (fun y => φ y) h
+    simpa [u, φ.right_inv h1, φ.right_inv h2] using this
+  have hu_open : IsOpenMap u := by
+    intro U hU
+    have hbU : IsOpen (b '' U) := hb.isOpenMap U hU
+    have hsub : b '' U ⊆ φ.target := (Set.image_subset_range b U).trans hb_range
+    have := φ.symm.isOpen_image_of_subset_source hbU hsub
+    simpa [u, Set.image_image] using this
+  have hu : Topology.IsOpenEmbedding u :=
+    Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hu_cont hu_inj hu_open
+  refine ⟨u, hu, ?_⟩
+  refine ⟨0, ?_⟩
+  simp [u, b, Homeomorph.coe_unitBall_apply_zero, φ.left_inv hx_src]
 
 end DSFinitePointCell

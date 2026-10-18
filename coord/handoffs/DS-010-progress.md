@@ -57,3 +57,19 @@ order.
 The DS-005 induction hypothesis `hK : K.faces.Finite` and `hdim` are thus discharged for the
 single-vertex complex.  Next: `chartCellAt` (base cell through an arbitrary point) and the
 singleton-target induction.
+
+## Round 9 update: chartCellAt compiled
+
+`chartCellAt (x : M) : ∃ u : E4 → M, IsOpenEmbedding u ∧ x ∈ range u` is proved (official compile,
+author audit **14 owned declarations**, standard three axioms, receipt
+`coord/milestones/DS-010-CELL/20261018T162603Z`):
+
+* `φ := chartAt E4 x`, `ε > 0` with `ball (φ x) ε ⊆ φ.target`;
+* `b z := φ x + (ε/2) • unitBall z` is an open embedding (unit-ball open embedding composed with
+  the affine homeomorphism `smul`/`addLeft`), with `range b ⊆ φ.target`;
+* `u := φ.symm ∘ b`: continuous (`ContinuousOn.comp_continuous`), injective (via `φ.right_inv`),
+  open (`OpenPartialHomeomorph.isOpen_image_of_subset_source`), hence an open embedding;
+* `u 0 = φ.symm (φ x) = x`, so the point is in the range.
+
+Next: the singleton-target induction over `Finset` using DS-005, then the bounded-ball shrink and
+the terminal theorem with the calibration.
