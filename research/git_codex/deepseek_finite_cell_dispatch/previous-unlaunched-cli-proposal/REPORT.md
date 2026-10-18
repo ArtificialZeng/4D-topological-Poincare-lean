@@ -1,0 +1,7 @@
+# DS010 preparation complete — no dispatch or proof performed
+
+The exact target and bounded CLI prompt are `DS-010-FINITE-POINT-CELL.md` and `CLI_PROMPT.md`. The task is a real arbitrary-finite induction using accepted DS005's **actual** n4/p1 engulfer, followed by a genuine coordinate-ball shrink. The final input is only the original metric/charted/contractible M, original anchor a and original Finset S. It supplies no fitted chart or engulfing certificate.
+
+I read the full public DS005/Assembly and generic Nonvac edge APIs, the primitive chart construction, native univBall APIs, the center-compression consumer and the local primary pp307–309. Exact source/main pairs and hashes are in `INPUTS.json`. The prepared build uses the newly frozen affected-closure bank, with root acceptance honestly pending if its receipt is not yet present. Its 277-reference disposition stays separate; the new DS010 source must pass the unchanged strict profile.
+
+The deliverable is **not** arbitrary compact-set engulfing, center configuration transport or a global tube family. Concrete source-level calibration asks for M=E4,a=0,S={2e0}, with nonzero original point and actual compact-closure output. One proposed fresh headless invocation is 600s/25steps, no old session ID or Desktop goal. Root must approve/register/lease the task and create deepseek-4 before launch. No model, proof compile, new worktree, Git write or shared task update was performed here.
