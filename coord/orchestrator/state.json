@@ -1467452,7 +1467452,7 @@
     "CL-003-RELSTAGES": {
       "id": "CL-003-RELSTAGES",
       "owner": "claude",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "theorem Whitehead.whiteheadTube_mono (h : r ≤ r') : whiteheadTube r ⊆ whiteheadTube r'\n\ntheorem shrinksInside_rel_of_standardWhiteheadStages {X : Type*} [MetricSpace X] {T : ℕ → Set X} {A : Set X}\n    (hnest : ∀ k, T (k + 1) ⊆ T k) {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝 0))\n    {n : ℕ → ℕ} (φ : ∀ k, Fin (n k) → OpenPartialHomeomorph Ambient X)\n    (hsrc : ∀ k m, solidTorus 2 ⊆ (φ k m).source)\n    (hsub : ∀ k m, φ k m '' solidTorus 2 ⊆ T k)\n    (hdisj : ∀ k, Pairwise fun m m' => Disjoint (φ k m '' solidTorus 2) (φ k m' '' solidTorus 2))\n    (hA : ∀ k m, A ∩ φ k m '' solidTorus 2 ⊆ φ k m '' (dPlane ∩ solidTorus 2))\n    (hcomp : ∀ k, ∀ x ∈ T (k + 1), ∃ m, connectedComponentIn (T (k + 1)) x ⊆ φ k m '' whiteheadTube (r k))\n    (hequi : ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ ∀ k m, φ k m '' ball z₀ s ⊆ ball (φ k m z₀) ε) :\n    ShrinksInside T A\n",
       "mathematical_source": "Freedman 1982 Lemma 8.1 (p. 427) with Diagram 8.2 (p. 428), via the Addendum to Theorem 7.1 (relative BSC): 'α_{1/3} is approximable by homeomorphisms of pairs, which agree with α_{1/3} on d and near ∂d' once the shrinking homeomorphisms are 'the identity on d and near boundary d'. Design-facing relative criterion: nested stages T, each T k containing finitely many pairwise disjoint charted copies φ k m '' solidTorus 2 of the model torus (φ k m : OpenPartialHomeomorph Ambient X with solidTorus 2 ⊆ source), the fixed set A inside each charted torus contained in the charted transverse plane dPlane ∩ solidTorus 2, the components of T (k+1) contained in charted standard clasped tubes whiteheadTube (r k) with r k → 0, and the charts equicontinuous at the base point z₀; conclusion ShrinksInside T A. Proof: for (i, ε) take s from equicontinuity (ε/2), the relative unclasping g and radius r₀ for s (exists_unclasp_rel, CL-003-RELUNCLASP), a stage k ≥ i with r k ≤ min r₀ (1/2); transport g along each chart of stage k (exists_transport', support solidTorus 2) and combine over the disjoint charted tori (exists_homeomorph_of_pairwise_disjoint_supports); the combined homeomorphism fixes A (inside a charted torus A lies in the charted plane which g fixes pointwise), is the identity outside T i, respects the components of T i (connected invariant charted tori), and carries each component of T (k+1) into the chart image of the model ball of radius s about z₀, hence into an ε/2-ball of X. The thinning radii are what make the relative smallness possible (a component meeting d in a disk of radius r cannot be made smaller than 2r while d is fixed); equicontinuity is the metric control transferring model smallness to X (holds e.g. for charts that are restrictions of finitely many maps composed with contractions). Consumer: Step 2 of §8 (α₁ ABH rel d_i → flatness persistence CL-003-FLATPERSIST → Theorem 7.2 CL-003-RELSTAR-3). Not claimed: the §6 design's chart data (D6/D8).",
@@ -1467516,6 +1467516,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T15:03:53.106852+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Integration conflict preserved in isolated probe",
+          "at": "2026-10-18T15:04:00.837114+00:00"
         }
       ],
       "intake": {
@@ -1467564,7 +1467570,7 @@
         "inbox_blob": "5c3db3d36114cbac1c66b25a53e7bd25cff24c96",
         "receipt_key": "c11c4351f14e2afb6f2bb7daec186d0e4a9110e7f1d12535cbc9541d1dd70216"
       },
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Integration conflict preserved in isolated probe",
       "review": {
         "verdict": "PASS",
         "candidate_sha": "710e17369cc47b2dcf1ebf0ba7cf21f69c23348e",
@@ -1467585,7 +1467591,7 @@
         "status": "PASS",
         "owner": "claude"
       },
-      "updated_at": "2026-10-18T15:03:53.106820+00:00",
+      "updated_at": "2026-10-18T15:04:00.837061+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v2",
         "status": "PASS",
@@ -1498314,6 +1498320,17 @@
       "acceptance": {
         "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CL-003-RELSTAGES-11a5f7d3e7ba423bb5642eba91c63c81.json",
         "sha256": "f2acdcbda44e767917f7db1742fc39296a64036c70f6b1b5b584cbae405d6023"
+      },
+      "merge_probe": {
+        "status": "FAIL",
+        "candidate_sha": "710e17369cc47b2dcf1ebf0ba7cf21f69c23348e",
+        "base_sha": "05c8683fd4b00dba74fc36077708ff4daf6e0e86",
+        "errors": [
+          "Resource budget: retained snapshot limit reached; preserve all evidence"
+        ],
+        "integration_updated": false,
+        "requires_union_gate": true,
+        "integration_head": "432742dac6c8a159229c4ae4147a8fea40bafa30"
       }
     },
     "CL-003-RELUNCLASP": {
@@ -1549621,7 +1549638,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T15:03:53.446277+00:00",
+  "updated_at": "2026-10-18T15:04:00.837317+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
