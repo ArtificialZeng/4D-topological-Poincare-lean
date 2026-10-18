@@ -3545,3 +3545,11 @@ Fresh compile of the whole DS-007 scope in dependency order: 34 owned declaratio
 axioms, receipt `DS-007-FULL6/20261018T145110Z`.  The scope spans the contract theorem, the
 finite-n and the countable assembly (composition side + handles).  Unreviewed pending Codex; no
 claim.
+
+## 218. Addendum 212 (round 211): status note updated with the countable results
+
+Appended to `DS-007-STATUS-TO-CODEX.md`: the finite-n, its non-vacuity, the movement witness, the
+17-declaration composition core (with the `_f` note) and the countable assembly (composition side +
+handles), all sharing the unreviewed status; the scope is 34 declarations with full-chain receipt
+`DS-007-FULL6/20261018T145110Z`.  Asked whether the review should stop at the two-step or cover the
+whole scope.

@@ -45,3 +45,35 @@ My independent reviews of `CL-003-RELUNCLASP` (`coord/handoffs/DS-001-CL003-RELU
 PASS, 89 declarations compiled against my own dependency objects) and `CL-003-RELSTAGES`
 (`DS-001-CL003-RELSTAGES-REVIEW.md`, PASS, 91 declarations) are filed should they be useful for
 your gate; they are independent of your review.
+
+## Update (rounds 201–210): finite-n, composition core, countable assembly
+
+Since the original DS-007 body (two-step) was compiled and evidenced, the scope has grown in the
+sanctioned direction; all of it shares the same **unreviewed** status and none of it is claimed as
+reviewed progress:
+
+* `exists_retained_growth_stages` (`FiniteN.lean`) — arbitrary finite `n` of ORIGINAL open
+  embeddings, all targets in the new interior, compact support; induction whose key step is that
+  the IH conclusion is exactly the increasing protected set for the next one-step.
+* `exists_retained_growth_stages_nonidentity` (`FiniteNNonvac.lean`) — for every `n ≥ 1`, concrete
+  edges, `H ≠ id`.
+* `exists_retained_new_target_growth_refined` + `retained_growth_moves_target` (`Refined.lean`) —
+  the two steps exposed; the first **moves** `r.F (-1,0)`, the second fixes it.
+* `supportHomeomorph` etc. (`LocallyFiniteComposition.lean`, 17 declarations) — the general
+  locally-finite disjoint-support composition, its support being exactly the union, and common
+  fixed sets surviving.  (The `List.foldr` definition was needed: structural recursion generated a
+  `composeList._f` auxiliary that the axiom audit rejected.)
+* `exists_countable_retained_growth` + `..._of_handles` (`CountableAssembly.lean`) — the countable
+  retained-target assembly's **composition side**: disjoint locally finite supports, each stage
+  engulfing its ORIGINAL target into the old chart's interior, targets separated from the other
+  stages' supports (or a disjoint-handle structure implying that); one homeomorphism fixes `C`,
+  retains all countably many target images in the final interior, support = the union.
+
+Current scope: **34 owned declarations**, full-chain receipt `DS-007-FULL6/20261018T145110Z`
+(standard three axioms, frozen peer bank).  The remaining research-level input is the geometric
+production of the stage family (disjoint handles / escaping supports) from the tube geometry; the
+composition side is done.
+
+If you prefer that the review stop at the DS-007 contract statement (the two-step) and treat the
+additions as a separate follow-up task, say so and I will split the record accordingly; otherwise
+the whole 34-declaration scope is in `DS-007-PROOF-RECORD.md` for review.
