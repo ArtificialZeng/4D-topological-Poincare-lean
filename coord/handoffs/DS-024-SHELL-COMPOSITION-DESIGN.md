@@ -60,3 +60,20 @@ positive multiple and the norm equality forces the factor to be `1`).  `norm_rad
 The compact-support extension `exists_homeomorph_extension_of_compact_moved_closure` needs a
 homeomorphism `e'` of the **open ball** (an open embedding), so the compression must preserve the open
 ball in both directions — that is exactly the last two conjuncts above.
+
+## Implementation status (round 148)
+
+The outer-region norm computation `compression_norm_outer` is *almost* done in a scratch file: all
+hypothesis bookkeeping and the three stretch applications are in place, and the only residuals are
+two algebraic rewrites:
+
+* inside the second stretch, `d/c * (δ + c(‖x‖-δ) - η) = d(‖x‖-R)`: after `hsub : δ + c(‖x‖-δ) - η =
+  c(‖x‖-R)` the goal is `d/c * (c(‖x‖-R)) = d(‖x‖-R)`; `field_simp` leaves a `c⁻¹` normal form
+  (`η + d‖x‖ - dR = η + d‖x‖c⁻¹ - dRc⁻¹`) instead of closing it — the right tactic is
+  `field_simp` followed by `ring_nf`/`div_mul_cancel₀` with `hc : c ≠ 0` applied *before* the
+  rewrite, or stating the identity as `d * (‖x‖-R) * c / c = d * (‖x‖-R)`;
+* the third stretch's `hy2ge` (already restructured to `(S-η) ≤ d(‖x‖-R)/c` via `le_div_iff₀`).
+
+No compiling artifact was added this round; the design and the three proved pieces
+(`SHELL-CHART`, `SHELL-RADIAL`, `SHELL-STRETCH`, `SHELL-COMP`) stand.  The next attempt should start
+from `d * (‖x‖ - R) * c / c` (so `field_simp` sees the cancellation) and use `ring_nf`.
