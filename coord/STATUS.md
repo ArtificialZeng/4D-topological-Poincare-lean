@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T17:59:42.098386+00:00
+Updated: 2026-10-18T18:01:22.158741+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -163,7 +163,7 @@ External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite move
 External reservation CX-ORIGINAL-CENTER-COMPRESSION: MERGED — Original metric contractible E4-manifold M, injective LF original centers f, nonempty open E, finite actual bad indices produce actual H on original M, compact whole moved closure, all centers in same E and every good center fixed. No fitted u/mover input; not isotopy, whole-hole/tube or S2.
 External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
 External reservation DS-013-END-CENTER-CONTROL: IN_PROGRESS — Actual run003b live; run003 preflight directory preserved after local cap rejection. Prepared final gate and handoff only.
-External reservation DS-014-PUNCTURED-FAMILY-REVIEW: CLAIMED — Final bounded report/commit closure; mathematical and provenance checks already completed, including serialization mismatch resolved in run002step38.
+External reservation DS-014-PUNCTURED-FAMILY-REVIEW: IN_PROGRESS — Final bounded report/commit closure; mathematical and provenance checks already completed, including serialization mismatch resolved in run002step38.
 External reservation DS-015-GENERIC-PUNCTURED-FAMILY: RETRYABLE_ERROR — Actual run002 terminal STEP_LIMIT41. Checkpoints preserved. Budget termination is not mathematical failure; no automatic restart.
 External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
 External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
