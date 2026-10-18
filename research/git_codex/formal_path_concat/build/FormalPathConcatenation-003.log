@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:155:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam (reparam ?F ?a) ?b
+in the target expression
+  reparam (germ G) (DS028.atTime 0) = reparam (reparam (germ G) (halfInclusion false)) DS028.atZeroLeft
+
+E : Type u_1
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+M : Type u_2
+Q : Type u_3
+P : Type u_4
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X : Set M
+F0 F1 : FormalRepresentative (P × ↑unitInterval) M Q X
+hjoin : reparam (germ F0) (DS028.atTime 1) = reparam (germ F1) (DS028.atTime 0)
+G : FormalRepresentative (P × ↑unitInterval) M Q X
+hl : reparam (germ G) (halfInclusion false) = reparam (germ F0) DS028.doubleLeft
+hr : reparam (germ G) (halfInclusion true) = reparam (germ F1) DS028.doubleRight
+⊢ reparam (germ G) (DS028.atTime 0) = reparam (reparam (germ G) (halfInclusion false)) DS028.atZeroLeft
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    DS028.atZeroLeft
+  has type
+    @ContinuousMap P (↑DS028.leftHalf) inst✝² instTopologicalSpaceSubtype
+  but is expected to have type
+    @ContinuousMap P (↑(half false)) inst✝² instTopologicalSpaceSubtype
+  in the application
+    reparam (reparam (germ G) (halfInclusion false)) DS028.atZeroLeft
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalPathConcatenation.lean:164:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam (reparam ?F ?a) ?b
+in the target expression
+  reparam (germ G) (DS028.atTime 1) = reparam (reparam (germ G) (halfInclusion true)) DS028.atOneRight
+
+E : Type u_1
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+M : Type u_2
+Q : Type u_3
+P : Type u_4
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X : Set M
+F0 F1 : FormalRepresentative (P × ↑unitInterval) M Q X
+hjoin : reparam (germ F0) (DS028.atTime 1) = reparam (germ F1) (DS028.atTime 0)
+G : FormalRepresentative (P × ↑unitInterval) M Q X
+hl : reparam (germ G) (halfInclusion false) = reparam (germ F0) DS028.doubleLeft
+hr : reparam (germ G) (halfInclusion true) = reparam (germ F1) DS028.doubleRight
+⊢ reparam (germ G) (DS028.atTime 1) = reparam (reparam (germ G) (halfInclusion true)) DS028.atOneRight
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    DS028.atOneRight
+  has type
+    @ContinuousMap P (↑DS028.rightHalf) inst✝² instTopologicalSpaceSubtype
+  but is expected to have type
+    @ContinuousMap P (↑(half true)) inst✝² instTopologicalSpaceSubtype
+  in the application
+    reparam (reparam (germ G) (halfInclusion true)) DS028.atOneRight
+'LashofFormalPathConcat.exists_representative_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.exists_concat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.concat_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.concat_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.reverse_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.reverse_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.exists_join_of_common_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

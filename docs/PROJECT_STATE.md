@@ -148,3 +148,70 @@ Claude RELUNCLASP and RELSTAGES are actually native MERGED at 2eee4dff and 21b7f
 DeepSeek acknowledged the new DS009 cusp task, but its Desktop goal cannot resume: the client reports its 256-round goal limit. No DS009 source was written and all six background jobs are finished. No limit, account or model was changed. Codex takes this exact geometric obligation in a disjoint CX009 scope; this is an execution-resource transfer, not a failed mathematical-attempt count.
 
 Whole disjoint locally finite proper tube families, original design geometry, DET/standardness and final recognition remain open; the original theorem is incomplete and unsubmitted.
+
+## Current proof/allocation update — 2026-10-19
+
+Abstract Lashof p306 comparison for arbitrary original simplicial K is now proved:
+`7beba8d1`, integrated `1da62f41`, semantic review `7a1f08c8`/`c4cec4ff`. Actual
+Lean4.35 run06 passes with standard three transitive axioms. Both f1 restriction
+and h1's projection equal the supplied originals literally. This closes the
+abstract comparison, not its actual regular/formal-germ instantiation or S2.
+
+DS024's substitute-data/identity work is preserved but not counted as general
+extension. Exact top-cell geometry is independently specified as DS025; Codex
+owns actual germ application. New tasks must identify their precise increment
+over the nearest already proved result and an actual downstream consumer.
+
+## Scoped update — 2026-10-19 05:00 (+08)
+
+Actual regular spatial-germ simplicial object (all degeneracies), Kan property
+and genuine original local index0–3 restriction fibrations are now integrated:
+proof 0fd1a75b, scoped nonauthor semantic review c9eb2c02, integration 585eec7e.
+Official4.35 combined import and terminal standard-three-axiom queries pass;
+formal-germ application, differential and horizontal equivalences remain open.
+Actual formal spatial quotient is now author-compiled, not yet milestone accepted.
+
+DS025 completed author candidate 71be4ba9 and handoff 674ccabc. Do not repeat it
+or stall downstream development on routine peer approval. The exact imported
+contract identity must be reconciled at its consuming milestone. Claude's
+TubeCharts author candidate is 692c14ca; its next bounded packet is original
+levelLoop parametrization, with receipt/claim not yet observed. See CURRENT_DISPATCH.md.
+
+Pure topological proper homotopy / actual W / SC–SCI / native boundary and
+conditional end-marking adapters are complete in their stated scope. Previous
+90% scoring included smoothing and product inputs also counted elsewhere.
+Correct that row to100% without calling it a new proof or raising confidence.
+Compatible smoothing, actual W product, Casson standardness, DET and the full
+unconditional original Lean endpoint remain unproved.
+
+## Actual formal carrier and differential milestone
+
+Five actual sources are scoped accepted and Git-integrated at b185fdd857e47baa55cc83f98926fcfca8f776e0.
+They construct the ambient formal spatial quotient, arbitrary parameter
+pullback/all-degeneracy formal SSet, genuine regular-to-formal differential
+and literal restriction square. Official4.35 source builds and combined
+imports pass; target transitive axioms are standard three. Nonauthor source
+review reuses author compilation and discloses older-prerequisite authorship.
+Formal Kan/fibrations and horizontal homotopy equivalences remain open, so
+this is not full B/S2. DeepSeek DS026 author candidate 3992e49f separately
+produces original shell ambient isotopy; milestone acceptance remains pending.
+
+## Actual formal Kan/fibration milestone — 2026-10-19
+
+Actual formal spatial germs → finite closed face assembly → whole-horn extension → Kan and closed-X restriction fibration are now proved at `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe`. M metrizable for restriction; K arbitrary. Source freeze and scoped semantic/kernel evidence: `coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json`. Horizontal differential homotopy equivalences and full original theorem remain open.
+
+### Actual Euclidean point comparison — 2026-10-18T22:08:44.759979+00:00
+
+L2 `CX-EUCLIDEAN-POINT-EQUIVALENCE`, proof `2a52830632a6a007a3a130267b8f6c261fbaa35e`, integration `c00fbcd440c907c997b195c5ae63b4f79cef446a`. Actual inverse + parameter naturality + original Δ[1] contraction + proved canonical normalization + actual formal Kan ⇒ genuine two-sided simplicial homotopy inverse for E→E germs at {0}. Official Lean4.35 terminal + ℝ4 instance exit0/std3. General manifold target Q and full cell/trace comparison remain separate, unclosed dependencies; full original theorem incomplete.
+
+### General-target point comparison — 2026-10-18T22:13:29.174579+00:00
+
+L2 `CX-MANIFOLD-TARGET-POINT-EQUIVALENCE`, proof `46403fa87e6075e8daffe5907610507fbdd9d175`, integration `d9a5ab86c496602e69b17c79ad40a7a48140fb64`. Source E at {0}; target any ChartedSpace E Q. Actual zero-fibre local producer + quotient uniqueness/retraction/naturality + prior actual simplex contraction and formal Kan close genuine two-sided d-homotopy equivalence, official Lean4.35/std3. Generalizes the Euclidean-target subcase, not a second independent global dependency. Source-chart and full spatial cell/trace consumers remain; original theorem incomplete.
+
+## Verified general-source point and actual path-pasting update
+
+- Arbitrary source point differential equivalence: proof `1e8fab21`, integrated `72a9d0a1cde13d23a47c869d3ae1c6769de8282a`; original carriers, actual two-sided SSet homotopies. Codex chart constructions consume DeepSeek DS030 `ed8ed4ef`. This extends the prior source-E result; do not add its weight twice.
+- Actual formal path concatenation: proof `48e4c5e7`, integrated `e61e7874741eacba765eb8369d9e9e5e4a804336`; whole closed halves preserved, no compact P/closed X. Codex completes gluing using DeepSeek DS028/DS029.
+- Official Lean 4.35 and one scoped nonauthor semantic check passed, terminal axioms standard three. See the two new L2 records.
+- Claude concrete Whitehead defining-sequence data `cd036f85` and ramified design extension `8006ff3c` remain author-compiled candidates with explicit collapse/branch fibre hypotheses. Actual quotient task acknowledged `75668549`; not counted as supplied yet.
+- Full-cell/trace comparison, global S2, actual Casson/DET and W product remain unclosed; original topological Poincare formalization remains incomplete.

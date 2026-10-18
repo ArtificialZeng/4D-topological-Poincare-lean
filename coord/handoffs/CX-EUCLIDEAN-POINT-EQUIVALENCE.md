@@ -1,0 +1,3 @@
+# CX-EUCLIDEAN-POINT-EQUIVALENCE
+
+Proof `2a52830632a6a007a3a130267b8f6c261fbaa35e`; integration `c00fbcd440c907c997b195c5ae63b4f79cef446a`. Eleven actual new sources and reciprocal scoped reviews are frozen in `research/git_codex/formal_point_comparison/POINT_EQUIVALENCE_FREEZE.json`. The actual point differential E→E at {0} now has a genuine two-sided simplicial homotopy inverse; its ℝ⁴ instance was compiled. Official Lean4.35 passes with standard three axioms. General-Q and full spatial-cell consumers remain open; no Poincare completion claim. Next registered Codex scopes: manifold_local_inverse / manifold_quotient_inverse / manifold_equivalence.

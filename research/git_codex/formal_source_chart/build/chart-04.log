@@ -1,0 +1,134 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:210:14: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.right_inv e (↑z).1.2.property.left
+has type
+  ↑e (↑e.symm ↑(↑z).1.2) = ↑(↑z).1.2
+but is expected to have type
+  (↑(sourceTotal e U (sourceTotal e.symm (sourceDomain e U) z))).2.1 = (↑((totalInclusion ⋯) z)).2.1
+in the application
+  Prod.ext (OpenPartialHomeomorph.right_inv e (↑z).1.2.property.left)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:243:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sourceTotal e F.domain (sourceTotal e.symm (sourceDomain e F.domain) z)
+in the target expression
+  sourceTotal e F.domain (sourceTotal e.symm R.domain z) ∈ F.map.source
+
+E : Type u_1
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+P : Type u_2
+N : Type u_4
+M : Type u_5
+Q : Type u_6
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hY : Y ⊆ e.target
+hXY : MapsTo (↑e) X Y
+hYX : MapsTo (↑e.symm) Y X
+F : FormalRepresentative P M Q Y
+R : FormalRepresentative P N Q X := pullbackRepresentativeTo e hX hXY F
+S : FormalRepresentative P M Q Y := pullbackRepresentativeTo e.symm hY hYX R
+hSF : S.domain ≤ F.domain
+T : Set ↑(FamilyTotal P M S.domain) := admissible e.symm R.domain ∩ ⇑(totalInclusion hSF) ⁻¹' F.map.source
+hT : IsOpen[instTopologicalSpaceSubtype] T
+ht : ∀ (b : P × ↥S.domain), (FamilyBundle P M S.domain).sectionMap b ∈ T
+z : ↑(FamilyTotal P M S.domain)
+hz : z ∈ T
+hc : sourceTotal e F.domain (sourceTotal e.symm (sourceDomain e F.domain) z) = (totalInclusion ⋯) z
+⊢ sourceTotal e F.domain (sourceTotal e.symm R.domain z) ∈ F.map.source
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    z
+  has type
+    @Elem ((P × ↥S.domain) × M × M) (FamilyTotal P M S.domain)
+  but is expected to have type
+    @Elem ((P × ↥(sourceDomain e.symm R.domain)) × M × M) (FamilyTotal P M (sourceDomain e.symm R.domain))
+  in the application
+    sourceTotal e.symm R.domain z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:248:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sourceTotal e F.domain (sourceTotal e.symm (sourceDomain e F.domain) z)
+in the target expression
+  F.map.toFun (sourceTotal e F.domain (sourceTotal e.symm R.domain z)) = F.map.toFun ((totalInclusion hSF) z)
+
+case h
+E : Type u_1
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+P : Type u_2
+N : Type u_4
+M : Type u_5
+Q : Type u_6
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hY : Y ⊆ e.target
+hXY : MapsTo (↑e) X Y
+hYX : MapsTo (↑e.symm) Y X
+F : FormalRepresentative P M Q Y
+R : FormalRepresentative P N Q X := pullbackRepresentativeTo e hX hXY F
+S : FormalRepresentative P M Q Y := pullbackRepresentativeTo e.symm hY hYX R
+hSF : S.domain ≤ F.domain
+T : Set ↑(FamilyTotal P M S.domain) := admissible e.symm R.domain ∩ ⇑(totalInclusion hSF) ⁻¹' F.map.source
+hT : IsOpen[instTopologicalSpaceSubtype] T
+ht : ∀ (b : P × ↥S.domain), (FamilyBundle P M S.domain).sectionMap b ∈ T
+z : ↑(FamilyTotal P M S.domain)
+hz : z ∈ T
+hc : sourceTotal e F.domain (sourceTotal e.symm (sourceDomain e F.domain) z) = (totalInclusion ⋯) z
+hsource : z ∈ S.map.source
+⊢ F.map.toFun (sourceTotal e F.domain (sourceTotal e.symm R.domain z)) = F.map.toFun ((totalInclusion hSF) z)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    z
+  has type
+    @Elem ((P × ↥S.domain) × M × M) (FamilyTotal P M S.domain)
+  but is expected to have type
+    @Elem ((P × ↥(sourceDomain e.symm R.domain)) × M × M) (FamilyTotal P M (sourceDomain e.symm R.domain))
+  in the application
+    sourceTotal e.symm R.domain z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:255:6: error: failed to solve universe constraint
+  max u_5 u_6 =?= max u_6 u_4
+while trying to unify
+  SSet : Type ((max u_6 u_5) + 1)
+with
+  SSet : Type ((max u_6 u_4) + 1)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:267:6: error: failed to solve universe constraint
+  max u_5 u_6 =?= max u_6 u_4
+while trying to unify
+  SSet : Type ((max u_6 u_5) + 1)
+with
+  SSet : Type ((max u_6 u_4) + 1)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:281:6: error: failed to solve universe constraint
+  max u_5 u_6 =?= max u_6 u_4
+while trying to unify
+  SSet : Type ((max u_6 u_5) + 1)
+with
+  SSet : Type ((max u_6 u_4) + 1)
+'LashofFormalSourceChart.pullbackRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackRepresentativeTo_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullback_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackTo_symm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackMapTo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.sourceIsoTo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.sourceIso' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

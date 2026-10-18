@@ -1,0 +1,22 @@
+LashofFormalGermSSet.differential.{u_1, u_2, u_3} {E : Type u_1} [TopologicalSpace E] [AddCommGroup E]
+  [IsTopologicalAddGroup E] (M : Type u_2) (Q : Type u_3) [TopologicalSpace M] [TopologicalSpace Q]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [ChartedSpace E Q] (X : Set M) :
+  LashofRegularGermSSet.regular M Q X ⟶ LashofFormalGermSSet.formal M Q X
+LashofFormalGermSSet.differential_restriction.{u_1, u_2, u_3} {E : Type u_1} [TopologicalSpace E] [AddCommGroup E]
+  [IsTopologicalAddGroup E] {M : Type u_2} {Q : Type u_3} [TopologicalSpace M] [TopologicalSpace Q]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [ChartedSpace E Q] {X K : Set M} (hXK : X ⊆ K) :
+  CategoryTheory.CategoryStruct.comp (LashofRegularGermSSet.restriction hXK) (LashofFormalGermSSet.differential M Q X) =
+    CategoryTheory.CategoryStruct.comp (LashofFormalGermSSet.differential M Q K) (LashofFormalGermSSet.restriction hXK)
+LashofComparison.exists_comparison_of_homotopy_equivalences.{u} {A₁ A₂ B₁ B₂ : SSet} [B₁.KanComplex] [B₂.KanComplex]
+  (p : A₁ ⟶ A₂) (q : B₁ ⟶ B₂) [HomotopicalAlgebra.Fibration p] [HomotopicalAlgebra.Fibration q] (d₁ : A₁ ⟶ B₁)
+  (r₁ : B₁ ⟶ A₁) (H₁ : SSet.Homotopy (CategoryTheory.CategoryStruct.comp d₁ r₁) (CategoryTheory.CategoryStruct.id A₁))
+  (G₁ : SSet.Homotopy (CategoryTheory.CategoryStruct.comp r₁ d₁) (CategoryTheory.CategoryStruct.id B₁)) (d₂ : A₂ ⟶ B₂)
+  (r₂ : B₂ ⟶ A₂) (H₂ : SSet.Homotopy (CategoryTheory.CategoryStruct.comp d₂ r₂) (CategoryTheory.CategoryStruct.id A₂))
+  (G₂ : SSet.Homotopy (CategoryTheory.CategoryStruct.comp r₂ d₂) (CategoryTheory.CategoryStruct.id B₂))
+  (square : CategoryTheory.CategoryStruct.comp p d₂ = CategoryTheory.CategoryStruct.comp d₁ q) (K : SSet) (f₂ : K ⟶ A₂)
+  (φ₁ : K ⟶ B₁)
+  (h₂ : SSet.Homotopy (CategoryTheory.CategoryStruct.comp f₂ d₂) (CategoryTheory.CategoryStruct.comp φ₁ q)) :
+  ∃ f₁, CategoryTheory.CategoryStruct.comp f₁ p = f₂ ∧ ∃ h₁, CategoryTheory.CategoryStruct.comp h₁.h q = h₂.h
+'LashofFormalGermSSet.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalGermSSet.differential_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofRegularGermSSet.regular_kan' depends on axioms: [propext, Classical.choice, Quot.sound]

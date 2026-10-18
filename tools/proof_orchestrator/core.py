@@ -620,13 +620,20 @@ class Engine:
                 self._reuse_worker_history(a,worker_slot or a,w,head,base)
         return w
     def prompt(self,t,kind,a):
-        common=('You are an equal core proof engineer, not a subordinate. Obey AGENTS.md, CLAUDE.md and '
+        common=('You are a core proof engineer working on one coordinator-assigned obligation. Obey AGENTS.md, CLAUDE.md and '
                 'docs/GOAL_AND_RULES.md. Work only in this dedicated automatic worktree. Never touch other '
                 'worktrees or desktop sessions, change permissions, push, reset --hard, clean -fd, or use '
                 'paid APIs/account switching. No sorry/admit/axiom/unsafe shortcuts. Ordinary failure is a '
                 'recorded outcome, never proof. Do not dump full coord/orchestrator/state.json or kernel receipts; '
                 'parse JSON and select only id/state/owner/paths/SHA/next_step for the relevant task, then '
-                'read any specific bound artifact separately. Return one final JSON object, no markdown.\n')
+                'read any specific bound artifact separately. Use the assigned task packet and fixed dependency SHAs as '
+                'your working context. Read only its named sources, direct imports needed for an actual Lean error, '
+                'and handoffs explicitly relevant to this task. Do not inventory the repository, read the whole '
+                'Proof DAG, replay historical audits, or choose a new project-wide direction. If a missing '
+                'premise or conflicting specification is found, return that exact issue without silently '
+                'changing the theorem. Codex owns task allocation and priorities; you own the mathematical '
+                'implementation within the contract. Stop at its stated handoff point and continue only a '
+                'coordinator-assigned successor. Return one final JSON object, no markdown.\n')
         if kind == 'proof' and self.state.get('validation_cadence', {}).get('mode') == 'milestone_based':
             from .fast_lane import dependency_pins
             common += ('Milestone validation policy: compile your actual target once; fix actual errors. '
@@ -669,8 +676,8 @@ Fresh Lean gate is run separately by the orchestrator. Return
 "issues":[], "spec_change_required":false, "spec_accepted":false}}.
 If spec_approved is false, set spec_accepted true only after independently accepting the exact task specification.
 Task:\n'''+json.dumps(t,ensure_ascii=False)
-        return common+'''Implement the precise task below within allowed_paths only. Read other branch handoffs
-first; do not duplicate their in-progress files. You own mathematical design within the agreed contract.
+        return common+'''Implement the precise task below within allowed_paths only. Read only the task-specific pinned handoffs;
+do not duplicate in-progress files or scan unrelated branch histories. You own mathematical design within the agreed contract.
 Run actual Lean; apply the validation cadence above (milestone policy defers routine all-owned audits). Commit only scoped code/evidence with your
 own machine attribution, then a handoff referring to proof SHA. No integration edits. If permissions
 prevent commit or tools, report it; do not bypass them. A spec change must be proposed, not silently used.

@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:243:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (totalInclusion ⋯) ?z
+in the target expression
+  (totalInclusion ⋯) z ∈ (regularDifferentialRepresentative (f.reparam a)).map.source ∧
+    (totalInclusion ⋯) z ∈ ((regularDifferentialRepresentative f).reparam a).map.source ∧
+      (regularDifferentialRepresentative (f.reparam a)).map.toFun ((totalInclusion ⋯) z) =
+        ((regularDifferentialRepresentative f).reparam a).map.toFun ((totalInclusion ⋯) z)
+
+case refine_2
+E : Type u_1
+P : Type u_2
+M : Type u_3
+Q : Type u_4
+inst✝¹³ : TopologicalSpace E
+inst✝¹² : AddCommGroup E
+inst✝¹¹ : IsTopologicalAddGroup E
+inst✝¹⁰ : TopologicalSpace P
+inst✝⁹ : TopologicalSpace M
+inst✝⁸ : TopologicalSpace Q
+inst✝⁷ : ChartedSpace E M
+inst✝⁶ : ChartedSpace E Q
+inst✝⁵ : CompactSpace P
+inst✝⁴ : T2Space P
+inst✝³ : TopologicalSpace.MetrizableSpace M
+P' : Type u_5
+inst✝² : TopologicalSpace P'
+inst✝¹ : CompactSpace P'
+inst✝ : T2Space P'
+X : Set M
+f : LashofRegularGerms.Representative P M Q X
+a : C(P', P)
+F : FormalRepresentative P' M Q X := regularDifferentialRepresentative (f.reparam a)
+G : FormalRepresentative P' M Q X := (regularDifferentialRepresentative f).reparam a
+S : Set ↑(tangentMicrobundle.PullbackTotal (spatialProjection P' F.domain)) := F.map.source ∩ G.map.source
+z : ↑(FamilyTotal P' M f.domain)
+hz : z ∈ S
+⊢ (totalInclusion ⋯) z ∈ (regularDifferentialRepresentative (f.reparam a)).map.source ∧
+    (totalInclusion ⋯) z ∈ ((regularDifferentialRepresentative f).reparam a).map.source ∧
+      (regularDifferentialRepresentative (f.reparam a)).map.toFun ((totalInclusion ⋯) z) =
+        ((regularDifferentialRepresentative f).reparam a).map.toFun ((totalInclusion ⋯) z)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    le_rfl
+  has type
+    @LE.le (TopologicalSpace.Opens M) TopologicalSpace.Opens.instPartialOrder.toLE f.domain f.domain
+  but is expected to have type
+    @LE.le (TopologicalSpace.Opens M) TopologicalSpace.Opens.instPartialOrder.toLE f.domain
+      (regularDifferentialRepresentative (f.reparam a)).domain
+  in the application
+    totalInclusion ⋯

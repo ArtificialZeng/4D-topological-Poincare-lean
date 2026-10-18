@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:13:0: warning: automatically included section variable(s) unused in theorem `LashofFormalPathConcat.seam_time`:
+  [TopologicalSpace P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:21:49: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.35 ≤ ?m.35
+but is expected to have type
+  (p, ⟨1 / 2, ⋯⟩) ∈ DS028.rightHalf
+in the application
+  ⟨?m.32, le_rfl⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:32:0: error: Not a definitional equality: the left-hand side
+  (↑((seamHomeomorph P) p)).1
+is not definitionally equal to the right-hand side
+  p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:33:40: error: Type mismatch
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  (↑((seamHomeomorph P) p)).1 = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:35:0: error: Not a definitional equality: the left-hand side
+  (seamHomeomorph P).symm s
+is not definitionally equal to the right-hand side
+  (↑s).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:37:43: error: Type mismatch
+  rfl
+has type
+  ?m.17 = ?m.17
+but is expected to have type
+  (seamHomeomorph P).symm s = (↑s).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:44:18: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.34 = ?m.34
+but is expected to have type
+  (DS028.doubleLeft ⟨↑s, ⋯⟩).1 = ((DS028.atTime 1) ((seamHomeomorph P).symm s)).1
+in the application
+  Prod.ext rfl
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_path_concat/FormalConcatSeam.lean:55:18: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.34 = ?m.34
+but is expected to have type
+  (DS028.doubleRight ⟨↑s, ⋯⟩).1 = ((DS028.atTime 0) ((seamHomeomorph P).symm s)).1
+in the application
+  Prod.ext rfl
+'LashofFormalPathConcat.seamHomeomorph' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.doubleLeft_seam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalPathConcat.doubleRight_seam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

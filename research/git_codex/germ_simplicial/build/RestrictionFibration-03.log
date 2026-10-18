@@ -1,0 +1,92 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/germ_simplicial/RestrictionFibration.lean:58:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  SSet.yonedaEquiv (SSet.yonedaEquiv.symm ?x)
+in the target expression
+  (ConcreteCategory.hom (SimplicialObject.δ (regular M Q K) j)) (SSet.yonedaEquiv (SSet.yonedaEquiv.symm F)) =
+    SSet.yonedaEquiv (f j hj)
+
+case refine_1
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+X K : Set M
+hXK : X ⊆ K
+hlift : LashofLocalStandardFaces.StandardFaceLifting M Q K X hXK
+n : ℕ
+i : Fin (n + 2)
+f : (j : Fin (n + 2)) → j ≠ i → (Δ[n] ⟶ regular M Q K)
+hf : horn.IsCompatible f
+b : Δ[n + 1] ⟶ regular M Q X
+hbase : ∀ (j : Fin (n + 2)) (hj : j ≠ i), f j hj ≫ restriction hXK = SSet.stdSimplex.δ j ≫ b
+faces : { j // j ≠ i } → Germ (↑(Face n)) M Q K := fun j => SSet.yonedaEquiv (f ↑j ⋯)
+hcompat :
+  ∀ (a : Fin (n + 2)) (j : Fin (n + 1)) (ha : a ≠ i) (hj : a.succAbove j ≠ i),
+    reparam (faces ⟨a, ha⟩) (cofaceMap j) = reparam (faces ⟨a.succAbove j, hj⟩) (cofaceMap (j.predAbove a))
+hbase' :
+  ∀ (j : { j // j ≠ i }),
+    LashofLocalGermRestriction.restrict hXK (faces j) = reparam (SSet.yonedaEquiv b) (cofaceMap ↑j)
+F : Germ (↑(LashofSimplexHornPair.Simplex n)) M Q K
+hF : ∀ (j : { j // j ≠ i }), reparam F (cofaceMap ↑j) = faces j
+hrestrict : LashofLocalGermRestriction.restrict hXK F = SSet.yonedaEquiv b
+j : Fin (n + 2)
+hj : j ≠ i
+⊢ (ConcreteCategory.hom (SimplicialObject.δ (regular M Q K) j)) (SSet.yonedaEquiv (SSet.yonedaEquiv.symm F)) =
+    SSet.yonedaEquiv (f j hj)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    Germ (↑(LashofSimplexHornPair.Simplex n)) M Q K
+  but is expected to have type
+    regular M Q K _⦋n + 1⦌
+  in the application
+    SSet.yonedaEquiv.symm F
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/germ_simplicial/RestrictionFibration.lean:61:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  SSet.yonedaEquiv (SSet.yonedaEquiv.symm ?x)
+in the target expression
+  (ConcreteCategory.hom ((restriction hXK).app (op ⦋n + 1⦌))) (SSet.yonedaEquiv (SSet.yonedaEquiv.symm F)) =
+    SSet.yonedaEquiv b
+
+case refine_2
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+X K : Set M
+hXK : X ⊆ K
+hlift : LashofLocalStandardFaces.StandardFaceLifting M Q K X hXK
+n : ℕ
+i : Fin (n + 2)
+f : (j : Fin (n + 2)) → j ≠ i → (Δ[n] ⟶ regular M Q K)
+hf : horn.IsCompatible f
+b : Δ[n + 1] ⟶ regular M Q X
+hbase : ∀ (j : Fin (n + 2)) (hj : j ≠ i), f j hj ≫ restriction hXK = SSet.stdSimplex.δ j ≫ b
+faces : { j // j ≠ i } → Germ (↑(Face n)) M Q K := fun j => SSet.yonedaEquiv (f ↑j ⋯)
+hcompat :
+  ∀ (a : Fin (n + 2)) (j : Fin (n + 1)) (ha : a ≠ i) (hj : a.succAbove j ≠ i),
+    reparam (faces ⟨a, ha⟩) (cofaceMap j) = reparam (faces ⟨a.succAbove j, hj⟩) (cofaceMap (j.predAbove a))
+hbase' :
+  ∀ (j : { j // j ≠ i }),
+    LashofLocalGermRestriction.restrict hXK (faces j) = reparam (SSet.yonedaEquiv b) (cofaceMap ↑j)
+F : Germ (↑(LashofSimplexHornPair.Simplex n)) M Q K
+hF : ∀ (j : { j // j ≠ i }), reparam F (cofaceMap ↑j) = faces j
+hrestrict : LashofLocalGermRestriction.restrict hXK F = SSet.yonedaEquiv b
+⊢ (ConcreteCategory.hom ((restriction hXK).app (op ⦋n + 1⦌))) (SSet.yonedaEquiv (SSet.yonedaEquiv.symm F)) =
+    SSet.yonedaEquiv b
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    Germ (↑(LashofSimplexHornPair.Simplex n)) M Q K
+  but is expected to have type
+    regular M Q K _⦋n + 1⦌
+  in the application
+    SSet.yonedaEquiv.symm F
+'LashofRegularGermSSet.index_one_restriction_fibration' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

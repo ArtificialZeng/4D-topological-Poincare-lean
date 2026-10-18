@@ -1,0 +1,157 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:126:47: error: unsolved goals
+case hVU
+E : Type u_1
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+P : Type u_2
+N : Type u_4
+M : Type u_5
+Q : Type u_6
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hXY : MapsTo (↑e) X Y
+F G : FormalRepresentative P M Q Y
+W : TopologicalSpace.Opens M
+hYW : Y ⊆ ↑W
+hWF : W ≤ F.domain
+hWG : W ≤ G.domain
+S : Set ↑(FamilyTotal P M W)
+hS : IsOpen[instTopologicalSpaceSubtype] S
+hs : ∀ (b : P × ↥W), (FamilyBundle P M W).sectionMap b ∈ S
+he :
+  ∀ z ∈ S,
+    (totalInclusion hWF) z ∈ F.map.source ∧
+      (totalInclusion hWG) z ∈ G.map.source ∧
+        F.map.toFun ((totalInclusion hWF) z) = G.map.toFun ((totalInclusion hWG) z)
+V : TopologicalSpace.Opens N := sourceDomain e W
+hXV : X ⊆ ↑V
+hVF : V ≤ sourceDomain e F.domain
+hVG : V ≤ sourceDomain e G.domain
+T : Set ↑(FamilyTotal P N V) := admissible e W ∩ sourceTotal e W ⁻¹' S
+hT : IsOpen[instTopologicalSpaceSubtype] T
+ht : ∀ (b : P × ↥V), (FamilyBundle P N V).sectionMap b ∈ T
+z : ↑(FamilyTotal P N V)
+hz : z ∈ T
+hv :
+  (totalInclusion hWF) (sourceTotal e W z) ∈ F.map.source ∧
+    (totalInclusion hWG) (sourceTotal e W z) ∈ G.map.source ∧
+      F.map.toFun ((totalInclusion hWF) (sourceTotal e W z)) = G.map.toFun ((totalInclusion hWG) (sourceTotal e W z))
+⊢ W ≤ G.domain
+
+case hVU
+E : Type u_1
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+P : Type u_2
+N : Type u_4
+M : Type u_5
+Q : Type u_6
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hXY : MapsTo (↑e) X Y
+F G : FormalRepresentative P M Q Y
+W : TopologicalSpace.Opens M
+hYW : Y ⊆ ↑W
+hWF : W ≤ F.domain
+hWG : W ≤ G.domain
+S : Set ↑(FamilyTotal P M W)
+hS : IsOpen[instTopologicalSpaceSubtype] S
+hs : ∀ (b : P × ↥W), (FamilyBundle P M W).sectionMap b ∈ S
+he :
+  ∀ z ∈ S,
+    (totalInclusion hWF) z ∈ F.map.source ∧
+      (totalInclusion hWG) z ∈ G.map.source ∧
+        F.map.toFun ((totalInclusion hWF) z) = G.map.toFun ((totalInclusion hWG) z)
+V : TopologicalSpace.Opens N := sourceDomain e W
+hXV : X ⊆ ↑V
+hVF : V ≤ sourceDomain e F.domain
+hVG : V ≤ sourceDomain e G.domain
+T : Set ↑(FamilyTotal P N V) := admissible e W ∩ sourceTotal e W ⁻¹' S
+hT : IsOpen[instTopologicalSpaceSubtype] T
+ht : ∀ (b : P × ↥V), (FamilyBundle P N V).sectionMap b ∈ T
+z : ↑(FamilyTotal P N V)
+hz : z ∈ T
+hv :
+  (totalInclusion hWF) (sourceTotal e W z) ∈ F.map.source ∧
+    (totalInclusion hWG) (sourceTotal e W z) ∈ G.map.source ∧
+      F.map.toFun ((totalInclusion hWF) (sourceTotal e W z)) = G.map.toFun ((totalInclusion hWG) (sourceTotal e W z))
+⊢ W ≤ F.domain
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_source_chart/FormalSourceChart.lean:184:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (totalInclusion ⋯) ?z
+in the target expression
+  z ∈ (pullbackRepresentativeOn e hX hXY ((fun F => F.reparam a) F)).map.source ∧
+    (totalInclusion ⋯) z ∈ ((fun F => F.reparam a) (pullbackRepresentativeOn e hX hXY F)).map.source ∧
+      (pullbackRepresentativeOn e hX hXY ((fun F => F.reparam a) F)).map.toFun z =
+        ((fun F => F.reparam a) (pullbackRepresentativeOn e hX hXY F)).map.toFun ((totalInclusion ⋯) z)
+
+case h
+E : Type u_1
+inst✝¹⁰ : TopologicalSpace E
+inst✝⁹ : AddCommGroup E
+inst✝⁸ : IsTopologicalAddGroup E
+P : Type u_2
+P' : Type u_3
+N : Type u_4
+M : Type u_5
+Q : Type u_6
+inst✝⁷ : TopologicalSpace P
+inst✝⁶ : TopologicalSpace P'
+inst✝⁵ : TopologicalSpace N
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E N
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+e : OpenPartialHomeomorph N M
+X : Set N
+Y : Set M
+hX : X ⊆ e.source
+hXY : MapsTo (↑e) X Y
+a : C(P', P)
+F : FormalRepresentative P M Q Y
+R : FormalRepresentative P' N Q X := pullbackRepresentativeOn e hX hXY (F.reparam a)
+z : ↑(FamilyTotal P' N R.domain)
+hz : z ∈ R.map.source
+⊢ z ∈ (pullbackRepresentativeOn e hX hXY ((fun F => F.reparam a) F)).map.source ∧
+    (totalInclusion ⋯) z ∈ ((fun F => F.reparam a) (pullbackRepresentativeOn e hX hXY F)).map.source ∧
+      (pullbackRepresentativeOn e hX hXY ((fun F => F.reparam a) F)).map.toFun z =
+        ((fun F => F.reparam a) (pullbackRepresentativeOn e hX hXY F)).map.toFun ((totalInclusion ⋯) z)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    le_rfl
+  has type
+    @LE.le (TopologicalSpace.Opens N) TopologicalSpace.Opens.instPartialOrder.toLE R.domain R.domain
+  but is expected to have type
+    @LE.le (TopologicalSpace.Opens N) TopologicalSpace.Opens.instPartialOrder.toLE R.domain
+      ((fun F => F.reparam a) (pullbackRepresentativeOn e hX hXY F)).domain
+  in the application
+    totalInclusion ⋯
+'LashofFormalSourceChart.pullbackRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullbackRepresentativeOn_agrees' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofFormalSourceChart.pullback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalSourceChart.pullback_reparam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/germ_simplicial/RegularGermSSet.lean:28:2: error: Type mismatch
+  coordinateMap_id_apply x
+has type
+  coordinateMap id x = x
+but is expected to have type
+  ↑((parameterMap (𝟙 a)) x) x✝ = ↑((ContinuousMap.id ↑(Parameter a)) x) x✝
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/germ_simplicial/RegularGermSSet.lean:34:2: error: Type mismatch
+  Eq.symm (coordinateMap_comp_apply (⇑(SimplexCategory.Hom.toOrderHom f)) (⇑(SimplexCategory.Hom.toOrderHom g)) x)
+has type
+  coordinateMap (⇑(SimplexCategory.Hom.toOrderHom g) ∘ ⇑(SimplexCategory.Hom.toOrderHom f)) x =
+    coordinateMap (⇑(SimplexCategory.Hom.toOrderHom g)) (coordinateMap (⇑(SimplexCategory.Hom.toOrderHom f)) x)
+but is expected to have type
+  ↑((parameterMap (f ≫ g)) x) x✝ = ↑(((parameterMap g).comp (parameterMap f)) x) x✝
+'LashofRegularGermSSet.regular' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofRegularGermSSet.restriction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

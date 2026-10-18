@@ -11,3 +11,21 @@ Codex 与 Claude 是平等的核心数学证明工程师，各自对本模块的
 所有既有源码、历史、未提交研究、sources/同步材料均保留；sources/只读。不得reset --hard、git clean -fd、force push、覆写他方工作树或删除历史。不得公开push（当前无授权）。
 
 正式数学接受必须同时满足精确原命题语义、真实编译、全部目标声明的传递公理检查和独立审查。只允许Lean标准propext/Classical.choice/Quot.sound；禁止sorry/admit/sorryAx或自定义未证公理。条件归约必须列出未消除输入，不能算原题完成。
+
+## Latest allocation policy — user instruction 2026-10-19
+
+Codex now owns global task decomposition, priorities, dispatch and integration.
+This supersedes earlier independent subtree/priority selection. Each engineer
+retains mathematical implementation freedom and the duty to report an invalid
+specification. Dispatch one bounded exact task with fixed dependency SHAs, a
+small source allowlist, isolated write scope, build command, consumer and
+handoff criterion. No whole-repository census, broad historical re-reading or
+unassigned new branch of mathematics is required. Expand reading only for a
+concrete referenced API or compiler error.
+
+Preserve active author WIP; a task packet is not evidence that the Desktop
+session has read it. Do not start an overlapping CLI task before a real handoff.
+No change to Desktop session permissions, accounts, paid API authorization,
+mathematical acceptance criteria or private-repository publication policy.
+Author-compiled fixed-SHA candidates remain immediately usable; use one
+coordinated independent check at a substantive milestone.

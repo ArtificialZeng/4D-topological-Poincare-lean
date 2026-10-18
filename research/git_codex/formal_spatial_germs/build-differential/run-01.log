@@ -1,0 +1,145 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:37:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable ((↑z).2.2 ∈ U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:54:21: error: unexpected token '⟩'; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:49:7: error: Function expected at
+  Continuous.prodMk (Continuous.comp continuous_fst (Continuous.comp continuous_subtype_val continuous_subtype_val))
+    (Continuous.prodMk
+      (Continuous.comp continuous_snd
+        (Continuous.comp continuous_fst (Continuous.comp continuous_subtype_val continuous_subtype_val)))
+      (Continuous.subtype_mk
+        (Continuous.comp continuous_snd
+          (Continuous.comp continuous_snd (Continuous.comp continuous_subtype_val continuous_subtype_val)))
+        ?m.213))
+but this term has type
+  Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] fun x =>
+    ((Prod.fst ∘ Subtype.val ∘ Subtype.val) x, (Prod.snd ∘ Prod.fst ∘ Subtype.val ∘ Subtype.val) x,
+      ⟨(Prod.snd ∘ Prod.snd ∘ Subtype.val ∘ Subtype.val) x, ⋯⟩)
+
+Note: Expected a function because this term is being applied to the argument
+  .subtype_mk
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:44:84: error: unsolved goals
+E : Type u_1
+P : Type u_2
+M : Type u_3
+inst✝⁵ : TopologicalSpace E
+inst✝⁴ : AddCommGroup E
+inst✝³ : IsTopologicalAddGroup E
+inst✝² : TopologicalSpace P
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace E M
+U : TopologicalSpace.Opens M
+J : C(↑(internalDomain U), ↑(LashofActualDifferential.FamilyTangent E P ↥U)) :=
+  { toFun := fun z => ⟨((↑↑z).1, (↑↑z).1.2, ⟨(↑↑z).2.2, ⋯⟩), ⋯⟩, continuous_toFun := ⋯ }
+⊢ Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype]
+    ((internalDomain U).domRestrict (internalPoint U))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:62:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:62:13: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:58:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:62:27: warning: This simp argument is unused:
+  dif_pos b.2.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:63:2: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:68:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:68:38: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:69:88: error: Application type mismatch: The argument
+  he
+has type
+  True
+but is expected to have type
+  ?m.43 = ?m.44
+in the application
+  congrArg (fun v => (↑v).1) he
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:66:77: error: unsolved goals
+E : Type u_1
+P : Type u_2
+M : Type u_3
+inst✝⁵ : TopologicalSpace E
+inst✝⁴ : AddCommGroup E
+inst✝³ : IsTopologicalAddGroup E
+inst✝² : TopologicalSpace P
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace E M
+U : TopologicalSpace.Opens M
+z : ↑(FamilyTotal P M U)
+hz : z ∈ internalDomain U
+w : ↑(FamilyTotal P M U)
+hw : w ∈ internalDomain U
+he : True
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:68:13: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:68:27: warning: This simp argument is unused:
+  dif_pos hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint, dif_pos hw] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:68:38: warning: This simp argument is unused:
+  dif_pos hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [internalPoint, dif_pos hz] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:111:32: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:116:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:118:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:111:18: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:79:4: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:133:71: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:130:60: error: unsolved goals
+E : Type u_1
+P : Type u_2
+M : Type u_3
+Q : Type u_4
+inst✝⁹ : TopologicalSpace E
+inst✝⁸ : AddCommGroup E
+inst✝⁷ : IsTopologicalAddGroup E
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : TopologicalSpace M
+inst✝⁴ : TopologicalSpace Q
+inst✝³ : ChartedSpace E M
+inst✝² : ChartedSpace E Q
+U : TopologicalSpace.Opens M
+inst✝¹ : T2Space (P × ↥U)
+inst✝ : ParacompactSpace (P × ↥U)
+g : RegularFamily P (↥U) Q
+z : ↑(FamilyTotal P M U)
+hy : (↑z).2.2 ∈ U
+⊢ (g.eval (↑sorry).1, g.eval ((↑sorry).1.1, (↑sorry).2.2)) = (g.eval (↑z).1, g.eval ((↑z).1.1, ⟨(↑z).2.2, hy⟩))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_spatial_germs/RegularDifferential.lean:133:71: warning: This simp argument is unused:
+  dif_pos hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LashofActualDifferential.differential_apply, internalPoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

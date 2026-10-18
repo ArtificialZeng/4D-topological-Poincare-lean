@@ -224,3 +224,23 @@ JSON 没有递归展开外部 Mathlib/reference 的 import 图，也没有声称
 ## 9. 当前资源分配补充
 
 最新用户指令由 Codex 继续承担主控集成及更多实质证明，实现多个互不冲突的 Codex 模块并行。上文主线是数学接口分工，不再表示 50/50 工作量配额；Claude 的研究设计独立性保留。日常 Claude CLI 使用已实测的 Opus 5.5，Fable 5.1 仅用于关键几何/路线争议及高价值检查，不按时间自动复核。正式成果仍须 Git 提交、精确陈述、实际 kernel/axiom 证据及非作者审查。
+
+## Closed formal horn dependencies — 2026-10-19
+
+Actual formal spatial germs → finite closed face assembly → whole-horn extension → Kan and closed-X restriction fibration are now proved at `8a0c2ee64facc063d3d15d3759df5cfedf9bfdbe`. M metrizable for restriction; K arbitrary. Source freeze and scoped semantic/kernel evidence: `coord/milestones/CX-ACTUAL-FORMAL-KAN/L2_ACCEPTED.json`. Horizontal differential homotopy equivalences and full original theorem remain open.
+
+### Actual Euclidean point comparison — 2026-10-18T22:08:44.760903+00:00
+
+L2 `CX-EUCLIDEAN-POINT-EQUIVALENCE`, proof `2a52830632a6a007a3a130267b8f6c261fbaa35e`, integration `c00fbcd440c907c997b195c5ae63b4f79cef446a`. Actual inverse + parameter naturality + original Δ[1] contraction + proved canonical normalization + actual formal Kan ⇒ genuine two-sided simplicial homotopy inverse for E→E germs at {0}. Official Lean4.35 terminal + ℝ4 instance exit0/std3. General manifold target Q and full cell/trace comparison remain separate, unclosed dependencies; full original theorem incomplete.
+
+### General-target point comparison — 2026-10-18T22:13:29.175041+00:00
+
+L2 `CX-MANIFOLD-TARGET-POINT-EQUIVALENCE`, proof `46403fa87e6075e8daffe5907610507fbdd9d175`, integration `d9a5ab86c496602e69b17c79ad40a7a48140fb64`. Source E at {0}; target any ChartedSpace E Q. Actual zero-fibre local producer + quotient uniqueness/retraction/naturality + prior actual simplex contraction and formal Kan close genuine two-sided d-homotopy equivalence, official Lean4.35/std3. Generalizes the Euclidean-target subcase, not a second independent global dependency. Source-chart and full spatial cell/trace consumers remain; original theorem incomplete.
+
+## New closed consumers: point chart transfer and path concatenation
+
+- Arbitrary source point differential equivalence: proof `1e8fab21`, integrated `72a9d0a1cde13d23a47c869d3ae1c6769de8282a`; original carriers, actual two-sided SSet homotopies. Codex chart constructions consume DeepSeek DS030 `ed8ed4ef`. This extends the prior source-E result; do not add its weight twice.
+- Actual formal path concatenation: proof `48e4c5e7`, integrated `e61e7874741eacba765eb8369d9e9e5e4a804336`; whole closed halves preserved, no compact P/closed X. Codex completes gluing using DeepSeek DS028/DS029.
+- Official Lean 4.35 and one scoped nonauthor semantic check passed, terminal axioms standard three. See the two new L2 records.
+- Claude concrete Whitehead defining-sequence data `cd036f85` and ramified design extension `8006ff3c` remain author-compiled candidates with explicit collapse/branch fibre hypotheses. Actual quotient task acknowledged `75668549`; not counted as supplied yet.
+- Full-cell/trace comparison, global S2, actual Casson/DET and W product remain unclosed; original topological Poincare formalization remains incomplete.

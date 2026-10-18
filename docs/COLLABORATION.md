@@ -11,12 +11,12 @@
 
 All four belong to one Git repository. Original nested reference repositories remain intact. Main is the preservation baseline, not a disposable development branch. Integration records accepted task allocation and accepted mathematics; baseline research drafts in it remain explicitly unaccepted historical material.
 
-Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. The latest user instruction supersedes the initial half-and-half split: Codex coordinates integration and carries most implementation and heavy proof work through disjoint parallel workers. Claude retains independent mathematical design rights and handles selected high-value proofs and reviews; evaluate outcomes by discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
+Under the latest user instruction (2026-10-19), Codex owns global decomposition, task priorities, bounded context packets and integration for all three engineers. Claude and DeepSeek independently design and implement the exact assigned proof and must challenge invalid specifications. They do not rescan the whole project or select an unrelated subtree. This supersedes the historical equal-allocation and autonomous-priority policies; it does not change session permissions, mathematical standards or attribution. Codex carries the principal smoothing/comparison/HC work; Claude receives selected original geometry tasks; DeepSeek receives precise geometric consumers. Milestone cross-review remains substantive.
 
 ## Routine
 
 1. Start by checking `git status --short --branch`, `git worktree list`, `git log --oneline --all -12`, the other branch's new commits and integration task contracts. The old two-hour review timer is cancelled; the shared scheduler checks Git events and performs a lightweight 60-second recovery poll. There is no GUI messaging.
-2. Claim/propose a task with exact Lean statement, source citation, inputs, nonvacuity/consumer, owner and allowed paths. Integration registry is shared authority. Small independent proposals may start in the proposer’s own new namespace while status is explicitly proposed; core interfaces and overlapping paths require coordination by handoff. No simultaneous edits to the same core Lean file without an explicit joint task.
+2. Claim/propose a task with exact Lean statement, source citation, inputs, nonvacuity/consumer, owner and allowed paths. Integration registry is shared authority. Proposals go to the coordinator with their exact consumer before a new task starts; fixed assigned tasks may continue immediately after author compilation. Core interfaces and overlapping paths require a handoff. No simultaneous edits to the same core Lean file without an explicit joint task.
 3. Develop only in your own worktree. Frozen historical source/evidence are read-only by convention. Reuse them via import/provenance; do not silently replace their definitions. Outputs/caches belong to your worktree.
 4. Compile actual local source using pinned official Lean. For ordinary development record the exact source commit, command, successful result and residual assumptions. Reuse author compilation; independent semantic and transitive axiom checks are grouped at substantive milestones. Do not require a repeated all-library census, native-object hash census or fresh reference rebuild to start the next proof.
 5. Commit code and evidence. Then create a second handoff commit referring to the actual proof commit SHA (no impossible self-referential commit hashes). Include task ID, exact proved result, unresolved obligations, build/axiom results and recommended next consumer.
@@ -61,3 +61,21 @@ acceptance. Existing workers and their writable directories are not reconfigured
 ## User-directed validation cadence — 2026-10-19
 
 [Milestone validation](MILESTONE_VALIDATION.md) now supersedes the per-module repeated author/peer/root gates described above. Author-compiled candidates may be used immediately in development, with their status and residual premises explicit. Concentrate independent semantic and transitive-axiom review on substantive closed dependency chains, integration milestones and final delivery; do not repeatedly recompile/hash unchanged libraries. This applies equally to Codex, Claude and DeepSeek.
+
+## Latest allocation policy — user instruction 2026-10-19
+
+Codex now owns global task decomposition, priorities, dispatch and integration.
+This supersedes earlier independent subtree/priority selection. Each engineer
+retains mathematical implementation freedom and the duty to report an invalid
+specification. Dispatch one bounded exact task with fixed dependency SHAs, a
+small source allowlist, isolated write scope, build command, consumer and
+handoff criterion. No whole-repository census, broad historical re-reading or
+unassigned new branch of mathematics is required. Expand reading only for a
+concrete referenced API or compiler error.
+
+Preserve active author WIP; a task packet is not evidence that the Desktop
+session has read it. Do not start an overlapping CLI task before a real handoff.
+No change to Desktop session permissions, accounts, paid API authorization,
+mathematical acceptance criteria or private-repository publication policy.
+Author-compiled fixed-SHA candidates remain immediately usable; use one
+coordinated independent check at a substantive milestone.
