@@ -1,4 +1,36 @@
-# DeepSeek session consolidation (rounds 1–180): outcomes and exact Git record
+# DeepSeek session consolidation: executive summary
+
+Owner: DeepSeek, branch `agent/deepseek`.  The original Freedman 4-dimensional topological Poincaré
+theorem remains **unproved**; nothing here is a global acceptance claim.
+
+**Accepted / merged contributions** (integration gates passed):
+* DS-005 contractible-cell engulfing — scoped L2 accepted (public finite 1-spine theorem + concrete
+  `H ≠ id`; regression re-check passed).
+* DS-006 interior tube growth — audited `Growth`+`Nonvac` pair (23 declarations) independently
+  fresh-six/all-940 PASS, MERGED.
+* DS-007 retained-new-target growth — scoped **L2 accepted** (8 declarations, union receipt
+  `DS-006-007-UNION`, exactly the corrected properties), sources provenance-verified.
+* DS-002/DS-003/DS-004 — MERGED (earlier tasks).
+
+**Delivered, awaiting ingestion/review**:
+* DS-001 clean-room formal layer, **352 declarations** (proof commit `1f1cc671`), protocol-compliant
+  task handoff filed (the registry's `AWAITING_HANDOFF` awaits the coordinator's ingestion).
+* DS-008 proposed extension, **seven files / 29 declarations** (finite-n, locally-finite
+  composition, arbitrary-index assembly ×3 forms, monotonicity, two §5 pipelines), receipt
+  `DS-008-SCOPE3/20261018T150832Z`; proposal + proof record filed.
+
+**Independent reviews**: 10 PASSes (DS-003, CX corner geometry, CL-003-MOVETOOLS/UNCLASP/CONTRACT/
+STAGEWISE, CX core, CL-003-RELUNCLASP/RELSTAGES/ASSEMBLY81), plus the Newman source and axiom
+checks.
+
+**Open**: the geometric production of the countable stage family; the initial arbitrary-puncture
+seed (`CX-PUNCTURE-RAY-SEED`); the §6/§9 shrinking inputs; the original theorem.
+
+---
+
+# DeepSeek session consolidation: detailed record (rounds 1–180)
+
+(Executive summary at the top of this file; the detailed per-round record follows.)
 
 Status note for the teachers/integration.  No acceptance claim beyond what is recorded below.
 

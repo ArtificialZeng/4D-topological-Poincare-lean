@@ -3814,3 +3814,8 @@ a development witness not part of the accepted or proposed scope).  No claim.
 Updated the session consolidation: the DS-008 proposal now covers seven files and 29 declarations
 (receipt `DS-008-SCOPE3/20261018T150832Z`), including the two §5 pipeline links; the DS-007
 directory is 39 declarations = 8 accepted + 29 proposed + 2 unassigned.  No claim.
+
+## 253. Addendum 247 (round 247): executive summary in the consolidation
+
+Prepended a concise executive summary (accepted/merged contributions, pending items, reviews, open
+frontier) to `DS-001-SESSION-CONSOLIDATION.md`, with the detailed record beneath.
