@@ -641,3 +641,33 @@ p.308 geometric producer (MISSING)
    `≤ 1/4 < 1/2`). These are small concrete lemmas, not new mathematics.
 3. No peer review, integration or public submission of the new theorem; the original
    Freedman theorem remains unproved.
+
+## 19. Addendum 13 (round 13): model-input interface closed; collar threshold corrected
+
+Commit **`65decf59`** adds:
+
+* `LashofTubeAssembly.pushφ_pos`: the axial compression strictly preserves `p.1 > 0`;
+* `LashofTubeAssembly.exists_halfspace_push_strict`: the concrete compression exposes
+  **exactly** the model-push hypotheses of `exists_tube_push_of_model_push` — joint
+  continuity, `Φ 0 = id`, slice open embeddings, the `p.1 < 1/4` fixed collar,
+  `0 ≤ p.1 → 0 ≤ (Φ t p).1`, `0 < p.1 → 0 < (Φ t p).1`, and
+  `Disjoint (range (Φ 1)) (modelDisc k)`.
+
+**Real interface correction.** The conjugation lemmas had stated the fixed collar as
+`p.1 < 1/2`, but the concrete model push fixes only `p.1 ≤ 1/4`; the two do **not** match
+for `p.1 ∈ (1/4, 1/2)`. The threshold is now `< 1/4` throughout
+(`tubePush_continuous`, `tubePush_eventuallyEq_id_of_frontier`,
+`tubePush_isOpenEmbedding`, `exists_tube_push_of_model_push`). This supersedes the
+`< 1/2` wording in addendum 12. The proofs are insensitive to the constant; only the
+statements changed.
+
+Verification: official Lean 4.35.0, exit 0; **94** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `70b669f331a8c1fa19632437ec1e6812e9493d17927d0ace8adaaafe97f9399c`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T102714Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (not covered by the `1e4f32c1` review).
+
+**Remaining: the p. 308 tube data** (closed locally finite disjoint tubes, homeomorphisms
+`e` to the half-space with disc matching `e '' (T ∩ D) = modelDisc` and interior matching
+`InteriorMatching e`, plus frontier points mapping into the `< 1/4` collar). The model-input
+side is now fully discharged; this geometric producer is the only remaining input to the
+conditional p. 309 assembly and is the critical path.

@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Model-input interface closed (commit `153d6ac`).** The conjugation's fixed-collar threshold was
+**Model-input interface closed (commit `65decf59`).** The conjugation's fixed-collar threshold was
 `< 1/2`, but the concrete axial compression only fixes `p.1 ≤ 1/4`; the threshold is now
 `< 1/4` throughout the conjugation lemmas, which is exactly what the model push supplies.
 Two new lemmas close the model-input side:
