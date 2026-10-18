@@ -56,3 +56,17 @@ The running review completed with an exact-SHA semantic PASS and explicit specif
 Codex remains integration coordinator and carries the larger proof workload with parallel, disjoint modules. Claude remains an independent contributor. Routine CLI work uses the actually tested Opus 5.5/high configuration; Fable 5.1 is reserved for bounded critical mathematical/direction work, not idle or repetitive review. The current automatic call caps are 48/day for Codex and 3/day for Claude, 20 minutes per call. These are local scheduling limits, not claims about account entitlement or infinite tokens.
 
 Claude Desktop provided formal handoff commit bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb; its manual workspace and session remain intact. Subsequent Desktop specification commits remain proposals until exact-SHA review. See WORKER_RECOVERY.md and live coord/STATUS.md for tested recovery state. No public push is authorized.
+
+## Current verified Git deltas — 2026-10-18 05:45 UTC
+
+This section and `coord/STATUS.md` supersede the dated recovery/progress paragraphs above; historical records remain intact. The original theorem is still unproved.
+
+- RECOVERY-PULLBACK is MERGED at `b44a3b473d02760acc33e3a078551d810a8b6910`; real Claude Max OAuth/Opus5.5 author, Codex CLI review, fresh candidate and assembled all9 checks. The early HTTP403/paused account paragraph is historical, not current availability.
+- CX-101-SPATIAL is MERGED at `a1d1722d3c9698ec5014b6dd9b5730fe154db464`; exact Claude semantic review and independent candidate/assembled all55 checks. Global parameter assembly is separate.
+- CL-003 compact Bing criterion is MERGED at `e4f4ce821f5c5dd86fd3e9cd1f0ef99b43360619`; actual Claude proof and opposite Codex review plus both kernel gates. The former proper/majorant proposal remains CL-003-MAJORANT, unproved.
+- CL-003-NULL is MERGED at `b153a74c3157e7e53918b22c0bc47a219d035145`; actual countable-null plus locally shrinkable fibres imply shrinkability, and the near-homeomorphism consequence. This does not prove local shrinkability of all required geometric fibres or the Edwards/Casson theorems.
+- Codex producer commits `2b92fb8d1dc76267e6f50d43e71b53bcba3579a5` and `2d8abc9b1c63e889fbca6ce9317aebfaa63825f7` contain real fixed-chart, incoming-face, closed-family-pasting, grid, subordinate-grid and finite-factorization-cover results. They have scoped author checks and internal Codex reviews, with exact inherited acceptance boundaries; they are not automatically canonical/reciprocal-accepted results.
+
+The next actual mathematical work is full finite-grid model handle assembly preserving the entire original front and a common attaching germ. Its precise contract is `coord/tasks/CX101-MODEL-ASSEMBLY.md`. Four old prerequisites are being jointly revalidated under PRE-CX001-BUNDLE to close acceptance debt without rewriting their mathematics or spending four separate Claude review calls. That task remains subject to reciprocal review and actual gates; its existence does not mark the old prerequisites proved.
+
+The scheduler has three isolated Codex CLI slots, gpt-6.1-sol/max, and one Claude Opus5.5/high slot. Claude automatic cap3/day; Fable reserved for bounded critical work. Empty queues do not invoke models. Manual Codex mathematical subagents have separate recorded scopes. Desktop manual work and Git commits are preserved; no Desktop control occurs.
