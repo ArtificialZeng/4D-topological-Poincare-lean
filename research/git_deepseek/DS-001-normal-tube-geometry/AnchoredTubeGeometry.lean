@@ -1819,6 +1819,24 @@ theorem protected_chart_extension_image
   intro x hx
   exact hC (j x) hx
 
+/-- **Explicit polygonal ray formula**: the ray of the shear-sequence chart at parameter `t`
+is the original chart evaluated at the explicit model point
+`(1 + t, - Σ_j max 0 (1 + t - c_j) • v_j)`.  This is the concrete axis formula the producer
+reads off. -/
+theorem RegularRayChart.shearSeqChart_ray_apply (r : RegularRayChart M k) (c : ℕ → ℝ)
+    (v : ℕ → EuclideanSpace ℝ (Fin k)) (n : ℕ) (t : ℝ) (ht : 0 ≤ t) :
+    (r.shearSeqChart c v n).ray ⟨t, ht⟩ =
+      r.F (1 + t, -(∑ j ∈ Finset.range n, max 0 ((1 + t) - c j) • v j)) := by
+  show r.F (shearSeq k c v n (1 + t, 0)) =
+    r.F (1 + t, -(∑ j ∈ Finset.range n, max 0 ((1 + t) - c j) • v j))
+  have h := shearSeq_apply k c v n ((1 + t : ℝ), 0)
+  have hpair : shearSeq k c v n (1 + t, 0) =
+      (1 + t, -(∑ j ∈ Finset.range n, max 0 ((1 + t) - c j) • v j)) := by
+    refine Prod.ext h.1 ?_
+    rw [h.2]
+    simp
+  rw [hpair]
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

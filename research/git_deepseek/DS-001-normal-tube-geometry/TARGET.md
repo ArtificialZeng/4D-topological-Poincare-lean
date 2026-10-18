@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Explicit polygonal ray formula compiled.**  `RegularRayChart.shearSeqChart_ray_apply`: the ray
+of the shear-sequence chart at parameter `t` is the original chart at the **explicit model point**
+`(1 + t, - Σ_j max 0 (1 + t - c_j) • v_j)`.  This is the concrete axis formula the producer
+reads off, combining the closed-form axis with the chart.
+
 **Protected chart extension compiled.**  `protected_chart_extension`: if an ambient
 homeomorphism `H` fixes a protected set `C` pointwise, then `H ∘ j` is again an open embedding
 for any open embedding `j`, agreeing with `j` on the whole preimage `j ⁻¹' C`
