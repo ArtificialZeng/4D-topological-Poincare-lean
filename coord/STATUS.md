@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T11:09:11.465631+00:00
+Updated: 2026-10-18T11:13:34.028701+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,7 +10,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003-BOXSHRINK |
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | CL-003-RELNULL-3 |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | CL-003-RELSTAR-2 |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
@@ -55,14 +55,14 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-LOCALIZE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-003-RELSTAR | claude | BLOCKED | Verification resource budget reached |
 | CL-003-TWISTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003-BOXSHRINK | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-BOXSHRINK | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 | CL-003-RELNULL-3 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-RELSTAR-2 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-005-INSTANCE-3 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-005-K0-2 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-005-KINKY-3 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 3. Milestones: 17.
+Active jobs: 2. Milestones: 17.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -125,3 +125,4 @@ External reservation CX111-POINT-GERM-INVERSE: AWAITING_HANDOFF — Lashof p300 
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
 - B: CL-005-STATEMENTS-3 — Verified the immutable sources and contract bindings. The transport proof is valid, and the revised K0 hypotheses and oriented-atlas definition address the previous objections. However, I cannot independently accept the unqualified raw-tower target as Freedman's six-stage target: its inherited attachments lack the required framing qualification. This is a source-alignment objection, not a demonstrated counterexample to the revised K0Statement. No files were modified; fresh Lean verification remains with the orchestrator.
 - E: Verification resource budget — ['Resource budget: retained verification worktree limit reached; preserve all evidence']
+- B: CL-003-BOXSHRINK — Reviewed the immutable contract, complete proof, sources and consumer. Source hashes match; WhiteheadModel is unchanged from merged CL-003-TWISTS. The formal identities, inverse construction and antipode continuity argument appear sound, but the exact specification overclaims geometric support. Fresh Lean verification remains with the orchestrator. No files changed.

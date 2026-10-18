@@ -871907,7 +871907,7 @@
     "CL-003-BOXSHRINK": {
       "id": "CL-003-BOXSHRINK",
       "owner": "claude",
-      "state": "SUBMITTED",
+      "state": "NEEDS_HUMAN",
       "spec_approved": false,
       "theorem_statement": "def profile (l r : ℝ) : ℝ                 -- l·r on [0, 1/2], linear from (1/2, l/2) to (1, 1), r beyond\ndef scale (l r : ℝ) : ℝ                   -- profile l r / r, in a form continuous on ℝ\ndef profileInv (l r : ℝ) : ℝ\ndef scaleInv (l r : ℝ) : ℝ\ntheorem scale_mul {r : ℝ} (hr : 0 ≤ r) : scale l r * r = profile l r\ntheorem scaleInv_profile_mul_scale (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scaleInv l (profile l r) * scale l r = 1\ntheorem scale_profileInv_mul_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) {r : ℝ} (hr : 0 ≤ r) :\n    scale l (profileInv l r) * scaleInv l r = 1\ntheorem continuous_scale : Continuous (scale l)\ntheorem continuous_scaleInv (hl : 0 < l) (hl1 : l ≤ 1) : Continuous (scaleInv l)\n\ntheorem norm_angle_eq_abs_toReal (φ : Real.Angle) : ‖φ‖ = |φ.toReal|\ntheorem continuousAt_toReal {θ : Real.Angle} (h : θ ≠ π) : ContinuousAt Real.Angle.toReal θ\n\nvariable (θ₀ : Real.Angle) (R₁ R₂ : ℝ)\ndef lift (p : Ambient) : ℝ := (p.1 - θ₀).toReal\ndef boxNorm (p : Ambient) : ℝ := max (‖p.1 - θ₀‖ / R₁) (‖p.2‖ / R₂)\ntheorem dist_center_le (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (p : Ambient) :\n    dist p (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * boxNorm θ₀ R₁ R₂ p\ndef boxMap (l : ℝ) (p : Ambient) : Ambient      -- (θ₀ + ↑(scale l (boxNorm p) * lift p), scale l (boxNorm p) • p.2)\ndef boxMapInv (l : ℝ) (p : Ambient) : Ambient   -- the same with scaleInv\n\n/-- the box shrink, supported in {‖θ − θ₀‖ < R₁, ‖y‖ < R₂}, R₁ < π -/\ndef boxShrink (hR₁ : 0 < R₁) (hR₁π : R₁ < π) {l : ℝ} (hl : 0 < l) (hl1 : l ≤ 1) : Ambient ≃ₜ Ambient\ntheorem boxShrink_apply_of_one_le (h : 1 ≤ boxNorm θ₀ R₁ R₂ p) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p = p\ntheorem boxNorm_boxShrink (p) : boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) = profile l (boxNorm θ₀ R₁ R₂ p)\ntheorem boxNorm_boxShrink_le_of_le_half (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    boxNorm θ₀ R₁ R₂ (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) ≤ l / 2\ntheorem norm_snd_boxShrink_le (p) : ‖(boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p).2‖ ≤ ‖p.2‖\ntheorem boxShrink_mem_solidTorus (hp : p ∈ solidTorus r) : boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p ∈ solidTorus r\ntheorem dist_boxShrink_center_le (hR₂ : 0 < R₂) (h : boxNorm θ₀ R₁ R₂ p ≤ 1 / 2) :\n    dist (boxShrink θ₀ R₂ hR₁ hR₁π hl hl1 p) (θ₀, (0 : ℝ × ℂ)) ≤ max R₁ R₂ * (l / 2)\n",
       "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423: shrinking homeomorphisms 'tapered continuously … to the identity near ∂T_i') and Addendum B (p. 424: 'T_{i+1} may be shrunk small inside T_i'): the final move of every shrinking is a radial contraction inside a chart (standard, not a numbered statement). Standard Whitehead model programme, second task (after CL-003-TWISTS): on Ambient = S¹×ℝ×ℂ, the box {‖θ−θ₀‖ < R₁, ‖y‖ < R₂} (R₁ < π) with cube norm boxNorm = max(‖θ−θ₀‖/R₁, ‖y‖/R₂); boxShrink scales towards (θ₀, 0) by the piecewise-linear factor scale l (boxNorm p) — l on the inner half-box, linearly tapered to 1 at the box boundary, 1 outside — with explicit PL inverse (scaleInv at the new norm). The circle coordinate is handled by the lift Real.Angle.toReal, continuous away from π (via AddCircle.continuousAt_equivIoc); at the antipode the box norm exceeds 1 and the map is locally the identity. Consequences: identity outside the box, inner half-box carried into the box of norm l/2 (image diameter ≤ l·max R₁ R₂), fibre norm never increased so every solid torus is preserved. Consumer: CL-003-UNCLASP (final shrink and self-similar induction for ShrinksInside). No Whitehead curve is involved.",
@@ -871929,7 +871929,14 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "NEEDS_HUMAN",
+          "reason": "Major theorem specification challenged by peer",
+          "at": "2026-10-18T11:13:28.473820+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "189753318688f749538f6913e43d0d56e7259632faf9c43509c3fdd23dfd14ac",
         "source_sha256": {
@@ -871950,7 +871957,8 @@
         "inbox_blob": "02136c1494fb903ddf00e93e7c5fd7754aa55b8f",
         "receipt_key": "b4e836e24f38aaec33652a214b4c7b21eaee3cca653d82d991b96fb02962bcc9"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Major theorem specification challenged by peer",
+      "updated_at": "2026-10-18T11:13:28.473447+00:00"
     },
     "CL-003-RELNULL-3": {
       "id": "CL-003-RELNULL-3",
@@ -872245,21 +872253,6 @@
     }
   },
   "jobs": {
-    "CL-003-BOXSHRINK-review-b8b9fba7cc": {
-      "id": "CL-003-BOXSHRINK-review-b8b9fba7cc",
-      "task": "CL-003-BOXSHRINK",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex",
-      "worker_branch": "auto/codex",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-003-BOXSHRINK-review-b8b9fba7cc",
-      "created": "2026-10-18T11:07:56.363620+00:00",
-      "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
-      "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
-      "deadline": 1792322936.414603,
-      "pid": 20207
-    },
     "CL-003-RELNULL-3-review-0920ce6d9f": {
       "id": "CL-003-RELNULL-3-review-0920ce6d9f",
       "task": "CL-003-RELNULL-3",
@@ -874468,6 +874461,15 @@
       "job": "CL-003-RELSTAR-2-review-2800dd407b",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T11:13:28.473879+00:00",
+      "kind": "human_escalation",
+      "id": "13b6585ba8870622",
+      "category": "B",
+      "subject": "CL-003-BOXSHRINK",
+      "detail": "Reviewed the immutable contract, complete proof, sources and consumer. Source hashes match; WhiteheadModel is unchanged from merged CL-003-TWISTS. The formal identities, inverse construction and antipode continuity argument appear sound, but the exact specification overclaims geometric support. Fresh Lean verification remains with the orchestrator. No files changed.",
+      "status": "OPEN"
     }
   ],
   "milestones": [
@@ -874944,6 +874946,14 @@
       "detail": "['Resource budget: retained verification worktree limit reached; preserve all evidence']",
       "at": "2026-10-18T11:01:51.284171+00:00",
       "status": "OPEN"
+    },
+    {
+      "id": "13b6585ba8870622",
+      "category": "B",
+      "subject": "CL-003-BOXSHRINK",
+      "detail": "Reviewed the immutable contract, complete proof, sources and consumer. Source hashes match; WhiteheadModel is unchanged from merged CL-003-TWISTS. The formal identities, inverse construction and antipode continuity argument appear sound, but the exact specification overclaims geometric support. Fresh Lean verification remains with the orchestrator. No files changed.",
+      "at": "2026-10-18T11:13:28.473879+00:00",
+      "status": "OPEN"
     }
   ],
   "enabled": true,
@@ -874953,7 +874963,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:09:09.621792+00:00",
+  "updated_at": "2026-10-18T11:13:32.073505+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
