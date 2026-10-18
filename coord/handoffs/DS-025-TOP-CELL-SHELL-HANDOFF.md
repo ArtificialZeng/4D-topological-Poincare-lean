@@ -44,3 +44,16 @@ The construction is independent of Codex's germ/formal-comparison work; it is **
 the full Lashof comparison, and the contract's own note stands: `g ∘ H` gives regular data wherever
 `H` lands in the old domain, but the formal-datum/source-isotopy compatibility is a separate consumer.
 No acceptance is claimed: an independent semantic review at the resulting milestone is expected.
+
+## Post-completion verification (round 166)
+
+* `#check @topCellShell`:
+  `∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E],
+   LashofTopCellShellContract.TopCellShellContract E` — exactly the contract's obligation.
+* `#print axioms topCellShell`: `[propext, Classical.choice, Quot.sound]` — standard three, no sorry.
+* The restatement of `TopCellShellContract` inside `TopCellShell.lean` is **byte-identical** to
+  Codex's `top_cell_shell_contract/Contract.lean` definition (a programmatic `difflib` comparison of
+  the two `def` bodies reports `identical: True`); nothing is weakened or altered.  The restatement is
+  forced only by the `DerivedHandlePair` namespace collision between the norm-chart bridge and the
+  contract's original import tree; `ContractBridge.lean` (the unchanged source recompiled in the
+  bridge environment) is the compatible artifact.
