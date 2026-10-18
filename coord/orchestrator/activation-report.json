@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-10-18T03:37:35.199418+00:00",
+  "preservation_baseline": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+  "implementation_commit": "50e306cea07576a2a466c0a178fcacfecbe52458",
+  "test_results": {
+    "state_scheduler": {
+      "tests": 18,
+      "failures": 0
+    },
+    "validation_worker": {
+      "tests": 37,
+      "failures": 0
+    },
+    "total": 55,
+    "includes_actual_official_lean_native_smoke": true,
+    "no_existing_mathematical_source_modified_by_tests": true
+  },
+  "real_cl001_kernel": {
+    "candidate_sha": "6da36b666904073a4e7e09ded612c1d8c6348b4f",
+    "fresh_source_count": 2,
+    "all_owned_count": 25,
+    "status": "PASS",
+    "receipt_sha256": "ef80c1f80136f85cc474a4d8e42fe9de9c792fdb87634d8b345ad7aae6296c49",
+    "semantic_review": "separate live Codex CLI job"
+  },
+  "launchd": {
+    "label": "local.freedman4d.proof-orchestrator",
+    "loaded": true,
+    "last_observed_exit": 0,
+    "interval_seconds": 60,
+    "pause_uninstall_reinstall_enable_tested": true
+  },
+  "workers": {
+    "codex": {
+      "status": "AVAILABLE",
+      "reason": "Authenticated model probe passed"
+    },
+    "claude": {
+      "status": "PAUSED",
+      "reason": "subscription_login_not_confirmed"
+    }
+  },
+  "claude_cli_checks": [
+    "npm CLI 2.1.220 no subscription login without API overrides",
+    "Desktop bundled CLI 2.1.299 also no confirmed subscription login"
+  ],
+  "claude_routine_activated": false,
+  "claude_fable_5_1_cli_entitlement_verified": false,
+  "full_original_theorem_proved": false,
+  "source_sha256": {
+    "tools/orchestrate.py": "690a553a80c91f331e51fdfa9d75a0b6f19bd33ee20db62cc77a6a9b15afddd4",
+    "tools/proof_orchestrator/core.py": "a0f62ee86a18b3f662ba0d7698427ac1357033569f717604fbf494430c701930",
+    "tools/proof_orchestrator/workers.py": "e28206849330f91db466b30753378288afd96093e3db5c9039a032c15a2527cc",
+    "tools/proof_orchestrator/validation.py": "abcd3c9acfe00ae09f95b7a0a1785aee45cff0194cddadb43daea1df02432588"
+  },
+  "limits": {
+    "max_concurrency": 2,
+    "worker_timeout_seconds": 1200,
+    "max_attempts": 2,
+    "daily_calls_per_worker": 12,
+    "max_retained_gate_worktrees": 24,
+    "minimum_free_disk_bytes": 3221225472
+  }
+}

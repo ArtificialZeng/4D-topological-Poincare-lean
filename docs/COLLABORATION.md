@@ -32,3 +32,7 @@ No user Git identity was configured at baseline. Use explicit local automated at
 ## Independence and communication
 
 Both engineers may challenge a route with source/Lean evidence and propose a different contract. The coordinator cannot unilaterally declare a disputed major theorem accepted. Formal handoffs live in Git, not chat. Check branches at the start/end of work and before integration. Neither engineer may directly operate the other's desktop conversation. No file/Bash/Lean/Git permission changes are part of this setup.
+
+## Autonomous scheduler supplement (2026-10-18)
+
+The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
