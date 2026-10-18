@@ -2244,3 +2244,27 @@ standard three axioms, zero diagnostics). Handoff 5 filed.
 
 Next: instantiate the assembly with the ray chart pieces (collar-overlap data is the
 remaining geometric input from DS-002), then the 4-manifold inhabitant.
+
+## 94. Addendum 88 (round 90): independent review of DS-003 disjoint corridors
+
+DS-003 (worker 3) delivered `exists_locallyFinite_disjoint_open_thickenings` (proof commit
+`02315c86`, source `DisjointCorridors.lean`, SHA256 `2ae3af06…`) and its closed-embedding
+consumer. I reviewed it independently:
+
+* **Kernel rebuilt**: copied the source unchanged to
+  `research/git_deepseek/DS-001-normal-tube-geometry/DS003CorridorsReview.lean` and compiled it
+  with the official driver (Mathlib-only imports): exit 0, 4 owned declarations, axioms
+  exactly `propext, Classical.choice, Quot.sound`, zero diagnostics. Receipt
+  `coord/milestones/DS-001-DS003-REVIEW/20261018T121304Z/`.
+* **Semantics checked step by step**: closed `K = ⋃ S`; the point-neighborhood controls
+  (normality inside `W i` minus the other closed sets, and `Kᶜ` outside); the
+  `precise_refinement` cover `Y`; the open expansion `G i = ⋃_{z ∈ S i} Y z` with
+  `closure (G i) ⊆ W i`, `S i ∩ G j = ∅` and local finiteness; the closed `R i`; the normal
+  shrink `A i` inside `G i ∩ W i ∩ (R i)ᶜ`; the deletion `B i = A i \ ⋃_{j≠i} closure (A j)`
+  with `S i ⊆ B i` and pairwise disjointness; the final shrink `U i` with
+  `closure (U i) ⊆ B i`. No semantic defect found.
+
+Boundary confirmed: corridors around already disjoint closed sets only — no rays, flatness,
+tubes, smoothing or original theorem. The separate Codex peer review remains the assigned
+process; this review is an additional independent check, with JSON `PASS` for ingestion.
+Filed `coord/handoffs/DS-001-DS003-REVIEW.md`.
