@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Chart-to-coordinate bridge (commit `PLACEHOLDER16`).**  The constructive bridge for L4-c′ is
+compiled: `halfspaceCoordinateOfChart` takes a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set
+`U ⊆ M` and a tube `T ⊆ U` that is exactly the half-space preimage
+(`T = U ∩ φ⁻¹(HalfSpace k)`, expressed as the two implications), and returns the coordinate
+`↥T ≃ₜ ↥(HalfSpace k)`. A producer with local flatness can therefore obtain `TubeChart.e`
+directly; the remaining input is the locally flat chart with the disc and matching data.
+Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T110848Z/` (315 owned declarations,
+same axiom result).
+
 **End-to-end p. 309 from charts (commit `f8ff524a`).**  The whole p. 309 assembly is now one
 theorem: `lashof_p309_from_tube_charts` takes a family of `TubeChart`s that is pairwise
 disjoint and locally finite and produces the simultaneous isotopy through open embeddings,

@@ -2798,6 +2798,43 @@ theorem euclidean_p309_instance
       exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩)
   simpa [iUnion_const] using h
 
+/-- **Chart-to-coordinate bridge (L4-c′ constructive step).**  If a chart
+`φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set `U ⊆ M` maps the tube `T ⊆ U` exactly onto the closed
+half-space, then `T` carries the half-space coordinate.  This is how a producer with a
+locally flat chart obtains `TubeChart.e`; the remaining producer input is the locally flat
+chart itself. -/
+noncomputable def halfspaceCoordinateOfChart
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {U : Set M} (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k)))
+    {T : Set M} (hTU : T ⊆ U)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T) :
+    ↥T ≃ₜ ↥(HalfSpace k) := by
+  let f : ↥T → ↥(HalfSpace k) := fun x => ⟨φ ⟨x.1, hTU x.2⟩, hT x⟩
+  let g : ↥(HalfSpace k) → ↥T := fun y =>
+    ⟨((φ.symm (y : ℝ × EuclideanSpace ℝ (Fin k)) : ↥U) : M),
+      hcov (φ.symm (y : ℝ × EuclideanSpace ℝ (Fin k))) (by
+        rw [φ.apply_symm_apply]
+        exact y.2)⟩
+  have hf : Continuous f := by
+    fun_prop
+  have hg : Continuous g := by
+    fun_prop
+  have hleft : Function.LeftInverse g f := by
+    intro x
+    apply Subtype.ext
+    change ((φ.symm (φ ⟨x.1, hTU x.2⟩) : ↥U) : M) = x.1
+    rw [show φ.symm (φ ⟨x.1, hTU x.2⟩) = ⟨x.1, hTU x.2⟩ from
+      φ.symm_apply_apply ⟨x.1, hTU x.2⟩]
+  have hright : Function.RightInverse g f := by
+    intro y
+    apply Subtype.ext
+    change φ ⟨(g y).1, hTU (g y).2⟩ = (y : ℝ × EuclideanSpace ℝ (Fin k))
+    rw [show (⟨(g y).1, hTU (g y).2⟩ : ↥U) = φ.symm (y : ℝ × EuclideanSpace ℝ (Fin k)) from
+      Subtype.ext rfl]
+    exact φ.apply_symm_apply _
+  exact ⟨⟨f, g, hleft, hright⟩, hf, hg⟩
+
 end EuclideanGeometry
 
 end Conjugation
