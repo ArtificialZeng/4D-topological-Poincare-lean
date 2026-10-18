@@ -2434,3 +2434,15 @@ step 3 of GPT-6's plan is complete on both forms, with both closedness routes (p
 shell local finiteness) compiled.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122813Z/` (170 owned declarations,
 standard three axioms, zero diagnostics).  Handoff 14 filed.
+
+## 106. Addendum 100 (round 102): ambient-model relative extension
+
+Proof commit **`0243a1a3`** (source SHA256 `9dfcab61...`) adds
+`relativeFramedTubeExtension_of_model`: consecutive compact model pieces `K₀, A ⊆ ℝ × ℝ^k`
+with compact union, continuous injective pieces agreeing on the attachment overlap and
+collision-free, extend to one closed embedding of `K₀ ∪ A`.  The previous round's
+double-subtype deferral is resolved.  The relative extension interface is now compiled in both
+the abstract closed-cover form and the ambient-model specialization; the geometric inputs are
+the correction homeomorphism and the collision-free attachment.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122900Z/` (171 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 15 filed.
