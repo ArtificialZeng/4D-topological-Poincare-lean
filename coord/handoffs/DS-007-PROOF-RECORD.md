@@ -114,3 +114,12 @@ exists_retained_new_target_growth :
 
 Exactly the contract: no premise places either target in `C` or the old tube; no `H`/fitted open
 cell input; no `A₂ ⊆ C₁` premise; conclusions in the **new positive half-space image**.
+
+## Strengthened non-vacuity: two distinct concrete targets retained
+
+`TwoTarget.lean` (2 owned declarations, receipt `DS-007-TWOTARGET/20261018T143744Z`):
+`retained_two_target_nonidentity` — the two targets are the concrete edges at
+`e.symm (-1,0)/(-2,0)` and `e.symm (-3,0)/(-4,0)` (distinctness from injectivity for both); both
+original images land in the final interior (the first is *retained* after the second step, being
+outside `C₁` initially and fixed by it), `r.F (-1,0)` is in the final interior and outside the old
+tube, and `H ≠ id`.  No membership or distinctness premise is added.

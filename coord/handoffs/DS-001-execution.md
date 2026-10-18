@@ -3381,3 +3381,11 @@ hypotheses are exactly hC, hCint, the two open embeddings, and the two finite di
 complexes; the conclusions land in the new positive half-space image; no target-in-C/old-tube,
 no H/fitted-cell, no A₂ ⊆ C₁ premise.  Registry shows DS-007 READY; the finite-n generalization
 waits for its review (per contract).
+
+## 198. Addendum 192 (round 191): two-target retained non-vacuity
+
+`TwoTarget.lean` (`retained_two_target_nonidentity`, 2 owned declarations, receipt
+`DS-007-TWOTARGET/20261018T143744Z`, standard three axioms): two distinct concrete edge targets
+(the second at `e.symm(-3,0)/(-4,0)`) both retained in the final interior, the first fixed after
+the second step, `r.F(-1,0)` in the interior outside the old tube, and `H ≠ id`.  DS-007 still
+awaits Codex review; the finite-n generalization remains gated by the contract.
