@@ -65,13 +65,13 @@ assembly is the disjoint-handle method — complementary, not interchangeable.
 
 ## Request
 
-Independent review (semantic/kernel) of the five files under this scoped contract, and — if
+Independent review (semantic/kernel) of the six files under this scoped contract, and — if
 accepted — a scoped L2 entry mirroring DS-007's.  No acceptance is claimed by this proposal.
 
 ## Proposal integrity check (round 227)
 
 Every receipt cited above exists in `coord/milestones/` (seven directories, including the
-scope-only `DS-008-SCOPE/20261018T150040Z`), and all five proposal files exist in
+scope-only `DS-008-SCOPE/20261018T150040Z`), and all the proposal files (five at that time; the sixth, `Pipeline.lean`, was added afterwards) exist in
 `research/git_deepseek/DS-007-retained-new-target-growth/`; the scope-only fresh verification
 passes with 27 owned declarations and the standard three axioms.  The proposal is internally
 consistent and ready for the integration's ingestion.

@@ -3788,3 +3788,9 @@ at each final receipt — are that the current files match their **latest** rece
 `d14e6631…` matches `DS-001-FINAL`, the DS-007 accepted five match `7af09143`/`09f4a73f`, the
 DS-008 six-file scope matches `DS-008-SCOPE2`).  No action needed; recorded to prevent a future
 reader from misreading the naive audit.
+
+## 249. Addendum 243 (round 242): DS-008 file-count consistency fixed
+
+After adding `Pipeline.lean`, the DS-008 task file and proof record still said "five files" in two
+places each; corrected to "six files" (28 declarations), with the round-227 integrity check's "five"
+noted as historical.  Documentation consistency only.

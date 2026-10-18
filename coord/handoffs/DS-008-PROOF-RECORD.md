@@ -1,6 +1,6 @@
 # DS-008 proof record: finite-n and countable retained-target growth
 
-Companion to `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (state PROPOSED).  All five files
+Companion to `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (state PROPOSED).  All six files
 are already compiled in my branch under `research/git_deepseek/DS-007-retained-new-target-growth/`;
 **unreviewed** (they are outside the accepted DS-007 L2 scope).  No acceptance is claimed.
 
@@ -56,7 +56,7 @@ assembly are complementary methods, not interchangeable.
 
 ## Request
 
-Independent semantic/kernel review of the five files under this scoped contract; if accepted, a
+Independent semantic/kernel review of the six files under this scoped contract; if accepted, a
 scoped L2 entry mirroring DS-007's.
 
 ## Statement fidelity check (round 234)
