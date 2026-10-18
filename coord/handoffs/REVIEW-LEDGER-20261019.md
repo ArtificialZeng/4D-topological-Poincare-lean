@@ -17,6 +17,7 @@ contract) — not a from-source rebuild, and not acceptance.  Integration owns t
 | 9 | `LashofOrderedGlobalization` ordered globalization (the actual consumer) | — | `b1846297…` | `exists_global_of_ordered_protected_adjoining`, `exists_global_of_ordered_compact_cores`, `one_nonempty_core_example` — std3 | clean; ordered stage-to-global with explicit per-stage data | `REVIEW-ORDERED-GLOBALIZATION-20261019.md` |
 | 10 | `LashofChartHandleAssembly` protected handle adjoining | — | `5b243c1c…` | `protected_adjoining`, `index_zero`..`index_three` — std3 | clean; the middle of the assembly chain, with the 0..3 per-index instances | `REVIEW-PROTECTED-ADJOINING-20261019.md` |
 | 11 | `LashofSpatialPasting` partial stage globalization | — | `79b4feb7…` | the four partial-limit declarations — std3 | clean; the partial-limit dependency of the ordered globalization | `REVIEW-PARTIAL-STAGE-20261019.md` |
+| 12 | `LashofNeighborhoodLiftTransport` | — | `11232e5d…` | `of_compression` — std3 | clean; the compression-to-neighborhood-lift conversion, the last link of the assembly chain | `REVIEW-NEIGHBORHOOD-LIFT-20261019.md` |
 
 ## Notes for the integrator
 
@@ -32,6 +33,16 @@ contract) — not a from-source rebuild, and not acceptance.  Integration owns t
    modules was performed.
 4. None of the reviewed items is acceptance; several are author candidates explicitly released for
    downstream reuse without a routine peer gate, and this ledger is consistent with that.
+
+## Chain coverage
+
+With entry 12, the Lashof assembly chain is independently checked end to end:
+
+`NeighborhoodLiftTransport` → `ChartHandleAssembly.protected_adjoining` (0..3 per-index) →
+`SpatialPasting` partial limits → `OrderedGlobalization` stage-to-global, plus the derived-cell
+`DerivedCellProtectedAdjoining` horn extension.  Every audited declaration depends only on
+`propext, Classical.choice, Quot.sound`, and every statement matches the direction handoff's
+description of the consumers.
 
 ## Not reviewed here
 
