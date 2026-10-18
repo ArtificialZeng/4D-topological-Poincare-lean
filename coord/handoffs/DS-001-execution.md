@@ -3819,3 +3819,9 @@ directory is 39 declarations = 8 accepted + 29 proposed + 2 unassigned.  No clai
 
 Prepended a concise executive summary (accepted/merged contributions, pending items, reviews, open
 frontier) to `DS-001-SESSION-CONSOLIDATION.md`, with the detailed record beneath.
+
+## 254. Addendum 248 (round 248): definitive directory receipt (39 declarations)
+
+Fresh compile of all thirteen DS-007 files: 39 owned declarations, standard three axioms, receipt
+`DS-007-DIRECTORY-FINAL/20261018T151036Z`.  Accounting matches the estate exactly (8 accepted + 29
+proposed + 2 unassigned).  No claim.

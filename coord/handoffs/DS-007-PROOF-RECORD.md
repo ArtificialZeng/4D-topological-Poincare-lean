@@ -340,3 +340,18 @@ DS-007 differs structurally, not just cosmetically:
 
 So DS-007's obligation is discharged in exactly the sense Codex required: a real enlargement with
 original targets, not an identity-satisfiable restatement.
+
+## Definitive directory receipt (13 files, 39 declarations)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined
+      → FiniteN → FiniteNNonvac → LocallyFiniteComposition → CountableAssembly
+      → Monotone → Pipeline → CountablePipeline
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **39 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-DIRECTORY-FINAL/20261018T151036Z/`.
+
+Accounting: **8 accepted** (Fixed 2 + OneStep 1 + TwoStep 2 + Nonvacuity 1 + TwoTarget 2) +
+**29 proposed in DS-008** (the seven files incl. both pipelines) + **2 unassigned** (`Refined`) =
+39, matching the estate record exactly.
