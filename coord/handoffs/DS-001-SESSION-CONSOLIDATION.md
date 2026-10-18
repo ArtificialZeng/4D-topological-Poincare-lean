@@ -101,12 +101,14 @@ accidental `lake env` write was repaired and documented.
   after the first engulfing, two concrete non-identity edges).  The accepted sources' provenance is
   verified byte-identically.  **DS-006 is also MERGED** (the audited Growth+Nonvac pair is 23
   declarations; the old Twostep/Stages/P309 are historical, identity-satisfiable extras).
-* **DS-008 PROPOSED** (`coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md`): the six-file extension
+* **DS-008 PROPOSED** (`coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md`): the seven-file extension
   outside the accepted scope — finite-n, finite-n non-vacuity, the 17-declaration locally-finite
-  composition, the arbitrary-index assembly (three forms), monotonicity, and the **§5 pipeline
-  link** (`Pipeline.lean`: the accepted two-step feeds the DS-001 p.309 consumer).  Six-file scope
-  verification: **28 owned declarations**, receipt `DS-008-SCOPE2/20261018T150508Z`.  Proof record:
-  `coord/handoffs/DS-008-PROOF-RECORD.md`.
+  composition, the arbitrary-index assembly (three forms), monotonicity, and the **two §5 pipeline
+  links** (`Pipeline.lean`: the accepted two-step feeds the DS-001 p.309 consumer;
+  `CountablePipeline.lean`: the general assembly feeds the consumer).  Seven-file scope
+  verification: **29 owned declarations**, receipt `DS-008-SCOPE3/20261018T150832Z`.  Proof record:
+  `coord/handoffs/DS-008-PROOF-RECORD.md`.  The DS-007 directory now has 39 declarations: 8
+  accepted, 29 in the proposal, 2 unassigned (`Refined`).
 * **My DS-001 task handoff is filed protocol-compliantly** (proof commit `1f1cc671`, source SHA
   `d14e6631…`, 352 declarations, receipt `DS-001-FINAL/20261018T142528Z`), superseding the stale
   pre-clean-room documents (explicitly marked).

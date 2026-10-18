@@ -3808,3 +3808,9 @@ receipt `DS-008-SCOPE3/20261018T150832Z`, standard three axioms.  No claim.
 (Fixed/OneStep/TwoStep/Nonvacuity/TwoTarget) + 29 in the DS-008 proposed scope (seven files,
 including the two pipelines, receipt `DS-008-SCOPE3/20261018T150832Z`) + 2 unassigned (`Refined`,
 a development witness not part of the accepted or proposed scope).  No claim.
+
+## 252. Addendum 246 (round 246): consolidation final counts
+
+Updated the session consolidation: the DS-008 proposal now covers seven files and 29 declarations
+(receipt `DS-008-SCOPE3/20261018T150832Z`), including the two §5 pipeline links; the DS-007
+directory is 39 declarations = 8 accepted + 29 proposed + 2 unassigned.  No claim.
