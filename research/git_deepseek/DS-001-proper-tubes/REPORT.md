@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Packaged alternative model push (commit `PLACEHOLDER30`).**  The bump-push development is packaged as
+**Packaged alternative model push (commit `b5357adc`).**  The bump-push development is packaged as
 `exists_halfspace_homeomorph_push`: a family `Φ` with joint continuity, `Φ 0 = id`, bijective
 (hence open-embedding) slices, the collar `p.1 < 1/4` fixed, the closed and open half-spaces
 preserved exactly, and `Disjoint (Φ 1 '' modelDisc k) (modelDisc k)`. This is the

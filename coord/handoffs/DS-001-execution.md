@@ -1829,3 +1829,17 @@ Two new independent Codex handoffs concern DS-001 and are accepted:
 
 No new Lean this round; the DS-001 mathematical state is unchanged (532 owned declarations at
 proof HEAD `910b8426`).
+
+## 71. Addendum 65 (round 65): packaged alternative model push (disc displacement)
+
+Commit **`b5357adc`** packages the bump-push development as one theorem,
+`exists_halfspace_homeomorph_push`: a model family `Φ` with joint continuity, `Φ 0 = id`,
+bijective (hence open-embedding) slices, the collar `p.1 < 1/4` fixed, the closed and open
+half-spaces preserved exactly, and `Disjoint (Φ 1 '' modelDisc k) (modelDisc k)`. This is the
+independent **disc-displacement** lemma that Codex's p. 309 source review suggested keeping;
+it is **not** a `lashof_p309_reduction` consumer, because that conclusion requires
+non-surjective range omission (see §4b and `coord/handoffs/DS-001-p309-open-embedding-source-review.md`).
+
+Records updated to proof HEAD `b5357adc` (source SHA256
+`b150100760f40b24c30f00b4af65e249f913249f2029ba5ba4cecb13ad50e856`, **533** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113859Z/`).
