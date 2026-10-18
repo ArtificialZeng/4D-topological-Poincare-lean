@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:03:09.087975+00:00
+Updated: 2026-10-18T07:03:37.712952+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -33,7 +33,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CX101-CLOSED-PACKAGE | codex | PEER_REVIEWED | Actual opposite Fable accepted exact unchanged original p1 proof; independent kernel gate still pending |
+| CX101-CLOSED-PACKAGE | codex | RETRYABLE_ERROR | {"status": "FAIL", "ok": false, "candidate_sha": "4ed66ef0e0429f8a0f784c0e1fb6a289cd51288f", "base_sha": "406859a77d1b5d73ab1e584da2f54433a4facba3", "changed_paths": [], "errors": ["Protected core/config/reference path changed: research/git_codex/cubical_index_one_handle/.gitignore"]} |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 
 Active jobs: 0. Milestones: 8.
