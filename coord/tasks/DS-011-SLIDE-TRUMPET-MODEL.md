@@ -141,3 +141,15 @@ With these, the round-trip algebra is routine: `(2*r*s)⁻¹ • ((2*r*s) • u)
 `inv_mul_cancel₀`, `unitBall (unitBall.symm w) = w` via `Homeomorph.apply_symm_apply`, and
 `log (exp t - 2 + 2) = t`.  The remaining work is the `Homeomorph` assembly and continuity (the
 inverse chart needs `ContinuousOn r (Ioi (-2))` for `q ↦ r (exp q.1 - 2)`).
+
+## Trumpet definitions compiled (round 41)
+
+Receipt `DS-011-TRUMPET2/20261018T165026Z` (9 owned declarations, standard three axioms):
+`Umodel`, `mem_Umodel`, the cone-positivity and normalized-ball lemmas, and the two chart
+definitions `trumpetForward` (into `ℝ × ball 0 1`) and `trumpetInverse` (with the `(2 r s) • (q.2 : E3)`
+scaling — the simple inverse, after `E3`'s missing `Div` forced the scalar form).
+
+Open obligation: the two round-trip equalities and then the `Homeomorph` assembly
+(`(trumpet : Umodel r ≃ₜ ℝ × ball)`, composed with `(prodCongr (refl ℝ) unitBall).symm`).  The
+round-trip drafts still fail on rewriting `Real.exp (Real.log (s+2))` inside the transverse scalar;
+they are not committed until they compile.
