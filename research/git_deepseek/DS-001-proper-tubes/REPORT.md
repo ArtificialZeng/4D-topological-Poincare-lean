@@ -577,6 +577,19 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**L1 complete: Euclidean compact-obstacle tube datum (commit `PLACEHOLDER12`).**  The Euclidean
+single-obstacle tube producer is now compiled end to end.  `interior_halfSpace` and
+`frontier_halfSpace` give the model interior/frontier; `tube_eq_preimage_halfSpace`,
+`interior_tube` and `frontier_tube` transfer them through the ambient coordinate;
+`singleTubeData` is the resulting single-tube `TubeFamilyData` (tube `{⟪x - p, n⟫ ≤ r}`,
+disc the coordinate preimage of `modelDisc`, closedness, local finiteness, disc containment,
+disc matching, interior matching and the boundary collar); `tube_disjoint_obstacle` shows the
+tube avoids an obstacle beyond its boundary; and `exists_singleTubeData_avoiding` combines it
+with `exists_separating_functional`, so that for `p` outside the closed convex hull of a
+nonempty compact obstacle there is a single-tube datum whose tube avoids the obstacle.
+Receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T105713Z/` (264 owned declarations,
+same axiom result).
+
 **Full L1 half-space coordinate (commit `d9d81c53`).**  The half-space tube coordinate is
 compiled end to end: `orthonormalSplitHomeomorph` (`E ≃ₜ ℝ × (ℝ ∙ n)ᗮ`),
 `orthComplementHomeomorph` (`(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` for `finrank E = k + 1`, via equal-finrank

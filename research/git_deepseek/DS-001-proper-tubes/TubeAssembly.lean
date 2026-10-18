@@ -2492,6 +2492,161 @@ noncomputable def halfspaceCoordinate
   (halfspaceCoordinateAmbient hn hk p r).subtype
     (fun x => halfspaceCoordinateAmbient_mem hn hk p r x)
 
+/-- The interior of the closed positive half-space is the open positive half-space. -/
+lemma interior_halfSpace (k : ℕ) :
+    interior (HalfSpace k) = {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1} := by
+  have h : HalfSpace k = Prod.fst ⁻¹' (Ici (0 : ℝ)) := rfl
+  rw [h, ← IsOpenMap.preimage_interior_eq_interior_preimage (f := Prod.fst)
+    isOpenMap_fst continuous_fst (Ici (0 : ℝ)), interior_Ici]
+  rfl
+
+/-- The frontier of the closed positive half-space is the hyperplane `{p.1 = 0}`. -/
+lemma frontier_halfSpace (k : ℕ) :
+    frontier (HalfSpace k) = {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 = 0} := by
+  have hclosed : IsClosed (HalfSpace k) :=
+    isClosed_le continuous_const continuous_fst
+  rw [frontier, hclosed.closure_eq, interior_halfSpace]
+  ext p
+  constructor
+  · rintro ⟨h0, hlt⟩
+    have h0' : (0 : ℝ) ≤ p.1 := h0
+    exact le_antisymm (le_of_not_gt hlt) h0'
+  · intro hp
+    refine ⟨?_, ?_⟩
+    · change (0 : ℝ) ≤ p.1
+      rw [hp]
+    · change ¬ (0 : ℝ) < p.1
+      rw [hp]
+      exact lt_irrefl 0
+
+/-- The closed half-space `{x | ⟪x - p, n⟫ ≤ r}` is the preimage of the model half-space
+under the ambient coordinate. -/
+theorem tube_eq_preimage_halfSpace
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    {x : E | ⟪x - p, n⟫_ℝ ≤ r} =
+      (halfspaceCoordinateAmbient hn hk p r) ⁻¹' HalfSpace k := by
+  ext x
+  exact halfspaceCoordinateAmbient_mem hn hk p r x
+
+/-- Interior of the tube, transferred from the model half-space. -/
+theorem interior_tube
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    interior {x : E | ⟪x - p, n⟫_ℝ ≤ r} =
+      {x : E | 0 < ((halfspaceCoordinateAmbient hn hk p r) x).1} := by
+  rw [tube_eq_preimage_halfSpace hn hk p r,
+    ← (halfspaceCoordinateAmbient hn hk p r).preimage_interior, interior_halfSpace]
+  rfl
+
+/-- Frontier of the tube, transferred from the model half-space. -/
+theorem frontier_tube
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    frontier {x : E | ⟪x - p, n⟫_ℝ ≤ r} =
+      {x : E | ((halfspaceCoordinateAmbient hn hk p r) x).1 = 0} := by
+  rw [tube_eq_preimage_halfSpace hn hk p r,
+    ← (halfspaceCoordinateAmbient hn hk p r).preimage_frontier, frontier_halfSpace]
+  rfl
+
+/-- **L1 assembled: the Euclidean compact-obstacle tube datum.**  For a unit vector `n`, a
+point `p`, a real `r`, the half-space tube `{⟪x - p, n⟫ ≤ r}` with the half-space coordinate
+and the disc defined as the preimage of `modelDisc` is a single-tube `TubeFamilyData`.  (The
+obstacle avoidance is the separate set-geometry lemma.) -/
+noncomputable def singleTubeData
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    TubeFamilyData E k Unit where
+  T := fun _ => {x : E | ⟪x - p, n⟫_ℝ ≤ r}
+  D := fun _ => (halfspaceCoordinateAmbient hn hk p r) ⁻¹' modelDisc k
+  hclosed := by
+    intro _
+    have hcont : Continuous (fun x : E => ⟪x - p, n⟫_ℝ) :=
+      continuous_inner.comp ((continuous_id.sub continuous_const).prodMk continuous_const)
+    exact isClosed_le hcont continuous_const
+  hdisj := by
+    intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  hDsub := by
+    intro _ x hx
+    rw [tube_eq_preimage_halfSpace hn hk p r]
+    show (halfspaceCoordinateAmbient hn hk p r) x ∈ HalfSpace k
+    have h1 : (0 : ℝ) ≤ ((halfspaceCoordinateAmbient hn hk p r) x).1 := by
+      have := modelDisc_first_ge hx
+      linarith
+    exact h1
+  e := fun _ => halfspaceCoordinate hn hk p r
+  hdisc := by
+    intro _
+    ext m
+    constructor
+    · rintro ⟨q, ⟨y, hyD, hyq⟩, hqm⟩
+      rw [← hqm, ← hyq]
+      exact hyD
+    · intro hm
+      have hmH : m ∈ HalfSpace k := by
+        have h1 := modelDisc_first_ge hm
+        show (0 : ℝ) ≤ m.1
+        linarith
+      let y : ↥{x : E | ⟪x - p, n⟫_ℝ ≤ r} :=
+        ⟨(halfspaceCoordinateAmbient hn hk p r).symm m, by
+          rw [tube_eq_preimage_halfSpace hn hk p r]
+          show (halfspaceCoordinateAmbient hn hk p r)
+              ((halfspaceCoordinateAmbient hn hk p r).symm m) ∈ HalfSpace k
+          rw [(halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m]
+          exact hmH⟩
+      refine ⟨halfspaceCoordinate hn hk p r y, ⟨y, ?_, rfl⟩, ?_⟩
+      · show (halfspaceCoordinateAmbient hn hk p r) (y : E) ∈ modelDisc k
+        change (halfspaceCoordinateAmbient hn hk p r)
+          ((halfspaceCoordinateAmbient hn hk p r).symm m) ∈ modelDisc k
+        rw [(halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m]
+        exact hm
+      · change ((halfspaceCoordinateAmbient hn hk p r)
+          ((halfspaceCoordinateAmbient hn hk p r).symm m)) = m
+        exact (halfspaceCoordinateAmbient hn hk p r).apply_symm_apply m
+  hint := by
+    intro _
+    intro y
+    rw [interior_tube hn hk p r]
+    change 0 < ((halfspaceCoordinateAmbient hn hk p r) (y : E)).1 ↔
+      0 < (((halfspaceCoordinate hn hk p r) y : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1
+    rfl
+  hfront := by
+    intro _ y hy
+    rw [frontier_tube hn hk p r] at hy
+    have h0 : (((halfspaceCoordinate hn hk p r) y : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 = 0 := by
+      change ((halfspaceCoordinateAmbient hn hk p r) (y : E)).1 = 0
+      exact hy
+    rw [h0]
+    norm_num
+
+/-- A closed half-space tube avoids an obstacle lying strictly beyond its boundary. -/
+theorem tube_disjoint_obstacle
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} {p n : E} {d r : ℝ}
+    (hr : r < d) (hK : ∀ x ∈ K, d ≤ ⟪x - p, n⟫_ℝ) :
+    Disjoint {x : E | ⟪x - p, n⟫_ℝ ≤ r} K := by
+  rw [Set.disjoint_left]
+  intro x hxT hxK
+  exact absurd (hK x hxK) (not_le.mpr (lt_of_le_of_lt hxT hr))
+
+/-- **L1 complete: a single-tube `TubeFamilyData` avoiding a compact obstacle.**  For a point
+`p` outside the closed convex hull of a nonempty set `K` in a `(k+1)`-dimensional real inner
+product space, there is a half-space tube datum whose tube avoids `K`. -/
+theorem exists_singleTubeData_avoiding
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E] {k : ℕ} (hk : finrank ℝ E = k + 1)
+    {K : Set E} (hKne : K.Nonempty) {p : E} (hp : p ∉ closedConvexHull ℝ K) :
+    ∃ (n : E) (hn : ‖n‖ = 1) (r : ℝ), 0 < r ∧
+      Disjoint ((singleTubeData hn hk p r).T ()) K := by
+  obtain ⟨n, hn, d, hd, hK⟩ := exists_separating_functional hKne hp
+  exact ⟨n, hn, d / 2, by linarith, tube_disjoint_obstacle (by linarith) hK⟩
+
 end EuclideanGeometry
 
 end Conjugation

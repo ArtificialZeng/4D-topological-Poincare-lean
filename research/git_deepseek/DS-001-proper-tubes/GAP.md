@@ -32,7 +32,7 @@ transport, induction bookkeeping, local-finiteness criteria) is proved.
 
 ## Staged sub-lemmas (proposed exact Lean statements)
 
-### L1. Euclidean compact-obstacle tube (set geometry proved, coordinate open)
+### L1. Euclidean compact-obstacle tube (COMPLETE)
 
 For `p` outside the **closed convex hull** of a nonempty `K` (the sharp hypothesis: if `p` is
 inside the hull, no half-space through it avoids `K`), there is a half-space tube containing a
@@ -47,9 +47,11 @@ avoids `K`).  What remains for a full `TubeFamilyData` entry is only the half-sp
 `orthComplementHomeomorph` (`(ℝ ∙ n)ᗮ ≃ₜ ℝ^k` when `finrank E = k+1`), the ambient composite
 `halfspaceCoordinateAmbient : E ≃ₜ ℝ × ℝ^k` (translate by `-p`, split, flip by `r`), and its
 restriction `halfspaceCoordinate : ↥{⟪x - p, n⟫ ≤ r} ≃ₜ ↥(HalfSpace k)`. The remaining L1
-step is only the datum assembly: choose the disc as the preimage of `modelDisc`, verify
-`InteriorMatching` and the boundary collar from the coordinate formula, and package the
-single-tube `TubeFamilyData`.
+step was only the datum assembly, and it is now compiled too:
+`singleTubeData` is the single-tube `TubeFamilyData` (tube `{⟪x - p, n⟫ ≤ r}`, disc the
+coordinate preimage of `modelDisc`, interior matching and boundary collar transferred from
+the model half-space), and `exists_singleTubeData_avoiding` combines it with the separating
+functional so that the tube avoids the obstacle. **L1 is complete.**
 
 ### L2. Axis-aligned Voronoi step (proved)
 
@@ -89,7 +91,10 @@ tubular-neighbourhood theorem for a locally flat proper ray.
 - `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`,
   `exists_halfspace_tube_avoiding` (Euclidean compact-obstacle tube set geometry);
 - `orthonormalSplitHomeomorph`, `orthComplementHomeomorph`, `halfspaceCoordinateAmbient`,
-  `halfspaceCoordinate` (full L1 half-space coordinate).
+  `halfspaceCoordinate` (full L1 half-space coordinate);
+- `interior_halfSpace`, `frontier_halfSpace`, `tube_eq_preimage_halfSpace`, `interior_tube`,
+  `frontier_tube`, `singleTubeData`, `tube_disjoint_obstacle`,
+  `exists_singleTubeData_avoiding` (L1 complete).
 
 ## Literature anchors
 
