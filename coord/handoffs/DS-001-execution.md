@@ -1242,3 +1242,17 @@ Verification: official Lean 4.35.0, exit 0; **305** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 41. Addendum 35 (round 35): review request updated to the current proof HEAD
+
+The consolidated review request `coord/handoffs/DS-001-REVIEW-REQUEST.md` is updated from
+the stale proof HEAD `5a41b7b7` (202 declarations) to the current proof HEAD `f8ff524a`
+(source SHA256 `6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`, **305** owned declarations). It now lists all 15 unreviewed proof
+commits since the reviewed snapshot `3f3d9628`, including the L1 geometry chain, L4-a, the
+per-tube `TubeChart` interface, the end-to-end `lashof_p309_from_tube_charts` and the
+Euclidean instance, and it adds three review-checklist items (L1 geometry, L4-a, per-tube
+interface / end-to-end). It also records that `1ba7cde8`'s corridor lemma was removed in
+`70761f00` as a duplicate of Mathlib's `LocallyFinite.subset`. The remaining-gap statement
+is unchanged: producing a pairwise disjoint locally finite family of `TubeChart`s (L4-b
+general position + L4-c′ locally flat product chart). No new Lean this round; the
+mathematical state is unchanged.

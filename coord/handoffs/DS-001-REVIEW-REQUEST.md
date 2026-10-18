@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`5a41b7b7` (`TubeAssembly.lean` SHA256
-`5f70bb85662f01013924b4ac8dd9a7842707157db4eb051bb512be594f3f0ce8`), **202 owned
-declarations** total (the 143 reviewed plus 59 added). The added proof commits are:
+`f8ff524a` (`TubeAssembly.lean` SHA256
+`6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`), **305 owned
+declarations** total (the 143 reviewed plus 162 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -41,9 +41,21 @@ declarations** total (the 143 reviewed plus 59 added). The added proof commits a
 | `e14e60a8` | `locallyFinite_of_avoids_exhaustion`, `locallyFinite_option_insert`, `pairwiseDisjoint_option_insert` |
 | `43883c98` | `TubeFamilyData.empty`, `TubeFamilyData.insert` (datum-level induction) |
 | `5a41b7b7` | `locallyFinite_of_heads_and_tails` (refined criterion matching p. 308) |
+| `2524c946` | `GAP.md` staging note; `ball_subset_slab`, `slab_disjoint_of_subset` |
+| `ad67959a` | `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`, `exists_halfspace_tube_avoiding` (L1 set geometry) |
+| `566f66f2` | `orthonormalSplitHomeomorph` (`E ≃ₜ ℝ × (ℝ ∙ n)ᗮ`) |
+| `d9d81c53` | `orthComplementHomeomorph`, `halfspaceCoordinateAmbient` (+ first-coordinate and membership lemmas), `halfspaceCoordinate` (full L1 coordinate) |
+| `9be451a7` | `interior_halfSpace`, `frontier_halfSpace`, tube interior/frontier transfer, `singleTubeData` (single-tube datum), `tube_disjoint_obstacle`, `exists_singleTubeData_avoiding` (L1 complete) |
+| `70761f00` | `exists_locallyFinite_open_superset` (L4-a closed-to-open expansion); removes the duplicate corridor lemma (Mathlib `LocallyFinite.subset` is the corridor criterion) |
+| `0e3601e7` | `TubeChart` structure, `TubeChart.toTubeFamilyData`, `singleTubeChart` (per-tube interface) |
+| `f8ff524a` | `lashof_p309_from_tube_charts` (end-to-end p. 309), `euclidean_p309_instance` (concrete instance) |
+
+(`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
+duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
 
 The earlier review-request text and the older proof-commit table are superseded by this
 section; the full per-round record remains in `coord/handoffs/DS-001-execution.md`.
+
 ## Recommended review checklist
 
 1. **`exists_tube_push_of_model_push`** (commit `3cb99a1c`): check that its conclusion is
@@ -57,15 +69,37 @@ section; the full per-round record remains in `coord/handoffs/DS-001-execution.m
    the frontier/outside cases use `tubePush_eventuallyEq_id_of_frontier` and `Tᶜ`.
 3. **`lashof_p309_reduction`** (commit `f54f4620`): the contract `TubeFamilyData` has no
    hidden field; the reduction is choice over the index plus assembly.
-4. **Non-vacuity** (commits `3f3d9628`, `2ffcb1c0`): the slab and two-slab inhabitants and
-   their instances; check that the `TubeFamilyData` fields really are the intended ones.
+4. **Non-vacuity** (commits `3f3d9628`, `2ffcb1c0`, `9be451a7`, `f8ff524a`): the slab,
+   two-slab and Euclidean L1 inhabitants and their instances; check that the
+   `TubeFamilyData` fields really are the intended ones, and that `euclidean_p309_instance` is
+   a genuine instance of `lashof_p309_from_tube_charts` (not a vacuous specialization).
 5. **Transport and induction** (commits `f94b8bc3`, `e14e60a8`, `43883c98`): homeomorphism
    invariance; the exhaustion local-finiteness criterion; the Option insertion lemmas and
    the datum induction. Check that `TubeFamilyData.insert`'s new tube is genuinely disjoint
    from the family and that `empty` is the correct base.
-6. **Scope honesty**: the module proves nothing about the existence of the tube family in a
-   general 4-manifold. The remaining gap is exactly the single-tube general-position
-   existence step (p. 308), isolated in the handoff addendum 20.
+6. **L1 geometry** (commits `ad67959a`, `566f66f2`, `d9d81c53`, `9be451a7`): the sharp
+   hypothesis `p ∉ closedConvexHull ℝ K` of `exists_separating_functional` and its proof via
+   the nearest point and the variational inequality; the half-space coordinate chain
+   (`orthonormalSplitHomeomorph`, `orthComplementHomeomorph`, `halfspaceCoordinateAmbient`,
+   `halfspaceCoordinate`) and the `finrank` hypotheses; the fields of `singleTubeData`
+   (especially `hdisc`, `hint`, `hfront`, where the disc is defined as a coordinate
+   preimage); and that `exists_singleTubeData_avoiding` really produces a datum whose tube
+   avoids `K`.
+7. **L4-a** (commit `70761f00`): `exists_locallyFinite_open_superset` — check the
+   `ParacompactSpace` hypothesis, the pairwise-disjointness use in the cover
+   `u i = M \ ⋃_{j ≠ i} S j`, and the derivation from `precise_refinement` (in particular that
+   `S i ⊆ U i` follows from the covering plus `U k ⊆ u k`, and that no closedness of `U` is
+   claimed).
+8. **Per-tube interface and end-to-end theorem** (commits `0e3601e7`, `f8ff524a`):
+   `TubeChart` has exactly the per-tube fields of `TubeFamilyData`; `toTubeFamilyData` adds
+   only closedness (a field) and the `Unit` local finiteness; `lashof_p309_from_tube_charts`
+   uses the compiled strict push and has no push hypotheses; the Euclidean instance's
+   `iUnion_const` reduction is sound.
+9. **Scope honesty**: the module proves nothing about the existence of a chart family in a
+   general 4-manifold. The remaining gap is exactly the production of a pairwise disjoint,
+   locally finite family of `TubeChart`s (L4-b general position + L4-c′ locally flat product
+   chart), recorded in `GAP.md` and `coord/handoffs/DS-001-CX109-INTEGRATION.md`. The `GAP.md`
+   note itself is documentation, not a proof.
 
 ## Reproduce
 
@@ -74,9 +108,9 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T104122Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Earlier
-receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 305 owned
+declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
 
