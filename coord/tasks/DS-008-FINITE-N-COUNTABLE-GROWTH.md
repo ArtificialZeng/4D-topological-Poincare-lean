@@ -51,9 +51,10 @@ interior with `H ≠ id`, no new membership/distinctness premise.
 `DS-007-FINITEN/20261018T144257Z`, `DS-007-FINITEN-NONVAC/20261018T144424Z`,
 `DS-007-LF/20261018T144832Z`, `DS-007-COUNTABLE/20261018T145633Z`,
 `DS-007-MONOTONE/20261018T145230Z`, the combined `DS-007-FULL8/20261018T145704Z`
-(**37 owned declarations**, standard three axioms, frozen peer bank `e9757533…`), and a fresh
-scope-only verification of the five proposal files: `DS-008-SCOPE/20261018T150040Z`
-(**27 owned declarations** = 1 + 4 + 17 + 4 + 1, standard three axioms).
+(**37 owned declarations**, standard three axioms, frozen peer bank `e9757533…`), a fresh
+scope-only verification of the five files (`DS-008-SCOPE/20261018T150040Z`, 27 owned
+declarations = 1 + 4 + 17 + 4 + 1), and — with the pipeline file — the six-file scope
+verification `DS-008-SCOPE2/20261018T150508Z` (**28 owned declarations**, standard three axioms).
 
 ## Boundaries (explicit)
 

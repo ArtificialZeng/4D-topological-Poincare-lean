@@ -3731,3 +3731,8 @@ by the DS-001 p.309 consumer — the grown chart's family has the global isotopy
 DS-008 proposed scope (now six files, 28 declarations with the scope receipt re-run) and recorded
 in its proof record.  The P309 boundary (producer's discs vs original discs) is explicitly
 unchanged.  No claim.
+
+## 242. Addendum 236 (round 235b): six-file DS-008 scope verified (28 declarations)
+
+The six-file scope verification including `Pipeline.lean` passes: 28 owned declarations, receipt
+`DS-008-SCOPE2/20261018T150508Z`, standard three axioms.  The DS-008 proposal now cites it.
