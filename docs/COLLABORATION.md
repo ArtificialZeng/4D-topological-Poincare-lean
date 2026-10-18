@@ -38,3 +38,13 @@ Both engineers may challenge a route with source/Lean evidence and propose a dif
 The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
 
 Current committed task/proposal intake, including separate proof and handoff commits, is specified in `docs/GIT_TASK_INTAKE.md`. Both author refs are read without editing their worktrees. A proposal is reviewed for its specification before it can enter READY, and is never a proof result. Explicit per-job Git permission profiles affect only new automated workers; existing Claude/Codex sessions and global permissions remain unchanged.
+
+## Bounded proof dispatch supplement
+
+The latest user authorizes Codex to coordinate DeepSeek/Codex/Claude allocation
+by actual discharged proof obligations. Follow [BOUNDED_PROOF_DISPATCH.md](BOUNDED_PROOF_DISPATCH.md): reassess after three guided exchanges without
+substantive progress, normally transfer then, and never exceed five unchanged
+rounds without a justified new route. Preserve drafts and joint attribution,
+independent review and exact task scopes. Active Desktop work is not forcibly
+stopped or overwritten. Claude keeps independent design authority and its
+current hard proof responsibilities; no duplicate assignments or GUI control.
