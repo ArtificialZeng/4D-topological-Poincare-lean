@@ -2244,6 +2244,19 @@ theorem RayTubeChartFamily.center_mem_interior_D (F : RayTubeChartFamily M k ι)
     (F.chart i).p ∈ interior ((F.toAnchoredFlatChartFamily hUlf).toChartFamilyData.D i) :=
   AnchoredFlatChartFamily.center_mem_interior_D (F.toAnchoredFlatChartFamily hUlf) i
 
+/-- **Concrete anchored-family instance for the two-tube family**: the chart domains are all of
+the model, so the family is anchored and the center lemmas apply to its charts. -/
+theorem modelTwoTube_center (k : ℕ) :
+    ((modelTwoTubeFamily k).chart 0).p ∈ ((modelTwoTubeFamily k).chart 0).T :=
+  (modelTwoTubeFamily k).center_mem_tube (locallyFinite_of_finite _) 0
+
+/-- The two-tube family's center is an interior point of the derived disc. -/
+theorem modelTwoTube_center_interior (k : ℕ) :
+    ((modelTwoTubeFamily k).chart 0).p ∈
+      interior ((((modelTwoTubeFamily k).toAnchoredFlatChartFamily
+        (locallyFinite_of_finite _)).toChartFamilyData).D 0) :=
+  (modelTwoTubeFamily k).center_mem_interior_D (locallyFinite_of_finite _) 0
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

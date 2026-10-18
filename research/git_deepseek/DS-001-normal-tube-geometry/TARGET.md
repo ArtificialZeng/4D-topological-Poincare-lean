@@ -84,6 +84,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Concrete anchored-family instance compiled.**  `modelTwoTube_center` and
+`modelTwoTube_center_interior`: the two-tube model family (chart domains the whole model) is
+anchored and its center lies in the tube and in the interior of the derived disc — a concrete
+non-vacuity check of the family-to-anchored bridge.
+
 **Family-to-anchored bridge compiled.**  `RayTubeChartFamily.toAnchoredFlatChartFamily` (given
 local finiteness of the chart domains): every `RayTubeChart` carries the center data, so a tube
 family is also an `AnchoredFlatChartFamily`, and the anchored center lemmas
