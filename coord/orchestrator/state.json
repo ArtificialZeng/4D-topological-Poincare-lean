@@ -1380823,6 +1380823,19 @@
       "kind": "coordinator_reconciled_scoped_acceptances_and_bounded_takeover",
       "core": "c111af0b547f0fb7c5d03c56f27265745bd01f1f",
       "edge_stop": "71385e8e44f6a41d728dcf4e10a73c109bbb5fb6"
+    },
+    {
+      "at": "2026-10-18T13:59:40.344059+00:00",
+      "kind": "deepseek_edge_new_proof_prevents_duplicate_work",
+      "candidate": "9e8bf6153fedf6a0033a1d589bafb7d92d1aeeb1"
+    },
+    {
+      "at": "2026-10-18T13:59:40.344535+00:00",
+      "kind": "bounded_snapshot_slots_reserved",
+      "old": 32,
+      "new": 40,
+      "additional_paid_calls": 0,
+      "total_byte_limit": 1073741824
     }
   ],
   "milestones": [
@@ -1381552,7 +1381565,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T13:57:02.056676+00:00",
+  "updated_at": "2026-10-18T13:59:40.344546+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1383726,14 +1383739,16 @@
     },
     "CX-DS005-EDGE-FIXTURE": {
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "IN_PROGRESS",
+      "state": "INDEPENDENT_REVIEW",
+      "status": "INDEPENDENT_REVIEW",
       "allowed_paths": [
         "research/git_codex/deepseek_edge_fixture/"
       ],
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
-      "handoff": "coord/handoffs/DS-005-stopped-edge-fixture-takeover.md",
-      "reason": "DeepSeek explicitly stopped three failed API routes at71385e8e. Preserve/reuse its unitball and nonidentity proofs; isolated Codex actual finite-edge construction."
+      "handoff": "coord/handoffs/DS-005-edge-takeover-superseded-by-proof.md",
+      "reason": "New DeepSeek committed complete actual edge before Codex replacement authoring. No duplicate authoring; Codex independently verifies source and all-owned gate.",
+      "proof_owner": "deepseek",
+      "proof_commit": "9e8bf6153fedf6a0033a1d589bafb7d92d1aeeb1"
     },
     "CX-NEWMAN-REFERENCE-BUILD": {
       "owner": "codex",
