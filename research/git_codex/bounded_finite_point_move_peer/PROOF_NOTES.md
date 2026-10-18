@@ -1,0 +1,14 @@
+# Independent semantic findings before fresh gate
+
+The complete224 lines, exact TARGET, author report/handoff and direct SmallPerturbation implementation were read. No mathematical defect found.
+
+* Lines17–46 construct the actual map using phi=max(0,r−dist(x,p)), v=r⁻¹(q−p). The two triangle inequalities give phi 1-Lipschitz; dist(q,p)<r gives norm(v)<1. The imported whole-space homeomorphism is x→x+phi(x)v, with inverse obtained by the accepted inverse-function producer. The map fixes the entire ball complement and sends p to q. It does not assume any desired move.
+* Lines49–99 prove the reachable orbit and relative complement open from those local generators. The complement argument uses a genuine inverse. Preconnectedness forces the actual original q into the reachable orbit, while all composites fix the original U complement.
+* Lines101–123 transfer finite-obstacle connectivity through the actual whole-space-to-ball embedding. Finite preimages follow from injectivity and actual rank(E4)=4>1 supplies path-connected complement. There is no manifold PL premise.
+* Lines126–146 choose max(dist(p,o),dist(q,o))<r<R. Thus the moved closure lies in compact closedBall(o,r), strictly inside original ball(o,R); original F is fixed even when parts of F lie outside the ball.
+* Lines149–197 use tail-first induction, keeping original a0 fixed. Original source injectivity and cross-freshness justify the first protection. Then original target injectivity allows a0→b0 while fixing all reached tail targets. Composition sends each ORIGINAL a_i to its prescribed ORIGINAL b_i. If both factors fix x, so does their composition; hence the closed moved set is contained in the union of their compact closed moved sets. This argument does not wrongly move a support set by the first homeomorphism. n=0 uses identity, requiring no positive R.
+* Lines200–222 instantiate actual e=PiLp.single2 0 1, n=1, F={−e}, R=2, and prove h0=e, h(−e)=−e, h≠id, compact support and strict original-ball containment. This genuine finite-terminal consumer is part of the freshly compiled source.
+
+Cross-freshness is an explicit substantive premise; no claim of all possibly overlapping finite configurations is made. No continuous/isotopy choice in configurations is proved. This result supplies bounded Euclidean moves, not DS010 enclosing-cell existence, entire-hole engulfing, arbitrary chart extension or infinite ray/tube families.
+
+Old source/main/family hashes are inherited from the frozen centered gate, not newly produced here. The reviewer authored that earlier mechanical fresh-reference gate and previously reviewed the source of SmallPerturbation in the contractible-core batch; neither role is authorship of this new point-move proof. Attribution to the SmallPerturbation authors and the credited AmbientPointMove orbit argument is preserved. The unimported AmbientPointMove/CompactSupportExtension are not silently treated as prerequisites.
