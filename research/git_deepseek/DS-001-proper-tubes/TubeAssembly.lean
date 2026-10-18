@@ -2930,6 +2930,38 @@ noncomputable def TubeChart.ofChart
     rw [hz]
     norm_num
 
+/-- **The remaining producer contract, as a first-class object.**  A family of per-tube
+charts that is pairwise disjoint and locally finite.  This is exactly the input of
+`lashof_p309_from_tube_charts`, so a producer (for example one built from locally flat
+charts) can target this structure directly. -/
+structure TubeChartProducer (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  chart : ι → TubeChart M k
+  hdisj : ∀ i j, i ≠ j → Disjoint (chart i).T (chart j).T
+  hlf : LocallyFinite fun i => (chart i).T
+
+/-- The end-to-end p. 309 isotopy from a `TubeChartProducer`. -/
+theorem TubeChartProducer.toGlobalIsotopy
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (P : TubeChartProducer M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, (P.chart i).D) :=
+  lashof_p309_from_tube_charts P.chart P.hdisj P.hlf
+
+/-- The Euclidean L1 tube as a `TubeChartProducer` (non-vacuity of the producer contract). -/
+noncomputable def euclideanTubeChartProducer
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : E} (hn : ‖n‖ = 1) {k : ℕ} (hk : finrank ℝ E = k + 1) (p : E) (r : ℝ) :
+    TubeChartProducer E k Unit where
+  chart := fun _ => singleTubeChart hn hk p r
+  hdisj := by
+    intro i j hij
+    exact absurd (Subsingleton.elim i j) hij
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+
 end EuclideanGeometry
 
 end Conjugation

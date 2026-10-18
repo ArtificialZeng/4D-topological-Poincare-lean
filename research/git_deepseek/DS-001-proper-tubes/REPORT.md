@@ -577,6 +577,15 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**The producer contract as a first-class type (commit `PLACEHOLDER18`).**  The remaining geometric
+obligation is now a named Lean target: `TubeChartProducer M k ι` bundles a family of
+`TubeChart`s with pairwise disjointness and local finiteness, and
+`TubeChartProducer.toGlobalIsotopy` is the end-to-end p. 309 consumer (the isotopy through open
+embeddings omitting the union of the discs). `euclideanTubeChartProducer` is the Euclidean L1
+inhabitant, so the contract is non-vacuous. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111146Z/` (340 owned declarations, same axiom
+result).
+
 **Full `TubeChart` from a local chart (commit `9b96a6c6`).**  `TubeChart.ofChart` builds a full
 per-tube chart from producer-level data: a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set `U`, a
 **closed** tube `T ⊆ U` that is exactly the half-space preimage, a disc `D ⊆ T` whose chart
