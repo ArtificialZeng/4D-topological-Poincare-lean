@@ -2664,3 +2664,13 @@ built oleans vs 27,430 modules without oleans in the source tree, so the engulfi
 a large dedicated build task; the read-only reference repository was not modified.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125001Z/` (268 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 126. Addendum 120 (round 122): two-tube model family
+
+Proof commit `12894159` (source SHA256
+`79dd6a74a8ab4cb64c949dc1e1e3500ba650fcb8e2cba26db79155a497bdf05d`) adds the reflected model chart
+(`modelMirrorRayTubeChart`, tube `{x₁ ≤ -1}`, center `(-2,0)`) and `modelTwoTubeFamily`: a
+genuine `RayTubeChartFamily` over `Fin 2` with two disjoint closed tubes, so the family-level
+path is non-vacuous with more than one tube.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125134Z/` (287 owned declarations,
+standard three axioms, zero diagnostics).
