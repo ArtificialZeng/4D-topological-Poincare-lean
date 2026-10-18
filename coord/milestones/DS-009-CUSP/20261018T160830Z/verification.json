@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-009-radial-cusp/Cusp.lean",
+      "sha256": "a1bd58034d8356d7b33d6b3efd7f708b723dc0a513da3eb173c86b2ef84b1ef5",
+      "module": "Cusp"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Cusp",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-009-CUSP/20261018T160830Z/objects/Cusp.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:163:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\n\nHint: Replace the deprecated name:\n  m\u0335e\u0335m\u0335_\u0335s\u0335e\u0335t\u0335O\u0335f\u0335_\u0335e\u0335q\u0335m\u0332e\u0332m\u0332_\u0332o\u0332f\u0332P\u0332r\u0332e\u0332d\u0332_\u0332e\u0332q\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:300:8: error: linarith failed to find a contradiction\nc lam : \u211d\nhlam : 0 < lam\nw : \u211d \u2192 \u211d\nhw : Continuous w\nhpos : \u2200 (t : \u211d), 0 < w t\nK : Set (\u211d \u00d7 E3)\nhK : IsCompact K\nhemb : Topology.IsEmbedding Subtype.val\nhset : Subtype.val '' (fun x => cusp c lam w \u2191x) \u207b\u00b9' K = {y | 0 \u2264 y.1} \u2229 cusp c lam w \u207b\u00b9' K\nhclosed : IsClosed (Subtype.val '' (fun x => cusp c lam w \u2191x) \u207b\u00b9' K)\nr : \u211d\nhr : Prod.fst '' K \u2286 closedBall 0 r\nhr' : \u2200 t \u2208 Prod.fst '' K, |t| \u2264 r\ny : \u211d \u00d7 E3\nhy1 : y \u2208 {y | 0 \u2264 y.1}\nhyK : y \u2208 cusp c lam w \u207b\u00b9' K\nhheight_mem : height c lam y \u2208 Prod.fst '' K\nhh : |height c lam y| \u2264 r\nhc_lt_r : c < r\nhh_le : c + lam * Real.exp y.1 + \u2016y.2\u2016 ^ 2 \u2264 r\nhexp_pos : 0 < Real.exp y.1\nhlam_exp : 0 < lam * Real.exp y.1\nhz_sq : \u2016y.2\u2016 ^ 2 \u2264 r - c\na\u271d : r - c < lam * Real.exp y.1\n\u22a2 False\nfailed\n"
+    }
+  ]
+}

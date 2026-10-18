@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:72:7: error: `DS009RadialCusp.E3` has already been declared
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:102:2: error: Type mismatch: After simplification, term
+  Continuous.add h3 h2
+ has type
+  @Continuous (ℝ × E3) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => c + lam * Real.exp x.1) + fun x => ‖x.2‖ ^ 2)
+but is expected to have type
+  @Continuous (ℝ × E3) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace (height c lam)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:109:43: error: Application type mismatch: The argument
+  hxy
+has type
+  shear c lam x = shear c lam y
+but is expected to have type
+  x = y
+in the application
+  congrArg Prod.snd hxy
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:150:4: error: linarith failed to find a contradiction
+case mp
+c lam : ℝ
+hlam : 0 < lam
+x : ℝ × E3
+h1 : 0 < lam * Real.exp x.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:159:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:171:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {p | c + ‖p.2‖ ^ 2 < p.1}
+in the target expression
+  c + ‖p.2‖ ^ 2 < p.1
+
+c lam : ℝ
+hlam : 0 < lam
+hbase : ContinuousOn (fun p => (p.1 - c - ‖p.2‖ ^ 2) / lam) (range (shear c lam))
+p : ℝ × E3
+hp : p ∈ range (shear c lam)
+⊢ c + ‖p.2‖ ^ 2 < p.1
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:183:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  shearInv c lam (shear c lam x)
+in the target expression
+  shear c lam x ∈ shearInv c lam ⁻¹' U
+
+case mp
+c lam : ℝ
+hlam : 0 < lam
+U : Set (ℝ × E3)
+hU : IsOpen U
+x : ℝ × E3
+hx : x ∈ U
+⊢ shear c lam x ∈ shearInv c lam ⁻¹' U
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:188:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  shearInv c lam (shear c lam x)
+in the target expression
+  shear c lam x ∈ shearInv c lam ⁻¹' U
+
+case mpr
+c lam : ℝ
+hlam : 0 < lam
+U : Set (ℝ × E3)
+hU : IsOpen U
+p x : ℝ × E3
+hpu : shear c lam x ∈ shearInv c lam ⁻¹' U
+hx : shear c lam x = p
+⊢ x ∈ U
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:226:62: error: Application type mismatch: The argument
+  t
+has type
+  ℝ × ?m.181
+but is expected to have type
+  ℝ
+in the application
+  hpos t

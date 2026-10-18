@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:163:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:294:8: error: linarith failed to find a contradiction
+c lam : ℝ
+hlam : 0 < lam
+w : ℝ → ℝ
+hw : Continuous w
+hpos : ∀ (t : ℝ), 0 < w t
+K : Set (ℝ × E3)
+hK : IsCompact K
+hemb : Topology.IsEmbedding Subtype.val
+hset : Subtype.val '' (fun x => cusp c lam w ↑x) ⁻¹' K = {y | 0 ≤ y.1} ∩ cusp c lam w ⁻¹' K
+hclosed : IsClosed (Subtype.val '' (fun x => cusp c lam w ↑x) ⁻¹' K)
+r : ℝ
+hr : Prod.fst '' K ⊆ closedBall 0 r
+hr' : ∀ t ∈ Prod.fst '' K, |t| ≤ r
+y : ℝ × E3
+hy1 : y ∈ {y | 0 ≤ y.1}
+hyK : y ∈ cusp c lam w ⁻¹' K
+hheight_mem : height c lam y ∈ Prod.fst '' K
+hh : |height c lam y| ≤ r
+hc_lt_r : c < r
+h : c + lam * Real.exp y.1 + ‖y.2‖ ^ 2 ≤ |c + lam * Real.exp y.1 + ‖y.2‖ ^ 2|
+a✝ : r < c + lam * Real.exp y.1 + ‖y.2‖ ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-009-radial-cusp/Cusp.lean:300:8: error: linarith failed to find a contradiction
+c lam : ℝ
+hlam : 0 < lam
+w : ℝ → ℝ
+hw : Continuous w
+hpos : ∀ (t : ℝ), 0 < w t
+K : Set (ℝ × E3)
+hK : IsCompact K
+hemb : Topology.IsEmbedding Subtype.val
+hset : Subtype.val '' (fun x => cusp c lam w ↑x) ⁻¹' K = {y | 0 ≤ y.1} ∩ cusp c lam w ⁻¹' K
+hclosed : IsClosed (Subtype.val '' (fun x => cusp c lam w ↑x) ⁻¹' K)
+r : ℝ
+hr : Prod.fst '' K ⊆ closedBall 0 r
+hr' : ∀ t ∈ Prod.fst '' K, |t| ≤ r
+y : ℝ × E3
+hy1 : y ∈ {y | 0 ≤ y.1}
+hyK : y ∈ cusp c lam w ⁻¹' K
+hheight_mem : height c lam y ∈ Prod.fst '' K
+hh : |height c lam y| ≤ r
+hc_lt_r : c < r
+hh_le : c + lam * Real.exp y.1 + ‖y.2‖ ^ 2 ≤ r
+hexp_pos : 0 < Real.exp y.1
+hlam_exp : 0 < lam * Real.exp y.1
+hz_sq : ‖y.2‖ ^ 2 ≤ r - c
+a✝ : r - c < Real.exp y.1 * lam
+⊢ False
+failed
