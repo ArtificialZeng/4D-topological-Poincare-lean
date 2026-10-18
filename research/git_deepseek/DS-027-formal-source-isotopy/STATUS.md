@@ -90,7 +90,13 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
   orientation is the same statement;
 * relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
   ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
-  `totalInclusion` witness;
+  `totalInclusion` witness.  The tools are drafted: `Lmap_eq_of_mem_open` (the total-space map is
+  the identity when both physical coordinates lie in the fixed open set `O`) and `forgetTime :
+  C(P × I, P)`.  The remaining clause comparison needs
+  `parameterTotal forgetTime F.domain z = Lmap … z` on the `O`-region (both have the same spatial
+  base and fibre point there, `parameterTotal` keeps the fibre point by construction); that
+  identity, the open witness `S` (both coordinates in `O` and in the two pulled-back sources) and
+  the `totalInclusion` bookkeeping are the remaining steps;
 * the actual DS026 instantiation retaining the endpoint shell inclusion.
 
 ## Historical: concrete obstacle reached (round 200)
