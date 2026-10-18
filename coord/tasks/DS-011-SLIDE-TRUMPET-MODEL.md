@@ -395,3 +395,20 @@ reparametrisation is chosen *compactly supported and identity near the boundary 
 `Ψ.pre (Icc a b × closedBall 0 r)` — compact by `isCompact_pre`).  `of_comp` then rebuilds the chart
 after the slide.  So `extend_one` = `exists_ramp` + `exists_slide` + `exists_transplant` + `of_comp`,
 with the interval bookkeeping (`dd < d`, `max c 0 < m`, `m < b`) still to be wired.
+
+## RayChart: the chart as an open embedding (round 59)
+
+Receipt `DS-011-RAYCHART7/20261018T171043Z` (40 declarations, standard three axioms):
+
+* `subtype_val_isOpenEmbedding`: the inclusion of an open subtype is an open embedding
+  (`Topology.IsOpenEmbedding.mk` with `Topology.IsEmbedding.subtypeVal` and the open range
+  `Subtype.range_val` — note `mk`'s second argument is the openness of the **range**, not the open
+  map);
+* **`chart_isOpenEmbedding`**: `u := fun p : Model => (Ψ.φ.symm p : M)` is an open embedding
+  `Model → M` (the composition `Subtype.val ∘ φ.symm`) — exactly the input shape of
+  `exists_transplant`;
+* **`ray_image_axis`**: `u (s, 0) = γ s` for `s ∈ I` — so the ray is the image of the axis under the
+  chart inverse.
+
+With these, `exists_transplant` can be applied to the chart's open embedding, and the transplanted
+slide fixes the ray points whose axis preimages lie outside the (compact) support.

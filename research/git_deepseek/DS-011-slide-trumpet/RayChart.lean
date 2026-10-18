@@ -114,6 +114,25 @@ def restrict {I J : Set ℝ} (h : J ⊆ I) (Ψ : RayChart γ I) : RayChart γ J 
   mem s hs := Ψ.mem s (h hs)
   straight s hs := Ψ.straight s (h hs)
 
+
+/-- The inclusion of an open subtype is an open embedding. -/
+theorem subtype_val_isOpenEmbedding {U : Set M} (hU : IsOpen U) :
+    Topology.IsOpenEmbedding (Subtype.val : U → M) :=
+  Topology.IsOpenEmbedding.mk Topology.IsEmbedding.subtypeVal (by rwa [Subtype.range_val])
+
+/-- The chart's inverse composed with the inclusion is an open embedding `Model → M`; this is the
+form required by `exists_transplant`. -/
+theorem chart_isOpenEmbedding (Ψ : RayChart γ I) :
+    Topology.IsOpenEmbedding (fun p : Model => (Ψ.φ.symm p : M)) :=
+  (subtype_val_isOpenEmbedding Ψ.isOpen).comp (Homeomorph.isOpenEmbedding Ψ.φ.symm)
+
+/-- The chart carries the axis to the ray. -/
+theorem ray_image_axis {s : ℝ} (h : s ∈ I) :
+    (fun p : Model => (Ψ.φ.symm p : M)) (s, 0) = γ s := by
+  show (Ψ.φ.symm (s, 0) : M) = γ s
+  have h1 := Ψ.ray_eq h
+  rw [← h1]
+
 end RayChart
 
 end DSTubeModel
