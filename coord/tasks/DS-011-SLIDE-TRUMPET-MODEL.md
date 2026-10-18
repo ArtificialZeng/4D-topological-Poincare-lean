@@ -1,0 +1,61 @@
+# DS-011 (proposed): slide-equivariant tube assembly, model layer
+
+**State: PROPOSED** (author-side proposal; no implementation started, no claim).  Owner proposal:
+DeepSeek; scope `research/git_deepseek/DS-011-slide-trumpet/`.  This is a *new* task proposal, not a
+claim on any registered task (`CX-ORIGINAL-CENTER-COMPRESSION` and the CX-PUNCTURE tube line remain
+with Codex).
+
+## Why
+
+The registry records the general tube producer as still open ("general tube producer still open",
+`DS-001-PROPER-TUBES: AWAITING_HANDOFF`).  My DS-001 layer reduced the producer to the geometric
+hypothesis `RayStraighteningExists` and built the formal consumer; the CX line supplies the cusp and
+the corridor width.  The remaining engineering path — assembling a half-space tube along a ray
+without comparing half-space charts — is the **slide/trumpet** construction: never compare two
+charts on an overlap; slide the already-straight part of the ray into the next chart with an ambient
+homeomorphism supported in that chart, so consecutive straightenings agree literally on open sets and
+only open-cover pasting is needed.
+
+## Proposed exact model-level statements (Layer A, no manifold)
+
+```lean
+namespace DSTubeModel
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Model := ℝ × E3
+def halfSpace : Set Model := {p | 0 ≤ p.1}
+
+/-- The axial slide: taper from the model slide to the identity on the transverse radius. -/
+def slideFun (f : ℝ → ℝ) (r : ℝ) (p : Model) : Model :=
+  let c := min 1 (‖p.2‖ / r)
+  ((1 - c) * f p.1 + c * p.1, p.2)
+
+theorem exists_slide (f : ℝ ≃o ℝ) {a b r : ℝ} (hr : 0 < r)
+    (hf : ∀ s ∉ Set.Icc a b, f s = s) :
+    ∃ σ : Model ≃ₜ Model, ⇑σ = slideFun f r ∧ (∀ s, σ (s, 0) = (f s, 0)) ∧
+      ∀ p ∉ Set.Icc a b ×ˢ Metric.closedBall 0 r, σ p = p
+```
+
+and the trumpet chart (a cone, no cap):
+
+```lean
+def Umodel (r : ℝ → ℝ) : Set Model := {p | -2 < p.1 ∧ ‖p.2‖ < 2 * r p.1}
+
+theorem trumpet (r : ℝ → ℝ) (hr : ContinuousOn r (Set.Ioi (-2)))
+    (hpos : ∀ s > -2, 0 < r s) : Umodel r ≃ₜ Model
+theorem trumpet_preimage : (trumpet r hr hpos) ⁻¹' halfSpace = {p | …}
+theorem trumpet_zero : trumpet r hr hpos ⟨(0,0), _⟩ = (1, 0)
+```
+
+## What it would unblock
+
+These are the model-level pieces of the `RayChart.extend_one`/`extend_rel` local-to-global
+assembly sketched for DS-001 (`coord/handoffs/DS-001-*`): with `exists_slide` the extension step
+needs only an ambient transplant (supported in a chart) and open-cover pasting, not any
+`Homeo(half-space)`-comparison lemma.  It does **not** prove the ray tameness (`LocallyFlatRay`
+pointwise at concatenations) — that stays a DS-002-side hypothesis.
+
+## Bounds
+
+Model-level only; no manifold, no tube chart, no properness/closedness claims, no global family, no
+Freedman theorem.  If accepted, implementation would follow the usual protocol (own scope, author
+audit, standard three axioms, proof commit + handoff, and the envelopes).
