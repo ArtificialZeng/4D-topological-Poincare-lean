@@ -117,3 +117,17 @@ accidental `lake env` write was repaired and documented.
 Open: the geometric stage production for the countable/global tube family; the initial
 arbitrary-puncture seed (`CX-PUNCTURE-RAY-SEED`, Codex); the §6/§9 shrinking inputs; the original
 topological Poincaré theorem.
+
+## Key references (quick lookup)
+
+| item | SHA / receipt |
+|---|---|
+| DS-001 clean-room layer (352 decls) | proof commit `1f1cc671`, source `d14e6631…`, receipt `DS-001-FINAL/20261018T142528Z` |
+| DS-006 Growth / Nonvac (audited pair, 23 decls) | `a39d2080` / `b3f010ee` (fresh6/all-940 audit PASS) |
+| DS-007 accepted two-step (8 decls, L2) | `7af09143` + `09f4a73f`, union `DS-006-007-UNION/20261018T144710Z`, acceptance `DS-007-RETAINED-NEW-TARGET-GROWTH/L2_ACCEPTED.json` |
+| DS-008 proposed extensions (6 files, 28 decls) | `DS-008-SCOPE2/20261018T150508Z`; proposal `coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md`; record `coord/handoffs/DS-008-PROOF-RECORD.md` |
+| §5 pipeline link | `Pipeline.lean`, receipt `DS-007-PIPELINE/20261018T150453Z` |
+| My independent reviews (10 PASS) | `coord/handoffs/DS-001-CL003-*-REVIEW.md` and the DS-003/CX files |
+| Branch | `agent/deepseek`, 623 commits at round 236 |
+
+The original topological Poincaré theorem remains unproved; the global tube family remains open.

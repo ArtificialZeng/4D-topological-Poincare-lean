@@ -3743,3 +3743,8 @@ Appended the final developments: the DS-007 scoped L2 acceptance (with provenanc
 properties), DS-006 MERGED (audited pair 23), the six-file DS-008 proposal (28 declarations,
 including the §5 pipeline link), the protocol-compliant DS-001 handoff, the ASSEMBLY81 review PASS
 and the RELUNCLASP merge.  No claim.
+
+## 244. Addendum 238 (round 237): key-reference block
+
+Added a quick-lookup table of the key SHAs/receipts (DS-001, DS-006, DS-007, DS-008, pipeline,
+reviews) to the session consolidation.  No claim.
