@@ -39,8 +39,8 @@ namespace RayChart
 
 variable {γ : ℝ → M} {I : Set ℝ} (Ψ : RayChart γ I)
 
-/-- The preimage of a model set under the chart. -/
-def pre (A : Set Model) : Set M := Subtype.val '' (Ψ.φ ⁻¹' A)
+/-- The preimage of a model set under the chart (as the image of its inverse). -/
+def pre (A : Set Model) : Set M := Subtype.val '' (Ψ.φ.symm '' A)
 
 /-- The straight point's coordinates: `γ s` maps to `(s, 0)`. -/
 theorem apply_ray {s : ℝ} (h : s ∈ I) : Ψ.φ ⟨γ s, Ψ.mem s h⟩ = (s, 0) :=
@@ -56,23 +56,36 @@ theorem ray_eq {s : ℝ} (h : s ∈ I) :
 theorem mem_pre_ray {s : ℝ} (h : s ∈ I) {A : Set Model} :
     γ s ∈ Ψ.pre A ↔ (s, 0) ∈ A := by
   constructor
-  · rintro ⟨y, hy, hγ⟩
-    simp only [Set.mem_preimage] at hy
-    have hsub : y = ⟨γ s, Ψ.mem s h⟩ := Subtype.ext hγ
-    rw [hsub] at hy
-    rw [show Ψ.φ ⟨γ s, Ψ.mem s h⟩ = (s, 0) from Ψ.straight s h] at hy
-    exact hy
+  · rintro ⟨y, ⟨z, hz, hzy⟩, hval⟩
+    have hy : y = ⟨γ s, Ψ.mem s h⟩ := Subtype.ext hval
+    have hz' : z = (s, 0) := by
+      calc z = Ψ.φ (Ψ.φ.symm z) := (Ψ.φ.apply_symm_apply z).symm
+        _ = Ψ.φ y := by rw [hzy]
+        _ = Ψ.φ ⟨γ s, Ψ.mem s h⟩ := by rw [hy]
+        _ = (s, 0) := Ψ.apply_ray h
+    rwa [hz'] at hz
   · intro hA
-    refine ⟨⟨γ s, Ψ.mem s h⟩, ?_, rfl⟩
-    simp only [Set.mem_preimage]
-    rw [show Ψ.φ ⟨γ s, Ψ.mem s h⟩ = (s, 0) from Ψ.straight s h]
-    exact hA
+    refine ⟨Ψ.φ.symm (s, 0), ⟨(s, 0), hA, rfl⟩, ?_⟩
+    have h1 : Ψ.φ.symm (s, 0) = ⟨γ s, Ψ.mem s h⟩ := by
+      rw [← Ψ.apply_ray h]
+      exact Ψ.φ.symm_apply_apply ⟨γ s, Ψ.mem s h⟩
+    rw [h1]
 
 /-- The chart's inverse of an axis point lies in the domain (a `Ψ.U`-typed point). -/
 def symm_axis_point (t : ℝ) : Ψ.U := Ψ.φ.symm (t, 0)
 
 theorem symm_axis_apply (t : ℝ) : Ψ.φ (Ψ.symm_axis_point t) = (t, 0) :=
   Ψ.φ.apply_symm_apply (t, 0)
+
+
+/-- The preimage of a compact model set is compact in `M` (continuous image of a compact set).  This
+is the support compactness used by `exists_transplant`. -/
+theorem isCompact_pre {K : Set Model} (hK : IsCompact K) : IsCompact (Ψ.pre K) :=
+  (hK.image Ψ.φ.symm.continuous).image continuous_subtype_val
+
+theorem pre_mono {A B : Set Model} (hAB : A ⊆ B) : Ψ.pre A ⊆ Ψ.pre B := by
+  rintro y ⟨u, ⟨z, hz, hzy⟩, hval⟩
+  exact ⟨u, ⟨z, hAB hz, hzy⟩, hval⟩
 
 end RayChart
 

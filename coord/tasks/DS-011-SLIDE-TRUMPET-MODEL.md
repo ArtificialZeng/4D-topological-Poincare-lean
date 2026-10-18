@@ -351,3 +351,16 @@ Receipt `DS-011-RAMP-FINAL/20261018T170623Z` (33 declarations, standard three ax
 So the reparametrisation used by the one-step chart extension is compiled.  DS-011's compiled
 inventory: slide 22 + trumpet 20 + transplant 3 + RayChart 29 + ramp 33 = **107 declarations**.
 Next: the `extend_one` assembly (slide + transplant + both charts' agreement on the overlap).
+
+## RayChart: support compactness (round 55)
+
+Receipt `DS-011-RAYCHART4/20261018T170806Z` (30 declarations, standard three axioms):
+
+* `pre` redefined as `Subtype.val '' (φ.symm '' A)` (the same set as `Subtype.val '' (φ ⁻¹' A)`, but
+  it makes compactness immediate);
+* **`isCompact_pre`**: `IsCompact K → IsCompact (Ψ.pre K)` — the support compactness required by
+  `exists_transplant` (`(K.image φ.symm.continuous).image continuous_subtype_val`);
+* `mem_pre_ray` and `pre_mono` updated to the new definition (the ray membership via the chart's
+  straightness: `z = φ (φ.symm z) = φ y = (s, 0)`).
+
+This completes the RayChart interface needed by the one-step extension.
