@@ -730,3 +730,31 @@ Verification: official Lean 4.35.0, exit 0; **143** owned declarations, all with
 **Remaining: the multi-tube p. 308 geometry** in a general 4-manifold — the local
 finiteness/disjointness construction of the tubes (not the interface, which is now closed and
 non-vacuous). This is the critical path.
+
+## 22. Addendum 16 (round 16): right-slab tube coordinate
+
+Commit **`1d5acf7c`** adds:
+
+* `LashofTubeAssembly.interior_right_slab`: `interior {p.1 ≥ 1} = {p.1 > 1}`, via the same
+  open-map interior/preimage lemma and `interior_Ici`;
+* `LashofTubeAssembly.shiftRightHalfSpace`: the homeomorphism
+  `↥{p.1 ≥ 1} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (s-1,x)`, hand-built like
+  `flipLeftHalfSpace` (the `Homeomorph.subtype` route had awkward condition proofs).
+
+Together with `flipLeftHalfSpace` these are the two tube coordinates needed for a compiled
+**two-tube** inhabitant of `TubeFamilyData` in `ℝ × ℝ^k` (tubes `{s ≤ 0}` and `{s ≥ 1}`,
+discs `(s+1)²+‖x‖² ≤ 1/64` and `(s-2)²+‖x‖² ≤ 1/64`); that inhabitant is the next small
+target and exercises the multi-index union and local finiteness.
+
+Also recorded: Mathlib already provides
+`LocallyFinite.finite_nonempty_inter_compact`, i.e. the p. 309 statement “only a finite
+number of tubes meet any compact set”. It does not need to be reproved; the producer may cite
+it directly.
+
+Verification: official Lean 4.35.0, exit 0; **155** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `e9de87a9b473aa10481f66cab1f77b5e782d1613cf274735a4a42340d22abb34`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103356Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining: the multi-tube p. 308 geometry** (local finite/disjoint construction in a
+general 4-manifold); the two-tube Euclidean inhabitant is a small next step, not the geometry.

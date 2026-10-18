@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Right-slab tube coordinate (commit `PLACEHOLDER2`).** The producer-side pieces are extended for the
+**Right-slab tube coordinate (commit `1d5acf7c`).** The producer-side pieces are extended for the
 second slab: `interior_right_slab` (`interior {p.1 ≥ 1} = {p.1 > 1}`) and
 `shiftRightHalfSpace`, the homeomorphism `↥{p.1 ≥ 1} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (s-1,x)`.
 With the left-slab `flipLeftHalfSpace` these are the two tube coordinates needed for a
