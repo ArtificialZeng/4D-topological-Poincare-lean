@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:06:50.057872+00:00
+Updated: 2026-10-18T05:07:53.711932+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | AVAILABLE | Authenticated model probe passed |
+| codex | PAUSED | authentication_required |
 | claude | AVAILABLE | Authenticated model probe passed |
 
 | Task | Owner | State | Next step |
@@ -20,9 +20,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX-101-SPATIAL | codex | SUBMITTED | Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified. |
 | RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003 | claude | SUBMITTED | Opposite-owner specification review only; no implementation or kernel acceptance yet |
+| CL-003 | claude | RETRYABLE_ERROR | Worker paused: authentication_required |
 
-Active jobs: 2. Milestones: 3.
+Active jobs: 1. Milestones: 3.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
