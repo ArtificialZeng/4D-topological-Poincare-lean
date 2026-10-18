@@ -2417,6 +2417,22 @@ theorem modelBentProduce (k : ℕ) [NeZero k] :
     (locallyFinite_of_finite _) (fun i j hij => absurd rfl hij)
     (modelBentRayStraighteningExists k)
 
+/-- **General non-vacuity of the straightening hypothesis**: any `RegularRayChart` witnesses
+`RayStraighteningExists` for its own ray, with its range as the corridor. -/
+theorem rayStraighteningExists_of_chart (R₀ : RegularRayChart M k) :
+    RayStraighteningExists M k Unit (fun _ => R₀.ray) (fun _ => Set.range R₀.F) := by
+  intro i
+  exact ⟨R₀, rfl, fun _ hy => hy⟩
+
+/-- The bent-ray producer with the chart's own range as a **non-universal** corridor. -/
+theorem modelBentProduce_range (k : ℕ) [NeZero k] :
+    ∃ F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit,
+      ∀ i, (F.chart i).T ⊆ Set.range (modelBentRayChart k).F :=
+  produce_rayTubeChartFamily (fun _ t => (modelBentRayChart k).ray t)
+    (fun _ => Set.range (modelBentRayChart k).F) (locallyFinite_of_finite _)
+    (fun i j hij => absurd rfl hij)
+    (rayStraighteningExists_of_chart (modelBentRayChart k))
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

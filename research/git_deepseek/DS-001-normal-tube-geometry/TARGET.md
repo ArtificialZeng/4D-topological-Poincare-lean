@@ -89,6 +89,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**General straightening non-vacuity compiled.**  `rayStraighteningExists_of_chart`: any
+`RegularRayChart` witnesses `RayStraighteningExists` for its own ray with its range as the
+corridor; and `modelBentProduce_range`: the bent-ray producer with the chart's **non-universal**
+range as corridor.
+
 **Bent-ray producer non-vacuity compiled.**  `modelBentProduce`: the conditional producer
 instantiates at the model's **genuinely bent** ray with the universal corridor, yielding a tube
 family — non-vacuity beyond the straight ray (the `modelBentRayStraighteningExists` witness plus
