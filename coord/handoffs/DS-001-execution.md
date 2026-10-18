@@ -2605,3 +2605,15 @@ cache (no `Engulfing/` build directory; `ClosedCover` etc. are built), so the en
 source-level available but not importable here without building that subtree — recorded for
 integration.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124550Z/`
 (265 owned declarations, standard three axioms, zero diagnostics).  Handoff 28 filed.
+
+## 121. Addendum 115 (round 117): explicit polygonal ray formula; engulfing build scope
+
+Proof commit **`26faaa22`** (source SHA256 `241be833...`) adds
+`RegularRayChart.shearSeqChart_ray_apply`: the ray of the shear-sequence chart at parameter `t`
+is the original chart at the explicit model point `(1 + t, -Σ_j max 0 (1 + t - c_j)•v_j)`.
+Also recorded the engulfing build scope: the `Engulfing/` subtree is source-only (many files) and
+none is built in the pinned cache, so making the engulfing reuse input importable is a dedicated
+build task with provenance/axiom audit, not a one-round addition; the read-only reference
+repository was not modified.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T124650Z/` (266 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 29 filed.
