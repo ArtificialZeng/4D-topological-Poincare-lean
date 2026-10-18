@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**L1 complete: Euclidean compact-obstacle tube datum (commit `PLACEHOLDER12`).**  The Euclidean
+**L1 complete: Euclidean compact-obstacle tube datum (commit `9be451a7`).**  The Euclidean
 single-obstacle tube producer is now compiled end to end.  `interior_halfSpace` and
 `frontier_halfSpace` give the model interior/frontier; `tube_eq_preimage_halfSpace`,
 `interior_tube` and `frontier_tube` transfer them through the ambient coordinate;

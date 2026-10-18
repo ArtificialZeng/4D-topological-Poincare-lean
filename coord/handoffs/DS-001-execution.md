@@ -1068,3 +1068,31 @@ Verification: official Lean 4.35.0, exit 0; **248** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `9070bf95bdb28fa8f9bbb80271fd9d1b5a70b6a15dcaa4d4e53af318cb01296c`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T105440Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 35. Addendum 29 (round 29): L1 complete — Euclidean compact-obstacle tube datum
+
+Commit **`9be451a7`** completes the staged Euclidean lemma L1. The single-tube producer for a
+compact obstacle is compiled end to end:
+
+* `interior_halfSpace`, `frontier_halfSpace`: interior and frontier of the model half-space;
+* `tube_eq_preimage_halfSpace`, `interior_tube`, `frontier_tube`: transfer of the tube's
+  interior/frontier through `halfspaceCoordinateAmbient`;
+* `singleTubeData`: the single-tube `TubeFamilyData` over `Unit` — tube
+  `{x | ⟪x - p, n⟫ ≤ r}`, disc the coordinate preimage of `modelDisc`, and all fields
+  (closedness, local finiteness, disc containment, disc matching, interior matching, boundary
+  collar) proved;
+* `tube_disjoint_obstacle`: a closed half-space tube avoids an obstacle lying beyond its
+  boundary;
+* `exists_singleTubeData_avoiding`: for `p` outside the closed convex hull of a nonempty
+  compact obstacle `K`, there is a unit normal `n`, a radius `r > 0`, and a single-tube
+  datum whose tube avoids `K`.
+
+So in the Euclidean setting the producer contract now has a **fully geometric inhabitant whose
+tube avoids a prescribed compact obstacle** (with the sharp hypothesis on the obstacle).
+Remaining: L4, the four-manifold general-position proper-ray/tube step (the research-level
+core), and the multi-tube assembly of these data.
+
+Verification: official Lean 4.35.0, exit 0; **264** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `486330a4f1989adfe906d19c5025a1f160aaf9af4ab7295f02d837811b9a776d`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T105713Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
