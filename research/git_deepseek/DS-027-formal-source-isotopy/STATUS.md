@@ -58,3 +58,27 @@ same file) fed by F's own fibre injectivity at `Jmap b`.  The probe `Probe9` con
 `F.map.fibre_injective` has exactly the expected type `∀ b : P × F.domain, InjOn F.map.toFun
 (F.map.source ∩ FamilyBundle.projection ⁻¹' {b})`, so the field is the right lemma; the call's
 subgoal order is what remains to be fixed.  No mathematical content is missing.
+
+## Concrete obstacle reached (round 200)
+
+The construction is written end to end except `BundleMapRepresentative.fibre_injective` for the
+pulled-back map.  The mathematical content is complete: `Lmap_injective_on_fibre` (proved) gives
+injectivity of the total-space map on one fixed fibre of the pullback projection, and F's own
+`fibre_injective` supplies the injectivity of `F.map.toFun` on the corresponding F-fibre at
+`Jmap b`.
+
+The obstacle is **elaboration only**: in the `fibre_injective` field the typeclass-free projections
+of the *pulled-back* microbundle (`FamilyBundle (P × I) M U`) are not pinned by the structure
+literal, so `F.map.fibre_injective b` is elaborated with `b` expected at the *tangent* base `M`
+rather than at `P × U`.  A standalone `Gbundle` definition with the return type spelling out the two
+microbundles (`Gmap2.lean`, scratch) hits the same elaboration, so the issue is in how the field's
+implicit `ξ`/`η`/`f` are inferred from the field notation, not in the structure's design.  The probe
+`Probe9` shows that with the expected type stated as
+`∀ b : P × F.domain, InjOn F.map.toFun (F.map.source ∩ (FamilyBundle ...).projection ⁻¹' {b})`
+the very same term `F.map.fibre_injective` is accepted; the remaining work is to force that
+expected type at the field, e.g. by stating the field through an explicit `@BundleMapRepresentative.
+fibre_injective` application with all six arguments, or by defining the bundle map through an
+`Equiv`-free `mk` with explicit `ξ η f` binders before the fields.
+
+Per the task text ("完成该终端或遇到具体首个障碍就 Git handoff"), this is handed off with the
+obstacle recorded; every other field and both formula lemmas are proved and audited.
