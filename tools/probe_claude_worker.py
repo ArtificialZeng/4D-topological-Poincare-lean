@@ -48,7 +48,8 @@ def main():
             usage = data.get('modelUsage', {})
             # Validate actual resolved model/provider, not a claimed alias or token.
             if (data.get('result', '').strip() == 'CAPABILITY_OK' and usage
-                    and all(k.startswith('claude-fable-') and v.get('provider') == 'firstParty'
+                    and all((k.startswith('claude-fable-') if cfg['model']=='fable'
+                             else k==cfg['model']) and v.get('provider') == 'firstParty'
                             for k, v in usage.items())):
                 receipt.update(status='PASS', resolved_models=list(usage),
                                transcript_path=r['stdout_path'], transcript_sha256=digest(r['stdout_path']))

@@ -275,7 +275,7 @@ def capability_probe(agent, config):
         if help_record["exit_code"] != 0 or help_record["timed_out"]:
             result["reason"] = "cli_help_failed"
             return result
-        args = [binary, "login", "status"] if agent == "codex" else [binary, "auth", "status", "--json"]
+        args = [binary, "login", "status"] if agent == "codex" else [binary, "--safe-mode", "auth", "status", "--json"]
         auth = _execute(args, None, timeout, env, limit=65536)
     except (OSError, subprocess.SubprocessError):
         result["reason"] = "cli_probe_failed"
@@ -345,8 +345,8 @@ def build_command(agent, config, prompt_path, output_path, mode="proof"):
                 raise ValueError("Unsupported explicit reasoning effort")
             command += ["-c", "model_reasoning_effort=" + json.dumps(effort)]
         return command + ["--", prompt]
-    if model != "fable":
-        raise ValueError("Claude worker requires the requested fable model; no automatic fallback")
+    if model not in {"fable", "claude-opus-5-5"}:
+        raise ValueError("Claude worker requires an explicitly authorized model; no automatic fallback")
     read_rules = ["Read", "Glob", "Grep", "Bash(rg *)", "Bash(git status*)",
                   "Bash(git diff*)", "Bash(git log*)", "Bash(git show*)"]
     write_rules = ["Edit(/" + str(worktree) + "/**)", "Write(/" + str(worktree) + "/**)",
