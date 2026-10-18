@@ -67,7 +67,7 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(len(self.e.state['tasks']['T']['history']),1)
     def test_stale_review_rejected(self):
         t=task(state='SUBMITTED');self.e.state['tasks']['T']=t
-        out=self.root/'out';out.mkdir();atomic(out/'result.json',{'exit_code':0,'answer':{
+        out=self.root/'out';out.mkdir();atomic(out/'result.json',{'exit_code':0,'classification':'success','answer':{
             'verdict':'PASS','candidate_sha':'b'*40,'reviewer':'claude','semantic_checked':True}})
         self.e.state['jobs']['J']={'out':str(out),'task':'T','kind':'review','agent':'claude','candidate_sha':'a'*40}
         self.e.complete_jobs();self.assertEqual(t['state'],'RETRYABLE_ERROR')

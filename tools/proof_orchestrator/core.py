@@ -236,6 +236,9 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         atomic(out/'job.json',job)
         # Persist the lease before spawning. A crash cannot silently lose an active job.
         self.state['jobs'][jobid]=job
+        if kind in {'proof','diagnostic'}:
+            transition(t,'CLAIMED','Automatic isolated worker lease acquired')
+            transition(t,'IN_PROGRESS','Bounded worker lease persisted before spawn')
         self.event('job_leased',task=t['id'],job=jobid)
         self.save()
         argv=[sys.executable,str(self.root/'tools/orchestrate.py'),'--config',str(self.config_path),'run-job',jobid]
@@ -244,9 +247,6 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         job['pid']=p.pid;self.state['jobs'][jobid]=job
         day=now()[:10]; bucket=self.state['daily_calls'].setdefault(day,{})
         bucket[a]=bucket.get(a,0)+1
-        if kind in {'proof','diagnostic'}:
-            transition(t,'CLAIMED','Automatic isolated worker lease acquired')
-            transition(t,'IN_PROGRESS','Bounded CLI proof job started')
         self.event('job_started',task=t['id'],job=jobid,agent=a,job_kind=kind)
         return True
     def failure(self,t,kind,reason,classification='error'):
@@ -284,7 +284,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                 self.state['workers'][j['agent']]['status']='PAUSED'
                 self.state['workers'][j['agent']]['reason']=cls
                 self.failure(t,j['kind'],'Worker paused: '+cls,cls);continue
-            if r.get('exit_code')!=0:
+            if r.get('exit_code')!=0 or cls!='success':
                 self.failure(t,j['kind'],r.get('error',cls),cls);continue
             try:
                 answer=r['answer']
