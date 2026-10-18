@@ -53,3 +53,26 @@ part.  The countable limit is a genuinely separate construction; it should be sp
 escaping/disjointness hypothesis or as a direct limit, not obtained by iterating the finite
 theorem.  This note is the boundary record for the DS-006 scope; nothing here claims the
 countable case.
+
+## Update (round 206): the composition core is now compiled
+
+`research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean`
+(`supportHomeomorph`, 14 owned declarations, receipt `DS-007-LF/20261018T144716Z`): *pairwise
+disjoint supports + locally finite ⇒ the pointwise composition is a homeomorphism agreeing with
+each move on its support.*  The "escaping supports" route's formal core is therefore discharged.
+
+What remains for the countable tube assembly (still open, and outside the DS-007 contract):
+
+1. **Provide the escaping/disjointness structure** for the tube growth: the DS-007 growth's moved
+   sets are *not* disjoint (the supports nest inside the growing tube).  A countable assembly on
+   this lemma needs the stages to be supported in a locally finite family of disjoint regions
+   (e.g. disjoint handles), or an additional argument that the composite's failure to be
+   pointwise-defined is harmless.
+2. **Transport the target retention** through the pointwise composition: each target must be
+   fixed by all later moves, which under the disjoint-support hypothesis holds exactly when the
+   target lies outside the later supports.
+3. The direct-limit alternative (charts), using the DS-001 `CoherentOpenStages` for the
+   parametrization side.
+
+So the note's earlier "candidate route (a)" is now half-done: the general composition lemma exists;
+the geometric escaping hypothesis is the remaining gap.

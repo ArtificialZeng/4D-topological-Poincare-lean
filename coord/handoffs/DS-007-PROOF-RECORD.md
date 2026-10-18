@@ -253,3 +253,21 @@ one-step (arbitrary original `j`, interior conclusion); the retained-new-target 
 with `H ≠ id`; the genuine-movement witness; the finite-n `exists_retained_growth_stages`; and its
 non-vacuity for every `n ≥ 1`.  All unreviewed pending Codex's independent semantic/kernel review;
 DS-006 sources byte-identical to the frozen bank; historical drafts preserved.
+
+## Definitive full-chain receipt (all nine files, 29 declarations)
+
+```
+Fixed → OneStep → TwoStep → Nonvacuity → TwoTarget → Refined → FiniteN → FiniteNNonvac
+      → LocallyFiniteComposition
+```
+
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, **29 owned declarations**, standard three axioms, zero
+diagnostics, receipt `coord/milestones/DS-007-FULL5/20261018T144741Z/`.
+
+The DS-007 scope therefore contains: the fixed second-vertex specialization, the generalized
+one-step (arbitrary original `j`, interior conclusion), the retained-new-target two-step
+(increasing `C₁ = C ∪ A₁`, no `A₂ ⊆ C₁` premise), the single- and two-target concrete
+non-vacuities, the genuine-movement witness, the finite-n growth and its non-vacuity for every
+`n ≥ 1`, and the **general locally-finite disjoint-support composition** (the countable-assembly
+core).  All unreviewed pending Codex's independent semantic/kernel review; DS-006 frozen; the
+historical drafts preserved unchanged.

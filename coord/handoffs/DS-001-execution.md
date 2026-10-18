@@ -3504,3 +3504,11 @@ agreeing with each move on its support".  The `List.foldr` definition of `compos
 compiler `_f` auxiliary that failed the first axiom audit.  This is the formal core for the
 countable tube assembly with escaping supports (the finite version is used in CL-003).  DS-006
 `Support` core imported frozen; no claim beyond the lemma itself.
+
+## 213. Addendum 207 (round 206): nine-file definitive chain (29 declarations)
+
+Fresh compile of all nine DS-007 files (including the composition lemma) in dependency order:
+29 owned declarations, standard three axioms, receipt `DS-007-FULL5/20261018T144741Z`.  Updated the
+countable-assembly note: the composition core is compiled; the remaining gap is the geometric
+escaping/disjointness hypothesis (the DS-007 growth supports nest) and the retention transport.
+No claim beyond the compiled declarations.
