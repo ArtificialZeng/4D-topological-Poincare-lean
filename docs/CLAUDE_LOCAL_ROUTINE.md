@@ -1,7 +1,7 @@
 # Claude Desktop Local Routine fallback
 
 Status: **configuration and pull protocol provided; routine not installed or activated by Codex**.
-The CLI has no verified subscription login after API/provider environment variables are excluded.
+The CLI now detects a Max subscription login after API/provider environment variables are excluded. However, a real tools-disabled fable/max request returned first-party HTTP403 Request not allowed with zero generated tokens; actual model access remains unverified.
 Codex will not drive the GUI, inject a chat message, use existing API credentials or alter Claude permissions.
 
 In Claude Code Desktop, the supported setup is Routines → New routine → Local. Suggested fields:
@@ -36,3 +36,7 @@ actual resolved model and transcript hash; then `model-ok claude <receipt>` enab
 purchase, paid API fallback or account switch occurs automatically.
 
 [Official setup and limitations](https://code.claude.com/docs/en/desktop-scheduled-tasks).
+
+## Existing Claude-owned routine
+
+Commit `2859900bf5d4b387d04a714fff90378dccb310d5` on `agent/claude` reports a Claude-created local routine. That is source-reported information, not runtime verification by Codex. Codex has neither operated it nor changed its settings. Its proposed queue must be reconciled with this existing `coord/orchestrator/state.json` and exclusive lease protocol before claiming shared automatic coordination; no second authoritative queue is created here.

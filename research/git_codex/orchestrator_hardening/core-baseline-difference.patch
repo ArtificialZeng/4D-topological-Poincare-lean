@@ -1,0 +1,46 @@
+--- codex/tools/proof_orchestrator/core.py
++++ integration/tools/proof_orchestrator/core.py
+@@ -189,7 +189,14 @@
+         day=now()[:10]; return self.state['daily_calls'].get(day,{}).get(a,0)<self.cfg['daily_calls_per_worker']
+     def prepare_worktree(self,a,task,kind):
+         w=Path(self.cfg['agents'][a]['worktree'])
+-        if git(w,'status','--porcelain'): raise RuntimeError('Automatic worktree dirty; preserve edits and diagnose')
++        dirty=git(w,'status','--porcelain')
++        if dirty:
++            if kind in {'review','diagnostic'}: return w  # read only; immutable review still uses git show
++            paths=set(git(w,'diff','--name-only','HEAD','--').splitlines())
++            paths.update(git(w,'ls-files','--others','--exclude-standard').splitlines())
++            if task.get('attempts',{}).get('proof',0)>0 and paths and all(overlaps([p],task['allowed_paths']) for p in paths):
++                return w  # same task resumes its own preserved scoped work; no checkout/reset
++            raise RuntimeError('Automatic worktree dirty; preserve edits and diagnose')
+         # A prior worker commit need not be an ancestor of integration. No reset or forced branch move.
+         base=git(self.root,'rev-parse','HEAD')
+         if kind=='proof' and task.get('candidate_sha'): base=task['candidate_sha']
+@@ -210,7 +217,8 @@
+         if kind=='diagnostic':
+             return common+'''Read the failed task and its Git evidence. Do not edit files or change its theorem.
+ Return {"outcome":"DIAGNOSED", "reason":"root cause with evidence", "next_step":"bounded repair or independent alternative",
+-"needs_human":false,"category":"C"}. Set needs_human true only if the documented independent attempts are exhausted,
++"safe_to_retry_same_spec":false,"needs_human":false,"category":"C"}. Set safe_to_retry_same_spec true only for a concrete
++new bounded repair preserving the exact task specification and write scope. Set needs_human true only if the documented independent attempts are exhausted,
+ a major specification is false, or an actual safety/resource issue exists.\n'''+json.dumps(t,ensure_ascii=False)
+         if kind=='review':
+             return common+f'''Reciprocal mathematical review of {t['id']} authored by {t['owner']}.
+@@ -306,6 +314,9 @@
+                         self.report(answer.get('category','C'),parent['id'],answer.get('reason',''))
+                     else:
+                         parent['next_step']=answer.get('next_step','Review diagnostic findings')
++                        if answer.get('safe_to_retry_same_spec') is True and not parent.get('diagnostic_retry_used') and ready(parent,self.state['tasks']):
++                            parent['diagnostic_retry_used']=True;parent['attempts']['proof']=0
++                            transition(parent,'READY','One independently diagnosed repair round under the unchanged contract')
+                     atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
+                 elif j['kind']=='review':
+                     if answer.get('candidate_sha')!=j['candidate_sha'] or answer.get('reviewer')!=j['agent']: raise ValueError('Wrong review identity/SHA')
+@@ -325,6 +336,7 @@
+                         t['next_step']=answer.get('next_step',t['next_step']);continue
+                     sha=answer.get('candidate_sha','');base=answer.get('base_sha','')
+                     if not SHA.fullmatch(sha) or not SHA.fullmatch(base): raise ValueError('Missing exact committed proof SHA')
++                    if base!=j['start_head']: raise ValueError('Submission base differs from the scheduler-owned starting commit')
+                     if git(j['cwd'],'rev-parse',sha)!=sha: raise ValueError('Unknown candidate')
+                     t['candidate_sha']=sha;t['base_sha']=base
+                     t['sources']=[p for p in git(j['cwd'],'diff','--name-only',base,sha,'--').splitlines() if p.endswith('.lean')]

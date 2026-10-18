@@ -13,10 +13,12 @@ coordinator can consider a separately guarded fast-forward.
 
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
 import tempfile
+import time
 from pathlib import Path, PurePosixPath
 
 
@@ -35,6 +37,12 @@ PROTECTED_PATHS = frozenset(("coord/LOCAL_ENVIRONMENT.json",))
 
 class ValidationError(ValueError):
     """A candidate or gate did not satisfy the required evidence boundary."""
+
+
+class _WorktreeSetupError(ValidationError):
+    def __init__(self, run, worktree, message):
+        super().__init__(message)
+        self.run, self.worktree = run, worktree
 
 
 def _digest(data):
@@ -57,12 +65,19 @@ def _sha(value):
 
 
 def _env():
-    # Inherited GIT_DIR, index overrides, replace refs and external diff hooks
-    # must not redirect a check into another checkout or execute candidate code.
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    # Lean elaboration/run_cmd can spawn processes. Do not hand it the host's
+    # API keys, provider overrides, tokens, proxies, Python startup hooks, or
+    # arbitrary custom variables. A denylist misses unknown credential names.
+    # This is environment hygiene, NOT an OS sandbox: HOME/files are unchanged.
+    safe = {"PATH", "HOME", "USER", "LOGNAME", "TMPDIR", "TMP", "TEMP",
+            "LANG", "LC_ALL", "LC_CTYPE", "LC_MESSAGES", "LC_COLLATE",
+            "LC_TIME", "LC_NUMERIC", "LC_MONETARY", "TZ", "SYSTEMROOT",
+            "WINDIR", "COMSPEC", "PATHEXT", "TERM"}
+    env = {k: v for k, v in os.environ.items() if k.upper() in safe}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
                GIT_CONFIG_SYSTEM=os.devnull, GIT_TERMINAL_PROMPT="0",
                GIT_LITERAL_PATHSPECS="1")
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     return env
 
 
@@ -348,7 +363,13 @@ def validate_candidate(repo, candidate_sha, base_sha, allowed_paths, review,
     return result
 
 
-def _isolated(repo, sha, config, label):
+def _remaining(deadline):
+    left = deadline - time.monotonic()
+    _require(left > 0, "Whole validation gate timeout exhausted")
+    return left
+
+
+def _isolated(repo, sha, config, label, deadline=None):
     root = Path(config.get("root", str(repo)))
     _require(root.is_absolute() and root.resolve() == repo, "config.root must identify integration repo")
     store = _control_store(repo, config)
@@ -361,9 +382,13 @@ def _isolated(repo, sha, config, label):
              'Resource budget: insufficient free disk for another verification worktree')
     run = Path(tempfile.mkdtemp(prefix=label + "-", dir=str(store)))
     worktree = run / "worktree"
-    _git(repo, "worktree", "add", "--detach", str(worktree), sha)
-    _require(_git(worktree, "rev-parse", "HEAD").stdout.decode().strip() == sha,
-             "Detached worktree is not at the exact requested SHA")
+    try:
+        _git(repo, "worktree", "add", "--detach", str(worktree), sha,
+             timeout=_remaining(deadline) if deadline is not None else 60)
+        _require(_git(worktree, "rev-parse", "HEAD", timeout=_remaining(deadline) if deadline is not None else 60).stdout.decode().strip() == sha,
+                 "Detached worktree is not at the exact requested SHA")
+    except (ValidationError, OSError, subprocess.SubprocessError) as exc:
+        raise _WorktreeSetupError(run, worktree, str(exc)) from exc
     return run, worktree
 
 
@@ -443,6 +468,7 @@ def run_lean_gate(repo, sha, task, config):
     assembled_sha and base_sha to the probed integration HEAD. Never relabel a
     candidate receipt as an assembled-union receipt.
     """
+    started = time.monotonic()
     receipt = {"schema": "proof-orchestrator/lean-gate/v1", "status": "FAIL",
                "candidate_sha": sha, "errors": []}
     run = None
@@ -476,8 +502,9 @@ def run_lean_gate(repo, sha, task, config):
         local = json.loads(trusted_config_bytes)
         tool = Path(local["lean"]).resolve(strict=True)
         timeout = config.get("validation_timeout_seconds", 900)
-        _require(type(timeout) in (int, float) and timeout > 0, "Invalid validation timeout")
-        run, worktree = _isolated(repo, sha, config, task_id)
+        _require(type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0, "Invalid validation timeout")
+        deadline = started + timeout
+        run, worktree = _isolated(repo, sha, config, task_id, deadline=deadline)
         objects = run / "objects"
         objects.mkdir(exist_ok=False)
         receipt.update(task=task_id, owner=owner, base_sha=base, sources=sources,
@@ -485,7 +512,9 @@ def run_lean_gate(repo, sha, task, config):
                        worktree=str(worktree), objects=str(objects), outputs_isolated=True,
                        source_compiled_from_candidate_worktree=True, changed_paths=changed,
                        trusted_environment_sha256=_digest(trusted_config_bytes),
+                       child_environment_policy="OS allowlist plus constructed LEAN_PATH/Git controls; no inherited API/provider/token variables",
                        tool=str(tool), tool_sha256=_digest(tool.read_bytes()),
+                       gate_timeout_seconds=timeout, timeout_scope="One monotonic deadline for the whole gate, including all source compilations and native audit",
                        dependency_scope="Inherited accepted native/research caches; no recursive rebuild or full dependency hash lock; not L3.")
         environment = task.get("environment")
         if environment:
@@ -517,7 +546,7 @@ def run_lean_gate(repo, sha, task, config):
         # accepted integration helper; new target objects precede everything.
         env["LEAN_PATH"] = os.pathsep.join([str(objects), str(tool.parent.parent / "lib/lean"), *dep_paths])
         version = subprocess.run([str(tool), "--version"], env=env, capture_output=True,
-                                 text=True, timeout=timeout)
+                                 text=True, timeout=_remaining(deadline))
         _require(version.returncode == 0 and re.search(r"version 4\.35\.0,", version.stdout), "Not pinned official Lean 4.35.0")
         receipt["tool_version"] = version.stdout.strip()
         runs = []
@@ -528,7 +557,7 @@ def run_lean_gate(repo, sha, task, config):
             command = [str(tool), "-DautoImplicit=false", "-DmaxHeartbeats=8000000",
                        "--root=" + str(p.parent), str(p), "-o", str(objects / (source["module"] + ".olean"))]
             proc = subprocess.run(command, cwd=p.parent, env=env, capture_output=True,
-                                  text=True, timeout=timeout)
+                                  text=True, timeout=_remaining(deadline))
             log = proc.stdout + proc.stderr
             log_name = source["module"] + ".txt"
             (run / log_name).write_text(log)
@@ -541,7 +570,7 @@ def run_lean_gate(repo, sha, task, config):
         audit = _audit_source(modules)
         (run / "AllOwned.lean").write_text(audit)
         proc = subprocess.run([str(tool), "--stdin"], input=audit, cwd=worktree, env=env,
-                              capture_output=True, text=True, timeout=timeout)
+                              capture_output=True, text=True, timeout=_remaining(deadline))
         log = proc.stdout + proc.stderr
         (run / "axioms.txt").write_text(log)
         _require(proc.returncode == 0, "Native all-owned axiom/safety audit failed")
@@ -555,13 +584,18 @@ def run_lean_gate(repo, sha, task, config):
         receipt["actual_loader"] = loaded
         _require(all(_digest((worktree / s["path"]).read_bytes()) == s["sha256"] for s in sources), "Source drift during audit")
         _require(trusted_config_path.read_bytes() == trusted_config_bytes and _digest(tool.read_bytes()) == receipt["tool_sha256"], "Trusted compiler/config changed")
-        receipt["worktree_head_after"] = _git(worktree, "rev-parse", "HEAD").stdout.decode().strip()
+        receipt["worktree_head_after"] = _git(worktree, "rev-parse", "HEAD", timeout=_remaining(deadline)).stdout.decode().strip()
         _require(receipt["worktree_head_after"] == sha, "Gate changed candidate HEAD")
+        _remaining(deadline)
         receipt["status"] = "PASS"
     except (ValidationError, OSError, ValueError, KeyError, TypeError, AttributeError,
             subprocess.SubprocessError, UnicodeError) as exc:
+        if isinstance(exc, _WorktreeSetupError):
+            run = exc.run
+            receipt["worktree"] = str(exc.worktree)
         receipt["errors"].append(str(exc))
     if run is not None:
+        receipt["gate_elapsed_seconds"] = max(0, time.monotonic() - started)
         artifacts = []
         for p in sorted(run.iterdir()):
             if p.is_file() and not p.is_symlink():

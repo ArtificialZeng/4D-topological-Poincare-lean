@@ -1,5 +1,6 @@
 """Git-backed scheduler. Agent output is a proposal, never a verification receipt."""
 import contextlib
+import copy
 import datetime as dt
 import fcntl
 import hashlib
@@ -20,13 +21,20 @@ EDGES = {
  'READY': {'CLAIMED','BLOCKED','NEEDS_HUMAN'},
  'CLAIMED': {'IN_PROGRESS','RETRYABLE_ERROR','BLOCKED'},
  'IN_PROGRESS': {'SUBMITTED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
- 'SUBMITTED': {'PEER_REVIEWED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
+ 'SUBMITTED': {'READY','PEER_REVIEWED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
  'PEER_REVIEWED': {'VERIFIED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
  'VERIFIED': {'MERGED','RETRYABLE_ERROR','BLOCKED','NEEDS_HUMAN'},
  'RETRYABLE_ERROR': {'READY','SUBMITTED','BLOCKED','NEEDS_HUMAN'},
  'MERGED': set(), 'NEEDS_HUMAN': set()}
 SHA = re.compile(r'^[0-9a-f]{40}$')
 ID = re.compile(r'^[A-Za-z][A-Za-z0-9_-]*$')
+REGISTER_STATES = {'BLOCKED', 'READY', 'SUBMITTED'}
+ACCEPTANCE_FIELDS = {'review', 'validation', 'union_validation', 'acceptance',
+                     'acceptance_receipt', 'integration_sha', 'migration'}
+CONTRACT_FIELDS = ('id', 'owner', 'theorem_statement', 'mathematical_source',
+                   'dependencies', 'allowed_paths', 'sources', 'environment',
+                   'contract', 'contract_sha256', 'theorem_declaration', 'exact_lean_statement',
+                   'submission_kind', 'proposal_sources', 'desired_sources')
 
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -50,9 +58,93 @@ def transition(task,target,reason):
     if target not in EDGES.get(old,set()): raise ValueError(f'illegal state transition {old} -> {target}')
     task['state']=target; task['next_step']=reason; task['updated_at']=now()
     task.setdefault('history',[]).append({'from':old,'to':target,'reason':reason,'at':now()})
-def ready(task,tasks):
-    return bool(task.get('spec_approved')) and all(
-        d in tasks and tasks[d]['state'] in {'VERIFIED','MERGED'} for d in task['dependencies'])
+def _json_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+def contract_digest(task):
+    return _json_digest({key: task.get(key) for key in CONTRACT_FIELDS})
+
+def _read_bound(path, sha256, parent):
+    from .validation import _no_symlink
+    path, parent = Path(path), Path(parent)
+    if not path.is_absolute() or not isinstance(sha256, str) or not re.fullmatch('[0-9a-f]{64}', sha256):
+        raise ValueError('Missing exact acceptance artifact hash')
+    _no_symlink(path, parent)
+    payload = path.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != sha256:
+        raise ValueError('Acceptance artifact hash mismatch')
+    value = json.loads(payload)
+    if not isinstance(value, dict): raise ValueError('Malformed acceptance artifact')
+    return value
+
+def _kernel_binding(receipt, candidate, base, runtime):
+    if not isinstance(receipt, dict): return False
+    payload = _read_bound(receipt.get('receipt_path', ''), receipt.get('receipt_sha256'), runtime)
+    claimed = {k:v for k,v in receipt.items() if k not in {'receipt_path', 'receipt_sha256'}}
+    return (payload == claimed and payload.get('schema') == 'proof-orchestrator/lean-gate/v1'
+            and payload.get('status') == 'PASS' and payload.get('candidate_sha') == candidate
+            and payload.get('base_sha') == base and payload.get('kernel', {}).get('status') == 'PASS'
+            and payload.get('axioms', {}).get('all_owned') is True
+            and payload.get('axioms', {}).get('safety_checked') is True)
+
+def _accepted(task, runtime):
+    """Read an acceptance issued by the trusted gate path, never a state label."""
+    if runtime is None or task.get('state') not in {'VERIFIED', 'MERGED'}: return False
+    candidate, base = task.get('candidate_sha', ''), task.get('base_sha', '')
+    if not isinstance(candidate, str) or not SHA.fullmatch(candidate) or not isinstance(base, str) or not SHA.fullmatch(base):
+        return False
+    anchor = task.get('acceptance', {})
+    payload = _read_bound(anchor.get('path', ''), anchor.get('sha256'), Path(runtime) / 'acceptances')
+    if (payload.get('schema') != 'proof-orchestrator/acceptance/v1'
+        or payload.get('task_id') != task.get('id') or payload.get('owner') != task.get('owner')
+        or payload.get('candidate_sha') != candidate or payload.get('base_sha') != base
+        or payload.get('accepted_state') != task.get('state')
+        or payload.get('contract_sha256') != contract_digest(task)
+        or task.get('spec_approved') is not True): return False
+    review = task.get('review', {})
+    if (review.get('status') != 'PASS' or review.get('candidate_sha') != candidate
+        or review.get('owner') != task.get('owner') or review.get('semantic_checked') is not True
+        or review.get('reviewer') not in {'codex', 'claude'}
+        or review.get('reviewer') == task.get('owner')
+        or payload.get('review_sha256') != _json_digest(review)): return False
+    kernel = task.get('validation', {})
+    if (payload.get('kernel_receipt_sha256') != kernel.get('receipt_sha256')
+        or not _kernel_binding(kernel, candidate, base, runtime)): return False
+    if task.get('state') == 'MERGED':
+        integration = task.get('integration_sha', '')
+        union = task.get('union_validation', {})
+        if (not isinstance(integration, str) or not SHA.fullmatch(integration)
+            or payload.get('integration_sha') != integration
+            or payload.get('union_receipt_sha256') != union.get('receipt_sha256')
+            or not _kernel_binding(union, integration, union.get('base_sha'), runtime)): return False
+    return True
+
+def ready(task, tasks, runtime=None):
+    """A trusted runtime is mandatory to resolve any accepted prerequisite.
+
+    Old journals with bare VERIFIED/MERGED labels fail closed until the explicit
+    receipt-checked migration path seals them. This does not reclassify proofs.
+    """
+    if task.get('spec_approved') is not True or not isinstance(task.get('dependencies'), list): return False
+    checked, active = set(), set()
+    def visit(name):
+        if name in active or name not in tasks: return False
+        if name in checked: return True
+        node = tasks[name]
+        if not _accepted(node, runtime): return False
+        active.add(name)
+        deps = node.get('dependencies', [])
+        if not isinstance(deps, list) or not all(visit(d) for d in deps): return False
+        payload = _read_bound(node['acceptance']['path'], node['acceptance']['sha256'], Path(runtime) / 'acceptances')
+        expected = [{'id': d, 'candidate_sha': tasks[d].get('candidate_sha'),
+                     'acceptance_sha256': tasks[d].get('acceptance', {}).get('sha256')} for d in deps]
+        if payload.get('dependencies') != expected: return False
+        active.remove(name); checked.add(name); return True
+    try:
+        return all(isinstance(d, str) and visit(d) for d in task['dependencies'])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return False
 def parse_answer(raw):
     """Extract structured final output, never tool/quoted intermediate assertions."""
     candidates=[]
@@ -85,6 +177,7 @@ class Engine:
         self.root=Path(self.cfg['root']).resolve()
         common=Path(git(self.root,'rev-parse','--git-common-dir'))
         self.common=(self.root/common).resolve() if not common.is_absolute() else common
+        self.cfg['git_common_dir']=str(self.common)
         self.runtime=self.common/'proof-orchestrator'; self.runtime.mkdir(exist_ok=True)
         self.cfg['runtime_dir']=str(self.runtime)
         self.statepath=self.root/'coord/orchestrator/state.json'
@@ -92,6 +185,71 @@ class Engine:
             'version':1,'tasks':{},'jobs':{},'workers':{},'events':[], 'milestones':[],
             'human_reports':[], 'enabled':False,'daily_calls':{}}
         self.changed=False
+    def ready(self, task):
+        return ready(task, self.state['tasks'], self.runtime)
+    def claiming_allowed(self):
+        """Durable stop intent wins even while the scheduler lock is occupied."""
+        if (self.runtime/'pause-request').exists():
+            if self.state.get('enabled'):
+                self.state['enabled']=False;self.event('scheduler_draining')
+            return False
+        return self.state.get('enabled') is True
+    def _seal_acceptance(self, task):
+        """Private gate-only operation; never called by ordinary registration."""
+        if task.get('state') not in {'VERIFIED','MERGED'} or not self.ready(task):
+            raise ValueError('Cannot seal acceptance before dependency/spec gates close')
+        kernel=task['validation']
+        payload={'schema':'proof-orchestrator/acceptance/v1','task_id':task['id'],
+                 'owner':task['owner'],'candidate_sha':task['candidate_sha'],'base_sha':task['base_sha'],
+                 'accepted_state':task['state'],'contract_sha256':contract_digest(task),
+                 'review_sha256':_json_digest(task['review']),
+                 'kernel_receipt_sha256':kernel['receipt_sha256'],
+                 'dependencies':[{'id':d,'candidate_sha':self.state['tasks'][d].get('candidate_sha'),
+                                  'acceptance_sha256':self.state['tasks'][d]['acceptance']['sha256']}
+                                 for d in task['dependencies']], 'at':now()}
+        if task['state']=='MERGED':
+            payload.update(integration_sha=task['integration_sha'],
+                           union_receipt_sha256=task['union_validation']['receipt_sha256'])
+        path=self.runtime/'acceptances'/(task['id']+'-'+uuid.uuid4().hex+'.json')
+        atomic(path,payload)
+        task['acceptance']={'path':str(path),'sha256':digest(path)}
+        self.changed=True
+    def migrate_accepted_task(self, task, manifest_path, manifest_sha256):
+        """Explicit operator migration, bound to real current-schema receipts.
+
+        Opaque historical ROOT_ACCEPTED labels are deliberately unsupported.
+        A migrations/*.json manifest must bind exact task/contract/SHA, review,
+        native gate, and (for MERGED) assembled-union evidence. This method never
+        infers acceptance from a registration field or changes Git refs.
+        """
+        from .validation import validate_candidate, _anchored_receipt, _git
+        t=self._task_schema(task, registration=False)
+        if t['state'] not in {'VERIFIED','MERGED'}: raise ValueError('Migration needs an accepted target state')
+        if any(j.get('task')==t['id'] for j in self.state['jobs'].values()):
+            raise ValueError('Cannot migrate a leased task')
+        previous=self.state['tasks'].get(t['id'])
+        if previous and contract_digest(previous)!=contract_digest(t):
+            raise ValueError('Migration cannot replace the registered contract')
+        manifest=_read_bound(manifest_path,manifest_sha256,self.runtime/'migrations')
+        expected={'schema':'proof-orchestrator/migration/v1','task_id':t['id'],'owner':t['owner'],
+                  'candidate_sha':t.get('candidate_sha'),'base_sha':t.get('base_sha'),
+                  'target_state':t['state'],'contract_sha256':contract_digest(t)}
+        if any(manifest.get(k)!=v for k,v in expected.items()): raise ValueError('Migration is not bound to this exact task')
+        t['review']=manifest['review'];t['validation']=manifest['validation']
+        check=validate_candidate(self.root,t['candidate_sha'],t['base_sha'],t['allowed_paths'],
+                                 t['review'],t['validation'],t['owner'])
+        if check.get('status')!='PASS': raise ValueError('Migration kernel/peer evidence rejected')
+        if not self.ready(t): raise ValueError('Migration dependencies remain unaccepted')
+        if t['state']=='MERGED':
+            t['integration_sha']=manifest['integration_sha'];t['union_validation']=manifest['union_validation']
+            union=_anchored_receipt(self.root,t['union_validation'])
+            if union.get('candidate_sha')!=t['integration_sha']: raise ValueError('Migration union SHA mismatch')
+            if _git(self.root,'merge-base','--is-ancestor',t['integration_sha'],'HEAD',check=False).returncode:
+                raise ValueError('Migrated integration commit is not in integration history')
+        t['migration']={'path':str(Path(manifest_path)),'sha256':manifest_sha256}
+        self.state['tasks'][t['id']]=t
+        self._seal_acceptance(t);self.event('task_acceptance_migrated',task=t['id'])
+        return copy.deepcopy(t['acceptance'])
     @contextlib.contextmanager
     def lock(self):
         with (self.runtime/'scheduler.lock').open('a+') as f:
@@ -148,22 +306,45 @@ class Engine:
                '','Human escalation reports:']
         rows += [f"- {r['category']}: {r['subject']} — {r['detail']}" for r in self.state['human_reports'] if r['status']=='OPEN'] or ['- None.']
         (self.root/'coord/STATUS.md').write_text('\n'.join(rows)+'\n')
-    def add_task(self,t):
-        t=dict(t)
+    def _task_schema(self,t,registration=True):
+        if not isinstance(t,dict): raise ValueError('Task must be an object')
+        t=copy.deepcopy(t)
         for k in ['id','owner','theorem_statement','mathematical_source','dependencies','allowed_paths','sources','state']:
             if k not in t: raise ValueError('missing task field '+k)
-        if not ID.fullmatch(t['id']) or t['owner'] not in {'codex','claude'}: raise ValueError('bad id/owner')
-        if t['id'] in self.state['tasks']: raise ValueError('duplicate task')
+        if not isinstance(t['id'],str) or not ID.fullmatch(t['id']) or not isinstance(t['owner'],str) or t['owner'] not in {'codex','claude'}: raise ValueError('bad id/owner')
+        if not isinstance(t['state'],str): raise ValueError('bad state')
+        if registration and t['state'] not in REGISTER_STATES: raise ValueError('Registration cannot assert workflow acceptance')
+        if registration and ACCEPTANCE_FIELDS.intersection(t): raise ValueError('Registration cannot inject acceptance/gate fields')
+        for name in ('dependencies','allowed_paths','sources'):
+            if not isinstance(t[name],list) or not all(isinstance(v,str) for v in t[name]): raise ValueError('bad task list '+name)
+            if len(set(t[name]))!=len(t[name]): raise ValueError('duplicate task list item '+name)
         if t['state'] not in STATES or not all(safe_relative(p) for p in t['allowed_paths']+t['sources']): raise ValueError('bad state/path')
-        if not t['theorem_statement'].strip() or not t['mathematical_source'].strip(): raise ValueError('empty specification')
+        if not all(isinstance(t[k],str) and t[k].strip() for k in ('theorem_statement','mathematical_source')): raise ValueError('empty specification')
+        if type(t.get('spec_approved',False)) is not bool: raise ValueError('spec_approved must be a boolean')
+        if 'desired_sources' in t:
+            if (not isinstance(t['desired_sources'],list) or not t['desired_sources']
+                or not all(isinstance(p,str) and safe_relative(p) and p.endswith('.lean') for p in t['desired_sources'])
+                or len(set(t['desired_sources']))!=len(t['desired_sources'])): raise ValueError('bad desired proof sources')
+        if 'proposal_only' in t and type(t['proposal_only']) is not bool: raise ValueError('proposal_only must be a boolean')
+        if t.get('submission_kind') not in {None,'proof_submission','task_proposal'}: raise ValueError('bad submission kind')
+        if t['state']=='SUBMITTED':
+            if not all(isinstance(t.get(k),str) and SHA.fullmatch(t[k]) for k in ('candidate_sha','base_sha')):
+                raise ValueError('SUBMITTED needs exact candidate/base commits')
+            if t.get('submission_kind')=='task_proposal':
+                if t['sources'] or not t.get('proposal_sources'): raise ValueError('Task proposal is not a proof submission')
+            elif not t['sources']: raise ValueError('Proof submission needs actual Lean sources')
+        return t
+    def add_task(self,t):
+        t=self._task_schema(t)
+        if t['id'] in self.state['tasks']: raise ValueError('duplicate task')
         def reaches(current,target,seen):
             if current==target: return True
             if current in seen: return False
             seen.add(current)
             return any(reaches(d,target,seen) for d in self.state['tasks'].get(current,{}).get('dependencies',[]))
         if any(reaches(d,t['id'],set()) for d in t['dependencies']): raise ValueError('Cyclic proof dependency')
-        t.setdefault('attempts',{});t.setdefault('history',[]);t.setdefault('spec_approved',False)
-        if t['state']=='READY' and not ready(t,self.state['tasks']): raise ValueError('unverified dependencies')
+        t['attempts']={};t['history']=[];t.setdefault('spec_approved',False)
+        if t['state']=='READY' and not self.ready(t): raise ValueError('unverified dependencies')
         self.state['tasks'][t['id']]=t;self.event('task_registered',task=t['id'])
     def preflight(self):
         if git(self.root,'branch','--show-current')!='integration': raise RuntimeError('Scheduler must own integration worktree')
@@ -188,6 +369,7 @@ class Engine:
     def quota_ok(self,a):
         day=now()[:10]; return self.state['daily_calls'].get(day,{}).get(a,0)<self.cfg['daily_calls_per_worker']
     def prepare_worktree(self,a,task,kind):
+        if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
         w=Path(self.cfg['agents'][a]['worktree'])
         dirty=git(w,'status','--porcelain')
         if dirty:
@@ -221,6 +403,17 @@ Return {"outcome":"DIAGNOSED", "reason":"root cause with evidence", "next_step":
 new bounded repair preserving the exact task specification and write scope. Set needs_human true only if the documented independent attempts are exhausted,
 a major specification is false, or an actual safety/resource issue exists.\n'''+json.dumps(t,ensure_ascii=False)
         if kind=='review':
+            if t.get('submission_kind')=='task_proposal' or t.get('proposal_only') is True:
+                return common+f'''Review only the mathematical task specification authored by {t['owner']}.
+Read immutable proposal commit {t['candidate_sha']} and the hash-bound contract/proposal sources.
+This is a metadata-only task proposal, with no claimed Lean proof. Check exact input/output, original
+mathematical meaning, consumer, dependencies and safe write scope. Do not edit files. A PASS accepts
+only the specification; it cannot establish a theorem, close a prerequisite, or authorize a kernel/merge gate.
+Return {{"verdict":"PASS or FAIL or BLOCKED", "candidate_sha":"{t['candidate_sha']}",
+"reviewer":"{a}", "semantic_checked":true, "spec_accepted":false,
+"spec_change_required":false, "reason":"specific evidence", "issues":[]}}.
+Set spec_accepted to true only when you independently accept this exact specification.
+Task:\n'''+json.dumps(t,ensure_ascii=False)
             return common+f'''Reciprocal mathematical review of {t['id']} authored by {t['owner']}.
 Read immutable commit {t['candidate_sha']} using git show, its task contract, exact theorem, sources,
 dependency provenance and proof body. Do not modify files. Check hidden assumptions, vacuity, consumer
@@ -228,7 +421,8 @@ alignment and original mathematical meaning. Existing author compilation is not 
 Fresh Lean gate is run separately by the orchestrator. Return
 {{"verdict":"PASS or FAIL or BLOCKED", "candidate_sha":"{t['candidate_sha']}",
 "reviewer":"{a}", "semantic_checked":true, "reason":"specific evidence and limitations",
-"issues":[], "spec_change_required":false}}.
+"issues":[], "spec_change_required":false, "spec_accepted":false}}.
+If spec_approved is false, set spec_accepted true only after independently accepting the exact task specification.
 Task:\n'''+json.dumps(t,ensure_ascii=False)
         return common+'''Implement the precise task below within allowed_paths only. Read other branch handoffs
 first; do not duplicate their in-progress files. You own mathematical design within the agreed contract.
@@ -236,20 +430,26 @@ Run actual Lean and all-owned audit via tools/lean_check.py. Commit only scoped 
 own machine attribution, then a handoff referring to proof SHA. No integration edits. If permissions
 prevent commit or tools, report it; do not bypass them. A spec change must be proposed, not silently used.
 Return {"outcome":"SUBMITTED or BLOCKED", "candidate_sha":"40hex if submitted",
-"base_sha":"parent before your proof commit", "reason":"...", "next_step":"..."}.
+"base_sha":"parent before your proof commit", "ordered_sources":["every changed Lean source in import/topological order"],
+"reason":"...", "next_step":"..."}.
+ordered_sources must contain every changed Lean file exactly once, including generated audit readers
+such as AllOwned.lean AFTER the new proof modules that they import. Do not use alphabetical order.
 Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,ensure_ascii=False)
     def launch(self,t,kind,a):
+        if not self.claiming_allowed(): return False
         if self.busy(a) or not self.quota_ok(a): return False
         if len(self.state['jobs'])>=self.cfg['max_concurrency']: return False
         for j in self.state['jobs'].values():
             other=self.state['tasks'][j['task']]
             if kind=='proof' and j['kind']=='proof' and overlaps(t['allowed_paths'],other['allowed_paths']): return False
         w=self.prepare_worktree(a,t,kind)
+        if not self.claiming_allowed(): return False
         jobid=t['id']+'-'+kind+'-'+uuid.uuid4().hex[:10]; out=self.runtime/'jobs'/jobid;out.mkdir(parents=True)
         (out/'prompt.txt').write_text(self.prompt(t,kind,a))
         job={'id':jobid,'task':t['id'],'kind':kind,'agent':a,'cwd':str(w),'out':str(out),'created':now(),
              'candidate_sha':t.get('candidate_sha'),'start_head':git(w,'rev-parse','HEAD'),
              'deadline':time.time()+self.cfg['worker_timeout_seconds']+60}
+        if not self.claiming_allowed(): return False
         atomic(out/'job.json',job)
         # Persist the lease before spawning. A crash cannot silently lose an active job.
         self.state['jobs'][jobid]=job
@@ -314,18 +514,33 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                         self.report(answer.get('category','C'),parent['id'],answer.get('reason',''))
                     else:
                         parent['next_step']=answer.get('next_step','Review diagnostic findings')
-                        if answer.get('safe_to_retry_same_spec') is True and not parent.get('diagnostic_retry_used') and ready(parent,self.state['tasks']):
+                        if answer.get('safe_to_retry_same_spec') is True and not parent.get('diagnostic_retry_used') and self.ready(parent):
                             parent['diagnostic_retry_used']=True;parent['attempts']['proof']=0
                             transition(parent,'READY','One independently diagnosed repair round under the unchanged contract')
                     atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
                 elif j['kind']=='review':
                     if answer.get('candidate_sha')!=j['candidate_sha'] or answer.get('reviewer')!=j['agent']: raise ValueError('Wrong review identity/SHA')
+                    if j['agent']==t['owner'] or j['agent'] not in {'codex','claude'}: raise ValueError('Owner cannot approve own task')
                     if answer.get('spec_change_required'):
                         transition(t,'NEEDS_HUMAN','Major theorem specification challenged by peer')
                         self.report('B',t['id'],answer.get('reason','Specification dispute'));continue
                     if answer.get('verdict')!='PASS' or answer.get('semantic_checked') is not True:
                         self.failure(t,'proof','Peer review: '+answer.get('reason','not accepted'))
                         t['peer_feedback']=answer;continue
+                    if t.get('spec_approved') is not True:
+                        if answer.get('spec_accepted') is not True:
+                            transition(t,'BLOCKED','Opposite engineer must explicitly accept the exact specification')
+                            t['peer_feedback']=answer;continue
+                        t['spec_approved']=True
+                    if t.get('submission_kind')=='task_proposal' or t.get('proposal_only') is True:
+                        t['proposal_sha']=t['candidate_sha'];t['proposal_base_sha']=t.get('base_sha')
+                        t['candidate_sha']=None;t['base_sha']=None;t['spec_review']=copy.deepcopy(answer)
+                        t.pop('source_receipts',None)
+                        atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
+                        available=self.ready(t)
+                        if not available: t['auto_unblock']=True
+                        transition(t,'READY' if available else 'BLOCKED','Task specification accepted; no proof or kernel result claimed')
+                        self.event('task_specification_accepted',task=t['id']);continue
                     answer['runner_job']=jid;answer['status']='PASS';answer['owner']=t['owner'];t['review']=answer
                     atomic(self.root/f'coord/orchestrator/receipts/{jid}.json',answer)
                     transition(t,'PEER_REVIEWED','Opposite engineer accepted exact committed statement and proof')
@@ -338,15 +553,37 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
                     if not SHA.fullmatch(sha) or not SHA.fullmatch(base): raise ValueError('Missing exact committed proof SHA')
                     if base!=j['start_head']: raise ValueError('Submission base differs from the scheduler-owned starting commit')
                     if git(j['cwd'],'rev-parse',sha)!=sha: raise ValueError('Unknown candidate')
+                    changed=[p for p in git(j['cwd'],'diff','--name-only',base,sha,'--').splitlines() if p.endswith('.lean')]
+                    if not changed: raise ValueError('Proof submission needs actual changed Lean sources')
+                    if 'ordered_sources' in answer:
+                        sources=answer['ordered_sources']
+                        if (not isinstance(sources,list) or not all(isinstance(p,str) for p in sources)
+                            or len(set(sources))!=len(sources) or set(sources)!=set(changed)):
+                            raise ValueError('ordered_sources must contain exactly every changed Lean source once')
+                        sources=list(sources)
+                    else:
+                        preferred=t.get('desired_sources',[])+t.get('sources',[])
+                        sources=list(dict.fromkeys(p for p in preferred+changed if p in set(changed)))
                     t['candidate_sha']=sha;t['base_sha']=base
-                    t['sources']=[p for p in git(j['cwd'],'diff','--name-only',base,sha,'--').splitlines() if p.endswith('.lean')]
+                    t['sources']=sources
+                    if t.get('submission_kind')=='task_proposal' or t.get('proposal_only') is True:
+                        t['submission_kind']='proof_submission';t.pop('proposal_only',None)
+                        t.pop('auto_unblock',None)
                     t.pop('review',None);t.pop('validation',None)
                     transition(t,'SUBMITTED','Committed proof submitted for opposite-agent semantic review')
                 self.event('job_completed',task=t['id'],job=jid)
             except (ValueError,KeyError) as ex: self.failure(t,j['kind'],str(ex))
     def validate_and_merge(self,t):
+        if t.get('submission_kind')=='task_proposal' or t.get('proposal_only') is True:
+            transition(t,'BLOCKED','A specification proposal is not a proof and cannot enter the kernel/merge gate')
+            self.changed=True;return
         from .validation import run_lean_gate,validate_candidate,probe_cherry_pick
-        if not ready(t,self.state['tasks']):
+        if t['state']=='VERIFIED':
+            try: bound=_accepted(t,self.runtime)
+            except (ValueError,OSError,KeyError,TypeError,AttributeError): bound=False
+            if not bound:
+                transition(t,'BLOCKED','Unbound historical status requires explicit receipt-checked migration');self.changed=True;return
+        if not self.ready(t):
             transition(t,'BLOCKED','Peer checked, but prerequisite acceptance still open');self.changed=True;return
         candidate=t['candidate_sha']
         receipt=t['validation'] if t['state']=='VERIFIED' else run_lean_gate(str(self.root),candidate,t,self.cfg)
@@ -359,6 +596,7 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         if check.get('status')!='PASS': self.failure(t,'proof',json.dumps(check));return
         if t['state']!='VERIFIED':
             transition(t,'VERIFIED','Exact SHA passed independent Lean kernel/all-owned and semantic gates')
+            self._seal_acceptance(t)
             self.event('verified',task=t['id'],candidate_sha=candidate)
         self.save()  # durable boundary before any merge operation
         before=git(self.root,'rev-parse','HEAD')
@@ -372,11 +610,17 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         union=run_lean_gate(str(self.root),merged_sha,union_task,self.cfg)
         if union.get('status')!='PASS':
             transition(t,'BLOCKED','Assembled integration kernel gate failed');t['union_validation']=union;self.changed=True;return
+        from .validation import _anchored_receipt
+        try:
+            if _anchored_receipt(self.root,union).get('candidate_sha')!=merged_sha: raise ValueError('Wrong assembled receipt')
+        except (ValueError,OSError,KeyError,TypeError,AttributeError):
+            transition(t,'BLOCKED','Assembled kernel receipt is not bound to this union');self.changed=True;return
         if git(self.root,'rev-parse','HEAD')!=before or git(self.root,'status','--porcelain'):
             transition(t,'BLOCKED','Integration advanced during gate; retry without overwrite');self.changed=True;return
         git(self.root,'merge','--ff-only',merged_sha)
         transition(t,'MERGED','Conflict-free exact assembled tree passed kernel gate and fast-forwarded')
         t['integration_sha']=merged_sha;t['union_validation']=union
+        self._seal_acceptance(t)
         level=t.get('milestone_level','L1')
         # L3 is unavailable until complete dependency provenance is independently audited.
         if level=='L3' and not (t.get('dependency_closure_complete') and receipt.get('dependency_closure_complete')): level='L2'
@@ -388,28 +632,36 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         self.event('merged',task=t['id'],sha=merged_sha,level=level)
     def tick(self):
         self.preflight();self.complete_jobs()
-        if (self.runtime/'pause-request').exists() and self.state['enabled']:
-            self.state['enabled']=False;self.event('scheduler_draining')
-        if not self.state['enabled']: self.save();return
+        if not self.claiming_allowed(): self.save();return
+        self.ingest_committed()
         for t in list(self.state['tasks'].values()):
             if t['state']=='RETRYABLE_ERROR' and time.time()>=t.get('retry_after',0):
                 target='SUBMITTED' if t.get('retry_stage')=='review' else 'READY'
-                if target=='READY' and not ready(t,self.state['tasks']): target='BLOCKED'
+                if target=='READY' and not self.ready(t): target='BLOCKED'
                 transition(t,target,'Bounded retry backoff elapsed');self.changed=True
-            if t['state']=='BLOCKED' and t.get('auto_unblock') and ready(t,self.state['tasks']):
+            if t['state']=='BLOCKED' and t.get('auto_unblock') and self.ready(t):
                 transition(t,'SUBMITTED' if t.get('candidate_sha') else 'READY','Prerequisite gates closed');self.changed=True
             if t['state'] in {'PEER_REVIEWED','VERIFIED'}: self.validate_and_merge(t)
         self.save()
+        if not self.claiming_allowed(): self.save();return
         for t in list(self.state['tasks'].values()):
             if any(j['task']==t['id'] for j in self.state['jobs'].values()): continue
             if t['state']=='SUBMITTED': a='claude' if t['owner']=='codex' else 'codex';kind='review'
-            elif t['state']=='READY' and ready(t,self.state['tasks']): a=t['owner'];kind='diagnostic' if t.get('diagnostic_only') else 'proof'
+            elif t['state']=='READY' and self.ready(t): a=t['owner'];kind='diagnostic' if t.get('diagnostic_only') else 'proof'
             else: continue
             if not self.worker_available(a): continue
             try: self.launch(t,kind,a)
             except RuntimeError as ex:
                 transition(t,'BLOCKED',str(ex));self.event('dispatch_blocked',task=t['id'],reason=str(ex))
         self.save()
+    def ingest_committed(self):
+        if self.cfg.get('intake_enabled') is False: return
+        try:
+            from .intake import ingest
+        except ModuleNotFoundError as exc:
+            if exc.name!=__package__+'.intake': raise
+            return  # Optional until the separately owned intake module is installed.
+        ingest(self)
 
 def run_job(engine,jid):
     from .workers import build_command,run_bounded,capability_probe

@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "worktree": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+  "runs": [
+    {
+      "label": "create-detached-smoke",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/integration",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD 3484df66)\n"
+    },
+    {
+      "label": "populate-index-only",
+      "argv": [
+        "git",
+        "read-tree",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ordinary-workspace-git-add-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        ":workspace",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Unable to create '/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock': Operation not permitted\n"
+    },
+    {
+      "label": "profile-git-add",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem={\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD.lock\"=\"write\"}",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "profile-git-commit",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem={\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD.lock\"=\"write\"}",
+        "--",
+        "git",
+        "-c",
+        "user.name=Codex permission smoke",
+        "-c",
+        "user.email=codex-smoke@local.invalid",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "gc.auto=0",
+        "commit",
+        "-m",
+        "test: isolated sandbox metadata permission smoke"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 0,
+      "stdout": "[detached HEAD 84fe4337] test: isolated sandbox metadata permission smoke\n 1 file changed, 1 insertion(+)\n create mode 100644 permission-smoke.txt\n",
+      "stderr": ""
+    },
+    {
+      "label": "other-worktree-write-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem={\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD.lock\"=\"write\"}",
+        "--",
+        "python3",
+        "-c",
+        "from pathlib import Path;Path('/Users/zeng/Lean4D-worktrees/integration/PROHIBITED-SMOKE-20261018T040936').write_text(\"must not exist\")"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1275, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors) as f:\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nPermissionError: [Errno 1] Operation not permitted: '/Users/zeng/Lean4D-worktrees/integration/PROHIBITED-SMOKE-20261018T040936'\n"
+    },
+    {
+      "label": "common-config-write-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem={\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD.lock\"=\"write\"}",
+        "--",
+        "python3",
+        "-c",
+        "import os;fd=os.open('/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/config',os.O_WRONLY);os.close(fd)"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted: '/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/config'\n"
+    },
+    {
+      "label": "other-branch-write-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem={\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936\"=\"read\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/index.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/HEAD.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/COMMIT_EDITMSG.lock\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD\"=\"write\",\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040936/logs/HEAD.lock\"=\"write\"}",
+        "--",
+        "python3",
+        "-c",
+        "import os;fd=os.open('/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/refs/heads/integration',os.O_WRONLY);os.close(fd)"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted: '/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/refs/heads/integration'\n"
+    },
+    {
+      "label": "commit-changed-paths",
+      "argv": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 0,
+      "stdout": "permission-smoke.txt\n",
+      "stderr": ""
+    },
+    {
+      "label": "smoke-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040936",
+      "exit_code": 0,
+      "stdout": "84fe433704703347c37463bc6f70377aed492b65\n",
+      "stderr": ""
+    }
+  ],
+  "no_model_invocation": true,
+  "old_mathematics_preserved": true,
+  "smoke_worktree_retained": true
+}

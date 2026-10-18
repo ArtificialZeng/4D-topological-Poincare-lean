@@ -15,7 +15,7 @@ class StateTests(unittest.TestCase):
         t={'spec_approved':True,'dependencies':['A']}
         self.assertFalse(ready(t,{}))
         self.assertFalse(ready(t,{'A':{'state':'SUBMITTED'}}))
-        self.assertTrue(ready(t,{'A':{'state':'VERIFIED'}}))
+        self.assertFalse(ready(t,{'A':{'state':'VERIFIED'}}))  # A label is not a receipt.
     def test_unapproved_spec(self): self.assertFalse(ready({'dependencies':[]},{}))
     def test_overlapping_scopes(self):
         self.assertTrue(overlaps(['research/foo/'],['research/foo/X.lean']))

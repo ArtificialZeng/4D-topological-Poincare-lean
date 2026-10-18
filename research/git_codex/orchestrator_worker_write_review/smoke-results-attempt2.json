@@ -1,0 +1,101 @@
+{
+  "worktree": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+  "runs": [
+    {
+      "label": "create-detached-smoke",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/integration",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD 3484df66)\n"
+    },
+    {
+      "label": "populate-index-only",
+      "argv": [
+        "git",
+        "read-tree",
+        "HEAD"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "ordinary-workspace-git-add-denied",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        ":workspace",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Unable to create '/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/index.lock': Operation not permitted\n"
+    },
+    {
+      "label": "profile-git-add",
+      "argv": [
+        "codex",
+        "sandbox",
+        "-P",
+        "proof-git",
+        "-C",
+        "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+        "-c",
+        "default_permissions=\"proof-git\"",
+        "-c",
+        "permissions.proof-git.extends=\":workspace\"",
+        "-c",
+        "permissions.proof-git.network.enabled=false",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git\"=\"read\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906\"=\"read\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/objects\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/index\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/index.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/HEAD\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/HEAD.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/COMMIT_EDITMSG\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/COMMIT_EDITMSG.lock\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/logs/HEAD\"=\"write\"",
+        "-c",
+        "permissions.proof-git.filesystem.\"/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/worktrees/orchestrator-permission-smoke-20261018T040906/logs/HEAD.lock\"=\"write\"",
+        "--",
+        "git",
+        "add",
+        "--",
+        "permission-smoke.txt"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/orchestrator-permission-smoke-20261018T040906",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: data did not match any variant of untagged enum FilesystemPermissionToml\nin `permissions`\n\n"
+    }
+  ]
+}
