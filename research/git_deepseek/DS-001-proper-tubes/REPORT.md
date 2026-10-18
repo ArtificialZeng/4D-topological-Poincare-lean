@@ -577,6 +577,14 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Both consumers on the producer and the thin input (commit `PLACEHOLDER37`).**
+`TubeChartProducer.toHomeomorphismCompanion` and `FlatChartFamily.toHomeomorphismCompanion`
+give the ambient-isotopy companion directly from the producer type and from the thin
+chart-level geometric input, so each of the two producer interfaces now has both consumers
+explicitly: `toGlobalIsotopy` (push-off) and `toHomeomorphismCompanion` (companion). Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T115258Z/` (545 owned declarations, same axiom
+result).
+
 **Chart-interface companion instance (commit `a18ca69e`).**
 `euclidean_p309_homeomorphism_companion_instance` instantiates
 `lashof_p309_homeomorphism_companion_from_tube_charts` on the L1 Euclidean chart, so the

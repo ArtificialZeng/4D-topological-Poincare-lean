@@ -4368,6 +4368,30 @@ theorem euclidean_p309_homeomorphism_companion_instance
       exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩)
   simpa [iUnion_const] using h
 
+/-- The producer's second consumer: the ambient-isotopy companion.  The same
+`TubeChartProducer` that yields the push-off isotopy (`toGlobalIsotopy`) also yields the
+homeomorphism-level isotopy with in-place disc displacement. -/
+theorem TubeChartProducer.toHomeomorphismCompanion
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (P : TubeChartProducer M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) '' (⋃ i, (P.chart i).D)) (⋃ i, (P.chart i).D) :=
+  lashof_p309_homeomorphism_companion_from_tube_charts P.chart P.hdisj P.hlf
+
+/-- The thin chart-level geometric input's second consumer: the ambient-isotopy companion,
+stated through the producer's charts. -/
+theorem FlatChartFamily.toHomeomorphismCompanion
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : FlatChartFamily M k ι) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, Function.Bijective fun x => Ψ (t, x)) ∧
+      Disjoint ((fun x => Ψ (1, x)) ''
+        (⋃ i, (F.toChartFamilyData.toProducer.chart i).D))
+        (⋃ i, (F.toChartFamilyData.toProducer.chart i).D) :=
+  F.toChartFamilyData.toProducer.toHomeomorphismCompanion
+
 end EuclideanGeometry
 
 end Conjugation
