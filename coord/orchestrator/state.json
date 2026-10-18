@@ -155944,7 +155944,7 @@
     "CHECK-INITIAL-PATCH": {
       "id": "CHECK-INITIAL-PATCH",
       "owner": "codex",
-      "state": "RETRYABLE_ERROR",
+      "state": "READY",
       "spec_approved": true,
       "dependencies": [],
       "theorem_statement": "Read-only acceptance diagnosis for the unchanged parent statement:\ntheorem exists_initial_collar_patch {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q) (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩)\n    (K : Set collar) (hK : IsCompact K) :\n    ∃ ε : unitInterval, (0 : ℝ) < ε ∧ (ε : ℝ) ≤ 1 ∧\n      ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n        ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n          (∀ x : N, 13 / 16 < |x.val 0|) ∧\n          ∃ F : RegularFamily (Cube k × unitInterval) M₁ Q,\n            ∃ H : (Cube k × collar) ≃ₜ (Cube k × collar),\n              (∀ z, (H z).1 = z.1) ∧\n              ∃ hnew : RegularFamily (Cube k) innerAnnulus collar,\n                (∀ p (x : innerAnnulus), hnew.eval (p,x) =\n                  (H (p,⟨x.val,innerAnnulus_subset_collar x.property⟩)).2) ∧\n                (∀ p (x : M₁), F.eval ((p,0),x) = f.eval (p,x)) ∧\n                (∀ p (x : innerAnnulus),\n                  F.eval ((p,1),⟨x.val,x.property.2⟩) = τ (hnew.eval (p,x))) ∧\n                (∀ p t (x : N), F.eval ((p,t),⟨x.val,hNM x.property⟩) =\n                  τ ⟨h ((p,ε*t),⟨x.val,hNW x.property⟩),\n                    hland (p,ε*t) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : N), (H (p,⟨x.val,hW (hNW x.property)⟩)).2 =\n                  ⟨h ((p,ε),⟨x.val,hNW x.property⟩),\n                    hland (p,ε) ⟨x.val,hNW x.property⟩⟩) ∧\n                (∀ p (x : collar), |x.val 0| = 3 / 4 →\n                  ‖transverse x.val‖ ≤ 5 / 4 → (H (p,x)).2 ∉ K)",
@@ -155974,12 +155974,18 @@
           "to": "RETRYABLE_ERROR",
           "reason": "cli_help_failed",
           "at": "2026-10-18T05:15:47.744597+00:00"
+        },
+        {
+          "from": "RETRYABLE_ERROR",
+          "to": "READY",
+          "reason": "Bounded retry backoff elapsed",
+          "at": "2026-10-18T05:17:57.093013+00:00"
         }
       ],
       "diagnostic_only": true,
       "parent_task": "PRE-CX001-INITIAL-PATCH",
-      "next_step": "Node executable PATH repaired and actual launchd auth/help probe passed; bounded same-spec retry.",
-      "updated_at": "2026-10-18T05:15:47.743902+00:00",
+      "next_step": "Bounded retry backoff elapsed",
+      "updated_at": "2026-10-18T05:17:57.092680+00:00",
       "retry_after": 0,
       "retry_stage": "diagnostic"
     },
@@ -156709,7 +156715,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:17:56.605786+00:00",
+  "updated_at": "2026-10-18T05:17:57.093020+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
