@@ -637,4 +637,63 @@ theorem posRay_smul_e0 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     congr 1
     field_simp
 
+
+/-- The `Fin 2` collinear calibration: `(3/32) e0` and `(1/32) e0`. -/
+def q2 (i : Fin 2) : P0 :=
+  ⟨((if i = 0 then (3 : ℝ) else 1) / 32) • e0, by
+    simp only [mem_compl_iff, mem_singleton_iff]
+    intro hzero
+    rcases smul_eq_zero.mp hzero with hc | hc
+    · split_ifs at hc <;> norm_num at hc
+    · exact e0_ne_zero hc⟩
+
+theorem q2_val (i : Fin 2) :
+    (q2 i : E4) = ((if i = 0 then (3 : ℝ) else 1) / 32) • e0 := rfl
+
+theorem q2_inj : Function.Injective q2 := by
+  intro i j hij
+  have hval : ((if i = 0 then (3 : ℝ) else 1) / 32) • e0 =
+      ((if j = 0 then (3 : ℝ) else 1) / 32) • e0 := congrArg Subtype.val hij
+  have hcoef : (if i = 0 then (3 : ℝ) else 1) / 32 = (if j = 0 then (3 : ℝ) else 1) / 32 := by
+    by_contra hc
+    have hzero : (((if i = 0 then (3 : ℝ) else 1) / 32) -
+        ((if j = 0 then (3 : ℝ) else 1) / 32)) • e0 = 0 := by
+      rw [sub_smul, hval, sub_self]
+    rcases smul_eq_zero.mp hzero with h1 | h1
+    · exact hc (sub_eq_zero.mp h1)
+    · exact e0_ne_zero h1
+  fin_cases i <;> fin_cases j <;> first | rfl | (exfalso; norm_num at hcoef)
+
+/-- **The `Fin 2` collinear calibration**: the producer's output cannot fix both collinear centers. -/
+theorem calibration_fin2 :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q2 i) : E4)‖ < bound) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q2 i) : E4)) (posRay (H (q2 j) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {i : Fin 2 | ε ≤ ‖(H (q2 i) : E4)‖}.Finite) ∧
+      ¬ (H (q2 0) = q2 0 ∧ H (q2 1) = q2 1) := by
+  have hLF : LocallyFinite (fun i : Fin 2 => ({(q2 i)} : Set P0)) :=
+    locallyFinite_of_finite _
+  have hbound : ∀ i : Fin 2, (q2 i) ∈ boundSet := by
+    intro i
+    show ‖(q2 i : E4)‖ < bound
+    rw [q2_val, norm_smul, Real.norm_eq_abs, e0_norm, mul_one]
+    have hcoef : (if i = 0 then (3 : ℝ) else 1) / 32 = (if i = 0 then 3/32 else 1/32) := by
+      split_ifs <;> norm_num
+    rw [hcoef, abs_of_pos (by split_ifs <;> norm_num)]
+    split_ifs <;> norm_num [bound]
+  obtain ⟨H, h1, h2, h3, h4⟩ := exists_ambient_radialization_core q2 q2_inj hLF hbound
+  refine ⟨H, h1, h2, h3, h4, ?_⟩
+  rintro ⟨hH0, hH1⟩
+  have hdisj := h3 0 1 (by decide : (0 : Fin 2) ≠ 1)
+  rw [hH0, hH1] at hdisj
+  have hq_ray : ∀ i : Fin 2, posRay (q2 i : E4) = posRay (e0 : E4) := by
+    intro i
+    rw [q2_val]
+    have hc : (0 : ℝ) < (if i = 0 then (3 : ℝ) else 1) / 32 := by split_ifs <;> norm_num
+    have h := posRay_smul_e0 (a := (if i = 0 then (3 : ℝ) else 1) / 32) (b := 1) hc one_pos
+    rwa [one_smul] at h
+  rw [hq_ray 0, hq_ray 1] at hdisj
+  exact Set.disjoint_left.mp hdisj ⟨1, one_pos, by rw [one_smul]⟩ ⟨1, one_pos, by rw [one_smul]⟩
+
 end DSTubeModel
