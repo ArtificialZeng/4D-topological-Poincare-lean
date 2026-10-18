@@ -1,0 +1,11 @@
+# Author result: genuine formal whole-horn restriction extension
+
+PASS for the precise actual endpoint in HANDOFF.md. The three new mathematical modules and one verification reader have actual official 4.35 whole-source success records and unchanged saved source snapshots. `SOURCE_FREEZE.json` binds exact source/main objects and identifies the matching successful attempts.
+
+The central distinction is the domain of the horn representative: it is only an open neighborhood of K. We use that ORIGINAL domain as the base space in the canonical extension, normal via a compatible metric. Its microbundle is the restricted ambient τM. X pulls back to a closed set there; K never needs to be closed. The actual supplied spatial representative is pulled back only over the common agreement neighborhood. One true whole-section compatibility source supplies the canonical theorem. The produced source laws give whole-horn equality near K and prescribed simplex equality near X, with the SAME original physical tangent points and base maps.
+
+The native and coordinate simplices are different types. Their conversion is by the actual `Convexity.StdSimplex.coordinateHomeomorph`, restricted to the exact entire horn in both directions. The cancellation diagrams are proved as continuous-map equalities, so the public endpoint uses exactly `LashofLocalGermRestriction.hornInclusion`.
+
+Successful records: adapter-01, native-05, coordinate-02, terminal-01. Their completed sources have zero elaboration diagnostics; terminal outputs list only propext/Classical.choice/Quot.sound. Earlier failed attempts are preserved: native-01 invalid namespace-alias syntax; native-02..04 explicit nested-subtype equality elaboration; coordinate-01 namespace spelling. None was a mathematical hypothesis change, and none is counted as a successful gate.
+
+Only new sources were compiled; no old module was rebuilt or claimed freshly audited. The public endpoint's terminal transitive-axiom query is the requested audit cadence, not an all-owned/private/generated census. Existing accepted source/cache/provenance boundaries are inherited through the supplied formal milestone environment. Independent mathematical review is pending root allocation. No Git, scheduler or other-scope mutation occurred.

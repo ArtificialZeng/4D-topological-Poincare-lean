@@ -588,3 +588,49 @@ theorem exists_horn_representative_extension {n : ℕ} (k : Fin (n+2))
 
 end HornSpatial
 end PunctureSmoothing.Microbundle
+
+/-! Public reuse of the already proved closed-restriction primitives.
+The original private proofs and constants remain unchanged. -/
+namespace PunctureSmoothing.Microbundle.HornSpatial
+open Set Topology
+open scoped ContinuousMap
+variable {E A Q T T' : Type*} [TopologicalSpace E] [Zero E]
+  [TopologicalSpace A] [TopologicalSpace Q] [TopologicalSpace T] [TopologicalSpace T']
+
+def closedRestrictionPoint (ξ : Microbundle E A T) (C : Set A)
+    (x : T) (hx : ξ.projection x ∈ C) :
+    PullbackTotal ξ (⟨Subtype.val,continuous_subtype_val⟩ : C(C,A)) :=
+  restrictionPoint ξ C x hx
+
+theorem closedRestrictionPoint_section (ξ : Microbundle E A T) (C : Set A)
+    (a : A) (ha : a ∈ C) :
+    closedRestrictionPoint ξ C (ξ.sectionMap a) (by rw [ξ.projection_section];exact ha) =
+      (pullback ξ (⟨Subtype.val,continuous_subtype_val⟩ : C(C,A))).sectionMap ⟨a,ha⟩ :=
+  restrictionPoint_section ξ C a ha
+
+abbrev closedRestrictionTotalHomeomorph (ξ : Microbundle E A T) (C : Set A) :
+    PullbackTotal ξ (⟨Subtype.val,continuous_subtype_val⟩ : C(C,A)) ≃ₜ
+      (ξ.projection ⁻¹' C) := restrictedTotalHomeomorph ξ C
+
+def retargetRepresentativeBase {ξ : Microbundle E A T} {η : Microbundle E Q T'}
+    {f : C(A,Q)} (R : BundleMapRepresentative ξ η f) (f' : C(A,Q))
+    (heq : ∀ a, f a = f' a) : BundleMapRepresentative ξ η f' :=
+  retargetBase R f' heq
+
+theorem exists_closed_restriction_values (ξ : Microbundle E A T)
+    (η : Microbundle E Q T') (f : C(A,Q)) (C : Set A)
+    (R : BundleMapRepresentative
+      (pullback ξ (⟨Subtype.val,continuous_subtype_val⟩ : C(C,A))) η
+      (f.comp ⟨Subtype.val,continuous_subtype_val⟩)) :
+    ∃ (O : Set T) (G : T → T'), IsOpen O ∧
+      (∀ a ∈ C, ξ.sectionMap a ∈ O) ∧
+      ContinuousOn G (ξ.projection ⁻¹' C ∩ O) ∧
+      (∀ a ∈ C, G (ξ.sectionMap a) = η.sectionMap (f a)) ∧
+      (∀ x, ∀ hx : ξ.projection x ∈ C, x ∈ O →
+        (⟨(⟨ξ.projection x,hx⟩,x),rfl⟩ : PullbackTotal ξ
+          (⟨Subtype.val,continuous_subtype_val⟩ : C(C,A))) ∈ R.source ∧
+        G x = R.toFun ⟨(⟨ξ.projection x,hx⟩,x),rfl⟩) ∧
+      (∀ x, ξ.projection x ∈ C → x ∈ O → η.projection (G x) = f (ξ.projection x)) ∧
+      ∀ a ∈ C, InjOn G (O ∩ ξ.projection ⁻¹' {a}) := exists_closed_piece_values ξ η f C R
+
+end PunctureSmoothing.Microbundle.HornSpatial

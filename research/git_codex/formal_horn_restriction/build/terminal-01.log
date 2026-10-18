@@ -1,0 +1,15 @@
+@exists_horn_extension : ∀ {E : Type u_1} {M : Type u_2} {Q : Type u_3} [inst : TopologicalSpace E]
+  [inst_1 : AddCommGroup E] [inst_2 : IsTopologicalAddGroup E] [inst_3 : TopologicalSpace M]
+  [inst_4 : TopologicalSpace Q] [inst_5 : ChartedSpace E M] [inst_6 : ChartedSpace E Q]
+  [TopologicalSpace.MetrizableSpace M] {X K : Set M} (m : ℕ) (i : Fin (m + 2)) (hXK : X ⊆ K),
+  IsClosed X →
+    ∀ (G : FormalGerm (↑(LashofSimplexHornPair.horn m i)) M Q K)
+      (b : FormalGerm (↑(LashofSimplexHornPair.Simplex m)) M Q X),
+      LashofFormalSpatialGerms.restrict hXK G = reparam b (LashofLocalGermRestriction.hornInclusion m i) →
+        ∃ F, reparam F (LashofLocalGermRestriction.hornInclusion m i) = G ∧ LashofFormalSpatialGerms.restrict hXK F = b
+'LashofFormalHornRestriction.transportRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalHornRestriction.exists_native_representative_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofFormalHornRestriction.exists_native_horn_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalHornRestriction.exists_horn_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
