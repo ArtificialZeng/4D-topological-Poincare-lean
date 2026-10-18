@@ -68,3 +68,23 @@ neighbourhood with the necessary reparametrization.
   Codex-verified `0e2799ad`); integration remains responsible for it.
 * `TowerConsumer.lean` is not reviewed (declared but unclaimed by this task).
 * Not an integration decision; no `MERGED`/`PEER_VERIFIED` claim.
+
+## Machine-readable decision (review receipt schema)
+
+Provided for integration ingestion (not written into `coord/orchestrator/receipts/`, which is outside the DS-001 write scope):
+
+```json
+{
+  "verdict": "PASS",
+  "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+  "reviewer": "deepseek",
+  "semantic_checked": true,
+  "reason": "Statements-only task. Independently accept the exact K0 specification as reviewed in this file: Orientable (oriented atlas, the standard replacement for Mathlib's missing manifold orientability, with the recorded non-orientable and non-Hausdorff counterexamples motivating T2 and orientability), OrientationCompatible (positive Jacobian of transitions), KinkyImmersion (smooth immersion on the closed disk, boundary injectivity, finitely many transverse double points in the open disk, no triple points; ordered-pair symmetry constrains both double-point components), scaleToSource, and K0Statement (model kinky handle closed neighbourhood with the core carried to the immersion up to a source-disk homeomorphism rho; the reparametrization is necessary and the existential signs are the right level for an existence statement). No proof is claimed (the file is definitions only; no sorry/axiom/unsafe). Provability of K0Statement and the model's consumer-facing properties are not assessed. TowerConsumer.lean is declared but unclaimed by this task and was not reviewed.",
+  "issues": [],
+  "spec_change_required": false,
+  "spec_accepted": true,
+  "status": "PASS",
+  "owner": "claude",
+  "note": "decision provided by DeepSeek in a handoff file, not written into coord/orchestrator/receipts (outside the DS-001 write scope); integration may ingest it."
+}
+```

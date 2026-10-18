@@ -68,3 +68,39 @@ with the transversality condition met.
   exercise every branch of the intended theory (they are the vacuous and the one-double-point
   cases).
 * Not an integration decision; no `MERGED`/`PEER_VERIFIED` claim.
+
+## Machine-readable decisions (review receipt schema)
+
+Provided for integration ingestion (not written into `coord/orchestrator/receipts/`, which is outside the DS-001 write scope). Two decisions, one per file:
+
+```json
+{
+  "verdict": "PASS",
+  "candidate_sha": "53b8680c4e0f59fd8daffbda2d436393d4055b8f",
+  "reviewer": "deepseek",
+  "semantic_checked": true,
+  "reason": "Independently accept the CL-005-INSTANCE-3 contract and proof semantics as reviewed in this file: the flat disk z |-> (re z, im z, 0, 0) is a genuine KinkyImmersion with no double points (all double-point fields correctly vacuous, injective derivative so immersion everywhere), the singleton identity atlas is a valid Orientable R^4 instance (self-compatibility determinant 1), and k0_hypotheses_satisfiable establishes T2 + Orientable + Nonempty KinkyImmersion. Bounded semantic review of statements and key lemmas, not a line-by-line proof audit; kernel/provenance gate remains the orchestrator's; no sorry/axiom/unsafe found by grep.",
+  "issues": [],
+  "spec_change_required": false,
+  "spec_accepted": true,
+  "status": "PASS",
+  "owner": "claude",
+  "note": "decision provided by DeepSeek in a handoff file, not written into coord/orchestrator/receipts (outside the DS-001 write scope); integration may ingest it."
+}
+```
+
+```json
+{
+  "verdict": "PASS",
+  "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+  "reviewer": "deepseek",
+  "semantic_checked": true,
+  "reason": "Independently accept the CL-005-KINKY-3 contract and proof semantics as reviewed in this file: the one-kink disk z |-> (z^2, z^3 - z/4) has the double-point characterization f z = f w iff z = w or (w = -z and z^2 = 1/4), double points exactly (1/2, -1/2) and (-1/2, 1/2) in the open ball, injectivity on the unit sphere, no triple points, and transversality at the two branches (distinct complex lines spanning the tangent space). Bounded semantic review of statements and key lemmas, not a line-by-line proof audit; kernel/provenance gate remains the orchestrator's; no sorry/axiom/unsafe found by grep.",
+  "issues": [],
+  "spec_change_required": false,
+  "spec_accepted": true,
+  "status": "PASS",
+  "owner": "claude",
+  "note": "decision provided by DeepSeek in a handoff file, not written into coord/orchestrator/receipts (outside the DS-001 write scope); integration may ingest it."
+}
+```

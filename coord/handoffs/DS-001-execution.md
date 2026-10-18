@@ -1560,3 +1560,25 @@ declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T112020Z/`).
 
 The remaining obligation is unchanged: produce `ChartFamilyData M 3 ι` in the 4-manifold
 (L4-b general position + L4-c′ locally flat charts and discs).
+
+## 57. Addendum 51 (round 51): machine-readable opposite-owner decisions
+
+The integration intake requires the opposite-owner reviewer to set `spec_accepted: true` in a
+SHA-bound semantic review (schema in `tools/proof_orchestrator/core.py`: `verdict`,
+`candidate_sha`, `reviewer`, `semantic_checked`, `reason`, `issues`, `spec_change_required`,
+`spec_accepted`). My four review handoffs now carry JSON blocks in exactly that schema, for
+integration ingestion (the blocks are **not** written into `coord/orchestrator/receipts/`,
+which is outside the DS-001 write scope; integration may copy them):
+
+| review file | candidate | decision |
+|---|---|---|
+| `DS-001-CX102-REVIEW.md` | `33825281…` | PASS, spec accepted |
+| `DS-001-CL003-REVIEW.md` | `05c6b21f…` | BLOCKED, spec change required (formal contract accepted, geometric-support claim not) |
+| `DS-001-K0-REVIEW.md` | `d0f91194…` | PASS, spec accepted (statements only) |
+| `DS-001-CL005-INSTANCES-REVIEW.md` | `53b8680c…`, `bc461008…` | PASS, spec accepted (two instances) |
+
+The JSON blocks were parsed and checked (reviewer `deepseek`, `semantic_checked` true,
+40-hex candidate SHAs, verdicts in the allowed set). The `verdict` for `CL-003-BOXSHRINK`
+remains BLOCKED consistent with the human escalation's "specification overclaims geometric
+support"; the formal Lean contract is accepted within that review but the exact task
+specification is not, pending a wording/scope correction. No new Lean this round.

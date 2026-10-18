@@ -106,3 +106,23 @@ From the semantic side, the submission is suitable to advance to the integration
 independent kernel/provenance gate and reciprocal acceptance. This review is **not** an
 integration acceptance and infers nothing about full B, open immersion/S2, the physical p2
 geometry, or the original Poincaré theorem.
+
+## Machine-readable decision (review receipt schema)
+
+Provided for integration ingestion (not written into `coord/orchestrator/receipts/`, which is outside the DS-001 write scope):
+
+```json
+{
+  "verdict": "PASS",
+  "candidate_sha": "33825281c0a1451c7cc07a3e5f12e0c7bc0feda3",
+  "reviewer": "deepseek",
+  "semantic_checked": true,
+  "reason": "Independently accept the exact CX102-TARGET-FACTORIZATION contract as reviewed in this file: statement match, non-circular FixedChart output record, disjunctive fix condition, fiber construction, commutation chain, finite cover and non-vacuity witnesses all check out; no semantic defect found. This is a bounded semantic review (statements and key lemma contracts), not a line-by-line proof audit. Kernel/axiom/safety/provenance evidence in the frozen receipt was not rebuilt here and remains the orchestrator's separate gate. Inherited prerequisite contracts are prior, separately recorded matters.",
+  "issues": [],
+  "spec_change_required": false,
+  "spec_accepted": true,
+  "status": "PASS",
+  "owner": "codex",
+  "note": "decision provided by DeepSeek in a handoff file, not written into coord/orchestrator/receipts (outside the DS-001 write scope); integration may ingest it."
+}
+```

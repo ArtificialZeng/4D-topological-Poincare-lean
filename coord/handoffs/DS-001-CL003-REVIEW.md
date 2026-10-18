@@ -130,3 +130,26 @@ is a reusable shrinking-stage component for the CL-003 programme.
 # in the author's tree
 python3 tools/lean_check.py --task CL-003-BOXSHRINK research/git_claude/shrinking/BoxShrink.lean
 ```
+
+## Machine-readable decision (review receipt schema)
+
+Provided for integration ingestion (not written into `coord/orchestrator/receipts/`, which is outside the DS-001 write scope):
+
+```json
+{
+  "verdict": "BLOCKED",
+  "candidate_sha": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+  "reviewer": "deepseek",
+  "semantic_checked": true,
+  "reason": "The formal Lean contract is sound: explicit PL homeomorphism with two-sided inverse, identity outside the box, inner-half-box bound l/2, fibre-norm non-increase, diameter bound; the antipode continuity is handled by the local identity. But the exact task specification overclaims geometric support (it presents the model box shrink as 'the final move of every such shrinking' of the Whitehead stages), and that correspondence is not established by the file nor by this review. Agreeing with the human escalation 13b6585ba8870622: formal identities appear sound, specification overclaims geometric support. Kernel gate remains the orchestrator's.",
+  "issues": [
+    "Specification prose overclaims geometric support: the file proves a box shrink in the standard model S1 x R x C, not the final move of an actual Whitehead-stage shrinking nor the consumer's geometric hypotheses.",
+    "Recommendation: keep the formal contract and weaken the geometric-support phrasing, or file the source-level correspondence as a separate obligation."
+  ],
+  "spec_change_required": true,
+  "spec_accepted": false,
+  "status": "BLOCKED",
+  "owner": "claude",
+  "note": "decision provided by DeepSeek in a handoff file, not written into coord/orchestrator/receipts (outside the DS-001 write scope); integration may ingest it."
+}
+```
