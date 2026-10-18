@@ -2688,3 +2688,13 @@ author's gate.  Semantic review: the move is a homeomorphism by construction; id
 `boxNorm ≤ 126/127` bound is internally consistent; the final `exists_unclasp_tube` uses
 compactness and `cthickening` correctly.  **PASS**, no semantic defect; filed
 `coord/handoffs/DS-001-CL003-UNCLASP-REVIEW.md` with the machine-readable decision.
+
+## 128. Addendum 122 (round 124): two-tube end-to-end conclusions; task record update
+
+Proof commit `9e383e99` (source SHA256
+`95cd31eb46807436c2471d62a47af33ecfd3bfedb28c20902905fa27ac02eff2`) adds
+`modelTwoTube_pushoff` and `modelTwoTube_companion`: both p.309 conclusions instantiated for the
+two-tube model family (disjoint closed tubes), completing the multi-tube non-vacuity check
+end-to-end.  Also updated the DS-001 task record with the new scope's status, receipts, reviews
+and boundaries.  Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125317Z/`
+(289 owned declarations, standard three axioms, zero diagnostics).
