@@ -3087,3 +3087,12 @@ Proof commit `874139ed` (source SHA256
 composition of chart extensions with a collar fixed at every stage staying in the final tube.
 Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140327Z/` (349 owned
 declarations, standard three axioms).
+
+## 165. Addendum 159 (round 157): bent-ray producer non-vacuity
+
+Proof commit `cd42e0d2` (source SHA256
+`89865a51f2edfb00248af91781bf1b6ab34aaf26f74a0947acf1dc94c05f5365`) adds
+`modelBentProduce`: the conditional producer instantiates at the model's genuinely bent ray
+with the universal corridor, giving a tube family — non-vacuity beyond the straight ray.
+Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T140423Z/` (350 owned
+declarations, standard three axioms).
