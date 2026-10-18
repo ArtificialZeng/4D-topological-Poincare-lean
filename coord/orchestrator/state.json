@@ -445996,6 +445996,63 @@
         "receipt_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/CL-003-STARLIKE-kegzr_h3/receipt.json",
         "receipt_sha256": "22c9a9c0fd54e4893633fd212f6f43d6adee1286b919fc6b0e7d7b6f81e2e627"
       }
+    },
+    "CL-004-STARCELL": {
+      "id": "CL-004-STARCELL",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [Nontrivial E]\nabbrev Dir (E : Type) [NormedAddCommGroup E] : Type := sphere (0 : E) 1\n\n/-- Polar coordinates `(z, t) ↦ t⁺ • z` as a homeomorphism `Cone (sphere 0 1) ≃ₜ E`. -/\ndef polarHomeomorph : Cone (Dir E) ≃ₜ E\n\n/-- `1` on directions in `W`, `0` elsewhere; upper semicontinuous for closed `W`. -/\ndef coneRadius (W : Set E) (z : Dir E) : ℝ\ntheorem coneRadius_usc {W : Set E} (hW : IsClosed W) : UpperSemicontinuous (coneRadius W)\n\ntheorem polar_image_closedStar_coneRadius {W : Set E} (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) :\n    polar '' closedStar (coneRadius W) = W ∩ closedBall (0 : E) 1\n\n/-- The standard cell of a closed cone is \"star-like\"-equivalent in `E`. -/\ndef standardCellChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) : StarLikeChart (W ∩ closedBall (0 : E) 1)\n\nvariable {X : Type*} [TopologicalSpace X]\n\n/-- A flat `W`-cell: the image of the standard cell under an open embedding of `E`. -/\ndef IsFlatCellOf (W : Set E) (C : Set X) : Prop :=\n  ∃ φ : E → X, IsOpenEmbedding φ ∧ φ '' (W ∩ closedBall (0 : E) 1) = C\n\ntheorem IsFlatCellOf.nonempty_starLikeChart {W : Set E} (hW : IsClosed W) (hW0 : (0 : E) ∈ W)\n    (hWc : ∀ t : ℝ, 0 ≤ t → ∀ w ∈ W, t • w ∈ W) {C : Set X} (hC : IsFlatCellOf W C) :\n    Nonempty (StarLikeChart C)\n\nabbrev E4 : Type := EuclideanSpace ℝ (Fin 4)\ndef plane : Set E4 := {x | x 2 = 0 ∧ x 3 = 0}\ndef IsFlatTwoCell (C : Set X) : Prop := IsFlatCellOf plane C\n\n/-- Flat 2-cells in a space with an `ℝ⁴`-chart are \"star-like\"-equivalent. -/\ntheorem IsFlatTwoCell.nonempty_starLikeChart {C : Set X} (hC : IsFlatTwoCell C) :\n    Nonempty (StarLikeChart C)\n",
+      "mathematical_source": "Freedman 1982 §7 p. 417, Remark after Theorem 7.2 (the cone over S^{n-1} is R^n: 'Replacing the metric space Z by S^n in the definition below would recover the usual notion'), and §8 p. 428 (Theorem 7.2 applied to null families of flat 2-cells). Flatness = image of the standard cell W ∩ closedBall 0 1 under an open embedding of the whole model space E (the collared convention of the canonical HasFlatCellNeighborhoods); no equivalence with general tameness is claimed. Consumers: CL-004 §8 Step 2 via shrinkable_of_countableNull_of_starLike (CL-003-STARLIKE) with IsFlatTwoCell.nonempty_starLikeChart.",
+      "dependencies": [
+        "CL-003-STARLIKE"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-004-STARCELL/",
+        "coord/tasks/CL-004-STARCELL.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/MetricCone.lean",
+        "research/git_claude/shrinking/StarLike.lean",
+        "research/git_claude/shrinking/StarLikeChart.lean",
+        "research/git_claude/shrinking/ConePolar.lean",
+        "research/git_claude/shrinking/FlatCellStar.lean",
+        "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean"
+      ],
+      "candidate_sha": "53a228d4195c6f0b3c0727eb7ed0d5e011821ac5",
+      "base_sha": "46d27c8b33c3495a298b6f373330911aeea3f3cb",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "d0f4145536c566d6e0158aeeead936558f509cd04051c359c595e6093d44825b",
+        "source_sha256": {
+          "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+          "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+          "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+          "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+          "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+          "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean": "6cc7d04b987afa2be38277c90b6b0b46d563ce6c0b49384e9b2caa10c6840bab"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+          "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+          "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+          "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+          "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+          "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean": "2256112070101b60f0a7e95b2e07bca7628a3ece"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "4d4cc25cdccb3e9cecc361f4434f1fb8697e17ec",
+        "path": "coord/orchestrator/inbox/CL-004-STARCELL.json",
+        "inbox_blob": "dd0a2513c78686e2c94eb04696521b4679dab45e",
+        "receipt_key": "78a6e3676c1898ea2523a2e48eb78b557841da8a4988a61d718427f8faef677f"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {
@@ -447102,6 +447159,20 @@
       "job": "CX101-CLOSED-PACKAGE-review-947d275e55",
       "agent": "claude",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T07:28:02.250678+00:00",
+      "kind": "task_registered",
+      "task": "CL-004-STARCELL"
+    },
+    {
+      "at": "2026-10-18T07:28:02.251545+00:00",
+      "kind": "git_intake",
+      "receipt": "78a6e3676c1898ea2523a2e48eb78b557841da8a4988a61d718427f8faef677f",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-004-STARCELL",
+      "reason": null
     }
   ],
   "milestones": [
@@ -447348,7 +447419,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T07:27:49.925120+00:00",
+  "updated_at": "2026-10-18T07:28:02.251735+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -447515,6 +447586,37 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "78a6e3676c1898ea2523a2e48eb78b557841da8a4988a61d718427f8faef677f": {
+      "at": "2026-10-18T07:28:02.251529+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "4d4cc25cdccb3e9cecc361f4434f1fb8697e17ec",
+      "path": "coord/orchestrator/inbox/CL-004-STARCELL.json",
+      "inbox_blob": "dd0a2513c78686e2c94eb04696521b4679dab45e",
+      "task_id": "CL-004-STARCELL",
+      "status": "SUBMITTED",
+      "candidate_sha": "53a228d4195c6f0b3c0727eb7ed0d5e011821ac5",
+      "base_sha": "46d27c8b33c3495a298b6f373330911aeea3f3cb",
+      "contract_sha256": "d0f4145536c566d6e0158aeeead936558f509cd04051c359c595e6093d44825b",
+      "source_sha256": {
+        "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+        "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+        "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+        "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+        "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+        "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean": "6cc7d04b987afa2be38277c90b6b0b46d563ce6c0b49384e9b2caa10c6840bab"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+        "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+        "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+        "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+        "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+        "coord/milestones/CL-004-STARCELL/20261018T072640Z/AllOwned.lean": "2256112070101b60f0a7e95b2e07bca7628a3ece"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {

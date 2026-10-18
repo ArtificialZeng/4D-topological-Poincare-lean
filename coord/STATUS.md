@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:27:50.154423+00:00
+Updated: 2026-10-18T07:28:03.252958+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -36,6 +36,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX101-CLOSED-PACKAGE | codex | SUBMITTED | Byte-identical repack removes only protected ignore metadata; exact new-SHA reciprocal delta review required |
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-004-STARCELL | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 1. Milestones: 9.
 
