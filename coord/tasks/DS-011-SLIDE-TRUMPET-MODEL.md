@@ -337,3 +337,17 @@ Receipt `DS-011-RAMP9/20261018T170439Z` (31 declarations, standard three axioms)
 Now only **strict monotonicity** remains for `∃ f : ℝ ≃o ℝ`: case analysis with the four branch
 formulas (`pl_of_le_mm`, `pl_of_mem_Icc₁`, `pl_of_mem_Icc₂`, `pl_of_e_le`) and the positive slopes
 `mm < bb`, `bb < e`.
+
+## Ramp COMPLETE (round 54): `∃ f : ℝ ≃o ℝ`
+
+Receipt `DS-011-RAMP-FINAL/20261018T170623Z` (33 declarations, standard three axioms):
+
+* `pl_strictMono` — the 10-case analysis with the piece bounds `hB_le`, `hB_gt`, `hC_ge`, `hC_gt`,
+  `hC_le` (no rewrites that destroy the `pl` terms; `linarith` with the bounds);
+* `pl_surjective` — identity outside plus the IVT;
+* **`exists_ramp`**: `∃ f : ℝ ≃o ℝ`, identity on `(-∞, mm]` and `[e, ∞)`, and `f dd = bb`
+  (via `StrictMono.orderIsoOfSurjective`).
+
+So the reparametrisation used by the one-step chart extension is compiled.  DS-011's compiled
+inventory: slide 22 + trumpet 20 + transplant 3 + RayChart 29 + ramp 33 = **107 declarations**.
+Next: the `extend_one` assembly (slide + transplant + both charts' agreement on the overlap).
