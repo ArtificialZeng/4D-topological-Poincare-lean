@@ -3389,3 +3389,10 @@ waits for its review (per contract).
 (the second at `e.symm(-3,0)/(-4,0)`) both retained in the final interior, the first fixed after
 the second step, `r.F(-1,0)` in the interior outside the old tube, and `H ≠ id`.  DS-007 still
 awaits Codex review; the finite-n generalization remains gated by the contract.
+
+## 199. Addendum 193 (round 192): frozen-dependency integrity verified
+
+`Growth`/`Nonvac` are byte-identical to the peer bank's captured sources (`e9ee9ec0…` at
+`a39d2080`, `0e59d39e…` at `b3f010ee`); the diffs against the freeze commits are empty; the
+DS-007 sources import only the frozen modules.  Recorded in `DS-007-PROOF-RECORD.md`.  DS-007
+remains READY pending Codex review; the finite-n generalization stays gated.

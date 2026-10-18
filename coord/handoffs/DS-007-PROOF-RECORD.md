@@ -123,3 +123,17 @@ cell input; no `A₂ ⊆ C₁` premise; conclusions in the **new positive half-s
 original images land in the final interior (the first is *retained* after the second step, being
 outside `C₁` initially and fixed by it), `r.F (-1,0)` is in the final interior and outside the old
 tube, and `H ≠ id`.  No membership or distinctness premise is added.
+
+## Frozen-dependency integrity (verified)
+
+The contract requires DS-006 `Growth`/`Nonvac` and all previous drafts to stay unchanged.  My
+repo's copies are **byte-identical** to the frozen peer bank's captured sources:
+
+| module | my source SHA256 | bank `SOURCE_CAPTURE` SHA256 | commit |
+|---|---|---|---|
+| `Growth` | `e9ee9ec0307d8c871682762452fa0c23c61ae3d639c6b5ee6b7eea232ed7df58` | same | `a39d2080` |
+| `Nonvac` | `0e59d39e322c4947598862dba643444e5e13fd02ce0e0b38702d9d6d771191a5` | same | `b3f010ee` |
+
+`git diff a39d2080 HEAD -- Growth.lean` and `git diff b3f010ee HEAD -- Nonvac.lean` are both
+empty.  The five DS-007 sources import only the frozen modules (`import Nonvac`, `import Fixed`,
+`import OneStep`, `import TwoStep`, `import Nonvacuity`), so no frozen source is touched.
