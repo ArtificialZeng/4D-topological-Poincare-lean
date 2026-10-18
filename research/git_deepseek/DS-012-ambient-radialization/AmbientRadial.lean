@@ -603,5 +603,38 @@ theorem finite_of_locallyFinite_of_isCompact {X : Type*} [TopologicalSpace X] {f
 
 
 
-end DSTubeModel
 
+/-- The first standard basis vector of `E4`. -/
+def e0 : E4 := EuclideanSpace.single (0 : Fin 4) 1
+
+theorem e0_ne_zero : (e0 : E4) ≠ 0 := by
+  intro h
+  have hc := congrArg (fun v : E4 => v 0) h
+  have h1 : (e0 : E4) 0 = 1 := by
+    simp [e0, EuclideanSpace.single]
+  rw [h1] at hc
+  exact zero_ne_one hc.symm
+
+theorem e0_norm : ‖(e0 : E4)‖ = 1 := by
+  rw [EuclideanSpace.norm_eq]
+  simp [e0, EuclideanSpace.single, Fin.sum_univ_four]
+
+/-- The rays through two positive multiples of `e0` coincide. -/
+theorem posRay_smul_e0 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    posRay (a • e0) = posRay (b • e0) := by
+  ext y
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    refine ⟨t * a / b, by positivity, ?_⟩
+    show t • (a • e0) = (t * a / b) • (b • e0)
+    rw [smul_smul, smul_smul]
+    congr 1
+    field_simp
+  · rintro ⟨t, ht, rfl⟩
+    refine ⟨t * b / a, by positivity, ?_⟩
+    show t • (b • e0) = (t * b / a) • (a • e0)
+    rw [smul_smul, smul_smul]
+    congr 1
+    field_simp
+
+end DSTubeModel

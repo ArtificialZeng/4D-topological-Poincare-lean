@@ -171,3 +171,14 @@ This avoids the `Subtype.isCompact_iff` heartbeat blow-up.  Two mechanical detai
 `mem_nhds_iff.mp hO`'s component order (`⟨t, t ⊆ s, IsOpen t, x ∈ t⟩`) and the subtype-literal
 `⟨x, by simpa using hxP⟩` elaborating without ambiguity.  Compiled state re-verified at 26
 declarations (receipt `DS-012-ENGINE-REG/20261018T174041Z`); no `sorry` committed.
+
+### Calibration lemmas (round 79)
+
+Compiled (receipt `DS-012-CAL0/20261018T174415Z`, 33 declarations): `e0 := EuclideanSpace.single 0 1`,
+`e0_ne_zero`, `e0_norm` (`‖e0‖ = 1` via `EuclideanSpace.norm_eq` + `Fin.sum_univ_four`), and
+**`posRay_smul_e0`**: the rays through two positive multiples of `e0` coincide (the collinearity
+input for the "H cannot be the identity" demonstration).
+
+The `Fin 2` calibration itself is still in progress: the subtype literal with the conditional
+coefficient `(if i = 0 then 3 else 1) / 32 • e0` needs its nonvanishing proof restructured
+(`smul_eq_zero` + `split_ifs`); no `sorry` is committed.
