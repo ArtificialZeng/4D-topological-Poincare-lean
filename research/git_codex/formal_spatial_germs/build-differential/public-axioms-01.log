@@ -1,0 +1,86 @@
+@LashofFormalSpatialGerms.ambientDifferential : {E : Type u_1} →
+  {P : Type u_2} →
+    {M : Type u_3} →
+      {Q : Type u_4} →
+        [inst : TopologicalSpace E] →
+          [inst_1 : AddCommGroup E] →
+            [inst_2 : IsTopologicalAddGroup E] →
+              [inst_3 : TopologicalSpace P] →
+                [inst_4 : TopologicalSpace M] →
+                  [inst_5 : TopologicalSpace Q] →
+                    [inst_6 : ChartedSpace E M] →
+                      [inst_7 : ChartedSpace E Q] →
+                        (U : TopologicalSpace.Opens M) →
+                          [T2Space (P × ↥U)] →
+                            [ParacompactSpace (P × ↥U)] →
+                              (g : LashofHandleContract.RegularFamily P (↥U) Q) →
+                                (LashofFormalSpatialGerms.FamilyBundle P M U).BundleMapRepresentative
+                                  PunctureSmoothing.tangentMicrobundle g.eval
+@LashofFormalSpatialGerms.regularDifferential : {E : Type u_1} →
+  {P : Type u_2} →
+    {M : Type u_3} →
+      {Q : Type u_4} →
+        [inst : TopologicalSpace E] →
+          [inst_1 : AddCommGroup E] →
+            [inst_2 : IsTopologicalAddGroup E] →
+              [inst_3 : TopologicalSpace P] →
+                [inst_4 : TopologicalSpace M] →
+                  [inst_5 : TopologicalSpace Q] →
+                    [inst_6 : ChartedSpace E M] →
+                      [inst_7 : ChartedSpace E Q] →
+                        [CompactSpace P] →
+                          [T2Space P] →
+                            [TopologicalSpace.MetrizableSpace M] →
+                              {X : Set M} →
+                                LashofRegularGerms.Germ P M Q X → LashofFormalSpatialGerms.FormalGerm P M Q X
+@LashofFormalSpatialGerms.regularDifferential_reparam : ∀ {E : Type u_1} {P : Type u_2} {M : Type u_3} {Q : Type u_4}
+  [inst : TopologicalSpace E] [inst_1 : AddCommGroup E] [inst_2 : IsTopologicalAddGroup E] [inst_3 : TopologicalSpace P]
+  [inst_4 : TopologicalSpace M] [inst_5 : TopologicalSpace Q] [inst_6 : ChartedSpace E M] [inst_7 : ChartedSpace E Q]
+  [inst_8 : CompactSpace P] [inst_9 : T2Space P] [inst_10 : TopologicalSpace.MetrizableSpace M] {P' : Type u_5}
+  [inst_11 : TopologicalSpace P'] [inst_12 : CompactSpace P'] [inst_13 : T2Space P'] {X : Set M}
+  (f : LashofRegularGerms.Germ P M Q X) (a : C(P', P)),
+  LashofFormalSpatialGerms.regularDifferential (LashofRegularGerms.reparam f a) =
+    LashofFormalSpatialGerms.reparam (LashofFormalSpatialGerms.regularDifferential f) a
+@LashofFormalGermSSet.differential : {E : Type u_1} →
+  [inst : TopologicalSpace E] →
+    [inst_1 : AddCommGroup E] →
+      [inst_2 : IsTopologicalAddGroup E] →
+        (M : Type u_2) →
+          (Q : Type u_3) →
+            [inst_3 : TopologicalSpace M] →
+              [inst_4 : TopologicalSpace Q] →
+                [TopologicalSpace.MetrizableSpace M] →
+                  [inst_6 : ChartedSpace E M] →
+                    [inst_7 : ChartedSpace E Q] →
+                      (X : Set M) → LashofRegularGermSSet.regular M Q X ⟶ LashofFormalGermSSet.formal M Q X
+@LashofFormalGermSSet.differential_restriction : ∀ {E : Type u_1} [inst : TopologicalSpace E] [inst_1 : AddCommGroup E]
+  [inst_2 : IsTopologicalAddGroup E] {M : Type u_2} {Q : Type u_3} [inst_3 : TopologicalSpace M]
+  [inst_4 : TopologicalSpace Q] [inst_5 : TopologicalSpace.MetrizableSpace M] [inst_6 : ChartedSpace E M]
+  [inst_7 : ChartedSpace E Q] {X K : Set M} (hXK : X ⊆ K),
+  CategoryTheory.CategoryStruct.comp (LashofRegularGermSSet.restriction hXK) (LashofFormalGermSSet.differential M Q X) =
+    CategoryTheory.CategoryStruct.comp (LashofFormalGermSSet.differential M Q K) (LashofFormalGermSSet.restriction hXK)
+'LashofFormalSpatialGerms.internalDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalDomain_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.internalPoint_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.ambientDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.ambientDifferential_second_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.ambientDifferential_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferentialRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_restrictRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_reparam_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalSpatialGerms.regularDifferential_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalGermSSet.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalGermSSet.differential_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalGermSSet.differential_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'originalInclusionGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
