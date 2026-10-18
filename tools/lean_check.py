@@ -21,7 +21,7 @@ else:
  paths=[str(old/'stable435/formal/.lake/build/lib/lean'),str(old/'stable435/differential-geometry/.lake/build/lib/lean')]
  paths += [str(p/'.lake/build/lib/lean') for p in sorted((old/'stable435/formal/.lake/packages').iterdir()) if p.is_dir()]
  dependency_scope='Pinned original canonical/native caches; each new mathematical input still needs source/provenance review.'
-env=os.environ.copy();env.pop('LEAN_SYSROOT',None);env.pop('LEAN_SRC_PATH',None);env['LEAN_PATH']=':'.join([str(obj),*paths])
+env=os.environ.copy();env.pop('LEAN_SYSROOT',None);env.pop('LEAN_SRC_PATH',None);env['LEAN_PATH']=':'.join([str(obj),str(Path(cfg['lean']).parent.parent/'lib/lean'),*paths])
 tool=cfg['lean'];version=subprocess.check_output([tool,'--version'],text=True,env=env).strip();assert 'version 4.35.0,' in version,version
 sources=[];runs=[];mods=[]
 for rel in a.sources:
