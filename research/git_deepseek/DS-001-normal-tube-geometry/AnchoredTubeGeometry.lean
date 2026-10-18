@@ -2408,6 +2408,15 @@ theorem RegularRayChart.collar_subset_ambientExtendList_tube (r : RegularRayChar
       (hfix H (by simp))
       (ih (fun K hK => hfix K (List.mem_cons_of_mem H hK)))
 
+/-- The bent-ray form of the conditional producer: the model bent ray with the universal
+corridor yields a tube-chart family (non-vacuity of the producer beyond the straight ray). -/
+theorem modelBentProduce (k : ℕ) [NeZero k] :
+    ∃ F : RayTubeChartFamily (ℝ × EuclideanSpace ℝ (Fin k)) k Unit,
+      ∀ i, (F.chart i).T ⊆ (univ : Set (ℝ × EuclideanSpace ℝ (Fin k))) :=
+  produce_rayTubeChartFamily (fun _ t => (modelBentRayChart k).ray t) (fun _ => univ)
+    (locallyFinite_of_finite _) (fun i j hij => absurd rfl hij)
+    (modelBentRayStraighteningExists k)
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

@@ -89,6 +89,11 @@ body; the anchoring constrains the discs, it does not change the consumer.
 anchored and its center lies in the tube and in the interior of the derived disc — a concrete
 non-vacuity check of the family-to-anchored bridge.
 
+**Bent-ray producer non-vacuity compiled.**  `modelBentProduce`: the conditional producer
+instantiates at the model's **genuinely bent** ray with the universal corridor, yielding a tube
+family — non-vacuity beyond the straight ray (the `modelBentRayStraighteningExists` witness plus
+the producer instantiation).
+
 **Iterated-stage assembly tool compiled.**  `RegularRayChart.ambientExtendList` (finite lists of
 ambient homeomorphisms), `ambientExtend_ambientExtend_tube` (the iterated tube is the double
 image) and `collar_subset_ambientExtendList_tube`: a collar fixed pointwise by **every**
