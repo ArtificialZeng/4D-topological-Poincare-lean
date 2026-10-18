@@ -3801,3 +3801,10 @@ noted as historical.  Documentation consistency only.
 `DS-007-COUNTABLE-PIPELINE/20261018T150822Z`): the general assembly followed by the p.309 consumer.
 DS-008 proposal extended to seven files; seven-file scope verification: **29 owned declarations**,
 receipt `DS-008-SCOPE3/20261018T150832Z`, standard three axioms.  No claim.
+
+## 251. Addendum 245 (round 245): estate counts made precise
+
+`DS-001-FINAL-ESTATE.md` now states the DS-007 directory precisely: **39 total** = 8 accepted
+(Fixed/OneStep/TwoStep/Nonvacuity/TwoTarget) + 29 in the DS-008 proposed scope (seven files,
+including the two pipelines, receipt `DS-008-SCOPE3/20261018T150832Z`) + 2 unassigned (`Refined`,
+a development witness not part of the accepted or proposed scope).  No claim.
