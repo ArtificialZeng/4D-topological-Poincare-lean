@@ -1,0 +1,11 @@
+# Actual construction and credit
+
+For a small move p->q with dist(q,p)<r, define phi(x)=max(0,r-dist(x,p)), v=r^(-1)*(q-p), u(x)=phi(x)*v. The scalar phi is 1-Lipschitz, hence u is Lipschitz with constant norm(v)<1. The accepted `DifferentialGeometry.Topology.Engulfing.smallPerturbationHomeomorph` constructs the actual homeomorphism x->x+u(x), with genuine inverse. It maps p to q and fixes the complement of ball(p,r). No global smooth or PL structure is used.
+
+The proof of `exists_move_in_open` adapts the open-orbit/closed-complement reasoning of the original DifferentialGeometry AmbientPointMove. The reachable set contains p and is open; its relative complement is open using local inverses. Preconnectedness then gives all of U. The PL assertions of that original proof are not imported or claimed. The local generator above is implemented independently using the accepted small-perturbation API. This is attributed adaptation, not a claim to author the original orbit argument.
+
+The actual univBall map transports the complement of its finite protected preimage to ball(o,r) minus F. Its injectivity makes that preimage finite. Actual rank(E4)=4>1 supplies path connectedness of the finite complement. The original p,q are inside a strictly smaller concentric radius r<R. Applying the open-set move there fixes all of F; its moved closure is a closed subset of compact closedBall(o,r), hence compact and strictly inside the ORIGINAL open ball(o,R).
+
+For the finite configuration, the n+1 step first moves the tail while protecting F union {a0}. The induction hypothesis applies because injectivity and cross-freshness make the endpoints avoid that extra protected point. It then moves a0 to b0 while protecting F and every already reached b_tail. Composition preserves all original requested images. Its moved closure is contained in the union of the two compact moved closures; the union remains inside the original ball. No current-image containment is smuggled into the inputs.
+
+Reference credit: DifferentialGeometry SmallPerturbation, AmbientPointMove (read-only adapted orbit argument), and Mathlib normed-space, inverse-function, connectedness and ball-homeomorphism APIs. Exact paths/hashes are recorded in the formal source/main ledger and SOURCE_READS. The planned but unimported CompactSupportExtension is a later manifold-chart consumer only.

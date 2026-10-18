@@ -1,0 +1,27 @@
+<stdin>:6:7: error(lean.unknownIdentifier): Unknown constant `LipschitzWith.dist_const`
+<stdin>:7:7: error(lean.unknownIdentifier): Unknown identifier `lipschitzWith_dist_right`
+<stdin>:8:7: error: Invalid field notation: Function `Function.const_sub` does not have a usable parameter of type `Function` for which to substitute `LipschitzWith`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+<stdin>:9:7: error(lean.unknownIdentifier): Unknown constant `LipschitzWith.div_const`
+<stdin>:10:7: error: Invalid field notation: Function `Function.smul_const` does not have a usable parameter of type `Function` for which to substitute `LipschitzWith`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+<stdin>:11:7: error(lean.unknownIdentifier): Unknown constant `LipschitzWith.const_smul`
+LipschitzWith.const_max.{u} {α : Type u} [PseudoEMetricSpace α] {f : α → ℝ} {Kf : NNReal} (hf : LipschitzWith Kf f)
+  (a : ℝ) : LipschitzWith Kf fun x => max a (f x)
+Module.finrank_eq_rank.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M]
+  [StrongRankCondition R] [Module.Finite R M] : ↑(Module.finrank R M) = Module.rank R M
+OpenPartialHomeomorph.isOpenEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (h : e.source = Set.univ) : Topology.IsOpenEmbedding ↑e
+OpenPartialHomeomorph.image_source_eq_target.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) : ↑e '' e.source = e.target
+Set.Finite.preimage.{u, v} {α : Type u} {β : Type v} {f : α → β} {s : Set β} (I : Set.InjOn f (f ⁻¹' s))
+  (h : s.Finite) : (f ⁻¹' s).Finite
+IsPreconnected.image.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  (H : IsPreconnected s) (f : α → β) (hf : ContinuousOn f s) : IsPreconnected (f '' s)
+closure_union.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} : closure (s ∪ t) = closure s ∪ closure t
+Fin.cases.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} (zero : motive 0) (succ : (i : Fin n) → motive i.succ)
+  (i : Fin (n + 1)) : motive i
+Function.Injective.comp.{u_1, u_2, u_3} {α : Sort u_1} {β : Sort u_2} {γ : Sort u_3} {g : β → γ} {f : α → β}
+  (hg : Function.Injective g) (hf : Function.Injective f) : Function.Injective (g ∘ f)
