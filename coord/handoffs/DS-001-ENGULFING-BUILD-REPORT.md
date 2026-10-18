@@ -63,3 +63,37 @@ Either (a) build the missing Mathlib parts once, with provenance, into a new cac
 new pinned environment (a dedicated build task), or (b) pursue the geometric producer without
 the engulfing route.  The DS-001 formal layer does not depend on this: it remains
 author-checked at 326 declarations with the geometric gap isolated as `RayStraighteningExists`.
+
+## Second attempt (same round): import resolution, `public import`, and a repaired mistake
+
+1. **Closure recomputation with `public import`.** The pinned Mathlib sources use
+   `public import`/`private import` lines, which my first closure parser missed.  Recomputing
+   with `^(?:public |private )?import` gives a **1831-module** Mathlib closure for the engulfing
+   chain, with still only **5 missing** modules:
+   `Mathlib.Analysis.Convex.TotallyBounded`, `Mathlib.Analysis.Convex.Caratheodory`,
+   `Mathlib.Analysis.Convex.Radon`, `Mathlib.Analysis.LocallyConvex.AbsConvex`,
+   `Mathlib.Topology.Semicontinuity.Michael`.  Building `TotallyBounded` and `Caratheodory`
+   into my own objects dir **succeeds** (source-compatible with the pinned toolchain when the
+   Mathlib build path is first in `LEAN_PATH`).
+2. **Lean's import resolution stops at the first `LEAN_PATH` entry** in this setup: with the
+   Mathlib build path first, imports of the two newly built oleans (in my objects dir) fail;
+   with the objects dir first, imports of ordinary Mathlib oleans fail.  There is no single
+   ordering that both finds the pinned oleans and the newly built ones, short of merging the
+   directories or using the package's own `lake` environment.
+3. **A mistake and its repair.** I tried `lake env lean` inside the **read-only reference
+   Mathlib package**.  Lake began materializing network dependencies (`plausible`,
+   `LeanSearchClient`, …) into `…/mathlib/.lake/packages` and `…/mathlib/.lake/config`.  I
+   stopped immediately, verified that the pinned cache `…/mathlib/.lake/build` (Oct 16) and the
+   parent `formal/.lake/packages` (Oct 16) were untouched, and **removed exactly the two
+   directories lake had created** (`.lake/config`, `.lake/packages`), restoring the package to
+   its prior state (`.lake` now contains only the pinned `build`).  No reference source file was
+   modified.  This is recorded here for transparency; the DS-001 source tree was not affected.
+
+## Refined conclusion
+
+The engulfing input remains **environment-blocked**: the missing 5 Mathlib modules are
+individually buildable, but the pinned environment's path layout does not let one mix pinned and
+newly built oleans without either merging the caches (a new pinned environment) or using `lake`
+(which fetches the network and writes into the read-only reference).  A dedicated, offline
+environment-with-provenance task would be required.  The DS-001 formal layer is unaffected (326
+declarations, `protected_chart_extension` compiled against the interface).
