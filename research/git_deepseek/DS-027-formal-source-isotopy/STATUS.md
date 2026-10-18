@@ -85,8 +85,9 @@ The elaboration obstacle is **resolved**: the field proof uses the `intro`-style
 * time-zero: **DONE** — `UniformlyAgree F ((Gdef …).reparam atZero)` is proved (receipt
   `DS-027-ZEROAGREE`, 2 declarations) together with
   `Lmap_parameterTotal_atZero : Lmap (parameterTotal atZero z) = z`, which is the key identity.
-  The germ equality follows from `germ_eq_iff`; the packet's orientation is the same statement
-  (symmetry of `UniformlyAgree`);
+  The germ equality `germ ((Gdef …).reparam atZero) = germ F` is **also DONE** (receipt
+  `DS-027-GERM0`) via `germ_eq_iff` and the symmetry of `UniformlyAgree`.  The packet's
+  orientation is the same statement;
 * relative: `UniformlyAgree (restrictRepresentative hAX (Gdef …))
   ((restrictRepresentative hAX F).reparam forgetTime)` on the single spatial `U ⊓ O`, with the
   `totalInclusion` witness;
