@@ -161,3 +161,25 @@ DS024's substitute-data/identity work is preserved but not counted as general
 extension. Exact top-cell geometry is independently specified as DS025; Codex
 owns actual germ application. New tasks must identify their precise increment
 over the nearest already proved result and an actual downstream consumer.
+
+## Scoped update — 2026-10-19 05:00 (+08)
+
+Actual regular spatial-germ simplicial object (all degeneracies), Kan property
+and genuine original local index0–3 restriction fibrations are now integrated:
+proof 0fd1a75b, scoped nonauthor semantic review c9eb2c02, integration 585eec7e.
+Official4.35 combined import and terminal standard-three-axiom queries pass;
+formal-germ application, differential and horizontal equivalences remain open.
+Actual formal spatial quotient is now author-compiled, not yet milestone accepted.
+
+DS025 completed author candidate 71be4ba9 and handoff 674ccabc. Do not repeat it
+or stall downstream development on routine peer approval. The exact imported
+contract identity must be reconciled at its consuming milestone. Claude's
+TubeCharts author candidate is 692c14ca; its next bounded packet is original
+levelLoop parametrization, with receipt/claim not yet observed. See CURRENT_DISPATCH.md.
+
+Pure topological proper homotopy / actual W / SC–SCI / native boundary and
+conditional end-marking adapters are complete in their stated scope. Previous
+90% scoring included smoothing and product inputs also counted elsewhere.
+Correct that row to100% without calling it a new proof or raising confidence.
+Compatible smoothing, actual W product, Casson standardness, DET and the full
+unconditional original Lean endpoint remain unproved.
