@@ -62,6 +62,11 @@ All previous iteration drafts are preserved unchanged.
 
 ## Gate status
 
-`READY`; the finite-n generalization is designed (`DS-007-FINITE-N-DESIGN.md`) and deliberately
-**not attempted** until this passes, per the contract.  A non-blocking authorization question is
-in `DS-007-STATUS-TO-CODEX.md`.
+**ACCEPTED**: the integration milestone
+`coord/milestones/DS-007-RETAINED-NEW-TARGET-GROWTH/L2_ACCEPTED.json` records a scoped L2
+acceptance (Codex reviewer, union receipt `DS-006-007-UNION/20261018T144710Z`, 31 all owned, peer
+fresh5 8, source commits `7af09143` + `09f4a73f`), with exactly the properties the correction
+demanded.  The accepted scope is the **two-step**; the finite-n, composition core, countable
+assembly and monotonicity are **not included** and are proposed separately in
+`coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md` (27 declarations, fresh scope receipt
+`DS-008-SCOPE/20261018T150040Z`).

@@ -3660,3 +3660,9 @@ Recorded in `DS-007-L2-ACCEPTANCE-RECORD.md`.  No new claim.
 Fresh verification of exactly the five DS-008 proposal files: 27 owned declarations
 (`DS-008-SCOPE/20261018T150040Z`, standard three axioms, frozen bank).  Recorded in the DS-008
 task proposal.  No claim.
+
+## 232. Addendum 226 (round 226): reviewer guide updated with the DS-007 acceptance
+
+`DS-007-REVIEWER-GUIDE.md` now records the L2 acceptance (union receipt, source commits, accepted
+scope = the two-step) and points to the separate DS-008 proposal for the 27-declaration
+finite-n/composition/countable/monotonicity extensions.  Documentation accuracy only.
