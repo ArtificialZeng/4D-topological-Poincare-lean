@@ -1680,4 +1680,293 @@ theorem mem_tubeChart_source {x : Real.Angle × ℂ} (hx : ‖x.2‖ < wtR) : x 
       rw [sin_nonpos_iff_toReal_nonpos (by rw [hσ]; linarith [hs.2]), hσ]
       linarith [hs.2]
 
+/-! ### The image lies in the standard level tube -/
+
+theorem dist_le_of_norm {q y : Real.Angle × ℂ} {r : ℝ} (h1 : ‖q.1 - y.1‖ ≤ r) (h2 : ‖q.2 - y.2‖ ≤ r) :
+    dist q y ≤ r := by
+  rw [Prod.dist_eq, dist_eq_norm, dist_eq_norm]
+  exact max_le h1 h2
+
+theorem norm_coe_sub_coe' {a b : ℝ} (h : |a - b| ≤ π) : ‖(a : Real.Angle) - (b : Real.Angle)‖ = |a - b| := by
+  rw [← Real.Angle.coe_sub, norm_angle_coe h]
+
+theorem mem_levelTube_of {q y : Real.Angle × ℂ} (hy : y ∈ levelLoop) (h : dist q y ≤ 1 / 64) :
+    q ∈ levelTube (1 / 64) :=
+  mem_iUnion₂.2 ⟨y, hy, mem_closedBall.2 h⟩
+
+theorem norm_wtr_frame_le (α : ℝ) (cj : Bool) {ζ : ℂ} (hζ : ‖ζ‖ ≤ 2) :
+    ‖(wtr : ℂ) * frameMap α cj ζ‖ ≤ 1 / 128 := by
+  rw [norm_mul, Complex.norm_real, norm_frameMap, Real.norm_eq_abs, abs_of_pos (by norm_num [wtr])]
+  unfold wtr; linarith
+
+theorem WI_eq_smul (θ : ℝ) : WI θ = (1 - kapS θ) • liq + kapS θ • lq := by
+  unfold WI; simp only [Complex.real_smul]; push_cast; ring
+
+theorem WIII_eq_smul (θ : ℝ) : WIII θ = (1 - kapS θ) • (-liq) + kapS θ • (-lq) := by
+  unfold WIII; rw [WI_eq_smul]; simp only [smul_neg]; ring
+
+theorem norm_coe_sub_two_pi (θ : ℝ) : ‖(θ : Real.Angle) - ((θ - 2 * π : ℝ) : Real.Angle)‖ = 0 := by
+  rw [← Real.Angle.coe_sub, show θ - (θ - 2 * π) = 2 * π by ring, Real.Angle.coe_two_pi, norm_zero]
+
+theorem arc_mem_levelTube (W : ℝ → ℂ) (A : ℝ → ℝ) (cj : Bool) (wB wA : ℂ)
+    (hconn : ∀ θ, lpt (3 / 8) (W θ) ∈ levelLoop)
+    (hB : ∀ θ, -(1 / 8) ≤ θ → θ ≤ 3 / 8 → lpt θ wB ∈ levelLoop)
+    (hR : ∀ θ, 3 / 8 ≤ θ → θ ≤ π → lpt θ wA ∈ levelLoop)
+    (hL : ∀ θ, -π ≤ θ → θ ≤ -(3 / 8) → lpt θ wA ∈ levelLoop)
+    (hA : ∀ θ, -(3 / 8) ≤ θ → θ ≤ 1 / 8 → lpt θ wA ∈ levelLoop)
+    (hWB : ∀ θ, θ ≤ 3 / 8 - 1 / 128 → W θ = wB) (hWA : ∀ θ, 3 / 8 + 1 / 128 ≤ θ → W θ = wA)
+    {θ : ℝ} {ζ : ℂ} (h1 : θB ≤ θ) (h2 : θ ≤ 2 * π + θA) (hζ : ‖ζ‖ ≤ 2) :
+    arcMap W A cj θ ζ ∈ levelTube (1 / 64) := by
+  have hp := pi_gt'
+  have hfr := norm_wtr_frame_le (A θ) cj hζ
+  have hw : ∀ w : ℂ, W θ = w → ‖(arcMap W A cj θ ζ).2 - w‖ ≤ 1 / 64 := by
+    intro w hw
+    show ‖W θ + (wtr : ℂ) * frameMap (A θ) cj ζ - w‖ ≤ 1 / 64
+    rw [hw, add_sub_cancel_left]; linarith
+  rcases le_or_gt θ (3 / 8 - 1 / 128) with ha | ha
+  · refine mem_levelTube_of (hB θ (by unfold θB at h1; linarith) (by linarith)) (dist_le_of_norm ?_ (hw _ (hWB θ ha)))
+    show ‖(θ : Real.Angle) - (θ : Real.Angle)‖ ≤ 1 / 64
+    rw [sub_self, norm_zero]; norm_num
+  rcases lt_or_ge θ (3 / 8 + 1 / 128) with hb | hb
+  · refine mem_levelTube_of (hconn θ) (dist_le_of_norm ?_ (hw _ rfl))
+    show ‖(θ : Real.Angle) - ((3 / 8 : ℝ) : Real.Angle)‖ ≤ 1 / 64
+    rw [norm_coe_sub_coe' (by rw [abs_le]; constructor <;> linarith)]
+    rw [abs_le]; constructor <;> linarith
+  rcases le_or_gt θ π with hc | hc
+  · refine mem_levelTube_of (hR θ (by linarith) hc) (dist_le_of_norm ?_ (hw _ (hWA θ hb)))
+    show ‖(θ : Real.Angle) - (θ : Real.Angle)‖ ≤ 1 / 64
+    rw [sub_self, norm_zero]; norm_num
+  rcases le_or_gt θ (2 * π - 3 / 8) with hd | hd
+  · refine mem_levelTube_of (hL (θ - 2 * π) (by linarith) (by linarith)) (dist_le_of_norm ?_ (hw _ (hWA θ hb)))
+    show ‖(θ : Real.Angle) - ((θ - 2 * π : ℝ) : Real.Angle)‖ ≤ 1 / 64
+    rw [norm_coe_sub_two_pi]; norm_num
+  · refine mem_levelTube_of (hA (θ - 2 * π) (by linarith) (by unfold θA at h2; linarith))
+      (dist_le_of_norm ?_ (hw _ (hWA θ hb)))
+    show ‖(θ : Real.Angle) - ((θ - 2 * π : ℝ) : Real.Angle)‖ ≤ 1 / 64
+    rw [norm_coe_sub_two_pi]; norm_num
+
+theorem arcI_mem_levelTube {θ : ℝ} {ζ : ℂ} (h1 : θB ≤ θ) (h2 : θ ≤ 2 * π + θA) (hζ : ‖ζ‖ ≤ 2) :
+    arcMap WI AI false θ ζ ∈ levelTube (1 / 64) :=
+  arc_mem_levelTube WI AI false liq lq
+    (fun θ => by
+      have h : lpt (3 / 8) (WI θ) ∈ lConn liq lq :=
+        ⟨kapS θ, ⟨clamp01_nonneg _, clamp01_le_one _⟩, by rw [WI_eq_smul]⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ liq ∈ lHookBLeg liq := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ lq ∈ lStrandR lq := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or])
+    (fun θ h1 h2 => by
+      have h : lpt θ lq ∈ lStrandL lq := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ lq ∈ lHookALeg lq := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h => WI_of_le h) (fun θ h => WI_of_ge h) h1 h2 hζ
+
+theorem arcIII_mem_levelTube {θ : ℝ} {ζ : ℂ} (h1 : θB ≤ θ) (h2 : θ ≤ 2 * π + θA) (hζ : ‖ζ‖ ≤ 2) :
+    arcMap WIII AIII true θ ζ ∈ levelTube (1 / 64) :=
+  arc_mem_levelTube WIII AIII true (-liq) (-lq)
+    (fun θ => by
+      have h : lpt (3 / 8) (WIII θ) ∈ lConn (-liq) (-lq) :=
+        ⟨kapS θ, ⟨clamp01_nonneg _, clamp01_le_one _⟩, by rw [WIII_eq_smul]⟩
+      simp only [levelLoop, mem_union, h, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ (-liq) ∈ lHookBLeg (-liq) := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ (-lq) ∈ lStrandR (-lq) := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ (-lq) ∈ lStrandL (-lq) := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h1 h2 => by
+      have h : lpt θ (-lq) ∈ lHookALeg (-lq) := ⟨θ, ⟨h1, h2⟩, rfl⟩
+      simp only [levelLoop, mem_union, h, true_or, or_true])
+    (fun θ h => by unfold WIII; rw [WI_of_le h]) (fun θ h => by unfold WIII; rw [WI_of_ge h]) h1 h2 hζ
+
+theorem hook_bounds {φ : ℝ} {ζ : ℂ} (hφ : |φ| ≤ π / 2) (hζ : ‖ζ‖ ≤ 2) :
+    0 ≤ wtε * ((1 / 4 + wtr * ζ.re) * Real.cos φ) ∧ wtε * ((1 / 4 + wtr * ζ.re) * Real.cos φ) ≤ 1 / 64 ∧
+      ‖(((1 / 4 + wtr * ζ.re) * Real.sin φ : ℝ) : ℂ) - (((1 / 4) * Real.sin φ : ℝ) : ℂ)‖ ≤ 1 / 128 := by
+  have hp := pi_gt'
+  have hre := abs_le.1 ((Complex.abs_re_le_norm ζ).trans hζ)
+  have hc0 : 0 ≤ Real.cos φ := Real.cos_nonneg_of_mem_Icc ⟨by linarith [(abs_le.1 hφ).1], (abs_le.1 hφ).2⟩
+  have hc1 := Real.cos_le_one φ
+  have hs := Real.abs_sin_le_one φ
+  have hd0 : 0 < 1 / 4 + wtr * ζ.re := by unfold wtr; linarith [hre.1]
+  have hd1 : 1 / 4 + wtr * ζ.re ≤ 1 / 2 := by unfold wtr; linarith [hre.2]
+  refine ⟨mul_nonneg (by norm_num [wtε]) (mul_nonneg hd0.le hc0), ?_, ?_⟩
+  · have : (1 / 4 + wtr * ζ.re) * Real.cos φ ≤ 1 / 2 := by nlinarith
+    unfold wtε; linarith
+  · rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
+      show (1 / 4 + wtr * ζ.re) * Real.sin φ - 1 / 4 * Real.sin φ = wtr * ζ.re * Real.sin φ by ring,
+      abs_mul, abs_mul, abs_of_pos (by norm_num [wtr] : (0 : ℝ) < wtr)]
+    have hre' : |ζ.re| ≤ 2 := abs_le.2 hre
+    calc wtr * |ζ.re| * |Real.sin φ| ≤ wtr * 2 * 1 := by
+          apply mul_le_mul (mul_le_mul_of_nonneg_left hre' (by norm_num [wtr])) hs (abs_nonneg _)
+          norm_num [wtr]
+      _ = 1 / 128 := by norm_num [wtr]
+
+theorem norm_wtr_im_I {ζ : ℂ} (hζ : ‖ζ‖ ≤ 2) : ‖((wtr * ζ.im : ℝ) : ℂ) * Complex.I‖ ≤ 1 / 128 := by
+  rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_mul,
+    abs_of_pos (by norm_num [wtr] : (0 : ℝ) < wtr)]
+  have := (Complex.abs_im_le_norm ζ).trans hζ
+  unfold wtr; linarith
+
+theorem hookA_mem_levelTube {x : Real.Angle × ℂ} {s : ℝ} (hx : x.1 = (s : Real.Angle)) (h1 : sW1 ≤ s)
+    (h2 : s ≤ sW2) (hζ : ‖x.2‖ ≤ 2) : pHA.toFun' x ∈ levelTube (1 / 64) := by
+  have hp := pi_gt'
+  have hκ := κH_pos
+  have hsc : s - cA ∈ Icc (-(LH / 2)) (LH / 2) := by
+    rw [sW2_eq] at h2; unfold cA at *; constructor <;> linarith
+  rw [pHA_apply hx (by rw [LH_eq] at hsc; linarith [hsc.1]) (by rw [LH_eq] at hsc; linarith [hsc.2])]
+  have hφ : |φA s| ≤ π / 2 := by
+    unfold φA
+    rw [abs_mul, abs_neg, abs_of_pos hκ]
+    calc κH * |s - cA| ≤ κH * (LH / 2) := mul_le_mul_of_nonneg_left (abs_le.2 hsc) hκ.le
+      _ = π / 2 := by rw [mul_div_assoc', κH_mul_LH]
+  obtain ⟨hb0, hb1, hbw⟩ := hook_bounds hφ hζ
+  have hbar : lpt (1 / 8) (((1 / 4) * Real.sin (φA s) : ℝ) : ℂ) ∈ levelLoop := by
+    have hs := Real.abs_sin_le_one (φA s)
+    rw [abs_le] at hs
+    have h : lpt (1 / 8) (((1 / 4) * Real.sin (φA s) : ℝ) : ℂ) ∈ lHookABar :=
+      ⟨(1 / 4) * Real.sin (φA s), ⟨by linarith [hs.1], by linarith [hs.2]⟩, rfl⟩
+    simp only [levelLoop, mem_union, h, true_or, or_true]
+  refine mem_levelTube_of hbar (dist_le_of_norm ?_ ?_)
+  · show ‖(θA : Real.Angle) + ((wtε * ((1 / 4 + wtr * x.2.re) * Real.cos (φA s)) : ℝ) : Real.Angle) -
+      ((1 / 8 : ℝ) : Real.Angle)‖ ≤ 1 / 64
+    rw [← Real.Angle.coe_add, norm_coe_sub_coe' (by rw [abs_le]; unfold θA; constructor <;> linarith)]
+    rw [abs_le]; unfold θA; constructor <;> linarith
+  · show ‖(((1 / 4 + wtr * x.2.re) * Real.sin (φA s) : ℝ) : ℂ) + ((wtr * x.2.im : ℝ) : ℂ) * Complex.I -
+      (((1 / 4) * Real.sin (φA s) : ℝ) : ℂ)‖ ≤ 1 / 64
+    rw [add_sub_right_comm]
+    calc _ ≤ ‖(((1 / 4 + wtr * x.2.re) * Real.sin (φA s) : ℝ) : ℂ) - (((1 / 4) * Real.sin (φA s) : ℝ) : ℂ)‖ +
+          ‖((wtr * x.2.im : ℝ) : ℂ) * Complex.I‖ := norm_add_le _ _
+      _ ≤ 1 / 128 + 1 / 128 := add_le_add hbw (norm_wtr_im_I hζ)
+      _ = 1 / 64 := by norm_num
+
+theorem hookB_mem_levelTube {x : Real.Angle × ℂ} {s : ℝ} (hx : x.1 = (s : Real.Angle)) (h1 : sW3 ≤ s)
+    (h2 : s ≤ sW4 + 2 * π) (hζ : ‖x.2‖ ≤ 2) : pHB.toFun' x ∈ levelTube (1 / 64) := by
+  have hp := pi_gt'
+  have hκ := κH_pos
+  have hsc : s - cB ∈ Icc (-(LH / 2)) (LH / 2) := by
+    rw [sW4_eq] at h2; unfold cB at *; constructor <;> linarith
+  rw [pHB_apply hx (by rw [LH_eq] at hsc; linarith [hsc.1]) (by rw [LH_eq] at hsc; linarith [hsc.2])]
+  have hφ : |φB s| ≤ π / 2 := by
+    unfold φB
+    rw [abs_mul, abs_of_pos hκ]
+    calc κH * |s - cB| ≤ κH * (LH / 2) := mul_le_mul_of_nonneg_left (abs_le.2 hsc) hκ.le
+      _ = π / 2 := by rw [mul_div_assoc', κH_mul_LH]
+  obtain ⟨hb0, hb1, hbw⟩ := hook_bounds hφ hζ
+  have hbar : lpt (-(1 / 8)) ((((1 / 4) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I) ∈ levelLoop := by
+    have hs := Real.abs_sin_le_one (φB s)
+    rw [abs_le] at hs
+    have h : lpt (-(1 / 8)) ((((1 / 4) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I) ∈ lHookBBar :=
+      ⟨(1 / 4) * Real.sin (φB s), ⟨by linarith [hs.1], by linarith [hs.2]⟩, rfl⟩
+    simp only [levelLoop, mem_union, h, true_or, or_true]
+  refine mem_levelTube_of hbar (dist_le_of_norm ?_ ?_)
+  · show ‖(θB : Real.Angle) + ((-wtε * ((1 / 4 + wtr * x.2.re) * Real.cos (φB s)) : ℝ) : Real.Angle) -
+      ((-(1 / 8) : ℝ) : Real.Angle)‖ ≤ 1 / 64
+    rw [← Real.Angle.coe_add, norm_coe_sub_coe' (by rw [abs_le]; unfold θB; constructor <;> linarith)]
+    rw [abs_le]; unfold θB; constructor <;> linarith
+  · show ‖(((1 / 4 + wtr * x.2.re) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I - ((wtr * x.2.im : ℝ) : ℂ) -
+      (((1 / 4) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I‖ ≤ 1 / 64
+    rw [show (((1 / 4 + wtr * x.2.re) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I - ((wtr * x.2.im : ℝ) : ℂ) -
+        (((1 / 4) * Real.sin (φB s) : ℝ) : ℂ) * Complex.I =
+        ((((1 / 4 + wtr * x.2.re) * Real.sin (φB s) : ℝ) : ℂ) - (((1 / 4) * Real.sin (φB s) : ℝ) : ℂ)) * Complex.I -
+          ((wtr * x.2.im : ℝ) : ℂ) by ring]
+    have him : ‖((wtr * x.2.im : ℝ) : ℂ)‖ ≤ 1 / 128 := by
+      have h := norm_wtr_im_I hζ
+      rwa [norm_mul, Complex.norm_I, mul_one] at h
+    calc _ ≤ ‖((((1 / 4 + wtr * x.2.re) * Real.sin (φB s) : ℝ) : ℂ) - (((1 / 4) * Real.sin (φB s) : ℝ) : ℂ)) *
+          Complex.I‖ + ‖((wtr * x.2.im : ℝ) : ℂ)‖ := _root_.norm_sub_le _ _
+      _ ≤ 1 / 128 + 1 / 128 := by
+          rw [norm_mul, Complex.norm_I, mul_one]; exact add_le_add hbw him
+      _ = 1 / 64 := by norm_num
+
+/-- **The image of the closed tube of radius 2 lies in the standard level tube `levelTube (1/64)`.** -/
+theorem tubeChart_mem_levelTube {x : Real.Angle × ℂ} (hζ : ‖x.2‖ ≤ 2) : tubeChart x ∈ levelTube (1 / 64) := by
+  have hp := pi_gt'
+  rw [tubeChart_apply]
+  set s := sOf x.1 with hsdef
+  have hs := sOf_mem x.1
+  rw [← hsdef] at hs
+  have hx1 : x.1 = (s : Real.Angle) := (coe_sOf x.1).symm
+  rcases le_or_gt s mI with h1 | h1
+  · rw [tubeF_Ia hx1 hs.1 h1, pIa_apply hx1 (by unfold cIa; linarith [hs.1, mI_sub_sW4])
+      (by unfold cIa; linarith [mI_sub_sW4])]
+    exact arcI_mem_levelTube (by rw [← ΘI_sW4]; unfold ΘI; linarith [hs.1])
+      (by unfold ΘI θA; unfold mI at h1; linarith) hζ
+  rcases lt_or_ge s sW1 with h2 | h2
+  · rw [tubeF_Ib hx1 h1 h2, pIb_apply hx1 (by unfold cIb; linarith [sW1_sub_mI]) (by unfold cIb; linarith [sW1_sub_mI])]
+    exact arcI_mem_levelTube (by rw [← ΘI_sW4]; unfold ΘI; linarith [hs.1, mI_sub_sW4])
+      (by rw [← ΘI_sW1]; unfold ΘI; linarith) hζ
+  rcases le_or_gt s sW2 with h3 | h3
+  · rw [tubeF_HA hx1 h2 h3]
+    exact hookA_mem_levelTube hx1 h2 h3 hζ
+  rcases le_or_gt s mIII with h4 | h4
+  · rw [tubeF_IIIa hx1 h3 h4, pIIIa_apply hx1 (by unfold cIIIa; linarith [mIII_sub_sW2])
+      (by unfold cIIIa; linarith [mIII_sub_sW2])]
+    exact arcIII_mem_levelTube (by rw [← ΘIII_sW3]; unfold ΘIII; linarith [sW3_sub_mIII, mIII_sub_sW2])
+      (by rw [← ΘIII_sW2]; unfold ΘIII; linarith) hζ
+  rcases lt_or_ge s sW3 with h5 | h5
+  · rw [tubeF_IIIb hx1 h4 h5, pIIIb_apply hx1 (by unfold cIIIb; linarith [sW3_sub_mIII])
+      (by unfold cIIIb; linarith [sW3_sub_mIII])]
+    exact arcIII_mem_levelTube (by rw [← ΘIII_sW3]; unfold ΘIII; linarith)
+      (by rw [← ΘIII_sW2]; unfold ΘIII; linarith [mIII_sub_sW2]) hζ
+  · rw [tubeF_HB hx1 h5 hs.2]
+    exact hookB_mem_levelTube hx1 h5 hs.2 hζ
+
+/-! ### The plane slice -/
+
+theorem locθ₀_eq : locθ₀ = (mI : Real.Angle) := rfl
+
+/-- **On the plane slice `θ = locθ₀` the chart is `ζ ↦ lq + r ζ`.** -/
+theorem tubeChart_locθ₀ (ζ : ℂ) : tubeChart (locθ₀, ζ) = (locθ₀, lq + (wtr : ℂ) * ζ) := by
+  have hp := pi_gt'
+  have hx : ((locθ₀, ζ) : Real.Angle × ℂ).1 = (mI : Real.Angle) := rfl
+  rw [tubeChart_apply, tubeF_Ia hx (by linarith [mI_sub_sW4]) le_rfl,
+    pIa_apply hx (by unfold cIa; linarith [mI_sub_sW4]) (by unfold cIa; linarith [mI_sub_sW4]), ΘI_mI]
+  unfold arcMap
+  rw [WI_of_ge (by unfold mI; linarith), AI_of_ge (by unfold mI; linarith), frameMap_zero_false]
+  rfl
+
+/-- **A chart point on the plane slice near `lq` comes from the plane slice.** -/
+theorem fst_eq_locθ₀_of_tubeChart {x : Real.Angle × ℂ} (hx : x ∈ tubeChart.source)
+    (h1 : (tubeChart x).1 = locθ₀) (h2 : ‖(tubeChart x).2 - lq‖ ≤ 1 / 64) : x.1 = locθ₀ := by
+  have hp := pi_gt'
+  set q := tubeChart x with hqdef
+  have hxq : x = tubeG q := (tubeChart.left_inv hx).symm
+  have hre := re_im_le h2
+  simp only [lq, Complex.ofReal_re, Complex.ofReal_im] at hre
+  rw [abs_le, abs_le] at hre
+  have hq1 : q.1 = (mI : Real.Angle) := h1
+  have hA : ¬inRegA q := by
+    rintro ⟨h, -⟩
+    rw [hq1, toReal_coe_sub_coe (by unfold mI θA; linarith) (by unfold mI θA; linarith)] at h
+    unfold mI θA at h; linarith [h.2]
+  have hB : ¬inRegB q := by
+    rintro ⟨h, -⟩
+    rw [hq1, toReal_coe_sub_coe (by unfold mI θB; linarith) (by unfold mI θB; linarith)] at h
+    unfold mI θB at h; linarith [h.2]
+  have hpos : 0 < q.2.re + q.2.im := by linarith [hre.1.1, hre.2.1]
+  have hsel : selIa q := by
+    right
+    rw [hq1, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by unfold mI; linarith, by unfold mI; linarith⟩]
+    exact ⟨by unfold mI; linarith, le_rfl⟩
+  rw [hxq, tubeG_Ia hA hB hpos hsel]
+  show (pIa.c + ((pIa.tOf q : ℝ) : Real.Angle)) = locθ₀
+  have ht : pIa.tOf q = mI - cIa := by
+    show (q.1 - (ΘI cIa : Real.Angle)).toReal / 4 = mI - cIa
+    have hm : mI = π - 1 / 4 := rfl
+    have hs4 : sW4 = 3 * π / 4 - 111 / 512 := rfl
+    rw [hq1, toReal_coe_sub_coe (by unfold ΘI cIa; linarith) (by unfold ΘI cIa; linarith)]
+    unfold ΘI mI; ring
+  rw [ht]
+  show ((cIa : ℝ) : Real.Angle) + ((mI - cIa : ℝ) : Real.Angle) = locθ₀
+  rw [← Real.Angle.coe_add, add_sub_cancel]
+  rfl
+
 end Poincare4D.BingShrinking.Whitehead
