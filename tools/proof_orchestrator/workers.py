@@ -60,6 +60,24 @@ def _settings(agent, config):
     return result
 
 
+def worker_environment(agent, config):
+    """Identical sanitized environment for login probes and actual workers.
+
+    Explicit per-worker proxy values also work when launchd has no shell
+    environment. No credentials or account settings are written.
+    """
+    settings = _settings(agent, config)
+    values, _ = _safe_env(settings.get("env"))
+    if agent == "claude" and settings.get("require_explicit_proxy"):
+        for key in ("HTTP_PROXY", "HTTPS_PROXY"):
+            proxy = settings.get("env", {}).get(key)
+            if not isinstance(proxy, str) or not proxy.startswith("http://127.0.0.1:"):
+                raise ValueError("Claude requires its configured local HTTP/HTTPS proxy")
+            values[key.lower()] = proxy
+        values["ALL_PROXY"] = values["all_proxy"] = ""
+    return values
+
+
 def codex_git_profile_args(worktree, trusted_common_dir, expected_branch):
     """Invocation-only least-privilege Git profile; no configuration is written.
 
@@ -225,6 +243,7 @@ def _classify(record):
         return "success"
     text = text.lower()
     checks = (
+        ("billing_required", r"extra usage|enable.{0,30}(?:api billing|pay.as.you.go)|switch.{0,30}(?:api billing|api credits)|payment required"),
         ("quota_exhausted", r"rate.?limit|usage limit|quota|credit balance|insufficient credits|limit reached|out of credits"),
         ("authentication_required", r"not logged in|log.?in required|authentication|unauthorized|invalid api.?key|please (?:log|sign) in"),
         ("model_unavailable", r"model.{0,100}(?:not available|unavailable|not found|not supported|does not exist|access)|unsupported model"),
@@ -249,7 +268,7 @@ def capability_probe(agent, config):
               "model_probe_required": True, "reason": "cli_not_found"}
     if not binary:
         return result
-    env, _ = _safe_env(settings.get("env"))
+    env = worker_environment(agent, config)
     timeout = min(20.0, max(0.1, float(settings.get("probe_timeout_seconds", 8))))
     try:
         help_record = _execute([binary, "--help"], None, timeout, env, limit=65536)
@@ -349,6 +368,7 @@ def build_command(agent, config, prompt_path, output_path, mode="proof"):
             raise ValueError("Read-only modes do not allow write tools")
     tools = "Read,Glob,Grep,Bash" + (",Edit,Write" if mode == "proof" else "")
     command = [binary, "-p", "--model", model, "--permission-mode", "dontAsk",
+            "--safe-mode", "--no-session-persistence",
             "--output-format", "json", "--no-chrome", "--strict-mcp-config",
             "--mcp-config", '{"mcpServers":{}}', "--tools", tools,
             "--allowedTools", ",".join(rules), "--disallowedTools",

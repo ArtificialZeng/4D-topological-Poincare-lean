@@ -22,6 +22,19 @@ def record(stdout="", stderr="", code=0):
 
 
 class CapabilityTests(unittest.TestCase):
+    def test_explicit_proxy_matches_clean_launchd_environment(self):
+        cfg={"agents":{"claude":{"require_explicit_proxy":True,"env":{
+            "HTTP_PROXY":"http://127.0.0.1:7897","HTTPS_PROXY":"http://127.0.0.1:7897"}}}}
+        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY":"secret", "ANTHROPIC_AUTH_TOKEN":"secret",
+                "ANTHROPIC_BASE_URL":"https://wrong.invalid", "https_proxy":"http://wrong.invalid",
+                "ALL_PROXY":"socks://wrong.invalid"}, clear=True):
+            env=workers.worker_environment("claude",cfg)
+        self.assertFalse(any(k in env for k in ("ANTHROPIC_API_KEY","ANTHROPIC_AUTH_TOKEN","ANTHROPIC_BASE_URL")))
+        self.assertEqual(env["HTTP_PROXY"],env["http_proxy"])
+        self.assertEqual(env["HTTPS_PROXY"],env["https_proxy"])
+        self.assertEqual(env["ALL_PROXY"],"")
+        with self.assertRaises(ValueError):
+            workers.worker_environment("claude",{"require_explicit_proxy":True})
     @mock.patch.object(workers.shutil, "which", return_value="/local/codex")
     @mock.patch.object(workers, "_execute")
     def test_codex_subscription_does_not_prove_model_or_quota(self, execute, _which):
@@ -133,6 +146,8 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--permission-mode") + 1], "dontAsk")
         self.assertEqual(cmd[cmd.index("--model") + 1], "fable")
         self.assertIn("--no-chrome", cmd)
+        self.assertIn("--safe-mode",cmd)
+        self.assertIn("--no-session-persistence",cmd)
         self.assertFalse(set(cmd) & workers._FORBIDDEN_FLAGS)
         rules = cmd[cmd.index("--allowedTools") + 1]
         self.assertIn("Edit(//", rules)
@@ -229,6 +244,9 @@ class ProcessTests(unittest.TestCase):
         self.assertTrue(not status or status.startswith("Z"), status)
 
     def test_nonzero_and_structured_error_never_fake_success(self):
+        self.assertEqual(self.run_python(
+            'print(\'{"type":"result","is_error":true,"result":"Enable extra usage to continue"}\')'
+        )["classification"], "billing_required")
         self.assertEqual(self.run_python("import sys;sys.exit(2)")["classification"], "cli_error")
         self.assertEqual(self.run_python(
             'print(\'{"type":"result","is_error":true,"result":"usage limit reached"}\')'
