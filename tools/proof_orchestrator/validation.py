@@ -235,6 +235,43 @@ def _control_store(repo, config=None):
     return requested
 
 
+def _source_plan(repo, sha, task_id, sources):
+    """Deterministic output layout; only byte-identical, task-local audit collisions."""
+    _require(isinstance(task_id, str) and TASK_RE.fullmatch(task_id), "Unsafe task id")
+    groups, plan = {}, []
+    for index, source in enumerate(sources):
+        name = _relative(source.get("path"))
+        module = Path(name).stem
+        _require(name.endswith(".lean"), "Non-Lean source in output plan")
+        _require(MODULE_RE.fullmatch(module) and module not in ("Init", "Lean", "Std", "Lake"),
+                 "Unsafe/reserved flat source module")
+        body = _blob(repo, sha, name)
+        _require(source == {"path": name, "module": module, "sha256": _digest(body)},
+                 "Source inventory differs from exact candidate blob")
+        group = groups.setdefault(module, [])
+        if group:
+            prefix = "coord/milestones/" + task_id + "/"
+            _require(name.startswith(prefix) and group[0]["source"].startswith(prefix)
+                     and body == _blob(repo, sha, group[0]["source"]),
+                     "Duplicate module is not a byte-identical same-task milestone audit")
+        row = {"source": name, "module": module,
+               "object": (("duplicate-objects/%04d/" % index) if group else "objects/") + module + ".olean",
+               "log": (("compile-%04d-" % index) if group else "") + module + ".txt"}
+        group.append(row); plan.append(row)
+    _require(len({r["source"] for r in plan}) == len(plan), "Duplicate source paths")
+    for group in groups.values():
+        if len(group) > 1:
+            for row in group:
+                row["zero_audit"] = "zero-owned-%04d" % plan.index(row)
+    return plan
+
+
+def _compile_command(tool, worktree, run, row):
+    p = worktree / row["source"]
+    return [str(tool), "-DautoImplicit=false", "-DmaxHeartbeats=8000000",
+            "--root=" + str(p.parent), str(p), "-o", str(run / row["object"])]
+
+
 def _anchored_receipt(repo, supplied):
     _require(isinstance(supplied, dict), "validation must be a gate receipt dictionary")
     path = Path(supplied.get("receipt_path", ""))
@@ -295,9 +332,27 @@ def _anchored_receipt(repo, supplied):
              "All-owned module coverage mismatch")
     _require(artifacts_by_name["AllOwned.lean"].read_text() == _audit_source(axioms["modules"]),
              "All-owned reader differs from the trusted complete native audit")
+    plan = _source_plan(repo, candidate, receipt.get("task"), sources)
+    _require(receipt.get("source_plan", plan) == plan, "Source output plan mismatch")
+    zero_rows = [row for row in plan if "zero_audit" in row]
+    expected_zero = [dict(row, command=[receipt["tool"], "--stdin"], exit_code=0) for row in zero_rows]
+    _require(receipt.get("zero_owned_audits", []) == expected_zero
+             and all(type(z.get("exit_code")) is int for z in receipt.get("zero_owned_audits", [])),
+             "Missing per-copy zero-owned audits")
+    for row in zero_rows:
+        reader_name, log_name = row["zero_audit"] + ".lean", row["zero_audit"] + ".txt"
+        _require(reader_name in artifacts_by_name and log_name in artifacts_by_name,
+                 "Missing isolated zero-owned evidence")
+        _require(artifacts_by_name[reader_name].read_text() == _audit_source([row["module"]]),
+                 "Zero-owned reader is not the complete native audit")
+        decls, zero_loaded = _parse_audit(artifacts_by_name[log_name].read_text(), [row["module"]], allow_empty=True)
+        _require(not decls and [p for m, p in zero_loaded if m == row["module"]] == [str(path.parent / row["object"])],
+                 "Audit copy owns declarations or loaded a fallback")
     runs = kernel.get("runs", [])
     _require(isinstance(runs, list) and len(runs) == len(sources), "Missing whole-source compile runs")
-    for source, compile_run in zip(sources, runs):
+    for source, row, compile_run in zip(sources, plan, runs):
+        _require(compile_run.get("command") == _compile_command(receipt["tool"], worktree, path.parent, row)
+                 and compile_run.get("log") == row["log"], "Source compile command/log mismatch")
         _require(compile_run.get("module") == source.get("module")
                  and type(compile_run.get("exit_code")) is int
                  and compile_run.get("exit_code") == 0, "Incomplete successful source compile evidence")
@@ -307,11 +362,13 @@ def _anchored_receipt(repo, supplied):
         _require(_digest(compile_log) == compile_run.get("diagnostics_sha256"), "Compile-log hash mismatch")
         _require(not re.search(rb"sorryAx|declaration uses ['\"]sorry|error:", compile_log),
                  "Rejected source compile diagnostic")
-        obj_name = "objects/" + source["module"] + ".olean"
+        obj_name = row["object"]
         _require(obj_name in artifacts_by_name, "Missing fresh owned object evidence")
-        expected = str(path.parent / obj_name)
-        _require([p for m, p in loaded if m == source["module"]] == [expected],
+        primary = next(r for r in plan if r["module"] == source["module"])
+        _require([p for m, p in loaded if m == source["module"]] == [str(path.parent / primary["object"])],
                  "Receipt loaded a fallback target object")
+    _require(not any(_under(Path(p), path.parent / "duplicate-objects") for _, p in loaded),
+             "Duplicate audit prefix entered the mathematical loader")
     for source in sources:
         path_name = _relative(source.get("path"))
         _require(_digest(_blob(repo, receipt["candidate_sha"], path_name)) == source.get("sha256"),
@@ -403,7 +460,7 @@ def _record(run, receipt):
     return dict(receipt, receipt_path=str(path), receipt_sha256=_digest(payload))
 
 
-def _parse_audit(log, modules):
+def _parse_audit(log, modules, allow_empty=False):
     _require(isinstance(modules, list) and bool(modules) and len(set(modules)) == len(modules),
              "Missing/duplicate owned modules")
     declarations, loaded, seen, found_modules = [], [], set(), []
@@ -427,7 +484,7 @@ def _parse_audit(log, modules):
             declarations.append({"module": module, "name": name, "internal": internal == "true",
                                  "private": private == "true", "axioms": axioms})
     _require(found_modules == modules, "Native audit did not visit every owned module")
-    _require(bool(declarations), "Native audit returned no owned declarations")
+    _require(bool(declarations) or allow_empty, "Native audit returned no owned declarations")
     _require(not re.search(r"sorryAx|declaration uses ['\"]sorry|error:", log), "Rejected native diagnostic")
     return declarations, loaded
 
@@ -490,10 +547,9 @@ def run_lean_gate(repo, sha, task, config):
             _relative(name)
             _require(name.endswith(".lean") and not _protected(name) and _in_scope(name, scopes), "Invalid gate source scope")
             module = Path(name).stem
-            _require(MODULE_RE.fullmatch(module) and module not in modules
-                     and module not in ("Init", "Lean", "Std", "Lake"), "Unsafe/duplicate/reserved flat source module")
-            modules.append(module)
             sources.append({"path": name, "module": module, "sha256": _digest(_blob(repo, sha, name))})
+        plan = _source_plan(repo, sha, task_id, sources)
+        modules = list(dict.fromkeys(s["module"] for s in sources))
         _require({p for p in changed if p.endswith(".lean")}.issubset(set(source_names)),
                  "Changed Lean source omitted from gate")
         trusted_config_path = repo / "coord/LOCAL_ENVIRONMENT.json"
@@ -507,7 +563,7 @@ def run_lean_gate(repo, sha, task, config):
         run, worktree = _isolated(repo, sha, config, task_id, deadline=deadline)
         objects = run / "objects"
         objects.mkdir(exist_ok=False)
-        receipt.update(task=task_id, owner=owner, base_sha=base, sources=sources,
+        receipt.update(task=task_id, owner=owner, base_sha=base, sources=sources, source_plan=plan,
                        source_sha256={s["path"]: s["sha256"] for s in sources},
                        worktree=str(worktree), objects=str(objects), outputs_isolated=True,
                        source_compiled_from_candidate_worktree=True, changed_paths=changed,
@@ -551,21 +607,35 @@ def run_lean_gate(repo, sha, task, config):
         receipt["tool_version"] = version.stdout.strip()
         runs = []
         receipt["kernel"] = {"status": "FAIL", "exit_code": None, "runs": runs}
-        for source in sources:
+        receipt["zero_owned_audits"] = []
+        for source, row in zip(sources, plan):
             p = worktree / source["path"]
             _require(not p.is_symlink() and _digest(p.read_bytes()) == source["sha256"], "Candidate worktree source mismatch")
-            command = [str(tool), "-DautoImplicit=false", "-DmaxHeartbeats=8000000",
-                       "--root=" + str(p.parent), str(p), "-o", str(objects / (source["module"] + ".olean"))]
+            (run / row["object"]).parent.mkdir(parents=True, exist_ok=True)
+            command = _compile_command(tool, worktree, run, row)
             proc = subprocess.run(command, cwd=p.parent, env=env, capture_output=True,
                                   text=True, timeout=_remaining(deadline))
             log = proc.stdout + proc.stderr
-            log_name = source["module"] + ".txt"
+            log_name = row["log"]
             (run / log_name).write_text(log)
             runs.append({"module": source["module"], "command": command, "exit_code": proc.returncode,
                          "log": log_name, "diagnostics_sha256": _digest(log.encode())})
             _require(proc.returncode == 0 and not re.search(r"sorryAx|declaration uses ['\"]sorry|error:", log),
                      "Lean compilation failed: " + source["path"])
             _require(_digest(p.read_bytes()) == source["sha256"], "Source changed during compilation")
+            if "zero_audit" in row:
+                audit = _audit_source([row["module"]])
+                (run / (row["zero_audit"] + ".lean")).write_text(audit)
+                isolated_env = dict(env, LEAN_PATH=str((run / row["object"]).parent) + os.pathsep + env["LEAN_PATH"])
+                zero = subprocess.run([str(tool), "--stdin"], input=audit, cwd=worktree, env=isolated_env,
+                                      capture_output=True, text=True, timeout=_remaining(deadline))
+                log = zero.stdout + zero.stderr
+                (run / (row["zero_audit"] + ".txt")).write_text(log)
+                _require(zero.returncode == 0, "Isolated native zero-owned audit failed")
+                decls, zero_loaded = _parse_audit(log, [row["module"]], allow_empty=True)
+                _require(not decls and [p for m, p in zero_loaded if m == row["module"]] == [str(run / row["object"])],
+                         "Duplicate audit owns declarations or loaded a fallback")
+                receipt["zero_owned_audits"].append(dict(row, command=[str(tool), "--stdin"], exit_code=zero.returncode))
         receipt["kernel"].update(status="PASS", exit_code=0)
         audit = _audit_source(modules)
         (run / "AllOwned.lean").write_text(audit)
@@ -581,6 +651,8 @@ def run_lean_gate(repo, sha, task, config):
         receipt["axioms"] = {"status": "PASS", "exit_code": 0, "all_owned": True,
                              "safety_checked": True, "allowed_axioms": sorted(ALLOWED_AXIOMS),
                              "modules": modules, "count": len(declarations), "declarations": declarations}
+        _require(not any(_under(Path(p), run / "duplicate-objects") for _, p in loaded),
+                 "Duplicate audit prefix entered the mathematical loader")
         receipt["actual_loader"] = loaded
         _require(all(_digest((worktree / s["path"]).read_bytes()) == s["sha256"] for s in sources), "Source drift during audit")
         _require(trusted_config_path.read_bytes() == trusted_config_bytes and _digest(tool.read_bytes()) == receipt["tool_sha256"], "Trusted compiler/config changed")
@@ -604,6 +676,10 @@ def run_lean_gate(repo, sha, task, config):
         if objects.is_dir():
             artifacts += [{"path": "objects/" + p.name, "sha256": _digest(p.read_bytes())}
                           for p in sorted(objects.iterdir()) if p.is_file() and not p.is_symlink()]
+        duplicates = run / "duplicate-objects"
+        if duplicates.is_dir():
+            artifacts += [{"path": str(p.relative_to(run)), "sha256": _digest(p.read_bytes())}
+                          for p in sorted(duplicates.rglob("*")) if p.is_file() and not p.is_symlink()]
         receipt["artifacts"] = artifacts
         receipt["worktree_retained"] = True
         return _record(run, receipt)
