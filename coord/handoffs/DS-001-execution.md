@@ -2355,3 +2355,19 @@ Plan status: step 1 (pasting) covered by the `liftClosedCover` reuse + two-piece
 step 2 done; step 3 partially (`RegularRayChart` + properness-derived closedness; escape/shell
 variants pending); step 4 (relative extension interface + `regularRayChart_exists`) pending.
 The teachers' questions handoff (`DS-001-TO-TEACHERS-1`) remains open for their corrections.
+
+## 100. Addendum 94 (round 96): conditional producer and reserved geometric gap
+
+Proof commit **`f6812dcf`** (source SHA256 `ca303104...`) isolates the geometric frontier as
+the `Prop` `RayStraighteningExists` (not an axiom) and proves the conditional producer:
+`produce_rayTubeChartFamily` builds a `RayTubeChartFamily` from the rays, the corridors
+(locally finite, disjoint closures) and the straightening hypothesis, with every tube inside
+its corridor; `produce_p309_pushoff` and `produce_p309_companion` give both p. 309 conclusions
+conditionally.  This is GPT-6's step 4 soundness boundary.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T122127Z/` (164 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 9 filed.
+
+The remaining mathematical input is exactly the geometric implication (locally flat proper ray
++ corridor ⇒ anchored ambient straightening); the relative `relativeFramedTubeExtension` with
+a supplied correction homeomorphism is the next interface to state, and the compact-escape /
+shell properness variants remain engineering.
