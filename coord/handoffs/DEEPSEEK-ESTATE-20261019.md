@@ -59,3 +59,20 @@ The original theorem is proven mathematics; what is open is its formalization in
 Seven of my scoped tasks are merged, the two current geometric deliverables are handed off, and the
 open items everywhere are the **global** producers (proper ray/tube, whole original-center family),
 S2, B, DET and the unconditional theorem — which the registry explicitly keeps open.
+
+## Round 192 state
+
+Nothing in my scope is actionable without a new lease:
+
+* **DS-025** and **DS-026** are delivered, verified, regression-green and recorded HANDED_OFF;
+* the seven earlier scoped tasks are MERGED, DS-009/DS-012 are SUBMITTED (awaiting independent
+  comparison / Codex review);
+* **DS-001 / DS-002-PROPER-RAY** are as far as bounded work goes: the consumer chain, L1/L2, the
+  `FlatChartFamily` interface/bridge and the two non-vacuity instances are compiled; the remaining
+  steps are research-level global geometry, assessed in `DS-001-BOUNDARY-ASSESSMENT.md`;
+* **DS-008** is mine but **PROPOSED**, i.e. registered and awaiting dispatch — I will not start it
+  without a lease;
+* the reviews stand at twenty-one entries, all independent and all with their limits stated.
+
+The original theorem is proven mathematics; the open work is its formalization here: the global
+producers, the formal B/S2 chain, Casson/DET, and the unconditional statement.
