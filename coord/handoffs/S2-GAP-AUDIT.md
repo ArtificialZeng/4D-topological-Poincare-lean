@@ -735,3 +735,35 @@ that the chain closes the final theorem, or that `M` is contractible, should be 
 8. Even S2 gives only a smoothing; the mainline still needs the bare proper product (Freedman §10/DET), which is OPEN.
 9. There is no formal edge from the research chain/push-off modules to the stable435 mainline; the final theorem is not within reach.
 10. Highest-value feasible next lemma: L5, the SAME-original-hole push-off composition; the final theorem still needs L7 (S2) and L8 (product).
+
+---
+
+## CORRECTION (round 113) — two errors in this audit
+
+**1. "The final theorem is not within reach" is WRONG as stated.**  The four-dimensional
+*topological* Poincaré theorem is **proven mathematics** (Freedman, J. Differential Geom. 17 (1982)).
+What is missing is **formalization work in this library**, not a mathematical obstruction.  The correct
+statement of the gaps is:
+
+* the S2/smoothing input (`ActualPunctureOpenImmersionInput`, or the direct noncompact smoothing
+  theorem) is **not yet formalized** here;
+* the bare proper product (`CappedCylinder U ≃ₜ P × I`, Freedman §10 / DET) is **not yet
+  formalized** here;
+* there is no import edge from the research modules to the stable435 mainline **yet**.
+
+These are engineering/formalization gaps of known mathematical content — not open problems.  The
+audit's verdict line ("the final theorem is not within reach of the current estate") must be read as
+"not yet formalized with the current library", never as "mathematically unreachable".  No conclusion
+about mathematical reachability should be drawn from the state of this library.
+
+**2. The L5 assembly duplicates Codex's already-compiled producer.**  Codex's
+`OriginalPunctureWholeHoles.exists_original_puncture_whole_holes_pushoff` (in
+`codex/research/git_codex/original_puncture_whole_holes/`) proves the SAME-original-hole push-off with
+**strictly weaker hypotheses**: it takes only `(p) [ContractibleSpace {p}ᶜ] (c) (hc) (hsep) (hLF)`
+and *derives* the chart `u`, the countability, the centre family `i ↦ c i 0`, its injectivity and local
+finiteness, and the normalization internally.  My L5 (`workers/SameHolePushoff.lean`) instead takes
+`u, hu, hu0, f, hf, hLF, hcent, R, hR` as inputs, so it is a weaker, redundant variant of the same
+theorem.  The duplicate is recorded here so the integrator does not double-count it; Codex's producer
+is the one to use, and my L5's only residual value is as an independent cross-check of the
+`DS-016/018/019/020 + WholeOriginalHolesPushOff` interfaces (which it does confirm, since it assembles
+the same six steps through the same compiled modules).
