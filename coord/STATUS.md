@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T11:13:41.713556+00:00
+Updated: 2026-10-18T11:14:50.683726+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -120,6 +120,7 @@ External reservation CX109-LF-RAYS: HANDED_OFF — Exact author and internal non
 External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: AWAITING_HANDOFF — Source-faithful Lashof derivative d from actual RegularFamily to genuine tangent formal representative/germ; comparison lifting must retain relative formal homotopy. No arbitrary formal/old-family compatibility claim; geometry_replacement author.
 External reservation CX110-CAP-FREE-BOUNDARY: AWAITING_HANDOFF — Actual corrected cap free boundary and original-solid-torus meridian filling; Freedman pp394–395,423–424. No boundary-radius invariance/Whitehead pattern assumed. supported_avoidance author; preserves core geometry open status.
 External reservation CX111-POINT-GERM-INVERSE: AWAITING_HANDOFF — Lashof p300 representative-level reverse point-germ identity: arbitrary actual F produces G and one common V, with both original F and selected dG source membership and exact fixed-base values; compactT2 parameters and compatible metric source. Not moving-base formal homotopy or full S2; geometry_replacement author.
+External reservation CX112-DIFFERENTIAL-NATURALITY: AWAITING_HANDOFF — Actual tangent formal representative parameter pullback and differential common-source naturality for simplicial faces/homotopies; no disc restriction homotopy equivalence or S2 claim; root author.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
