@@ -105,6 +105,15 @@ def of_comp (Ψ : RayChart γ I) (H : M ≃ₜ M) (hH : ∀ s ∈ I, H (γ s) = 
     rw [h1, Homeomorph.symm_apply_apply]
     exact Ψ.straight s h
 
+
+/-- Restrict a chart to a smaller parameter set. -/
+def restrict {I J : Set ℝ} (h : J ⊆ I) (Ψ : RayChart γ I) : RayChart γ J where
+  U := Ψ.U
+  isOpen := Ψ.isOpen
+  φ := Ψ.φ
+  mem s hs := Ψ.mem s (h hs)
+  straight s hs := Ψ.straight s (h hs)
+
 end RayChart
 
 end DSTubeModel

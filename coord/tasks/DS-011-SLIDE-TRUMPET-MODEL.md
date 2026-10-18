@@ -379,3 +379,19 @@ This is exactly how the transplant (`exists_transplant`) rebuilds the chart: the
 fixes the ray points outside its support, so the new chart on the smaller interval is `Ψ.of_comp H`.
 The remaining `extend_one` step is to combine this with the *ramp* reparametrisation to get the
 longer interval `Ico 0 dd`.
+
+## RayChart: restriction, and the `extend_one` boundary analysis (round 57)
+
+`restrict`: a chart on `I` restricts to a chart on any `J ⊆ I` (37 declarations, receipt
+`DS-011-RAYCHART6/20261018T170923Z`).
+
+**`extend_one` analysis** (why the plan uses the ramp rather than naive chart pasting): the two
+charts `Ψ` (on `[0, b)`) and `φ` (on `(c, d) ∩ [0, ∞)`) both straighten the ray, so their transition
+`T := Ψ.φ ∘ φ.φ.symm` **fixes the axis** on the overlap.  But `T` is only defined on the open overlap
+and can behave arbitrarily near its boundary, so extending `T` by the identity outside does **not**
+give a homeomorphism (continuity at `∂O` fails).  The plan's ramp construction avoids this: the
+reparametrisation is chosen *compactly supported and identity near the boundary of the support*
+(`exists_ramp`), and only then is it transplanted (`exists_transplant`, whose support is the compact
+`Ψ.pre (Icc a b × closedBall 0 r)` — compact by `isCompact_pre`).  `of_comp` then rebuilds the chart
+after the slide.  So `extend_one` = `exists_ramp` + `exists_slide` + `exists_transplant` + `of_comp`,
+with the interval bookkeeping (`dd < d`, `max c 0 < m`, `m < b`) still to be wired.
