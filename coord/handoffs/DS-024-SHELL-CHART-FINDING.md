@@ -43,3 +43,28 @@ StandardDisk n ≃ₜ RoundDisk n`).
 `‖x‖ ≤ δ` and `S ≤ ‖x‖`; the §5 shell needs the direction moving the annulus between the hole and the
 trace *into* `V`.  The natural witness is `h⁻¹` conjugated through the chart.  The lease should state
 the conjunction for `H` or `H⁻¹` explicitly.
+
+## The concrete chart recipe (verified types)
+
+```lean
+-- AllIndexDerivedPair.lean
+abbrev StandardDisk (n : ℕ) := Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))
+abbrev RoundDisk (n : ℕ) := closedBall (0 : EuclideanSpace ℝ (Fin n)) 1
+noncomputable def simplexRound (n : ℕ) : StandardDisk n ≃ₜ RoundDisk n
+theorem simplexRound_symm_boundary_iff (p : RoundDisk n) :
+    ((simplexRound n).symm p).val ∈ stdSimplexBoundary n ↔
+      p.val ∈ sphere (0 : EuclideanSpace ℝ (Fin n)) 1
+```
+
+So `RoundDisk 4` **is literally `closedBall 0 1`** in `E4`, and the §5 chart is obtained as:
+
+1. `H : (RoundDisk 4 × RoundDisk 0) ≃ₜ cell R s` from `exists_four_round_pair` (with the sphere ↔
+   `lowerTrace` correspondence);
+2. `e : RoundDisk 4 ≃ₜ cell R s := (Homeomorph.prodUnique (RoundDisk 4) (RoundDisk 0)).trans H`;
+3. the chart `c : OpenPartialHomeomorph E4 E` with `source = univ`, `toFun = e`,
+   `target = cell R s` (an open partial homeomorphism from a total homeomorphism onto its range);
+4. then `c '' closedBall 0 1 = c '' RoundDisk 4 = cell R s` (surjectivity of `e`) and
+   `c '' sphere 0 1 = lowerTrace K s` (the property from step 1).
+
+Every step uses an existing, proved declaration; no new geometry is needed for the chart, which
+confirms the §5 shell (`H` or `H⁻¹` conjugated through `c`) is the only new obligation.
