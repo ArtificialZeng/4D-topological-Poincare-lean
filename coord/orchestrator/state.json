@@ -872243,8 +872243,8 @@
     "CL-005-K0-2": {
       "id": "CL-005-K0-2",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "variable (N : Type u) [TopologicalSpace N] [ChartedSpace Euclidean4 N] [IsManifold 𝓘(ℝ, Euclidean4) ∞ N]\n/-- transition map `e' ∘ e⁻¹` has positive Jacobian determinant on its domain -/\ndef OrientationCompatible (e e' : OpenPartialHomeomorph N Euclidean4) : Prop :=\n  ∀ y ∈ (e.symm.trans e').source,\n    0 < LinearMap.det ((fderiv ℝ (⇑(e.symm.trans e')) y : Euclidean4 →L[ℝ] Euclidean4) : Euclidean4 →ₗ[ℝ] Euclidean4)\n\n/-- oriented atlas; Mathlib has no orientability notion for manifolds at the pinned version -/\nclass Orientable : Prop where\n  exists_atlas : ∃ A : Set (OpenPartialHomeomorph N Euclidean4),\n    (∀ e ∈ A, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Euclidean4) ∞ N) ∧ (∀ x : N, ∃ e ∈ A, x ∈ e.source) ∧\n    ∀ e ∈ A, ∀ e' ∈ A, OrientationCompatible N e e'\n\ndef doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=\n  {p | p.1 ∈ closedBall 0 1 ∧ p.2 ∈ closedBall 0 1 ∧ p.1 ≠ p.2 ∧ f p.1 = f p.2}\n\nstructure KinkyImmersion where\n  f : ℂ → N\n  smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f\n  immersionAt : ∀ x ∈ closedBall (0 : ℂ) 1, IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f x\n  injOn_sphere : InjOn f (sphere (0 : ℂ) 1)\n  doublePoints_finite : (doublePoints N f).Finite\n  doublePoints_interior : ∀ p ∈ doublePoints N f, p.1 ∈ ball (0 : ℂ) 1\n  noTriple : ∀ x ∈ closedBall (0 : ℂ) 1, ∀ y ∈ closedBall (0 : ℂ) 1, ∀ z ∈ closedBall (0 : ℂ) 1,\n    f x = f y → f x = f z → x = y ∨ x = z ∨ y = z\n  transverse : ∀ p ∈ doublePoints N f,\n    Function.Surjective ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.1).coprod (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.2))\n\ndef scaleToSource (n : ℕ) (x : closedBall (0 : ℂ) 1) : FiniteKinkCore.SourceDisk n    -- `outerRadius n • x`\n\n/-- K0, topological regular-neighbourhood form, up to a homeomorphism `ρ` of the source disk; the ambient\n`N` is Hausdorff and orientable (Freedman Thm 10.1, p. 438: \"an oriented 4-manifold\"). -/\ndef K0Statement [T2Space N] [Orientable N] : Prop :=\n  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool) (ρ : closedBall (0 : ℂ) 1 ≃ₜ closedBall (0 : ℂ) 1)\n    (H : FiniteKinkPlumbing.Space σ → N),\n    IsClosedEmbedding H ∧\n    (∀ x : closedBall (0 : ℂ) 1, H (FiniteKinkCore.coreDisk σ (scaleToSource n (ρ x))) = φ.f x) ∧\n    φ.f '' ball (0 : ℂ) 1 ⊆ interior (range H)\n",
       "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-K0 (0e2799ad; Codex PASS, kernel VERIFIED). Statement layer only (CL-005): the K0 normal-form bridge, split verbatim from CL-005-STATEMENTS-3 (426ae11e) after Codex's third review accepted the revised K0 hypotheses and oriented-atlas definition while objecting only to the framing of the tower target (H6-RAW-FRAMING-UNQUALIFIED), which stays in TowerConsumer.lean and is not resubmitted until a certified corrected model is agreed. Review history carried out: existential source-disk reparametrization ρ in the core agreement (model kink centres fixed at 4a ± 1); noTriple; [T2Space N] (doubled-origin ℝ⁴); [Orientable N] with the standard oriented-atlas class (non-orientable ℝ⁴/⟨g⟩ counterexample; Freedman Thm 10.1 p. 438 'an oriented 4-manifold'; Mathlib has no orientability notion at the pinned version). Freedman 1982 p. 377 ('exercise': a kinky handle is determined by its signed double points), p. 393 (towers specified by a labeled tree). K0Statement N: every kinky immersion (smooth immersion of a neighbourhood of the unit disk, finitely many transverse interior double points, no triple points, embedded boundary) into a Hausdorff orientable smooth 4-manifold has a closed neighbourhood which is a model kinky handle FiniteKinkPlumbing.Space σ carrying the rescaled, reparametrized model core to the immersion, with the open disk in the interior. Nonvacuity: CL-005-INSTANCE-2 and CL-005-KINKY-2. No geometric claim is proved. Intake note: the candidate commit also modifies research/git_claude/statements/TowerConsumer.lean (the K0 section was removed from it), so that file is declared as a source and is compiled by the gate; its remaining content (the H6 tower-target draft ModelTowerStandard/SixStageTarget/TowerIn/HandleThrough, with the module docstring pointing here) is explicitly NOT a claim or frozen target of this task — it is deferred pending a certified corrected model, per Codex's objection H6-RAW-FRAMING-UNQUALIFIED. This task's claims are exactly the K0Statement.lean declarations in theorem_statement.",
       "dependencies": [],
@@ -872263,7 +872263,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T11:24:28.050974+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Verification resource budget reached",
+          "at": "2026-10-18T11:24:34.849882+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "f165da63c9e231a6f8dd32369b927140ab0df070483ead88d167e14fe82600c0",
         "source_sha256": {
@@ -872284,13 +872297,27 @@
         "inbox_blob": "8b50966b6b869ff58f061fb01e018d4db8fd7b60",
         "receipt_key": "80686ffe32c07c86df48d3a80f74d3aaba9205f2250897b1aa34634758e126b0"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Verification resource budget reached",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact statements-only K0 specification. The intake contract hash and all three Lean source hashes match; inspected canonical model dependencies are unchanged from base and integration. The oriented maximal-atlas condition is substantive. Ordered-pair symmetry forces both double-point preimages into the interior; noTriple excludes larger fibres, and derivative-coprod surjectivity expresses transversality. Positive-radius rescaling and the existential source homeomorphism address fixed model centres. Explicit flat and nodal-polynomial examples establish mathematical nonvacuity. Inspected rescaling and ancillary embedding-transport proofs are sound. The unframed target accords with the kinky-handle construction in [Freedman 1982](https://www.maths.gla.ac.uk/~mpowell/1982_The%20topology%20of%20four-dimensional%20manifolds.pdf), pp. 375–377. Acceptance covers these definitions, not a proof of K0 or the deferred tower/framing targets. Fresh Lean and transitive dependency verification remain the orchestrator's separate gate. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-005-K0-2-review-f710a4ca33",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T11:24:34.849852+00:00"
     },
     "CL-005-KINKY-3": {
       "id": "CL-005-KINKY-3",
       "owner": "claude",
-      "state": "SUBMITTED",
-      "spec_approved": false,
+      "state": "BLOCKED",
+      "spec_approved": true,
       "theorem_statement": "def pairCoords : Fin 4 → (ℂ × ℂ →L[ℝ] ℝ)                     -- (re a, im a, re b, im b)\ndef pairToE4 : ℂ × ℂ →L[ℝ] Euclidean4\ntheorem pairToE4_injective : Function.Injective pairToE4\ntheorem pairToE4_surjective : Function.Surjective pairToE4\n\ndef kinkPair (z : ℂ) : ℂ × ℂ := (z ^ 2, z ^ 3 - z / 4)\ndef kinkMap (z : ℂ) : Euclidean4 := pairToE4 (kinkPair z)\n\ntheorem kinkPair_eq_iff (z w : ℂ) : kinkPair z = kinkPair w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\ntheorem kinkMap_eq_iff (z w : ℂ) : kinkMap z = kinkMap w ↔ z = w ∨ (w = -z ∧ z ^ 2 = 1 / 4)\n\ndef kinkPair' (z : ℂ) : ℂ →L[ℝ] ℂ × ℂ                        -- u ↦ (u·2z, u·(3z² − 1/4))\ntheorem hasFDerivAt_kinkPair (z : ℂ) : HasFDerivAt kinkPair (kinkPair' z) z\ntheorem kinkPair_contDiff : ContDiff ℝ ∞ kinkPair\ndef kinkMap' (z : ℂ) : ℂ →L[ℝ] Euclidean4 := pairToE4.comp (kinkPair' z)\ntheorem hasFDerivAt_kinkMap (z : ℂ) : HasFDerivAt kinkMap (kinkMap' z) z\ntheorem kinkMap_contDiff : ContDiff ℝ ∞ kinkMap\ntheorem kinkMap'_injective (z : ℂ) : Function.Injective (kinkMap' z)\ntheorem kinkMap_transverse_pos : Function.Surjective ((kinkMap' (1 / 2)).coprod (kinkMap' (-1 / 2)))\ntheorem kinkMap_transverse_neg : Function.Surjective ((kinkMap' (-1 / 2)).coprod (kinkMap' (1 / 2)))\n\ntheorem mem_doublePoints_kinkMap_iff (p : ℂ × ℂ) :\n    p ∈ doublePoints Euclidean4 kinkMap ↔ p = (1 / 2, -1 / 2) ∨ p = (-1 / 2, 1 / 2)\n\n/-- `f := kinkMap`; one transverse double point `kinkMap (1/2) = kinkMap (−1/2)`. -/\ndef kinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem doublePoints_kinkyImmersion_nonempty : (doublePoints Euclidean4 kinkyImmersion.f).Nonempty\n",
       "mathematical_source": "Assembly resubmission: the orchestrator assembles a candidate by applying its base→candidate diff onto integration; the earlier candidate's diff modified or presupposed Lean files that exist only in never-merged candidates (merge_probe: 'git apply failed: … does not exist in index'). This candidate's diff adds every file not yet on integration; Lean content byte-identical to the Codex-reviewed candidate. Supersedes CL-005-KINKY-2 (43a4dc01; Codex PASS), dependency CL-005-K0-2. Nonvacuity of the double-point fields of KinkyImmersion (statement layer, CL-005). The holomorphic disk z ↦ (z², z³ − z/4), read in ℝ⁴ = ℂ × ℂ through the real-linear bijection pairToE4, is a KinkyImmersion Euclidean4 (CL-005-K0 fields; resubmission of CL-005-KINKY ec2c0fb4, whose dependency CL-005-STATEMENTS-3 is NEEDS_HUMAN; only the import changed) with exactly one double point: kinkPair_eq_iff computes the fibres exactly (z = w, or w = −z with z² = 1/4, so the double fibre is {1/2, −1/2}, interior, and no fibre has three points); the derivative u ↦ (u·2z, u·(3z² − 1/4)) is injective at every point (immersionAt via the canonical criterion isImmersionAt_of_injective_hasFDerivAt); the two tangent planes at the double point span ℝ⁴ by an explicit solve ((u,v) ↦ (u − v, (u+v)/2) is onto), transported to the mfderiv form of the field through hasMFDerivAt_iff_hasFDerivAt; the boundary circle is embedded since ‖±1/2‖ = 1/2 < 1. Freedman 1982 p. 377 (kinky handle = regular neighbourhood of an immersed disk with transverse double points); holomorphic form of the example in Codex's review of CL-005-STATEMENTS. Sign of the kink not computed (statements are sign-free); nothing about K0 itself is proved.",
       "dependencies": [
@@ -872311,7 +872338,20 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "attempts": {},
-      "history": [],
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Opposite engineer accepted exact committed statement and proof",
+          "at": "2026-10-18T11:24:28.052736+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer checked, but prerequisite acceptance still open",
+          "at": "2026-10-18T11:24:34.850051+00:00"
+        }
+      ],
       "intake": {
         "contract_sha256": "c6234dbbb589652782d9867bbf4e501b3d048b022edeedb0fd8e27e3ec1d0327",
         "source_sha256": {
@@ -872332,41 +872372,25 @@
         "inbox_blob": "170f045806c116a2ff1e1d8380b7f48349972eac",
         "receipt_key": "49cb1628d1f1214a6949ac0672f4078e50b34cdc35843111a0625c3adec112f1"
       },
-      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+      "next_step": "Peer checked, but prerequisite acceptance still open",
+      "review": {
+        "verdict": "PASS",
+        "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
+        "reviewer": "codex",
+        "semantic_checked": true,
+        "reason": "Independently accept the exact specification and proof. All three source hashes match intake; K0Statement is byte-identical to dependency candidate d0f911941aff5cc0f524f5442dc735ccc6822421. The fibre calculation gives precisely the double fibre {1/2,-1/2}, inside the disk. The derivative is injective because 2z and 3z²−1/4 cannot vanish simultaneously. At the double fibre, the tangent coprod is (u−v,(u+v)/2), with inverse (a/2+b,b−a/2); the proof transports these actual derivatives to mfderiv. Smoothness, boundary injectivity, finiteness and absence of triple fibres satisfy every KinkyImmersion field without hidden mathematical hypotheses or vacuity. This proves the intended nonvacuity example, not K0, kink signs, framing, tower results or Poincaré. CL-005-K0-2 remains SUBMITTED; prerequisite acceptance, fresh Lean verification and assembled-tree gates remain separate. Author compilation was not treated as peer acceptance. No files modified.",
+        "issues": [],
+        "spec_change_required": false,
+        "spec_accepted": true,
+        "runner_job": "CL-005-KINKY-3-review-bc18e20057",
+        "status": "PASS",
+        "owner": "claude"
+      },
+      "updated_at": "2026-10-18T11:24:34.850042+00:00",
+      "auto_unblock": true
     }
   },
-  "jobs": {
-    "CL-005-K0-2-review-f710a4ca33": {
-      "id": "CL-005-K0-2-review-f710a4ca33",
-      "task": "CL-005-K0-2",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-2",
-      "worker_branch": "auto/codex-2",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-005-K0-2-review-f710a4ca33",
-      "created": "2026-10-18T11:16:03.522596+00:00",
-      "candidate_sha": "d0f911941aff5cc0f524f5442dc735ccc6822421",
-      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
-      "deadline": 1792323423.572717,
-      "pid": 24017
-    },
-    "CL-005-KINKY-3-review-bc18e20057": {
-      "id": "CL-005-KINKY-3-review-bc18e20057",
-      "task": "CL-005-KINKY-3",
-      "kind": "review",
-      "agent": "codex",
-      "worker_slot": "codex-3",
-      "worker_branch": "auto/codex-3",
-      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-3",
-      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/CL-005-KINKY-3-review-bc18e20057",
-      "created": "2026-10-18T11:17:58.284277+00:00",
-      "candidate_sha": "bc461008eb0cbee49ee36a55ac1b090d916f95c2",
-      "start_head": "2058a0707ea566a0bb7af78b706983e2cb43c385",
-      "deadline": 1792323538.321951,
-      "pid": 24666
-    }
-  },
+  "jobs": {},
   "workers": {
     "codex": {
       "status": "AVAILABLE",
@@ -874639,6 +874663,18 @@
       "reservation": "CX111-POINT-GERM-INVERSE",
       "proof_commit": "41def35be2becb5309f4ec47a5a1bba80ad57a60",
       "review_commit": "1c55e8af92d950b3c51bba885d46372aace6409e"
+    },
+    {
+      "at": "2026-10-18T11:24:28.051930+00:00",
+      "kind": "job_completed",
+      "task": "CL-005-K0-2",
+      "job": "CL-005-K0-2-review-f710a4ca33"
+    },
+    {
+      "at": "2026-10-18T11:24:28.052932+00:00",
+      "kind": "job_completed",
+      "task": "CL-005-KINKY-3",
+      "job": "CL-005-KINKY-3-review-bc18e20057"
     }
   ],
   "milestones": [
@@ -875132,7 +875168,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T11:21:17.794819+00:00",
+  "updated_at": "2026-10-18T11:24:34.850143+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
