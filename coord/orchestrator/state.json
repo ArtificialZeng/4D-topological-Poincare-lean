@@ -730159,6 +730159,97 @@
       },
       "next_step": "Major theorem specification challenged by peer",
       "updated_at": "2026-10-18T08:59:58.338576+00:00"
+    },
+    "CL-005-INSTANCE": {
+      "id": "CL-005-INSTANCE",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "def flatCoords : Fin 4 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM, 0, 0]\n\n/-- `z ↦ (re z, im z, 0, 0)` as a real-linear map. -/\ndef flatMap : ℂ →L[ℝ] Euclidean4 :=\n  ((PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin 4 => ℝ).symm : (Fin 4 → ℝ) →L[ℝ] Euclidean4).comp\n    (ContinuousLinearMap.pi flatCoords)\n\ntheorem flatMap_injective : Function.Injective flatMap\n\n/-- The flat disk as a kinky immersion of `ℝ⁴` (field `f := flatMap`). -/\ndef flatKinkyImmersion : KinkyImmersion Euclidean4\n\ntheorem nonempty_kinkyImmersion : Nonempty (KinkyImmersion Euclidean4)\n\ntheorem doublePoints_flatMap : doublePoints Euclidean4 flatMap = ∅\n\ntheorem orientationCompatible_refl :\n    OrientationCompatible Euclidean4 (OpenPartialHomeomorph.refl Euclidean4) (OpenPartialHomeomorph.refl Euclidean4)\n\ninstance orientable_euclidean4 : Orientable Euclidean4          -- atlas `{OpenPartialHomeomorph.refl Euclidean4}`\n\ntheorem k0_hypotheses_satisfiable :\n    T2Space Euclidean4 ∧ Orientable Euclidean4 ∧ Nonempty (KinkyImmersion Euclidean4)\n",
+      "mathematical_source": "Nonvacuity for the K0 bridge (statement layer, CL-005). The flat disk z ↦ (re z, im z, 0, 0), a real-linear injection ℂ →L[ℝ] Euclidean4, is a KinkyImmersion Euclidean4 (CL-005-STATEMENTS-3 fields): smooth (ContinuousLinearMap.contDiff via contMDiff_iff_contDiff), an immersion at every disk point (canonical DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_hasFDerivAt with the map as its own derivative), injective, hence with empty double-point set so the double-point, noTriple and transversality fields hold vacuously. Euclidean4 is Orientable in the oriented-atlas sense (the identity chart, in the maximal atlas by IsManifold.chart_mem_maximalAtlas and chartAt_self_eq, has transition map id with determinant 1) and Hausdorff, so every hypothesis of K0Statement Euclidean4 is satisfiable: K0 is not vacuously true. Freedman 1982 p. 377: the kinky handle without kinks is the standard 2-handle, whose core is the flat disk. Not shown: a kinky (double-point) instance; nothing about K0 itself is proved.",
+      "dependencies": [
+        "CL-005-STATEMENTS-3"
+      ],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-INSTANCE/",
+        "coord/tasks/CL-005-INSTANCE.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/TowerConsumer.lean",
+        "research/git_claude/statements/TowerConsumerInstances.lean",
+        "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean"
+      ],
+      "candidate_sha": "c36ddcae59494c1aa2712abd909a7f6123a470b9",
+      "base_sha": "426ae11e2c809884bd01c55b8824b6cc4bc155cc",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "706e666e4183138ef2d712a59533c91ddf83fec90304b0b0ea7b9ce814a47155",
+        "source_sha256": {
+          "research/git_claude/statements/TowerConsumer.lean": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "824bd5f9c30346903d2439673d085021854676018789763b1f8158d8ff972529",
+          "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean": "238bac714f495b1e898a60f31a32190ccd172a46467f3a7c76cd4d4587af763f"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/TowerConsumer.lean": "94b2eef40cbf5b6515403721395116dfa7162e5d",
+          "research/git_claude/statements/TowerConsumerInstances.lean": "86d62e6f4803cc3598372e230ee0cfdcea793c8c",
+          "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean": "5bf3cc1bec3812333f5586c20e1d2a4b0e721a29"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "6a5e01aa7d3d799c93567b3f46dbadea2839c4e2",
+        "path": "coord/orchestrator/inbox/CL-005-INSTANCE.json",
+        "inbox_blob": "ef04504b5691f559ac35a63131473cb0a9fe248c",
+        "receipt_key": "047096c7ac9dc042f34e99058d99600e002b8da91564980d48ff5d6a49e0a412"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-005-STATEMENTS-3": {
+      "id": "CL-005-STATEMENTS-3",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "abbrev rootKinks (T : LevelTree) : ℕ := T.kinkCount 0 (rootVertex T)\ndef stepTo (T : LevelTree) (m : ℕ) : C(Stage T 0, Stage T m)                      -- iterated `step` (by `Nat.rec`)\ndef rootInclusion (T : LevelTree) : C(FiniteKinkPlumbing.Space (T.sign 0 (rootVertex T)), Stage T 0)\n/-- root attaching torus in stage `m`, framing-corrected marking (`FiniteCorrectedOuterMark.correctedMark`) -/\ndef rootAttaching (T : LevelTree) (m : ℕ) : C(FiniteKinkPorts.OuterTorus (rootKinks T), Stage T m)\ndef standardTorus (n : ℕ) (a : FiniteKinkPorts.OuterTorus n) : CompactHandle n := (⟨a.1, _⟩, a.2)\n\n/-- Model target (Theorem 1.1 + Theorem 5.1 at the model level); `Stage T m` has `m + 1` kinky-handle layers. -/\ndef ModelTowerStandard (T : LevelTree) (m : ℕ) : Prop :=\n  ∃ H : CompactHandle (rootKinks T) → Stage T m,\n    IsClosedEmbedding H ∧ ∀ a, H (standardTorus (rootKinks T) a) = rootAttaching T m a\n\n/-- Freedman's six-stage tower target: `Stage T 5` (six layers; `Stage T 0 = presentation 0` is the root kinky handle). -/\ndef SixStageTarget (T : LevelTree) : Prop := ModelTowerStandard T 5\n\nstructure TowerIn (N : Type u) [TopologicalSpace N] (T : LevelTree) (m : ℕ) where\n  e : Stage T m → N\n  isClosedEmbedding : IsClosedEmbedding e\n\n/-- H6 consumer form of Theorem 1.1. -/\ndef HandleThrough {N} [TopologicalSpace N] {T m} (W : TowerIn N T m) : Prop :=\n  ∃ H : CompactHandle (rootKinks T) → N,\n    IsClosedEmbedding H ∧ range H ⊆ range W.e ∧ ∀ a, H (standardTorus (rootKinks T) a) = W.e (rootAttaching T m a)\n\ntheorem handleThrough_of_modelTowerStandard (W : TowerIn N T m) (h : ModelTowerStandard T m) : HandleThrough W\ndef TowerIn.self (T : LevelTree) (m : ℕ) : TowerIn (Stage T m) T m                 -- nonvacuity\n\nvariable (N : Type u) [TopologicalSpace N] [ChartedSpace Euclidean4 N] [IsManifold 𝓘(ℝ, Euclidean4) ∞ N]\n/-- transition map `e' ∘ e⁻¹` has positive Jacobian determinant on its domain -/\ndef OrientationCompatible (e e' : OpenPartialHomeomorph N Euclidean4) : Prop :=\n  ∀ y ∈ (e.symm.trans e').source,\n    0 < LinearMap.det ((fderiv ℝ (⇑(e.symm.trans e')) y : Euclidean4 →L[ℝ] Euclidean4) : Euclidean4 →ₗ[ℝ] Euclidean4)\n\n/-- oriented atlas; Mathlib has no orientability notion for manifolds at the pinned version -/\nclass Orientable : Prop where\n  exists_atlas : ∃ A : Set (OpenPartialHomeomorph N Euclidean4),\n    (∀ e ∈ A, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Euclidean4) ∞ N) ∧ (∀ x : N, ∃ e ∈ A, x ∈ e.source) ∧\n    ∀ e ∈ A, ∀ e' ∈ A, OrientationCompatible N e e'\n\ndef doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=\n  {p | p.1 ∈ closedBall 0 1 ∧ p.2 ∈ closedBall 0 1 ∧ p.1 ≠ p.2 ∧ f p.1 = f p.2}\n\nstructure KinkyImmersion where\n  f : ℂ → N\n  smooth : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f\n  immersionAt : ∀ x ∈ closedBall (0 : ℂ) 1, IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) ∞ f x\n  injOn_sphere : InjOn f (sphere (0 : ℂ) 1)\n  doublePoints_finite : (doublePoints N f).Finite\n  doublePoints_interior : ∀ p ∈ doublePoints N f, p.1 ∈ ball (0 : ℂ) 1\n  noTriple : ∀ x ∈ closedBall (0 : ℂ) 1, ∀ y ∈ closedBall (0 : ℂ) 1, ∀ z ∈ closedBall (0 : ℂ) 1,\n    f x = f y → f x = f z → x = y ∨ x = z ∨ y = z\n  transverse : ∀ p ∈ doublePoints N f,\n    Function.Surjective ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.1).coprod (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.2))\n\ndef scaleToSource (n : ℕ) (x : closedBall (0 : ℂ) 1) : FiniteKinkCore.SourceDisk n    -- `outerRadius n • x`\n\n/-- K0, topological regular-neighbourhood form, up to a homeomorphism `ρ` of the source disk; the ambient\n`N` is Hausdorff and orientable (Freedman Thm 10.1, p. 438: \"an oriented 4-manifold\"). -/\ndef K0Statement [T2Space N] [Orientable N] : Prop :=\n  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool) (ρ : closedBall (0 : ℂ) 1 ≃ₜ closedBall (0 : ℂ) 1)\n    (H : FiniteKinkPlumbing.Space σ → N),\n    IsClosedEmbedding H ∧\n    (∀ x : closedBall (0 : ℂ) 1, H (FiniteKinkCore.coreDisk σ (scaleToSource n (ρ x))) = φ.f x) ∧\n    φ.f '' ball (0 : ℂ) 1 ⊆ interior (range H)\n",
+      "mathematical_source": "Statement layer only (CL-005), third revision. After Codex's second review (CL-005-STATEMENTS-2, a446137b, job CL-005-STATEMENTS-2-review-d3ce11cc99: K0 false without Hausdorffness — ℝ⁴ with doubled origin — and without orientability — ℝ⁴/⟨(a,b,c,d)↦(a+1,−b,c,d)⟩ with f(s+it)=[(s,s,t,st)], whose double-point loop reverses orientation while all model kinky handles are orientable), K0Statement takes [T2Space N] [Orientable N]; Orientable N is the standard oriented-atlas definition (charts of the maximal C^∞ atlas covering N, transition maps with positive Jacobian determinant), introduced here because neither the pinned Mathlib nor the canonical library has an orientability notion; Freedman's Theorem 10.1 (p. 438) assumes 'an oriented 4-manifold'. Earlier revision after Codex's first review of CL-005-STATEMENTS (candidate eb24fd83; job CL-005-STATEMENTS-review-dc293ea093, 2026-10-18 08:27Z, verdict FAIL with spec_change_required) and after that candidate's author gate had failed on the auxiliary declaration stepTo._unsafe_rec (its submission was premature). Changes: (1) K0Statement allows an existential homeomorphism ρ of the closed unit disk in the core agreement — the model core's double points sit at the fixed centres FiniteKinkPorts.center a = 4a ± 1 with outerRadius n = 4(n+1) (FiniteKinkCoreFibers.core_centers_eq, core_eq_iff), so the fixed parametrization was unsatisfiable, e.g. for f(x,y) = (x², x³ − x/4, y, xy); (2) KinkyImmersion has the field noTriple excluding fibres with three distinct disk points, which core_eq_iff cannot represent; (3) the convergence target is SixStageTarget T := ModelTowerStandard T 5, because Stage T 0 = FiniteBranchingPlumbingTower.presentation 0 is already the root kinky handle and Freedman (p. 378) counts a kinky handle as one stage; stepTo is defined by Nat.rec. Freedman 1982 p. 377 ('exercise': a kinky handle is determined by its signed double points), p. 378 (stage count), p. 393 (towers specified by a labeled tree), Theorem 1.1 (p. 358), Theorem 5.1 (p. 400), §10 pp. 442 and 450 (a topological 2-handle (D²×D², ∂D²×D²) ⊆ (T₆, ∂⁻T₆) threaded through each six-stage tower). Defines the model-level convergence target ModelTowerStandard T m / SixStageTarget T for the Casson branch (closed embedding of CompactHandle n into the model tower Stage T m, which has m+1 kinky-handle layers, restricting to the framing-corrected root marking, the library's finite-standard-pair normal form), the H6 consumer form HandleThrough for a tower TowerIn N T m with the transport theorem, and the K0 bridge K0Statement N (topological regular-neighbourhood form, sign-free, up to a source-disk reparametrization, for a smooth immersion of a neighbourhood of the unit disk with finitely many transverse interior double points and no triple points). No geometric claim is proved; the gate certifies the statements compile without axioms or unsafe auxiliaries. Open obligations listed in the contract: KinkyImmersion instance, ModelTowerStandard for kink-free trees, π₁-negligibility and collar conditions on the producer side.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_claude/statements/",
+        "coord/milestones/CL-005-STATEMENTS-3/",
+        "coord/tasks/CL-005-STATEMENTS-3.md"
+      ],
+      "sources": [
+        "research/git_claude/statements/TowerConsumer.lean",
+        "coord/milestones/CL-005-STATEMENTS-3/20261018T090818Z/AllOwned.lean"
+      ],
+      "candidate_sha": "426ae11e2c809884bd01c55b8824b6cc4bc155cc",
+      "base_sha": "504c393815dc362922dcd8648d7940b214ebcf88",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "3dbdf523e214ebbba9725265e7b51ebc321ff46d74bc9f4194a428f14c906c48",
+        "source_sha256": {
+          "research/git_claude/statements/TowerConsumer.lean": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a",
+          "coord/milestones/CL-005-STATEMENTS-3/20261018T090818Z/AllOwned.lean": "1c7ff160eb28547065f46e067f96855bbe7fb90e804896c060fc6101060c2a0c"
+        },
+        "source_blobs": {
+          "research/git_claude/statements/TowerConsumer.lean": "94b2eef40cbf5b6515403721395116dfa7162e5d",
+          "coord/milestones/CL-005-STATEMENTS-3/20261018T090818Z/AllOwned.lean": "2df9bb2e212f07ff55e2c37e478d3919be648730"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "6a5e01aa7d3d799c93567b3f46dbadea2839c4e2",
+        "path": "coord/orchestrator/inbox/CL-005-STATEMENTS-3.json",
+        "inbox_blob": "9c4aa185d4bad7b3ec2bd8fd012fa6f76df4e8b9",
+        "receipt_key": "649447362e50082ebf5efbe49af7824c20355447526b766a5a5b69bdcd27d5f1"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {},
@@ -731731,6 +731822,34 @@
       "subject": "CL-005-STATEMENTS-2",
       "detail": "Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.",
       "status": "OPEN"
+    },
+    {
+      "at": "2026-10-18T09:11:52.810736+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-INSTANCE"
+    },
+    {
+      "at": "2026-10-18T09:11:52.811695+00:00",
+      "kind": "git_intake",
+      "receipt": "047096c7ac9dc042f34e99058d99600e002b8da91564980d48ff5d6a49e0a412",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-INSTANCE",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T09:11:54.296272+00:00",
+      "kind": "task_registered",
+      "task": "CL-005-STATEMENTS-3"
+    },
+    {
+      "at": "2026-10-18T09:11:54.296517+00:00",
+      "kind": "git_intake",
+      "receipt": "649447362e50082ebf5efbe49af7824c20355447526b766a5a5b69bdcd27d5f1",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-005-STATEMENTS-3",
+      "reason": null
     }
   ],
   "milestones": [
@@ -732131,7 +732250,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T09:00:01.363102+00:00",
+  "updated_at": "2026-10-18T09:11:54.296821+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -732572,6 +732691,54 @@
       "submission_kind": "proof_submission",
       "proposal_only": false,
       "duplicate_seen": true
+    },
+    "047096c7ac9dc042f34e99058d99600e002b8da91564980d48ff5d6a49e0a412": {
+      "at": "2026-10-18T09:11:52.811666+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "6a5e01aa7d3d799c93567b3f46dbadea2839c4e2",
+      "path": "coord/orchestrator/inbox/CL-005-INSTANCE.json",
+      "inbox_blob": "ef04504b5691f559ac35a63131473cb0a9fe248c",
+      "task_id": "CL-005-INSTANCE",
+      "status": "SUBMITTED",
+      "candidate_sha": "c36ddcae59494c1aa2712abd909a7f6123a470b9",
+      "base_sha": "426ae11e2c809884bd01c55b8824b6cc4bc155cc",
+      "contract_sha256": "706e666e4183138ef2d712a59533c91ddf83fec90304b0b0ea7b9ce814a47155",
+      "source_sha256": {
+        "research/git_claude/statements/TowerConsumer.lean": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "824bd5f9c30346903d2439673d085021854676018789763b1f8158d8ff972529",
+        "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean": "238bac714f495b1e898a60f31a32190ccd172a46467f3a7c76cd4d4587af763f"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/TowerConsumer.lean": "94b2eef40cbf5b6515403721395116dfa7162e5d",
+        "research/git_claude/statements/TowerConsumerInstances.lean": "86d62e6f4803cc3598372e230ee0cfdcea793c8c",
+        "coord/milestones/CL-005-INSTANCE/20261018T090826Z/AllOwned.lean": "5bf3cc1bec3812333f5586c20e1d2a4b0e721a29"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
+    },
+    "649447362e50082ebf5efbe49af7824c20355447526b766a5a5b69bdcd27d5f1": {
+      "at": "2026-10-18T09:11:54.296487+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "6a5e01aa7d3d799c93567b3f46dbadea2839c4e2",
+      "path": "coord/orchestrator/inbox/CL-005-STATEMENTS-3.json",
+      "inbox_blob": "9c4aa185d4bad7b3ec2bd8fd012fa6f76df4e8b9",
+      "task_id": "CL-005-STATEMENTS-3",
+      "status": "SUBMITTED",
+      "candidate_sha": "426ae11e2c809884bd01c55b8824b6cc4bc155cc",
+      "base_sha": "504c393815dc362922dcd8648d7940b214ebcf88",
+      "contract_sha256": "3dbdf523e214ebbba9725265e7b51ebc321ff46d74bc9f4194a428f14c906c48",
+      "source_sha256": {
+        "research/git_claude/statements/TowerConsumer.lean": "278c8acdc97e12e87efe2db7ea6a3b9cab04a13a1143a3bb39f30bc39a887a4a",
+        "coord/milestones/CL-005-STATEMENTS-3/20261018T090818Z/AllOwned.lean": "1c7ff160eb28547065f46e067f96855bbe7fb90e804896c060fc6101060c2a0c"
+      },
+      "source_blobs": {
+        "research/git_claude/statements/TowerConsumer.lean": "94b2eef40cbf5b6515403721395116dfa7162e5d",
+        "coord/milestones/CL-005-STATEMENTS-3/20261018T090818Z/AllOwned.lean": "2df9bb2e212f07ff55e2c37e478d3919be648730"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false
     }
   },
   "external_reservations": {
