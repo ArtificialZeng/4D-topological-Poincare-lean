@@ -84,6 +84,14 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Finite assembly core compiled.**  `exists_closedEmbedding_paste`: on a closed cover
+`X = A ∪ B` of a **compact** space, continuous injective pieces `f : A → M`, `g : B → M` that
+agree on `A ∩ B` and whose images meet **only** along the overlap paste to a **closed
+embedding** `X → M` extending both (compactness gives closedness via
+`Continuous.isClosedMap`, injectivity gives the embedding).  This is GPT-6's finite-assembly
+core: no homeomorphism of the pieces is needed, only the pieces, the exact overlap agreement
+and the collision-free condition.
+
 **Conditional producer and the reserved geometric gap (GPT-6's step 4).**  The geometric
 frontier is now isolated as a `Prop`, `RayStraighteningExists M k ι rays C` (every prescribed
 ray with its corridor admits an anchored ambient straightening whose range lies in the

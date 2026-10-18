@@ -838,6 +838,77 @@ theorem produce_p309_companion
   obtain ⟨Ψ, h0, hbij, hdisj⟩ := F.toHomeomorphismCompanion
   exact ⟨F, Ψ, hF, h0, hbij, hdisj⟩
 
+/-- **Compact closed-cover pasting of embeddings** (GPT-6's finite assembly): let
+`X = A ∪ B` be a closed cover of a compact space, and let `f : A → M`, `g : B → M` be
+continuous injective maps into a Hausdorff space that agree on `A ∩ B` and whose images meet
+**only** along the overlap (`f x = g y ⇒ x = y`).  Then the pasted map `X → M` is a closed
+embedding extending both pieces.  No homeomorphism of the pieces is needed: compactness gives
+closedness, injectivity gives the embedding. -/
+theorem exists_closedEmbedding_paste
+    {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [T2Space M] [CompactSpace X]
+    {A B : Set X} (hA : IsClosed A) (hB : IsClosed B) (hcover : A ∪ B = univ)
+    (f : ↥A → M) (g : ↥B → M)
+    (hf : Continuous f) (hfi : Function.Injective f)
+    (hg : Continuous g) (hgi : Function.Injective g)
+    (hmatch : ∀ x : ↥(A ∩ B), f ⟨x.1, x.2.1⟩ = g ⟨x.1, x.2.2⟩)
+    (hno : ∀ (x : ↥A) (y : ↥B), f x = g y → (x.1 : X) = y.1) :
+    ∃ F : X → M,
+      Topology.IsClosedEmbedding F ∧
+      (∀ x (hx : x ∈ A), F x = f ⟨x, hx⟩) ∧
+      (∀ x (hx : x ∈ B), F x = g ⟨x, hx⟩) := by
+  classical
+  have hBmem : ∀ x : X, x ∉ A → x ∈ B := by
+    intro x hx
+    have h : x ∈ A ∪ B := by rw [hcover]; exact Set.mem_univ x
+    rcases h with h | h
+    · exact absurd h hx
+    · exact h
+  let F : X → M := fun x =>
+    if hx : x ∈ A then f ⟨x, hx⟩ else g ⟨x, hBmem x hx⟩
+  have hF_A : ∀ x (hx : x ∈ A), F x = f ⟨x, hx⟩ := by
+    intro x hx; simp only [F]; exact dif_pos hx
+  have hF_B : ∀ x (hx : x ∈ B), F x = g ⟨x, hx⟩ := by
+    intro x hx
+    by_cases hxA : x ∈ A
+    · have hmem : x ∈ A ∩ B := ⟨hxA, hx⟩
+      rw [hF_A x hxA]
+      exact hmatch ⟨x, hmem⟩
+    · simp only [F]; exact dif_neg hxA
+  have hcont : Continuous F := by
+    have h1 : ContinuousOn F A := by
+      rw [continuousOn_iff_continuous_restrict]
+      change Continuous (fun x : ↥A => F x.1)
+      have hfun : (fun x : ↥A => F x.1) = fun x : ↥A => f x := by
+        funext x; exact hF_A x.1 x.2
+      rw [hfun]; exact hf
+    have h2 : ContinuousOn F B := by
+      rw [continuousOn_iff_continuous_restrict]
+      change Continuous (fun x : ↥B => F x.1)
+      have hfun : (fun x : ↥B => F x.1) = fun x : ↥B => g x := by
+        funext x; exact hF_B x.1 x.2
+      rw [hfun]; exact hg
+    have h := ContinuousOn.union_of_isClosed h1 h2 hA hB
+    rwa [hcover, continuousOn_univ] at h
+  have hinj : Function.Injective F := by
+    intro x y hxy
+    by_cases hx : x ∈ A
+    · by_cases hy : y ∈ A
+      · rw [hF_A x hx, hF_A y hy] at hxy
+        exact congrArg Subtype.val (hfi hxy)
+      · have hyB : y ∈ B := hBmem y hy
+        rw [hF_A x hx, hF_B y hyB] at hxy
+        exact hno ⟨x, hx⟩ ⟨y, hyB⟩ hxy
+    · have hxB : x ∈ B := hBmem x hx
+      by_cases hy : y ∈ A
+      · rw [hF_B x hxB, hF_A y hy] at hxy
+        exact (hno ⟨y, hy⟩ ⟨x, hxB⟩ hxy.symm).symm
+      · have hyB : y ∈ B := hBmem y hy
+        rw [hF_B x hxB, hF_B y hyB] at hxy
+        exact congrArg Subtype.val (hgi hxy)
+  have hclosed : IsClosedMap F := hcont.isClosedMap
+  exact ⟨F, Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap hcont hinj hclosed,
+    hF_A, hF_B⟩
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly
