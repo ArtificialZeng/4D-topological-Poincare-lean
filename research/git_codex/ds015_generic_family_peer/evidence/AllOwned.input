@@ -1,0 +1,50 @@
+import GenericPuncturedRayFamily
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ let mut stored : Array Name := #[]
+ let mut indexed : Array Name := #[]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for idx in [:env.header.moduleNames.size] do
+  if env.header.moduleNames[idx]! == `GenericPuncturedRayFamily then
+   for ci in env.header.moduleData[idx]!.constants do
+    let n := ci.name
+    stored := stored.push n
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected safety {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+ for (n, _) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   if env.header.moduleNames[i.toNat]! == `GenericPuncturedRayFamily then
+    indexed := indexed.push n
+ unless stored.size == indexed.size && stored.all indexed.contains do
+  throwError "Native stored/indexed coverage mismatch"
+ liftIO <| IO.println s!"COVERAGE	{stored.size}	{indexed.size}"
+#check GenericPuncturedRayFamily.exists_controlled_corridors
+#check GenericPuncturedRayFamily.exists_regular_ray_family
+#check GenericPuncturedRayFamily.exists_anchored_family
+#check GenericPuncturedRayFamily.empty_index_nonvacuous
+#check GenericPuncturedRayFamily.fin_two_nonvacuous
+#check GenericPuncturedRayFamily.fin_two_anchored_nonvacuous
+#print axioms GenericPuncturedRayFamily.exists_regular_ray_family
+#print axioms GenericPuncturedRayFamily.exists_anchored_family
+open Set Topology GenericPuncturedRayFamily
+example (q : Fin 0 → P) :
+ ∃ A : LashofTubeAssembly.AnchoredFlatChartFamily P 3 (Fin 0),
+   (∀ i, A.p i = q i) ∧
+   (∀ i, A.U i ⊆ {x : P | ‖(x : E4)‖ < 3 * ‖(q i : E4)‖}) ∧
+   (∀ i j, i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U :=
+ exists_anchored_family q (fun _ _ => Set.toFinite _) (fun i => Fin.elim0 i)
+example {ι : Type*} (q : ι → P)
+ (hf : ∀ ε : ℝ, 0 < ε → {i : ι | ε ≤ ‖(q i : E4)‖}.Finite)
+ (hs : ∀ i j : ι, i ≠ j → ∀ a : ℝ, 0 < a → (q i : E4) ≠ a • (q j : E4)) :
+ ∃ R : ι → LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart P 3,
+   (∀ i, (R i).center = q i) ∧
+   (∀ i, range (R i).F ⊆ {x : P | ‖(x : E4)‖ < 3 * ‖(q i : E4)‖}) ∧
+   (∀ i j, i ≠ j → Disjoint (range (R i).F) (range (R j).F)) ∧
+   LocallyFinite (fun i => range (R i).F) := exists_regular_ray_family q hf hs
