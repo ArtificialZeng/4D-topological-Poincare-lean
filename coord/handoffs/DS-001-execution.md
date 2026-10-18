@@ -1696,3 +1696,21 @@ global assembly.
 Records updated to proof HEAD `61975b68` (source SHA256
 `da056031160ee96da120e9a387bfdc633940d18b49fec1c1f4e073f3459e201d`, **484** owned
 declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113207Z/`).
+
+## 64. Addendum 58 (round 58): correction — push-off vs ambient isotopy
+
+While preparing the strengthened model-push existence theorem, found that the round-52
+"semantic limitation" note was **mis-framed**. The reduction's conclusion
+`Disjoint (range fun x => Ψ (1, x)) (⋃ i, data.D i)` asserts that the time-one image of the
+whole manifold misses the discs; for a slice that is a homeomorphism the range is all of `M`,
+so the conclusion can hold only if the union of discs is empty. Equivalently, the reduction's
+hypothesis `hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)` is **impossible** for a surjective
+model push. The open-embedding (push-off) form is therefore the appropriate formalization of
+the p. 309 step, not a missing surjectivity; an ambient-isotopy version would need a different
+conclusion (image of the discs vs union of the tubes).
+
+Corrected `DS-001-FINAL-HANDOFF.md` §4b and the corresponding `GAP.md` section accordingly.
+The compiled bump-push homeomorphism development (`bumpPush`, `bumpPushHalfSpaceHomeomorph`,
+etc.) remains a self-contained model family for an ambient-isotopy conclusion of the
+alternative form; it is **not connected** to `lashof_p309_reduction`, whose hypothesis it
+cannot satisfy. No new Lean this round.
