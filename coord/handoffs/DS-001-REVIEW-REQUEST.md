@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`a18ca69e` (`TubeAssembly.lean` SHA256
-`896b66304654f8f4c8d0bce2cb27ee6b07dcb95bd1862d9a24aeb38201968695`), **543 owned
-declarations** total (the 143 reviewed plus 400 added). The added proof commits are:
+`162a4b78` (`TubeAssembly.lean` SHA256
+`85e25cd693886b69b4b45fce9d990270d1c1edf36bf89b13417c4728d7ae1e4f`), **545 owned
+declarations** total (the 143 reviewed plus 402 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -70,6 +70,7 @@ declarations** total (the 143 reviewed plus 400 added). The added proof commits 
 | `7031718f` | `slab_p309_homeomorphism_companion`, `twoSlab_p309_homeomorphism_companion` (companion non-vacuity) |
 | `94206094` | `lashof_p309_homeomorphism_companion_from_tube_charts` (companion at the `TubeChart` interface) |
 | `a18ca69e` | `euclidean_p309_homeomorphism_companion_instance` (chart-interface companion instance) |
+| `162a4b78` | `TubeChartProducer.toHomeomorphismCompanion`, `FlatChartFamily.toHomeomorphismCompanion` (both consumers on the producer and the thin input) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -129,8 +130,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115205Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 543 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T115258Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 545 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary

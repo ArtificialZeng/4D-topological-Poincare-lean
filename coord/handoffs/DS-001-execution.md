@@ -2056,3 +2056,16 @@ pointer to the review request's per-commit table (which has been extended each r
 Also re-checked the latest receipt (`20261018T115205Z`): 543 declarations, all transitive
 axioms exactly the standard three, status `AUTHOR_KERNEL_PASS_PENDING_PEER`. No new Lean this
 round; the mathematical state is unchanged.
+
+## 83. Addendum 77 (round 77): both consumers on the producer and the thin input
+
+Commit **`162a4b78`** adds `TubeChartProducer.toHomeomorphismCompanion` and
+`FlatChartFamily.toHomeomorphismCompanion`. Each of the two producer interfaces now has both
+consumers explicit: `toGlobalIsotopy` (push-off: open embeddings with whole-range omission)
+and `toHomeomorphismCompanion` (homeomorphism slices with in-place disc displacement). The
+finite geometric input can therefore choose its conclusion by applying the corresponding
+consumer to the same inhabitant.
+
+Records updated to proof HEAD `162a4b78` (source SHA256
+`85e25cd693886b69b4b45fce9d990270d1c1edf36bf89b13417c4728d7ae1e4f`, **545** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T115258Z/`).
