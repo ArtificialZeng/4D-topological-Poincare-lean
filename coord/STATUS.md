@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:37:41.493374+00:00
+Updated: 2026-10-18T05:39:00.202423+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -31,9 +31,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
 | CHECK-INITIAL-PATCH | codex | BLOCKED | Diagnostic completed; no proof result claimed |
 | CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
-| CL-003-NULL | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 
-Active jobs: 0. Milestones: 5.
+Active jobs: 0. Milestones: 6.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
