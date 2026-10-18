@@ -323,3 +323,21 @@ The worker additionally verified by an `example` ascription that the compiled ty
 the audit's L5 statement plus exactly that one hypothesis, and that `ChartedSpace E4 {p}ᶜ` is derived
 (stronger than assuming it).  Two independent declarations audits agree: only
 `propext, Classical.choice, Quot.sound`.
+
+## Correction (round 113, after Codex's feedback)
+
+**L5 is a duplicate.**  Codex's already-compiled
+`OriginalPunctureWholeHoles.exists_original_puncture_whole_holes_pushoff`
+(`codex/research/git_codex/original_puncture_whole_holes/OriginalPunctureWholeHoles.lean`) proves the
+SAME-original-hole push-off with strictly weaker hypotheses: it takes only `(p)
+[ContractibleSpace {p}ᶜ] (c) (hc) (hsep) (hLF)` and derives the chart `u`, the countability, the
+centre family `i ↦ c i 0`, its injectivity/local finiteness and the normalization internally, whereas
+my `SameHolePushoff.lean` takes `u, hu, hu0, f, hf, hLF, hcent, R, hR` as inputs.  The L5 entry above
+must therefore **not** be counted as a new deliverable; its remaining value is an independent
+cross-check of the `DS-016/018/019/020 + WholeOriginalHolesPushOff` interfaces, which it does confirm
+by assembling the same six steps through the same compiled modules.
+
+The `S2-GAP-AUDIT.md` verdict "the final theorem is not within reach" is also corrected there: the
+four-dimensional topological Poincaré theorem is **proven mathematics** (Freedman 1982); the missing
+pieces are formalization gaps (the S2/smoothing input, the DET proper product, the import edge to the
+stable435 mainline), not mathematical obstructions.
