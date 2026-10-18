@@ -464,6 +464,49 @@ audit covers private and generated names (the driver enumerates the module's con
 * It is not peer reviewed, not integrated, and does not imply the smoothing theorem or the
   original Poincaré theorem.
 
+### 4.4 Addendum (same session): the p. 309 model push is now proved
+
+After the first receipt, the same module was extended with the explicit Euclidean model push
+of Lashof p. 309. The theorem is now **proved**, not merely stated:
+
+```lean
+theorem LashofTubeAssembly.exists_halfspace_push (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 ≤ 1 / 4 → Φ t p = p) ∧
+      Disjoint (range (Φ 1)) (modelDisc k)
+```
+
+with `modelDisc k = {p | (p.1 - 1)² + ‖p.2‖² ≤ (1/8)²}`. The proof is the axial compression
+`Φ t (s,x) = (pushφ (1/4) t s, x)` with
+
+```
+pushφ ε t s = s                          if s ≤ ε,
+            = ((1-t)s² + 2tεs - tε²)/s   if s > ε.
+```
+
+`pushφ ε t` is strictly increasing for `t ∈ [0,1]`, is the identity for `s ≤ ε`, and at
+`t = 1` is `2ε - ε²/s < 2ε`; hence the time-one image is the half-space `{s < 1/2}` and
+misses the disc (whose points have `s ≥ 7/8`). The image is a smaller half-space, a proper
+subset homeomorphic to `H^m`; this is consistent with the compact-support obstruction (a
+compactly supported self-embedding of a connected noncompact manifold is surjective). The
+reusable lemma `isOpenMap_of_strictMono` (a continuous strictly monotone real function is an
+open map, via the intermediate value theorem) is also proved.
+
+Verification of the extended module: official Lean 4.35.0, exit code 0; **27** owned
+declarations (including generated/private names); every one uses only
+`propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`sorryAx`/owned axiom/unsafe
+bypass. Source SHA256
+`23ddc1ae1f3e611c4f92746af3a3bcddcc1c1795aa9a38e443f7167ccfaeec21`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T095832Z/`. Status remains
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
+homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
+(`TARGET.md` §2.3, missing) → **model push (proved)** + **p. 309 assembly (proved)**.
+
 ---
 
 ## 5. The exact missing premise
@@ -514,7 +557,7 @@ consumer and the Euclidean model push are tractable and immediately useful to th
 [locally finite tube family in the original M]       p. 309  ← asserted, not derived
         │
         ▼
-[per-tube push isotopy of H^m]                       p. 309 "obvious isotopy"  ← unproved
+[per-tube push isotopy of H^m]                       p. 309 "obvious isotopy"  ← PROVED (model push)
         │  conjugated to each tube, fixed near ∂T i
         ▼
 [simultaneous isotopy Ψ of M]                        p. 309 ← PROVED HERE (consumer)

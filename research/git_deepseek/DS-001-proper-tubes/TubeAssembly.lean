@@ -7,6 +7,7 @@ import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic
 
 /-!
@@ -271,5 +272,225 @@ theorem exists_simultaneous_isotopy
     · have hxval : Ψf (1, x) = x := hΨneg (1, x) hx
       exact hx ⟨i, hxval ▸ hyTi⟩
   exact ⟨⟨Ψf, hcont⟩, hzero, hisoe, hmiss⟩
+
+end LashofTubeAssembly
+
+
+/-! ## The p. 309 model push: compressing the axial coordinate
+
+The tube is `H^m = [0,∞) × ℝ^{m-1}`.  The per-tube isotopy of Lashof p. 309 is the
+one-dimensional compression which is the identity on a collar of the boundary
+`{s ≤ ε}` and at time `1` maps the whole tube into the smaller half-space
+`{s < 2ε}`.  The prescribed disc lives at axial coordinate `1`, hence is omitted once
+`2ε < 3/4`.  The image is a smaller half-space (a proper subset homeomorphic to `H^m`),
+not a compactly supported perturbation: a compactly supported self-embedding of a
+connected noncompact manifold is surjective. -/
+
+namespace LashofTubeAssembly
+
+section ModelPush
+
+/-- The prescribed disc in the model half-space, centred at axial coordinate `1`. -/
+def modelDisc (k : ℕ) : Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  {p | (p.1 - 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+
+/-- Compression profile.  For `s ≤ ε` it is the identity; for `s > ε` it is the Möbius
+profile `(1-t)s + 2tε - tε²/s`, strictly increasing in `s` for `t ∈ [0,1]` and bounded
+above by `2ε` at `t = 1`. -/
+noncomputable def pushφ (ε t s : ℝ) : ℝ :=
+  if s ≤ ε then s else ((1 - t) * s ^ 2 + 2 * t * ε * s - t * ε ^ 2) / s
+
+lemma pushφ_of_le {ε t s : ℝ} (hs : s ≤ ε) : pushφ ε t s = s := by
+  simp only [pushφ, if_pos hs]
+
+lemma pushφ_of_gt {ε t s : ℝ} (hs : ε < s) (hs0 : s ≠ 0) :
+    pushφ ε t s = (1 - t) * s + 2 * t * ε - t * ε ^ 2 / s := by
+  have hnot : ¬ s ≤ ε := not_le.mpr hs
+  simp only [pushφ, if_neg hnot]
+  field_simp
+
+lemma pushφ_zero {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushφ ε 0 s = s := by
+  by_cases hs : s ≤ ε
+  · rw [pushφ_of_le hs]
+  · have hgt : ε < s := not_le.mp hs
+    have hs0 : s ≠ 0 := ne_of_gt (lt_of_le_of_lt hε hgt)
+    rw [pushφ_of_gt hgt hs0]
+    ring
+
+lemma pushφ_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushφ ε t) := by
+  intro a b hab
+  have ht : 0 ≤ 1 - t := by linarith
+  rcases le_or_gt b ε with hb | hb
+  · rw [pushφ_of_le (le_of_lt (hab.trans_le hb)), pushφ_of_le hb]
+    exact hab
+  · have hbpos : 0 < b := hε.trans hb
+    rcases le_or_gt a ε with ha | ha
+    · rw [pushφ_of_le ha, pushφ_of_gt hb hbpos.ne']
+      have hdiff : 0 < (1 - t) * b + 2 * t * ε - t * ε ^ 2 / b - ε := by
+        have hidentity : (1 - t) * b + 2 * t * ε - t * ε ^ 2 / b - ε
+            = (b - ε) * ((1 - t) + t * ε / b) := by
+          field_simp
+          ring
+        rw [hidentity]
+        have h1 : 0 ≤ (1 - t) + t * ε / b := by
+          have h2 : 0 ≤ t * ε / b := by positivity
+          linarith
+        have hne : (1 - t) + t * ε / b ≠ 0 := by
+          intro hzero
+          have h2 : 0 ≤ t * ε / b := by positivity
+          have h3 : 1 - t = 0 := by linarith
+          have ht1 : t = 1 := by linarith
+          have h4 : 0 < t * ε / b := by
+            rw [ht1]
+            positivity
+          linarith
+        exact mul_pos (sub_pos.mpr hb) (lt_of_le_of_ne h1 (Ne.symm hne))
+      linarith
+    · have hapos : 0 < a := hε.trans ha
+      rw [pushφ_of_gt ha hapos.ne', pushφ_of_gt hb hbpos.ne']
+      have hdiff : 0 < ((1 - t) * b + 2 * t * ε - t * ε ^ 2 / b)
+          - ((1 - t) * a + 2 * t * ε - t * ε ^ 2 / a) := by
+        have hidentity : ((1 - t) * b + 2 * t * ε - t * ε ^ 2 / b)
+            - ((1 - t) * a + 2 * t * ε - t * ε ^ 2 / a)
+            = (b - a) * ((1 - t) + t * ε ^ 2 / (a * b)) := by
+          field_simp
+          ring
+        rw [hidentity]
+        have h2 : 0 < (1 - t) + t * ε ^ 2 / (a * b) := by
+          rcases eq_or_lt_of_le ht0 with rfl | htpos
+          · norm_num
+          · have hpos : 0 < t * ε ^ 2 / (a * b) := by positivity
+            linarith
+        exact mul_pos (sub_pos.mpr hab) h2
+      linarith
+
+lemma pushφ_nonneg {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 0 ≤ s) : 0 ≤ pushφ ε t s := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    exact hs
+  · have hspos : 0 < s := hε.trans hse
+    rw [pushφ_of_gt hse hspos.ne']
+    have hεs : ε ≤ s := le_of_lt hse
+    have h2 : t * ε ^ 2 / s ≤ t * ε := by
+      rw [div_le_iff₀ hspos]
+      have hfac : 0 ≤ t * ε * (s - ε) :=
+        mul_nonneg (mul_nonneg ht0 hε.le) (sub_nonneg.mpr hεs)
+      nlinarith
+    have h1 : 0 ≤ (1 - t) * s := mul_nonneg (by linarith) hs
+    nlinarith
+
+lemma pushφ_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushφ ε 1 s < 2 * ε := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    linarith
+  · have hspos : 0 < s := hε.trans hse
+    have hrewrite : pushφ ε 1 s = 2 * ε - ε ^ 2 / s := by
+      rw [pushφ_of_gt hse hspos.ne']
+      ring
+    rw [hrewrite]
+    have hpos : 0 < ε ^ 2 / s := by positivity
+    linarith
+
+lemma continuous_pushφ {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushφ ε p.1 p.2) := by
+  have hnum : Continuous (fun p : ℝ × ℝ =>
+      (1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) := by fun_prop
+  have hdiv : ContinuousOn (fun p : ℝ × ℝ =>
+      ((1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) / p.2) {p | ε ≤ p.2} :=
+    hnum.continuousOn.div continuous_snd.continuousOn
+      (fun p hp => ne_of_gt (hε.trans_le hp))
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if p.2 ≤ ε then p.2 else
+        ((1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) / p.2) := by
+    refine continuous_if_le (f := fun p : ℝ × ℝ => p.2) (g := fun _ => ε)
+      continuous_snd continuous_const continuous_snd.continuousOn hdiv ?_
+    intro p hp
+    rw [hp]
+    field_simp
+    ring
+  simpa only [pushφ] using h
+
+/-- A continuous strictly monotone real function is an open map. -/
+lemma isOpenMap_of_strictMono {f : ℝ → ℝ} (hmono : StrictMono f) (hcont : Continuous f) :
+    IsOpenMap f := by
+  intro V hV
+  rw [isOpen_iff_forall_mem_open]
+  rintro y ⟨x, hxV, rfl⟩
+  obtain ⟨l, u, hmem, hsub⟩ :=
+    (mem_nhds_iff_exists_Ioo_subset).mp (hV.mem_nhds hxV)
+  obtain ⟨hlx, hxu⟩ := hmem
+  have hmonoOn : StrictMonoOn f (Set.Icc l u) := fun _ _ _ _ h => hmono h
+  have himg : f '' Set.Ioo l u = Set.Ioo (f l) (f u) :=
+    hcont.continuousOn.image_Ioo_of_strictMonoOn (le_of_lt (hlx.trans hxu)) hmonoOn
+  refine ⟨Set.Ioo (f l) (f u), ?_, isOpen_Ioo, ?_⟩
+  · rw [← himg]
+    exact image_mono hsub
+  · rw [← himg]
+    exact mem_image_of_mem f ⟨hlx, hxu⟩
+
+lemma isOpenEmbedding_pushφ {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushφ ε t) := by
+  have hcont : Continuous (pushφ ε t) := by
+    have h := continuous_pushφ hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushφ_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma modelDisc_first_ge {k : ℕ} {q : ℝ × EuclideanSpace ℝ (Fin k)} (hq : q ∈ modelDisc k) :
+    (7 / 8 : ℝ) ≤ q.1 := by
+  have h : (q.1 - 1) ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+    have h' := hq
+    simp only [modelDisc, mem_setOf_eq] at h'
+    nlinarith [sq_nonneg ‖q.2‖]
+  nlinarith [sq_nonneg (q.1 - 1 + 1 / 8), h]
+
+/-- **Lashof p. 309, the model push.**  An isotopy of `ℝ × ℝ^k`, through open embeddings,
+fixed on the collar `{p | p.1 ≤ 1/4}`, whose time-one image misses the model disc. -/
+theorem exists_halfspace_push (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 ≤ 1 / 4 → Φ t p = p) ∧
+      Disjoint (range (Φ 1)) (modelDisc k) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  refine ⟨fun t p => (pushφ (1 / 4) (t : ℝ) p.1, p.2), ?_, ?_, ?_, ?_, ?_⟩
+  · -- joint continuity
+    apply Continuous.prodMk
+    · have h0 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+      have h1 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          p.2.1) := continuous_fst.comp continuous_snd
+      have hpair : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          ((p.1 : ℝ), p.2.1)) := h0.prodMk h1
+      exact (continuous_pushφ hε).comp hpair
+    · exact continuous_snd.comp continuous_snd
+  · -- time zero is the identity
+    funext p
+    change (pushφ (1 / 4) (0 : ℝ) p.1, p.2) = p
+    rw [pushφ_zero hε.le]
+  · -- each time is an open embedding
+    intro t
+    exact IsOpenEmbedding.prodMap
+      (isOpenEmbedding_pushφ hε t.2.1 t.2.2) IsOpenEmbedding.id
+  · -- fixed on the collar
+    intro t p hp
+    change (pushφ (1 / 4) (t : ℝ) p.1, p.2) = p
+    rw [pushφ_of_le hp]
+  · -- the time-one image misses the disc
+    rw [Set.disjoint_left]
+    intro q hqmem hqdisc
+    obtain ⟨p, rfl⟩ := hqmem
+    have h1 : pushφ (1 / 4) (1 : ℝ) p.1 < 2 * (1 / 4) := pushφ_one_lt hε p.1
+    have h2 : (7 / 8 : ℝ) ≤ pushφ (1 / 4) (1 : ℝ) p.1 := by
+      have h := modelDisc_first_ge hqdisc
+      simpa using h
+    norm_num at h1 h2
+    linarith
+
+end ModelPush
 
 end LashofTubeAssembly

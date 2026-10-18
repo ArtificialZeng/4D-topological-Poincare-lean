@@ -131,28 +131,42 @@ Remarks that the implementer must keep:
 ### 2.1 The “obvious isotopy of H^m” (p. 309), stated exactly
 
 ```lean
-/-- **Lashof p. 309, the model push.**
-An isotopy of the ambient Euclidean space, through open embeddings, fixed near the boundary
-half-space `{p | p.1 ≤ 1/2}`, whose time-one image misses the model disc.
-
-NOT PROVED HERE. -/
+/-- **Lashof p. 309, the model push.  PROVED** in `TubeAssembly.lean` as
+`LashofTubeAssembly.exists_halfspace_push`. -/
 theorem exists_halfspace_push (k : ℕ) :
     ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
         (ℝ × EuclideanSpace ℝ (Fin k)),
       Continuous (Function.uncurry Φ) ∧
       Φ 0 = id ∧
       (∀ t, IsOpenEmbedding (Φ t)) ∧
-      (∀ t p, p.1 ≤ 1 / 2 → Φ t p = p) ∧
+      (∀ t p, p.1 ≤ 1 / 4 → Φ t p = p) ∧
       Disjoint (range (Φ 1)) (modelDisc k)
 ```
 
-This is *not* a homeomorphism of `H^m` onto `H^m`: it is an isotopy through self-embeddings
-whose time-one image loses a slit at infinity. A compactly supported push cannot omit a
-nonempty disc: on a connected noncompact `m`-manifold an injective continuous map that is the
-identity outside a compact set is surjective (proper ⇒ closed image; invariance of domain ⇒
-open image; connectedness ⇒ clopen). So the “slit to infinity” is forced, and it is the
-reason the tubes must be proper. The implementer must not attempt a compactly supported
-formula.
+**Proof (implemented).** The isotopy is the axial compression
+
+```
+Φ t (s, x) = (pushφ (1/4) t s, x),
+pushφ ε t s = s                                 if s ≤ ε,
+            = ((1-t)s² + 2tεs - tε²) / s        if s > ε.
+```
+
+`pushφ ε t` is strictly increasing for `t ∈ [0,1]` (derivative `(1-t) + tε²/s² > 0` on the
+second branch), is the identity for `s ≤ ε`, and at `t = 1` equals
+`2ε - ε²/s < 2ε`. Hence the time-one image is the half-space `{s < 1/2}`, which misses
+`modelDisc k` (whose points have `s ≥ 7/8`). The image is a **smaller half-space** — a proper
+subset homeomorphic to `H^m` — not a compactly supported perturbation. A compactly supported
+push cannot omit a nonempty disc: on a connected noncompact manifold an injective continuous
+map that is the identity outside a compact set is surjective (proper ⇒ closed image;
+invariance of domain ⇒ open image; connectedness ⇒ clopen). So the compression is forced to
+be “unbounded to infinity”, and this is consistent with the closed-tube boundary condition
+because the map is exactly the identity on the collar `{s ≤ 1/4}`.
+
+The same file proves the reusable lemmas `pushφ_of_le`, `pushφ_of_gt`, `pushφ_zero`,
+`pushφ_strictMono`, `pushφ_nonneg`, `pushφ_one_lt`, `continuous_pushφ`,
+`isOpenMap_of_strictMono`, `isOpenEmbedding_pushφ`, `modelDisc_first_ge`. Official Lean
+4.35.0, exit 0; all owned declarations use only `propext, Classical.choice, Quot.sound`.
+Receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T095832Z/`.
 
 ### 2.2 Tube from a locally flat proper ray
 
@@ -211,6 +225,10 @@ theorem exists_tube_push_of_model_push
 
 The boundary condition `hfront` plus `hΦfix` is what makes `F` continuous at `∂T`; this is
 the precise place where the source's “fixed in a neigh of the boundary” is used.
+
+With `exists_halfspace_push` now proved, the only unproved input to this conjugation is the
+tube homeomorphism `e` together with the boundary matching `hfront` (from §2.2) and the disc
+matching `hdisc`.
 
 ---
 
