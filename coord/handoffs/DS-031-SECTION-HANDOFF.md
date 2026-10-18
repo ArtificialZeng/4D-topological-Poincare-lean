@@ -71,3 +71,29 @@ So the two open points are precisely:
 
 Compile attempts used this turn: 5 of 8.  No all-owned or actual-loader census was run; only the
 three new terminal axiom queries above were recorded.
+
+## Second continuation (GUIDANCE-02 route) — literal obstruction
+
+Following the guidance, the concrete `TwoCopies X` was written (objects `X.obj n ⊕ X.obj n`, maps
+`Sum.map`, the `left`/`right` inclusions by `Sum.inl`/`Sum.inr`, and `jmap` degreewise by
+`SSet.ι₀` on `inl` and `SSet.ι₁` on `inr`).  The literal Lean error, not paraphrased, is:
+
+```
+error: Type mismatch
+  Sum.map ⇑(ConcreteCategory.hom (X.map f)) ⇑(ConcreteCategory.hom (X.map f))
+has type
+  X.obj n ⊕ X.obj n → X.obj m ⊕ X.obj m
+but is expected to have type
+  X.obj n ⊕ X.obj n ⟶ X.obj m ⊕ X.obj m
+```
+
+and identically at the `app` fields (`Sum.inl : X.obj n → X.obj n ⊕ X.obj n` vs
+`X.obj n ⟶ (TwoCopies X).obj n`).  So in this pinned `SSet` the `obj`-level hom displayed as `⟶` is
+not elaborated against the plain function arrow `→` in the `SimplicialObject` structure fields; the
+fix is to state the fields through the concrete-category hom (e.g. `ConcreteCategory.of`/`hom`
+wrappers or the `SSet`-specific `app`/`map` builders) rather than bare functions.  The snapshot with
+the whole attempted construction is committed as `BoundaryRLPInverse-SNAPSHOT.lean` for the next
+worker; the committed proof source remains the section version.
+
+Compile attempts this turn: 7 of 8.  No all-owned or actual-loader census was run.  The section
+terminals' axioms are recorded above (standard three).
