@@ -5,7 +5,7 @@
       "id": "CX-001",
       "owner": "codex",
       "kind": "proof",
-      "state": "SUBMITTED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "theorem_statement": "theorem exists_normalized_sample_handle_extension\n    {Q : Type*} [TopologicalSpace Q] (k : ℕ)\n    (W : TopologicalSpace.Opens Euclidean4) (hW : W ≤ collar)\n    (hclW : closure (D₂ : Set Euclidean4) ⊆ W)\n    (f : RegularFamily (Cube k) M₁ Q)\n    (τ : collar → Q) (hτ : IsLocalHomeomorph τ)\n    (h : C(((Cube k × unitInterval) × W), Euclidean4))\n    (hinj : ∀ u, Injective (fun x : W => h (u,x)))\n    (hland : ∀ u (x : W), h (u,x) ∈ collar)\n    (hzero : ∀ x : W, h ((0,0),x) = x.val)\n    (hfactor : ∀ p (x : W) (hx : x.val ∈ M₁),\n      f.eval (p,⟨x.val,hx⟩) = τ ⟨h ((p,0),x),hland (p,0) x⟩) :\n    ∃ N : TopologicalSpace.Opens Euclidean4, attaching ⊆ N ∧\n      ∃ hNM : N ≤ M₁, ∃ hNW : N ≤ W,\n        ∃ H : RegularFamily (Cube k × unitInterval) M₁ Q,\n          (∀ p (x : M₁), H.eval ((p,0),x) = f.eval (p,x)) ∧\n          (∀ p t (x : N),\n            H.eval ((p,t),⟨x.val,hNM x.property⟩) =\n              τ ⟨h ((p,t),⟨x.val,hNW x.property⟩),\n                hland (p,t) ⟨x.val,hNW x.property⟩⟩)",
       "lean_context": "open Set Topology Function Poincare4D LashofHandleContract LashofInitialPatch; open scoped ContinuousMap",
@@ -119,8 +119,41 @@
       "validator_blocker": "Two committed AllOwned.lean paths have the same flat module stem. Both bytes are identical, but current flat validator rejects duplicate module names. Coordinator must explicitly choose independent helper prefixes or audited identical-byte deduplication; do not omit/rename preserved readers silently.",
       "identical_bytes_collision_verified": true,
       "attempts": {},
-      "history": [],
-      "next_step": "Await opposite-agent review; acceptance prerequisites remain explicit"
+      "history": [
+        {
+          "from": "SUBMITTED",
+          "to": "PEER_REVIEWED",
+          "reason": "Actual committed opposite-engineer review ingested; original candidate SHA unchanged",
+          "at": "2026-10-18T04:20:01.448143+00:00"
+        },
+        {
+          "from": "PEER_REVIEWED",
+          "to": "BLOCKED",
+          "reason": "Peer review accepted; four prerequisite acceptance receipts remain open",
+          "at": "2026-10-18T04:20:01.448150+00:00"
+        }
+      ],
+      "next_step": "Peer review accepted; four prerequisite acceptance receipts remain open",
+      "review": {
+        "status": "PASS",
+        "verdict": "PASS",
+        "owner": "codex",
+        "reviewer": "claude",
+        "candidate_sha": "bbfe65ced05a29ee2921cd4da4e39e3f58995d55",
+        "semantic_checked": true,
+        "spec_accepted": true,
+        "spec_change_required": false,
+        "transport": "committed-git-review",
+        "review_commit": "5febbc3d1fcbf4baedfd6988e91b85a6187d2c9a",
+        "review_path": "coord/reviews/CX-001-claude-review.md",
+        "review_sha256": "0bd7c89b5abac0f2d856699a8321cf7874a022ffe5672a9b53aea4bbb9424d48",
+        "forwarded_by": "codex",
+        "forwarded_at": "2026-10-18T04:20:01.447940+00:00",
+        "reason": "Claude independently accepted the exact 77-line stated target and reproduced all10/native kernel result. Its explicit scope excludes prerequisite acceptance: InitialCollarPatch/SampleCollarRegions, SeamGoodPosition, TwoStageHandleExtension and RegularFamilyTimePasting remain gates. Three evidence followups are nonblocking. This ingestion reuses the existing signed-by-attribution Git review; it is not a new CLI review or proof acceptance.",
+        "issues": []
+      },
+      "updated_at": "2026-10-18T04:20:01.448149+00:00",
+      "auto_unblock": true
     },
     "CL-001": {
       "id": "CL-001",
@@ -30357,6 +30390,13 @@
       "job": "CL-002-review-950f257667",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T04:20:01.448940+00:00",
+      "kind": "committed_peer_review_ingested",
+      "task": "CX-001",
+      "review_commit": "5febbc3d1fcbf4baedfd6988e91b85a6187d2c9a",
+      "model_calls": 0
     }
   ],
   "milestones": [
@@ -30408,7 +30448,7 @@
       "codex": 2
     }
   },
-  "updated_at": "2026-10-18T04:19:00.308541+00:00",
+  "updated_at": "2026-10-18T04:20:01.448945+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",

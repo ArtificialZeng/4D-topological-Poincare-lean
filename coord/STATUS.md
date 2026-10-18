@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:19:00.324709+00:00
+Updated: 2026-10-18T04:20:01.464783+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -10,7 +10,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | SUBMITTED | Await opposite-agent review; acceptance prerequisites remain explicit |
+| CX-001 | codex | BLOCKED | Peer review accepted; four prerequisite acceptance receipts remain open |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-INITIAL-PATCH | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
 | PRE-CX001-SEAM | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
