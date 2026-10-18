@@ -2652,3 +2652,15 @@ the reserved `RayStraighteningExists`; the straight and bent model instances; th
 transition/collar family), the exact verification command with the expected count (267) and
 axioms, the review order, and the explicit out-of-scope boundaries (the general tube producer,
 the unbuilt engulfing subtree, the original theorem).  Commit `db51e405`.
+
+## 125. Addendum 119 (round 121): family constructor; engulfing build measurement
+
+Proof commit `53c63261` (source SHA256
+`46f6405ccfb5fd671fd3a0d1b73cb334c20880795dc703f9578cb7587837d961`) adds
+`exists_rayTubeChartFamily_of_regular`: given a `RegularRayChart` per tube with pairwise
+disjoint tubes and local finiteness, the `RayTubeChartFamily` follows directly (the convenience
+API for the geometry worker).  Also measured the engulfing build: the pinned build path has 1340
+built oleans vs 27,430 modules without oleans in the source tree, so the engulfing input requires
+a large dedicated build task; the read-only reference repository was not modified.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T125001Z/` (268 owned declarations,
+standard three axioms, zero diagnostics).
