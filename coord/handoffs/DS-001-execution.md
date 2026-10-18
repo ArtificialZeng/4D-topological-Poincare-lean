@@ -700,3 +700,33 @@ construction. Next small target: a compiled non-vacuity instance (one slab tube
 `T = {s ≤ 0}` with the flipping half-space coordinate `(s,x) ↦ (-s,x)`, disc
 `closedBall((-1,0),1/8)`), which requires constructing the subtype homeomorphism for the
 slab; the two-tube Euclidean instance already exercises the consumer but not this datum.
+
+## 21. Addendum 15 (round 15): compiled inhabitant of the tube datum
+
+Commit **`3f3d9628`** adds:
+
+* `LashofTubeAssembly.interior_slab`: `interior {p.1 ≤ 0} = {p.1 < 0}` (via the open-map
+  interior/preimage lemma and `interior_Iic`);
+* `LashofTubeAssembly.flipLeftHalfSpace`: the homeomorphism
+  `↥{p.1 ≤ 0} ≃ₜ ↥(HalfSpace k)`, `(s,x) ↦ (-s,x)`;
+* `LashofTubeAssembly.slabTubeData`: a **compiled inhabitant** of `TubeFamilyData` in
+  `ℝ × ℝ^k` — one closed slab tube `{p.1 ≤ 0}`, the genuine disc
+  `(p.1+1)² + ‖p.2‖² ≤ 1/64`, and all fields proved (closedness, disjointness, local
+  finiteness, disc containment, disc matching, interior matching, boundary collar);
+* `LashofTubeAssembly.slab_p309_instance`: applies `lashof_p309_reduction` to this datum
+  and the strict model push, yielding a concrete global isotopy through open embeddings
+  whose time-one image misses the genuine disc.
+
+This makes the producer contract non-vacuous and exercises the **whole conditional chain**
+(coordinate `e` → conjugation `exists_tube_push_of_model_push` → assembly
+`exists_simultaneous_isotopy`) on real geometry, not just the consumer. It also fixes a
+guessed SHA in REPORT to the real commit.
+
+Verification: official Lean 4.35.0, exit 0; **143** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `91f77753a4ca5fe03decd68c6b9101bb53b4e62b879ee777ab7857669f6b0049`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103159Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (not covered by the `1e4f32c1` review).
+
+**Remaining: the multi-tube p. 308 geometry** in a general 4-manifold — the local
+finiteness/disjointness construction of the tubes (not the interface, which is now closed and
+non-vacuous). This is the critical path.

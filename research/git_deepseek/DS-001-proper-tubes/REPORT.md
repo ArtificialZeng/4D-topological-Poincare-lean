@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Compiled inhabitant of the tube datum (commit `15b5f4e`).** `TubeFamilyData` is not vacuous:
+**Compiled inhabitant of the tube datum (commit `3f3d9628`).** `TubeFamilyData` is not vacuous:
 `slabTubeData` inhabits it in `ℝ × ℝ^k` with one closed slab tube `{p.1 ≤ 0}`, the flipping
 half-space coordinate `(s,x) ↦ (-s,x)` (`interior_slab` identifies the slab interior), the
 genuine disc `(p.1+1)² + ‖p.2‖² ≤ 1/64`, and all six fields proved. Applying the reduction
