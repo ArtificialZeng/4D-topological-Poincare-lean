@@ -3736,3 +3736,10 @@ unchanged.  No claim.
 
 The six-file scope verification including `Pipeline.lean` passes: 28 owned declarations, receipt
 `DS-008-SCOPE2/20261018T150508Z`, standard three axioms.  The DS-008 proposal now cites it.
+
+## 243. Addendum 237 (round 236): session consolidation updated to round 236
+
+Appended the final developments: the DS-007 scoped L2 acceptance (with provenance and the corrected
+properties), DS-006 MERGED (audited pair 23), the six-file DS-008 proposal (28 declarations,
+including the §5 pipeline link), the protocol-compliant DS-001 handoff, the ASSEMBLY81 review PASS
+and the RELUNCLASP merge.  No claim.

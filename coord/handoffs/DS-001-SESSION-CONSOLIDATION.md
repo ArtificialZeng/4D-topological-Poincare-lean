@@ -91,3 +91,29 @@ accidental `lake env` write was repaired and documented.
   supports) from the tube geometry; the initial arbitrary-manifold tube (Codex-owned); the original
   topological Poincaré theorem.  Nothing above is an acceptance claim; DS-007 awaits Codex's
   independent semantic/kernel review.
+
+## Update (rounds 215–236): acceptances, the DS-008 proposal and the §5 pipeline link
+
+* **DS-007 scoped L2 ACCEPTED** (`coord/milestones/DS-007-RETAINED-NEW-TARGET-GROWTH/L2_ACCEPTED.json`):
+  Codex reviewer, union receipt `DS-006-007-UNION/20261018T144710Z` (31 all owned, peer fresh5 8),
+  source commits `7af09143` + `09f4a73f`; the JSON records exactly the properties the correction
+  demanded (both ORIGINAL targets, no second-target-in-protected-set premise, protected set built
+  after the first engulfing, two concrete non-identity edges).  The accepted sources' provenance is
+  verified byte-identically.  **DS-006 is also MERGED** (the audited Growth+Nonvac pair is 23
+  declarations; the old Twostep/Stages/P309 are historical, identity-satisfiable extras).
+* **DS-008 PROPOSED** (`coord/tasks/DS-008-FINITE-N-COUNTABLE-GROWTH.md`): the six-file extension
+  outside the accepted scope — finite-n, finite-n non-vacuity, the 17-declaration locally-finite
+  composition, the arbitrary-index assembly (three forms), monotonicity, and the **§5 pipeline
+  link** (`Pipeline.lean`: the accepted two-step feeds the DS-001 p.309 consumer).  Six-file scope
+  verification: **28 owned declarations**, receipt `DS-008-SCOPE2/20261018T150508Z`.  Proof record:
+  `coord/handoffs/DS-008-PROOF-RECORD.md`.
+* **My DS-001 task handoff is filed protocol-compliantly** (proof commit `1f1cc671`, source SHA
+  `d14e6631…`, 352 declarations, receipt `DS-001-FINAL/20261018T142528Z`), superseding the stale
+  pre-clean-room documents (explicitly marked).
+* **Independent review of CL-003-ASSEMBLY81**: PASS (17/17 hashes, 442 declarations = author's
+  count); **CL-003-RELUNCLASP** (which I reviewed PASS) is now **MERGED**.
+* The workspace is fully clean (all evidence committed).
+
+Open: the geometric stage production for the countable/global tube family; the initial
+arbitrary-puncture seed (`CX-PUNCTURE-RAY-SEED`, Codex); the §6/§9 shrinking inputs; the original
+topological Poincaré theorem.
