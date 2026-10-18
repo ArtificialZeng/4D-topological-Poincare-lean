@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T13:09:44.448528+00:00
+Updated: 2026-10-18T13:11:09.192147+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -135,7 +135,7 @@ External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corri
 External reservation DS-002-SEGMENT-REPAIR: MERGED — Scoped L1 bcd2acb1 accepted with actual integration fresh1/all22; original global ray/tube remains open. Separate native opposite-owner task acceptance not inferred.
 External reservation DS-004-EMBEDDED-POLYGONAL-ARC: MERGED — Scoped actual embedded-arc theorem accepted. Globalray/tube producer still OPEN.
 External reservation CX-POLYGONAL-CORNER-STRAIGHTENING: MERGED — Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition.
-External reservation CX-SUPPORTED-CORNER-SHEAR: IN_PROGRESS — Latest DS inspected: only longitudinal cutoff, no transversecompact support. Codex uses native graphShift with bounded base cutoff to construct full bounded support; exact contract unchanged.
+External reservation CX-SUPPORTED-CORNER-SHEAR: IN_PROGRESS — Scoped L1 f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea; independent fresh2/all72 and actual integration fresh1/all53 passed. Native opposite-engineer and global tube theorem remain separate.
 External reservation CX-CORRIDOR-SUPPORTED-CORNER: None — Actual original open corridor support producer from independently reviewed corner and author-frozen compact shear (peer pending); no global tube claim
 External reservation ORCH-GIT-BLOB-SNAPSHOT: None — Opt-in immutable sparse Git source gate and separate-index assembly; preserve v1 receipts and all64 retained worktrees. Independent code review/tests/actual candidate+union required before activation
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
