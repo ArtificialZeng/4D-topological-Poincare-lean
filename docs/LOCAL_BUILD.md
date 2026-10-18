@@ -33,3 +33,5 @@ On this host all original repositories and complete caches remain available. Do 
 writable `.lake/build` to the other engineer’s outputs. Do not claim the new worktree has
 passed `lake build` until it actually has; scoped checks and historical full builds are
 reported separately.
+
+The driver also records actual loaded module paths and fresh target object hashes. It does not re-audit or lock all old dependency source/object pairs; that provenance must come from the cited accepted dependency receipts. A scoped author pass is insufficient by itself for canonical integration.
