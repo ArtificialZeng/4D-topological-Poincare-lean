@@ -1,0 +1,5 @@
+# Exact DS010 independent target
+
+For original M with [MetricSpace M][ChartedSpace E4 M][ContractibleSpace M], original anchor a:M and actual finite S:Finset M, construct u:E4→M, an open embedding, with every original point of S∪{a} in rangeu and IsCompact(closure(rangeu)). E4=EuclideanSpaceℝ(Fin4). No fitted cell, desired homeomorphism, hconn/hnewman or arbitrary compact-engulfing certificate is permitted as an input. Exact source e21dcf8048658b2f9c2ac5994b554beb6b9217d3 SHA f8ea6ed0bfc38ccceacf0407708f5cef561903bf901955286d2097d9352a6cd0.
+
+The actual source also proves a finite-Set variant and a literal E4 anchor0/point2e0 calibration with 2e0≠0. The output requires anchor membership, not a prescribed zero preimage. Review whole source and all native-owned declarations with strict flags and standard-three axioms. Reuse only accepted frozen centered bank; inherited reference disposition is separate from strict new-target audit. No source edits, other scope writes, Git mutation, source-identity substitution, broad old-library rebuild or claim of full S2/Poincare.
