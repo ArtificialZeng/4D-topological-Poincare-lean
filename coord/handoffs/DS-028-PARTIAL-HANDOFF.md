@@ -142,3 +142,17 @@ subtype-heavy rebuilding that consumed the DS-027 field proofs; the fix shape is
 62 audited declarations in four receipts; the transport's base maps compile; the remaining chain is
 `totalIntoLeft` (pair rebuild) → `transportBMR` (eight fields, the `reindexBMR` pattern) → pasting →
 time reversal → germ-level terminal.  No mathematical obstruction; no acceptance claimed.
+
+## Round 244 — the rebuild and its residuals
+
+`rebuildTotal` (the half family total rebuilt as a full family total, keeping the spatial point and
+the fibre pair) is written in the scratch; its continuity and the pullback proof of `totalIntoLeft`
+are the two residuals.  Their fix shape is again the named-hypothesis + `Subtype.ext` pattern: the
+`TopologicalSpace` metavariable in the product's continuity is resolved by stating the coordinate
+functions as separate `Continuous` hypotheses, and the `simpa`-based pullback proof needs the
+`PullbackTotal` membership unfolded explicitly before rewriting (as `pullback_property` does).
+
+With this, the handoff is final for this session: **62 audited declarations in four receipts**, the
+transport's components written, and the remaining chain exactly as recorded — `rebuildTotal`'s
+continuity → `totalIntoLeft`'s pullback proof → `transportBMR` → the pasting → time reversal →
+germ-level terminal.  No mathematical obstruction.
