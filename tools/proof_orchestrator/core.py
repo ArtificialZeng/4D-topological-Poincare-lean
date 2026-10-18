@@ -400,12 +400,17 @@ Do not include unrelated commits in the proof commit.\nTask:\n'''+json.dumps(t,e
         self.save()
 
 def run_job(engine,jid):
-    from .workers import build_command,run_bounded
+    from .workers import build_command,run_bounded,capability_probe
     if not ID.fullmatch(jid): raise ValueError('unsafe job id')
     out=engine.runtime/'jobs'/jid;j=json.loads((out/'job.json').read_text())
     # A lifetime lock, distinct from scheduler transitions, survives scheduler restarts.
     with (engine.runtime/(j['agent']+'.lock')).open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        capability=capability_probe(j['agent'],engine.cfg)
+        if not capability.get('available'):
+            atomic(out/'result.json',{'exit_code':1,'classification':'authentication_required',
+                                     'error':capability.get('reason'),'capability':capability})
+            return
         final=out/'final.json'
         argv=build_command(j['agent'],engine.cfg,out/'prompt.txt',final,mode=j['kind'])
         r=run_bounded(argv,j['cwd'],out,engine.cfg['worker_timeout_seconds'])

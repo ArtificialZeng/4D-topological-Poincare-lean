@@ -229,6 +229,9 @@ def capability_probe(agent, config):
             method = str(data.get("authMethod", "")).lower()
             plan = str(data.get("subscriptionType", "")).lower()
             provider = str(data.get("apiProvider", "")).lower()
+            if data.get('apiKeySource'):
+                result.update(auth_method='api_key',reason='api_key_source_not_permitted')
+                return result
             if "api" in method and "oauth" not in method:
                 result.update(auth_method="api_key", reason="api_auth_not_permitted")
                 return result
