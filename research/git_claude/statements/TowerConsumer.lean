@@ -15,7 +15,7 @@ Every proved Casson result of the library lives on explicit models (`FiniteKinkP
 `LevelTree`, `FiniteBranchingPlumbingTower.Stage`). This file fixes, as *statements only*:
 
 * `ModelTowerStandard T m` — the model-level target: a closed embedding of the model 2-handle
-  `CompactHandle n` into the `m`-stage model tower `Stage T m` whose restriction to the attaching torus is
+  `CompactHandle n` into the model tower `Stage T m` (`m + 1` layers) whose restriction to the attaching torus is
   the framing-corrected root marking (the convention of `FiniteCorrectedOuterMark` and of the library's
   finite standard pairs `exists_actual_finite_marked_pair`);
 * `TowerIn N T m` and `HandleThrough` — the H6 consumer form: a model tower sitting in a space `N`, and
@@ -26,8 +26,9 @@ Every proved Casson result of the library lives on explicit models (`FiniteKinkP
   double points, has a closed neighbourhood which is a model kinky handle carrying the model core to the
   immersion. Signs are not prescribed: the model determines them.
 
-Nothing here is proved beyond the transport lemma; `ModelTowerStandard T 6` (for every `T`) is the
-convergence target proposed for the Casson branch, and `K0Statement` is the bridge from immersions to
+Nothing here is proved beyond the transport lemma; `SixStageTarget T = ModelTowerStandard T 5` (for every
+`T`) is the convergence target proposed for the Casson branch (`Stage T 5` has six kinky-handle layers,
+since `Stage T 0` is already the root kinky handle; the index was corrected from `6` after Codex's review), and `K0Statement` is the bridge from immersions to
 models. Nonvacuity: `TowerIn.self`. An instance of `KinkyImmersion` (a linear embedding of the plane)
 is an open obligation: Mathlib's `IsImmersionAt` has no ready lemma for continuous linear injections.
 -/
@@ -78,11 +79,18 @@ def standardTorus (n : ℕ) (a : FiniteKinkPorts.OuterTorus n) :
     CassonDesignRealization.ArbitraryFinite.CompactHandle n :=
   (⟨a.1, Metric.sphere_subset_closedBall a.1.property⟩, a.2)
 
-/-- **Model target (Theorem 1.1 with Theorem 5.1, model level).** The `m`-stage model tower contains a
-topological 2-handle attached along the framing-corrected root torus. -/
+/-- **Model target (Theorem 1.1 with Theorem 5.1, model level).** The model tower `Stage T m`, which has
+`m + 1` kinky-handle layers, contains a topological 2-handle attached along the framing-corrected root
+torus. -/
 def ModelTowerStandard (m : ℕ) : Prop :=
   ∃ H : CassonDesignRealization.ArbitraryFinite.CompactHandle (rootKinks T) → Stage T m,
     IsClosedEmbedding H ∧ ∀ a, H (standardTorus (rootKinks T) a) = rootAttaching T m a
+
+/-- **Freedman's six-stage tower target (pp. 442, 450).** `Stage T 5` has six kinky-handle layers because
+`Stage T 0 = Frontier T 0` is already the root kinky handle (`FiniteBranchingPlumbingTower.presentation 0`).
+Proposed convergence target for the Casson branch; the index was corrected from `6` after Codex's review
+of CL-005-STATEMENTS. -/
+def SixStageTarget : Prop := ModelTowerStandard T 5
 
 end Model
 
@@ -92,7 +100,7 @@ section Consumer
 
 variable {N : Type u} [TopologicalSpace N]
 
-/-- A model tower sitting in `N`: the form in which Theorem 10.1's six-stage towers enter §10 once the
+/-- A model tower sitting in `N`: the form in which Theorem 10.1's six-stage towers (`Stage T 5`) enter §10 once the
 K0 bridge identifies them with model towers. -/
 structure TowerIn (N : Type u) [TopologicalSpace N] (T : LevelTree) (m : ℕ) where
   /-- The tower as a closed subspace of `N`. -/
@@ -132,7 +140,7 @@ def doublePoints (f : ℂ → N) : Set (ℂ × ℂ) :=
 
 /-- K0 input (Freedman p. 377, p. 393): a smooth immersion of a neighbourhood of the closed unit disk
 into the smooth 4-manifold `N`, injective on the boundary circle, whose self-intersections on the disk
-are finitely many transverse double points in the open disk. -/
+are finitely many transverse double points in the open disk and no triple points. -/
 structure KinkyImmersion where
   /-- The immersion, defined on the whole plane for convenience. -/
   f : ℂ → N
@@ -141,6 +149,11 @@ structure KinkyImmersion where
   injOn_sphere : InjOn f (Metric.sphere (0 : ℂ) 1)
   doublePoints_finite : (doublePoints N f).Finite
   doublePoints_interior : ∀ p ∈ doublePoints N f, p.1 ∈ Metric.ball (0 : ℂ) 1
+  /-- No three distinct points of the disk share an image: the self-intersections are double points
+  only (Freedman p. 377). Added after Codex's review of CL-005-STATEMENTS, whose example
+  `g(x,y) = (p(x), x·p(x), y, xy)`, `p(x) = x(x² − 1/4)`, has a transverse triple point. -/
+  noTriple : ∀ x ∈ Metric.closedBall (0 : ℂ) 1, ∀ y ∈ Metric.closedBall (0 : ℂ) 1,
+    ∀ z ∈ Metric.closedBall (0 : ℂ) 1, f x = f y → f x = f z → x = y ∨ x = z ∨ y = z
   transverse : ∀ p ∈ doublePoints N f,
     Function.Surjective ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.1).coprod
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Euclidean4) f p.2))
@@ -155,12 +168,19 @@ def scaleToSource (n : ℕ) (x : Metric.closedBall (0 : ℂ) 1) : FiniteKinkCore
 
 /-- **K0 (Freedman p. 377 "exercise", p. 393), topological regular-neighbourhood form.** Every kinky
 immersion has a closed neighbourhood which is a model kinky handle `FiniteKinkPlumbing.Space σ` for
-some signs `σ`, the model core (rescaled from the unit disk) being carried to the immersion and the open
-disk lying in the interior. The attaching region is then the image of the model torus. -/
+some signs `σ`, the model core (rescaled from the unit disk) being carried to the immersion up to a
+homeomorphism `ρ` of the source disk, and the open disk lying in the interior. The attaching region is
+then the image of the model torus. The reparametrization `ρ` is necessary: the model core has its double
+points at fixed positions, so the earlier form with `ρ = id` was unsatisfiable (Codex's review of
+CL-005-STATEMENTS, example `f(x,y) = (x², x³ − x/4, y, xy)` with the single double fibre
+`{(−1/2,0), (1/2,0)}`). -/
 def K0Statement : Prop :=
-  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool) (H : FiniteKinkPlumbing.Space σ → N),
+  ∀ φ : KinkyImmersion N, ∃ (n : ℕ) (σ : Fin n → Bool)
+    (ρ : Metric.closedBall (0 : ℂ) 1 ≃ₜ Metric.closedBall (0 : ℂ) 1)
+    (H : FiniteKinkPlumbing.Space σ → N),
     IsClosedEmbedding H ∧
-    (∀ x : Metric.closedBall (0 : ℂ) 1, H (FiniteKinkCore.coreDisk σ (scaleToSource n x)) = φ.f x) ∧
+    (∀ x : Metric.closedBall (0 : ℂ) 1,
+      H (FiniteKinkCore.coreDisk σ (scaleToSource n (ρ x))) = φ.f x) ∧
     φ.f '' Metric.ball (0 : ℂ) 1 ⊆ interior (range H)
 
 end K0
