@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:24:21.670243+00:00
+Updated: 2026-10-18T06:32:45.558041+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -17,7 +17,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
-| CX-001 | codex | BLOCKED | Reviewed software alias support deployed; retain exact existing opposite mathematical review, rerun full original candidate and assembled gates. |
+| CX-001 | codex | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
 | CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
 | PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
