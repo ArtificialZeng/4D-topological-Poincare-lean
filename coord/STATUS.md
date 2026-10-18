@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T06:19:50.185916+00:00
+Updated: 2026-10-18T06:22:35.497285+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -34,6 +34,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
+| CX102-TARGET-FACTORIZATION | codex | READY | Prove exact target-generic source factorization and fixed finite cover; author check before opposite review. |
 
 Active jobs: 1. Milestones: 7.
 
