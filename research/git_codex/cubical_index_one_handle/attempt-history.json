@@ -1,0 +1,37 @@
+{
+  "attempts": [
+    {
+      "outcome": "PREPARATION_FAILED_BEFORE_LEAN",
+      "reason": "Frozen restoration/binding import lists omit implicit Init; import comparison now checks non-Init edges and records full parsed headers separately. No proof bytes changed.",
+      "lean_processes": 0,
+      "fresh_target_objects": 0
+    },
+    {
+      "outcome": "PREPARATION_FAILED_BEFORE_LEAN",
+      "reason": "Lean umbrella is an audit-reader import absent from the mathematical source bank. Now its extra closure is separately checked against pinned official native source/object roots; the mathematical closure retains unchanged strict prior-bank checks.",
+      "lean_processes": 0,
+      "fresh_target_objects": 0,
+      "partial_inherited_overlay": "run2/inherited"
+    },
+    {
+      "outcome": "COMPILE_FAILED",
+      "source": "FlatSourceOpenTransport",
+      "successful_target_compiles": 0,
+      "target_object_count": 0,
+      "evidence": "coord/milestones/CX101-CLOSED-PACKAGE/20261018T062716Z",
+      "reason": "Lean 4.35 bytecode signature companion .ir.sig was omitted by the inherited symlink overlay. ImportGraph init failed before target elaboration.",
+      "repair": "Include and hash .ir.sig for every inherited native family. A separate same-import diagnostic passed with 3909 extra signature companions and exit 0. No mathematical source changed; a new initially empty target prefix will be used."
+    }
+  ],
+  "native_signature_diagnostic": {
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--stdin"
+    ],
+    "input": "import LashofHandleContract\nimport Mathlib.Topology.Homeomorph.Lemmas\n#check Nat\n",
+    "extra_ir_sig_companions": 3909,
+    "exit_code": 0,
+    "output": "Nat : Type\n"
+  },
+  "mathematical_sources_changed_for_repairs": false
+}
