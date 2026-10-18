@@ -87,6 +87,24 @@ theorem pre_mono {A B : Set Model} (hAB : A ⊆ B) : Ψ.pre A ⊆ Ψ.pre B := by
   rintro y ⟨u, ⟨z, hz, hzy⟩, hval⟩
   exact ⟨u, ⟨z, hAB hz, hzy⟩, hval⟩
 
+
+/-- A chart transformed by an ambient homeomorphism that fixes the ray points on `I` is again a chart
+on `I`.  This is how the transplant rebuilds the chart after sliding the model. -/
+def of_comp (Ψ : RayChart γ I) (H : M ≃ₜ M) (hH : ∀ s ∈ I, H (γ s) = γ s) :
+    RayChart γ I where
+  U := H '' Ψ.U
+  isOpen := (Homeomorph.isOpenMap H) Ψ.U Ψ.isOpen
+  φ := (H.image Ψ.U).symm.trans Ψ.φ
+  mem s h := ⟨γ s, Ψ.mem s h, hH s h⟩
+  straight s h := by
+    show Ψ.φ ((H.image Ψ.U).symm ⟨γ s, ⟨γ s, Ψ.mem s h, hH s h⟩⟩) = (s, 0)
+    have h1 : (⟨γ s, ⟨γ s, Ψ.mem s h, hH s h⟩⟩ : ↥(H '' Ψ.U)) =
+        (H.image Ψ.U) ⟨γ s, Ψ.mem s h⟩ := by
+      apply Subtype.ext
+      exact (hH s h).symm
+    rw [h1, Homeomorph.symm_apply_apply]
+    exact Ψ.straight s h
+
 end RayChart
 
 end DSTubeModel

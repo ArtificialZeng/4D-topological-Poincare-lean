@@ -364,3 +364,18 @@ Receipt `DS-011-RAYCHART4/20261018T170806Z` (30 declarations, standard three axi
   straightness: `z = φ (φ.symm z) = φ y = (s, 0)`).
 
 This completes the RayChart interface needed by the one-step extension.
+
+## RayChart: transformation by an ambient homeomorphism (round 56)
+
+Receipt `DS-011-RAYCHART5/20261018T170851Z` (34 declarations, standard three axioms):
+
+**`of_comp`**: given a chart `Ψ` on `I` and an ambient homeomorphism `H : M ≃ₜ M` that fixes the ray
+points on `I` (`H (γ s) = γ s`), the transformed chart (`U := H '' Ψ.U`,
+`φ := (H.image Ψ.U).symm.trans Ψ.φ`) is again a chart on `I` with the same straightness.  The
+straightness proof reduces `⟨γ s, ⟨γ s, mem, hH⟩⟩` to `(H.image Ψ.U) ⟨γ s, mem⟩` by subtype
+extensionality (the values agree by `hH`), then cancels the homeomorphism inverse.
+
+This is exactly how the transplant (`exists_transplant`) rebuilds the chart: the transplanted slide
+fixes the ray points outside its support, so the new chart on the smaller interval is `Ψ.of_comp H`.
+The remaining `extend_one` step is to combine this with the *ramp* reparametrisation to get the
+longer interval `Ico 0 dd`.
