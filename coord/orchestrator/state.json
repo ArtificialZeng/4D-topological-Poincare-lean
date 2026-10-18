@@ -129402,7 +129402,76 @@
     "CL-003": {
       "id": "CL-003",
       "owner": "claude",
-      "state": "RETRYABLE_ERROR",
+      "theorem_statement": "namespace Poincare4D.BingShrinking\nvariable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] [CompactSpace Y]\ndef Shrinkable (f : X → Y) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ k : X ≃ₜ X,\n    (∀ x x', f x = f x' → dist (k x) (k x') < ε) ∧ ∀ x, dist (f x) (f (k x)) < ε\ntheorem nearHomeomorphism_iff_shrinkable (f : X → Y) (hf : Continuous f) (hsurj : Function.Surjective f) :\n    NearHomeomorphism f ↔ Shrinkable f\n-- NearHomeomorphism is the canonical Poincare4D.NearHomeomorphism (FiniteShrinking.lean)",
+      "mathematical_source": "Freedman 1982 §7, printed pp. 413-415, Theorem 7.1 (Bing shrinking criterion), compact constant-ε form, proved by Freedman's Baire category argument on the complete metric space of continuous maps. The proper/majorant form is a later batch. Consumers: CL-004 (§8), the compactified §6 route (CL-002), canonical FiniteShrinking.NearHomeomorphism results.",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-003/",
+        "coord/tasks/CL-003.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "coord/milestones/CL-003/20261018T050608Z/AllOwned.lean"
+      ],
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "attempts": {},
+      "history": [
+        {
+          "reason": "Old proposal preserved as CL-003-MAJORANT; author compact submission awaits new exact-SHA review"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "at": "2026-10-18T05:10:04.073782+00:00",
+          "reason": "Actual Git candidate completes a placeholder; specification awaits opposite review"
+        }
+      ],
+      "candidate_sha": "41d36531cb04d9ea60978fd9f4761e921e773585",
+      "base_sha": "099bbe40bc5387e0d2810de7a13baf3c02783d24",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "intake_previous_placeholder": {
+        "id": "CL-003",
+        "owner": "claude",
+        "theorem_statement": "-- Definitions (part of the contract):\n-- def ApproximableByHomeomorphisms {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ h : X ≃ₜ Y, ∀ x, dist (f x) (h x) < ε x\n-- def Shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ k : X ≃ₜ X,\n--     (∀ x x', f x = f x' → dist (k x) (k x') < ε x) ∧ ∀ x, dist (f x) (f (k x)) < ε x\ntheorem approximable_iff_shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n    [LocallyCompactSpace X] [LocallyCompactSpace Y] (f : X → Y) (hf : Continuous f)\n    (hsurj : Function.Surjective f) (hproper : IsProperMap f) :\n    ApproximableByHomeomorphisms f ↔ Shrinkable f",
+        "mathematical_source": "Freedman 1982 §7, printed pp. 413-415: Definition (1) of ABH with a majorant, definition of shrinkable, Theorem 7.1 (Bing shrinking criterion), proved via the Baire category argument on the complete metric space of maps. Consumers: CL-004 (§8 Steps 1-3 and Stages 1-4), Theorem 7.2 and Theorem 7.4 Addenda (later proposals), and the §10 p.451 pasting (CL-001).",
+        "dependencies": [],
+        "allowed_paths": [
+          "research/git_claude/shrinking/",
+          "coord/tasks/CL-003.md"
+        ],
+        "sources": [],
+        "state": "BLOCKED",
+        "spec_approved": false,
+        "attempts": {},
+        "history": [
+          {
+            "reason": "Old proposal preserved as CL-003-MAJORANT; author compact submission awaits new exact-SHA review"
+          }
+        ]
+      },
+      "intake": {
+        "contract_sha256": "ab0fb41cd6657e88fe25490d30ff6ded4323e0b475975d56697e2d26a3d14d16",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "coord/milestones/CL-003/20261018T050608Z/AllOwned.lean": "3b2904c1b887457e10151742b9fcdeb08150ac8ba7851f0a70f50b11faa41447"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "coord/milestones/CL-003/20261018T050608Z/AllOwned.lean": "add50a4a0d8043d92e968f981d4ca8d572a5f990"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending",
+      "superseded_proposal_record": "coord/handoffs/CL-003-majorant-proposal-superseded.json"
+    },
+    "CL-003-MAJORANT": {
+      "id": "CL-003-MAJORANT",
+      "owner": "claude",
+      "state": "BLOCKED",
       "spec_approved": false,
       "theorem_statement": "-- Definitions (part of the contract):\n-- def ApproximableByHomeomorphisms {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ h : X ≃ₜ Y, ∀ x, dist (f x) (h x) < ε x\n-- def Shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop :=\n--   ∀ ε : X → ℝ, Continuous ε → (∀ x, 0 < ε x) → ∃ k : X ≃ₜ X,\n--     (∀ x x', f x = f x' → dist (k x) (k x') < ε x) ∧ ∀ x, dist (f x) (f (k x)) < ε x\ntheorem approximable_iff_shrinkable {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n    [LocallyCompactSpace X] [LocallyCompactSpace Y] (f : X → Y) (hf : Continuous f)\n    (hsurj : Function.Surjective f) (hproper : IsProperMap f) :\n    ApproximableByHomeomorphisms f ↔ Shrinkable f",
       "mathematical_source": "Freedman 1982 §7, printed pp. 413-415: Definition (1) of ABH with a majorant, definition of shrinkable, Theorem 7.1 (Bing shrinking criterion), proved via the Baire category argument on the complete metric space of maps. Consumers: CL-004 (§8 Steps 1-3 and Stages 1-4), Theorem 7.2 and Theorem 7.4 Addenda (later proposals), and the §10 p.451 pasting (CL-001).",
@@ -129412,8 +129481,8 @@
         "coord/tasks/CL-003.md"
       ],
       "sources": [],
-      "candidate_sha": "2b7f31e25b5a15eaee62194c6e15683855f89542",
-      "base_sha": "2859900bf5d4b387d04a714fff90378dccb310d5",
+      "candidate_sha": null,
+      "base_sha": null,
       "submission_kind": "task_proposal",
       "proposal_only": true,
       "proposal_sha": "2b7f31e25b5a15eaee62194c6e15683855f89542",
@@ -129463,10 +129532,8 @@
         "inbox_blob": "498d841f239af2a365b8bccfd7afe05c5a886b2f",
         "receipt_key": "d7b5e681e752b6a29f2e8841c48dfac86f31af62712114a422091675aa710b78"
       },
-      "next_step": "Worker paused: authentication_required",
-      "updated_at": "2026-10-18T05:07:52.531847+00:00",
-      "retry_after": 1792300372.532375,
-      "retry_stage": "review"
+      "next_step": "Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred.",
+      "updated_at": "2026-10-18T05:07:52.531847+00:00"
     }
   },
   "jobs": {
@@ -129936,6 +130003,13 @@
       "kind": "local_cli_probe_recovered",
       "agent": "codex",
       "model_completion_evidence": "RECOVERY-PULLBACK-review-cdda673405"
+    },
+    {
+      "at": "2026-10-18T05:10:04.234858+00:00",
+      "kind": "author_compact_batch_ingested",
+      "task": "CL-003",
+      "candidate_sha": "41d36531cb04d9ea60978fd9f4761e921e773585",
+      "not_the_majorant_theorem": true
     }
   ],
   "milestones": [
@@ -130036,7 +130110,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:08:32.292288+00:00",
+  "updated_at": "2026-10-18T05:10:04.234893+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -130171,14 +130245,15 @@
       "handoff_received_at": "2026-10-18T04:52:53.378582+00:00"
     },
     "claude-cl003-new-compact-submission": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CL-003"
       ],
       "allowed_paths": [
         "research/git_claude/shrinking/"
       ],
-      "reason": "Author compact-proof handoff acac36c1/41d36531 supersedes old proper/majorant proposal. Block old-spec dispatch until versioned intake and exact new-SHA review."
+      "reason": "Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.",
+      "source_commit": "acac36c1a1b4d36fc4bcbfbee13e86e10f2c8163"
     }
   },
   "recovery": {

@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:08:32.359029+00:00
+Updated: 2026-10-18T05:10:04.303302+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -20,7 +20,8 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CX-101-SPATIAL | codex | SUBMITTED | Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified. |
 | RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
-| CL-003 | claude | RETRYABLE_ERROR | Worker paused: authentication_required |
+| CL-003 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
 
 Active jobs: 1. Milestones: 3.
 
@@ -30,5 +31,5 @@ CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d48191
 
 Human escalation reports:
 External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
-External reservation claude-cl003-new-compact-submission: AWAITING_HANDOFF — Author compact-proof handoff acac36c1/41d36531 supersedes old proper/majorant proposal. Block old-spec dispatch until versioned intake and exact new-SHA review.
+External reservation claude-cl003-new-compact-submission: HANDED_OFF — Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.
 - None.
