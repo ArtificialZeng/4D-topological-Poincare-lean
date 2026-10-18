@@ -2524,3 +2524,14 @@ audit rejected; defining the sequence with the safe `Nat.rec` fixes it.  Recorde
 so other workers avoid the pattern.  Receipt
 `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123614Z/` (221 owned declarations,
 standard three axioms, zero diagnostics).
+
+## 114. Addendum 108 (round 110): polygonal ray tube chart
+
+Proof commit **`398dfebb`** (source SHA256 `a5713958...`) adds `shearSeqHomeomorph`,
+`shearSeqHalfHomeomorph`, the continuity/injectivity/openness lemmas, and
+`RegularRayChart.shearSeqChart`: for any ambient chart and finite shear sequence the composite
+is again a `RegularRayChart` whose ray is the polygonal axis and whose tube is unchanged
+(`shearSeqChart_tube`).  This is the finitely-bent locally flat ray inside a fixed closed normal
+tube, the model-level form of Lashof's p. 308 step 7 paths.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123759Z/` (240 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 23 filed.
