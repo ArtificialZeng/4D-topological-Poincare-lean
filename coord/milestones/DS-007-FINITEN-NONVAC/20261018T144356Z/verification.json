@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/FiniteNNonvac.lean",
+      "sha256": "0efdc1a05b4e26e650bc17b25ca8a77d90471c8cee807ffc36bbe5dbedda8d37",
+      "module": "FiniteNNonvac"
+    }
+  ],
+  "runs": [
+    {
+      "module": "FiniteNNonvac",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/FiniteNNonvac.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-FINITEN-NONVAC/20261018T144356Z/objects/FiniteNNonvac.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/FiniteNNonvac.lean:44:60: error(lean.inferBinderTypeFailed): Failed to infer type of binder `k`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/FiniteNNonvac.lean:44:14: error(lean.inferBinderTypeFailed): Failed to infer type of binder `k`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/FiniteNNonvac.lean:42:31: error: unsolved goals\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nn : \u2115\nhn : 0 < n\nr : RegularRayChart M 3\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhC : IsCompact \u2205\n\u22a2 \u2203 H,\n    \u22c3 k, r.F \u2218 \u21d1e '' (stageEdge e \u2191k).space \u2286 (r.ambientExtend H).F '' {q | 0 < q.1} \u2227\n      IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x \u2260 x}) \u2227 H \u2260 Homeomorph.refl M\n"
+    }
+  ]
+}

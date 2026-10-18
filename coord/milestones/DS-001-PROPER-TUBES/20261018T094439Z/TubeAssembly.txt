@@ -1,0 +1,132 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:136:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:140:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:171:59: error: Invalid argument name `α` for function `continuous_snd`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `X`: α̵X̲
+  • `Y`: α̵Y̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:198:39: error: invalid `▸` notation, expected result type of cast is 
+  Ψf (t, x) ∈ T j
+however, the equality 
+  Eq.symm hxy
+of type 
+  (fun x => Ψf (t, x)) y = (fun x => Ψf (t, x)) x
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:210:32: error: Type mismatch
+  hi
+has type
+  x ∈ T i
+but is expected to have type
+  F i t x ∈ T i
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:216:32: error: Type mismatch
+  hj
+has type
+  y ∈ T j
+but is expected to have type
+  F j t y ∈ T j
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:218:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψf (t, x)
+in the target expression
+  (fun x => Ψf (t, x)) x = (fun x => Ψf (t, x)) y
+
+case neg
+M : Type u_1
+inst✝ : TopologicalSpace M
+ι : Type u_2
+T D : ι → Set M
+F : ι → ↑unitInterval → M → M
+hclosed : ∀ (i : ι), IsClosed[inst✝] (T i)
+hdisj : ∀ (i j : ι), i ≠ j → Disjoint (T i) (T j)
+hlf : LocallyFinite T
+hDsub : ∀ (i : ι), D i ⊆ T i
+hFcont : ∀ (i : ι), Continuous[instTopologicalSpaceProd, inst✝] (uncurry (F i))
+hFemb : ∀ (i : ι) (t : ↑unitInterval), IsOpenEmbedding (F i t)
+hFzero : ∀ (i : ι), F i 0 = id
+hFout : ∀ (i : ι) (t : ↑unitInterval), ∀ x ∉ T i, F i t x = x
+hFmap : ∀ (i : ι) (t : ↑unitInterval), MapsTo (F i t) (T i) (T i)
+hDmiss : ∀ (i : ι), Disjoint (range (F i 1)) (D i)
+Ψf : ↑unitInterval × M → M := fun p => if h : ∃ i, p.2 ∈ T i then F (Classical.choose h) p.1 p.2 else p.2
+hΨpos : ∀ (p : ↑unitInterval × M) (h : ∃ i, p.2 ∈ T i), Ψf p = F (Classical.choose h) p.1 p.2
+hΨneg : ∀ (p : ↑unitInterval × M), (¬∃ i, p.2 ∈ T i) → Ψf p = p.2
+hΨval : ∀ (p : ↑unitInterval × M) (i : ι), p.2 ∈ T i → Ψf p = F i p.1 p.2
+hlocal :
+  ∀ (x : M),
+    ∃ U g,
+      IsOpen[inst✝] U ∧
+        x ∈ U ∧
+          Continuous[instTopologicalSpaceProd, inst✝] (uncurry g) ∧
+            (∀ (t : ↑unitInterval), IsOpenMap (g t)) ∧ ∀ (t : ↑unitInterval), ∀ y ∈ U, Ψf (t, y) = g t y
+hcont : Continuous[instTopologicalSpaceProd, inst✝] Ψf
+t : ↑unitInterval
+x y : M
+hxy : (fun x => Ψf (t, x)) x = (fun x => Ψf (t, x)) y
+hx : ¬∃ i, x ∈ T i
+hxval : Ψf (t, x) = x
+hy : ¬∃ j, y ∈ T j
+hyval : Ψf (t, y) = y
+⊢ x = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:229:22: error: Application type mismatch: The argument
+  Eq.symm (hEq t z hz.left)
+has type
+  g t z = Ψf (t, z)
+but is expected to have type
+  (fun x => Ψf (t, x)) z = g t z
+in the application
+  ⟨hz.right, Eq.symm (hEq t z hz.left)⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:231:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψf (t, x)
+in the target expression
+  (fun x => Ψf (t, x)) x ∈ g t '' (U ∩ V)
+
+case refine_2
+M : Type u_1
+inst✝ : TopologicalSpace M
+ι : Type u_2
+T D : ι → Set M
+F : ι → ↑unitInterval → M → M
+hclosed : ∀ (i : ι), IsClosed[inst✝] (T i)
+hdisj : ∀ (i j : ι), i ≠ j → Disjoint (T i) (T j)
+hlf : LocallyFinite T
+hDsub : ∀ (i : ι), D i ⊆ T i
+hFcont : ∀ (i : ι), Continuous[instTopologicalSpaceProd, inst✝] (uncurry (F i))
+hFemb : ∀ (i : ι) (t : ↑unitInterval), IsOpenEmbedding (F i t)
+hFzero : ∀ (i : ι), F i 0 = id
+hFout : ∀ (i : ι) (t : ↑unitInterval), ∀ x ∉ T i, F i t x = x
+hFmap : ∀ (i : ι) (t : ↑unitInterval), MapsTo (F i t) (T i) (T i)
+hDmiss : ∀ (i : ι), Disjoint (range (F i 1)) (D i)
+Ψf : ↑unitInterval × M → M := fun p => if h : ∃ i, p.2 ∈ T i then F (Classical.choose h) p.1 p.2 else p.2
+hΨpos : ∀ (p : ↑unitInterval × M) (h : ∃ i, p.2 ∈ T i), Ψf p = F (Classical.choose h) p.1 p.2
+hΨneg : ∀ (p : ↑unitInterval × M), (¬∃ i, p.2 ∈ T i) → Ψf p = p.2
+hΨval : ∀ (p : ↑unitInterval × M) (i : ι), p.2 ∈ T i → Ψf p = F i p.1 p.2
+hlocal :
+  ∀ (x : M),
+    ∃ U g,
+      IsOpen[inst✝] U ∧
+        x ∈ U ∧
+          Continuous[instTopologicalSpaceProd, inst✝] (uncurry g) ∧
+            (∀ (t : ↑unitInterval), IsOpenMap (g t)) ∧ ∀ (t : ↑unitInterval), ∀ y ∈ U, Ψf (t, y) = g t y
+hcont : Continuous[instTopologicalSpaceProd, inst✝] Ψf
+hinj : ∀ (t : ↑unitInterval), Injective fun x => Ψf (t, x)
+t : ↑unitInterval
+V : Set M
+hV : IsOpen[inst✝] V
+x : M
+hxV : x ∈ V
+U : Set M
+g : ↑unitInterval → M → M
+hUopen : IsOpen[inst✝] U
+hxU : x ∈ U
+hgopen : ∀ (t : ↑unitInterval), IsOpenMap (g t)
+hEq : ∀ (t : ↑unitInterval), ∀ y ∈ U, Ψf (t, y) = g t y
+hxUV : x ∈ U ∩ V
+hxval : Ψf (t, x) = g t x
+⊢ (fun x => Ψf (t, x)) x ∈ g t '' (U ∩ V)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:262:30: error(lean.unknownIdentifier): Unknown identifier `i`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:262:20: error(lean.unknownIdentifier): Unknown identifier `i`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:263:38: error(lean.unknownIdentifier): Unknown identifier `i`

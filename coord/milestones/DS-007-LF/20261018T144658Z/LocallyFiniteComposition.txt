@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean:95:66: error: unsolved goals
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+hlf : LocallyFinite fun i => support (H i)
+x : M
+t : Set M
+ht : t ∈ 𝓝 x
+hfin : {i | ((fun i => support (H i)) i ∩ t).Nonempty}.Finite
+U : Set M
+hU : U ⊆ t
+hUopen : IsOpen[inst✝] U
+hxU : x ∈ U
+hfinU : {i | (U ∩ support (H i)).Nonempty}.Finite
+i : ι
+⊢ i ∈ {i | (U ∩ support (H i)).Nonempty} ↔ (U ∩ support (H i)).Nonempty

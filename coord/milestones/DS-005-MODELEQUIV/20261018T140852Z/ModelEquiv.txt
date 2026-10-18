@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:18:25: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  n : ℕ
+  ⊢ Continuous (Fin.consEquiv fun x => ℝ).symm.toFun
+Remaining goals after safe rules:
+  n : ℕ
+  ⊢ Continuous ⇑(Fin.consEquiv fun x => ℝ).symm
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:19:26: error: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.
+Initial goal:
+  n : ℕ
+  ⊢ Continuous (Fin.consEquiv fun x => ℝ).symm.invFun
+Remaining goals after safe rules:
+  n : ℕ
+  i : Fin (n + 1)
+  ⊢ Continuous fun x => Fin.induction.go x.1 (fun i x_1 => x.2 i) ↑i ⋯
+The safe prefix was not fully expanded because the maximum number of rule applications (50) was reached.

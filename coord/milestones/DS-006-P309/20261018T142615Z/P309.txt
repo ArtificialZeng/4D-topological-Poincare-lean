@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:34:12: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding`
+
+Note: It is not possible to treat `IsOpenEmbedding` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:42:5: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:47:39: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:47:33: error: Application type mismatch: The argument
+  hij
+has type
+  i ≠ j
+but is expected to have type
+  ¬?m.271 i j hij = ?m.271 i j hij
+in the application
+  absurd rfl hij
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:53:7: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:50:11: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+M : Type u_1
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M
+inst✝ : ContractibleSpace M
+r : RegularRayChart M 3
+e : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)
+C : Set M
+hC : IsCompact C
+hCint : C ⊆ r.F '' {q | 0 < q.1}
+K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4))
+hK : K.faces.Finite
+hdim : ∀ s ∈ K.faces, s.card ≤ 2
+H : M ≃ₜ M
+hfix : ∀ x ∈ C, H x = x
+hKengulf : r.F ∘ ⇑e '' K.space ⊆ (r.ambientExtend H).tube
+hcomp : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x ≠ x})
+F : RayTubeChartFamily M 3 Unit
+Ψ : C(↑unitInterval × M, M)
+hchart : F.chart () = (r.ambientExtend H).toRayTubeChart
+x✝ :
+  ∃ F Ψ,
+    (∀ (i : Unit), (F.chart i).T ⊆ range (r.ambientExtend H).F) ∧
+      (∀ (x : M), Ψ (0, x) = x) ∧
+        (∀ (t : ↑unitInterval), Topology.IsOpenEmbedding fun x => Ψ (t, x)) ∧
+          Disjoint (range fun x => Ψ (1, x)) (⋃ i, (F.chart i).toTubeChart.D)
+⊢ ?m.276
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:49:9: error: Tactic `rcases` failed: `x✝ : ?m.276` is not an inductive datatype

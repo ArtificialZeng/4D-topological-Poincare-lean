@@ -1,0 +1,254 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:137:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:141:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:304:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:309:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:446:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:543:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:547:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:551:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:554:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:559:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:563:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:768:5: error: unsolved goals
+case false
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+⊢ IsClosed {p | 1 ≤ p.1}
+
+case true
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+⊢ IsClosed {p | p.1 ≤ 0}
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:799:8: error: Type mismatch: After simplification, term
+  h
+ has type
+  (Continuous fun x => pushLeft 4⁻¹ (↑x.1) x.2.1) ∧ Continuous fun x => x.2.2
+but is expected to have type
+  Continuous (uncurry fun t p => (pushRight 4⁻¹ (↑t) p.1, p.2))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:809:8: error: Type mismatch: After simplification, term
+  h
+ has type
+  (Continuous fun x => pushRight 4⁻¹ (↑x.1) x.2.1) ∧ Continuous fun x => x.2.2
+but is expected to have type
+  Continuous (uncurry fun t p => (pushLeft 4⁻¹ (↑t) p.1, p.2))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:813:8: error: Type mismatch
+  IsOpenEmbedding.prodMap (isOpenEmbedding_pushLeft hε t.property.left t.property.right) IsOpenEmbedding.id
+has type
+  IsOpenEmbedding (Prod.map (pushLeft (1 / 4) ↑t) id)
+but is expected to have type
+  IsOpenEmbedding (F false t)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:815:8: error: Type mismatch
+  IsOpenEmbedding.prodMap (isOpenEmbedding_pushRight hε t.property.left t.property.right) IsOpenEmbedding.id
+has type
+  IsOpenEmbedding (Prod.map (pushRight (1 / 4) ↑t) id)
+but is expected to have type
+  IsOpenEmbedding (F true t)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:820:6: error: unsolved goals
+case false
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+p : ℝ × EuclideanSpace ℝ (Fin k)
+⊢ (pushRight 4⁻¹ 0 p.1, p.2) = p
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:822:6: error: unsolved goals
+case true
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+p : ℝ × EuclideanSpace ℝ (Fin k)
+⊢ (pushLeft 4⁻¹ 0 p.1, p.2) = p
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:828:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pushLeft ?m.1294 ?m.1295 ?m.1296
+in the target expression
+  (pushRight 4⁻¹ (↑t) p.1, p.2) = p
+
+case false
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+t : ↑unitInterval
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp : p.1 < 1
+⊢ (pushRight 4⁻¹ (↑t) p.1, p.2) = p
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:830:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pushRight ?m.1303 ?m.1304 ?m.1305
+in the target expression
+  (pushLeft 4⁻¹ (↑t) p.1, p.2) = p
+
+case true
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+t : ↑unitInterval
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp : 0 < p.1
+⊢ (pushLeft 4⁻¹ (↑t) p.1, p.2) = p
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:828:32: error: linarith failed to find a contradiction
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+t : ↑unitInterval
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp : p.1 < 1
+a✝ : ?m.1296 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:830:36: error: linarith failed to find a contradiction
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+t : ↑unitInterval
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp : 0 < p.1
+a✝ : 1 ≤ ?m.1305
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:835:46: error: Type mismatch: After simplification, term
+  hp
+ has type
+  1 ≤ p.1
+but is expected to have type
+  ?m.1359 ≤ 0
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:837:47: error: Type mismatch: After simplification, term
+  hp
+ has type
+  p.1 ≤ 0
+but is expected to have type
+  1 ≤ ?m.1381
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:846:8: error: linarith failed to find a contradiction
+case false
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hq : (pushRight 4⁻¹ 1 p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹
+h1 : -(1 / 2) < pushLeft (1 / 4) 1 p.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:852:8: error: linarith failed to find a contradiction
+case true
+k : ℕ
+hε : 0 < 1 / 4
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun b => if b = true then {p | p.1 ≤ 0} else {p | 1 ≤ p.1}
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun b =>
+    if b = true then {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} else {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2}
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun b =>
+    if b = true then fun t p => (pushLeft (1 / 4) (↑t) p.1, p.2) else fun t p => (pushRight (1 / 4) (↑t) p.1, p.2)
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hq : (pushLeft 4⁻¹ 1 p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹
+h1 : pushRight (1 / 4) 1 p.1 < 3 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:854:2: error: Type mismatch: After simplification, term
+  hmiss
+ has type
+  Disjoint (range fun x => Ψ (1, x)) {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹} ∧
+    Disjoint (range fun x => Ψ (1, x)) {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹}
+but is expected to have type
+  Disjoint (range fun x => Ψ (1, x)) {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹} ∧
+    Disjoint (range fun x => Ψ (1, x)) {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (8 ^ 2)⁻¹}
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:821:17: warning: This simp argument is unused:
+  pushLeft_zero_time hε.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:823:17: warning: This simp argument is unused:
+  pushRight_zero_time hε.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

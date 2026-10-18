@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean",
+      "sha256": "cddc81a08ad1d3ca5dbc5f6e02d934225c025ec7355b8ecf20b9acada3333d9b",
+      "module": "Nonvac"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Nonvac",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-006-NONVAC/20261018T141317Z/objects/Nonvac.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:29: warning: Variable name `s` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _s\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:46: warning: Variable name `t` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _t\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:18:48: warning: Variable name `hts` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hts\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:34:29: warning: This simp argument is unused:\n  Set.mem_image\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Set.mem_iUnion] at hx\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:51:18: error: Application type mismatch: The argument\n  s\nhas type\n  Finset (Finset (Fin 2))\nbut is expected to have type\n  Finset (Fin 2)\nin the application\n  Finset.image (spineAt v\u2080 v\u2081) s\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:58:32: error: Application type mismatch: The argument\n  s\nhas type\n  Finset (Finset (Fin 2))\nbut is expected to have type\n  Finset (Fin 2)\nin the application\n  Finset.image (spineAt v\u2080 v\u2081) s\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Nonvac.lean:82:57: error: unsolved goals\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\nq : \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhq\u271d : q \u2208 LashofTubeAssembly.HalfSpace 3\nhq : (-1, 0) \u2208 LashofTubeAssembly.HalfSpace 3\nheq : (fun x => r.F \u2191x) \u27e8q, hq\u271d\u27e9 = r.F (-1, 0)\nhq' : q = (-1, 0)\n\u22a2 False\n"
+    }
+  ]
+}

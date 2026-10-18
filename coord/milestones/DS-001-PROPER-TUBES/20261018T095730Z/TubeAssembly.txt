@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:137:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:141:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:304:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:309:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:341:42: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:372:6: error: linarith failed to find a contradiction
+ε : ℝ
+hε : 0 < ε
+t : ℝ
+ht0 : 0 ≤ t
+ht1 : t ≤ 1
+s : ℝ
+hs : 0 ≤ s
+hse : ε < s
+hspos : 0 < s
+hεs : ε ≤ s
+a✝ : t * ε * s < t * ε ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:383:4: error: linarith failed to find a contradiction
+case inr
+ε : ℝ
+hε : 0 < ε
+s : ℝ
+hse : ε < s
+hspos : 0 < s
+hpos : 0 < ε ^ 2 / s
+a✝ : 2 * ε ≤ (1 - 1) * s + 2 * 1 * ε - 1 * ε ^ 2 / s
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:415:6: error: Application type mismatch: The argument
+  StrictMono.strictMonoOn hmono
+has type
+  ∀ (s : Set ℝ), StrictMonoOn f s
+but is expected to have type
+  StrictMonoOn f (Icc l u)
+in the application
+  ContinuousOn.image_Ioo_of_strictMonoOn (le_of_lt (LT.lt.trans hlx hxu)) (Continuous.continuousOn hcont)
+    (StrictMono.strictMonoOn hmono)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:435:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:454:62: error: Application type mismatch: The argument
+  h1
+has type
+  Continuous fun p => p.2.1
+but is expected to have type
+  Continuous[instTopologicalSpaceProd, _] ?m.169
+in the application
+  Continuous.prodMk continuous_fst h1

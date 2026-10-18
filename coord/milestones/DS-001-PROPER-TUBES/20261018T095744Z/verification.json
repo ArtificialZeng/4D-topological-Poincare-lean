@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean",
+      "sha256": "14c66aaaacc7b311d9bc30e445616816f4fb3d1be626b906b0af140ac00af094",
+      "module": "TubeAssembly"
+    }
+  ],
+  "runs": [
+    {
+      "module": "TubeAssembly",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-001-PROPER-TUBES/20261018T095744Z/objects/TubeAssembly.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:137:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:141:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:304:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:309:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:341:42: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:372:6: error: linarith failed to find a contradiction\n\u03b5 : \u211d\nh\u03b5 : 0 < \u03b5\nt : \u211d\nht0 : 0 \u2264 t\nht1 : t \u2264 1\ns : \u211d\nhs : 0 \u2264 s\nhse : \u03b5 < s\nhspos : 0 < s\nh\u03b5s : \u03b5 \u2264 s\na\u271d : t * \u03b5 * s < t * \u03b5 ^ 2\n\u22a2 False\nfailed\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:383:4: error: linarith failed to find a contradiction\ncase inr\n\u03b5 : \u211d\nh\u03b5 : 0 < \u03b5\ns : \u211d\nhse : \u03b5 < s\nhspos : 0 < s\nhpos : 0 < \u03b5 ^ 2 / s\na\u271d : 2 * \u03b5 \u2264 (1 - 1) * s + 2 * 1 * \u03b5 - 1 * \u03b5 ^ 2 / s\n\u22a2 False\nfailed\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:415:6: error: Application type mismatch: The argument\n  StrictMono.strictMonoOn hmono\nhas type\n  \u2200 (s : Set \u211d), StrictMonoOn f s\nbut is expected to have type\n  StrictMonoOn f (Icc l u)\nin the application\n  ContinuousOn.image_Ioo_of_strictMonoOn (le_of_lt (LT.lt.trans hlx hxu)) (Continuous.continuousOn hcont)\n    (StrictMono.strictMonoOn hmono)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:435:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\n\nHint: Replace the deprecated name:\n  m\u0335e\u0335m\u0335_\u0335s\u0335e\u0335t\u0335O\u0335f\u0335_\u0335e\u0335q\u0335m\u0332e\u0332m\u0332_\u0332o\u0332f\u0332P\u0332r\u0332e\u0332d\u0332_\u0332e\u0332q\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:456:39: error: Application type mismatch: The argument\n  Continuous.prodMk h0 h1\nhas type\n  Continuous fun x => (x.1, x.2.1)\nbut is expected to have type\n  Continuous[?m.165, _] ?m.168\nin the application\n  Continuous.comp (continuous_push\u03c6 h\u03b5) (Continuous.prodMk h0 h1)\n"
+    }
+  ]
+}

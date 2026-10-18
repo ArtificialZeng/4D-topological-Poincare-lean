@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean",
+      "sha256": "75ee268810468eec916efedf1988d0bf04484b152593b972d90f10ccb02ab504",
+      "module": "ModelEquiv"
+    }
+  ],
+  "runs": [
+    {
+      "module": "ModelEquiv",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-005-MODELEQUIV/20261018T140852Z/objects/ModelEquiv.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:18:25: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.\nInitial goal:\n  n : \u2115\n  \u22a2 Continuous (Fin.consEquiv fun x => \u211d).symm.toFun\nRemaining goals after safe rules:\n  n : \u2115\n  \u22a2 Continuous \u21d1(Fin.consEquiv fun x => \u211d).symm\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:19:26: error: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.\nInitial goal:\n  n : \u2115\n  \u22a2 Continuous (Fin.consEquiv fun x => \u211d).symm.invFun\nRemaining goals after safe rules:\n  n : \u2115\n  i : Fin (n + 1)\n  \u22a2 Continuous fun x => Fin.induction.go x.1 (fun i x_1 => x.2 i) \u2191i \u22ef\nThe safe prefix was not fully expanded because the maximum number of rule applications (50) was reached.\n"
+    }
+  ]
+}
