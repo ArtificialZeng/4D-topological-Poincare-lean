@@ -14,9 +14,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X C K : Set M}
 
 /-- The zero-time parameter map. -/
-def atZero (U : TopologicalSpace.Opens M) : C(P × U, (P × unitInterval) × U) :=
-  ⟨fun x => ((x.1, 0), x.2),
-    (continuous_fst.prodMk continuous_const).prodMk continuous_snd⟩
+def atZero : C(P, P × unitInterval) :=
+  ⟨fun p => (p, 0), continuous_id.prodMk continuous_const⟩
+
+/-- The zero-time parameter map on a product with the spatial domain. -/
+def atZeroBase (U : TopologicalSpace.Opens M) : C(P × U, (P × unitInterval) × U) :=
+  ⟨fun x => (atZero x.1, x.2),
+    (atZero.continuous.comp continuous_fst).prodMk continuous_snd⟩
 
 /-- At time zero the moved point is the original one. -/
 theorem Jmap_atZero {F : FormalRepresentative (E := E) P M Q X}
@@ -25,7 +29,7 @@ theorem Jmap_atZero {F : FormalRepresentative (E := E) P M Q X}
     (h0 : Ht 0 = Homeomorph.refl M)
     (hC : ∀ t, Ht t '' C = C) (hfix : ∀ t x, x ∉ K → Ht t x = x)
     (b : P × F.domain) :
-    (Jmap hCU hKC hcont hC hfix) (atZero F.domain b) = b := by
+    (Jmap hCU hKC hcont hC hfix) (atZeroBase F.domain b) = b := by
   apply Prod.ext
   · rfl
   · apply Subtype.ext
