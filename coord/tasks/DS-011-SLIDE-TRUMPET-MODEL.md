@@ -196,6 +196,18 @@ arguments throughout, or use `Topology.IsEmbedding.invFun`-style API.
 
 No uncompiled source is kept; the model layer (slide + trumpet) is compiled and committed.
 
+## Transplant COMPLETE (round 46): `exists_transplant` compiled
+
+Receipt `DS-011-TRANSPLANT4/20261018T165851Z` (3 owned declarations, standard three axioms): the
+chart inverse on the range, the two total maps `F`/`G` with their unfolding lemmas, the two inverse
+equalities, both continuity proofs through the open cover `{u '' univ, (u '' K)ᶜ}` with
+`ContinuousAt.congr` (the identity branch uses `continuousAt_id`), and the `Homeomorph.mk`
+assembly with the two properties (`H (u z) = u (h z)`; identity outside `u '' K`).
+
+The key blockers resolved: `open Classical` for the decidable ifs, `if_pos`/`if_neg` on explicitly
+unfolded definitions, `ContinuousOn.continuousAt` with the nhds membership, `hsupp'` for `h.symm`,
+and `show` to expose the structure projection to the rewrites.
+
 ## Transplant: abandoned (round 44) — precise obstruction
 
 After five attempts the transplant implementation is **abandoned for this session**; the
