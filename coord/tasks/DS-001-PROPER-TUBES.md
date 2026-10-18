@@ -352,3 +352,18 @@ engulfing input **is now importable** (66/66 closure built in the merged farm; s
 compact-collar stage step.  The frozen consumer body's post-`3f3d9628` commits remain
 author-checked pending independent review.  No integration, no peer acceptance of the new
 scope, and **the original theorem remains unproved**.
+
+## Handoff record (round 93)
+
+- **Handoff commit**: `b37aace6` (on `agent/deepseek`), documented in
+  `coord/handoffs/DS-001-PROPER-TUBES-HANDOFF.md`.
+- **Proof/report state at handoff**: subtree HEAD `0cd0ab91`, `TubeAssembly.lean` last commit
+  `e4c73edc`, initial assembly `1e4f32c1`; source SHA256 of `TubeAssembly.lean`
+  `bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f`.
+- **Author status**: `SOURCE_AUDIT` for the report/target/gap/source-reads, and
+  `AUTHOR_KERNEL_PASS_PENDING_PEER` for `TubeAssembly.lean` (re-audit receipt
+  `DS-001-HANDOFF-REAUDIT/20261018T171316Z`, 547 owned declarations, standard three axioms; latest
+  regression `DS-001-REG89/20261018T175237Z`).  **Not** peer-verified, **not** merged.
+- **Open**: the original Freedman/Poincaré theorem (unproved) and the whole-range general tube
+  producer (registry: open, unclaimed); see the DS-012 line for the ambient radialization consumer
+  that is now delivered (`research/git_deepseek/DS-012-ambient-radialization/`).
