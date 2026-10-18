@@ -1490,3 +1490,23 @@ Result: no semantic defect in the statements; registry-facing decision
 `OPPOSITE_OWNER_SEMANTIC_ACCEPT_STATEMENTS_KERNEL_PENDING`. Limitation: provability of
 `K0Statement` and the model's consumer-facing properties are not assessed; `TowerConsumer.lean`
 is declared but unclaimed and was not reviewed. No new Lean this round.
+
+## 53. Addendum 47 (round 47): opposite-owner review of the two kinky-immersion instances
+
+Filed `coord/handoffs/DS-001-CL005-INSTANCES-REVIEW.md`: a bounded opposite-owner semantic
+review of the two concrete `KinkyImmersion` submissions:
+
+* `CL-005-INSTANCE-3` (`53b8680c`, `TowerConsumerInstances.lean`, 104 lines): flat disk
+  `z ↦ (re z, im z, 0, 0)` with no double points (all double-point fields correctly vacuous),
+  `Orientable ℝ⁴` via the singleton identity atlas (self-compatibility determinant 1), and
+  `k0_hypotheses_satisfiable` (T2, Orientable, Nonempty KinkyImmersion).
+* `CL-005-KINKY-3` (`bc461008`, `TowerConsumerKinky.lean`, 247 lines): one-kink disk
+  `z ↦ (z², z³ - z/4)` with the double-point characterization `f z = f w ↔ z = w ∨ (w = -z ∧
+  z² = 1/4)`, double points exactly `(1/2, -1/2)`, `(-1/2, 1/2)`, injectivity on the sphere,
+  no triple points, and transversality at the two branches (distinct complex lines spanning
+  the tangent space).
+
+No semantic defect found in either instance; registry-facing decision
+`OPPOSITE_OWNER_SEMANTIC_ACCEPT_INSTANCES_KERNEL_PENDING`. Limitations: bounded review of
+statements/key lemmas, not a line-by-line proof audit; the kernel gate remains integration's;
+the instances are the vacuous and one-double-point cases. No new Lean this round.
