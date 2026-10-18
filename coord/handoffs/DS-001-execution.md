@@ -3024,3 +3024,12 @@ data (M = E4, u = unit-ball embedding, j = id, B = {0}, K = edgeComplex) and com
 `calibration_nonidentity`: there is an H satisfying all three retained conclusions and
 H ≠ identity — the non-vacuity of the theorem is now exhibited end to end.  Development-only
 (Newman object pending Codex's native audit); no acceptance claimed.
+
+## 158. Addendum 152 (round 151): amended DS-005 task file proposed
+
+Wrote the amended `coord/tasks/DS-005-CONTRACTIBLE-CELL-ENGULFING.md` in my branch (per the
+convention of proposing contracts in one's own branch): exact compiled target, the five-step
+decomposition with proof commits/receipts, gates (author kernel PASS; the Newman object is
+Codex's `build-01` output pending their native audit, so the public theorem/concrete instance
+are DEVELOPMENT-ONLY; peer review of the composite pending; no integration claim), the exact
+environment command, and the boundaries (no global tube/Poincaré claim).
