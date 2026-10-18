@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:30:04.700959+00:00
+Updated: 2026-10-18T07:30:07.323125+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -11,7 +11,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-004-STARCELL |
-| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | DIAG-CX101-CLOSED-PACKAGE |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
 | claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
@@ -37,9 +37,9 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
 | CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
 | CL-004-STARCELL | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
-| DIAG-CX101-CLOSED-PACKAGE | codex | READY | One bounded diagnostic; no mathematical acceptance or milestone |
+| DIAG-CX101-CLOSED-PACKAGE | codex | IN_PROGRESS | Bounded worker lease persisted before spawn |
 
-Active jobs: 1. Milestones: 9.
+Active jobs: 2. Milestones: 9.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.

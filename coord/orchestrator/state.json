@@ -446063,7 +446063,7 @@
     "DIAG-CX101-CLOSED-PACKAGE": {
       "id": "DIAG-CX101-CLOSED-PACKAGE",
       "owner": "codex",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "spec_approved": true,
       "theorem_statement": "Diagnose repeated failure without changing mathematical specification: CX101-CLOSED-PACKAGE",
       "mathematical_source": "Lashof Aarhus1970 printed pp.310–317, especially finite parameter-cell reduction pp.313–314 and actual sample extension pp.315–317; exact previously approved CX-101 unchanged index-one contract.",
@@ -446074,7 +446074,7 @@
       "sources": [],
       "kind": "diagnostic",
       "parent_task": "CX101-CLOSED-PACKAGE",
-      "next_step": "One bounded diagnostic; no mathematical acceptance or milestone",
+      "next_step": "Bounded worker lease persisted before spawn",
       "diagnostic_only": true,
       "attempts": {},
       "history": [
@@ -446083,9 +446083,21 @@
           "to": "READY",
           "reason": "One bounded diagnostic; no mathematical acceptance or milestone",
           "at": "2026-10-18T07:30:03.902398+00:00"
+        },
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Automatic isolated worker lease acquired",
+          "at": "2026-10-18T07:30:06.243469+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "IN_PROGRESS",
+          "reason": "Bounded worker lease persisted before spawn",
+          "at": "2026-10-18T07:30:06.243482+00:00"
         }
       ],
-      "updated_at": "2026-10-18T07:30:03.902395+00:00"
+      "updated_at": "2026-10-18T07:30:06.243479+00:00"
     }
   },
   "jobs": {
@@ -446103,6 +446115,20 @@
       "start_head": "9ecdea8c9a1d34623178b71f304bdeb219d03bc6",
       "deadline": 1792309745.2507572,
       "pid": 41516
+    },
+    "DIAG-CX101-CLOSED-PACKAGE-diagnostic-b87b26e33a": {
+      "id": "DIAG-CX101-CLOSED-PACKAGE-diagnostic-b87b26e33a",
+      "task": "DIAG-CX101-CLOSED-PACKAGE",
+      "kind": "diagnostic",
+      "agent": "codex",
+      "worker_slot": "codex-2",
+      "worker_branch": "auto/codex-2",
+      "cwd": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
+      "out": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/jobs/DIAG-CX101-CLOSED-PACKAGE-diagnostic-b87b26e33a",
+      "created": "2026-10-18T07:30:06.191096+00:00",
+      "candidate_sha": null,
+      "start_head": "b4a9cb800f9f288595af575ab7bdbe20fe07a5d7",
+      "deadline": 1792309866.240934
     }
   },
   "workers": {
@@ -447233,6 +447259,12 @@
       "stage": "review",
       "reason": "'answer'",
       "classification": "error"
+    },
+    {
+      "at": "2026-10-18T07:30:06.243487+00:00",
+      "kind": "job_leased",
+      "task": "DIAG-CX101-CLOSED-PACKAGE",
+      "job": "DIAG-CX101-CLOSED-PACKAGE-diagnostic-b87b26e33a"
     }
   ],
   "milestones": [
@@ -447475,11 +447507,11 @@
   "enabled": true,
   "daily_calls": {
     "2026-10-18": {
-      "codex": 14,
+      "codex": 15,
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T07:30:04.104509+00:00",
+  "updated_at": "2026-10-18T07:30:06.243499+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
