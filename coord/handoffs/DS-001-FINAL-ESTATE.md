@@ -43,3 +43,19 @@ public DS-005/DS-006/DS-007 theorems.
 * The initial arbitrary-manifold tube (Codex's seed).
 * Freedman §§7–9 shrinking / DET (Claude's lane; Theorem 8.1's formal shape reviewed PASS).
 * The original topological Poincaré theorem.
+
+## Comprehensive regression (round 30)
+
+All of my Lean scopes recompiled under their recorded environments with the author auditor:
+
+| scope | declarations | status |
+|---|---|---|
+| DS-001 `AnchoredTubeGeometry.lean` | **352** | `AUTHOR_KERNEL_PASS_PENDING_PEER` |
+| DS-005 public theorem | **1** | pass |
+| DS-006 `Growth.lean` | **7** | pass |
+| DS-006 `Nonvac.lean` | **16** | pass |
+| DS-007 thirteen-file chain | **39** | pass |
+| DS-009 `Cusp.lean` | **39** | pass |
+| DS-010 `FinitePointCell.lean` | **29** | pass |
+
+All standard three axioms; receipts under `coord/milestones/REGRESS-*` (committed with this update).
