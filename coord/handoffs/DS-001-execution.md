@@ -3228,3 +3228,12 @@ design is sound but three mechanical errors remained (a Membership/instance mis-
 fixing step, a no-goals in the image step, an application mismatch at the subtype point); the
 file was removed rather than committed uncompiled, and the blockers recorded in the DS-006
 handoff for a future attempt.  The DS-006 contract itself is unaffected and remains complete.
+
+## 181. Addendum 175 (round 174): two-step growth containment compiled
+
+`Twostep.lean` (`exists_interior_tube_growth_twostep_targets`, 1 owned declaration, receipt
+`DS-006-TWOSTEP/20261018T141853Z`, standard three axioms): two nested-collar growth steps compose
+on both targets — `H = H₁.trans H₂` fixes the inner collar and puts both target images into the
+doubly grown tube.  Compact support deferred to the strengthened version (the
+`Homeomorph.preimage_closure` argument); the containment/fixing mechanism is the piece the
+countable assembly iterates.  DS-005 frozen; no acceptance claimed.

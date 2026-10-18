@@ -116,3 +116,31 @@ fixing step (a binder/instance mis-inference); a "no goals" at the composition's
 an application mismatch in applying the second engulfing conclusion at a subtype point.  The
 file was removed rather than committed uncompiled.  Nothing about the contract is affected; this
 is a future extension for the countable assembly.
+
+## Two-step iteration compiled (target containment)
+
+The optional two-step composition now compiles as `Twostep.lean` (`exists_interior_tube_growth_twostep_targets`,
+1 owned declaration, receipt `coord/milestones/DS-006-TWOSTEP/20261018T141853Z`, standard three
+axioms):
+
+```lean
+theorem exists_interior_tube_growth_twostep_targets (r) (e)
+    {C₁ C₂} (hC₁ : IsCompact C₁) (hC₂ : IsCompact C₂) (hC₂C₁ : C₂ ⊆ C₁)
+    (hC₁int : C₁ ⊆ r.F '' {q | 0 < q.1})
+    (K₁) (hK₁) (hd₁) (K₂) (hK₂) (hd₂)
+    (hK₁C₂ : (r.F ∘ e) '' K₁.space ⊆ C₂) (hK₂C₂ : (r.F ∘ e) '' K₂.space ⊆ C₂) :
+    ∃ H : M ≃ₜ M,
+      (∀ x ∈ C₂, H x = x) ∧
+      (r.F ∘ e) '' (K₁.space ∪ K₂.space) ⊆ (r.ambientExtend H).tube
+```
+
+Construction: `H₁ = growth(r, C₁, K₁)`, `H₂ = growth(r.ambientExtend H₁, C₂, K₂)` (the inner
+collar is in the new chart's interior because `H₁` fixes it), `H = H₁.trans H₂`; final tube
+`H₂ '' T₁`; target 1 fixed by `H₂` (inside `C₂`), target 2's original image fixed by `H₁`
+(inside `C₂`).  The compact-support conclusion is deferred (it needs the
+`Homeomorph.preimage_closure` argument; the containment/fixing mechanism is now compiled and is
+the piece the countable assembly iterates).
+
+Remaining fixes learned: subset hypotheses are applied to the *image membership*
+`⟨z, hz, rfl⟩` (not to `hz`); the final-tube rewrite is `ambientExtend_tube` with no trailing
+`rfl`; the second target's membership is transported by `hfin ▸ hmem`.
