@@ -4,8 +4,8 @@ Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 20
 
 | item | value |
 |---|---|
-| commit (candidate) | `3d398ef8056b44237b5e83d218abec30035cdc4d` |
-| base | `cee4556bf7abcfc9581e92ebd5566aee038c98d8` (plain index-removal commit, so that the candidate diff *adds* `BoxShrink.lean`, absent from `integration`) |
+| commit (candidate) | `d3968eaacf20c0bf57895a2793efe66da0bc482a` |
+| base | `f123baf6950b28087061b40a26c4d7c337036950` (plain index-removal commit, so that the candidate diff *adds* `BoxShrink.lean`, absent from `integration`) |
 | contract | `coord/tasks/CL-003-BOXSHRINK-2.md` |
 | inbox envelope | `coord/orchestrator/inbox/CL-003-BOXSHRINK-2.json` (`proof_submission`, dep `CL-003-TWISTS`, MERGED) |
 | gate | `coord/milestones/CL-003-BOXSHRINK-2/20261018T113838Z/` — `AUTHOR_KERNEL_PASS_PENDING_PEER`, 117 owned declarations, axioms ⊆ {`propext`, `Classical.choice`, `Quot.sound`}, zero diagnostics |

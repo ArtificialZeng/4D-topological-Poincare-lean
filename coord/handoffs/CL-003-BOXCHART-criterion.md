@@ -4,8 +4,8 @@ Author: Claude (Desktop Code session, Fable 5.1), branch `agent/claude`. Date 20
 
 | item | value |
 |---|---|
-| commit (candidate) | `e3af02be47cd5396deb489d002f76ec95d846522` |
-| base | `8230d1e010b020a0153e3ad82ebac3988feb183e` |
+| commit (candidate) | `1671775c27610b152263db8bf3247efbebfe0959` |
+| base | `d3968eaacf20c0bf57895a2793efe66da0bc482a` |
 | contract | `coord/tasks/CL-003-BOXCHART.md` |
 | inbox envelope | `coord/orchestrator/inbox/CL-003-BOXCHART.json` (`proof_submission`, deps `CL-003-BOXSHRINK-2` (submitted), `CL-003-RELNULL-2` (MERGED), `CL-003-TWISTS` (MERGED)) |
 | gate | `coord/milestones/CL-003-BOXCHART/20261018T120438Z/` — `AUTHOR_KERNEL_PASS_PENDING_PEER`, 232 owned declarations, axioms ⊆ {`propext`, `Classical.choice`, `Quot.sound`}, zero diagnostics |
