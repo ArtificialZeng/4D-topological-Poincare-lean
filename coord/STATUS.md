@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T10:17:49.698568+00:00
+Updated: 2026-10-18T10:22:28.024674+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -99,11 +99,17 @@ External reservation CX106-NEIGHBORHOOD-TRANSPORT: HANDED_OFF — Exact proof an
 External reservation CX106-HORN-GERM-REPRESENTATIVES: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
 External reservation CX106-SPATIAL-GLOBALIZATION: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
 External reservation CX107-PROPER-RAY: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
-External reservation CX107-CHART-HANDLES: AWAITING_HANDOFF — Disjoint actual S2 critical-path producer; no duplicate automatic claim and no acceptance inferred
+External reservation CX107-CHART-HANDLES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX107-SPATIAL-LIMIT: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
-External reservation DS-001-PROPER-TUBES: AWAITING_HANDOFF — Prepared isolated external engineer contract; not an invoked or automatically enabled CLI worker; no duplicate ray/handle work
-External reservation CX108-PARTIAL-STAGES: AWAITING_HANDOFF — Disjoint actual chart-to-global realization consumer; no duplicate automatic claim and no acceptance inferred
-External reservation CX108-NORM-CHART: AWAITING_HANDOFF — Disjoint actual chart-to-global realization consumer; no duplicate automatic claim and no acceptance inferred
+External reservation DS-001-PROPER-TUBES: AWAITING_HANDOFF — External DeepSeek actively continuing its own source; earlier exact conditional assembly independently reviewed; later pushes/conjugation require their own review; reserve against duplicate writers
+External reservation CX108-PARTIAL-STAGES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-NORM-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-OPEN-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-PARAMETRIC-MANIFOLD: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX109-DERIVED-CELL: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
+External reservation CX109-ORDERED-STAGES: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
+External reservation CX109-LOCAL-FORMAL: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
+External reservation CX109-LF-RAYS: AWAITING_HANDOFF — Disjoint actual producer task; no supplied desired sequence or total regularity; no automatic duplicate claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
