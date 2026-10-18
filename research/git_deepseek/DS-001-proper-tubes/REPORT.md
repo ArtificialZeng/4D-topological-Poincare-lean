@@ -523,9 +523,20 @@ reduce definitionally in `change`). Receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T100538Z/` (66 owned declarations, same axiom
 result).
 
+**Continuity core of the conjugation (proved).** `LashofTubeAssembly.continuous_of_closed_pasting`
+proves: if `T` is closed, `g : T → X` is continuous and fixes `frontier T` pointwise, then the
+map which is `g` on `T` and the identity outside `T` is continuous. The proof pastes along
+the two closed sets `T` and `(interior T)ᶜ` (which cover `X`) and uses
+`ContinuousOn.union_of_isClosed`. This is exactly the topological content of “fixed in a
+neighbourhood of the boundary” in the conjugation §2.3; the remaining part there is the
+subtype plumbing of the conjugated tube map and its injectivity/openness. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T100755Z/` (70 owned declarations, same axiom
+result).
+
 The remaining chain to the p. 309 isotopy is now: p. 308 tube producer (missing) → tube
 homeomorphism with boundary matching (`TARGET.md` §2.2, missing) → conjugation
-(`TARGET.md` §2.3, missing) → **model push (proved)** + **p. 309 assembly (proved)**.
+(`TARGET.md` §2.3, continuity core proved, injectivity/openness missing) → **model push
+(proved)** + **p. 309 assembly (proved)**.
 
 ---
 

@@ -922,4 +922,55 @@ theorem exists_two_tube_euclidean_omission (k : ℕ) :
   rw [hunion, Dtwo_true, Dtwo_false] at hmiss
   exact ⟨Ψ, h0, hemb, hmiss⟩
 
+/-! ## Pasting a tube push to the identity
+
+The topological core of the conjugation (TARGET §2.3): a continuous map on a closed tube
+which fixes the tube's frontier pointwise can be pasted to the identity outside the tube. -/
+
+section Pasting
+
+/-- If `g` is continuous on a closed set `T` and fixes `frontier T` pointwise, then the map
+which equals `g` on `T` and the identity outside `T` is continuous. -/
+theorem continuous_of_closed_pasting
+    {X : Type*} [TopologicalSpace X]
+    {T : Set X} (hT : IsClosed T)
+    (g : T → X) (hg : Continuous g)
+    (hfix : ∀ x : T, (x : X) ∈ frontier T → g x = (x : X))
+    (f : X → X)
+    (hfT : ∀ (x : X) (hx : x ∈ T), f x = g ⟨x, hx⟩)
+    (hfout : ∀ x : X, x ∉ T → f x = x) :
+    Continuous f := by
+  rw [← continuousOn_univ]
+  have h1 : ContinuousOn f T := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hgf : T.domRestrict f = g := by
+      funext x
+      exact hfT (x : X) x.2
+    rw [hgf]
+    exact hg
+  have h2 : ContinuousOn f ((interior T)ᶜ) := by
+    have hid : ContinuousOn (fun x : X => x) ((interior T)ᶜ) := continuous_id.continuousOn
+    refine ContinuousOn.congr (f := fun x : X => x) hid ?_
+    intro x hx
+    by_cases hxT : x ∈ T
+    · have hxfront : x ∈ frontier T := by
+        change x ∈ closure T \ interior T
+        rw [hT.closure_eq]
+        exact ⟨hxT, hx⟩
+      simpa using (hfT x hxT).trans (hfix ⟨x, hxT⟩ hxfront)
+    · exact hfout x hxT
+  have h2c : IsClosed ((interior T)ᶜ) := isOpen_interior.isClosed_compl
+  have hunion : ContinuousOn f (T ∪ (interior T)ᶜ) :=
+    h1.union_of_isClosed h2 hT h2c
+  have hcover : T ∪ (interior T)ᶜ = (univ : Set X) := by
+    ext x
+    simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_univ, iff_true]
+    by_cases h : x ∈ interior T
+    · exact Or.inl (interior_subset h)
+    · exact Or.inr h
+  rw [hcover] at hunion
+  exact hunion
+
+end Pasting
+
 end LashofTubeAssembly

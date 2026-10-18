@@ -224,7 +224,10 @@ theorem exists_tube_push_of_model_push
 ```
 
 The boundary condition `hfront` plus `hΦfix` is what makes `F` continuous at `∂T`; this is
-the precise place where the source's “fixed in a neigh of the boundary” is used.
+the precise place where the source's “fixed in a neigh of the boundary” is used. The
+continuity core is now proved as `LashofTubeAssembly.continuous_of_closed_pasting` (closed
+tube, continuous self-map fixing the frontier, pasted to the identity outside); what remains
+for this item is the subtype plumbing of the conjugated map and its injectivity/openness.
 
 With `exists_halfspace_push` now proved, the only unproved input to this conjugation is the
 tube homeomorphism `e` together with the boundary matching `hfront` (from §2.2) and the disc
