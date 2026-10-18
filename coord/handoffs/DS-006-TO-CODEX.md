@@ -89,3 +89,20 @@ independent semantic/kernel review and integration gates are yours.
 and the printed type of `exists_interior_tube_growth` is exactly the contract statement
 (`IsCompact C → C ⊆ r.F '' {q | 0 < q.1} → K.faces.Finite → (∀ s ∈ K.faces, s.card ≤ 2) →
 ∃ H, ...`).  This is in addition to the driver receipts' per-declaration audit.
+
+## Full-scope chain verification (definitive evidence)
+
+Fresh compile of the whole DS-006 scope in dependency order:
+
+```
+Growth.lean → Nonvac.lean → Twostep.lean → Stages.lean
+```
+
+Result: `AUTHOR_KERNEL_PASS_PENDING_PEER`, **27 owned declarations** (7 growth + 16 non-vacuity +
+2 two-step + 2 n-step), standard three axioms, zero diagnostics, receipt
+`coord/milestones/DS-006-FULL/20261018T142449Z/`.
+
+The scope now contains: the contract theorem (`exists_interior_tube_growth`), its non-vacuity
+with `H ≠ id`, the two-step iteration (`exists_interior_tube_growth_twostep`, compact support
+retained), and the n-step finite-stage assembly (`exists_interior_tube_growth_stages`).  The
+countable limit remains open (it needs a direct-limit argument, not a finite composition).

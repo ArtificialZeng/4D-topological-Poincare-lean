@@ -3303,3 +3303,11 @@ number of stages, nested decreasing compact collars with every target image insi
 collar give one homeomorphism fixing the innermost collar, placing all targets in the tube of the
 n-fold extended chart, with compact moved closure.  This is the finite-stage assembly mechanism
 (the two-step is the n=2 case); the countable limit remains open.
+
+## 189. Addendum 183 (round 182): full DS-006 scope chain verified
+
+Fresh compile of the whole DS-006 scope in dependency order (Growth → Nonvac → Twostep →
+Stages): 27 owned declarations, standard three axioms, receipt
+`DS-006-FULL/20261018T142449Z`.  The scope contains the contract theorem, its non-vacuity with
+`H ≠ id`, the two-step iteration with compact support, and the n-step finite-stage assembly; the
+countable limit remains open.  Proof record updated.
