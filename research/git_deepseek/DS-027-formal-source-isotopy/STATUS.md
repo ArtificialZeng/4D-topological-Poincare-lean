@@ -45,3 +45,16 @@ componentwise (`z.val.1.1.1`, `z.val.1.1.2`, `z.val.1.2.val`, `z.val.2.2`).
 
 No geometric premise beyond the packet's inputs is used; the response no longer claims any
 task-unrelated review or estate work.
+
+## `G` construction state (round 199)
+
+`Gdef` (scratch) is written with `domain := F.domain`, `contains := F.contains`,
+`base := F.base.comp Jmap`, and the map fields: `source := Lmap ⁻¹' F.map.source`,
+`open_source`, `section_mem_source` (via `Lmap_section`), `toFun := F.map.toFun ∘ Lmap`,
+`continuousOn_toFun`, `map_section` (via `Lmap_section`), `projection_eq` (via `Lmap_projection`).
+
+The only residual is `fibre_injective`: the proof needs `Lmap_injective_on_fibre` (proved in the
+same file) fed by F's own fibre injectivity at `Jmap b`.  The probe `Probe9` confirms that
+`F.map.fibre_injective` has exactly the expected type `∀ b : P × F.domain, InjOn F.map.toFun
+(F.map.source ∩ FamilyBundle.projection ⁻¹' {b})`, so the field is the right lemma; the call's
+subgoal order is what remains to be fixed.  No mathematical content is missing.
