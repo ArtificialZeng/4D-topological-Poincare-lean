@@ -100,3 +100,40 @@ state the centre formula `u (H (q i))`.
 Build note: `Classical.choose_spec` projection on the dependent pair needs the *two-step* form
 (`have h := (Classical.choose_spec hy).1; exact h.1`) and `simpa [coordsOfCell, Metric.mem_ball,
 dist_zero_right]`; the dependent `obtain` fails with "Dependent elimination failed".
+
+## Strengthened chain (round 111, second half)
+
+`ChainFull.lean` (audited, receipt `DS-012-CHAIN-FULL/20261018T185043Z`, 1 owned declaration, standard
+three axioms) exposes the radialization's four conclusions inside the chain:
+
+```
+DSCenterChain.original_centers_to_charts_full ... :
+  ∃ H_M q, (∀ i, u (q i) = H_M (f i)) ∧ (∀ i, ‖q i‖ < 5/16) ∧ Injective q ∧
+    LocallyFinite (fun i => {q i}) ∧
+    ∃ H T, (∀ i, ‖H (q i)‖ < 5/16) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i))) (posRay (H (q j)))) ∧
+      (∀ i, (T i).center = punctureMap u hu (H (q i))) ∧
+      LocallyFinite (fun i => (T i).tube) ∧ (∀ i j, i ≠ j → Disjoint (T i).tube (T j).tube)
+```
+
+This is exactly what the whole-hole push-off needs (`hbound` on the radialized centres) plus the
+radial separation, so `WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff` can be applied
+with `R = 5/16`.
+
+`workers/Split.lean` (worker output, compiled; audit receipt `DS-012-SPLIT`) supplies
+`splitHomeomorph : E4 ≃ₜ (ℝ × E³)` (built by hand: `Fin 4 ≃ ℝ × Fin 3` via `Fin.snoc`/`castSucc`,
+`LinearEquiv.toContinuousLinearEquiv`, `.toHomeomorph`), `splitHomeomorph_zero`,
+`chartHomeomorph = splitHomeomorph.trans (addRight (1,0))`, `chartHomeomorph_zero`, and the
+coordinate formulas.
+
+### Remaining assembly step
+
+The push-off's `hLF` needs `LocallyFinite (fun i => c i '' closedBall 0 2)`, and the transported
+family only gives the **tube** local finiteness (the registry's own noted gap: full-range LF needs a
+separate bound).  The fix: use the **scaled** bridge chart
+`bridgeChart := (splitHomeomorph.trans (x ↦ (1/4)•x)).trans (addRight (1,0))`, whose closed ball of
+radius 2 lands inside the half-space (`first coordinate ≥ 1/2`), so the model-ball images lie inside
+the tubes and the tube LF/disjointness applies.  The remaining Lean obstacle is the coordinate bound
+`|(splitHomeomorph x).1| ≤ ‖x‖` (the bank's `PiLp.norm_apply_le` has the `WithLp.ofLp` form); after
+that the composition is `exists_whole_original_holes_pushoff u hu (5/16) bound_pos (H ∘ q) hbound' c
+hc hsep hLF' hcenter'`.
