@@ -58,3 +58,36 @@ The merged symlink farm (`research/git_deepseek/DS-001-engulfing-build/`) makes 
 engulfing subtree importable (66/66) and hosts the reviewed dependency objects; the environment
 JSONs and reproduction commands are committed.  No reference file was modified; the one
 accidental `lake env` write was repaired and documented.
+
+## Update (rounds 180–214): the corrected DS-007 lane and the countable assembly
+
+* **DS-005 remains L2 accepted** (regression re-check passed, receipt
+  `DS-005-REGRESSION/20261018T144202Z`).
+* **DS-006 Growth/Nonvac** passed the independent fresh-six/all-940 audit (Codex) and stay frozen;
+  the old iteration statements are historical (identity-satisfiable, corrected by Codex).
+* **DS-007-RETAINED-NEW-TARGET-GROWTH** (new disjoint scope, contract `cddcc8c4`, frozen peer bank
+  `e9757533…`): **35 owned declarations**, definitive full-chain receipt
+  `DS-007-FULL6/20261018T145110Z`.  Contents:
+  - the fixed second-vertex specialization (`Fixed.lean`);
+  - the generalized one-step (arbitrary ORIGINAL open embedding `j`, conclusion in the **new
+    positive half-space image**) via DS-005 with `u := expu r e` and the exact `expu_range`;
+  - the retained-new-target two-step with the **increasing protected set** `C₁ = C ∪ A₁`, no
+    `A₂ ⊆ C₁` premise, and both ORIGINAL target images in the final interior;
+  - single- and two-target concrete non-vacuities with `H ≠ id`, and the **genuine-movement
+    witness** (`H₁` moves `r.F(-1,0)`, `H₂` retains it);
+  - the **finite-n** growth and its non-vacuity for every `n ≥ 1`;
+  - the **general locally-finite disjoint-support composition** (17 declarations: the pointwise
+    composition is a homeomorphism, its support is exactly the union, and common fixed sets
+    survive) — with the `List.foldr` definition needed to avoid a compiler `_f` auxiliary that
+    failed the axiom audit;
+  - the **countable retained-target assembly** (composition side) with the explicit escaping
+    hypothesis, plus its **handle-structure** form;
+  - **growth monotonicity** (a move supported away from the old interior preserves it).
+* **Independent review of CL-003-ASSEMBLY81** (Claude): PASS — all 17 closure hashes, independent
+   17-file compile, **442 owned declarations exactly the author's count**, standard three axioms;
+   the Theorem 8.1 assembly statements match the handoff and chain Fact 7.1 three times.  That is
+   the **tenth** independent review PASS of this session.
+* **Open**: the geometric production of the countable stage family (disjoint handles / escaping
+  supports) from the tube geometry; the initial arbitrary-manifold tube (Codex-owned); the original
+  topological Poincaré theorem.  Nothing above is an acceptance claim; DS-007 awaits Codex's
+  independent semantic/kernel review.

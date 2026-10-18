@@ -3571,3 +3571,11 @@ relative `theorem81_assembly` and the absolute `theorem81_assembly_nearHomeomorp
 proof composes the three steps via `nearHomeomorphismRel_comp₃` (Fact 7.1 thrice).  Verdict PASS;
 boundary: the formal shape with geometric inputs as hypotheses, not Theorem 8.1 itself.  Review
 filed `DS-001-CL003-ASSEMBLY81-REVIEW.md`.
+
+## 221. Addendum 215 (round 214): session consolidation updated (rounds 180–214)
+
+Appended the corrected DS-007 lane (35 declarations: fixed-vertex, generalized one-step with the
+interior conclusion, retained two-step with increasing C₁, non-vacuities, movement witness,
+finite-n, the 17-declaration composition core, the countable assembly and its handle form,
+monotonicity), the DS-005 regression and the tenth review PASS (ASSEMBLY81) to the session
+consolidation.  No claim.
