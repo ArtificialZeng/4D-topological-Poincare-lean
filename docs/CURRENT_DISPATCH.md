@@ -1,13 +1,13 @@
 # Current bounded work allocation
 
-Root coordinates exact obligations, disjoint writers and integration. Read the assigned packet and required APIs, not the project history. Author-compiled fixed-SHA candidates are usable immediately; independent semantic/axiom checks occur on assembled milestones.
+Root assigns exact tasks, source allowlists and disjoint write scopes. Existing author-compiled fixed-SHA candidates are immediately usable; independent source/axiom review is concentrated at assembled milestones. Do not read the entire project for a bounded task.
 
-| Engineer | Exact current task | Accepted input / boundary |
+| Engineer | Current task | Evidence / next boundary |
 |---|---|---|
-| Codex root | Whole-disk convex-domain formal contraction and consumer assembly | General-source point differential accepted 72a9d0a1; full disk and handle trace still open. |
-| Codex corridor_peer | Actual regular disk→point boundary-lifting producer | Separate regular_disk_boundary/; uses existing DiskPointCompression, not a new duplicate shrink construction. |
-| Codex supported_avoidance | Actual normalized formal extension and point endpoint | Separate formal_disk_equivalence/; no compact-parameter premise; whole original ambient tangent carrier. |
-| DeepSeek existing author | DS031: boundary-I.rlp gives actual SSet inverse and homotopies | Packet deepseek-boundary-rlp-inverse/BRIEF.md; dispatch delivery recorded separately. DS029/030 accepted in joint milestones e61e7874/72a9d0a1. |
-| Claude existing author | Actual ramified DesignTree metric quotient | Packet claude-design-quotient/BRIEF.md refines previous optional successor. Actual single-continuum quotient 29d7dd61 is author compiled; milestone review pending. No duplicate CLI/GUI. |
+| Codex root | Integrate actual cell comparison; coordinate dependencies and semantic milestones | General point accepted72a9d0a1, actual formal compact-convex restriction acceptedfeefce37. Regular full-cell/attaching trace still open. |
+| Codex corridor_peer | Actual 4D regular disk→point fibration using proved Theorem C | Whole-boundary homotopy producer candidatee52efb04; exact I.rlp not claimed. Separate regular_disk_point_fibration/. |
+| Codex supported_avoidance | Finish actual boundary-RLP inverse, using DS031 actual section | DS section051a1150 preserved/credited; endpoint mono+cylinder in separate boundary_rlp_inverse/. |
+| DeepSeek existing author | DS032 actual composition of two simplicial homotopy equivalences | Delivered partial276969b3; final edit needs actual compile. FINISH.md gives bounded continuation, no old-loader census. No overlapping DS031 writer. |
+| Claude existing author | After compact-core handoff: original design ambient approximation | Actual quotients29d7dd61/a9d37700 and compact-core near-homeomorphism71ba8030 author compiled. Next packet claude-design-ambient/BRIEF.md retains exact frontier and quotient topology. No duplicate CLI/GUI. |
 
-Actual formal path concatenation e61e7874 and arbitrary-source point differential 72a9d0a1 are accepted, attributed joint milestones. Pure PHE/same actual W/end control was closed earlier. Compatible smoothing, actual W product, whole-cell S2, arbitrary Casson standardness, DET and original 4D topological Poincare remain incomplete/unsubmitted. No completion percentage is inferred from line counts.
+Formal compact-convex module proof56c034be is accepted in integrationfeefce37 with real both-side SSet homotopies, official435 and independent source review. Pure PHE/same actual W/end control was closed earlier. Whole-cell S2, compatible smoothing, actual W product, arbitrary Casson standardness, DET and original 4D topological Poincare remain incomplete/unsubmitted. Candidate/model results are not counted as those global conclusions.

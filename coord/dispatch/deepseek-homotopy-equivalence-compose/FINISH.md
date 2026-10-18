@@ -1,0 +1,5 @@
+# DS032 — finish the actual compile before handoff
+
+276969b3 retains an explicitly unverified last edit; do not count its terminal as compiled. Complete the same source, no new module. The previous eight-attempt cap was too tight for routine interface repair; this ordinary continuation allows up to 24 new compiles or 30 minutes, whichever comes first. Do not change the configured Goal round limit, account, model or permissions.
+
+Compile the current source once first. If the two hW assignments need endpoint normalization, use `simpa only [Category.assoc, Category.id_comp, Category.comp_id] using ...` on the actual whiskered homotopies. Then #print axioms DS032.exists_composite and DS032.nonempty_composite. Preserve failed attempt logs; final source only accepted with actual exit 0. Commit proof and real build evidence, then handoff referring to the exact proof SHA. No old-library census, repeated helper reimplementation or stopping merely to announce namespace placement fixed. If the budget is exhausted, give literal errors and preserve the current draft.
