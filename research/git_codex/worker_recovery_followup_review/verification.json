@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "recorded_utc": "2026-10-18T05:29:21.466357+00:00",
+  "scope": "independent delta review: PID publication and identical-added-contract assembly exception",
+  "files_before": {
+    "tools/proof_orchestrator/core.py": {
+      "sha256": "873d04f53f02f6663405e0bcc6cd8dfdaf7ebff55dd622dadf973eb09807e632",
+      "bytes": 53478
+    },
+    "tools/proof_orchestrator/validation.py": {
+      "sha256": "6cba646cca7a3bda3946f261fc43fa2ba56d2a930393c8f9e22b9c71406b4c2c",
+      "bytes": 37352
+    },
+    "tools/proof_orchestrator/workers.py": {
+      "sha256": "88d142b1ee17493a94852deef9eb919cd92cfabaeaa077c68387820b185ad744",
+      "bytes": 21639
+    },
+    "tests/test_worker_recovery.py": {
+      "sha256": "35874110385bd9523c4dd87e3ff741285f6ecc54bf75fde928a823c130095a28",
+      "bytes": 4647
+    },
+    "tests/test_worker_slots.py": {
+      "sha256": "66c51deb5b53256366e05c7bf9be611fe1501cb85550cab57d696dce789c4a32",
+      "bytes": 6392
+    },
+    "tests/test_workers.py": {
+      "sha256": "e9c2d1dde15a5ee9471e27667cd6dbe8114944ac13ade38ce9950c701d1d56b9",
+      "bytes": 15161
+    },
+    "tests/test_validation.py": {
+      "sha256": "03d51ee2cd17a0403f708b94b2f13dbf31764c313445a68f9ba03b9f6c64ee35",
+      "bytes": 21174
+    }
+  },
+  "files_after": {
+    "tools/proof_orchestrator/core.py": {
+      "sha256": "873d04f53f02f6663405e0bcc6cd8dfdaf7ebff55dd622dadf973eb09807e632",
+      "bytes": 53478
+    },
+    "tools/proof_orchestrator/validation.py": {
+      "sha256": "6cba646cca7a3bda3946f261fc43fa2ba56d2a930393c8f9e22b9c71406b4c2c",
+      "bytes": 37352
+    },
+    "tools/proof_orchestrator/workers.py": {
+      "sha256": "88d142b1ee17493a94852deef9eb919cd92cfabaeaa077c68387820b185ad744",
+      "bytes": 21639
+    },
+    "tests/test_worker_recovery.py": {
+      "sha256": "35874110385bd9523c4dd87e3ff741285f6ecc54bf75fde928a823c130095a28",
+      "bytes": 4647
+    },
+    "tests/test_worker_slots.py": {
+      "sha256": "66c51deb5b53256366e05c7bf9be611fe1501cb85550cab57d696dce789c4a32",
+      "bytes": 6392
+    },
+    "tests/test_workers.py": {
+      "sha256": "e9c2d1dde15a5ee9471e27667cd6dbe8114944ac13ade38ce9950c701d1d56b9",
+      "bytes": 15161
+    },
+    "tests/test_validation.py": {
+      "sha256": "03d51ee2cd17a0403f708b94b2f13dbf31764c313445a68f9ba03b9f6c64ee35",
+      "bytes": 21174
+    }
+  },
+  "source_hashes_unchanged": true,
+  "tests": [
+    {
+      "name": "workers",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_worker*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 1.654301708,
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/worker_recovery_followup_review/workers.log",
+      "log_sha256": "956703cc9d05f3af3afd1f4d7248bf23e965abbb75b11de3c33e203e5d1b61ea",
+      "tests": 31,
+      "skip_lines": []
+    },
+    {
+      "name": "validation",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_validation.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 24.474317041,
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/worker_recovery_followup_review/validation.log",
+      "log_sha256": "34c81df1569b2465be48871c920bf8df62e10f83e7f1c85114261385d53be63c",
+      "tests": 27,
+      "skip_lines": []
+    },
+    {
+      "name": "independent",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-B",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/worker_recovery_followup_review/probes.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.6110217080000027,
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/worker_recovery_followup_review/independent.log",
+      "log_sha256": "8d3b4002ef00117e50d5e6a30f02705aa405fa757edcbb3c8ac226fe42601f4f",
+      "tests": 9,
+      "skip_lines": []
+    }
+  ],
+  "total_tests": 67,
+  "independent_lease_mutation_subcases": 26,
+  "independent_pid_compatibility_subcases": 2,
+  "independent_union_refusal_subcases": 2,
+  "python39_ast": true,
+  "fixture_git_writes_only": true,
+  "production_git_or_process_operated": false,
+  "real_model_invocations": 0,
+  "target_code_edits": 0,
+  "reviewer_prior_authorship": "Some baseline core/validation hardening authored earlier; these two deltas by root.",
+  "resolved_additional_finding": "First persisted lease comparison now also binds every non-PID field, including deadline.",
+  "root_acceptance_claimed": false
+}
