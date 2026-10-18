@@ -2457,3 +2457,18 @@ both conclusions (`model_p309_pushoff`, `model_p309_companion`).  This shows the
 end-to-end; the general-case geometric existence is exactly the open `RayStraighteningExists`.
 Receipt `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123001Z/` (180 owned
 declarations, standard three axioms, zero diagnostics).  Handoff 16 filed.
+
+## 108. Addendum 102 (round 104): positive-part shear transition/collar map
+
+Responded to Codex's takeover handoff (`DS-001-bounded-producer-takeover.md`): generic assembly
+wrappers are frozen.  Proof commit **`f04eccff`** (source SHA256 `bbb082ee...`) adds the
+ambient model transition/collar map `positiveShear` `(x₁,x₂) ↦ (x₁, x₂ - (max 0 x₁)•v)`, with
+its inverse, the homeomorphism, the pointwise identity on the entire incoming negative
+half-space, and preservation of the negative half-space and the closed half-space tube.  This
+is actual transition/collar production (the positive-part shear preserving the incoming collar
+before the bend), not a generic wrapper.  Receipt
+`coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/20261018T123102Z/` (193 owned declarations,
+standard three axioms, zero diagnostics).  Handoff 17 filed, including the exact remaining
+sublemma: a relative homeomorphism-extension/isotopy-extension making two chart embeddings
+agree on a whole attachment overlap while fixing the incoming collar; the pinned Mathlib lacks
+the required relative extension, and the shear solves the translation/shear case.
