@@ -81625,7 +81625,7 @@
     "CX-101-SPATIAL": {
       "id": "CX-101-SPATIAL",
       "owner": "codex",
-      "state": "VERIFIED",
+      "state": "BLOCKED",
       "spec_approved": true,
       "candidate_sha": "c54011de3cc7d4d36695d9efddeb6f0606f5bede",
       "base_sha": "9d59f30a04adb728dd823a4d139c7237c39a4b11",
@@ -81646,7 +81646,7 @@
         "coord/milestones/CX-101-SOURCE-TRANSPORT/20261018T035239Z/SourceTransportAudit.lean",
         "coord/milestones/CX-101-SPATIAL/20261018T035556Z/SpatialCompressionAudit.lean"
       ],
-      "next_step": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
+      "next_step": "Integration conflict preserved in isolated probe",
       "author_check": {
         "all_owned": 55,
         "status": "PASS_PENDING_PEER",
@@ -81666,6 +81666,12 @@
           "to": "VERIFIED",
           "reason": "Exact SHA passed independent Lean kernel/all-owned and semantic gates",
           "at": "2026-10-18T05:14:04.565459+00:00"
+        },
+        {
+          "from": "VERIFIED",
+          "to": "BLOCKED",
+          "reason": "Integration conflict preserved in isolated probe",
+          "at": "2026-10-18T05:14:19.594474+00:00"
         }
       ],
       "review": {
@@ -81684,7 +81690,7 @@
         "status": "PASS",
         "owner": "codex"
       },
-      "updated_at": "2026-10-18T05:14:04.565410+00:00",
+      "updated_at": "2026-10-18T05:14:19.594414+00:00",
       "validation": {
         "schema": "proof-orchestrator/lean-gate/v1",
         "status": "PASS",
@@ -108041,6 +108047,19 @@
       "acceptance": {
         "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/acceptances/CX-101-SPATIAL-5f7404d7da6b41dba6cf67001a04cd72.json",
         "sha256": "c56b483eb796583832935fae3e6bb1e4dea0b865c53a8319f519fa7c1f443dcb"
+      },
+      "merge_probe": {
+        "status": "FAIL",
+        "candidate_sha": "c54011de3cc7d4d36695d9efddeb6f0606f5bede",
+        "base_sha": "9d59f30a04adb728dd823a4d139c7237c39a4b11",
+        "errors": [
+          "git apply failed: error: coord/tasks/CX-101-SPATIAL.md: already exists in index"
+        ],
+        "integration_updated": false,
+        "requires_union_gate": true,
+        "integration_head": "c3ffbd24645e18571d2734ded7ac594dd44cf7a1",
+        "worktree": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/merge-probe-wva93dfn/worktree",
+        "worktree_retained": true
       }
     },
     "RECOVERY-PULLBACK": {
@@ -156495,7 +156514,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:14:04.567495+00:00",
+  "updated_at": "2026-10-18T05:14:19.594558+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
