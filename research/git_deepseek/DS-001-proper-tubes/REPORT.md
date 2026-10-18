@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Two-tube inhabitant and instance (commit `PLACEHOLDER3`).** `twoSlabTubeData` is a compiled
+**Two-tube inhabitant and instance (commit `2ffcb1c0`).** `twoSlabTubeData` is a compiled
 two-tube inhabitant of `TubeFamilyData` in `ℝ × ℝ^k`: the disjoint closed tubes
 `{p.1 ≤ 0}` and `{p.1 ≥ 1}`, with the flipping and shifted half-space coordinates, genuine
 discs `(p.1+1)² + ‖p.2‖² ≤ 1/64` and `(p.1-2)² + ‖p.2‖² ≤ 1/64`, and all fields proved

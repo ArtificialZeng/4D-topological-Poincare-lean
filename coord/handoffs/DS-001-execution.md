@@ -758,3 +758,31 @@ Verification: official Lean 4.35.0, exit 0; **155** owned declarations, all with
 
 **Remaining: the multi-tube p. 308 geometry** (local finite/disjoint construction in a
 general 4-manifold); the two-tube Euclidean inhabitant is a small next step, not the geometry.
+
+## 23. Addendum 17 (round 17): compiled two-tube inhabitant and instance
+
+Commit **`2ffcb1c0`** adds:
+
+* `LashofTubeAssembly.twoSlabTubeData`: a compiled **two-tube** inhabitant of
+  `TubeFamilyData` in `ℝ × ℝ^k` — disjoint closed tubes `{p.1 ≤ 0}` and `{p.1 ≥ 1}`,
+  the flipping and shifted half-space coordinates, genuine discs
+  `(p.1+1)² + ‖p.2‖² ≤ 1/64` and `(p.1-2)² + ‖p.2‖² ≤ 1/64`, and all fields proved:
+  closedness, **multi-index local finiteness**, **pairwise disjointness**, disc containment,
+  disc matching, interior matching, boundary collar;
+* `LashofTubeAssembly.twoSlab_p309_instance`: `lashof_p309_reduction` on this datum and the
+  strict model push, giving a global isotopy through open embeddings whose time-one image
+  misses the union of **both** genuine discs.
+
+This is the first non-vacuous test of the **multi-tube interface** (indexed union of discs,
+disjointness, local finiteness) through the whole conditional chain. It also fixes a REPORT
+placeholder to the real SHA.
+
+Verification: official Lean 4.35.0, exit 0; **168** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `75bf3e7748aed405ecde8bd0c26d69d06a8d0d5ba253eeaaf67f99770a11825b`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T103515Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining: the general multi-tube p. 308 construction** in a 4-manifold (locally finite,
+pairwise disjoint tubes with coordinates). The Euclidean slab inhabitants are model tests, not
+that geometry. The interface, the conjugation, the assembly and the reduction are all proved
+and exercised.
