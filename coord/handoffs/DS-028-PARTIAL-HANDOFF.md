@@ -156,3 +156,13 @@ With this, the handoff is final for this session: **62 audited declarations in f
 transport's components written, and the remaining chain exactly as recorded — `rebuildTotal`'s
 continuity → `totalIntoLeft`'s pullback proof → `transportBMR` → the pasting → time reversal →
 germ-level terminal.  No mathematical obstruction.
+
+## Round 245 — rebuildTotal's continuity proved
+
+`continuous_rebuildTotal` now compiles in the scratch (the named-coordinate pattern: three
+`Continuous` hypotheses for `z.val.1.1.val`, `z.val.1.2`, `z.val.2`, paired with `prodMk`, then
+`Continuous.subtype_mk`).  The single remaining residual in `Transport.lean` is `totalIntoLeft`'s
+pullback proof, where the target projection is `(leftBase …).1` (a `((P × I) × W)`-valued pair) while
+the rebuild's `.val.1` is the same pair — the proof needs the two sides stated in the same
+`(P × I) × W` spelling and closed by `Prod.ext` with the source `pullback_property` equality.  That
+is the last elaboration item before `transportBMR`.
