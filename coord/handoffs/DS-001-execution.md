@@ -226,3 +226,41 @@ Verification: official Lean 4.35.0, exit 0; **52** owned declarations, all with 
 `66801ab0ce1c2bde938a342e4bb5c0fb7140c1321603d2ef05029f4788f8d4a2`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T100348Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+## 9. Addendum 3 (round 3): the two-tube Euclidean instance is compiled
+
+Commit **`e79fcef6`** proves
+
+```lean
+theorem LashofTubeAssembly.exists_two_tube_euclidean_omission (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        ({p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} ∪
+         {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2})
+```
+
+The two tubes are the closed half-spaces `{s ≤ 0}` and `{1 ≤ s}` in `ℝ × ℝ^k`; the
+per-tube pushes are the reflected compression `pushLeft` and the shifted compression
+`pushRight`. The instance exercises `exists_isOpen_meets_at_most_one`: the tubes are closed,
+pairwise disjoint and locally finite, and both per-tube pushes are nontrivial. The
+definitional obstacle from addendum 2 is resolved by top-level pattern-matching definitions
+`Ttwo`, `Dtwo`, `Ftwo`; the `Bool` cases then reduce by `rfl`, and the continuity proofs use
+`change` to the uncurried pair.
+
+Verification: official Lean 4.35.0, exit 0; **66** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`sorryAx`/owned axiom/unsafe
+bypass. Source SHA256
+`b04796685e56769be61c40100484b712e521c362788dae597db1f780f7854f60`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T100538Z/`. Status remains
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining chain to p. 309** is unchanged: p. 308 tube producer (missing) → tube
+homeomorphism with boundary matching (TARGET §2.2, missing) → conjugation (TARGET §2.3,
+missing) → model push + assembly + Euclidean instances (all proved). The next target is the
+conjugation: given `e : T ≃ₜ H` with `e '' frontier T = frontier H`, `e '' (T ∩ D) =
+modelDisc k`, and a model push fixed on `{p | p.1 ≤ 1/4}`, build the per-tube push `F` and
+prove continuity at `frontier T` by local identity (the fixed neighbourhood of `frontier H`
+pulls back to a neighbourhood of `frontier T`).
