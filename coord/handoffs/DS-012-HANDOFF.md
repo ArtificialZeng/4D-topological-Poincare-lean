@@ -93,3 +93,38 @@ calibration_infinite : ∃ H, (four conclusions for qInf) ∧ ¬ (∀ n, H (qInf
 `deps/` in the scope holds the verbatim copies used to compile those sources into the task's
 objects directory (`LocallyFinitePasting` is not needed by the final route; it is kept for
 reference).
+
+## Update (round 88): the arbitrary-bound general theorem delivered
+
+The preferred arbitrary positive bound is now compiled as well:
+
+```
+exists_ambient_radialization_gen (R : ℝ) (hR : 0 < R) (q : ι → P0)
+    (hinj : Function.Injective q) (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, ‖(q i : E4)‖ < R) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, R ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q i) : E4)‖ < R) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) ∧
+      (∀ ε : ℝ, 0 < ε → {i | ε ≤ ‖(H (q i) : E4)‖}.Finite)
+```
+
+by **scaling reduction** with `c := (5/16)/R` from the `5/16` core:
+
+* `scaleE4 c hc := Homeomorph.smul (Units.mk0 c hc)` (note: `Homeomorph.smul` takes a **unit**, not a
+  nonzero scalar); it fixes the origin, and `exists_punctured` restricts it to `P0`;
+* `posRay_smul` (positive multiples have the same whole ray) and
+  `LocallyFinite.image_homeomorph` (a homeomorphism carries locally finite families);
+* `scaleP0`/`scaleP0_norm`/`scaleP0_posRay`, the conjugate `S.trans (H'.trans S.symm)`
+  (`trans` composes left-to-right), and the inverse-scaling identity
+  `(S⁻¹ y : E4) = c⁻¹ • y`.
+
+New proof commit: `bfb9d690c63698ac25bc149afd619d2bb94a20de`; source SHA256
+`7e75fcffcff2505a0e4efb9ef76cc9fd2f79525041addafb0c8901c315afa582`; receipt
+`coord/milestones/DS-012-GEN3/20261018T175133Z` (**75 owned declarations**, author status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`, only `propext, Classical.choice, Quot.sound`).  The submission
+entry `coord/orchestrator/inbox/DS-012.json` now points at this commit and these hashes.
+
+So DS-012 delivers: the `5/16` core (`exists_ambient_radialization_core`), the arbitrary-`R` general
+theorem, and both calibrations (`calibration_fin2`, `calibration_infinite`).  Not done: peer review
+and integration acceptance; the original Freedman/Poincaré theorem remains unproved.
