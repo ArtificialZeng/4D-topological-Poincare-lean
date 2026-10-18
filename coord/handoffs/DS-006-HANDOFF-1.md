@@ -187,3 +187,17 @@ Induction: at each step the first `n` stages use the innermost collar `C n` (big
 `C (n+1)`), the new target's original image is fixed by `H'` (also inside `C (n+1) ⊆ C n`), and
 the support is the union of the two supports as in the two-step.  This is the finite-stage
 assembly mechanism; the countable limit remains open.
+
+## Growth → p.309 consumer bridge compiled
+
+`P309.lean` (`exists_interior_tube_growth_p309`, 1 owned declaration, receipt
+`coord/milestones/DS-006-P309/20261018T142704Z`, standard three axioms): after the interior tube
+growth, the grown chart's family (the singleton of `r.ambientExtend H` with corridor its range)
+has the DS-001 p.309 global isotopy `Ψ` — identity at time 0, every time an open embedding, and
+the time-1 image disjoint from the discs.
+
+Note found during this round: the merged farm's `AnchoredTubeGeometry.olean` was a **stale**
+earlier receipt (predating `modelBentProduce`/`rayStraighteningExists_of_chart`); it was
+relinked to the latest receipt (`DS-001-FINAL/20261018T142528Z`).  The final-state recheck
+(`DS-001-FINAL-STATE.md`) is unaffected (it compiles the source, not the farm olean); but
+future farm-based imports must use the latest receipt.

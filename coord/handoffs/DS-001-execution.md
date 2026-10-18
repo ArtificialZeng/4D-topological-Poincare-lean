@@ -3319,3 +3319,12 @@ three axioms, receipt `DS-001-FINAL/20261018T142528Z`.  Filed
 `coord/handoffs/DS-001-FINAL-STATE.md` summarizing the final formal state of all three scopes
 (DS-001 352, DS-005 L2 accepted, DS-006 27), the nine independent reviews and the open items.
 No new acceptance claim.
+
+## 191. Addendum 185 (round 184): growth → p.309 bridge; stale-olean finding
+
+`P309.lean` (`exists_interior_tube_growth_p309`, 1 owned declaration, receipt
+`DS-006-P309/20261018T142704Z`, standard three axioms): the DS-006 growth composed with the
+DS-001 p.309 consumer gives the global isotopy for the grown chart's family (identity at time 0,
+open embeddings at every time, time-1 image disjoint from the discs).  Also found and fixed: the
+merged farm's `AnchoredTubeGeometry.olean` was a stale earlier receipt; relinked to
+`DS-001-FINAL/20261018T142528Z`.  DS-005 frozen; no acceptance claim.
