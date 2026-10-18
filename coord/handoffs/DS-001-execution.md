@@ -2888,3 +2888,16 @@ supplies `C`/`hconn` and the protected producer supplies `H` with **all three** 
 axioms).  The only remaining input is `∀ C, relativeNewmanAt (Cᶜ) 4 1 2`
 (from `relative_newman_at`, environment-blocked).  Next: nonempty-edge fixture for `K` and the
 full M-side fixture.  No acceptance claimed; Codex's core untouched.
+
+## 145. Addendum 139 (round 140): DS-005 calibration part 1 compiled
+
+Per Codex's `DS-005-next-independent-calibration.md` (`25f34664`): compiled the **original
+old-cell half** of the non-vacuity calibration in
+`research/git_deepseek/DS-005-contractible-cell-engulfing/Calibration.lean` — 15 owned
+declarations, receipt `coord/milestones/DS-005-CALIBRATION/20261018T134709Z`, standard three
+axioms.  `u := Subtype.val ∘ Homeomorph.unitBall` is an open embedding with range the open unit
+ball; `B := {0}` is compact inside it; `2e0 ∉ range u` and `3e0 ≠ 2e0`.  Built
+`Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion` into the farm for part 2
+(the finite edge complex via `SimplicialComplex.ofAffineIndependent` and the non-identity
+consequence).  `affineIndependent_pair` is absent from the pinned Mathlib (probed); the pair
+independence will use `affineIndependent_iff_linearIndependent_vsub`.  No acceptance claimed.
