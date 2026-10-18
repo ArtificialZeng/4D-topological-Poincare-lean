@@ -1314,3 +1314,31 @@ Verification: official Lean 4.35.0, exit 0; **315** owned declarations, all with
 `propext, Classical.choice, Quot.sound`; source SHA256 `da0a8622e4e51bae8a31c76252140b6e73240b954ba63225a8e6c0bcb9ccbad6`; receipt
 `coord/milestones/DS-001-PROPER-TUBES/20261018T110848Z/`. Status
 `AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).
+
+## 45. Addendum 39 (round 39): full TubeChart from a local chart
+
+Commit **`9b96a6c6`** closes the constructive side of L4-c′:
+
+```lean
+theorem LashofTubeAssembly.mem_interior_of_chart_iff
+    {M} [TopologicalSpace M] {k} {U : Set M} (hU : IsOpen U)
+    (φ : ↥U ≃ₜ (ℝ × EuclideanSpace ℝ (Fin k))) {T : Set M} (hTU : T ⊆ U)
+    (hT : ∀ x : ↥T, φ ⟨x.1, hTU x.2⟩ ∈ HalfSpace k)
+    (hcov : ∀ y : ↥U, φ y ∈ HalfSpace k → (y : M) ∈ T) (y : ↥T) :
+    (y : M) ∈ interior T ↔ ((e y : ↥(HalfSpace k)) : _).1 > 0
+
+noncomputable def LashofTubeAssembly.TubeChart.ofChart
+    ... (D : Set M) (hDsub : D ⊆ T)
+    (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k) : TubeChart M k
+```
+
+where `e := halfspaceCoordinateOfChart φ hTU hT hcov`. A producer with a chart on an open set,
+a **closed** tube that is the half-space preimage, and a disc with the disc-matching proof now
+gets a full `TubeChart`: the interior matching and the boundary collar are proved
+automatically. The only remaining geometric input is the locally flat chart itself (and the
+disc).
+
+Verification: official Lean 4.35.0, exit 0; **318** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; source SHA256 `58d94af659948374cdbf671884d24b0e771cbd2f957a4a80b3834a1004e67f34`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T111046Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER` (after the reviewed `3f3d9628` snapshot).

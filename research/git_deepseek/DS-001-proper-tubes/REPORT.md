@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Full `TubeChart` from a local chart (commit `PLACEHOLDER17`).**  `TubeChart.ofChart` builds a full
+**Full `TubeChart` from a local chart (commit `9b96a6c6`).**  `TubeChart.ofChart` builds a full
 per-tube chart from producer-level data: a chart `φ : ↥U ≃ₜ ℝ × ℝ^k` on an open set `U`, a
 **closed** tube `T ⊆ U` that is exactly the half-space preimage, a disc `D ⊆ T` whose chart
 image is `modelDisc`, and the disc-matching proof.  The interior matching and the boundary
