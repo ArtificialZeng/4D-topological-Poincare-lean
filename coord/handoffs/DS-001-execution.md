@@ -3131,3 +3131,11 @@ SHA256 `d14e6631…`, receipt `20261018T140624Z`), the added layer tools (ambien
 iterated-stage assembly, general non-vacuity), the corrected engulfing status (66/66 importable
 via the merged farm), the DS-005 chain summary (development-only, pending Codex's Newman audit),
 the seven independent reviews, and the open frontier.  No acceptance claim.
+
+## 170. Addendum 164 (round 164): reviewer guide refreshed to the current state
+
+Rewrote the reviewer guide's verification section and boundaries: 352 owned declarations
+(receipts through `20261018T140624Z`), the seven filed reviews, the layers added since the first
+addendum (ambientExtend/collar/iterated-stage/locally-finite-image/family transfer/non-vacuity),
+the DS-005 stage step (development-only), the corrected engulfing status (66/66 importable), and
+the remaining open frontier.

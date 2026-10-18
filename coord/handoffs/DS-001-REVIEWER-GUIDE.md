@@ -193,26 +193,49 @@ python3 tools/lean_check.py --task DS-001-NORMAL-TUBE-GEOMETRY \
   research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean
 ```
 
-Expected: exit 0, 267 owned declarations, axioms exactly `propext, Classical.choice,
+Expected: exit 0, **352 owned declarations**, axioms exactly `propext, Classical.choice,
 Quot.sound`, zero diagnostics.  Receipts: `coord/milestones/DS-001-NORMAL-TUBE-GEOMETRY/`
-(stamps `20261018T115428Z` … `20261018T124727Z`).  Independent reviews already filed:
-`DS-001-DS003-REVIEW.md`, `DS-001-CX-CORNER-REVIEW.md`, `DS-001-CL003-MOVETOOLS-REVIEW.md`.
+(stamps `20261018T115428Z` … `20261018T140624Z`; all committed).  Independent reviews already
+filed: `DS-001-DS003-REVIEW.md`, `DS-001-CX-CORNER-REVIEW.md`,
+`DS-001-CL003-MOVETOOLS-REVIEW.md` (merged), `DS-001-CL003-UNCLASP-REVIEW.md` (merged),
+`DS-001-CL003-CONTRACT-REVIEW.md` (verified), `DS-001-CL003-STAGEWISE-REVIEW.md`
+(peer-reviewed), `DS-005-CORE-REVIEW.md`.
+
+## Layers added since the first addendum (rounds 134–161)
+
+* `RegularRayChart.ambientExtend` + `ambientExtend_tube` + `ambientExtend_apply_of_fixed`
+  (arbitrary ambient homeomorphism extends a chart and its tube);
+* collar preservation (`ambientExtend_agrees_on_collar`,
+  `collar_subset_ambientExtend_tube`) and the iterated-stage tool (`ambientExtendList`,
+  `ambientExtend_ambientExtend_tube`, `collar_subset_iterated_tube`,
+  `collar_subset_ambientExtendList_tube`: a collar fixed at every finite stage stays in the
+  final tube);
+* `LocallyFinite.image_homeomorph` (locally finite families under homeomorphisms);
+* family-level ambient transfer (`exists_family_rechartAmbient_of_regular`);
+* straightening non-vacuity: the model witness, the bent-ray witness, the producer
+  instantiations (`modelBentProduce`, `modelBentProduce_range`) and the general
+  `rayStraighteningExists_of_chart` (any chart witnesses the hypothesis for its own ray with its
+  range as corridor);
+* the DS-005 compact-collar **stage step** (`TubeBridge.lean` in the DS-005 scope,
+  development-only): fixes a compact collar, extends the chart's tube, engulfs the next finite
+  1-spine into `H '' range u`, with compact moved closure.
 
 ## Review order and boundaries
 
 1. Frozen consumer body (`3f3d9628`) — already reviewed; do not re-derive.
-2. Object interfaces (A) — check the center/disc normalization and the tube field ordering.
-3. Assembly/gluing (B) — the reuse of `Homeomorph.liftClosedCover` is deliberate; the compact
-   pasting is the only new gluing.
-4. Closedness/properness (C) — both routes are independent; the shell route assumes the
-   local finiteness of shell images (not produced here).
-5. Conditional producer (D) — the **only** open mathematical input is `RayStraighteningExists`;
-   confirm it is an explicit hypothesis and that nothing else is assumed.
-6. Model instances (E) — confirm non-vacuity for straight and bent rays.
-7. Transition family (F) — model-side; Codex's corner work is separate and reconciled
-   (`DS-001-CX-corner-work-split.md`).
+2. Object interfaces (A) — center/disc normalization, tube field ordering.
+3. Assembly/gluing (B) — the reuse of `Homeomorph.liftClosedCover` is deliberate.
+4. Closedness/properness (C) — the shell route assumes the local finiteness of shell images.
+5. Conditional producer (D) — the **only** open mathematical input is `RayStraighteningExists`
+   (the non-vacuity witnesses above show it is satisfiable for chart-shaped rays; the general
+   case is open).
+6. Model instances (E) and the transfer/collar family (F) — model-side.
+7. DS-005 chain — separate scope, **development-only** until Codex's Newman audit closes; the
+   public theorem consumes their `build-01` object (sources byte-verbatim by my check; the
+   object's axioms are exactly the standard three by my `#print axioms`).
 
 **Not in this scope**: the general tube construction around a new arbitrary locally flat ray of
-`M` (the geometric producer), the engulfing build (the `Engulfing/` subtree is source-only and
-not built in the pinned cache), the original theorem.  These remain open and are not implied by
-the 267 declarations.
+`M`, the full producer assembly (stage steps → countable coherent assembly), and the original
+theorem.  The engulfing subtree **is now importable** (66/66 built in the merged farm; see
+`DS-001-ENGULFING-BUILD-REPORT.md`), powering the DS-005 chain.  Nothing here implies the
+original theorem.
