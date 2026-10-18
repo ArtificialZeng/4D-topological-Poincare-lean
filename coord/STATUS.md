@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T14:11:04.167886+00:00
+Updated: 2026-10-18T14:11:10.710303+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -145,7 +145,9 @@ External reservation ORCH-GIT-BLOB-SNAPSHOT: ACTIVE_TESTED — Independent code/
 External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: IN_PROGRESS — DeepSeek e19d591c retains all three outputs and consumes actual compact core. Only uniform Newman input remains, being built by Codex. No unconditional public target accepted.
 External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED — 
 External reservation CX-DS005-EDGE-FIXTURE: INDEPENDENT_REVIEW — New DeepSeek committed complete actual edge before Codex replacement authoring. No duplicate authoring; Codex independently verifies source and all-owned gate.
-External reservation CX-NEWMAN-REFERENCE-BUILD: IN_PROGRESS — Exact pinned reference build108 missing/unbound source modules, private cache, no source rewrites or downloads. Supplies DS005 real relative_newman_at; not a new Codex theorem.
+External reservation CX-NEWMAN-REFERENCE-BUILD: VERIFIED_REFERENCE_BUILD — 108 verbatim reference sources, true4/1/2 consumers, all2136 strictsafe/std3; source unchanged, referenceauthor credit.
+External reservation DS-006-INTERIOR-TUBE-GROWTH: IN_PROGRESS — Actual positive-coordinate oldcell with range in oldtube. DS visibly acknowledged contract and is implementing, not conditional H wrapper. Initial seed independently Codex-owned.
+External reservation CX-PUNCTURE-RAY-SEED: IN_PROGRESS — Actual F/openembedding/properHalf from original puncture end, using canonical TailInversion; no supplied global r/F/properHalf.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
