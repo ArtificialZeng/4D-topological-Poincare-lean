@@ -1,0 +1,13 @@
+import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.ContinuousOn
+import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Topology.Constructions.SumProd
+import Mathlib.Logic.Equiv.Basic
+import SupportedCornerShear
+import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.Topology.Sets.Opens
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
