@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T07:30:08.922935+00:00
+Updated: 2026-10-18T07:33:57.849949+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -59,9 +59,14 @@ External reservation ORCH-AUDIT-ALIASES: HANDED_OFF — Software-only patch inde
 External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
 External reservation ORCH-WORKER-REUSE: HANDED_OFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
 External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
-External reservation CX102-MODEL-COMPRESSION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
-External reservation CX102-ORIGINAL-RESTORATION: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
-External reservation CX102-FINITE-CHARTS: AWAITING_HANDOFF — Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.
-External reservation CX102-FIXED-CHART-EXTENSION: AWAITING_HANDOFF — Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim
-External reservation CX102-FINITE-GRID-ASSEMBLY: AWAITING_HANDOFF — Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim
+External reservation CX102-MODEL-COMPRESSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-ORIGINAL-RESTORATION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-CHARTS: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FIXED-CHART-EXTENSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-GRID-ASSEMBLY: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX103-GEOMETRY: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
+External reservation CX103-COMPRESSION: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
+External reservation CX103-INITIAL-STAGES: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
+External reservation CX103-MODEL-COMPRESSION: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
+External reservation CX103-LIFTING: AWAITING_HANDOFF — Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits
 - None.

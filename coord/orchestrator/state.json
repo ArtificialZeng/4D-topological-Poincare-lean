@@ -391211,7 +391211,12 @@
           "at": "2026-10-18T07:18:53.885778+00:00"
         }
       ],
-      "packaging_delta_review": "Only metadata packaging changed. Check coord/handoffs/CX101-CLOSED-PACKAGE/repack-identity.json and repack.md via integration Git; independently compare old/new scoped Git blobs. All61 remaining blobs, including20 Lean bodies, environment and proof receipts are identical to Fable-reviewed4ed66ef0. Only package-local .gitignore omitted. Prior real Fable PASS receipt is preserved on integration. Review whether that exact mathematical review transfers to this byte-identical theorem/proof/dependency package; do not spend tokens repeating all20 unchanged proof bodies unless identity check fails. Return exact new SHA verdict pure JSON. No new mathematics, no retargeted old receipt, no relaxed gate. Orchestrator runs fresh candidate/union kernel checks afterwards."
+      "packaging_delta_review": "Only metadata packaging changed. Check coord/handoffs/CX101-CLOSED-PACKAGE/repack-identity.json and repack.md via integration Git; independently compare old/new scoped Git blobs. All61 remaining blobs, including20 Lean bodies, environment and proof receipts are identical to Fable-reviewed4ed66ef0. Only package-local .gitignore omitted. Prior real Fable PASS receipt is preserved on integration. Review whether that exact mathematical review transfers to this byte-identical theorem/proof/dependency package; do not spend tokens repeating all20 unchanged proof bodies unless identity check fails. Return exact new SHA verdict pure JSON. No new mathematics, no retargeted old receipt, no relaxed gate. Orchestrator runs fresh candidate/union kernel checks afterwards.",
+      "recovered_review_pending_diagnostic": {
+        "path": "coord/orchestrator/receipts/CX101-CLOSED-PACKAGE-review-947d275e55-final-json-recovered.json",
+        "sha256": "23b6c11b85b785799e75ec34ef54deda15f0f97598fbd0a27d0ebffbd0f7dff2",
+        "reason": "Real exact-SHA Opus delta PASS. Await existing diagnostic terminal state before applying, to avoid racing its parent retry transition."
+      }
     },
     "CX102-TARGET-FACTORIZATION": {
       "id": "CX102-TARGET-FACTORIZATION",
@@ -447274,6 +447279,13 @@
       "job": "DIAG-CX101-CLOSED-PACKAGE-diagnostic-b87b26e33a",
       "agent": "codex",
       "job_kind": "diagnostic"
+    },
+    {
+      "at": "2026-10-18T07:33:57.590642+00:00",
+      "kind": "exact_review_recovered_pending_diagnostic",
+      "task": "CX101-CLOSED-PACKAGE",
+      "job": "CX101-CLOSED-PACKAGE-review-947d275e55",
+      "additional_model_calls": 0
     }
   ],
   "milestones": [
@@ -447520,7 +447532,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T07:30:08.048583+00:00",
+  "updated_at": "2026-10-18T07:33:57.590694+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -447918,7 +447930,7 @@
       "at": "2026-10-18T06:19:48.666562+00:00"
     },
     "CX102-MODEL-COMPRESSION": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CX102-MODEL-COMPRESSION"
       ],
@@ -447928,11 +447940,14 @@
       ],
       "owner": "codex",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
-      "reason": "Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.",
-      "updated_at": "2026-10-18T06:57:15.855042+00:00"
+      "reason": "Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim",
+      "updated_at": "2026-10-18T06:57:15.855042+00:00",
+      "proof_commit": "864635e34558929009fcf336a770f2bb5b9b5cc2",
+      "review_commit": "b9aedeaaa62ae2eefbea5113d2747def770dc13a",
+      "at": "2026-10-18T07:33:57.496749+00:00"
     },
     "CX102-ORIGINAL-RESTORATION": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CX102-ORIGINAL-RESTORATION"
       ],
@@ -447941,11 +447956,14 @@
       ],
       "owner": "codex",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
-      "reason": "Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.",
-      "updated_at": "2026-10-18T06:57:15.855532+00:00"
+      "reason": "Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim",
+      "updated_at": "2026-10-18T06:57:15.855532+00:00",
+      "proof_commit": "864635e34558929009fcf336a770f2bb5b9b5cc2",
+      "review_commit": "b9aedeaaa62ae2eefbea5113d2747def770dc13a",
+      "at": "2026-10-18T07:33:57.496755+00:00"
     },
     "CX102-FINITE-CHARTS": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CX102-FINITE-CHARTS"
       ],
@@ -447954,32 +447972,99 @@
       ],
       "owner": "codex",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
-      "reason": "Disjoint manual Codex proof development; explicit proposed contracts, no GUI or automatic task claim.",
-      "updated_at": "2026-10-18T06:57:15.855653+00:00"
+      "reason": "Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim",
+      "updated_at": "2026-10-18T06:57:15.855653+00:00",
+      "proof_commit": "864635e34558929009fcf336a770f2bb5b9b5cc2",
+      "review_commit": "b9aedeaaa62ae2eefbea5113d2747def770dc13a",
+      "at": "2026-10-18T07:33:57.496757+00:00"
     },
     "CX102-FIXED-CHART-EXTENSION": {
       "owner": "codex-manual-root",
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CX102-FIXED-CHART-EXTENSION"
       ],
       "allowed_paths": [
         "research/git_codex/two_handle_chart_extension/"
       ],
-      "reason": "Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim",
-      "at": "2026-10-18T07:18:53.786674+00:00"
+      "reason": "Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim",
+      "at": "2026-10-18T07:33:57.496758+00:00",
+      "proof_commit": "864635e34558929009fcf336a770f2bb5b9b5cc2",
+      "review_commit": "b9aedeaaa62ae2eefbea5113d2747def770dc13a"
     },
     "CX102-FINITE-GRID-ASSEMBLY": {
       "owner": "codex-manual-root",
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "task_ids": [
         "CX102-FINITE-GRID-ASSEMBLY"
       ],
       "allowed_paths": [
         "research/git_codex/two_handle_grid_assembly/"
       ],
-      "reason": "Independent disjoint genuine p2 producer; compiled development not accepted; no automatic duplicate claim",
-      "at": "2026-10-18T07:18:53.787026+00:00"
+      "reason": "Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim",
+      "at": "2026-10-18T07:33:57.496760+00:00",
+      "proof_commit": "864635e34558929009fcf336a770f2bb5b9b5cc2",
+      "review_commit": "b9aedeaaa62ae2eefbea5113d2747def770dc13a"
+    },
+    "CX103-GEOMETRY": {
+      "owner": "codex-manual",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CX103-GEOMETRY"
+      ],
+      "allowed_paths": [
+        "research/git_codex/three_handle_geometry/"
+      ],
+      "reason": "Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits",
+      "at": "2026-10-18T07:33:57.496893+00:00"
+    },
+    "CX103-COMPRESSION": {
+      "owner": "codex-manual",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CX103-COMPRESSION"
+      ],
+      "allowed_paths": [
+        "research/git_codex/three_handle_compression/"
+      ],
+      "reason": "Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits",
+      "at": "2026-10-18T07:33:57.497035+00:00"
+    },
+    "CX103-INITIAL-STAGES": {
+      "owner": "codex-manual",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CX103-INITIAL-STAGES"
+      ],
+      "allowed_paths": [
+        "research/git_codex/three_handle_initial_and_stages/"
+      ],
+      "reason": "Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits",
+      "at": "2026-10-18T07:33:57.497151+00:00"
+    },
+    "CX103-MODEL-COMPRESSION": {
+      "owner": "codex-manual",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CX103-MODEL-COMPRESSION"
+      ],
+      "allowed_paths": [
+        "research/git_codex/three_handle_model_self_compression/"
+      ],
+      "reason": "Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits",
+      "at": "2026-10-18T07:33:57.497262+00:00"
+    },
+    "CX103-LIFTING": {
+      "owner": "codex-manual",
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CX103-LIFTING"
+      ],
+      "allowed_paths": [
+        "research/git_codex/three_handle_lifting/"
+      ],
+      "reason": "Disjoint proposed genuine index3 producer; no automatic duplicate claims or prior-source edits",
+      "at": "2026-10-18T07:33:57.497371+00:00"
     }
   },
   "recovery": {
