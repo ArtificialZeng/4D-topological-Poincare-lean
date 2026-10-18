@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T09:31:09.381882+00:00
+Updated: 2026-10-18T09:36:50.719939+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -48,6 +48,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-005-STATEMENTS-2 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
 | CL-005-INSTANCE | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
 | CL-005-STATEMENTS-3 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-005-KINKY | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
 Active jobs: 0. Milestones: 14.
 
