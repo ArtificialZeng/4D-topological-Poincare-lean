@@ -1,0 +1,10 @@
+import RegularFamilyTimePasting
+#check @LashofHandleContract.RegularFamily.reparam
+#check @LashofHandleContract.RegularFamily.atTime
+#check @LashofHandleContract.RegularFamily.concatAt
+#check @LashofHandleContract.RegularFamily.concatAt_eval_of_le
+#check @LashofHandleContract.RegularFamily.concatAt_eval_of_ge
+#check @LashofHandleContract.RegularFamily.concatAt_zero
+#check @LashofHandleContract.RegularFamily.concatAt_one
+#check @LashofRegularTimePasting.leftTime_coe_of_le
+#check @LashofRegularTimePasting.rightTime_coe_of_ge
