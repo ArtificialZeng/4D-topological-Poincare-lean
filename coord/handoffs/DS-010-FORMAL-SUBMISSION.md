@@ -6,7 +6,7 @@ Two `proof_submission` v1 envelopes are committed under `coord/orchestrator/inbo
 | task | envelope | candidate_sha | base_sha | sources |
 |---|---|---|---|---|
 | DS-009 | `coord/orchestrator/inbox/DS-009.json` | `eb4ac68f40cc…` | `322c52b2…` | `Cusp.lean` (sha `11391e0e…`), `DS-009-BUNDLE/.../AllOwned.lean` |
-| DS-010 | `coord/orchestrator/inbox/DS-010.json` | `e21dcf8033d0…` | `e8532706…` | `FinitePointCell.lean` (sha `f8ea6ed0…`), `DS-010-VARIANT/.../AllOwned.lean` |
+| DS-010 | `coord/orchestrator/inbox/DS-010.json` | `e21dcf804865…` | `e8532706…` | `FinitePointCell.lean` (sha `f8ea6ed0…`), `DS-010-VARIANT/.../AllOwned.lean` |
 
 Each candidate commit is an ancestor of this branch's HEAD; each base is the candidate's parent.
 The envelope commits are separate from (and later than) the proof commits, as the schema requires
@@ -18,3 +18,15 @@ from `agent/deepseek`.  They are provided for manual ingestion by the coordinato
 handoffs (`DS-009-handoff-synchronized.md`, `DS-010-handoff.md`) remain the human-readable channel.
 
 No acceptance is claimed by the author.
+
+## Verification and one caught error (round 21)
+
+A schema-conformance check was run over both envelopes: candidate/base lengths, ancestor relations
+(`base` ancestor of `candidate`, `candidate` ancestor of HEAD), and every source SHA256 against the
+actual Git blob at the candidate commit — for both tasks the remaining checks pass.
+
+**Caught error**: the first DS-010 envelope carried a **fabricated tail** in `candidate_sha`
+(`e21dcf80…` with an invented suffix); `git rev-parse e21dcf80` gives the real
+`e21dcf8048658b2f9c2ac5994b554beb6b9217d3`, which is now in the envelope.  DS-009's candidate
+(`eb4ac68f40cc…`) was verified as the actual commit from the start.  This is recorded here so the
+error is not mistaken for a valid submission.
