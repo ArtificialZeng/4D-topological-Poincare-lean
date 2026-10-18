@@ -125,3 +125,17 @@
   in the compact first stage) and `ShrinkableRel π (e '' (relPlane ∩ solidTorus 2))`. No compactness of `X`.
 - Unresolved: a quotient `π` with these fibres (metrization), the near-homeomorphism conclusion (compactness or
   localization), threading disks beyond the root disk, Steps 2–3, Theorem 8.1, the CH-side datum.
+
+## 2026-10-19 UTC — WhiteheadQuotient.lean (CL-003-WHQUOTIENT) and DesignQuotient.lean (CL-003-DESIGNQUOTIENT)
+
+- `WhiteheadQuotient.lean` (commit `29d7dd61`, record `research/git_claude/shrinking/whitehead-quotient-build/`):
+  actual metric collapse `whQuotMap : Ambient → WhQuot` with the exact fibre law; `definingSequenceData_whQuotMap`,
+  `shrinkableRel_whQuotMap`, no hypotheses. Exit 0, zero warnings, standard three axioms.
+- `DesignQuotient.lean` (216 lines, sha256 prefix `91ca3d07b2bedc48`, commit `a9d37700`, record
+  `research/git_claude/shrinking/design-quotient-build/`): actual metric quotient of any design tree's branch
+  decomposition; `exists_designQuotient_ambient` gives `π : Ambient → Y` with exactly
+  `π x = π y ↔ x = y ∨ ∀ k, D.sameTorus e k x y`, `DefiningSequenceData π (D.stage e)` and
+  `ShrinkableRel π (e '' (relPlane ∩ solidTorus 2))`. Author compile and independent audit exit 0, zero warnings,
+  standard three axioms. Earlier compiled WIP `ec3a6c09` is superseded.
+- Unresolved: near-homeomorphism on noncompact `Ambient` (localization), threading disks below the root disk,
+  Steps 2–3, Theorem 8.1 for α, CH-side identification.
