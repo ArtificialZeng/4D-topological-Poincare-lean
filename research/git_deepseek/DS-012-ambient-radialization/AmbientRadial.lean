@@ -74,4 +74,58 @@ theorem exists_neighborhoods (q : ι → P0) (hinj : Function.Injective q)
       (fun i => ({q i} : Set P0)) (fun _ => boundSet) hS hLF hdisj hW hSW
   exact ⟨U, hU, fun i => hSU i (Set.mem_singleton _), hcl, hdisjU, hLFU⟩
 
+
+/-- **Step 2**: around each center there is a small closed ball (in `E4`) that avoids the origin,
+lies inside the chosen neighborhood (as points of `P0`) and stays inside the bound. -/
+theorem exists_ball (q : P0) (U : Set P0) (hU : IsOpen U) (hq : q ∈ U)
+    (hcl : closure U ⊆ boundSet) :
+    ∃ ε : ℝ, 0 < ε ∧
+      (∀ z : E4, z ∈ Metric.closedBall (q : E4) ε → z ≠ 0) ∧
+      (∀ z : E4, ∀ hz : z ≠ 0, z ∈ Metric.closedBall (q : E4) ε →
+        (⟨z, by simpa using hz⟩ : P0) ∈ U) ∧
+      (∀ z : E4, z ∈ Metric.closedBall (q : E4) ε → ‖z‖ < bound) := by
+  classical
+  have hqne : (q : E4) ≠ 0 := q.2
+  have hqbound : ‖(q : E4)‖ < bound := hcl (subset_closure hq)
+  obtain ⟨ρ, hρ, hρU⟩ := Metric.isOpen_iff.mp hU q hq
+  have hnq : 0 < ‖(q : E4)‖ := norm_pos_iff.mpr hqne
+  have hbq : 0 < bound - ‖(q : E4)‖ := sub_pos.mpr hqbound
+  set ε : ℝ := min (ρ / 2) (min (‖(q : E4)‖ / 2) ((bound - ‖(q : E4)‖) / 2)) with hεdef
+  have hε : 0 < ε := by
+    rw [hεdef]
+    positivity
+  have hερ : ε ≤ ρ / 2 := by rw [hεdef]; exact min_le_left _ _
+  have hεq : ε ≤ ‖(q : E4)‖ / 2 := by
+    rw [hεdef]; exact le_trans (min_le_right _ _) (min_le_left _ _)
+  have hεb : ε ≤ (bound - ‖(q : E4)‖) / 2 := by
+    rw [hεdef]; exact le_trans (min_le_right _ _) (min_le_right _ _)
+  refine ⟨ε, hε, ?_, ?_, ?_⟩
+  · intro z hz h0
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hz
+    have h2 : ‖z‖ = 0 := by rw [h0]; exact norm_zero
+    have h4 : ‖(q : E4)‖ ≤ ‖z‖ + dist z (q : E4) := by
+      have h := norm_sub_le z (z - (q : E4))
+      rw [show z - (z - (q : E4)) = (q : E4) by abel] at h
+      rwa [dist_eq_norm]
+    linarith
+  · intro z hz hzmem
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hzmem
+    have h3 : dist (⟨z, by simpa using hz⟩ : P0) q ≤ ρ / 2 := by
+      show dist z (q : E4) ≤ ρ / 2
+      exact h1.trans hερ
+    apply hρU
+    rw [Metric.mem_ball]
+    exact lt_of_le_of_lt h3 (by linarith)
+  · intro z hz
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hz
+    have h3 : dist z (q : E4) ≤ (bound - ‖(q : E4)‖) / 2 := h1.trans hεb
+    have h4 : ‖z‖ ≤ ‖(q : E4)‖ + dist z (q : E4) := by
+      have h := norm_sub_le (q : E4) (z - (q : E4))
+      rw [show (q : E4) - (z - (q : E4)) = (q : E4) + ((q : E4) - z) by abel] at h
+      have h' : ‖z‖ = ‖(q : E4) + (z - (q : E4))‖ := by abel_nf
+      rw [h'] 
+      calc ‖(q : E4) + (z - (q : E4))‖ ≤ ‖(q : E4)‖ + ‖z - (q : E4)‖ := norm_add_le _ _
+        _ = ‖(q : E4)‖ + dist z (q : E4) := by rw [dist_eq_norm]
+    linarith
+
 end DSTubeModel

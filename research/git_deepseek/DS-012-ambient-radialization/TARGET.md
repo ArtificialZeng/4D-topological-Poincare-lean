@@ -47,7 +47,7 @@ is not extended here.
 ## Status
 
 - [ ] step 1 neighborhoods
-- [ ] step 2 small balls (avoid 0, inside the bound)
+- [x] step 2 small balls (avoid 0, inside the bound) — `exists_ball` (receipt `DS-012-STEP2/20261018T172345Z`)
 - [ ] step 3 radial selection (with the `e : ι ↪ ℕ` injection)
 - [ ] step 4 local point moves
 - [ ] step 5 restriction to `P0`
