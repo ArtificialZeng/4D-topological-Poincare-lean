@@ -3311,6 +3311,168 @@ from the `i`-th chart-level data. -/
     {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*} (F : ChartFamilyData M k ι) (i : ι) :
     (F.toProducer.chart i).T = F.T i := rfl
 
+/-! ### The bump push (ambient-isotopy strengthening)
+
+The axial compression used by `exists_halfspace_push_strict` is injective but not onto the
+half-space.  The bump push below is compactly supported in `[1/4, 2]`, fixes `[0, 1/4]`,
+equals `-t/3` on the disc interval `[7/8, 9/8]`, and (for `0 ≤ t ≤ 1`) is strictly increasing
+on `[0, ∞)` with slopes `1 - 8/15` and `1 + 8/21` on the tapers, so each slice is a
+homeomorphism of the half-space. -/
+
+/-- Left taper clamp: `0` below `1/4`, `1` above `7/8`, linear in between. -/
+noncomputable def bumpL (s : ℝ) : ℝ := max 0 (min ((s - 1/4) / (5 / 8)) 1)
+
+/-- Right taper clamp: `1` below `9/8`, `0` above `2`, linear in between. -/
+noncomputable def bumpR (s : ℝ) : ℝ := max 0 (min ((2 - s) / (7 / 8)) 1)
+
+/-- The bump profile: `-t/3` on `[7/8, 9/8]`, linear tapers, zero outside `(1/4, 2)`. -/
+noncomputable def bumpφ (t s : ℝ) : ℝ := -(t / 3) * bumpL s * bumpR s
+
+lemma continuous_bumpL : Continuous bumpL := by
+  unfold bumpL
+  fun_prop
+
+lemma continuous_bumpR : Continuous bumpR := by
+  unfold bumpR
+  fun_prop
+
+lemma bumpL_of_le_quarter {s : ℝ} (hs : s ≤ 1 / 4) : bumpL s = 0 := by
+  have h1 : (s - 1 / 4) / (5 / 8 : ℝ) ≤ 0 := by
+    apply div_nonpos_of_nonpos_of_nonneg <;> norm_num <;> linarith
+  have h2 : (s - 1 / 4) / (5 / 8 : ℝ) ≤ 1 := by linarith
+  unfold bumpL
+  rw [min_eq_left h2, max_eq_left h1]
+
+lemma bumpL_of_seven_eighths_le {s : ℝ} (hs : 7 / 8 ≤ s) : bumpL s = 1 := by
+  have h1 : (1 : ℝ) ≤ (s - 1 / 4) / (5 / 8) := by
+    rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 5 / 8)]
+    linarith
+  unfold bumpL
+  rw [min_eq_right h1, max_eq_right zero_le_one]
+
+lemma bumpR_of_le_nine_eighths {s : ℝ} (hs : s ≤ 9 / 8) : bumpR s = 1 := by
+  have h1 : (1 : ℝ) ≤ (2 - s) / (7 / 8) := by
+    rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 7 / 8)]
+    linarith
+  unfold bumpR
+  rw [min_eq_right h1, max_eq_right zero_le_one]
+
+lemma bumpR_of_two_le {s : ℝ} (hs : 2 ≤ s) : bumpR s = 0 := by
+  have h1 : (2 - s) / (7 / 8 : ℝ) ≤ 0 := by
+    apply div_nonpos_of_nonpos_of_nonneg <;> norm_num <;> linarith
+  have h2 : (2 - s) / (7 / 8 : ℝ) ≤ 1 := by linarith
+  unfold bumpR
+  rw [min_eq_left h2, max_eq_left h1]
+
+lemma bumpL_mem (s : ℝ) : 0 ≤ bumpL s ∧ bumpL s ≤ 1 := by
+  unfold bumpL
+  constructor
+  · exact le_max_left 0 _
+  · exact max_le (by norm_num) (min_le_right _ _)
+
+lemma bumpR_mem (s : ℝ) : 0 ≤ bumpR s ∧ bumpR s ≤ 1 := by
+  unfold bumpR
+  constructor
+  · exact le_max_left 0 _
+  · exact max_le (by norm_num) (min_le_right _ _)
+
+theorem continuous_bumpφ : Continuous (Function.uncurry bumpφ) := by
+  unfold bumpφ
+  have h1 : Continuous (fun p : ℝ × ℝ => p.1 / 3) := by fun_prop
+  have h2 : Continuous (fun p : ℝ × ℝ => bumpL p.2) := continuous_bumpL.comp continuous_snd
+  have h3 : Continuous (fun p : ℝ × ℝ => bumpR p.2) := continuous_bumpR.comp continuous_snd
+  exact (h1.neg.mul h2).mul h3
+
+lemma bumpφ_of_le_quarter {t s : ℝ} (hs : s ≤ 1 / 4) : bumpφ t s = 0 := by
+  unfold bumpφ
+  rw [bumpL_of_le_quarter hs]
+  ring
+
+lemma bumpφ_of_two_le {t s : ℝ} (hs : 2 ≤ s) : bumpφ t s = 0 := by
+  unfold bumpφ
+  rw [bumpR_of_two_le hs]
+  ring
+
+lemma bumpφ_of_plateau {t s : ℝ} (h1 : 7 / 8 ≤ s) (h2 : s ≤ 9 / 8) :
+    bumpφ t s = -(t / 3) := by
+  unfold bumpφ
+  rw [bumpL_of_seven_eighths_le h1, bumpR_of_le_nine_eighths h2]
+  ring
+
+lemma bumpφ_nonpos {t s : ℝ} (ht : 0 ≤ t) : bumpφ t s ≤ 0 := by
+  unfold bumpφ
+  have hL := bumpL_mem s
+  have hR := bumpR_mem s
+  have h1 : 0 ≤ (t / 3) := by positivity
+  have h2 : 0 ≤ bumpL s * bumpR s := mul_nonneg hL.1 hR.1
+  nlinarith [mul_nonneg h1 h2]
+
+lemma bumpφ_ge_neg_third {t s : ℝ} (ht : 0 ≤ t) : -(t / 3) ≤ bumpφ t s := by
+  unfold bumpφ
+  have hL := bumpL_mem s
+  have hR := bumpR_mem s
+  have h1 : 0 ≤ (t / 3) := by positivity
+  have h2 : bumpL s * bumpR s ≤ 1 := by nlinarith [hL.1, hL.2, hR.1, hR.2]
+  nlinarith [mul_le_mul_of_nonpos_left h2 (show -(t / 3) ≤ 0 by linarith)]
+
+/-- The bump push on the half-space: shift the first coordinate by `bumpφ t`. -/
+noncomputable def bumpPush (k : ℕ) (t : ℝ)
+    (p : ℝ × EuclideanSpace ℝ (Fin k)) : ℝ × EuclideanSpace ℝ (Fin k) :=
+  (p.1 + bumpφ t p.1, p.2)
+
+theorem continuous_bumpPush (k : ℕ) :
+    Continuous (Function.uncurry (bumpPush k)) := by
+  unfold Function.uncurry bumpPush
+  apply Continuous.prodMk
+  · exact (continuous_snd.fst).add
+      (continuous_bumpφ.comp (continuous_fst.prodMk continuous_snd.fst))
+  · exact continuous_snd.snd
+
+lemma bumpPush_fixes_collar {k : ℕ} {t : ℝ} {p : ℝ × EuclideanSpace ℝ (Fin k)}
+    (hp : p.1 ≤ 1 / 4) : bumpPush k t p = p := by
+  unfold bumpPush
+  rw [bumpφ_of_le_quarter hp, add_zero]
+
+lemma bumpPush_zero_eq_id (k : ℕ) : bumpPush k 0 = id := by
+  funext p
+  unfold bumpPush bumpφ
+  simp
+
+/-- At `t = 1` the bump push moves the model disc off itself. -/
+theorem disjoint_bumpPush_modelDisc (k : ℕ) :
+    Disjoint (bumpPush k 1 '' modelDisc k) (modelDisc k) := by
+  rw [Set.disjoint_left]
+  intro q hq1 hq2
+  obtain ⟨p, hp, rfl⟩ := hq1
+  have hp_ineq : (p.1 - 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := hp
+  have hp_ge : (7 / 8 : ℝ) ≤ p.1 := modelDisc_first_ge hp
+  have hp_le : p.1 ≤ 9 / 8 := by
+    have h2 : 0 ≤ ‖p.2‖ ^ 2 := sq_nonneg _
+    have h : (p.1 - 1) ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by nlinarith [hp_ineq, h2]
+    have h3 : |p.1 - 1| ≤ 1 / 8 := by
+      rw [← Real.sqrt_sq_eq_abs]
+      calc Real.sqrt ((p.1 - 1) ^ 2) ≤ Real.sqrt ((1 / 8 : ℝ) ^ 2) := Real.sqrt_le_sqrt h
+        _ = 1 / 8 := by rw [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 8)]
+    linarith [abs_le.1 h3]
+  have hplateau : bumpφ 1 p.1 = -(1 / 3) := by
+    have h := bumpφ_of_plateau (t := 1) hp_ge hp_le
+    simpa using h
+  have hq1' : (bumpPush k 1 p).1 = p.1 - 1 / 3 := by
+    show p.1 + bumpφ 1 p.1 = p.1 - 1 / 3
+    rw [hplateau]
+    ring
+  have hq2' : ((bumpPush k 1 p).1 - 1) ^ 2 + ‖(bumpPush k 1 p).2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := hq2
+  rw [hq1'] at hq2'
+  have hq2'' : (p.1 - 1 / 3 - 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+    simpa [bumpPush] using hq2'
+  have hle : (p.1 - 1 / 3 - 1) ≤ -(5 / 24) := by linarith
+  have hsq : (1 / 64 : ℝ) ≤ (p.1 - 1 / 3 - 1) ^ 2 := by
+    have h2 := sq_nonneg (p.1 - 1 / 3 - 1 + 5 / 24)
+    nlinarith [hle, h2]
+  have h3 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+  rw [h3] at hq2''
+  nlinarith [hq2'', hsq, sq_nonneg ‖p.2‖]
+
 end EuclideanGeometry
 
 end Conjugation

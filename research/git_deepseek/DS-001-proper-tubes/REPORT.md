@@ -577,6 +577,18 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
+**Bump push for the ambient-isotopy strengthening (commit `PLACEHOLDER23`).**  The first part of the
+strengthening replacing the (non-surjective) axial compression is compiled: the taper clamps
+`bumpL`/`bumpR`, the profile `bumpφ` (`-t/3` on the disc interval `[7/8, 9/8]`, linear tapers,
+zero on `[0, 1/4]` and `[2, ∞)`), their continuity and values, the bounds
+`-t/3 ≤ bumpφ t s ≤ 0` for `t ≥ 0`, the push `bumpPush k t p = (p.1 + bumpφ t p.1, p.2)`, its
+joint continuity, the collar fix (`p.1 ≤ 1/4` fixed), `bumpPush k 0 = id`, and
+`disjoint_bumpPush_modelDisc`: at `t = 1` the disc is moved off itself (image first-coordinate
+range disjoint from `[7/8, 9/8]`). The strict monotonicity/surjectivity of each slice (hence
+the homeomorphism property) is the next step. Receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T112431Z/` (442 owned declarations, same axiom
+result).
+
 **Computation rules for the chart interface (commit `697858da`).**  Consumers can now compute the
 chart data: `halfspaceCoordinateOfChart_apply` (the coordinate is the chart restricted to the
 tube), `TubeChart.ofChart_T`/`_D`/`_e` (the tube, disc and coordinate of a chart built by
