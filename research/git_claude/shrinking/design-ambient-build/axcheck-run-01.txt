@@ -1,0 +1,36 @@
+nearHomeomorphism_whQuotMap : Poincare4D.NearHomeomorphism whQuotMap
+@exists_homeomorph_whQuot : ∀ {ε : ℝ},
+  0 < ε →
+    ∃ h,
+      (∀ (x : Ambient), dist (h x) (whQuotMap x) < ε) ∧
+        (∀ x ∉ wStage 0, h x = whQuotMap x) ∧ ∀ x ∈ relPlane, h x = whQuotMap x
+DesignTree.exists_ambient_homeomorph_of_isClosedMap : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  IsClosedMap (D.designQuotMap e he) →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ h,
+          (∀ (x : X), dist (h x) (D.designQuotMap e he x) < ε) ∧
+            (∀ x ∉ D.stage e 0, h x = D.designQuotMap e he x) ∧
+              ∀ x ∈ ↑e '' (relPlane ∩ solidTorus 2), h x = D.designQuotMap e he x
+@isClosedMap_of_modulus : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X] [inst_1 : MetricSpace Y] {π : X → Y},
+  Continuous π →
+    Function.Surjective π →
+      ∀ {K : Set X},
+        IsCompact K →
+          K.Nonempty →
+            (∀ (ε : ℝ),
+                0 < ε → ∃ δ, 0 < δ ∧ ∀ (x y : X), dist (π x) (π y) < δ → min (dist x y) (Metric.infDist x K) < ε) →
+              IsClosedMap π
+'Poincare4D.BingShrinking.isClosedMap_of_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.isClosedMap_collapseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.isClosedMap_whQuotMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.exists_homeomorph_glue_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_homeomorph_whQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_whQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.exists_ambient_homeomorph_of_isClosedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
