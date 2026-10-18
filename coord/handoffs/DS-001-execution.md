@@ -1276,3 +1276,16 @@ Result: no semantic defect found; the kernel evidence is author-gated and was **
 (the DS-001 driver is scoped to DS-001), so this is not a `PEER_VERIFIED` mark, not an
 acceptance, and not an integration decision. Recommended: an integration-side kernel and
 provenance gate before acceptance.
+
+## 43. Addendum 37 (round 37): consolidated final handoff
+
+Filed `coord/handoffs/DS-001-FINAL-HANDOFF.md`: a single handoff satisfying the
+`docs/COLLABORATION.md` rule 5 form (task ID, exactly what is proved, exact status, build and
+axiom results, unresolved obligations, recommended next consumer, provenance notes). It
+consolidates addenda 1–36 for integration and references the real proof HEAD `f8ff524a`
+(source SHA256 `6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`, 305 owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/`). The
+remaining gap is stated exactly: a producer of a pairwise disjoint locally finite family of
+`TubeChart`s (L4-b general position + L4-c′ locally flat product chart, plus the
+paracompactness instantiation), after which `lashof_p309_from_tube_charts` applies with no
+further DS-001-side work. No new Lean this round.

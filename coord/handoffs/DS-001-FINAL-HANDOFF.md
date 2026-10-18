@@ -1,0 +1,133 @@
+# DS-001-PROPER-TUBES: consolidated handoff
+
+Task: `DS-001-PROPER-TUBES` (Lashof 1970, printed pp. 307–309: proper tubes and the
+simultaneous isotopy on disjoint tubes).
+Owner: DeepSeek proof engineer, branch `agent/deepseek`.
+Norm reference: `docs/COLLABORATION.md` rule 5 (second handoff commit referring to the actual
+proof commit; task ID, exact result, unresolved obligations, build/axiom results, recommended
+next consumer).
+
+This consolidates the per-round record in `coord/handoffs/DS-001-execution.md` (addenda 1–36)
+and supersedes the scattered pointers for integration purposes. No acceptance, integration or
+public submission is claimed. The original Freedman 4-dimensional topological Poincaré theorem
+remains **unproved**.
+
+## 1. Exactly what is proved
+
+Module `research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean`, namespace
+`LashofTubeAssembly`, proof HEAD **`f8ff524a`**, source SHA256
+**`6c7445de7b056fc6761184aa51558def35d4c7699e3afb05499ee9f06804a21b`**, **305 owned
+declarations**.
+
+### 1.1 The p. 309 consumer chain (independently reviewed at `3f3d9628`)
+
+* `exists_isOpen_meets_at_most_one`: near every point a locally finite pairwise disjoint
+  family of closed sets has at most one member.
+* `tubePush` / `exists_tube_push_of_model_push`: the per-tube push, conjugated from the model
+  half-space push, is a global isotopy through open embeddings, identity outside the tube,
+  preserving the tube, omitting the tube's disc.
+* `exists_simultaneous_isotopy` / `lashof_p309_reduction`: the p. 309 assembly. The contract
+  `TubeFamilyData M k ι` stores exactly: closed tubes, pairwise disjointness, local
+  finiteness, discs inside tubes, half-space coordinates `e i : T i ≃ₜ ↥(HalfSpace k)`,
+  disc matching `e i '' (D i) = modelDisc k`, `InteriorMatching`, and the frontier `< 1/4`
+  collar. There is no hidden field and no properness field (properness is a producer
+  obligation, not a consumer one).
+* `exists_halfspace_push_strict`: the strict model push (axial compression), proved, not
+  axiomatized.
+
+### 1.2 The producer-side geometry (added after `3f3d9628`, pending independent review)
+
+* `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`,
+  `exists_halfspace_tube_avoiding`: the Euclidean compact-obstacle tube set geometry, with
+  the **sharp** hypothesis `p ∉ closedConvexHull ℝ K` (the sharpness is proved by the
+  half-space obstruction when `p` is inside the hull).
+* `orthonormalSplitHomeomorph`, `orthComplementHomeomorph`, `halfspaceCoordinateAmbient`,
+  `halfspaceCoordinate`: the full half-space coordinate `↥{⟪x - p, n⟫ ≤ r} ≃ₜ ↥(HalfSpace k)`.
+* `interior_halfSpace`, `frontier_halfSpace`, `tube_eq_preimage_halfSpace`, `interior_tube`,
+  `frontier_tube`, `singleTubeData`, `tube_disjoint_obstacle`,
+  `exists_singleTubeData_avoiding`: **L1 complete**; for a point outside the closed convex
+  hull of a nonempty obstacle there is a single-tube `TubeFamilyData` whose tube avoids the
+  obstacle.
+* `exists_locallyFinite_open_superset`: **L4-a**, closed-to-open locally finite expansion in
+  a paracompact space for pairwise disjoint closed families (derived from Mathlib's
+  `precise_refinement`); pseudo-emetric spaces are paracompact by a Mathlib instance.
+* `TubeChart`, `TubeChart.toTubeFamilyData`, `singleTubeChart`: the per-tube contract
+  (tube, disc, half-space coordinate, disc/interior/frontier matching) and its generic
+  packaging.
+* `lashof_p309_from_tube_charts`: **the end-to-end theorem** — a pairwise disjoint, locally
+  finite family of `TubeChart`s yields the p. 309 isotopy, with no push hypotheses.
+  `euclidean_p309_instance` instantiates it on the L1 tube (non-vacuity).
+
+### 1.3 Bookkeeping, transport and induction (pending review)
+
+`homeomorphImageSubtype`, `tubeFamilyBasicTransport`, `TubeFamilyData.mapHomeomorph`,
+`locallyFinite_of_avoids_exhaustion`, `locallyFinite_option_insert`,
+`pairwiseDisjoint_option_insert`, `TubeFamilyData.empty`, `TubeFamilyData.insert`,
+`locallyFinite_of_heads_and_tails`.
+
+## 2. Exact status
+
+| portion | status |
+|---|---|
+| `1e4f32c1` (consumer hand-written witness) | independently reviewed; witness rejected and fixed in `a7b6007b` |
+| `3f3d9628` (143 declarations, consumer chain) | independently reviewed by Codex `0f3df37a`; all owned pass, standard three axioms; bounded semantic review, no blocker |
+| 15 proof commits after `3f3d9628` (through `f8ff524a`, 305 declarations) | `AUTHOR_KERNEL_PASS_PENDING_PEER`; review requested in `coord/handoffs/DS-001-REVIEW-REQUEST.md` |
+| integration | not merged; integration STATUS records DS-001 as owner with general tube producer open |
+
+## 3. Build and axiom results
+
+Official Lean 4.35.0 (`tools/lean_check.py --task DS-001-PROPER-TUBES`), exit 0.
+**305 owned declarations** (public, private and generated), all transitive axioms exactly
+`propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/`sorryAx`, no owned axioms, no
+`unsafe`/`partial`/`implemented_by`. Latest fresh receipt:
+`coord/milestones/DS-001-PROPER-TUBES/20261018T110324Z/` (`verification.json`,
+`declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`). Per-round receipts are listed in
+`coord/handoffs/DS-001-execution.md`.
+
+Reproduce:
+
+```
+python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
+  research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
+```
+
+## 4. Unresolved obligations (the remaining gap, stated exactly)
+
+The only missing input to the proved chain is a **producer of a pairwise disjoint, locally
+finite family of `TubeChart`s in a 4-manifold**. Concretely (see `GAP.md` and
+`coord/handoffs/DS-001-CX109-INTEGRATION.md`):
+
+1. **L4-b (general position, dimension 4).** From the CX109 proper continuous rays (proper,
+   locally finite images; `LashofLocallyFiniteProperRays.exists_locallyFinite_proper_rays`,
+   frozen `276bb534`, reviewed `ef4d1716`), perturb to embedded, locally flat, pairwise
+   disjoint rays and choose disjoint normal tubes.
+2. **L4-c′ (locally flat product chart).** For each ray, a product neighbourhood
+   `T ≅ [0,∞) × ℝ³` with the disc, interior and frontier matching of `TubeChart` (the
+   Euclidean version is L1; the manifold version needs the product structure).
+3. **Paracompactness instantiation.** `exists_locallyFinite_open_superset` assumes
+   `ParacompactSpace M`; a metrizability step (second-countable regular T2, or the
+   pseudo-emetric instance) must supply it for the actual manifold.
+4. **Assembly.** With 1–3, the family feeds `lashof_p309_from_tube_charts` directly; no
+   further DS-001-side work is needed.
+
+Nothing in the module claims the existence of such charts, the one-endedness of the manifold,
+or any part of the original Poincaré theorem.
+
+## 5. Recommended next consumer
+
+Integration: run the kernel/provenance gate on `f8ff524a` (fresh official Lean, all owned
+declarations, standard three axioms, safety) and decide on ingestion of the 15 commits;
+`coord/handoffs/DS-001-REVIEW-REQUEST.md` has the checklist (consumer chain, L1 geometry,
+L4-a, `TubeChart`/end-to-end, scope honesty). The project-level consumer of this module is
+any later Lashof p. 308 producer or any construction that supplies `TubeChart`s; the
+`TubeChart` interface is the recommended hand-off point.
+
+## 6. Provenance and honesty notes
+
+* The reviewed snapshot `3f3d9628` was compiled and reviewed by Codex with a bounded semantic
+  review; the later commits have author-gated kernel evidence only and are pending
+  independent review.
+* `1ba7cde8`'s corridor lemma was removed in `70761f00` as a duplicate of Mathlib's
+  `LocallyFinite.subset`.
+* The `GAP.md` staging note and the `CX109` memo are documentation, not proofs.
+* This handoff does not claim `MERGED`, `PEER_VERIFIED`, or the original theorem.
