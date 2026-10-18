@@ -1398,6 +1398,48 @@ theorem positiveShearAt_preserves_tube (r : RegularRayChart M k) (c : ℝ)
     rw [positiveShearAt_image_HalfSpace]
     exact Set.image_eq_range r.F (HalfSpace k)
 
+/-- **Two elbow transitions composed**: two buffered shears with ordered cutoffs `c₁ ≤ c₂` give
+a transition with two bends.  The collar `{x₁ ≤ c₁}` is still fixed pointwise, and the
+half-space tube is preserved, so the composite chart has the same tube and a polygonal axis
+with breakpoints at `c₁` and `c₂`. -/
+def positiveShearAtComp (k : ℕ) (c₁ c₂ : ℝ) (v₁ v₂ : EuclideanSpace ℝ (Fin k)) :
+    ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  positiveShearAt k c₁ v₁ ∘ positiveShearAt k c₂ v₂
+
+/-- The composite of two buffered shears preserves the closed half-space tube. -/
+theorem positiveShearAtComp_image_HalfSpace (k : ℕ) (c₁ c₂ : ℝ)
+    (v₁ v₂ : EuclideanSpace ℝ (Fin k)) :
+    positiveShearAtComp k c₁ c₂ v₁ v₂ '' HalfSpace k = HalfSpace k := by
+  rw [positiveShearAtComp, Set.image_comp,
+    positiveShearAt_image_HalfSpace, positiveShearAt_image_HalfSpace]
+
+/-- The composite of two ordered buffered shears fixes the collar `{x₁ ≤ c₁}` pointwise. -/
+theorem positiveShearAtComp_fixes_le (k : ℕ) {c₁ c₂ : ℝ} (hc : c₁ ≤ c₂)
+    (v₁ v₂ : EuclideanSpace ℝ (Fin k))
+    {p : ℝ × EuclideanSpace ℝ (Fin k)} (hp : p.1 ≤ c₁) :
+    positiveShearAtComp k c₁ c₂ v₁ v₂ p = p := by
+  simp only [positiveShearAtComp, Function.comp_apply]
+  rw [positiveShearAt_fixes_le k c₂ v₂ (le_trans hp hc),
+    positiveShearAt_fixes_le k c₁ v₁ hp]
+
+/-- **The composite chart at the two-bend transition** has the same tube as the original. -/
+theorem positiveShearAtComp_preserves_tube (r : RegularRayChart M k) {c₁ c₂ : ℝ}
+    (hc : c₁ ≤ c₂) (v₁ v₂ : EuclideanSpace ℝ (Fin k)) :
+    Topology.IsOpenEmbedding (r.F ∘ positiveShearAtComp k c₁ c₂ v₁ v₂) ∧
+    (r.F ∘ positiveShearAtComp k c₁ c₂ v₁ v₂) '' HalfSpace k = r.tube := by
+  constructor
+  · refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+    · exact r.openEmbedding.continuous.comp
+        ((continuous_positiveShearAt k c₁ v₁).comp (continuous_positiveShearAt k c₂ v₂))
+    · exact r.openEmbedding.injective.comp
+        (Function.Injective.comp (positiveShearAtHomeomorph k c₁ v₁).injective
+          (positiveShearAtHomeomorph k c₂ v₂).injective)
+    · exact r.openEmbedding.isOpenMap.comp
+        ((positiveShearAtHomeomorph k c₁ v₁).isOpenMap.comp
+          (positiveShearAtHomeomorph k c₂ v₂).isOpenMap)
+  · rw [Set.image_comp, positiveShearAtComp_image_HalfSpace]
+    exact Set.image_eq_range r.F (HalfSpace k)
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

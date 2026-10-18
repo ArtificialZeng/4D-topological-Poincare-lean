@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Two-bend (polygonal) transition compiled.**  `positiveShearAtComp` composes two buffered
+shears with ordered cutoffs `c₁ ≤ c₂`: the collar `{x₁ ≤ c₁}` is still fixed pointwise
+(`positiveShearAtComp_fixes_le`), the closed half-space tube is preserved
+(`positiveShearAtComp_image_HalfSpace`), and any ambient chart precomposed with the composite is
+still an open embedding with the **same tube** while its axis becomes a two-bend polygonal
+path (`positiveShearAtComp_preserves_tube`).  This is the multi-bend transition mechanism.
+
 **Elbow transition compiled.**  `positiveShearAt_preserves_tube`: precomposing an ambient
 chart `r.F` with the buffered shear keeps it an **open embedding with the same tube** (the
 shear permutes the half-space), while the axis is sheared — the model-side elbow/transition:
