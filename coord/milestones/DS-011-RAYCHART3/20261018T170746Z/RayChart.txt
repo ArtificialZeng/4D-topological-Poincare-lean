@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:63:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑y
+in the target expression
+  ↑⟨γ s, ⋯⟩ = ↑(Ψ.φ.symm z)
+
+M : Type u_1
+inst✝ : TopologicalSpace M
+γ : ℝ → M
+I : Set ℝ
+Ψ : RayChart γ I
+s : ℝ
+h : s ∈ I
+A : Set Model
+y : { x // x ∈ Ψ.U }
+hval : ↑y = γ s
+z : Model
+hz : z ∈ A
+hzy : Ψ.φ.symm z = y
+⊢ ↑⟨γ s, ⋯⟩ = ↑(Ψ.φ.symm z)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψ.φ.symm z
+in the target expression
+  z ∈ A
+
+case mp
+M : Type u_1
+inst✝ : TopologicalSpace M
+γ : ℝ → M
+I : Set ℝ
+Ψ : RayChart γ I
+s : ℝ
+h : s ∈ I
+A : Set Model
+y : { x // x ∈ Ψ.U }
+hval : ↑y = γ s
+z : Model
+hz : z ∈ A
+hzy : Ψ.φ.symm z = y
+hmem : ⟨γ s, ⋯⟩ = Ψ.φ.symm z
+⊢ (s, 0) ∈ A
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:70:31: error: Application type mismatch: The argument
+  Homeomorph.apply_symm_apply Ψ.φ (s, 0)
+has type
+  Ψ.φ (Ψ.φ.symm (s, 0)) = (s, 0)
+but is expected to have type
+  ?m.122 = ?m.123
+in the application
+  congrArg Subtype.val (Homeomorph.apply_symm_apply Ψ.φ (s, 0))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:86:12: error: Application type mismatch: The argument
+  hAB ?m.45
+has type
+  Membership.mem.{0, 0} B ?m.44
+but is expected to have type
+  Membership.mem.{u_1, u_1} (⇑Ψ.φ.symm '' B) u
+in the application
+  And.intro (hAB ?m.45)

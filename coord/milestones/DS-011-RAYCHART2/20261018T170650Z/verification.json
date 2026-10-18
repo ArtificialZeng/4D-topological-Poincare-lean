@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+      "sha256": "775d3fac04e195484c2ac2ebf46f12eb6715705729c92f9743fe65d57e306db4",
+      "module": "RayChart"
+    }
+  ],
+  "runs": [
+    {
+      "module": "RayChart",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-RAYCHART2/20261018T170650Z/objects/RayChart.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:87:66: error: Application type mismatch: The argument\n  u\nhas type\n  { x // x \u2208 \u03a8.U }\nof sort `Type u_1` but is expected to have type\n  Model\nof sort `Type` in the application\n  Homeomorph.apply_symm_apply \u03a8.\u03c6 u\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:88:6: error: Type mismatch\n  Homeomorph.symm_apply_apply \u03a8.\u03c6 u\nhas type\n  \u03a8.\u03c6.symm (\u03a8.\u03c6 u) = u\nbut is expected to have type\n  \u2191(\u03a8.\u03c6.symm (\u03a8.\u03c6 u)) = \u2191u\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:90:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u03a8.\u03c6 (\u03a8.\u03c6.symm ?y)\nin the target expression\n  \u03a8.\u03c6.symm z \u2208 \u21d1\u03a8.\u03c6 \u207b\u00b9' K\n\nM : Type u_1\ninst\u271d : TopologicalSpace M\n\u03b3 : \u211d \u2192 M\nI : Set \u211d\n\u03a8 : RayChart \u03b3 I\nK : Set Model\nhK : IsCompact K\nh1 : IsCompact (Subtype.val '' \u21d1\u03a8.\u03c6.symm '' K)\nz : Model\nhz : z \u2208 K\n\u22a2 \u03a8.\u03c6.symm z \u2208 \u21d1\u03a8.\u03c6 \u207b\u00b9' K\n"
+    }
+  ]
+}

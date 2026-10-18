@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:87:15: error: Type mismatch
+  u
+has type
+  { x // x ∈ Ψ.U }
+of sort `Type u_1` but is expected to have type
+  Model
+of sort `Type`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:90:30: error: Application type mismatch: The argument
+  hzy
+has type
+  Ψ.φ.symm z = y
+but is expected to have type
+  ↑(Ψ.φ.symm z) = ↑y
+in the application
+  ⟨?m.172, hzy⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:91:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψ.φ (Ψ.φ.symm z)
+in the target expression
+  Ψ.φ.symm z ∈ ⇑Ψ.φ ⁻¹' K
+
+case mpr
+M : Type u_1
+inst✝ : TopologicalSpace M
+γ : ℝ → M
+I : Set ℝ
+Ψ : RayChart γ I
+K : Set Model
+hK : IsCompact K
+h1 : IsCompact (Subtype.val '' ⇑Ψ.φ.symm '' K)
+y : { x // x ∈ Ψ.U }
+z : Model
+hz : z ∈ K
+hzy : Ψ.φ.symm z = y
+⊢ Ψ.φ.symm z ∈ ⇑Ψ.φ ⁻¹' K

@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+      "sha256": "36c6303c42490587cb6c4dc82f67be5d33b8ffe6e9045c506c33f4a289c9b73d",
+      "module": "RayChart"
+    }
+  ],
+  "runs": [
+    {
+      "module": "RayChart",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-RAYCHART3/20261018T170746Z/objects/RayChart.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:63:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u2191y\nin the target expression\n  \u2191\u27e8\u03b3 s, \u22ef\u27e9 = \u2191(\u03a8.\u03c6.symm z)\n\nM : Type u_1\ninst\u271d : TopologicalSpace M\n\u03b3 : \u211d \u2192 M\nI : Set \u211d\n\u03a8 : RayChart \u03b3 I\ns : \u211d\nh : s \u2208 I\nA : Set Model\ny : { x // x \u2208 \u03a8.U }\nhval : \u2191y = \u03b3 s\nz : Model\nhz : z \u2208 A\nhzy : \u03a8.\u03c6.symm z = y\n\u22a2 \u2191\u27e8\u03b3 s, \u22ef\u27e9 = \u2191(\u03a8.\u03c6.symm z)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u03a8.\u03c6.symm z\nin the target expression\n  z \u2208 A\n\ncase mp\nM : Type u_1\ninst\u271d : TopologicalSpace M\n\u03b3 : \u211d \u2192 M\nI : Set \u211d\n\u03a8 : RayChart \u03b3 I\ns : \u211d\nh : s \u2208 I\nA : Set Model\ny : { x // x \u2208 \u03a8.U }\nhval : \u2191y = \u03b3 s\nz : Model\nhz : z \u2208 A\nhzy : \u03a8.\u03c6.symm z = y\nhmem : \u27e8\u03b3 s, \u22ef\u27e9 = \u03a8.\u03c6.symm z\n\u22a2 (s, 0) \u2208 A\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:70:31: error: Application type mismatch: The argument\n  Homeomorph.apply_symm_apply \u03a8.\u03c6 (s, 0)\nhas type\n  \u03a8.\u03c6 (\u03a8.\u03c6.symm (s, 0)) = (s, 0)\nbut is expected to have type\n  ?m.122 = ?m.123\nin the application\n  congrArg Subtype.val (Homeomorph.apply_symm_apply \u03a8.\u03c6 (s, 0))\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:86:12: error: Application type mismatch: The argument\n  hAB ?m.45\nhas type\n  Membership.mem.{0, 0} B ?m.44\nbut is expected to have type\n  Membership.mem.{u_1, u_1} (\u21d1\u03a8.\u03c6.symm '' B) u\nin the application\n  And.intro (hAB ?m.45)\n"
+    }
+  ]
+}

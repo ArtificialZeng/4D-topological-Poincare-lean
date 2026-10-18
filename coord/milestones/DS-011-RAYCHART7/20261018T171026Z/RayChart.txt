@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:121:62: error: Application type mismatch: The argument
+  IsOpen.isOpenMap_subtype_val hU
+has type
+  IsOpenMap Subtype.val
+but is expected to have type
+  IsOpen (range Subtype.val)
+in the application
+  { toIsEmbedding := Topology.IsEmbedding.subtypeVal, isOpen_range := IsOpen.isOpenMap_subtype_val hU }
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:133:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψ.φ.symm (s, 0)
+in the target expression
+  (fun p => ↑(Ψ.φ.symm p)) (s, 0) = γ s
+
+M : Type u_1
+inst✝ : TopologicalSpace M
+γ : ℝ → M
+I : Set ℝ
+Ψ : RayChart γ I
+s : ℝ
+h : s ∈ I
+h1 : ⟨γ s, ⋯⟩ = Ψ.φ.symm (s, 0)
+⊢ (fun p => ↑(Ψ.φ.symm p)) (s, 0) = γ s
