@@ -296,3 +296,16 @@ proof must also handle.
 Remaining for `∃ f : ℝ ≃o ℝ`: continuity at `mm`, `dd`, `e` (the three pieces match under the slope
 conditions), strict monotonicity (positive slopes), and surjectivity (identity outside `[mm, e]` plus
 the intermediate value theorem on the closed interval — the plan is in the previous note).
+
+## Ramp: outer continuity (round 51)
+
+`continuousOn_pl_Iic` and `continuousOn_pl_Ici` compile (18 declarations, receipt
+`DS-011-RAMP6/20261018T170310Z`): the ramp is continuous on `(-∞, mm]` and `[e, ∞)` because it is the
+identity there (`ContinuousOn.congr continuousOn_id` with the `EqOn` direction `pl x = id x` — note
+the orientation: `congr` wants `EqOn g f s` for the goal `ContinuousOn g s`, so **no** `.symm`).
+
+Also attempted the closed continuous form
+`plClosed x = x + ((bb-mm)/(dd-mm) - 1)·(min x dd - min x mm) + ((e-bb)/(e-dd) - 1)·(min x e - min x dd)`
+(which would make the full continuity `fun_prop`-automatic); the identity `pl = plClosed` needs the
+`min`-argument alignment in the four intervals and was not finished (no draft kept).  The remaining
+continuity is the *inner* pieces `[mm, e]` and the breakpoint matching.

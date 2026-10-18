@@ -67,4 +67,18 @@ theorem pl_of_e_le {mm e dd bb x : ℝ} (hmd : mm < dd) (hde : dd < e) (h : e �
     have h3 : ¬ x ≤ e := by linarith
     simp only [pl, if_neg h1, if_neg h2, if_neg h3]
 
+
+
+theorem continuousOn_pl_Iic {mm e dd bb : ℝ} :
+    ContinuousOn (pl mm e dd bb) (Iic mm) := by
+  apply ContinuousOn.congr continuousOn_id
+  intro x hx
+  exact pl_of_le_mm hx
+
+theorem continuousOn_pl_Ici {mm e dd bb : ℝ} (hmd : mm < dd) (hde : dd < e) :
+    ContinuousOn (pl mm e dd bb) (Ici e) := by
+  apply ContinuousOn.congr continuousOn_id
+  intro x hx
+  exact pl_of_e_le hmd hde hx
+
 end DSTubeModel
