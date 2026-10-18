@@ -46,7 +46,7 @@ Dedicated automatic branches `auto/codex` and `auto/claude` are additional workt
 They do not replace `agent/codex`, `agent/claude`, `integration` or the preservation `main`. A dirty or
 diverged automatic worktree is preserved and diagnosed, never reset/cleaned. Two simultaneous jobs max,
 one per engineer, overlapping write scopes prohibited. Maximum 20 minutes per CLI invocation, two
-attempts per stage, 5-minute retry backoff, 12 calls per worker per UTC day. A repeated failure creates
+attempts per stage (plus at most one bounded repair round after a concrete diagnostic), 5-minute retry backoff, 12 calls per worker per UTC day. A repeated failure creates
 one bounded diagnostic task, not an infinite proof retry loop. Context/token use is recorded by the CLI;
 wall time and invocation counts are hard limits, not a fabricated universal token-budget guarantee.
 
@@ -93,3 +93,9 @@ mathematical task contract is reported as a real block, never hidden by an autom
 Sources: [Codex noninteractive mode](https://learn.chatgpt.com/docs/non-interactive-mode),
 [Claude local scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks),
 [Claude authentication](https://code.claude.com/docs/en/authentication).
+
+Current bootstrap: eight initial contracts/reservations are registered. Existing broader Proof DAG and
+research archives are not silently converted into VERIFIED tasks; new exact contracts use the same
+registry and reciprocal agreement. The first actual closed automatic cycle is CL-001, recorded in
+`coord/orchestrator/release-report.json`. Claude CLI and its Desktop routine are not both automatically
+available: the latter remains an explicitly unactivated fallback.
