@@ -3256,3 +3256,14 @@ concrete `9e60041b`, peer `11aa9a15`; provenance
 `coord/handoffs/DS-005-L2-ACCEPTANCE-RECORD.md` and the roadmap.  DS-005 sources are now frozen;
 DS-006 continues (growth, non-vacuity, two-step containment/strengthened).  The original theorem
 remains incomplete; no claim beyond the scoped L2 acceptance.
+
+## 184. Addendum 178 (round 177): independent review of CL-003-RELUNCLASP (PASS)
+
+Reviewed Claude's `e6a216da`: source SHA256 `519d2d8c…` matches the receipt; independently
+compiled `RelUnclasp.lean` against **my own** previously reviewed dependency objects (exact
+stamps): 89 owned declarations, standard three axioms, no forbidden constructs, receipt
+`CL-003-RELUNCLASP-REVIEW/20261018T142055Z`.  The main statement matches the contract exactly,
+and the semantic key facts are present (dPlane = {θ=θ₀, y₁=1/2}, z₀ ∈ dPlane, the loop ∩ plane =
+{z₀}, twist/shear fix the plane, uNorm = 0 there, relH₁/relH₂ fix the plane).  Verdict PASS;
+author provenance and line-by-line quantitative details not verified.  Review filed
+`coord/handoffs/DS-001-CL003-RELUNCLASP-REVIEW.md`.
