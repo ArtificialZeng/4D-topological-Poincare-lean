@@ -392,3 +392,45 @@ Verification: official Lean 4.35.0, exit 0; **81** owned declarations, all with 
    in `M` because it is open in `T` and contained in `interior T`; this uses the extra
    hypotheses `e '' interior T = interior H` and `Φ t (interior H) ⊆ interior H` (true for
    the axial compression, recorded in TARGET §2.3).
+
+## 13. Addendum 7 (round 7): joint continuity of the conjugated push
+
+Commit **`04ca1b90`** proves
+
+```lean
+theorem LashofTubeAssembly.tubePush_continuous
+    {M} [TopologicalSpace M] {k} {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 2 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T → ((e y : ↥(HalfSpace k)) : ℝ × ℝ^k).1 < 1 / 2) :
+    Continuous (Function.uncurry (tubePush e Φ hΦmap))
+```
+
+The proof covers `I × M` by the two closed sets `{q | q.2 ∈ T}` and
+`{q | q.2 ∉ interior T}`; on the first the uncurried map is the continuous conjugate
+`(t, y) ↦ e.symm (Φ t (e y))`, on the second it is the identity (a point of `T \ interior T`
+is a frontier point by closedness and is fixed by `hfixfront` + `hΦfix`). Conclude with
+`ContinuousOn.union_of_isClosed` and `continuousOn_univ`.
+
+API obstacles solved: (a) the product-set subtype `↥(univ ×ˢ T)` mis-elaborated the
+membership, so the proof uses the pointwise preimage sets `{q | q.2 ∈ T}`; (b) the
+conjugate's continuity is built from `Continuous.subtype_mk` and projection compositions
+with explicit subtype coercions; (c) `Φ` takes the *ambient* product point, so the pair fed
+to `hΦcont` must coerce `e p.2 : ↥H` to `ℝ × ℝ^k`.
+
+Verification: official Lean 4.35.0, exit 0; **84** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`. Source SHA256 `f697e6cb86c59b3ee1bdb3900156c9c1193ab8b217486c1b194e157b06edd4a4`; receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T101429Z/`. Status
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining for the conjugation: the open-embedding step only.**
+`IsOpenEmbedding (tubePush e Φ hΦmap t)` from joint continuity, `tubePush_injective`, and
+`IsOpenMap`: on `Tᶜ` and near `frontier T` the map is locally the identity; on
+`interior T` it is locally the conjugate of the open embedding `Φ t`. The image of a small
+open `V ⊆ interior T` is open in `T` (homeomorphism `e`) and contained in `interior T`
+(needs `Φ t (interior H) ⊆ interior H` and `e '' interior T = interior H`), hence open in
+`M`. These two interior/boundary matching hypotheses must be added to the conjugation
+contract; they hold for the actual geometric tube data.
