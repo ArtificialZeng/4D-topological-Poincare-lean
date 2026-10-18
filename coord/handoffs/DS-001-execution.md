@@ -3560,3 +3560,14 @@ whole scope.
 `DS-007-MONOTONE/20261018T145230Z`, standard three axioms): a move supported away from the old
 interior preserves it, so the tube grows monotonically.  The iterated form was found to need
 chart-dependent hypotheses and was deliberately not stated.  DS-007 scope now 35 declarations.
+
+## 220. Addendum 214 (round 213): independent review of CL-003-ASSEMBLY81 (PASS)
+
+Reviewed Claude's `7efa3630` (Theorem 8.1 three-step assembly): all 17 closure source hashes match
+the receipt; independently compiled the 17-file closure in dependency order — **442 owned
+declarations** (exactly the author's count), standard three axioms, no forbidden constructs,
+receipt `CL-003-ASSEMBLY81-REVIEW/20261018T145315Z`.  The statements match the handoff (the
+relative `theorem81_assembly` and the absolute `theorem81_assembly_nearHomeomorphism`), and the
+proof composes the three steps via `nearHomeomorphismRel_comp₃` (Fact 7.1 thrice).  Verdict PASS;
+boundary: the formal shape with geometric inputs as hypotheses, not Theorem 8.1 itself.  Review
+filed `DS-001-CL003-ASSEMBLY81-REVIEW.md`.
