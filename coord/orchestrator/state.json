@@ -129486,8 +129486,8 @@
   },
   "workers": {
     "codex": {
-      "status": "PAUSED",
-      "reason": "authentication_required",
+      "status": "AVAILABLE",
+      "reason": "Local help timeout recovered; ChatGPT login rechecked; recent successful exact-SHA model review retained",
       "capability": {
         "available": true,
         "auth_method": "chatgpt",
@@ -129930,6 +129930,12 @@
       "stage": "review",
       "reason": "Worker paused: authentication_required",
       "classification": "authentication_required"
+    },
+    {
+      "at": "2026-10-18T05:08:32.291941+00:00",
+      "kind": "local_cli_probe_recovered",
+      "agent": "codex",
+      "model_completion_evidence": "RECOVERY-PULLBACK-review-cdda673405"
     }
   ],
   "milestones": [
@@ -130030,7 +130036,7 @@
       "claude": 2
     }
   },
-  "updated_at": "2026-10-18T05:07:53.207082+00:00",
+  "updated_at": "2026-10-18T05:08:32.292288+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -130163,6 +130169,16 @@
       "handoff_path": "coord/handoffs/CLAUDE-CHECKPOINT-20261018.md",
       "handoff_sha256": "821882ed7aaaeedea3979279674ce4d2a244227fc41b91fc0a613a49363f24b6",
       "handoff_received_at": "2026-10-18T04:52:53.378582+00:00"
+    },
+    "claude-cl003-new-compact-submission": {
+      "status": "AWAITING_HANDOFF",
+      "task_ids": [
+        "CL-003"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/"
+      ],
+      "reason": "Author compact-proof handoff acac36c1/41d36531 supersedes old proper/majorant proposal. Block old-spec dispatch until versioned intake and exact new-SHA review."
     }
   },
   "recovery": {

@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:07:53.711932+00:00
+Updated: 2026-10-18T05:08:32.359029+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | PAUSED | authentication_required |
+| codex | AVAILABLE | Local help timeout recovered; ChatGPT login rechecked; recent successful exact-SHA model review retained |
 | claude | AVAILABLE | Authenticated model probe passed |
 
 | Task | Owner | State | Next step |
@@ -30,4 +30,5 @@ CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d48191
 
 Human escalation reports:
 External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
+External reservation claude-cl003-new-compact-submission: AWAITING_HANDOFF — Author compact-proof handoff acac36c1/41d36531 supersedes old proper/majorant proposal. Block old-spec dispatch until versioned intake and exact new-SHA review.
 - None.
