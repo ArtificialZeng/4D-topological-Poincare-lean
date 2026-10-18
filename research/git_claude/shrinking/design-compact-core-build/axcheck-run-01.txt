@@ -1,0 +1,36 @@
+DesignTree.nearHomeomorphismRel_core : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  NearHomeomorphismRel (restrictPiece (D.designQuotMap e he) (D.stage e 0)) {x | ↑x ∈ ↑e '' (relPlane ∩ solidTorus 2)}
+DesignTree.exists_homeomorph_core : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) {ε : ℝ},
+  0 < ε →
+    ∃ h,
+      (∀ (x : ↑(D.stage e 0)), dist (restrictPiece (D.designQuotMap e he) (D.stage e 0) x) (h x) < ε) ∧
+        ∀ (x : ↑(D.stage e 0)),
+          ↑x ∈ ↑e '' (relPlane ∩ solidTorus 2) → h x = restrictPiece (D.designQuotMap e he) (D.stage e 0) x
+DesignTree.nonempty_homeomorph_core : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  Nonempty (↑(D.stage e 0) ≃ₜ ↑(D.designQuotMap e he '' D.stage e 0))
+@nearHomeomorphismRel_restrictPiece : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X] [inst_1 : MetricSpace Y]
+  {π : X → Y},
+  Continuous π →
+    ∀ {T : ℕ → Set X},
+      DefiningSequenceData π T →
+        ∀ {A : Set X},
+          ShrinksInside T A →
+            ∀ {C : Set X}, IsCompact C → (∀ (i : ℕ), T i ⊆ C) → NearHomeomorphismRel (restrictPiece π C) {x | ↑x ∈ A}
+'Poincare4D.BingShrinking.shrinkableRel_restrictPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.nearHomeomorphismRel_restrictPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.nearHomeomorphismRel_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.exists_homeomorph_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.nonempty_homeomorph_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.nearHomeomorphismRel_core_uniformTree_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
