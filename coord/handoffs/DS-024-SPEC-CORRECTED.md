@@ -164,3 +164,30 @@ domain/old-value lemma `exists_domain_and_old_values` (with the restriction regu
 `ballChart χ y s` with the exact carrier formula.  The corrected step's geometric input is therefore
 the **model pre-hole list** (centres, radii, doubling conditions), not an arbitrary compact covering.
 This correction is reported for the integrator's decision; the step contract is updated accordingly.
+
+## Geometric half delivered (round 116, receipt `DS-024-CHART-HOLES/20261018T194401Z`)
+
+`research/git_deepseek/DS-024-formal-to-partial/ChartHoles.lean` — **53 owned declarations**, standard
+three axioms, no `sorry`:
+
+* `affineHomeomorph`, `ballChart χ y s` and the exact carrier formula
+  `ballChart χ y s '' closedBall 0 r = χ '' closedBall y (s * r)`;
+* **`exists_finite_chart_holes_of_model_holes`** (+ the exact `{p}ᶜ` manifold-signature corollary):
+  model pre-holes (doubled balls inside `χ.source`, `χ`-images avoiding `K`, doubled balls pairwise
+  disjoint, radius-`s` images covering `C \ K`) ⇒ the four chart conjuncts
+  (`closedBall 0 2 ⊆ source`, radius-2 carriers pairwise disjoint, carriers inside `χ.target \ K`,
+  radius-1 carriers covering `C \ K`);
+* **`exists_domain_and_old_values`**: `H = ⋃ c i '' closedBall 0 1` is closed, `Nplus = N \ H` is an
+  open subdomain with `K ⊆ O`, `C \ H ⊆ Nplus`, and `gplus` restricts `g₀` with **definitionally**
+  preserved values on `O` (`RegularFamily.comap` proves the restriction's regularity, not assumed);
+* `calibration_model_chart_holes` — explicit identity-chart calibration with every hypothesis checked
+  (`C = closedBall 0 1`, `K = ∅`, one chart ball `s = 1`);
+* `isClosed_iUnion_chartBalls`.
+
+The module's docstring records the corrected contract (the pre-hole data, not an arbitrary compact
+covering).  Honest limits, all documented in the file: no producer of the model pre-holes from a finite
+`C \ K` (construction known; the `Fin`-enumeration/per-point-safe-radius bookkeeping did not fit the
+budget) and no fully formal no-go (needs `convex_closedBall`/sphere connectedness, absent from the
+object bank).  The `DS024.RegularFamily` mirror must be replaced by the project's
+`LashofHandleContract.RegularFamily` on import (identical fields; `comap` and `exists_domain_and_old_values`
+should transfer by `convert`/`rfl`, not yet checked).
