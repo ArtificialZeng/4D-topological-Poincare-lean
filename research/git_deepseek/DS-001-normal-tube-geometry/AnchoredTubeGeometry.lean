@@ -259,6 +259,22 @@ theorem homeomorph_of_closed_cover_exact_overlap
           apply g.injective
           exact Subtype.ext h1
         exact congrArg Subtype.val hsub
+  have hsurj : Function.Surjective Φ := by
+    intro y
+    by_cases hy : y ∈ R₁
+    · obtain ⟨x, hx⟩ := f.surjective ⟨y, hy⟩
+      refine ⟨x.1, ?_⟩
+      rw [hΦ₁ x.1 x.2]
+      exact congrArg Subtype.val hx
+    · have hy₂ : y ∈ R₂ := by
+        have h : y ∈ R₁ ∪ R₂ := by rw [hRY]; exact Set.mem_univ y
+        rcases h with h | h
+        · exact absurd h hy
+        · exact h
+      obtain ⟨x, hx⟩ := g.surjective ⟨y, hy₂⟩
+      refine ⟨x.1, ?_⟩
+      rw [hΦ₂ x.1 x.2]
+      exact congrArg Subtype.val hx
   have hclosedmap : IsClosedMap Φ := by
     intro C hC
     have h1 : IsClosed ((fun x : ↥T₁ => (f x : Y)) '' (Subtype.val ⁻¹' C : Set ↥T₁)) := by
@@ -283,22 +299,6 @@ theorem homeomorph_of_closed_cover_exact_overlap
         · exact ⟨a.1, haC, (hΦ₂ a.1 a.2).trans ha⟩
     rw [himg]
     exact h1.union h2
-  have hsurj : Function.Surjective Φ := by
-    intro y
-    by_cases hy : y ∈ R₁
-    · obtain ⟨x, hx⟩ := f.surjective ⟨y, hy⟩
-      refine ⟨x.1, ?_⟩
-      rw [hΦ₁ x.1 x.2]
-      exact congrArg Subtype.val hx
-    · have hy₂ : y ∈ R₂ := by
-        have h : y ∈ R₁ ∪ R₂ := by rw [hRY]; exact Set.mem_univ y
-        rcases h with h | h
-        · exact absurd h hy
-        · exact h
-      obtain ⟨x, hx⟩ := g.surjective ⟨y, hy₂⟩
-      refine ⟨x.1, ?_⟩
-      rw [hΦ₂ x.1 x.2]
-      exact congrArg Subtype.val hx
   have hiso : IsHomeomorph Φ :=
     isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
       ⟨hcont, hclosedmap, hinj, hsurj⟩
@@ -348,6 +348,111 @@ theorem exists_homeomorph_of_cap_cover
   refine ⟨Φ, hΦ.1, ?_⟩
   intro x hx
   simpa [g'] using hΦ.2 x hx
+
+/-- **Locally finite closed-cover gluing.**  Generalizes
+`homeomorph_of_closed_cover_exact_overlap` from two pieces to a locally finite closed cover:
+if `T : ι → Set X` and `R : ι → Set Y` are locally finite closed covers, `φ i : T i ≃ₜ R i`,
+the charts agree pairwise on the intersections, and each chart maps `T i ∩ T j` **exactly
+onto** `R i ∩ R j`, then the pasted map `X → Y` is a homeomorphism.  This is the assembly tool
+for the countable normal-tube construction: the pieces are locally finite, consecutive pieces
+overlap in collars, and the coordinates agree there. -/
+theorem homeomorph_of_locallyFinite_cover_glue
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {ι : Type*} {T : ι → Set X} {R : ι → Set Y}
+    (hTclosed : ∀ i, IsClosed (T i)) (hTlf : LocallyFinite T) (hTX : ⋃ i, T i = univ)
+    (hRclosed : ∀ i, IsClosed (R i)) (hRlf : LocallyFinite R) (hRY : ⋃ i, R i = univ)
+    (φ : ∀ i, ↥(T i) ≃ₜ ↥(R i))
+    (hagree : ∀ (i j : ι) (x : ↥(T i ∩ T j)),
+      ((φ i ⟨x.1, x.2.1⟩ : Y) = (φ j ⟨x.1, x.2.2⟩ : Y)))
+    (hover : ∀ i j,
+      (fun x : ↥(T i ∩ T j) => (φ i ⟨x.1, x.2.1⟩ : Y)) '' univ = R i ∩ R j) :
+    ∃ Φ : X ≃ₜ Y, ∀ (i : ι) (x : X) (hx : x ∈ T i), (Φ x : Y) = (φ i ⟨x, hx⟩ : Y) := by
+  classical
+  have hcover : ∀ x : X, ∃ i, x ∈ T i := by
+    intro x
+    have h : x ∈ ⋃ i, T i := by rw [hTX]; exact Set.mem_univ x
+    exact Set.mem_iUnion.mp h
+  let idx : X → ι := fun x => Classical.choose (hcover x)
+  have hidx : ∀ x : X, x ∈ T (idx x) := fun x => Classical.choose_spec (hcover x)
+  let Φ : X → Y := fun x => (φ (idx x) ⟨x, hidx x⟩ : Y)
+  have hΦ : ∀ (i : ι) (x : X) (hx : x ∈ T i), Φ x = (φ i ⟨x, hx⟩ : Y) := by
+    intro i x hx
+    have hxmem : x ∈ T (idx x) ∩ T i := ⟨hidx x, hx⟩
+    have h := hagree (idx x) i ⟨x, hxmem⟩
+    simpa [Φ] using h
+  have hcont : Continuous Φ := by
+    refine hTlf.continuous hTX hTclosed ?_
+    intro i
+    rw [continuousOn_iff_continuous_restrict]
+    change Continuous (fun x : ↥(T i) => Φ x.1)
+    have hfun : (fun x : ↥(T i) => Φ x.1) = fun x : ↥(T i) => (φ i x : Y) := by
+      funext x
+      exact hΦ i x.1 x.2
+    rw [hfun]
+    exact continuous_subtype_val.comp (φ i).continuous
+  have hinj : Function.Injective Φ := by
+    intro x y hxy
+    have hfg : (φ (idx x) ⟨x, hidx x⟩ : Y) = (φ (idx y) ⟨y, hidx y⟩ : Y) := hxy
+    have hxm : (φ (idx x) ⟨x, hidx x⟩ : Y) ∈ R (idx x) ∩ R (idx y) :=
+      ⟨(φ (idx x) ⟨x, hidx x⟩).2,
+        hfg.symm ▸ (φ (idx y) ⟨y, hidx y⟩).2⟩
+    have hpre : (φ (idx x) ⟨x, hidx x⟩ : Y) ∈
+        (fun c : ↥(T (idx x) ∩ T (idx y)) => (φ (idx x) ⟨c.1, c.2.1⟩ : Y)) '' univ := by
+      rw [hover (idx x) (idx y)]; exact hxm
+    obtain ⟨c, -, hc⟩ := hpre
+    -- x = c.1, and y = c.1 via agreement and injectivity of φ (idx y)
+    have hxsub : (⟨x, hidx x⟩ : ↥(T (idx x))) = ⟨c.1, c.2.1⟩ := by
+      apply (φ (idx x)).injective
+      exact (Subtype.ext hc).symm
+    have hxeq : x = c.1 := congrArg Subtype.val hxsub
+    have hcy : (φ (idx y) ⟨c.1, c.2.2⟩ : Y) = (φ (idx y) ⟨y, hidx y⟩ : Y) := by
+      have hag := hagree (idx x) (idx y) c
+      exact hag.symm.trans (hc.trans hfg)
+    have hysub : (⟨c.1, c.2.2⟩ : ↥(T (idx y))) = ⟨y, hidx y⟩ := by
+      apply (φ (idx y)).injective
+      exact Subtype.ext hcy
+    have hyeq : y = c.1 := (congrArg Subtype.val hysub).symm
+    exact hxeq.trans hyeq.symm
+  have hsurj : Function.Surjective Φ := by
+    intro y
+    have hy : y ∈ ⋃ i, R i := by rw [hRY]; exact Set.mem_univ y
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hy
+    obtain ⟨x, hx⟩ := (φ i).surjective ⟨y, hi⟩
+    refine ⟨x.1, ?_⟩
+    rw [hΦ i x.1 x.2]
+    exact congrArg Subtype.val hx
+  have hclosedmap : IsClosedMap Φ := by
+    intro C hC
+    have himg : Φ '' C = ⋃ i,
+        ((fun a : ↥(R i) => (a : Y)) '' ((φ i) '' (Subtype.val ⁻¹' C : Set ↥(T i)))) := by
+      ext z; constructor
+      · rintro ⟨x, hxC, rfl⟩
+        refine Set.mem_iUnion.mpr ⟨idx x, ?_⟩
+        exact ⟨⟨φ (idx x) ⟨x, hidx x⟩, (φ (idx x) ⟨x, hidx x⟩).2⟩,
+          ⟨⟨x, hidx x⟩, hxC, rfl⟩, rfl⟩
+      · intro hz
+        obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hz
+        obtain ⟨a, ⟨b, hbC, hb⟩, hab⟩ := hi
+        refine ⟨b.1, hbC, ?_⟩
+        rw [hΦ i b.1 b.2]
+        exact hab ▸ hb.symm ▸ rfl
+    rw [himg]
+    have hsubset : ∀ i, ((fun a : ↥(R i) => (a : Y)) ''
+        ((φ i) '' (Subtype.val ⁻¹' C : Set ↥(T i)))) ⊆ R i := by
+      intro i z hz
+      obtain ⟨a, -, rfl⟩ := hz
+      exact a.2
+    have hfin : LocallyFinite (fun i =>
+        ((fun a : ↥(R i) => (a : Y)) '' ((φ i) '' (Subtype.val ⁻¹' C : Set ↥(T i))))) :=
+      hRlf.subset hsubset
+    refine hfin.isClosed_iUnion (fun i => ?_)
+    have hc : IsClosed ((φ i) '' (Subtype.val ⁻¹' C : Set ↥(T i))) :=
+      (φ i).isClosedMap _ (hC.preimage continuous_subtype_val)
+    have h := hRclosed i |>.isClosedEmbedding_subtypeVal.isClosedMap _ hc
+    simpa only [Set.image_image] using h
+  have hiso : IsHomeomorph Φ :=
+    isHomeomorph_iff_continuous_isClosedMap_bijective.mpr ⟨hcont, hclosedmap, hinj, hsurj⟩
+  exact ⟨hiso.homeomorph Φ, hΦ⟩
 
 end AnchoredFlatChartFamily
 

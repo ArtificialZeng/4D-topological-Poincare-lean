@@ -84,6 +84,14 @@ normal tubes of (1) — i.e., a **controlled finite chart/tube extension and cou
 compatible assembly**, with the ambient coordinates agreeing on overlaps and the whole tube
 closed in the original `M`, without adding a global smooth/PL atlas.
 
+The **assembly tool is now compiled**: `homeomorph_of_locallyFinite_cover_glue` — for a
+**locally finite closed cover** `T : ι → Set X` with charts `φ i : T i ≃ₜ R i` onto a locally
+finite closed cover `R : ι → Set Y`, agreeing pairwise on the intersections and mapping each
+`T i ∩ T j` **exactly onto** `R i ∩ R j`, the pasted map `X → Y` is a homeomorphism.  This is
+the countable assembly step of the tube construction (the pieces are locally finite,
+consecutive pieces overlap in collars, and the coordinates agree there); the two-piece version
+is `homeomorph_of_closed_cover_exact_overlap`.
+
 The **local-to-local gluing tool and its first tube application are compiled**:
 `exists_homeomorph_of_cap_cover` — if `X = T₁ ∪ T₂` is a closed cover, `T₁` is charted onto the
 capped half-space `{p : H | p.1 ≤ 1}` and `T₂` onto the full half-space, and the charts agree on
@@ -117,8 +125,9 @@ a closed noncompact half-space tube.
 * Compiled in this scope: the anchored structure, `center_mem_tube`, `center_mem_D`,
   `center_mem_interior_D` (so the original centers are interior points of the derived discs,
   Codex's check 1 satisfied at the disc level), `toChartFamilyData`, and the exact-overlap
-  closed-cover gluing lemma `homeomorph_of_closed_cover_exact_overlap` and its tube
-  instantiation `exists_homeomorph_of_cap_cover` (with `capRegion`).
+  closed-cover gluing lemma `homeomorph_of_closed_cover_exact_overlap`, its tube
+  instantiation `exists_homeomorph_of_cap_cover` (with `capRegion`), and the locally finite
+  assembly `homeomorph_of_locallyFinite_cover_glue`.
 * Not proved here: the relative finite tube-extension lemma; the countable compatible
   assembly; the actual 4-manifold inhabitant.
 * The imported snapshot is author-checked pending independent review; this scope's new
