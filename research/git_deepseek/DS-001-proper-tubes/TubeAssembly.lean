@@ -2649,6 +2649,19 @@ theorem exists_singleTubeData_avoiding
 
 end EuclideanGeometry
 
+/-- **Corridor criterion for tube local finiteness.**  If every tube `T i` is contained in a
+corridor `S i` and the corridor family is locally finite, then the tube family is locally
+finite.  This is the producer-side route suggested by the CX109 proper-ray output: place the
+tubes inside locally finite corridors around the rays. -/
+lemma locallyFinite_of_subset
+    {M : Type*} [TopologicalSpace M] {ι : Type*} {T S : ι → Set M}
+    (hS : LocallyFinite S) (h : ∀ i, T i ⊆ S i) : LocallyFinite T := by
+  intro x
+  obtain ⟨U, hU, hfin⟩ := hS x
+  exact ⟨U, hU, hfin.subset (fun i hi => by
+    obtain ⟨y, hyT, hyU⟩ := hi
+    exact ⟨y, h i hyT, hyU⟩)⟩
+
 end Conjugation
 
 end LashofTubeAssembly

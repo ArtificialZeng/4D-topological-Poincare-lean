@@ -67,7 +67,17 @@ If `T` is closed, `e : T ≃ₜ H^k` with `InteriorMatching e`, a disc `D ⊆ T`
 `e '' (T ∩ D) = modelDisc`, and boundary collar, then `(T, D, e)` is a `TubeFamilyData`
 entry. This is **already the contract**; the content of L3 is producing `(T, e)`.
 
-### L4. General-position existence (research-level)
+### L4. General-position existence (research-level), corridor refinement
+
+The tube-local-finiteness part of L4 has a clean corridor route: compile
+`locallyFinite_of_subset` (done: a tube family contained pointwise in a locally finite
+corridor family is locally finite), obtain locally finite **open corridors** around the
+proper rays (CX109 gives locally finite closed ray images; expanding closed to open locally
+finite families is a separate general-topology lemma not currently in Mathlib), then place
+each tube inside its corridor. With that, L4 splits into (1) the topological expansion lemma
+(no dimension), (2) the 4-dimensional general-position perturbation (embedded, locally flat,
+pairwise disjoint rays and normal tubes), and (3) the tube coordinate/matching (L1 gives the
+Euclidean version).
 
 In the original four-manifold: a proper ray/tube from `pᵢ` to infinity, disjoint from a
 locally finite family of closed tubes, with a product neighbourhood (normal disc bundle), and
@@ -88,6 +98,7 @@ tubular-neighbourhood theorem for a locally flat proper ray.
   (compiled non-vacuity through the whole chain);
 - `flipLeftHalfSpace`, `shiftRightHalfSpace`, `interior_slab`, `interior_right_slab`;
 - `ball_subset_slab`, `slab_disjoint_of_subset` (axis-aligned Euclidean tube geometry);
+- `locallyFinite_of_subset` (corridor criterion for tube local finiteness);
 - `exists_separating_functional`, `halfspace_contains_ball`, `halfspace_disjoint_obstacle`,
   `exists_halfspace_tube_avoiding` (Euclidean compact-obstacle tube set geometry);
 - `orthonormalSplitHomeomorph`, `orthComplementHomeomorph`, `halfspaceCoordinateAmbient`,

@@ -284,3 +284,16 @@ finiteness), plus the suggested split of work and the environment note needed fo
 bridge (`import LocallyFiniteProperRays` is not yet in the DS-001 driver environment). No new
 Lean this round; DS-001 remains `AUTHOR_KERNEL_PASS_PENDING_PEER` for the post-`3f3d9628`
 commits and the original theorem remains unproved.
+
+## Round 31 update: corridor criterion for tube local finiteness
+
+Added `LashofTubeAssembly.locallyFinite_of_subset`: if every tube `T i` is contained in a
+corridor `S i` and the corridor family is locally finite, then the tube family is locally
+finite. This gives a clean producer-side route for the p.308 tube local finiteness: expand
+the locally finite closed ray images (CX109: proper rays, locally finite images, closed by
+`IsProperMap.isClosedMap`) to locally finite open corridors, then place each tube inside its
+corridor. The expansion lemma (closed → open, locally finite) is standard collectionwise
+normality and is **not** currently in Mathlib; it has no 4-dimensional content and is split
+off as a separate producer task, recorded in
+`coord/handoffs/DS-001-CX109-INTEGRATION.md`. 265 owned declarations, standard three axioms,
+receipt `.../20261018T105848Z/`. New result remains `AUTHOR_KERNEL_PASS_PENDING_PEER`.

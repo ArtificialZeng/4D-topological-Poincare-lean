@@ -50,10 +50,17 @@ Starting from the ray family `r` produced above, a tube producer must add:
    to the collar. L1 (`singleTubeData`, compiled in `TubeAssembly.lean`) provides this once a
    half-space chart is available; the manifold case needs the local flatness + product
    structure to supply the chart.
-4. **Tube local finiteness.** Containment of each tube in a thickening of its ray is not
-   enough by itself: the thickening radius must be controlled (e.g. bounded by half the
-   distance to the other ray images on compact sets, which is positive locally by the
-   producer's local finiteness). This is a real geometric lemma, not bookkeeping.
+4. **Tube local finiteness.** The clean producer-side route is *corridors*: choose for each
+   `i` an open corridor `U i ⊇ range (r i)` such that the family `{U i}` is locally finite,
+   then place the tube `T i` inside `U i`. The compiled lemma
+   `LashofTubeAssembly.locallyFinite_of_subset` then gives local finiteness of the tubes
+   immediately (`T i ⊆ U i` and `U` locally finite). What is missing for this route is the
+   general-topology expansion lemma: a locally finite family of closed sets in a manifold
+   (metric, hence collectionwise normal) can be expanded to a locally finite family of open
+   neighbourhoods. Mathlib does not currently provide it; it is a standard normality /
+   collectionwise-normality result and should be split off as a separate producer task, since
+   it has no 4-dimensional content. (The older distance-based controlled-thickening route is
+   equivalent but needs the same local uniformity.)
 5. **Disjointness from the prescribed compact obstacles** (the discs / earlier tubes) and the
    prescribed exhaustion avoidance, if the construction is to be iterated with
    `TubeFamilyData.insert`.
@@ -75,10 +82,28 @@ producer that yields the tubes one at a time can be integrated immediately.
 ## Suggested split (no duplicate work)
 
 * CX109 / Codex: proper rays + image local finiteness (done); optionally the general-position
-  perturbation making the rays disjoint and locally flat, and the controlled thickening.
+  perturbation making the rays disjoint and locally flat; and (new, separate) the
+  closed-to-open locally finite expansion lemma, which has no 4-dimensional content.
 * DS-001: the tube coordinate and matching (Euclidean version done as L1; the manifold
   version follows from a locally flat product chart), the family assembly, the p. 309
   reduction (done), and the conditional end-to-end theorem.
+
+## Corridor refinement of the remaining obligations
+
+The remaining p. 308 geometry now splits cleanly into three independent tasks:
+
+1. **Topological expansion** (no dimension): expand the locally finite closed family
+   `{range (r i)}` to locally finite open corridors `{U i}`.  (`IsProperMap.isClosedMap` gives
+   the closedness of the ray images; collectionwise normality of the manifold gives the
+   expansion.)
+2. **General position** (dimension 4): perturb the rays inside the corridors to be embedded,
+   locally flat and pairwise disjoint, and choose normal tubes.
+3. **Tube coordinate** (dimension-free topology): the map `T i ≃ₜ H^k` with the disc /
+   interior / frontier matching; the Euclidean version is L1 (compiled), the manifold version
+   follows from a locally flat product chart.
+
+With these three, `TubeFamilyData` is inhabited, and the compiled
+`lashof_p309_reduction` finishes p. 309.
 
 ## Note on environment
 
