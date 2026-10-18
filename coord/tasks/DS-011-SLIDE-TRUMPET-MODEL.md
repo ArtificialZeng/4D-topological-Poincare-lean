@@ -73,3 +73,18 @@ installment, `research/git_deepseek/DS-011-slide-trumpet/Slide.lean`, receipt
 
 Next: the fiber order-isomorphism/homeomorphism, the joint model homeomorphism `exists_slide`, then
 the trumpet chart.  This is development evidence for a proposed task, not a claimed submission.
+
+## Second installment (round 37)
+
+`Slide.lean` now also has the per-fiber homeomorphism, receipt `DS-011-SLIDE2/20261018T164401Z`
+(18 owned declarations, standard three axioms):
+
+* `fiberFun_ge_min` / `fiberFun_le_max`: the convex combination bounds;
+* `fiberFun_tendsto_atTop`: limits `±∞` (via the pointwise bounds and `Filter.tendsto_atTop`);
+* `fiberFun_surjective`: surjectivity by the intermediate value theorem (strict monotonicity +
+  the two limit facts);
+* `fiberHomeo`: the interpolated map as `ℝ ≃ₜ ℝ` (order isomorphism of a strict mono surjection,
+  then `OrderIso.toHomeomorph`), with `fiberHomeo_apply`.
+
+Next: assemble the joint model homeomorphism `exists_slide` (properness and closed-map route) and
+then the trumpet chart.
