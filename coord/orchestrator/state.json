@@ -601874,6 +601874,82 @@
         "receipt_key": "43e19a9a25dfe61186af53978ed69168c4445bd5f9c52ca7a198f9272ebfa20b"
       },
       "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
+    },
+    "CL-004-FLATSHRINK": {
+      "id": "CL-004-FLATSHRINK",
+      "owner": "claude",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "theorem_statement": "variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompactSpace X] [CompactSpace Y]\n  {π : X → Y} (hπ : Continuous π)\n\ntheorem shrinkable_of_countableNull_of_flatTwoCells\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) : Shrinkable π\n\ntheorem nearHomeomorphism_of_countableNull_of_flatTwoCells (hsurj : Function.Surjective π)\n    (hnull : ∀ δ : ℝ, 0 < δ → (LargeFiberValues π δ).Finite)\n    (hflat : ∀ y, (π ⁻¹' {y}).Nontrivial → IsFlatTwoCell (π ⁻¹' {y})) : NearHomeomorphism π\n",
+      "mathematical_source": "Freedman 1982 §8, Step 2, p. 427: Theorem 7.2 applied to the null family of flat disks (flat cells are star-like equivalent). Compact constant-ε form; the composition of CL-003-STARLIKE (Theorem 7.2) with CL-004-STARCELL (flat cells are StarLikeChart-equivalent). Lemma 8.1 (flatness of α₁(d)) and the design D6 are not part of this task.",
+      "dependencies": [
+        "CL-003-STARLIKE",
+        "CL-004-STARCELL"
+      ],
+      "allowed_paths": [
+        "research/git_claude/shrinking/",
+        "coord/milestones/CL-004-FLATSHRINK/",
+        "coord/tasks/CL-004-FLATSHRINK.md"
+      ],
+      "sources": [
+        "research/git_claude/shrinking/BingShrinking.lean",
+        "research/git_claude/shrinking/NullShrinking.lean",
+        "research/git_claude/shrinking/MetricCone.lean",
+        "research/git_claude/shrinking/StarLike.lean",
+        "research/git_claude/shrinking/RadialPL.lean",
+        "research/git_claude/shrinking/StarLikeChart.lean",
+        "research/git_claude/shrinking/StarLikeLevels.lean",
+        "research/git_claude/shrinking/StarLikeShrinking.lean",
+        "research/git_claude/shrinking/ConePolar.lean",
+        "research/git_claude/shrinking/FlatCellStar.lean",
+        "research/git_claude/shrinking/FlatCellShrinking.lean",
+        "coord/milestones/CL-004-FLATSHRINK/20261018T075950Z/AllOwned.lean"
+      ],
+      "candidate_sha": "c05f1aec8ee1f26ae6f97b58d56972c32b0b0c2c",
+      "base_sha": "755e6af3295cd81e30ffa411ba5101db31fbc39d",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "attempts": {},
+      "history": [],
+      "intake": {
+        "contract_sha256": "7e0936fb981934e7e93f3fe8b61de57a46e70a413ae5feb5dbc7873b0f96f8ae",
+        "source_sha256": {
+          "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+          "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+          "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+          "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+          "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+          "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+          "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+          "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+          "coord/milestones/CL-004-FLATSHRINK/20261018T075950Z/AllOwned.lean": "9d7742f105e29781ca4dac003e1fc1a64c6447dc4c7eac42bc4386b1a2b6ace8"
+        },
+        "source_blobs": {
+          "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+          "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+          "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+          "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+          "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+          "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+          "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+          "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+          "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+          "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+          "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+          "coord/milestones/CL-004-FLATSHRINK/20261018T075950Z/AllOwned.lean": "0bc59f661d80b1669e983b06c617d494aae370e8"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "22a3228c889b62c365b51254da9662eb0ab839b9",
+        "path": "coord/orchestrator/inbox/CL-004-FLATSHRINK.json",
+        "inbox_blob": "520610cc6f66235b5348d053fb637ceabfd9cef5",
+        "receipt_key": "b20cd8e7206e737301aa5aaa31c725fbd934c8fda14392e80e5e7d9bc6fd1827"
+      },
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending"
     }
   },
   "jobs": {
@@ -603222,6 +603298,20 @@
       "job": "CL-003-RELNULL-review-2e66bdf1d5",
       "agent": "codex",
       "job_kind": "review"
+    },
+    {
+      "at": "2026-10-18T08:03:32.464951+00:00",
+      "kind": "task_registered",
+      "task": "CL-004-FLATSHRINK"
+    },
+    {
+      "at": "2026-10-18T08:03:32.466125+00:00",
+      "kind": "git_intake",
+      "receipt": "b20cd8e7206e737301aa5aaa31c725fbd934c8fda14392e80e5e7d9bc6fd1827",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-004-FLATSHRINK",
+      "reason": null
     }
   ],
   "milestones": [
@@ -603552,7 +603642,7 @@
       "claude": 5
     }
   },
-  "updated_at": "2026-10-18T08:02:24.680414+00:00",
+  "updated_at": "2026-10-18T08:03:32.466216+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -603805,7 +603895,8 @@
         "coord/milestones/CL-003-DEFSEQ/20261018T075358Z/AllOwned.lean": "1b2e29d8b9c12d7f73d673d10d8ffcf06444bc77"
       },
       "submission_kind": "proof_submission",
-      "proposal_only": false
+      "proposal_only": false,
+      "duplicate_seen": true
     },
     "43e19a9a25dfe61186af53978ed69168c4445bd5f9c52ca7a198f9272ebfa20b": {
       "at": "2026-10-18T07:59:28.149820+00:00",
@@ -603834,6 +603925,50 @@
         "research/git_claude/shrinking/NullShrinkingRel.lean": "0f86981b52ef55ac00519a1affdcd20e847b455d",
         "research/git_claude/shrinking/DefiningSequence.lean": "8a439e446af829ddda661db0a4802aef3d5c3d85",
         "coord/milestones/CL-003-RELNULL/20261018T074654Z/AllOwned.lean": "d820756c2e80d1293c63bbf175ca4fbe2447c589"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "duplicate_seen": true
+    },
+    "b20cd8e7206e737301aa5aaa31c725fbd934c8fda14392e80e5e7d9bc6fd1827": {
+      "at": "2026-10-18T08:03:32.466114+00:00",
+      "owner": "claude",
+      "ref": "refs/heads/agent/claude",
+      "tip": "22a3228c889b62c365b51254da9662eb0ab839b9",
+      "path": "coord/orchestrator/inbox/CL-004-FLATSHRINK.json",
+      "inbox_blob": "520610cc6f66235b5348d053fb637ceabfd9cef5",
+      "task_id": "CL-004-FLATSHRINK",
+      "status": "SUBMITTED",
+      "candidate_sha": "c05f1aec8ee1f26ae6f97b58d56972c32b0b0c2c",
+      "base_sha": "755e6af3295cd81e30ffa411ba5101db31fbc39d",
+      "contract_sha256": "7e0936fb981934e7e93f3fe8b61de57a46e70a413ae5feb5dbc7873b0f96f8ae",
+      "source_sha256": {
+        "research/git_claude/shrinking/BingShrinking.lean": "25b5ed5670e1890b96b8d11a9a539602d007e3bece3fefa51b52fa5a08b98a7b",
+        "research/git_claude/shrinking/NullShrinking.lean": "f68706996ee7ec1f9e98c294811a2dbcc3fef1ce9cca56b0463a94b239fda105",
+        "research/git_claude/shrinking/MetricCone.lean": "36f276a7a23db44ec817817deebf49ddb50a7a98612886218723f640bd3d5939",
+        "research/git_claude/shrinking/StarLike.lean": "90bf8aaa132dc2bd71df73073ed052d3266859044b526112148250f43c93a823",
+        "research/git_claude/shrinking/RadialPL.lean": "51b79f857158a792500f05d1e0f1e71187a47f06511e4df9ec9a01f3c27a03aa",
+        "research/git_claude/shrinking/StarLikeChart.lean": "3a382eb1c9b72e0c2a9476915a53ee9ded7f1574b04b39e7e2e96d24901bf2a3",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "712291402dd4cac8f09f76b56c62dcb1b95c2809ef3403965e8a78f7f62bd0d1",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "3c5824b4202b6d19f0feeab815e2428b1362c6de5740df10a28a8271f8dd1610",
+        "research/git_claude/shrinking/ConePolar.lean": "3731f5ef8bfdd2271fc53d002dd560cae9b71da5fb90bf979f13397024457207",
+        "research/git_claude/shrinking/FlatCellStar.lean": "84311f1185d4aca07644510f76d236e542d8ce4e8cd1830447e13c3908805cc2",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "c840404b389dce80b2349ca9fb6dcd7df8ae75b325545b9196be4c62cef00b56",
+        "coord/milestones/CL-004-FLATSHRINK/20261018T075950Z/AllOwned.lean": "9d7742f105e29781ca4dac003e1fc1a64c6447dc4c7eac42bc4386b1a2b6ace8"
+      },
+      "source_blobs": {
+        "research/git_claude/shrinking/BingShrinking.lean": "1bb7d1ec941bc61708d37812abcfac8aa63dd40f",
+        "research/git_claude/shrinking/NullShrinking.lean": "aa4a64e0b71801566c4f0dbf6237b7c6fbaff7eb",
+        "research/git_claude/shrinking/MetricCone.lean": "b024e0502656b2663c06f42bbd8e6b7035917e3e",
+        "research/git_claude/shrinking/StarLike.lean": "98bf097f40b5c7b5660dd8aa35388148d06d0695",
+        "research/git_claude/shrinking/RadialPL.lean": "aca048f609a795fff35c236f9ee05d462595936f",
+        "research/git_claude/shrinking/StarLikeChart.lean": "62962947c6d39b6fe97ced3309449cee56e51d92",
+        "research/git_claude/shrinking/StarLikeLevels.lean": "af329d49ee104a3b100323923a278e9c17648519",
+        "research/git_claude/shrinking/StarLikeShrinking.lean": "d222034bf4bd249118655933b86cbf73f01471bb",
+        "research/git_claude/shrinking/ConePolar.lean": "cf1a708db0bbb1677122e7ab86871581d5df6404",
+        "research/git_claude/shrinking/FlatCellStar.lean": "3641b87efbe77b2b38faaba119c506c84941a900",
+        "research/git_claude/shrinking/FlatCellShrinking.lean": "0b734529f2466e9cc78f1cfa1f40ca3764a0fd2d",
+        "coord/milestones/CL-004-FLATSHRINK/20261018T075950Z/AllOwned.lean": "0bc59f661d80b1669e983b06c617d494aae370e8"
       },
       "submission_kind": "proof_submission",
       "proposal_only": false
