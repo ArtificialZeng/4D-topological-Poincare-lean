@@ -3060,3 +3060,12 @@ Upgraded `tube_collar_extension_of_ds005` (receipt `DS-005-TUBE-BRIDGE/20261018T
 the compact moved closure.  This is the genuine **stage step** for the normal-tube producer:
 fix the compact collar, extend the tube through it, engulf the next finite 1-spine into
 `H '' range u`.  Development-only (Newman object pending Codex's audit).
+
+## 162. Addendum 156 (round 154): independent verification of Codex's Newman build sources
+
+Verified, from their committed worktree files, that all **108** source copies in
+`newman_reference_build/build-01` are byte-for-byte identical to the pinned reference
+(216/216 recorded hashes match; 108/108 `original == copy`; `NewmanTheorem` verbatim).  This
+supports the input side of the build my DS-005 public theorem consumes; it does not verify their
+compiled objects or their pending native audit.  Filed
+`coord/handoffs/DS-005-CODEX-NEWMAN-SOURCES-VERIFIED.md`; no acceptance claimed.
