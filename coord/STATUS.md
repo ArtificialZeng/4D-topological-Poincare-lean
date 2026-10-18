@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T04:17:51.968143+00:00
+Updated: 2026-10-18T04:18:59.167441+00:00
 Scheduler enabled: False. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | AVAILABLE | Authenticated model probe passed |
-| claude | PAUSED | subscription_login_not_confirmed |
+| claude | PAUSED | Subscription login detected (Max), but actual fable/max request returned first-party HTTP403; model access unverified |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
@@ -17,7 +17,8 @@ Scheduler enabled: False. Original theorem complete: **false**.
 | PRE-CX001-TWO-STAGE | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
 | PRE-CX001-TIME-PASTING | codex | BLOCKED | No independently accepted migrated prerequisite receipt is locked for this orchestrator task. |
 | CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
-| CL-002 | claude | BLOCKED | No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft. |
+| CL-002 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CX-101-SPATIAL | codex | SUBMITTED | Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified. |
 
 Active jobs: 0. Milestones: 1.
 
@@ -26,4 +27,4 @@ Full historical dependency caches are inherited, not freshly rebuilt by the scop
 CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
 
 Human escalation reports:
-- E: Claude subscription CLI is not authenticated — The CLI is installed but subscription authentication is absent after API credentials/provider overrides are removed. Fable access and version are unverified. CLI worker remains paused; Desktop pull protocol is ready but no routine has been activated. No paid API, account switch, GUI control or permission changes are used.
+- E: Claude fable CLI request rejected (HTTP403) — The subscription-only probe detects Max login, but the real fable/max request returns 403 Request not allowed, zero generated tokens. Worker paused. No account switch, API billing fallback, GUI or permission change. The account holder/Claude must resolve supported CLI entitlement before this worker can run.

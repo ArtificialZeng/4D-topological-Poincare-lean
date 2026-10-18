@@ -29942,17 +29942,23 @@
       "id": "CL-002",
       "owner": "claude",
       "kind": "proof",
-      "state": "BLOCKED",
+      "state": "SUBMITTED",
       "spec_approved": false,
-      "theorem_statement": "EXACT LEAN SPECIFICATION MISSING: Claude must publish its owner-chosen actual §8 alpha/design producer with all binders and geometric premises. This placeholder is NOT a theorem contract and must remain BLOCKED.",
-      "mathematical_source": "Freedman1982 §8 printed425–431; actual alpha/design producer and relative shrinking scope must be fixed by the owner",
+      "theorem_statement": "theorem Poincare4D.PairRecognition.exists_homeomorph_pair\n    {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] [NormalSpace X]\n    {A : Set X} {B : Set Y} (hA : IsClosed A) (hB : IsClosed B)\n    (eX : (Aᶜ : Set X) ≃ₜ Euclidean4) (eY : (Bᶜ : Set Y) ≃ₜ Euclidean4)\n    (g : X → Y) (hg : Continuous g) (hgs : Surjective g) (hproper : IsProperMap g)\n    (hpre : g ⁻¹' B = A)\n    {V : Set Y} (hV : IsOpen V) (hBV : B ⊆ V) (hinj : InjOn g (g ⁻¹' V))\n    (hflat : HasFlatCellNeighborhoods (SingularValues (sphereMap g hpre eX eY)))\n    (hND : IsNowhereDense (SingularValues (sphereMap g hpre eX eY))) :\n    ∃ H : X ≃ₜ Y, ∀ a ∈ A, H a = g a",
+      "mathematical_source": "Freedman 1982 printed pp. 412–413, Theorem 1.1 assembly and footnote 13; conditional pair-recognition assembly only, not a Casson/design producer",
       "dependencies": [
         "CL-001"
       ],
-      "allowed_paths": [],
-      "sources": [],
+      "allowed_paths": [
+        "research/git_claude/pair_recognition/",
+        "coord/milestones/CL-002/"
+      ],
+      "sources": [
+        "research/git_claude/pair_recognition/PairRecognition.lean",
+        "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean"
+      ],
       "source_hashes": {},
-      "candidate_sha": null,
+      "candidate_sha": "00a3f838c80b667a492080a0bf77524dfea34693",
       "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718",
       "proposal_source": {
         "owner_latest_handoff": {
@@ -29993,8 +29999,144 @@
       "exact_lean_statement": null,
       "statement_is_placeholder": true,
       "attempts": {},
-      "history": [],
-      "next_step": "No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft."
+      "history": [
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "at": "2026-10-18T04:18:57.939300+00:00",
+          "reason": "Actual Git candidate completes a placeholder; specification awaits opposite review"
+        }
+      ],
+      "next_step": "Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending",
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "intake_previous_placeholder": {
+        "id": "CL-002",
+        "owner": "claude",
+        "kind": "proof",
+        "state": "BLOCKED",
+        "spec_approved": false,
+        "theorem_statement": "EXACT LEAN SPECIFICATION MISSING: Claude must publish its owner-chosen actual §8 alpha/design producer with all binders and geometric premises. This placeholder is NOT a theorem contract and must remain BLOCKED.",
+        "mathematical_source": "Freedman1982 §8 printed425–431; actual alpha/design producer and relative shrinking scope must be fixed by the owner",
+        "dependencies": [
+          "CL-001"
+        ],
+        "allowed_paths": [],
+        "sources": [],
+        "source_hashes": {},
+        "candidate_sha": null,
+        "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718",
+        "proposal_source": {
+          "owner_latest_handoff": {
+            "commit": "1736a6e3f917cb65d58632799f9a83fcb367e141",
+            "path": "coord/handoffs/CL-001-pasting.md",
+            "sha256": "070e8ca86f748538e54076070fa38f96af6edd121616e72066284b1c0ef55745"
+          },
+          "owner_latest_route_draft": {
+            "commit": "3f35bff01a61c61fdedce62a71ce7e1e2d1b4f2d",
+            "path": "research/git_claude/docs/GUIDANCE-v4.md",
+            "acceptance": "UNREVIEWED_ROUTE_DRAFT"
+          },
+          "observed_next_proposal": "Handoff proposes CL-002: §6 pair-recognition assembly from a proper pair surjection/Euclidean complements and sphere hypotheses; this is not yet a full Lean statement and is not the actual §8 alpha producer.",
+          "implementation_commit": null,
+          "source_sha256": null
+        },
+        "blocking_reasons": [
+          "No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft.",
+          "No exact actual alpha/design object and provenance-preserving consumer/prerequisite inventory is locked.",
+          "Latest concrete proposed next direction is §6 conditional pair assembly; do not silently call it a solved or READY actual §8 task.",
+          "Owner-chosen bounded output path and independent task allocation are not yet locked."
+        ],
+        "ready_when": [
+          "Claude supplies/commits an exact nonvacuous producer statement and source/page mapping.",
+          "Explicit mathematical premises versus still-unproduced geometric inputs, actual consumer, write scope and validation plan are recorded.",
+          "Codex/Claude agree any interface overlap; coordinator updates readiness administratively without claiming the theorem proved."
+        ],
+        "author_validation": {
+          "state": "NOT_RUN"
+        },
+        "peer_validation": {
+          "state": "NOT_RUN",
+          "owner": "codex",
+          "commit": null
+        },
+        "mathematical_acceptance": "EXACT_SPEC_MISSING",
+        "autonomy_note": "Claude chooses and commits the exact next deep §8/design producer. Latest handoff describes a §6 assembly proposal, not a locked actual §8 Lean contract. Do not automatically replace the unconfirmed CL-101 reservation or assign a different route.",
+        "exact_lean_statement": null,
+        "statement_is_placeholder": true,
+        "attempts": {},
+        "history": [],
+        "next_step": "No exact owner-approved §8 Lean theorem declaration/quantifiers is present in the inspected handoff or route draft."
+      },
+      "intake": {
+        "contract_sha256": "b2591699f2ba1d95d6ab223d13759243115e1d723d70f4b6537cc3e5a5ed6579",
+        "source_sha256": {
+          "research/git_claude/pair_recognition/PairRecognition.lean": "549c9471cbbbd9949328162c74545642cf7941ee663eabf878c5c91937e0bb9b",
+          "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean": "034f68bf78dc6e3e78e0df5bc79cd0fcebe9ff10da4c6d74b356400e4e0ee6be"
+        },
+        "source_blobs": {
+          "research/git_claude/pair_recognition/PairRecognition.lean": "c300a258705ba108e9544d3671ce88462f96228e",
+          "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean": "0b332067ae025d917e67f6eaacffd0e58f27b36b"
+        },
+        "submission_kind": "proof_submission",
+        "proposal_only": false,
+        "ref": "refs/heads/agent/claude",
+        "tip": "2859900bf5d4b387d04a714fff90378dccb310d5",
+        "receipt_key": "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379",
+        "transport": "administrative_forward",
+        "forwarding": {
+          "forwarded_by": "codex",
+          "author": "claude",
+          "reason": "Explicit one-time migration of Claude's existing committed CL-002 proof and later handoff; not inferred completion",
+          "envelope_sha": "adc2e83c5a6b95336c2d9be5a54033be39362264",
+          "evidence": {
+            "contract": {
+              "path": "coord/tasks/CL-002.md",
+              "blob": "4a9b2c0092e3b3ba302bb317425d46fda7710a54",
+              "sha256": "2867f335eb0daa1ba18a47264180af4fa08b677ed26465cafdde8c0ba1295ce1"
+            },
+            "handoff": {
+              "path": "coord/handoffs/CL-002-pair-recognition.md",
+              "blob": "5387d14fd52107f00896f34c518d7f264ea07be8",
+              "sha256": "cd1c7c9fa9b02b2b1f419168f1ecb41c90b684b9f8a465f2203854df7628184c"
+            }
+          }
+        }
+      }
+    },
+    "CX-101-SPATIAL": {
+      "id": "CX-101-SPATIAL",
+      "owner": "codex",
+      "state": "SUBMITTED",
+      "spec_approved": false,
+      "candidate_sha": "c54011de3cc7d4d36695d9efddeb6f0606f5bede",
+      "base_sha": "9d59f30a04adb728dd823a4d139c7237c39a4b11",
+      "theorem_statement": "theorem exists_collar_compression\n    (V : TopologicalSpace.Opens Euclidean4) (hV : attaching ⊆ V) :\n    ∃ e : Euclidean4 ≃ₜ Euclidean4,\n      e '' handleCore = handleCore ∧\n      (∀ x ∈ attaching, e x = x) ∧\n      MapsTo e (expanded : Set Euclidean4) expanded ∧\n      MapsTo e (collar : Set Euclidean4) V\n\n\ntheorem exists_straightened_front (k : ℕ)\n    (U : TopologicalSpace.Opens Euclidean4)\n    (f : RegularFamily (Cube k) expanded Euclidean4)\n    (g : RegularFamily (Cube k × unitInterval) U Euclidean4)\n    (hfg : AgreeNear attaching f.eval (g.along (front k))) :\n    ∃ e : Euclidean4 ≃ₜ Euclidean4,\n      e '' handleCore = handleCore ∧\n      (∀ x ∈ attaching, e x = x) ∧\n      ∃ hE : MapsTo e expanded expanded,\n      ∃ hU : MapsTo e collar U,\n      ∀ (p : Cube k) (x : collar),\n        (pullOpen e expanded expanded hE f).eval\n          (p,⟨x.val,collar_subset_expanded x.property⟩) =\n        (pullOpen e collar U hU g).eval ((p,0),x)\n\n\ntheorem restore_handle_extension (k : ℕ)\n    (U : TopologicalSpace.Opens Euclidean4)\n    (f : RegularFamily (Cube k) expanded Euclidean4)\n    (g : RegularFamily (Cube k × unitInterval) U Euclidean4)\n    (e : Euclidean4 ≃ₜ Euclidean4)\n    (hcore : e '' handleCore = handleCore)\n    (hfix : ∀ x ∈ attaching, e x = x)\n    (hE : MapsTo e expanded expanded) (hU : MapsTo e collar U)\n    (N : TopologicalSpace.Opens Euclidean4)\n    (hcoreN : handleCore ⊆ N) (hNE : N ≤ expanded)\n    (F : RegularFamily (Cube k × unitInterval) N Euclidean4)\n    (hfront : ∀ (p : Cube k) (x : N), F.eval ((p,0),x) =\n      (pullOpen e expanded expanded hE f).eval (p,⟨x.val,hNE x.property⟩))\n    (hgerm : AgreeNear attaching F.eval (pullOpen e collar U hU g).eval) :\n    ∃ (V : TopologicalSpace.Opens Euclidean4) (_ : handleCore ⊆ V)\n      (hVE : V ≤ expanded) (H : RegularFamily (Cube k × unitInterval) V Euclidean4),\n      (∀ (p : Cube k) (x : V), H.eval ((p,0),x) =\n        f.eval (p,⟨x.val,hVE x.property⟩)) ∧ AgreeNear attaching H.eval g.eval\n",
+      "mathematical_source": "Lashof Aarhus 1970 printed pp.312–315, source-coordinate germ-to-collar reduction; explicit producer implementation, not full Theorem B or S2",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_codex/collar_germ_compression/",
+        "research/git_codex/cubical_germ_bridge_review/",
+        "coord/tasks/CX-101-SPATIAL.md",
+        "coord/milestones/CX-101-SPATIAL/",
+        "coord/milestones/CX-101-SOURCE-TRANSPORT/"
+      ],
+      "sources": [
+        "research/git_codex/collar_germ_compression/SourceOpenTransport.lean",
+        "research/git_codex/collar_germ_compression/CollarGermCompression.lean",
+        "research/git_codex/collar_germ_compression/CollarGermTransport.lean",
+        "coord/milestones/CX-101-SOURCE-TRANSPORT/20261018T035239Z/SourceTransportAudit.lean",
+        "coord/milestones/CX-101-SPATIAL/20261018T035556Z/SpatialCompressionAudit.lean"
+      ],
+      "next_step": "Opposite Claude semantic review of exact original-germ producer and restoration; author fresh3/all55 only. Canonical inputs inherited, not whole-library re-certified.",
+      "author_check": {
+        "all_owned": 55,
+        "status": "PASS_PENDING_PEER",
+        "receipt": "coord/milestones/CX-101-SPATIAL/20261018T035556Z/verification.json"
+      },
+      "milestone_level": "L1",
+      "attempts": {},
+      "history": []
     }
   },
   "jobs": {},
@@ -30027,7 +30169,7 @@
     },
     "claude": {
       "status": "PAUSED",
-      "reason": "subscription_login_not_confirmed",
+      "reason": "Subscription login detected (Max), but actual fable/max request returned first-party HTTP403; model access unverified",
       "capability": {
         "available": false,
         "auth_method": "unknown",
@@ -30035,7 +30177,7 @@
         "model_probe_required": true,
         "reason": "subscription_login_not_confirmed"
       },
-      "checked_at": "2026-10-18T03:31:40.194201+00:00"
+      "checked_at": "2026-10-18T04:18:57.952955+00:00"
     }
   },
   "events": [
@@ -30154,6 +30296,35 @@
       "at": "2026-10-18T04:17:51.951067+00:00",
       "kind": "task_acceptance_migrated",
       "task": "CL-001"
+    },
+    {
+      "at": "2026-10-18T04:18:57.939570+00:00",
+      "kind": "git_intake",
+      "receipt": "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379",
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task": "CL-002",
+      "reason": null
+    },
+    {
+      "at": "2026-10-18T04:18:57.952944+00:00",
+      "kind": "task_registered",
+      "task": "CX-101-SPATIAL"
+    },
+    {
+      "at": "2026-10-18T04:18:57.953524+00:00",
+      "kind": "human_escalation",
+      "id": "2960912bbd95c6df",
+      "category": "E",
+      "subject": "Claude fable CLI request rejected (HTTP403)",
+      "detail": "The subscription-only probe detects Max login, but the real fable/max request returns 403 Request not allowed, zero generated tokens. Worker paused. No account switch, API billing fallback, GUI or permission change. The account holder/Claude must resolve supported CLI entitlement before this worker can run.",
+      "status": "OPEN"
+    },
+    {
+      "at": "2026-10-18T04:18:59.150970+00:00",
+      "kind": "claude_capability_probe_rejected",
+      "http_status": 403,
+      "proof_calls": 0
     }
   ],
   "milestones": [
@@ -30187,6 +30358,15 @@
       "subject": "Claude subscription CLI is not authenticated",
       "detail": "The CLI is installed but subscription authentication is absent after API credentials/provider overrides are removed. Fable access and version are unverified. CLI worker remains paused; Desktop pull protocol is ready but no routine has been activated. No paid API, account switch, GUI control or permission changes are used.",
       "at": "2026-10-18T03:32:28.110585+00:00",
+      "status": "SUPERSEDED",
+      "resolution": "Subscription login is now detected; actual model request still fails HTTP403. See new E report."
+    },
+    {
+      "id": "2960912bbd95c6df",
+      "category": "E",
+      "subject": "Claude fable CLI request rejected (HTTP403)",
+      "detail": "The subscription-only probe detects Max login, but the real fable/max request returns 403 Request not allowed, zero generated tokens. Worker paused. No account switch, API billing fallback, GUI or permission change. The account holder/Claude must resolve supported CLI entitlement before this worker can run.",
+      "at": "2026-10-18T04:18:57.953524+00:00",
       "status": "OPEN"
     }
   ],
@@ -30196,5 +30376,48 @@
       "codex": 1
     }
   },
-  "updated_at": "2026-10-18T04:17:51.951724+00:00"
+  "updated_at": "2026-10-18T04:18:59.151004+00:00",
+  "intake_receipts": {
+    "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
+      "at": "2026-10-18T04:18:57.939562+00:00",
+      "transport": "administrative_forward",
+      "contract_sha256": "b2591699f2ba1d95d6ab223d13759243115e1d723d70f4b6537cc3e5a5ed6579",
+      "source_sha256": {
+        "research/git_claude/pair_recognition/PairRecognition.lean": "549c9471cbbbd9949328162c74545642cf7941ee663eabf878c5c91937e0bb9b",
+        "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean": "034f68bf78dc6e3e78e0df5bc79cd0fcebe9ff10da4c6d74b356400e4e0ee6be"
+      },
+      "source_blobs": {
+        "research/git_claude/pair_recognition/PairRecognition.lean": "c300a258705ba108e9544d3671ce88462f96228e",
+        "coord/milestones/CL-002/20261018T033350Z/AllOwned.lean": "0b332067ae025d917e67f6eaacffd0e58f27b36b"
+      },
+      "submission_kind": "proof_submission",
+      "proposal_only": false,
+      "ref": "refs/heads/agent/claude",
+      "tip": "2859900bf5d4b387d04a714fff90378dccb310d5",
+      "receipt_key": "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379",
+      "forwarding": {
+        "forwarded_by": "codex",
+        "author": "claude",
+        "reason": "Explicit one-time migration of Claude's existing committed CL-002 proof and later handoff; not inferred completion",
+        "envelope_sha": "adc2e83c5a6b95336c2d9be5a54033be39362264",
+        "evidence": {
+          "contract": {
+            "path": "coord/tasks/CL-002.md",
+            "blob": "4a9b2c0092e3b3ba302bb317425d46fda7710a54",
+            "sha256": "2867f335eb0daa1ba18a47264180af4fa08b677ed26465cafdde8c0ba1295ce1"
+          },
+          "handoff": {
+            "path": "coord/handoffs/CL-002-pair-recognition.md",
+            "blob": "5387d14fd52107f00896f34c518d7f264ea07be8",
+            "sha256": "cd1c7c9fa9b02b2b1f419168f1ecb41c90b684b9f8a465f2203854df7628184c"
+          }
+        }
+      },
+      "status": "SUBMITTED",
+      "owner": "claude",
+      "task_id": "CL-002",
+      "candidate_sha": "00a3f838c80b667a492080a0bf77524dfea34693",
+      "base_sha": "f7fad6861005a003f7202ffd34183ef59eecc718"
+    }
+  }
 }
