@@ -4,14 +4,21 @@ import RelativeBing
 /-!
 # Relative version of "countable-null + Lemma 7.1 ⇒ shrinkable"
 
-Freedman 1982, §8, p. 427 (proof of Lemma 8.1): the shrinking homeomorphisms of a countable-null
-decomposition "can be chosen to be the identity on `d` and near `∂d`", and then the Addendum to
-Theorem 7.1 gives approximations agreeing with the quotient map on `d`. This file adds the fixed set
-`A` to `NullShrinking`: if every fibre is locally shrinkable by homeomorphisms fixing `A`
-(`FibreLocallyShrinkableRel`), the decomposition is relatively shrinkable (`ShrinkableRel`), hence
-(`RelativeBing`) approximable by homeomorphisms agreeing with the quotient map on `A`. The finite
-induction of `NullShrinking` is repeated with the explicit composite `k.trans h`, which fixes `A`
-when both factors do.
+Relative companion of `NullShrinking` (Freedman 1982, p. 418: a countable null collection of
+star-like-equivalent elements is shrinkable). This file adds a fixed set `A`: if every fibre is locally
+shrinkable by homeomorphisms fixing `A` (`FibreLocallyShrinkableRel`), the decomposition is relatively
+shrinkable (`ShrinkableRel`), hence (`RelativeBing`) approximable by homeomorphisms agreeing with the
+quotient map on `A`. The finite induction of `NullShrinking` is repeated with the explicit composite
+`k.trans h`, which fixes `A` when both factors do.
+
+Attribution (corrected after Codex's specification review of CL-003-RELNULL, 2026-10-18): the
+hypothesis `hnull` allows only countably many nondegenerate fibres (their values are the countable
+union of the finite sets `LargeFiberValues π (1/(n+1))`), so this theorem does **not** cover Lemma 8.1
+(p. 427), whose subdecomposition `S` consists of Cantor-many generalized Whitehead continua meeting
+`d` (p. 425). Lemma 8.1 is routed through `nearHomeomorphismRel_of_definingSequence`
+(`DefiningSequence.lean`), with `A` the disk `d` together with a closed neighbourhood of `∂d`. The
+present theorem is kept as the relative form of the merged CL-003-NULL theorem; no step of Freedman's
+text is currently registered as depending on it.
 -/
 
 noncomputable section
