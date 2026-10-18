@@ -8,7 +8,8 @@
       "reasoning_effort": "max",
       "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex",
       "branch": "auto/codex",
-      "daily_calls": 48
+      "daily_calls": 48,
+      "probe_timeout_seconds": 20
     },
     "claude": {
       "executable": "/Users/zeng/.npm-global/bin/claude",
@@ -29,7 +30,7 @@
       "daily_calls": 3
     }
   },
-  "max_concurrency": 2,
+  "max_concurrency": 4,
   "worker_timeout_seconds": 1200,
   "validation_timeout_seconds": 900,
   "max_attempts": 2,
@@ -41,5 +42,17 @@
   "no_api_billing": true,
   "no_public_push": true,
   "poll_seconds": 60,
-  "desktop_auto_claims_enabled": false
+  "desktop_auto_claims_enabled": false,
+  "codex_slots": [
+    {
+      "id": "codex-2",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex-2",
+      "branch": "auto/codex-2"
+    },
+    {
+      "id": "codex-3",
+      "worktree": "/Users/zeng/Lean4D-worktrees/auto-codex-3",
+      "branch": "auto/codex-3"
+    }
+  ]
 }
