@@ -1,4 +1,5 @@
 import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.Compactness.Compact
 import DS003CorridorsReview
 import CountableRadialSelection
 import BoundedFinitePointMove
@@ -517,5 +518,29 @@ theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injec
     have h2 : H (q j) = h j (q j) := hHsupp j (q j) hqmemj
     rw [h1, h2, hhq i, hhq j]
     exact hbdisj i j hij
+/-- A locally finite family of sets meets a compact set in only finitely many members. -/
+theorem finite_of_locallyFinite_of_isCompact {X : Type*} [TopologicalSpace X] {f : ι → Set X}
+    (hLF : LocallyFinite f) {K : Set X} (hK : IsCompact K) :
+    {i | (f i ∩ K).Nonempty}.Finite := by
+  classical
+  -- each point of `K` has an open neighbourhood meeting only finitely many members
+  have hx : ∀ x : K, ∃ O : Set X, IsOpen O ∧ (x : X) ∈ O ∧ {i | (f i ∩ O).Nonempty}.Finite := by
+    intro x
+    obtain ⟨O, hO, hfin⟩ := hLF (x : X)
+    obtain ⟨O', hsub, hO', hxO'⟩ := mem_nhds_iff.mp hO
+    exact ⟨O', hO', hxO', hfin.subset (fun i hi => by
+      obtain ⟨z, hzf, hzO⟩ := hi
+      exact ⟨z, hzf, hsub hzO⟩)⟩
+  choose O hOopen hxO hfin using hx
+  -- a finite subcover of the compact set
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun x : K => O x)
+    (fun x => hOopen x) (fun x hxK => Set.mem_iUnion.mpr ⟨⟨x, hxK⟩, hxO ⟨x, hxK⟩⟩)
+  -- any member meeting `K` meets one of the finitely many neighbourhoods
+  refine (t.finite_toSet.biUnion fun x _ => hfin x).subset ?_
+  rintro i ⟨z, hzf, hzK⟩
+  have hzcover : z ∈ ⋃ x ∈ t, O x := ht hzK
+  obtain ⟨x, hxt, hzx⟩ := Set.mem_iUnion₂.mp hzcover
+  exact Set.mem_iUnion₂.mpr ⟨x, hxt, ⟨z, hzf, hzx⟩⟩
 
 end DSTubeModel
+

@@ -134,3 +134,20 @@ Recipe for the next attempt: `by_cases hcl : x ∈ closure (Sᶜ)` around the `S
 
 Compiled state re-verified at 23 declarations (receipt `DS-012-STEP6C-REG/20261018T173118Z`); no
 `sorry` committed.
+
+### Fourth conclusion: status (round 76)
+
+`finite_of_locallyFinite_of_isCompact` compiles: a locally finite family meets a compact set in only
+finitely many members (finite subcover of the compact set by the finiteness neighbourhoods of the
+local finiteness).  Receipt `DS-012-STEP7-REG/20261018T173929Z`, 26 declarations.
+
+The fourth conclusion of the target (`{i | ε ≤ ‖H (q i)‖}` finite) needs the punctured annulus
+`{x : P0 | ‖x‖ ≤ bound ∧ ε ≤ ‖x‖}` to be compact **inside `P0`** and the singleton family of the
+images to be locally finite there.  Both are routine in content, but the direct
+`Subtype.isCompact_iff` route (image of the subtype set under `Subtype.val`, then the closed subset of
+`closedBall 0 bound`) hit **deterministic heartbeat timeouts** (8M) in the elaboration of the image
+equality and the compactness rewrite.  The next attempt should avoid the heavy unification:
+either prove compactness in `P0` via a shortest explicit `IsCompact.elim_finite_subcover` argument
+(the annulus is covered by finitely many pieces of a locally finite closed cover), or transfer the
+local finiteness to `E4` first (`LocallyFinite` of the closed supports as `E4`-sets, which is the
+needed input and is definitional through the subtype inclusion).
