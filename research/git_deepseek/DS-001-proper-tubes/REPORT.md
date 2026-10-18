@@ -577,7 +577,7 @@ the ambient coercion of `A` is open. This is the tool that turns “open in `T` 
 `coord/milestones/DS-001-PROPER-TUBES/20261018T102104Z/` (88 owned declarations, same axiom
 result).
 
-**Chart-level geometric output and its bridge (commit `PLACEHOLDER28`).**  `FlatChartFamily M k ι` is
+**Chart-level geometric output and its bridge (commit `6128717f`).**  `FlatChartFamily M k ι` is
 the thin structure a p. 308 producer supplies: per tube an open chart domain, a chart onto the
 half-space, a closed tube that is the half-space preimage, plus family disjointness and local
 finiteness of the chart domains (no discs, no matching data). `FlatChartFamily.toChartFamilyData`

@@ -74,17 +74,21 @@ multi-tube family with pairwise disjointness.
 
 ## Suggested decomposition (bounded subtasks)
 
-1. `LocallyFlatRayFamily` structure: rays + tubes + charts + the chart property (a thin
-   interface, no geometry).
-2. Bridge: `LocallyFlatRayFamily → ChartFamilyData` using `TubeChart.ofChart` and the compiled
-   `halfspaceCoordinateOfChart` (bookkeeping only; the interior/collar are automatic).
+1. ~~`LocallyFlatRayFamily` structure: rays + tubes + charts + the chart property (a thin
+   interface, no geometry).~~ **DONE** as `FlatChartFamily` (commit `6128717f`).
+2. ~~Bridge: `LocallyFlatRayFamily → ChartFamilyData` using `TubeChart.ofChart` and the
+   compiled `halfspaceCoordinateOfChart` (bookkeeping only; the interior/collar are
+   automatic).~~ **DONE** as `FlatChartFamily.toChartFamilyData` (commit `6128717f`).
 3. Geometry A: from the CX109 proper rays, produce the embedded locally flat disjoint rays
    (general position; research-level).
 4. Geometry B: the product charts around the rays (locally flat tubular neighbourhood;
    research-level).
 5. Assembly: 3 + 4 into (1), then (2), then `TubeChartProducer.toGlobalIsotopy`.
 
-Steps 1–2 are formal and can be done immediately; steps 3–4 are the research-level core.
+Steps 1–2 are now **done** (commit `6128717f`): the thin output structure is
+`FlatChartFamily M 3 ι` and the bridge is `FlatChartFamily.toChartFamilyData`, with the
+end-to-end `FlatChartFamily.toGlobalIsotopy`. The remaining work is exactly steps 3–4
+(general position and locally flat product charts), i.e. inhabiting `FlatChartFamily M 3 ι`.
 
 ## Constraints
 

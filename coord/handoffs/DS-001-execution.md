@@ -1730,3 +1730,22 @@ geometric steps and is not a proof result; it is for the integration to register
 
 `GAP.md` now points to the proposal. No new Lean this round; the DS-001 mathematical state is
 unchanged (484 owned declarations at proof HEAD `61975b68`).
+
+## 66. Addendum 60 (round 60): chart-level geometric output and bridge (proposal steps 1–2)
+
+Commit **`6128717f`** executes the formal part of the producer proposal:
+
+* `FlatChartFamily M k ι`: per tube an open chart domain `U`, a chart
+  `φ : ↥(U) ≃ₜ ℝ × ℝ^k`, a closed tube `T ⊆ U` that is the half-space preimage, plus family
+  disjointness and local finiteness of the chart domains. No discs and no matching data are
+  stored.
+* `FlatChartFamily.toChartFamilyData`: builds the consumer contract; the disc is the
+  coordinate preimage of `modelDisc`, and `hdisc` follows from the surjectivity of the
+  coordinate on the half-space (`Homeomorph.apply_symm_apply`).
+* `FlatChartFamily.toGlobalIsotopy`: the end-to-end p. 309 isotopy.
+
+The remaining obligation is exactly the research-level geometry (proposal steps 3–4): inhabit
+`FlatChartFamily M 3 ι` from the CX109 proper rays via general position and locally flat
+product charts. Records updated to proof HEAD `6128717f` (source SHA256
+`71793edb41dc5736a65473a9de8e0717b36f3d82cc90e36bcdbe235a91835ef1`, **514** owned
+declarations, receipt `coord/milestones/DS-001-PROPER-TUBES/20261018T113535Z/`).

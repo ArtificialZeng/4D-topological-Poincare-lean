@@ -29,9 +29,9 @@ Two independent nonauthor reviews exist, both by Codex, and both are bounded:
 ## What this request covers
 
 The **remaining, still unreviewed** proof commits after `3f3d9628`, up to proof HEAD
-`61975b68` (`TubeAssembly.lean` SHA256
-`da056031160ee96da120e9a387bfdc633940d18b49fec1c1f4e073f3459e201d`), **484 owned
-declarations** total (the 143 reviewed plus 341 added). The added proof commits are:
+`6128717f` (`TubeAssembly.lean` SHA256
+`71793edb41dc5736a65473a9de8e0717b36f3d82cc90e36bcdbe235a91835ef1`), **514 owned
+declarations** total (the 143 reviewed plus 371 added). The added proof commits are:
 
 | commit | content |
 |---|---|
@@ -61,6 +61,7 @@ declarations** total (the 143 reviewed plus 341 added). The added proof commits 
 | `3ee7c401` | `ChartFamilyData` weakened to locally finite chart domains; `toProducer` derives tube local finiteness |
 | `1c66f1c0` | `bumpP` cell formulas and one-sided bound, `bumpF_lt`/`bumpF_strictMono` (bump push strict monotonicity; surjectivity still open) |
 | `61975b68` | `bumpF_surjective`, `bumpF_bijective`, `bumpPush_bijective`, `bumpPush_mem_halfSpace_iff`, `bumpFHomeomorph`, `bumpPushHomeomorph`, `bumpPushHalfSpaceHomeomorph` (model push as a homeomorphism; per-tube/global upgrade still open) |
+| `6128717f` | `FlatChartFamily`, `FlatChartFamily.toChartFamilyData`, `FlatChartFamily.toGlobalIsotopy` (chart-level geometric output and its bridge; formal part of the producer proposal) |
 
 (`1ba7cde8` added `locallyFinite_of_subset`, which was removed again in `70761f00` as a
 duplicate of Mathlib's `LocallyFinite.subset`; the current source does not contain it.)
@@ -120,8 +121,8 @@ python3 tools/lean_check.py --task DS-001-PROPER-TUBES \
   research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean
 ```
 
-Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T113207Z/`
-(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 484 owned
+Latest fresh receipt: `coord/milestones/DS-001-PROPER-TUBES/20261018T113535Z/`
+(`verification.json`, `declarations.txt`, `AllOwned.lean`, `TubeAssembly.txt`; 514 owned
 declarations). Earlier receipts are listed per round in `coord/handoffs/DS-001-execution.md`.
 
 ## Status vocabulary
