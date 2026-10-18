@@ -59,6 +59,13 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(json.loads((self.out/'result.json').read_text())['classification'],
                              'local_probe_error')
             run.assert_not_called()
+    def test_disk_deadline_cannot_extend_persistent_lease(self):
+        self.job['deadline']=time.time()-1;self.write()
+        changed={**self.job,'deadline':time.time()+1000}
+        (self.out/'job.json').write_text(json.dumps(changed))
+        with patch.object(workers,'capability_probe') as cap:
+            with self.assertRaises(ValueError):core.run_job(self.e,'J')
+            cap.assert_not_called()
     def test_runner_pid_publication_does_not_invalidate_live_lease(self):
         log=self.out/'stdout.log';log.write_text('{"outcome":"BLOCKED","reason":"fixture"}')
         def publish_pid(*_):
