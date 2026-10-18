@@ -260,3 +260,10 @@ before rewriting, because the chart's application is under the preimage).
 
 Next in the assembly: the one-step extension `extend_one` using the slide (`exists_slide`), its
 transplant (`exists_transplant`) and the two charts' agreement on the overlap.
+
+## Transplant generalized (round 48)
+
+`exists_transplant` is now stated for an **arbitrary chart domain** `X` (`[TopologicalSpace X]
+[Nonempty X]`) instead of `E4`, so it applies to the `Model = ℝ × E3`-valued ray charts.  Receipt
+`DS-011-TRANSPLANT-GEN/20261018T170025Z` (3 declarations, standard three axioms).  The proof only
+used the topology of the domain and the chart's inverse API, so nothing else needed generalizing.

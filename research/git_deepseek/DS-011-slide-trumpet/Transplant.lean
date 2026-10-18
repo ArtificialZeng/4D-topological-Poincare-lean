@@ -22,18 +22,19 @@ abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 
-variable {M : Type*} [TopologicalSpace M] [T2Space M] {u : E4 → M}
+variable {X : Type*} [TopologicalSpace X] [Nonempty X] {M : Type*} [TopologicalSpace M] [T2Space M]
+  {u : X → M}
 
 /-- The transplant of a model homeomorphism supported in a compact set through an open embedding. -/
-theorem exists_transplant (hu : Topology.IsOpenEmbedding u) (h : E4 ≃ₜ E4)
-    {K : Set E4} (hK : IsCompact K) (hsupp : ∀ z, z ∉ K → h z = z) :
-    ∃ H : M ≃ₜ M, (∀ z : E4, H (u z) = u (h z)) ∧ ∀ y : M, y ∉ u '' K → H y = y := by
+theorem exists_transplant (hu : Topology.IsOpenEmbedding u) (h : X ≃ₜ X)
+    {K : Set X} (hK : IsCompact K) (hsupp : ∀ z, z ∉ K → h z = z) :
+    ∃ H : M ≃ₜ M, (∀ z : X, H (u z) = u (h z)) ∧ ∀ y : M, y ∉ u '' K → H y = y := by
   classical
   -- the inverse chart
-  let χ : M → E4 := fun y => (hu.toOpenPartialHomeomorph).symm y
+  let χ : M → X := fun y => (hu.toOpenPartialHomeomorph).symm y
   have he_target : (hu.toOpenPartialHomeomorph).target = range u :=
     Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target u hu
-  have he_apply : ∀ z : E4, (hu.toOpenPartialHomeomorph) z = u z := fun z =>
+  have he_apply : ∀ z : X, (hu.toOpenPartialHomeomorph) z = u z := fun z =>
     congrFun (Topology.IsOpenEmbedding.toOpenPartialHomeomorph_apply u hu) z
   have hχ_u : ∀ y ∈ range u, u (χ y) = y := by
     intro y hy
@@ -41,7 +42,7 @@ theorem exists_transplant (hu : Topology.IsOpenEmbedding u) (h : E4 ≃ₜ E4)
     have h := (hu.toOpenPartialHomeomorph).right_inv hy'
     calc u (χ y) = (hu.toOpenPartialHomeomorph) (χ y) := (he_apply (χ y)).symm
       _ = y := h
-  have hu_χ : ∀ z : E4, χ (u z) = z := by
+  have hu_χ : ∀ z : X, χ (u z) = z := by
     intro z
     have hsrc : (hu.toOpenPartialHomeomorph).source = univ :=
       Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source u hu
