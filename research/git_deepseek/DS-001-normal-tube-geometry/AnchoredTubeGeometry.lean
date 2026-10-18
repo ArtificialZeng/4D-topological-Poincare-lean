@@ -1009,6 +1009,54 @@ example : ∃ F : Bool → ℝ,
   · have h := hFB true (by simp)
     simpa [g] using h
 
+/-- **Compact escape** (GPT-6's condition): the half-restriction's preimages of compact sets
+are bounded in the model (with the `N + 2` margin of the shell construction). -/
+def CompactEscape {M : Type*} [TopologicalSpace M] {k : ℕ}
+    (F : ℝ × EuclideanSpace ℝ (Fin k) → M) : Prop :=
+  ∀ C : Set M, IsCompact C → ∃ N : ℕ, ∀ x : ↥(HalfSpace k),
+    F x.1 ∈ C → x.1 ∈ Metric.closedBall (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2)
+
+/-- **Compact escape gives properness.**  A continuous ambient map whose half-restriction
+escapes every compact set is proper when the target is Hausdorff and compactly coherent
+(automatic for locally compact Hausdorff spaces, in particular manifolds).  This is the
+alternative to assuming `IsProperMap` directly in the producer contract. -/
+theorem isProperMap_of_compactEscape
+    {M : Type*} [TopologicalSpace M] [T2Space M] [CompactlyCoherentSpace M] {k : ℕ}
+    (F : ℝ × EuclideanSpace ℝ (Fin k) → M) (hF : Continuous F)
+    (hesc : CompactEscape F) :
+    IsProperMap (fun x : ↥(HalfSpace k) => F x.1) := by
+  rw [isProperMap_iff_isCompact_preimage]
+  have hcont : Continuous fun x : ↥(HalfSpace k) => F x.1 := hF.comp continuous_subtype_val
+  refine ⟨hcont, ?_⟩
+  intro C hC
+  obtain ⟨N, hN⟩ := hesc C hC
+  have hclosed : IsClosed ((fun x : ↥(HalfSpace k) => F x.1) ⁻¹' C) :=
+    hC.isClosed.preimage hcont
+  have hsub : (fun x : ↥(HalfSpace k) => F x.1) ⁻¹' C ⊆
+      Subtype.val ⁻¹' Metric.closedBall (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2) :=
+    fun x hx => hN x hx
+  have hcompact : IsCompact (Subtype.val ⁻¹' Metric.closedBall
+      (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2) : Set ↥(HalfSpace k)) := by
+    have hclosedBall : IsCompact (Metric.closedBall
+        (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2)) := isCompact_closedBall _ _
+    have hHalf : IsClosed (HalfSpace k) := isClosed_le continuous_const continuous_fst
+    have hS : IsCompact ((Metric.closedBall (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2))
+        ∩ HalfSpace k) := hclosedBall.inter_right hHalf
+    have himg : ((fun x : ↥((Metric.closedBall (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2))
+        ∩ HalfSpace k) => (⟨x.1, x.2.2⟩ : ↥(HalfSpace k))) '' univ) =
+        Subtype.val ⁻¹' Metric.closedBall (0 : ℝ × EuclideanSpace ℝ (Fin k)) (N + 2) := by
+      ext x
+      constructor
+      · rintro ⟨y, -, rfl⟩
+        exact y.2.1
+      · intro hx
+        exact ⟨⟨x.1, ⟨hx, x.2⟩⟩, trivial, rfl⟩
+    rw [← himg]
+    haveI := isCompact_iff_compactSpace.mp hS
+    exact isCompact_univ.image
+      (Continuous.subtype_mk continuous_subtype_val (fun x => x.2.2))
+  exact hcompact.of_isClosed_subset hclosed hsub
+
 end AnchoredFlatChartFamily
 
 end LashofTubeAssembly

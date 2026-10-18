@@ -84,6 +84,13 @@ body; the anchoring constrains the discs, it does not change the consumer.
   `FlatChartFamily`.  So the disjointness/local-finiteness fields of the tube data are no
   longer a gap; the remaining geometric input is the tube **charts**.
 
+**Compact escape ⇒ properness compiled.**  `CompactEscape F` (the half-restriction's
+preimages of compact sets are bounded in the model) plus continuity gives
+`IsProperMap (fun x : ↥H => F x.1)` when the target is Hausdorff and compactly coherent
+(automatic for locally compact Hausdorff spaces, in particular manifolds).  This is the
+alternative to assuming `IsProperMap` directly in the producer contract (GPT-6's Q4), so the
+geometric producer may supply either form.
+
 **Non-vacuity check.**  The compact pasting interface is exercised on a non-vacuous instance
 (two disjoint one-point closed pieces covering a two-point compact space, with genuine
 continuous injective pieces into `ℝ`), so `relativeFramedTubeExtension` is not a vacuous
