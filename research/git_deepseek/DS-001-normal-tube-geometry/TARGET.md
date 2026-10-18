@@ -91,6 +91,16 @@ normal tubes of (1) — i.e., a **controlled finite chart/tube extension and cou
 compatible assembly**, with the ambient coordinates agreeing on overlaps and the whole tube
 closed in the original `M`, without adding a global smooth/PL atlas.
 
+**Reuse credit.**  The general closed-cover gluing is **not reproved**: as Codex's reuse note
+(`coord/handoffs/DS-001-reuse-existing-closed-cover-gluing.md`) records, the repository already
+has `Homeomorph.liftClosedCover`
+(`stable435/differential-geometry/DifferentialGeometry/Topology/ClosedCover.lean`), with
+forward and inverse compatibility on the overlaps.  `homeomorph_of_locallyFinite_cover_glue`
+below is a **derivation** of the exact-overlap form from it: the forward compatibility is the
+pairwise agreement, and the inverse compatibility is derived from the exact-overlap condition
+(`φ i '' (T i ∩ T j) = R i ∩ R j`).  The two-piece statement is kept as the consumer-facing
+specialization used by `exists_homeomorph_of_cap_cover`.
+
 The **assembly tool is now compiled**: `homeomorph_of_locallyFinite_cover_glue` — for a
 **locally finite closed cover** `T : ι → Set X` with charts `φ i : T i ≃ₜ R i` onto a locally
 finite closed cover `R : ι → Set Y`, agreeing pairwise on the intersections and mapping each
