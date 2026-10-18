@@ -1,12 +1,19 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T05:14:23.501132+00:00
+Updated: 2026-10-18T05:15:32.289783+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | AVAILABLE | Local help timeout recovered; ChatGPT login rechecked; recent successful exact-SHA model review retained |
 | claude | AVAILABLE | Authenticated model probe passed |
+
+| Execution slot | Engineer | Worktree | Active task |
+|---|---|---|---|
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003 |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
+| codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
 
 | Task | Owner | State | Next step |
 |---|---|---|---|
