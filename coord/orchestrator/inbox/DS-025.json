@@ -1,0 +1,50 @@
+{
+ "schema": "proof_submission",
+ "version": 1,
+ "task_id": "DS-025",
+ "owner": "deepseek",
+ "candidate_sha": "4f9d8b271b344978308597164401dd83943b6f0f",
+ "base_sha": "b5eec7249081e487de4133882a63f8ce56ef7b80",
+ "contract": {
+  "theorem_statement": "topCellShell (E) [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E] : LashofTopCellShellContract.TopCellShellContract E (the exact DS-025 obligation s2.actual-top-cell.supported-shell-to-trace-neighborhood), plus the two regular-family consumer lemmas (precomposition preserves IsLocalHomeomorph; unchanged on the produced trace neighbourhood).",
+  "mathematical_source": "coord/tasks/DS-025-TOP-CELL-SHELL.md (integration 4dc9143e), contract fb48d515 / integrated 07955103",
+  "dependencies": [
+   "LashofNormChartBridge.exists_round_protected_expanded_chart",
+   "DifferentialGeometry.Topology.ClosedBall.RadialCompression",
+   "exists_homeomorph_extension_of_compact_moved_closure",
+   "Mathlib.Topology.IsLocalHomeomorph"
+  ],
+  "allowed_paths": [
+   "research/git_deepseek/DS-025-top-cell-shell/",
+   "coord/handoffs/DS-025-*",
+   "coord/milestones/DS-025-*"
+  ],
+  "sources": [
+   {
+    "path": "research/git_deepseek/DS-025-top-cell-shell/TopCellShell.lean",
+    "sha256": "e94bf94efc039f0d747f05adbb32279d3fc6eaf856c721d411276b530fb43148"
+   },
+   {
+    "path": "research/git_deepseek/DS-025-top-cell-shell/ShellConsumer.lean",
+    "sha256": "50f9cea830c1c042aa9f90ddf849435f30c43792491da41a5e965fb86b879381"
+   },
+   {
+    "path": "research/git_deepseek/DS-025-top-cell-shell/ShellTrace.lean",
+    "sha256": "823149007fa35c698c9d1499b53f6a549db85bef14435fcd9000ae6b2101afe2"
+   }
+  ],
+  "environment": "coord/handoffs/DS-025-contract-environment.json (mainline stable435 build + norm-chart bridge objects + the EdwardsKirby namespace overlay + ContractBridge.lean recompiled in that environment)",
+  "evidence": {
+   "receipt": "coord/milestones/DS-025-TOP-CELL-SHELL/20261018T205535Z",
+   "audited_declarations": 54,
+   "terminal_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "sorries": 0,
+   "check": "topCellShell : \u2200 (E) [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E], LashofTopCellShellContract.TopCellShellContract E"
+  },
+  "notes": "The contract is restated verbatim in TopCellShell.lean because the norm-chart bridge and the original Contract.lean import tree both define the DerivedHandlePair namespace; a difflib comparison of the two definitions reports identical. ContractBridge.lean is the unchanged source recompiled in the bridge environment. Independent semantic review remains at the resulting milestone per the task text."
+ }
+}
