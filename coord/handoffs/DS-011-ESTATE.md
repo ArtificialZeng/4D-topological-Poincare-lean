@@ -42,3 +42,22 @@ in `coord/tasks/DS-011-SLIDE-TRUMPET-MODEL.md`.  The interval bookkeeping (`dd <
 `DSTubeModel` namespace, so they must be compiled as separate modules; importing them together would
 need a shared base module (attempted; the auditor compiles files independently, so the duplication
 was kept).
+
+## Registry reconciliation (round 61)
+
+Integration registry (as of round 61): Codex's ray line is active and **handed off** —
+`CX107-PROPER-RAY` (author and nonauthor proofs committed) and `CX109-LF-RAYS` (locally finite rays);
+`DS-001-PROPER-TUBES` (mine, AWAITING_HANDOFF) carries the whole-range proper-ray producer and the
+total-regularity consumer, while the **general tube producer remains open and unclaimed**.
+
+So DS-011's scope is the **tube assembly** (slide + trumpet + transplant + ray charts + ramp), not the
+ray producer: the ray-existence inputs are Codex's CX107/CX109 and my DS-001 producer.  The 161
+declarations above do not duplicate those; they are the model/manifold machinery that turns ray data
+into tube charts.  DS-011 is still a *proposal* in my branch (not registered by integration); no
+duplicate writer on any registered task.
+
+## Full regression (round 61)
+
+All six modules recompiled from a clean state: Slide 22, Trumpet 20, Transplant 3, RayChart 40,
+Ramp 33, Extend 43 — 161 declarations (Extend includes the transplant and the RayChart interface),
+standard three axioms, no `sorry`.
