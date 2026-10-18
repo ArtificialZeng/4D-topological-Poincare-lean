@@ -1,0 +1,65 @@
+# DS-001 engulfing build report: the reuse input is blocked by the pinned Mathlib
+
+Status: `ENVIRONMENT_BLOCKED` (negative result, recorded to prevent wasted effort). No proof is
+claimed or withdrawn by this report.
+
+## What was attempted
+
+Codex's reuse audit (`research/git_codex/ds001_reference_reuse_audit/REUSE_NOTE.md`, commit
+`d99806b8`) located `exists_protected_chart_polyhedron_engulfing`
+(`DifferentialGeometry/Topology/Engulfing/ProtectedPolyhedron.lean:94`) as a producer for the
+relative collar-fixing chart extension.  I computed its **differential-geometry import closure**:
+**66 modules, 62 without oleans** in the pinned differential-geometry cache.  I copied the 66
+sources byte-for-byte into `research/git_deepseek/DS-001-engulfing-build/src/` and tried to
+build them in dependency order with the pinned Lean 4.35.0 and the project environment
+(`build.py`; log `build.log`; per-module failures in `failures.log`).
+
+## Result
+
+* **37 / 66 modules built** (the ones whose imports are all present).
+* **30 / 66 failed**, and the failures are **not** proof errors: every one is a missing
+  **Mathlib** olean, e.g.
+  `Mathlib/Analysis/Convex/Radon.olean`, `Mathlib/Analysis/Convex/Caratheodory.olean`,
+  `Mathlib/Analysis/LocallyConvex/AbsConvex.olean`,
+  `Mathlib/Topology/Semicontinuity/Michael.olean`, and (deeper) e.g.
+  `Mathlib/Analysis/Convex/TotallyBounded.olean`.
+
+## Root cause
+
+The project's pinned Mathlib is a **deliberately incomplete shared build**:
+the environment carries
+`…/stable435/formal/.lake/packages/.mathlib-shared-incomplete/.lake/build/lib/lean`
+(which is effectively empty for large parts of the tree) **plus** the package's own partial
+build (`…/mathlib/.lake/build/lib/lean`, partial: e.g. `Mathlib/Analysis/Convex/` has 354
+entries but no `TotallyBounded.olean`).  The engulfing chain needs Mathlib modules outside these
+caches, so building it would require building the missing parts of Mathlib itself — a
+project-level environment task, not a proof task, and not something this worktree can do
+without replacing the pinned caches.
+
+## Consequence
+
+`exists_protected_chart_polyhedron_engulfing` **cannot be imported** in the pinned environment
+as it stands: the engulfing source subtree is available, but neither its own 62 missing modules
+nor the required Mathlib modules are built.  The relative-extension route via engulfing is
+therefore **environment-blocked** (not merely expensive).  This supersedes the earlier "large
+dedicated build task" note with the precise root cause: the pinned Mathlib is incomplete.
+
+## What remains valid
+
+* The consumer-side corollary is already compiled against the *interface*, independent of the
+  engulfing module: `protected_chart_extension` / `protected_chart_extension_image` (proof
+  commit `274cb7ad`, 265-declaration receipt `20261018T124550Z`, now part of the 326-declaration
+  scope).  If the engulfing input ever becomes importable, the corollary composes with it
+  directly.
+* The build artifacts (`src/`, `objects/` with the 37 built oleans, `build.py`,
+  `build_mathlib.py`, `build.log`, `failures.log`, `build_report.json`) are kept under
+  `research/git_deepseek/DS-001-engulfing-build/` as evidence.  **No file of the read-only
+  reference repository was modified**; the sources were copied, and the pinned caches were read
+  only.
+
+## Recommended next step (for the coordinator)
+
+Either (a) build the missing Mathlib parts once, with provenance, into a new cache and record a
+new pinned environment (a dedicated build task), or (b) pursue the geometric producer without
+the engulfing route.  The DS-001 formal layer does not depend on this: it remains
+author-checked at 326 declarations with the geometric gap isolated as `RayStraighteningExists`.
