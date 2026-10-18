@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T14:11:24.809058+00:00
+Updated: 2026-10-18T14:18:33.643748+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -142,9 +142,9 @@ External reservation CX-POLYGONAL-CORNER-STRAIGHTENING: MERGED — Actual global
 External reservation CX-SUPPORTED-CORNER-SHEAR: MERGED — Scoped L1 f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea; independent fresh2/all72 and actual integration fresh1/all53 passed. Native opposite-engineer and global tube theorem remain separate.
 External reservation CX-CORRIDOR-SUPPORTED-CORNER: MERGED — Scoped actual corridor theorem with internal nonauthor semantic/kernel and fresh integration acceptance; general tubes remain open.
 External reservation ORCH-GIT-BLOB-SNAPSHOT: ACTIVE_TESTED — Independent code/tests PASS; ten exact Claude candidate+union gates actually MERGED; old64 worktrees/evidence unchanged. Finite32 snapshot slots now full; 1GiB cap remains. No model calls used for recovery.
-External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: IN_PROGRESS — DeepSeek e19d591c retains all three outputs and consumes actual compact core. Only uniform Newman input remains, being built by Codex. No unconditional public target accepted.
+External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: MERGED — Actual finite1-spine theorem+concrete H≠id, peerfresh5/all45 and integrationfresh4/all40 accepted; globaltube/Poincareopen.
 External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED — 
-External reservation CX-DS005-EDGE-FIXTURE: INDEPENDENT_REVIEW — New DeepSeek committed complete actual edge before Codex replacement authoring. No duplicate authoring; Codex independently verifies source and all-owned gate.
+External reservation CX-DS005-EDGE-FIXTURE: REVIEW_COMPLETE — AllproofcreditDeepSeek; independentactualedgepeerfresh4/all532PASS, includedinDS005L2.
 External reservation CX-NEWMAN-REFERENCE-BUILD: VERIFIED_REFERENCE_BUILD — 108 verbatim reference sources, true4/1/2 consumers, all2136 strictsafe/std3; source unchanged, referenceauthor credit.
 External reservation DS-006-INTERIOR-TUBE-GROWTH: IN_PROGRESS — Actual positive-coordinate oldcell with range in oldtube. DS visibly acknowledged contract and is implementing, not conditional H wrapper. Initial seed independently Codex-owned.
 External reservation CX-PUNCTURE-RAY-SEED: IN_PROGRESS — Actual F/openembedding/properHalf from original puncture end, using canonical TailInversion; no supplied global r/F/properHalf.
