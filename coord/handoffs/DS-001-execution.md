@@ -3530,3 +3530,11 @@ interior and separated from the other stages' supports, compose to a homeomorphi
 retaining ALL target images in the final interior, with support = the union of the stage supports.
 The composition side of the countable assembly is discharged; the geometric stage production
 (disjoint handles / escaping supports) is the explicit remaining gap.
+
+## 216. Addendum 210 (round 209): countable assembly from a handle structure
+
+`exists_countable_retained_growth_of_handles` (2 owned declarations in the countable file, receipt
+`DS-007-COUNTABLE/20261018T145046Z`, standard three axioms): with each stage supported in its own
+pairwise-disjoint handle and each target in its own handle, the separation hypothesis is derived
+from the handle structure, giving the countable retained-target conclusion.  The geometric handle
+structure is now a sufficient form of the escaping hypothesis.

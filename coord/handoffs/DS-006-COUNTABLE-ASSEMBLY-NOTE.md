@@ -109,3 +109,12 @@ What remains for the *geometric* countable assembly: producing such a stage fami
 tube geometry (disjoint handles / escaping supports).  That is the explicit remaining gap; no
 compact-support conclusion is claimed (the union of infinitely many supports need not have compact
 closure).
+
+## Handle-structure corollary (round 209)
+
+`exists_countable_retained_growth_of_handles` (same file, receipt
+`DS-007-COUNTABLE/20261018T145046Z`, 2 owned declarations total): if each stage is **supported
+inside its own handle** (`support (H n) ⊆ D n`), the handles are pairwise disjoint, and each target
+lies in its own handle (`j n '' K n.space ⊆ D n`), then the separation hypothesis is automatic and
+the countable retained-target conclusion follows.  So the geometric handle structure is a
+sufficient form of the escaping hypothesis.

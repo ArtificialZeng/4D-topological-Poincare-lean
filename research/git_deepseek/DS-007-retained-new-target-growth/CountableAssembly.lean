@@ -84,3 +84,37 @@ theorem exists_countable_retained_growth (r : RegularRayChart M 3)
     exact hfixq.symm.trans hval
 
 end DSInteriorGrowth
+
+namespace DSInteriorGrowth
+
+variable {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+  [ContractibleSpace M]
+
+/-- **Countable assembly from a handle structure**: if each stage is supported inside its own
+handle `D n`, the handles are pairwise disjoint, and each target lies in its own handle, then the
+separation hypothesis of `exists_countable_retained_growth` is automatic. -/
+theorem exists_countable_retained_growth_of_handles (r : RegularRayChart M 3)
+    (C : Set M)
+    (H : ℕ → M ≃ₜ M)
+    (D : ℕ → Set M)
+    (hDdisj : Pairwise fun i j => Disjoint (D i) (D j))
+    (hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j)))
+    (hlf : LocallyFinite fun n => support (H n))
+    (hsupp : ∀ n, support (H n) ⊆ D n)
+    (j : ℕ → EuclideanSpace ℝ (Fin 4) → M)
+    (K : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4)))
+    (hjD : ∀ n, j n '' (K n).space ⊆ D n)
+    (hengulf : ∀ n, j n '' (K n).space ⊆ H n '' (r.F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1}))
+    (hfixC : ∀ n x, x ∈ C → H n x = x) :
+    ∃ G : M ≃ₜ M,
+      (∀ x ∈ C, G x = x) ∧
+      (⋃ n, j n '' (K n).space) ⊆ (r.ambientExtend G).F '' {q : ℝ × EuclideanSpace ℝ (Fin 3) | 0 < q.1} ∧
+      support G = ⋃ n, support (H n) := by
+  have hsep : ∀ n i, i ≠ n → ∀ y ∈ j n '' (K n).space, y ∉ support (H i) := by
+    intro n i hne y hy hmem
+    have hyD : y ∈ D n := hjD n hy
+    have hyDi : y ∈ D i := hsupp i hmem
+    exact (Set.disjoint_left.mp (hDdisj hne) hyDi) hyD
+  exact exists_countable_retained_growth r C H hdisj hlf j K hengulf hsep hfixC
+
+end DSInteriorGrowth
