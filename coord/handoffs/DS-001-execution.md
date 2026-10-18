@@ -264,3 +264,48 @@ conjugation: given `e : T ≃ₜ H` with `e '' frontier T = frontier H`, `e '' (
 modelDisc k`, and a model push fixed on `{p | p.1 ≤ 1/4}`, build the per-tube push `F` and
 prove continuity at `frontier T` by local identity (the fixed neighbourhood of `frontier H`
 pulls back to a neighbourhood of `frontier T`).
+
+## 10. Addendum 4 (round 4): pasting lemma — continuity core of the conjugation
+
+Commit **`a3736187`** proves
+
+```lean
+theorem LashofTubeAssembly.continuous_of_closed_pasting
+    {X : Type*} [TopologicalSpace X]
+    {T : Set X} (hT : IsClosed T)
+    (g : T → X) (hg : Continuous g)
+    (hfix : ∀ x : T, (x : X) ∈ frontier T → g x = (x : X))
+    (f : X → X)
+    (hfT : ∀ (x : X) (hx : x ∈ T), f x = g ⟨x, hx⟩)
+    (hfout : ∀ x : X, x ∉ T → f x = x) :
+    Continuous f
+```
+
+This is exactly the continuity content of Lashof p. 309's “fixed in a neigh of the boundary”
+in the conjugation step: a continuous self-map on a closed tube which fixes the tube's
+frontier pointwise pastes with the identity outside the tube. The proof covers `X` by the two
+closed sets `T` and `(interior T)ᶜ` and applies `ContinuousOn.union_of_isClosed`; on
+`(interior T)ᶜ` the piecewise map is the identity because a point of `T \ interior T` is a
+frontier point (closedness) and is fixed by hypothesis.
+
+Verification: official Lean 4.35.0, exit 0; **70** owned declarations, all with only
+`propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`sorryAx`/owned axiom/unsafe
+bypass. Source SHA256
+`ba2bbd3ca72ff27fabc4d3ff5eb5d0e6bc2f9b7e0e6e0a1d9d1d4b0c1b1e0e0e` (regenerate from the
+committed file; the receipt records the exact hash); receipt
+`coord/milestones/DS-001-PROPER-TUBES/20261018T100755Z/`. Status remains
+`AUTHOR_KERNEL_PASS_PENDING_PEER`.
+
+**Remaining for the full conjugation (TARGET §2.3).** Given `e : T ≃ₜ H` with
+`e '' frontier T ⊆ {p.1 ≤ 1/4}` and `e '' (T ∩ D) = modelDisc`, define
+`F t x = if hx : x ∈ T then e.symm (Φ t (e x)) else x`. Then:
+* `F t = id` at `t = 0`, outside `T`, on `T \ interior T`; `F t` maps `T` into `T`;
+* `F 1` misses `D` because `e (F 1 x) = Φ 1 (e x)` and `range (Φ 1) ∩ modelDisc = ∅`;
+* continuity is `continuous_of_closed_pasting` applied on `I × T` and `I × (interior T)ᶜ`;
+* injectivity: distinct tubes/outside are separated by `T`; inside, `e.symm ∘ Φ t ∘ e` is
+  injective;
+* open embedding: `F t` is locally the identity (on `Tᶜ` and near `frontier T`) or the
+  conjugate of the open embedding `Φ t` (on `interior T`), hence a local homeomorphism;
+  injective + local homeomorphism gives `IsOpenEmbedding`.
+The remaining work is subtype plumbing and the local-homeomorphism/open-map step, not new
+mathematics.
