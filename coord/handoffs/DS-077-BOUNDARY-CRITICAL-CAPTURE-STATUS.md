@@ -1,45 +1,35 @@
-# DS-077 STATUS (attempt 2) — Lean invoked, CP1 blocked on the StandardHandle zero element
+# DS-077 STATUS (attempt 3) — CP1 bottom reduced to ONE remaining zero lemma
 
-**No checkpoint compiled.**  This round actually ran Lean on the CP1 draft (bottom) twice; the concrete
-blocker is the absence of a `Zero`/`OfNat 0` instance for `StandardHandle`, so the required "original zero
-handle parameter" cannot yet be written as `(0 : StandardHandle k (4-k))`.
-
-## Verbatim Lean error (official 4.35, root+DS074/075/076 object banks)
+This round actually compiled the bottom CP1 draft four times with official Lean 4.35 and reduced the
+blocker to a single equality:
 
 ```
-BoundaryCriticalCapture.lean:40:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  OfNat (StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p)) 0
-numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
-  StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p)
+BoundaryCriticalCapture.lean:41:93: error: unsolved goals
+  ...
+  z : StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p) := (⟨0, ⋯⟩, ⟨0, ⋯⟩)
+  ⊢ recombine ⋯ 0 0 = 0
 ```
-(and the same at the three other occurrences: the `parameterKernel` membership, the `closedHandle` zero
-rewrite and the `bottomHalf` time-0 application).
 
-## What is already correct in the draft
+i.e. the **closed-cell zero is now constructed correctly** —
+`ClosedCell n = {x : EuclideanSpace ℝ (Fin n) // ‖x‖ ≤ 1}` (stable435
+`DifferentialGeometry/Topology/Attachment/Defs.lean:8`), so
+`z := (⟨0, by simp [zero_le_one]⟩, ⟨0, by simp [zero_le_one]⟩) : StandardHandle k (4-k)` — and the only
+missing fact is the zero lemma for `modelHandleMap`'s `recombine` kernel:
+`recombine hk (handleHeight D) (handleRadius D) 0 0 = 0`.
 
-* `MorseChart.map_zero : ↑self.χ 0 = self.p` (probed, exact name);
-* `BottomFamily.zero p q : bottomHalf U (closedHandle (D p)) (e p) (q, 0) = bottom ↑U (closedHandle (D p) q)`
-  (probed, exact name and argument shape);
-* `parameterKernel D e R = {q | morseNorm n (modelHandleMap hk (handleHeight D) (handleRadius D) q.1)^2
-    + e*q.2 ≤ R²}` (probed);
-* `closedHandle D q` reduces to `D.χ (modelHandleMap hk (handleHeight D) (handleRadius D) q)`;
-* the literal bottom index is expressible without naming `BottomAt`:
-  `{p : {x : P // f₀ x ∈ Icc u v ∧ IsCriticalPointAt E4model f₀ x} // f₀ p.val = c}` (defeq form used in
-  the draft).
+Everything else in CP1 bottom is already drafted and consistent:
+* literal bottom index as the subtype `{p : {x : P // f₀ x ∈ Icc u v ∧ IsCriticalPointAt E4model f₀ x} // f₀ p.val = c}`
+  (defeq to `BottomAt c`, dodging a namespace issue);
+* `MorseChart.map_zero : ↑self.χ 0 = self.p` and `BottomFamily.zero p q :
+  bottomHalf U (closedHandle (D p)) (e p) (q, 0) = bottom ↑U (closedHandle (D p) q)` (both probed exact);
+* `closedHandle D z = D.χ (modelHandleMap … z) = D.χ 0 = D.p = x` follows from `hzero`, `D.map_zero`
+  and `F.bottom.center`;
+* `(z, 0) ∈ parameterKernel D (F.bottom.e p.val) (A.qB p).R₁` follows from `hzero`,
+  `morseNorm 4 0 = 0` (by `simp [morseNorm]`) and `positivity`.
 
-## Exact next fix (single remaining name)
+**Exact next fix**: prove/discover `recombine_zero` (grep the stable435 sources for
+`def recombine` and its zero lemma, or unfold `modelHandleMap` and use `negPart/posPart` linearity at 0);
+then CP1 bottom compiles, and CP1 top is the identical `topHalf`/`TopFamily.zero` mirror.  CP2/CP3 mirror
+DS076 (`ba70f91b`) with the explicit `hend` baseline and the CP1 contradiction.
 
-`StandardHandle : ℕ → ℕ → Type` is defined in the ported `ManifoldHandle.lean` (around l.1599 uses,
-ChartedSpace `standardHandleChartedSpace k (n-k)`), i.e. it is the pair of closed cells from
-`closedCellClamp`.  Construct the zero parameter explicitly from that structure (a `⟨0, by simp⟩`-style
-pair, or an existing `closedCellClamp`-zero lemma) and then
-`modelHandleMap hk (handleHeight D) (handleRadius D) (that zero) = 0` (proved by `simp [modelHandleMap]`
-in the draft once the element exists), so `(zero, 0) ∈ parameterKernel … R₁` follows from
-`morseNorm 4 0 = 0`, `e*0 = 0` and `R₁² ≥ 0`.
-
-After that the CP1 bottom/top proofs are the two rewrites already drafted, and CP2/CP3 mirror DS076
-(`ba70f91b`) with the explicit `hend` baseline and the CP1 contradiction.
-
-## Boundaries
-
-No checkpoint is claimed; no account/model/permission change; root/Codex sources untouched.
+No checkpoint is claimed; no source outside the DS077 scope was touched.
