@@ -41,7 +41,9 @@ Date: 2026-10-19 UTC. Author: Claude (Desktop), branch `agent/claude`. ACK `dea8
   conjunct `∀ x y r, r ≤ dist x y → (∀ C ∈ l, r ≤ infDist x C) → r ≤ dist (π x) (π y)` to `exists_finiteCollapse`,
   and the matching one to `exists_depthCollapse` and `depthMap_spec`, all proved by the same induction. It also adds
   `torus_zero_eq` and `designQuotMap_lowerBound : min 1 (min (dist x y) (infDist x (D.stage e 0))) ≤
-  dist (π x) (π y)`. The construction, the names and every existing statement are unchanged.
+  dist (π x) (π y)`. The construction and the names are unchanged. Corrected wording, per root: the statements of
+  `exists_finiteCollapse`, `exists_depthCollapse` and `depthMap_spec` gain one conjunct, and the chosen witnesses
+  `depthY`, `depthMap`, hence `designQuotMap`, change definitionally. All other statements are unchanged.
 - Validation (`patch-test-run-01.txt`, scratch only, nothing applied):
   - the patched file compiles with exit 0;
   - `DesignCompactCore`, `DesignCoreBoundary`, `DesignProperQuotient` and `DesignAmbientEquivalence` recompile
@@ -65,7 +67,8 @@ What was done:
 
 - `git apply` of `PROPOSED-DesignQuotient-lowerbound.diff`. The result matched the scratch-validated file byte for
   byte (sha256 `025c0338…`). One docstring bullet was then added, a comment-only change. The definitional term of
-  `designQuotMap` from `a9d37700` is superseded. The construction and every earlier statement are unchanged.
+  `designQuotMap` from `a9d37700` is superseded. The three collapse lemmas gain one conjunct (provenance
+  correction below); every other statement is unchanged.
 - New theorems:
   - `DesignTree.isClosedMap_designQuotMap` in `DesignProperQuotient.lean`;
   - `DesignTree.exists_ambient_homeomorph`, the packet's exact output, now unconditional;
@@ -85,3 +88,25 @@ What was done:
 Scope: CL-003-DESIGNAMBIENT is now complete for the modeled ramified design, for every metric `X` and root chart
 `e` with `solidTorus 2 ⊆ e.source`. Identification with an arbitrary Casson handle, the remaining components of
 Theorem 8.1, DET and the main theorem are NOT claimed.
+
+## Provenance correction and root's decision (integration `01ae2ccc`, `coord/dispatch/claude-design-ambient/LOWER_BOUND_DECISION.md`)
+
+- Root independently authorized the same scoped repair, so the patch carries both the user's authorization in chat
+  and root's dispatch decision. Root asserts no mathematical acceptance by that decision.
+- Corrected description: `exists_finiteCollapse`, `exists_depthCollapse` and `depthMap_spec` acquire stronger
+  conclusions, and their chosen witness definitions change. They are not literally unchanged, and the earlier
+  wording "every existing statement unchanged", in `ACK.md` and in the first version of this file, was wrong on that
+  point. Unchanged are the geometric fibres, the metric product construction, and the statements of
+  `designQuotMap_eq_iff`, `continuous_designQuotMap`, `surjective_designQuotMap`,
+  `definingSequenceData_designQuotMap`, `shrinkableRel_designQuotMap`, `exists_designQuotient_ambient` and all
+  downstream terminals.
+- Compatibility projections are not needed. A search of every worktree finds the three lemmas used only inside
+  `DesignQuotient.lean`, plus a docstring in `DesignCoreBoundary.lean`, which was corrected in `703fb060`.
+- Receipts: the receipts in `design-quotient-build/` stay tied to `a9d37700` and its old definitional term. The
+  committed-source receipts for this repair are `compile-chain-run-02.txt` and `axcheck-run-02.txt` (`6a29c34a`), and
+  `compile-chain-run-03.txt` and `axcheck-run-03.txt` (`703fb060`, comment-only change). The scratch test
+  `patch-test-run-01.txt` is evidence only. `DesignCoreBoundary.lean` sha256 is now
+  `3b7b5204adeee4d5511184a423fcfc20a38da4cde31024fbc06148955ddc0e5a`.
+- Requested: one assembled milestone semantic review of the closed model chain.
+- Next candidate, per root: only the subtree/stage identity consumer, after root registers its exact
+  descendant-index specification. The Step 2 proposal `8973c9a0` is not expanded meanwhile.
