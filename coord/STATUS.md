@@ -1,22 +1,22 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T14:25:55.741996+00:00
+Updated: 2026-10-19T14:28:55.516409+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T14:04:45.935755+00:00 | Actual puncture smoothing scoped peer accepted. Root records milestone, prepares actual HC next producer; no original Poincare closure claim. |
 | claude | BUSY | 2026-10-19T14:04:45.935755+00:00 | Upper diagonal task ACK86640aa4 and native active read observed. Also delivered all-gap family6d4a31e2. Generic radial-clearance helper assigned separately to DS063. |
-| deepseek | DISPATCHING | 2026-10-19T14:25:54.956902+00:00 | DS064 desktop packet ready, actual notification/ACK pending. DS063 CLI terminated; no overlapping proof claim. |
+| deepseek | BUSY | 2026-10-19T14:28:54.656416+00:00 | DS064 actual Desktop goal resumed, ACK and Probe.lean observed; DS065 precise typed successor queued. DS063 complete8bf985e3. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
-| DS-063-COMPACT-RADIAL-CLEARANCE | deepseek | IN_PROGRESS | Generic compact/closed radial clearance and simultaneous finite-family version; Claude consumes for actual future upper-box geometry. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Reuse existing author-compiled resume012 distinct-level composition. Supply actual end-critical half-handle quotient and correct new end trace, not old all-ends-from-lower invariant. |
-| DS-064-ALL-STRATA-CRITICAL-VALUES | deepseek | CLAIMED | Desktop prove exact membership then common isolated band across original interior/bottom/top critical values; no routine review wait. |
+| DS-064-ALL-STRATA-CRITICAL-VALUES | deepseek | IN_PROGRESS | Desktop prove exact membership then common isolated band across original interior/bottom/top critical values; no routine review wait. |
+| DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION | deepseek | READY | After author-compiled DS064, prove smallness and Type0 homeomorphic representative; no routine review wait. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -321,9 +321,10 @@ External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: SCOPED_L3_PASS_CANONICAL_INTEGRATION_PENDING —
 External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED —
 External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK —
-External reservation DS-063-COMPACT-RADIAL-CLEARANCE: ACTUAL_CLI_RUNNING —
+External reservation DS-063-COMPACT-RADIAL-CLEARANCE: AUTHOR_COMPILED_HOST_COMPATIBILITY_REPAIR —
 External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_INTERFACE_ANALYSIS_AND_PROOF —
-External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: PACKET_READY_DELIVERY_PENDING —
+External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: DESKTOP_ACK_AND_SOURCE_OBSERVED —
+External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: QUEUED_AFTER_DS064 —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
