@@ -21,7 +21,8 @@ where `boxPhi W` is `0` on `[-1/20, 1/20]`, linear up to `±W` at `±1/12` and c
   `isClosedEmbedding_boxLift`, `nonempty_homeomorph_boxDisk`: `d` is an embedded closed disk;
 * `boxLift_image_truncEdge`: `∂d` is the original inner-circle longitude `u ↦ tubeChart (u, R·ν(u))` at level `L`;
   `boxLift_image_spanHatchLow/High`: the lifted hatched disks are the original meridian disks at the hook tips
-  `cA`, `cB`, at the levels `L - W`, `L + W`;
+  `cA`, `cB`, at the levels `L - W`, `L + W`; `boxLift_image_inter_tube`: `d ∩ (tube_R × ℝ)` is exactly these three
+  horizontal pieces (cf. the sub-induction hypothesis (II), p. 408);
 * `boxLift_image_inter_spanBox`: `d` meets the closed box `tube_R × [L - w, L + w]` EXACTLY in `∂d`;
   `disjoint_boxLift_image_spanOpenBox`: `d` misses the open box `tubeChart '' (univ × ball 0 R) × (L - w, L + w)`;
 * `box_avoiding_height_contract` bundles all of the above.
@@ -426,6 +427,19 @@ theorem boxLift_image_spanHatchHigh {R : ℝ} (hR : R ≤ 2) (W L : ℝ) :
   show ((p.1 : Real.Angle), L + boxHeight W p, (p.2 : ℂ) * WI p.1) = ((p.1 : Real.Angle), L + W, (p.2 : ℂ) * WI p.1)
   rw [boxHeight_of_hatchHigh W hR hp]
 
+/-- **The lifted disk over the tube is horizontal:** `d ∩ (tube_R × ℝ)` is `∂d` (level `L`) together with the two
+lifted hatched disks (levels `L - W` and `L + W`), cf. Freedman's sub-induction hypothesis (II) on p. 408. -/
+theorem boxLift_image_inter_tube {R : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) (W L : ℝ) :
+    boxLift W L '' truncDisk R ∩ {x | (x.1, x.2.2) ∈ spanClosedTube R} =
+      boxLift W L '' truncEdge R ∪ boxLift W L '' spanHatchLow R ∪ boxLift W L '' spanHatchHigh R := by
+  rw [← Set.image_union, ← Set.image_union, ← truncDisk_inter_preimage hR hR2]
+  ext x
+  constructor
+  · rintro ⟨⟨p, hp, rfl⟩, hx⟩
+    exact ⟨p, ⟨hp, hx⟩, rfl⟩
+  · rintro ⟨p, ⟨hp, hx⟩, rfl⟩
+    exact ⟨⟨p, hp, rfl⟩, hx⟩
+
 /-! ### Avoiding the box -/
 
 /-- The closed box: the closed `R`-tube about the original core, times the level interval `[L - w, L + w]`. -/
@@ -497,7 +511,7 @@ the two values `∓W` on the lower/upper hatched disks (Freedman (b)), has range
 both clasp arcs in opposite inward senses ((a)), and the lifted disk `d = boxLift W L '' δ` is an embedded disk whose
 boundary is the original inner-circle longitude at level `L`, whose hatched parts are the two original meridian
 disks at the levels `L ∓ W`, which meets the closed box `tube_R × [L - w, L + w]` exactly in `∂d` and misses the open
-box. -/
+box; over the tube, `d` consists exactly of these three horizontal pieces. -/
 theorem box_avoiding_height_contract {R W w : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) (hw : 0 ≤ w) (hwW : w < W)
     (L : ℝ) :
     Continuous (boxHeight W) ∧
@@ -517,6 +531,8 @@ theorem box_avoiding_height_contract {R W w : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) 
       (tubeChart '' ({(cA : Real.Angle)} ×ˢ closedBall (0 : ℂ) R)) ∧
     boxLift W L '' spanHatchHigh R = (fun y : Real.Angle × ℂ => ((y.1, L + W, y.2) : Ambient)) ''
       (tubeChart '' ({(cB : Real.Angle)} ×ˢ closedBall (0 : ℂ) R)) ∧
+    boxLift W L '' truncDisk R ∩ {x | (x.1, x.2.2) ∈ spanClosedTube R} =
+      boxLift W L '' truncEdge R ∪ boxLift W L '' spanHatchLow R ∪ boxLift W L '' spanHatchHigh R ∧
     boxLift W L '' truncDisk R ∩ spanBox R L w = boxLift W L '' truncEdge R ∧
     Disjoint (boxLift W L '' truncDisk R) (spanOpenBox R L w) := by
   have hW : 0 < W := hw.trans_lt hwW
@@ -525,6 +541,6 @@ theorem box_avoiding_height_contract {R W w : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) 
     abs_boxHeight_le hW.le, boxHeight_clasp_antitoneOn hW.le, boxHeight_clasp_shift_antitoneOn hW.le,
     injOn_boxLift hW L, isClosedEmbedding_boxLift hR.le hR2 hW L, nonempty_homeomorph_boxDisk hR hR2 hW L,
     boxLift_image_truncEdge hR hR2 W L, boxLift_image_spanHatchLow hR2 W L, boxLift_image_spanHatchHigh hR2 W L,
-    boxLift_image_inter_spanBox hR hR2 hw hwW L, disjoint_boxLift_image_spanOpenBox hR hR2 hw hwW L⟩
+    boxLift_image_inter_tube hR hR2 W L, boxLift_image_inter_spanBox hR hR2 hw hwW L, disjoint_boxLift_image_spanOpenBox hR hR2 hw hwW L⟩
 
 end Poincare4D.BingShrinking.Whitehead
