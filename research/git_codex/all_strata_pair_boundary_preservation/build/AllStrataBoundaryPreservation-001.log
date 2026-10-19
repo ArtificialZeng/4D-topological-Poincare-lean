@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_pair_boundary_preservation/AllStrataBoundaryPreservation.lean:39:37: error: invalid `▸` notation, expected result type of cast is 
+  I.IsBoundaryPoint x
+however, the equality 
+  Eq.symm hbdy
+of type 
+  range ⇑(bottom ↑U) ∪ range ⇑(top ↑U) = ModelWithCorners.boundary ↑(CappedCylinder ↑U)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_pair_boundary_preservation/AllStrataBoundaryPreservation.lean:63:48: error: Type mismatch
+  hxlocal
+has type
+  ↑x ∈ allLocalSource A (Sum.inr i)
+but is expected to have type
+  ↑x ∈ endLocalSource A i
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_pair_boundary_preservation/AllStrataBoundaryPreservation.lean:107:2: error: Type mismatch: After simplification, term
+  ⟨Iff.symm h.left, Iff.symm h.right⟩
+ has type
+  (↑((allStrataPastingHomeomorph A).symm y) ∈ range ⇑(bottom ↑U) ↔
+      ↑((allStrataPastingHomeomorph A) ((allStrataPastingHomeomorph A).symm y)) ∈ range ⇑(bottom ↑U)) ∧
+    (↑((allStrataPastingHomeomorph A).symm y) ∈ range ⇑(top ↑U) ↔
+      ↑((allStrataPastingHomeomorph A) ((allStrataPastingHomeomorph A).symm y)) ∈ range ⇑(top ↑U))
+but is expected to have type
+  (↑((allStrataPastingHomeomorph A).symm y) ∈ range ⇑(bottom ↑U) ↔ ↑y ∈ range ⇑(bottom ↑U)) ∧
+    (↑((allStrataPastingHomeomorph A).symm y) ∈ range ⇑(top ↑U) ↔ ↑y ∈ range ⇑(top ↑U))

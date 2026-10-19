@@ -1,0 +1,62 @@
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.AllStrataPairBoundaryPreservation.allRegionPair_symm_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_symm_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.AllStrataPairBoundaryPreservation.interior_region_not_original_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.ActualAllStrataPairPasting.allRegionPair.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataBoundaryPreservation	Poincare4D.AllStrataPairBoundaryPreservation.allRegionPair_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	6
+@Poincare4D.AllStrataPairBoundaryPreservation.allRegionPair_ends_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (i : Poincare4D.AllStrataCommonCut.Index F c)
+  (x :
+    ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentSource A ∩
+        Poincare4D.ActualAllStrataPairPasting.allRegion A i)),
+  (↑((Poincare4D.ActualAllStrataPairPasting.allRegionPair A i) x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualAllStrataPairPasting.allRegionPair A i) x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+@Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_ends_iff : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (x : ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentSource A)),
+  (↑((Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph A) x) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph A) x) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+@Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_symm_ends_iff : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (y : ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentTarget A)),
+  (↑((Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph A).symm y) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph A).symm y) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.AllStrataPairBoundaryPreservation.interior_region_not_original_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataPairBoundaryPreservation.allRegionPair_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataPairBoundaryPreservation.allRegionPair_symm_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataPairBoundaryPreservation.allStrataPastingHomeomorph_symm_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
