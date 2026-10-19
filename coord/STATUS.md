@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T05:03:53.948743+00:00
+Updated: 2026-10-19T05:07:57.881109+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -216,7 +216,7 @@ External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect rep
 External reservation DS-035-DESKTOP: HANDED_OFF — Original whole-front and disk-point fibration compiled with standard-three terminal audits; author candidate, not accepted whole-cell theorem.
 External reservation DS-036-DESKTOP: HANDED_OFF_UNPROVED — Explicit owner handoff: copied prior helpers only; whole target still sorry. Author reports old-session context limitation. Transfer same obligation to a fresh isolated CLI context; no further old-session continuation.
 External reservation DS-036-FRESH-CLI: HANDED_OFF_UNPROVED — Step limit after225s; one failed endpoint probe, exact goal still sorry, preserved; no retry.
-External reservation CX-RELATIVE-CYLINDER-LIFT: IN_PROGRESS — Root takeover after Desktop and fresh-CLI bounded handoffs; unchanged mathematical contract; no new Codex model call.
+External reservation CX-RELATIVE-CYLINDER-LIFT: HANDED_OFF — Exact full DS036 contract proved by root, official435 exit0/no diagnostics/standard-three; five scoped builds, no new model call.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
