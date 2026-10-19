@@ -202,3 +202,31 @@ pointwise `•`, so `ContinuousOn.smul` does not apply syntactically.  Next step
    then apply `ContinuousOn.div`/`Continuous.div` exactly as pinned above and `.smul` with
    `continuousOn_id`/`continuous_id`.
 The committed source is again the compiling `b1f5e1fe` state; the appended block was removed.
+
+## Round 30: exact remaining errors after smul3_eq_smul
+
+Adding `smul3_eq_smul` (which would be `rfl`) and the four continuity lemmas still fails, at the
+continuity lemmas themselves, with:
+
+```
+:111:34 failed to synthesize instance Add {x // x ≠ 0}
+:115:30 typeclass instance problem is stuck: TopologicalSpace (?m.85 × ?m.85)
+:126:6  linarith failed to find a contradiction
+```
+
+Diagnosis: `continuous_norm3`'s projections are not type-determined on the triple product — bare
+`continuous_fst` / `continuous_fst.comp continuous_snd` / `continuous_snd.comp continuous_snd` leave
+the product shape as metavariables, and the downstream `linarith` inherits the broken goal.  Fix
+direction: give every projection an explicit function type, e.g.
+
+```lean
+theorem continuous_norm3 : Continuous norm3 := by
+  unfold norm3
+  have h1 : Continuous (fun p : E3 => p.1) := continuous_fst
+  have h2 : Continuous (fun p : E3 => p.2.1) := continuous_fst.comp continuous_snd
+  have h3 : Continuous (fun p : E3 => p.2.2) := continuous_snd.comp continuous_snd
+  exact (continuous_abs.comp h1).add ((continuous_abs.comp h2).add (continuous_abs.comp h3))
+```
+
+and only then the div/smul-based `continuous_radial3`/`continuous_radial3Inv` (with the `smul3 = (·) • (·)`
+rewrite) are expected to close.  Compiling source is again the `b1f5e1fe` state.
