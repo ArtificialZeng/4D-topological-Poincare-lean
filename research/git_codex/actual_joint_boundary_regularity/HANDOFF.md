@@ -2,6 +2,7 @@
 
 Owner Codex proof engineer, branch `agent/codex`, exclusive directory
 `research/git_codex/actual_joint_boundary_regularity/`.
+Proof and verification commit: `fa28cc1032e433195b7fc80fb773c85b7711ce61`.
 
 ## Actual result
 
