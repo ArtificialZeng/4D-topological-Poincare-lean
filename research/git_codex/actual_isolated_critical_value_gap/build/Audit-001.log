@@ -1,0 +1,173 @@
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_disjoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.exists_punctured_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.exists_original_native_punctured_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.exists_punctured_gap._simp_1_1	#[propext]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_regular	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.singleton_has_punctured_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.original_top_restriction_eq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_disjoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.empty_has_punctured_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.exists_actual_punctured_regular_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.exists_original_morse_punctured_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_regular	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIsolatedCriticalValueGap.original_bottom_restriction_eq	#[propext, Classical.choice, Quot.sound]
+MODULE	IsolatedCriticalValueGap	6
+MODULE	ActualIsolatedCriticalValueGap	4
+MODULE	ActualNativeRegularGap	3
+COUNT	13
+Poincare4D.ActualIsolatedCriticalValueGap.exists_punctured_gap : ∀ (B : Set.{0} ℝ),
+  (∀ (a b : ℝ), Set.Finite.{0} (Inter.inter.{0} B (Set.Icc.{0} a b))) →
+    ∀ (c : ℝ),
+      ∃ δ,
+        LT.lt.{0} 0 δ ∧ LE.le.{0} δ 1 ∧ ∀ (t : ℝ), LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → t ∉ B
+'Poincare4D.ActualIsolatedCriticalValueGap.exists_punctured_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_disjoint : ∀ {B : Set.{0} ℝ} {c δ a b : ℝ},
+  (∀ (t : ℝ), LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → t ∉ B) →
+    LT.lt.{0} c a → LE.le.{0} a b → LT.lt.{0} b (HAdd.hAdd.{0, 0, 0} c δ) → Disjoint.{0} (Set.Icc.{0} a b) B
+'Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_disjoint : ∀ {B : Set.{0} ℝ} {c δ a b : ℝ},
+  (∀ (t : ℝ), LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → t ∉ B) →
+    LT.lt.{0} (HSub.hSub.{0, 0, 0} c δ) a → LE.le.{0} a b → LT.lt.{0} b c → Disjoint.{0} (Set.Icc.{0} a b) B
+'Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.exists_actual_punctured_regular_gap : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ) (f₀ : P → ℝ)
+  (f₁ : ↥U → ℝ),
+  IsProperMap.{0, 0} g →
+    (∀ (K : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        IsCompact.{0} K →
+          Set.Finite.{0}
+            (Set.ofPred.{0} fun x =>
+              Membership.mem.{0, 0} K x ∧
+                DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  Poincare4D.NativeComparisonTransport.nativeModel g x)) →
+      ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+          (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₀ →
+        IsProperMap.{0, 0} f₀ →
+          (∀ (x : P),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x →
+                DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+            ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₁ →
+              IsProperMap.{0, 0} f₁ →
+                (∀ (x : ↥U),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x →
+                      DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+                  ∀ (c : ℝ),
+                    ∃ δ,
+                      LT.lt.{0} 0 δ ∧
+                        LE.le.{0} δ 1 ∧
+                          ∀ (t : ℝ),
+                            LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ →
+                              Ne.{1} t c → Poincare4D.CountableMorseSupplier.RegularAt t
+'Poincare4D.ActualIsolatedCriticalValueGap.exists_actual_punctured_regular_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_regular : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {c δ a b : ℝ},
+  (∀ (t : ℝ),
+      LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → Poincare4D.CountableMorseSupplier.RegularAt t) →
+    LT.lt.{0} c a →
+      LE.le.{0} a b →
+        LT.lt.{0} b (HAdd.hAdd.{0, 0, 0} c δ) →
+          ∀ (t : ℝ), Membership.mem.{0, 0} (Set.Icc.{0} a b) t → Poincare4D.CountableMorseSupplier.RegularAt t
+'Poincare4D.ActualIsolatedCriticalValueGap.right_closed_band_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_regular : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {c δ a b : ℝ},
+  (∀ (t : ℝ),
+      LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → Poincare4D.CountableMorseSupplier.RegularAt t) →
+    LT.lt.{0} (HSub.hSub.{0, 0, 0} c δ) a →
+      LE.le.{0} a b →
+        LT.lt.{0} b c →
+          ∀ (t : ℝ), Membership.mem.{0, 0} (Set.Icc.{0} a b) t → Poincare4D.CountableMorseSupplier.RegularAt t
+'Poincare4D.ActualIsolatedCriticalValueGap.left_closed_band_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.exists_original_morse_punctured_gap : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (c : ℝ),
+  ∃ δ,
+    LT.lt.{0} 0 δ ∧
+      LE.le.{0} δ 1 ∧
+        ∀ (t : ℝ),
+          LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → Poincare4D.CountableMorseSupplier.RegularAt t
+'Poincare4D.ActualIsolatedCriticalValueGap.exists_original_morse_punctured_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.original_bottom_restriction_eq : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Eq.{1} (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) f₀
+'Poincare4D.ActualIsolatedCriticalValueGap.original_bottom_restriction_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.original_top_restriction_eq : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Eq.{1} (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) f₁
+'Poincare4D.ActualIsolatedCriticalValueGap.original_top_restriction_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualIsolatedCriticalValueGap.exists_original_native_punctured_gap : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (c : ℝ),
+  ∃ δ,
+    LT.lt.{0} 0 δ ∧
+      LE.le.{0} δ 1 ∧
+        ∀ (t : ℝ),
+          LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ →
+            Ne.{1} t c →
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                  Eq.{1} (g x) t →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                (∀ (x : P),
+                    Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) t →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                          (fun y => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) y)) x) ∧
+                  ∀ (x : ↥U),
+                    Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) t →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                          (fun y => g ((Poincare4D.ProperCobordism.top.{0} ↑U) y)) x
+'Poincare4D.ActualIsolatedCriticalValueGap.exists_original_native_punctured_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualIsolatedCriticalValueGap.singleton_has_punctured_gap : ∀ (c : ℝ),
+  ∃ δ,
+    LT.lt.{0} 0 δ ∧
+      LE.le.{0} δ 1 ∧ ∀ (t : ℝ), LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → t ∉ singleton.{0, 0} c
+'Poincare4D.ActualIsolatedCriticalValueGap.singleton_has_punctured_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualIsolatedCriticalValueGap.empty_has_punctured_gap : ∀ (c : ℝ),
+  ∃ δ,
+    LT.lt.{0} 0 δ ∧
+      LE.le.{0} δ 1 ∧
+        ∀ (t : ℝ),
+          LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} t c)) δ → Ne.{1} t c → t ∉ EmptyCollection.emptyCollection.{0}
+'Poincare4D.ActualIsolatedCriticalValueGap.empty_has_punctured_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
