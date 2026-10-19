@@ -1,5 +1,44 @@
 # CL-WHITEHEAD-TUBE-PREIMAGE — authorized successor
 
+## Live update after d2563b1d / handoff45ece57d
+
+The six-region exhaustive original-tube preimage theorem has already been
+proved by Claude. DO NOT redo it. Root received this result while preparing
+the next contract; the original dispatch below remains historical context.
+
+Continue as **CL-WHITEHEAD-COLLAR-TRUNCATION**, new
+`WhiteheadSpanningDiskCollar*.lean` (or another fresh `WhiteheadSpanningDisk*`
+module after naming it in ACK), existing evidence directory and own handoff.
+The missing consumer is the genuine disk/pair after removing the relative
+open boundary collar. Define the truncation from the actual four proved
+collar inequalities, prove it is a compact topological disk with its actual
+parameter boundary, and prove that boundary maps to the original tube's
+normal radius-R longitude, with the exact residual preimage consisting of
+that boundary and the two hatched disks. A genuine annulus parametrization
+as in the proposal is a possible route, not a compulsory intermediate lemma.
+Use the now-proved radius range through R=2 where valid; do not unnecessarily
+shrink to R≤1. Keep a concrete positive bound if a real new obstruction occurs.
+
+Prove the two hatched pieces are compact, in the interior of the truncated
+disk and disjoint from each other and its boundary. Do not claim this just
+from their algebraic descriptions. Retain original `spanMap` and `tubeChart`.
+The whole interior of the untruncated Ω also meets the boundary collars;
+the phrase 'interior meets only the two hatched disks' must explicitly mean
+the truncated interior, with that assertion proved.
+
+DS048 is now complete `b11b19a7fedb09a02a1d362b9e599135e3fda97c`:
+`OriginalSpanDisk` in the DeepSeek DS048 objects bank supplies actual Ω
+compactness/interior/frontier, square homeomorphism, and the already lifted
+graph embedding with original boundary. Reuse it; don't reprove it. Those
+results do not supply the NEW truncated disk. After the real truncated pair
+is closed, the next consumer is prescribed box-avoiding height on the two
+hatched disks. Preserve it as a distinct remaining obligation until proved.
+
+This update is a continuation in the existing session, not an instruction
+to discard active work or start a second worker.
+
+## Earlier bounded dispatch (six-region theorem now supplied)
+
 Owner: the existing Claude Desktop proof session on agent/claude. Continue in
 new `research/git_claude/shrinking/WhiteheadSpanningDiskTube*.lean` and the
 existing `whitehead-spanning-disk-build/` evidence scope. No duplicate CLI.

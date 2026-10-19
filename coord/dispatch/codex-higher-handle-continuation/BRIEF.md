@@ -60,3 +60,47 @@ provides the strict pullback and differential compatibility. Geometry and
 abstract homotopy descent are separate missing inputs. Submit proof/evidence,
 then handoff with exact SHA. Author candidates are immediately usable;
 assembled semantic review remains pending, and original theorem incomplete.
+
+## Update: the generic descent theorem is now proved
+
+CX-KAN-PULLBACK-COMPARISON is author-complete: proof
+`f5c4cd909a4261f6d9ba12d3b05eac288da1804b`, handoff `7ca75168`.
+Five modules, fourteen public axiom queries, official4.35 exit0/zero warnings/
+standard-three. The original compiled `ComparisonGoal` is discharged with
+no model-category or desired-equivalence input. Consume it immediately.
+
+## CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON
+
+Owner boundary_consumer_packet; exclusive new
+`research/git_codex/original_higher_equator_comparison/`.
+First prove actual differential with two inverse homotopies on literal
+`LashofHigherHandleTargets.twoEquator`, original Space and formal model
+unchanged. It is the two disjoint original compact convex free disks at the
+two pole points. Reuse original normed compact-convex comparison and disjoint
+gluing. For `threeEquator`, first expose precise original second-coordinate
+half pieces and their overlap; report any further genuine restriction input
+before assembly. Neither a surrogate full handle nor an assumed equivalence
+is permitted. DS049 owns the six original half/equator closedness facts,
+union/intersection and concrete original attaching pullback wiring; don't
+duplicate that packet. Official4.35 proof/axiom receipts and two-step handoff.
+
+## CX-NORMED-BALL-AMBIENT-TRANSPORT
+
+Owner claude_next_geometry (Codex); exclusive new
+`research/git_codex/normed_ball_ambient_transport/`.
+Given actual finite-dimensional real normed E,F and `e : E ≃L[ℝ] F`, produce
+an actual whole-space `H : E ≃ₜ F` taking the original closed unit ball exactly
+to the original closed unit ball. Required concrete uses are
+EuclideanSpace(Fin(d+1)) to ordinary max-norm ℝ×EuclideanSpace(Fin d), d=1,2.
+Reuse `Mathlib.Analysis.Convex.GaugeRescale` and the existing whole-space
+convex-body normalization theorem; do not reprove radial normalization or
+pretend the product norm is Hilbert. The consumer is the existing cofinal
+normal-thickening proof. No changes to its germ or lifting source are allowed.
+
+## Author outcomes 2026-10-19 18:25 +08
+
+Original half restriction fibrations are complete: `206a3504e990c2d75c4cd904f64a874870b814c5`, handoff `a231ca5a`, six modules/35 standard-three queries. Original three-sub-equator to second-coordinate half restriction fibrations are complete: `90fe730650941cd8c8fdec9b9e5b9ab3186424ea`, handoff `4b6422fe`, two modules/17 queries. Both official4.35/zero warnings, original subsets and maps, no new lifting premise.
+
+Original twoEquator actual differential comparison: `b3f85bfa281d9ef248bfdab90b994bf3bf2abb90`, handoff `152dbfde`. Generic Kan comparison has a separate semantic PASS report in `coord/handoffs/CX-KAN-PULLBACK-COMPARISON-SEMANTIC-MILESTONE.md`; source integration remains distinct.
+
+Boundary consumer now owns original whole index2/3 assembly in its existing `original_higher_equator_comparison/` scope, including `HyperplaneHemisphereChart.lean`. Do not duplicate it. DS049 `51a613e7` provides first-coordinate cover geometry; its union/inter named-corner substitution is handled by the consumer. DS050 second-coordinate closed-cover geometry is separately reserved for DeepSeek; no charts, category transport or comparisons there. The full Freedman theorem remains incomplete.
