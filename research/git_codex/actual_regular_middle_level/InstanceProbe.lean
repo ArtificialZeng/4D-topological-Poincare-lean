@@ -1,0 +1,7 @@
+import PointwiseLevelCharts
+import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+open scoped Manifold ContDiff
+#check @Poincare4D.ActualRegularMiddleLevel.interiorModel_boundaryless
+#check @Poincare4D.ActualRegularMiddleLevel.interiorModel
+#synth Poincare4D.ActualRegularMiddleLevel.interiorModel.Boundaryless
+#print Poincare4D.ActualRegularMiddleLevel.interiorModel_boundaryless

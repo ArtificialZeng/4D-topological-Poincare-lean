@@ -1,0 +1,6 @@
+import ActualBoundaryLocalFields
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+#check DifferentialGeometry.Manifold.intrinsicInterior
+#check DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace
+#check DifferentialGeometry.Manifold.RegularLevel.exists_product_coordinates_of_contMDiffOn
