@@ -1,0 +1,1 @@
+Independent reproduction of immutable DeepSeek commit 1e4f32c17e9d785db15e112127e61f90caba7fe2 / research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean. Source copied verbatim with original attribution. No mathematical source edits; the handwritten zero-time witness is NOT accepted. This gate covers the two conditional assembly lemmas, not geometry or S2.

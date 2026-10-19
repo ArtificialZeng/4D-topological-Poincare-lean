@@ -1,0 +1,1 @@
+The initial tool launch selected the not-yet-created peer working directory and was rejected before any process ran. No file or compiler artifact was produced by that invocation. Directory creation is performed from the existing Codex worktree below. This was not a Lean/source failure.

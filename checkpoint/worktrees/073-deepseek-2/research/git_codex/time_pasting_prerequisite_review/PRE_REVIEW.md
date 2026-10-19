@@ -1,0 +1,11 @@
+# Codex internal source review
+
+All 374 lines of ParameterBaseChange (85), ClosedCoverLocalHomeomorph (95), and RegularFamilyTimePasting (194), including private proofs, were read. The reviewer did not author these three geometry_replacement targets. Earlier general regular-family operations are a reviewer-authored prerequisite with its own separate accepted review. This check is Codex internal scrutiny; it is not Claude reciprocal review or root acceptance.
+
+The parameter base-change theorem derives openness from actual product rectangles and the original total open map. It does not assume the continuous base map is locally invertible. Equality of the new output fixes the new parameter, and the old local injectivity then fixes the spatial point. Consequently arbitrary continuous pullback and endpoint slicing have actual total-space local-homeomorphism regularity.
+
+The closed-cover proof uses two CLOSED TARGET pieces and precisely their preimages in the source. Relative complement images are closed in the target, so open images are actually open. Two points with equal output lie in the same target piece, and both points lie in that branch preimage; intersected branch neighborhoods give true local injectivity across the seam. There is no arbitrary closed-source-cover assertion.
+
+For concatAt, globally continuous clamped affine time functions give the two branches; 0<c<1 makes the seam values exactly1 and0. Whole joining-face equality gives continuity. On each closed target time piece an actual subtype/product homeomorphism and genuine parameter pullback prove regularity; the closed-cover theorem proves it at the joining face. No extra pasted-regularity certificate, Hausdorff/manifold assumption, global injectivity or continuously chosen inverse is input. The endpoint and both closed-piece equations preserve all parameter/spatial points. Endpoint cuts c=0/1 are not claimed and must be handled separately by the consumer.
+
+This supplies atTime/reparam/concatAt only. Actual good-position geometry, spatial domains and full Lashof B/S2/Poincare remain outside its scope. The official4.35 empty-prefix fresh3/native all-owned gate will compile the actual Codex worktree sources, never the historical author target objects. Its historical accepted dependencies are explicitly outside the worktree and read-only.

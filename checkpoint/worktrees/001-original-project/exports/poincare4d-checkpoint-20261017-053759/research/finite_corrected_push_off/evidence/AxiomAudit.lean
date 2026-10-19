@@ -1,0 +1,13 @@
+import FiniteCorrectedPushOff
+
+#print axioms Poincare4D.FiniteCorrectedPushOff.hole_values
+#print axioms Poincare4D.FiniteCorrectedPushOff.push
+#print axioms Poincare4D.FiniteCorrectedPushOff.push_eq_fieldPush
+#print axioms Poincare4D.FiniteCorrectedPushOff.signedCount_eq_zero
+#print axioms Poincare4D.FiniteCorrectedPushOff.ncard_intersections
+#print axioms Poincare4D.FiniteCorrectedPushOff.chartRead_sum_eq_zero
+#print axioms Poincare4D.FiniteCorrectedPushOff.boundaryNormal
+#print axioms Poincare4D.FiniteCorrectedPushOff.boundaryNormal_winding
+#print axioms Poincare4D.FiniteCorrectedPushOff.boundaryParallel
+#print axioms Poincare4D.FiniteCorrectedPushOff.boundaryParallel_apply
+#print axioms Poincare4D.FiniteCorrectedPushOff.fieldBoundary_homotopic_corrected

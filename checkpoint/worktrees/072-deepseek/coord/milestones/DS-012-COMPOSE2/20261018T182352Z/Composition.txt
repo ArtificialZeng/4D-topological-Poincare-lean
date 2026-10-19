@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/Composition.lean:54:2: error: linarith failed to find a contradiction
+ι : Type u_1
+inst✝ : Countable ι
+q : ι → ↑DSTubeModel.P0
+hinj : Function.Injective q
+hLF : LocallyFinite fun i => {q i}
+hbound : ∀ (i : ι), q i ∈ DSTubeModel.boundSet
+H : ↑DSTubeModel.P0 ≃ₜ ↑DSTubeModel.P0
+h1 : ∀ (x : ↑DSTubeModel.P0), DSTubeModel.bound ≤ ‖↑x‖ → H x = x
+h2 : ∀ (i : ι), ‖↑(H (q i))‖ < DSTubeModel.bound
+h3 : ∀ (i j : ι), i ≠ j → Disjoint (DSTubeModel.posRay ↑(H (q i))) (DSTubeModel.posRay ↑(H (q j)))
+h4 : ∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(H (q i))‖}.Finite
+Rad : DSTubeModel.AmbientRadialization q := { H := H, fixed := h1, inside := h2, rays := h3, finite := h4 }
+hyp :
+  (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(Rad.H (q i))‖}.Finite) ∧
+    ∀ (i j : ι), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(Rad.H (q i)) ≠ a • ↑(Rad.H (q j))
+R : ι → LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart (↑GenericPuncturedRayFamily.P) 3
+hcenter : ∀ (i : ι), (R i).center = H (q i)
+hrange : ∀ (i : ι), range (R i).F ⊆ {x | ‖↑x‖ < 3 * ‖↑(H (q i))‖}
+hdisj : ∀ (i j : ι), i ≠ j → Disjoint (range (R i).F) (range (R j).F)
+hLF' : LocallyFinite fun i => range (R i).F
+i : ι
+x : ↑DSTubeModel.P0
+hx : x ∈ range (R i).F
+hA : x ∈ {x | ‖↑x‖ < 3 * ‖↑(H (q i))‖}
+hB : 3 * ‖↑(Rad.H (q i))‖ < 15 / 16
+a✝ : 1 ≤ ‖↑x‖
+⊢ False
+failed

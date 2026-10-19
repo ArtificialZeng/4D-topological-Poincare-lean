@@ -1,0 +1,4 @@
+import Poincare4D.FlatCellTopology
+
+#print axioms Poincare4D.FlatCellTopology.interior_chart_closedBall
+#print axioms Poincare4D.FlatCellTopology.frontier_chart_closedBall

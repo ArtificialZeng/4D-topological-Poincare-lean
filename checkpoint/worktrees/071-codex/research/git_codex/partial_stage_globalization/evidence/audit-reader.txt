@@ -1,0 +1,21 @@
+import PartialStageGlobalization
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`PartialStageGlobalization]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if targets.contains owner then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected target {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{owner}	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+#print LashofSpatialPasting.partial_stationary_of_locally_finite_changes
+#print LashofSpatialPasting.exists_partial_limit_of_protected_exhaustion
+#print axioms LashofSpatialPasting.expanding_interval_example

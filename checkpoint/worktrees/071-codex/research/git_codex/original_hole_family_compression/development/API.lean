@@ -1,0 +1,12 @@
+import DifferentialGeometry.Topology.ClosedBall.RadialCompression
+import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+import DifferentialGeometry.Topology.ClosedCover
+import Mathlib.Analysis.InnerProductSpace.PiL2
+#check Topology.IsEmbedding.isCompact_iff
+#check Topology.IsEmbedding.isCompact_iff_isCompact_image
+#check IsCompact.preimage
+#check IsCompact.image_of_continuousOn
+#check Homeomorph.subtype
+#check OpenPartialHomeomorph.toHomeomorphSourceTarget
+#check Homeomorph.image_eq_preimage_symm
+#check Set.image_subset_iff

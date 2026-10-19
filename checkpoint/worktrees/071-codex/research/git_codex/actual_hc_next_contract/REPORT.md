@@ -1,0 +1,40 @@
+# Actual HC next producer: end-critical common-cut geometry
+
+## Decision and duplication check
+
+The next new geometric obligation is **end-critical crossing on the same `W = CappedCylinder U`**, starting with common-cut normalization of every bottom/top critical point at one original value. Do not recreate regular slabs, shared-value interior clusters, or distinct-interior-value recursion.
+
+A later source packet already exists after the accepted resume-011 result: `research/terminal_codex_wave_20261018/proper_joint_handles/resume-012/`. Its six mathematical source receipts record official Lean 4.35 exit 0 and empty diagnostic logs. They cover original regular whole-sublevel transport, increasing distinct critical values, real critical-free gaps, literal recursive full-face adjunctions, and `exists_actual_joint_handles_and_ordered_slab_attachments`. The historical process exited 1 before its final freeze/whole-owned gate, and there is no final peer acceptance in that directory. Thus these are **compiled author candidates to recover and review**, not new work and not automatically accepted. The common baseline commit `611ef5cffea2c42b666ac9d690cf3b0d47e70126` preserves their source/history.
+
+The bounded theorem's extra premise is exactly original `f₀` and `f₁` regularity throughout the selected closed slab, inside `HasOrderedInteriorSlabAttachments` (ActualOrderedSlabAttachments.lean:24). It does not establish end-critical crossings. No relevant later end-critical producer was found in the directly related proper_joint_handles / proper_morse_slab_crossing sources or the relevant current git_codex scope names; this is a narrow duplicate check, not a library census.
+
+## Existing interfaces and actual gap
+
+- Accepted resume-011 `ClusterDynamics.finiteEntireUpperAttachment` (ClusterEntireUpperAttachment.lean:28) realizes the whole original upper for an interior equal-value cluster. Its original end regularity is explicit in the actual supplier, and root acceptance resume-019 retains it.
+- Resume-012 `exists_ordered_slab_data` (ActualRegularGaps.lean:103) and `OrderedSlabData.homeomorph` (OrderedSlabAttachment.lean:110) supply the distinct-interior-value composition under that end-regularity condition. Reuse these actual previous-stage inverse attaching maps.
+- `BottomFamily.bent_lower` and `TopFamily.bent_lower` (JointHandleSeparation.lean:75,135) expose a real first mismatch: each end half-handle attaches at **c − handleHeight(Dp)/2**, which depends on the individual point. The simultaneous quotient requires one actual common lower sublevel. A common isolated critical-value band alone does not identify these unequal cuts.
+- `RealizedStage.ends` (IteratedAttachmentStages.lean:20) says every point in either resulting end comes from the original lower copy. This is the right interior-only invariant. It cannot serve as the unchanged contract for end-critical births: an end-critical attachment has a new end-cell contribution. The required invariant is a traced adjunction on each original end, not a promise that no new end points occur.
+
+## Actual bounded proof completed here
+
+`ActualBottomHalfAdjunction.lean` constructs the full-face quotient for a genuine original `BottomFamily F` and original critical point p. The cell is `StandardHandle k (4-k) × I`; the full attaching face is the subtype `‖q.negative‖ = 1`, retaining all normal-disk and inward-time parameters. Its map is literally the previously constructed `bottomHalf ... ∘ bentParameters ...`.
+
+`Poincare4D.ActualHCEndHalf.unionHomeomorph` is an actual homeomorphism from this adjunction onto **the original whole lower sublevel union the image of that actual half-handle**. It assumes no desired realization. It consumes the original `bent_lower` equivalence, the actual closed embedding, and the existing reference `adjunctionHomeomorphUnionImage` (Attachment/Union.lean:309). Lower points are fixed exactly; the cell formula, original neighborhood/band containment, zero-time original bottom trace, and full trace formula are proved. The trace formula explicitly includes both the old lower contribution and the new cell contribution.
+
+This codomain is not the whole upper sublevel. No whole-upper crossing, cancellation or product is claimed. The proof is useful to the next finite common-cut half-handle adjunction: after common-cut normalization, this exact full-face realization pattern supplies the local quotient before the original-W comparison flow.
+
+## Exact next producer and division
+
+`CommonEndCutContract.lean` defines the typechecked **unproved specification** `Poincare4D.HCCommonEndCutContract.CommonEndCutCheckpoint F c`. Its inputs are the actual original `JointFamily F`, the selected original value c, any positive band width ε, and an actual nonempty bottom-or-top c-fiber. It outputs a positive common δ < ε and closed embeddings of the complete half-cells **into the same originally selected boxes**. All original critical centers belong to the resulting images, time zero is preserved in both directions, the whole images lie in `(c−ε,c+ε)`, and the entire lower-sublevel preimage at **one shared c−δ** is exactly the full attaching face, for every original bottom/top point at c. Repeated values and varying Morse indices are retained. This is a definition of the obligation, not a theorem or axiom asserting it.
+
+Suggested concrete construction: use the explicit quadratic chart formula already in `BentHalfHandle.lean`, additionally shrink the normal disk and normal time inside the original box, choose one positive δ from finitely many positive chart/radius bounds, and solve the negative radial factor to make the face lie at c−δ. Prove closed embedding, center containment and the full lower-preimage equation before assembling any quotient. Do not silently replace F's chosen charts or assert their existing individual cuts coincide.
+
+Parallel independent **DS064**, specification commit `c63674c3f495c21b8bd5dd11c56bcb89846e6221`, owns the actual three-stratum finite critical-value union and a common isolating band, in `AllStrataCriticalValueContract`. It has two consecutive checkpoints: exact membership witnesses; then a positive closed band isolating all same-value critical points across original g/f₀/f₁ from endpoint-only regularity. The old interior-only `ActualValues` is not an adequate replacement. DS064 supplies ε for the geometric common-cut step and must not duplicate this half-handle quotient or normal-form work.
+
+After common-cut geometry, the next still-unproved obligation is the boundary-compatible rounded comparison from the literal lower-plus-simultaneous-end-half-handles to the **entire original upper**, with actual bottom/top traced adjunctions and deep fixedness. Then combine three-stratum value fibers with the existing interior ordered recursion and prove the proper infinite assembly/cancellation. None of these follows merely from a local union realization.
+
+## Mathematical source and limits
+
+Freedman, *The topology of four-dimensional manifolds* (1982), Theorem 10.3 at printed pp.435–436 and its §10 argument pp.436–439 are the proper-product consumer; the local source text is `research/sources/freedman1982.txt:3271` onward. This packet does not attribute the new exact Lean half-handle formula to an unstated lemma there: its proof is the elementary closed-union realization of the already explicit native normal form (BentHalfHandle.lean:62,117 and JointHandleSeparation.lean).
+
+Official Lean 4.35 compiled the actual 13 owned declarations and both specification modules with zero warnings. `Audit.lean` checks all 13 owned proof/data declarations with only standard `propext`, `Classical.choice`, `Quot.sound`. Specification typechecking is recorded separately and does not count as discharging either checkpoint. Source work is bounded to this new scope; old mathematics, historical attempts and objects were not modified or rebuilt. Actual smoothing is available separately; this packet neither wraps it nor proves HC/DET/Poincaré.

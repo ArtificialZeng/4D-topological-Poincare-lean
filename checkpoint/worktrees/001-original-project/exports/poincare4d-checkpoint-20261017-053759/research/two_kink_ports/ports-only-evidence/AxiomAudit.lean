@@ -1,0 +1,29 @@
+import TwoKinkPorts
+
+#print axioms Poincare4D.TwoKinkPorts.Label
+#print axioms Poincare4D.TwoKinkPorts.center
+#print axioms Poincare4D.TwoKinkPorts.norm_center_le
+#print axioms Poincare4D.TwoKinkPorts.center_separation
+#print axioms Poincare4D.TwoKinkPorts.outsideBase
+#print axioms Poincare4D.TwoKinkPorts.Base
+#print axioms Poincare4D.TwoKinkPorts.Outside
+#print axioms Poincare4D.TwoKinkPorts.Trace
+#print axioms Poincare4D.TwoKinkPorts.isCompact_outsideBase
+#print axioms Poincare4D.TwoKinkPorts.instCompactSpaceBase
+#print axioms Poincare4D.TwoKinkPorts.outer_band_mem_base
+#print axioms Poincare4D.TwoKinkPorts.port_base_norm_le
+#print axioms Poincare4D.TwoKinkPorts.port_base_dist_ge
+#print axioms Poincare4D.TwoKinkPorts.outsidePort
+#print axioms Poincare4D.TwoKinkPorts.continuous_outsidePort
+#print axioms Poincare4D.TwoKinkPorts.injective_outsidePort
+#print axioms Poincare4D.TwoKinkPorts.isClosedEmbedding_outsidePort
+#print axioms Poincare4D.TwoKinkPorts.port
+#print axioms Poincare4D.TwoKinkPorts.isClosedEmbedding_port
+#print axioms Poincare4D.TwoKinkPorts.disjoint_ports
+#print axioms Poincare4D.TwoKinkPorts.retainedBand
+#print axioms Poincare4D.TwoKinkPorts.disjoint_ports_retainedBand
+#print axioms Poincare4D.TwoKinkPorts.outerMark
+#print axioms Poincare4D.TwoKinkPorts.continuous_outerMark
+#print axioms Poincare4D.TwoKinkPorts.isClosedEmbedding_outerMark
+#print axioms Poincare4D.TwoKinkPorts.outerMark_mem_retainedBand
+#print axioms Poincare4D.TwoKinkPorts.disjoint_outerMark_ports

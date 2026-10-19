@@ -1,0 +1,9 @@
+import Poincare4D.GlobalPlumbingInteriorAtlas
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.localGood_region_or_port
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.outsideGood_region_or_port
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.interiorSet_covered
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.seamMap_mem_interior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.isOpenEmbedding_interiorChartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.atlasChart_source
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.exists_atlasChart
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.chartedSpaceInterior

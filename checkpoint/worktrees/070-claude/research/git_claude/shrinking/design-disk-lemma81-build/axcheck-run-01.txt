@@ -1,0 +1,27 @@
+DesignTree.shrinksInside_rel_disk : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X),
+  solidTorus 2 ⊆ e.source → ∀ (k : ℕ) (a : D.N k), ShrinksInside (fun i => D.stage e (k + i)) (D.disk e k a)
+DesignTree.lemma81_disk : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X] (e : OpenPartialHomeomorph Ambient X)
+  (he : solidTorus 2 ⊆ e.source) (k : ℕ) (a : D.N k),
+  ∃ U,
+    IsOpen U ∧
+      D.diskBoundary e k a ⊆ U ∧
+        NearHomeomorphismRel (restrictPiece (D.designQuotMap e he) (D.stage e 0)) {x | ↑x ∈ D.disk e k a ∨ ↑x ∈ U}
+DesignTree.exists_ambient_homeomorph_disk : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) (k : ℕ) (a : D.N k) {ε : ℝ},
+  0 < ε →
+    ∃ h,
+      (∀ (x : X), dist (h x) (D.designQuotMap e he x) < ε) ∧
+        (∀ x ∉ D.stage e 0, h x = D.designQuotMap e he x) ∧ ∀ x ∈ D.disk e k a, h x = D.designQuotMap e he x
+'Poincare4D.BingShrinking.DefiningSequenceData.shiftAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.shrinksInside_rel_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.diskBoundary_disjoint_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.lemma81_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.exists_ambient_homeomorph_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

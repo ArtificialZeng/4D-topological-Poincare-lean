@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+      "sha256": "9b0e6c4114241a5eec6234ee375fe24251260a8f1e5e7850ce6628eb89b0bda5",
+      "module": "AnchoredTubeGeometry"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AnchoredTubeGeometry",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-001-NORMAL-TUBE-GEOMETRY/20261018T115857Z/objects/AnchoredTubeGeometry.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:88:4: error: linarith failed to find a contradiction\nk : \u2115\nz : \u211d \u00d7 EuclideanSpace \u211d (Fin k)\nhz : z \u2208 Metric.ball (1, 0) (1 / 16)\nhd : max (dist z.1 (1, 0).1) (dist z.2 (1, 0).2) < 1 / 16\nh1 : |z.1 - 1| < 1 / 16\nh2 : \u2016z.2\u2016 < 1 / 16\na\u271d : (1 / 16) ^ 2 \u2264 (z.1 - 1) ^ 2\n\u22a2 False\nfailed\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:135:10: error: unexpected token ':'; expected ']'\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:112:10: error(lean.invalidField): Invalid field `hint`: The environment does not contain `LashofTubeAssembly.AnchoredFlatChartFamily.hint`, so it is not possible to project the field `hint` from an expression\n  A\nof type `AnchoredFlatChartFamily M k \u03b9`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:135:8: error(lean.unknownIdentifier): Unknown identifier `hb`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:98:50: error: unsolved goals\nM : Type u_1\ninst\u271d : TopologicalSpace M\nk : \u2115\n\u03b9 : Type u_2\nA : AnchoredFlatChartFamily M k \u03b9\ni : \u03b9\ne : \u2191(A.T i) \u2243\u209c \u2191(HalfSpace k) := halfspaceCoordinateOfChart (A.\u03c6 i) \u22ef \u22ef \u22ef\nhe : e = halfspaceCoordinateOfChart (A.\u03c6 i) \u22ef \u22ef \u22ef\nhpT : A.p i \u2208 A.T i\nhcoord : e \u27e8A.p i, hpT\u27e9 = \u27e8(1, 0), \u22ef\u27e9\nhpint : A.p i \u2208 interior (A.T i)\ng : \u2191(interior (A.T i)) \u2192 \u211d \u00d7 EuclideanSpace \u211d (Fin k) := fun x => \u2191(e \u27e8\u2191x, \u22ef\u27e9)\nhg : Continuous[instTopologicalSpaceSubtype, _] g\nV : Set \u2191(interior (A.T i)) := g \u207b\u00b9' Metric.ball (1, 0) (1 / 16)\nhVopen : IsOpen[instTopologicalSpaceSubtype] V\nW : Set M := (fun x => \u2191x) '' V\nhWopen : IsOpen[inst\u271d] W\nhpW : A.p i \u2208 W\n\u22a2 A.p i \u2208 interior (A.toChartFamilyData.D i)\n"
+    }
+  ]
+}

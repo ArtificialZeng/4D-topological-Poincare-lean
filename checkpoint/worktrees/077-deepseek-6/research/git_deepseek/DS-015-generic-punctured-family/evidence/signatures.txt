@@ -1,0 +1,47 @@
+@exists_regular_ray_family : ∀ {ι : Type u_1} (q : ι → ↑P),
+  (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite) →
+    (∀ (i j : ι), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(q i) ≠ a • ↑(q j)) →
+      ∃ R,
+        (∀ (i : ι), (R i).center = q i) ∧
+          (∀ (i : ι), Set.range (R i).F ⊆ {x | ‖↑x‖ < 3 * ‖↑(q i)‖}) ∧
+            (∀ (i j : ι), i ≠ j → Disjoint (Set.range (R i).F) (Set.range (R j).F)) ∧
+              LocallyFinite fun i => Set.range (R i).F
+@exists_anchored_family : ∀ {ι : Type u_1} (q : ι → ↑P),
+  (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite) →
+    (∀ (i j : ι), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(q i) ≠ a • ↑(q j)) →
+      ∃ A,
+        (∀ (i : ι), A.p i = q i) ∧
+          (∀ (i : ι), A.U i ⊆ {x | ‖↑x‖ < 3 * ‖↑(q i)‖}) ∧
+            (∀ (i j : ι), i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U
+exists_anchored_family_nat : ∀ (q : ℕ → ↑P),
+  (∀ (ε : ℝ), 0 < ε → {n | ε ≤ ‖↑(q n)‖}.Finite) →
+    (∀ (i j : ℕ), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(q i) ≠ a • ↑(q j)) →
+      ∃ A,
+        (∀ (n : ℕ), A.p n = q n) ∧
+          (∀ (n : ℕ), A.U n ⊆ {x | ‖↑x‖ < 3 * ‖↑(q n)‖}) ∧
+            (∀ (i j : ℕ), i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U
+@exists_controlled_corridors : ∀ {ι : Type u_1} (q : ι → ↑P),
+  (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite) →
+    (∀ (i j : ι), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(q i) ≠ a • ↑(q j)) →
+      ∃ O,
+        (∀ (i : ι), IsOpen (O i)) ∧
+          (∀ (i : ι), stem (q i) ⊆ O i) ∧
+            (∀ (i : ι), closure (O i) ⊆ {x | ‖↑x‖ < 3 * ‖↑(q i)‖}) ∧
+              (∀ (i j : ι), i ≠ j → Disjoint (closure (O i)) (closure (O j))) ∧ LocallyFinite O
+@locallyFinite_stems : ∀ {ι : Type u_1} (q : ι → ↑P),
+  (∀ (ε : ℝ), 0 < ε → {i | ε ≤ ‖↑(q i)‖}.Finite) → LocallyFinite fun i => stem (q i)
+empty_index_nonvacuous : ∃ R,
+  (∀ (i : Empty), (R i).center = (fun e => e.elim) i) ∧
+    (∀ (i : Empty), Set.range (R i).F ⊆ {x | ‖↑x‖ < 3 * ‖(fun e => e.elim) i‖}) ∧
+      (∀ (i j : Empty), i ≠ j → Disjoint (Set.range (R i).F) (Set.range (R j).F)) ∧
+        LocallyFinite fun i => Set.range (R i).F
+fin_two_nonvacuous : ∃ R,
+  (∀ (i : Fin 2), (R i).center = twoPoint i) ∧
+    (∀ (i : Fin 2), Set.range (R i).F ⊆ {x | ‖↑x‖ < 3 * ‖↑(twoPoint i)‖}) ∧
+      (∀ (i j : Fin 2), i ≠ j → Disjoint (Set.range (R i).F) (Set.range (R j).F)) ∧
+        LocallyFinite fun i => Set.range (R i).F
+fin_two_anchored_nonvacuous : ∃ A,
+  (∀ (i : Fin 2), A.p i = twoPoint i) ∧
+    (∀ (i : Fin 2), A.U i ⊆ {x | ‖↑x‖ < 3 * ‖↑(twoPoint i)‖}) ∧
+      (∀ (i j : Fin 2), i ≠ j → Disjoint (A.U i) (A.U j)) ∧ LocallyFinite A.U
+twoPoint_separated : ∀ (i j : Fin 2), i ≠ j → ∀ (a : ℝ), 0 < a → ↑(twoPoint i) ≠ a • ↑(twoPoint j)

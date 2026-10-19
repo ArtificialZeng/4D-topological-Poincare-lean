@@ -1,0 +1,26 @@
+# Empty-germ whole-front recovery — NONAUTHOR FINAL PASS
+
+The complete64-line `EmptyGermFrontRecovery.lean` and the actual selected concatAt/spatial transport source definitions were independently read. Semantic disposition PASS was sent before fresh compilation. No mathematical defect or source correction is requested. This reviewer did not author this target; earlier source/grid/horn and parameter-pasting prerequisite participation is disclosed. This is internal Codex nonauthor review, not reciprocal Claude acceptance.
+
+## Actual inputs and construction
+
+The main theorem requires genuine upstream data: original f:RegularFamily P M Q; ψ:RegularFamily I M M (TOTAL parameter-product local-homeomorphism regularity); ψ0=id at EVERY original source point; endpoint ψ1 an actual IsOpenEmbedding; whole endpoint image inside the given original open U; and original partial F on (P×I)×U with its entire initial face exactly f restricted to U. No wanted whole-source H is an input. If U is the perforated source, range-in-U is precisely the avoidance assumption; holes, ψ or F are not produced by this lemma.
+
+The first piece is f(p,ψ(s,x)). Both parameter operations are genuine RegularFamily.reparam (not continuity-only along), and the private compose definition proves total regularity by composition of the two parameter-preserving total local homeomorphisms. The suffix is the original F precomposed spatially by j(x)=ψ1(x) in U. IsOpenEmbedding.of_comp with open subtypeVal proves j is an actual open embedding, without assuming ψ1 onto M/U or choosing an inverse for its nononto range. Exact hfront proves seam equality f(p,ψ1x)=F(p,0,jx). Accepted concatAt at1/2 then supplies true total regularity including the seam.
+
+At time0, concatAt_zero and ψ0=id give equality to original f for EVERY p and EVERY physical x. It is the whole original front, not a finite set or pointwise germ claim. At time1, concatAt_one gives exactly original F(p,1,ψ1x) with its genuine U-membership proof. The source M and original f/F are unchanged. No nononto inverse is used.
+
+The displayed assumptions do not say every ψt is globally injective; ψ is a total-regular deformation, plus the separately assumed endpoint open embedding. Informal 'source isotopy' terminology must not be used to infer additional all-time ambient/homeomorphism claims. A genuine upstream total open-embedding isotopy would of course supply these weaker required data. This is a scope clarification, not a defect in the actual theorem.
+
+The main theorem contains no original relative g. Its concatenated pieces use rescaled times2t and2t−1. Therefore it does NOT claim the same original time-varying g near nonempty X. The separate agreeNear_empty proves only the true empty-X condition using the actual empty open neighborhood. The original entire-front equality is literal, while any further cube/front→simplex/horn application uses the separately existing actual pair transport; that application is not reimplemented or certified as a new theorem in this source. The wider author's paper survey/possible compact-X repair and unformalized exponential example are not promoted by this review.
+
+## Actual verification and inherited scope
+
+Official Lean4.35.0 independent session17867 completed 2026-10-18T09:22:06Z: initially empty own object prefix, full single source freshly compiled with zero diagnostics. Native module ownership with setExporting false checked all5 owned declarations:2public,3private/internal including all generated proofs. Every declaration uses only propext/Classical.choice/Quot.sound transitive axioms; none is an axiom, unsafe, partial or implemented_by. Prior loader/full-source/native audit all exited0. No failed preparation/gate occurred in this peer run.
+
+Actual loader5904=1fresh+5903inherited. Every selected inherited source/main/physical path/digest exactly matches the frozen generic-index-one peer bank and the successful author's exact selected inventory. The full31-artifact author final freeze and the priorpeer36 freeze were checked. All11882 controlled source/main/artifact digests stayed fixed before/after. The target resolves only to the new independent object prefix; no author/development target fallback is allowed. Single flat Contract identity is retained. Old library closure and complete companion-artifact trees were not freshly rebuilt/reaccepted; existing compatibility/sample/generic-factorization/opposite boundaries remain unchanged. The author's old descriptive environment label correction is preserved in its frozen SCOPE_ANNOTATION; our peer environment states the exact present scope.
+
+This certifies the bounded empty-germ front-recovery implication. It does not construct actual omission geometry, the partial formal-to-actual realization/filler, nonempty-X same-g relative recovery, general B, Lees, S2 or Poincare. Parent acceptance and any canonical/Git promotion remain separate. Only the exclusive new peer directory was written; no author/old-cache/Git/Claude/GUI/canonical mutation occurred.
+
+Target SHA256: `d2952a1a59cf34f1f57de363735b31a3aa803a814ae31e1fdc698574b8569de1`.
+Verification SHA256: `e126e83d0024ba249931b339e3ab0b3502f570325fd2078ca7249ace291d86a3`.

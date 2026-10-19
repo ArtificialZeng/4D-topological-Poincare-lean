@@ -1,0 +1,59 @@
+import ActualRegularDifferential
+import Lean
+open Set Topology
+open LashofHandleContract (RegularFamily)
+open LashofActualDifferential PunctureSmoothing PunctureSmoothing.Microbundle
+noncomputable section
+
+def branchChart (b : Bool) : OpenPartialHomeomorph (Bool × ℝ) ℝ where
+  toFun := Prod.snd
+  invFun := fun r => (b,r)
+  source := {x | x.1 = b}
+  target := univ
+  map_source' := fun _ _ => mem_univ _
+  map_target' := fun _ _ => rfl
+  left_inv' := fun _ hx => Prod.ext hx.symm rfl
+  right_inv' := fun _ _ => rfl
+  open_source := (isOpen_discrete ({b} : Set Bool)).preimage continuous_fst
+  open_target := isOpen_univ
+  continuousOn_toFun := continuous_snd.continuousOn
+  continuousOn_invFun := (continuous_const.prodMk continuous_id).continuousOn
+
+local instance branchAtlas : ChartedSpace ℝ (Bool × ℝ) where
+  atlas := range branchChart
+  chartAt x := branchChart x.1
+  mem_chart_source _ := rfl
+  chart_mem_atlas x := ⟨x.1,rfl⟩
+
+def foldedFamily : RegularFamily Unit (Bool × ℝ) ℝ where
+  eval := ⟨fun z => z.2.2,continuous_snd.comp continuous_snd⟩
+  regular := by
+    apply IsLocalHomeomorph.mk
+    intro z
+    let e := (OpenPartialHomeomorph.refl Unit).prod (branchChart z.2.1)
+    exact ⟨e,⟨mem_univ _,rfl⟩,fun _ _ => rfl⟩
+
+example : ¬Function.Injective (fun x : Bool × ℝ => foldedFamily.eval ((),x)) := by
+  intro h
+  have bad := congrArg (fun x : Bool × ℝ => x.1)
+    (h (show foldedFamily.eval ((),(false,(0:ℝ))) =
+      foldedFamily.eval ((),(true,(0:ℝ))) from rfl))
+  cases bad
+
+example : Nonempty (BundleMapRepresentative
+    (pullback (tangentMicrobundle (E := ℝ) (M := Bool × ℝ))
+      (ContinuousMap.snd : C(Unit × (Bool × ℝ),Bool × ℝ)))
+    (tangentMicrobundle (E := ℝ) (M := ℝ)) foldedFamily.eval) :=
+  ⟨differential (E := ℝ) foldedFamily⟩
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`branchChart, `branchAtlas, `foldedFamily] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Rejected calibration declaration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+   throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

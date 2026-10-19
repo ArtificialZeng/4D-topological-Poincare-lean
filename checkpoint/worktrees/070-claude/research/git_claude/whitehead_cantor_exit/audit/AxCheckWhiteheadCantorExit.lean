@@ -1,0 +1,24 @@
+import WhiteheadCantorExit
+open Poincare4D.BingShrinking.Whitehead.CantorExit
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_wordShift_eq_nat
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_ne
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_ne_leftEndpoint
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_ne_rightEndpoint
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.wordMap_mem_Ioo
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_mem_cantorExitLevels
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.wordMap_add
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.wordMap_replicate_false
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.wordMap_replicate_true_threeQuarters
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.rightExit_eq
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.leftExit_eq
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_symmetric_cantor_exits
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.symmetricExitGoal_holds
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.gapCentre_sub
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.gapCentre_add
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.spanBox_gapCentre
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.originalBoxGoal_holds
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.gapHalfWidth_pos
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.gapCentre_mem_closedGap
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.not_mem_iUnion_closedGap
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.boxLift_image_inter_closedGapTube
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_cantor_box_avoiding_disk

@@ -1,0 +1,54 @@
+diff --git a/research/git_claude/shrinking/WhiteheadRotatedRelevel.lean b/research/git_claude/shrinking/WhiteheadRotatedRelevel.lean
+index a7e7f46f..7c3cf516 100644
+--- a/research/git_claude/shrinking/WhiteheadRotatedRelevel.lean
++++ b/research/git_claude/shrinking/WhiteheadRotatedRelevel.lean
+@@ -310,7 +310,7 @@ def StageInv (k q : ℕ) (D : RelevelStage) : Prop :=
+   (∀ i : Bool × List Bool, i.2.length = q → D.val i ∈ cantorExitLevels) ∧
+   0 < D.ε ∧
+   (∀ i j : Bool × List Bool, i.2.length = q → j.2.length = q → i ≠ j → 8 * D.ε ≤ |D.val i - D.val j|) ∧
+-  (∀ i : Bool × List Bool, i.2.length = q → ∀ y, |y - D.val i| < 4 * D.ε → ∀ e : List Bool, e.length ≤ k + q →
++  (∀ i : Bool × List Bool, i.2.length = q → ∀ y, |y - D.val i| < 4 * D.ε → ∀ e : List Bool, e.length ≤ k + q + 1 →
+     y ∉ closedGap e)
+ 
+ /-- The relation between consecutive stages. -/
+@@ -386,8 +386,8 @@ theorem exists_stage_step (k q : ℕ) (D : RelevelStage) (hD : StageInv k q D) :
+       hε.le (fun i hi => (hnew i (mem_depthFinset.1 hi)).2.le)
+   -- the gap-free radii of the new values (depth `≤ k + q + 1`)
+   have hρ : ∀ i : depthFinset (q + 1), ∃ δ : ℝ, 0 < δ ∧
+-      ∀ z, |z - newVal i| < δ → ∀ e : List Bool, e.length < k + q + 2 → z ∉ closedGap e := fun i =>
+-    exists_ball_avoiding_gaps (hnew i (mem_depthFinset.1 i.2)).1 (k + q + 2)
++      ∀ z, |z - newVal i| < δ → ∀ e : List Bool, e.length < k + q + 3 → z ∉ closedGap e := fun i =>
++    exists_ball_avoiding_gaps (hnew i (mem_depthFinset.1 i.2)).1 (k + q + 3)
+   choose ρf hρpos hρf using hρ
+   obtain ⟨ρ, hρ0, hρle⟩ := exists_pos_le_of_finite ρf hρpos
+   -- the minimal separation of the new values
+@@ -532,7 +532,8 @@ on the capsule plane with:
+   (`L = gapCentre v`); in particular `θ = L` on the truncated boundary (the inner-circle longitude is unchanged);
+ * full clasp separation, hence an embedded lift, and a flat 2-cell `heightLift θ '' truncDisk 2`;
+ * **all-depth box avoidance**: a hatch point lying in the depth-`j+1` rotated stage has level outside every closed
+-  Cantor gap of depth `≤ k + j`, and the lifted disk misses the open box `int tube × (L - w, L + w)`;
++  Cantor gap of depth `≤ k + j + 1` (Freedman's (1) together with the upper diagonal boxes, note `9b636269`), and the
++  lifted disk misses the open box `int tube × (L - w, L + w)`;
+ * **injectivity on the limit set**: `θ` is injective on the hatch points lying in all rotated stages.
+ Not claimed: multi-disk families, the signed/ramified design, radial coherence, the Casson pair. -/
+ theorem exists_rotated_subinduction (v : List Bool) (ε κ : ℝ) (hε : 0 < ε) (hκ : 0 < κ) :
+@@ -547,7 +548,7 @@ theorem exists_rotated_subinduction (v : List Bool) (ε κ : ℝ) (hε : 0 < ε)
+       InjOn (heightLift θ) spanDomain ∧
+       IsFlatTwoCell (heightLift θ '' truncDisk 2) ∧
+       (∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → ∀ j : ℕ, spanMap (hatchHomeo h z) ∈ rotStage (j + 1) →
+-        ∀ e : List Bool, e.length ≤ v.length + j → θ (hatchHomeo h z) ∉ closedGap e) ∧
++        ∀ e : List Bool, e.length ≤ v.length + j + 1 → θ (hatchHomeo h z) ∉ closedGap e) ∧
+       Disjoint (heightLift θ '' truncDisk 2) (spanOpenBox 2 (gapCentre v) (gapHalfWidth v)) ∧
+       InjOn θ {p | ∃ h : Bool, ∃ z : ℂ, ‖z‖ ≤ 2 ∧ p = hatchHomeo h z ∧ ∀ j : ℕ, spanMap p ∈ rotStage (j + 1)} := by
+   have hπ := pi_gt'
+@@ -564,8 +565,8 @@ theorem exists_rotated_subinduction (v : List Bool) (ε κ : ℝ) (hε : 0 < ε)
+   rw [← hLhi] at hr
+   set k := v.length with hkdef
+   -- gap-free radii of the two exits
+-  obtain ⟨δA, hδA, hδAf⟩ := exists_ball_avoiding_gaps hl (k + 1)
+-  obtain ⟨δB, hδB, hδBf⟩ := exists_ball_avoiding_gaps hr (k + 1)
++  obtain ⟨δA, hδA, hδAf⟩ := exists_ball_avoiding_gaps hl (k + 2)
++  obtain ⟨δB, hδB, hδBf⟩ := exists_ball_avoiding_gaps hr (k + 2)
+   -- the clasp margin of the base height
+   set f : ℝ → ℝ := fun r => boxHeight W (r + 2 * π, 0) - boxHeight W (r, 0) with hfdef
+   have hfc : Continuous f := ((continuous_boxHeight W).comp ((continuous_id.add continuous_const).prodMk

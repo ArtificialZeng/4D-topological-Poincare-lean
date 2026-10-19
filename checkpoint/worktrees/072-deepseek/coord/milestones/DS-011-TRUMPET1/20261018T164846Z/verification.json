@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean",
+      "sha256": "670aef4a796c26e8d1025b27866b5c52be3b7e71daaa892688a4ddfbdf6c67b4",
+      "module": "Trumpet"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Trumpet",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-TRUMPET1/20261018T164846Z/objects/Trumpet.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:53:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  SeminormedAddCommGroup \u2191(ball 0 1)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:53:57: error: Application type mismatch: The argument\n  q.2\nhas type\n  \u2191(ball (0 : E3) 1)\nbut is expected to have type\n  \u2191(ball (0 : \u2191(ball 0 1)) 1)\nin the application\n  Homeomorph.unitBall.symm q.2\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:76:8: error(lean.unknownIdentifier): Unknown identifier `inv_mul_lt_one`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:79:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u2115 E3 E3\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:78:2: error: 'show' tactic failed, pattern\n  (Real.exp (Real.log (s + 2)) - 2,\n      2 * r (Real.exp (Real.log (s + 2)) - 2) \u2022 Homeomorph.unitBall.symm \u27e8(2 * r s)\u207b\u00b9 \u2022 x, hu\u27e9) =\n    (s, x)\nis not definitionally equal to target\n  \u2191(trumpetInverse hpos (trumpetForward hpos \u27e8(s, x), \u22ef\u27e9)) = \u2191\u27e8(s, x), \u22ef\u27e9\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:102:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u2115 E3 E3\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:104:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a\u2081 \u2022 ?a\u2082 \u2022 ?b\nin the target expression\n  (2 * r (Real.exp t - 2))\u207b\u00b9 \u2022 (2 * r (Real.exp t - 2) \u2022 Homeomorph.unitBall.symm w) = Homeomorph.unitBall.symm w\n\nr : \u211d \u2192 \u211d\nhpos : \u2200 s > -2, 0 < r s\nt : \u211d\nw : \u2191(ball 0 1)\nhs : 0 < r (Real.exp t - 2)\nh2 : 0 < 2 * r (Real.exp t - 2)\n\u22a2 (2 * r (Real.exp t - 2))\u207b\u00b9 \u2022 (2 * r (Real.exp t - 2) \u2022 Homeomorph.unitBall.symm w) = Homeomorph.unitBall.symm w\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:105:9: error: Type mismatch\n  \u2191(Homeomorph.unitBall ((2 * r (Real.exp t - 2))\u207b\u00b9 \u2022 (2 * r (Real.exp t - 2) \u2022 Homeomorph.unitBall.symm w))) = \u2191w\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  Type\nof sort `Type 1`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:106:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HMul \u2115 E3 E3\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:91:31: warning: declaration uses `sorry`\n"
+    }
+  ]
+}

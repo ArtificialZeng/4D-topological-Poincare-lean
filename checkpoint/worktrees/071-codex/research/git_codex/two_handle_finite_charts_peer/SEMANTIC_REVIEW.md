@@ -1,0 +1,15 @@
+# Independent finite-chart semantic reading
+
+Complete target86lines read. GenericLocalRegularFactorization and GenericFiniteFactorizationCover bodies/record fields were read for exact consumer consistency, as was their audit source. This is not a new fresh/Claude acceptance of generic submission33825281. Reviewer authored physical geometry2, but not this target or the generic submission.
+
+The fixed actual attachingWindow has side norm in[3/4,5/4], free norm≤5/4. It is a closed subset of a product of two true compact planar closed balls, contains the whole original S¹×closedD² attaching set, and lies strictly inside the original collar (side>1/2,<2; free<2). Nonempty uses the real existing attaching witness. No sphere is replaced by a square or one coordinate called an external Side.
+
+FixedChart is precisely a definitional alias of the actual generic FixedChart g attachingWindow. Its center is original p₀, tau is the original center fiber on the SAME whole collar. tau_isLocalHomeomorph comes from the actual total regularity via fiber_of_prod; neither tau nor g is assumed globally injective. Source R is a homeomorphism of the whole original collar, with joint forward/inverse continuity, compact support, base identity, both directions fixed off that support, and exact original-g factorization on an E-open L containing the whole predetermined window.
+
+The actual generic local producer constructs a near-identity injective SOURCE branch from total regular g around compact source data, then applies the real ambient extension in the source U; it never substitutes a global inverse for the noninjective original center fiber. The target-generic Q needs only its explicit topology and Hausdorff assumption; no normed/manifold Q instance is inferred or supplied. Literal physical E=Plane×Plane is finite-dimensional4 and locally compact, supplied by actual instances and finrank_space.
+
+The centered theorem retains arbitrary Hausdorff P and arbitrary Hausdorff Q. The finite theorem adds only CompactSpace P and applies the actual finite-subcover producer. Every chosen chart belongs to the SAME original g, and literal centers are retained. A future D/front/germ/grid is not among the input arguments or chart choices. Empty P is allowed: choose c(p) is vacuous, the cover of univ is empty, and a Finset of empty P can be empty. No Nonempty P hypothesis is added. The inclusion witness works for every k including0, with original f on expanded, original g on collar, real front map, full attaching AgreeNear and nonempty window.
+
+The proof has genuine upstream generic producer dependency, whose author fresh3/all37 record is still pending opposite-engine/Claude review. Reading it for interface consistency and compiling the new specialization do not upgrade that status. Root geometry2's internal nonauthor peer also is not formal opposite-engine acceptance of the whole chain.
+
+No blocker found in the declared theorem. The result is finite fixed source-factorization charts, not p2 finite gluing, fullB/S2 or Poincare. Mechanical fresh1/all13 and actual hashes are separately recorded in evidence/.

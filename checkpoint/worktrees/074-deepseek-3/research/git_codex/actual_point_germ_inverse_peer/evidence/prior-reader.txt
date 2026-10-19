@@ -1,0 +1,7 @@
+import ActualRegularDifferential
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"

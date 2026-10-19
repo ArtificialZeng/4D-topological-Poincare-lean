@@ -1,0 +1,25 @@
+DesignTree.exists_two_stage_shrink : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  ∃ K,
+    IsCompact K ∧
+      D.stage e 0 ⊆ interior K ∧
+        K ⊆ e.target ∧
+          ∃ X₂ x α₂,
+            CompactSpace X₂ ∧
+              Continuous α₂ ∧
+                Function.Surjective α₂ ∧
+                  (∀ (y y' : ↑(D.designQuotMap e he '' K)),
+                      α₂ y = α₂ y' ↔ y = y' ∨ ∃ i, y ∈ D.imageDisk e he K i ∧ y' ∈ D.imageDisk e he K i) ∧
+                    (∀ (y : X₂), (α₂ ⁻¹' {y}).Nontrivial → ∃ i, α₂ ⁻¹' {y} = D.imageDisk e he K i) ∧
+                      (∀ (δ : ℝ), 0 < δ → (Poincare4D.LargeFiberValues α₂ δ).Finite) ∧
+                        (∀ (y : X₂), (α₂ ⁻¹' {y}).Nontrivial → IsFlatTwoCell (α₂ ⁻¹' {y})) ∧
+                          (∀ (i : D.ThreadDiskIndex),
+                              NearHomeomorphismRel (restrictPiece (D.designQuotMap e he) K)
+                                {x | ↑x ∈ D.threadDisk e i}) ∧
+                            NearHomeomorphismRel α₂ ∅ ∧
+                              NearHomeomorphismRel (α₂ ∘ restrictPiece (D.designQuotMap e he) K) ∅ ∧
+                                Poincare4D.NearHomeomorphism (α₂ ∘ restrictPiece (D.designQuotMap e he) K)
+'Poincare4D.BingShrinking.Whitehead.DesignTree.exists_two_stage_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

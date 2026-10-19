@@ -1,0 +1,16 @@
+import FormalGermSSet
+import ClosedRepresentativePasting
+import OneHandleDifferential
+#check ContinuousMap.liftCover
+#check IsOpenEmbedding.of_comp
+#check IsOpenEmbedding.prodMap
+#check IsOpenEmbedding.isOpenMap
+#check ContinuousOn.union
+#check ContinuousOn.if
+#check continuousOn_iff_continuous_restrict
+#check ContinuousOn.of_restrict
+#check IsOpenEmbedding.continuousOn_iff
+#check continuousOn_image_iff
+#check ContinuousOn.comp
+#check continuousOn_iff_locally
+#check IsOpenEmbedding.continuousAt_iff

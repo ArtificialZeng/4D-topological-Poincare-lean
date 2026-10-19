@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/P309.lean",
+      "sha256": "c318d3a7e0ee51f9dd9a4ff304e506cb9f4f0cc1724b0a2484721a892e0ebc3e",
+      "module": "P309"
+    }
+  ],
+  "runs": [
+    {
+      "module": "P309",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-006-P309/20261018T142615Z/objects/P309.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:34:12: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding`\n\nNote: It is not possible to treat `IsOpenEmbedding` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:42:5: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:47:39: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:47:33: error: Application type mismatch: The argument\n  hij\nhas type\n  i \u2260 j\nbut is expected to have type\n  \u00ac?m.271 i j hij = ?m.271 i j hij\nin the application\n  absurd rfl hij\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:53:7: error(lean.unknownIdentifier): Unknown identifier `rayStraighteningExists_of_chart`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:50:11: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:\nTactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`\n\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nC : Set M\nhC : IsCompact C\nhCint : C \u2286 r.F '' {q | 0 < q.1}\nK : Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhK : K.faces.Finite\nhdim : \u2200 s \u2208 K.faces, s.card \u2264 2\nH : M \u2243\u209c M\nhfix : \u2200 x \u2208 C, H x = x\nhKengulf : r.F \u2218 \u21d1e '' K.space \u2286 (r.ambientExtend H).tube\nhcomp : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x \u2260 x})\nF : RayTubeChartFamily M 3 Unit\n\u03a8 : C(\u2191unitInterval \u00d7 M, M)\nhchart : F.chart () = (r.ambientExtend H).toRayTubeChart\nx\u271d :\n  \u2203 F \u03a8,\n    (\u2200 (i : Unit), (F.chart i).T \u2286 range (r.ambientExtend H).F) \u2227\n      (\u2200 (x : M), \u03a8 (0, x) = x) \u2227\n        (\u2200 (t : \u2191unitInterval), Topology.IsOpenEmbedding fun x => \u03a8 (t, x)) \u2227\n          Disjoint (range fun x => \u03a8 (1, x)) (\u22c3 i, (F.chart i).toTubeChart.D)\n\u22a2 ?m.276\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/P309.lean:49:9: error: Tactic `rcases` failed: `x\u271d : ?m.276` is not an inductive datatype\n"
+    }
+  ]
+}

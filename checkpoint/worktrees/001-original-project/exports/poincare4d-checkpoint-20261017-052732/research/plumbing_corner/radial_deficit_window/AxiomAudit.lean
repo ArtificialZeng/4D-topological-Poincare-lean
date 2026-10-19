@@ -1,0 +1,15 @@
+import RadialDeficitWindow
+
+#print axioms Poincare4D.PlumbingCorner.Deficit
+#print axioms Poincare4D.PlumbingCorner.deficitRadius
+#print axioms Poincare4D.PlumbingCorner.isEmbedding_deficitRadius
+#print axioms Poincare4D.PlumbingCorner.radialWindow
+#print axioms Poincare4D.PlumbingCorner.norm_radialWindow
+#print axioms Poincare4D.PlumbingCorner.continuous_radialWindow
+#print axioms Poincare4D.PlumbingCorner.isEmbedding_radialWindow
+#print axioms Poincare4D.PlumbingCorner.ambientSector
+#print axioms Poincare4D.PlumbingCorner.isOpen_ambientSector
+#print axioms Poincare4D.PlumbingCorner.range_radialWindow
+#print axioms Poincare4D.PlumbingCorner.isOpenEmbedding_radialWindow
+#print axioms Poincare4D.PlumbingCorner.radialWindow_outer_face
+#print axioms Poincare4D.PlumbingCorner.exists_radiusWindow_center

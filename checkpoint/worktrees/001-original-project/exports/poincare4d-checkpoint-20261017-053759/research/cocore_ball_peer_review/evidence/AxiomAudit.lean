@@ -1,0 +1,35 @@
+import CocoreBall
+
+#print axioms Poincare4D.CocoreBall.E3
+#print axioms Poincare4D.CocoreBall.linearCoordinates
+#print axioms Poincare4D.CocoreBall.coordinatesLinearMap
+#print axioms Poincare4D.CocoreBall.norm_linearCoordinates_sq
+#print axioms Poincare4D.CocoreBall.cylinderSet
+#print axioms Poincare4D.CocoreBall.cylinderHomeomorph
+#print axioms Poincare4D.CocoreBall.euclideanCylinder
+#print axioms Poincare4D.CocoreBall.convex_cylinderSet
+#print axioms Poincare4D.CocoreBall.isCompact_cylinderSet
+#print axioms Poincare4D.CocoreBall.isClosed_cylinderSet
+#print axioms Poincare4D.CocoreBall.convex_euclideanCylinder
+#print axioms Poincare4D.CocoreBall.isCompact_euclideanCylinder
+#print axioms Poincare4D.CocoreBall.interior_cylinderSet_nonempty
+#print axioms Poincare4D.CocoreBall.interior_euclideanCylinder_nonempty
+#print axioms Poincare4D.CocoreBall.exists_ambientHomeomorph
+#print axioms Poincare4D.CocoreBall.ambientHomeomorph
+#print axioms Poincare4D.CocoreBall.ambientHomeomorph_spec
+#print axioms Poincare4D.CocoreBall.ambientHomeomorph_image_cylinder
+#print axioms Poincare4D.CocoreBall.homeomorph
+#print axioms Poincare4D.CocoreBall.homeomorph_apply
+#print axioms Poincare4D.CocoreBall.parameterization
+#print axioms Poincare4D.CocoreBall.homeomorph_parameterization
+#print axioms Poincare4D.CocoreBall.parameterization_homeomorph
+#print axioms Poincare4D.CocoreBall.boundaryPredicate
+#print axioms Poincare4D.CocoreBall.mem_frontier_cylinderSet_iff
+#print axioms Poincare4D.CocoreBall.coordinates_mem_frontier_iff
+#print axioms Poincare4D.CocoreBall.homeomorph_mem_sphere_iff
+#print axioms Poincare4D.CocoreBall.parameterization_boundary_iff
+#print axioms Poincare4D.CocoreBall.boundarySet
+#print axioms Poincare4D.CocoreBall.image_boundarySet
+#print axioms Poincare4D.CocoreBall.tubeCutDisk_boundary
+#print axioms Poincare4D.CocoreBall.tubeCutDisk_mem_sphere
+#print axioms Poincare4D.CocoreBall.range_tubeCutDisk_subset_boundary

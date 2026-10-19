@@ -1,0 +1,26 @@
+import OrderedProtectedGlobalization
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`OrderedProtectedGlobalization]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if targets.contains owner then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected target {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{owner}	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+#print LashofOrderedGlobalization.exists_global_of_ordered_protected_adjoining
+#print LashofOrderedGlobalization.exists_global_of_ordered_compact_cores
+#print axioms LashofOrderedGlobalization.one_nonempty_core_example
+example (k : ℕ) :
+    ∃ F : LashofHandleContract.RegularFamily
+      (LashofHandleContract.Cube k × unitInterval) Unit Unit,
+      ∀ p x, F.eval (p,x) = x :=
+  LashofOrderedGlobalization.one_nonempty_core_example k

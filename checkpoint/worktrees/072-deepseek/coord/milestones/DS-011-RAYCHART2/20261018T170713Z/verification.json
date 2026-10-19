@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+      "sha256": "e2c54363017d8e48b1f37c4970df6e2f7f7d75c2448e2f70f0daaba074359383",
+      "module": "RayChart"
+    }
+  ],
+  "runs": [
+    {
+      "module": "RayChart",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-RAYCHART2/20261018T170713Z/objects/RayChart.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:87:15: error: Type mismatch\n  u\nhas type\n  { x // x \u2208 \u03a8.U }\nof sort `Type u_1` but is expected to have type\n  Model\nof sort `Type`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:90:30: error: Application type mismatch: The argument\n  hzy\nhas type\n  \u03a8.\u03c6.symm z = y\nbut is expected to have type\n  \u2191(\u03a8.\u03c6.symm z) = \u2191y\nin the application\n  \u27e8?m.172, hzy\u27e9\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:91:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u03a8.\u03c6 (\u03a8.\u03c6.symm z)\nin the target expression\n  \u03a8.\u03c6.symm z \u2208 \u21d1\u03a8.\u03c6 \u207b\u00b9' K\n\ncase mpr\nM : Type u_1\ninst\u271d : TopologicalSpace M\n\u03b3 : \u211d \u2192 M\nI : Set \u211d\n\u03a8 : RayChart \u03b3 I\nK : Set Model\nhK : IsCompact K\nh1 : IsCompact (Subtype.val '' \u21d1\u03a8.\u03c6.symm '' K)\ny : { x // x \u2208 \u03a8.U }\nz : Model\nhz : z \u2208 K\nhzy : \u03a8.\u03c6.symm z = y\n\u22a2 \u03a8.\u03c6.symm z \u2208 \u21d1\u03a8.\u03c6 \u207b\u00b9' K\n"
+    }
+  ]
+}

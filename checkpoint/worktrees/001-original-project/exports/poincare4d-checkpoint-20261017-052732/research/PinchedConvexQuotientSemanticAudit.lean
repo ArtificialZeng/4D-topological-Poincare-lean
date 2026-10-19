@@ -1,0 +1,5 @@
+import Poincare4D.PinchedConvexQuotient
+#print axioms Poincare4D.PinchedConvexQuotient.exists_circle_strong_retraction
+#print axioms Poincare4D.PinchedConvexQuotient.exists_circle_retraction
+#print axioms Poincare4D.PinchedConvexQuotient.homotopyEquivCircle
+#print axioms Poincare4D.PinchedConvexQuotient.nullhomotopic_of_circle_comp

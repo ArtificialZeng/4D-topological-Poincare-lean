@@ -1,0 +1,28 @@
+import Poincare4D.MappingCylinderHomotopy
+
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEnd
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEnd_apply
+#print axioms Poincare4D.MappingCylinderHomotopy.contractionTime
+#print axioms Poincare4D.MappingCylinderHomotopy.continuous_contractionTime
+#print axioms Poincare4D.MappingCylinderHomotopy.contractionRep
+#print axioms Poincare4D.MappingCylinderHomotopy.contractionRep_rel
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction_product
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction_original
+#print axioms Poincare4D.MappingCylinderHomotopy.continuous_contraction
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction_zero
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction_one
+#print axioms Poincare4D.MappingCylinderHomotopy.contractionHomotopy
+#print axioms Poincare4D.MappingCylinderHomotopy.originalEquiv
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndHomotopy
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndEquiv
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndEquiv_apply
+#print axioms Poincare4D.MappingCylinderHomotopy.inverseHomotopy
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_original
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_product
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_freeEnd
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_comp_freeEnd
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_homotopic_inverse
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEnd_comp_freeRetraction_homotopic
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndRetractionEquiv

@@ -1,0 +1,41 @@
+@rotated_piece_package : ∀ {a : ℝ},
+  IsGenericAngle a →
+    (∀ (j : ℕ) (ζ : ℂ), ζ ∈ stageSlice a j ↔ ∃ w, w.length = j ∧ ζ ∈ pieceSet a w) ∧
+      (∀ (w w' : List Bool), w.length = w'.length → w ≠ w' → Disjoint (pieceSet a w) (pieceSet a w')) ∧
+        (∀ (w : List Bool) (b : Bool), pieceSet a (w ++ [b]) ⊆ Metric.ball (pieceCenter a w) (2 * wtr ^ w.length)) ∧
+          ∀ (w : List Bool), Metric.diam (pieceSet a w) ≤ 4 * wtr ^ w.length
+exists_rotated_subinduction : ∀ (v : List Bool) (ε κ : ℝ),
+  0 < ε →
+    0 < κ →
+      ∃ W θ,
+        CantorExit.gapHalfWidth v < W ∧
+          W < CantorExit.gapHalfWidth v + ε ∧
+            CantorExit.gapCentre v - W ∈ CantorExit.cantorExitLevels ∧
+              CantorExit.gapCentre v + W ∈ CantorExit.cantorExitLevels ∧
+                Continuous θ ∧
+                  (∀ (p : ℝ × ℝ), |θ p - (CantorExit.gapCentre v + boxHeight W p)| ≤ κ) ∧
+                    (∀ p ∉ interior (spanHatchLow 2),
+                        p ∉ interior (spanHatchHigh 2) → θ p = CantorExit.gapCentre v + boxHeight W p) ∧
+                      (∀ p ∈ truncEdge 2, θ p = CantorExit.gapCentre v) ∧
+                        (∀ r ∈ Set.Icc (-(1 / 8)) (1 / 8), θ (r, 0) ≠ θ (r + 2 * Real.pi, 0)) ∧
+                          Set.InjOn (heightLift θ) spanDomain ∧
+                            Poincare4D.BingShrinking.IsFlatTwoCell (heightLift θ '' truncDisk 2) ∧
+                              (∀ (h : Bool) (z : ℂ),
+                                  ‖z‖ ≤ 2 →
+                                    ∀ (j : ℕ),
+                                      spanMap ((hatchHomeo h) z) ∈ rotStage (j + 1) →
+                                        ∀ (e : List Bool),
+                                          e.length ≤ v.length + j + 1 →
+                                            θ ((hatchHomeo h) z) ∉ DS045CantorGapIntervals.closedGap e) ∧
+                                Disjoint (heightLift θ '' truncDisk 2)
+                                    (spanOpenBox 2 (CantorExit.gapCentre v) (CantorExit.gapHalfWidth v)) ∧
+                                  Set.InjOn θ
+                                    {p |
+                                      ∃ h z, ‖z‖ ≤ 2 ∧ p = (hatchHomeo h) z ∧ ∀ (j : ℕ), spanMap p ∈ rotStage (j + 1)}
+'Poincare4D.BingShrinking.Whitehead.rotated_piece_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.rotIsotopyHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.rotStage_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_stage_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_rotated_subinduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

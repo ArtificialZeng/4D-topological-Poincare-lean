@@ -1,0 +1,6 @@
+import Poincare4D.AlternatingShrinking
+
+#print axioms Poincare4D.AlternatingShrinking.exists_homeomorph_in_open_relation
+#print axioms Poincare4D.nearHomeomorphism_of_flat_singularValues
+#print Poincare4D.NearHomeomorphism
+#print Poincare4D.HasFlatCellNeighborhoods

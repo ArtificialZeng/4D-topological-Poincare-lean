@@ -1,0 +1,95 @@
+import BoundaryParameters
+import SimplexIntervalTime
+import RegularDiskBoundaryCompression
+import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
+
+/-! The actual simplicial cylinder of a geometric regular-family boundary homotopy.
+Template and producer interfaces: Codex. Initial proof draft: DeepSeek777965f1.
+Explicit categorical extensionality and final repair: Codex. -/
+noncomputable section
+open CategoryTheory Opposite MonoidalCategory
+open scoped Simplicial ContinuousMap
+open LashofRegularGerms LashofRegularGermSSet
+open LashofRegularBoundaryPasting LashofBoundaryParameters
+open LashofPointSimplicialContraction (simplexTime simplexTime_natural simplexTime_ι₀ simplexTime_ι₁)
+open LashofRegularDiskBoundary (atTime)
+
+namespace LashofBoundaryCylinder
+variable {M Q : Type*} [TopologicalSpace M] [TopologicalSpace Q]
+  {K X : Set M} {m : ℕ}
+
+/-- Reparametrize the original geometric boundary germ on every simplex. -/
+def boundaryMap (F : Germ (Boundary m) M Q K) :
+    (SSet.boundary (m + 1) : SSet) ⟶ regular M Q K where
+  app _ := ↾fun θ => reparam F (boundaryParameter θ)
+  naturality _ _ f := by
+    apply ConcreteCategory.ext_apply
+    intro θ
+    change reparam F
+        (boundaryParameter ((SSet.boundary (m + 1)).toSSet.map f θ)) =
+      reparam (reparam F (boundaryParameter θ)) (parameterMap f.unop)
+    rw [boundaryParameter_natural f.unop θ, reparam_comp]
+
+/-- The actual cylinder: affine spatial parameters and the original affine time. -/
+def cylinderMap (H : Germ (Boundary m × unitInterval) M Q K) :
+    (SSet.boundary (m + 1) : SSet) ⊗ Δ[1] ⟶ regular M Q K where
+  app _ := ↾fun z => reparam H ((boundaryParameter z.1).prodMk (simplexTime z.2))
+  naturality _ _ f := by
+    apply ConcreteCategory.ext_apply
+    intro z
+    obtain ⟨θ, τ⟩ := z
+    change reparam H
+        ((boundaryParameter ((SSet.boundary (m + 1)).toSSet.map f θ)).prodMk
+          (simplexTime ((Δ[1] : SSet).map f τ))) =
+      reparam (reparam H ((boundaryParameter θ).prodMk (simplexTime τ)))
+        (parameterMap f.unop)
+    rw [boundaryParameter_natural f.unop θ, simplexTime_natural f.unop τ, ← reparam_comp]
+    rfl
+
+theorem cylinderMap_start (H : Germ (Boundary m × unitInterval) M Q K) :
+    SSet.ι₀ ≫ cylinderMap H = boundaryMap (reparam H (atTime 0)) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.ext_apply
+  intro θ
+  change reparam H ((boundaryParameter θ).prodMk
+      (simplexTime ((SSet.ι₀.app _ θ).2))) =
+    reparam (reparam H (atTime 0)) (boundaryParameter θ)
+  rw [simplexTime_ι₀, ← reparam_comp]
+  apply congrArg (reparam H)
+  apply ContinuousMap.ext
+  intro x
+  rfl
+
+theorem cylinderMap_end (H : Germ (Boundary m × unitInterval) M Q K) :
+    SSet.ι₁ ≫ cylinderMap H = boundaryMap (reparam H (atTime 1)) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.ext_apply
+  intro θ
+  change reparam H ((boundaryParameter θ).prodMk
+      (simplexTime ((SSet.ι₁.app _ θ).2))) =
+    reparam (reparam H (atTime 1)) (boundaryParameter θ)
+  rw [simplexTime_ι₁, ← reparam_comp]
+  apply congrArg (reparam H)
+  apply ContinuousMap.ext
+  intro x
+  rfl
+
+theorem cylinderMap_restrict (hXK : X ⊆ K)
+    (H : Germ (Boundary m × unitInterval) M Q K) :
+    cylinderMap H ≫ restriction (Q := Q) hXK =
+      cylinderMap (LashofLocalGermRestriction.restrict hXK H) := by
+  apply NatTrans.ext
+  funext n
+  apply ConcreteCategory.ext_apply
+  intro z
+  exact LashofLocalStandardFaces.restrict_reparam hXK H
+    ((boundaryParameter z.1).prodMk (simplexTime z.2))
+
+end LashofBoundaryCylinder
+#print axioms LashofBoundaryCylinder.boundaryMap
+#print axioms LashofBoundaryCylinder.cylinderMap
+#print axioms LashofBoundaryCylinder.cylinderMap_start
+#print axioms LashofBoundaryCylinder.cylinderMap_end
+#print axioms LashofBoundaryCylinder.cylinderMap_restrict

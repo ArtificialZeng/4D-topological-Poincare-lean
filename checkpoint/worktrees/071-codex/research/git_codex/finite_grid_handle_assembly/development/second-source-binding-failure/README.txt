@@ -1,0 +1,1 @@
+Preparation session 11548 exited 1 before evidence directory creation or any Lean run. Adding the original initial-collar manifest exposed a second absent inherited source binding, SeamGoodPosition. Corrected by importing all explicitly recorded direct-reused source bindings from the frozen parameter-local-germ author verification. No mathematical source/SOURCE_FREEZE change.

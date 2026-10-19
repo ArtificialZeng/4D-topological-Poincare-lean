@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ActualCapMeridianFilling.lean:42:4: error: 'change' tactic failed, pattern
+  e (F ⟨R • ↑z, ?m.386⟩) = ?m.388
+is not definitionally equal to target
+  f ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ActualCapMeridianFilling.lean:52:4: error: Type mismatch: After simplification, term
+  (div_lt_one hr).mpr (hFi (b z))
+ has type
+  r⁻¹ * ‖↑(F (b z)).2‖ < 1
+but is expected to have type
+  r⁻¹ * 1 * ‖↑(F (b z)).2‖ < 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ActualCapMeridianFilling.lean:56:4: error: Type mismatch: After simplification, term
+  (div_lt_one hR).mpr (hGi z)
+ has type
+  R⁻¹ * ‖↑(G z).1‖ < 1
+but is expected to have type
+  R⁻¹ * 1 * ‖↑(G z).1‖ < 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ActualCapMeridianFilling.lean:85:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).1
+in the target expression
+  R • ↑(d ⟨↑z, ⋯⟩).1 = (↑(G ⟨↑z, ⋯⟩).1, ↑(G ⟨↑z, ⋯⟩).2).1
+
+case fst
+R r : ℝ
+hR : 0 < R
+hr : 0 < r
+F : C(↑(closedBall 0 R), ↑(closedBall 0 R) × ↑(closedBall 0 r))
+G : C(↑UnitDisk, ↑(closedBall 0 R) × ↑(closedBall 0 r))
+hFb : ∀ (z : ↑(sphere 0 R)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑(closedBall 0 R)), ‖↑(F z).2‖ < r
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < R
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = r
+hd✝ : Disjoint (range ⇑F) (range ⇑G)
+e : ↑(closedBall 0 R) × ↑(closedBall 0 r) ≃ₜ ↑(closedBall 0 1) × ↑(closedBall 0 1) :=
+  (BoundaryTubeMarking.diskScale R 1 hR ⋯).prodCongr (BoundaryTubeMarking.diskScale r 1 hr ⋯)
+b : ↑(closedBall 0 1) ≃ₜ ↑(closedBall 0 R) := BoundaryTubeMarking.diskScale 1 R ⋯ hR
+f : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk) :=
+  { toFun := ⇑e, continuous_toFun := ⋯ }.comp (F.comp { toFun := ⇑b, continuous_toFun := ⋯ })
+g : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk) := { toFun := ⇑e, continuous_toFun := ⋯ }.comp G
+hfb : ∀ (z : ↑(sphere 0 1)), f ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hfi : ∀ (z : ↑UnitDisk), ‖↑(f z).2‖ < 1
+hgi : ∀ (z : ↑UnitDisk), ‖↑(g z).1‖ < 1
+hgb : ∀ (z : ↑(sphere 0 1)), ‖↑(g ⟨↑z, ⋯⟩).2‖ = 1
+hdis : Disjoint (range ⇑f) (range ⇑g)
+d : C(↑UnitDisk, ↑(ball 0 1) × ↑(sphere 0 1))
+hd : ∀ (w : ↑(sphere 0 1)), (↑(d ⟨↑w, ⋯⟩).1, ↑(d ⟨↑w, ⋯⟩).2) = (↑(g ⟨↑w, ⋯⟩).1, ↑(g ⟨↑w, ⋯⟩).2)
+Δ : C(↑UnitDisk, ↑(ball 0 R) × ↑(sphere 0 r)) :=
+  { toFun := fun z => (⟨R • ↑(d z).1, ⋯⟩, ⟨r • ↑(d z).2, ⋯⟩), continuous_toFun := ⋯ }
+z : ↑(sphere 0 1)
+hh : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2) = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2)
+hh1 : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).1 = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2).1
+hh2 : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).2 = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2).2
+⊢ R • ↑(d ⟨↑z, ⋯⟩).1 = (↑(G ⟨↑z, ⋯⟩).1, ↑(G ⟨↑z, ⋯⟩).2).1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    sphere_subset_closedBall
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ActualCapMeridianFilling.lean:89:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).2
+in the target expression
+  r • ↑(d ⟨↑z, ⋯⟩).2 = (↑(G ⟨↑z, ⋯⟩).1, ↑(G ⟨↑z, ⋯⟩).2).2
+
+case snd
+R r : ℝ
+hR : 0 < R
+hr : 0 < r
+F : C(↑(closedBall 0 R), ↑(closedBall 0 R) × ↑(closedBall 0 r))
+G : C(↑UnitDisk, ↑(closedBall 0 R) × ↑(closedBall 0 r))
+hFb : ∀ (z : ↑(sphere 0 R)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑(closedBall 0 R)), ‖↑(F z).2‖ < r
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < R
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = r
+hd✝ : Disjoint (range ⇑F) (range ⇑G)
+e : ↑(closedBall 0 R) × ↑(closedBall 0 r) ≃ₜ ↑(closedBall 0 1) × ↑(closedBall 0 1) :=
+  (BoundaryTubeMarking.diskScale R 1 hR ⋯).prodCongr (BoundaryTubeMarking.diskScale r 1 hr ⋯)
+b : ↑(closedBall 0 1) ≃ₜ ↑(closedBall 0 R) := BoundaryTubeMarking.diskScale 1 R ⋯ hR
+f : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk) :=
+  { toFun := ⇑e, continuous_toFun := ⋯ }.comp (F.comp { toFun := ⇑b, continuous_toFun := ⋯ })
+g : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk) := { toFun := ⇑e, continuous_toFun := ⋯ }.comp G
+hfb : ∀ (z : ↑(sphere 0 1)), f ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hfi : ∀ (z : ↑UnitDisk), ‖↑(f z).2‖ < 1
+hgi : ∀ (z : ↑UnitDisk), ‖↑(g z).1‖ < 1
+hgb : ∀ (z : ↑(sphere 0 1)), ‖↑(g ⟨↑z, ⋯⟩).2‖ = 1
+hdis : Disjoint (range ⇑f) (range ⇑g)
+d : C(↑UnitDisk, ↑(ball 0 1) × ↑(sphere 0 1))
+hd : ∀ (w : ↑(sphere 0 1)), (↑(d ⟨↑w, ⋯⟩).1, ↑(d ⟨↑w, ⋯⟩).2) = (↑(g ⟨↑w, ⋯⟩).1, ↑(g ⟨↑w, ⋯⟩).2)
+Δ : C(↑UnitDisk, ↑(ball 0 R) × ↑(sphere 0 r)) :=
+  { toFun := fun z => (⟨R • ↑(d z).1, ⋯⟩, ⟨r • ↑(d z).2, ⋯⟩), continuous_toFun := ⋯ }
+z : ↑(sphere 0 1)
+hh : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2) = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2)
+hh1 : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).1 = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2).1
+hh2 : (↑(d ⟨↑z, ⋯⟩).1, ↑(d ⟨↑z, ⋯⟩).2).2 = (↑(g ⟨↑z, ⋯⟩).1, ↑(g ⟨↑z, ⋯⟩).2).2
+⊢ r • ↑(d ⟨↑z, ⋯⟩).2 = (↑(G ⟨↑z, ⋯⟩).1, ↑(G ⟨↑z, ⋯⟩).2).2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    sphere_subset_closedBall

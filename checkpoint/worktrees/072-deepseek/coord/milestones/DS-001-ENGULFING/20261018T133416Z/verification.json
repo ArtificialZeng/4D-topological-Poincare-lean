@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean",
+      "sha256": "4775fc8b46d02751455131a70cf73b2945b39a8a2e1a9f4d64564b53a1f51d1a",
+      "module": "CollarExtension"
+    }
+  ],
+  "runs": [
+    {
+      "module": "CollarExtension",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-001-ENGULFING/20261018T133416Z/objects/CollarExtension.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean:58:9: error(lean.unknownIdentifier): Unknown identifier `RegularRayChart`\n\nNote: It is not possible to treat `RegularRayChart` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean:65:25: error(lean.unknownIdentifier): Unknown identifier `RegularRayChart`\n\nNote: It is not possible to treat `RegularRayChart` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-engulfing-build/CollarExtension.lean:66:59: error: unsolved goals\nM : Type u_1\ninst\u271d\u00b9 : MetricSpace M\ninst\u271d : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nr : sorry\nC U : Set M\nhC : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] C\nhU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U\nhCU : C \u2286 U\nhconn : DifferentialGeometry.Topology.Engulfing.NewmanConnectivity (\u2191C\u1d9c) (Subtype.val \u207b\u00b9' U) 0\nhnewman : DifferentialGeometry.Topology.Engulfing.relativeNewmanAt (\u2191C\u1d9c) 4 0 1\nK : Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhK : K.faces.Finite\nhdim : \u2200 s \u2208 K.faces, s.card \u2264 1\nhCtube : C \u2286 sorry\n\u22a2 \u2203 H r', (\u2200 x \u2208 C, H x = x) \u2227 sorry = \u21d1H \u2218 sorry \u2227 C \u2286 sorry\n"
+    }
+  ]
+}

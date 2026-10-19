@@ -1,0 +1,192 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:104:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ∃ (hBK : _a ⊆ K),
+      ∃ f H,
+        UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative f) ∧
+          UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hBK φ) ∧
+            LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ f) = LashofRegularGerms.germ fBase ∧
+              LashofFormalSpatialGerms.restrict ⋯ (germ H) = germ hBase
+Error: invalid have declaration, term
+  subset_union_left
+has type
+  A ⊆ A ∪ ⋃ i ∈ ∅, actualShell e R (s i) (c i)
+but is expected to have type
+  A ⊆ _a
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case empty.refine_2
+M Q : Type
+inst✝⁷ : TopologicalSpace M
+inst✝⁶ : TopologicalSpace Q
+inst✝⁵ : T2Space M
+inst✝⁴ : TopologicalSpace.MetrizableSpace M
+inst✝³ : ChartedSpace Euclidean4 M
+inst✝² : ChartedSpace Euclidean4 Q
+ι : Type
+inst✝¹ : DecidableEq ι
+e : OpenPartialHomeomorph Euclidean4 M
+R : Geometry.SimplicialComplex ℝ Euclidean4
+inst✝ : Finite ↑R.faces
+hR : IsCombinatorialManifoldWithBoundary 4 R
+s : ι → Finset Euclidean4
+hsinj : Function.Injective s
+hs : ∀ (i : ι), s i ∈ R.faces
+hsB : ∀ (i : ι), s i ∉ (boundaryComplex 4 R).faces
+hcard : ∀ (i : ι), (s i).card = 5
+A K : Set M
+hA : IsClosed[inst✝⁷] A
+hAK : A ⊆ K
+hSource : ∀ (i : ι), (derivedNeighborhoodCell R (s i)).space ⊆ e.source
+hInter : ∀ (i : ι), A ∩ ↑e '' (derivedNeighborhoodCell R (s i)).space = ↑e '' lowerTrace R (s i)
+hCellK : ∀ (i : ι), ↑e '' (derivedNeighborhoodCell R (s i)).space ⊆ K
+fBase : LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) M Q A
+φ : FormalRepresentative (↑(Parameter ⦋0⦌)) M Q K
+hBase : FormalRepresentative (↑unitInterval) M Q A
+h₀ : germ (hBase.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) = germ (regularDifferentialRepresentative fBase)
+h₁ : germ (hBase.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) = germ (restrictRepresentative hAK φ)
+t : Finset ι
+hPair :
+  Pairwise fun i j =>
+    Disjoint (↑e '' (derivedNeighborhoodCell R (s i)).space) (↑e '' (derivedNeighborhoodCell R (s j)).space)
+c : ι → OpenPartialHomeomorph Euclidean4 Euclidean4 := fun x => OpenPartialHomeomorph.refl Euclidean4
+hb : finiteShellCarrier e R s A ∅ c = A
+⊢ ∃ (hBK : finiteShellCarrier e R s A ∅ c ⊆ K),
+    ∃ f H,
+      UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative f) ∧
+        UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hBK φ) ∧
+          LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ f) = LashofRegularGerms.germ fBase ∧
+            LashofFormalSpatialGerms.restrict ⋯ (germ H) = germ hBase
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    subset_union_left
+  has type
+    A ⊆ A ∪ ⋃ i ∈ ∅, actualShell e R (s i) (c i)
+  but is expected to have type
+    A ⊆ finiteShellCarrier e R s A ∅ c
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:144:10: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:145:8: error: 'change' tactic failed, pattern
+  A ∪ (actualShell e R (s i) ci ∪ ⋃ j ∈ t, actualShell e R (s j) (c j)) = ?m.1172
+is not definitionally equal to target
+  A ∪ (actualShell e R (s i) (Function.update c i ci i) ∪ ⋃ j ∈ t, actualShell e R (s j) (c j)) =
+    B ∪ actualShell e R (s i) ci
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:151:25: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:151:10: error: Type mismatch: After simplification, term
+  hciData
+ has type
+  TopChartData R (s j) ci
+but is expected to have type
+  TopChartData R (s j) (Function.update c j ci j)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/FiniteShellAdjoining.lean:156:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ∃ (hBK : _a ⊆ K),
+      ∃ f H,
+        UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative f) ∧
+          UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hBK φ) ∧
+            LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ f) = LashofRegularGerms.germ fBase ∧
+              LashofFormalSpatialGerms.restrict ⋯ (germ H) = germ hBase
+Error: invalid have declaration, term
+  subset_union_left
+has type
+  A ⊆ A ∪ ⋃ i_1 ∈ insert i t, actualShell e R (s i_1) (c' i_1)
+but is expected to have type
+  A ⊆ _a
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case insert.refine_3
+M Q : Type
+inst✝⁷ : TopologicalSpace M
+inst✝⁶ : TopologicalSpace Q
+inst✝⁵ : T2Space M
+inst✝⁴ : TopologicalSpace.MetrizableSpace M
+inst✝³ : ChartedSpace Euclidean4 M
+inst✝² : ChartedSpace Euclidean4 Q
+ι : Type
+inst✝¹ : DecidableEq ι
+e : OpenPartialHomeomorph Euclidean4 M
+R : Geometry.SimplicialComplex ℝ Euclidean4
+inst✝ : Finite ↑R.faces
+hR : IsCombinatorialManifoldWithBoundary 4 R
+s : ι → Finset Euclidean4
+hsinj : Function.Injective s
+hs : ∀ (i : ι), s i ∈ R.faces
+hsB : ∀ (i : ι), s i ∉ (boundaryComplex 4 R).faces
+hcard : ∀ (i : ι), (s i).card = 5
+A K : Set M
+hA : IsClosed[inst✝⁷] A
+hAK : A ⊆ K
+hSource : ∀ (i : ι), (derivedNeighborhoodCell R (s i)).space ⊆ e.source
+hInter : ∀ (i : ι), A ∩ ↑e '' (derivedNeighborhoodCell R (s i)).space = ↑e '' lowerTrace R (s i)
+hCellK : ∀ (i : ι), ↑e '' (derivedNeighborhoodCell R (s i)).space ⊆ K
+fBase : LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) M Q A
+φ : FormalRepresentative (↑(Parameter ⦋0⦌)) M Q K
+hBase : FormalRepresentative (↑unitInterval) M Q A
+h₀ : germ (hBase.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) = germ (regularDifferentialRepresentative fBase)
+h₁ : germ (hBase.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) = germ (restrictRepresentative hAK φ)
+t✝ : Finset ι
+hPair :
+  Pairwise fun i j =>
+    Disjoint (↑e '' (derivedNeighborhoodCell R (s i)).space) (↑e '' (derivedNeighborhoodCell R (s j)).space)
+i : ι
+t : Finset ι
+hit : i ∉ t
+c : ι → OpenPartialHomeomorph Euclidean4 Euclidean4
+hc : ∀ i ∈ t, TopChartData R (s i) (c i)
+hBclosed : IsClosed[inst✝⁷] (finiteShellCarrier e R s A t c)
+hBK : finiteShellCarrier e R s A t c ⊆ K
+f : LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) M Q (finiteShellCarrier e R s A t c)
+H : FormalRepresentative (↑unitInterval) M Q (finiteShellCarrier e R s A t c)
+hH₀ : UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative f)
+hH₁ : UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hBK φ)
+hfBase : LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ f) = LashofRegularGerms.germ fBase
+hHBase : LashofFormalSpatialGerms.restrict ⋯ (germ H) = germ hBase
+B : Set M := finiteShellCarrier e R s A t c
+hI : B ∩ ↑e '' (derivedNeighborhoodCell R (s i)).space = ↑e '' lowerTrace R (s i)
+ci : OpenPartialHomeomorph Euclidean4 Euclidean4
+hci : ci.source = univ
+hciCell : ↑ci '' closedBall 0 1 = (derivedNeighborhoodCell R (s i)).space
+hciTrace : ↑ci '' sphere 0 1 = lowerTrace R (s i)
+hciSmall : ↑ci '' closedBall 0 (2 * (1 / 4)) ⊆ interior (derivedNeighborhoodCell R (s i)).space
+hShellClosed : IsClosed[inst✝⁷] (↑e '' ((derivedNeighborhoodCell R (s i)).space \ ↑ci '' ball 0 (1 / 4)))
+_hIS : B ∩ ↑e '' ((derivedNeighborhoodCell R (s i)).space \ ↑ci '' ball 0 (1 / 4)) = ↑e '' lowerTrace R (s i)
+hNewK : B ∪ ↑e '' ((derivedNeighborhoodCell R (s i)).space \ ↑ci '' ball 0 (1 / 4)) ⊆ K
+fNew :
+  LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) M Q
+    (B ∪ ↑e '' ((derivedNeighborhoodCell R (s i)).space \ ↑ci '' ball 0 (1 / 4)))
+HNew :
+  FormalRepresentative (↑unitInterval) M Q (B ∪ ↑e '' ((derivedNeighborhoodCell R (s i)).space \ ↑ci '' ball 0 (1 / 4)))
+hN₀ : UniformlyAgree (HNew.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative fNew)
+hN₁ : UniformlyAgree (HNew.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hNewK φ)
+hOld : WholeOldRepresentativeAgreement f H fNew HNew
+hciData : TopChartData R (s i) ci
+hfNew : LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ fNew) = LashofRegularGerms.germ f
+hHNew : LashofFormalSpatialGerms.restrict ⋯ (germ HNew) = germ H
+c' : ι → OpenPartialHomeomorph Euclidean4 Euclidean4 := Function.update c i ci
+hOldUnion : ⋃ j ∈ t, actualShell e R (s j) (c' j) = ⋃ j ∈ t, actualShell e R (s j) (c j)
+hB' : finiteShellCarrier e R s A (insert i t) c' = B ∪ actualShell e R (s i) ci
+⊢ ∃ (hBK : finiteShellCarrier e R s A (insert i t) c' ⊆ K),
+    ∃ f H,
+      UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) (regularDifferentialRepresentative f) ∧
+        UniformlyAgree (H.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) (restrictRepresentative hBK φ) ∧
+          LashofLocalGermRestriction.restrict ⋯ (LashofRegularGerms.germ f) = LashofRegularGerms.germ fBase ∧
+            LashofFormalSpatialGerms.restrict ⋯ (germ H) = germ hBase
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    subset_union_left
+  has type
+    A ⊆ A ∪ ⋃ i_1 ∈ insert i t, actualShell e R (s i_1) (c' i_1)
+  but is expected to have type
+    A ⊆ finiteShellCarrier e R s A (insert i t) c'
+'LashofFiniteOriginalShellAssembly.exists_finite_shell_adjoining' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

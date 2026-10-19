@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:94:8: error: unexpected token '‖'; expected ':=' or '|'
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:94:7: error: Missing cases:
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:86:68: error: unsolved goals
+q : ↑P0
+U : Set ↑P0
+hU : IsOpen U
+hq : q ∈ U
+hcl : closure U ⊆ boundSet
+hqne : ↑q ≠ 0
+hqbound : ‖↑q‖ < bound
+ρ : ℝ
+hρ : ρ > 0
+hρU : ball q ρ ⊆ U
+⊢ ∃ ε,
+    0 < ε ∧
+      (∀ z ∈ closedBall (↑q) ε, z ≠ 0) ∧
+        (∀ (z : E4) (hz : z ≠ 0), z ∈ closedBall (↑q) ε → ⟨z, ⋯⟩ ∈ U) ∧ ∀ z ∈ closedBall (↑q) ε, ‖z‖ < bound

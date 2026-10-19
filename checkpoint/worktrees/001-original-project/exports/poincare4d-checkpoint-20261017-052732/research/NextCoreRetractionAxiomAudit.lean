@@ -1,0 +1,12 @@
+import Poincare4D.NextCoreRetraction
+
+#print axioms Poincare4D.NextCoreRetraction.childInclusion
+#print axioms Poincare4D.NextCoreRetraction.retraction
+#print axioms Poincare4D.NextCoreRetraction.retraction_child
+#print axioms Poincare4D.NextCoreRetraction.retraction_old
+#print axioms Poincare4D.NextCoreRetraction.homotopy
+#print axioms Poincare4D.NextCoreRetraction.homotopy_child
+#print axioms Poincare4D.NextCoreRetraction.strongDeformationRetractChild
+#print axioms Poincare4D.NextCoreRetraction.homotopyEquivChild
+#print axioms Poincare4D.NextCoreRetraction.homotopyEquivCircle
+#print axioms Poincare4D.NextCoreRetraction.homotopyEquivCircle_invFun

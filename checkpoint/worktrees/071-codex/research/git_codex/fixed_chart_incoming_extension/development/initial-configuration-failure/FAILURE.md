@@ -1,0 +1,1 @@
+Verifier preflight failed before imports or target compilation: peer directory base incorrectly resolved to worktree root. Corrected runner BASE=W.parent. No mathematical source or prerequisite was changed; this attempt is not a compile or PASS.

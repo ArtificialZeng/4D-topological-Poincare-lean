@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-012-ambient-radialization/Composition.lean",
+      "sha256": "038fe72d6dc660024c5192d18fbacd229da191b85634dd5903408ef8890f65bf",
+      "module": "Composition"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Composition",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/Composition.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-COMPOSE2/20261018T182352Z/objects/Composition.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/Composition.lean:54:2: error: linarith failed to find a contradiction\n\u03b9 : Type u_1\ninst\u271d : Countable \u03b9\nq : \u03b9 \u2192 \u2191DSTubeModel.P0\nhinj : Function.Injective q\nhLF : LocallyFinite fun i => {q i}\nhbound : \u2200 (i : \u03b9), q i \u2208 DSTubeModel.boundSet\nH : \u2191DSTubeModel.P0 \u2243\u209c \u2191DSTubeModel.P0\nh1 : \u2200 (x : \u2191DSTubeModel.P0), DSTubeModel.bound \u2264 \u2016\u2191x\u2016 \u2192 H x = x\nh2 : \u2200 (i : \u03b9), \u2016\u2191(H (q i))\u2016 < DSTubeModel.bound\nh3 : \u2200 (i j : \u03b9), i \u2260 j \u2192 Disjoint (DSTubeModel.posRay \u2191(H (q i))) (DSTubeModel.posRay \u2191(H (q j)))\nh4 : \u2200 (\u03b5 : \u211d), 0 < \u03b5 \u2192 {i | \u03b5 \u2264 \u2016\u2191(H (q i))\u2016}.Finite\nRad : DSTubeModel.AmbientRadialization q := { H := H, fixed := h1, inside := h2, rays := h3, finite := h4 }\nhyp :\n  (\u2200 (\u03b5 : \u211d), 0 < \u03b5 \u2192 {i | \u03b5 \u2264 \u2016\u2191(Rad.H (q i))\u2016}.Finite) \u2227\n    \u2200 (i j : \u03b9), i \u2260 j \u2192 \u2200 (a : \u211d), 0 < a \u2192 \u2191(Rad.H (q i)) \u2260 a \u2022 \u2191(Rad.H (q j))\nR : \u03b9 \u2192 LashofTubeAssembly.AnchoredFlatChartFamily.RegularRayChart (\u2191GenericPuncturedRayFamily.P) 3\nhcenter : \u2200 (i : \u03b9), (R i).center = H (q i)\nhrange : \u2200 (i : \u03b9), range (R i).F \u2286 {x | \u2016\u2191x\u2016 < 3 * \u2016\u2191(H (q i))\u2016}\nhdisj : \u2200 (i j : \u03b9), i \u2260 j \u2192 Disjoint (range (R i).F) (range (R j).F)\nhLF' : LocallyFinite fun i => range (R i).F\ni : \u03b9\nx : \u2191DSTubeModel.P0\nhx : x \u2208 range (R i).F\nhA : x \u2208 {x | \u2016\u2191x\u2016 < 3 * \u2016\u2191(H (q i))\u2016}\nhB : 3 * \u2016\u2191(Rad.H (q i))\u2016 < 15 / 16\na\u271d : 1 \u2264 \u2016\u2191x\u2016\n\u22a2 False\nfailed\n"
+    }
+  ]
+}

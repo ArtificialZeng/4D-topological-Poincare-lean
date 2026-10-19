@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:65:8: error(lean.inferBinderTypeFailed): Failed to infer binder type
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:64:14: error(lean.inferBinderTypeFailed): Failed to infer type of binder `i`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:55:25: error: unsolved goals
+ι : Type u_1
+inst✝ : Countable ι
+q : ι → ↑P0
+hinj : Function.Injective q
+hLF : LocallyFinite fun i => {q i}
+hbound : ∀ (i : ι), q i ∈ boundSet
+hS : ∀ (i : ι), IsClosed {q i}
+hdisj : ∀ (i j : ι), i ≠ j → Disjoint {q i} {q j}
+⊢ ∃ U,
+    (∀ (i : ι), IsOpen (U i)) ∧
+      (∀ (i : ι), q i ∈ U i) ∧
+        (∀ (i : ι), closure (U i) ⊆ boundSet) ∧
+          (∀ (i j : ι), i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧ LocallyFinite U

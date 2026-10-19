@@ -1,0 +1,5 @@
+# CX102-FINITE-GRID-ASSEMBLY
+
+Root proposed independent mathematical development. Exact statements in TwoHandleGridStage and TwoHandleFiniteGridAssembly: actual D2 x D2 collar families into any Hausdorff target Q, original whole front, whole core neighborhood, same attaching germ, full cube/time and all k. Construct finite charts and subordinate grid, each incoming extension, actual closed-family pasting, finite fold and final source restoration. Dependencies: existing dimension-free GridProcessing/SubordinateCubicalGrid/FiniteParameterFamilyPasting, new p2 fixed-chart incoming extension and genuine finite charts. Lashof Aarhus1970 pp313–317 plus published relative handle-extension assembly. No expected family extension as an extra premise. Final original-contract binding will specialize Q=Space.
+
+Status proposed/development; Git SHA pending; author fresh/all-owned/std3/safety plus nonauthor semantic review required. Inherited dependencies retain their exact previously documented acceptance status.

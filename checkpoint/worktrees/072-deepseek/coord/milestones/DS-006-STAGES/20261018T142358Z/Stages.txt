@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:61:35: error: Application type mismatch: The argument
+  hCₙ hx
+has type
+  x ∈ C n
+but is expected to have type
+  ?m.317 ∈ C 0
+in the application
+  hint (hCₙ hx)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:106:17: error: Application type mismatch: The argument
+  y
+has type
+  M
+of sort `Type u_1` but is expected to have type
+  ↑(LashofTubeAssembly.HalfSpace 3)
+of sort `Type` in the application
+  Exists.intro y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:106:16: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:107:8: error: unsolved goals
+case succ.refine_1.inr.refine_2
+M : Type u_1
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M
+inst✝ : ContractibleSpace M
+r : RegularRayChart M 3
+e : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)
+n : ℕ
+ih :
+  ∀ (C : ℕ → Set M) (K : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4))),
+    (∀ (k : ℕ), IsCompact (C k)) →
+      (∀ (k : ℕ), (K k).faces.Finite) →
+        (∀ (k : ℕ), ∀ s ∈ (K k).faces, s.card ≤ 2) →
+          (∀ (k : ℕ), C (k + 1) ⊆ C k) →
+            C 0 ⊆ r.F '' {q | 0 < q.1} →
+              (∀ k ≤ n, r.F ∘ ⇑e '' (K k).space ⊆ C n) →
+                ∃ H,
+                  (∀ x ∈ C n, H x = x) ∧
+                    AllInTube r e K n H ∧
+                      IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x ≠ x})
+C : ℕ → Set M
+K : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4))
+hC : ∀ (k : ℕ), IsCompact (C k)
+hK : ∀ (k : ℕ), (K k).faces.Finite
+hd : ∀ (k : ℕ), ∀ s ∈ (K k).faces, s.card ≤ 2
+hnest : ∀ (k : ℕ), C (k + 1) ⊆ C k
+hint : C 0 ⊆ r.F '' {q | 0 < q.1}
+htarget : ∀ k ≤ n + 1, r.F ∘ ⇑e '' (K k).space ⊆ C (n + 1)
+htarget' : ∀ k ≤ n, r.F ∘ ⇑e '' (K k).space ⊆ C n
+H' : M ≃ₜ M
+hfix' : ∀ x ∈ C n, H' x = x
+hAll' : AllInTube r e K n H'
+hcomp' : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H' x ≠ x})
+hCₙ : C (n + 1) ⊆ C n
+hCint' : C (n + 1) ⊆ (r.ambientExtend H').F '' {q | 0 < q.1}
+H'' : M ≃ₜ M
+hfix'' : ∀ x ∈ C (n + 1), H'' x = x
+hKengulf'' : (r.ambientExtend H').F ∘ ⇑e '' (K (n + 1)).space ⊆ ((r.ambientExtend H').ambientExtend H'').tube
+hcomp'' : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H'' x ≠ x})
+H : M ≃ₜ M := H'.trans H''
+hfixH : ∀ x ∈ C (n + 1), H x = x
+hk : n + 1 ≤ n + 1
+hsub : r.F ∘ ⇑e '' (K (n + 1)).space ⊆ C (n + 1)
+hfixH' : ∀ y ∈ r.F ∘ ⇑e '' (K (n + 1)).space, H' y = y
+hfin : (r.ambientExtend H).tube = ⇑H'' '' (r.ambientExtend H').tube
+y : M
+hy : y ∈ r.F ∘ ⇑e '' (K (n + 1)).space
+⊢ H'' y = y

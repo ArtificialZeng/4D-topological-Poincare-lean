@@ -1,0 +1,15 @@
+import DumbbellBoundaryPieces
+
+#print axioms Poincare4D.CutDumbbell.sphereBall_mem_interior_iff
+#print axioms Poincare4D.CutDumbbell.sphereBall_image_openBall
+#print axioms Poincare4D.CutDumbbell.sphereBall_mem_frontier_iff
+#print axioms Poincare4D.CutDumbbell.sphereBall_image_sphere
+#print axioms Poincare4D.CutDumbbell.sphereBoundary
+#print axioms Poincare4D.CutDumbbell.isClosedEmbedding_sphereBoundary
+#print axioms Poincare4D.CutDumbbell.range_sphereBoundary
+#print axioms Poincare4D.CutDumbbell.boundaryHomeomorph
+#print axioms Poincare4D.CutDumbbell.boundaryHomeomorph_apply
+#print axioms Poincare4D.CutDumbbell.longCylinderBall_mem_sphere_iff
+#print axioms Poincare4D.CutDumbbell.sphereTube_mem_frontier_iff
+#print axioms Poincare4D.CutDumbbell.sphereTube_mem_interior_iff
+#print axioms Poincare4D.CutDumbbell.sphereCocore_mem_frontier_iff

@@ -1,0 +1,38 @@
+import ProperRayGeometry
+import Lean
+open Set Metric
+noncomputable section
+
+/-- Actual nonempty forbidden set and distinct endpoints in the real 4-ball. -/
+theorem ds002_nonempty_point_obstacle_calibration :
+    ∃ γ : Path (0 : EuclideanSpace ℝ (Fin 4)) (EuclideanSpace.single 0 1),
+      (∀ t, γ t ∈ ball 0 4) ∧
+      (∀ t, γ t ≠ EuclideanSpace.single 0 2) := by
+  have h0 : (0 : EuclideanSpace ℝ (Fin 4)) ∈ ball 0 4 := mem_ball_self (by norm_num)
+  have h1 : EuclideanSpace.single (0 : Fin 4) (1:ℝ) ∈ ball (0 : EuclideanSpace ℝ (Fin 4)) 4 := by
+    rw [mem_ball_zero_iff,PiLp.norm_single]
+    norm_num
+  have h02 : (0 : EuclideanSpace ℝ (Fin 4)) ≠ EuclideanSpace.single 0 2 := by
+    intro h
+    have bad := congrArg (fun v : EuclideanSpace ℝ (Fin 4) => v 0) h
+    norm_num at bad
+  have h12 : EuclideanSpace.single (0 : Fin 4) (1:ℝ) ≠ EuclideanSpace.single 0 2 := by
+    intro h
+    have bad := congrArg (fun v : EuclideanSpace ℝ (Fin 4) => v 0) h
+    norm_num at bad
+  obtain ⟨γ,hγU,hγF⟩ := Freedman4D.exists_path_mem_ball_avoiding_finset 0
+    (by norm_num : (0:ℝ)<4) {EuclideanSpace.single 0 2} h0 h1
+    (by simpa using h02) (by simpa using h12)
+  exact ⟨γ,hγU,by simpa using hγF⟩
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let n := `ds002_nonempty_point_obstacle_calibration
+ let ci ← getConstInfo n
+ if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+  throwError "Rejected calibration {n}"
+ let axs ← collectAxioms n
+ unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+  throwError "Forbidden calibration axioms {n}: {axs}"
+ liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

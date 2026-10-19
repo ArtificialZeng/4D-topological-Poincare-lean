@@ -1,0 +1,32 @@
+LashofActualPerforatedCompactExtension.exists_actual_perforated_compact_extension {M : Type} [TopologicalSpace M]
+  [T2Space M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (χ : OpenPartialHomeomorph Poincare4D.Euclidean4 M) (D K : Set M) (B C U : Set Poincare4D.Euclidean4)
+  (hD : IsClosed D) (hB : IsCompact B) (hBS : B ⊆ χ.source) (hC : IsCompact C) (hU : IsOpen U) (hCU : C ⊆ U)
+  (hUB : U ⊆ B) (hDK : D ⊆ K) (hBK : ↑χ '' B ⊆ K)
+  (fOld : LashofRegularGerms.Representative (↑(LashofRegularGermSSet.Parameter { len := 0 })) M Poincare4D.Euclidean4 D)
+  (φ :
+    LashofFormalSpatialGerms.FormalRepresentative (↑(LashofRegularGermSSet.Parameter { len := 0 })) M
+      Poincare4D.Euclidean4 K)
+  (hOld : LashofFormalSpatialGerms.FormalRepresentative (↑unitInterval) M Poincare4D.Euclidean4 D)
+  (h₀ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 0)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.regularDifferentialRepresentative fOld))
+  (h₁ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 1)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.restrictRepresentative hDK φ)) :
+  ∃ g d,
+    LashofActualPerforatedCompactExtension.ExactPerforatedGeometry g d ∧
+      LashofPointRelativeRepresentatives.IntervalRepresentativeComparison fOld
+        (LashofFormalSpatialGerms.restrictRepresentative ⋯ φ) hOld
+'LashofActualPerforatedCompactExtension.exists_actual_perforated_compact_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofActualPerforatedCompactExtension.exact_perforated_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofFiniteOriginalShellAssembly.exists_original_selected_shell_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DS057OriginalPerforatedCarrier.original_perforated_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,246 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:60:45: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+z : E4
+hz : z ∉ K
+⊢ z = h z
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:72:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:76:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:79:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:80:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:85:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:89:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:92:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:93:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:102:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:113:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:114:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:126:8: error: Application type mismatch: The argument
+  Filter.EventuallyEq.symm (EqOn.eventuallyEq_of_mem hF_O2 (IsOpen.mem_nhds hO2 hy2))
+has type
+  id =ᶠ[nhds y] F
+but is expected to have type
+  F =ᶠ[nhds y] F
+in the application
+  ContinuousAt.congr (ContinuousOn.continuousAt hcont_O2 (IsOpen.mem_nhds hO2 hy2))
+    (Filter.EventuallyEq.symm (EqOn.eventuallyEq_of_mem hF_O2 (IsOpen.mem_nhds hO2 hy2)))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:130:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:140:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:141:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:153:8: error: Application type mismatch: The argument
+  Filter.EventuallyEq.symm (EqOn.eventuallyEq_of_mem hG_O2 (IsOpen.mem_nhds hO2 hy2))
+has type
+  id =ᶠ[nhds y] G
+but is expected to have type
+  G =ᶠ[nhds y] G
+in the application
+  ContinuousAt.congr (ContinuousOn.continuousAt hcont_O2G (IsOpen.mem_nhds hO2 hy2))
+    (Filter.EventuallyEq.symm (EqOn.eventuallyEq_of_mem hG_O2 (IsOpen.mem_nhds hO2 hy2)))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:157:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (u z)
+in the target expression
+  { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      (u z) =
+    u (h z)
+
+case refine_1
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+hsupp' : ∀ z ∉ K, h.symm z = z
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hF_apply : ∀ (y : M), F y = if y ∈ range u then u (h (χ y)) else y
+hG_apply : ∀ (y : M), G y = if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+hGF : Function.RightInverse G F
+hO1 : IsOpen (u '' univ)
+hKclosed : IsClosed (u '' K)
+hO2 : IsOpen (u '' K)ᶜ
+hsub_range : u '' K ⊆ u '' univ
+hF_O1 : EqOn F (fun y => u (h (χ y))) (u '' univ)
+hχ_O1 : ContinuousOn χ (u '' univ)
+hcont_O1 : ContinuousOn (fun y => u (h (χ y))) (u '' univ)
+hF_O2 : EqOn F id (u '' K)ᶜ
+hcont_O2 : ContinuousOn F (u '' K)ᶜ
+hcont : Continuous F
+hG_O1 : EqOn G (fun y => u (h.symm (χ y))) (u '' univ)
+hcont_O1G : ContinuousOn (fun y => u (h.symm (χ y))) (u '' univ)
+hG_O2 : EqOn G id (u '' K)ᶜ
+hcont_O2G : ContinuousOn G (u '' K)ᶜ
+hcontG : Continuous G
+z : E4
+hz : u z ∈ range u
+⊢ { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      (u z) =
+    u (h z)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:163:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F y
+in the target expression
+  { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      y =
+    y
+
+case pos
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+hsupp' : ∀ z ∉ K, h.symm z = z
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hF_apply : ∀ (y : M), F y = if y ∈ range u then u (h (χ y)) else y
+hG_apply : ∀ (y : M), G y = if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+hGF : Function.RightInverse G F
+hO1 : IsOpen (u '' univ)
+hKclosed : IsClosed (u '' K)
+hO2 : IsOpen (u '' K)ᶜ
+hsub_range : u '' K ⊆ u '' univ
+hF_O1 : EqOn F (fun y => u (h (χ y))) (u '' univ)
+hχ_O1 : ContinuousOn χ (u '' univ)
+hcont_O1 : ContinuousOn (fun y => u (h (χ y))) (u '' univ)
+hF_O2 : EqOn F id (u '' K)ᶜ
+hcont_O2 : ContinuousOn F (u '' K)ᶜ
+hcont : Continuous F
+hG_O1 : EqOn G (fun y => u (h.symm (χ y))) (u '' univ)
+hcont_O1G : ContinuousOn (fun y => u (h.symm (χ y))) (u '' univ)
+hG_O2 : EqOn G id (u '' K)ᶜ
+hcont_O2G : ContinuousOn G (u '' K)ᶜ
+hcontG : Continuous G
+y : M
+hy : y ∉ u '' K
+hyr : y ∈ range u
+hout : χ y ∉ K
+⊢ { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      y =
+    y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Transplant.lean:164:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F y
+in the target expression
+  { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      y =
+    y
+
+case neg
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : Topology.IsOpenEmbedding u
+h : E4 ≃ₜ E4
+K : Set E4
+hK : IsCompact K
+hsupp : ∀ z ∉ K, h z = z
+χ : M → E4 := fun y => ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).symm y
+he_target : (Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu).target = range u
+he_apply : ∀ (z : E4), ↑(Topology.IsOpenEmbedding.toOpenPartialHomeomorph u hu) z = u z
+hχ_u : ∀ y ∈ range u, u (χ y) = y
+hu_χ : ∀ (z : E4), χ (u z) = z
+hχ_cont : ContinuousOn χ (range u)
+hsupp' : ∀ z ∉ K, h.symm z = z
+F : M → M := fun y => if y ∈ range u then u (h (χ y)) else y
+G : M → M := fun y => if y ∈ range u then u (h.symm (χ y)) else y
+hF_apply : ∀ (y : M), F y = if y ∈ range u then u (h (χ y)) else y
+hG_apply : ∀ (y : M), G y = if y ∈ range u then u (h.symm (χ y)) else y
+hFG : Function.LeftInverse G F
+hGF : Function.RightInverse G F
+hO1 : IsOpen (u '' univ)
+hKclosed : IsClosed (u '' K)
+hO2 : IsOpen (u '' K)ᶜ
+hsub_range : u '' K ⊆ u '' univ
+hF_O1 : EqOn F (fun y => u (h (χ y))) (u '' univ)
+hχ_O1 : ContinuousOn χ (u '' univ)
+hcont_O1 : ContinuousOn (fun y => u (h (χ y))) (u '' univ)
+hF_O2 : EqOn F id (u '' K)ᶜ
+hcont_O2 : ContinuousOn F (u '' K)ᶜ
+hcont : Continuous F
+hG_O1 : EqOn G (fun y => u (h.symm (χ y))) (u '' univ)
+hcont_O1G : ContinuousOn (fun y => u (h.symm (χ y))) (u '' univ)
+hG_O2 : EqOn G id (u '' K)ᶜ
+hcont_O2G : ContinuousOn G (u '' K)ᶜ
+hcontG : Continuous G
+y : M
+hy : y ∉ u '' K
+hyr : y ∉ range u
+⊢ { toFun := F, invFun := G, left_inv := hFG, right_inv := hGF, continuous_toFun := hcont, continuous_invFun := hcontG }
+      y =
+    y

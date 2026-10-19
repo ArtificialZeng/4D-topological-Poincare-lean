@@ -1,0 +1,222 @@
+# 原题证明主线与实际依赖边界
+
+快照：2026-10-18；源码导入库存提取于 2026-10-18T03:09:24.024242+00:00。这是现有工程的依赖说明，不是新的数学证明或编译验收。**完整原题 Lean 形式化尚未完成。**
+
+本文件保留旧 [critical-path registry](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/critical-path.json) 的历史意义，以实际源码陈述与精确 receipt 校正当前状态。它不改写旧 registry、证明、冻结清单或验收证据。语义 DAG 只刻画主线及关键深叶；完整 canonical **源码直接导入**邻接另见 [canonical-imports.json](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/coord/audit/canonical-imports.json)。两种图的含义不同。
+
+## 1. 冻结目标与状态用语
+
+原题见 [problem.md](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/problem.md)：
+
+```lean
+theorem poincare_4d_topological
+    {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    (h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)
+```
+
+不得把兼容光滑结构、盘嵌入、Casson 标准化、去点同胚或 product 作为额外原题假设。当前工程验收使用官方 Lean 4.35.0，允许传递公理仅 `propext`、`Classical.choice`、`Quot.sound`；最终还须完整原声明的核验。
+
+| 标记 | 精确含义 |
+|---|---|
+| CLOSED | 所指**具体范围**已由代码证明并有既有验收证据；不扩大到同名原文全部内容。 |
+| CONDITIONAL | 代码中的蕴含定理已证，但显式输入仍有未提供项。 |
+| AUTHOR | 作者正式门禁/冻结已有，本快照尚无该结果的非作者/root 最终接受。 |
+| DEV | 只有冻结开发编译；未完成正式 fresh/all-owned 门禁。 |
+| OPEN | 当前所选路线的真实未供义务。若只给原文规格，尚不是已形式化 Lean 声明。 |
+
+图中箭头从目标指向其依赖；实线是已存在的具体约化/构造关系，虚线是原文路线或尚未接通的工程关系。不存在由虚线自动完成的 Lean 推理。
+
+## 2. 从原题到同一个实际 puncture 与 W
+
+```mermaid
+flowchart TD
+  P[原题 OPEN] --> R[实际 P=M去点 同胚R4 OPEN]
+  R --> E[实际端点约化 CONDITIONAL]
+  E --> S[S 同一P拓扑上的兼容光滑结构 OPEN]
+  E --> HC[HC 同一实际W的bare proper product OPEN]
+  E --> W[实际capped W与两端控制 CLOSED]
+  W --> PHE[PHE 实际P与R4的proper同伦等价 CLOSED]
+  PHE --> H[原始h及点p]
+  W --> H
+  S --> S1[实际tangent germ trivial与formal seed CLOSED]
+  S --> S2[等维open immersion realization OPEN]
+  S2 -. Lashof路线 .-> B[全相对B与参数面装配 OPEN]
+  B -. 局部工具 .-> C[精确all-k Euclidean Theorem C CLOSED]
+  HC -. Freedman第10节路线 .-> DET[实际盘嵌入与相对取消装配 OPEN]
+  DET -.-> CH[Casson attaching-pair标准化 OPEN]
+  DET -.-> RT[实际tower realization与补空间控制 OPEN]
+  CH -.-> D[实际design及alpha/beta OPEN]
+  D -.-> GC[Thm5.1实际几何控制 OPEN]
+  GC -.-> RT
+  CH -.-> A8[实际alpha的Thm8.1 OPEN]
+  CH -.-> B9[实际beta的相对sphere-shrinking应用 OPEN]
+  A8 -.-> D
+  B9 -.-> D
+  B9 --> SHR[4D absolute/relative sphere-shrinking CLOSED]
+```
+
+令 `P = ({p}ᶜ : Set M)`。实际构造选 `U : Opens P`，`U ≃ₜ ℝ⁴`，并构造 literal `W = CappedCylinder U`，即 `P × [0,1)` 加上 `U × {1}`。`U ≃ₜ ℝ⁴` **不等于** `P ≃ₜ ℝ⁴`。
+
+| 节点 | 当前范围与代码入口 |
+|---|---|
+| 原始软条件 CLOSED | 原始 `h` 给紧性、实际 puncture 可缩、SC、SCI、第二可数/可度量等；[PunctureContractibility](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/PunctureContractibility.lean:37)、[EndNeighborhoods](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/EndNeighborhoods.lean:159)、[PunctureLocalPrerequisites](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/PunctureLocalPrerequisites.lean)。SCI 有实际紧集量词，不只是一个 end 标签。 |
+| PHE CLOSED | `exists_proper_homotopy_equivalence_puncture` 从原始 `h,p` 生产双向 proper maps，及整个闭时间柱上的 proper inverse homotopies；[ActualProperEquivalence](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Proper/ActualProperEquivalence.lean:25)。无 recognition/product 输入。 |
+| W CLOSED | [ActualProperCobordism](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Proper/ActualProperCobordism.lean)、`exists_actual_W_package` [ActualWPackage](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Proper/ActualWPackage.lean:41)：同一个实际 `U,W`、两端 proper equivalences、SC/SCI/native boundary。 |
+| 端匹配 CLOSED | [BoundaryEndAdapter](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Proper/BoundaryEndAdapter.lean) 从同一 `W` 的 **unmarked** product 推两端 whole setwise matching，必要时反射 interval；端标记不是新的残余假设。 |
+| 最终约化 CONDITIONAL | `poincare_of_actual_smoothing_and_bare_proper_product` [ActualBareProductConsumer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Proper/ActualBareProductConsumer.lean:22) 保留两项输入：同一 `P` 拓扑的 smooth atlas，及所列真实假设下同一 `W ≃ₜ P × I`。smooth `W` 的 atlas/边界由所选 `P` atlas 实构，不另需一个无来源的 smooth-W 证书。 |
+| 去点端点 CLOSED | `nonempty_homeomorph_sphere_of_euclidean_puncture` [Endpoints](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Endpoints.lean:22) 把真实 `P ≃ₜ ℝ⁴` 转成原题结论。它不证明该去点同胚存在。 |
+
+既有独审证据：[PHE peer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/proper_equivalence_peer_review/evidence/verification.json)、[W peer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/actual_proper_cobordism_peer_review/evidence/verification.json)、[W hypotheses peer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/actual_product_consumer_peer_review/evidence/verification.json)、[bare-product consumer peer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/actual_bare_product_peer_review/evidence/verification.json)。
+
+## 3. S：已证的 C 与尚未证的 realization 必须分开
+
+| 节点 | 当前状态、实际输入/输出与 consumer |
+|---|---|
+| S1 CLOSED | `actualPunctureTangent_isTrivial` [ActualMilnorConsumer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/Microbundle/ActualMilnorConsumer.lean:17)。原始 `h,p` 给实际 tangent microbundle 的真正 germ trivialization。 |
+| formal seed CLOSED | [FormalImmersionSeed](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/FormalImmersionSeed.lean:71)、[FormalImmersionPullback](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/FormalImmersionPullback.lean)：给任意 continuous base map 的实际代表/拉回 germ；不是局部同胚。 |
+| S2 OPEN；consumer CONDITIONAL | `ActualPunctureOpenImmersionInput` [OpenImmersionConsumer](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/OpenImmersionConsumer.lean:24) 仍是未证明的 `Prop`：上述 formal germ 与实际非紧/可数等条件生产某个 `g : P → ℝ⁴, IsLocalHomeomorph g`。`exists_actual_puncture_smoothing_of_open_immersion` 已把该输入转成同拓扑的 smooth atlas。 |
+| Euclidean C CLOSED | `LashofCubeExtension.theoremCOpenEuclidean : LashofHandleContract.TheoremCOpenEuclideanInput`，[TheoremC](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/Lashof/TheoremC.lean:19)。精确任意 `k` cubical compact ambient-extension producer，无期望 extension 作为 theorem 输入。 |
+| 相对 B OPEN | `CubicalIndexOneHandleInput` [LashofHandleContract](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Smoothing/OpenImmersion/Lashof/LashofHandleContract.lean:206) 仍是目标定义。一般 `AgreeNear` germs 到适用几何域、全参数面相容与有限装配尚未由 C 自动得到。 |
+| 当前局部进展 | 下表中的强 J、q、初始 patch、两段 patch 给这条路线的实际子步骤；它们的特殊域条件不替代一般 B 的输入。 |
+
+C 的实际闭包含 original-embedding deformation、有限实际 derived cells、保护集拼接、image constancy、source reparametrization、任意 open restriction/recentering、有限时间覆盖与全 `k` 归纳。确切 imports 由 JSON 给出；不把任一条件 adapter 的 `Input` 定义当作新的无条件 theorem。
+
+C 的 canonical [root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-007/root-acceptance.json) 接受精确 endpoint 与 import-only 闭包。其真实 default Lake build exit `0`，有 **33 项新 module-system migration warnings**；不是“全 build 零 diagnostics”。既有旧 declaration/object 的验收证据按 hash 复用，不是在本次文档任务重新全库编译。
+
+### 当前冻结的 B 路线前沿
+
+| 实际结果 | 本快照验收层级与边界 |
+|---|---|
+| 强 J / retained initial extension | CLOSED，[root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_initial_collar_extension/independent-review/root-acceptance.json)。实际 compact `T ⊂ D₂`、open `Nb ⊃ closure D₂`、`J₀=h₀` 于 whole `Nb`、whole `Ω \\ T` 相对 time-zero stationarity、common `N,S`、正 `ε≤1` 与 whole-I rescaling。它不自动等于 outside `D₂` 上 identity。 |
+| 原 collar q | CLOSED，[root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_vertical_coordinates/independent-review/root-acceptance.json)。实际 joint homeomorphism 保 time/x₀，保护带全固定，终端 whole closed inner disk 避任意给定 compact 障碍。 |
+| 初始 collar patch | AUTHOR，[InitialCollarPatch](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_initial_collar_patch/InitialCollarPatch.lean:66)、[FINAL_FREEZE](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_initial_collar_patch/FINAL_FREEZE.json)。实际 `F` total regular、whole initial face、共同 attaching germ、终端 seam avoidance；依赖原 `W` 含 `closure D₂` 及 whole `M₁∩W` factorization 的特殊输入。非作者 review 位于 [resume-018](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-018)。 |
+| seam good-position | DEV，[SeamGoodPosition](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_seam_good_position/SeamGoodPosition.lean:30)。从 actual whole-seam avoidance 实构 open cover；剩余 ambient family 仍是该局部 consumer 的显式输入。 |
+| parameter base change / time pasting | AUTHOR，[FINAL_FREEZE](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/regular_family_time_pasting/FINAL_FREEZE.json)。实际 `RegularFamily.atTime/reparam`、正逆联合连续与时间拼接；尚不在本快照标 root accepted。 |
+| 两段 handle extension | DEV 且冻结，[TwoStageHandleExtension](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_two_stage_handle_extension/TwoStageHandleExtension.lean:48)、[DEVELOPMENT_FINAL_FREEZE](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_two_stage_handle_extension/DEVELOPMENT_FINAL_FREEZE.json)。从上述**原始特殊数据**调用 C 产生实际 whole-time `K`，再产 `F/G`、`ε` 与同一 common `N`；公式为 `h(q,εt)`、`h(q,ε+(1−ε)t)`，whole `F₀=f, G₀=F₁`。无输入期望 `K/J/H/F`；尚无正式 fresh/all-owned final gate，不是 full B。 |
+
+原文局部接口参照 Lashof 印刷 pp.316–317：[316 扫描](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_good_position_source/aarhus-35.png)、[317 扫描](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/lashof_good_position_source/aarhus-36.png)。下一个真缺口是解除特殊 factorization/域条件并处理参数面的相容装配，而非继续证明一个弱于现有 J 的边界逐点等式。
+
+## 4. Casson → 几何控制 → design → 两类 shrinking
+
+原文均指 Freedman, *The topology of four-dimensional manifolds* (1982)，[本地全文](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/sources/freedman1982.txt)。以印刷页码为准；下列原文深叶是工程待细化规格，**不是已存在的 Lean 声明或已证明 theorem**。
+
+```mermaid
+flowchart TD
+  CH[Thm1.1 whole attaching-pair标准化 OPEN] -.-> Q[实际CH与design quotients OPEN]
+  Q -.-> MODEL[真正framed geometric CH资格 OPEN]
+  Q -.-> CONTROL[Thm5.1 controlled SB embedding OPEN]
+  CONTROL -.-> MIT[4.1-4.5 actual relative reembedding OPEN]
+  MIT -.-> DUAL[algebraic dual到geometric dual与有限清交 OPEN]
+  CH -.-> T8[Thm8.1 actual alpha ABH OPEN]
+  T8 -.-> Q
+  T8 -.-> TOOLS[第7节实际分解与显式收缩供给 OPEN]
+  CH -.-> AP9[actual compactified beta应用 OPEN]
+  AP9 -.-> Q
+  AP9 -. actual连续满射/null/ND/relative collar .-> SPHERE[已证4D absolute与relative sphere shrinking CLOSED]
+  SPHERE --> COUNT[finite-large-fiber到flat-neighborhood桥 CLOSED]
+  MODEL -. 比较缺口 .-> FIN[explicit-corrected finite marked pair CLOSED]
+  Q -. 有限窗口支撑 .-> INF[corrected infinite block quotient CLOSED]
+  MODEL -. 一个必要数据 .-> ZF[literal H1 zero-framing CLOSED]
+```
+
+### 4.1 已有的具体几何成果
+
+- **实际 corrected finite marked pair CLOSED**：[FiniteMarkedPair](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Casson/FiniteCancellation/FiniteMarkedPair.lean)、[独审证据](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/final-pair-independent/verification.json)。whole closed torus/normal-parameter 标记不能退化成只在某条 core circle 上相等。历史 raw/chosen attachment target 与 explicit/corrected target 必须区分。
+- **实际 corrected infinite quotient CLOSED**：[InfiniteCorrectedBlockQuotient](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Casson/TreeRealization/InfiniteCorrectedBlockQuotient.lean:77)、[独审报告](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/casson_design_realization/arbitrary_finite/infinite-corrected-independent/REPORT.md)。edge-generated `BlockUnion T` 真正同胚于 literal root-handle complement，并有 whole block/root/finite-window 公式。尚未给 physical boundary deletion、实际 Whitehead/CH 资格、controlled design 或无限 pair 标准化。
+- **literal H₁ zero-framing CLOSED**：[root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/periodic_lift/resume-010/root-acceptance.json) 验收 `ReverseClasp.frozen_zeroFraming (b : Bool) : ClaspSpanning.ZeroFraming b`。这不是仅有 signed intersection sum `0` 的早期弱结果；后者不能单独推出 H₁ class `0`。
+- **framed relative comparison OPEN**：实际 source 到独立固定 Whitehead target 的 whole retained torus、两只完整 feet、whole generator seam 与 extendable marking 尚未同时供给。[resume-011 MAP_AND_OBSTRUCTION](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-011/MAP_AND_OBSTRUCTION.md) 的局部 mixed-band inverse 等结果有用；所列两种全局化公式失败不表示原模型无解。
+
+最后一项的可检验接口在 [SPEC](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/casson_whitehead_geometry/resume-011/SPEC.md)：输入只有原 sign `b` 后，构造同一 dotted complement 的 ambient `A`、whole outer-torus `e`、可延拓 generator 重参数 `α` 与 handle `B`，满足全域三式
+
+```text
+A(F(Omark a)) = W(e a),
+B(J u) = J(α u),
+A(R u) = R(α u),
+```
+
+并有实际 preferred-framing 效果。`W` 是已独立构造的目标，不能定义为左边的像。该接口通过 reference `adjunctionHomeomorph` 消费到同一 original filled pair；无需额外强迫 generator 逐点固定。这里的字母只是 [SPEC] 中已定义对象的缩写。
+
+### 4.2 仍未供给的真实深叶
+
+| 叶节点 / 原文指针 | 所需输出及当前边界 | 直接 consumer |
+|---|---|---|
+| actual Casson realization，§3 / Thm3.1，印刷 pp.381–385 | 从原 ambient smooth 4-manifold 中的实际 immersed disks、原 boundary 数据与 algebraic duals，构造 finite moves、geometric duals、真实补空间 π₁ 控制及嵌入 CH。现有显式 Casson move/normal-chart/局部 complement 定理不提供任意输入的完整有限构造。OPEN，尚须精化具体 Lean 规格。 | relative reembedding、盘嵌入、HC cancellation |
+| 4.1–4.5 relative tower reembedding，pp.385–393 | 在**原旧 tower 内**嵌入新 tower，保 whole attaching region、适当低阶 spine 及补空间 π₁ 数据。`π₁`-negligibility 与 inclusion 杀 `π₁` 是不同义务。不能用新抽象 attachment quotient 替代实际 ambient embedding。OPEN。 | Thm5.1 |
+| Thm5.1 geometric control，pp.393–397 | actual `K ↪ T₆` 的 SB compactification embedding、frontier 只在原 attaching region 碰边界、CH 部分 smooth、首四阶 spine 不变、指定小尺度 disjoint ambient balls 控制。OPEN。 | §6 design 的真实嵌套/nullity/quotient maps |
+| 4.5→5.1 stage bookkeeping | 原4.5打印13阶/首3阶，5.1要求首4阶并用12阶。须在实际4.4构造加强保首4阶，再从13截取12并证明所需 nullity；不是改数字。审计见 [FREEDMAN_5_1](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/core_casson_target/FREEDMAN_5_1.md:46)。OPEN。 | 上一项，不能被忽略 |
+| §6 actual design，pp.397–413 | 构造原 CH 内的 design、gaps/gaps⁺、真实 quotient topology 与 `α:H→CH/{gaps⁺}`、`β:CH→CH/{gaps⁺}`，及实际几何比较、nullity、collar/physical-boundary 识别。现有 abstract quotient/branch theorem 保留的输入不是 producers。OPEN。 | Thm8.1、β sphere 应用、Thm1.1 |
+| §7 decomposition tools，pp.413–421 | 按选定 actual decomposition 供 shrinking hypotheses、有限替换/相对控制；已有通用 shrinking theorem 不替代实际几何验证。通用 Bing criterion/majorant/Whitehead×R 的全范围若要使用仍须明确已有哪个精确 theorem。OPEN 的实例化/所需未供工具。 | 实际 Thm8.1 与相对回拼 |
+| Thm8.1，p.431 / txt3086 | 对**实际 α**构造 ABH（及所需边界相对控制），包括 §8 的明确分解与逐类收缩；不是假定 `NearHomeomorphism α`。OPEN，当前未有此实际 producer。 | Thm8.3 与最后 pair 识别 |
+| β 应用 Thm9.1，pp.412–413、432 | 从实际 design/β 生产 compactified **S⁴ 连续满射**，证明 finite-large-fiber/null、singular-values nowhere dense、closed protected collar 上 regular，并把近似还原为原 CH 的 attaching-pair homeomorphism。OPEN；见下节，所需通用 sphere consumer 已闭合。 | Thm1.1 |
+
+`CandidatePairStandard` / `candidate_cassonHandle_standard` 的定义在 [CandidateTargets](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/core_casson_target/CandidateTargets.lean:75)：正确目标删除 physical boundary、保留 open root attaching region，输出 `(D² × int D², ∂D² × int D²)` 的 **pair** homeomorphism。它们仍是目标 `Prop`，不因 typecheck 或名字含 `standard` 成为证明。当前 corrected route 也不能未经比较就声称闭合历史 raw target。
+
+### 4.3 第9节不能整体标成“尚无证明”
+
+| 具体 CLOSED theorem | 精确范围与仍保留的输入 |
+|---|---|
+| `nearHomeomorphism_of_flat_singularValues` | [AlternatingShrinking](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/AlternatingShrinking.lean:129)：`f:S⁴→S⁴` continuous、surjective，`HasFlatCellNeighborhoods (SingularValues f)` 与 nowhere density，实际构造任意 uniform 精度的 homeomorphism。finite replacements 与 closed-relation limit 均在 proof 中。 |
+| relative approximation | [RelativeSphereShrinking](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/RelativeSphereShrinking.lean:178)：另给 closed `C` 与 `C ∩ SingularValues f = ∅`，近似在整个 `f⁻¹(C)` 上逐点等于原 `f`；另有 marked restriction 版本。原 collar 的 regularity 仍须由实际几何证明。 |
+| countable-null bridge | [CountableSphereShrinking](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/countable_sphere_shrinking/CountableSphereShrinking.lean)、[非作者报告](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/countable_sphere_shrinking_peer_review/REPORT.md)：每个正阈值只有有限 large-fiber values ⇒ singular values 可数 ⇒ 实际 collared flat-cell neighborhoods，并消费上述绝对/相对 theorem。该 research 桥非本库存 canonical 源。 |
+
+`HasFlatCellNeighborhoods` [定义](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/FlatCellBasis.lean:22) 明确保留 whole-space open embedding、closed unit cell 的小邻域控制及 sphere 避 obstacle；此处不额外宣称已形式化与所有文献 tame-zero-dimensional 定义的等价。countable/null **不能**代替独立 nowhere-density 输入。
+
+所以 Claude 的 §9 实质任务应是实际 β/design 的 hypotheses 与相对 pair 还原，或精确文献定义桥；不应重做已有 sphere approximation。原文 p.420 footnote14 与 p.412 footnote13 允许采用直接相对路线避开某些 majorant/torus-trick 依赖；当前没有证明 full torus trick 是整题不可绕过的逻辑前提。
+
+## 5. DET / HC 与 actual product 的未闭合装配
+
+Thm1.1 的原文入口 p.361，证明在 §6 末用 Thm8.1 与9.1组装；它提供 whole attaching-pair 标准化，不是任意 ambient disk 的直接 embedding theorem。实际盘嵌入/DET 还须将 §3 的原 ambient Casson realization 与 pair standardization 合成，并保留指定 boundary/collar、互不相交与所需 dual/control 数据。**该完整 producer 当前 OPEN；这里的 DET 是工程规格，尚不能冒称一个已经固定并证明的 Lean 总定理。**
+
+Freedman Thm10.3（印刷 pp.435–436，txt3271）是 proper smooth simply-connected 5D h-cobordism、SCI、已有 side product（若 side 非空）推出相对 product。对当前 literal `W`，native side boundary 为空，相关输入已由 W 包供给。证明本工程所需的该实例即可接 `ActualBareProductConsumer`，不必为完成原题先证明更强的所有维数/所有 cobordism 版本。
+
+| 已闭合子步骤 | 尚未闭合的全局 producer |
+|---|---|
+| 同一实际 `W,g` 的 proper Morse/local models、separated closed handles、whole regular slabs 的 end-preserving product，且 smoothing 明确保留。 | 原 actual `W` 上需要的所有 critical crossings、middle-level 几何、DET thread 与相对 handle cancellations；不能凭抽象存在某些 handles 推原 W 为 product。 |
+| finite shared-value whole-upper comparison，[root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-018/root-acceptance.json)。 | 原参数/原 slab 的完整 distinct-level 组合、end-critical 情况及 locally finite/proper 全局控制。 |
+| 实际 finite sigma-adjunction 与 whole original upper composition，[root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-019/root-acceptance.json)。 | §10 中真实 2/3-handle 消去及无限端部相容 product homeomorphism；标准 Casson 模型单独不能关闭这些义务。 |
+
+whole regular slab 的独审 receipt：[proper_flow resume-002](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-002/root-acceptance.json)。§10 的主几何论证见原文 pp.436–439；要求实际 sphere collections/Whitney towers/ambient cancellations，现有局部 complement π₁ 或 finite attachment 引理不能替代整段。
+
+另一条旧 registry 路线是 compact engulfing：每个实际 puncture 紧集被真实 open `ℝ⁴`-cell 包含。其几何 producer 仍 OPEN；已有 two-open-cell 端点只是 conditional。Brown monotone union 是可选后续方法，不是主线已证明的 theorem，也不是每条 recognition 路线都必需。不得从“两条路线尚有假设”合成无假设结论。
+
+## 6. 历史 registry 的逐项校正（原文件保留）
+
+以 [registry 快照](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/critical-path.json) 为历史记录；其 SHA-256 与 recorded UTC 已锁在 import JSON 的 `provenance.historical_registry`。同一文件内的顶层旧摘要、旧 node 文本及后来追加 receipt 可能互相滞后。
+
+| 历史字段或说法 | 本快照按真实证据读取的状态 |
+|---|---|
+| `current_verified_summary` 仍写 canonical779、C integration pending | `latest_verified_canonical` 与 exact [root receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_flow_review/resume-007/root-acceptance.json) 为 canonical860、19970 owned；C endpoint 已集成。仅为库存/验收范围，不是进度百分比。 |
+| `open_smoothing_isotopy_extension` 旧节点仍把整个局部 extension 留作未证 | 精确 Euclidean all-k C、局部 restriction/recenter/strong-J/q 等已接受；full B / S2 realization 仍 OPEN。旧定义文件注释“C 未证”不能覆盖后来 endpoint。 |
+| 旧 smoothing dependency 注释未供 tangent triviality | 当前 S1 与 formal seed 已证；只把真实 realization/smoothing 保为残余。 |
+| `relative_casson_realization.model_certification` 笼统说 zero-framing 未证 | literal reverse-clasp H₁ zero-framing 已接受；whole ambient framed Whitehead/CH 资格仍 OPEN。两者不能合并成一个关闭或一个未关闭节点。 |
+| `marked_finite_cancellation` 历史 raw/chosen target 未证 | explicit/corrected arbitrary finite marked pair 已证；旧 raw target 仍需具体比较。保留 target 版本差异。 |
+| 早期 Casson004 只知 signed intersection sum zero | 后来的 actual H₁ target receipt 强于该早期结果；不得继续把 H₁ 生产任务当成尚未开始，也不得倒称早期结果已充分。 |
+| `design_and_gap_shrinking` OPEN | 保留 actual design/α/β 应用 OPEN；明确 §9 的具体 absolute/relative/countable-null consumers 已闭合。 |
+| `native_finite_cluster_attachment.scope` 仍有 “not yet root accepted” | 同项 `status=ROOT_ACCEPTED` 且 exact [resume-019 receipt](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/parametric_compactification/resume-019/root-acceptance.json) 已存在；残余是全局 proper product。 |
+| 旧 Claude policy 仅作方向/审阅 | 被当前用户的平等工程协作指令取代；旧意见与历史 model/session 记录保留，不把旧咨询当成新 proof gate。 |
+
+上述校正不重写历史，也不把 pending review/开发编译升级为 ROOT_ACCEPTED。新的 review receipt 若随后落盘，应由主控明确更新下一快照。
+
+## 7. Codex / Claude 平等工程主线与接口
+
+两方承担实质 proof engineering、独立审查、构建和合并责任，任务按数学/工程难度分配，不按行数或模块数计份额。本轮 ownership：**Codex 主 S/HC；Claude 申请主 §7–9 收缩与 DET 装配**。主控管理接口与 merge；Claude 不是仅提供意见的顾问。
+
+| 主线 owner | 可独立着手的实际交付 | 跨线 consumer 与边界 |
+|---|---|---|
+| Codex — S | 从原 `AgreeNear` 数据解除特殊 collar/factorization 条件；相容 finite parameter-face 装配，最终生产 `CubicalIndexOneHandleInput` / actual open-immersion realization。接既有无条件 C，不输入期望 B/ambient family。 | 同一 puncture 的 actual smooth atlas，供 W 的 smooth Morse/HC。当前 TwoStage 仅 DEV 冻结。 |
+| Codex — HC | 同一 actual `W,g` 的有限到全局/end-critical 组合、真实 handle cancellation 与 proper product；明确保 native end/side、properness 和 atlas。 | 接 Claude 的 actual DET/relative Casson API；输出 `ActualBareProductConsumer` 精确 product 输入，不能改成新抽象 W。 |
+| Claude — §7–9 / Thm8.1 | 盘点可直接复用的已证 sphere consumers；为 actual α 分解及 β 的 null/ND/relative-collar 应用写真实 producer。若实际 geometric design 尚缺，先固定其最小真实 Lean 输入/输出并推进该深叶，不假设想要的 ABH。 | 输出 whole attaching-pair Casson 标准化；第9节通用定理已有范围必须复用，actual design / 5.1 交接不得用 certificate 替代。 |
+| Claude — DET assembly | 将原 ambient immersed-disk/algebraic-dual 数据，经实际 Casson realization、controlled tower 与已证 pair homeomorphism装成边界相对/多盘的真实 embedding。 | 给 HC 的 middle-level cancellation；先精化有限实际输入版本。未经形式化的深叶须显式标 OPEN，不能作为新公理。 |
+| 共同接口 | original framed-source comparison、Thm5.1、design 几何具有跨线风险；由主控固定当前版本、consumer 与唯一作者，双方可各自推进独立真 producer。 | 本文件没有另造假设这几项已完成的接口，也没有把它们静默归零。 |
+
+双方新工作进入各自隔离 worktree；冻结的旧 proofs/receipts 只读。跨作者 peer review 应检查完整 theorem 输入、原空间/whole boundary、实际 joint inverse、同一 support/参数及 all-owned std3/safety。拒绝以 module imports、关键词命中、局部 model 或条件消费者充当全局完成。此文档任务未执行任何 Git 操作，也未启动新 proof 或向 Claude 发消息。
+
+## 8. 导入邻接 JSON 的完整性与核验范围
+
+[canonical-imports.json](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/coord/audit/canonical-imports.json) 从磁盘逐源解析 `stable435/formal/Poincare4D/**/*.lean` 与 umbrella，记录每一源 SHA、每条 explicit import 的原行号及 qualifiers、implicit `Init`、canonical 内部邻接、external boundary、dependency-first 拓扑序及 umbrella reachability。
+
+本快照实际 **861 个 source files = 860 个非 umbrella 源 + 1 个 umbrella**；2426 次 explicit imports、1917 条去重内部直接边、240 个 external direct targets（含 implicit `Init`）。内部无环、无缺失 `Poincare4D` 目标，全部源可从 umbrella 到达。数字仅用于库存覆盖检查；不据此评价完成度或按 declaration 数分配难度。
+
+JSON 没有递归展开外部 Mathlib/reference 的 import 图，也没有声称本次重新检查其对象 loader / axioms。其 accepted receipt 指向既有实际 build 证据；本次仅做 comment-aware header extraction、全源 hash 前后固定与图一致性检查。source inventory digest 为 `3c7947eff21e01131cbda14a36fe88b1006ca9f8e2338d41feb42a39d20f51d5`。原题是否完成须看第1节完整声明的无额外假设证明，而非源码图是否闭合。

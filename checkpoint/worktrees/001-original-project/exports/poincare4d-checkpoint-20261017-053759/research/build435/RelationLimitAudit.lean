@@ -1,0 +1,6 @@
+import Poincare4D.RelationLimit
+
+#print axioms Poincare4D.exists_unique_homeomorph_of_closed_biunique_relation
+#print axioms Poincare4D.exists_unique_homeomorph_of_shrinking_relations
+#print axioms Poincare4D.exists_unique_homeomorph_of_shrinking_relations_dist
+#print Poincare4D.exists_unique_homeomorph_of_shrinking_relations

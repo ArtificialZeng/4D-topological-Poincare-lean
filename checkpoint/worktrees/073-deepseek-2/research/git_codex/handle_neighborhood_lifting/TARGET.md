@@ -1,0 +1,3 @@
+# CX106-HANDLE-NEIGHBORHOOD-LIFTING
+
+Owner root. Source Lashof Aarhus1970 pp292,312–317. Consumer is actual local germ restriction: replace the fixed expanded source and outer collar domain restrictions by arbitrary open neighborhoods of the whole literal core and its attaching set. Build a genuine ambient compression preserving the core and fixing the attaching set, pull the original families, apply proved local cubical/horn producers, and restore on the same original domains. No desired extension or compression certificate remains in the four literal index terminals. Full spatial exhaustion/Kan/B/S2 remain separate. Exact sources and statements below, author actual compile/all-owned and nonauthor audit required. Disjoint new scope only.

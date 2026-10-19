@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:85:89: error: don't know how to synthesize placeholder for argument `hp`
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := ⋯
+hcone : { toFun := fun p => ⟨conePair ρ ↑p, ⋯⟩, continuous_toFun := ⋯ }.Nullhomotopic
+hρ : ρ.Nullhomotopic
+A : C(Disk (1 + 1), ↑(EuclideanSphere 1))
+hA : ∀ (x : ↑(diskSphere (1 + 1))), A ↑x = ρ ((diskSphereHomeomorph (1 + 1)) x)
+c : C(↑UnitDisk, Disk 2) := ⋯
+⊢ ∀ (x : ↑UnitDisk), (-⇑Complex.orthonormalBasisOneI.repr.symm ∘ Subtype.val ∘ ⇑A ∘ ⇑c) x ∈ sphere 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:73:2: error: don't know how to synthesize placeholder
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := boundaryNormalCircle G hGb
+hcone : { toFun := fun p => ⟨conePair ρ ↑p, ⋯⟩, continuous_toFun := ⋯ }.Nullhomotopic
+hρ : ρ.Nullhomotopic
+A : C(Disk (1 + 1), ↑(EuclideanSphere 1))
+hA : ∀ (x : ↑(diskSphere (1 + 1))), A ↑x = ρ ((diskSphereHomeomorph (1 + 1)) x)
+c : C(↑UnitDisk, Disk 2) := { toFun := fun w => ⟨Complex.orthonormalBasisOneI.repr ↑w, ⋯⟩, continuous_toFun := ⋯ }
+⊢ ∃ Δ, ∀ (w : ↑(sphere 0 1)), (↑(Δ ⟨↑w, ⋯⟩).1, ↑(Δ ⟨↑w, ⋯⟩).2) = (↑(G ⟨↑w, ⋯⟩).1, ↑(G ⟨↑w, ⋯⟩).2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:77:92: error: don't know how to synthesize placeholder for argument `hp`
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := ⋯
+hcone : { toFun := fun p => ⟨conePair ρ ↑p, ⋯⟩, continuous_toFun := ⋯ }.Nullhomotopic
+hρ : ρ.Nullhomotopic
+A : C(Disk (1 + 1), ↑(EuclideanSphere 1))
+hA : ∀ (x : ↑(diskSphere (1 + 1))), A ↑x = ρ ((diskSphereHomeomorph (1 + 1)) x)
+⊢ ∀ (x : { x // x ∈ UnitDisk }), (⇑Complex.orthonormalBasisOneI.repr ∘ Subtype.val) x ∈ closedBall 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:70:2: error: don't know how to synthesize placeholder
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := boundaryNormalCircle G hGb
+hcone : { toFun := fun p => ⟨conePair ρ ↑p, ⋯⟩, continuous_toFun := ⋯ }.Nullhomotopic
+hρ : ρ.Nullhomotopic
+⊢ ∃ Δ, ∀ (w : ↑(sphere 0 1)), (↑(Δ ⟨↑w, ⋯⟩).1, ↑(Δ ⟨↑w, ⋯⟩).2) = (↑(G ⟨↑w, ⋯⟩).1, ↑(G ⟨↑w, ⋯⟩).2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:68:2: error: don't know how to synthesize placeholder
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := boundaryNormalCircle G hGb
+hcone : { toFun := fun p => ⟨conePair ρ ↑p, ⋯⟩, continuous_toFun := ⋯ }.Nullhomotopic
+⊢ ∃ Δ, ∀ (w : ↑(sphere 0 1)), (↑(Δ ⟨↑w, ⋯⟩).1, ↑(Δ ⟨↑w, ⋯⟩).2) = (↑(G ⟨↑w, ⋯⟩).1, ↑(G ⟨↑w, ⋯⟩).2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/BidiskMeridianFilling.lean:67:2: error: don't know how to synthesize placeholder
+context:
+F G : C(↑UnitDisk, ↑UnitDisk × ↑UnitDisk)
+hFb : ∀ (z : ↑(sphere 0 1)), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, ⟨0, ⋯⟩)
+hFi : ∀ (z : ↑UnitDisk), ‖↑(F z).2‖ < 1
+hGi : ∀ (w : ↑UnitDisk), ‖↑(G w).1‖ < 1
+hGb : ∀ (w : ↑(sphere 0 1)), ‖↑(G ⟨↑w, ⋯⟩).2‖ = 1
+hd : Disjoint (range ⇑F) (range ⇑G)
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1)) := boundaryNormalCircle G hGb
+⊢ ∃ Δ, ∀ (w : ↑(sphere 0 1)), (↑(Δ ⟨↑w, ⋯⟩).1, ↑(Δ ⟨↑w, ⋯⟩).2) = (↑(G ⟨↑w, ⋯⟩).1, ↑(G ⟨↑w, ⋯⟩).2)

@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:99:6: error: Type mismatch: The rewritten hypothesis
+  hz
+has type
+  dist (↑q) z ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+but is expected to have type
+  dist z ↑q ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.375 ∈ closedBall ?m.374 ?m.376
+in the target expression
+  dist z ↑q ≤ ‖↑q‖ / 2
+
+case refine_2
+q : ↑P0
+U : Set ↑P0
+hU : IsOpen U
+hq : q ∈ U
+hcl : closure U ⊆ boundSet
+hqne : ↑q ≠ 0
+hqbound : ‖↑q‖ < bound
+ρ : ℝ
+hρ : ρ > 0
+hρU : ball q ρ ⊆ U
+hnq : 0 < ‖↑q‖
+hbq : 0 < bound - ‖↑q‖
+z : E4
+hz : z ∈ closedBall (↑q) (min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2)))
+h0 : z = 0
+h1 : dist z ↑q ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+h2 : min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2)) ≤ ‖↑q‖ / 2
+h3 : dist z ↑q ≤ ‖↑q‖ / 2
+this : ‖z‖ = 0
+h4 : ‖↑q‖ ≤ ‖z‖ + ‖z - ↑q‖
+⊢ False
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:111:6: error: Type mismatch: The rewritten hypothesis
+  hzmem
+has type
+  dist (↑q) z ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+but is expected to have type
+  dist z ↑q ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:117:6: error: Tactic `assumption` failed
+
+q : ↑P0
+U : Set ↑P0
+hU : IsOpen U
+hq : q ∈ U
+hcl : closure U ⊆ boundSet
+hqne : ↑q ≠ 0
+hqbound : ‖↑q‖ < bound
+ρ : ℝ
+hρ : ρ > 0
+hρU : ball q ρ ⊆ U
+hnq : 0 < ‖↑q‖
+hbq : 0 < bound - ‖↑q‖
+z : E4
+hz : z ≠ 0
+hzmem : z ∈ closedBall (↑q) (min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2)))
+h1 : dist z ↑q ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+h2 : min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2)) ≤ ρ / 2
+h3 : dist ⟨z, ⋯⟩ q ≤ ρ / 2
+⊢ dist ⟨z, ⋯⟩ q < ρ
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:122:6: error: Type mismatch: The rewritten hypothesis
+  hz
+has type
+  dist (↑q) z ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))
+but is expected to have type
+  dist z ↑q ≤ min (ρ / 2) (min (‖↑q‖ / 2) ((bound - ‖↑q‖) / 2))

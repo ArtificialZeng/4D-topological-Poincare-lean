@@ -1,0 +1,27 @@
+import SphereTubeSideChart
+
+#print axioms Poincare4D.SphereTubeSideChart.Base
+#print axioms Poincare4D.SphereTubeSideChart.Spatial
+#print axioms Poincare4D.SphereTubeSideChart.S3
+#print axioms Poincare4D.SphereTubeSideChart.Disk
+#print axioms Poincare4D.SphereTubeSideChart.circleTime
+#print axioms Poincare4D.SphereTubeSideChart.circleTime_surjective
+#print axioms Poincare4D.SphereTubeSideChart.sphereBallPoint
+#print axioms Poincare4D.SphereTubeSideChart.ballFold_sphereTube
+#print axioms Poincare4D.SphereTubeSideChart.sphereTube_not_mem_feet
+#print axioms Poincare4D.SphereTubeSideChart.sphereFold_sphereTube
+#print axioms Poincare4D.SphereTubeSideChart.sphereTube_mem_sphereAway
+#print axioms Poincare4D.SphereTubeSideChart.tubeAwayPoint
+#print axioms Poincare4D.SphereTubeSideChart.foldBoundary
+#print axioms Poincare4D.SphereTubeSideChart.foldBoundary_value
+#print axioms Poincare4D.SphereTubeSideChart.isOpenEmbedding_foldBoundary
+#print axioms Poincare4D.SphereTubeSideChart.foldBoundary_tubeAwayPoint
+#print axioms Poincare4D.SphereTubeSideChart.mem_sphereBall_iff_foldBoundary_mem_tube
+#print axioms Poincare4D.SphereTubeSideChart.foldComparison
+#print axioms Poincare4D.SphereTubeSideChart.foldComparison_source
+#print axioms Poincare4D.SphereTubeSideChart.foldComparison_apply
+#print axioms Poincare4D.SphereTubeSideChart.foldComparison_sphereTube
+#print axioms Poincare4D.SphereTubeSideChart.transportChart
+#print axioms Poincare4D.SphereTubeSideChart.transportChart_source
+#print axioms Poincare4D.SphereTubeSideChart.transportChart_source_subset_sphereAway
+#print axioms Poincare4D.SphereTubeSideChart.exists_sphereTube_side_halfSpace_chart

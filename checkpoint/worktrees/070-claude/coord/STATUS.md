@@ -1,0 +1,347 @@
+# Freedman 4D orchestration status
+
+Updated: 2026-10-19T16:23:09.688696+00:00
+Scheduler enabled: True. Original theorem complete: **false**.
+
+| Worker | Availability | Last observation | Reason |
+|---|---|---|---|
+| codex | BUSY | 2026-10-19T16:04:57.214621+00:00 | Actual original-cut model→s0 homeomorph23583b59 done; compact positive cone consumer, actual finite support patch and one major semantic check active. Source-reuse lookup completed. |
+| claude | BUSY | 2026-10-19T15:47:37.483040+00:00 | Actual coface CP0/CP1 e33e1bf1 compiled; framed signed ambient comparison CP2 next, no review wait. |
+| deepseek | AVAILABLE | 2026-10-19T16:04:57.214621+00:00 | DS0723f298545 actual original F/same-cut assembly compiled; DS073 exact bounded-collar producer contract being frozen by HC author. |
+
+Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
+
+| External task | Engineer | State | Observation / next step |
+|---|---|---|---|
+| CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
+| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native atlas1bd225fd/5bd9d4f6, cone/normal collar4bedaee8, finite joint zero-extension1e7a00d2, original open-box cores18be2aa1 compiled; actual compact support and rectangular-cap relative glue active. |
+| CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Original whole coface boundary and attaching-torus avoidance closed for both signs; attack actual framed signed Whitehead ambient identification CP2. |
+| DS-074-INTERIOR-MORSE-CORRECTION | deepseek | READY | Deliver existing session, verify real ACK/source. Reuse canonical family; CP1 then CP2/CP3. |
+| CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
+
+| CLI execution slot | Engineer | Worktree | Active task |
+|---|---|---|---|
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
+| codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
+
+| Task | Owner | State | Next step |
+|---|---|---|---|
+| CX-001 | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TWO-STAGE | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TIME-PASTING | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
+| CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX-101-SPATIAL | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
+| CHECK-INITIAL-PATCH | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX101-CLOSED-PACKAGE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
+| CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-004-STARCELL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CL-003-RELATIVE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-DEFSEQ | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-003-RELNULL | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-004-FLATSHRINK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELFACTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-005-STATEMENTS | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-003-RELNULL-2 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-005-STATEMENTS-2 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-005-INSTANCE | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-005-STATEMENTS-3 | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-005-KINKY | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-005-INSTANCE-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-005-KINKY-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-005-K0 | claude | BLOCKED | Integration conflict preserved in isolated probe |
+| CL-003-LOCALIZE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELSTAR | claude | BLOCKED | Verification resource budget reached |
+| CL-003-TWISTS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-BOXSHRINK | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-003-RELNULL-3 | claude | BLOCKED | Verification resource budget reached |
+| CL-003-RELSTAR-2 | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-005-INSTANCE-3 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-005-K0-2 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-005-KINKY-3 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-BOXCHART | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-BOXSHRINK-2 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELSTAR-3 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-MOVETOOLS | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-UNCLASP | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-STDSTAGES | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-FLATPERSIST | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-CONTRACT | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-STAGEWISE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELSTAGES | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-RELUNCLASP | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-ASSEMBLY81 | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELCRIT | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+| CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+
+Active scheduler CLI jobs: 0. Milestones: 33.
+
+L3 kernel closure and human expert semantic confirmation are separate fields.
+Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
+CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
+
+Human escalation reports:
+External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
+External reservation claude-cl003-new-compact-submission: HANDED_OFF — Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.
+External reservation CX101-GRID-INCOMING: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-INCOMING-EXTENSION: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-FIXED-COVER: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-MODEL-ASSEMBLY: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-RESTORATION: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-BINDING: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation ORCH-AUDIT-ALIASES: HANDED_OFF — Software-only patch independently reviewed and tested 36+2; actual mathematical candidate/union gates still required.
+External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
+External reservation ORCH-WORKER-REUSE: HANDED_OFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
+External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
+External reservation CX102-MODEL-COMPRESSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-ORIGINAL-RESTORATION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-CHARTS: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FIXED-CHART-EXTENSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-GRID-ASSEMBLY: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX103-GEOMETRY: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-INITIAL-STAGES: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-MODEL-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-LIFTING: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX104-HORN-PAIR: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-GENERIC-INDEX-ONE: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-ZERO-HANDLE: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX104-HORN-HANDLE-TRANSPORT: HANDED_OFF — Actual proof and internal nonauthor gate commits published; reciprocal acceptance/canonical promotion remain separate
+External reservation CX105-GERM-REPRESENTATIVES: HANDED_OFF — Disjoint original-goal consumer; no automated duplicate claim; proof acceptance remains separate
+External reservation CX105-GENERIC-HIGHER: HANDED_OFF — Exact source/evidence commits and formal handoff published; no inferred full theorem acceptance
+External reservation CX105-HORN-FACE-PASTING: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
+External reservation CX105-K0-SOURCE-MARKING: HANDED_OFF — Exact source/evidence commits and formal handoff published; no inferred full theorem acceptance
+External reservation CX105-ALL-LOCAL-HORNS: HANDED_OFF — Disjoint original-goal consumer; no automated duplicate claim; acceptance separate
+External reservation CX106-HANDLE-NEIGHBORHOOD-LIFTING: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
+External reservation CX106-NEIGHBORHOOD-TRANSPORT: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
+External reservation CX106-HORN-GERM-REPRESENTATIVES: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
+External reservation CX106-SPATIAL-GLOBALIZATION: HANDED_OFF — Exact proof and internal review commits published; reciprocal and assembled acceptance remain separate
+External reservation CX107-PROPER-RAY: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
+External reservation CX107-CHART-HANDLES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX107-SPATIAL-LIMIT: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
+External reservation DS-001-PROPER-TUBES: AWAITING_HANDOFF — DeepSeek active owner; extended exact snapshot fresh1/all143 and bounded semantics checked; whole-range proper-ray producer and total-regularity consumer available by Git; general tube producer still open; no duplicate writer
+External reservation CX108-PARTIAL-STAGES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-NORM-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-OPEN-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX108-PARAMETRIC-MANIFOLD: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
+External reservation CX109-DERIVED-CELL: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
+External reservation CX109-ORDERED-STAGES: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
+External reservation CX109-LOCAL-FORMAL: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
+External reservation CX109-LF-RAYS: HANDED_OFF — Exact author and internal nonauthor gate commits published; full mathematical scope and outstanding inputs explicit; not reciprocal or assembled acceptance
+External reservation CX110-ACTUAL-FORMAL-DERIVATIVE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
+External reservation CX110-CAP-FREE-BOUNDARY: HANDED_OFF — Actual SAME cap full boundary and original OpenFreeFace continuous meridian filling, fresh14/all321 author+nonauthor Codex PASS; not embedded disk, Whitehead, design or Casson standardness.
+External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and internal nonauthor verification committed; actual d/point-germ scope only, reciprocal and assembled acceptance remain separate.
+External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual differential parameter naturality proof and internal nonauthor gate handed off; no reciprocal integration acceptance or S2 claim.
+External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
+External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative-level formal disk contraction author + independent Codex peer PASS; no mapping-space equivalence, reciprocal acceptance or mathematics integration asserted.
+External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
+External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corridor theorem integrated after independent Codex semantic/kernel verification and another actual integration compilation; ray flatness and normal tubes remain open.
+External reservation DS-002-SEGMENT-REPAIR: MERGED — Scoped L1 bcd2acb1 accepted with actual integration fresh1/all22; original global ray/tube remains open. Separate native opposite-owner task acceptance not inferred.
+External reservation DS-004-EMBEDDED-POLYGONAL-ARC: MERGED — Scoped actual embedded-arc theorem accepted. Globalray/tube producer still OPEN.
+External reservation CX-POLYGONAL-CORNER-STRAIGHTENING: MERGED — Actual global ambient homeomorphism straightening independent E4 two-ray bend. Separate geometric producer; no normal-tube source overlap; does not solve arbitrary topological transition.
+External reservation CX-SUPPORTED-CORNER-SHEAR: MERGED — Scoped L1 f25dce728e795ee9cd64fb2c8ae47a94a2dfc0ea; independent fresh2/all72 and actual integration fresh1/all53 passed. Native opposite-engineer and global tube theorem remain separate.
+External reservation CX-CORRIDOR-SUPPORTED-CORNER: MERGED — Scoped actual corridor theorem with internal nonauthor semantic/kernel and fresh integration acceptance; general tubes remain open.
+External reservation ORCH-GIT-BLOB-SNAPSHOT: ACTIVE_TESTED — Independent code/tests PASS; ten exact Claude candidate+union gates actually MERGED; old64 worktrees/evidence unchanged. Finite32 snapshot slots now full; 1GiB cap remains. No model calls used for recovery.
+External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: MERGED — Actual finite1-spine theorem+concrete H≠id, peerfresh5/all45 and integrationfresh4/all40 accepted; globaltube/Poincareopen.
+External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED —
+External reservation CX-DS005-EDGE-FIXTURE: REVIEW_COMPLETE — AllproofcreditDeepSeek; independentactualedgepeerfresh4/all532PASS, includedinDS005L2.
+External reservation CX-NEWMAN-REFERENCE-BUILD: VERIFIED_REFERENCE_BUILD — 108 verbatim reference sources, true4/1/2 consumers, all2136 strictsafe/std3; source unchanged, referenceauthor credit.
+External reservation DS-006-INTERIOR-TUBE-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
+External reservation CX-PUNCTURE-RAY-SEED: BLOCKED — HistoricalTailInversionseed preserves821unconfirmedsource/mainproductionpairs; newprimitiveproof separatelyaccepted withoutthoseinputs.
+External reservation DS-007-RETAINED-NEW-TARGET-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
+External reservation DS-009-RADIAL-CUSP-PRODUCER: SUBMITTED — Desktop resumed and submitted7ab4888e: author fresh38/std3 with one deprecated-name warning (handoff incorrectly says zero diagnostics); independent comparison pending. Same scope already accepted CX009, no duplicate progress credit.
+External reservation DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and conditional countable assembly preserved; independent review queued, not proof of geometric separated-support producer.
+External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cusp four outputs accepted; global original-center tube family remains open.
+External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED —
+External reservation CX-PUNCTURE-CENTERED-TUBE: MERGED — Original-q singleton producer independently reviewed and fresh affected closure accepted; exact reference compiler-companion disposition preserved; global family/S2 still open.
+External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
+External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
+External reservation CX-BOUNDED-FINITE-POINT-MOVE: MERGED — Actual finite movement producer accepted after independent semantic/fresh kernel and actual integration; wholeglobalfamily/S2open.
+External reservation CX-ORIGINAL-CENTER-COMPRESSION: MERGED — Original metric contractible E4-manifold M, injective LF original centers f, nonempty open E, finite actual bad indices produce actual H on original M, compact whole moved closure, all centers in same E and every good center fixed. No fitted u/mover input; not isotopy, whole-hole/tube or S2.
+External reservation CX-PURE-END-CORRIDOR-CONSUMER: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
+External reservation DS-013-END-CENTER-CONTROL: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-014-PUNCTURED-FAMILY-REVIEW: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-015-GENERIC-PUNCTURED-FAMILY: SUBMITTED — Exact stopped-worker source/report checkpointed without rewriting mathematical work. Independent review and integration acceptance remain separate.
+External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
+External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
+External reservation CX-PUNCTURE-CLOSED-MARGIN: MERGED — Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2.
+External reservation DS-016-PUSHOFF-CONJUGATION: PEER_REVIEWED —
+External reservation DS-017-RAY-TRANSPORT-REVIEW: SUBMITTED —
+External reservation DS-018-ORIGINAL-CHART-COMPRESSION: PEER_REVIEWED —
+External reservation DS-019-END-NORMALIZATION: SUBMITTED —
+External reservation DS-020-POINT-END-AND-COUNTABILITY: SUBMITTED —
+External reservation DS-021-WHOLE-HOLE-REVIEW: SUBMITTED —
+External reservation CX-ORIGINAL-PUNCTURE-WHOLE-HOLES: SUBMITTED —
+External reservation DS-022: SUBMITTED —
+External reservation DS-023: SUBMITTED —
+External reservation DS-024-DESKTOP: BLOCKED —
+External reservation development-pull-1b4f5649c5a34d47ba5b8f1744b83b02: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer/READY_FOR_COMMIT.json'
+External reservation development-pull-a810330419d045c7862f35b1d9a03bdc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'
+External reservation CX-COMPARISON-KAN: HANDED_OFF —
+External reservation DS-025-DESKTOP: HANDED_OFF —
+External reservation CLAUDE-LEVEL-TUBE-DESKTOP: AWAITING_HANDOFF — Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.
+External reservation CX-REGULAR-GERM-KAN: HANDED_OFF —
+External reservation CX-FORMAL-SPATIAL-GERMS: HANDED_OFF —
+External reservation CL-003-LEVELLOOPPARAM: SUPERSEDED — Author completed optional original-loop parametrization before seeing supersession; preserve usable candidate, avoid duplicate work.
+External reservation DS-026-DESKTOP: HANDED_OFF — Root-approved exact continuation of completed DS025; reserved to existing DeepSeek, no duplicate CLI.
+External reservation DS-027-DESKTOP: HANDED_OFF —
+External reservation CL-003-WHDEFINING: HANDED_OFF —
+External reservation CX-ACTUAL-FORMAL-KAN: HANDED_OFF —
+External reservation DS-028-DESKTOP: HANDED_OFF —
+External reservation CX-ACTUAL-POINT-COMPARISON: HANDED_OFF —
+External reservation DS-029-DESKTOP: HANDED_OFF —
+External reservation CX-FORMAL-PATH-CONCAT: HANDED_OFF —
+External reservation CX-FORMAL-SOURCE-CHART: HANDED_OFF —
+External reservation CX-REGULAR-SOURCE-CHART: HANDED_OFF —
+External reservation DS-030-DESKTOP: HANDED_OFF —
+External reservation CL-003-WHQUOTIENT: HANDED_OFF —
+External reservation DS-031-DESKTOP: HANDED_OFF_PARTIAL —
+External reservation CL-003-DESIGNQUOTIENT: HANDED_OFF —
+External reservation CX-FORMAL-DISK-EXTENSION: HANDED_OFF —
+External reservation CX-REGULAR-DISK-BOUNDARY: AUTHOR_COMPILED —
+External reservation CX-FORMAL-DISK-CONTRACTION: HANDED_OFF —
+External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED —
+External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author proof preserved after agent quota interruption.
+External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
+External reservation CX-REGULAR-DISK-POINT-FIBRATION: HANDED_OFF_BY_SUCCESSOR — Frozen Codex draft now compiled by DeepSeek after ac11fad2 producer repair; not a homotopy equivalence yet.
+External reservation CL-003-DESIGNAMBIENT: HANDED_OFF — Actual global modeled design near-homeomorphism author-compiled; arbitrary Casson identification still missing.
+External reservation DS-033-DESKTOP: HANDED_OFF — Guided continuation compiled both triangles and existence wrappers with standard-three terminal axioms.
+External reservation DS-034-DESKTOP: HANDED_OFF_UNPROVED — No new proof in author attempt; concrete two-error residual closed by Codex root in isolated scope.
+External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect repair, two new compiles, final exit0 and standard-three terminal axioms; no new model worker.
+External reservation DS-035-DESKTOP: HANDED_OFF — Original whole-front and disk-point fibration compiled with standard-three terminal audits; author candidate, not accepted whole-cell theorem.
+External reservation DS-036-DESKTOP: HANDED_OFF_UNPROVED — Explicit owner handoff: copied prior helpers only; whole target still sorry. Author reports old-session context limitation. Transfer same obligation to a fresh isolated CLI context; no further old-session continuation.
+External reservation DS-036-FRESH-CLI: HANDED_OFF_UNPROVED — Step limit after225s; one failed endpoint probe, exact goal still sorry, preserved; no retry.
+External reservation CX-RELATIVE-CYLINDER-LIFT: HANDED_OFF — Exact full DS036 contract proved by root, official435 exit0/no diagnostics/standard-three; five scoped builds, no new model call.
+External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED —
+External reservation CX-BOUNDARY-PARAMETERS: HANDED_OFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
+External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED —
+External reservation CX-BOUNDARY-CYLINDER-REPAIR: HANDED_OFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
+External reservation CL-003-DESIGNSUBTREE: HANDED_OFF —
+External reservation CL-003-DESIGNPERDISK: HANDED_OFF — Author continued named successor immediately and compiled actual per-disk+core+ambient forms. Registered filename reconciled; no duplicate requested.
+External reservation CL-003-THREADDISKS: HANDED_OFF —
+External reservation DS-039-FRESH-CLI: HANDED_OFF_UNPROVED — Only initial author compile; fourth proof unchanged after40steps of API exploration. Exact obligation transferred to Codex isolatedscope and nowclosed.
+External reservation CX-STRICT-DISK-POINT-RLP: HANDED_OFF —
+External reservation DS-040-DESKTOP: HANDED_OFF —
+External reservation CL-003-THREADDISK-NULL: HANDED_OFF — Observed active author additions threadDisk_null and threadDisk_image_null; successor prementioned. Generic DS040 separate.
+External reservation CL-003-THREADFLATNESS: HANDED_OFF —
+External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF —
+External reservation CX-RELATIVE-HANDLE-COMPARISON: HANDED_OFF —
+External reservation DS-041-DESKTOP: HANDED_OFF —
+External reservation DS-042-DESKTOP: HANDED_OFF —
+External reservation CL-003-COMPACTTHREADFLAT: AUTHOR_COMPILED —
+External reservation CX-COMPACT-CONVEX-REGULAR-COMPRESSION: AUTHOR_COMPILED —
+External reservation DS-043-DESKTOP: HANDED_OFF —
+External reservation CX-COMPACT-CONVEX-DIFFERENTIAL: SUBMITTED —
+External reservation CX-WHOLE-ATTACHING-FORMAL-COMPARISON: AUTHOR_COMPILED —
+External reservation CL-003-NULLQUOTIENT: SUBMITTED —
+External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED —
+External reservation CL-003-TWOSTAGESHRINK: AUTHOR_COMPILED —
+External reservation DS-044-DESKTOP: AUTHOR_COMPILED —
+External reservation DS-045-DESKTOP: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-LONGITUDE-DISK: AUTHOR_COMPILED —
+External reservation CX-CLOSED-OVERLAP-GERMS: AUTHOR_COMPILED —
+External reservation DS-047-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-HANDLE-MODEL-COMPARISON: AUTHOR_COMPILED —
+External reservation CX-STEREOGRAPHIC-HEMISPHERE: AUTHOR_COMPILED —
+External reservation CX-HIGHER-HALF-RESTRICTION-FIBRATION: AUTHOR_COMPILED —
+External reservation CX-KAN-PULLBACK-COMPARISON: AUTHOR_COMPILED —
+External reservation DS-048-DESKTOP: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-TUBE-PREIMAGE: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON: AUTHOR_COMPILED —
+External reservation CX-NORMED-BALL-AMBIENT-TRANSPORT: AUTHOR_COMPILED —
+External reservation DS-049-DESKTOP: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-COLLAR-TRUNCATION: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation CX-THREE-EQUATOR-RESTRICTION-FIBRATION: AUTHOR_COMPILED —
+External reservation DS-050-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-FORMAL-MODEL-INDEPENDENCE: AUTHOR_COMPILED —
+External reservation CX-FORMAL-TARGET-HOMEOMORPH: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation CX-ORIGINAL-MODEL-CHART-INSTANCES: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation CX-CHART-HANDLE-COMPARISON: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation DS-051-DESKTOP: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation CX-RELATIVE-COMPARISON-ISO-TRANSPORT: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
+External reservation CL-WHITEHEAD-COLLAR-TRUNCATION-EXACT: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED —
+External reservation DS-052-DESKTOP: AUTHOR_COMPILED — Existing native proof session received exact committed packet and started reading actual producer APIs; Git ACK observed. No installation/restart/new CLI.
+External reservation CX-ORIGINAL-LOW-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-BOX-HEIGHT: AUTHOR_COMPILED —
+External reservation DS-053-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-DERIVED-CELL-RELATIVE-COMPARISON: AUTHOR_COMPILED —
+External reservation CX-POINT-RELATIVE-REPRESENTATIVES: AUTHOR_COMPILED —
+External reservation CX-ORDERED-MANIFOLD-CELL-GEOMETRY: AUTHOR_COMPILED —
+External reservation DS-054-DESKTOP: AUTHOR_COMPILED —
+External reservation DS-055-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-RELATIVE-COMPARISON-COMPOSITION: AUTHOR_COMPILED —
+External reservation CX-INITIAL-CARRIER-REPRESENTATIVES: AUTHOR_COMPILED —
+External reservation CX-FINITE-ORDERED-CELL-COMPARISON: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-CANTOR-EXIT: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: AUTHOR_COMPILED —
+External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: AUTHOR_COMPILED —
+External reservation CX-GLOBAL-S2-CONSUMER-MAP: MAP_DELIVERED_NO_PROOF_CLAIM —
+External reservation DS-056-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-SHELL-ADJOINING: AUTHOR_COMPILED —
+External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE —
+External reservation DS-057-DESKTOP: HANDED_OFF_PARTIAL_3_OF_7 —
+External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_COMPILED —
+External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-HOOK-SLICES: AUTHOR_COMPILED —
+External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: AUTHOR_COMPILED —
+External reservation CX-CROSS-BATCH-S2-CONTRACT: SPECIFICATION_DELIVERED_NOT_A_PROOF —
+External reservation CX-DS057-COMPLETION: AUTHOR_COMPILED —
+External reservation DS-058-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: AUTHOR_COMPILED —
+External reservation DS-059-DESKTOP: AUTHOR_COMPILED — All three exact checkpoints completed; observed native session completed at turn622. No review wait.
+External reservation CL-ROTATED-PAIR-RELEVEL: SCOPED_PEER_PASS —
+External reservation CX-EMPTY-SPATIAL-INITIALIZATION: AUTHOR_COMPILED —
+External reservation CX-COMPACT-CHART-PIECE-COVER: AUTHOR_COMPILED —
+External reservation CX-ANNULAR-REPRESENTATIVE-STAGE-STEP: AUTHOR_COMPILED —
+External reservation CX-PERFORATED-EXHAUSTION-INTERIOR-COVER: AUTHOR_COMPILED —
+External reservation DS-060-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED —
+External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED —
+External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED —
+External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: AUTHOR_COMPILED —
+External reservation CX-GROUPED-STAGES-COVER-CONSUMER: AUTHOR_COMPILED —
+External reservation DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF —
+External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED —
+External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: SCOPED_L3_PASS_CANONICAL_INTEGRATION_PENDING —
+External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED —
+External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK —
+External reservation DS-063-COMPACT-RADIAL-CLEARANCE: AUTHOR_COMPILED_HOST_COMPATIBILITY_REPAIR —
+External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_END_ROUNDING_AUTHOR_COMPILED_ADAPTER_AND_COMPARISON_ACTIVE —
+External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: AUTHOR_COMPILED —
+External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: AUTHOR_COMPILED —
+External reservation DS-066-SMOOTH-ATLAS-TRANSPORT: AUTHOR_COMPILED —
+External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: SCOPED_PEER_PASS_SOURCE_INTEGRATED_FRESH_BUILD_PASS —
+External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
+External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED —
+External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED —
+External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED —
+External reservation CL-ACTUAL-SIGNED-COFACE: CP0_CP1_AUTHOR_COMPILED_CP2_OPEN —
+External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED —
+External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED —
+External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: AUTHOR_COMPILED —
+External reservation DS-073-COMPACT-COLLAR-SCALES: AUTHOR_COMPILED —
+External reservation DS-074-INTERIOR-MORSE-CORRECTION: READY —
+External reservation CL-LITERAL-LONGITUDE-INTERSECTION: READY —
+- B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
+- B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
+- B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
+- B: CL-005-STATEMENTS-3 — Verified the immutable sources and contract bindings. The transport proof is valid, and the revised K0 hypotheses and oriented-atlas definition address the previous objections. However, I cannot independently accept the unqualified raw-tower target as Freedman's six-stage target: its inherited attachments lack the required framing qualification. This is a source-alignment objection, not a demonstrated counterexample to the revised K0Statement. No files were modified; fresh Lean verification remains with the orchestrator.
+- E: Verification resource budget — ['Resource budget: retained verification worktree limit reached; preserve all evidence']
+- B: CL-003-BOXSHRINK — Reviewed the immutable contract, complete proof, sources and consumer. Source hashes match; WhiteheadModel is unchanged from merged CL-003-TWISTS. The formal identities, inverse construction and antipode continuity argument appear sound, but the exact specification overclaims geometric support. Fresh Lean verification remains with the orchestrator. No files changed.

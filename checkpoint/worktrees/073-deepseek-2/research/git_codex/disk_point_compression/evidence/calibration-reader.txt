@@ -1,0 +1,68 @@
+import DiskPointCompression
+import Lean
+noncomputable section
+open Set Metric Topology
+open scoped ContinuousMap
+open LashofHandleContract (RegularFamily AgreeNear)
+
+/-- Actual input inclusions near the unit disk and on a much smaller point
+neighborhood give an output regular homotopy whose endpoints differ at x=1. -/
+theorem actual_nonconstant_disk_comparison :
+    ∃ (N : TopologicalSpace.Opens ℝ) (hDN : closedBall (0:ℝ) 1 ⊆ N)
+      (K : RegularFamily (Unit × unitInterval) N ℝ),
+      K.eval (((),0),⟨1,hDN (by norm_num [mem_closedBall_zero_iff])⟩) ≠
+        K.eval (((),1),⟨1,hDN (by norm_num [mem_closedBall_zero_iff])⟩) := by
+  let V : TopologicalSpace.Opens ℝ := ⟨ball 0 2,isOpen_ball⟩
+  let U : TopologicalSpace.Opens ℝ := ⟨ball 0 (1/4),isOpen_ball⟩
+  have hDV : closedBall (0:ℝ) 1 ⊆ V := closedBall_subset_ball (by norm_num)
+  have h0U : (0:ℝ) ∈ U := mem_ball_self (by norm_num)
+  let F := RegularFamily.inclusion Unit V
+  let H := RegularFamily.inclusion Unit U
+  have hagree : AgreeNear ({0}:Set ℝ) F.eval (H.along (ContinuousMap.id Unit)) := by
+    refine ⟨U,?_,?_,le_rfl,?_⟩
+    · intro x hx
+      have hx0 : x = 0 := hx
+      rw [hx0]
+      exact h0U
+    · exact ball_subset_ball (by norm_num)
+    · intro a x
+      rfl
+  obtain ⟨N,hDN,hNV,e,heN,G,K,hG,hK0,hK1,_hKF,_hGH⟩ :=
+    LashofDiskPointCompression.exists_disk_point_comparison V U hDV h0U F H
+      (ContinuousMap.id Unit) hagree
+  refine ⟨N,hDN,K,?_⟩
+  let x : N := ⟨1,hDN (by norm_num [mem_closedBall_zero_iff])⟩
+  have h0 : K.eval (((),0),x) = 1 := hK0 () x
+  have h1 : K.eval (((),1),x) = e 1 := (hK1 () x).trans (hG () x)
+  have hsmall : |e 1| < 1/4 := by
+    exact mem_ball_zero_iff.mp (heN x.property)
+  change K.eval (((),0),x) ≠ K.eval (((),1),x)
+  rw [h0,h1]
+  intro heq
+  rw [← heq] at hsmall
+  norm_num at hsmall
+
+/-- A point germ alone produces a total regular family near the WHOLE unit
+disk; no disk family or homotopy is supplied to this theorem. -/
+theorem actual_point_inclusion_extends_to_disk :
+    ∃ (N : TopologicalSpace.Opens ℝ) (_hDN : closedBall (0:ℝ) 1 ⊆ N)
+      (G : RegularFamily Unit N ℝ),
+      AgreeNear ({0}:Set ℝ) G.eval
+        (RegularFamily.inclusion Unit (⟨ball 0 (1/4),isOpen_ball⟩ : TopologicalSpace.Opens ℝ)).eval := by
+  let U : TopologicalSpace.Opens ℝ := ⟨ball 0 (1/4),isOpen_ball⟩
+  obtain ⟨N,hDN,_e,_heN,G,_hG,hnear⟩ :=
+    LashofDiskPointCompression.exists_point_germ_disk_extension U
+      (mem_ball_self (by norm_num)) (RegularFamily.inclusion Unit U)
+  exact ⟨N,hDN,G,hnear⟩
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`actual_nonconstant_disk_comparison, `actual_point_inclusion_extends_to_disk] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Rejected calibration declaration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+   throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

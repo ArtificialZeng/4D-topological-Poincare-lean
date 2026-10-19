@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean",
+      "sha256": "728eed22528419391a55a4dc13219806c547646c6cee41399d0c67cf9e2fb59e",
+      "module": "LocallyFiniteComposition"
+    }
+  ],
+  "runs": [
+    {
+      "module": "LocallyFiniteComposition",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-LF/20261018T144651Z/objects/LocallyFiniteComposition.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean:92:14: error: Application type mismatch: The argument\n  hU hy.left\nhas type\n  y \u2208 t\nbut is expected to have type\n  y \u2208 (fun i => support (H i)) i\nin the application\n  And.intro (hU hy.left)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/LocallyFiniteComposition.lean:95:66: error: unsolved goals\nM : Type u_1\n\u03b9 : Type u_2\ninst\u271d : TopologicalSpace M\nH : \u03b9 \u2192 M \u2243\u209c M\nhdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))\nhlf : LocallyFinite fun i => support (H i)\nx : M\nt : Set M\nht : t \u2208 \ud835\udcdd x\nhfin : {i | ((fun i => support (H i)) i \u2229 t).Nonempty}.Finite\nU : Set M\nhU : U \u2286 t\nhUopen : IsOpen[inst\u271d] U\nhxU : x \u2208 U\nhfinU : {i | (U \u2229 support (H i)).Nonempty}.Finite\ni : \u03b9\n\u22a2 i \u2208 {i | (U \u2229 support (H i)).Nonempty} \u2194 (U \u2229 support (H i)).Nonempty\n"
+    }
+  ]
+}

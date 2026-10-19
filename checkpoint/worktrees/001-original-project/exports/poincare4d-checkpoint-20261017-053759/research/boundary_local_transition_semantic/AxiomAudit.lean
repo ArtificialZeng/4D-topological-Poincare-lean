@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryLocalTransition
+
+#print axioms Poincare4D.BoundaryLocalTransition.transition_physical
+#print axioms Poincare4D.BoundaryLocalTransition.boundaryChart_transition
+#print axioms Poincare4D.BoundaryLocalTransition.isOpenEmbedding_transition
+#print axioms Poincare4D.BoundaryLocalTransition.range_transition
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalBase_transition
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalNormal_transition
+#print axioms Poincare4D.BoundaryLocalTransition.inverseCoordinates_transition
+#print axioms Poincare4D.BoundaryLocalTransition.transitionHomeomorph_symm_coordinates

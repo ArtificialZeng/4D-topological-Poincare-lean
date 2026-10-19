@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+      "sha256": "96708db49f6f971df807343379a4bf12d833cd754599623f6db16aeb02bcf3e4",
+      "module": "AmbientRadial"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AmbientRadial",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-STEP2/20261018T172336Z/objects/AmbientRadial.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:\n  [Countable \u03b9]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Countable \u03b9] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:99:6: error: Type mismatch: The rewritten hypothesis\n  hz\nhas type\n  dist (\u2191q) z \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\nbut is expected to have type\n  dist z \u2191q \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.375 \u2208 closedBall ?m.374 ?m.376\nin the target expression\n  dist z \u2191q \u2264 \u2016\u2191q\u2016 / 2\n\ncase refine_2\nq : \u2191P0\nU : Set \u2191P0\nhU : IsOpen U\nhq : q \u2208 U\nhcl : closure U \u2286 boundSet\nhqne : \u2191q \u2260 0\nhqbound : \u2016\u2191q\u2016 < bound\n\u03c1 : \u211d\nh\u03c1 : \u03c1 > 0\nh\u03c1U : ball q \u03c1 \u2286 U\nhnq : 0 < \u2016\u2191q\u2016\nhbq : 0 < bound - \u2016\u2191q\u2016\nz : E4\nhz : z \u2208 closedBall (\u2191q) (min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2)))\nh0 : z = 0\nh1 : dist z \u2191q \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\nh2 : min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2)) \u2264 \u2016\u2191q\u2016 / 2\nh3 : dist z \u2191q \u2264 \u2016\u2191q\u2016 / 2\nthis : \u2016z\u2016 = 0\nh4 : \u2016\u2191q\u2016 \u2264 \u2016z\u2016 + \u2016z - \u2191q\u2016\n\u22a2 False\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:111:6: error: Type mismatch: The rewritten hypothesis\n  hzmem\nhas type\n  dist (\u2191q) z \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\nbut is expected to have type\n  dist z \u2191q \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:117:6: error: Tactic `assumption` failed\n\nq : \u2191P0\nU : Set \u2191P0\nhU : IsOpen U\nhq : q \u2208 U\nhcl : closure U \u2286 boundSet\nhqne : \u2191q \u2260 0\nhqbound : \u2016\u2191q\u2016 < bound\n\u03c1 : \u211d\nh\u03c1 : \u03c1 > 0\nh\u03c1U : ball q \u03c1 \u2286 U\nhnq : 0 < \u2016\u2191q\u2016\nhbq : 0 < bound - \u2016\u2191q\u2016\nz : E4\nhz : z \u2260 0\nhzmem : z \u2208 closedBall (\u2191q) (min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2)))\nh1 : dist z \u2191q \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\nh2 : min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2)) \u2264 \u03c1 / 2\nh3 : dist \u27e8z, \u22ef\u27e9 q \u2264 \u03c1 / 2\n\u22a2 dist \u27e8z, \u22ef\u27e9 q < \u03c1\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:122:6: error: Type mismatch: The rewritten hypothesis\n  hz\nhas type\n  dist (\u2191q) z \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\nbut is expected to have type\n  dist z \u2191q \u2264 min (\u03c1 / 2) (min (\u2016\u2191q\u2016 / 2) ((bound - \u2016\u2191q\u2016) / 2))\n"
+    }
+  ]
+}

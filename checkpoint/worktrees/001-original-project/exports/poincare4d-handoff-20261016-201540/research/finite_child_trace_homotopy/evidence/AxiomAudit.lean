@@ -1,0 +1,34 @@
+import HomotopicChildAttachment
+
+#print axioms Poincare4D.FiniteChildTraceHomotopy.normalAt
+#print axioms Poincare4D.FiniteChildTraceHomotopy.continuous_normalAt
+#print axioms Poincare4D.FiniteChildTraceHomotopy.normalAt_zero
+#print axioms Poincare4D.FiniteChildTraceHomotopy.normalAt_one
+#print axioms Poincare4D.FiniteChildTraceHomotopy.outerMap
+#print axioms Poincare4D.FiniteChildTraceHomotopy.outerCore
+#print axioms Poincare4D.FiniteChildTraceHomotopy.normalHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.sourceZero
+#print axioms Poincare4D.FiniteChildTraceHomotopy.sourceRadial
+#print axioms Poincare4D.FiniteChildTraceHomotopy.continuous_sourceRadial
+#print axioms Poincare4D.FiniteChildTraceHomotopy.sourceRadial_zero
+#print axioms Poincare4D.FiniteChildTraceHomotopy.sourceRadial_one
+#print axioms Poincare4D.FiniteChildTraceHomotopy.basepoint
+#print axioms Poincare4D.FiniteChildTraceHomotopy.diskHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.outerHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.componentConstants
+#print axioms Poincare4D.FiniteChildTraceHomotopy.distribute
+#print axioms Poincare4D.FiniteChildTraceHomotopy.familyHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.continuous_familyHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.traceHomotopy
+#print axioms Poincare4D.FiniteChildTraceHomotopy.traceHomotopy_component
+#print axioms Poincare4D.FiniteChildTraceHomotopy.traceHomotopy_apply
+#print axioms Poincare4D.HomotopicChildAttachment.spanEquiv
+#print axioms Poincare4D.HomotopicChildAttachment.spanEquiv_child
+#print axioms Poincare4D.HomotopicChildAttachment.spanEquiv_parent
+#print axioms Poincare4D.HomotopicChildAttachment.spanEquiv_symm_child
+#print axioms Poincare4D.HomotopicChildAttachment.spanEquiv_symm_parent
+#print axioms Poincare4D.HomotopicChildAttachment.traceSpanEquiv
+#print axioms Poincare4D.HomotopicChildAttachment.traceSpanEquiv_child
+#print axioms Poincare4D.HomotopicChildAttachment.traceSpanEquiv_parent
+#print axioms Poincare4D.HomotopicChildAttachment.traceSpanEquiv_symm_child
+#print axioms Poincare4D.HomotopicChildAttachment.traceSpanEquiv_symm_parent

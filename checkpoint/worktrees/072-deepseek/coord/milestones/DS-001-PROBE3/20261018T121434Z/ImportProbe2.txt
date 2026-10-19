@@ -1,0 +1,6 @@
+Homeomorph.liftClosedCover.{u_1, u_2, u_3} {ι : Type u_1} {X : Type u_2} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] (S : ι → Set X) (T : ι → Set Y) (e : (i : ι) → ↑(S i) ≃ₜ ↑(T i))
+  (he : ∀ (i j : ι) (x : X) (hxi : x ∈ S i) (hxj : x ∈ S j), ↑((e i) ⟨x, hxi⟩) = ↑((e j) ⟨x, hxj⟩))
+  (he' : ∀ (i j : ι) (y : Y) (hyi : y ∈ T i) (hyj : y ∈ T j), ↑((e i).symm ⟨y, hyi⟩) = ↑((e j).symm ⟨y, hyj⟩))
+  (hS : ⋃ i, S i = Set.univ) (hSc : ∀ (i : ι), IsClosed (S i)) (hSf : LocallyFinite S) (hT : ⋃ i, T i = Set.univ)
+  (hTc : ∀ (i : ι), IsClosed (T i)) (hTf : LocallyFinite T) : X ≃ₜ Y

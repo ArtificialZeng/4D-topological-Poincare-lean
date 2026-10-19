@@ -1,0 +1,113 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:53:24: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:54:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:140:36: error: Application type mismatch: The argument
+  inter_subset_inter_left (support (H i)) hU
+has type
+  U ∩ support (H i) ⊆ t ∩ support (H i)
+but is expected to have type
+  U ∩ support (H i) ⊆ (fun i => support (H i)) i ∩ t
+in the application
+  Nonempty.mono (inter_subset_inter_left (support (H i)) hU)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:168:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  support (Homeomorph.symm ?h)
+in the target expression
+  (fun i j => Disjoint (support (H i).symm) (support (H j).symm)) a b
+
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+x : M
+i : ι
+hxi : x ∈ support (H i)
+himg : (H i) x ∈ support (H i)
+a b : ι
+hab : a ≠ b
+⊢ (fun i j => Disjoint (support (H i).symm) (support (H j).symm)) a b
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:172:37: error: Application type mismatch: The argument
+  hxall
+has type
+  ∀ (i : ι), x ∉ support (H i)
+but is expected to have type
+  ∀ (i : ι), x ∉ support (H i).symm
+in the application
+  pointwiseCompose_of_notMem hxall
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:187:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pointwiseCompose Homeomorph.symm x
+in the target expression
+  pointwiseCompose H (pointwiseCompose (fun i => (H i).symm) x) = x
+
+case pos
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+x : M
+i : ι
+hxi : x ∈ support (H i).symm
+himg : (H i).symm x ∈ support (H i).symm
+hmem : (H i).symm x ∈ support (H i)
+⊢ pointwiseCompose H (pointwiseCompose (fun i => (H i).symm) x) = x
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:188:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  support (Homeomorph.symm ?h)
+in the target expression
+  (fun i j => Disjoint (support i.symm) (support j.symm)) a b
+
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+x : M
+i : ι
+hxi : x ∈ support (H i).symm
+himg : (H i).symm x ∈ support (H i).symm
+hmem : (H i).symm x ∈ support (H i)
+a b : M ≃ₜ M
+hab : a ≠ b
+⊢ (fun i j => Disjoint (support i.symm) (support j.symm)) a b
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:193:75: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  support (Homeomorph.symm ?h)
+in the target expression
+  x ∈ support (H i)
+
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+x : M
+hx : ¬∃ i, x ∈ support (H i).symm
+hxall : ∀ (i : ι), x ∉ support (H i).symm
+i : ι
+hmem : x ∈ support (H i)
+⊢ x ∈ support (H i).symm
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:210:26: error(lean.invalidField): Invalid field `congr`: The environment does not contain `Function.congr`, so it is not possible to project the field `congr` from an expression
+  hlf
+of type
+  ∀ (x : M), ∃ t ∈ 𝓝 x, {i | ((fun i => support (H i)) i ∩ t).Nonempty}.Finite
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Support.lean:209:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  support (Homeomorph.symm ?h)
+in the target expression
+  (fun i j => Disjoint (support (H i).symm) (support (H j).symm)) a b
+
+M : Type u_1
+ι : Type u_2
+inst✝ : TopologicalSpace M
+H : ι → M ≃ₜ M
+hdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))
+hlf : LocallyFinite fun i => support (H i)
+a b : ι
+hab : a ≠ b
+⊢ (fun i j => Disjoint (support (H i).symm) (support (H j).symm)) a b

@@ -1,0 +1,3 @@
+# CX104-ZERO-HANDLE
+
+Owner Codex/root, independent proposed scope zero_handle_extension/. Exact theorem in ZeroHandleExtension.lean: all-k original front/common-germ extension on actual D⁰×D⁴, any topological target Q. Literal attaching S⁻¹×D⁴ is proved empty rather than assumed. Source: Lashof Aarhus1970 p312–313 reduction to p<n, p=0 case. Consumer: complete subcritical local handle family for the fullB relative spatial induction. Dependency: actual regular parameter base-change, unchanged flat Contract; no new geometry or requested extension input. Completion requires official whole-source compile/all-owned axiom audit and nonauthor review; Git SHA pending, development only.

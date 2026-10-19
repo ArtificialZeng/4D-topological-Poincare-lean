@@ -1,0 +1,10 @@
+Formal04 gate serialization failure, after the single successful empty-prefix compile and native all-owned/actual-loader audit:
+
+Traceback (most recent call last):
+  File .../verify_provenance_lock.py, line 544, in <module>
+    run()
+  File .../verify_provenance_lock.py, line 486, in run
+    "accepted_ds003_peer_source_sha256": ds003_source,
+NameError: name 'ds003_source' is not defined
+
+Recovery: finalize_provenance_lock.py parsed the preserved audit log and wrote the remaining receipt files without invoking Lean, recompiling, or re-running the audit. The gate script was not edited; its SHA-256 is pinned in hashes-before.json and hashes-after.json.

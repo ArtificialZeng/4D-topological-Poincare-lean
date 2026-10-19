@@ -1,0 +1,4 @@
+import Poincare4D.FiberRectangles
+#print axioms Poincare4D.exists_open_fiber_rectangle_neighborhood
+#print axioms Poincare4D.fiber_rectangle_subset_of_not_mem_singularValues
+#print axioms Poincare4D.exists_open_fiber_rectangle_of_not_mem_singularValues

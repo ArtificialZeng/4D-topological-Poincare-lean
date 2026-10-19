@@ -1,0 +1,197 @@
+{
+  "schema": "DS013_FINAL_FREEZE_V1",
+  "task": "DS013-END-CENTER-CONTROL",
+  "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+  "author_verification_not_peer_acceptance": true,
+  "peer_review_complete": false,
+  "root_integration_complete": false,
+  "full_theorem_completion": false,
+  "proof_engineer": "DeepSeek proof engineer <deepseek@local.invalid>",
+  "branch": "agent/deepseek-4",
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-013-end-center-control",
+  "gate_finished_utc": "2026-10-18T18:00:35.773298+00:00",
+  "source": {
+    "path": "EndCenterControl.lean",
+    "sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b",
+    "lines": 341,
+    "unchanged_through_all_gate_attempts": true
+  },
+  "toolchain": {
+    "lean": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean"
+  },
+  "compile": {
+    "actual_full_source_compile": true,
+    "initially_empty_target_prefix": true,
+    "exit_code": 0,
+    "error_count": 0,
+    "warning_count": 3,
+    "seconds": 2.428,
+    "log": "dev/run002/final/logs/compile.log",
+    "log_sha256": "9cc565eddb70fc395efa5d8bc195e5aafc30dc647eb13b7e851b7fe3bf4b3f75"
+  },
+  "source_warnings": [
+    "EndCenterControl.lean:134:13: warning: Variable name `hR` is not explicitly referenced.",
+    "EndCenterControl.lean:311:8: warning: `simp` already closes the goal",
+    "EndCenterControl.lean:312:8: warning: `simp` already closes the goal"
+  ],
+  "source_warning_types": {
+    "unusedVariables": 1,
+    "unnecessarySimpa": 2
+  },
+  "warnings_silenced_or_disabled": false,
+  "linter_settings_disabled": false,
+  "target_family": {
+    "module": "EndCenterControl",
+    "family_count": 2,
+    "main_sha256": "a2565c399bb52eec11c8af12c1c2803830c1b72140df30ccc2952204ee24fe0e",
+    "ilean_sha256": "5dfa4c0a47a6b2fec8007c23a30f20a01bea07eda66fd3bc61de004206ee1899",
+    "family_aggregate_sha256": "7afd6ba555aee382e9b99fd336d3347cc1d428f5849e870be20adac348eccd55"
+  },
+  "actual_loader": {
+    "loaded_modules": 5569,
+    "target_modules": 1,
+    "frozen_bank_modules": 5568,
+    "target_object_path_exact": true,
+    "all_non_target_loaded_paths_from_frozen_fresh_gate_02": true,
+    "bank_native_family_files_checked": 33408,
+    "bank_source_main_native_binding": "dev/run002/final/bank-source-main-native.json",
+    "actual_loader_record": "dev/run002/final/actual-loader.json"
+  },
+  "all_owned_audit": {
+    "declarations_stored": 21,
+    "declarations_indexed": 21,
+    "stored_equals_indexed": true,
+    "private_count": 0,
+    "internal_including_private_count": 5,
+    "unsafe_partial_or_implemented_by": false,
+    "standard_three_axioms_only": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "record": "dev/run002/final/all-owned.json",
+    "coverage": "dev/run002/final/coverage.json"
+  },
+  "controlled_inputs": {
+    "count": 38988,
+    "before_after_equal": true,
+    "ledger": "dev/run002/final/controls-before-after.tsv",
+    "ledger_sha256": "873680044102667b25b9f590513deef3b410ae8dd3a20181dbf6220884c43df4"
+  },
+  "signature_checks": {
+    "isCompact_complement_image_ball": true,
+    "finite_bad_centers_arbitrary_index": true,
+    "exists_lift_coordinates": true,
+    "two_center_fixture": true,
+    "empty_index_boundary": true,
+    "no_properness_newman_or_supplied_q_in_terminals": true,
+    "record": "dev/run002/final/signature-checks.json"
+  },
+  "substantive_terminal": {
+    "original_open_embedding_u_preserved": true,
+    "original_injective_locally_finite_f_preserved": true,
+    "arbitrary_index": true,
+    "finite_bad_centers": true,
+    "actual_lift_coordinates_q": true,
+    "q_injective": true,
+    "q_locally_finite_in_puncture": true,
+    "q_norm_bounded_by_R": true,
+    "all_positive_norm_superlevels_finite": true,
+    "properness_is_not_a_supplied_assumption": true,
+    "no_newman_or_supplied_q_premise": true,
+    "fin2_calibration": true,
+    "empty_index_calibration": true
+  },
+  "gate_attempts": [
+    {
+      "attempt": 1,
+      "script": "dev/run002/final_gate.py",
+      "script_sha256": "786ef8cb96fde134273171d9fd8f8af6edd71a49773e33949296801df641cb58",
+      "status": "FAILED_PRESERVED",
+      "output_prefix": "dev/run002/final.attempt1-prepared-failed",
+      "failure": "mechanical: JSONDecodeError parsing Lean's `[propext, Classical.choice, Quot.sound]` list rendering in the all-owned axiom assertion; compile, loader and all-owned audit had already succeeded",
+      "source_sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b"
+    },
+    {
+      "attempt": 2,
+      "script": "dev/run002/final_gate.attempt2.py",
+      "script_sha256": "e8443f08ea01117723db16d9a43c49358c536933e5b6c4dd554d1f151062f31f",
+      "status": "FAILED_PRESERVED",
+      "output_prefix": "dev/run002/final.attempt2-failed-pathcheck",
+      "failure": "mechanical: fallback-path assertion applied to the owned target object itself, whose path necessarily contains `/deepseek-4`; all other gate checks through signature checks had passed",
+      "source_sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b"
+    },
+    {
+      "attempt": 3,
+      "script": "dev/run002/final_gate.attempt3.py",
+      "script_sha256": "8fe3682b04fa5a4e8a4c8aae53dace21e2a14ba8a94fbe3514e7b2600cf9a8d0",
+      "status": "PASS",
+      "output_prefix": "dev/run002/final",
+      "failure": null,
+      "source_sha256": "ae948aa61ff0511667edcc83c470cf2b997e40e1058e8a2826afd4c76f870a5b"
+    }
+  ],
+  "prior_work_preserved": {
+    "run001_source": "dev/run001/EndCenterControl.run001.lean",
+    "run001_source_sha256": "adcfc241d59b1f69d1e41dc069ac8c493a67d046d543cbffc52656951256c90d",
+    "run001_compile_log": "dev/compile.log",
+    "run001_compile_log_sha256": "0075970a5d1db2517c37b5d2a69372992898df9397977b8c6085964ee220cbcf",
+    "run001_failure": "EndCenterControl.lean:271:24: maximum recursion depth has been reached",
+    "run001_overwritten": false,
+    "failure_record": "dev/run002/final/run001-failure-preserved.json"
+  },
+  "large_raw_ledgers_retained_on_disk_not_committed": [
+    {
+      "path": "dev/run002/final/controls-before-after.tsv",
+      "bytes": 11570473,
+      "sha256": "873680044102667b25b9f590513deef3b410ae8dd3a20181dbf6220884c43df4"
+    },
+    {
+      "path": "dev/run002/final/bank-source-main-native.json",
+      "bytes": 4879420,
+      "sha256": "efab8aafdf69605317f69d792171021fdd1e259520b790398ca590838af320e2"
+    },
+    {
+      "path": "dev/run002/final/actual-loader.json",
+      "bytes": 1021978,
+      "sha256": "e3293c6d1efe20f0c8b9bec8032c6bda1f7613389dd69ed494c556732e941d87"
+    },
+    {
+      "path": "dev/run002/final/logs/all-owned.log",
+      "bytes": 1010478,
+      "sha256": "1774bdfb0a6c27e2e8423de373dc49581a67a715b20dd3290884d1494c39ad6f"
+    },
+    {
+      "path": "dev/run002/final/logs/loader-discovery.log",
+      "bytes": 1005268,
+      "sha256": "4a9a5f4e2bae74471a9c34ec8ccc4e02156a867e97aa7779a56a5e03ce650802"
+    },
+    {
+      "path": "dev/run002/final/objects/EndCenterControl.olean",
+      "bytes": 435864,
+      "sha256": "a2565c399bb52eec11c8af12c1c2803830c1b72140df30ccc2952204ee24fe0e"
+    },
+    {
+      "path": "dev/run002/final/objects/EndCenterControl.ilean",
+      "bytes": 32062,
+      "sha256": "5dfa4c0a47a6b2fec8007c23a30f20a01bea07eda66fd3bc61de004206ee1899"
+    }
+  ],
+  "evidence_index": {
+    "path": "EVIDENCE_SHA256.tsv",
+    "sha256": "b41158e374b356efb818caef5d1cc7b1da649c95ed817b929100e00aff4c2b06",
+    "bytes": 2829
+  },
+  "remaining_boundaries": [
+    "Author kernel gate only; not peer acceptance.",
+    "No root/integration registry edit and no integration-signoff claim.",
+    "No full Poincare, global tube family, or S2 claim.",
+    "Not full theorem completion; DS-013 closes only this prepared end-center-control gate.",
+    "Frozen fresh_gate_02 bank was used read-only; no new reference recompile.",
+    "No source weakening and no sorry/admit/axiom/unsafe/partial/global linter disabling."
+  ]
+}

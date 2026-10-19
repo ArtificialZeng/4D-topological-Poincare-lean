@@ -1,0 +1,7 @@
+import FiniteParameterFamilyPasting
+#check @LashofFiniteParameterPasting.exists_paste_pair
+#check @LashofFiniteParameterPasting.exists_paste_finite
+#check @LashofFiniteParameterPasting.pasteFinite
+#check @LashofFiniteParameterPasting.pasteFinite_eval
+#check @LashofFiniteParameterPasting.exists_paste_on_union
+#print axioms LashofFiniteParameterPasting.exists_paste_finite

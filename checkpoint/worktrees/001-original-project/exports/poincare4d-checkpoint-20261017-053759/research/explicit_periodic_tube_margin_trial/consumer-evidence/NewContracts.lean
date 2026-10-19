@@ -1,0 +1,27 @@
+import Poincare4D.ExplicitPeriodicTube
+
+#check Poincare4D.ExplicitPeriodicTube.re_mem_width
+#check Poincare4D.ExplicitPeriodicTube.transverseCoordinates
+#check Poincare4D.ExplicitPeriodicTube.transverseCoordinates_re
+#check Poincare4D.ExplicitPeriodicTube.transverseCoordinates_im
+#check Poincare4D.ExplicitPeriodicTube.continuous_transverseCoordinates
+#check Poincare4D.ExplicitPeriodicTube.planeCoordinates_transverseCoordinates
+#check Poincare4D.ExplicitPeriodicTube.injective_transverseCoordinates
+#check Poincare4D.ExplicitPeriodicTube.diskMap
+#check Poincare4D.ExplicitPeriodicTube.diskMap_apply
+#check Poincare4D.ExplicitPeriodicTube.diskInteriorMap
+#check Poincare4D.ExplicitPeriodicTube.exists_radius
+#check Poincare4D.ExplicitPeriodicTube.radius
+#check Poincare4D.ExplicitPeriodicTube.radius_pos
+#check Poincare4D.ExplicitPeriodicTube.radius_lt_width
+#check Poincare4D.ExplicitPeriodicTube.SolidTorus
+#check Poincare4D.ExplicitPeriodicTube.tube
+#check Poincare4D.ExplicitPeriodicTube.tube_apply
+#check Poincare4D.ExplicitPeriodicTube.isClosedEmbedding_tube
+#check Poincare4D.ExplicitPeriodicTube.center
+#check Poincare4D.ExplicitPeriodicTube.tube_center
+#check Poincare4D.ExplicitPeriodicTube.interiorTube
+#check Poincare4D.ExplicitPeriodicTube.isOpenEmbedding_interiorTube
+#check Poincare4D.ExplicitPeriodicTube.pushOff
+#check Poincare4D.ExplicitPeriodicTube.pushOff_apply
+#check Poincare4D.ExplicitPeriodicTube.pushOff_disjoint_core

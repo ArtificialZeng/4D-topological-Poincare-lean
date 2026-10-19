@@ -1,0 +1,4 @@
+import RetractionModelContractibility
+
+#print axioms Poincare4D.RetractionModelContractibility.contractible_of_retraction_of_model_nullhomotopic
+#print axioms Poincare4D.RetractionModelContractibility.contractible_of_leftInverse_of_model_nullhomotopic

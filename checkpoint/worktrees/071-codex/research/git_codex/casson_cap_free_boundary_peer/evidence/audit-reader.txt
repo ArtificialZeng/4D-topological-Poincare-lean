@@ -1,0 +1,34 @@
+import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry
+import DifferentialGeometry.Topology.LocalDegree.Product.Geometry
+import DifferentialGeometry.Topology.LocalDegree.SphereSuspension
+import DifferentialGeometry.Topology.LocalDegree.SphereMapParameter
+import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+import DifferentialGeometry.Topology.LocalDegree.Product
+import DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity
+import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
+import CapFreeBoundary
+import ConeProductCoordinates
+import BidiskDifference
+import ProductBoundaryDegree
+import BidiskMeridianFilling
+import ActualCapMeridianFilling
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`DifferentialGeometry.Topology.LocalDegree.SphereSuspension.Geometry,`DifferentialGeometry.Topology.LocalDegree.Product.Geometry,`DifferentialGeometry.Topology.LocalDegree.SphereSuspension,`DifferentialGeometry.Topology.LocalDegree.SphereMapParameter,`DifferentialGeometry.Topology.LocalDegree.AffineCoordinate,`DifferentialGeometry.Topology.LocalDegree.Product,`DifferentialGeometry.Topology.Sphere.SphereHigherConnectivity,`DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension,`CapFreeBoundary,`ConeProductCoordinates,`BidiskDifference,`ProductBoundaryDegree,`BidiskMeridianFilling,`ActualCapMeridianFilling]
+ let allowed : Array Name := #[`propext,`Classical.choice,`Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if targets.contains owner then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Unsafe or axiom {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Nonstandard axiom {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{owner}	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+#print Poincare4D.CassonCapFreeBoundary.exists_actual_cap_meridian_filling
+#print Poincare4D.CassonCapFreeBoundary.cap_free_boundary_iff
+#print axioms Poincare4D.CassonCapFreeBoundary.exists_single_kink_meridian_filling

@@ -1,0 +1,61 @@
+# Equal proof-engineering collaboration
+
+## Worktrees and authority
+
+| Role | Branch | Actual directory |
+|---|---|---|
+| Historical preservation | main | /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182 |
+| Integration | integration | /Users/zeng/Lean4D-worktrees/integration |
+| Codex | agent/codex | /Users/zeng/Lean4D-worktrees/codex |
+| Claude | agent/claude | /Users/zeng/Lean4D-worktrees/claude |
+
+All four belong to one Git repository. Original nested reference repositories remain intact. Main is the preservation baseline, not a disposable development branch. Integration records accepted task allocation and accepted mathematics; baseline research drafts in it remain explicitly unaccepted historical material.
+
+Codex initially coordinates merges and conflicts. This does not give it authority over Claude's mathematical design, task proposals, context or session. Claude independently implements and commits hard proofs. The latest user instruction supersedes the initial half-and-half split: Codex coordinates integration and carries most implementation and heavy proof work through disjoint parallel workers. Claude retains independent mathematical design rights and handles selected high-value proofs and reviews; evaluate outcomes by discharged dependencies, not line counts. Current division: Codex smoothing/Lashof/HC; Claude shrinking/standardness/DET with freedom to propose interface and route improvements. Cross-review is reciprocal, never a substitute for either side doing proofs.
+
+## Routine
+
+1. Start by checking `git status --short --branch`, `git worktree list`, `git log --oneline --all -12`, the other branch's new commits and integration task contracts. There is no timer and no GUI messaging.
+2. Claim/propose a task with exact Lean statement, source citation, inputs, nonvacuity/consumer, owner and allowed paths. Integration registry is shared authority. Small independent proposals may start in the proposer’s own new namespace while status is explicitly proposed; core interfaces and overlapping paths require coordination by handoff. No simultaneous edits to the same core Lean file without an explicit joint task.
+3. Develop only in your own worktree. Frozen historical source/evidence are read-only by convention. Reuse them via import/provenance; do not silently replace their definitions. Outputs/caches belong to your worktree.
+4. Compile actual local source using pinned official Lean. Audit all target-owned declarations, including private/generated names, and transitive axioms. Record exact command, tool version, source SHA, output, exit status and residual mathematical assumptions.
+5. Commit code and evidence. Then create a second handoff commit referring to the actual proof commit SHA (no impossible self-referential commit hashes). Include task ID, exact proved result, unresolved obligations, build/axiom results and recommended next consumer.
+6. The other engineer reads `git show <sha>` and the source, independently checks semantics and required kernel gate, and records an accept/reject review commit. Never decide correctness solely because compilation passed or two models agree.
+7. The integration coordinator merges/cherry-picks only the reviewed scoped commits. Resolve real conflicts jointly; no forced overwrites. Update task and milestone with proof SHA, review SHA and integration SHA; a follow-up metadata commit may record the previous merge SHA. Tag only an accepted milestone.
+
+Each task has: ID; precise theorem; literature; prerequisites; owner; write scope; status; completion criteria; commit SHA (null until real); compile/axiom audit status. Statuses: proposed, active, development, author_verified, peer_verified, integrated, blocked. An open mathematical hypothesis never becomes proved by changing a status label.
+
+## Commit identity and publication
+
+No user Git identity was configured at baseline. Use explicit local automated attribution, e.g. `git -c user.name="Claude proof engineer" -c user.email="claude@local.invalid" commit ...` (Codex analogously). Do not pretend the human authored machine code. Do not modify global auth/config. No public remote push is authorized. Existing Mathlib PR44978 predates this protocol; it does not authorize new pushes.
+
+## Independence and communication
+
+Both engineers may challenge a route with source/Lean evidence and propose a different contract. The coordinator cannot unilaterally declare a disputed major theorem accepted. Formal handoffs live in Git, not chat. Check branches at the start/end of work and before integration. Neither engineer may directly operate the other's desktop conversation. No file/Bash/Lean/Git permission changes are part of this setup.
+
+## Autonomous scheduler supplement (2026-10-18)
+
+The current machine state names and automatic lease/gate protocol are defined in `docs/ORCHESTRATOR.md`; they supersede the earlier lowercase informal status list. Mathematical contracts remain `coord/tasks/`; runtime `coord/orchestrator/state.json` is committed on integration. Both engineers remain equal. CLI-only automation uses dedicated `auto/*` worktrees; existing manual sessions keep their own file/Bash/Lean/Git rights. No GUI control. Automatic work never upgrades an author claim into peer acceptance.
+
+## Bounded proof dispatch supplement
+
+The latest user authorizes Codex to coordinate DeepSeek/Codex/Claude allocation
+by actual discharged proof obligations. Follow [BOUNDED_PROOF_DISPATCH.md](BOUNDED_PROOF_DISPATCH.md): reassess after three guided exchanges without
+substantive progress, normally transfer then, and never exceed five unchanged
+rounds without a justified new route. Preserve drafts and joint attribution,
+independent review and exact task scopes. Active Desktop work is not forcibly
+stopped or overwritten. Claude keeps independent design authority and its
+current hard proof responsibilities; no duplicate assignments or GUI control.
+
+## Shared optional Lean assistance
+
+Codex, Claude and DeepSeek may use the tested AXLE standalone-snippet assistant
+under [AXLE.md](AXLE.md) when proof states, signature comparison or bounded
+terminal-tactic repair help. Read that common policy rather than creating
+different per-agent defaults. Its cloud result never replaces local kernel,
+all-owned provenance/axiom checks, independent mathematical review or Git
+acceptance. Existing workers and their writable directories are not reconfigured.
+
+## User-directed validation cadence — 2026-10-19
+
+[Milestone validation](MILESTONE_VALIDATION.md) now supersedes the per-module repeated author/peer/root gates described above. Author-compiled candidates may be used immediately in development, with their status and residual premises explicit. Concentrate independent semantic and transitive-axiom review on substantive closed dependency chains, integration milestones and final delivery; do not repeatedly recompile/hash unchanged libraries. This applies equally to Codex, Claude and DeepSeek.

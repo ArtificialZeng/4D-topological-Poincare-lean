@@ -1,0 +1,7 @@
+# DS038 — preserved failed author attempt
+
+Both recorded processes ended; step limit at220.02seconds, exit130,25th step triggered24-step cap,20,056 output tokens. First action did compile the template. Two actual compiler attempts (16.97s and13.69s), both exit1. No completed proof claim. Source and numbered exact snapshots/logs retained. No new model/account/permission route.
+
+Codex supplied template, signatures, dependencies and proof guidance; DeepSeek supplied the attempted five proof bodies. Unlike DS037 this is real source/compile progress, but not a completed mathematical result. The first template correctly elaborated to five goals. The authored version timed out in unbounded `ext` unfolding; also uses f.unop where the contravariant simplicial map needs f, and endpoint extensionality lacks the degree binder. Later generic reads exhausted the step cap. Root guidance that ordinary ext would normally suffice was too loose for this quotient-valued functor.
+
+Transfer the unchanged theorem statements to Codex in a separate boundary_cylinder_repair scope. Use explicit ConcreteCategory.ext_apply for naturality and NatTrans.ext followed by ConcreteCategory.ext_apply for endpoint/restriction equations. This does not establish a mathematical obstruction, subscription fault, or full S2/DET/Poincare. Do not import this failed source into accepted dependencies. No unchanged automatic retry.

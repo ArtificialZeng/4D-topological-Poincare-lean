@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/puncture_closed_margin_transport/sources/PunctureClosedMargin.lean:26:10: error: Application type mismatch: The argument
+  IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding h) ?m.50 ?m.51
+has type
+  @IsEmbedding (↑P0) (↑?m.50) instTopologicalSpaceSubtype instTopologicalSpaceSubtype
+    (codRestrict (fun x => u ↑x) ?m.50 ?m.51)
+but is expected to have type
+  @IsEmbedding (↑P0) (↑{u 0}ᶜ) instTopologicalSpaceSubtype instTopologicalSpaceSubtype (punctureMap u hu)
+in the application
+  IsOpenEmbedding.mk (IsEmbedding.codRestrict (IsOpenEmbedding.isEmbedding h) ?m.50 ?m.51)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/puncture_closed_margin_transport/sources/PunctureClosedMargin.lean:37:62: error(lean.unknownIdentifier): Unknown identifier `isEmbedding_subtype_val`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/puncture_closed_margin_transport/sources/PunctureClosedMargin.lean:43:21: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  ↑x ∈ {x | ‖↑x‖ ≤ R}
+but is expected to have type
+  ‖↑↑x‖ ≤ R
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/puncture_closed_margin_transport/sources/PunctureClosedMargin.lean:45:26: error: unsolved goals
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : T2Space M
+u : E4 → M
+hu : IsOpenEmbedding u
+R : ℝ
+y : ↑{u 0}ᶜ
+x : E4
+hx : x ∈ Metric.closedBall 0 R
+he : u x = ↑y
+h : x = 0
+⊢ u 0 ∈ {u 0}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/puncture_closed_margin_transport/sources/PunctureClosedMargin.lean:50:6: error: Type mismatch: After simplification, term
+  hx
+ has type
+  ‖x‖ ≤ R
+but is expected to have type
+  ⟨x, hx0⟩ ∈ {x | ‖↑x‖ ≤ R}

@@ -1,0 +1,42 @@
+import FiniteTowerAtlas
+import NumerableChartBallCover
+
+#print axioms Poincare4D.FiniteActualTower.OpenChild.Away
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion_apply
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion_zero
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion_succ
+#print axioms Poincare4D.FiniteActualTower.OpenChild.isOpenEmbedding_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.continuous_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.isOpen_range_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.range_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.lastInclusion_mem_range_inclusion_iff
+#print axioms Poincare4D.FiniteActualTower.OpenChild.preimage_range_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.outerTrace
+#print axioms Poincare4D.FiniteActualTower.OpenChild.range_inclusion_eq_diff_trace
+#print axioms Poincare4D.FiniteActualTower.OpenChild.outerTrace_succ
+#print axioms Poincare4D.FiniteActualTower.OpenChild.preimage_image_inclusion_succ
+#print axioms Poincare4D.FiniteActualTower.OpenChild.range_inclusion_succ
+#print axioms Poincare4D.FiniteActualTower.OpenChild.attachMap_mem_away
+#print axioms Poincare4D.FiniteActualTower.OpenChild.mark
+#print axioms Poincare4D.FiniteActualTower.OpenChild.mark_val
+#print axioms Poincare4D.FiniteActualTower.OpenChild.isClosedEmbedding_mark
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion_mark
+#print axioms Poincare4D.FiniteActualTower.OpenChild.inclusion_comp_mark
+#print axioms Poincare4D.FiniteActualTower.OpenChild.range_attachingMap_subset_range_inclusion
+#print axioms Poincare4D.FiniteActualTower.OpenChild.attachingMap_open_neighborhood
+#print axioms Poincare4D.FiniteActualTower.Atlas.Model
+#print axioms Poincare4D.FiniteActualTower.Atlas.exists_chart
+#print axioms Poincare4D.FiniteActualTower.Atlas.chosenChart
+#print axioms Poincare4D.FiniteActualTower.Atlas.chosenChart_mem_source
+#print axioms Poincare4D.FiniteActualTower.Atlas.chartedSpace
+#print axioms Poincare4D.FiniteActualTower.Atlas.secondCountableSpace
+#print axioms Poincare4D.FiniteActualTower.Atlas.isManifold_zero
+#print axioms Poincare4D.PunctureNumerableCover.chartBall
+#print axioms Poincare4D.PunctureNumerableCover.chartBall_properties
+#print axioms Poincare4D.PunctureNumerableCover.nhds_basis_chartBall
+#print axioms Poincare4D.PunctureNumerableCover.exists_countable_locallyFinite_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_puncture_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_subordinate_partition
+#print axioms Poincare4D.PunctureNumerableCover.exists_numerable_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_puncture_numerable_chartBall_cover

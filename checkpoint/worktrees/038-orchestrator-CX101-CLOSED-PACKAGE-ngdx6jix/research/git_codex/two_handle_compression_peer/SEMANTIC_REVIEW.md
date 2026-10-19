@@ -1,0 +1,15 @@
+# Independent mathematical reading — compression target
+
+Reviewer authored prerequisite TwoHandleGeometry, not root's TwoHandleCollarCompression. This is an internal Codex nonauthor review of the new target, not Claude reciprocal acceptance.
+
+Read complete compression source (including every private helper), original physical geometry source, and the reference RadialCompression source. Exact theorem: given any open V containing the original attaching=S¹×closedD², produce one global Space≃Space preserving core setwise, fixing attaching pointwise, MapsTo expanded expanded, and MapsTo wholecollar V. No desired compression/flow/regular-family extension is supplied.
+
+1. The reference radialStretch has identity formula on norm≤d and radial norm d+c(r-d) on norm≥d. Its inverse uses c⁻¹ only for c>0. New continuous_stretch correctly extends joint continuity to c=0 because denominator max(d,normx)≥d>0. Axis multiplies the d=1/2 stretch by positive 2/(1+c).
+2. For side radius r≥1/2, the norm is [1+c(2r-1)]/(1+c). Its ≤1 iff r≤1 requires c>0; the source supplies this. For r≤1/2, output norm≤1. The free radial component has the analogous unit-ball iff. Both physical vectors remain spatial, their directions are retained, and the argument never identifies a square with a disk.
+3. closedCollar includes both side boundary radii1/2,2 and full closed free disk radius2. It is a closed subset of a compact product of closed planar balls. At c=0 its entire image is in attaching (side norm exactly1 and free norm≤1). This zero limit is NOT used as a homeomorphism.
+4. The open preimage of arbitrary V contains {0}×closedCollar. The actual tube lemma gives an open parameter A containing0 and a common spatial B containing every closedCollar point. The subspace metric ball at0 has radiusε>0. c=min(ε/2,1/2)>0 belongsIcc01 and that ball. Only then is compression constructed as a product of honest reference radialStretchHomeomorphs and a nonzero scalar homeomorphism. Thus one e controls all collar points, not a point-dependent choice.
+5. core image equality uses global surjectivity of e plus both norm iff statements (not only MapsTo). Attaching is fixed vectorwise: at side norm1, combined scalar is exactly1; free norm≤1 is fixed by radialStretch. Expanded only needs the proved strict <2 norm inequalities with c≤1. Entire collar lies in closedCollar, hence maps into V by the same tube witness.
+
+No blocker found. Claimed scope remains only actual spatial p2 germ compression. No expanded onto claim, supported isotopy, full p2/B/S2/Poincare, or arbitrary chosen output extension. Identity gives nonempty input V=wholeSpace, and attaching⊂collar gives the nontrivial open choice V=collar. Arbitrarily smaller V are handled uniformly by the same theorem.
+
+The author TARGET keeps initial historical status; REPORT and FINAL_FREEZE are the final records. There is no separate SOURCE_FREEZE.json/HANDOFF.md in this package: FINAL_FREEZE directly binds current source, TARGET, REPORT and all logs. Missing filenames are not missing mathematical premises.

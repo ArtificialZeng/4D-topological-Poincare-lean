@@ -1,0 +1,15 @@
+import PushOffConjugation
+open PushOffConjugation
+#check PushOffConjugation.conjugate
+#check PushOffConjugation.conjugate_apply
+#check PushOffConjugation.conjugate_zero
+#check PushOffConjugation.conjugate_starts_at_id
+#check PushOffConjugation.conjugate_isOpenEmbedding_slice
+#check PushOffConjugation.conjugate_bijective_slice
+#check PushOffConjugation.range_conjugate_one
+#check PushOffConjugation.conjugate_avoids_original
+#check PushOffConjugation.conjugate_companion_avoids_original
+#check PushOffConjugation.calibration_translation
+#print axioms PushOffConjugation.conjugate_avoids_original
+#print axioms PushOffConjugation.conjugate_companion_avoids_original
+#print axioms PushOffConjugation.calibration_translation

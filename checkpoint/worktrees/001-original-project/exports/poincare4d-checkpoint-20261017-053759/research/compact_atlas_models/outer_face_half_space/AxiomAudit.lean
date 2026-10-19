@@ -1,0 +1,27 @@
+import OuterFaceHalfSpace
+
+#print axioms Poincare4D.OuterFaceHalfSpace.H4
+#print axioms Poincare4D.OuterFaceHalfSpace.faceModel
+#print axioms Poincare4D.OuterFaceHalfSpace.faceModel_normal
+#print axioms Poincare4D.OuterFaceHalfSpace.faceModel_angle
+#print axioms Poincare4D.OuterFaceHalfSpace.faceModel_firstCartesian
+#print axioms Poincare4D.OuterFaceHalfSpace.faceModel_secondCartesian
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceCoordinateMap
+#print axioms Poincare4D.OuterFaceHalfSpace.isOpenEmbedding_baseFaceCoordinateMap
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceCoordinateChart
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceCoordinateChart_source
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceCoordinateMap
+#print axioms Poincare4D.OuterFaceHalfSpace.isOpenEmbedding_normalFaceCoordinateMap
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceCoordinateChart
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceCoordinateChart_source
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceChartH4
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceChartH4_source
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceChartH4_apply
+#print axioms Poincare4D.OuterFaceHalfSpace.baseFaceChartH4_normal
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceChartH4
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceChartH4_source
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceChartH4_apply
+#print axioms Poincare4D.OuterFaceHalfSpace.normalFaceChartH4_normal
+#print axioms Poincare4D.OuterFaceHalfSpace.exists_baseFaceChartH4
+#print axioms Poincare4D.OuterFaceHalfSpace.exists_normalFaceChartH4
+#print axioms Poincare4D.OuterFaceHalfSpace.exists_normalFaceChartH4_radius_two

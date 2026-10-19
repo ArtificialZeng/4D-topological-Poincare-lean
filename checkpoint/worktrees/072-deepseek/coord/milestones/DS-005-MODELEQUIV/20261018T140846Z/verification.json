@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean",
+      "sha256": "38c723a1c6c15d2533b4166e287807bf50d30fc5160e0574387afa402bbc738e",
+      "module": "ModelEquiv"
+    }
+  ],
+  "runs": [
+    {
+      "module": "ModelEquiv",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-005-MODELEQUIV/20261018T140846Z/objects/ModelEquiv.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:19:11: error(lean.unknownIdentifier): Unknown constant `Continuous.prod_mk`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:20:4: error: No goals to be solved\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:34:6: error: Application type mismatch: The argument\n  Function.prod ?m.33 \u21d1(PiLp.homeomorph 2 fun x => \u211d).symm\nhas type\n  (i : Fin 3 \u2192 \u211d) \u2192 ?m.29 i \u00d7 PiLp 2 fun x => \u211d\nbut is expected to have type\n  \u211d \u00d7 (Fin 3 \u2192 \u211d) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nin the application\n  (piFinSuccHomeomorph 3).trans (Function.prod ?m.33 \u21d1(PiLp.homeomorph 2 fun x => \u211d).symm)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-005-contractible-cell-engulfing/ModelEquiv.lean:34:23: error: Application type mismatch: The argument\n  Homeomorph.refl \u211d\nhas type\n  \u211d \u2243\u209c \u211d\nbut is expected to have type\n  (i : Fin 3 \u2192 \u211d) \u2192 ?m.29 i\nin the application\n  Function.prod (Homeomorph.refl \u211d)\n"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+import HalfSpaceChartBoundary
+
+#print axioms Poincare4D.HalfSpaceChartBoundary.Spatial
+#print axioms Poincare4D.HalfSpaceChartBoundary.halfSpace
+#print axioms Poincare4D.HalfSpaceChartBoundary.frontier_halfSpace
+#print axioms Poincare4D.HalfSpaceChartBoundary.interior_halfSpace
+#print axioms Poincare4D.HalfSpaceChartBoundary.mem_frontier_iff
+#print axioms Poincare4D.HalfSpaceChartBoundary.mem_interior_iff
+#print axioms Poincare4D.HalfSpaceChartBoundary.image_frontier

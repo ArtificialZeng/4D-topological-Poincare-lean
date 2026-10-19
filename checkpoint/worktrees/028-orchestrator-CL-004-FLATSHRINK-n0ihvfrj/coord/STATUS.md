@@ -1,0 +1,81 @@
+# Freedman 4D orchestration status
+
+Updated: 2026-10-18T08:14:06.647865+00:00
+Scheduler enabled: True. Original theorem complete: **false**.
+
+| Worker | Availability | Reason |
+|---|---|---|
+| codex | AVAILABLE | ChatGPT login verified; explicit Node PATH fixes launchd CLI startup; recent successful model review retained |
+| claude | AVAILABLE | Authenticated model probe passed |
+
+| Execution slot | Engineer | Worktree | Active task |
+|---|---|---|---|
+| codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | CL-003-RELFACTS |
+| codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
+| codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
+| claude | claude | /Users/zeng/Lean4D-worktrees/auto-claude | Idle |
+
+| Task | Owner | State | Next step |
+|---|---|---|---|
+| CX-001 | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-001 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| PRE-CX001-INITIAL-PATCH | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-SEAM | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TWO-STAGE | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| PRE-CX001-TIME-PASTING | codex | BLOCKED | Exact unchanged source accepted jointly in PRE-CX001-BUNDLE; retained historical node, not a separate new acceptance or retry target. |
+| CX-101 | codex | BLOCKED | CX-001 and its declared prerequisite tasks are not VERIFIED; do not dispatch this proof merely because its specification is precise. |
+| CL-002 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX-101-SPATIAL | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| RECOVERY-PULLBACK | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003 | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-MAJORANT | claude | BLOCKED | Deferred by author: compact batch submitted separately; no proper/majorant proof or approval inferred. |
+| CHECK-INITIAL-PATCH | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CHECK-SEAM | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CL-003-NULL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| PRE-CX001-BUNDLE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX101-CLOSED-PACKAGE | codex | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CX102-TARGET-FACTORIZATION | codex | SUBMITTED | Committed proof submitted for opposite-agent semantic review |
+| CL-003-STARLIKE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-004-STARCELL | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| DIAG-CX101-CLOSED-PACKAGE | codex | BLOCKED | Diagnostic completed; no proof result claimed |
+| CL-003-RELATIVE | claude | MERGED | Conflict-free exact assembled tree passed kernel gate and fast-forwarded |
+| CL-003-DEFSEQ | claude | BLOCKED | Peer checked, but prerequisite acceptance still open |
+| CL-003-RELNULL | claude | NEEDS_HUMAN | Major theorem specification challenged by peer |
+| CL-004-FLATSHRINK | claude | VERIFIED | Exact SHA passed independent Lean kernel/all-owned and semantic gates |
+| CL-003-RELFACTS | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
+
+Active jobs: 1. Milestones: 12.
+
+L3 kernel closure and human expert semantic confirmation are separate fields.
+Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
+CLI logs (local only): /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator
+
+Human escalation reports:
+External reservation claude-desktop-current: HANDED_OFF — Explicit owner Git handoff transfers open tasks to CLI. This records process transfer, not mathematical acceptance. Desktop session retained.
+External reservation claude-cl003-new-compact-submission: HANDED_OFF — Exact compact proof handoff ingested; old majorant specification retained as its own deferred node. Fresh independent review required.
+External reservation CX101-GRID-INCOMING: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-INCOMING-EXTENSION: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-FIXED-COVER: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-SUBORDINATE-GRID: HANDED_OFF — Frozen author proof committed; internal/reciprocal acceptance statuses remain separate; no author edits active.
+External reservation CX101-MODEL-ASSEMBLY: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-RESTORATION: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation CX101-ORIGINAL-BINDING: HANDED_OFF — Actual author and internal-peer checked frozen proof, formal handoff published; reciprocal package acceptance remains pending.
+External reservation ORCH-AUDIT-ALIASES: HANDED_OFF — Software-only patch independently reviewed and tested 36+2; actual mathematical candidate/union gates still required.
+External reservation CX101-AFTER-CONSUMER: HANDED_OFF — Bounded source report delivered; no mathematical proof claim.
+External reservation ORCH-WORKER-REUSE: HANDED_OFF — Narrow history-preserving idle worker lifecycle repair; actual branches untouched before independent review.
+External reservation CX102-COLLAR: AWAITING_HANDOFF — Proposed real D2 x D2 collar producer with nonvacuous geometry; no claimed full p2 theorem.
+External reservation CX102-MODEL-COMPRESSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-ORIGINAL-RESTORATION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-CHARTS: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FIXED-CHART-EXTENSION: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX102-FINITE-GRID-ASSEMBLY: HANDED_OFF — Actual internal nonauthor proof verification committed; no reciprocal integration or full B/S2 claim
+External reservation CX103-GEOMETRY: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-INITIAL-STAGES: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-MODEL-COMPRESSION: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX103-LIFTING: HANDED_OFF — Exact original p3 cubical proof and independent scoped verification committed; reciprocal/canonical/fullB remain separate
+External reservation CX104-HORN-PAIR: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-GENERIC-INDEX-ONE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-ZERO-HANDLE: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+External reservation CX104-HORN-HANDLE-TRANSPORT: AWAITING_HANDOFF — Independent disjoint actual next consumer; no automated duplicate claim and no completed proof inferred
+- B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.

@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+      "sha256": "58a3a5a0c2914b6ba9af6867d9cc620ebfe23c9b883cb6eb6666f64191379b67",
+      "module": "AnchoredTubeGeometry"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AnchoredTubeGeometry",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-001-NORMAL-TUBE-GEOMETRY/20261018T120635Z/objects/AnchoredTubeGeometry.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:178:11: error(lean.unknownIdentifier): Unknown constant `Set.mem_union.mp`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:181:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:188:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d\u0335i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335d\u0332i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:189:39: error: Type mismatch\n  fun x_1 => f \u27e8x, x_1\u27e9\nhas type\n  x \u2208 T\u2081 \u2192 \u2191R\u2081\nbut is expected to have type\n  Y\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:173:58: error: unsolved goals\nX : Type u_3\nY : Type u_4\ninst\u271d\u00b9 : TopologicalSpace X\ninst\u271d : TopologicalSpace Y\nT\u2081 T\u2082 : Set X\nR\u2081 R\u2082 : Set Y\nhT\u2081 : IsClosed[inst\u271d\u00b9] T\u2081\nhT\u2082 : IsClosed[inst\u271d\u00b9] T\u2082\nhTX : T\u2081 \u222a T\u2082 = univ\nhR\u2081 : IsClosed[inst\u271d] R\u2081\nhR\u2082 : IsClosed[inst\u271d] R\u2082\nhRY : R\u2081 \u222a R\u2082 = univ\nf : \u2191T\u2081 \u2243\u209c \u2191R\u2081\ng : \u2191T\u2082 \u2243\u209c \u2191R\u2082\nhagree : \u2200 (c : \u2191(T\u2081 \u2229 T\u2082)), \u2191(f \u27e8\u2191c, \u22ef\u27e9) = \u2191(g \u27e8\u2191c, \u22ef\u27e9)\nhmap\u2081 : (fun c => \u2191(f \u27e8\u2191c, \u22ef\u27e9)) '' univ = R\u2081 \u2229 R\u2082\nhmap\u2082 : (fun c => \u2191(g \u27e8\u2191c, \u22ef\u27e9)) '' univ = R\u2081 \u2229 R\u2082\nhT\u2082mem : \u2200 x \u2209 T\u2081, x \u2208 T\u2082\n\u03a6 : X \u2192 Y := fun x => if hx : x \u2208 T\u2081 then \u2191(f \u27e8x, hx\u27e9) else \u2191(g \u27e8x, \u22ef\u27e9)\nh\u03a6\u2081 : \u2200 (x : X) (hx : x \u2208 T\u2081), \u03a6 x = \u2191(f \u27e8x, hx\u27e9)\nh\u03a6\u2082 : \u2200 (x : X) (hx : x \u2208 T\u2082), \u03a6 x = \u2191(g \u27e8x, hx\u27e9)\n\u22a2 \u2203 \u03a6, (\u2200 (x : X) (hx : x \u2208 T\u2081), \u03a6 x = \u2191(f \u27e8x, hx\u27e9)) \u2227 \u2200 (x : X) (hx : x \u2208 T\u2082), \u03a6 x = \u2191(g \u27e8x, hx\u27e9)\n"
+    }
+  ]
+}

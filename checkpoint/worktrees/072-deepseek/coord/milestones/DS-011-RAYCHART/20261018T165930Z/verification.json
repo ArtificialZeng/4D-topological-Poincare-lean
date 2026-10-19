@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+      "sha256": "88fb437e757fa955ad44f90250782d59d15a5987704cd7bcac7012b5bb8df387",
+      "module": "RayChart"
+    }
+  ],
+  "runs": [
+    {
+      "module": "RayChart",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-011-RAYCHART/20261018T165930Z/objects/RayChart.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:62:4: error: Type mismatch: After simplification, term\n  hy\n has type\n  Membership.mem.{u_1, u_1} (\u21d1\u03a8.\u03c6 \u207b\u00b9' A) \u27e8\u03b3 s, \u22ef\u27e9\nbut is expected to have type\n  Membership.mem.{0, 0} A (s, 0)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:64:32: error: Type mismatch: After simplification, term\n  hA\n has type\n  Membership.mem.{0, 0} A (s, 0)\nbut is expected to have type\n  Membership.mem.{u_1, u_1} (\u21d1\u03a8.\u03c6 \u207b\u00b9' A) \u27e8\u03b3 s, \u22ef\u27e9\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:66:0: error: type of theorem `DSTubeModel.RayChart.symm_axis_point` is not a proposition\n  {M : Type u_1} \u2192 [inst : TopologicalSpace M] \u2192 {\u03b3 : \u211d \u2192 M} \u2192 {I : Set \u211d} \u2192 (\u03a8 : RayChart \u03b3 I) \u2192 \u211d \u2192 \u2191\u03a8.U\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:70:2: error: Type mismatch\n  Homeomorph.apply_symm_apply \u03a8.\u03c6 (t, 0)\nhas type\n  \u03a8.\u03c6 (\u03a8.\u03c6.symm (t, 0)) = (t, 0)\nbut is expected to have type\n  \u03a8.\u03c6 (symm_axis_point \u03a8 t) = (t, 0)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/RayChart.lean:69:8: error: (kernel) unknown constant 'DSTubeModel.RayChart.symm_axis_point'\n"
+    }
+  ]
+}

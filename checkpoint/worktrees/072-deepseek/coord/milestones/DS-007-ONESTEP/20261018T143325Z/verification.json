@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/OneStep.lean",
+      "sha256": "7325fc31a9aab2811851b77de36f98546a84cfdf15d558466bb28713341bd476",
+      "module": "OneStep"
+    }
+  ],
+  "runs": [
+    {
+      "module": "OneStep",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/OneStep.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-ONESTEP/20261018T143325Z/objects/OneStep.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/OneStep.lean:43:68: error: unsolved goals\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nC : Set M\nhC : IsCompact C\nhCint : C \u2286 r.F '' {q | 0 < q.1}\nj : EuclideanSpace \u211d (Fin 4) \u2192 M\nhj : Topology.IsOpenEmbedding j\nK : Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhK : K.faces.Finite\nhdim : \u2200 s \u2208 K.faces, s.card \u2264 2\nhu : Topology.IsOpenEmbedding (expu r e)\nhBU : C \u2286 range (expu r e)\nH : M \u2243\u209c M\nhfix : \u2200 x \u2208 C, H x = x\nhKengulf : j '' K.space \u2286 \u21d1H '' r.F '' {q | 0 < q.1}\nhcomp : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x \u2260 x})\n\u22a2 (r.ambientExtend H).F '' (fun x => x) '' {q | 0 < q.1} = \u21d1H '' r.F '' {q | 0 < q.1}\n"
+    }
+  ]
+}

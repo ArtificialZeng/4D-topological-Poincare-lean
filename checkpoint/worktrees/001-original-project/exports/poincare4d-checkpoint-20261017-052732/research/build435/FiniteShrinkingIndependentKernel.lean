@@ -1,0 +1,5 @@
+import Poincare4D.FiniteShrinking
+
+#print axioms Poincare4D.isCellular_fiber_of_finite_singularValues
+#print axioms Poincare4D.nearHomeomorphism_of_finite_singularValues
+#print axioms Poincare4D.NearHomeomorphism.comp

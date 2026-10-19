@@ -1,0 +1,9 @@
+import Poincare4D.ChildOuterCollarAbsorption
+#print axioms Poincare4D.ChildOuterCollarAbsorption.outerMap
+#print axioms Poincare4D.ChildOuterCollarAbsorption.productCollar
+#print axioms Poincare4D.ChildOuterCollarAbsorption.image_initial_strip
+#print axioms Poincare4D.ChildOuterCollarAbsorption.isOpen_image_initial_strip
+#print axioms Poincare4D.ChildOuterCollarAbsorption.exists_absorption
+#print axioms Poincare4D.ChildOuterCollarAbsorption.absorption
+#print axioms Poincare4D.ChildOuterCollarAbsorption.absorption_free_end
+#print axioms DifferentialGeometry.Topology.Collar.exists_attachment_homeomorph

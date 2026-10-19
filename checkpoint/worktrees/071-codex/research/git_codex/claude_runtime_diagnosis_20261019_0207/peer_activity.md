@@ -1,0 +1,15 @@
+# Independent activity check — Claude worktree
+
+Observation window:2026-10-19 02:07:06–02:07:35+08 (18:07:06–18:07:35UTC,Oct18). Scope: read-only `/Users/zeng/Lean4D-worktrees/claude` Git/files and process executable/parent metadata. No private thinking/session content, credentials, process environment, GUI or model calls were accessed; no state/Git/source change or signal.
+
+**No new externally verifiable proof output since the earlier01:52 cutoff was found in this worktree.** This does not mean no internal computation occurred.
+
+- HEAD remains `3feeddb85bd01e7c27c0905436523bbcf70ddd60`,01:05:41+08.
+- Latest own mathematical proof remains `cc6291c740f1f82ee069dd20a14874684cfc010f`,01:05:41+08, `research/git_claude/shrinking/LevelMoves.lean`; handoff `15b20e8ad0661547e4edcbc7dae6e121e34d1fbf`, same time. This is real earlier LevelMoves work. The many imported Codex/DeepSeek commits in the merge are not Claude's new mathematical contributions.
+- Current LevelMoves SHA256 `79fee0b508a386660a8ece5173c07b165d6b1a462aa3a9c19cc965cc4a218149`, identical to exact proof-commit blob SHA256 `79fee0b508a386660a8ece5173c07b165d6b1a462aa3a9c19cc965cc4a218149`. Physicalmtime `2026-10-18T16:03:18.431238+00:00`. A commit can package a proof written earlier; commit time is not a tool-execution receipt. No own `.lean` file had mtime within the latest2hours ending02:07.
+- Tracked/staged status is clean; current tracked Lean diff empty. Only four untracked OLD gate directories: BOXCHART120116Z(10files/latestmtime12:01:36.177305Z),BOXSHRINK105231Z(3/10:52:35.174490Z),BOXSHRINK105543Z(6/10:55:50.605591Z),INSTANCE085720Z(6/08:57:31.659933Z). None is fresh proof output. They were preserved.
+- Current Claude Desktop PID45178 and backend claude PIDs12234/64354 are alive. Descendants observed were persistent uv/python services and existing shell processes, with no Lean/lake child. The whole-system executable-name snapshot had **no `lean` or `lake` process** at that instant. Alive backend processes are not evidence of current verification.
+
+Baseline `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/claude_runtime_diagnosis_20261019_0148/REPORT.md` SHA256 `762f0d8a97d8d99ddb5077fc91b4e6fc72557e7faef07df926990a2d5a8e5286` reports three budget-exhausted no-tool requests through01:52. I read that public diagnosis, not those requests' internal text, and add no new thinking/token counts. This check adds only current source/Git/process facts. There is no observed recovery, about61minutes after the last mathematical handoff. It supports an execution stall rather than a running Lean build; it does not measure Opus5.5 superiority, show an auth/quota cause or promise that switching models solves it. No model/effort/session intervention was executed.
+
+Method: first-parent Git log restricted to own research/git_claude/handoffs; HEAD/status/diff; exact Git blob/current-file hash; file mtimes; ps PID/PPID/elapsed/executable and descendant closure. No process command-line prompt or secret was emitted.

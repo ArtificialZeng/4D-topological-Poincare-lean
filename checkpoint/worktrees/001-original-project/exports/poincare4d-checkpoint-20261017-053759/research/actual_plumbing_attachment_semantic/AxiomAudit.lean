@@ -1,0 +1,10 @@
+import Poincare4D.ActualPlumbingAttachment
+
+#print axioms Poincare4D.ActualPlumbingAttachment.instT2SpaceNext
+#print axioms Poincare4D.ActualPlumbingAttachment.instCompactSpaceNext
+#print axioms Poincare4D.ActualPlumbingAttachment.isClosedEmbedding_childInclusion
+#print axioms Poincare4D.ActualPlumbingAttachment.attaching_coherence
+#print axioms Poincare4D.ActualPlumbingAttachment.childCoreFilling_boundary
+#print axioms Poincare4D.ActualPlumbingAttachment.parentInclusion_nullhomotopic
+#print axioms Poincare4D.ActualPlumbingAttachment.parentInclusion_kills_fundamentalGroup
+#print axioms Poincare4D.ActualPlumbingAttachment.disjoint_retainedOuterMark_child

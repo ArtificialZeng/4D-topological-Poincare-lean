@@ -1,0 +1,35 @@
+import Poincare4D.ActualKinkLoop
+
+#print axioms Poincare4D.ActualKinkLoop.coreData_nonempty
+#print axioms Poincare4D.ActualKinkLoop.model
+#print axioms Poincare4D.ActualKinkLoop.closedCellDisk
+#print axioms Poincare4D.ActualKinkLoop.complexCircleBoundary
+#print axioms Poincare4D.ActualKinkLoop.boundaryCircle
+#print axioms Poincare4D.ActualKinkLoop.CoreData.imageCore
+#print axioms Poincare4D.ActualKinkLoop.CoreData.imageCore_val
+#print axioms Poincare4D.ActualKinkLoop.CoreData.imageCore_first_eq_second
+#print axioms Poincare4D.ActualKinkLoop.CoreData.connector
+#print axioms Poincare4D.ActualKinkLoop.CoreData.connector_injective
+#print axioms Poincare4D.ActualKinkLoop.CoreData.basepoint
+#print axioms Poincare4D.ActualKinkLoop.CoreData.doublePointLoop
+#print axioms Poincare4D.ActualKinkLoop.CoreData.circleLoop
+#print axioms Poincare4D.ActualKinkLoop.CoreData.boundaryLoop
+#print axioms Poincare4D.ActualKinkLoop.CoreData.circleLoop_interval
+#print axioms Poincare4D.ActualKinkLoop.CoreData.circleLoop_injective
+#print axioms Poincare4D.ActualKinkLoop.CoreData.circleLoop_isClosedEmbedding
+#print axioms Poincare4D.ActualKinkLoop.CoreData.boundaryLoop_isClosedEmbedding
+#print axioms Poincare4D.ActualKinkLoop.CoreData.closedCellCore
+#print axioms Poincare4D.ActualKinkLoop.CoreData.childBoundary
+#print axioms Poincare4D.ActualKinkLoop.CoreData.childBoundary_isClosedEmbedding
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextChild_isClosedEmbedding
+#print axioms Poincare4D.ActualKinkLoop.CoreData.oldInclusion
+#print axioms Poincare4D.ActualKinkLoop.CoreData.oldInclusion_isClosedEmbedding
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextCoreFilling
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextDiskCore
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextDiskCore_eq_filling
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextDiskCore_eq_iff
+#print axioms Poincare4D.ActualKinkLoop.CoreData.nextCoreFilling_boundary
+#print axioms Poincare4D.ActualKinkLoop.CoreData.attached_doublePointLoop_nullhomotopic
+#print axioms Poincare4D.ActualKinkLoop.CoreData.attached_circleLoop_nullhomotopic
+#print axioms Poincare4D.ActualKinkLoop.CoreData.next_kills_actual_doublePointPath
+#print axioms Poincare4D.ActualKinkLoop.CoreData.next_kills_doublePointLoop_class

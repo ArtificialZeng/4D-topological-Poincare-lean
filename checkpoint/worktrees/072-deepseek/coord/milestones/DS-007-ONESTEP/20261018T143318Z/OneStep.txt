@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/OneStep.lean:43:68: error: unsolved goals
+M : Type u_1
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace (EuclideanSpace ℝ (Fin 4)) M
+inst✝ : ContractibleSpace M
+r : RegularRayChart M 3
+e : EuclideanSpace ℝ (Fin 4) ≃ₜ ℝ × EuclideanSpace ℝ (Fin 3)
+C : Set M
+hC : IsCompact C
+hCint : C ⊆ r.F '' {q | 0 < q.1}
+j : EuclideanSpace ℝ (Fin 4) → M
+hj : Topology.IsOpenEmbedding j
+K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 4))
+hK : K.faces.Finite
+hdim : ∀ s ∈ K.faces, s.card ≤ 2
+hu : Topology.IsOpenEmbedding (expu r e)
+hBU : C ⊆ range (expu r e)
+H : M ≃ₜ M
+hfix : ∀ x ∈ C, H x = x
+hKengulf : j '' K.space ⊆ ⇑H '' r.F '' {q | 0 < q.1}
+hcomp : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x ≠ x})
+⊢ ⇑H ∘ r.F '' {q | 0 < q.1} = (fun x => H (r.F x)) '' {q | 0 < q.1}

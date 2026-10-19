@@ -1,0 +1,4 @@
+import Poincare4D.AdmissibleLocalReplacement
+
+#print axioms Poincare4D.AdmissibleDiagram.chart_sphere_disjoint_interior
+#print axioms Poincare4D.AdmissibleDiagram.localReplacement

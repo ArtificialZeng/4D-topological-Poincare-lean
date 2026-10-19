@@ -1,0 +1,36 @@
+import ActualAttachmentOffTrace
+
+#print axioms Poincare4D.AdjunctionOffTrace.CellAway
+#print axioms Poincare4D.AdjunctionOffTrace.ParentAway
+#print axioms Poincare4D.AdjunctionOffTrace.cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.preimage_image_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.preimage_image_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.injective_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.injective_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.continuous_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.continuous_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.isOpenMap_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.isOpenMap_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.isOpenEmbedding_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.isOpenEmbedding_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.range_cellAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.range_parentAwayMap
+#print axioms Poincare4D.AdjunctionOffTrace.trace
+#print axioms Poincare4D.AdjunctionOffTrace.trace_eq_parent_trace
+#print axioms Poincare4D.AdjunctionOffTrace.point_cases
+#print axioms Poincare4D.AdjunctionOffTrace.cover
+#print axioms Poincare4D.ActualAttachmentOffTrace.ChildAway
+#print axioms Poincare4D.ActualAttachmentOffTrace.ParentAway
+#print axioms Poincare4D.ActualAttachmentOffTrace.childAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.parentAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.childAwayMap_apply
+#print axioms Poincare4D.ActualAttachmentOffTrace.parentAwayMap_apply
+#print axioms Poincare4D.ActualAttachmentOffTrace.isOpenEmbedding_childAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.isOpenEmbedding_parentAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.preimage_image_childAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.preimage_image_parentAwayMap
+#print axioms Poincare4D.ActualAttachmentOffTrace.attachingTrace
+#print axioms Poincare4D.ActualAttachmentOffTrace.attachingTrace_eq_parent_trace
+#print axioms Poincare4D.ActualAttachmentOffTrace.point_cases
+#print axioms Poincare4D.ActualAttachmentOffTrace.cover

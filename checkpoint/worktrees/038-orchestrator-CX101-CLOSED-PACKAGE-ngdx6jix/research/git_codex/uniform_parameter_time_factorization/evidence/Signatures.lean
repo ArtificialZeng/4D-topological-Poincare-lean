@@ -1,0 +1,3 @@
+import UniformParameterTimeFactorization
+#check @LashofUniformParameterTimeFactorization.exists_uniform_slice_source_factorization
+#print axioms LashofUniformParameterTimeFactorization.exists_uniform_slice_source_factorization

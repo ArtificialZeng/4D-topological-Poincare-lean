@@ -1,0 +1,17 @@
+import NativeWindingTransport
+
+#print axioms Poincare4D.NativeWindingTransport.translatedLoop
+#print axioms Poincare4D.NativeWindingTransport.translatedLoop_apply
+#print axioms Poincare4D.NativeWindingTransport.windingNumber_translatedLoop
+#print axioms Poincare4D.NativeWindingTransport.windingNumber_cast
+#print axioms Poincare4D.NativeWindingTransport.subtractedLoop
+#print axioms Poincare4D.NativeWindingTransport.subtractedLoop_apply
+#print axioms Poincare4D.NativeWindingTransport.windingNumber_subtractedLoop
+#print axioms Poincare4D.NativeWindingTransport.centeredLoop
+#print axioms Poincare4D.NativeWindingTransport.centeredLoop_apply
+#print axioms Poincare4D.NativeWindingTransport.windingNumber_centeredLoop
+#print axioms Poincare4D.NativeWindingTransport.centeredCircleMap
+#print axioms Poincare4D.NativeWindingTransport.centeredCircleMap_apply
+#print axioms Poincare4D.NativeWindingTransport.centeredCircleMap_zero
+#print axioms Poincare4D.NativeWindingTransport.centeredLoop_map
+#print axioms Poincare4D.NativeWindingTransport.windingNumber_centeredCircleMap

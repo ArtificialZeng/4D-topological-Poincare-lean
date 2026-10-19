@@ -1,0 +1,1 @@
+Actual integration gate preparation; adapted already executed center/radial driver only for successful corrected peer reader path and its single-module DECL format. Frozen original source/peer receipts are unchanged. Execute with exact integration HEAD; no Git/state/acceptance mutation. Old reference strict FAIL disposition remains scoped.

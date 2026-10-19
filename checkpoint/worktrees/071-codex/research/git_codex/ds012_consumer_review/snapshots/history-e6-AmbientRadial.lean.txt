@@ -1,0 +1,546 @@
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.Compactness.Compact
+import DS003CorridorsReview
+import CountableRadialSelection
+import BoundedFinitePointMove
+import LocallyFinitePasting
+
+/-!
+# DS-012: ambient radialization of the original centers
+
+`E4 = ℝ^4`, `P0 = {0}ᶜ`, `q : ι → P0` an injective locally finite family of centers inside the bound
+`5/16`.  This file builds, step by step, an actual `H : P0 ≃ₜ P0` fixing the complement of the bound,
+keeping the centers inside the bound and putting them on pairwise disjoint whole positive rays, with
+finitely many centers outside any `ε`-ball.
+
+Step 1 (this file's first part): the separated locally finite open neighborhoods around the centers,
+inside the bound, via the accepted `DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+open Set Metric
+open scoped Topology
+
+namespace DSTubeModel
+
+abbrev E4 := EuclideanSpace ℝ (Fin 4)
+
+/-- The punctured space, the ambient space of the centers. -/
+abbrev P0 := ({0}ᶜ : Set E4)
+
+/-- The whole positive ray through a nonzero point. -/
+def posRay (x : E4) : Set E4 := {y : E4 | ∃ t : ℝ, 0 < t ∧ y = t • x}
+
+variable {ι : Type*} [Countable ι]
+
+/-- The bound used by the task. -/
+def bound : ℝ := 5 / 16
+
+theorem bound_pos : 0 < bound := by norm_num [bound]
+
+/-- The ball of radius `bound` (inside `E4`), as a subset of `P0`. -/
+def boundSet : Set P0 := {x : P0 | ‖(x : E4)‖ < bound}
+
+theorem mem_boundSet_iff {x : P0} : x ∈ boundSet ↔ ‖(x : E4)‖ < bound := Iff.rfl
+
+/-- **Step 1**: separated locally finite open neighborhoods of the original centers, inside the
+bound, with disjoint closures. -/
+theorem exists_neighborhoods (q : ι → P0) (hinj : Function.Injective q)
+    (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, (q i) ∈ boundSet) :
+    ∃ U : ι → Set P0, (∀ i, IsOpen (U i)) ∧ (∀ i, q i ∈ U i) ∧
+      (∀ i, closure (U i) ⊆ boundSet) ∧
+      (∀ i j, i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧
+      LocallyFinite U := by
+  classical
+  have hS : ∀ i : ι, IsClosed ({q i} : Set P0) := fun i => isClosed_singleton
+  have hdisj : ∀ i j : ι, i ≠ j → Disjoint ({q i} : Set P0) ({q j} : Set P0) := by
+    intro i j hij
+    rw [Set.disjoint_left]
+    intro x hx hy
+    simp only [Set.mem_singleton_iff] at hx hy
+    exact hij (hinj (hx.symm.trans hy))
+  have hW : ∀ _ : ι, IsOpen (boundSet : Set P0) :=
+    fun _ => isOpen_lt (Continuous.norm continuous_subtype_val) continuous_const
+  have hSW : ∀ i : ι, ({q i} : Set P0) ⊆ boundSet := by
+    intro i x hx
+    rw [Set.mem_singleton_iff] at hx
+    rw [hx]
+    exact hbound i
+  obtain ⟨U, hU, hSU, hcl, hdisjU, hLFU⟩ :=
+    DisjointCorridors.exists_locallyFinite_disjoint_open_thickenings
+      (fun i => ({q i} : Set P0)) (fun _ => boundSet) hS hLF hdisj hW hSW
+  exact ⟨U, hU, fun i => hSU i (Set.mem_singleton _), hcl, hdisjU, hLFU⟩
+
+
+/-- **Step 2**: around each center there is a small closed ball (in `E4`) that avoids the origin,
+lies inside the chosen neighborhood (as points of `P0`) and stays inside the bound. -/
+theorem exists_ball (q : P0) (U : Set P0) (hU : IsOpen U) (hq : q ∈ U)
+    (hcl : closure U ⊆ boundSet) :
+    ∃ ε : ℝ, 0 < ε ∧
+      (∀ z : E4, z ∈ Metric.closedBall (q : E4) ε → z ≠ 0) ∧
+      (∀ z : E4, ∀ hz : z ≠ 0, z ∈ Metric.closedBall (q : E4) ε →
+        (⟨z, by simpa using hz⟩ : P0) ∈ U) ∧
+      (∀ z : E4, z ∈ Metric.closedBall (q : E4) ε → ‖z‖ < bound) := by
+  classical
+  have hqne : (q : E4) ≠ 0 := q.2
+  have hqbound : ‖(q : E4)‖ < bound := hcl (subset_closure hq)
+  obtain ⟨ρ, hρ, hρU⟩ := Metric.isOpen_iff.mp hU q hq
+  have hnq : 0 < ‖(q : E4)‖ := norm_pos_iff.mpr hqne
+  have hbq : 0 < bound - ‖(q : E4)‖ := sub_pos.mpr hqbound
+  set ε : ℝ := min (ρ / 2) (min (‖(q : E4)‖ / 2) ((bound - ‖(q : E4)‖) / 2)) with hεdef
+  have hε : 0 < ε := by
+    rw [hεdef]
+    positivity
+  have hερ : ε ≤ ρ / 2 := by rw [hεdef]; exact min_le_left _ _
+  have hεq : ε ≤ ‖(q : E4)‖ / 2 := by
+    rw [hεdef]; exact le_trans (min_le_right _ _) (min_le_left _ _)
+  have hεb : ε ≤ (bound - ‖(q : E4)‖) / 2 := by
+    rw [hεdef]; exact le_trans (min_le_right _ _) (min_le_right _ _)
+  refine ⟨ε, hε, ?_, ?_, ?_⟩
+  · intro z hz h0
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hz
+    have h2 : ‖z‖ = 0 := by rw [h0]; exact norm_zero
+    have h4 : ‖(q : E4)‖ ≤ ‖z‖ + dist z (q : E4) := by
+      have h := norm_sub_le z (z - (q : E4))
+      rw [show z - (z - (q : E4)) = (q : E4) by abel] at h
+      rwa [dist_eq_norm]
+    linarith
+  · intro z hz hzmem
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hzmem
+    have h3 : dist (⟨z, by simpa using hz⟩ : P0) q ≤ ρ / 2 := by
+      show dist z (q : E4) ≤ ρ / 2
+      exact h1.trans hερ
+    apply hρU
+    rw [Metric.mem_ball]
+    exact lt_of_le_of_lt h3 (by linarith)
+  · intro z hz
+    have h1 : dist z (q : E4) ≤ ε := Metric.mem_closedBall.mp hz
+    have h3 : dist z (q : E4) ≤ (bound - ‖(q : E4)‖) / 2 := h1.trans hεb
+    have h4 : ‖z‖ ≤ ‖(q : E4)‖ + dist z (q : E4) := by
+      have h := norm_sub_le (q : E4) (z - (q : E4))
+      rw [show (q : E4) - (z - (q : E4)) = (q : E4) + ((q : E4) - z) by abel] at h
+      have h' : ‖z‖ = ‖(q : E4) + (z - (q : E4))‖ := by abel_nf
+      rw [h'] 
+      calc ‖(q : E4) + (z - (q : E4))‖ ≤ ‖(q : E4)‖ + ‖z - (q : E4)‖ := norm_add_le _ _
+        _ = ‖(q : E4)‖ + dist z (q : E4) := by rw [dist_eq_norm]
+    linarith
+
+
+/-- **Step 3**: choose one nonzero point in each available open ball, with pairwise disjoint whole
+positive rays.  The countable index set is injected into `ℕ`, unused `ℕ`-indices get `univ`, and the
+accepted radial selection runs on `ℕ`. -/
+theorem exists_radial_selection (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
+    (hne : ∀ i, (B i).Nonempty) (h0 : ∀ i, (0 : E4) ∉ B i) :
+    ∃ b : ι → E4, (∀ i, b i ∈ B i) ∧ (∀ i, b i ≠ 0) ∧
+      ∀ i j, i ≠ j → Disjoint (posRay (b i)) (posRay (b j)) := by
+  classical
+  obtain ⟨e, he⟩ := Countable.exists_injective_nat ι
+  -- the ℕ-indexed family: the prescribed ball at used indices, `univ` elsewhere
+  set U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else Set.univ
+    with hU'
+  have hU'_open : ∀ n, IsOpen (U' n) := by
+    intro n
+    by_cases h : ∃ i, e i = n
+    · have hU'n : U' n = B (Classical.choose h) := by
+        rw [hU']; exact dif_pos h
+      rw [hU'n]; exact hB _
+    · have hU'n : U' n = Set.univ := by
+        rw [hU']; exact dif_neg h
+      rw [hU'n]; exact isOpen_univ
+  have hU'_ne : ∀ n, (U' n).Nonempty := by
+    intro n
+    by_cases h : ∃ i, e i = n
+    · have hU'n : U' n = B (Classical.choose h) := by
+        rw [hU']; exact dif_pos h
+      rw [hU'n]; exact hne _
+    · have hU'n : U' n = Set.univ := by
+        rw [hU']; exact dif_neg h
+      rw [hU'n]; exact Set.univ_nonempty
+  obtain ⟨q', hq'U, hq'0, hq'disj⟩ :=
+    CountableRadialSelection.exists_disjoint_positive_stems U' hU'_open hU'_ne
+  refine ⟨fun i => q' (e i), ?_, ?_, ?_⟩
+  · -- the selected point at a used index lies in the prescribed ball
+    intro i
+    have hex : ∃ j, e j = e i := ⟨i, rfl⟩
+    have hU'eq : U' (e i) = B (Classical.choose hex) := by
+      rw [hU']
+      exact dif_pos hex
+    have hch : Classical.choose hex = i := he (Classical.choose_spec hex)
+    have hmem : q' (e i) ∈ B (Classical.choose hex) := by
+      rw [← hU'eq]; exact hq'U (e i)
+    rwa [hch] at hmem
+  · intro i
+    exact hq'0 (e i)
+  · intro i j hij
+    have heij : e i ≠ e j := fun h => hij (he h)
+    exact hq'disj (e i) (e j) heij
+
+
+/-- A homeomorphism of `E4` fixing the origin restricts to the punctured space. -/
+theorem exists_punctured (h : E4 ≃ₜ E4) (h0 : h 0 = 0) :
+    ∃ h' : P0 ≃ₜ P0, ∀ x : P0, ((h' x : E4)) = h (x : E4) := by
+  have hne : ∀ x : E4, x ≠ 0 → h x ≠ 0 := by
+    intro x hx hh
+    exact hx (h.injective (hh.trans h0.symm))
+  have hne' : ∀ x : E4, x ≠ 0 → h.symm x ≠ 0 := by
+    intro x hx hh
+    apply hx
+    calc x = h (h.symm x) := (h.apply_symm_apply x).symm
+      _ = h 0 := by rw [hh]
+      _ = 0 := h0
+  let f : P0 → P0 := fun x => ⟨h (x : E4), hne (x : E4) x.2⟩
+  let g : P0 → P0 := fun x => ⟨h.symm (x : E4), hne' (x : E4) x.2⟩
+  have hf : Continuous f :=
+    Continuous.subtype_mk (h.continuous.comp continuous_subtype_val)
+      (fun x => hne (x : E4) x.2)
+  have hg : Continuous g :=
+    Continuous.subtype_mk (h.symm.continuous.comp continuous_subtype_val)
+      (fun x => hne' (x : E4) x.2)
+  have hfg : Function.LeftInverse g f := by
+    intro x
+    apply Subtype.ext
+    show h.symm (h (x : E4)) = (x : E4)
+    exact h.symm_apply_apply (x : E4)
+  have hgf : Function.RightInverse g f := by
+    intro x
+    apply Subtype.ext
+    show h (h.symm (x : E4)) = (x : E4)
+    exact h.apply_symm_apply (x : E4)
+  refine ⟨Homeomorph.mk (Equiv.mk f g hfg hgf) hf hg, ?_⟩
+  intro x
+  rfl
+
+/-- **Step 4**: for each center, an actual homeomorphism of `P0` moving it to the selected point,
+fixing everything outside the center's ball. -/
+theorem exists_moves (B : ι → Set E4) (hB : ∀ i, IsOpen (B i))
+    (hBc : ∀ i, IsPreconnected (B i)) (q : ι → P0) (hq : ∀ i, (q i : E4) ∈ B i)
+    (b : ι → E4) (hb : ∀ i, b i ∈ B i) (hb0 : ∀ i, b i ≠ 0)
+    (h0 : ∀ i, (0 : E4) ∉ B i) :
+    ∃ h : ι → (P0 ≃ₜ P0),
+      (∀ i, (h i) (q i) = (⟨b i, by simpa using hb0 i⟩ : P0)) ∧
+      (∀ i (x : P0), (x : E4) ∉ B i → (h i) x = x) := by
+  classical
+  have key : ∀ i, ∃ h' : P0 ≃ₜ P0,
+      h' (q i) = (⟨b i, by simpa using hb0 i⟩ : P0) ∧
+      (∀ x : P0, (x : E4) ∉ B i → h' x = x) := by
+    intro i
+    obtain ⟨H, hHfix, hHmove⟩ :=
+      BoundedFinitePointMove.exists_move_in_open (hB i) (hBc i) (hq i) (hb i)
+    have hH0 : H 0 = 0 := by
+      have h0not : (0 : E4) ∉ B i := h0 i
+      exact hHfix (by simpa using h0not)
+    obtain ⟨H', hH'⟩ := exists_punctured H hH0
+    refine ⟨H', ?_, ?_⟩
+    · apply Subtype.ext
+      rw [hH']
+      exact hHmove
+    · intro x hx
+      apply Subtype.ext
+      rw [hH']
+      exact hHfix (by simpa using hx)
+  choose h hprop using key
+  exact ⟨h, fun i => (hprop i).1, fun i => (hprop i).2⟩
+
+
+/-- The union of a locally finite family of closed sets is closed (the support union used by the
+pasting). -/
+theorem isClosed_iUnion_of_locallyFinite {S : ι → Set P0} (hS : ∀ i, IsClosed (S i))
+    (hLF : LocallyFinite S) : IsClosed (⋃ i, S i) :=
+  hLF.isClosed_iUnion hS
+
+
+
+
+
+/-- A homeomorphism fixing the complement of a set preserves that set. -/
+theorem image_eq_of_fixes_compl {g : P0 ≃ₜ P0} {B : Set P0}
+    (hfix : ∀ x, x ∉ B → g x = x) : g '' B = B := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    by_contra hc
+    have h2 : g (g x) = g x := hfix (g x) hc
+    have h3 : g x = x := g.injective h2
+    exact hc (h3.symm ▸ hx)
+  · intro hy
+    refine ⟨g.symm y, ?_, g.apply_symm_apply y⟩
+    by_contra hc
+    have h2 : g (g.symm y) = g.symm y := hfix (g.symm y) hc
+    rw [g.apply_symm_apply] at h2
+    exact hc (h2 ▸ hy)
+
+/-- Around a point of one member of a locally finite family of pairwise disjoint closed sets, the
+union of all the *other* members is closed and avoids the point; hence its complement is a
+neighbourhood of the point. -/
+theorem mem_nhds_compl_iUnion {S : ι → Set P0} (hLF : LocallyFinite S)
+    (hS : ∀ i, IsClosed (S i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (S i) (S j)) (x : P0) (i : ι) (hi : x ∈ S i) :
+    ((⋃ j ∈ {j : ι | j ≠ i}, S j)ᶜ) ∈ nhds x := by
+  have hsub : LocallyFinite (fun j : {j : ι // j ≠ i} => S ↑j) :=
+    hLF.comp_injective (fun a b hab => Subtype.ext hab)
+  have hclosed : IsClosed (⋃ j ∈ {j : ι | j ≠ i}, S j) := by
+    rw [Set.biUnion_eq_iUnion]
+    exact hsub.isClosed_iUnion (fun j => hS _)
+  have hxnot : x ∉ ⋃ j ∈ {j : ι | j ≠ i}, S j := by
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    rintro ⟨j, hj, hxj⟩
+    exact hj (by
+      by_contra hji
+      exact Set.disjoint_left.mp (hdisj j i hji) hxj hi)
+  exact hclosed.isOpen_compl.mem_nhds hxnot
+
+
+
+/-- **Step 6**: paste the local homeomorphisms supported on the pairwise disjoint closed sets
+`closure (U i)`; the pasted map is `h i` on the support of `i` and the identity outside the union. -/
+theorem exists_paste (U : ι → Set P0) (hU : ∀ i, IsOpen (U i))
+    (hUdisj : ∀ i j, i ≠ j → Disjoint (closure (U i)) (closure (U j)))
+    (hLF : LocallyFinite U)
+    (B : ι → Set P0) (hBsub : ∀ i, B i ⊆ U i)
+    (h : ι → P0 ≃ₜ P0)
+    (hfix : ∀ i, ∀ x : P0, x ∉ B i → h i x = x) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ i (x : P0), x ∈ closure (U i) → H x = h i x) ∧
+      (∀ x : P0, x ∉ ⋃ i, closure (U i) → H x = x) := by
+  classical
+  have hinv_cl : ∀ i, h i '' closure (U i) = closure (U i) := by
+    intro i
+    have hinvB : h i '' (B i) = B i := image_eq_of_fixes_compl (hfix i)
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      rcases em (x ∈ B i) with hxb | hxb
+      · have h : h i x ∈ h i '' B i := Set.mem_image_of_mem (h i) hxb
+        rw [hinvB] at h
+        exact subset_closure (hBsub i h)
+      · rw [hfix i x hxb]; exact hx
+    · intro hy
+      refine ⟨(h i).symm y, ?_, (h i).apply_symm_apply y⟩
+      rcases em ((h i).symm y ∈ B i) with hyb | hyb
+      · exact subset_closure (hBsub i hyb)
+      · have hsym : (h i).symm y = y := by
+          have h1 : h i ((h i).symm y) = (h i).symm y := hfix i _ hyb
+          rw [(h i).apply_symm_apply y] at h1
+          exact h1.symm
+        rw [hsym]; exact hy
+  have hSclosed : IsClosed (⋃ i, closure (U i)) :=
+    isClosed_iUnion_of_locallyFinite (fun i => isClosed_closure) hLF.closure
+  let S : Set P0 := ⋃ i, closure (U i)
+  have hSmem : ∀ x ∈ S, ∃ i, x ∈ closure (U i) := fun x hx => Set.mem_iUnion.mp hx
+  have hSmemS : ∀ (x : P0) (i : ι), x ∈ closure (U i) → x ∈ S :=
+    fun x i hi => Set.mem_iUnion.mpr ⟨i, hi⟩
+  have huniq : ∀ x (i j : ι), x ∈ closure (U i) → x ∈ closure (U j) → i = j := by
+    intro x i j hi hj
+    by_contra hij
+    exact Set.disjoint_left.mp (hUdisj i j hij) hi hj
+  have mem_image : ∀ (i : ι) {x : P0}, x ∈ closure (U i) → h i x ∈ closure (U i) := by
+    intro i x hx
+    have hmem : h i x ∈ h i '' closure (U i) := Set.mem_image_of_mem (h i) hx
+    rwa [hinv_cl i] at hmem
+  have mem_symm : ∀ (i : ι) {x : P0}, x ∈ closure (U i) → (h i).symm x ∈ closure (U i) := by
+    intro i x hx
+    have hmem : x ∈ h i '' closure (U i) := by rw [hinv_cl i]; exact hx
+    obtain ⟨z, hz, hzy⟩ := hmem
+    rw [← hzy, (h i).symm_apply_apply]
+    exact hz
+  let F : P0 → P0 := fun x => if hx : x ∈ S then h (Classical.choose (hSmem x hx)) x else x
+  let G : P0 → P0 := fun x => if hx : x ∈ S then (h (Classical.choose (hSmem x hx))).symm x else x
+  have hF_apply : ∀ x (i : ι), x ∈ closure (U i) → F x = h i x := by
+    intro x i hi
+    have hx : x ∈ S := hSmemS x i hi
+    have hch : Classical.choose (hSmem x hx) = i :=
+      huniq x _ i (Classical.choose_spec (hSmem x hx)) hi
+    simp only [F, dif_pos hx]
+    rw [hch]
+  have hF_out : ∀ x, x ∉ S → F x = x := fun x hx => by simp only [F, dif_neg hx]
+  have hG_apply : ∀ x (i : ι), x ∈ closure (U i) → G x = (h i).symm x := by
+    intro x i hi
+    have hx : x ∈ S := hSmemS x i hi
+    have hch : Classical.choose (hSmem x hx) = i :=
+      huniq x _ i (Classical.choose_spec (hSmem x hx)) hi
+    simp only [G, dif_pos hx]
+    rw [hch]
+  have hG_out : ∀ x, x ∉ S → G x = x := fun x hx => by simp only [G, dif_neg hx]
+  have hFG : Function.LeftInverse G F := by
+    intro x
+    by_cases hx : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hx
+      rw [hF_apply x i hi, hG_apply _ i (mem_image i hi), (h i).symm_apply_apply]
+    · rw [hF_out x hx, hG_out x hx]
+  have hGF : Function.RightInverse G F := by
+    intro x
+    by_cases hx : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hx
+      rw [hG_apply x i hi, hF_apply _ i (mem_symm i hi), (h i).apply_symm_apply]
+    · rw [hG_out x hx, hF_out x hx]
+  -- near a point of one support, the only support meeting the point is that one
+  have hnear : ∀ (x : P0) (i : ι), x ∈ closure (U i) →
+      ((⋃ j ∈ {j : ι | j ≠ i}, closure (U j))ᶜ) ∈ nhdsWithin x S :=
+    fun x i hi => nhdsWithin_le_nhds (s := S) (a := x)
+      (mem_nhds_compl_iUnion hLF.closure (fun i => isClosed_closure) hUdisj x i hi)
+  have hOnly : ∀ (i : ι) (x y : P0), x ∈ closure (U i) →
+      y ∈ S → y ∈ ((⋃ j ∈ {j : ι | j ≠ i}, closure (U j))ᶜ) →
+      y ∈ closure (U i) := by
+    intro i x y hx hyS hyV
+    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hyS
+    by_contra hji
+    exact hyV (Set.mem_iUnion.mpr ⟨j, Set.mem_iUnion.mpr ⟨fun h => hji (h ▸ hj), hj⟩⟩)
+  -- continuity
+  have hcontAt : ∀ x : P0, ContinuousAt F x := by
+    intro x
+    by_cases hxS : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hxS
+      have hwithin : ContinuousWithinAt F S x := by
+        refine ContinuousWithinAt.congr_of_eventuallyEq
+          ((h i).continuous.continuousAt).continuousWithinAt ?_ ?_
+        · filter_upwards [self_mem_nhdsWithin, hnear x i hi] with y hyS hyV
+          exact hF_apply y i (hOnly i x y hi hyS hyV)
+        · exact hF_apply x i hi
+      have hwithin' : ContinuousWithinAt F Sᶜ x := by
+        by_cases hcl : x ∈ closure (Sᶜ)
+        · have hxU : x ∉ U i := by
+            intro hxU
+            obtain ⟨y, hyU, hyS⟩ := mem_closure_iff.mp hcl (U i) (hU i) hxU
+            exact hyS (Set.mem_iUnion.mpr ⟨i, subset_closure hyU⟩)
+          have hfixx : h i x = x := hfix i x (fun hc => hxU (hBsub i hc))
+          exact continuousWithinAt_id.congr (fun y hy => hF_out y hy)
+            (by simp only [hF_apply x i hi, hfixx, id_eq])
+        · rw [ContinuousWithinAt, notMem_closure_iff_nhdsWithin_eq_bot.mp hcl]
+          exact Filter.tendsto_bot
+      have hunion := hwithin.union hwithin'
+      rw [Set.union_compl_self] at hunion
+      exact (continuousWithinAt_univ F x).mp hunion
+    · have hcomp : Sᶜ ∈ nhds x := hSclosed.isOpen_compl.mem_nhds hxS
+      exact ContinuousAt.congr continuousAt_id (Filter.eventuallyEq_of_mem hcomp (fun y hy => (hF_out y hy).symm))
+  have hcontGAt : ∀ x : P0, ContinuousAt G x := by
+    intro x
+    by_cases hxS : x ∈ S
+    · obtain ⟨i, hi⟩ := hSmem x hxS
+      have hwithin : ContinuousWithinAt G S x := by
+        refine ContinuousWithinAt.congr_of_eventuallyEq
+          ((h i).symm.continuous.continuousAt).continuousWithinAt ?_ ?_
+        · filter_upwards [self_mem_nhdsWithin, hnear x i hi] with y hyS hyV
+          exact hG_apply y i (hOnly i x y hi hyS hyV)
+        · exact hG_apply x i hi
+      have hwithin' : ContinuousWithinAt G Sᶜ x := by
+        by_cases hcl : x ∈ closure (Sᶜ)
+        · have hxU : x ∉ U i := by
+            intro hxU
+            obtain ⟨y, hyU, hyS⟩ := mem_closure_iff.mp hcl (U i) (hU i) hxU
+            exact hyS (Set.mem_iUnion.mpr ⟨i, subset_closure hyU⟩)
+          have hfixx : (h i).symm x = x := by
+            have h1 : h i x = x := hfix i x (fun hc => hxU (hBsub i hc))
+            calc (h i).symm x = (h i).symm (h i x) := by rw [h1]
+              _ = x := (h i).symm_apply_apply x
+          exact continuousWithinAt_id.congr (fun y hy => hG_out y hy)
+            (by simp only [hG_apply x i hi, hfixx, id_eq])
+        · rw [ContinuousWithinAt, notMem_closure_iff_nhdsWithin_eq_bot.mp hcl]
+          exact Filter.tendsto_bot
+      have hunion := hwithin.union hwithin'
+      rw [Set.union_compl_self] at hunion
+      exact (continuousWithinAt_univ G x).mp hunion
+    · have hcomp : Sᶜ ∈ nhds x := hSclosed.isOpen_compl.mem_nhds hxS
+      exact ContinuousAt.congr continuousAt_id (Filter.eventuallyEq_of_mem hcomp (fun y hy => (hG_out y hy).symm))
+  exact ⟨Homeomorph.mk (Equiv.mk F G hFG hGF) (continuous_iff_continuousAt.mpr hcontAt)
+      (continuous_iff_continuousAt.mpr hcontGAt),
+    fun i x hx => hF_apply x i hx, fun x hx => hF_out x hx⟩
+
+
+/-- **Step 7 (core)**: the ambient radialization, with the bound-fixing, the inside-bound and the
+disjoint-ray conclusions. -/
+theorem exists_ambient_radialization_core (q : ι → P0) (hinj : Function.Injective q)
+    (hLF : LocallyFinite (fun i => ({q i} : Set P0)))
+    (hbound : ∀ i, (q i) ∈ boundSet) :
+    ∃ H : P0 ≃ₜ P0,
+      (∀ x : P0, bound ≤ ‖(x : E4)‖ → H x = x) ∧
+      (∀ i, ‖(H (q i) : E4)‖ < bound) ∧
+      (∀ i j, i ≠ j → Disjoint (posRay (H (q i) : E4)) (posRay (H (q j) : E4))) := by
+  classical
+  -- step 1: separated locally finite neighborhoods inside the bound
+  obtain ⟨U, hU, hqU, hcl, hUdisj, hLFU⟩ := exists_neighborhoods q hinj hLF hbound
+  -- step 2: a small ball around each center (avoiding the origin, inside the neighborhood and bound)
+  have hball : ∀ i, ∃ ε : ℝ, 0 < ε ∧ (∀ z : E4, z ∈ ball (q i : E4) ε → z ≠ 0) ∧
+      (∀ z : E4, z ∈ ball (q i : E4) ε → ‖z‖ < bound) ∧
+      (∀ z : P0, (z : E4) ∈ ball (q i : E4) ε → z ∈ U i) := by
+    intro i
+    obtain ⟨ε, hε, hne, hU', hb⟩ := exists_ball (q i) (U i) (hU i) (hqU i) (hcl i)
+    refine ⟨ε, hε, ?_, ?_, ?_⟩
+    · intro z hz
+      exact hne z (ball_subset_closedBall hz)
+    · intro z hz
+      exact hb z (ball_subset_closedBall hz)
+    · intro z hz
+      have hz' : (z : E4) ∈ closedBall (q i : E4) ε := ball_subset_closedBall hz
+      have := hU' (z : E4) z.2 hz'
+      simpa using this
+  choose ε hε0 hεne hεb hεU using hball
+  -- step 3: the radial selection
+  have hBopen : ∀ i, IsOpen (ball (q i : E4) (ε i)) := fun i => isOpen_ball
+  have hBne : ∀ i, (ball (q i : E4) (ε i)).Nonempty := fun i => ⟨_, mem_ball_self (hε0 i)⟩
+  have hB0 : ∀ i, (0 : E4) ∉ ball (q i : E4) (ε i) := fun i hz => hεne i 0 hz rfl
+  obtain ⟨b, hbB, hb0, hbdisj⟩ := exists_radial_selection
+    (fun i => ball (q i : E4) (ε i)) hBopen hBne hB0
+  -- steps 4-5: the local moves
+  have hBpc : ∀ i, IsPreconnected (ball (q i : E4) (ε i)) := fun i => (convex_ball _ _).isPreconnected
+  obtain ⟨h, hhq, hhfix⟩ := exists_moves (fun i => ball (q i : E4) (ε i)) hBopen hBpc q
+    (fun i => mem_ball_self (hε0 i)) b hbB hb0 hB0
+  -- step 6: the pasting
+  obtain ⟨H, hHsupp, hHout⟩ := exists_paste U hU hUdisj hLFU
+    (fun i => {x : P0 | (x : E4) ∈ ball (q i : E4) (ε i)})
+    (fun i z hz => hεU i z hz) h
+    (fun i z hz => hhfix i z hz)
+  refine ⟨H, ?_, ?_, ?_⟩
+  · -- the bound exterior is fixed
+    intro x hx
+    apply hHout
+    intro hxS
+    -- `x ∈ S ⊆ boundSet` contradicts `bound ≤ ‖x‖`
+    have hx' : x ∈ ⋃ i, closure (U i) := hxS
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx'
+    exact absurd (hcl i hi) (not_lt.mpr hx)
+  · -- the centers stay inside the bound
+    intro i
+    have hqmem : q i ∈ closure (U i) := subset_closure (hqU i)
+    have hEq : (H (q i) : E4) = b i := by
+      have h1 : H (q i) = h i (q i) := hHsupp i (q i) hqmem
+      rw [h1, hhq i]
+    rw [hEq]
+    exact hεb i (b i) (hbB i)
+  · -- the radial images are pairwise disjoint
+    intro i j hij
+    have hqmem : q i ∈ closure (U i) := subset_closure (hqU i)
+    have hqmemj : q j ∈ closure (U j) := subset_closure (hqU j)
+    have h1 : H (q i) = h i (q i) := hHsupp i (q i) hqmem
+    have h2 : H (q j) = h j (q j) := hHsupp j (q j) hqmemj
+    rw [h1, h2, hhq i, hhq j]
+    exact hbdisj i j hij
+/-- A locally finite family of sets meets a compact set in only finitely many members. -/
+theorem finite_of_locallyFinite_of_isCompact {X : Type*} [TopologicalSpace X] {f : ι → Set X}
+    (hLF : LocallyFinite f) {K : Set X} (hK : IsCompact K) :
+    {i | (f i ∩ K).Nonempty}.Finite := by
+  classical
+  -- each point of `K` has an open neighbourhood meeting only finitely many members
+  have hx : ∀ x : K, ∃ O : Set X, IsOpen O ∧ (x : X) ∈ O ∧ {i | (f i ∩ O).Nonempty}.Finite := by
+    intro x
+    obtain ⟨O, hO, hfin⟩ := hLF (x : X)
+    obtain ⟨O', hsub, hO', hxO'⟩ := mem_nhds_iff.mp hO
+    exact ⟨O', hO', hxO', hfin.subset (fun i hi => by
+      obtain ⟨z, hzf, hzO⟩ := hi
+      exact ⟨z, hzf, hsub hzO⟩)⟩
+  choose O hOopen hxO hfin using hx
+  -- a finite subcover of the compact set
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun x : K => O x)
+    (fun x => hOopen x) (fun x hxK => Set.mem_iUnion.mpr ⟨⟨x, hxK⟩, hxO ⟨x, hxK⟩⟩)
+  -- any member meeting `K` meets one of the finitely many neighbourhoods
+  refine (t.finite_toSet.biUnion fun x _ => hfin x).subset ?_
+  rintro i ⟨z, hzf, hzK⟩
+  have hzcover : z ∈ ⋃ x ∈ t, O x := ht hzK
+  obtain ⟨x, hxt, hzx⟩ := Set.mem_iUnion₂.mp hzcover
+  exact Set.mem_iUnion₂.mpr ⟨x, hxt, ⟨z, hzf, hzx⟩⟩
+
+end DSTubeModel
+

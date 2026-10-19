@@ -1,0 +1,11 @@
+# Complete source semantic review
+
+The full 101-line target and the actual selected FlatSourceOpenTransport compatibility source were read. No semantic defect was identified. This reviewer did not author the target; older source/grid/incoming/p2-restoration and prerequisite internal author/reviewer participation is disclosed. This is internal Codex nonauthor review, not reciprocal Claude acceptance.
+
+CubicalLiftOn retains every original open U, true total-regular original f/g, all k, entire original front and a uniform original-g germ. NeighborhoodLiftOn is its universal quantification over original V containing K. The general theorem explicitly keeps hc and a real homeomorphism compression hcomp; it does not manufacture their truth from arbitrary sets.
+
+For original V/f/g, f is pulled from V along e on model E, g from U on actual e-preimage U. If A is the given front-germ witness, E intersect e-preimage A is open and contains X: X subset K subset E and e fixes every K point. This is the only needed fixation; there is no assumption of identity on a neighborhood of X. On this new witness, e x is literally a member of old A, so old equality holds for every original cube parameter. No onto-E, invariant model, U<=E, outer-side or T2 assumption is used.
+
+hc produces N/F on the actual pulled sources. N'=e''N is open and contains entire K because for x in K, x lies in N and e x=x. N' is inside original V by N<=E and MapsTo e E V. Pulling F by e.symm on N' restores full original f-front equality at every source point using e(e.symm x)=x. The model output germ A' is restored on e''A', not on a presumed invariant domain: it contains X by pointwise fixation, is in N', and lies in original U because A' subset e-preimage U. On it e.symm(e y)=y restores exactly the same original g for every time/cube parameter.
+
+Actual source open embeddings preserve total regularity by product identity embedding composed with the original total local homeomorphism. This is not fibrewise regularity plus continuity. k=0 and empty sets need no exception. Four literal geometric instances are separate root consumers; this generic transport does not prove arbitrary compressions, full B/Kan/globalization/S2/Poincare. Historical Flat compatibility/sample/generic-factorization/opposite acceptance is not upgraded.

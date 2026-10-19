@@ -1,0 +1,10 @@
+import Poincare4D.CompactCoreTube
+
+#print axioms Poincare4D.CompactCoreTube.injOn_core
+#print axioms Poincare4D.CompactCoreTube.exists_uniform_injective_neighborhood
+#print axioms Poincare4D.CompactCoreTube.isOpen_inverseLocus
+#print axioms Poincare4D.CompactCoreTube.localHomeomorphOn_inverseLocus
+#print axioms Poincare4D.CompactCoreTube.isOpenEmbedding_of_injOn
+#print axioms Poincare4D.CompactCoreTube.exists_uniform_openEmbedding
+#print axioms Poincare4D.CompactCoreTube.exists_uniform_closedBall_injOn
+#print axioms Poincare4D.CompactCoreTube.exists_uniform_closedEmbedding

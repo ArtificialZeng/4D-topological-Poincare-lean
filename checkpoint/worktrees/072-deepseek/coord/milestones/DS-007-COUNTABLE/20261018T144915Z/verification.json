@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean",
+      "sha256": "f4dd8838f425e856db29f77752cace1ae5dffd3e1d7c2497fdc49784a013f07d",
+      "module": "CountableAssembly"
+    }
+  ],
+  "runs": [
+    {
+      "module": "CountableAssembly",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-COUNTABLE/20261018T144915Z/objects/CountableAssembly.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:57:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  z\nin the target expression\n  (H n) (r.F q) \u2260 r.F q\n\ncase neg\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\nC : Set M\nH : \u2115 \u2192 M \u2243\u209c M\nhdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))\nhlf : LocallyFinite fun n => support (H n)\nj : \u2115 \u2192 EuclideanSpace \u211d (Fin 4) \u2192 M\nK : \u2115 \u2192 Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhengulf : \u2200 (n : \u2115), j n '' (K n).space \u2286 \u21d1(H n) '' r.F '' {q | 0 < q.1}\nhfixC : \u2200 (n : \u2115), \u2200 x \u2208 C, (H n) x = x\nG : M \u2243\u209c M := supportHomeomorph hdisj hlf\nhfixG : \u2200 x \u2208 C, G x = x\nhsupp : support G = \u22c3 n, support (H n)\ny : M\nhy : y \u2208 \u22c3 n, j n '' (K n).space\nn : \u2115\nhyn : y \u2208 j n '' (K n).space\nz : M\nhzy : (H n) z = y\nq : \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhq : q \u2208 {q | 0 < q.1}\nhqz : r.F q = z\nhEq : \u00acr.F q = y\n\u22a2 (H n) (r.F q) \u2260 r.F q\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:65:21: error: Type mismatch\n  rfl\nhas type\n  ?m.302 = ?m.302\nbut is expected to have type\n  (H n) (r.F q) = (H n) z\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:78:14: error(lean.unknownIdentifier): Unknown identifier `hno'`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:79:6: error: Type mismatch\n  hGfix\nhas type\n  G (r.F q) = r.F q\nbut is expected to have type\n  False\n"
+    }
+  ]
+}

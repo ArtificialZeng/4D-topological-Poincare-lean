@@ -1,0 +1,17 @@
+import FiniteActualTower
+
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.markedTransport
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.markedTransport_cell
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.exists_absorption
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.absorption
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.absorption_freeEnd
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.childMap
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.comparison
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.comparison_cell
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.rescalingEquiv
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.throughCylinder
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.throughCylinder_apply
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.candidate
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.candidate_homotopic_child
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.childEquiv
+#print axioms Poincare4D.FiniteActualTower.CollaredPushout.childEquiv_apply

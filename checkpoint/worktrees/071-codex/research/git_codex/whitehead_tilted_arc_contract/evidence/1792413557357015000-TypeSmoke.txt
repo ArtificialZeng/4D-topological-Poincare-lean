@@ -1,0 +1,16 @@
+WhiteheadTiltedArcContract.ActualHookBArcISpec : Prop
+Poincare4D.BingShrinking.Whitehead.tubeChart_arcI {σ : ℝ} (h1 : sW4 < σ) (h2 : σ < sW1) (ζ : ℂ) :
+  ↑tubeChart (↑σ, ζ) = arcMap WI AI false (ΘI σ) ζ
+Poincare4D.BingShrinking.Whitehead.WI_of_ge {θ : ℝ} (h : 3 / 8 + 1 / 128 ≤ θ) : WI θ = lq
+Poincare4D.BingShrinking.Whitehead.AI_of_ge {θ : ℝ} (h : 1 ≤ θ) : AI θ = 0
+ContractingWith.fixedPoint.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} (f : α → α) (hf : ContractingWith K f)
+  [Nonempty α] [CompleteSpace α] : α
+ContractingWith.fixedPoint_lipschitz_in_map.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} {f : α → α}
+  (hf : ContractingWith K f) [Nonempty α] [CompleteSpace α] {g : α → α} (hg : ContractingWith K g) {C : ℝ}
+  (hfg : ∀ (z : α), dist (f z) (g z) ≤ C) :
+  dist (ContractingWith.fixedPoint f hf) (ContractingWith.fixedPoint g hg) ≤ C / (1 - ↑K)
+Real.hasDerivAt_arccos {x : ℝ} (h₁ : x ≠ -1) (h₂ : x ≠ 1) : HasDerivAt arccos (-(1 / √(1 - x ^ 2))) x
+Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le.{u_3, u_4} {𝕜 : Type u_3} {G : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f f' : 𝕜 → G} {s : Set 𝕜} {C : NNReal} (hs : Convex ℝ s)
+  (hf : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (bound : ∀ x ∈ s, ‖f' x‖₊ ≤ C) : LipschitzOnWith C f s
+'WhiteheadTiltedArcContract.ActualHookBArcISpec' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Sets.Opens
+import NeighborhoodHandleLifting
+import RegularFamilyUnion
+import HornHandleTransport
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"

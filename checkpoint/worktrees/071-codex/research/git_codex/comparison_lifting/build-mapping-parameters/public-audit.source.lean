@@ -1,0 +1,10 @@
+import MappingParameters
+
+#print axioms LashofMappingParameters.vertexEquiv
+#print axioms LashofMappingParameters.vertexEquiv_comp
+#print axioms LashofMappingParameters.homotopyEdge
+#print axioms LashofMappingParameters.edgeHomotopy
+#print axioms LashofMappingParameters.edgeHomotopy_homotopyEdge
+#print axioms LashofMappingParameters.homotopyEdge_edgeHomotopy
+#print axioms LashofMappingParameters.homotopyEdgeEquiv
+#print axioms LashofMappingParameters.homotopyEdge_map_edge_eq_iff

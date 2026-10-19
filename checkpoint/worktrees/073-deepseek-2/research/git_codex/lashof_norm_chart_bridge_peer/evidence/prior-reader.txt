@@ -1,0 +1,10 @@
+import DifferentialGeometry.Topology.Homeomorph.SphereExtension
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic
+import PhysicalCoreCompression
+import CompressedProtectedChart
+import Lean
+open Lean Elab Command in
+run_cmd do
+ for m in (← getEnv).header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"

@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/Stages.lean",
+      "sha256": "b3c12f7f320eb488281ee03c0954881de5021dcdd3ba76e0416621e159f2f2e8",
+      "module": "Stages"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Stages",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-006-STAGES/20261018T142358Z/objects/Stages.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:61:35: error: Application type mismatch: The argument\n  hC\u2099 hx\nhas type\n  x \u2208 C n\nbut is expected to have type\n  ?m.317 \u2208 C 0\nin the application\n  hint (hC\u2099 hx)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:106:17: error: Application type mismatch: The argument\n  y\nhas type\n  M\nof sort `Type u_1` but is expected to have type\n  \u2191(LashofTubeAssembly.HalfSpace 3)\nof sort `Type` in the application\n  Exists.intro y\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:106:16: error: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Stages.lean:107:8: error: unsolved goals\ncase succ.refine_1.inr.refine_2\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nn : \u2115\nih :\n  \u2200 (C : \u2115 \u2192 Set M) (K : \u2115 \u2192 Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))),\n    (\u2200 (k : \u2115), IsCompact (C k)) \u2192\n      (\u2200 (k : \u2115), (K k).faces.Finite) \u2192\n        (\u2200 (k : \u2115), \u2200 s \u2208 (K k).faces, s.card \u2264 2) \u2192\n          (\u2200 (k : \u2115), C (k + 1) \u2286 C k) \u2192\n            C 0 \u2286 r.F '' {q | 0 < q.1} \u2192\n              (\u2200 k \u2264 n, r.F \u2218 \u21d1e '' (K k).space \u2286 C n) \u2192\n                \u2203 H,\n                  (\u2200 x \u2208 C n, H x = x) \u2227\n                    AllInTube r e K n H \u2227\n                      IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H x \u2260 x})\nC : \u2115 \u2192 Set M\nK : \u2115 \u2192 Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhC : \u2200 (k : \u2115), IsCompact (C k)\nhK : \u2200 (k : \u2115), (K k).faces.Finite\nhd : \u2200 (k : \u2115), \u2200 s \u2208 (K k).faces, s.card \u2264 2\nhnest : \u2200 (k : \u2115), C (k + 1) \u2286 C k\nhint : C 0 \u2286 r.F '' {q | 0 < q.1}\nhtarget : \u2200 k \u2264 n + 1, r.F \u2218 \u21d1e '' (K k).space \u2286 C (n + 1)\nhtarget' : \u2200 k \u2264 n, r.F \u2218 \u21d1e '' (K k).space \u2286 C n\nH' : M \u2243\u209c M\nhfix' : \u2200 x \u2208 C n, H' x = x\nhAll' : AllInTube r e K n H'\nhcomp' : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H' x \u2260 x})\nhC\u2099 : C (n + 1) \u2286 C n\nhCint' : C (n + 1) \u2286 (r.ambientExtend H').F '' {q | 0 < q.1}\nH'' : M \u2243\u209c M\nhfix'' : \u2200 x \u2208 C (n + 1), H'' x = x\nhKengulf'' : (r.ambientExtend H').F \u2218 \u21d1e '' (K (n + 1)).space \u2286 ((r.ambientExtend H').ambientExtend H'').tube\nhcomp'' : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] {x | H'' x \u2260 x})\nH : M \u2243\u209c M := H'.trans H''\nhfixH : \u2200 x \u2208 C (n + 1), H x = x\nhk : n + 1 \u2264 n + 1\nhsub : r.F \u2218 \u21d1e '' (K (n + 1)).space \u2286 C (n + 1)\nhfixH' : \u2200 y \u2208 r.F \u2218 \u21d1e '' (K (n + 1)).space, H' y = y\nhfin : (r.ambientExtend H).tube = \u21d1H'' '' (r.ambientExtend H').tube\ny : M\nhy : y \u2208 r.F \u2218 \u21d1e '' (K (n + 1)).space\n\u22a2 H'' y = y\n"
+    }
+  ]
+}

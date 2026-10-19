@@ -1,0 +1,36 @@
+import InteriorHalfSpace
+
+#print axioms Poincare4D.InteriorHalfSpace.E4
+#print axioms Poincare4D.InteriorHalfSpace.euclideanProduct
+#print axioms Poincare4D.InteriorHalfSpace.euclideanProduct_normal
+#print axioms Poincare4D.InteriorHalfSpace.euclideanProduct_tangent
+#print axioms Poincare4D.InteriorHalfSpace.positiveLine
+#print axioms Poincare4D.InteriorHalfSpace.isOpen_positiveLine
+#print axioms Poincare4D.InteriorHalfSpace.positiveLineHomeomorph
+#print axioms Poincare4D.InteriorHalfSpace.positiveHalfLine
+#print axioms Poincare4D.InteriorHalfSpace.positiveHalfLine_coordinate
+#print axioms Poincare4D.InteriorHalfSpace.positiveLineHomeomorph_symm
+#print axioms Poincare4D.InteriorHalfSpace.isOpenEmbedding_positiveHalfLine
+#print axioms Poincare4D.InteriorHalfSpace.range_positiveHalfLine
+#print axioms Poincare4D.InteriorHalfSpace.modelEmbedding
+#print axioms Poincare4D.InteriorHalfSpace.isOpenEmbedding_modelEmbedding
+#print axioms Poincare4D.InteriorHalfSpace.modelEmbedding_normal
+#print axioms Poincare4D.InteriorHalfSpace.modelEmbedding_tangent
+#print axioms Poincare4D.InteriorHalfSpace.modelEmbedding_normal_pos
+#print axioms Poincare4D.InteriorHalfSpace.positiveHalfSpace
+#print axioms Poincare4D.InteriorHalfSpace.range_modelEmbedding
+#print axioms Poincare4D.InteriorHalfSpace.modelChart
+#print axioms Poincare4D.InteriorHalfSpace.modelChart_source
+#print axioms Poincare4D.InteriorHalfSpace.modelChart_apply
+#print axioms Poincare4D.InteriorHalfSpace.modelChart_target
+#print axioms Poincare4D.InteriorHalfSpace.convertChart
+#print axioms Poincare4D.InteriorHalfSpace.convertChart_source
+#print axioms Poincare4D.InteriorHalfSpace.convertChart_apply
+#print axioms Poincare4D.InteriorHalfSpace.convertChart_normal_pos
+#print axioms Poincare4D.InteriorHalfSpace.ambientChart
+#print axioms Poincare4D.InteriorHalfSpace.ambientChart_source
+#print axioms Poincare4D.InteriorHalfSpace.ambientChart_source_subset
+#print axioms Poincare4D.InteriorHalfSpace.ambientChart_apply
+#print axioms Poincare4D.InteriorHalfSpace.ambientChart_normal_pos
+#print axioms Poincare4D.InteriorHalfSpace.exists_ambientChart
+#print axioms Poincare4D.InteriorHalfSpace.iUnion_ambientChart_source

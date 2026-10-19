@@ -1,0 +1,34 @@
+import CutSeamUnionMembership
+
+#print axioms Poincare4D.CutSeamUnionChart.Spatial
+#print axioms Poincare4D.CutSeamUnionChart.Disk
+#print axioms Poincare4D.CutSeamUnionChart.Q
+#print axioms Poincare4D.CutSeamUnionChart.normalParameter
+#print axioms Poincare4D.CutSeamUnionChart.goodDomain
+#print axioms Poincare4D.CutSeamUnionChart.isOpen_goodDomain
+#print axioms Poincare4D.CutSeamUnionChart.center_mem_goodDomain
+#print axioms Poincare4D.CutSeamUnionChart.goodDomain_radial
+#print axioms Poincare4D.CutSeamUnionChart.goodDomain_slope_lt
+#print axioms Poincare4D.CutSeamUnionChart.endParameter_involutive
+#print axioms Poincare4D.CutSeamUnionChart.tubeCoordinates
+#print axioms Poincare4D.CutSeamUnionChart.continuous_tubeCoordinates
+#print axioms Poincare4D.CutSeamUnionChart.normalParameter_tubeCoordinates
+#print axioms Poincare4D.CutSeamUnionChart.endCoordinates_reconstruct
+#print axioms Poincare4D.CutSeamUnionChart.tubeDomain
+#print axioms Poincare4D.CutSeamUnionChart.isOpen_tubeDomain
+#print axioms Poincare4D.CutSeamUnionChart.endpoint_mem_tubeDomain
+#print axioms Poincare4D.CutSeamUnionChart.ambientNeighborhood
+#print axioms Poincare4D.CutSeamUnionChart.isOpen_ambientNeighborhood
+#print axioms Poincare4D.CutSeamUnionChart.localizedSource
+#print axioms Poincare4D.CutSeamUnionChart.isOpen_localizedSource
+#print axioms Poincare4D.CutSeamUnionChart.center_mem_localizedSource
+#print axioms Poincare4D.CutSeamUnionChart.localMap
+#print axioms Poincare4D.CutSeamUnionChart.isOpenEmbedding_localMap
+#print axioms Poincare4D.CutSeamUnionChart.center
+#print axioms Poincare4D.CutSeamUnionChart.localMap_center
+#print axioms Poincare4D.CutSeamUnionChart.chartMap_mem_foot_iff
+#print axioms Poincare4D.CutSeamUnionChart.tubeDomain_chart_eq
+#print axioms Poincare4D.CutSeamUnionChart.normal_bound_of_tube_image
+#print axioms Poincare4D.CutSeamUnionChart.chartMap_mem_tube_of_normal_bound
+#print axioms Poincare4D.CutSeamUnionChart.chartMap_mem_sphereBall_iff
+#print axioms Poincare4D.CutSeamUnionChart.localMap_mem_sphereBall_iff

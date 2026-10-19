@@ -1,0 +1,200 @@
+{
+  "schema": "leaf = exact theorem obligation; closed = Lean statement frozen + nonvacuity witness + zero-sorry proof + independent recheck + consumer call",
+  "created": "2026-10-18",
+  "author": "Claude Fable 5.1 (scratchpad draft; to be committed on agent/claude once the worktree exists)",
+  "endpoint": {
+    "lean": "PunctureSmoothing.poincare_of_noncompact_smoothing_and_bare_proper_product",
+    "file": "stable435/formal/Poincare4D/Freedman/Smoothing/Microbundle/ActualMilnorConsumer.lean",
+    "open_inputs": [
+      "S2",
+      "HC.product"
+    ]
+  },
+  "leaves": {
+    "S1": {
+      "status": "closed",
+      "lean": "PunctureSmoothing.actualPunctureTangent_isTrivial",
+      "source": "Freedman p.366; Milnor 1964 Thm 3.1"
+    },
+    "S2": {
+      "status": "open",
+      "lean": "PunctureSmoothing.ActualPunctureOpenImmersionInput (Prop def, OpenImmersionConsumer.lean)",
+      "consumer": "noncompact_smoothing_of_open_immersion",
+      "source": "Freedman p.366; KS Annex C Thm 4.4 (Lashof); Lashof Aarhus 1970 Thm B/C",
+      "owner": "Codex (lashof_*, parametric_compactification, periodic_lift)",
+      "substeps": [
+        "Theorem C full cubical: ROOT_ACCEPTED",
+        "Theorem B: open",
+        "S2 realization: open"
+      ]
+    },
+    "H0": {
+      "status": "closed",
+      "source": "p.440",
+      "lean": "proper_capped_global_morse / proper_controlled_morse_levels (names per their HANDOFF)",
+      "owner": "Codex"
+    },
+    "H1": {
+      "status": "open",
+      "source": "pp.440-442 improvements 1-5",
+      "owner": "Codex (proper_joint_handles)"
+    },
+    "H2": {
+      "status": "open",
+      "source": "pp.443-447 slabs/blocks spec 0-5",
+      "owner": "Codex"
+    },
+    "H3": {
+      "status": "open",
+      "source": "p.448 Lemma 10.2; p.450 nonsingularity via W x I (dim 6)",
+      "note": "reuse candidate: reference hcobordism_strip (6 <= n) middle-handle machinery, or Freedman's algebraic argument",
+      "owner": "Codex (proper_flow_review suggested)"
+    },
+    "H4": {
+      "status": "open",
+      "source": "p.436 Lemma 10.1 + Addendum",
+      "owner": "Codex (core_reembedding generalisation)"
+    },
+    "H5": {
+      "status": "open",
+      "source": "p.438 Thm 10.1 (= Thm 3.2 with framing)",
+      "owner": "Codex"
+    },
+    "H6": {
+      "status": "open",
+      "source": "pp.442, 450: thread topological 2-handles through towers via Thm 5.1 + Thm 1.1",
+      "note": "needs K0 and K1; consumer-form statement of Thm 1.1 for towers inside N",
+      "owner": "joint; statement drafted by Claude"
+    },
+    "H7": {
+      "status": "open",
+      "source": "pp.450-451 topological Whitney isotopy",
+      "owner": "unassigned"
+    },
+    "H8": {
+      "status": "open",
+      "source": "p.451 topological Morse cancellation in dim 5",
+      "owner": "unassigned"
+    },
+    "H9": {
+      "status": "author_verified (CL-001, Mathlib-only); equivalent exists in reference library: DifferentialGeometry.Topology.Homeomorph.liftClosedCover",
+      "source": "p.451 last sentence (glue product structures)",
+      "lean": "LocallyFinitePasting.exists_homeomorph_of_locallyFinite_closed_covers",
+      "owner": "Claude",
+      "proof_commit": "6da36b666904073a4e7e09ded612c1d8c6348b4f"
+    },
+    "D1": {
+      "status": "partial",
+      "source": "pp.381-383 Lemma 3.1 + Addendum",
+      "lean": "core_reembedding (Euclidean ambient)",
+      "owner": "Codex"
+    },
+    "D2": {
+      "status": "open",
+      "source": "p.383 Thm 3.2 + Addendum",
+      "owner": "Codex"
+    },
+    "D3": {
+      "status": "open",
+      "source": "pp.384-392 Thm 4.1-4.5 (reimbedding, mitosis)",
+      "owner": "Codex"
+    },
+    "D4": {
+      "status": "open",
+      "source": "p.393 Thm 5.1",
+      "lean": "none; CassonGeometricControl.exists_controlled_compactification is a conditional consumer",
+      "owner": "Codex"
+    },
+    "D5": {
+      "status": "open",
+      "source": "pp.393-395 U_Q, K_Q, Wh_Q, Thm 2.2, footnote 8 zero framing",
+      "lean": "finitePair / Windows.coordinates (C-world, topological)",
+      "owner": "Codex (casson_whitehead_geometry)"
+    },
+    "D6": {
+      "status": "open",
+      "source": "pp.397-404 design Phi(S(Q))",
+      "lean": "CassonDecompositionEnds.* (conditional on regions)",
+      "owner": "Codex"
+    },
+    "D7": {
+      "status": "partial: Thm 7.1 compact form MERGED (CL-003, L1); p.418 'countable-null + Lemma 7.1 ⇒ shrinkable' MERGED (CL-003-NULL, L1); Lemma 7.1 for star-like-equivalent elements and Thm 7.2 compact form author_verified (CL-003-STARLIKE); open: Thm 7.4 + Addenda A-E (Whitehead × ℝ), majorant/proper form (CL-003-MAJORANT placeholder), Cor 7.1 (not needed for §6)",
+      "source": "pp.413-425 Thm 7.1 BSC, 7.2, 7.3/7.4 MSP, Cor 7.1, Thm 7.4 Addenda A-E",
+      "lean": "Poincare4D.BingShrinking.nearHomeomorphism_iff_shrinkable; shrinkable_of_countableNull_of_locallyShrinkable; fibreLocallyShrinkable_of_starLikeChart; shrinkable_of_countableNull_of_starLike",
+      "owner": "Claude",
+      "task": "CL-003 (MERGED), CL-003-NULL (MERGED), CL-003-STARLIKE (submitted), CL-003-MAJORANT (BLOCKED placeholder)",
+      "proof_commit": "41d36531cb04d9ea60978fd9f4761e921e773585",
+      "proof_commits": {
+        "CL-003": "41d36531cb04d9ea60978fd9f4761e921e773585",
+        "CL-003-NULL": "b52544905af6818fc44fdef0d1460ccc9b5a300a",
+        "CL-003-STARLIKE": "9a59edf565acd7c0f371e4ba4d0f104ed77e0643"
+      }
+    },
+    "D8": {
+      "status": "open (0%)",
+      "source": "pp.425-431 Thm 8.1 (Edwards), Lemma 8.1",
+      "owner": "Claude",
+      "task": "CL-004 (proposed, statement-first)"
+    },
+    "D9": {
+      "status": "closed in library (audit 2026-10-18): Thm 9.1 and 9.1' faithful incl. relative (footnote 13) form; application side was missing (now CL-002)",
+      "source": "p.432 Thm 9.1 / 9.1'",
+      "lean": "Poincare4D.exists_homeomorph_approximating_flat_singularValues_fixing_closed; CountableSphereShrinking (research, not integrated)",
+      "owner": "Claude (audit) / Codex (original)"
+    },
+    "D10": {
+      "status": "unknown",
+      "source": "p.381 Thm 2.1 interior of CH is R^4",
+      "owner": "to be assigned"
+    },
+    "D11": {
+      "status": "D11a author_verified (CL-002): abstract assembly theorem; D11b (supplying its hypotheses from D6/D8/D10) open",
+      "source": "pp.412-413 assembly + p.361 Addendum A",
+      "plan": "abstract assembly theorem over a locally compact metric pair with collar; inputs D8, D9(rel), D10 as explicit hypotheses",
+      "owner": "Claude",
+      "lean": "Poincare4D.PairRecognition.exists_homeomorph_pair",
+      "task": "CL-002"
+    },
+    "K0": {
+      "status": "open, unowned",
+      "source": "p.377 exercise; p.393 'specified up to diffeomorphism of pairs by a labeled tree'",
+      "statement": "closed regular neighbourhood of a zero-framed immersed disk with k signed transverse double points is diffeomorphic as a pair to FiniteKinkPlumbing.Space sigma with its attaching torus; recursively Thm 3.2 towers are tree models",
+      "blockers": [
+        "no general tubular neighbourhood theorem in reference library"
+      ],
+      "owner": "to be assigned (statement: Claude)",
+      "task": "CL-005 (proposed, statement-first, joint with H6 consumer form)"
+    },
+    "K1": {
+      "status": "open, unowned",
+      "statement": "bridge between raw towers (R: InfiniteBranchingPlumbingTower.Limit T, raw outerMark, FiniteKinkGeneratorTubes.tube) and corrected realization (C: ArbitraryTree.BlockUnion T, correctedMark, ExplicitFiniteGeneratorTubes.tube); all proved standardness lives in (C), CandidateTargets lives on (R); CONSUMER_GAP.md records the twist tau_k discrepancy",
+      "owner": "Codex (own both constructions)"
+    }
+  },
+  "vocabulary_facts_2026_10_18": {
+    "no_Thm_1_1_or_5_1_statement_in_lake_library": true,
+    "two_constructions_unconnected": [
+      "R",
+      "C"
+    ],
+    "C_lacks_physical_boundary_and_casson_space_subset": true,
+    "zero_framing_predicate": "none (only correction/markingTwist/correctedMark and winding tools)",
+    "key_names": {
+      "LevelTree": "Poincare4D.FiniteBranchingPlumbingTower.LevelTree (BranchingData.lean:12)",
+      "R_limit": "Poincare4D.InfiniteBranchingPlumbingTower.Limit T",
+      "R_rootMark": "InfiniteBranchingPlumbingTower.Boundary.rootMark T",
+      "C_blockUnion": "Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T ≃ₜ Complement T (homeomorph)",
+      "finitePair": "ArbitraryFinite.finitePair sign : Filled sign ≃ₜ CompactHandle n; finitePair_outer",
+      "CompactHandle": "closedBall (0:ℂ) (outerRadius n) × closedBall (0:ℂ) normalRadius; normalRadius = 1/8; outerRadius n = 4(n+1)",
+      "ShrinkingEnds.Scheme": "metric nested compact regions with shrinking; extensionHomeomorph",
+      "CassonDecompositionEnds.Regions": "no shrinking field; quotient Space, endHomeomorph"
+    }
+  },
+  "codex_reviews": {
+    "CX-001": {
+      "verdict": "ACCEPT (peer_verified for the stated target; integration gated on four prerequisite packages lacking nonauthor receipts)",
+      "review": "coord/reviews/CX-001-claude-review.md"
+    }
+  },
+  "updated": "2026-10-18T07:20Z (CL-003-STARLIKE)"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "AUTHOR_KERNEL_PASS_PENDING_PEER",
+  "task": "DS-025-SHELL-COMPRESSION",
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
+  "branch": "agent/deepseek",
+  "source_commit_at_start": "0f18c0847ba7aa3e6c60b7c2163c0ca621768c66",
+  "driver_sha256_at_start": "cc8c14515e165088b42bb4096a8c4ae681f2bfe6dc0c155396aa1b469afa68ef",
+  "source_commit_at_end": "0f18c0847ba7aa3e6c60b7c2163c0ca621768c66",
+  "target_object_hashes": {
+    ".lake/collaboration/DS-025-SHELL-COMPRESSION/20261018T203630Z/objects/ShellCompression.olean": "97da0f8560cef9ea33535636c2f7d8920508c7cd0da0884d4408c25242779dc9"
+  },
+  "loaded_module_count": 5507,
+  "dependency_cache_hash_lock": "Not provided by this scoped driver; inherit only with separate verified provenance receipt",
+  "tool_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "tool_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-025-top-cell-shell/ShellCompression.lean",
+      "sha256": "91c9eea38344a8c7934a4c4d80fadfd27d34990866f7d566d1a6d0f1d3b0dd91",
+      "module": "ShellCompression"
+    }
+  ],
+  "runs": [
+    {
+      "module": "ShellCompression",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell/ShellCompression.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-025-SHELL-COMPRESSION/20261018T203630Z/objects/ShellCompression.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell",
+      "exit_code": 0,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell/ShellCompression.lean:16:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell/ShellCompression.lean:12:0: warning: automatically included section variable(s) unused in theorem `DSTopCellShell.compression_symm_norm_gt`:\n  [NormedSpace ℝ E]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [NormedSpace ℝ E] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-025-top-cell-shell/ShellCompression.lean:27:46: warning: Variable name `hb` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hb\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+    }
+  ],
+  "all_owned_count": 2,
+  "axiom_audit_exit": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_scope": "DS-025: the norm-chart bridge environment (recorded) with the bridge objects.",
+  "objects": "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-025-SHELL-COMPRESSION/20261018T203630Z/objects",
+  "source_compiled_from_own_worktree": true,
+  "outputs_isolated": true,
+  "peer_review_complete": false,
+  "full_original_theorem_proved": false
+}

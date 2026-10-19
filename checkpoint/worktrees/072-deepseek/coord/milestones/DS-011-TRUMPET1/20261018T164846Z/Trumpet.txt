@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:53:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddCommGroup ↑(ball 0 1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:53:57: error: Application type mismatch: The argument
+  q.2
+has type
+  ↑(ball (0 : E3) 1)
+but is expected to have type
+  ↑(ball (0 : ↑(ball 0 1)) 1)
+in the application
+  Homeomorph.unitBall.symm q.2
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:76:8: error(lean.unknownIdentifier): Unknown identifier `inv_mul_lt_one`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:79:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ E3 E3
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:78:2: error: 'show' tactic failed, pattern
+  (Real.exp (Real.log (s + 2)) - 2,
+      2 * r (Real.exp (Real.log (s + 2)) - 2) • Homeomorph.unitBall.symm ⟨(2 * r s)⁻¹ • x, hu⟩) =
+    (s, x)
+is not definitionally equal to target
+  ↑(trumpetInverse hpos (trumpetForward hpos ⟨(s, x), ⋯⟩)) = ↑⟨(s, x), ⋯⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:102:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ E3 E3
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:104:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  (2 * r (Real.exp t - 2))⁻¹ • (2 * r (Real.exp t - 2) • Homeomorph.unitBall.symm w) = Homeomorph.unitBall.symm w
+
+r : ℝ → ℝ
+hpos : ∀ s > -2, 0 < r s
+t : ℝ
+w : ↑(ball 0 1)
+hs : 0 < r (Real.exp t - 2)
+h2 : 0 < 2 * r (Real.exp t - 2)
+⊢ (2 * r (Real.exp t - 2))⁻¹ • (2 * r (Real.exp t - 2) • Homeomorph.unitBall.symm w) = Homeomorph.unitBall.symm w
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:105:9: error: Type mismatch
+  ↑(Homeomorph.unitBall ((2 * r (Real.exp t - 2))⁻¹ • (2 * r (Real.exp t - 2) • Homeomorph.unitBall.symm w))) = ↑w
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:106:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ E3 E3
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-011-slide-trumpet/Trumpet.lean:91:31: warning: declaration uses `sorry`

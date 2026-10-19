@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-006-interior-tube-growth/Growth.lean",
+      "sha256": "1d3fd967c1db9fdbccd9f3178244dfd7d695322e829d928455ad3c4a384ceb88",
+      "module": "Growth"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Growth",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-006-GROWTH/20261018T140959Z/objects/Growth.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:35:40: error: Invalid `\u27e8...\u27e9` notation: The expected type\n  Real.lt\u271d 0 (Real.exp (e x).1, (e x).2).1\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:42:4: error: Type mismatch\n  Real.exp_log hq\nhas type\n  Real.exp (Real.log q.1) = q.1\nbut is expected to have type\n  (Real.exp (Real.log q.1, q.2).1, (Real.log q.1, q.2).2) = q\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:50:29: error(lean.invalidField): Invalid field `prod`: The environment does not contain `Topology.IsOpenEmbedding.prod`, so it is not possible to project the field `prod` from an expression\n  Real.isOpenEmbedding_exp\nof type\n  Topology.IsOpenEmbedding Real.exp\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:65:9: error(lean.unknownIdentifier): Unknown constant `Set.image_subset`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-006-interior-tube-growth/Growth.lean:66:8: error: No goals to be solved\n"
+    }
+  ]
+}

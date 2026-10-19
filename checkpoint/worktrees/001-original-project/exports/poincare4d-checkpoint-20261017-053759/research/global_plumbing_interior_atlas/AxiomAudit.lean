@@ -1,0 +1,33 @@
+import Poincare4D.GlobalPlumbingInteriorAtlas
+
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.localGood_region_or_port
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.outsideGood_region_or_port
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.localGood_covered
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.outsideGood_covered
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.interiorSet_covered
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.E4
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.ambientEquiv
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.localChart_mem_interior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.outsideChart_mem_interior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.seamMap_mem_interior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.ChartIndex
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.sourceSet
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.isOpen_sourceSet
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.sourceSet_nonempty
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.chartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.chartMap_mem_interior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.interiorChartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.exists_chartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.coordinateMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.isOpenEmbedding_coordinateMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.sourceCoordinateChart
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.sourceCoordinateChart_source
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.isOpenEmbedding_chartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.isOpenEmbedding_interiorChartMap
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.atlasChart
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.atlasChart_source
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.exists_atlasChart
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.chartedSpaceInterior
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.ChartIndex.localPiece
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.ChartIndex.outside
+#print axioms Poincare4D.GlobalPlumbingInteriorAtlas.ChartIndex.seam

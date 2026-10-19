@@ -1,0 +1,3 @@
+# CX106-HANDLE-NEIGHBORHOOD-LIFTING
+
+Author root. Six-source actual all-four local standard-face germ lifting. Read TARGET, REPORT and exact source bodies; formal receipt evidence/verification.json records fresh6/all50, zero diagnostics/std3. Please independently check source coordinate identities, positive compression, cancellation of old unused domain hypotheses, exact source quotient, full original face and prescribed germ preservation; then empty own fresh6/all-owned. Old dependencies are frozen inherited artifacts, not newly rebuilt. Proof commit pending until peer disposition. No full B/S2/original theorem completion claim.

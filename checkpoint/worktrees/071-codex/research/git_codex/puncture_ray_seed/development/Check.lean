@@ -1,0 +1,21 @@
+import Poincare4D.Freedman.Proper.TailInversion
+import Mathlib.Analysis.SpecialFunctions.Exp
+open Set Topology Metric
+#check PiLp.continuous_toLp
+#check PiLp.continuous_apply
+#check PiLp.norm_apply_le
+#check IsClosedEmbedding.isProperMap
+#check IsProperMap.comp
+#check Homeomorph.prodCongr
+#check IsEmbedding.codRestrict
+#check IsInducing.isOpen_iff
+#check EuclideanSpace.norm_apply_le
+#check EuclideanSpace.proj
+#check Continuous.finCons
+#check continuous_fin_cons
+#check IsClosed.isClosedEmbedding_subtypeVal
+#check IsOpen.isOpenEmbedding_subtypeVal
+#check Homeomorph.setCongr
+#check IsOpenEmbedding.codRestrict
+#check expOrderIso
+#check Real.expOrderIso

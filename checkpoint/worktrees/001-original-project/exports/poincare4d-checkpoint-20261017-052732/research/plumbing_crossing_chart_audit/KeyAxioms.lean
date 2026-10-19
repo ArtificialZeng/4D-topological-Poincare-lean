@@ -1,0 +1,10 @@
+import Poincare4D.PlumbingCrossingChart
+
+#print axioms Poincare4D.PlumbingCrossingChart.coordinates_mem_source
+#print axioms Poincare4D.PlumbingCrossingChart.isClosedEmbedding_embedding
+#print axioms Poincare4D.PlumbingCrossingChart.inverse_embedding
+#print axioms Poincare4D.PlumbingCrossingChart.range_embedding
+#print axioms Poincare4D.PlumbingCrossingChart.embedding_leftCore
+#print axioms Poincare4D.PlumbingCrossingChart.embedding_rightCore
+#print axioms Poincare4D.PlumbingCrossingChart.inverse_leftOuter_coordinates
+#print axioms Poincare4D.PlumbingCrossingChart.inverse_rightOuter_coordinates

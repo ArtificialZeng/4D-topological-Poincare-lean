@@ -1,0 +1,16 @@
+import Poincare4D.KinkyGeneratorFilling
+
+#print axioms Poincare4D.KinkyGeneratorFilling.radialBoundaryHomotopy
+#print axioms Poincare4D.KinkyGeneratorFilling.adjunctionCoreFilling
+#print axioms Poincare4D.KinkyGeneratorFilling.adjunctionCoreFilling_apply
+#print axioms Poincare4D.KinkyGeneratorFilling.attachedBoundary
+#print axioms Poincare4D.KinkyGeneratorFilling.adjunctionCoreFilling_boundary
+#print axioms Poincare4D.KinkyGeneratorFilling.adjunctionCoreNullhomotopy
+#print axioms Poincare4D.KinkyGeneratorFilling.attachedBoundary_nullhomotopic
+#print axioms Poincare4D.KinkyGeneratorFilling.adjunction_kills_attaching_core_class
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinaryCoreFilling
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinaryAttachingCoreLoop
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinaryCoreFilling_boundary
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinaryAttachingCoreLoop_nullhomotopic
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinary_attachment_kills_core_class
+#print axioms Poincare4D.KinkyGeneratorFilling.ordinaryCoreFilling_eq_thicken

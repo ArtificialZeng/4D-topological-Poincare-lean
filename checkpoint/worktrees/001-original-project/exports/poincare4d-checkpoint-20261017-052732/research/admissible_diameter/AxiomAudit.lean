@@ -1,0 +1,5 @@
+import Poincare4D.AdmissibleDiameter
+
+#print axioms Poincare4D.AdmissibleDiagram.rightFiber_eq_singleton_of_common
+#print axioms Poincare4D.AdmissibleDiagram.rightFiber_diam_lt_of_large_leftPart_empty
+#print axioms Poincare4D.AdmissibleDiagram.rightFiber_diam_lt_of_half_large_leftPart_empty

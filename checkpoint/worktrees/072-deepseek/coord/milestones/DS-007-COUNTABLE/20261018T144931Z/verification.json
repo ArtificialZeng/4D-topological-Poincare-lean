@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean",
+      "sha256": "6e34856bc6d3154a78b00db89dbea2b802d4d9df115f12943fb5aae3a86b9c5f",
+      "module": "CountableAssembly"
+    }
+  ],
+  "runs": [
+    {
+      "module": "CountableAssembly",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-COUNTABLE/20261018T144931Z/objects/CountableAssembly.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (supportHomeomorph hdisj hlf) (r.F q)\nin the target expression\n  (supportHomeomorph hdisj hlf) z = y\n\ncase pos\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\nC : Set M\nH : \u2115 \u2192 M \u2243\u209c M\nhdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))\nhlf : LocallyFinite fun n => support (H n)\nj : \u2115 \u2192 EuclideanSpace \u211d (Fin 4) \u2192 M\nK : \u2115 \u2192 Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhengulf : \u2200 (n : \u2115), j n '' (K n).space \u2286 \u21d1(H n) '' r.F '' {q | 0 < q.1}\nhsep : \u2200 (n i : \u2115), i \u2260 n \u2192 \u2200 y \u2208 j n '' (K n).space, y \u2209 support (H i)\nhfixC : \u2200 (n : \u2115), \u2200 x \u2208 C, (H n) x = x\nG : M \u2243\u209c M := supportHomeomorph hdisj hlf\nhG_eq : G = supportHomeomorph hdisj hlf\nhfixG : \u2200 x \u2208 C, G x = x\nhsupp : support G = \u22c3 n, support (H n)\ny : M\nhy : y \u2208 \u22c3 n, j n '' (K n).space\nn : \u2115\nhyn : y \u2208 j n '' (K n).space\nz : M\nhzy : (H n) z = y\nq : \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhq : q \u2208 {q | 0 < q.1}\nhqz : r.F q = z\nhmem : r.F q \u2208 support (H n)\n\u22a2 (supportHomeomorph hdisj hlf) z = y\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:62:12: error: invalid `\u25b8` notation, expected result type of cast is \n  (H n) ((H n) (r.F q)) = (H n) (r.F q)\nhowever, the equality \n  hzy\nof type \n  (H n) z = y\ndoes not contain the expected result type on either the left or the right hand side\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/CountableAssembly.lean:72:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (supportHomeomorph hdisj hlf) y\nin the target expression\n  (supportHomeomorph hdisj hlf) z = y\n\ncase neg\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\nC : Set M\nH : \u2115 \u2192 M \u2243\u209c M\nhdisj : Pairwise fun i j => Disjoint (support (H i)) (support (H j))\nhlf : LocallyFinite fun n => support (H n)\nj : \u2115 \u2192 EuclideanSpace \u211d (Fin 4) \u2192 M\nK : \u2115 \u2192 Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))\nhengulf : \u2200 (n : \u2115), j n '' (K n).space \u2286 \u21d1(H n) '' r.F '' {q | 0 < q.1}\nhsep : \u2200 (n i : \u2115), i \u2260 n \u2192 \u2200 y \u2208 j n '' (K n).space, y \u2209 support (H i)\nhfixC : \u2200 (n : \u2115), \u2200 x \u2208 C, (H n) x = x\nG : M \u2243\u209c M := supportHomeomorph hdisj hlf\nhG_eq : G = supportHomeomorph hdisj hlf\nhfixG : \u2200 x \u2208 C, G x = x\nhsupp : support G = \u22c3 n, support (H n)\ny : M\nhy : y \u2208 \u22c3 n, j n '' (K n).space\nn : \u2115\nhyn : y \u2208 j n '' (K n).space\nz : M\nhzy : (H n) z = y\nq : \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhq : q \u2208 {q | 0 < q.1}\nhqz : r.F q = z\nhmem : r.F q \u2209 support (H n)\nhyn' : y = (H n) (r.F q)\nhyfix : (H n) y = y\nhnot : \u2200 (i : \u2115), y \u2209 support (H i)\n\u22a2 (supportHomeomorph hdisj hlf) z = y\n"
+    }
+  ]
+}

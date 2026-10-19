@@ -1,0 +1,37 @@
+import Poincare4D.FiniteKinkCoreTower
+
+#print axioms Poincare4D.FiniteKinkCoreTower.Next
+#print axioms Poincare4D.FiniteKinkCoreTower.lower
+#print axioms Poincare4D.FiniteKinkCoreTower.child
+#print axioms Poincare4D.FiniteKinkCoreTower.collapse
+#print axioms Poincare4D.FiniteKinkCoreTower.collapse_child
+#print axioms Poincare4D.FiniteKinkCoreTower.collapse_lower
+#print axioms Poincare4D.FiniteKinkCoreTower.expand
+#print axioms Poincare4D.FiniteKinkCoreTower.expand_child
+#print axioms Poincare4D.FiniteKinkCoreTower.expand_old
+#print axioms Poincare4D.FiniteKinkCoreTower.parentHomotopy
+#print axioms Poincare4D.FiniteKinkCoreTower.parentHomotopy_child
+#print axioms Poincare4D.FiniteKinkCoreTower.exists_next_retraction
+#print axioms Poincare4D.FiniteKinkCoreTower.lower_nullhomotopic
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage
+#print axioms Poincare4D.FiniteKinkCoreTower.initial
+#print axioms Poincare4D.FiniteKinkCoreTower.next
+#print axioms Poincare4D.FiniteKinkCoreTower.stage
+#print axioms Poincare4D.FiniteKinkCoreTower.stage_retraction
+#print axioms Poincare4D.FiniteKinkCoreTower.terminalRetraction
+#print axioms Poincare4D.FiniteKinkCoreTower.terminalHomotopy
+#print axioms Poincare4D.FiniteKinkCoreTower.terminalRetraction_terminal
+#print axioms Poincare4D.FiniteKinkCoreTower.terminalHomotopy_terminal
+#print axioms Poincare4D.FiniteKinkCoreTower.strongDeformationRetractTerminal
+#print axioms Poincare4D.FiniteKinkCoreTower.homotopyEquivTerminal
+#print axioms Poincare4D.FiniteKinkCoreTower.homotopyEquivCircle
+#print axioms Poincare4D.FiniteKinkCoreTower.successorInclusion
+#print axioms Poincare4D.FiniteKinkCoreTower.successorInclusion_nullhomotopic
+#print axioms Poincare4D.FiniteKinkCoreTower.successor_kills_all_classes
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.mk
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.space
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.topology
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.compact
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.hausdorff
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.terminal
+#print axioms Poincare4D.FiniteKinkCoreTower.RawStage.terminal_closed

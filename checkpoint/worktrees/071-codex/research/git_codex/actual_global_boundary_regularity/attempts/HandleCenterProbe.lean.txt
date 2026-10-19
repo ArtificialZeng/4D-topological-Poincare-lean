@@ -1,0 +1,10 @@
+import ActualJointPatch
+
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Morse.CellAttachment
+
+example {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) :
+    modelHandleMap hk ε r (closedCellCenter k, closedCellCenter (n - k)) = 0 := by
+  simp only [modelHandleMap, closedCellCenter, smul_zero]
+  funext i
+  simp [recombine]

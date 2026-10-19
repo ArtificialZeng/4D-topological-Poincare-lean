@@ -1,0 +1,119 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:183:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:190:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:193:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:201:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:234:30: error: invalid `▸` notation, expected result type of cast is 
+  x ∈ T₂
+however, the equality 
+  Eq.symm (congrArg Subtype.val hceq)
+of type 
+  ↑⟨x, hx⟩ = ↑⟨↑c, ⋯⟩
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:237:74: error: Application type mismatch: The argument
+  hgx
+has type
+  ↑(g ⟨x, hxT₂⟩) = ↑(f ⟨x, hx⟩)
+but is expected to have type
+  ↑(f ⟨x, hx⟩) = ↑(g ⟨x, hxT₂⟩)
+in the application
+  Eq.trans (Eq.symm hxy) hgx
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:242:38: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ T₁
+but is expected to have type
+  y ∉ T₁
+in the application
+  hT₂mem y hy
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:246:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(f ⟨y, hy⟩)
+in the target expression
+  ↑(g ⟨x, hx₂⟩) ∈ R₁
+
+case left
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hT₂mem : ∀ x ∉ T₁, x ∈ T₂
+Φ : X → Y := ⋯
+hΦ₁ : ∀ (x : X) (hx : x ∈ T₁), Φ x = ↑(f ⟨x, hx⟩)
+hΦ₂ : ∀ (x : X) (hx : x ∈ T₂), Φ x = ↑(g ⟨x, hx⟩)
+hcont : Continuous[inst✝¹, inst✝] Φ
+x y : X
+hx : x ∉ T₁
+hx₂ : x ∈ T₂
+hy : y ∈ T₁
+hxy : ↑(g ⟨x, hx₂⟩) = ↑(f ⟨y, hy⟩)
+hy₂ : y ∈ T₂
+⊢ ↑(g ⟨x, hx₂⟩) ∈ R₁
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:256:30: error: invalid `▸` notation, expected result type of cast is 
+  x ∈ T₁
+however, the equality 
+  Eq.symm (congrArg Subtype.val hceq)
+of type 
+  ↑⟨x, hx₂⟩ = ↑⟨↑c, ⋯⟩
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:259:68: error: Application type mismatch: The argument
+  hfx
+has type
+  ↑(f ⟨x, hxT₁⟩) = ↑(g ⟨x, hx₂⟩)
+but is expected to have type
+  ↑(f ⟨y, hy⟩) = ?m.819
+in the application
+  Eq.trans hxy hfx
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:261:8: error: Type mismatch
+  hxy'
+has type
+  y = x
+but is expected to have type
+  x = y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:286:82: error: Application type mismatch: The argument
+  IsOpen.preimage continuous_subtype_val hU
+has type
+  IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' U)
+but is expected to have type
+  IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' U ∩ univ)
+in the application
+  Homeomorph.isOpenMap f (Subtype.val ⁻¹' U ∩ univ) (IsOpen.preimage continuous_subtype_val hU)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:287:82: error: Application type mismatch: The argument
+  IsOpen.preimage continuous_subtype_val hU
+has type
+  IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' U)
+but is expected to have type
+  IsOpen[instTopologicalSpaceSubtype] (Subtype.val ⁻¹' U ∩ univ)
+in the application
+  Homeomorph.isOpenMap g (Subtype.val ⁻¹' U ∩ univ) (IsOpen.preimage continuous_subtype_val hU)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:299:19: error: Application type mismatch: The argument
+  h2
+has type
+  IsOpen[instTopologicalSpaceSubtype] (⇑g '' (Subtype.val ⁻¹' U ∩ univ))
+but is expected to have type
+  IsOpen[instTopologicalSpaceSubtype] ?m.1223
+in the application
+  IsOpen.union h1 h2

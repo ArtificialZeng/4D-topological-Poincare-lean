@@ -1,0 +1,10 @@
+import Poincare4D.ParametricCirclePasting
+
+#print axioms Poincare4D.ParametricCirclePasting.continuous_closed_family
+#print axioms Poincare4D.ParametricCirclePasting.continuous_circle_family
+#print axioms Poincare4D.ParametricCirclePasting.rawCircleMap
+#print axioms Poincare4D.ParametricCirclePasting.circleMap
+#print axioms Poincare4D.ParametricCirclePasting.circleMap_interval
+#print axioms Poincare4D.ParametricCirclePasting.circleMap_zero
+#print axioms Poincare4D.ParametricCirclePasting.circleMap_unique
+#print axioms Poincare4D.ParametricCirclePasting.circleMap_natural

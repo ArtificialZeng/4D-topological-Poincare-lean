@@ -1,0 +1,16 @@
+import ActualCompactConvexDifferential
+import TwoHandleGeometry
+import ThreeHandleGeometry
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+
+noncomputable section
+open Set CategoryTheory
+#check ContinuousLinearEquiv.ofFinrankEq
+#check NormedAddCommGroup.induced
+#check MetricSpace.replaceTopology
+#check Homeomorph.isEmbedding
+#check Topology.IsEmbedding.eq_induced
+#check InnerProductSpace.induced
+#print NormedAddCommGroup
+#print InnerProductSpace
+#check LashofActualCompactConvexDifferential.actual_compact_convex_differential_homotopy_equivalence

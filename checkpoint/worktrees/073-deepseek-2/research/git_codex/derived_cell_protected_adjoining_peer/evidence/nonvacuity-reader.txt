@@ -1,0 +1,52 @@
+import DerivedCellProtectedAdjoining
+open Set Metric Topology Classical
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
+open EdwardsKirbyDerivedHandlePair LashofNormChartBridge LashofSimplexHornPair
+open LashofHandleContract (RegularFamily AgreeNear)
+noncomputable local instance (priority := 100000) : DecidableEq Poincare4D.Euclidean4 :=
+  fun a b => Classical.propDecidable (a = b)
+
+example (K : Geometry.SimplicialComplex ℝ Poincare4D.Euclidean4) [Finite K.faces]
+    {s : Finset Poincare4D.Euclidean4} (hs : s ∈ K.faces)
+    (hK : IsCombinatorialManifoldWithBoundary 4 K)
+    (hsB : s ∉ (boundaryComplex 4 K).faces)
+    {k : ℕ} (hcard : s.card = k+1) (hk : k ≤ 3)
+    (Ugeo Vgeo D₀ : Set Poincare4D.Euclidean4)
+    (hUgeo : IsOpen Ugeo) (hVgeo : IsOpen Vgeo) (hD₀ : IsClosed D₀)
+    (hAU : (derivedNeighborhoodCell K s).space ⊆ Ugeo)
+    (hAD : Disjoint (derivedNeighborhoodCell K s).space D₀)
+    (hBV : lowerTrace K s ⊆ Vgeo) (m : ℕ) (i : Fin (m+2)) :
+    ∃ N : TopologicalSpace.Opens Poincare4D.Euclidean4,
+      (N : Set Poincare4D.Euclidean4).Nonempty ∧
+      (derivedNeighborhoodCell K s).space ⊆ N ∧
+      ∃ F : RegularFamily (Simplex m) N Poincare4D.Euclidean4,
+        (∀ (p : horn m i) (x : N), F.eval (p.val,x) = x.val) ∧
+        AgreeNear (lowerTrace K s) F.eval
+          (RegularFamily.inclusion (Simplex m) (⊤ : TopologicalSpace.Opens Poincare4D.Euclidean4)).eval := by
+  have hdim : Module.finrank ℝ Poincare4D.Euclidean4 = 4 := by
+    simp [Poincare4D.Euclidean4]
+  obtain ⟨c,hsrc,_hwhole,_hside,hcore,hattach,_hlift,_hprotect,_hhorn⟩ :=
+    LashofDerivedCellAdjoining.exists_chart_and_lifts (Q := Poincare4D.Euclidean4)
+      K hs hdim hK hsB hcard hk Ugeo Vgeo D₀ hUgeo hVgeo hD₀ hAU hAD hBV
+  have hCne : ((derivedNeighborhoodCell K s).space).Nonempty := by
+    refine ⟨c 0,?_⟩
+    rw [← hcore]
+    exact ⟨0,by simp [roundCore],rfl⟩
+  have hAtt : IsCompact (roundAttaching k) := by
+    convert (isCompact_sphere (0 : EuclideanSpace ℝ (Fin k)) 1).prod
+      (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (4-k))) 1) using 1
+    ext x
+    simp [roundAttaching,mem_closedBall,dist_zero_right]
+  have hAttS : roundAttaching k ⊆ c.source := by rw [hsrc]; exact subset_univ _
+  have hTrace : IsClosed (lowerTrace K s) := by
+    rw [← hattach]
+    exact (hAtt.image_of_continuousOn (c.continuousOn.mono hAttS)).isClosed
+  let f := RegularFamily.identity (horn m i) Poincare4D.Euclidean4
+  let g := RegularFamily.inclusion (Simplex m) (⊤ : TopologicalSpace.Opens Poincare4D.Euclidean4)
+  obtain ⟨N,W,hCN,_hNT,_hDW,_hWU,_hWout,_hZout,F,hfront,_hW,hgerm,_hout⟩ :=
+    LashofDerivedCellAdjoining.exists_original_horn_extension K hs hdim hK hsB hcard hk
+      Ugeo Vgeo D₀ hUgeo hVgeo hD₀ hAU hAD hBV m i ⊤ ⟨Ugeo,hUgeo⟩ (lowerTrace K s)
+      hTrace (subset_univ _) (subset_refl _) (fun _ hx => hx.2) hAU f g (fun _ _ => rfl)
+  refine ⟨N ⊔ W,?_,(fun x hx => Or.inl (hCN hx)),F,hfront,hgerm⟩
+  obtain ⟨x,hx⟩ := hCne
+  exact ⟨x,Or.inl (hCN hx)⟩

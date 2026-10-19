@@ -1,0 +1,22 @@
+import DesignThreadFlat
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- The packet's exact producer statement.
+example {X : Type*} [TopologicalSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
+    IsFlatTwoCell (e '' (relPlane ∩ solidTorus 2)) :=
+  isFlatTwoCell_chartPlane e he
+
+-- The packet's two consequences, for the original metric X, D, e, he and every index.
+example (D : DesignTree) {X : Type*} [MetricSpace X] (e : OpenPartialHomeomorph Ambient X)
+    (he : solidTorus 2 ⊆ e.source) (i : D.ThreadDiskIndex) : IsFlatTwoCell (D.threadDisk e i) :=
+  D.threadDisk_flat e he i
+example (D : DesignTree) {X : Type*} [MetricSpace X] (e : OpenPartialHomeomorph Ambient X)
+    (he : solidTorus 2 ⊆ e.source) (i : D.ThreadDiskIndex) :
+    IsFlatTwoCell (D.designQuotMap e he '' D.threadDisk e i) :=
+  D.threadDisk_image_flat e he i
+
+#print axioms isFlatTwoCell_chartPlane
+#print axioms DesignTree.threadDisk_flat
+#print axioms DesignTree.nearHomeomorphismRel_threadDisk
+#print axioms DesignTree.threadDisk_image_flat

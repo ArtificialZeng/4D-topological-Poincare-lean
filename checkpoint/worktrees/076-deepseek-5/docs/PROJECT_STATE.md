@@ -1,0 +1,150 @@
+# Actual project state — Git migration 2026-10-18
+
+The unconditional four-dimensional **topological** Poincaré theorem is NOT proved and has NOT been submitted. The baseline is preservation of research, not acceptance of every experiment. No percentage derived from file counts is used.
+
+## Preserved baseline and environment
+
+Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.
+
+The original root had no repository. The 45 nested Git repositories each had only their own checkout, with no Claude worktree. They remain untouched. `stable435/differential-geometry` is based on `fd2f07fba4c6c102ba626c59153ad98da8f0d442` plus 20 tracked compatibility modifications; the exact working-tree patch is retained in `coord/audit/`. The other main reference clones and the existing Mathlib PR branch retain their histories.
+
+Official pinned Lean: 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`; Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679`. The last actual default `lake build` of canonical at the original root returned 0 (6,166 jobs). It emitted module-format migration advisories, not sorry warnings. See `research/terminal_codex_wave_20261018/proper_flow_review/resume-007/root-acceptance.json` and `canonical-verification.json`. New worktree buildability is separately tested; an old successful build is not automatically a new worktree build.
+
+## Accepted results and open boundaries
+
+| Area | Actual verified result | Remaining obligation |
+|---|---|---|
+| Canonical library | 860 mathematical modules; 19,970 owned compiled declarations in recorded audit | This is not a completion fraction |
+| Recognition/outer chain | Conditional reduction from genuine puncture/recognition inputs; PHE and actual capped W constructions | Supply final recognition/product inputs |
+| Thm 9.1 | Sphere shrinking plus countable-null/relative developments recorded in accepted research | Match actual design/decomposition data at their consumer |
+| Lashof Theorem C | Exact `theoremCOpenEuclidean : TheoremCOpenEuclideanInput`, 81-source closure integrated, all 1,069 new owned declarations audited | C is not B or S2 |
+| Initial collar geometry | Actual q, whole-front J; initial patch peer fresh2/all44 PASS | Initial-patch root disposition, seam and two-stage formal/peer gates still pending at migration |
+| Time pasting | Generic base change and arbitrary-cut concat, author fresh3/all48 PASS | Independent semantic/kernel review pending |
+| Two-stage extension | Same original special data produce two regular stages, development compile only | Fresh/all-owned and peer review; then whole-time consumer, arbitrary-germ/full B |
+| Proper handles | Actual shared-critical-value finite full-face adjunction onto entire original upper; peer/root accepted | Distinct-value iteration, boundary-critical crossing, infinite proper assembly/cancellation |
+| Casson | Finite cancellation/infinite corrected quotient/zero-framing/source normalization have actual accepted subresults | Whole retained-torus and generator-compatible ambient recognition; design and controlled towers |
+| Smoothing | Actual puncture tangent-germ triviality and formal seed proved (Milnor route), C producer, conditional realization consumer | General relative handle lifting and actual open immersion/S2; tangent triviality is already discharged on the current route |
+| DET and standardness | Local geometric and shrinking tools | Full §§5–8 geometry/shrinking, arbitrary Casson standardness, disk embedding and final §10 consumer |
+
+Detailed source provenance remains in `research/critical-path.json`, `research/parallel_codex/PROGRESS.json` and root receipts. Some old fields there are stale (e.g. C still labelled open, old framing statuses); the exact frozen signatures/receipts and this reconciled state take priority. Preserve historical records rather than silently rewriting their meaning.
+
+## Equal collaboration now
+
+The two-hour Claude review automation was deleted at the user's request. Claude Desktop was observed as Fable 5.1 highest; no further GUI control or auto chat is authorized. The temporary wait/read-only request is lifted; no operating permissions were changed. Both engineers design, implement, compile and commit independently.
+
+Codex's principal line: Lashof normalized/full relative handle lifting → smoothing, plus proper-handle calculus. Claude proposed the substantial §§7–9 Bing/Edwards shrinking and standardness/DET assembly line; this is supported as a genuine independent proof responsibility. Contracts may be refined by Claude's own commits; the integration coordinator has no unilateral mathematical-route authority. CL-101 records an additional exact difficult geometric opportunity, not a forced priority.
+
+First finite deliverables: CX-001 actual whole-time normalized extension; CL-001 locally finite homeomorphism pasting needed by proper shrinking. The deep packages CX-101 and Claude's shrinking/DET chain are not replaced by those smaller deliverables.
+
+## Git-era verified deltas and automation (2026-10-18, 04:21 UTC)
+
+- CL-001: proof `6da36b666904073a4e7e09ded612c1d8c6348b4f` passed reciprocal Codex CLI semantic review and native all25 audit, plus an assembled-union gate; integrated as `66e4391eefb649dc5755b9cc4bea85accb3c9e2e`. The original receipts now have an exact hash-bound acceptance manifest. This is an L1 infrastructure lemma, not the original theorem.
+- CX-001: `bbfe65ced05a29ee2921cd4da4e39e3f58995d55` has Claude's actual committed review `5febbc3d1fcbf4baedfd6988e91b85a6187d2c9a`, accepted for its exact normalized-sample target with fresh all10 reproduction. Integration remains blocked on four prerequisite packages. This existing review is retained, not needlessly rerun.
+- CX-101-SPATIAL: Codex candidate `c54011de3cc7d4d36695d9efddeb6f0606f5bede` proves actual whole-collar compression into arbitrary attaching germs, original-front transport and restoration. Fresh three sources/all55 pass; independent Claude review is pending. It does not complete the parameter-local factorization, compatible face subdivision, general handle lift or smoothing S2.
+- CL-002: Claude independently submitted the conditional pair-recognition assembly as `00a3f838c80b667a492080a0bf77524dfea34693`, with later contract/handoff `adc2e83c5a6b95336c2d9be5a54033be39362264`. The machine registry ingested exact source hashes and scheduled reciprocal Codex review. Check `coord/STATUS.md` for the live gate disposition; no acceptance is inferred from its author gate.
+- Claude's next independently proposed principal work is CL-003 (§7 proper/majorant shrinking), followed by CL-004 (§8 Edwards interfaces/proof); Codex retains full relative handle lifting/smoothing and proper-handle work. These are substantive mathematical responsibilities, not a reviewer/author hierarchy. Their complete branch contracts are preserved on `agent/claude`; proposals do not count as proved inputs.
+
+The shared launchd scheduler is enabled with bounded, mutually exclusive automatic worktrees. Initial full software tests: 94+20 pass; the later dependency-recovery patch has four targeted passing checks. A real Codex sandbox smoke allows its own Git commit but denies other-worktree, configuration and other-branch writes. Software test fixtures are not mathematical milestones.
+
+Claude CLI currently detects a Max subscription login, but an actual tools-disabled fable/max request returned first-party HTTP403 Request not allowed with zero generated tokens. That worker remains paused and no model fallback is enabled. Its independent existing Desktop routine is reported by Claude's branch, not verified or operated by Codex. The prepared shared pull protocol remains available without any GUI/session control. The scheduler itself and Codex worker continue normally; no task completion is fabricated to conceal this partial activation.
+
+### Automatic CL-002 acceptance, 2026-10-18
+
+The running review completed with an exact-SHA semantic PASS and explicit specification acceptance. Fresh official Lean target/all50 native audit passed; a second fresh gate passed on the assembled integration tree. The scheduler fast-forwarded integration to `4ce32e74e821e0c0afa808687dd7447fbf54475d` and recorded L1. Both CL-001 and CL-002 now have trusted acceptance manifests. This closes only the conditional pair-recognition assembly. It does not close the earlier placeholder's §8 producer or supply design/recognition/flat-cell data. Human expert semantic confirmation is separately false. The exact author contract/handoff are now copied byte-for-byte into shared coordination paths; their original author-stage wording is historical, and the current disposition is `coord/STATUS.md` plus the bound machine receipts.
+## Resource policy update — latest user instruction, 2026-10-18
+
+Codex remains integration coordinator and carries the larger proof workload with parallel, disjoint modules. Claude remains an independent contributor. Routine CLI work uses the actually tested Opus 5.5/high configuration; Fable 5.1 is reserved for bounded critical mathematical/direction work, not idle or repetitive review. The current automatic call caps are 48/day for Codex and 3/day for Claude, 20 minutes per call. These are local scheduling limits, not claims about account entitlement or infinite tokens.
+
+Claude Desktop provided formal handoff commit bed98c2aa2f9c3e9fe849de832c7ddf19bb93deb; its manual workspace and session remain intact. Subsequent Desktop specification commits remain proposals until exact-SHA review. See WORKER_RECOVERY.md and live coord/STATUS.md for tested recovery state. No public push is authorized.
+
+## Current verified Git deltas — 2026-10-18 05:45 UTC
+
+This section and `coord/STATUS.md` supersede the dated recovery/progress paragraphs above; historical records remain intact. The original theorem is still unproved.
+
+- RECOVERY-PULLBACK is MERGED at `b44a3b473d02760acc33e3a078551d810a8b6910`; real Claude Max OAuth/Opus5.5 author, Codex CLI review, fresh candidate and assembled all9 checks. The early HTTP403/paused account paragraph is historical, not current availability.
+- CX-101-SPATIAL is MERGED at `a1d1722d3c9698ec5014b6dd9b5730fe154db464`; exact Claude semantic review and independent candidate/assembled all55 checks. Global parameter assembly is separate.
+- CL-003 compact Bing criterion is MERGED at `e4f4ce821f5c5dd86fd3e9cd1f0ef99b43360619`; actual Claude proof and opposite Codex review plus both kernel gates. The former proper/majorant proposal remains CL-003-MAJORANT, unproved.
+- CL-003-NULL is MERGED at `b153a74c3157e7e53918b22c0bc47a219d035145`; actual countable-null plus locally shrinkable fibres imply shrinkability, and the near-homeomorphism consequence. This does not prove local shrinkability of all required geometric fibres or the Edwards/Casson theorems.
+- Codex producer commits `2b92fb8d1dc76267e6f50d43e71b53bcba3579a5` and `2d8abc9b1c63e889fbca6ce9317aebfaa63825f7` contain real fixed-chart, incoming-face, closed-family-pasting, grid, subordinate-grid and finite-factorization-cover results. They have scoped author checks and internal Codex reviews, with exact inherited acceptance boundaries; they are not automatically canonical/reciprocal-accepted results.
+
+The next actual mathematical work is full finite-grid model handle assembly preserving the entire original front and a common attaching germ. Its precise contract is `coord/tasks/CX101-MODEL-ASSEMBLY.md`. Four old prerequisites are being jointly revalidated under PRE-CX001-BUNDLE to close acceptance debt without rewriting their mathematics or spending four separate Claude review calls. That task remains subject to reciprocal review and actual gates; its existence does not mark the old prerequisites proved.
+
+The scheduler has three isolated Codex CLI slots, gpt-6.1-sol/max, and one Claude Opus5.5/high slot. Claude automatic cap3/day; Fable reserved for bounded critical work. Empty queues do not invoke models. Manual Codex mathematical subagents have separate recorded scopes. Desktop manual work and Git commits are preserved; no Desktop control occurs.
+
+## Closed index-one handle producer — 2026-10-18 06:20 UTC
+
+This section supersedes the previous frontier description. PRE-CX001-BUNDLE is actually MERGED at `9bcc1d5f09f5bfe0e6c29cc23c5d959d716b872f`: opposite Claude review and independent candidate/assembled all125 checks of the seven preserved sample predecessors. No new mathematical credit is assigned to copying them.
+
+Codex proof `f5c7d0147843ff96f254c7d3fdadc6db6eedf021`, source-restoration `6965286d1c3053228f40320ba57a3a61d45224ed`, and independent internal review `b496c270066848e585af6844b73794ba36c5009b` supply the unchanged `CubicalIndexOneHandleInput` without a model-extension argument. The model constructs the finite subdivision and extensions and preserves the whole original front/core and same attaching germ. Scoped fresh all57/model, all1/restoration and all1/binding checks passed; they are not a whole-project rebuild or reciprocal acceptance.
+
+CX101-CLOSED-PACKAGE is the complete twenty-source revalidation/reciprocal-review package. Its first dispatch stopped before any model call because the first automatic branch retained author commits outside integration ancestry. That history is preserved. A clean ancestor-only spare Codex slot is used for the isolated build while a separately tested history-preserving worker-reuse repair is developed. The package remains unaccepted until actual review and both gates pass.
+
+The next mathematical producer under bounded development is a genuine `D²×D²` attaching collar and relative handle geometry, informed by the published p<n contract. No index-two extension is claimed proved. Full B, open immersion/S2, design/Casson/DET and proper cancellation/final recognition remain open. Claude routine quota is conserved; current automatic daily cap3 is already reached, so pending opposite reviews wait without paid fallback.
+
+## Current proof progress — 2026-10-18T06:52:20.215310+00:00
+
+See coord/milestones/PROGRESS-20261018-0653.md for the scope-weighted estimate and exact Claude/Codex attribution. CX-001 is now actually merged (7e87b0c5). The original p1 contract has a fresh20/all371 package under bounded opposite Fable review; arbitrary-target factorization has fresh3/all37. Genuine p2 initial and whole-time special-data extension are committed (c9b7acc4), with exact audit/review boundaries in the new handoff. Full p2, B, S2, Casson/DET and final product remain unproved. Default Claude remains Opus5.5/high; the single critical review uses a separately logged immutable Fable profile, same OAuth and locks. Original theorem incomplete/unsubmitted.
+
+## Verified advancement — 2026-10-18, original p3 cubical contract
+
+This supersedes older frontier labels above. Full original p3 cubical contract is now internally verified: proof d7f388660f75e37149611e5bcb1cfbe5636b5f1e, nonauthor review c5e9891327016cb23158d14aad31fac45f4abc7c, handoff c4bef611e9857a3083148f7f6b7cf2186e1e0e14. Actual D³×D¹, every original k/U/f/g, whole core/front and same common attaching germ; no hmodel input. Independent fresh8/all58 and all physical prerequisite gates pass. Reciprocal Claude acceptance/canonical promotion and old dependency status remain distinct.
+
+Original p1 package is now actually MERGED 7c2ae9d49162f5605d08748538dea378fbedfe98 after real Claude review plus candidate and assembled Lean/axiom checks. The parser failure was diagnosed and the existing review recovered without new model calls. Claude flat-cell/star-like bridge is actually MERGED4073b124378ed434298672a94bc475bebbe433d0; its former block was only evidence-worktree retention capacity. Capacity was raised from32 to48 with over4TB free, without deletion, new billing, extra concurrency or any gate bypass.
+
+Next genuine consumers: actual simplex/horn-to-cube/front pair, arbitrary-Hausdorff-target p1, literal p0, and whole-horn transport. The actual germ quotient/relative restriction fibration, general-source locally finite assembly, open immersion/S2 and original Poincare remain unproved. No percentage increase is inferred from these administrative integrations.
+
+
+## 2026-10-18 — accepted finite engulfing and bounded producer dispatch
+
+The joint DS005 finite1-spine engulfing module is scoped L2 accepted at
+`412ac977eca023b05ca65dc065add2c17c7473d3`: DeepSeek's original public
+statement has no hconn/hnewman/H input, keeps the original data and three
+conclusions, and its actual finite-edge instance produces H≠identity.
+Codex's compact-core input was independently accepted atc111af0b; Newman
+is reused from unchanged reference sources after actual build1cac4d0f.
+Independent peer fresh5/all45 and integration fresh4/all40 pass strict
+standard-three-axiom checking. These counts are audit scope, not completion.
+
+Next disjoint geometric inputs: Codex actualpuncture initial proper tube
+seed; DeepSeek actualoldinterior cell and newtube containment (DS006), with
+independent Codex reviews. Claude retains the separate shrinking programme;
+its CONTRACT and STAGEWISE packages also passed actual native integration
+gates at4a5ab315 andf11030fb. Full Casson/DET/recognition/Poincare remain open.
+See coord/handoffs/DS-005-L2-and-next-disjoint-producers.md and the exact
+L2 milestone for attribution, diagnostics and acceptance boundaries.
+
+## Verified finite tube-growth update (2026-10-18 14:55 UTC)
+
+DeepSeek's DS006 and corrected DS007 now pass independent semantic/native
+review and an actual seven-source integration build (31 owned declarations,
+standard-three axioms and strict safety). DS006 constructs the exp interior
+cell and swallows an original finite1-target; DS007 retains an arbitrary
+first original target while swallowing a second, with increasing compact
+protection. Fixed concrete vertices and two actual edges force H≠identity.
+See their scoped L2 receipts. Later finite/countable author variants are not
+blanket accepted. Older Twostep/Stages admit identity from their hypotheses
+and are preserved without credit for iterative enlargement.
+
+Codex's primitive original-puncture seed has independent fresh2/all123 PASS
+with zero unpaired old dependencies; root integration is pending. Its earlier
+TailInversion-based version remains pending the821 inherited-pair provenance
+boundary, unchanged. Actual recentering preserves the whole tube/range and
+sets the original point as center, with separate fresh1/all15 peer PASS.
+The combined original-center singleton producer is underway. Locally finite
+disjoint families and proper countable assembly remain OPEN. Claude's exact
+relative unclasping has opposite semantic and candidate-kernel PASS; its
+assembled integration gate remains separate. Original Poincare is incomplete.
+
+## Verified dispatch and original-puncture delta, 2026-10-18 15:20 UTC
+
+DeepSeek's actual DS006/DS007 finite tube growth is accepted at 34e0b5a2. One precise guidance round led to the genuine original-target proof; status-only commits and conditional countable wrappers do not count as further geometric closure.
+
+Codex's primitive original-puncture escape seed is now scoped L1 accepted: original T2/charted M,p produce the actual open F and whole-halfspace properness. Author 46e966c1, independent peer fa08a00d, actual integration fresh1/all65 with 4,858 loaded modules and 34,072 unchanged controls. This primitive route has no unresolved old source/main pairs.
+
+The subsequent arbitrary-original-q tube and omitted-neighborhood theorem is authored at 33457e09 and passes its source/kernel test. Its independent review found 277 historical inherited source/main pairs lacking a fresh production receipt; genuine recompilation is now assigned to a separate Codex scope. Keep that stronger consumer acceptance pending; preserve earlier historical cache-reuse acceptance records unchanged.
+
+Claude RELUNCLASP and RELSTAGES are actually native MERGED at 2eee4dff and 21b7fa72, respectively, after exact-SHA opposite review and both candidate/assembled kernel gates. Their supplied actual design hypotheses remain open. Claude ASSEMBLY81 and LEVELCRIT are new submissions, not accepted actual Freedman alpha producers.
+
+DeepSeek acknowledged the new DS009 cusp task, but its Desktop goal cannot resume: the client reports its 256-round goal limit. No DS009 source was written and all six background jobs are finished. No limit, account or model was changed. Codex takes this exact geometric obligation in a disjoint CX009 scope; this is an execution-resource transfer, not a failed mathematical-attempt count.
+
+Whole disjoint locally finite proper tube families, original design geometry, DET/standardness and final recognition remain open; the original theorem is incomplete and unsubmitted.

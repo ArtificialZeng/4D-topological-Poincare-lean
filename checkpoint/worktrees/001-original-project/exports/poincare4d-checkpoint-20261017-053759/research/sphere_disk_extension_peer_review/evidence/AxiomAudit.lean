@@ -1,0 +1,23 @@
+import SphereDiskExtension
+
+#print axioms Poincare4D.SphereDiskExtension.Plane
+#print axioms Poincare4D.SphereDiskExtension.E3
+#print axioms Poincare4D.SphereDiskExtension.S2
+#print axioms Poincare4D.SphereDiskExtension.chart
+#print axioms Poincare4D.SphereDiskExtension.chart_source
+#print axioms Poincare4D.SphereDiskExtension.chart_target
+#print axioms Poincare4D.SphereDiskExtension.isOpenEmbedding_inverse
+#print axioms Poincare4D.SphereDiskExtension.range_inverse
+#print axioms Poincare4D.SphereDiskExtension.inverse_ne_pole
+#print axioms Poincare4D.SphereDiskExtension.compactification
+#print axioms Poincare4D.SphereDiskExtension.compactification_coe
+#print axioms Poincare4D.SphereDiskExtension.compactification_infty
+#print axioms Poincare4D.SphereDiskExtension.compactification_symm_inverse
+#print axioms Poincare4D.SphereDiskExtension.transport
+#print axioms Poincare4D.SphereDiskExtension.transport_inverse
+#print axioms Poincare4D.SphereDiskExtension.transport_pole
+#print axioms Poincare4D.SphereDiskExtension.planarMap
+#print axioms Poincare4D.SphereDiskExtension.closedBall_subset_planarMap_source
+#print axioms Poincare4D.SphereDiskExtension.exists_sphere_homeomorph
+#print axioms Poincare4D.SphereDiskExtension.exists_ball_homeomorph
+#print axioms Poincare4D.SphereDiskExtension.exists_ball_homeomorph_between_charts

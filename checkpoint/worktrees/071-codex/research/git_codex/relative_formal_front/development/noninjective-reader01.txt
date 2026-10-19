@@ -1,0 +1,40 @@
+import ActualRegularDifferential
+open Set Topology
+open LashofHandleContract (RegularFamily)
+open LashofActualDifferential PunctureSmoothing PunctureSmoothing.Microbundle
+noncomputable section
+
+def foldedFamily : RegularFamily Unit (ℝ ⊕ ℝ) ℝ where
+  eval := ⟨fun z => Sum.elim id id z.2,
+    (continuous_id.sumElim continuous_id).comp continuous_snd⟩
+  regular := by
+    apply IsLocalHomeomorph.mk
+    rintro ⟨p,x | x⟩
+    · let j : Unit × ℝ → Unit × (ℝ ⊕ ℝ) := Prod.map id Sum.inl
+      have hj : IsOpenEmbedding j := IsOpenEmbedding.id.prodMap IsOpenEmbedding.inl
+      let e := (OpenPartialHomeomorph.refl (Unit × ℝ)).lift_openEmbedding hj
+      refine ⟨e,⟨(p,x),mem_univ _,rfl⟩,?_⟩
+      rintro z ⟨y,_hy,rfl⟩
+      change (y.1,Sum.elim id id (Sum.inl y.2)) = e (j y)
+      rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
+      rfl
+    · let j : Unit × ℝ → Unit × (ℝ ⊕ ℝ) := Prod.map id Sum.inr
+      have hj : IsOpenEmbedding j := IsOpenEmbedding.id.prodMap IsOpenEmbedding.inr
+      let e := (OpenPartialHomeomorph.refl (Unit × ℝ)).lift_openEmbedding hj
+      refine ⟨e,⟨(p,x),mem_univ _,rfl⟩,?_⟩
+      rintro z ⟨y,_hy,rfl⟩
+      change (y.1,Sum.elim id id (Sum.inr y.2)) = e (j y)
+      rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
+      rfl
+
+example : ¬Function.Injective (fun x : ℝ ⊕ ℝ => foldedFamily.eval ((),x)) := by
+  intro h
+  have bad := h (show foldedFamily.eval ((),Sum.inl (0 : ℝ)) =
+    foldedFamily.eval ((),Sum.inr (0 : ℝ)) from rfl)
+  cases bad
+
+example : Nonempty (BundleMapRepresentative
+    (pullback (tangentMicrobundle (E := ℝ) (M := ℝ ⊕ ℝ))
+      (ContinuousMap.snd : C(Unit × (ℝ ⊕ ℝ),ℝ ⊕ ℝ)))
+    (tangentMicrobundle (E := ℝ) (M := ℝ)) foldedFamily.eval) :=
+  ⟨differential (E := ℝ) foldedFamily⟩

@@ -1,0 +1,50 @@
+def Poincare4D.BingShrinking.Whitehead.TwistedLongitude.twistedLongitude : Real.Angle → Real.Angle × ℂ :=
+fun u => ↑tubeChart (u, ↑u.toCircle ^ 2)
+twistedLongitude_source_law : ∀ (u : Real.Angle),
+  (∃ p ∈ spanDomain, twistedLongitude u = spanMap p) ↔
+    u = ↑cA ∨ u = ↑cB ∨ u = ↑(3 * Real.pi / 2) ∨ u = ↑(5 * Real.pi / 2)
+twistedLongitude_eq_spanMap_iff : ∀ (u : Real.Angle),
+  ∀ p ∈ spanDomain,
+    twistedLongitude u = spanMap p ↔
+      u = ↑cA ∧ p = ptA ∨ u = ↑cB ∧ p = ptB ∨ u = ↑(3 * Real.pi / 2) ∧ p = ptC ∨ u = ↑(5 * Real.pi / 2) ∧ p = ptD
+source_points_distinct : ↑cA ≠ ↑cB ∧
+  ↑cA ≠ ↑(3 * Real.pi / 2) ∧
+    ↑cA ≠ ↑(5 * Real.pi / 2) ∧
+      ↑cB ≠ ↑(3 * Real.pi / 2) ∧ ↑cB ≠ ↑(5 * Real.pi / 2) ∧ ↑(3 * Real.pi / 2) ≠ ↑(5 * Real.pi / 2)
+def Poincare4D.BingShrinking.Whitehead.TwistedLongitude.ptA : ℝ × ℝ :=
+(θA + wtε * dT cA, 4 * (wtr * Real.sin (2 * cA)))
+def Poincare4D.BingShrinking.Whitehead.TwistedLongitude.ptB : ℝ × ℝ :=
+(θB - wtε * dT cB + 2 * Real.pi, -(4 * (wtr * Real.sin (2 * cB))))
+def Poincare4D.BingShrinking.Whitehead.TwistedLongitude.ptC : ℝ × ℝ :=
+(θA + wtε * (dT (3 * Real.pi / 2) * Real.cos (φA (3 * Real.pi / 2))) + 2 * Real.pi,
+  4 * (dT (3 * Real.pi / 2) * Real.sin (φA (3 * Real.pi / 2))))
+def Poincare4D.BingShrinking.Whitehead.TwistedLongitude.ptD : ℝ × ℝ :=
+(θB - wtε * (dT (5 * Real.pi / 2) * Real.cos (φB (5 * Real.pi / 2))),
+  4 * (dT (5 * Real.pi / 2) * Real.sin (φB (5 * Real.pi / 2))))
+twist_crossing_certificates : (∀ (σ : ℝ), sW1 ≤ σ → σ ≤ sW2 → twistedLongitude ↑σ = ofLift (liftA σ)) ∧
+  (∀ (σ : ℝ), sW3 ≤ σ → σ ≤ sW4 + 2 * Real.pi → twistedLongitude ↑σ = ofLift (liftB σ)) ∧
+    (∀ (σ : ℝ), HasDerivAt liftA (vA σ) σ) ∧
+      (∀ (σ : ℝ), HasDerivAt liftB (vB σ) σ) ∧
+        (sW1 < cA ∧ cA < sW2) ∧
+          (sW3 < cB ∧ cB < sW4 + 2 * Real.pi) ∧
+            (sW1 < 3 * Real.pi / 2 ∧ 3 * Real.pi / 2 < sW2) ∧
+              (sW3 < 5 * Real.pi / 2 ∧ 5 * Real.pi / 2 < sW4 + 2 * Real.pi) ∧
+                liftA cA = sheetLiftI ptA ∧
+                  liftB cB = sheetLiftR ptB ∧
+                    liftA (3 * Real.pi / 2) = sheetLiftR ptC ∧
+                      liftB (5 * Real.pi / 2) = sheetLiftI ptD ∧
+                        0 < det3 (1, 0, 0) (0, 0, 1 / 4) (vA cA) ∧
+                          0 < det3 (1, 0, 0) (0, 1 / 4, 0) (vB cB) ∧
+                            det3 (1, 0, 0) (0, 1 / 4, 0) (vA (3 * Real.pi / 2)) < 0 ∧
+                              det3 (1, 0, 0) (0, 0, 1 / 4) (vB (5 * Real.pi / 2)) < 0
+twist_boundary_bookkeeping : (∃ β,
+    Continuous β ∧
+      (∀ (s : ℝ), ↑(β s) = ↑(BoundaryParam.radial ↑(BoundaryParam.coreBoundaryParam ↑s)).arg) ∧
+        ∀ (s : ℝ), β (s + 2 * Real.pi) = β s - 2 * Real.pi) ∧
+  locSign (det3 (1, 0, 0) (0, 0, 1 / 4) (vA cA)) + locSign (det3 (1, 0, 0) (0, 1 / 4, 0) (vB cB)) +
+          locSign (det3 (1, 0, 0) (0, 1 / 4, 0) (vA (3 * Real.pi / 2))) +
+        locSign (det3 (1, 0, 0) (0, 0, 1 / 4) (vB (5 * Real.pi / 2))) =
+      0 ∧
+    locSign (det3 (1, 0, 0) (0, 0, 1 / 4) (0, -(κH * lonD), 0)) +
+        locSign (det3 (1, 0, 0) (0, 1 / 4, 0) (0, 0, κH * lonD)) =
+      2

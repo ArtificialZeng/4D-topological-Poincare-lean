@@ -1,0 +1,68 @@
+{
+  "records": [
+    {
+      "commit": "9eb13b855745dcd8705d9e10548c51284683081a",
+      "path": "research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean",
+      "source_sha256": "76153ff4fca4916377f5ac3aa1c1bc8b0ab63b6f9df2857432ae760d259f98ac",
+      "line": 555,
+      "exact_declaration_excerpt": [
+        "structure RegularRayChart (M : Type*) [TopologicalSpace M] (k : \u2115) where",
+        "  ray : Set.Ici (0 : \u211d) \u2192 M",
+        "  F : \u211d \u00d7 EuclideanSpace \u211d (Fin k) \u2192 M",
+        "  openEmbedding : Topology.IsOpenEmbedding F",
+        "  properHalf : IsProperMap (fun x : \u21a5(HalfSpace k) => F x.1)",
+        "  axis : \u2200 (t : \u211d) (ht : 0 \u2264 t), F (1 + t, 0) = ray \u27e8t, ht\u27e9"
+      ],
+      "imported_in_this_batch": false,
+      "semantically_reviewed_full_DS_source": false
+    },
+    {
+      "commit": "5a922154993c80fc407a8446413d6c04f9989dd3",
+      "path": "research/git_deepseek/DS-005-contractible-cell-engulfing/TubeBridge.lean",
+      "source_sha256": "51e3d27918889aaa753f2512aa81d960b08fe51433bad932bbddb9c8c1e320a1",
+      "line": 23,
+      "exact_declaration_excerpt": [
+        "theorem tube_collar_extension_of_ds005",
+        "    {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M]",
+        "    [ContractibleSpace M]",
+        "    (r : RegularRayChart M 3)",
+        "    (e : EuclideanSpace \u211d (Fin 4) \u2243\u209c (\u211d \u00d7 EuclideanSpace \u211d (Fin 3)))",
+        "    {u : EuclideanSpace \u211d (Fin 4) \u2192 M} (hu : Topology.IsOpenEmbedding u)",
+        "    {C : Set M} (hC : IsCompact C) (hCu : C \u2286 Set.range u)",
+        "    (K : Geometry.SimplicialComplex \u211d (EuclideanSpace \u211d (Fin 4))) (hK : K.faces.Finite)",
+        "    (hdim : \u2200 s \u2208 K.faces, s.card \u2264 2) (hCtube : C \u2286 r.tube) :",
+        "    \u2203 H : M \u2243\u209c M,",
+        "      (\u2200 x \u2208 C, H x = x) \u2227",
+        "      C \u2286 (r.ambientExtend H).tube \u2227",
+        "      IsCompact (closure {x : M | H x \u2260 x}) := by",
+        "  have hj : Topology.IsOpenEmbedding (r.F \u2218 \u21d1e) := by",
+        "    refine Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_",
+        "    \u00b7 exact r.openEmbedding.continuous.comp e.continuous",
+        "    \u00b7 exact r.openEmbedding.injective.comp e.injective",
+        "    \u00b7 exact r.openEmbedding.isOpenMap.comp e.isOpenMap",
+        "  obtain \u27e8H, hfix, -, hcomp\u27e9 :=",
+        "    exists_contractible_cell_engulfing_retaining_compact",
+        "      (M := M) (u := u) (j := r.F \u2218 \u21d1e) hu hj hC hCu K hK hdim",
+        "  exact \u27e8H, hfix, r.collar_subset_ambientExtend_tube H hfix hCtube, hcomp\u27e9",
+        "",
+        "end DSCellEngulfing"
+      ],
+      "imported_in_this_batch": false,
+      "semantically_reviewed_full_DS_source": false
+    },
+    {
+      "commit": "9eb13b855745dcd8705d9e10548c51284683081a",
+      "path": "research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean",
+      "source_sha256": "bf4c210c641af74ada42eeba7476e88f22234558c39387d37083e159f0614a4f",
+      "line": 1063,
+      "exact_declaration_excerpt": [
+        "def HalfSpace (k : \u2115) : Set (\u211d \u00d7 EuclideanSpace \u211d (Fin k)) := {p | 0 \u2264 p.1}"
+      ],
+      "imported_in_this_batch": false,
+      "semantically_reviewed_full_DS_source": false
+    }
+  ],
+  "DS_adapter_deferred": true,
+  "contract_identity_redefined": false,
+  "actual_map_and_properness_produced_not_assumed": true
+}

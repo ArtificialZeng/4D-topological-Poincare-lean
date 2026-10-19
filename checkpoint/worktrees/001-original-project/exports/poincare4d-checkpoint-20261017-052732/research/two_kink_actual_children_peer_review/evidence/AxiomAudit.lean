@@ -1,0 +1,28 @@
+import TwoKinkChildrenKills
+
+#print axioms Poincare4D.TwoKinkActualChildren.Parent
+#print axioms Poincare4D.TwoKinkActualChildren.attachMap
+#print axioms Poincare4D.TwoKinkActualChildren.isClosedEmbedding_attachMap
+#print axioms Poincare4D.TwoKinkActualChildren.disjoint_attachMaps
+#print axioms Poincare4D.TwoKinkActualChildren.attachMap_core
+#print axioms Poincare4D.TwoKinkActualChildren.Next
+#print axioms Poincare4D.TwoKinkActualChildren.nextTopology
+#print axioms Poincare4D.TwoKinkActualChildren.nextT2
+#print axioms Poincare4D.TwoKinkActualChildren.nextCompact
+#print axioms Poincare4D.TwoKinkActualChildren.parentInclusion
+#print axioms Poincare4D.TwoKinkActualChildren.childInclusion
+#print axioms Poincare4D.TwoKinkActualChildren.isClosedEmbedding_parentInclusion
+#print axioms Poincare4D.TwoKinkActualChildren.isClosedEmbedding_childInclusion
+#print axioms Poincare4D.TwoKinkActualChildren.disjoint_child_images
+#print axioms Poincare4D.TwoKinkActualChildren.markedParent
+#print axioms Poincare4D.TwoKinkActualChildren.traceCore
+#print axioms Poincare4D.TwoKinkActualChildren.childCore
+#print axioms Poincare4D.TwoKinkActualChildren.childCore_boundary
+#print axioms Poincare4D.TwoKinkActualChildren.coreFilling
+#print axioms Poincare4D.TwoKinkActualChildren.coreFilling_boundary
+#print axioms Poincare4D.TwoKinkActualChildren.attached_centerCircle_nullhomotopic
+#print axioms Poincare4D.TwoKinkActualChildren.parent_kills_tubeBasedLoop
+#print axioms Poincare4D.TwoKinkActualChildren.parent_kills_free_generator
+#print axioms Poincare4D.TwoKinkActualChildren.parent_map_comp_freeGroup_eq_one
+#print axioms Poincare4D.TwoKinkActualChildren.parent_fundamentalGroup_map_eq_one
+#print axioms Poincare4D.TwoKinkActualChildren.parent_fundamentalGroup_hom_eq_one

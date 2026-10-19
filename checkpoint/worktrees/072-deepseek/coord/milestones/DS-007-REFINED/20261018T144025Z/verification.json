@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-007-retained-new-target-growth/Refined.lean",
+      "sha256": "fc29922ed4d133a64f17f03b830ef14cede9100b9b9623b65e133615eb8faa6c",
+      "module": "Refined"
+    }
+  ],
+  "runs": [
+    {
+      "module": "Refined",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/Refined.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-007-REFINED/20261018T144025Z/objects/Refined.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-007-retained-new-target-growth/Refined.lean:95:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (r.ambientExtend H\u2081).F q\nin the target expression\n  H\u2081 (r.F q) = H\u2081 (r.F (-1, 0))\n\nM : Type u_1\ninst\u271d\u00b2 : MetricSpace M\ninst\u271d\u00b9 : ChartedSpace (EuclideanSpace \u211d (Fin 4)) M\ninst\u271d : ContractibleSpace M\nr : RegularRayChart M 3\ne : EuclideanSpace \u211d (Fin 4) \u2243\u209c \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nH\u2081 H\u2082 : M \u2243\u209c M\nhK\u2081eng : r.F \u2218 \u21d1e '' (edgeComplexAt \u22ef).space \u2286 (r.ambientExtend H\u2081).F '' {q | 0 < q.1}\nhfix\u2082 : \u2200 x \u2208 \u2205 \u222a r.F \u2218 \u21d1e '' (edgeComplexAt \u22ef).space, H\u2082 x = x\nhmemb : (r.F \u2218 \u21d1e) (e.symm (-1, 0)) \u2208 r.F \u2218 \u21d1e '' (edgeComplexAt \u22ef).space\nhpoint : (r.F \u2218 \u21d1e) (e.symm (-1, 0)) = r.F (-1, 0)\nhfix\u2082pt : H\u2082 (r.F (-1, 0)) = r.F (-1, 0)\nhfix : H\u2081 (r.F (-1, 0)) = r.F (-1, 0)\nq : \u211d \u00d7 EuclideanSpace \u211d (Fin 3)\nhq : q \u2208 {q | 0 < q.1}\nhqeq : (r.ambientExtend H\u2081).F q = r.F (-1, 0)\n\u22a2 H\u2081 (r.F q) = H\u2081 (r.F (-1, 0))\n"
+    }
+  ]
+}

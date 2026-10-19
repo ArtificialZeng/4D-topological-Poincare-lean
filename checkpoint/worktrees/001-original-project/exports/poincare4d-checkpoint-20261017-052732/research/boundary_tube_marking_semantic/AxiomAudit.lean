@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryTubeMarking
+
+#print axioms Poincare4D.BoundaryTubeMarking.boundaryMark
+#print axioms Poincare4D.BoundaryTubeMarking.isClosedEmbedding_boundaryMark
+#print axioms Poincare4D.BoundaryTubeMarking.isClosedEmbedding_attachMap
+#print axioms Poincare4D.BoundaryTubeMarking.attachMapContinuous
+#print axioms Poincare4D.BoundaryTubeMarking.attachMap_core
+#print axioms Poincare4D.BoundaryTubeMarking.attachMap_avoids_collar
+#print axioms Poincare4D.BoundaryTubeMarking.disjoint_attachMap_collar
+#print axioms Poincare4D.BoundaryTubeMarking.attachMap_ne_outerMark

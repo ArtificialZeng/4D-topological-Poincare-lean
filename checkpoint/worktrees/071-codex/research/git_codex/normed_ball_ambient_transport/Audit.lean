@@ -1,0 +1,4 @@
+import NormedBallAmbientTransport
+
+#print axioms Poincare4D.NormedBallAmbientTransport.exists_homeomorph_closedUnitBall
+#print axioms Poincare4D.NormedBallAmbientTransport.exists_homeomorph_unitBalls_sphere

@@ -1,0 +1,36 @@
+import OpenChartLiftTransport
+import ChartProtectedHornAdjoining
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ let targets : Array Name := #[`OpenChartLiftTransport, `ChartProtectedHornAdjoining]
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD	{m}	{← findOLean m}"
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if targets.contains owner then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected declaration {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Forbidden axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL	{owner}	{n}	{n.isInternalDetail}	{isPrivateName n}	{axs.toList}"
+#print LashofOpenChartTransfer.of_openPartialHomeomorph
+#print LashofOpenChartTransfer.protected_horn_adjoining
+#print LashofOpenChartHandles.horn_index_two
+#print axioms LashofOpenChartHandles.horn_index_three
+open Set Topology in
+example :
+    let c := OpenPartialHomeomorph.ofSet
+      (Metric.ball (0 : LashofTwoHandleGeometry.Space) 2) isOpen_ball
+    LashofNeighborhoodLiftTransport.NeighborhoodLiftOn
+      LashofTwoHandleGeometry.Space LashofTwoHandleGeometry.Space
+      (c '' LashofTwoHandleGeometry.core) (c '' LashofTwoHandleGeometry.attaching) := by
+  apply LashofOpenChartHandles.index_two
+  intro x hx
+  change dist x 0 < 2
+  rw [dist_zero_right, Prod.norm_def]
+  exact (max_le hx.1 hx.2).trans_lt (by norm_num)
+

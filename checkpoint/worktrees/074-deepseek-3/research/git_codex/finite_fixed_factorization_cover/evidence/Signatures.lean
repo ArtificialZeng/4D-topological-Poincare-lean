@@ -1,0 +1,13 @@
+import FiniteFixedFactorizationCover
+#check @LashofFiniteFixedFactorization.FixedChart
+#check @LashofFiniteFixedFactorization.FixedChart.tau
+#check @LashofFiniteFixedFactorization.FixedChart.tau_isLocalHomeomorph
+#check @LashofFiniteFixedFactorization.FixedChart.tau_factorization
+#check @LashofFiniteFixedFactorization.exists_centered_chart
+#check @LashofFiniteFixedFactorization.exists_finite_fixed_factorization_cover
+#check @LashofFiniteFixedFactorization.attachingWindow
+#check @LashofFiniteFixedFactorization.isCompact_attachingWindow
+#check @LashofFiniteFixedFactorization.attaching_subset_window
+#check @LashofFiniteFixedFactorization.attachingWindow_subset_collar
+#check @LashofFiniteFixedFactorization.exists_finite_attaching_factorization_cover
+#print axioms LashofFiniteFixedFactorization.exists_finite_attaching_factorization_cover

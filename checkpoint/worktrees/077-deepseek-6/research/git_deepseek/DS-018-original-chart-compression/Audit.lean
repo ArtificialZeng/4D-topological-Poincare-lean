@@ -1,0 +1,12 @@
+import OriginalChartCompression
+
+open DSOriginalChartCompression
+
+#print axioms DSOriginalChartCompression.exists_original_chart_compression
+#print axioms DSOriginalChartCompression.identity_chart_singleton_calibration
+#print axioms DSOriginalChartCompression.empty_index_calibration
+#print axioms DSOriginalChartCompression.all_centers_good_calibration
+#print axioms DSOriginalChartCompression.transportedChart_image
+#print axioms DSOriginalChartCompression.center_injective
+#print axioms DSOriginalChartCompression.locallyFinite_centers
+#check @DSOriginalChartCompression.exists_original_chart_compression

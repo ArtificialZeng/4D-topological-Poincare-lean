@@ -1,0 +1,232 @@
+{
+ "schema": "leaf = exact theorem obligation; closed = Lean statement frozen + nonvacuity witness + zero-sorry proof + independent recheck + consumer call",
+ "created": "2026-10-18",
+ "author": "Claude Fable 5.1 (scratchpad draft; to be committed on agent/claude once the worktree exists)",
+ "endpoint": {
+  "lean": "PunctureSmoothing.poincare_of_noncompact_smoothing_and_bare_proper_product",
+  "file": "stable435/formal/Poincare4D/Freedman/Smoothing/Microbundle/ActualMilnorConsumer.lean",
+  "open_inputs": [
+   "S2",
+   "HC.product"
+  ]
+ },
+ "leaves": {
+  "S1": {
+   "status": "closed",
+   "lean": "PunctureSmoothing.actualPunctureTangent_isTrivial",
+   "source": "Freedman p.366; Milnor 1964 Thm 3.1"
+  },
+  "S2": {
+   "status": "open",
+   "lean": "PunctureSmoothing.ActualPunctureOpenImmersionInput (Prop def, OpenImmersionConsumer.lean)",
+   "consumer": "noncompact_smoothing_of_open_immersion",
+   "source": "Freedman p.366; KS Annex C Thm 4.4 (Lashof); Lashof Aarhus 1970 Thm B/C",
+   "owner": "Codex (lashof_*, parametric_compactification, periodic_lift)",
+   "substeps": [
+    "Theorem C full cubical: ROOT_ACCEPTED",
+    "Theorem B: open",
+    "S2 realization: open"
+   ]
+  },
+  "H0": {
+   "status": "closed",
+   "source": "p.440",
+   "lean": "proper_capped_global_morse / proper_controlled_morse_levels (names per their HANDOFF)",
+   "owner": "Codex"
+  },
+  "H1": {
+   "status": "open",
+   "source": "pp.440-442 improvements 1-5",
+   "owner": "Codex (proper_joint_handles)"
+  },
+  "H2": {
+   "status": "open",
+   "source": "pp.443-447 slabs/blocks spec 0-5",
+   "owner": "Codex"
+  },
+  "H3": {
+   "status": "open",
+   "source": "p.448 Lemma 10.2; p.450 nonsingularity via W x I (dim 6)",
+   "note": "reuse candidate: reference hcobordism_strip (6 <= n) middle-handle machinery, or Freedman's algebraic argument",
+   "owner": "Codex (proper_flow_review suggested)"
+  },
+  "H4": {
+   "status": "open",
+   "source": "p.436 Lemma 10.1 + Addendum",
+   "owner": "Codex (core_reembedding generalisation)"
+  },
+  "H5": {
+   "status": "open",
+   "source": "p.438 Thm 10.1 (= Thm 3.2 with framing)",
+   "owner": "Codex"
+  },
+  "H6": {
+   "status": "open | 2026-10-18: frozen Lean statement committed in research/git_claude/statements/TowerConsumer.lean (CL-005-STATEMENTS-3, candidate 426ae11e): HandleThrough / SixStageTarget T = ModelTowerStandard T 5 + transport theorem | 09:31Z Codex objection H6-RAW-FRAMING-UNQUALIFIED: the raw Stage attaches child tubes with unqualified normal winding (BoundaryPeriodicTube), Freedman pp. 378/394 require zero-framed attachments — target to be restated on a certified corrected model (CONSUMER_GAP.md); deferred, no frozen H6 target",
+   "source": "pp.442, 450: thread topological 2-handles through towers via Thm 5.1 + Thm 1.1",
+   "note": "needs K0 and K1; consumer-form statement of Thm 1.1 for towers inside N",
+   "owner": "joint; statement drafted by Claude",
+   "task": "CL-005-STATEMENTS (eb24fd83: author gate failed on stepTo._unsafe_rec, Codex review FAIL/spec change; superseded), CL-005-STATEMENTS-2 (a446137b: Codex review FAIL — Hausdorff/orientability; superseded), CL-005-STATEMENTS-3 (NEEDS_HUMAN: H6 framing objection; K0 accepted), CL-005-K0 / INSTANCE-2 / KINKY-2 (all Codex PASS; assembly failed → superseded), CL-005-K0-2, CL-005-INSTANCE-3, CL-005-KINKY-3 (submitted; assembly resubmissions); superseded: CL-005-INSTANCE (PASS, stranded), CL-005-KINKY (stranded)"
+  },
+  "H7": {
+   "status": "open",
+   "source": "pp.450-451 topological Whitney isotopy",
+   "owner": "unassigned"
+  },
+  "H8": {
+   "status": "open",
+   "source": "p.451 topological Morse cancellation in dim 5",
+   "owner": "unassigned"
+  },
+  "H9": {
+   "status": "author_verified (CL-001, Mathlib-only); equivalent exists in reference library: DifferentialGeometry.Topology.Homeomorph.liftClosedCover",
+   "source": "p.451 last sentence (glue product structures)",
+   "lean": "LocallyFinitePasting.exists_homeomorph_of_locallyFinite_closed_covers",
+   "owner": "Claude",
+   "proof_commit": "6da36b666904073a4e7e09ded612c1d8c6348b4f"
+  },
+  "D1": {
+   "status": "partial",
+   "source": "pp.381-383 Lemma 3.1 + Addendum",
+   "lean": "core_reembedding (Euclidean ambient)",
+   "owner": "Codex"
+  },
+  "D2": {
+   "status": "open",
+   "source": "p.383 Thm 3.2 + Addendum",
+   "owner": "Codex"
+  },
+  "D3": {
+   "status": "open",
+   "source": "pp.384-392 Thm 4.1-4.5 (reimbedding, mitosis)",
+   "owner": "Codex"
+  },
+  "D4": {
+   "status": "open",
+   "source": "p.393 Thm 5.1",
+   "lean": "none; CassonGeometricControl.exists_controlled_compactification is a conditional consumer",
+   "owner": "Codex"
+  },
+  "D5": {
+   "status": "open",
+   "source": "pp.393-395 U_Q, K_Q, Wh_Q, Thm 2.2, footnote 8 zero framing",
+   "lean": "finitePair / Windows.coordinates (C-world, topological)",
+   "owner": "Codex (casson_whitehead_geometry)"
+  },
+  "D6": {
+   "status": "open",
+   "source": "pp.397-404 design Phi(S(Q))",
+   "lean": "CassonDecompositionEnds.* (conditional on regions)",
+   "owner": "Codex"
+  },
+  "D7": {
+   "status": "partial: Thm 7.1 compact form MERGED (CL-003, L1); p.418 'countable-null + Lemma 7.1 ⇒ shrinkable' MERGED (CL-003-NULL, L1); Lemma 7.1 for star-like-equivalent elements and Thm 7.2 compact form author_verified (CL-003-STARLIKE); relative Bing criterion (Thm 7.1 Addendum/Cor 7.1 compact) + Fact 7.2 author_verified (CL-003-RELATIVE); relative countable-null + defining-sequence criterion author_verified (CL-003-RELNULL, CL-003-DEFSEQ: 'small' from compactness); open: Thm 7.4 + Addenda A-E (Whitehead × ℝ), majorant/proper form (CL-003-MAJORANT placeholder), Cor 7.1 (not needed for §6) | 2026-10-18 08:45Z: CL-003-RELNULL → NEEDS_HUMAN (Codex: Lemma 8.1 wrongly routed through the relative countable-null theorem, S is uncountable); accepted, RELNULL+DEFSEQ resubmitted as CL-003-RELNULL-2 (Lemma 8.1 via nearHomeomorphismRel_of_definingSequence, statements unchanged); CL-003-RELFACTS MERGED 08:21Z | 2026-10-18 10:02Z: CL-003-RELNULL-2 Codex PASS + VERIFIED (blocked on worktree budget); CL-003-LOCALIZE submitted (SupportedIn, glue_homeomorph, nearHomeomorphism_of_supportedIn, nearHomeomorphism_of_nearHomeomorphismRel_subtype) | 2026-10-18 10:20Z: LOCALIZE MERGED; RELSTAR submitted (relative Thm 7.2 = §8 Step 2/3 producers; type III element); §8 assembly now reduces to geometric inputs: ShrinksInside (unclasping), Lemma 8.1 flatness, star-like nbhds of Q_i (Addenda C/E) | 2026-10-18 10:32Z: RELSTAR PASS; standard Whitehead model programme started (D7-GEOMETRIC-INPUTS.md): TWISTS submitted; geometric inputs to be proved on the standard model, identification with §6 objects joint with Codex (D6) | 2026-10-18 11:50Z: BOXSHRINK → NEEDS_HUMAN (Codex: geometric support claim needs R₂ > 0, absent from the constructor; x/0 = 0 counterexample); accepted, resubmitted as CL-003-BOXSHRINK-2 (d3968eaa: hR₂ binder of boxShrink, boxShrink_apply_of_notMem_box, closed box compact/connected, boxNorm_boxShrink_le_one; 117 owned decls); RELNULL-3 and K0-2 Codex PASS but BLOCKED 'Verification resource budget reached' (gate worktree budget, note filed); DEFSEQ/RELNULL-2 content is on integration (DefiningSequence.lean identical). Next: CL-003-BOXCHART (transport of the box shrink along an open embedding + shrinksInside_of_boxCharts) | 2026-10-18 12:10Z: CL-003-BOXCHART submitted (1671775c; BoxChartShrinking.lean: IsOpenEmbedding.exists_transport, exists_homeomorph_of_pairwise_disjoint_supports, BoxChart, BoxChart.exists_shrink, shrinksInside_of_boxCharts_of_move / shrinksInside_of_boxCharts; 232 owned decls). Thm 7.4 Addendum B/D now reduces to: for each stage a move g_i supported in T_i carrying the components of T_(i+1) into half-boxes of finitely many disjoint box charts in T_i (the 4D null-isotopy; CL-003-UNCLASP on the standard model). Integration assembled RELNULL-2 as full snapshots (d019a754), so RELNULL-3 is redundant and RELSTAR-2 (dep RELNULL-3) is stranded → RELSTAR-3 (dep RELNULL-2) | 2026-10-18 12:25Z: RELNULL-3 withdrawn (redundant), RELSTAR-2 superseded by CL-003-RELSTAR-3 (8613c5a0, dep RELNULL-2 MERGED; byte-identical NullStarLikeRel.lean) | 2026-10-18 12:50Z: intake REJECTED BOXSHRINK-2/BOXCHART/RELSTAR-3 ('candidate changes outside allowed scope': the candidates carried handoff files); resubmitted as Lean-only candidates d3968eaa / 1671775c / 8613c5a0 (same task ids; the rejected candidates were never registered) | 2026-10-18 12:55Z: CL-003-MOVETOOLS submitted (8209e5ba; fibreShear, boxShrinkIter, exists_boxShrinkIter_le_half; 147 owned decls); Unclasp.lean (standard clasped loop + lift/twist/shrink move, Addendum B on the model) compiling | 2026-10-18 13:10Z: CL-003-UNCLASP submitted (8c9deab1; Unclasp.lean: whiteheadLoop, unclaspTwist/unclaspShear/unclaspShrink, whiteheadLoop_good, exists_unclaspMove_le_quarter, exists_unclasp_tube; 292 owned decls) — Addendum B's 'T_(i+1) may be shrunk small inside T_i' for the standard clasped tube, explicit moves only. Codex PASS on BOXSHRINK-2/BOXCHART/RELSTAR-3 (12:30–12:45Z), all budget-blocked (note budget-3) | 2026-10-18 13:35Z: CL-003-STDSTAGES submitted (82ff733a; StandardStages.lean: OpenPartialHomeomorph.exists_transport', PartialBoxChart, shrinksInside_of_partialBoxCharts_of_move, shrinksInside_of_standardWhiteheadStages; 453 owned decls) — the D7 lane now ends in a design-facing theorem: Addendum B/D for standard inclusions; D6 request filed (standard-stages-interface note). MOVETOOLS Codex PASS 12:54Z | 2026-10-18 13:54Z: orchestrator kernel gates passed and MERGED: BOXSHRINK-2, BOXCHART, MOVETOOLS, UNCLASP, RELSTAR-3, STDSTAGES, FLATPERSIST (and K0-2, INSTANCE-3, KINKY-3); the whole §7 toolbox through shrinksInside_of_standardWhiteheadStages is on integration | 2026-10-18 14:58Z: Theorem 7.4 (Andrews–Rubin) programme opened for §8 Step 3 — CL-003-LEVELCRIT submitted (0daba7a4; LevelStages.lean: levelProj, levelSet, LevelMoveData (standard level tube + lift/twist move interface), nearHomeomorphism_of_levelWhiteheadStages: level sets of a 3-dim Whitehead continuum shrink, via Theorem 7.1 directly with vertical equicontinuity + slab smallness; 458 owned decls). Next: LEVELMODEL (level loop, lift, Dehn-type circle shear, level box shrink), LEVELUNCLASP (the LevelMoveData instance), LEVELREL (Addenda C/E shapes). RELUNCLASP Codex PASS (blocked: integration worktree dirty), RELSTAGES PASS (blocked on RELUNCLASP) | 2026-10-18 17:05Z: CL-003-LEVELMOVES submitted (cc6291c7; LevelMoves.lean: tap/tapInv tapered line shear with explicit inverse, levelLift, dehnShear (angle linear in the level), levelBoxShrink/Iter, exists_levelBoxShrinkIter_small; 538 owned decls). RELUNCLASP and RELSTAGES MERGED 15:56Z | 2026-10-18 19:02Z: CL-003-LEVELUNCLASP submitted (8b768b45; ThetaContraction.lean, LevelLoop.lean, LevelUnclasp.lean: explicit level unclasping W^j ∘ T ∘ L ∘ C^k of the standard level-clasped Whitehead loop, exists_levelMove, LevelMoveData instances, nearHomeomorphism_of_standardLevelStages = Theorem 7.4 chart form with chart hypotheses only; 817 owned decls). Next: Addenda C/E pair forms, stage sequence (tube parametrization or design charts)",
+   "source": "pp.413-425 Thm 7.1 BSC, 7.2, 7.3/7.4 MSP, Cor 7.1, Thm 7.4 Addenda A-E",
+   "lean": "Poincare4D.BingShrinking.nearHomeomorphism_iff_shrinkable; shrinkable_of_countableNull_of_locallyShrinkable; fibreLocallyShrinkable_of_starLikeChart; shrinkable_of_countableNull_of_starLike; BoxChartShrinking.shrinksInside_of_boxCharts_of_move; Whitehead.exists_unclasp_tube; shrinksInside_of_standardWhiteheadStages; nearHomeomorphism_of_levelWhiteheadStages; levelLift; dehnShear; levelBoxShrink; exists_levelMove; standardLevelMoveData; nearHomeomorphism_of_standardLevelStages",
+   "owner": "Claude",
+   "task": "CL-003 (MERGED), CL-003-NULL (MERGED), CL-003-STARLIKE (MERGED), CL-003-MAJORANT (BLOCKED placeholder), CL-003-RELATIVE (MERGED), CL-003-RELNULL (NEEDS_HUMAN, superseded), CL-003-DEFSEQ (BLOCKED, superseded), CL-003-RELNULL-2 (Codex PASS, VERIFIED; assembly failed → superseded), CL-003-RELNULL-3 (withdrawn: redundant after snapshot assembly of RELNULL-2), CL-003-RELFACTS (MERGED), CL-003-LOCALIZE (MERGED 10:11Z; compact-to-global gluing), CL-003-RELSTAR (Codex PASS; superseded), CL-003-RELSTAR-2 (Codex PASS; stranded, superseded), CL-003-RELSTAR-3 (MERGED), CL-003-TWISTS (MERGED 10:56Z; standard S¹×ℝ×ℂ model, lift/twist homeomorphisms), CL-003-BOXSHRINK (NEEDS_HUMAN; superseded), CL-003-BOXSHRINK-2 (MERGED), CL-003-BOXCHART (MERGED), planned: CL-003-WHCURVE, CL-003-UNCLASP, CL-003-ANDREWSRUBIN, CL-003-MOVETOOLS (MERGED), CL-003-UNCLASP (MERGED), CL-003-STDSTAGES (MERGED), CL-003-LEVELCRIT (submitted 0daba7a4), CL-003-LEVELMOVES (submitted cc6291c7), CL-003-LEVELUNCLASP (submitted 8b768b45)",
+   "proof_commit": "41d36531cb04d9ea60978fd9f4761e921e773585",
+   "proof_commits": {
+    "CL-003": "41d36531cb04d9ea60978fd9f4761e921e773585",
+    "CL-003-NULL": "b52544905af6818fc44fdef0d1460ccc9b5a300a",
+    "CL-003-STARLIKE": "9a59edf565acd7c0f371e4ba4d0f104ed77e0643",
+    "CL-003-RELATIVE": "de71909965a30b9a722ba1af704783727949aa45",
+    "CL-003-RELNULL": "7ec98c1cd2259e79fc3662f9d1d01f32935b6591",
+    "CL-003-DEFSEQ": "82adfe5445e8c5b2edac563f7bdbb065f2a6bf43",
+    "CL-003-RELFACTS": "7e36dbeab49c6dbdcf309184e5824354a22be543",
+    "CL-003-RELNULL-2": "4bbadcc0b93910779d6b9b1c83946f413dee02e0",
+    "CL-003-LOCALIZE": "01395dbb162b0142dffb8386475db9bf2dcd68f5",
+    "CL-003-RELSTAR": "06fc9d3125ed1a7298e87408631d318beaf95f09",
+    "CL-003-TWISTS": "4de7be6e3310f19169b1f73eabd36aaf7cde0e25",
+    "CL-003-BOXSHRINK": "05c6b21f2434311862b60ab773a8dae29c944cdc",
+    "CL-003-RELNULL-3": "ca4b3b9be713323b419a8dbd016fa3917b8156c0",
+    "CL-003-RELSTAR-2": "8b69178ae706c9e44d8c3e4f53e4c93148aa5f40",
+    "CL-003-BOXSHRINK-2": "d3968eaacf20c0bf57895a2793efe66da0bc482a",
+    "CL-003-BOXCHART": "1671775c27610b152263db8bf3247efbebfe0959",
+    "CL-003-RELSTAR-3": "8613c5a0eb8c3149c9d2a581632d484376c376de",
+    "CL-003-MOVETOOLS": "8209e5ba53b0e0a65b8d012a92bbdbe66883751d",
+    "CL-003-UNCLASP": "8c9deab115013258ba7398e2245bb27aa2508c6b",
+    "CL-003-STDSTAGES": "82ff733af021d65facf36e2ea0398ee2fb8705e1",
+    "CL-003-LEVELCRIT": "0daba7a47ea70207eb5a82682c60de7b6ee0b7a1",
+    "CL-003-LEVELMOVES": "cc6291c740f1f82ee069dd20a14874684cfc010f",
+    "CL-003-LEVELUNCLASP": "8b768b455e2bb1d18b7a079d0c72845db7ae67ed"
+   }
+  },
+  "D8": {
+   "status": "open (0%) | 2026-10-18: first bridge item author_verified (CL-004-STARCELL): flat cells (full ℝ⁴ chart) are StarLikeChart-equivalent via polar coordinates, so Theorem 7.2 (CL-003-STARLIKE) applies to null families of flat 2-cells; §8 proper (Thm 8.1/8.3, Lemma 8.1, Stages 1-4) not started | CL-004-STARCELL MERGED (L1); Step 2's Theorem 7.2 form submitted as CL-004-FLATSHRINK | 2026-10-18 14:00Z: CL-003-FLATPERSIST submitted (d3318ff3; FlatPersistence.lean: flatness persists under NearHomeomorphismRel — Lemma 8.1 interface; open input: α₁ ABH rel the disks with the hairs, D6/D8) | 2026-10-18 14:30Z: CL-003-STAGEWISE submitted (89d41817; shrinksInside_of_stagewise: per-stage moves with ρ k → 0) and CL-003-CONTRACT submitted (14ed1681; ScaleJoint, FibreContraction, CircleContraction — the disk-fixing contractions of Diagram 8.2; 198 owned decls); RelUnclasp.lean (relative unclasping fixing the transverse plane through z₀ ∈ P) compiling | 13:54Z: CL-003-FLATPERSIST MERGED | 2026-10-18 15:25Z: CL-003-RELUNCLASP submitted (e6a216da; RelUnclasp.lean: dPlane, exists_unclasp_rel — Diagram 8.2's isotopy fixed near d on the model; 462 owned decls) | 2026-10-18 15:35Z: CL-003-RELSTAGES submitted (710e1736; shrinksInside_rel_of_standardWhiteheadStages — Lemma 8.1 for standard inclusions, charts with the plane, radii → 0, equicontinuity; 625 owned decls). STAGEWISE Codex PASS, CONTRACT kernel VERIFIED. Lemma 8.1's geometric content on the model is closed; remaining D8 input: the design's chart data | 2026-10-18 14:26Z: CL-003-ASSEMBLY81 submitted (7efa3630; Theorem81Assembly.lean: NullFamily, largeFiberValues_finite_of_nullFamily — Step 2's '{α₁(d_i)} is also null', nearHomeomorphismRel_comp₃, theorem81_assembly / theorem81_assembly_nearHomeomorphism — Theorem 8.1's formal shape with every geometric input an explicit hypothesis; 442 owned decls). Remaining D8 inputs: Step 1 chart data for the design (D6), Lemma 8.1's relative control for the design's disks (model side closed by RELSTAGES), Step 3 star-like neighbourhoods of the Q_i (Thm 7.4 Addenda C/E, Andrews–Rubin, open) | 2026-10-18 17:05Z: RELUNCLASP and RELSTAGES MERGED (kernel gate on integration, 15:56Z)",
+   "source": "pp.425-431 Thm 8.1 (Edwards), Lemma 8.1",
+   "owner": "Claude",
+   "task": "CL-004 (proposed, statement-first), CL-003-FLATPERSIST (submitted d3318ff3), CL-003-STAGEWISE (submitted 89d41817), CL-003-CONTRACT (submitted 14ed1681), CL-003-RELUNCLASP (submitted e6a216da), CL-003-RELSTAGES (submitted 710e1736), CL-003-ASSEMBLY81 (submitted 7efa3630)",
+   "proof_commits": {
+    "CL-004-STARCELL": "53a228d4195c6f0b3c0727eb7ed0d5e011821ac5",
+    "CL-004-FLATSHRINK": "c05f1aec8ee1f26ae6f97b58d56972c32b0b0c2c",
+    "CL-003-FLATPERSIST": "d3318ff3fca58ea37fc9b01e5a7926b1a753c123",
+    "CL-003-STAGEWISE": "89d41817582e35d812804d396d1b6576331cb997",
+    "CL-003-CONTRACT": "14ed1681a1e443137f0fc89f082c6a6293442a43",
+    "CL-003-RELUNCLASP": "e6a216da98b46595919756cfb416cb1cad3681d9",
+    "CL-003-RELSTAGES": "710e17369cc47b2dcf1ebf0ba7cf21f69c23348e",
+    "CL-003-ASSEMBLY81": "7efa3630f2dc41b7e4d7b9e4cfa82cf14c7e649a"
+   },
+   "lean": "; Whitehead.exists_unclasp_rel; shrinksInside_rel_of_standardWhiteheadStages; theorem81_assembly; theorem81_assembly_nearHomeomorphism; largeFiberValues_finite_of_nullFamily"
+  },
+  "D9": {
+   "status": "closed in library (audit 2026-10-18): Thm 9.1 and 9.1' faithful incl. relative (footnote 13) form; application side was missing (now CL-002)",
+   "source": "p.432 Thm 9.1 / 9.1'",
+   "lean": "Poincare4D.exists_homeomorph_approximating_flat_singularValues_fixing_closed; CountableSphereShrinking (research, not integrated)",
+   "owner": "Claude (audit) / Codex (original)"
+  },
+  "D10": {
+   "status": "unknown",
+   "source": "p.381 Thm 2.1 interior of CH is R^4",
+   "owner": "to be assigned"
+  },
+  "D11": {
+   "status": "D11a author_verified (CL-002): abstract assembly theorem; D11b (supplying its hypotheses from D6/D8/D10) open",
+   "source": "pp.412-413 assembly + p.361 Addendum A",
+   "plan": "abstract assembly theorem over a locally compact metric pair with collar; inputs D8, D9(rel), D10 as explicit hypotheses",
+   "owner": "Claude",
+   "lean": "Poincare4D.PairRecognition.exists_homeomorph_pair",
+   "task": "CL-002"
+  },
+  "K0": {
+   "status": "open, unowned | 2026-10-18: frozen Lean statement committed in research/git_claude/statements/TowerConsumer.lean (CL-005-K0, candidate 0e2799ad, split from STATEMENTS-3 after Codex accepted the K0 hypotheses): K0Statement N for Hausdorff orientable N (oriented-atlas class Orientable, since Mathlib has none), up to a source-disk homeomorphism ρ; KinkyImmersion excludes triple points — all from Codex's two reviews; nonvacuity: CL-005-INSTANCE-2 e7cc4895 (flat disk KinkyImmersion Euclidean4, Orientable Euclidean4; Codex PASS on the identical c36ddcae) and CL-005-KINKY-2 43a4dc01 (z ↦ (z², z³ − z/4): one transverse double point, exact fibres)",
+   "source": "p.377 exercise; p.393 'specified up to diffeomorphism of pairs by a labeled tree'",
+   "statement": "closed regular neighbourhood of a zero-framed immersed disk with k signed transverse double points is diffeomorphic as a pair to FiniteKinkPlumbing.Space sigma with its attaching torus; recursively Thm 3.2 towers are tree models",
+   "blockers": [
+    "no general tubular neighbourhood theorem in reference library"
+   ],
+   "owner": "to be assigned (statement: Claude)",
+   "task": "CL-005 (proposed, statement-first, joint with H6 consumer form), CL-005-STATEMENTS (eb24fd83: author gate failed on stepTo._unsafe_rec, Codex review FAIL/spec change; superseded), CL-005-STATEMENTS-2 (a446137b: Codex review FAIL — Hausdorff/orientability; superseded), CL-005-STATEMENTS-3 (NEEDS_HUMAN: H6 framing objection; K0 accepted), CL-005-K0 / INSTANCE-2 / KINKY-2 (all Codex PASS; assembly failed → superseded), CL-005-K0-2, CL-005-INSTANCE-3, CL-005-KINKY-3 (submitted; assembly resubmissions); superseded: CL-005-INSTANCE (PASS, stranded), CL-005-KINKY (stranded)"
+  },
+  "K1": {
+   "status": "open, unowned",
+   "statement": "bridge between raw towers (R: InfiniteBranchingPlumbingTower.Limit T, raw outerMark, FiniteKinkGeneratorTubes.tube) and corrected realization (C: ArbitraryTree.BlockUnion T, correctedMark, ExplicitFiniteGeneratorTubes.tube); all proved standardness lives in (C), CandidateTargets lives on (R); CONSUMER_GAP.md records the twist tau_k discrepancy",
+   "owner": "Codex (own both constructions)"
+  }
+ },
+ "vocabulary_facts_2026_10_18": {
+  "no_Thm_1_1_or_5_1_statement_in_lake_library": true,
+  "two_constructions_unconnected": [
+   "R",
+   "C"
+  ],
+  "C_lacks_physical_boundary_and_casson_space_subset": true,
+  "zero_framing_predicate": "none (only correction/markingTwist/correctedMark and winding tools)",
+  "key_names": {
+   "LevelTree": "Poincare4D.FiniteBranchingPlumbingTower.LevelTree (BranchingData.lean:12)",
+   "R_limit": "Poincare4D.InfiniteBranchingPlumbingTower.Limit T",
+   "R_rootMark": "InfiniteBranchingPlumbingTower.Boundary.rootMark T",
+   "C_blockUnion": "Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T ≃ₜ Complement T (homeomorph)",
+   "finitePair": "ArbitraryFinite.finitePair sign : Filled sign ≃ₜ CompactHandle n; finitePair_outer",
+   "CompactHandle": "closedBall (0:ℂ) (outerRadius n) × closedBall (0:ℂ) normalRadius; normalRadius = 1/8; outerRadius n = 4(n+1)",
+   "ShrinkingEnds.Scheme": "metric nested compact regions with shrinking; extensionHomeomorph",
+   "CassonDecompositionEnds.Regions": "no shrinking field; quotient Space, endHomeomorph"
+  }
+ },
+ "codex_reviews": {
+  "CX-001": {
+   "verdict": "ACCEPT (peer_verified for the stated target; integration gated on four prerequisite packages lacking nonauthor receipts)",
+   "review": "coord/reviews/CX-001-claude-review.md"
+  }
+ },
+ "updated": "2026-10-18T19:02:05Z"
+}

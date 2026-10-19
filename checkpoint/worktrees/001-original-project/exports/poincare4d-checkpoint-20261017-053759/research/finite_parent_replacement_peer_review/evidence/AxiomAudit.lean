@@ -1,0 +1,23 @@
+import FiniteKinkParentReplacement
+
+#print axioms Poincare4D.ParentSDRReplacement.marking
+#print axioms Poincare4D.ParentSDRReplacement.attachingHomotopy
+#print axioms Poincare4D.ParentSDRReplacement.spanEquiv
+#print axioms Poincare4D.ParentSDRReplacement.spanEquiv_child
+#print axioms Poincare4D.ParentSDRReplacement.spanEquiv_symm_child
+#print axioms Poincare4D.ParentSDRReplacement.spanEquiv_parent
+#print axioms Poincare4D.ParentSDRReplacement.spanEquiv_symm_parent
+#print axioms Poincare4D.FiniteKinkParentReplacement.coreMark
+#print axioms Poincare4D.FiniteKinkParentReplacement.graphMark
+#print axioms Poincare4D.FiniteKinkParentReplacement.projection
+#print axioms Poincare4D.FiniteKinkParentReplacement.inclusion
+#print axioms Poincare4D.FiniteKinkParentReplacement.pinchedMark
+#print axioms Poincare4D.FiniteKinkParentReplacement.spanEquiv
+#print axioms Poincare4D.FiniteKinkParentReplacement.spanEquiv_child
+#print axioms Poincare4D.FiniteKinkParentReplacement.spanEquiv_symm_child
+#print axioms Poincare4D.FiniteKinkParentReplacement.spanEquiv_parent
+#print axioms Poincare4D.FiniteKinkParentReplacement.spanEquiv_symm_parent
+#print axioms Poincare4D.FiniteKinkParentReplacement.PinchedModel
+#print axioms Poincare4D.FiniteKinkParentReplacement.nextEquiv
+#print axioms Poincare4D.FiniteKinkParentReplacement.nextEquiv_parent
+#print axioms Poincare4D.FiniteKinkParentReplacement.nextEquiv_absorbedChild

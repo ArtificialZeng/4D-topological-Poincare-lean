@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:178:11: error(lean.unknownIdentifier): Unknown constant `Set.mem_union.mp`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:181:37: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:188:27: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:189:39: error: Type mismatch
+  fun x_1 => f ⟨x, x_1⟩
+has type
+  x ∈ T₁ → ↑R₁
+but is expected to have type
+  Y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-normal-tube-geometry/AnchoredTubeGeometry.lean:173:58: error: unsolved goals
+X : Type u_3
+Y : Type u_4
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+T₁ T₂ : Set X
+R₁ R₂ : Set Y
+hT₁ : IsClosed[inst✝¹] T₁
+hT₂ : IsClosed[inst✝¹] T₂
+hTX : T₁ ∪ T₂ = univ
+hR₁ : IsClosed[inst✝] R₁
+hR₂ : IsClosed[inst✝] R₂
+hRY : R₁ ∪ R₂ = univ
+f : ↑T₁ ≃ₜ ↑R₁
+g : ↑T₂ ≃ₜ ↑R₂
+hagree : ∀ (c : ↑(T₁ ∩ T₂)), ↑(f ⟨↑c, ⋯⟩) = ↑(g ⟨↑c, ⋯⟩)
+hmap₁ : (fun c => ↑(f ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hmap₂ : (fun c => ↑(g ⟨↑c, ⋯⟩)) '' univ = R₁ ∩ R₂
+hT₂mem : ∀ x ∉ T₁, x ∈ T₂
+Φ : X → Y := fun x => if hx : x ∈ T₁ then ↑(f ⟨x, hx⟩) else ↑(g ⟨x, ⋯⟩)
+hΦ₁ : ∀ (x : X) (hx : x ∈ T₁), Φ x = ↑(f ⟨x, hx⟩)
+hΦ₂ : ∀ (x : X) (hx : x ∈ T₂), Φ x = ↑(g ⟨x, hx⟩)
+⊢ ∃ Φ, (∀ (x : X) (hx : x ∈ T₁), Φ x = ↑(f ⟨x, hx⟩)) ∧ ∀ (x : X) (hx : x ∈ T₂), Φ x = ↑(g ⟨x, hx⟩)

@@ -1,0 +1,33 @@
+# CX113 disk/point compression — independent semantic review
+
+The complete strengthened 260-line source (including the full delta from the initial 247-line snapshot), TARGET, actual reference RadialCompression source and flat source-open transport were read. The primary local Lashof source, Aarhus1970 printed pp298–300, was also read directly. This reviewer did not author CX113. The reviewer authored/reviewed some historical local-handle modules and prior regular-family operations; those inherited roles will be disclosed, not presented as a new independent proof of the whole closure. The initial source snapshot is retained. Author FINAL70806aaac7811c899b97c89d4613861c76af54f426630839354221339f928b5c and all32 frozen regular files were checked before the independent gate.
+
+## Actual ambient isotopy
+
+The original source is a real normed vector space E. The compression coefficient is 1−t+t*c with c>0 and c≤1; it stays strictly positive at EVERY time. The proof never uses a zero-coefficient collapse as a homeomorphism. The actual reference radialStretch fixes norm≤δ and changes exterior radius R to δ+c(R−δ). Its inverse is the reciprocal-coefficient stretch, as proved in the reference source. The new continuity lemmas give joint forward AND inverse continuity of this concrete family, including the interface norm=δ. The actual parameter-preserving sourceHomeomorph on (A×I)×E uses those concrete formulas and is a genuine homeomorphism.
+
+At time0 the compression is literally the identity. It fixes the WHOLE δ-ball at all times, and maps the entire closed unit disk into itself. The preservation proof handles both norm≤δ and the exterior radial formula; no star-shapedness of the original source domains is assumed.
+
+## Original data and common spatial domain
+
+The comparison starts with original open V containing the WHOLE closed unit disk D, original open U containing0, F on A×V, H on B×U, the SAME original continuous r:A→B, and an actual original uniform AgreeNear at0. Its open witness O is contained in BOTH V and U, with actual whole-A equality F(a,x)=H(r(a),x) there. No compression, extension, disk regular homotopy or chosen future common domain is input.
+
+A real ball of radiusρ is chosen inside O, then0<δ<ε<1 and positive c<1 are chosen. The endpoint compression maps ALL D into ballε⊂O. At every time the compression maps D into D⊂V. The actual open set in I×E expressing BOTH all-time original-V membership and endpoint-O membership therefore contains I×D. Compactness of I and D gives ONE open S working for ALL time and all disk points. N=S∩V is actually open, contains the WHOLE D, and lies in ORIGINAL V; every e_t(N) lies in ORIGINAL V and e_1(N) lies in O⊂ORIGINAL U. ProperSpace E is explicitly used for compactness of D. No A/B compactness or target-chart assumption is hidden; finite-dimensional Euclidean consumers satisfy the declared spatial assumptions.
+
+## Actual families and literal endpoints
+
+G is original H pulled back along the ACTUAL endpoint global homeomorphism e=e_1 on the actual open source N, with MapsTo e N U. The flat source-open transport proves actual TOTAL regularity via an open embedding, without needing e(N)=U. K is original F, reparameterized along the true projection A×I→A, precomposed with the real parameter-preserving source map j into (A×I)×V. The proof of j being an open embedding factors it through sourceHomeomorph and the native open subtype inclusions. Composing the original TOTAL local homeomorphism with this actual open embedding proves the TOTAL regularity of K; joint continuity or slice regularity is not substituted for it.
+
+Time0 K equals ORIGINAL F on ALL N, with the original subtype inclusion N≤V. Time1 equals G at the SAME original r(a) on ALL N, using the actual original agreement at e(x)∈O. The fixed δ-ball is contained in D⊂N and supplies ONE open neighborhood on which K agrees with the original time-constant F for EVERY a and ALL time. Thus both endpoints and the common zero germ are real outputs; shrinking to N has not discarded any part of D or any parameter.
+
+## Point-to-disk direction
+
+The second theorem has NO previously given disk family. It takes original H near0, constructs a real ambient homeomorphism fixing a positive ball, sets N=e inverse-image U, and proves D⊂N from the reference compression estimate. G is actual pullback of original H on N. A fixed small ball supplies actual all-B AgreeNear(G,H). This direction needs no ProperSpace assumption. It is a genuine geometric extension producer, not an expected-disk-extension certificate input.
+
+## Exported-data and final scope boundary
+
+The initial weaker comparison exported G=H∘e, both whole-N endpoints and all-A×I AgreeNear(K,F), but did not export the same G/H agreement for ALL B. This possible future data requirement was reported before freezing: r need not be surjective, so boundary equality alone cannot imply all-B equality; the separately chosen extension theorem's G cannot silently substitute for the comparison's G. This was never a claim that the initial weaker statement was false.
+
+The author then strengthened the SAME comparison terminal to include all-B AgreeNear(G,H). The entire 13-line strengthening delta was read. It reuses the actual SAME W=ballδ for the K/F and G/H germ proofs, explicitly proving W≤U from e(x)=x and MapsTo e N U, then proves every H-value equality by original compression_fixed. No extra assumption, expected agreement certificate or surjectivity of r was added. The full final 260-line theorem now supplies both germ preservations; the identified export loss is resolved. Both initial and strengthened source hashes are retained in the pre-review records.
+
+Primary p298 obtains surjectivity by a compression fixed near0; primary p299 proves monicity by joining the old sphere family precomposed with the isotopy to the compressed disk filling. The present two actual geometric producers realize those steps without claiming all mapping-space conclusions. The comparison output suffices for that bare boundary-filling geometry; it does not by itself supply a completed semi-simplicial germ object, based parameter-face stationarity on an entire disk, mapping-space homotopy equivalence, formal bundle disk restriction comparison, whole-H₂ relative lifting, S2/full B/A/Lees/Poincaré. No such conclusion or desired global filler is input. No source error was found in the strengthened pre-reviewed body. The exact strengthened final body, old source/main bindings, all-owned/safety checks and nonempty calibrations are independently locked and replayed by this peer's actual gate; measured results are reported separately.

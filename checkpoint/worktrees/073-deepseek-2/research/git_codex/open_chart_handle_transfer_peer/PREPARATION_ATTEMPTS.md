@@ -1,0 +1,1 @@
+Initial verifier-generation command used a root-relative path while already in the peer cwd, causing FileNotFoundError before any verifier/evidence/source mutation. Retried with the exact absolute peer path. No Lean process or formal gate ran in that failed preparation. The mathematical source and author evidence were untouched.

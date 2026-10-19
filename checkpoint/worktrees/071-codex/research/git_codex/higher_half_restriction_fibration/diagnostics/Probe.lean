@@ -1,0 +1,14 @@
+import CompactNormalThickening
+import HemisphereSelfChart
+#check Homeomorph.smul
+#check Homeomorph.smulOfNeZero
+#check Homeomorph.addRight
+#check Homeomorph.prodAssoc
+#check LinearIsometryEquiv.image_closedBall
+#check IsometryEquiv.image_closedBall
+#check OrthonormalBasis.fromOrthogonalSpanSingleton
+#check EuclideanSpace.equiv
+#check LinearIsometryEquiv.ofBounds
+#check LinearIsometryEquiv.piLpCongrLeft
+#check ContinuousLinearEquiv.ofFinrankEq
+#check LinearEquiv.ofFinrankEq

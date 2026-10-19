@@ -1,0 +1,11 @@
+import Poincare4D.MappingCylinderFreeEndHEP
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prism_bottom
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prism_left
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prism_right
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prism_image
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prismRep_rel
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.continuous_prismRetract
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.prismRetract_fixed
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.isClosedEmbedding_freeEnd
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.exists_homotopy_extension
+#print axioms Poincare4D.MappingCylinderFreeEndHEP.exists_child_outer_homotopy_extension

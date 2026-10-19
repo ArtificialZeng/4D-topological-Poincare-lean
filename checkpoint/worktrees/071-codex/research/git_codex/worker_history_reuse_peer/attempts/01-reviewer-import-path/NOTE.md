@@ -1,0 +1,1 @@
+The reviewer entrypoint lacked the repository root on sys.path. Import failed before any test fixture or Git command ran. Exact source hashes remained fixed. This is an unsuccessful reviewer harness attempt; it is not a production defect or passing test. Only the reviewer import path is corrected in the next attempt.

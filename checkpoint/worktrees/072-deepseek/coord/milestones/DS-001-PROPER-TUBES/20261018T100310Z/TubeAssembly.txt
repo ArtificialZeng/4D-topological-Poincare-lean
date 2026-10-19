@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:137:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:141:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:304:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:309:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:446:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:543:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:547:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:551:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:554:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:559:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:563:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:784:8: error: linarith failed to find a contradiction
+case false.true
+k : ℕ
+eps : ℝ := 1 / 4
+hε : 0 < eps
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun t => Bool.rec {p | 1 ≤ p.1} {p | p.1 ≤ 0} t
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun t => Bool.rec {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} t
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun t =>
+    Bool.rec (motive := fun x => ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k))
+      (fun t p => (pushRight eps (↑t) p.1, p.2)) (fun t p => (pushLeft eps (↑t) p.1, p.2)) t
+hne : false ≠ true
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp1 : p ∈ {p | 1 ≤ p.1}
+hp2 : p ∈ {p | p.1 ≤ 0}
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:789:8: error: linarith failed to find a contradiction
+case true.false
+k : ℕ
+eps : ℝ := 1 / 4
+hε : 0 < eps
+T : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) := fun t => Bool.rec {p | 1 ≤ p.1} {p | p.1 ≤ 0} t
+D : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  fun t => Bool.rec {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} t
+F : Bool → ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k) :=
+  fun t =>
+    Bool.rec (motive := fun x => ↑unitInterval → ℝ × EuclideanSpace ℝ (Fin k) → ℝ × EuclideanSpace ℝ (Fin k))
+      (fun t p => (pushRight eps (↑t) p.1, p.2)) (fun t p => (pushLeft eps (↑t) p.1, p.2)) t
+hne : true ≠ false
+p : ℝ × EuclideanSpace ℝ (Fin k)
+hp1 : p ∈ {p | p.1 ≤ 0}
+hp2 : p ∈ {p | 1 ≤ p.1}
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:798:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:803:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:809:35: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:809:40: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:818:34: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:818:39: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:829:64: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:829:69: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:832:63: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:832:68: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `2`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:870:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:881:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-001-proper-tubes/TubeAssembly.lean:888:2: error: 'change' tactic failed, pattern
+  Disjoint (range fun x => Ψ (1, x))
+    ({p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} ∪ {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2})
+is not definitionally equal to target
+  Disjoint (range fun x => Ψ (1, x))
+    ({p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2} ∪ {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8) ^ 2})

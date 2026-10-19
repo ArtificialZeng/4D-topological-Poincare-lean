@@ -1,0 +1,52 @@
+{
+  "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/RelativePointRealization.lean",
+  "source_sha256": "eef9d3137c46fdc81cc22dfd367323d42b38f0f40c51374ef67060fc9d8ddc37",
+  "source_lines": 89,
+  "replay_matches_current_exact_bytes": true,
+  "initial_write_event": 87,
+  "successful_compile_call_event": 132,
+  "successful_compile_result_event": 133,
+  "successful_call_id": "call_00_Ah1S0pyhFemUJhToQpa76612",
+  "replay_operations": [
+    {
+      "event_line": 97,
+      "old_string": "  intro s y\n  have h1 := hderiv s.val ⟨y.val,hVU y.property⟩\n  have hD := h1.2.2\n  rw [LashofActualDifferential.differential_apply] at hD\n  have h2 := hcompat s ⟨y.val,hVO y.property⟩\n  exact ⟨h1.1,h1.2.1,hD,congrArg Prod.snd (hD.trans h2.2)⟩",
+      "new_string": "  intro s y\n  have h1 := hderiv s.val ⟨y.val,hV₀U y.property.1⟩\n  have hD := h1.2.2\n  rw [LashofActualDifferential.differential_apply] at hD\n  have h2 := hcompat s ⟨y.val,hVO y.property⟩\n  have hsub : (⟨y.val,hVU y.property⟩ : U) = ⟨y.val,hV₀U y.property.1⟩ :=\n    Subtype.ext rfl\n  refine ⟨h1.1,?_,?_,?_⟩\n  · simpa [hsub] using h1.2.1\n  · simpa [hsub] using hD\n  · simpa [hsub] using congrArg Prod.snd (hD.trans h2.2)"
+    },
+    {
+      "event_line": 117,
+      "old_string": "have h1 := hderiv s.val ⟨y.val,hV₀U y.property.1⟩",
+      "new_string": "have h1 := hderiv s.val ⟨y.val,y.property.1⟩"
+    },
+    {
+      "event_line": 127,
+      "old_string": "  · simpa [hsub] using congrArg Prod.snd (hD.trans h2.2)",
+      "new_string": "  · have hpair :\n        (G.eval (s.val,⟨p,hp⟩), G.eval (s.val,⟨y.val,hVU y.property⟩)) =\n          (g.eval (s,p), g.eval (s,y.val)) := hD.trans h2.2\n    exact congrArg Prod.snd hpair"
+    }
+  ],
+  "source_changes_after_success_observed": false,
+  "attribution": {
+    "mathematics": "DeepSeek, provider deepseek-official, model deepseek-flash, reasoning max (explicit author runner metadata)",
+    "receipt_recovery": "Codex; no source edits, proof changes or new compiler runs"
+  },
+  "original_runner": {
+    "state": "STOPPED_OR_FAILED",
+    "steps": 41,
+    "stop_reason": "STEP_LIMIT",
+    "exit_code": 130
+  },
+  "preserved_excluded_experimental_lean_files": [
+    "Check.lean",
+    "Smoke.lean",
+    "SmokeHorn.lean",
+    "SmokeHorn2.lean",
+    "SmokeHorn3.lean",
+    "SmokeHorn4.lean",
+    "SmokeHorn5.lean",
+    "TryHorn.lean",
+    "TryHornMathlib.lean",
+    "TryImport.lean"
+  ],
+  "host_commit_scope_guard_blocker": true,
+  "recovered_at": "2026-10-18T19:44:05.635479Z"
+}
