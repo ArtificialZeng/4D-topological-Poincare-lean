@@ -235,3 +235,10 @@ here, this is the complete state of the worktree:
 
 The original four-dimensional topological Poincaré goal is unchanged and **not** complete.
 
+
+## Round 40 status
+
+Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  No change since the round
+39 standing status; it remains the authoritative summary of this worktree's completed, preserved and
+transferred work.
+
