@@ -1,0 +1,70 @@
+IsClosed D →
+  IsOpen VM →
+    D ⊆ VM →
+      IsCompact B →
+        B ⊆ c.source →
+          IsCompact C →
+            IsOpen U →
+              C ⊆ U →
+                U ⊆ B →
+                  ∃ R S L,
+                    R.faces.Finite ∧
+                      IsCombinatorialManifoldWithBoundary 4 R ∧
+                        S.faces ⊆ R.faces ∧
+                          L.faces ⊆ S.faces ∧
+                            C ⊆ ⋃ s ∈ S.faces, cell R s ∧
+                              (∀ s ∈ S.faces,
+                                  cell R s ⊆ c.source ∩ B ∧ s ∉ (boundaryComplex 4 R).faces ∧ 1 ≤ s.card ∧ s.card ≤ 5) ∧
+                                ↑c '' ⋃ s ∈ L.faces, cell R s ⊆ VM ∧
+                                  (∀ s ∈ S.faces, s ∉ L.faces → Disjoint (↑c '' cell R s) D) ∧
+                                    ↑c '' C ⊆ ↑c '' ⋃ s ∈ S.faces, cell R s ∧
+                                      ∃ n order, Monotone fun i => (↑(order i)).card : Prop
+IsClosed (B ∩ ↑c ⁻¹' D) : Prop
+IsOpen (c.source ∩ ↑c ⁻¹' VM) : Prop
+ContinuousOn.preimage_isClosed_of_isClosed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α]
+  [TopologicalSpace β] {f : α → β} {s : Set α} {t : Set β} (hf : ContinuousOn f s) (hs : IsClosed s) (ht : IsClosed t) :
+  IsClosed (s ∩ f ⁻¹' t)
+ContinuousOn.isOpen_inter_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} {t : Set β} (hf : ContinuousOn f s) (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ∩ f ⁻¹' t)
+IsCompact.isClosed.{u_1} {X : Type u_1} [TopologicalSpace X] [T2Space X] {s : Set X} (hs : IsCompact s) : IsClosed s
+EdwardsKirbyCellSelection.exists_ambient_protected_cell_selection.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] (h4 : Module.finrank ℝ E = 4) {C U D V : Set E} (hC : IsCompact C)
+  (hU : IsOpen U) (hD : IsClosed D) (hV : IsOpen V) (hCU : C ⊆ U) (hDV : D ⊆ V) :
+  ∃ K R S L,
+    K.faces.Finite ∧
+      IsPLBall 4 K.space ∧
+        C ⊆ interior K.space ∧
+          IsSubdivision R K ∧
+            R.faces.Finite ∧
+              IsPLBall 4 R.space ∧
+                IsCombinatorialManifoldWithBoundary 4 R ∧
+                  S.faces ⊆ R.faces ∧
+                    L.faces ⊆ S.faces ∧
+                      C ⊆ ⋃ s ∈ S.faces, cell R s ∧
+                        (∀ s ∈ S.faces, stars R s ⊆ U ∩ interior R.space) ∧
+                          (∀ s ∈ L.faces, stars R s ⊆ V) ∧
+                            (∀ s ∈ S.faces, s ∉ L.faces → Disjoint (cell R s) D) ∧
+                              ∀ s ∈ S.faces,
+                                (convexHull ℝ) ↑s ⊆ interior R.space ∧
+                                  cell R s ⊆ U ∩ interior R.space ∧
+                                    s ∉ (boundaryComplex 4 R).faces ∧ 1 ≤ s.card ∧ s.card ≤ 5
+EdwardsKirbyCellSelection.exists_relative_face_order.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Ring 𝕜] [PartialOrder 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] (S L : Geometry.SimplicialComplex 𝕜 E) [Finite ↑S.faces] :
+  ∃ n e,
+    (Monotone fun i => (↑(e i)).card) ∧
+      ∀ (i : Fin n) (t : Finset E), t.Nonempty → t ⊂ ↑(e i) → t ∈ L.faces ∨ ∃ j < i, ↑(e j) = t
+EdwardsKirbyCellSelection.cell_subset_stars.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces) : cell K s ⊆ stars K s
+Set.Finite.to_subtype.{u} {α : Type u} {s : Set α} (h : s.Finite) : Finite ↑s
+LashofOrderedManifoldCells.isClosed_manifoldCarrier.{u_1} {M : Type u_1} [TopologicalSpace M]
+  (R S L : Geometry.SimplicialComplex ℝ Euclidean4) {n : ℕ} (order : Fin n ≃ ↑(S.faces \ L.faces))
+  (c : OpenPartialHomeomorph Euclidean4 M) (D : Set M) [T2Space M] [Finite ↑R.faces] (hSR : S.faces ⊆ R.faces)
+  (hLS : L.faces ⊆ S.faces) (hCell : ∀ t ∈ S.faces, cell R t ⊆ c.source) (hD : IsClosed D) (m : ℕ) :
+  IsClosed (LashofOrderedManifoldCells.manifoldCarrier R S L order c D m)
+LashofOrderedManifoldCells.manifoldCarrier_inter_cell.{u_1} {M : Type u_1} [TopologicalSpace M]
+  (R S L : Geometry.SimplicialComplex ℝ Euclidean4) {n : ℕ} (order : Fin n ≃ ↑(S.faces \ L.faces))
+  (c : OpenPartialHomeomorph Euclidean4 M) (D : Set M) (hSR : S.faces ⊆ R.faces) (hLS : L.faces ⊆ S.faces)
+  (he : Monotone fun j => (↑(order j)).card) (hCell : ∀ t ∈ S.faces, cell R t ⊆ c.source) (i : Fin n)
+  (hDisj : Disjoint (↑c '' cell R ↑(order i)) D) :
+  LashofOrderedManifoldCells.manifoldCarrier R S L order c D ↑i ∩ ↑c '' cell R ↑(order i) =
+    ↑c '' EdwardsKirbyDerivedHandlePair.lowerTrace R ↑(order i)
