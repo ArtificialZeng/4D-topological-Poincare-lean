@@ -1,42 +1,45 @@
-# DS-077 STATUS — ACK + scope + probe committed; NO checkpoint compiled (draft only)
+# DS-077 STATUS (attempt 2) — Lean invoked, CP1 blocked on the StandardHandle zero element
 
-**Status**: INCOMPLETE.  No checkpoint is claimed.  The session's context budget was exhausted while
-resolving the boundary API names; the draft in this scope is a skeleton and contains `sorry` placeholders,
-so it is NOT a proof and must not be consumed.  Per packet instruction ("preserving failed attempts"),
-it is committed as a draft only.
+**No checkpoint compiled.**  This round actually ran Lean on the CP1 draft (bottom) twice; the concrete
+blocker is the absence of a `Zero`/`OfNat 0` instance for `StandardHandle`, so the required "original zero
+handle parameter" cannot yet be written as `(0 : StandardHandle k (4-k))`.
 
-## What exists
+## Verbatim Lean error (official 4.35, root+DS074/075/076 object banks)
 
-* `ACK.md` for packet `2524a604`.
-* `environment.json` = root `actual_three_stratum_joint_patch` environment with the DS074, DS075 and DS076
-  object banks prepended; `compile.py` copied from the root scope.
-* `Probe.lean` (description only, not committed as a proof): confirmed
-  * `bottom (U : Set P) : C(P, CappedCylinder (U : Set P))` and
-    `top (U : Set P) : C(↥U, CappedCylinder (U : Set P))` (bundled continuous maps — CP2's pullback of the
-    off-support neighbourhood is `Continuous`/`continuous_subtype_val` composition with these);
-  * `BottomFamily.center : (F.bottom.D p).p = ↑p` and the analogous `InteriorFamily.center`;
-  * `kernel A (.inr (.inl p)) = bottomKernel U (F.bottom.D p.val) (F.bottom.e p.val) (A.qB p).R₁`, with
-    `bottomKernel U D e R = bottomHalf U (closedHandle D) e '' parameterKernel D e R` and
-    `parameterKernel D e R = {q | morseNorm 4 (modelHandleMap hk (handleHeight D) (handleRadius D) q.1)^2
-      + e*q.2 ≤ R²}` (from `OriginalEndKernels.lean`);
-  * `MorseChart.map_zero` and the `modelHandleMap` names are **not** in scope under those bare names:
-    the remaining resolution work is to open `…Morse.CellAttachment` / `…Morse.ManifoldCellAttachment` and
-    find the actual zero lemmas (`χ 0 = p`, `modelHandleMap … 0 = 0`) and `bottomHalf`'s second-component
-    zero (`F.bottom.zero p.val` gives `bottomHalf U (closedHandle (D p)) (e p) (q,0) = bottom U (closedHandle (D p) q)`).
+```
+BoundaryCriticalCapture.lean:40:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p)) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p)
+```
+(and the same at the three other occurrences: the `parameterKernel` membership, the `closedHandle` zero
+rewrite and the `bottomHalf` time-0 application).
 
-## Exact next steps (in order)
+## What is already correct in the draft
 
-1. resolve the zero lemmas for `χ`, `modelHandleMap`, and `bottomHalf/topHalf` at time `0`;
-2. CP1: for `x` with `f₀ x = c` and critical, form `p : BottomAt c`; show
-   `x = (F.bottom.D p.val).χ 0`; then `bottom U x = bottomHalf U (closedHandle (F.bottom.D p.val)) (F.bottom.e p.val) ((0 : StandardHandle …), 0)`
-   using `F.bottom.zero`; and `(0,0) ∈ parameterKernel … (A.qB p).R₁` because `morseNorm 4 0 = 0` and
-   `e*0 = 0 ≤ R₁²` (from `q.R₀_nonneg`, `q.R₀_R₁`, `R₁ > 0`), so `bottom U x ∈ kernel A (.inr (.inl p))`;
-3. CP2: `jointFunction_mfderiv_off_allKernels` composed with the continuous end map, using
-   `EventuallyEq.comp_tendsto`/`Continuous.tendsto` and `Filter.EventuallyEq.mfderiv_eq` on the E4 model;
-4. CP3: mirror DS076's repaired proof (`ba70f91b`) with `hend` in the baseline step and CP1 as the final
-   contradiction — never a strip contradiction at `s = 1/2`.
+* `MorseChart.map_zero : ↑self.χ 0 = self.p` (probed, exact name);
+* `BottomFamily.zero p q : bottomHalf U (closedHandle (D p)) (e p) (q, 0) = bottom ↑U (closedHandle (D p) q)`
+  (probed, exact name and argument shape);
+* `parameterKernel D e R = {q | morseNorm n (modelHandleMap hk (handleHeight D) (handleRadius D) q.1)^2
+    + e*q.2 ≤ R²}` (probed);
+* `closedHandle D q` reduces to `D.χ (modelHandleMap hk (handleHeight D) (handleRadius D) q)`;
+* the literal bottom index is expressible without naming `BottomAt`:
+  `{p : {x : P // f₀ x ∈ Icc u v ∧ IsCriticalPointAt E4model f₀ x} // f₀ p.val = c}` (defeq form used in
+  the draft).
+
+## Exact next fix (single remaining name)
+
+`StandardHandle : ℕ → ℕ → Type` is defined in the ported `ManifoldHandle.lean` (around l.1599 uses,
+ChartedSpace `standardHandleChartedSpace k (n-k)`), i.e. it is the pair of closed cells from
+`closedCellClamp`.  Construct the zero parameter explicitly from that structure (a `⟨0, by simp⟩`-style
+pair, or an existing `closedCellClamp`-zero lemma) and then
+`modelHandleMap hk (handleHeight D) (handleRadius D) (that zero) = 0` (proved by `simp [modelHandleMap]`
+in the draft once the element exists), so `(zero, 0) ∈ parameterKernel … R₁` follows from
+`morseNorm 4 0 = 0`, `e*0 = 0` and `R₁² ≥ 0`.
+
+After that the CP1 bottom/top proofs are the two rewrites already drafted, and CP2/CP3 mirror DS076
+(`ba70f91b`) with the explicit `hend` baseline and the CP1 contradiction.
 
 ## Boundaries
 
-Downstream is root's native-end restriction of the actual moving-level flow.  This package does not prove
-global product, DET or the Poincaré theorem, and no account/model/permission change was made.
+No checkpoint is claimed; no account/model/permission change; root/Codex sources untouched.
