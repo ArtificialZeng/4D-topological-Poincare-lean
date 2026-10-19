@@ -177,3 +177,10 @@ verified environment:
   example, with its definitions and concrete map already preserved).
 * No unassigned implementation is started while a contract choice (DS-011's hypothesis) is pending
   upstream.
+
+## Round 24 status
+
+Integration unchanged at `eb1b360b`; no new dispatch; working tree clean.  No state change since
+round 23 (all dispatched contracts complete and verified; DS-011 blocked on the Mathlib build with
+its definitions preserved).
+
