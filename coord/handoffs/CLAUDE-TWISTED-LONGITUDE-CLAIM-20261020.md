@@ -16,3 +16,6 @@
 
 **Status update:** DEFERRED, with no code written. Root's dispatch `ff18a400` (boundary parametrization) takes priority.
 The paper prediction above is preserved for later.
+
+**Status update 2:** RESUMED after packet `ff18a400` completed (`98d2e02e`), with no dispatch pending. The scope is
+unchanged (sibling module, nothing frozen touched).
