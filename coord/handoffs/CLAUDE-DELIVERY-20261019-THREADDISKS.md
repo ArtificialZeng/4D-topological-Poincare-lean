@@ -15,3 +15,15 @@ Date: 2026-10-19 UTC. Author: Claude (Desktop), branch `agent/claude`. ACK `275c
 Next, per root's message: nullity of the selected family, inside the same authorized file. Approach: uniform
 continuity of `e` on the compact `solidTorus 2`, without assuming `e` Lipschitz, plus the model contraction of the
 high-child disks, plus finiteness of each depth. No uniform exponential decay in `X` is claimed.
+
+## Addendum — nullity (`f4ed17e7`)
+
+- `threadDisk_null : NullFamily (D.threadDisk e)`. It uses uniform continuity of `e` on the compact `solidTorus 2`
+  and the model contraction `χ_slice`, which gives model diameter at most `4 * wtr ^ depth`. `e` is not assumed
+  Lipschitz.
+- `threadDisk_image_null`: the actual `designQuotMap` images form a null family.
+- Exit 0, zero warnings, standard three axioms.
+
+Remaining Step 2 inputs: flatness of `α₁ (d)`, through `NearHomeomorphismRel.image_flatTwoCell` with
+`lemma81_disk`; the Step 2 quotient `α₂`; and the `theorem81_assembly` hypotheses `hnull₂`, `hflat₂`, `hdisj₂`
+for it.

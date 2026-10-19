@@ -195,3 +195,8 @@
   `research/git_claude/shrinking/design-thread-disks-build/`): `ThreadDiskIndex`, `threadDisk`,
   `threadDisk_pairwise_disjoint`, `threadDisk_fiber_unique`, `threadDisk_image_pairwise_disjoint`,
   `disjoint_relPlane_highTorus`. Author compile and independent audit exit 0, zero warnings, standard three axioms.
+
+## 2026-10-19 UTC — DesignThreadDisks.lean nullity (CL-003-THREADDISKS, next item)
+
+- Commit `f4ed17e7`; 289 lines, sha256 prefix `e74d22e952c3d9f0`: `threadDisk_diam_le`, `threadDisk_null`,
+  `threadDisk_image_null`. Author compile and independent audit exit 0, zero warnings, standard three axioms.

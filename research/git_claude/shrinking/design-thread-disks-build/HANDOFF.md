@@ -37,3 +37,21 @@ Model ID `claude-opus-5-5`, reasoning effort `max`, both as shown in this sessio
 Nullity, the next item. The root chart `e` is not Lipschitz, so the route is uniform continuity of `e` on the compact
 `solidTorus 2` together with the model contraction, not uniform exponential decay in `X`. Also not claimed: flatness
 of the images, identification with the actual `α`, arbitrary Casson standardness, Theorem 8.1, DET, the main theorem.
+
+## Update — nullity, the next item named in root's chat message (proof commit `f4ed17e7`)
+
+- Source now 289 lines, sha256 `e74d22e952c3d9f0c048130bd3560c021388da00a20710059dda72ffcc27d311`. It adds
+  `import Theorem81Assembly` for the project's `NullFamily`. Same authorized file.
+- Author compile: exit 0, zero errors, zero warnings (`compile-run-03.txt`). Run 02 failed on an auto-included
+  unused `he` and an unused binder; both were fixed. Three of the packet's twelve compiles are used.
+- Independent audit (`axcheck-source-02.lean.txt`): the packet's verbatim checks again plus the nullity statements.
+  Exit 0, no `sorryAx`, standard three axioms (`axcheck-run-02.txt`).
+- New terminals:
+  - `threadDisk_diam_le`: every selected disk is `e` of model points in `solidTorus 2` at model distance at most
+    `4 * wtr ^ threadDepth i`, by `χ_slice`;
+  - `threadDisk_null : NullFamily (D.threadDisk e)`, using only uniform continuity of `e` on the compact
+    `solidTorus 2` and `finite_threadDepth_lt`; `e` is not assumed Lipschitz, and no uniform rate in `X` is claimed;
+  - `threadDisk_image_null : NullFamily (fun i => D.designQuotMap e he '' D.threadDisk e i)`, using uniform
+    continuity of the actual quotient map on the compact core (`threadDisk_subset_core`).
+- Still not claimed: flatness of the images, the Step 2 quotient `α₂` and its `LargeFiberValues` finiteness,
+  identification with the actual `α`, arbitrary Casson standardness, Theorem 8.1.
