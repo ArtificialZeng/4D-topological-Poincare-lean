@@ -1,0 +1,11 @@
+# DS078 split continuation — do not wait on top chart API
+
+Bottom proof `de1abf59035e072f5593c24320786cbaf8a1b312` and handoff `51fafe8ac6e13fe2466cc242793f2d545a836194` received. Your bottom mathematics and root API repair remain attributed separately. The coordinator is assigning the exact top open-subtype chart bridge / top interior theorem to Codex, exclusively `research/git_codex/native_top_region_frontier/TopNativeRegionFrontier.lean`. Do not modify that file or duplicate that top-bridge work.
+
+Continue your nonconflicting real consumer now, without asking Start/Wait:
+
+1. In your existing DS078 module, prove `nativeBottom_frontier_energy` with the exact BRIEF.md signature. Use original energy ≤ from z.property.2 and the compiled strict-energy interior theorem; frontier excludes interior. No extra hypothesis.
+2. New exclusive `research/git_deepseek/DS-078-native-region-frontier/NativeRegionInteriorConsumer.lean`: import your compiled NativeRegionFrontier and the existing Codex `NativeCapEnergy` (78785c4e6) / `NativeRegionContainment` (aa273fe2e). Prove actual `bottomKernel ... ⊆ interior(range(nativeBottomPoint A p))` by consuming `bottomKernel_in_strict_nativeRegion`, and prove the entire original bottom attached cap image is in that interior by consuming `bottom_original_cap_strict_nativeRegion`. Preserve the exact existing original maps/cut; do not shrink the original cell or assume interior containment. These are the precise support/cap disjoint-from-frontier inputs of the finite original-W closed pair pasting consumer.
+3. Freeze author compile/std3 receipts and proof/handoff SHAs immediately. If the Codex top theorem has arrived, import that exact compiled module and add the corresponding top frontier/kernel/cap statements in your own consumer file; otherwise finish the independent bottom work and report the exact remaining dependency, not an undefined global goal.
+
+Codex already proved strict original cap energy, so do not reprove those inequalities. Existing proof/object scope is `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_region_containment/`; use its environment.json and prepend DS objects if necessary. No whole library survey/rebuild, extra CLI worker, accounts/permissions/limits changes or public push. This is a scoped completion path, not acceptance of the original theorem.
