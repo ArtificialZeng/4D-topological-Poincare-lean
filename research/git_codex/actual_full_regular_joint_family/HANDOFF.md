@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent (not external Claude), `agent/codex`.
 Exclusive scope: `research/git_codex/actual_full_regular_joint_family/`.
 
+Proof and actual verification commit: `5c931b63ebe8bf6257f65f475e125113e8eef225`.
+
 ## Actual theorem
 
 `Poincare4D.ActualFullRegularJointFamily.exists_actual_full_regular_normalized_family`
