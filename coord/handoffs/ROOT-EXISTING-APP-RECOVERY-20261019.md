@@ -9,3 +9,9 @@ Detected subsequent repeated status-only Git commits and old recompiles; explici
 Claude remains in original running session, actively writing and compiling disk-flatness coordinates. Read proposal8ebcc69e and sent packet40dd7cdc; no restart. Distinguish ambient flatness from compact-core interior flatness, and preserve the larger compact neighbourhood obligation.
 
 Codex author results77d2532b and731d993d are real compiled candidates. One assembled semantic review is running; next actual relative attaching-trace consumer assigned. The comparison is for the original topological microbundle differential, not an assumed smooth differential. Full S2, Casson standardness, DET and original Poincare formalization remain incomplete.
+
+## Concrete duplicate app registration and actual proof continuation
+
+The supported native app selector explicitly reported ambiguous bundle `com.deepseek.dsh`: `/Applications/DeepSeek Harness.app` and `/Volumes/DeepSeek Harness 0.2.1-rc.2-arm64/DeepSeek Harness.app`. A read-only process check found the running executable under `/Applications`. Root now selects that full installed path only. No mount/unmount, install, copy, overwrite, kill or application restart was executed. Only the computer-use tool's own JS bindings were reset to discard stale observations. Native UI snapshots sometimes lag Git; unsent draft text is not counted as delivered.
+
+Actual DS042 ACK d1b3f4a2, source edit and compiled proof13c1b8af are observed after the new-task native message. Its original attaching geometry is now consumed by Codex d44dfd73, handoff1036d641 (literal original attaching map and whole homotopy gluing, not full relative differential equivalence). Claude follows author contract0e3f4e70 for the compact-neighbourhood consumer; root packet02a6b0cb explicitly reconciles its existing new files and approved producer strengthening, avoiding a second implementation.
