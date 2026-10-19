@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_handle_comparison/SeparatedTraceSSet.lean:73:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam (gluedGerm ?hX ?hY ?hXY ?f ?g) ?r
+in the target expression
+  gluedGerm hX hY hXY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+      ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) =
+    reparam (gluedGerm hX hY hXY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x))
+      (parameterMap a.unop)
+
+M : Type u_1
+Q : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : TopologicalSpace Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+hXY : Disjoint X Y
+K : SSet
+f : K ⟶ regular M Q X
+g : K ⟶ regular M Q Y
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ gluedGerm hX hY hXY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+      ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) =
+    reparam (gluedGerm hX hY hXY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x))
+      (parameterMap a.unop)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x)
+  has type
+    (fun X => X) ((regular M Q X).obj m)
+  but is expected to have type
+    Germ (↑(Parameter (Opposite.unop m))) M Q X
+  in the application
+    gluedGerm hX hY hXY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+'LashofSeparatedTraceSSet.union_map_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofSeparatedTraceSSet.gluedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofSeparatedTraceSSet.gluedGerm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofSeparatedTraceSSet.gluedGerm_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofSeparatedTraceSSet.exists_unique_union_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
