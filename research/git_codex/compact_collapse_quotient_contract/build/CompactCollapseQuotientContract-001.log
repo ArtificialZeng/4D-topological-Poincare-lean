@@ -1,0 +1,18 @@
+Poincare4D.BingShrinking.Whitehead.CompactCollapseQuotientContract.CompactCollapseCheckpoint.{u} : Prop
+Poincare4D.BingShrinking.Whitehead.CompactCollapseQuotientContract.ActualLevelCollapseCheckpoint : Prop
+Poincare4D.BingShrinking.Whitehead.isClosedMap_collapseMap.{u_1} {X : Type u_1} [MetricSpace X] {K : Set X}
+  (hK : IsCompact K) (hne : K.Nonempty) : IsClosedMap (collapseMap K)
+Poincare4D.BingShrinking.Whitehead.collapseMap_eq_iff.{u_1} {X : Type u_1} [MetricSpace X] (K : Set X) (hK : IsClosed K)
+  (hne : K.Nonempty) (x y : X) : collapseMap K x = collapseMap K y ↔ x = y ∨ x ∈ K ∧ y ∈ K
+isProperMap_iff_isClosedMap_and_compact_fibers.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} : IsProperMap f ↔ Continuous f ∧ IsClosedMap f ∧ ∀ (y : Y), IsCompact (f ⁻¹' {y})
+IsProperMap.prodMap.{u_1, u_2, u_3, u_4} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {W : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsProperMap f) (hg : IsProperMap g) : IsProperMap (Prod.map f g)
+Homeomorph.isProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+  IsProperMap ⇑e
+isProperMap_id.{u_1} {X : Type u_1} [TopologicalSpace X] : IsProperMap id
+IsClosedMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
+  (hcl : IsClosedMap f) (hcont : Continuous f) (hsurj : Function.Surjective f) : IsQuotientMap f
+Poincare4D.BingShrinking.Whitehead.PrototypeLimitQuotientContract.isCompact_whSpatial : IsCompact whSpatial
+Poincare4D.BingShrinking.Whitehead.PrototypeLimitQuotientContract.whSpatial_nonempty : whSpatial.Nonempty
