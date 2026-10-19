@@ -174,3 +174,10 @@
   `DesignTree.nearHomeomorphism_designQuotMap`, `nearHomeomorphism_designQuotMap_uniformTree_model`.
 - Five-file chain exit 0, zero warnings; independent audit exit 0, 12 terminals on `propext`, `Classical.choice`,
   `Quot.sound`. Record: `research/git_claude/shrinking/design-ambient-build/`.
+
+## 2026-10-19 UTC — DesignSubtree.lean (CL-003-DESIGNSUBTREE)
+
+- `DesignSubtree.lean` (180 lines, sha256 prefix `a0b831d8bc51a640`, commit `b19cbca5`, record
+  `research/git_claude/shrinking/design-subtree-build/`): `DesignTree.anc`, `DesignTree.sub`, `sub_χ_apply`,
+  `sub_torus`, `sub_stage` (exact packet statement), `sub_root_source`, `shrinksInside_rel_sub`, root/zero/empty
+  cases. Author compile and independent audit exit 0, zero warnings, standard three axioms.
