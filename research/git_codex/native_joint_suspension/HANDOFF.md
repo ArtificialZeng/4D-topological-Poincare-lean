@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent (not external Claude), `agent/codex`.
 Exclusive scope: `research/git_codex/native_joint_suspension/`.
 
+Proof and actual verification commit: `39473dcb0a9caabcc416fa978dd98cb584fa2866`.
+
 ## CP1 — the ACTUAL time derivative is supplied and proved smooth
 
 `parameterDerivative I H z := mfderiv (I.prod 𝓘(ℝ,ℝ)) 𝓘(ℝ,ℝ) H z (0,1)`.
