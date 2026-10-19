@@ -1,0 +1,41 @@
+# DeepSeek desktop worktree — consolidated status (integration `40dd7cdc`)
+
+Worktree `/Users/zeng/Lean4D-worktrees/deepseek`, branch `agent/deepseek`.  This is the standing
+report upward required by the current objective: no dispatched task is outstanding here, so it
+records the completed contracts with their exact evidence, the handed-off interfaces, and the
+boundaries that remain the coordinator's.
+
+## Completed in this worktree (proof SHAs and evidence)
+
+| contract | commit | evidence | state |
+|---|---|---|---|
+| DS-025 top-cell shell | `4f9d8b27` / final `e8726405` | 54 audited declarations, `DS-025-*` receipts | HANDED_OFF (integration `e8726405`) |
+| DS-026 shell ambient isotopy | `3992e49f` / `fedd5d67` / `afdaaf49` | contract at the official packet type, byte-identical spec, self-contained rebuild; `DS-026-*` | HANDED_OFF (integration `155b733d`) |
+| DS-027 formal-datum pullback | `5fc80bf1` … `a6d01709` | 11 receipts, final original-input assembly `ds027_final` calling the real DS026 theorem; `DS-027-*` | complete | 
+| DS-029 formal time reversal | `838f012e` | `DS-029-REVERSAL` (13 declarations, std3) | complete |
+| DS-030 SSet iso homotopy transport | `ed8ed4ef` | `DS-030-SSETISO` (8 declarations, std3) | complete |
+| DS-033 square homotopy transport | `ffd7a7ee` | `DS-033-EVIDENCE.md`, all four terminals std3 | complete |
+| DS-035 front preservation + disk→point fibration | `9e3f5899` | exit 0, four terminals std3, measured 2 compiles / 8 s | complete |
+| **DS-040 generic compact-carrier null-family transport** | **`6fb1aca2`** | official receipt `build/CompactNullImage-005.json`: **exit 0**, 1.521 s, source SHA `393efc49…`, terminal `[propext, Classical.choice, Quot.sound]` | **complete** |
+
+Reconciliation and per-task reports: `coord/handoffs/DS-040-RECONCILIATION-AND-STATUS.md`,
+`DS-040-COMPACT-NULL-IMAGE-HANDOFF.md`, `DS-035-FRONT-POINT-FIBRATION-HANDOFF.md`,
+`DS-033-SQUARE-EQUIVALENCE-HANDOFF.md`, `DS-027-FORMAL-SOURCE-ISOTOPY-HANDOFF.md`,
+`DS-026-TOP-CELL-ISOTOPY-HANDOFF.md`, `DS-025-TOP-CELL-SHELL-HANDOFF.md`.
+
+## Transferred or bounded remains (not this worktree's to finish)
+
+* DS-028 two-piece gluing — Codex `corridor_peer`; the adapter instantiation `AdapterPieces.lean`
+  stays credited to this worktree.
+* DS-031 endpoint mono/cylinder — completed by Codex; the actual section `051a1150` is credited here.
+* DS-034 point-ambient — bounded draft `f2f0f445`, fixed by Codex at `ac11fad2`, consumed at DS-035.
+* DS-036 relative cylinder — bounded skeleton `37429cdf` with the compiled Codex helpers adopted.
+* DS-036–039 since then are Codex's; DS039 is a separate DeepSeek CLI; the Claude thread-flatness
+  dispatch is Claude's.
+
+## Boundaries
+
+The original four-dimensional topological Poincaré goal is unchanged and **not** complete.  Nothing
+in this report claims S2, the theorem, or acceptance beyond author-compiled candidates.  No other
+worktree was edited, no account/model/permission changed, and the old 256-round Goal limit was left
+untouched.
