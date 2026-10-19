@@ -1,0 +1,90 @@
+@Poincare4D.BufferedFiniteCriticalAttachments.exists_actual_buffered_finite_attachment : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {s v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ s v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ a < s,
+      s < v →
+        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+          (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+            (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+              (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    g x ∈ Set.Icc a s →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g x) →
+                  (∀ (x : P),
+                      f₀ x ∈ Set.Icc a s →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+                    (∀ (x : ↥U),
+                        f₁ x ∈ Set.Icc a s →
+                          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x) →
+                      ∀ {Y : Type} [inst_4 : TopologicalSpace Y]
+                        (e : Y ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g a),
+                        ∃ D,
+                          D.pieces.n = (Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F).card ∧
+                            Set.range D.pieces.values =
+                                ↑(Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) ∧
+                              StrictMono D.pieces.values ∧
+                                ∃ H,
+                                  H = D.homeomorph ∧
+                                    (∀ (x : Y), ↑(H (D.transition x)) = ↑(e x)) ∧
+                                      (∀ (y : DifferentialGeometry.Topology.Morse.SublevelSpace g v) (hy : g ↑y ≤ a),
+                                          H.symm y = D.transition (e.symm ⟨↑y, hy⟩)) ∧
+                                        Continuous D.transition ∧
+                                          Function.Injective D.transition ∧
+                                            (∀ (z : D.model),
+                                                (↑(H z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                                    z ∈ D.bottomTrace) ∧
+                                                  (↑(H z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                                    z ∈ D.topTrace)) ∧
+                                              (Nonempty D.model ↔
+                                                  Nonempty (DifferentialGeometry.Topology.Morse.SublevelSpace g v)) ∧
+                                                ((Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues
+                                                        F).card =
+                                                    0 →
+                                                  D.model =
+                                                    Poincare4D.BufferedFiniteCriticalAttachments.collarSource e ⋯)
+@Poincare4D.BufferedFiniteCriticalAttachments.exists_actual_buffered_original_attachment : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {s v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ s v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ a < s,
+      s < v →
+        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+          (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+            (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+              (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    g x ∈ Set.Icc a s →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g x) →
+                  (∀ (x : P),
+                      f₀ x ∈ Set.Icc a s →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+                    (∀ (x : ↥U),
+                        f₁ x ∈ Set.Icc a s →
+                          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x) →
+                      ∃ D,
+                        (∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace g a),
+                            ↑(D.homeomorph (D.transition x)) = ↑x) ∧
+                          (∀ (y : DifferentialGeometry.Topology.Morse.SublevelSpace g v) (hy : g ↑y ≤ a),
+                              D.homeomorph.symm y = D.transition ⟨↑y, hy⟩) ∧
+                            (∀ (z : D.model),
+                                (↑(D.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                    z ∈ D.bottomTrace) ∧
+                                  (↑(D.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                    z ∈ D.topTrace)) ∧
+                              ((Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F).card = 0 →
+                                D.model =
+                                  Poincare4D.BufferedFiniteCriticalAttachments.collarSource
+                                    (Homeomorph.refl (DifferentialGeometry.Topology.Morse.SublevelSpace g a)) ⋯)
