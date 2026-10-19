@@ -67,3 +67,25 @@ The inspected upstream README describes per-agent harnesses, Git worktrees, mess
 Local preflight found no `scion`, `docker`, `podman`, `container` or `go` executable in the usual executable locations, and no `/Applications/Docker.app`. No Scion agent was launched. In particular, the current Darwin Lean objects have not been tested inside a Scion container. The immediate decision is to repair the existing proven CLI/worktree path, not migrate active proof writers or import credentials into another runtime. A future isolated pilot can compare time-to-first-Lean-build and successful handoff before any migration.
 
 Sources inspected: <https://github.com/GoogleCloudPlatform/scion> and <https://raw.githubusercontent.com/GoogleCloudPlatform/scion/main/go.mod>. No speedup percentage or Scion end-to-end success is claimed.
+
+## DeepSeek coordination cost policy — 2026-10-19
+
+Retain DeepSeek for bounded real consumers that discharge a named missing input.
+Its DS065/DS066 results are used in the integrated arbitrary-universe smoothing
+assembly; DS070 supplies the actual compact-collapse and level-collapse proper
+quotient interface. These are attributable mathematical contributions, not a
+claim that DeepSeek has solved the remaining Casson/DET/product conclusions.
+Do not infer net token savings from UI token totals, line counts or compilation
+speed: no comparable cost baseline has been measured. Preserve the recorded
+DS069/Claude nullity overlap as a coordinator-caused duplication, count that
+mathematical node once, and check semantic claims before dispatch.
+
+Keep the user's five-minute recovery cadence. Prefer Git/runtime observations;
+use native UI for actual task delivery or a diagnosed execution/permission wait,
+not repeated routine stimulation of an active author. Give two or three exact
+checkpoints per module when independent prerequisites are already supplied.
+Reuse author evidence; do not impose ordinary repeated reviews. Difficult
+route-setting, unstable specifications and three guided failed attempts move to
+Codex or selected Claude work, retaining DeepSeek drafts and credit. A missing
+precise consumer calls for coordinator specification work, not an unrelated
+busy-work proof or a larger vague goal.
