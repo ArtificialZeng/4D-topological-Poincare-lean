@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_joint_end_pair/NativeJointValue.lean:123:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    g (nativeBottomPoint A p z) - _a + (A.qB p).ε * (1 - 2 * s) =
+      g (nativeBottomPoint A p z) - c + A.b / 4 * (1 - 2 * s)
+Error: Application type mismatch: The argument
+  A.DB p
+has type
+  ManifoldCellAttachment.MorseChart 4 (F.bottom.k ↑p) ⋯ (f₀ ↑↑p) fourModel f₀
+but is expected to have type
+  ManifoldCellAttachment.MorseChart 4 (F.bottom.k ↑p) ⋯ _a fourModel f₀
+in the application
+  @NativeCriticalAttachment.RoundingData.ε 4 (F.bottom.k ↑p) ⋯ _a Euclidean4 P (PiLp.topologicalSpace 2 fun x => ℝ)
+    inst✝² inst✝¹ fourModel f₀ (A.DB p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c η
+inst✝ : T2Space P
+p : BottomAt c
+z : ↑(EndLocalRounding.endRegion 4 (A.qB p).R₂)
+s : ℝ
+⊢ g (nativeBottomPoint A p z) - f₀ ↑↑p + (A.qB p).ε * (1 - 2 * s) =
+    g (nativeBottomPoint A p z) - c + A.b / 4 * (1 - 2 * s)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_joint_end_pair/NativeJointValue.lean:141:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    g (nativeTopPoint A p z) - _a + (A.qT p).ε * (1 - 2 * s) = g (nativeTopPoint A p z) - c + A.b / 4 * (1 - 2 * s)
+Error: Application type mismatch: The argument
+  A.DT p
+has type
+  ManifoldCellAttachment.MorseChart 4 (F.top.k ↑p) ⋯ (f₁ ↑↑p) fourModel f₁
+but is expected to have type
+  ManifoldCellAttachment.MorseChart 4 (F.top.k ↑p) ⋯ _a fourModel f₁
+in the application
+  @NativeCriticalAttachment.RoundingData.ε 4 (F.top.k ↑p) ⋯ _a Euclidean4 (↥U) (PiLp.topologicalSpace 2 fun x => ℝ)
+    instTopologicalSpaceSubtype U.instChartedSpace fourModel f₁ (A.DT p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c η
+inst✝ : T2Space P
+p : TopAt c
+z : ↑(EndLocalRounding.endRegion 4 (A.qT p).R₂)
+s : ℝ
+⊢ g (nativeTopPoint A p z) - f₁ ↑↑p + (A.qT p).ε * (1 - 2 * s) = g (nativeTopPoint A p z) - c + A.b / 4 * (1 - 2 * s)
