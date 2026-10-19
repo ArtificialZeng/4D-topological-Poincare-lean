@@ -1,0 +1,46 @@
+Poincare4D.OriginalSmoothBufferTransport.slabLevel_regular {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ) :
+  Poincare4D.CountableMorseSupplier.RegularAt (slabLevel R n)
+Poincare4D.OriginalSmoothBufferTransport.critical_in_unique_slab {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+  (hc :
+    DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel R.function
+      x) :
+  ∃! n, R.function x ∈ Set.Ioo (slabLevel R n) (slabLevel R (n + 1))
+Poincare4D.OriginalSmoothBufferTransport.closed_slabs_locallyFinite {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  LocallyFinite fun n => R.function ⁻¹' Set.Icc (slabLevel R n) (slabLevel R (n + 1))
+Poincare4D.OriginalSmoothBufferTransport.slab_upper_bound {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (r : ℝ) :
+  ∃ B, ∀ (n : ℕ), slabLevel R n ≤ r → slabLevel R (n + 1) ≤ B
+Poincare4D.OriginalSmoothBufferTransport.originalBufferTransport {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ) :
+  Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n) (R.inputs.buffer n) ⋯
+Poincare4D.OriginalSmoothBufferTransport.exists_original_realization_with_smooth_buffer_transports {M : Type}
+  [TopologicalSpace M] [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M) :
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        HasOriginalStageFrames R ∧
+          ∀ (n : ℕ),
+            Nonempty
+              (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                (R.inputs.buffer n) ⋯)
+'Poincare4D.OriginalSmoothBufferTransport.critical_in_unique_slab' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalSmoothBufferTransport.originalBufferTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalSmoothBufferTransport.exists_original_realization_with_smooth_buffer_transports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
