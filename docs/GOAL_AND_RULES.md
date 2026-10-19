@@ -2,6 +2,14 @@
 
 目标是 Freedman 四维**拓扑**庞加莱定理的无条件 Lean 形式化，最后在最新正式 Lean 验证。不是光滑四维庞加莱猜想。当前原题未完成。
 
+## 光滑版本的范围控制：用户2026-10-20最新指示
+
+用户允许评估是否能在不超过10%额外投入下顺带解决光滑四维庞加莱；超过则完全不开展该支线。本次已核对用户附件及 Hass–Kirby2025、Piccirillo2026原始综述：附件提供领域概述和条件性研究建议，没有消除光滑Whitney盘/标准光滑结构等关键存在性条件的新证明，也没有具体的exoticS4候选及微分不同胚证据。因此没有依据把解决光滑猜想估为≤10%的附带工作，当前不为光滑猜想的证明/反例探索分配独立任务、Agent、研究分支或额外库开发。现有拓扑Lean任务、验收目标和百分比均不因此改变。
+
+仅在原拓扑证明本来需要的引理中，顺手标清已证明的光滑性、局部平坦性与纯拓扑结论；不为升级结论添加未经提供的条件。存在某个可拉回的兼容光滑图册不证明原给定光滑结构标准；某个同胚不光滑不证明不存在任何微分同胚；exoticR4不自动给exoticS4。以后外部审阅只核查这些范畴边界，不另派光滑猜想攻关。
+
+核对来源：[Hass–Kirby, Characterizing the 4-sphere, S4 (2025)](https://jomprob.org/index.php/jomp/article/view/Vol-1Issue-1Paper-3)、[Piccirillo, Four Approaches on Exotic 4-Manifolds (ICM2026)](https://epubs.siam.org/doi/10.1137/25M1806843)。这是资源与范围判断，不是对光滑猜想的证明、反证或不可解性宣告。
+
 Codex 与 Claude 是平等的核心数学证明工程师，各自对本模块的设计、路线与实现有独立决策权。Codex 暂任集成协调者，不是 Claude 的上级。任何一方都不能以协调为由单方面控制对方会话、上下文、优先级或限制文件/Bash/Lean/Git权限。
 
 共同事实来源：`docs/PROJECT_STATE.md`、`docs/PROOF_DAG.md`、`docs/COLLABORATION.md`及integration上的`coord/tasks/`。历史research状态是证据，不覆盖本规范。双方可以提出/质疑任务和路线，分歧进入Git交接记录；重大数学接口变更须交叉审查。
