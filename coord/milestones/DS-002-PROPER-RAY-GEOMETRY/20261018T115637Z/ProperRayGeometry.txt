@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:100:66: error: unsolved goals
+E : Type u_1
+inst✝⁴ : AddCommGroup E
+inst✝³ : Module ℝ E
+inst✝² : TopologicalSpace E
+inst✝¹ : ContinuousAdd E
+inst✝ : ContinuousSMul ℝ E
+h : 1 < Module.rank ℝ E
+U : Set E
+hUopen : IsOpen U
+hUconv : Convex ℝ U
+F : Finset E
+a b : E
+ha : a ∈ U
+hb : b ∈ U
+haF : a ∉ ↑F
+hbF : b ∉ ↑F
+hnt : Nontrivial E
+hab : ¬a = b
+c : E := 2⁻¹ • (a + b)
+x : E := 2⁻¹ • (b - a)
+Ia : c - x = a
+Ib : c + x = b
+hx0 : x ≠ 0
+y : E
+hy : LinearIndependent ℝ ![x, y]
+hFc : (↑F).Countable
+hA : {t | ([c + x -[ℝ] c + t • y] ∩ ↑F).Nonempty}.Countable
+hB : {t | ([c - x -[ℝ] c + t • y] ∩ ↑F).Nonempty}.Countable
+hc : c ∈ U
+hcont : Continuous fun t => c + t • y
+hpre : (fun t => c + t • y) ⁻¹' U ∈ nhds 0
+ε : ℝ
+hε : ε > 0
+hεU : Metric.ball 0 ε ⊆ (fun t => c + t • y) ⁻¹' U
+⊢ ?m.790 < 0 ∧ 0 < ?m.791
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:107:41: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:112:41: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:100:75: warning: This simp argument is unused:
+  hε
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:163:10: error(lean.unknownIdentifier): Unknown identifier `one_lt_rank_of_one_lt_finrank`
+/Users/zeng/Lean4D-worktrees/deepseek-2/research/git_deepseek/DS-002-proper-ray-geometry/ProperRayGeometry.lean:164:8: error: No goals to be solved
