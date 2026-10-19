@@ -1,0 +1,94 @@
+Poincare4D.LiteralSequentialColimit.System : Type 1
+inductive Poincare4D.LiteralSequentialColimit.Step : (S : Poincare4D.LiteralSequentialColimit.System) →
+  (n : ℕ) × S.space n → (n : ℕ) × S.space n → Prop
+number of parameters: 1
+constructors:
+Poincare4D.LiteralSequentialColimit.Step.next : ∀ {S : Poincare4D.LiteralSequentialColimit.System} (n : ℕ)
+  (x : S.space n), Poincare4D.LiteralSequentialColimit.Step S ⟨n, x⟩ ⟨n + 1, S.next n x⟩
+@Poincare4D.LiteralSequentialColimit.realizationHomeomorph : {X : Type} →
+  [inst : TopologicalSpace X] →
+    (S : Poincare4D.LiteralSequentialColimit.System) →
+      (g : X → ℝ) →
+        (r : ℕ → ℝ) →
+          (H : (n : ℕ) → S.space n ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (r n)) →
+            (∀ (n : ℕ) (x : S.space n), ↑((H (n + 1)) (S.next n x)) = ↑((H n) x)) →
+              Continuous g → Monotone r → (∀ (c : ℝ), ∃ n, c < r n) → Poincare4D.LiteralSequentialColimit.Colimit S ≃ₜ X
+@Poincare4D.CountableBufferedAttachments.colimitInclusion_closedEmbedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (A : Poincare4D.CountableBufferedAttachments.MorseInputs U g f₀ f₁)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hsub : ∀ (c : ℝ), IsCompact {x | g x ≤ c}) (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) (n : ℕ),
+  Topology.IsClosedEmbedding (Poincare4D.CountableBufferedAttachments.colimitInclusion A hg hsub hbottom htop n)
+@Poincare4D.CountableMorseSupplier.OriginalMorseData : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Poincare4D.Euclidean4 P] →
+      (U : TopologicalSpace.Opens P) → (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) → (P → ℝ) → (↥U → ℝ) → Type
+@Poincare4D.CountableMorseSupplier.exists_regular_buffer : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {a b : ℝ},
+  a < b →
+    Poincare4D.CountableMorseSupplier.RegularAt a →
+      ∃ s, a < s ∧ s < b ∧ ∀ t ∈ Set.Icc a s, Poincare4D.CountableMorseSupplier.RegularAt t
+@Poincare4D.CountableMorseSupplier.exists_actual_morse_inputs : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  [T2Space P] {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (H J :
+    C(↑unitInterval × ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    ∃ A,
+      A.neighborhood = D.neighborhood ∧
+        ∃ Q,
+          (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+            (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+              ∀ (n : ℕ),
+                Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                  (Poincare4D.ProperCobordism.top ↑U) H J (Q n) (Q (n + 1))
+@Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x)
+  (H J :
+    C(↑unitInterval × ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    ∃ A,
+      A.neighborhood = D.neighborhood ∧
+        ∃ Q,
+          (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+            (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+              (∀ (n : ℕ),
+                  Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                    (Poincare4D.ProperCobordism.top ↑U) H J (Q n) (Q (n + 1))) ∧
+                ∃ E,
+                  E = Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph A ⋯ ⋯ hbottom htop ∧
+                    (∀ (n : ℕ) (x : (Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).carrier),
+                        E (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n x) =
+                          ↑((Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).homeo x)) ∧
+                      (∀ (z : Poincare4D.CountableBufferedAttachments.actualColimit A ⋯ ⋯ hbottom htop),
+                          (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitBottomTrace A ⋯ ⋯ hbottom htop) ∧
+                            (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                              z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace A ⋯ ⋯ hbottom htop)) ∧
+                        ∀ (n : ℕ),
+                          Topology.IsClosedEmbedding
+                            (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n)
+'Poincare4D.LiteralSequentialColimit.realizationHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.CountableMorseSupplier.exists_actual_morse_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CountableMorseSupplier.exists_actual_countable_decomposition_from_original_morse_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
