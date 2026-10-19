@@ -153,3 +153,11 @@ active) and that accounts, models and global permissions are unchanged.
 DS-011 definitions/obstacle commit), so the status reports here are being observed.
 
 No new dispatch for this worktree at `eb1b360b`.
+
+## Round 21 status
+
+Integration unchanged at `eb1b360b`; no new dispatch for this worktree.  The monitoring file's
+`last_observed_head` was `d4536ec0` (it trails the current head `5f936f73`, which carries the DS-040
+acknowledgement).  Standing state: every dispatched contract complete and replay-verified; DS-011
+awaits the coordinator's hypothesis choice and a full Mathlib object build; DS-040 is upstream-
+accepted with credit to this worktree.
