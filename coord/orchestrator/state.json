@@ -1582160,6 +1582160,19 @@
       "prior_task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
       "draft_baseline_sha": "4211f5a3787f71c2fb4c3122783670bf7a807ee9",
       "root_compiler_diagnostics": "ProtectedRegularEndTransport-006.txt"
+    },
+    {
+      "at": "2026-10-19T21:39:59.613297+00:00",
+      "kind": "explicit_bounded_cycle_started",
+      "cycle": "explicit-cycle-004-DS087",
+      "task": "DS-087-PROTECTED-REGULAR-END-REPAIR"
+    },
+    {
+      "at": "2026-10-19T21:39:59.614667+00:00",
+      "kind": "development_claimed",
+      "task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
+      "claim_id": "development-pull-1ad4d10b105b4c5b9f020f59f5347079",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1583081,7 +1583094,7 @@
       "deepseek": 10
     }
   },
-  "updated_at": "2026-10-19T21:39:56.447227+00:00",
+  "updated_at": "2026-10-19T21:39:59.614709+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1591564,7 +1591577,7 @@
           "full_original_theorem_proved": false
         },
         "explicit-cycle-004-DS087": {
-          "status": "APPROVED",
+          "status": "RUNNING",
           "approved_at": "2026-10-19T21:39:56.445577+00:00",
           "task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
           "max_calls": 1,
@@ -1591572,7 +1591585,8 @@
           "max_seconds": 1200,
           "max_steps": 40,
           "prior_counters_reset": false,
-          "daily_cap_unchanged": 12
+          "daily_cap_unchanged": 12,
+          "started_at": "2026-10-19T21:39:59.613294+00:00"
         }
       },
       "execution_mode": "explicit bounded one-task cycle over existing queue"
@@ -1592437,7 +1592451,7 @@
     "DS-087-PROTECTED-REGULAR-END-REPAIR": {
       "id": "DS-087-PROTECTED-REGULAR-END-REPAIR",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_DIAGNOSTIC_GUIDANCE",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1592471,8 +1592485,40 @@
       "draft_is_proved": false,
       "failed_attempts_predecessor": 1,
       "proof_accepted": false,
-      "updated_at": "2026-10-19T21:39:56.445541+00:00",
-      "next_step": "Fix the two exact repetitive compiler patterns, compile existing terminal, Audit and finalize; no expansion."
+      "updated_at": "2026-10-19T21:39:59.614663+00:00",
+      "next_step": "Development pull claim development-pull-1ad4d10b105b4c5b9f020f59f5347079",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-1ad4d10b105b4c5b9f020f59f5347079",
+          "at": "2026-10-19T21:39:59.614664+00:00"
+        }
+      ]
+    },
+    "development-pull-1ad4d10b105b4c5b9f020f59f5347079": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-087-PROTECTED-REGULAR-END-REPAIR"
+      ],
+      "obligation_key": "DS087-complete-existing-protected-original-end-consumer",
+      "allowed_paths": [
+        "research/git_deepseek/DS-086-protected-regular-end-transport/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "30f358b136d548149b25cf80c1476c33",
+      "dependency_pins": [
+        {
+          "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+          "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+        }
+      ],
+      "claimed_at": "2026-10-19T21:39:59.614655+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
