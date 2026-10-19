@@ -1,22 +1,22 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T13:09:18.276980+00:00
+Updated: 2026-10-19T13:42:16.408904+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T12:42:17.325122+00:00 | Finite original punctured compact extension866bb0fb complete candidate. Separate scopes now prove interior-carrier regular gluing and prepare DS059 exact consumer; Claude M2 contract also in progress. |
-| claude | BUSY | 2026-10-19T12:29:04.389696+00:00 | Actual hook ACKd73a3da6 and proofcbbe60be observed; no-wrap correction accepted; latest handoff pending intake. |
-| deepseek | BUSY | 2026-10-19T12:46:19.455365+00:00 | DS059 actual existing-session start observed at20:45; three-checkpoint continuous module goal, no routine review wait. ACK/source confirmation pending. |
+| codex | BUSY | 2026-10-19T13:28:43.093209+00:00 | Actual infinite stages5006f4bf and original puncture instance71f39444 author compiled; root assembles exact global hole ledger, separate worker aligns stage coverage. |
+| claude | BUSY | 2026-10-19T13:28:43.093209+00:00 | Tagged subinduction actual Git ACK0ec8ba39; strengthened single-disk8cf2cb04 scoped peer PASS5cd5a6f4. |
+| deepseek | BUSY | 2026-10-19T13:28:43.093209+00:00 | DS061 actual native session624 plus Git ACK8b959a74 and own task files; DS0603177b092 completed. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| CL-ROTATED-PAIR-RELEVEL | claude | IN_PROGRESS | Relative pair isotopy checkpoint submitted; continue actual rotated relevel consumer. No claim arbitrary original Casson standardness. |
-| DS-060-DESKTOP | deepseek | IN_PROGRESS | Checkpoint1 actual compile v2 running; then exact checkpoint2 without review wait. Native session623, no overlapping worker. |
-| CX-FINITE-ANNULAR-STAGE-ITERATION | codex | IN_PROGRESS | Actual finite chart iteration of proved next-batch producer; preserves batch data for later infinite sequence and grouped original holes. |
-| CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME | codex | IN_PROGRESS | Close original whole-old stage consumer to localHomeomorph/open immersion/smoothing; actual infinite stage premises remain explicit. |
+| CL-TAGGED-HEIGHT-SUBINDUCTION | claude | IN_PROGRESS | Finite tagged height construction from depth-one interiors; preserve common fixed depth-zero boundary. |
+| CX-GROUPED-STAGES-COVER-CONSUMER | codex | IN_PROGRESS | Align stage n+1 open-hole CoreCoverage with DS060 closed-prefix consumer; preserve remaining actual ledger/Placement inputs explicitly. |
+| DS-061-ENUMERATION-CLI | deepseek | CLAIMED | Only original EnumerationCheckpoint; exact definitions and 3 single-step lemmas imported from Desktop frozen candidate. |
+| CX-FINITE-RUN-PREFIX | codex | IN_PROGRESS | Only original PrefixPlacementCheckpoint on arbitrary EntryAt enumeration; independent of DS enumeration proof. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -305,14 +305,19 @@ External reservation CX-DS057-COMPLETION: AUTHOR_COMPILED —
 External reservation DS-058-DESKTOP: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: AUTHOR_COMPILED —
 External reservation DS-059-DESKTOP: AUTHOR_COMPILED — All three exact checkpoints completed; observed native session completed at turn622. No review wait.
-External reservation CL-ROTATED-PAIR-RELEVEL: AUTHOR_ACK_ACTIVE —
+External reservation CL-ROTATED-PAIR-RELEVEL: SCOPED_PEER_PASS —
 External reservation CX-EMPTY-SPATIAL-INITIALIZATION: AUTHOR_COMPILED —
 External reservation CX-COMPACT-CHART-PIECE-COVER: AUTHOR_COMPILED —
 External reservation CX-ANNULAR-REPRESENTATIVE-STAGE-STEP: AUTHOR_COMPILED —
 External reservation CX-PERFORATED-EXHAUSTION-INTERIOR-COVER: AUTHOR_COMPILED —
-External reservation DS-060-DESKTOP: AUTHOR_ACK_ACTIVE —
-External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: SOURCE_AND_COMPILER_ACTIVE —
-External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: SOURCE_AND_COMPILER_ACTIVE —
+External reservation DS-060-DESKTOP: AUTHOR_COMPILED —
+External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED —
+External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED —
+External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED —
+External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: ACTUAL_GIT_ACK —
+External reservation CX-GROUPED-STAGES-COVER-CONSUMER: EXACT_CONSUMER_DISPATCHED —
+External reservation DS-061-ENUMERATION-CLI: PREPARED_FOR_BOUNDED_CLI —
+External reservation CX-FINITE-RUN-PREFIX: ACTUAL_COLLABORATION_TASK —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
