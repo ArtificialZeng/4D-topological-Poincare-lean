@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T16:23:09.688696+00:00
+Updated: 2026-10-19T17:23:27.815638+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T16:04:57.214621+00:00 | Actual original-cut model→s0 homeomorph23583b59 done; compact positive cone consumer, actual finite support patch and one major semantic check active. Source-reuse lookup completed. |
-| claude | BUSY | 2026-10-19T15:47:37.483040+00:00 | Actual coface CP0/CP1 e33e1bf1 compiled; framed signed ambient comparison CP2 next, no review wait. |
-| deepseek | AVAILABLE | 2026-10-19T16:04:57.214621+00:00 | DS0723f298545 actual original F/same-cut assembly compiled; DS073 exact bounded-collar producer contract being frozen by HC author. |
+| codex | BUSY | 2026-10-19T17:23:27.815638+00:00 | Actual three-stratum correction5f67fa59 scoped L2 integrated6e2b9990; native on-support and boundary regularity advancing; actual bounded end pair89c4244c compiled. |
+| claude | BUSY | 2026-10-19T17:23:27.815638+00:00 | Boundary homeomorphism/global clockwise lift98d2e02e compiled; resumed bounded twisted-longitude geometry f0e020be, no global framing integer. |
+| deepseek | BUSY | 2026-10-19T17:23:27.815638+00:00 | DS0743f53a4e3 and DS07541661dcc compiled; DS076 ACK/draft4a7c559d, concrete native-model/support-contradiction guidancec5a6e082 delivered; next compiler output pending. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -16,8 +16,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native atlas1bd225fd/5bd9d4f6, cone/normal collar4bedaee8, finite joint zero-extension1e7a00d2, original open-box cores18be2aa1 compiled; actual compact support and rectangular-cap relative glue active. |
 | CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Original whole coface boundary and attaching-torus avoidance closed for both signs; attack actual framed signed Whitehead ambient identification CP2. |
-| DS-074-INTERIOR-MORSE-CORRECTION | deepseek | READY | Deliver existing session, verify real ACK/source. Reuse canonical family; CP1 then CP2/CP3. |
-| CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
+| DS-074-INTERIOR-MORSE-CORRECTION | deepseek | AUTHOR_VERIFIED | Complete3f53a4e3, consumed by actual root simultaneous correction; not waiting for ordinary review. |
+| DS-076-CRITICAL-FIBER-CAPTURE | deepseek | IN_PROGRESS | ACK/draft4a7c559d; concrete correctionc5a6e082 delivered, source compile not yet certified. |
+| CL-LITERAL-LONGITUDE-INTERSECTION | claude | AUTHOR_VERIFIED | CP1/2/3 complete04c518cf/2ffbebeb; boundary successor98d2e02e complete; new twisted geometry remains unproved. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
