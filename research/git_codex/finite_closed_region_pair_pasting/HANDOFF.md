@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent, `agent/codex` (not external Claude).
 Exclusive scope: `research/git_codex/finite_closed_region_pair_pasting/`.
 
+Proof and actual verification commit: `205a32e277b145888f13b68b4fb937a3593284b9`.
+
 ## Exact finite construction
 
 `Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph`
