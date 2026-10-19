@@ -112,3 +112,10 @@ producer.  No duplication and no missing-consumer gap follows from this.
 
 The two `development-pull-*` reservations in the registry belong to the separate `deepseek-4` and
 `deepseek-5` worktrees (host handoff blocked there), not this desktop worktree.
+
+## Round 14 status
+
+No new integration commit and no new dispatch for this worktree (checked 2026-10-19T07:15:51Z
+against integration `40dd7cdc`).  The only outstanding decision upstream is the DS-011 hypothesis
+choice recorded in `DS-011-MODEL-LAYER-FEASIBILITY-NOTE.md`; the worker does not start an
+unassigned implementation while that choice is open, and no dispatched contract is pending.
