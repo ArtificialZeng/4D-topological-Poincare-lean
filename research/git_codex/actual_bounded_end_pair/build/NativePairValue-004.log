@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_bounded_end_pair/NativePairValue.lean:70:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bottomEndFamily ?m.310 ((JointFamily.bottom ?m.317).D ↑?p) (JointRoundings.qB ?A ?p).ε (JointRoundings.qB ?A ?p).r
+    (JointRoundings.qB ?A ?p).δ (JointRoundings.qB ?A ?p).R₀ (JointRoundings.qB ?A ?p).R₁ ?s
+    (nativeBottomPoint ?A ?p ?z)
+in the target expression
+  nativeBottomPoint A p z ∈
+    {z | bottomEndFamily U (F.bottom.D ↑p) (A.qB p).ε (A.qB p).r (A.qB p).δ (A.qB p).R₀ (A.qB p).R₁ 0 z ≤ 0}
+
+case mpr
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c η : ℝ
+A : JointRoundings F c η
+p : BottomAt c
+z : ↑(EndLocalRounding.endRegion 4 (A.qB p).R₂)
+hz :
+  nativeBottomPoint A p z ∈
+    {z | bottomEndFamily U (F.bottom.D ↑p) (A.qB p).ε (A.qB p).r (A.qB p).δ (A.qB p).R₀ (A.qB p).R₁ 0 z ≤ 0}
+⊢ nativeBottomPoint A p z ∈ range (nativeBottomTargetMap A p)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_bounded_end_pair/NativePairValue.lean:85:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  topEndFamily ?m.311 ((JointFamily.top ?m.318).D ↑?p) (JointRoundings.qT ?A ?p).ε (JointRoundings.qT ?A ?p).r
+    (JointRoundings.qT ?A ?p).δ (JointRoundings.qT ?A ?p).R₀ (JointRoundings.qT ?A ?p).R₁ ?s (nativeTopPoint ?A ?p ?z)
+in the target expression
+  nativeTopPoint A p z ∈
+    {z | topEndFamily U (F.top.D ↑p) (A.qT p).ε (A.qT p).r (A.qT p).δ (A.qT p).R₀ (A.qT p).R₁ 0 z ≤ 0}
+
+case mpr
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c η : ℝ
+A : JointRoundings F c η
+p : TopAt c
+z : ↑(EndLocalRounding.endRegion 4 (A.qT p).R₂)
+hz :
+  nativeTopPoint A p z ∈
+    {z | topEndFamily U (F.top.D ↑p) (A.qT p).ε (A.qT p).r (A.qT p).δ (A.qT p).R₀ (A.qT p).R₁ 0 z ≤ 0}
+⊢ nativeTopPoint A p z ∈ range (nativeTopTargetMap A p)
