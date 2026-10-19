@@ -1,5 +1,9 @@
 # Original higher-equator differential comparison
 
+Update: [STAGE2.md](STAGE2.md) records the now-proved original index-two
+relative comparison and the actual three-equator piece comparisons. The
+stage-one description below remains the historical first delivery.
+
 Task CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON; author Codex.
 
 ## Proved stage: the literal two-handle equator
