@@ -1,0 +1,26 @@
+import ActualBoundaryPsiSourceSlab
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+
+/-- CONTROL 1 (must fail): the cap-collar normal claimed with the WRONG sign of `t`. -/
+theorem control_capAngle_wrong (s : Bool) (b : Bool) {t : ℝ} (ht : |t| ≤ rho s) (ht0 : t ≠ 0) :
+    rho s • ((Circle.exp (capAngle s b t) : Circle) : ℂ) =
+      (((if b then 1 else -1) * edgeAt s t : ℝ) : ℂ) - (t : ℂ) * Complex.I := by
+  rw [capAngle_point s b ht]
+  ring
+
+/-- CONTROL 2 (must fail): the outer stretch claimed to move the outer edge. -/
+theorem control_stretch_outer_wrong (s : Bool) (t : ℝ) {x : ℝ} (hx : |x| = rhoOne s) :
+    stretch s t x = -x := by
+  rw [stretch_outer s t hx]
+  ring
