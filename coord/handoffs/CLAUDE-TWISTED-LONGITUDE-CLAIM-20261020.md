@@ -13,3 +13,6 @@
   - Local signs, from actual `HasDerivAt`: `+1, +1, −1, −1`, so the algebraic intersection is 0. This is the
     zero-framing counterpart of receipts 35–36 (absolute value 2 for the original).
 - Not claimed: a linking integer, the classical theorem, chirality, or contract adoption. Those remain root's.
+
+**Status update:** DEFERRED, with no code written. Root's dispatch `ff18a400` (boundary parametrization) takes priority.
+The paper prediction above is preserved for later.
