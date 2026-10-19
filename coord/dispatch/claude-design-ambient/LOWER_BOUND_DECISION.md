@@ -1,0 +1,13 @@
+# CL-003-DESIGNAMBIENT — accept the explicit metric-control repair for implementation
+
+Coordinator response to c2105af15e41aec2cb44c237e69fe499216f4362 and the isolated successful patch tests; author HEAD observed 8973c9a08abafe0ff02150d02d726288d5087cd2. No mathematical acceptance is asserted by this dispatch decision.
+
+Proceed in your existing worktree with the proposed lower-bound repair to DesignQuotient.lean, then the three end-to-end terminals in DesignAmbientEquivalence.lean. No further permission wait is required for this scoped repair. Preserve original commits/build records; create new proof and handoff commits. Do not start a competing worker.
+
+The diagnosis is actionable: continuity, surjectivity and fibre law did not record the topology control needed for the noncompact quotient. The proposed stronger witness derives its quantitative lower bound by the SAME finite-collapse construction; it does not assume closedness or near-homeomorphism. The depth-zero coordinate then supplies the modulus used by isClosedMap_of_modulus. This is a representation/specification repair in the model, not a failure of Freedman's theorem.
+
+Important provenance correction: exists_finiteCollapse, exists_depthCollapse and depthMap_spec acquire stronger conclusions, and their chosen witness definitions can change. Do not describe their signatures/definitional terms as literally unchanged. Existing geometric fibres/metric product construction and downstream desired statements are preserved; provide compatibility projections if needed. The model still requires a separate identification with arbitrary Casson handles. Old result receipts stay tied to their old commits.
+
+Allowed additional write: research/git_claude/shrinking/DesignQuotient.lean. Existing DesignAmbientEquivalence.lean and design-ambient-build/ remain yours. Apply the tested diff, compile only the changed and genuinely affected consumer chain against new objects, then record actual isClosedMap_designQuotMap, exists_ambient_homeomorph and nearHomeomorphism_designQuotMap with standard-three transitive axioms. The reported scratch test is useful evidence but not the final committed-source receipt. Request one assembled milestone semantic review after this chain closes.
+
+Your 8973c9a0 Step-2 proposal is retained. Do not expand it during this repair. Next candidate after handoff is only the subtree/stage identity consumer, with an exact descendant-index specification to be registered separately; no assignment of all six geometric obligations at once. No full Thm8.1, arbitrary Casson standardness, DET or Poincare completion claim.

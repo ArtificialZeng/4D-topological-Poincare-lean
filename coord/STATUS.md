@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-18T22:55:35.740156+00:00
+Updated: 2026-10-19T01:19:27.993218+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | AVAILABLE | ChatGPT login verified; explicit Node PATH fixes launchd CLI startup; recent successful model review retained |
+| codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | AVAILABLE | Existing bounded DeepSeek workers DS019/020 completed actual author builds; no provider, credentials or permissions changed. Two newly scoped runs only. |
+| deepseek | AVAILABLE | Latest observed author build DS0329712bba9 passed; DS033 Git packet ready for existing author. No new CLI launched. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -206,10 +206,11 @@ External reservation CX-FORMAL-DISK-EXTENSION: HANDED_OFF —
 External reservation CX-REGULAR-DISK-BOUNDARY: AUTHOR_COMPILED — 
 External reservation CX-FORMAL-DISK-CONTRACTION: HANDED_OFF — 
 External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED — 
-External reservation CX-BOUNDARY-RLP-INVERSE: ACTIVE — 
-External reservation DS-032-DESKTOP: FINISH_ACTUAL_COMPILE — 
-External reservation CX-REGULAR-DISK-POINT-FIBRATION: ACTIVE — 
-External reservation CL-003-DESIGNAMBIENT: WAIT_CURRENT_HANDOFF — 
+External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author proof preserved after agent quota interruption.
+External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
+External reservation CX-REGULAR-DISK-POINT-FIBRATION: PAUSED_RESOURCE — Author subagent usage limit; completed uniform embedding and failed ambient extension preserved. No automatic retry.
+External reservation CL-003-DESIGNAMBIENT: REPAIR_AUTHORIZED_NOT_ACKNOWLEDGED — Concrete quotient-topology gap accepted; repair authorized, not proof acceptance.
+External reservation DS-033-DESKTOP: READY_NOT_ACKNOWLEDGED — Verified author dependency allows new development; final semantic acceptance separate.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
