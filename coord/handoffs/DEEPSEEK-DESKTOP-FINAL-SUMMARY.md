@@ -74,3 +74,14 @@ So both are reproducible from Git, not only from the working tree.
 | deliverable | replay window (UTC) | result |
 |---|---|---|
 | DS-025/026 chain (`TopCellShell`, `ModelIsotopy`, `TopCellIsotopy`, `TopCellShellIsotopySpec`, `Contract`) | 07:12:27Z → 07:12:49Z | all five modules **exit 0**, contract log free of errors |
+
+## Replay verification (round 9) — the full DS-027 closure
+
+Fresh directory, committed sources only, dependency order, 07:13:03Z → 07:13:53Z:
+
+`TopCellShell, ModelIsotopy, TopCellIsotopy, TopCellShellIsotopySpec, Contract, IsotopyPullback,
+TotalMap, TotalMapFormulas, GBundle, Representative, ZeroTime, ZeroTimeTotal, ZeroAgree, GermZero,
+OpenRegion, RelativeAgree, Instantiation, FinalAssembly` — **all 18 modules exit 0**.
+
+So the complete DS-025 → DS-026 → DS-027 closure (including the final original-input assembly
+`ds027_final`) is reproducible from Git.
