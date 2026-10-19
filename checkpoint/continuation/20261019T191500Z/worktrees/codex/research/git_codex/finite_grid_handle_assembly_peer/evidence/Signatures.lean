@@ -1,0 +1,5 @@
+import FiniteGridHandleAssembly
+#check @LashofFiniteGridAssembly.exists_initial_stage
+#check @LashofFiniteGridAssembly.exists_insert_stage
+#check @LashofFiniteGridAssembly.exists_model_family_extension
+#print axioms LashofFiniteGridAssembly.exists_model_family_extension

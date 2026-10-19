@@ -1,0 +1,16 @@
+import Mathlib.Geometry.Manifold.HasGroupoid
+import OriginalPointEndData
+import OriginalEndNormalization
+import OriginalChartCompression
+import WholeOriginalHolesPushOff
+import PushOffConjugation
+
+#check @OriginalPointEndData.exists_point_end_data
+#check @OriginalEndNormalization.exists_end_normalization
+#check @DSOriginalChartCompression.exists_original_chart_compression
+#check @WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff
+
+#print axioms OriginalPointEndData.exists_point_end_data
+#print axioms OriginalEndNormalization.exists_end_normalization
+#print axioms DSOriginalChartCompression.exists_original_chart_compression
+#print axioms WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff

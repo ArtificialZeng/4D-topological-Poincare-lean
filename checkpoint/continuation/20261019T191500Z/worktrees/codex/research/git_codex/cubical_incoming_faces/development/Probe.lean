@@ -1,0 +1,16 @@
+import LashofHandleContract
+#check tendsto_zero_iff_norm_tendsto_zero
+#check continuousAt_iff
+#check ContinuousAt.div
+#check Homeomorph.homeomorphOfContinuous
+#check Continuous.homeoOfEquivCompactToT2
+#check Homeomorph.Set
+#check Homeomorph.setCongr
+#check Homeomorph.subtype
+#check Homeomorph.subtypeCongr
+#check IsCompact.isClosedEmbedding
+#check Continuous.homeomorphOfBijective
+#check Homeomorph.Icc
+#check Homeomorph.sets
+#check Homeomorph.prodAssoc
+#check Equiv.piSplitAt

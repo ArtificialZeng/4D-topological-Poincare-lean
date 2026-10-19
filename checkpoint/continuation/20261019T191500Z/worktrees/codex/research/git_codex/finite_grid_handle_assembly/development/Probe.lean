@@ -1,0 +1,11 @@
+import GridCellParameterization
+#check linearOrderOfSTO
+#check LinearOrder.mkOfLT
+#check IsStrictTotalOrder
+#check Finset.strongInductionOn
+#check Finset.erase_ssubset
+#check Finset.max'_mem
+#check Finset.le_max'
+#check Continuous.homeoOfEquivCompactToT2
+#check Equiv.ofBijective
+#check Homeomorph.setCongr

@@ -1,0 +1,7 @@
+import TwoStageHandleExtension
+#check @LashofTwoStageHandle.remainingTime
+#check @LashofTwoStageHandle.remainingTime_zero
+#check @LashofTwoStageHandle.remainingTime_one
+#check @LashofTwoStageHandle.remainingTime_coe
+#check @LashofTwoStageHandle.exists_two_stage_handle_extension
+#print axioms LashofTwoStageHandle.exists_two_stage_handle_extension

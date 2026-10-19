@@ -1,0 +1,7 @@
+import ActualPunctureSmoothing
+
+#check LashofActualStageHoleGlobalization.exists_actual_puncture_smoothing
+#print axioms LashofActualStageHoleGlobalization.ledger_eq_prefix
+#print axioms LashofActualStageHoleGlobalization.layer_subset_ledger
+#print axioms LashofActualStageHoleGlobalization.exists_grouped_original_history
+#print axioms LashofActualStageHoleGlobalization.exists_actual_puncture_smoothing

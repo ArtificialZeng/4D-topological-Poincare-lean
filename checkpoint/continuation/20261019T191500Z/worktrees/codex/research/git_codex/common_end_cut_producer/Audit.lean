@@ -1,0 +1,20 @@
+import SharedCommonCut
+
+#print axioms Poincare4D.CommonEndCutProducer.Cell
+#print axioms Poincare4D.CommonEndCutProducer.CutData
+#print axioms Poincare4D.CommonEndCutProducer.factor
+#print axioms Poincare4D.CommonEndCutProducer.factor_bounds
+#print axioms Poincare4D.CommonEndCutProducer.parameters
+#print axioms Poincare4D.CommonEndCutProducer.continuous_parameters
+#print axioms Poincare4D.CommonEndCutProducer.isClosedEmbedding_parameters
+#print axioms Poincare4D.CommonEndCutProducer.parameters_zero_time_iff
+#print axioms Poincare4D.CommonEndCutProducer.handleHeight_pos
+#print axioms Poincare4D.CommonEndCutProducer.exists_cutData
+#print axioms Poincare4D.CommonEndCutProducer.parameters_value
+#print axioms Poincare4D.CommonEndCutProducer.parameters_lower_iff
+#print axioms Poincare4D.CommonEndCutProducer.parameters_band
+#print axioms Poincare4D.CommonEndCutProducer.origin
+#print axioms Poincare4D.CommonEndCutProducer.parameters_origin
+#print axioms Poincare4D.CommonEndCutProducer.closedHandle_origin
+#print axioms Poincare4D.CommonEndCutProducer.exists_shared_height_bound
+#print axioms Poincare4D.CommonEndCutProducer.common_end_cut_checkpoint

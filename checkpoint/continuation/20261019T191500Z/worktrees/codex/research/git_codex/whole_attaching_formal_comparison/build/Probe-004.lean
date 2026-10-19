@@ -1,0 +1,11 @@
+import FormalGermSSet
+open Topology
+#check Equiv.toHomeomorphOfContinuousOpen
+#check Equiv.toHomeomorphOfIsInducing
+#check Homeomorph.mk
+#check IsOpenMap.continuous_symm
+#check ContinuousOn.continuousAt
+#check continuousOn_sum_dom
+#check continuousOn_sum
+#check ContinuousOn.comp_continuous
+#check ContinuousOn.congr

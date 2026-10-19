@@ -1,3 +1,5 @@
+最新增量源码清单：[checkpoint/LATEST.json](checkpoint/LATEST.json)。初次全工作树 checkpoint 及其分支继续保留；原题完整形式化仍未完成。
+
 # Freedman 4D Topological Poincaré — private source checkpoint
 
 这是当前 Lean 研究工程的私有备份，包含 Codex、Claude、DeepSeek 的已提交成果、各工作树未提交源码、历史导出版本、审计和依赖来源。**原始四维拓扑庞加莱定理的完整 Lean 形式化尚未完成。**

@@ -1,0 +1,12 @@
+import LashofHandleContract
+#check isClosed_setOf_forall
+#check isClosed_iInter
+#check Set.isClosed_biUnion_finset
+#check Set.Finite.isClosed_biUnion
+#check Finset.min'_le
+#check Finset.min'_mem
+#check Fin.val_ne_iff
+#check Int.floor_le
+#check Nat.floor_le
+#check Nat.lt_floor_add_one
+#check Set.finite_range

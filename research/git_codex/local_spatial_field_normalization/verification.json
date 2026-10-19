@@ -1,0 +1,99 @@
+{
+  "task_id": "LOCAL-SPATIAL-FIELD-NORMALIZATION",
+  "status": "AUTHOR_VERIFIED",
+  "verified_at": "2026-10-19T18:41:38.532263+00:00",
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "all_final_builds_exit_zero": true,
+  "all_final_builds_warning_count": 0,
+  "all_owned_declarations": 11,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rejects": [
+    "sorryAx",
+    "custom_axiom",
+    "unsafe",
+    "partial",
+    "implementedBy"
+  ],
+  "owned_modules": [
+    "SpatialRateSmooth",
+    "LocalSpatialNormalization"
+  ],
+  "builds": {
+    "SpatialRateSmooth": {
+      "receipt": "build/SpatialRateSmooth-004.json",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/SpatialRateSmooth.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/objects/SpatialRateSmooth.olean"
+      ],
+      "source_sha256": "ce7a6d61120280fcd8778dd895c802e6c60b642205928c0be093195dafbfa7ed",
+      "exit_code": 0,
+      "seconds": 5.044156375,
+      "environment": "environment.json",
+      "warnings": 0
+    },
+    "LocalSpatialNormalization": {
+      "receipt": "build/LocalSpatialNormalization-003.json",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/LocalSpatialNormalization.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/objects/LocalSpatialNormalization.olean"
+      ],
+      "source_sha256": "49397971b93b0db4fb860532342e8566c17f3d9c6a62cf5e7030fbe6e6e69c0f",
+      "exit_code": 0,
+      "seconds": 5.636372958,
+      "environment": "environment.json",
+      "warnings": 0
+    },
+    "Audit": {
+      "receipt": "build/Audit-001.json",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/Audit.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/objects/Audit.olean"
+      ],
+      "source_sha256": "ecf861e033fdd119cd3b5fe591e8512d0a61e6601138eb457e8b9edea20854f8",
+      "exit_code": 0,
+      "seconds": 52.356493875,
+      "environment": "environment.json",
+      "warnings": 0
+    }
+  },
+  "environment_inherited_from": "../actual_boundary_preserving_level_flow/environment.json",
+  "actual_evaluation_bridge": "Poincare4D.NativeComparisonTransport.spatial_rate",
+  "main_results": [
+    "Poincare4D.LocalSpatialFieldNormalization.spatialRate_smoothOn",
+    "Poincare4D.LocalSpatialFieldNormalization.exists_local_normalization",
+    "Poincare4D.LocalSpatialFieldNormalization.exists_local_horizontal_normalization",
+    "Poincare4D.LocalSpatialFieldNormalization.normalizedField_height_zero_on"
+  ],
+  "main_inputs": "Arbitrary real manifold with corners IsManifold I infinity X; F joint C-infinity globally; original O open; parameter-dependent spatial section V smooth only on O; z0 in O; actual spatial rate at z0 nonzero.",
+  "not_assumed": [
+    "boundaryless manifold",
+    "interior point",
+    "globally smooth V",
+    "nonzero rate on a whole neighborhood",
+    "desired normalized field",
+    "height smoothness for algebraic tangency preservation"
+  ],
+  "produced_open_set": "O intersect spatialRate inverse image complement singleton zero",
+  "explicit_field": "minus inverse(spatialRate I F V z) smul V z",
+  "independent_semantic_acceptance": false,
+  "actual_boundary_seed_proved_here": false,
+  "global_gluing_proved_here": false,
+  "flow_proved_here": false,
+  "original_poincare_theorem_proved": false,
+  "progress_percentages_changed": false,
+  "other_worker_sources_changed": false
+}

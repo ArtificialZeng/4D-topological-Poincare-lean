@@ -1,0 +1,31 @@
+import NativeEndBoundary
+
+#print axioms Poincare4D.CappedEndRounding.verticalCurve
+#print axioms Poincare4D.CappedEndRounding.verticalCurve_at
+#print axioms Poincare4D.CappedEndRounding.contMDiff_verticalCurve
+#print axioms Poincare4D.CappedEndRounding.noncritical_of_vertical_derivative
+#print axioms Poincare4D.CappedEndRounding.bottomEndFamily
+#print axioms Poincare4D.CappedEndRounding.topEndFamily
+#print axioms Poincare4D.CappedEndRounding.smooth_base
+#print axioms Poincare4D.CappedEndRounding.smooth_height
+#print axioms Poincare4D.CappedEndRounding.original_chart_inverse_smooth
+#print axioms Poincare4D.CappedEndRounding.bottomEndFamily_smooth_at
+#print axioms Poincare4D.CappedEndRounding.bottomEndFamily_native_regular
+#print axioms Poincare4D.CappedEndRounding.topEndFamily_smooth_at
+#print axioms Poincare4D.CappedEndRounding.topEndFamily_native_regular
+#print axioms Poincare4D.CappedEndRounding.original_handle_model_small
+#print axioms Poincare4D.CappedEndRounding.original_handle_inverse
+#print axioms Poincare4D.CappedEndRounding.bottom_native_box_value
+#print axioms Poincare4D.CappedEndRounding.top_native_box_value
+#print axioms Poincare4D.CappedEndRounding.bottom_native_box_one
+#print axioms Poincare4D.CappedEndRounding.top_native_box_one
+#print axioms Poincare4D.CappedEndRounding.bottom_native_box_smooth
+#print axioms Poincare4D.CappedEndRounding.top_native_box_smooth
+#print axioms Poincare4D.CappedEndRounding.bottom_native_box_regular
+#print axioms Poincare4D.CappedEndRounding.top_native_box_regular
+#print axioms Poincare4D.CappedEndRounding.noncritical_of_coordinate_leftInverse
+#print axioms Poincare4D.CappedEndRounding.native_end_restriction_regular
+#print axioms Poincare4D.CappedEndRounding.bottomEndFamily_on_end
+#print axioms Poincare4D.CappedEndRounding.topEndFamily_on_end
+#print axioms Poincare4D.CappedEndRounding.bottom_native_boundary_regular
+#print axioms Poincare4D.CappedEndRounding.top_native_boundary_regular

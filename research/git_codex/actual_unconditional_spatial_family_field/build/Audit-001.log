@@ -1,0 +1,49 @@
+AUDIT	ActualBoundaryLocalFields	Poincare4D.ActualUnconditionalSpatialFamilyField.bottom_local_spatial_field	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualBoundaryLocalFields	_private.ActualBoundaryLocalFields.0.Poincare4D.ActualUnconditionalSpatialFamilyField.local_spatial_field_of_actual_seed	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSpatialFamilyField	Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualBoundaryLocalFields	Poincare4D.ActualUnconditionalSpatialFamilyField.top_local_spatial_field	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	4
+@Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+      ∀ (η : ℝ),
+        0 < η →
+          ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+            (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+              (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                  ∃ ρ,
+                    0 < ρ ∧
+                      ρ ≤ η ∧
+                        ∃ A,
+                          ContMDiff (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+                              (modelWithCornersSelf ℝ ℝ) (↑⊤)
+                              (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A) ∧
+                            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 1) =
+                                  g x - c - A.b / 4) ∧
+                              IsCompact
+                                  {z |
+                                    |Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A z| ≤ 2 * (A.b / 200) ∧
+                                      z.2 ∈ Set.Icc 0 1} ∧
+                                Nonempty
+                                  (Poincare4D.NativeComparisonTransport.SpatialFamilyField U
+                                    (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A)
+                                    {z |
+                                      |Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A z| ≤
+                                          2 * (A.b / 200) ∧
+                                        z.2 ∈ Set.Icc 0 1})
+'Poincare4D.ActualUnconditionalSpatialFamilyField.bottom_local_spatial_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUnconditionalSpatialFamilyField.top_local_spatial_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

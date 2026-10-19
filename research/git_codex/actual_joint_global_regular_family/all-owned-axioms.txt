@@ -1,0 +1,79 @@
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.exists_actual_global_regular_joint_family	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_slice_mfderiv	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily._proof_2	#[propext]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily._proof_1	#[propext]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_noncritical_of_isolated_band	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.jointFunction_noncritical_of_isolated_band	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily.eq_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_one	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_compact_strip	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_smooth	#[propext, Classical.choice, Quot.sound]
+COUNT	11
+@Poincare4D.ActualJointGlobalRegularFamily.exists_actual_global_regular_joint_family : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} [T2Space.{0} P]
+  (F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ (c : ℝ),
+      Membership.mem.{0, 0} (Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) c →
+        ∀ (η : ℝ),
+          LT.lt.{0} 0 η →
+            ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                  (modelWithCornersEuclideanHalfSpace 1))
+                (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g →
+              (∀ (a : ℝ), IsCompact.{0} (Set.ofPred.{0} fun x => LE.le.{0} (g x) a)) →
+                ∃ ρ,
+                  LT.lt.{0} 0 ρ ∧
+                    LE.le.{0} ρ η ∧
+                      ∃ A,
+                        ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                            (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                              (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                (modelWithCornersEuclideanHalfSpace 1))
+                              (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                            (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0})
+                            (Poincare4D.ActualThreeStratumJointPatch.jointFunction A) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                              Eq.{1} (Poincare4D.ActualThreeStratumJointPatch.jointFunction A (Prod.mk.{0, 0} x 1))
+                                (g x)) ∧
+                            (∀ (s : ℝ),
+                                HasCompactSupport.{0, 0} fun x =>
+                                  HSub.hSub.{0, 0, 0}
+                                    (Poincare4D.ActualThreeStratumJointPatch.jointFunction A (Prod.mk.{0, 0} x s))
+                                    (g x)) ∧
+                              (∀ (a l r : ℝ),
+                                  IsCompact.{0}
+                                    (Set.ofPred.{0} fun z =>
+                                      LE.le.{0} (Poincare4D.ActualThreeStratumJointPatch.jointFunction A z) a ∧
+                                        Membership.mem.{0, 0} (Set.Icc.{0} l r) z.2)) ∧
+                                ∀ (s : ℝ),
+                                  Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+                                    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                      LE.le.{0}
+                                          (abs.{0}
+                                            (HAdd.hAdd.{0, 0, 0}
+                                              (HSub.hSub.{0, 0, 0}
+                                                (Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                                                  (Prod.mk.{0, 0} x s))
+                                                c)
+                                              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4)
+                                                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))))
+                                          (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) →
+                                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                            (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                              (modelWithCornersEuclideanHalfSpace 1))
+                                            (fun y =>
+                                              Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                                                (Prod.mk.{0, 0} y s))
+                                            x
+'Poincare4D.ActualJointGlobalRegularFamily.exists_actual_global_regular_joint_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_noncritical_of_isolated_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,15 @@
+import ActualTopcellShell
+
+#print axioms LashofOriginalPuncturedTopcell.E4
+#print axioms LashofOriginalPuncturedTopcell.exists_inner_collar
+#print axioms LashofOriginalPuncturedTopcell.exists_supported_shell_compression
+#print axioms LashofOriginalPuncturedTopcell.chart_closedBall_subset_interior
+#print axioms LashofOriginalPuncturedTopcell.exists_original_chart_shell
+#print axioms LashofOriginalPuncturedTopcell.fourToRound
+#print axioms LashofOriginalPuncturedTopcell.fourToRound_image_core
+#print axioms LashofOriginalPuncturedTopcell.fourToRound_image_attaching
+#print axioms LashofOriginalPuncturedTopcell.exists_topcell_round_chart
+#print axioms LashofOriginalPuncturedTopcell.exists_actual_topcell_shell
+#print axioms LashofOriginalPuncturedTopcell.topCellShellContract
+
+#check LashofOriginalPuncturedTopcell.topCellShellContract

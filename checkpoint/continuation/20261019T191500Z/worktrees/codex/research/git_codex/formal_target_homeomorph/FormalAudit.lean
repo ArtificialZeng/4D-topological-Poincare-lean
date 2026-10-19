@@ -1,0 +1,19 @@
+import FormalTargetRepresentative
+import FormalTargetGerm
+import FormalTargetSSet
+import TargetDifferentialRepresentative
+#print axioms LashofFormalTargetHomeomorph.targetRepresentative
+#print axioms LashofFormalTargetHomeomorph.targetRepresentative_source
+#print axioms LashofFormalTargetHomeomorph.targetRepresentative_apply
+#print axioms LashofFormalTargetHomeomorph.targetRepresentative_agrees
+#print axioms LashofFormalTargetHomeomorph.targetGerm
+#print axioms LashofFormalTargetHomeomorph.targetGerm_germ
+#print axioms LashofFormalTargetHomeomorph.targetGerm_reparam
+#print axioms LashofFormalTargetHomeomorph.targetGerm_restrict
+#print axioms LashofFormalTargetHomeomorph.targetGerm_symm
+#print axioms LashofFormalTargetHomeomorph.targetGerm_symm_apply
+#print axioms LashofFormalTargetHomeomorph.targetMap
+#print axioms LashofFormalTargetHomeomorph.targetIso
+#print axioms LashofFormalTargetHomeomorph.restriction_targetMap
+#print axioms LashofFormalTargetHomeomorph.restriction_targetIso
+#print axioms LashofFormalTargetHomeomorph.target_differential_agrees

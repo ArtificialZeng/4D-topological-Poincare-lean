@@ -1,0 +1,21 @@
+import ActualJointPatch
+import CriticalFiberCapture
+import OriginalEndKernels
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualBoundaryCriticalCapture
+open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open ProperMorseSlabCrossing ProperMorseHandleAttachment ProperCobordism ProperJointHandles
+open ActualThreeStratumJointPatch Poincare4D.ActualEndRoundingPatch
+#check @StandardHandle
+#check @StandardHandle.instZero
+#check @modelHandleMap
+#check @modelHandleMap_center
+#check @modelHandleMap_zero
+#check @closedHandle
+#check @closedHandle_center
+#check @handleRadius
+#check @handleRadius_positive
+end Poincare4D.ActualBoundaryCriticalCapture

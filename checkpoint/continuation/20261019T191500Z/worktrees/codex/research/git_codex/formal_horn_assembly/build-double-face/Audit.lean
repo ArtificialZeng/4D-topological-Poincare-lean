@@ -1,0 +1,8 @@
+import DoubleFaceOverlap
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_val
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_val_right
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_left_parameter
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_right_parameter
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_symm_left_coface
+#print axioms LashofHornFaceCoordinates.doubleFaceHomeomorph_symm_right_coface

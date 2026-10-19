@@ -1,0 +1,17 @@
+import FinalAssembly
+import SourceChartDifferential
+import FormalRestrictionFibration
+import IntervalCoordinateMaps
+import KanExactEdge
+#print DS027.Gdef
+#check DS027.ds027_final
+#check LashofFormalSourceChart.pullbackTo
+#check LashofFormalSourceChart.pullbackRepresentative
+#check LashofSourceChartDifferential.pullbackTo_regularDifferential
+#check LashofFormalGermSSet.formal_restriction_fibration
+#check LashofKanExactEdge.exists_exact_edge_lift
+
+open scoped Simplicial
+#synth Subsingleton (LashofRegularGermSSet.Parameter ⦋0⦌)
+#check LashofRegularGermSSet.parameterMap_comp
+#check SSet.FundamentalGroupoid.map_homMk

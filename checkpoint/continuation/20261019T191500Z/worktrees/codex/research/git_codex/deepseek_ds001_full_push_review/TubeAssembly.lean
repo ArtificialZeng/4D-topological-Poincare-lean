@@ -1,0 +1,1762 @@
+/-
+Copyright (c) 2026 DeepSeek proof engineer. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Mathlib.Topology.LocallyFinite
+import Mathlib.Topology.Maps.Basic
+import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.ContinuousMap.Basic
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic
+
+/-!
+# Lashof (Aarhus 1970), printed p. 309: simultaneous isotopy on disjoint tubes
+
+Lashof, *The immersion approach to triangulation and smoothing*, Aarhus 1970,
+printed pages 307--309, constructs a countable family of pairwise disjoint locally flat
+escape rays with pairwise disjoint normal tubes and then writes (p. 309):
+
+> Since only a finite number of tubes meet any compact set, the topology of the union of
+> the tubes in `M` is that of a disjoint union. Hence we may simultaneously perform the
+> isotopy on all the tubes at once.
+
+This file isolates exactly that inference.  The hypotheses are the *conclusions of the
+per-tube construction* (a closed tube, a disc inside it, and a push isotopy of the ambient
+space which is the identity outside the tube and moves the disc off itself); the conclusion
+is the single global isotopy of the original ambient space which omits all discs.  No
+isotopy and no locally-flat-ray conclusion is stored as a structure field.
+
+The hypotheses deliberately do **not** include properness of any ray: properness is needed
+to *produce* the tubes (Lashof p. 307, step 6, and p. 308, step 7), and it is not used in
+this assembly.  Local finiteness of the tube family is used essentially, in
+`exists_isOpen_meets_at_most_one`.
+
+## Main results
+
+* `exists_isOpen_meets_at_most_one` : near every point a locally finite pairwise disjoint
+  family of closed sets has at most one member.
+* `exists_simultaneous_isotopy` : the p. 309 assembly.
+-/
+
+noncomputable section
+open Set Topology Function Filter
+open scoped Topology
+
+namespace LashofTubeAssembly
+
+variable {M : Type*} [TopologicalSpace M]
+
+/-- **Local finiteness is what makes the tubes disjoint near a point.**
+If `T` is a locally finite, pairwise disjoint family of *closed* subsets of `M`, then every
+point has an open neighbourhood meeting at most one member of the family.
+
+The closedness is used because `x` may fail to lie in a tube `T i` that still meets every
+neighbourhood of `x`; closedness upgrades `x ∉ T i` to a whole neighbourhood on which the
+point is absent.  Local finiteness reduces the infinitely many tubes to finitely many, so
+that a single neighbourhood can avoid all of them. -/
+theorem exists_isOpen_meets_at_most_one
+    {ι : Type*} {T : ι → Set M}
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T) (x : M) :
+    ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∀ i j, (U ∩ T i).Nonempty → (U ∩ T j).Nonempty → i = j := by
+  classical
+  obtain ⟨t, hxt, htfin⟩ := hlf x
+  -- the finite set of tubes meeting the raw neighbourhood `t`
+  let S : Set ι := {i | (T i ∩ t).Nonempty}
+  have hSfin : S.Finite := htfin
+  -- discard the (at most one) tube that actually contains `x`
+  let Sx : Set ι := S \ {i | x ∈ T i}
+  have hSxfin : Sx.Finite := hSfin.subset fun _ hi => hi.1
+  -- the union of the discarded tubes is closed and omits `x`
+  have hclosedU : IsClosed (⋃ i ∈ Sx, T i) :=
+    hSxfin.isClosed_biUnion (f := T) fun i _ => hclosed i
+  have hxnot : x ∉ ⋃ i ∈ Sx, T i := by
+    rw [mem_iUnion₂]
+    rintro ⟨i, hiSx, hxi⟩
+    exact hiSx.2 hxi
+  refine ⟨interior t ∩ (⋃ i ∈ Sx, T i)ᶜ, ?_, ⟨?_, hxnot⟩, ?_⟩
+  · exact isOpen_interior.inter hclosedU.isOpen_compl
+  · exact mem_interior_iff_mem_nhds.mpr hxt
+  · intro i j hi hj
+    -- any tube meeting the neighbourhood meets `t`, and cannot be a discarded one
+    have hmem : ∀ k, (interior t ∩ (⋃ i ∈ Sx, T i)ᶜ ∩ T k).Nonempty → x ∈ T k := by
+      rintro k ⟨y, ⟨hyt, hyU⟩, hyT⟩
+      by_contra hxk
+      have hkS : k ∈ S := ⟨y, hyT, interior_subset hyt⟩
+      exact hyU (mem_iUnion₂.mpr ⟨k, ⟨hkS, hxk⟩, hyT⟩)
+    have hxi : x ∈ T i := hmem i hi
+    have hxj : x ∈ T j := hmem j hj
+    by_contra hne
+    have hboth : x ∈ T i ∩ T j := ⟨hxi, hxj⟩
+    rw [disjoint_iff_inter_eq_empty.mp (hdisj i j hne)] at hboth
+    exact hboth
+
+/-- **Lashof p. 309: the simultaneous push isotopy.**
+
+Let `T` be a locally finite family of pairwise disjoint closed tubes in the original
+ambient space `M`.  For each tube `i` let `F i t : M → M` be a push isotopy which is an
+open embedding at every time, is the identity at time `0` and outside `T i`, maps `T i`
+into itself, and whose time-one image misses a prescribed disc `D i ⊆ T i` placed in the
+tube.
+
+Then the per-tube isotopies can be performed simultaneously: there is one isotopy `Ψ` of
+`M`, through open embeddings, starting at the identity, whose time-one image misses the
+union of all discs.
+
+This is a *consumption* theorem: it does not produce the tubes or the per-tube pushes.
+It uses local finiteness of `T` exactly as the source does, to know that near any point of
+`M` only one tube is present, so the patched map is locally one of the given maps. -/
+theorem exists_simultaneous_isotopy
+    {ι : Type*} (T D : ι → Set M) (F : ι → unitInterval → M → M)
+    (hclosed : ∀ i, IsClosed (T i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
+    (hlf : LocallyFinite T)
+    (hDsub : ∀ i, D i ⊆ T i)
+    (hFcont : ∀ i, Continuous (Function.uncurry (F i)))
+    (hFemb : ∀ i t, IsOpenEmbedding (F i t))
+    (hFzero : ∀ i, F i 0 = id)
+    (hFout : ∀ i t, ∀ x, x ∉ T i → F i t x = x)
+    (hFmap : ∀ (i : ι) (t : unitInterval) {x : M}, x ∈ T i → F i t x ∈ T i)
+    (hDmiss : ∀ i, Disjoint (range (F i 1)) (D i)) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, D i) := by
+  classical
+  -- the patched map: inside the unique tube containing the point use its own push,
+  -- outside every tube stay put
+  let Ψf : unitInterval × M → M := fun p =>
+    if h : ∃ i, p.2 ∈ T i then F (Classical.choose h) p.1 p.2 else p.2
+  have hΨpos : ∀ (p : unitInterval × M) (h : ∃ i, p.2 ∈ T i),
+      Ψf p = F (Classical.choose h) p.1 p.2 := by
+    intro p h
+    simp only [Ψf]
+    exact dif_pos h
+  have hΨneg : ∀ (p : unitInterval × M) (h : ¬ ∃ i, p.2 ∈ T i), Ψf p = p.2 := by
+    intro p h
+    simp only [Ψf]
+    exact dif_neg h
+  -- the index selected by `Classical.choose` is the actual tube index
+  have hΨval : ∀ (p : unitInterval × M) (i : ι), p.2 ∈ T i → Ψf p = F i p.1 p.2 := by
+    intro p i hi
+    have h : ∃ j, p.2 ∈ T j := ⟨i, hi⟩
+    have hchoose : Classical.choose h = i := by
+      by_contra hne
+      have h1 : p.2 ∈ T (Classical.choose h) := Classical.choose_spec h
+      have hboth : p.2 ∈ T (Classical.choose h) ∩ T i := ⟨h1, hi⟩
+      rw [disjoint_iff_inter_eq_empty.mp (hdisj (Classical.choose h) i hne)] at hboth
+      exact hboth
+    rw [hΨpos p h, hchoose]
+  -- local description: near every point the patch is one single given map
+  have hlocal : ∀ x : M, ∃ (U : Set M) (g : unitInterval → M → M),
+      IsOpen U ∧ x ∈ U ∧ Continuous (Function.uncurry g) ∧
+        (∀ t, IsOpenMap (g t)) ∧ ∀ (t : unitInterval) (y : M), y ∈ U → Ψf (t, y) = g t y := by
+    intro x
+    obtain ⟨U, hUopen, hxU, huniq⟩ := exists_isOpen_meets_at_most_one hclosed hdisj hlf x
+    by_cases hex : ∃ i, (U ∩ T i).Nonempty
+    · obtain ⟨i, hi⟩ := hex
+      refine ⟨U, F i, hUopen, hxU, hFcont i, fun t => (hFemb i t).isOpenMap, ?_⟩
+      intro t y hy
+      by_cases hyT : y ∈ T i
+      · exact hΨval (t, y) i hyT
+      · have hnot : ¬ ∃ j, y ∈ T j := by
+          rintro ⟨j, hj⟩
+          obtain ⟨z, hzU, hzTi⟩ := hi
+          exact hyT (huniq j i ⟨y, hy, hj⟩ ⟨z, hzU, hzTi⟩ ▸ hj)
+        rw [hΨneg (t, y) hnot]
+        exact (hFout i t y hyT).symm
+    · refine ⟨U, fun _ => id, hUopen, hxU, ?_, fun _ => IsOpenMap.id, ?_⟩
+      · have huncurry : Function.uncurry (fun _ : unitInterval => (id : M → M)) =
+            fun p : unitInterval × M => p.2 := by
+          funext p
+          rfl
+        rw [huncurry]
+        exact continuous_snd
+      · intro t y hy
+        have hnot : ¬ ∃ j, y ∈ T j := fun ⟨j, hj⟩ => hex ⟨j, ⟨y, hy, hj⟩⟩
+        rw [hΨneg (t, y) hnot]
+        rfl
+  -- continuity
+  have hcont : Continuous Ψf := by
+    rw [continuous_iff_continuousAt]
+    rintro ⟨t, x⟩
+    obtain ⟨U, g, hUopen, hxU, hgcont, -, hEq⟩ := hlocal x
+    have hcongr : Function.uncurry g =ᶠ[𝓝 (t, x)] Ψf := by
+      filter_upwards [prod_mem_nhds univ_mem (hUopen.mem_nhds hxU)] with p hp
+      simpa only [Function.uncurry, Prod.eta] using (hEq p.1 p.2 hp.2).symm
+    exact (hgcont.continuousAt).congr hcongr
+  -- injectivity at each time
+  have hinj : ∀ t, Injective fun x => Ψf (t, x) := by
+    intro t x y hxy
+    change Ψf (t, x) = Ψf (t, y) at hxy
+    by_cases hx : ∃ i, x ∈ T i
+    · obtain ⟨i, hi⟩ := hx
+      have hxval : Ψf (t, x) = F i t x := hΨval (t, x) i hi
+      have hmemi : F i t x ∈ T i := hFmap i t hi
+      by_cases hy : ∃ j, y ∈ T j
+      · obtain ⟨j, hj⟩ := hy
+        have hyval : Ψf (t, y) = F j t y := hΨval (t, y) j hj
+        have hmemj : F j t y ∈ T j := hFmap j t hj
+        have hmemTj : F i t x ∈ T j := by
+          have h1 : Ψf (t, y) ∈ T j := hyval.symm ▸ hmemj
+          have h2 : Ψf (t, x) ∈ T j := hxy.symm ▸ h1
+          exact hxval ▸ h2
+        have hij : i = j := by
+          by_contra hne
+          have hboth : F i t x ∈ T i ∩ T j := ⟨hmemi, hmemTj⟩
+          rw [disjoint_iff_inter_eq_empty.mp (hdisj i j hne)] at hboth
+          exact hboth
+        subst hij
+        have heq : F i t x = F i t y := hxval.symm.trans (hxy.trans hyval)
+        exact (hFemb i t).injective heq
+      · have hyval : Ψf (t, y) = y := hΨneg (t, y) hy
+        have hxy' : F i t x = y := hxval.symm.trans (hxy.trans hyval)
+        exact absurd ⟨i, hxy' ▸ hmemi⟩ hy
+    · have hxval : Ψf (t, x) = x := hΨneg (t, x) hx
+      by_cases hy : ∃ j, y ∈ T j
+      · obtain ⟨j, hj⟩ := hy
+        have hyval : Ψf (t, y) = F j t y := hΨval (t, y) j hj
+        have hmemj : F j t y ∈ T j := hFmap j t hj
+        have hxy' : F j t y = x := hyval.symm.trans (hxy.symm.trans hxval)
+        exact absurd ⟨j, hxy' ▸ hmemj⟩ hx
+      · have hyval : Ψf (t, y) = y := hΨneg (t, y) hy
+        rw [hxval, hyval] at hxy
+        exact hxy
+  -- openness at each time, from the local description
+  have hopenmap : ∀ t, IsOpenMap fun x => Ψf (t, x) := by
+    intro t V hV
+    rw [isOpen_iff_forall_mem_open]
+    rintro y ⟨x, hxV, rfl⟩
+    obtain ⟨U, g, hUopen, hxU, -, hgopen, hEq⟩ := hlocal x
+    have hxUV : x ∈ U ∩ V := ⟨hxU, hxV⟩
+    refine ⟨g t '' (U ∩ V), ?_, hgopen t (U ∩ V) (hUopen.inter hV), ?_⟩
+    · rintro _ ⟨z, hz, rfl⟩
+      exact ⟨z, hz.2, by change Ψf (t, z) = g t z; exact hEq t z hz.1⟩
+    · have hxval : (fun x => Ψf (t, x)) x = g t x := hEq t x hxU
+      rw [hxval]
+      exact mem_image_of_mem (g t) hxUV
+  -- packaging
+  have hisoe : ∀ t, IsOpenEmbedding fun x => Ψf (t, x) := by
+    intro t
+    exact IsOpenEmbedding.of_continuous_injective_isOpenMap
+      (hcont.comp (continuous_const.prodMk continuous_id)) (hinj t) (hopenmap t)
+  have hzero : ∀ x, Ψf (0, x) = x := by
+    intro x
+    by_cases h : ∃ i, x ∈ T i
+    · obtain ⟨i, hi⟩ := h
+      rw [hΨval (0, x) i hi]
+      exact congrFun (hFzero i) x
+    · exact hΨneg (0, x) h
+  -- the discs are missed simultaneously
+  have hmiss : Disjoint (range fun x => Ψf (1, x)) (⋃ i, D i) := by
+    rw [disjoint_left]
+    rintro y ⟨x, rfl⟩ hy
+    obtain ⟨i, hyDi⟩ := mem_iUnion.mp hy
+    have hyTi : Ψf (1, x) ∈ T i := hDsub i hyDi
+    by_cases hx : ∃ j, x ∈ T j
+    · obtain ⟨j, hj⟩ := hx
+      have hxval : Ψf (1, x) = F j 1 x := hΨval (1, x) j hj
+      have hmemj : F j 1 x ∈ T j := hFmap j 1 hj
+      have hmemTi : F j 1 x ∈ T i := hxval ▸ hyTi
+      have hji : j = i := by
+        by_contra hne
+        have hboth : F j 1 x ∈ T j ∩ T i := ⟨hmemj, hmemTi⟩
+        rw [disjoint_iff_inter_eq_empty.mp (hdisj j i hne)] at hboth
+        exact hboth
+      have hDi' : F j 1 x ∈ D i := hxval ▸ hyDi
+      have hDj : F j 1 x ∈ D j := by simpa only [hji.symm] using hDi'
+      exact (disjoint_left.mp (hDmiss j)) (mem_range_self x) hDj
+    · have hxval : Ψf (1, x) = x := hΨneg (1, x) hx
+      exact hx ⟨i, hxval ▸ hyTi⟩
+  exact ⟨⟨Ψf, hcont⟩, hzero, hisoe, hmiss⟩
+
+end LashofTubeAssembly
+
+
+/-! ## The p. 309 model push: compressing the axial coordinate
+
+The tube is `H^m = [0,∞) × ℝ^{m-1}`.  The per-tube isotopy of Lashof p. 309 is the
+one-dimensional compression which is the identity on a collar of the boundary
+`{s ≤ ε}` and at time `1` maps the whole tube into the smaller half-space
+`{s < 2ε}`.  The prescribed disc lives at axial coordinate `1`, hence is omitted once
+`2ε < 3/4`.  The image is a smaller half-space (a proper subset homeomorphic to `H^m`),
+not a compactly supported perturbation: a compactly supported self-embedding of a
+connected noncompact manifold is surjective. -/
+
+namespace LashofTubeAssembly
+
+section ModelPush
+
+/-- The prescribed disc in the model half-space, centred at axial coordinate `1`. -/
+def modelDisc (k : ℕ) : Set (ℝ × EuclideanSpace ℝ (Fin k)) :=
+  {p | (p.1 - 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+
+/-- Compression profile.  For `s ≤ ε` it is the identity; for `s > ε` it is the Möbius
+profile `(1-t)s + 2tε - tε²/s`, strictly increasing in `s` for `t ∈ [0,1]` and bounded
+above by `2ε` at `t = 1`. -/
+noncomputable def pushφ (ε t s : ℝ) : ℝ :=
+  if s ≤ ε then s else ((1 - t) * s ^ 2 + 2 * t * ε * s - t * ε ^ 2) / s
+
+lemma pushφ_of_le {ε t s : ℝ} (hs : s ≤ ε) : pushφ ε t s = s := by
+  simp only [pushφ, if_pos hs]
+
+lemma pushφ_of_gt {ε t s : ℝ} (hs : ε < s) (hs0 : s ≠ 0) :
+    pushφ ε t s = (1 - t) * s + 2 * t * ε - t * ε ^ 2 / s := by
+  have hnot : ¬ s ≤ ε := not_le.mpr hs
+  simp only [pushφ, if_neg hnot]
+  field_simp
+
+lemma pushφ_zero {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushφ ε 0 s = s := by
+  by_cases hs : s ≤ ε
+  · rw [pushφ_of_le hs]
+  · have hgt : ε < s := not_le.mp hs
+    have hs0 : s ≠ 0 := ne_of_gt (lt_of_le_of_lt hε hgt)
+    rw [pushφ_of_gt hgt hs0]
+    ring
+
+lemma pushφ_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushφ ε t) := by
+  intro a b hab
+  have ht : 0 ≤ 1 - t := by linarith
+  rcases le_or_gt b ε with hb | hb
+  · rw [pushφ_of_le (le_of_lt (hab.trans_le hb)), pushφ_of_le hb]
+    exact hab
+  · have hbpos : 0 < b := hε.trans hb
+    rcases le_or_gt a ε with ha | ha
+    · rw [pushφ_of_le ha, pushφ_of_gt hb hbpos.ne']
+      have hdiff : 0 < (1 - t) * b + 2 * t * ε - t * ε ^ 2 / b - ε := by
+        have hidentity : (1 - t) * b + 2 * t * ε - t * ε ^ 2 / b - ε
+            = (b - ε) * ((1 - t) + t * ε / b) := by
+          field_simp
+          ring
+        rw [hidentity]
+        have h1 : 0 ≤ (1 - t) + t * ε / b := by
+          have h2 : 0 ≤ t * ε / b := by positivity
+          linarith
+        have hne : (1 - t) + t * ε / b ≠ 0 := by
+          intro hzero
+          have h2 : 0 ≤ t * ε / b := by positivity
+          have h3 : 1 - t = 0 := by linarith
+          have ht1 : t = 1 := by linarith
+          have h4 : 0 < t * ε / b := by
+            rw [ht1]
+            positivity
+          linarith
+        exact mul_pos (sub_pos.mpr hb) (lt_of_le_of_ne h1 (Ne.symm hne))
+      linarith
+    · have hapos : 0 < a := hε.trans ha
+      rw [pushφ_of_gt ha hapos.ne', pushφ_of_gt hb hbpos.ne']
+      have hdiff : 0 < ((1 - t) * b + 2 * t * ε - t * ε ^ 2 / b)
+          - ((1 - t) * a + 2 * t * ε - t * ε ^ 2 / a) := by
+        have hidentity : ((1 - t) * b + 2 * t * ε - t * ε ^ 2 / b)
+            - ((1 - t) * a + 2 * t * ε - t * ε ^ 2 / a)
+            = (b - a) * ((1 - t) + t * ε ^ 2 / (a * b)) := by
+          field_simp
+          ring
+        rw [hidentity]
+        have h2 : 0 < (1 - t) + t * ε ^ 2 / (a * b) := by
+          rcases eq_or_lt_of_le ht0 with rfl | htpos
+          · norm_num
+          · have hpos : 0 < t * ε ^ 2 / (a * b) := by positivity
+            linarith
+        exact mul_pos (sub_pos.mpr hab) h2
+      linarith
+
+lemma pushφ_nonneg {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 0 ≤ s) : 0 ≤ pushφ ε t s := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    exact hs
+  · have hspos : 0 < s := hε.trans hse
+    rw [pushφ_of_gt hse hspos.ne']
+    have hεs : ε ≤ s := le_of_lt hse
+    have h2 : t * ε ^ 2 / s ≤ t * ε := by
+      rw [div_le_iff₀ hspos]
+      have hfac : 0 ≤ t * ε * (s - ε) :=
+        mul_nonneg (mul_nonneg ht0 hε.le) (sub_nonneg.mpr hεs)
+      nlinarith
+    have h1 : 0 ≤ (1 - t) * s := mul_nonneg (by linarith) hs
+    nlinarith
+
+lemma pushφ_pos {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 0 < s) : 0 < pushφ ε t s := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    exact hs
+  · have hspos : 0 < s := hε.trans hse
+    rw [pushφ_of_gt hse hspos.ne']
+    by_cases ht : t = 0
+    · subst ht
+      simpa using hs
+    · have htpos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm ht)
+      have h1 : 0 ≤ (1 - t) * s := mul_nonneg (by linarith) hs.le
+      have h2 : t * ε ^ 2 / s < t * ε := by
+        rw [div_lt_iff₀ hspos]
+        have hfac : 0 < t * ε * (s - ε) :=
+          mul_pos (mul_pos htpos hε) (sub_pos.mpr hse)
+        nlinarith
+      have htε : 0 < t * ε := mul_pos htpos hε
+      nlinarith
+
+lemma pushφ_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushφ ε 1 s < 2 * ε := by
+  rcases le_or_gt s ε with hse | hse
+  · rw [pushφ_of_le hse]
+    linarith
+  · have hspos : 0 < s := hε.trans hse
+    have hrewrite : pushφ ε 1 s = 2 * ε - ε ^ 2 / s := by
+      rw [pushφ_of_gt hse hspos.ne']
+      ring
+    rw [hrewrite]
+    have hpos : 0 < ε ^ 2 / s := by positivity
+    linarith
+
+lemma continuous_pushφ {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushφ ε p.1 p.2) := by
+  have hnum : Continuous (fun p : ℝ × ℝ =>
+      (1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) := by fun_prop
+  have hdiv : ContinuousOn (fun p : ℝ × ℝ =>
+      ((1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) / p.2) {p | ε ≤ p.2} :=
+    hnum.continuousOn.div continuous_snd.continuousOn
+      (fun p hp => ne_of_gt (hε.trans_le hp))
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if p.2 ≤ ε then p.2 else
+        ((1 - p.1) * p.2 ^ 2 + 2 * p.1 * ε * p.2 - p.1 * ε ^ 2) / p.2) := by
+    refine continuous_if_le (f := fun p : ℝ × ℝ => p.2) (g := fun _ => ε)
+      continuous_snd continuous_const continuous_snd.continuousOn hdiv ?_
+    intro p hp
+    rw [hp]
+    field_simp
+    ring
+  simpa only [pushφ] using h
+
+/-- A continuous strictly monotone real function is an open map. -/
+lemma isOpenMap_of_strictMono {f : ℝ → ℝ} (hmono : StrictMono f) (hcont : Continuous f) :
+    IsOpenMap f := by
+  intro V hV
+  rw [isOpen_iff_forall_mem_open]
+  rintro y ⟨x, hxV, rfl⟩
+  obtain ⟨l, u, hmem, hsub⟩ :=
+    (mem_nhds_iff_exists_Ioo_subset).mp (hV.mem_nhds hxV)
+  obtain ⟨hlx, hxu⟩ := hmem
+  have hmonoOn : StrictMonoOn f (Set.Icc l u) := fun _ _ _ _ h => hmono h
+  have himg : f '' Set.Ioo l u = Set.Ioo (f l) (f u) :=
+    hcont.continuousOn.image_Ioo_of_strictMonoOn (le_of_lt (hlx.trans hxu)) hmonoOn
+  refine ⟨Set.Ioo (f l) (f u), ?_, isOpen_Ioo, ?_⟩
+  · rw [← himg]
+    exact image_mono hsub
+  · rw [← himg]
+    exact mem_image_of_mem f ⟨hlx, hxu⟩
+
+lemma isOpenEmbedding_pushφ {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushφ ε t) := by
+  have hcont : Continuous (pushφ ε t) := by
+    have h := continuous_pushφ hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushφ_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma modelDisc_first_ge {k : ℕ} {q : ℝ × EuclideanSpace ℝ (Fin k)} (hq : q ∈ modelDisc k) :
+    (7 / 8 : ℝ) ≤ q.1 := by
+  have h : (q.1 - 1) ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+    have h' := hq
+    simp only [modelDisc, mem_setOf_eq] at h'
+    nlinarith [sq_nonneg ‖q.2‖]
+  nlinarith [sq_nonneg (q.1 - 1 + 1 / 8), h]
+
+/-- **Lashof p. 309, the model push.**  An isotopy of `ℝ × ℝ^k`, through open embeddings,
+fixed on the collar `{p | p.1 ≤ 1/4}`, whose time-one image misses the model disc. -/
+theorem exists_halfspace_push (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 ≤ 1 / 4 → Φ t p = p) ∧
+      Disjoint (range (Φ 1)) (modelDisc k) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  refine ⟨fun t p => (pushφ (1 / 4) (t : ℝ) p.1, p.2), ?_, ?_, ?_, ?_, ?_⟩
+  · -- joint continuity
+    apply Continuous.prodMk
+    · have h0 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+      have h1 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          p.2.1) := continuous_fst.comp continuous_snd
+      have hpair : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          ((p.1 : ℝ), p.2.1)) := h0.prodMk h1
+      exact (continuous_pushφ hε).comp hpair
+    · exact continuous_snd.comp continuous_snd
+  · -- time zero is the identity
+    funext p
+    change (pushφ (1 / 4) (0 : ℝ) p.1, p.2) = p
+    rw [pushφ_zero hε.le]
+  · -- each time is an open embedding
+    intro t
+    exact IsOpenEmbedding.prodMap
+      (isOpenEmbedding_pushφ hε t.2.1 t.2.2) IsOpenEmbedding.id
+  · -- fixed on the collar
+    intro t p hp
+    change (pushφ (1 / 4) (t : ℝ) p.1, p.2) = p
+    rw [pushφ_of_le hp]
+  · -- the time-one image misses the disc
+    rw [Set.disjoint_left]
+    intro q hqmem hqdisc
+    obtain ⟨p, rfl⟩ := hqmem
+    have h1 : pushφ (1 / 4) (1 : ℝ) p.1 < 2 * (1 / 4) := pushφ_one_lt hε p.1
+    have h2 : (7 / 8 : ℝ) ≤ pushφ (1 / 4) (1 : ℝ) p.1 := by
+      have h := modelDisc_first_ge hqdisc
+      simpa using h
+    norm_num at h1 h2
+    linarith
+
+/-- The concrete axial compression with the exact hypotheses used by the conjugation:
+joint continuity, time-zero identity, slice open embeddings, the `< 1/4` fixed collar,
+preservation of the half-space, strict preservation of its interior, and time-one omission
+of the genuine disc. -/
+theorem exists_halfspace_push_strict (k : ℕ) :
+    ∃ Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+        (ℝ × EuclideanSpace ℝ (Fin k)),
+      Continuous (Function.uncurry Φ) ∧ Φ 0 = id ∧
+      (∀ t, IsOpenEmbedding (Φ t)) ∧
+      (∀ t p, p.1 < 1 / 4 → Φ t p = p) ∧
+      (∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1) ∧
+      (∀ t p, 0 < p.1 → 0 < (Φ t p).1) ∧
+      Disjoint (range (Φ 1)) (modelDisc k) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  refine ⟨fun t p => (pushφ (1 / 4) (t : ℝ) p.1, p.2), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · apply Continuous.prodMk
+    · have h0 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          (p.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+      have h1 : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          p.2.1) := continuous_fst.comp continuous_snd
+      have hpair : Continuous (fun p : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+          ((p.1 : ℝ), p.2.1)) := h0.prodMk h1
+      exact (continuous_pushφ hε).comp hpair
+    · exact continuous_snd.comp continuous_snd
+  · funext p
+    change (pushφ (1 / 4) (0 : ℝ) p.1, p.2) = p
+    rw [pushφ_zero hε.le]
+  · intro t
+    exact IsOpenEmbedding.prodMap
+      (isOpenEmbedding_pushφ hε t.2.1 t.2.2) IsOpenEmbedding.id
+  · intro t p hp
+    change (pushφ (1 / 4) (t : ℝ) p.1, p.2) = p
+    rw [pushφ_of_le hp.le]
+  · intro t p hp
+    exact pushφ_nonneg hε t.2.1 t.2.2 hp
+  · intro t p hp
+    exact pushφ_pos hε t.2.1 t.2.2 hp
+  · rw [Set.disjoint_left]
+    intro q hqmem hqdisc
+    obtain ⟨p, rfl⟩ := hqmem
+    have h1 : pushφ (1 / 4) (1 : ℝ) p.1 < 2 * (1 / 4) := pushφ_one_lt hε p.1
+    have h2 : (7 / 8 : ℝ) ≤ pushφ (1 / 4) (1 : ℝ) p.1 := by
+      have h := modelDisc_first_ge hqdisc
+      simpa using h
+    norm_num at h1 h2
+    linarith
+
+end ModelPush
+
+/-- **Compiled non-vacuous Euclidean instance of the p. 309 consumer.**
+In `ℝ × ℝ^k` (a genuine `(k+1)`-manifold), with one tube equal to the whole space and the
+genuine closed disc `modelDisc k`, the model push and the assembly produce an isotopy through
+open embeddings whose time-one image misses the disc.  This is a real omission, not an empty
+index or empty disc; the single-tube choice does not exercise the local-finiteness patching,
+which is the subject of `exists_simultaneous_isotopy`. -/
+theorem euclidean_omission_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (modelDisc k) := by
+  obtain ⟨Φ, hcont, hzero, hemb, _hfix, hmiss⟩ := exists_halfspace_push k
+  have hinst := exists_simultaneous_isotopy
+    (fun _ : Unit => (univ : Set (ℝ × EuclideanSpace ℝ (Fin k))))
+    (fun _ : Unit => modelDisc k)
+    (fun _ : Unit => Φ)
+    (fun _ => isClosed_univ)
+    (fun i j hij => absurd (Subsingleton.elim i j) hij)
+    (locallyFinite_of_finite _)
+    (fun _ => subset_univ _)
+    (fun _ => hcont)
+    (fun _ t => hemb t)
+    (fun _ => hzero)
+    (fun _ _ x hx => absurd (mem_univ x) hx)
+    (fun _ _ _ _ => mem_univ _)
+    (fun _ => hmiss)
+  simpa using hinst
+
+/-! ## A two-tube Euclidean instance
+
+Two disjoint closed half-space tubes in `ℝ × ℝ^k`, one pointing left and one pointing
+right, each with its own compression push and its own prescribed disc.  This exercises
+`exists_isOpen_meets_at_most_one` and the simultaneous patching with two nontrivial
+per-tube isotopies. -/
+
+section TwoTube
+
+/-- Compression of the left tube `{s ≤ 0}`, pushing towards `-∞`. -/
+noncomputable def pushLeft (ε t s : ℝ) : ℝ :=
+  if s ≤ 0 then -pushφ ε t (-s) else s
+
+/-- Compression of the right tube `{1 ≤ s}`, pushing towards `+∞`. -/
+noncomputable def pushRight (ε t s : ℝ) : ℝ :=
+  if 1 ≤ s then 1 + pushφ ε t (s - 1) else s
+
+lemma pushLeft_zero {ε t : ℝ} (hε : 0 ≤ ε) : pushLeft ε t 0 = 0 := by
+  simp only [pushLeft, if_pos le_rfl, neg_zero]
+  rw [pushφ_of_le hε, neg_zero]
+
+lemma pushLeft_of_pos {ε t s : ℝ} (hs : 0 < s) : pushLeft ε t s = s := by
+  simp only [pushLeft, if_neg (not_le.mpr hs)]
+
+lemma pushLeft_of_neg {ε t s : ℝ} (hs : s < 0) :
+    pushLeft ε t s = -pushφ ε t (-s) := by
+  simp only [pushLeft, if_pos (le_of_lt hs)]
+
+lemma pushRight_one {ε t : ℝ} (hε : 0 ≤ ε) : pushRight ε t 1 = 1 := by
+  simp only [pushRight, if_pos le_rfl, sub_self]
+  rw [pushφ_of_le hε]
+  ring
+
+lemma pushRight_of_lt_one {ε t s : ℝ} (hs : s < 1) : pushRight ε t s = s := by
+  simp only [pushRight, if_neg (not_le.mpr hs)]
+
+lemma pushRight_of_gt_one {ε t s : ℝ} (hs : 1 < s) :
+    pushRight ε t s = 1 + pushφ ε t (s - 1) := by
+  simp only [pushRight, if_pos (le_of_lt hs)]
+
+lemma continuous_pushLeft {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushLeft ε p.1 p.2) := by
+  have hbranch : Continuous (fun p : ℝ × ℝ => -pushφ ε p.1 (-p.2)) := by
+    have h : Continuous (fun p : ℝ × ℝ => pushφ ε p.1 (-p.2)) :=
+      (continuous_pushφ hε).comp (continuous_fst.prodMk continuous_snd.neg)
+    exact h.neg
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if p.2 ≤ 0 then -pushφ ε p.1 (-p.2) else p.2) := by
+    refine continuous_if_le (f := fun p : ℝ × ℝ => p.2) (g := fun _ => (0 : ℝ))
+      continuous_snd continuous_const ?_ continuous_snd.continuousOn ?_
+    · exact hbranch.continuousOn
+    · intro p hp
+      rw [hp, neg_zero, pushφ_of_le hε.le, neg_zero]
+  simpa only [pushLeft] using h
+
+lemma continuous_pushRight {ε : ℝ} (hε : 0 < ε) :
+    Continuous (fun p : ℝ × ℝ => pushRight ε p.1 p.2) := by
+  have hbranch : Continuous (fun p : ℝ × ℝ => 1 + pushφ ε p.1 (p.2 - 1)) := by
+    have h : Continuous (fun p : ℝ × ℝ => pushφ ε p.1 (p.2 - 1)) :=
+      (continuous_pushφ hε).comp (continuous_fst.prodMk (continuous_snd.sub continuous_const))
+    exact continuous_const.add h
+  have h : Continuous (fun p : ℝ × ℝ =>
+      if 1 ≤ p.2 then 1 + pushφ ε p.1 (p.2 - 1) else p.2) := by
+    refine continuous_if_le (f := fun _ : ℝ × ℝ => (1 : ℝ)) (g := fun p : ℝ × ℝ => p.2)
+      continuous_const continuous_snd hbranch.continuousOn continuous_snd.continuousOn ?_
+    intro p hp
+    rw [hp]
+    simp [pushφ_of_le hε.le]
+  simpa only [pushRight] using h
+
+lemma pushLeft_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushLeft ε t) := by
+  intro a b hab
+  rcases le_or_gt b 0 with hb | hb
+  · rcases lt_or_eq_of_le hb with hb' | rfl
+    · have ha : a < 0 := hab.trans hb'
+      rw [pushLeft_of_neg ha, pushLeft_of_neg hb']
+      have hmono : pushφ ε t (-b) < pushφ ε t (-a) :=
+        pushφ_strictMono hε ht0 ht1 (by linarith)
+      linarith
+    · have ha : a < 0 := hab
+      rw [pushLeft_of_neg ha, pushLeft_zero hε.le]
+      have h0 : pushφ ε t 0 = 0 := pushφ_of_le hε.le
+      have hmono : pushφ ε t 0 < pushφ ε t (-a) :=
+        pushφ_strictMono hε ht0 ht1 (by linarith)
+      rw [h0] at hmono
+      linarith
+  · rcases le_or_gt a 0 with ha | ha
+    · rcases lt_or_eq_of_le ha with ha' | rfl
+      · rw [pushLeft_of_neg ha', pushLeft_of_pos hb]
+        have hnonneg : 0 ≤ pushφ ε t (-a) :=
+          pushφ_nonneg hε ht0 ht1 (by linarith)
+        have hle : -pushφ ε t (-a) ≤ 0 := by linarith
+        exact lt_of_le_of_lt hle hb
+      · rw [pushLeft_zero hε.le, pushLeft_of_pos hb]
+        exact hb
+    · rw [pushLeft_of_pos ha, pushLeft_of_pos hb]
+      exact hab
+
+lemma pushRight_strictMono {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    StrictMono (pushRight ε t) := by
+  intro a b hab
+  rcases le_or_gt b 1 with hb | hb
+  · rcases lt_or_eq_of_le hb with hb' | rfl
+    · have ha : a < 1 := hab.trans hb'
+      rw [pushRight_of_lt_one ha, pushRight_of_lt_one hb']
+      exact hab
+    · have ha : a < 1 := hab
+      rw [pushRight_of_lt_one ha, pushRight_one hε.le]
+      exact ha
+  · rcases le_or_gt a 1 with ha | ha
+    · rcases lt_or_eq_of_le ha with ha' | rfl
+      · rw [pushRight_of_lt_one ha', pushRight_of_gt_one hb]
+        have hnonneg : 0 ≤ pushφ ε t (b - 1) :=
+          pushφ_nonneg hε ht0 ht1 (by linarith)
+        linarith
+      · rw [pushRight_one hε.le, pushRight_of_gt_one hb]
+        have hmono := pushφ_strictMono hε ht0 ht1 (show (0:ℝ) < b - 1 by linarith)
+        have h0 : pushφ ε t 0 = 0 := pushφ_of_le hε.le
+        have hpos : 0 < pushφ ε t (b - 1) := by
+          simpa [h0] using hmono
+        linarith
+    · rw [pushRight_of_gt_one ha, pushRight_of_gt_one hb]
+      have := pushφ_strictMono hε ht0 ht1 (show a - 1 < b - 1 by linarith)
+      linarith
+
+lemma isOpenEmbedding_pushLeft {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushLeft ε t) := by
+  have hcont : Continuous (pushLeft ε t) := by
+    have h := continuous_pushLeft hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushLeft_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma isOpenEmbedding_pushRight {ε t : ℝ} (hε : 0 < ε) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    IsOpenEmbedding (pushRight ε t) := by
+  have hcont : Continuous (pushRight ε t) := by
+    have h := continuous_pushRight hε
+    exact h.comp (continuous_const.prodMk continuous_id)
+  have hmono := pushRight_strictMono hε ht0 ht1
+  exact IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hmono.injective
+    (isOpenMap_of_strictMono hmono hcont)
+
+lemma pushLeft_zero_time {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushLeft ε 0 s = s := by
+  rcases le_or_gt s 0 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushLeft_of_neg hs', pushφ_zero hε, neg_neg]
+    · rw [pushLeft_zero hε]
+  · exact pushLeft_of_pos hs
+
+lemma pushRight_zero_time {ε : ℝ} (hε : 0 ≤ ε) (s : ℝ) : pushRight ε 0 s = s := by
+  rcases le_or_gt s 1 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushRight_of_lt_one hs']
+    · rw [pushRight_one hε]
+  · rw [pushRight_of_gt_one hs, pushφ_zero hε]
+    ring
+
+lemma pushLeft_fixed {ε : ℝ} (hε : 0 < ε) (t : ℝ) {s : ℝ} (hs : -ε ≤ s) :
+    pushLeft ε t s = s := by
+  rcases le_or_gt s 0 with h | h
+  · rcases lt_or_eq_of_le h with h' | rfl
+    · rw [pushLeft_of_neg h', pushφ_of_le (by linarith)]
+      ring
+    · rw [pushLeft_zero hε.le]
+  · exact pushLeft_of_pos h
+
+lemma pushRight_fixed {ε : ℝ} (hε : 0 < ε) (t : ℝ) {s : ℝ} (hs : s ≤ 1 + ε) :
+    pushRight ε t s = s := by
+  rcases le_or_gt s 1 with h | h
+  · rcases lt_or_eq_of_le h with h' | rfl
+    · rw [pushRight_of_lt_one h']
+    · rw [pushRight_one hε.le]
+  · rw [pushRight_of_gt_one h, pushφ_of_le (by linarith)]
+    ring
+
+lemma pushLeft_map {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : s ≤ 0) : pushLeft ε t s ≤ 0 := by
+  rcases lt_or_eq_of_le hs with h' | rfl
+  · rw [pushLeft_of_neg h']
+    exact neg_nonpos.mpr (pushφ_nonneg hε ht0 ht1 (by linarith))
+  · rw [pushLeft_zero hε.le]
+
+lemma pushRight_map {ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+    {s : ℝ} (hs : 1 ≤ s) : 1 ≤ pushRight ε t s := by
+  rcases lt_or_eq_of_le hs with h' | rfl
+  · rw [pushRight_of_gt_one h']
+    have := pushφ_nonneg hε ht0 ht1 (show (0:ℝ) ≤ s - 1 by linarith)
+    linarith
+  · rw [pushRight_one hε.le]
+
+lemma pushLeft_one_gt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : -2 * ε < pushLeft ε 1 s := by
+  rcases le_or_gt s 0 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushLeft_of_neg hs']
+      have := pushφ_one_lt (ε := ε) hε (-s)
+      linarith
+    · rw [pushLeft_zero hε.le]
+      linarith
+  · rw [pushLeft_of_pos hs]
+    linarith
+
+lemma pushRight_one_lt {ε : ℝ} (hε : 0 < ε) (s : ℝ) : pushRight ε 1 s < 1 + 2 * ε := by
+  rcases le_or_gt s 1 with hs | hs
+  · rcases lt_or_eq_of_le hs with hs' | rfl
+    · rw [pushRight_of_lt_one hs']
+      linarith
+    · rw [pushRight_one hε.le]
+      linarith
+  · rw [pushRight_of_gt_one hs]
+    have := pushφ_one_lt (ε := ε) hε (s - 1)
+    linarith
+
+end TwoTube
+
+/-! ## Two-tube assembly
+
+Top-level pattern-matching data for the two-tube instance, so that the `Bool` cases reduce
+definitionally (a `let`-bound `Bool.rec` does not). -/
+
+def Ttwo (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => {p | 1 ≤ p.1}
+  | true => {p | p.1 ≤ 0}
+
+def Dtwo (k : ℕ) : Bool → Set (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  | true => {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+
+noncomputable def Ftwo (k : ℕ) :
+    Bool → unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) →
+      (ℝ × EuclideanSpace ℝ (Fin k))
+  | false => fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushRight (1 / 4) (t : ℝ) p.1, p.2)
+  | true => fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushLeft (1 / 4) (t : ℝ) p.1, p.2)
+
+@[simp] lemma Ttwo_false (k : ℕ) : Ttwo k false = {p | 1 ≤ p.1} := rfl
+@[simp] lemma Ttwo_true (k : ℕ) : Ttwo k true = {p | p.1 ≤ 0} := rfl
+@[simp] lemma Dtwo_false (k : ℕ) :
+    Dtwo k false = {p | (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+@[simp] lemma Dtwo_true (k : ℕ) :
+    Dtwo k true = {p | (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := rfl
+lemma Ftwo_false (k : ℕ) :
+    Ftwo k false = fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushRight (1 / 4) (t : ℝ) p.1, p.2) := rfl
+lemma Ftwo_true (k : ℕ) :
+    Ftwo k true = fun (t : unitInterval) (p : ℝ × EuclideanSpace ℝ (Fin k)) =>
+      (pushLeft (1 / 4) (t : ℝ) p.1, p.2) := rfl
+
+theorem exists_two_tube_euclidean_omission (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        ({p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} ∪
+         {p : ℝ × EuclideanSpace ℝ (Fin k) |
+            (p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}) := by
+  have hε : (0 : ℝ) < 1 / 4 := by norm_num
+  obtain ⟨Ψ, h0, hemb, hmiss⟩ := exists_simultaneous_isotopy (Ttwo k) (Dtwo k) (Ftwo k)
+    (by
+      intro b
+      cases b
+      · rw [Ttwo_false]; exact isClosed_Ici.preimage continuous_fst
+      · rw [Ttwo_true]; exact isClosed_Iic.preimage continuous_fst)
+    (by
+      intro b1 b2 hne
+      cases b1 <;> cases b2
+      · exact absurd rfl hne
+      · rw [Ttwo_false, Ttwo_true, Set.disjoint_left]
+        intro p hp1 hp2
+        simp only [Set.mem_setOf_eq] at hp1 hp2
+        linarith
+      · rw [Ttwo_true, Ttwo_false, Set.disjoint_left]
+        intro p hp1 hp2
+        simp only [Set.mem_setOf_eq] at hp1 hp2
+        linarith
+      · exact absurd rfl hne)
+    (locallyFinite_of_finite _)
+    (by
+      intro b
+      cases b
+      · rw [Dtwo_false, Ttwo_false]
+        intro p hp
+        simp only [Set.mem_setOf_eq] at hp ⊢
+        nlinarith [sq_nonneg ‖p.2‖]
+      · rw [Dtwo_true, Ttwo_true]
+        intro p hp
+        simp only [Set.mem_setOf_eq] at hp ⊢
+        nlinarith [sq_nonneg ‖p.2‖])
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false]
+        change Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+            (pushRight (1 / 4) (q.1 : ℝ) q.2.1, q.2.2))
+        apply Continuous.prodMk
+        · have h0 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              (q.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+          have h1 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              q.2.1) := continuous_fst.comp continuous_snd
+          exact (continuous_pushRight hε).comp (h0.prodMk h1)
+        · exact continuous_snd.comp continuous_snd
+      · rw [Ftwo_true]
+        change Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+            (pushLeft (1 / 4) (q.1 : ℝ) q.2.1, q.2.2))
+        apply Continuous.prodMk
+        · have h0 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              (q.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
+          have h1 : Continuous (fun q : unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)) =>
+              q.2.1) := continuous_fst.comp continuous_snd
+          exact (continuous_pushLeft hε).comp (h0.prodMk h1)
+        · exact continuous_snd.comp continuous_snd)
+    (by
+      intro b t
+      cases b
+      · rw [Ftwo_false]
+        exact IsOpenEmbedding.prodMap
+          (isOpenEmbedding_pushRight hε t.property.left t.property.right) IsOpenEmbedding.id
+      · rw [Ftwo_true]
+        exact IsOpenEmbedding.prodMap
+          (isOpenEmbedding_pushLeft hε t.property.left t.property.right) IsOpenEmbedding.id)
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false]
+        funext p
+        change (pushRight (1 / 4) (0 : ℝ) p.1, p.2) = p
+        rw [pushRight_zero_time hε.le]
+      · rw [Ftwo_true]
+        funext p
+        change (pushLeft (1 / 4) (0 : ℝ) p.1, p.2) = p
+        rw [pushLeft_zero_time hε.le])
+    (by
+      intro b t p hp
+      cases b
+      · rw [Ttwo_false] at hp
+        rw [Ftwo_false]
+        simp only [Set.mem_setOf_eq] at hp
+        change (pushRight (1 / 4) (t : ℝ) p.1, p.2) = p
+        rw [pushRight_of_lt_one (by linarith)]
+      · rw [Ttwo_true] at hp
+        rw [Ftwo_true]
+        simp only [Set.mem_setOf_eq] at hp
+        change (pushLeft (1 / 4) (t : ℝ) p.1, p.2) = p
+        rw [pushLeft_of_pos (by linarith)])
+    (by
+      intro b t p hp
+      cases b
+      · rw [Ttwo_false] at hp
+        rw [Ftwo_false]
+        simp only [Set.mem_setOf_eq] at hp
+        change 1 ≤ pushRight (1 / 4) (t : ℝ) p.1
+        exact pushRight_map hε t.property.left t.property.right hp
+      · rw [Ttwo_true] at hp
+        rw [Ftwo_true]
+        simp only [Set.mem_setOf_eq] at hp
+        change pushLeft (1 / 4) (t : ℝ) p.1 ≤ 0
+        exact pushLeft_map hε t.property.left t.property.right hp)
+    (by
+      intro b
+      cases b
+      · rw [Ftwo_false, Dtwo_false, Set.disjoint_left]
+        rintro q ⟨p, rfl⟩ hq
+        simp only [Set.mem_setOf_eq] at hq
+        have h1 : pushRight (1 / 4) 1 p.1 < 1 + 2 * (1 / 4 : ℝ) := pushRight_one_lt hε p.1
+        norm_num at h1
+        have h2 : (1 / 4 : ℝ) < (pushRight (1 / 4) 1 p.1 - 2) ^ 2 := by
+          have hlt : pushRight (1 / 4) 1 p.1 - 2 < -(1 / 2) := by linarith
+          nlinarith [sq_nonneg (pushRight (1 / 4) 1 p.1 - 2 + 1 / 2)]
+        have hq' : (pushRight (1 / 4) (1 : ℝ) p.1 - 2) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+          simpa using hq
+        nlinarith [h2, hq', sq_nonneg ‖p.2‖]
+      · rw [Ftwo_true, Dtwo_true, Set.disjoint_left]
+        rintro q ⟨p, rfl⟩ hq
+        simp only [Set.mem_setOf_eq] at hq
+        have h1 : -2 * (1 / 4 : ℝ) < pushLeft (1 / 4) 1 p.1 := pushLeft_one_gt hε p.1
+        norm_num at h1
+        have h2 : (1 / 4 : ℝ) < (pushLeft (1 / 4) 1 p.1 + 1) ^ 2 := by
+          have hlt : (1 / 2 : ℝ) < pushLeft (1 / 4) 1 p.1 + 1 := by linarith
+          nlinarith [sq_nonneg (pushLeft (1 / 4) 1 p.1 + 1 - 1 / 2)]
+        have hq' : (pushLeft (1 / 4) (1 : ℝ) p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2 := by
+          simpa using hq
+        nlinarith [h2, hq', sq_nonneg ‖p.2‖])
+  have hunion : (⋃ b : Bool, Dtwo k b) = Dtwo k true ∪ Dtwo k false := by
+    ext p
+    simp only [Set.mem_iUnion, Set.mem_union]
+    constructor
+    · rintro ⟨b, hb⟩
+      cases b
+      · exact Or.inr hb
+      · exact Or.inl hb
+    · rintro (h | h)
+      · exact ⟨true, h⟩
+      · exact ⟨false, h⟩
+  rw [hunion, Dtwo_true, Dtwo_false] at hmiss
+  exact ⟨Ψ, h0, hemb, hmiss⟩
+
+/-! ## Pasting a tube push to the identity
+
+The topological core of the conjugation (TARGET §2.3): a continuous map on a closed tube
+which fixes the tube's frontier pointwise can be pasted to the identity outside the tube. -/
+
+section Pasting
+
+/-- If `g` is continuous on a closed set `T` and fixes `frontier T` pointwise, then the map
+which equals `g` on `T` and the identity outside `T` is continuous. -/
+theorem continuous_of_closed_pasting
+    {X : Type*} [TopologicalSpace X]
+    {T : Set X} (hT : IsClosed T)
+    (g : T → X) (hg : Continuous g)
+    (hfix : ∀ x : T, (x : X) ∈ frontier T → g x = (x : X))
+    (f : X → X)
+    (hfT : ∀ (x : X) (hx : x ∈ T), f x = g ⟨x, hx⟩)
+    (hfout : ∀ x : X, x ∉ T → f x = x) :
+    Continuous f := by
+  rw [← continuousOn_univ]
+  have h1 : ContinuousOn f T := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hgf : T.domRestrict f = g := by
+      funext x
+      exact hfT (x : X) x.2
+    rw [hgf]
+    exact hg
+  have h2 : ContinuousOn f ((interior T)ᶜ) := by
+    have hid : ContinuousOn (fun x : X => x) ((interior T)ᶜ) := continuous_id.continuousOn
+    refine ContinuousOn.congr (f := fun x : X => x) hid ?_
+    intro x hx
+    by_cases hxT : x ∈ T
+    · have hxfront : x ∈ frontier T := by
+        change x ∈ closure T \ interior T
+        rw [hT.closure_eq]
+        exact ⟨hxT, hx⟩
+      simpa using (hfT x hxT).trans (hfix ⟨x, hxT⟩ hxfront)
+    · exact hfout x hxT
+  have h2c : IsClosed ((interior T)ᶜ) := isOpen_interior.isClosed_compl
+  have hunion : ContinuousOn f (T ∪ (interior T)ᶜ) :=
+    h1.union_of_isClosed h2 hT h2c
+  have hcover : T ∪ (interior T)ᶜ = (univ : Set X) := by
+    ext x
+    simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_univ, iff_true]
+    by_cases h : x ∈ interior T
+    · exact Or.inl (interior_subset h)
+    · exact Or.inr h
+  rw [hcover] at hunion
+  exact hunion
+
+end Pasting
+
+end LashofTubeAssembly
+
+namespace LashofTubeAssembly
+
+/-! ## Conjugation of the model push to a tube
+
+Given a tube `T` with a homeomorphism `e : T ≃ₜ H` to the half-space model, the model push
+is conjugated to a self-map of the ambient space which is the identity outside `T`.  This
+section defines that map and proves the pointwise properties. -/
+
+section Conjugation
+
+/-- The closed half-space model `H^k = {p : ℝ × ℝ^k | 0 ≤ p.1}`. -/
+def HalfSpace (k : ℕ) : Set (ℝ × EuclideanSpace ℝ (Fin k)) := {p | 0 ≤ p.1}
+
+/-- The conjugated tube push: inside `T` apply the model push through `e`, outside `T` stay
+put. -/
+noncomputable def tubePush
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) (x : M) : M := by
+  classical
+  exact if hx : x ∈ T then
+    ((e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : T) : M)
+  else x
+
+lemma tubePush_of_mem
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∈ T) :
+    tubePush e Φ hΦmap t x =
+      ((e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : T) : M) := by
+  simp only [tubePush, dif_pos hx]
+
+lemma tubePush_of_not_mem
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∉ T) :
+    tubePush e Φ hΦmap t x = x := by
+  simp only [tubePush, dif_neg hx]
+
+lemma tubePush_mapsTo
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) :
+    MapsTo (tubePush e Φ hΦmap t) T T := by
+  intro x hx
+  rw [tubePush_of_mem e Φ hΦmap t hx]
+  exact (e.symm ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩).2
+
+lemma tubePush_zero
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦ0 : Φ 0 = id) :
+    tubePush e Φ hΦmap 0 = id := by
+  funext x
+  by_cases hx : x ∈ T
+  · rw [tubePush_of_mem e Φ hΦmap 0 hx]
+    have hpt : (⟨Φ 0 (e ⟨x, hx⟩), hΦmap 0 (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩ : ↥(HalfSpace k))
+        = e ⟨x, hx⟩ := by
+      apply Subtype.ext
+      exact congrFun hΦ0 (e ⟨x, hx⟩)
+    rw [hpt, e.symm_apply_apply]
+    rfl
+  · rw [tubePush_of_not_mem e Φ hΦmap 0 hx]
+    rfl
+
+lemma tubePush_disc
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T D : Set M} (hD : D ⊆ T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    Disjoint (range (tubePush e Φ hΦmap 1)) D := by
+  rw [Set.disjoint_left]
+  rintro y ⟨x, rfl⟩ hyD
+  by_cases hx : x ∈ T
+  · let P : ↥(HalfSpace k) :=
+      ⟨Φ 1 (e ⟨x, hx⟩), hΦmap 1 (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩
+    have hval : tubePush e Φ hΦmap 1 x = ((e.symm P : T) : M) := by
+      rw [tubePush_of_mem e Φ hΦmap 1 hx]
+    have hyT : tubePush e Φ hΦmap 1 x ∈ T := tubePush_mapsTo e Φ hΦmap 1 hx
+    have hyT' : ((e.symm P : T) : M) ∈ T := (e.symm P).2
+    have hmemD : (⟨tubePush e Φ hΦmap 1 x, hyT⟩ : T) ∈ Subtype.val ⁻¹' D := hyD
+    have hmodel : ((e ⟨tubePush e Φ hΦmap 1 x, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) ∈ modelDisc k := by
+      rw [← hdisc]
+      exact ⟨e ⟨tubePush e Φ hΦmap 1 x, hyT⟩,
+        ⟨⟨tubePush e Φ hΦmap 1 x, hyT⟩, hmemD, rfl⟩, rfl⟩
+    have heq : ((e ⟨tubePush e Φ hΦmap 1 x, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)) = Φ 1 (e ⟨x, hx⟩) := by
+      have hsub : (⟨tubePush e Φ hΦmap 1 x, hyT⟩ : T) =
+          ⟨((e.symm P : T) : M), hyT'⟩ := Subtype.ext hval
+      rw [hsub]
+      have hsub2 : (⟨((e.symm P : T) : M), hyT'⟩ : T) = e.symm P := Subtype.ext rfl
+      rw [hsub2]
+      exact congrArg Subtype.val (e.apply_symm_apply P)
+    rw [heq] at hmodel
+    exact (Set.disjoint_left.mp hΦdisc) ⟨e ⟨x, hx⟩, rfl⟩ hmodel
+  · rw [tubePush_of_not_mem e Φ hΦmap 1 hx] at hyD
+    exact hx (hD hyD)
+
+lemma tubePush_e_val
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (t : unitInterval) {x : M} (hx : x ∈ T) :
+    ((e ⟨tubePush e Φ hΦmap t x, tubePush_mapsTo e Φ hΦmap t hx⟩ : ↥(HalfSpace k)) :
+      ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨x, hx⟩) := by
+  let P : ↥(HalfSpace k) :=
+    ⟨Φ t (e ⟨x, hx⟩), hΦmap t (e ⟨x, hx⟩) (e ⟨x, hx⟩).2⟩
+  have hval : tubePush e Φ hΦmap t x = ((e.symm P : T) : M) := by
+    rw [tubePush_of_mem e Φ hΦmap t hx]
+  have hyT : tubePush e Φ hΦmap t x ∈ T := tubePush_mapsTo e Φ hΦmap t hx
+  have hsub : (⟨tubePush e Φ hΦmap t x, hyT⟩ : T) =
+      ⟨((e.symm P : T) : M), (e.symm P).2⟩ := Subtype.ext hval
+  rw [hsub]
+  have hsub2 : (⟨((e.symm P : T) : M), (e.symm P).2⟩ : T) = e.symm P := Subtype.ext rfl
+  rw [hsub2]
+  exact congrArg Subtype.val (e.apply_symm_apply P)
+
+lemma tubePush_injective
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦinj : ∀ t, Function.Injective (Φ t))
+    (t : unitInterval) :
+    Function.Injective (tubePush e Φ hΦmap t) := by
+  intro x y hxy
+  by_cases hx : x ∈ T
+  · by_cases hy : y ∈ T
+    · have hpx : tubePush e Φ hΦmap t x ∈ T := tubePush_mapsTo e Φ hΦmap t hx
+      have hpy : tubePush e Φ hΦmap t y ∈ T := tubePush_mapsTo e Φ hΦmap t hy
+      have hvalx : ((e ⟨tubePush e Φ hΦmap t x, hpx⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨x, hx⟩) :=
+        tubePush_e_val e Φ hΦmap t hx
+      have hvaly : ((e ⟨tubePush e Φ hΦmap t y, hpy⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)) = Φ t (e ⟨y, hy⟩) :=
+        tubePush_e_val e Φ hΦmap t hy
+      have hsub : (⟨tubePush e Φ hΦmap t x, hpx⟩ : T) =
+          ⟨tubePush e Φ hΦmap t y, hpy⟩ := Subtype.ext hxy
+      have hPeq : Φ t (e ⟨x, hx⟩) = Φ t (e ⟨y, hy⟩) := by
+        rw [← hvalx, ← hvaly, hsub]
+      have heq : e ⟨x, hx⟩ = e ⟨y, hy⟩ := Subtype.ext (hΦinj t hPeq)
+      exact congrArg Subtype.val (e.injective heq)
+    · rw [tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+      exfalso
+      exact hy (hxy ▸ tubePush_mapsTo e Φ hΦmap t hx)
+  · by_cases hy : y ∈ T
+    · rw [tubePush_of_not_mem e Φ hΦmap t hx] at hxy
+      exfalso
+      exact hx (hxy.symm ▸ tubePush_mapsTo e Φ hΦmap t hy)
+    · rw [tubePush_of_not_mem e Φ hΦmap t hx,
+          tubePush_of_not_mem e Φ hΦmap t hy] at hxy
+      exact hxy
+
+lemma tubePush_continuous
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4) :
+    Continuous (Function.uncurry (tubePush e Φ hΦmap)) := by
+  classical
+  let F : unitInterval × M → M := Function.uncurry (tubePush e Φ hΦmap)
+  have h1 : ContinuousOn F {q : unitInterval × M | q.2 ∈ T} := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    change Continuous (fun q : {q : unitInterval × M // q.2 ∈ T} => F q.1)
+    have hL : Continuous (fun q : {q : unitInterval × M // q.2 ∈ T} =>
+        (q.1.1, (⟨q.1.2, q.2⟩ : T))) := by
+      apply Continuous.prodMk
+      · exact continuous_fst.comp continuous_subtype_val
+      · exact (continuous_snd.comp continuous_subtype_val).subtype_mk (fun q => q.2)
+    have hK : Continuous (fun p : unitInterval × T =>
+        ((e.symm ⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩ : T) : M)) := by
+      have h1' : Continuous (fun p : unitInterval × T =>
+          (p.1, ((e p.2 : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)))) :=
+        continuous_fst.prodMk
+          ((continuous_subtype_val.comp e.continuous).comp continuous_snd)
+      have h2' : Continuous (fun p : unitInterval × T => Φ p.1 (e p.2)) :=
+        hΦcont.comp h1'
+      have h3' : Continuous (fun p : unitInterval × T =>
+          (⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩ : ↥(HalfSpace k))) :=
+        h2'.subtype_mk _
+      have h4' : Continuous (fun p : unitInterval × T =>
+          e.symm ⟨Φ p.1 (e p.2), hΦmap p.1 (e p.2) (e p.2).2⟩) :=
+        e.symm.continuous.comp h3'
+      exact continuous_subtype_val.comp h4'
+    have hfun : (fun q : {q : unitInterval × M // q.2 ∈ T} => F q.1) =
+        (fun q : {q : unitInterval × M // q.2 ∈ T} =>
+          ((e.symm ⟨Φ q.1.1 (e ⟨q.1.2, q.2⟩),
+            hΦmap q.1.1 (e ⟨q.1.2, q.2⟩) (e ⟨q.1.2, q.2⟩).2⟩ : T) : M)) := by
+      funext q
+      rw [show F q.1 = tubePush e Φ hΦmap q.1.1 q.1.2 from rfl,
+        tubePush_of_mem e Φ hΦmap q.1.1 q.2]
+    rw [hfun]
+    exact hK.comp hL
+  have h2 : ContinuousOn F {q : unitInterval × M | q.2 ∉ interior T} := by
+    have hid : ContinuousOn (fun q : unitInterval × M => q.2)
+        {q : unitInterval × M | q.2 ∉ interior T} := continuous_snd.continuousOn
+    refine ContinuousOn.congr hid ?_
+    intro q hq
+    show F q = q.2
+    rw [show F q = tubePush e Φ hΦmap q.1 q.2 from rfl]
+    by_cases hqT : q.2 ∈ T
+    · have hfront : q.2 ∈ frontier T := by
+        change q.2 ∈ closure T \ interior T
+        rw [hT.closure_eq]
+        exact ⟨hqT, hq⟩
+      have hmem : ((e ⟨q.2, hqT⟩ : ↥(HalfSpace k)) :
+          ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4 :=
+        hfixfront ⟨q.2, hqT⟩ hfront
+      have hfix := hΦfix q.1 (e ⟨q.2, hqT⟩) hmem
+      rw [tubePush_of_mem e Φ hΦmap q.1 hqT]
+      have hP : (⟨Φ q.1 (e ⟨q.2, hqT⟩),
+          hΦmap q.1 (e ⟨q.2, hqT⟩) (e ⟨q.2, hqT⟩).2⟩ : ↥(HalfSpace k)) = e ⟨q.2, hqT⟩ :=
+        Subtype.ext hfix
+      rw [hP, e.symm_apply_apply]
+    · rw [tubePush_of_not_mem e Φ hΦmap q.1 hqT]
+  have hclosed1 : IsClosed {q : unitInterval × M | q.2 ∈ T} :=
+    hT.preimage continuous_snd
+  have hclosed2 : IsClosed {q : unitInterval × M | q.2 ∉ interior T} :=
+    isOpen_interior.isClosed_compl.preimage continuous_snd
+  have hunion : ContinuousOn F
+      ({q : unitInterval × M | q.2 ∈ T} ∪ {q : unitInterval × M | q.2 ∉ interior T}) :=
+    h1.union_of_isClosed h2 hclosed1 hclosed2
+  have hcover : ({q : unitInterval × M | q.2 ∈ T} ∪
+      {q : unitInterval × M | q.2 ∉ interior T}) = univ := by
+    ext q
+    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    by_cases h : q.2 ∈ interior T
+    · exact Or.inl (interior_subset h)
+    · exact Or.inr h
+  rw [hcover] at hunion
+  exact continuousOn_univ.mp hunion
+
+/-- Interior/boundary matching for the tube homeomorphism: a point of the tube is in the
+ambient interior exactly when its image in the half-space has positive first coordinate. -/
+def InteriorMatching
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {T : Set M}
+    (e : T ≃ₜ ↥(HalfSpace k)) : Prop :=
+  ∀ y : T, (y : M) ∈ interior T ↔ ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 > 0
+
+lemma tubePush_mapsTo_interior
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    MapsTo (tubePush e Φ hΦmap t) (interior T) (interior T) := by
+  intro x hx
+  have hxT : x ∈ T := interior_subset hx
+  rw [tubePush_of_mem e Φ hΦmap t hxT]
+  let P : ↥(HalfSpace k) :=
+    ⟨Φ t (e ⟨x, hxT⟩), hΦmap t (e ⟨x, hxT⟩) (e ⟨x, hxT⟩).2⟩
+  apply (hint (e.symm P)).mpr
+  have hP : (e (e.symm P) : ↥(HalfSpace k)) = P := e.apply_symm_apply P
+  rw [hP]
+  exact hΦint t (e ⟨x, hxT⟩) ((hint ⟨x, hxT⟩).mp hx)
+
+lemma tubePush_eventuallyEq_id_of_frontier
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
+    (t : unitInterval) {x : M} (hx : x ∈ frontier T) :
+    ∀ᶠ y in 𝓝 x, tubePush e Φ hΦmap t y = y := by
+  have hxT : x ∈ T := by
+    have h := hx
+    change x ∈ closure T \ interior T at h
+    rw [hT.closure_eq] at h
+    exact h.1
+  have hA : IsOpen {p : ↥(HalfSpace k) |
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)} := by
+    have hcont : Continuous (fun p : ↥(HalfSpace k) =>
+        ((p : ℝ × EuclideanSpace ℝ (Fin k)).1)) :=
+      continuous_fst.comp continuous_subtype_val
+    exact isOpen_lt hcont continuous_const
+  have hS : IsOpen (e ⁻¹' {p : ↥(HalfSpace k) |
+      ((p : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)} : Set T) := hA.preimage e.continuous
+  obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hS
+  have hxW : x ∈ W := by
+    have h1 : (⟨x, hxT⟩ : T) ∈ Subtype.val ⁻¹' W := by
+      rw [hWU]
+      exact hfixfront ⟨x, hxT⟩ hx
+    exact h1
+  refine eventually_of_mem (hW.mem_nhds hxW) ?_
+  intro y hyW
+  by_cases hyT : y ∈ T
+  · have hyA : ((e ⟨y, hyT⟩ : ↥(HalfSpace k)) :
+        ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4 := by
+      have h1 : (⟨y, hyT⟩ : T) ∈ Subtype.val ⁻¹' W := hyW
+      rw [hWU] at h1
+      exact h1
+    have hfix := hΦfix t (e ⟨y, hyT⟩) hyA
+    rw [tubePush_of_mem e Φ hΦmap t hyT]
+    have hP : (⟨Φ t (e ⟨y, hyT⟩),
+        hΦmap t (e ⟨y, hyT⟩) (e ⟨y, hyT⟩).2⟩ : ↥(HalfSpace k)) = e ⟨y, hyT⟩ :=
+      Subtype.ext hfix
+    rw [hP, e.symm_apply_apply]
+  · rw [tubePush_of_not_mem e Φ hΦmap t hyT]
+
+/-- If `A` is open in the subspace `T` and is contained in an open set `O ⊆ T`, then the
+ambient coercion of `A` is open in the ambient space. -/
+lemma isOpen_subtypeVal_image_of_subset_open
+    {M : Type*} [TopologicalSpace M] {T O : Set M} (hO : IsOpen O) (hOT : O ⊆ T)
+    {A : Set T} (hA : IsOpen A) (hsub : A ⊆ Subtype.val ⁻¹' O) :
+    IsOpen (Subtype.val '' A) := by
+  obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hA
+  have himg : Subtype.val '' A = W ∩ O := by
+    ext x
+    constructor
+    · rintro ⟨y, hyA, rfl⟩
+      have hyW : (y : M) ∈ W := by
+        have h : y ∈ Subtype.val ⁻¹' W := hWU.symm ▸ hyA
+        exact h
+      exact ⟨hyW, hsub hyA⟩
+    · rintro ⟨hxW, hxO⟩
+      have hxA : (⟨x, hOT hxO⟩ : T) ∈ A := by
+        have h : (⟨x, hOT hxO⟩ : T) ∈ Subtype.val ⁻¹' W := hxW
+        rwa [hWU] at h
+      exact ⟨⟨x, hOT hxO⟩, hxA, rfl⟩
+  rw [himg]
+  exact hW.inter hO
+
+/-- The `e`-image of an open subset of the tube, coerced to the ambient product, is open:
+it is contained in the ambient-open set `{p | 0 < p.1}` (by `InteriorMatching`). -/
+lemma isOpen_image_e_of_isOpen
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (hint : InteriorMatching e)
+    {S : Set M} (hS : IsOpen S) (hSint : S ⊆ interior T) :
+    IsOpen (Subtype.val '' (e '' (Subtype.val ⁻¹' S))) := by
+  have hpre : IsOpen (Subtype.val ⁻¹' S : Set T) := hS.preimage continuous_subtype_val
+  have heimg : IsOpen (e '' (Subtype.val ⁻¹' S)) := e.isOpenMap _ hpre
+  have hO : IsOpen {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1} :=
+    isOpen_lt continuous_const continuous_fst
+  refine isOpen_subtypeVal_image_of_subset_open (T := HalfSpace k)
+    (O := {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1}) hO
+    (fun p hp => show (0 : ℝ) ≤ p.1 from le_of_lt hp) heimg ?_
+  rintro p ⟨y, hyS, rfl⟩
+  exact (hint y).mp (hSint hyS)
+
+/-- The conjugated push is an open map when restricted to `interior T`. This is the interior
+half of the open-embedding proof for `tubePush`. -/
+lemma isOpen_tubePush_image_interior
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    ∀ U : Set M, IsOpen U → IsOpen (tubePush e Φ hΦmap t '' (U ∩ interior T)) := by
+  intro U hU
+  let S : Set M := U ∩ interior T
+  have hSopen : IsOpen S := hU.inter isOpen_interior
+  have hSint : S ⊆ interior T := fun x hx => hx.2
+  have hST : S ⊆ T := fun x hx => interior_subset (hSint hx)
+  let W : Set ↥(HalfSpace k) := e '' (Subtype.val ⁻¹' S)
+  have hWopen : IsOpen W := e.isOpenMap _ (hSopen.preimage continuous_subtype_val)
+  let E : Set (ℝ × EuclideanSpace ℝ (Fin k)) := Subtype.val '' W
+  have hEopen : IsOpen E := isOpen_image_e_of_isOpen e hint hSopen hSint
+  let B : Set (ℝ × EuclideanSpace ℝ (Fin k)) := Φ t '' E
+  have hBopen : IsOpen B := (hΦemb t).isOpenMap E hEopen
+  have hBpos : B ⊆ {p : ℝ × EuclideanSpace ℝ (Fin k) | 0 < p.1} := by
+    rintro p ⟨q, hq, rfl⟩
+    rcases hq with ⟨p', hp', rfl⟩
+    rcases hp' with ⟨y, hyS, rfl⟩
+    exact hΦint t _ ((hint y).mp (hSint hyS))
+  let C : Set T := e.symm '' (Subtype.val ⁻¹' B)
+  have hCopen : IsOpen C :=
+    e.symm.isOpenMap _ (hBopen.preimage continuous_subtype_val)
+  have hCsub : C ⊆ Subtype.val ⁻¹' interior T := by
+    rintro w ⟨q, hq, rfl⟩
+    exact (hint (e.symm q)).mpr (by
+      have h : (e (e.symm q) : ↥(HalfSpace k)) = q := e.apply_symm_apply q
+      rw [h]
+      exact hBpos hq)
+  have hDopen : IsOpen (Subtype.val '' C) :=
+    isOpen_subtypeVal_image_of_subset_open (T := T) isOpen_interior interior_subset hCopen hCsub
+  -- the interior map as a composition T -> H -> H -> T
+  let fH : ↥(HalfSpace k) → ↥(HalfSpace k) := fun p => ⟨Φ t p, hΦmap t p p.2⟩
+  let G : T → T := fun y => e.symm (fH (e y))
+  have hWB : Subtype.val ⁻¹' B = fH '' W := by
+    ext p
+    constructor
+    · intro hp
+      rcases hp with ⟨x, hxE, hxΦ⟩
+      rcases hxE with ⟨p', hp'W, rfl⟩
+      rcases hp'W with ⟨y, hyS, rfl⟩
+      exact ⟨e y, ⟨y, hyS, rfl⟩, by
+        apply Subtype.ext
+        exact hxΦ⟩
+    · rintro ⟨w, hw, rfl⟩
+      exact ⟨(w : ℝ × EuclideanSpace ℝ (Fin k)), ⟨w, hw, rfl⟩, rfl⟩
+  have hC_eq : C = G '' (Subtype.val ⁻¹' S) := by
+    have hC' : C = e.symm '' (fH '' W) := by
+      rw [show C = e.symm '' (Subtype.val ⁻¹' B) from rfl, hWB]
+    rw [hC']
+    rw [← Set.image_comp, ← Set.image_comp]
+    rfl
+  have hF_eq : tubePush e Φ hΦmap t '' S = Subtype.val '' (G '' (Subtype.val ⁻¹' S)) := by
+    ext z
+    constructor
+    · rintro ⟨x, hxS, rfl⟩
+      refine ⟨G ⟨x, interior_subset (hSint hxS)⟩,
+        ⟨⟨x, interior_subset (hSint hxS)⟩, hxS, rfl⟩, ?_⟩
+      rw [tubePush_of_mem e Φ hΦmap t (interior_subset (hSint hxS))]
+    · rintro ⟨y, hyG, rfl⟩
+      rcases hyG with ⟨y', hy'S, rfl⟩
+      refine ⟨(y' : M), hy'S, ?_⟩
+      rw [tubePush_of_mem e Φ hΦmap t (interior_subset (hSint hy'S))]
+  have hfinal : Subtype.val '' C = tubePush e Φ hΦmap t '' S := by
+    rw [hC_eq, hF_eq]
+  rwa [hfinal] at hDopen
+
+/-- The conjugated push is an open embedding of the ambient space at each time. -/
+theorem tubePush_isOpenEmbedding
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T : Set M} (hT : IsClosed T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hint : InteriorMatching e) (t : unitInterval) :
+    IsOpenEmbedding (tubePush e Φ hΦmap t) := by
+  refine IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
+  · exact (tubePush_continuous hT e Φ hΦcont hΦmap hΦfix hfixfront).comp
+      (continuous_const.prodMk continuous_id)
+  · exact tubePush_injective e Φ hΦmap (fun s => (hΦemb s).injective) t
+  · intro U hU
+    rw [isOpen_iff_forall_mem_open]
+    rintro y ⟨x, hxU, rfl⟩
+    by_cases hxInt : x ∈ interior T
+    · have hIm := isOpen_tubePush_image_interior e Φ hΦmap hΦemb hΦint hint t U hU
+      have hyIm : tubePush e Φ hΦmap t x ∈
+          tubePush e Φ hΦmap t '' (U ∩ interior T) := ⟨x, ⟨hxU, hxInt⟩, rfl⟩
+      obtain ⟨W, hWsub, hWopen, hWy⟩ := isOpen_iff_forall_mem_open.mp hIm _ hyIm
+      exact ⟨W, fun z hz => Set.image_mono Set.inter_subset_left (hWsub hz), hWopen, hWy⟩
+    · by_cases hxT : x ∈ T
+      · have hfront : x ∈ frontier T := by
+          change x ∈ closure T \ interior T
+          rw [hT.closure_eq]
+          exact ⟨hxT, hxInt⟩
+        have hev := tubePush_eventuallyEq_id_of_frontier hT e Φ hΦmap hΦfix hfixfront t hfront
+        obtain ⟨W, hWmem, hW⟩ := eventually_iff_exists_mem.mp hev
+        obtain ⟨O, hOsub, hOopen, hxO⟩ := mem_nhds_iff.mp hWmem
+        refine ⟨O ∩ U, ?_, hOopen.inter hU, ?_⟩
+        · rintro z ⟨hzO, hzU⟩
+          exact ⟨z, hzU, hW z (hOsub hzO)⟩
+        · refine ⟨?_, ?_⟩
+          · rw [hW x (hOsub hxO)]; exact hxO
+          · rw [hW x (hOsub hxO)]; exact hxU
+      · refine ⟨(Tᶜ : Set M) ∩ U, ?_, hT.isOpen_compl.inter hU, ?_⟩
+        · rintro z ⟨hzT, hzU⟩
+          exact ⟨z, hzU, tubePush_of_not_mem e Φ hΦmap t hzT⟩
+        · refine ⟨?_, ?_⟩
+          · rw [tubePush_of_not_mem e Φ hΦmap t hxT]; exact hxT
+          · rw [tubePush_of_not_mem e Φ hΦmap t hxT]; exact hxU
+
+/-- **The conjugation step of Lashof p. 309.** Given a closed tube `T` with a homeomorphism
+`e` to the half-space model, a disc `D ⊆ T` matching `modelDisc`, interior/boundary matching,
+and a model push fixing a neighbourhood of the boundary and compressing `H` into itself, the
+conjugated push is a self-map of the ambient space with exactly the hypotheses consumed by
+`exists_simultaneous_isotopy`. -/
+theorem exists_tube_push_of_model_push
+    {M : Type*} [TopologicalSpace M] {k : ℕ}
+    {T D : Set M} (hT : IsClosed T) (hD : D ⊆ T)
+    (e : T ≃ₜ ↥(HalfSpace k))
+    (hdisc : e '' (Subtype.val ⁻¹' D) = modelDisc k)
+    (hint : InteriorMatching e)
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hfixfront : ∀ y : T, (y : M) ∈ frontier T →
+      ((e y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦ0 : Φ 0 = id)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    ∃ F : unitInterval → M → M,
+      Continuous (Function.uncurry F) ∧
+      (∀ t, IsOpenEmbedding (F t)) ∧
+      F 0 = id ∧
+      (∀ t x, x ∉ T → F t x = x) ∧
+      (∀ t {x}, x ∈ T → F t x ∈ T) ∧
+      Disjoint (range (F 1)) D := by
+  refine ⟨tubePush e Φ hΦmap,
+    tubePush_continuous hT e Φ hΦcont hΦmap hΦfix hfixfront,
+    fun t => tubePush_isOpenEmbedding hT e Φ hΦcont hΦmap hΦfix hfixfront hΦemb hΦint hint t,
+    tubePush_zero e Φ hΦmap hΦ0, ?_, ?_,
+    tubePush_disc hD e Φ hΦmap hdisc hΦdisc⟩
+  · intro t x hx
+    exact tubePush_of_not_mem e Φ hΦmap t hx
+  · intro t x hx
+    exact tubePush_mapsTo e Φ hΦmap t hx
+
+/-- The geometric datum produced by Lashof's p. 308 step 7: a locally finite, pairwise
+disjoint family of closed tubes, each with a prescribed disc and a half-space tube coordinate
+matching the disc, the interior, and the boundary collar. This is the **only** missing input
+to the p. 309 assembly. -/
+structure TubeFamilyData (M : Type*) [TopologicalSpace M] (k : ℕ) (ι : Type*) where
+  /-- the closed tubes -/
+  T : ι → Set M
+  /-- the prescribed compact discs -/
+  D : ι → Set M
+  hclosed : ∀ i, IsClosed (T i)
+  hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j)
+  hlf : LocallyFinite T
+  hDsub : ∀ i, D i ⊆ T i
+  /-- the tube coordinates to the half-space model -/
+  e : ∀ i, T i ≃ₜ ↥(HalfSpace k)
+  hdisc : ∀ i, e i '' (Subtype.val ⁻¹' D i) = modelDisc k
+  hint : ∀ i, InteriorMatching (e i)
+  hfront : ∀ i, ∀ y : T i, (y : M) ∈ frontier (T i) →
+    ((e i y : ↥(HalfSpace k)) : ℝ × EuclideanSpace ℝ (Fin k)).1 < 1 / 4
+
+/-- **Full p. 309 reduction.** Given Lashof's p. 308 tube datum and a model push with the
+standard properties (concretely supplied by `exists_halfspace_push_strict`), there is a
+global isotopy through open embeddings whose time-one image misses the union of the
+prescribed discs. -/
+theorem lashof_p309_reduction
+    {M : Type*} [TopologicalSpace M] {k : ℕ} {ι : Type*}
+    (data : TubeFamilyData M k ι)
+    (Φ : unitInterval → (ℝ × EuclideanSpace ℝ (Fin k)) → (ℝ × EuclideanSpace ℝ (Fin k)))
+    (hΦcont : Continuous (Function.uncurry Φ))
+    (hΦmap : ∀ t p, 0 ≤ p.1 → 0 ≤ (Φ t p).1)
+    (hΦfix : ∀ t p, p.1 < 1 / 4 → Φ t p = p)
+    (hΦemb : ∀ t, IsOpenEmbedding (Φ t))
+    (hΦ0 : Φ 0 = id)
+    (hΦint : ∀ t p, 0 < p.1 → 0 < (Φ t p).1)
+    (hΦdisc : Disjoint (range (Φ 1)) (modelDisc k)) :
+    ∃ Ψ : C(unitInterval × M, M),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x)) (⋃ i, data.D i) := by
+  have hper : ∀ i, ∃ F : unitInterval → M → M,
+      Continuous (Function.uncurry F) ∧
+      (∀ t, IsOpenEmbedding (F t)) ∧
+      F 0 = id ∧
+      (∀ t x, x ∉ data.T i → F t x = x) ∧
+      (∀ t {x}, x ∈ data.T i → F t x ∈ data.T i) ∧
+      Disjoint (range (F 1)) (data.D i) :=
+    fun i => exists_tube_push_of_model_push (data.hclosed i) (data.hDsub i) (data.e i)
+      (data.hdisc i) (data.hint i) Φ hΦcont hΦmap hΦfix (data.hfront i)
+      hΦemb hΦ0 hΦint hΦdisc
+  choose F hF using hper
+  exact exists_simultaneous_isotopy data.T data.D F data.hclosed data.hdisj data.hlf data.hDsub
+    (fun i => (hF i).1) (fun i t => (hF i).2.1 t) (fun i => (hF i).2.2.1)
+    (fun i t x hx => (hF i).2.2.2.1 t x hx)
+    (fun i t x hx => (hF i).2.2.2.2.1 t hx)
+    (fun i => (hF i).2.2.2.2.2)
+
+/-- The interior of the closed negative half-space `{p | p.1 ≤ 0}` is `{p | p.1 < 0}`. -/
+lemma interior_slab (k : ℕ) :
+    interior {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 < 0} := by
+  have h : {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =
+      Prod.fst ⁻¹' (Iic (0 : ℝ)) := rfl
+  rw [h, ← IsOpenMap.preimage_interior_eq_interior_preimage (f := Prod.fst)
+    isOpenMap_fst continuous_fst (Iic (0 : ℝ)), interior_Iic]
+  rfl
+
+/-- Flipping the first coordinate identifies the closed negative half-space with the closed
+positive half-space. -/
+noncomputable def flipLeftHalfSpace (k : ℕ) :
+    ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} ≃ₜ ↥(HalfSpace k) where
+  toFun p := ⟨(-p.1.1, p.1.2), by
+    show (0 : ℝ) ≤ -p.1.1
+    exact neg_nonneg.mpr p.2⟩
+  invFun q := ⟨(-q.1.1, q.1.2), by
+    show -q.1.1 ≤ 0
+    exact neg_nonpos.mpr q.2⟩
+  left_inv p := by
+    apply Subtype.ext
+    simp
+  right_inv q := by
+    apply Subtype.ext
+    simp
+  continuous_toFun := by
+    have h1 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun p : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} =>
+        (p : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk (h1.neg.prodMk h2)
+      (fun p => show (0 : ℝ) ≤ -p.1.1 from neg_nonneg.mpr p.2)
+  continuous_invFun := by
+    have h1 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).1) :=
+      continuous_fst.comp continuous_subtype_val
+    have h2 : Continuous (fun q : ↥(HalfSpace k) =>
+        (q : ℝ × EuclideanSpace ℝ (Fin k)).2) :=
+      continuous_snd.comp continuous_subtype_val
+    exact Continuous.subtype_mk (h1.neg.prodMk h2)
+      (fun q => show -q.1.1 ≤ 0 from neg_nonpos.mpr q.2)
+
+/-- **A compiled inhabitant of `TubeFamilyData`.**  In `ℝ × ℝ^k`, one closed slab tube
+`{p | p.1 ≤ 0}` with the flipping half-space coordinate `(s,x) ↦ (-s,x)` and the genuine
+closed disc `(p.1+1)² + ‖p.2‖² ≤ 1/64` centred at `(-1,0)`. -/
+noncomputable def slabTubeData (k : ℕ) :
+    TubeFamilyData (ℝ × EuclideanSpace ℝ (Fin k)) k Unit where
+  T := fun _ => {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0}
+  D := fun _ => {p : ℝ × EuclideanSpace ℝ (Fin k) |
+    (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2}
+  hclosed := by
+    intro _
+    exact isClosed_le continuous_fst continuous_const
+  hdisj := by
+    intro i j h
+    exact absurd (Subsingleton.elim i j) h
+  hlf := by
+    intro x
+    exact ⟨univ, Filter.univ_mem, Set.finite_univ.subset (Set.subset_univ _)⟩
+  hDsub := by
+    intro _ p hp
+    by_contra h
+    have hp0 : 0 < p.1 := lt_of_not_ge h
+    have hp' : (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ 1 / 64 := by
+      have h64 : (1 / 8 : ℝ) ^ 2 = 1 / 64 := by norm_num
+      rw [h64] at hp
+      exact hp
+    have h1 : 1 < (p.1 + 1) ^ 2 := by nlinarith
+    have h2 : 0 ≤ ‖p.2‖ ^ 2 := sq_nonneg _
+    nlinarith [hp', h1, h2]
+  e := fun _ => flipLeftHalfSpace k
+  hdisc := by
+    intro _
+    ext z
+    constructor
+    · rintro ⟨q, ⟨y, hpD, hqy⟩, hqz⟩
+      rw [← hqz, ← hqy]
+      change (((-y.1.1) - 1) ^ 2 + ‖y.1.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2)
+      have hneg : ((-y.1.1) - 1) = -(y.1.1 + 1) := by ring
+      rw [hneg, neg_sq]
+      exact hpD
+    · intro hz
+      have hz1 : (7 / 8 : ℝ) ≤ z.1 := modelDisc_first_ge hz
+      let y : ↥{p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} :=
+        ⟨(-z.1, z.2), by show -z.1 ≤ 0; linarith⟩
+      refine ⟨flipLeftHalfSpace k y, ?_, ?_⟩
+      · refine ⟨y, ?_, rfl⟩
+        change ((-z.1) + 1) ^ 2 + ‖z.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2
+        have hneg : ((-z.1) + 1) = -(z.1 - 1) := by ring
+        rw [hneg, neg_sq]
+        exact hz
+      · rw [show (flipLeftHalfSpace k y : ℝ × EuclideanSpace ℝ (Fin k)) = (-(-z.1), z.2) from rfl]
+        simp
+  hint := by
+    intro _
+    intro p
+    rw [interior_slab k]
+    change (p.1.1 < 0) ↔ ((0 : ℝ) < -p.1.1)
+    constructor <;> intro h <;> linarith
+  hfront := by
+    intro _ y hy
+    have hy' : (y : ℝ × EuclideanSpace ℝ (Fin k)) ∈
+        frontier {p : ℝ × EuclideanSpace ℝ (Fin k) | p.1 ≤ 0} := hy
+    rw [frontier, (isClosed_le continuous_fst continuous_const).closure_eq, interior_slab k] at hy'
+    have hy0 : (y : ℝ × EuclideanSpace ℝ (Fin k)).1 = 0 :=
+      le_antisymm hy'.1 (le_of_not_gt hy'.2)
+    change (-(y : ℝ × EuclideanSpace ℝ (Fin k)).1) < 1 / 4
+    rw [hy0]
+    norm_num
+
+/-- **Compiled non-vacuous p. 309 instance from `TubeFamilyData`.**  The slab tube datum and
+the strict model push yield the global isotopy omitting the genuine disc. -/
+theorem slab_p309_instance (k : ℕ) :
+    ∃ Ψ : C(unitInterval × (ℝ × EuclideanSpace ℝ (Fin k)),
+        ℝ × EuclideanSpace ℝ (Fin k)),
+      (∀ x, Ψ (0, x) = x) ∧
+      (∀ t, IsOpenEmbedding fun x => Ψ (t, x)) ∧
+      Disjoint (range fun x => Ψ (1, x))
+        {p : ℝ × EuclideanSpace ℝ (Fin k) |
+          (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := by
+  obtain ⟨Φ, hcont, hzero, hemb, hfix, hmap, hint, hdisc⟩ := exists_halfspace_push_strict k
+  obtain ⟨Ψ, h0, hemb', hmiss⟩ :=
+    lashof_p309_reduction (slabTubeData k) Φ hcont hmap hfix hemb hzero hint hdisc
+  have hunion : (⋃ i : Unit, (slabTubeData k).D i) =
+      {p : ℝ × EuclideanSpace ℝ (Fin k) |
+        (p.1 + 1) ^ 2 + ‖p.2‖ ^ 2 ≤ (1 / 8 : ℝ) ^ 2} := by
+    ext p
+    simp [slabTubeData]
+  rw [hunion] at hmiss
+  exact ⟨Ψ, h0, hemb', hmiss⟩
+
+end Conjugation
+
+end LashofTubeAssembly

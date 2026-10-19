@@ -1,0 +1,6 @@
+import ActualSignedCoface
+open Poincare4D
+#check @CassonDesignRealization.ArbitraryFinite.finitePair_outer
+#check @CassonDesignRealization.ArbitraryFinite.parentIn
+#check @CassonDesignRealization.ArbitraryFinite.Filled
+#print CassonDesignRealization.ArbitraryFinite.parentIn

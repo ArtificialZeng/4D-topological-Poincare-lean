@@ -1,0 +1,15 @@
+import WhiteheadSpanningDisk
+open Poincare4D.BingShrinking.Whitehead
+#check @Real.Angle.angle_eq_iff_two_pi_dvd_sub
+#check @Complex.exp_ofReal_mul_I_re
+#check @Complex.exp_ofReal_mul_I_im
+#check @Real.sin_eq_zero_iff_of_lt_of_lt
+#check @clamp01_nonneg
+#check @clamp01_le_one
+#check @sW2_eq
+#check @sW4_eq
+#check @spanDomain_bounds
+#check @spanCap_zero
+#check @Real.cos_nonneg_of_neg_pi_div_two_le_of_le
+#print φA
+#print clamp01

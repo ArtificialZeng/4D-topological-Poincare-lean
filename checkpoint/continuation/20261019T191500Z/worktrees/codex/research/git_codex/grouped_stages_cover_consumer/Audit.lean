@@ -1,0 +1,7 @@
+import GroupedStagesSmoothingConsumer
+
+#print axioms LashofGroupedStagesCoverConsumer.stateClosed
+#print axioms LashofGroupedStagesCoverConsumer.state_open_subset_closed
+#print axioms LashofGroupedStagesCoverConsumer.core_closed_coverage
+#print axioms LashofGroupedStagesCoverConsumer.shifted_grouped_closed_cover
+#print axioms LashofGroupedStagesCoverConsumer.exists_actual_puncture_smoothing_of_grouped_stage_ledger

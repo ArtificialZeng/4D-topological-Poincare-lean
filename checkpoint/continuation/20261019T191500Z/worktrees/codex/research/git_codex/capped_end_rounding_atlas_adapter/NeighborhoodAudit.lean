@@ -1,0 +1,18 @@
+import NativeEndNeighborhoods
+
+#print axioms Poincare4D.CappedEndRounding.bottomEndFamily_joint_smooth_at
+#print axioms Poincare4D.CappedEndRounding.topEndFamily_joint_smooth_at
+#print axioms Poincare4D.CappedEndRounding.baseNeighborhood
+#print axioms Poincare4D.CappedEndRounding.baseNeighborhood_isOpen
+#print axioms Poincare4D.CappedEndRounding.closedHandle_mem_baseNeighborhood
+#print axioms Poincare4D.CappedEndRounding.bottomNeighborhood
+#print axioms Poincare4D.CappedEndRounding.topNeighborhood
+#print axioms Poincare4D.CappedEndRounding.bottomNeighborhood_isOpen
+#print axioms Poincare4D.CappedEndRounding.topNeighborhood_isOpen
+#print axioms Poincare4D.CappedEndRounding.topNeighborhood_base_mem
+#print axioms Poincare4D.CappedEndRounding.bottom_box_subset_neighborhood
+#print axioms Poincare4D.CappedEndRounding.top_box_subset_neighborhood
+#print axioms Poincare4D.CappedEndRounding.bottom_joint_smoothOn_neighborhood
+#print axioms Poincare4D.CappedEndRounding.top_joint_smoothOn_neighborhood
+#print axioms Poincare4D.CappedEndRounding.bottom_regular_on_neighborhood
+#print axioms Poincare4D.CappedEndRounding.top_regular_on_neighborhood
