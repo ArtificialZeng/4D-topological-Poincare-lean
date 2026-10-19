@@ -1,0 +1,37 @@
+import ActualBoundaryPsiSmallE1
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+
+/-- CONTROL 1 (must fail): cap incidence claimed at `cos u = 0` instead of `sin u = 0`. -/
+theorem control_cap_cos (s : Bool) (a : Parameters) (θ : loopCircle) :
+    GeneratorRadiusChange.restrictedTube s (rho_protected s) (θ, smallNormal s a) ∈
+        GeneratorSeifertSurface.surfaceSet s ↔ Real.Angle.cos a.1 = 0 := by
+  rw [GeneratorSeifertSurface.restrictedTube_mem_surfaceSet_iff s (rho_protected s) (rho_lt_ribbon s).le]
+  have him : (rho s • (a.1.toCircle : ℂ)).im = rho s * Real.Angle.sin a.1 := by
+    rw [Complex.smul_im, Real.Angle.coe_toCircle]
+    simp
+  change (rho s • (a.1.toCircle : ℂ)).im = 0 ↔ _
+  rw [him]
+  constructor
+  · intro h
+    exact (mul_eq_zero.1 h).resolve_left (rho_pos s).ne'
+  · intro h
+    rw [h, mul_zero]
+
+/-- CONTROL 2 (must fail at `simp`): the marking correction with the opposite sign. -/
+theorem control_correction_wrong (s : Bool) :
+    FiniteCorrectedOuterMark.correction (sgn s) = if s then (-2 : ℤ) else 2 := by
+  unfold FiniteCorrectedOuterMark.correction
+  cases s <;> simp
+
+end Poincare4D.ActualBoundaryPsi
