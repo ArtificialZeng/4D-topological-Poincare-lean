@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:56:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCells_compactSpace`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.bottom_bottomBoundaryCellMap`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:109:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.continuous_bottomBoundaryCellMap`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:144:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.continuous_f₀_of_hbottom`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:241:6: error: Tactic `left` failed: left tactic works for inductive types with exactly 2 constructors
+
+case mpr.inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x
+y : P
+hlow : (bottom ↑U) y ∈ A.cut.lowerSet
+⊢ (bottom ↑U) y ∈
+    {w | w ∈ range ⇑(bottom ↑U) ∧ (↑w).1 ∈ bottomBoundaryLower A.cut ∪ range (bottomBoundaryCellMap A.cut)}
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:251:8: error: Tactic `right` failed: right tactic works for inductive types with exactly 2 constructors
+
+case mpr.inr.inr.inl
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u✝ v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u✝ v N
+A : JointRoundings F c ρ
+hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x
+y : P
+p : BottomAt c
+u : cellSpace F c (Sum.inr (Sum.inl p))
+hq : A.cut.allCellMap ⟨Sum.inr (Sum.inl p), u⟩ = (bottom ↑U) y
+⊢ (bottom ↑U) y ∈
+    {w | w ∈ range ⇑(bottom ↑U) ∧ (↑w).1 ∈ bottomBoundaryLower A.cut ∪ range (bottomBoundaryCellMap A.cut)}

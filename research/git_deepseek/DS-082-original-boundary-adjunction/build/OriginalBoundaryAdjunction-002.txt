@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:56:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCells_compactSpace`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:68:4: error: Type mismatch
+  Eq.symm this
+has type
+  (↑(T.cellMap (Sum.inr (Sum.inl q.fst)) (q.snd, 0))).1 = (↑((bottom ↑U) x)).1
+but is expected to have type
+  x = bottomBoundaryCellMap T q
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.allCellMap (bottomBoundaryCellInclusion T q)
+in the target expression
+  g (T.cellMap (Sum.inr (Sum.inl q.fst)) (q.snd, 0)) ≤ c - T.δ ↔ onFace F c (Sum.inr (Sum.inl q.fst)) (q.snd, 0)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c η
+hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x
+q : BottomBoundaryCells
+h : g (T.cellMap (Sum.inr (Sum.inl q.fst)) (q.snd, 0)) ≤ c - T.δ ↔ onFace F c (Sum.inr (Sum.inl q.fst)) (q.snd, 0)
+⊢ bottomBoundaryCellMap T q ∈ bottomBoundaryLower T ↔ onFace F c (Sum.inr (Sum.inl q.fst)) (q.snd, 0)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:108:2: error: Type mismatch
+  Continuous.comp (IsClosedEmbedding.continuous (CutFamily.cellMap_embedding T (Sum.inr (Sum.inl p))))
+    (Continuous.prodMk continuous_id continuous_const)
+has type
+  Continuous[_, instTopologicalSpaceSubtype] (T.cellMap (Sum.inr (Sum.inl p)) ∘ fun x => (id x, ?m.115))
+but is expected to have type
+  Continuous[_, inst✝³] fun a => bottomBoundaryCellMap T ⟨p, a⟩
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:116:72: error: Application type mismatch: The argument
+  u
+has type
+  StandardHandle (F.bottom.k ↑p) (4 - F.bottom.k ↑p)
+but is expected to have type
+  ℝ
+in the application
+  @bottomBoundaryCellInclusion ?m.93 ?m.94 ?m.95 ?m.96 ?m.97 ?m.98 ?m.99 u
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:116:61: error: Invalid argument name `p` for function `bottomBoundaryCellInclusion`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `P`: p̵P̲
+  • `U`: p̵U̲
+  • `g`: p̵g̲
+  • `f₀`: p̵f̲₀̲
+  • `f₁`: p̵f̲₁̲
+  • `v`: p̵v̲
+  • `c`: p̵c̲
+  • `η`: p̵η̲
+  • `N`: p̵N̲
+  • `F`: p̵F̲
+  • `q`: p̵q̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:117:67: error: Application type mismatch: The argument
+  u'
+has type
+  StandardHandle (F.bottom.k ↑p') (4 - F.bottom.k ↑p')
+but is expected to have type
+  ℝ
+in the application
+  @bottomBoundaryCellInclusion ?m.120 ?m.121 ?m.122 ?m.123 ?m.124 ?m.125 ?m.126 u'
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean:117:55: error: Invalid argument name `p` for function `bottomBoundaryCellInclusion`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `P`: p̵P̲
+  • `U`: p̵U̲
+  • `g`: p̵g̲
+  • `f₀`: p̵f̲₀̲
+  • `f₁`: p̵f̲₁̲
+  • `v`: p̵v̲
+  • `c`: p̵c̲
+  • `η`: p̵η̲
+  • `N`: p̵N̲
+  • `F`: p̵F̲
+  • `q`: p̵q̲

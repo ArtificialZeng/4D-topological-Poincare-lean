@@ -1,0 +1,201 @@
+Poincare4D.ActualAllStrataPairPasting.BottomBoundaryCells {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} : Type
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellInclusion {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (q : BottomBoundaryCells) : T.cells
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellMap {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (q : BottomBoundaryCells) : P
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryLower {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η) :
+  Set P
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryFace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} : Type
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCells_compactSpace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} : CompactSpace BottomBoundaryCells
+Poincare4D.ActualAllStrataPairPasting.bottom_bottomBoundaryCellMap {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (q : BottomBoundaryCells) :
+  (Poincare4D.ProperCobordism.bottom ↑U) (bottomBoundaryCellMap T q) = T.allCellMap (bottomBoundaryCellInclusion T q)
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellMap_lower_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (q : BottomBoundaryCells) :
+  bottomBoundaryCellMap T q ∈ bottomBoundaryLower T ↔
+    Poincare4D.AllStrataCommonCut.onFace F c (Sum.inr (Sum.inl q.fst)) (q.snd, 0)
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAttaching {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (q : bottomBoundaryFace) :
+  ↑(bottomBoundaryLower T)
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryFaceInclusion {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} : bottomBoundaryFace → BottomBoundaryCells
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAdjunction {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) : Type
+Poincare4D.ActualAllStrataPairPasting.continuous_bottomBoundaryCellMap {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η) :
+  Continuous (bottomBoundaryCellMap T)
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellMap_injective {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η) :
+  Function.Injective (bottomBoundaryCellMap T)
+Poincare4D.ActualAllStrataPairPasting.continuous_f₀_of_hbottom {P : Type} [TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g) : Continuous f₀
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g) :
+  bottomBoundaryAdjunction T hbottom ≃ₜ { y // y ∈ bottomBoundaryLower T ∪ Set.range (bottomBoundaryCellMap T) }
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_lower {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g)
+  (x : ↑(bottomBoundaryLower T)) :
+  ↑((bottomBoundaryUnionHomeomorph T hbottom hg)
+        (DifferentialGeometry.Topology.adjunctionLower (bottomBoundaryAttaching T hbottom) x)) =
+    ↑x
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_cell {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g)
+  (q : BottomBoundaryCells) :
+  ↑((bottomBoundaryUnionHomeomorph T hbottom hg)
+        (DifferentialGeometry.Topology.adjunctionCell bottomBoundaryFaceInclusion (bottomBoundaryAttaching T hbottom)
+          q)) =
+    bottomBoundaryCellMap T q
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_trace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g) (Q : Set P)
+  (z : bottomBoundaryAdjunction T hbottom) :
+  ↑((bottomBoundaryUnionHomeomorph T hbottom hg) z) ∈ Q ↔
+    (∃ x, ↑x ∈ Q ∧ z = DifferentialGeometry.Topology.adjunctionLower (bottomBoundaryAttaching T hbottom) x) ∨
+      ∃ q,
+        bottomBoundaryCellMap T q ∈ Q ∧
+          z =
+            DifferentialGeometry.Topology.adjunctionCell bottomBoundaryFaceInclusion (bottomBoundaryAttaching T hbottom)
+              q
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryEmbedHomeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c η) :
+  { y // y ∈ bottomBoundaryLower T ∪ Set.range (bottomBoundaryCellMap T) } ≃ₜ
+    { w //
+      w ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+        (↑w).1 ∈ bottomBoundaryLower T ∪ Set.range (bottomBoundaryCellMap T) }
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryTraceUnionHomeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ρ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ) (hg : Continuous g) :
+  { z // originalBottomTrace A z } ≃ₜ
+    { w // w ∈ A.cut.lowerSet ∪ Set.range A.cut.allCellMap ∧ w ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) }
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnion_eq {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ρ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) :
+  {w |
+      w ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+        (↑w).1 ∈ bottomBoundaryLower A.cut ∪ Set.range (bottomBoundaryCellMap A.cut)} =
+    {w | w ∈ A.cut.lowerSet ∪ Set.range A.cut.allCellMap ∧ w ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAdjunctionHomeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ρ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ)
+  (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g) :
+  bottomBoundaryAdjunction A.cut hbottom ≃ₜ { z // originalBottomTrace A z }
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCells_compactSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottom_bottomBoundaryCellMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellMap_lower_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.continuous_bottomBoundaryCellMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryCellMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.continuous_f₀_of_hbottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnionHomeomorph_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryEmbedHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryTraceUnionHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryUnion_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAdjunctionHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
