@@ -1,0 +1,6 @@
+import OriginalShellAdjoining
+
+#print axioms LashofOriginalShellAdjoining.exists_closed_union_interval_representatives
+#print axioms LashofOriginalShellAdjoining.transport_actual_shell_germs
+#print axioms LashofOriginalShellAdjoining.pullback_original_old_endpoints
+#print axioms LashofOriginalShellAdjoining.exists_original_chart_shell_adjoining
