@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:72:23: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:80:62: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:111:2: error: linarith failed to find a contradiction
+n k : ℕ
+hk : k ≤ n
+c ε r δ R₀ R₁ s : ℝ
+hδ : 0 < δ
+hR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hδR : 40 * δ < R₁ ^ 2 - R₀ ^ 2
+hs : s ∈ Icc 0 1
+y : MorseModel n
+t : ℝ
+C : ℝ := morseNormalForm hk c y + ε - modelAttachedFunction hk c ε r δ y
+σ : ℝ := deriv Real.smoothTransition ((morseNorm n y ^ 2 + 2 * t - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) / (R₁ ^ 2 - R₀ ^ 2)
+hden : 0 < R₁ ^ 2 - R₀ ^ 2
+hC : -(δ / 2) ≤ C
+hσ : 0 ≤ σ
+hσle : σ ≤ 40 / (R₁ ^ 2 - R₀ ^ 2)
+h1s : 0 ≤ 1 - s
+hbs : (1 - s) * σ ≤ 40 / (R₁ ^ 2 - R₀ ^ 2)
+hmul : -(δ / 2) * (2 * (1 - s) * σ) ≤ C * (2 * (1 - s) * σ)
+hbδ : δ * ((1 - s) * σ) ≤ δ * (40 / (R₁ ^ 2 - R₀ ^ 2))
+hfrac : 40 * δ / (R₁ ^ 2 - R₀ ^ 2) < 1
+a✝ : 1 + 2 * (1 - s) * C * σ ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:124:56: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z => (morseNorm n z.1 ^ 2 + 2 * z.2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)`
+
+Issues:
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x2 => ‖x2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x => ‖WithLp.toLp 2 x.1‖`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:133:33: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `Exists.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  ContDiff.sub hR contDiff_const
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ (fun x => endRounded hk c ε r δ R₀ R₁ x - ?m.81) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:148:19: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndModelFamily.lean:148:2: error: `simp` made no progress
+'Poincare4D.EndLocalRounding.endFamily_boundary_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.EndLocalRounding.endFamily_hasDerivAt_time' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

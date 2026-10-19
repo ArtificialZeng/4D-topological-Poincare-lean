@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:31:15: error(lean.unknownIdentifier): Unknown identifier `isCriticalPointAt_congr_of_eventuallyEq`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:20:42: error: unsolved goals
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+H : Type u_2
+X : Type u_3
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ E H
+φ : E → X
+ψ : X → E
+f : E → ℝ
+y : E
+hφ : MDiffAt φ y
+hψ : MDiffAt ψ (φ y)
+hpoint : ψ (φ y) = y
+hinv : ∀ᶠ (z : E) in 𝓝 y, ψ (φ z) = z
+hf : DifferentiableAt ℝ f y
+hreg : fderiv ℝ f y ≠ 0
+hf' : MDiffAt f (ψ (φ y))
+hactual : MDiffAt (f ∘ ψ) (φ y)
+hloc : (f ∘ ψ) ∘ φ =ᶠ[𝓝 y] f
+hc : mfderiv% (f ∘ ψ) (φ y) = 0
+hccomp : IsCriticalPointAt 𝓘(ℝ, E) ((f ∘ ψ) ∘ φ) y
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:89:4: error: Application type mismatch: The argument
+  MDifferentiableAt.prodMap (ContMDiffAt.mdifferentiableAt hχ ?m.474) mdifferentiableAt_id
+has type
+  MDiffAt (Prod.map (↑D.χ) id) (y, ?m.528)
+but is expected to have type
+  MDiffAt (Prod.map (↑D.χ) id) (y, t)
+in the application
+  notCritical_of_chart_inverse
+    (MDifferentiableAt.prodMap (ContMDiffAt.mdifferentiableAt hχ ?m.474) mdifferentiableAt_id)
+'Poincare4D.EndLocalRounding.chartEndFamily_ambient_regular' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

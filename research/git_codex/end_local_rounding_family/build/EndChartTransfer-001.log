@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:30:17: error: Type mismatch: After simplification, term
+  Eq.symm hd
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (((f ∘ ψ) ∘ φ) y))
+    (↑(tangentSpaceCast 𝓘(ℝ, ℝ) (f y) (((f ∘ ψ) ∘ φ) y)) ∘SL
+      ↑(NormedSpace.fromTangentSpace (f y)).symm ∘SL fderiv ℝ f y ∘SL ↑(NormedSpace.fromTangentSpace y))
+    0
+but is expected to have type
+  @Eq (E →L[ℝ] ℝ) (fderiv ℝ f y) 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:76:20: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds D.χ.open_source hsrc
+has type `(𝓝 y).1 D.χ.source` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:77:33: error: Invalid projection: Type of
+  hz
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:79:4: error: Application type mismatch: The argument
+  MDifferentiableAt.prodMap (ContMDiffAt.mdifferentiableAt hχ ?m.325) mdifferentiableAt_id
+has type
+  MDiffAt (Prod.map (↑D.χ) id) (y, ?m.379)
+but is expected to have type
+  MDiffAt ?m.298 ?m.301
+in the application
+  notCritical_of_chart_inverse
+    (MDifferentiableAt.prodMap (ContMDiffAt.mdifferentiableAt hχ ?m.325) mdifferentiableAt_id)
+'Poincare4D.EndLocalRounding.chartEndFamily_ambient_regular' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

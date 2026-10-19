@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:91:4: error: Type mismatch
+  ContMDiffAt.mdifferentiableAt hfwd
+    (of_eq_true
+      (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+has type
+  MDiffAt (Prod.map (↑D.χ) id) (y, t)
+but is expected to have type
+  MDiffAt (Prod.map (↑D.χ) id) (y, t)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:93:4: error: Type mismatch
+  ContMDiffAt.mdifferentiableAt hrev
+    (of_eq_true
+      (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+has type
+  MDiffAt (Prod.map (↑D.χ.symm) id) (↑D.χ y, t)
+but is expected to have type
+  MDiffAt (Prod.map (↑D.χ.symm) id) (Prod.map (↑D.χ) id (y, t))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:111:4: error: Type mismatch: After simplification, term
+  hprod
+ has type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (MorseModel n × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd H ℝ) (instTopologicalSpaceModelProd H ℝ) (I.prod 𝓘(ℝ, ℝ)) (X × ℝ)
+    instTopologicalSpaceProd (prodChartedSpace H X ℝ ℝ) (MorseModel n × ℝ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (MorseModel n) ℝ) (instTopologicalSpaceModelProd (MorseModel n) ℝ) (𝓘(ℝ, MorseModel n).prod 𝓘(ℝ, ℝ))
+    (MorseModel n × ℝ) instTopologicalSpaceProd (prodChartedSpace (MorseModel n) (MorseModel n) ℝ ℝ) ∞
+    (Prod.map (↑D.χ.symm) id) (↑D.χ y, t)
+but is expected to have type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (MorseModel n × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd H ℝ) (instTopologicalSpaceModelProd H ℝ) (I.prod 𝓘(ℝ, ℝ)) (X × ℝ)
+    instTopologicalSpaceProd (prodChartedSpace H X ℝ ℝ) (MorseModel n × ℝ) Prod.normedAddCommGroup Prod.normedSpace
+    (MorseModel n × ℝ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace (𝓘(ℝ, MorseModel n).prod 𝓘(ℝ, ℝ))
+    (MorseModel n × ℝ) instTopologicalSpaceProd (chartedSpaceSelf (MorseModel n × ℝ)) ∞ (Prod.map (↑D.χ.symm) id)
+    (↑D.χ y, t)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:113:21: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.left_inv D.χ hsrc
+has type
+  ↑D.χ.symm (↑D.χ y) = y
+but is expected to have type
+  (↑D.χ.symm (↑D.χ y, t).1, (↑D.χ y, t).2).1 = (↑D.χ.symm (↑D.χ y, t).1, (↑D.χ y, t).2).1
+in the application
+  Prod.ext (OpenPartialHomeomorph.left_inv D.χ hsrc)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_local_rounding_family/EndChartTransfer.lean:127:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds D.χ.open_source hsrc
+has type `(𝓝 y).1 D.χ.source` which does not have the necessary form.
+'Poincare4D.EndLocalRounding.chartEndFamily_ambient_regular' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.EndLocalRounding.chartEndFamily_smooth_at' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.EndLocalRounding.chartEndFamily_boundary_regular' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.EndLocalRounding.chartEndFamily_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
