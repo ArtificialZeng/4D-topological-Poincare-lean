@@ -181,3 +181,10 @@
   `research/git_claude/shrinking/design-subtree-build/`): `DesignTree.anc`, `DesignTree.sub`, `sub_χ_apply`,
   `sub_torus`, `sub_stage` (exact packet statement), `sub_root_source`, `shrinksInside_rel_sub`, root/zero/empty
   cases. Author compile and independent audit exit 0, zero warnings, standard three axioms.
+
+## 2026-10-19 UTC — DesignDiskLemma81.lean (per-disk Lemma 8.1, successor named by CL-003-DESIGNSUBTREE)
+
+- `DesignDiskLemma81.lean` (179 lines, sha256 prefix `2e2eedd9aad34d06`, commit `1473870d`, record
+  `research/git_claude/shrinking/design-disk-lemma81-build/`): `shrinksInside_rel_disk`, `diskBoundary_disjoint_stage`,
+  `lemma81_disk`, `exists_ambient_homeomorph_disk`, `DefiningSequenceData.shiftAdd`. Author compile and independent
+  audit exit 0, zero warnings, standard three axioms.
