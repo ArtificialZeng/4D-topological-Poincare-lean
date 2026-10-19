@@ -122,3 +122,28 @@ the same model (the product topology with an equivalent norm).
 
 Recorded as a design update; the actual homeomorphism proof is the next implementation step and is
 not claimed here.
+
+## Round 26: core definitions and key norm lemma compile
+
+`research/git_deepseek/DS-011-slide-trumpet/TrumpetCore.lean` **compiles (exit 0, olean 109128 B)** in
+the overlay environment, containing:
+
+```lean
+abbrev E3 := ℝ × ℝ × ℝ
+abbrev Model := ℝ × E3
+def axial (s : ℝ) : ℝ := Real.log (s + 2)
+def norm3 (v : E3) : ℝ := |v.1| + |v.2.1| + |v.2.2|
+def Umodel (r : ℝ → ℝ) : Set Model := {p | -2 < p.1 ∧ norm3 p.2 < 2 * r p.1}
+def smul3 (a : ℝ) (v : E3) : E3 := (a * v.1, a * v.2.1, a * v.2.2)
+def radial3 (w : E3) : E3 := smul3 (1 / (1 - norm3 w)) w
+def radial3Inv (u : E3) : E3 := smul3 (1 / (1 + norm3 u)) u
+theorem norm3_nonneg (v : E3) : 0 ≤ norm3 v
+theorem norm3_smul3 (a : ℝ) (ha : 0 ≤ a) (v : E3) : norm3 (smul3 a v) = a * norm3 v
+theorem norm3_inv_lt_one (u : E3) : norm3 (radial3Inv u) < 1
+```
+
+The three lemmas are the arithmetic core of every later obligation: nonnegativity, homogeneity for
+non-negative scalars, and the strict contraction `norm3 (u / (1 + norm3 u)) < 1` that keeps the radial
+inverse inside the ball.  Remaining for the trumpet proper: the two round trips
+(`radial3 (radial3Inv u) = u`, `radial3Inv (radial3 w) = w` on `norm3 w < 1`), continuity of `axial`,
+`radial3` and `radial3Inv`, and assembling the `Umodel r ≃ₜ Model` homeomorphism from them.
