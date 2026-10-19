@@ -11,3 +11,8 @@
   - Fold consistency: `ballFold` of these points returns `outerMark`.
   - Relation to the actual corrected mark through `SingleKink.homeomorph` / `outerCoordinates`.
 - Not claimed: a corrected CP2, linking, or the dumbbell cancellation identification. Those remain later consumers.
+
+**Extension (step 1b), same file.** The feet, i.e. the cut-segment part `Re q = 0` of the same roof. They get the same
+explicit sphere formula, and the fold identification `ballPoint false q v ~ ballPoint true q v` is explicit. This
+gives the explicit dumbbell structure (attaching torus plus feet). The cut-tube formula (step 2) is deferred; it is
+bookkeeping-heavy and low in new content.
