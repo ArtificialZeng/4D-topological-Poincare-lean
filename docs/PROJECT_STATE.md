@@ -2,6 +2,27 @@
 
 The unconditional four-dimensional **topological** Poincaré theorem is NOT proved and has NOT been submitted. The baseline is preservation of research, not acceptance of every experiment. No percentage derived from file counts is used.
 
+## Latest bounded acceptance — 2026-10-20
+
+Current precise dependency frontier: `docs/PROOF_DAG.md`, the accepted
+scoped-L2 manifests, and shared task state supersede the dated historical
+paragraphs below. Integration94103b89 accepts the true original refined
+realization19-source/239-owned assembly and actual full-level tangent3-source/
+12-owned assembly. Official Lean4.35 fresh bounded gates are zero-warning and
+standard-three-axiom; human-expert full Freedman semantic certification is
+separately NOT_PERFORMED. No original theorem/product claim follows.
+
+Codex author0ff78c52 now binds actual collars to the same current refined
+handle; author5c48557a supplies true smooth original S2/tube maps. Root is
+connecting the latter to original M/h/p with internally supplied global
+regularity. Simultaneous normal-tube separation and actual normal-quotient
+framing are active nonoverlapping successors. External Claude genuinely
+committed8bf3bc421 (receipt49) after importing the radius consumer and is
+actively building the marked source slab with no permission wait. External
+DeepSeek remains under its existing local daily call cap; no new invocation,
+counter reset, account switch or paid fallback is used. These internal Codex
+subagents are NOT attributed to external Claude/DeepSeek.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.

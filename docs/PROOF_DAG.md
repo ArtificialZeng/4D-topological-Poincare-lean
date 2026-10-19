@@ -26,6 +26,44 @@
 
 本文件保留旧 [critical-path registry](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/critical-path.json) 的历史意义，以实际源码陈述与精确 receipt 校正当前状态。它不改写旧 registry、证明、冻结清单或验收证据。语义 DAG 只刻画主线及关键深叶；完整 canonical **源码直接导入**邻接另见 [canonical-imports.json](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/coord/audit/canonical-imports.json)。两种图的含义不同。
 
+## Accepted incremental geometry assembly (2026-10-20)
+
+Integration `94103b89a7be3d80fd6c646d53511fc11bd01dfb` incorporates two
+independently machine-reviewed bounded L2 milestones. These entries supersede
+older frontier statements below; they do not change a completion percentage.
+
+| Actual dependency | Verified scope | Still required |
+|---|---|---|
+| Original Type0 M/h/p to refined countable realization | `ca994664`, peer `3f9e6cd8`: true refined closed-handle families feed returned R.inputs and NEW literal source; same original W/g/ends/levels/control; each actual sphere energy globally three-stratum regular | This supplies local regular levels, not a common cancellation level or actual product |
+| Full actual 4D regular level, including both physical ends | prior23-source scopedL2 `b9979d321`; actual smooth atlas, ambient inclusion and actual-map factor; actual sphere tubes and same-band level transport | No false Boundaryless W; level fundamental group remains an obligation |
+| Actual level tangent | `e4f8183c`, peer `8bfa8c23`: d(inclusion) injective, range=ker(dg) on same real atlas including physical ends | This does not give sphere normal framing or Whitney disks |
+| Actual obstacles and entire marked boundary radius change | `3d241d22` and `61d69555`, included19-source peer: original finite closed handles/endboxes supply protected products; full original coface and corrected OUTER parent parameters retained under true whole-boundary radius change | Expanded tubes need simultaneous separation; final boundary psi/gauge/Whitehead recognition still in development |
+
+Author-compiled successors, usable immediately but not independently accepted:
+`0ff78c52` binds collars to the SAME actual chart used by refined R (52-owned);
+`5c48557a` supplies canonical literal S2 atlas and both original tube/sphere
+maps C-infinity into their globally regular full4D level (33-owned, actual
+regularity explicit). Root is connecting these to the original M/h/p terminal.
+Finite simultaneous tube separation and genuine normal tangent quotient
+framing are disjoint active Codex tasks. External Claude committed `8bf3bc421`
+(18-owned, receipt49), consumed the radius transport, and is building the
+original source slab; its full psi is not yet proved.
+
+### Proper-route guard
+
+Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up
+AFTER replacing1/4-handles and ordering2/3-handles. Printed p440 explicitly
+warns that global-middle-level locally finite intersection arguments had not
+been generalized there; pp445-447 instead construct controlled compact pieces
+and slabs. Our countable Morse realization alone supplies neither the local
+2/3 normalization nor the proper controlled-piece construction. Do not treat
+one global middle level as an already available premise or silently replace
+Freedman's proper argument by such an unproved shortcut. The finite smooth
+sphere/tube work supplies local geometry for actual finite working pieces.
+Likewise the reference `Morse.Rearrangement.exists_selfIndexing` requires a
+Boundaryless model; it cannot directly be instantiated with the actual
+half-space native W model without a genuine relative-boundary adapter.
+
 ## 1. 冻结目标与状态用语
 
 原题见 [problem.md](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/problem.md)：
