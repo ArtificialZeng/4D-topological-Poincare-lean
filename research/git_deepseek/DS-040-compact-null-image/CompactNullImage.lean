@@ -20,13 +20,14 @@ theorem finite_large_diam_image_of_compact
   intro i hi
   by_contra h
   have hlt : Metric.diam (C i) < δ := lt_of_not_ge h
-  have hbdd := hK.isBounded.subset (hC i)
   have hdiam : Metric.diam (f '' C i) ≤ ε / 2 := by
     apply Metric.diam_le_of_forall_dist_le (by positivity)
     rintro x ⟨a, ha, rfl⟩ y ⟨b, hb, rfl⟩
     have hab : dist a b < δ :=
-      lt_of_le_of_lt (Metric.dist_le_diam_of_mem hbdd ha hb) hlt
-    exact hδ (hC i ha) (hC i hb) hab
+      lt_of_le_of_lt (Metric.dist_le_diam_of_mem (hK.isBounded.subset (hC i)) ha hb) hlt
+    exact le_of_lt (hδ a (hC i ha) b (hC i hb) hab)
+  have hi' : ε ≤ Metric.diam (f '' C i) := hi
+  have hcontr : ε ≤ ε / 2 := le_trans hi' hdiam
   linarith
 
 end FreedmanCompactNullImage
