@@ -207,3 +207,13 @@
   (380 lines, sha256 prefix `29ad187de1d4d6c4`), `threadDisk_flat`, `nearHomeomorphismRel_threadDisk`,
   `threadDisk_image_flat` (58 lines, `ca4446e6b63e7a5a`). Author compiles and independent audit exit 0, zero warnings,
   standard three axioms.
+
+## 2026-10-19 UTC — DesignCompactStep2.lean and DesignCompactThreadFlat.lean (CL-003-COMPACTTHREADFLAT)
+
+- Delivery A `b1ab48ec`: `DesignCompactStep2.lean` (169 lines, sha256 prefix `737f9a9b740f129b`),
+  `exists_compact_thread_neighborhood`; approved strengthening `exists_flatChart_subset` in `ChartPlaneFlat.lean`
+  (394 lines, `cc2db4a11be2b104`).
+- Delivery B `0d5448f4`: `DesignCompactThreadFlat.lean` (101 lines, `ca125e16b8efcd45`),
+  `nearHomeomorphismRel_threadDisk_on_compact`, `exists_compact_thread_flat_images`.
+- All compiles and audits exit 0, zero warnings, standard three axioms. Record:
+  `research/git_claude/shrinking/design-compact-step2-build/`.
