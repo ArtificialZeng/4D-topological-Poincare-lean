@@ -39,3 +39,14 @@ The original four-dimensional topological Poincaré goal is unchanged and **not*
 in this report claims S2, the theorem, or acceptance beyond author-compiled candidates.  No other
 worktree was edited, no account/model/permission changed, and the old 256-round Goal limit was left
 untouched.
+
+## Replay verifications (round 4)
+
+Both recent completions were replayed in fresh directories from the committed sources alone:
+
+| deliverable | replay window (UTC) | exit | olean | terminals | source SHA256 |
+|---|---|---|---|---|---|
+| DS-040 `CompactNullImage.lean` | 07:11:02Z → 07:11:04Z | 0 | 103040 | std3 | `393efc49…` (matches the official receipt) |
+| DS-035 `DS035PointRestrictionLift.lean` | 07:11:22Z → 07:11:25Z | 0 | 274448 | all four std3 | `a27b4ba4…` |
+
+So both are reproducible from Git, not only from the working tree.
