@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T06:37:43.253009+00:00
+Updated: 2026-10-19T06:56:17.797602+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
-| claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | PAUSED | DS038 budget exhausted after two failed builds; draft preserved. Root handles categorical glue; no unchanged automatic retry. Existing Desktop/file/Git permissions unchanged. |
+| codex | AVAILABLE | 2026-10-19 current account ordinaryUsageAllowed=true (12% weekly used); root plus three collaboration workers started. Historical child quota failure retained; no credit reset, account or paid API change. |
+| claude | BUSY | Existing Desktop Opus5.5 highest continuing original threading disk family; task pointer visibly read; no duplicate CLI. Root patch was approved by human. |
+| deepseek | BUSY | DS039 new isolated CLI running; first tool actually compiled exact template. Old Desktop Goal256 preserved; no duplicate write. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -221,7 +221,11 @@ External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED —
 External reservation CX-BOUNDARY-PARAMETERS: HANDED_OFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
 External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED — 
 External reservation CX-BOUNDARY-CYLINDER-REPAIR: HANDED_OFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
-External reservation CL-003-DESIGNSUBTREE: READY_NOT_ACKNOWLEDGED — 
+External reservation CL-003-DESIGNSUBTREE: HANDED_OFF — 
+External reservation CL-003-DESIGNPERDISK: HANDED_OFF — Author continued named successor immediately and compiled actual per-disk+core+ambient forms. Registered filename reconciled; no duplicate requested.
+External reservation CL-003-THREADDISKS: IN_PROGRESS — 
+External reservation DS-039-FRESH-CLI: IN_PROGRESS — 
+External reservation CX-STRICT-DISK-POINT-RLP: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

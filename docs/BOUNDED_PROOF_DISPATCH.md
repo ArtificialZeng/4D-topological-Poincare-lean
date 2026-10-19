@@ -66,3 +66,9 @@ No change to Desktop session permissions, accounts, paid API authorization,
 mathematical acceptance criteria or private-repository publication policy.
 Author-compiled fixed-SHA candidates remain immediately usable; use one
 coordinated independent check at a substantive milestone.
+
+## Explicit execution authority — user update 2026-10-19 14:50 +08
+
+The user explicitly reauthorized Codex to operate Claude and DeepSeek task sessions, send bounded Git task notifications, and approve concrete project file edits, Bash/Lean commands and Git commits. This supersedes older no-GUI/no-session-control text for this project. Use the supported computer-use tool for desktop interactions, prefer Git/CLI for formal results, and preserve active work and session context. It does not authorize disabling global security controls, buying credits, switching accounts, paid-API fallback, destructive Git/history changes or public disclosure. The user personally approved the old Claude root patch; do not attribute that approval to Codex.
+
+A packet is not a running task. Record delivery, actual ACK, process or session activity, first source edit or compiler invocation, then completed handoff. A completed author candidate immediately permits the next scoped development task; semantic acceptance remains a separate milestone. Inspect active jobs at task start/end and at five-minute heartbeat recovery. Three unchanged failed attempts require transfer or a genuinely different bounded obligation; never recycle an already-proved producer.
