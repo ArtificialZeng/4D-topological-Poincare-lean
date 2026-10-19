@@ -1,0 +1,136 @@
+{
+  "task": "CX-COMPACT-CONVEX-REGULAR-COMPRESSION",
+  "status": "AUTHOR_COMPILED",
+  "checked_at_utc": "2026-10-19T07:52:49.343724+00:00",
+  "lean": "official 4.35.0",
+  "records": [
+    {
+      "module": "CompactConvexCompression",
+      "receipt": "build/CompactConvexCompression-002.json",
+      "source_sha256": "2fa4ee5b8b640c03cbc83a73773fc805c5052423463deb55e5a269485fc116ec",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": [
+        {
+          "declaration": "LashofCompactConvexCompression.compression_preserves_convex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofCompactConvexCompression.exists_compact_convex_point_comparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CenteredConvexCompression",
+      "receipt": "build/CenteredConvexCompression-001.json",
+      "source_sha256": "7103abadea37ecdfef32890d9e3b81bb89eb5f3bfdd270fe53cdc423fe344eb4",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": [
+        {
+          "declaration": "LashofCompactConvexCompression.exists_compact_convex_comparison_at",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CompactConvexBoundary",
+      "receipt": "build/CompactConvexBoundary-002.json",
+      "source_sha256": "701e4d704ae7ebb315b0c5eae182d61078aec38bf0ecbd590e244373a683d88e",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": [
+        {
+          "declaration": "LashofCompactConvexBoundary.exists_boundary_homotopy_filler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofCompactConvexBoundary.exists_point_family_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofCompactConvexBoundary.exists_germ_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofCompactConvexBoundary.point_subset",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "module": "OneHandleConvexExtensions",
+      "receipt": "build/OneHandleConvexExtensions-001.json",
+      "source_sha256": "435f183f1d985f905213a6eac9d7c292bb4c96520fa887af2844d255c3f59bc4",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": [
+        {
+          "declaration": "LashofOneHandleConvexExtensions.original_core_germ_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofOneHandleConvexExtensions.negative_trace_germ_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "LashofOneHandleConvexExtensions.positive_trace_germ_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "public_owned_declarations_printed": 10,
+  "inherited_source_commits": {
+    "DiskPointCompression": "53e97bb5d06020f367e6f32c89dbb5c7588806ac",
+    "RegularBoundaryGermRepresentatives": "e52efb049d0be8b3de5619da4fa1ed18a7e74817",
+    "OneHandleTraces": "13c1b8af63b27316bf763b3ad9dcb4b19fcbbf16",
+    "OneHandleConvex": "8ae24b5298355c25b3bc47bdf5af288df88dc46a"
+  },
+  "ds043_source_sha256": "5d6236aebf90344317f6ace1429973f5b2871721006f8fbd34921d2ccbe5ca51",
+  "attribution": {
+    "Codex": "compact-convex radial compression, original arbitrary-center transport, boundary homotopy and empty-boundary extension, actual consumer",
+    "DeepSeek": "actual core convexity, endpoint compactness/convexity and centers; existing core compactness proof exposed without new math credit"
+  },
+  "new_desired_inputs": [],
+  "full_relative_handle_comparison_proved": false,
+  "full_original_poincare_proved": false,
+  "inherited_banks_recompiled": false
+}
