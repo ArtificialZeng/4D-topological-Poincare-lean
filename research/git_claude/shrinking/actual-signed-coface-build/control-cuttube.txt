@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlTube.lean:121:2: error: Tactic `rfl` failed: The left-hand side
+  ↑(CutParentCross.localMap negative (CutGeneratorLift.localPatchPoint negative s (tq negative w)))
+is not definitionally equal to the right-hand side
+  (KinkyPlumbing.signedSwap negative)
+    (KinkyPlumbing.closedRealization negative ⋯
+      ↑(GlobalPlumbingBoundaryLoop.localBoundaryPoint negative
+          (BoundaryPeriodicLocal.physicalPoint
+            ((BoundaryPeriodicLocal.localCoordinates negative)
+              (BoundaryPeriodicLocal.longitudinal negative s, (↑w).re, (↑w).im))
+            ⋯)))
+
+negative : Bool
+s : ↑I
+w : ↑(CutGeneratorLift.NormalDisk negative)
+h :
+  KinkyPlumbing.closedRealization negative ⋯
+      ↑(GlobalPlumbingBoundaryLoop.localBoundaryPoint negative
+          (BoundaryPeriodicLocal.physicalPoint
+            ((BoundaryPeriodicLocal.localCoordinates negative)
+              (BoundaryPeriodicLocal.longitudinal negative s, (↑w).re, (↑w).im))
+            ⋯)) =
+    localTubeCross negative s w
+⊢ ↑(CutParentCross.localMap negative (CutGeneratorLift.localPatchPoint negative s (tq negative w))) =
+    (KinkyPlumbing.signedSwap negative)
+      (KinkyPlumbing.closedRealization negative ⋯
+        ↑(GlobalPlumbingBoundaryLoop.localBoundaryPoint negative
+            (BoundaryPeriodicLocal.physicalPoint
+              ((BoundaryPeriodicLocal.localCoordinates negative)
+                (BoundaryPeriodicLocal.longitudinal negative s, (↑w).re, (↑w).im))
+              ⋯)))
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlTube.lean:193:6: error: Type mismatch
+  cutCross_localLift_explicit negative ?m.82 w
+has type
+  ↑((CutParentCross.cutCrossHomeomorph negative) ((CutGeneratorLift.localLift negative) (?m.82, tq negative w))) =
+    (KinkyPlumbing.signedSwap negative) (localTubeCross negative ?m.82 w)
+but is expected to have type
+  ↑((CutParentCross.cutCrossHomeomorph negative)
+        ((CutGeneratorLift.localLift negative) (⟨2 * ↑t - 1 / 2, ⋯⟩, tq negative w))) =
+    localTubeCross negative ⟨2 * ↑t - 1 / 2, ⋯⟩ w
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlTube.lean:197:8: error: Type mismatch
+  cutCross_localLift_explicit negative ?m.120 w
+has type
+  ↑((CutParentCross.cutCrossHomeomorph negative) ((CutGeneratorLift.localLift negative) (?m.120, tq negative w))) =
+    (KinkyPlumbing.signedSwap negative) (localTubeCross negative ?m.120 w)
+but is expected to have type
+  ↑((CutParentCross.cutCrossHomeomorph negative)
+        ((CutGeneratorLift.localLift negative) (⟨2 * ↑t - 1 / 2, ⋯⟩, tq negative w))) =
+    localTubeCross negative ⟨2 * ↑t - 1 / 2, ⋯⟩ w
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlTube.lean:219:62: error: unsolved goals
+negative : Bool
+t : ↑I
+ht : ↑t ≤ 1 / 4
+w : ↑(CutGeneratorLift.NormalDisk negative)
+⊢ normalRadius • ↑(Circle.exp (normalAngle negative (1 / 2 - 2 * ↑t) (↑w).re (↑w).im)) = ↑w
+'Poincare4D.ActualCutGeneratorBallTube.firstHalfPoint_normal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.cutCross_lower_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.cutCross_localLift_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.ballTube_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.norm_explicitTubePoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.explicitTubePoint_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.explicitTubePoint_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.ballFold_explicitTubePoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCutGeneratorBallTube.isClosedEmbedding_explicitTubePoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
