@@ -10,8 +10,9 @@
 |---|---|---|
 | 单临界值全部原胞腔的相对附着 | `e6efa5b27`，独审 `f6e8161ee`，集成限定L2 `746631405`，129 owned | 不包括无限迭代/几何消去 |
 | 任意有限原三层临界附着 | `2a07cc979`，实际regular supplier `202f637e5`，独审 `9dfb756f7`；16新相关数学源在integration fresh编译，255 owned标准公理 | 原F的有限结论不自动给出proper无限分解 |
-| 任意指定保护层的有限附着 | `a378ebaa5`，实际protected transport `b00416460`，作者编译 | 新literal source仍须显式添加正规领口 |
-| 真实完整正规领口附着 | `530cc30a4`，作者编译75 owned；source为完整Level×Icc沿整face的商，逐点固定全部原lower | 正在实现buffered finite consumer，再到countable实际塔；不能用旧carrier不变的regular transport冒充新增领口 |
+| 任意指定保护层的有限附着 | `a378ebaa5` 与实际同场protected transport `b00416460`；独审 `bf2ff7387`，限定L2 `CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS` 已集成 | 任意指定d已真实保护；不能替代无限proper极限证明 |
+| 真实完整正规领口附着 | `530cc30a4`，完整Level×Icc沿整face商；全部旧lower逐点固定且正逆/两端迹已证；与buffered组合经305-owned限定L2集成 | 不再把旧carrier不变regular transport当新增领口；无限colimit仍待证 |
+| 实际buffered有限源增长 | `c8fee80c2`，字面领口及cell lower-copy递归transition，H∘j在全部旧点等原realization；闭嵌入、正逆、累计原两端迹及真final新点；独审 `bf2ff7387`，15源305-owned，L2已集成 | 实际countable coherent tower/colimit topology/proper limiting homeomorphism与Whitney/HC/DET均仍分开 |
 | 原始四维底/顶边界附着商 | DeepSeek `05b0fb413`、`94c9ea1ec`、`b29d2409c` 作者编译 | DS085在同一个实际A上的双端上子水平装配 |
 | 实际内部正则层四维图册 | Codex `17c3f9838`，作者编译66 owned，保原native W及实际非空例 | FullLevel在物理端部的半空间图册正在做；工作群/几何对偶/Whitney disk不由此自动推出 |
 | 有限Casson实际边界标记 | Claude `c55108cc5`整个边界分类；`ab09cbe7e`显式ψ强制部分/接缝 | E1外部延拓、实际gauge与完整ψ仍在构造 |
