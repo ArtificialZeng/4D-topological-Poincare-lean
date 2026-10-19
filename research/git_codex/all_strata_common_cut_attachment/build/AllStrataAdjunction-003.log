@@ -1,0 +1,119 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:82:8: error: don't know how to synthesize implicit argument `a₁`
+  @congrArg { y // y ∈ T.lowerSet ∪ range T.allCellMap } (↑(CappedCylinder ↑U))
+    ((DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage T.inclusion T.attaching T.allCellMap
+        (unionHomeomorph._proof_1 T) ?m.103 ?m.104 ?m.105 ?m.106)
+      (adjunctionLower T.attaching x))
+    ⟨↑x, Or.inl x.property⟩ Subtype.val
+    (DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage_lower T.inclusion T.attaching T.allCellMap
+      (unionHomeomorph._proof_1 T) ?m.103 ?m.104 ?m.105 ?m.106 x)
+context:
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := ⋯
+⊢ { y // y ∈ T.lowerSet ∪ range T.allCellMap }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:82:81: error: don't know how to synthesize placeholder for argument `hclosed`
+context:
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := ⋯
+⊢ IsClosed[instTopologicalSpaceSubtype] T.lowerSet
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:82:79: error: don't know how to synthesize placeholder for argument `hboundary`
+context:
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := ⋯
+⊢ ∀ (d : T.cells), T.allCellMap d ∈ T.lowerSet → d ∈ range T.inclusion
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:82:77: error: don't know how to synthesize placeholder for argument `hcont`
+context:
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := ⋯
+⊢ Continuous[_, instTopologicalSpaceSubtype] T.allCellMap
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:82:75: error: don't know how to synthesize placeholder for argument `hc`
+context:
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := ⋯
+⊢ Injective T.allCellMap
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:80:56: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+this : Fintype (Index F c) := indexFintype F c
+⊢ ↑((T.unionHomeomorph hg) (T.lowerCopy x)) = ↑x
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_trace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

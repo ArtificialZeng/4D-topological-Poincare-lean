@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:41:46: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_zero`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:41:2: error: Type mismatch: After simplification, term
+  parameters_value D 1 d hE hR he (q, 0)
+ has type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) + ↑1 * (d.s * ↑0) / 2 =
+    c - d.δ + (d.δ + (d.R ^ 2 * ‖d.s • ↑q.2‖ ^ 2 + d.e * d.s * ↑0) / 2) * (1 - ‖↑q.1‖ ^ 2)
+but is expected to have type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) =
+    c - d.δ + (d.δ + d.R ^ 2 * ‖d.s • ↑q.2‖ ^ 2 / 2) * (1 - ‖↑q.1‖ ^ 2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:50:46: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_zero`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:50:2: error: Type mismatch: After simplification, term
+  parameters_lower_iff D 1 d hE hR he (q, 0)
+ has type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) + ↑1 * (d.s * ↑0) / 2 ≤ c - d.δ ↔ ‖↑q.1‖ = 1
+but is expected to have type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) ≤ c - d.δ ↔ ‖↑q.1‖ = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:59:46: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_zero`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean:59:2: error: Type mismatch: After simplification, term
+  parameters_band D 1 d hE hR he ε hδ hs (q, 0)
+ has type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) + ↑1 * (d.s * ↑0) / 2 ∈ Ioo (c - ε) (c + ε)
+but is expected to have type
+  f (closedHandle D (⟨factor d (q, 0) • ↑q.1, ⋯⟩, ⟨d.s • ↑q.2, ⋯⟩)) ∈ Ioo (c - ε) (c + ε)
+'Poincare4D.AllStrataCommonCut.interiorParameters_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataCommonCut.isClosedEmbedding_interiorParameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

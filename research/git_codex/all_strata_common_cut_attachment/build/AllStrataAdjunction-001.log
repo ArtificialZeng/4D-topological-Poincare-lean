@@ -1,0 +1,196 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:28:51: error: unexpected token '('; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:25:35: error: Application type mismatch: The argument
+  F
+has type
+  JointFamily U g f₀ f₁ u v N
+but is expected to have type
+  Opens ?m.226
+in the application
+  @interior_disjoint_bottom ?m.226 ?m.227 ?m.228 F
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:26:32: error: Application type mismatch: The argument
+  F
+has type
+  JointFamily U g f₀ f₁ u v N
+but is expected to have type
+  Opens ?m.239
+in the application
+  @interior_disjoint_top ?m.239 ?m.240 ?m.241 F
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:27:36: error: Application type mismatch: The argument
+  F
+has type
+  JointFamily U g f₀ f₁ u v N
+but is expected to have type
+  Opens ?m.252
+in the application
+  @interior_disjoint_bottom ?m.252 ?m.253 ?m.254 F
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:28:42: error: Type mismatch
+  hij
+has type
+  Sum.inr (Sum.inl p) ≠ Sum.inr (Sum.inl q)
+but is expected to have type
+  False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:21:96: error: unsolved goals
+case inr.inl.inr.inr
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : BottomAt c
+q : TopAt c
+hij : Sum.inr (Sum.inl p) ≠ Sum.inr (Sum.inr q)
+⊢ Disjoint (range (oldMap F c (Sum.inr (Sum.inl p)))) (range (oldMap F c (Sum.inr (Sum.inr q))))
+
+case inr.inr.inl
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : TopAt c
+q : InteriorAt c
+hij : Sum.inr (Sum.inr p) ≠ Sum.inl q
+⊢ Disjoint (range (oldMap F c (Sum.inr (Sum.inr p)))) (range (oldMap F c (Sum.inl q)))
+
+case inr.inr.inr.inl
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : TopAt c
+q : BottomAt c
+hij : Sum.inr (Sum.inr p) ≠ Sum.inr (Sum.inl q)
+⊢ Disjoint (range (oldMap F c (Sum.inr (Sum.inr p)))) (range (oldMap F c (Sum.inr (Sum.inl q))))
+
+case inr.inr.inr.inr
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p q : TopAt c
+hij : Sum.inr (Sum.inr p) ≠ Sum.inr (Sum.inr q)
+⊢ Disjoint (range (oldMap F c (Sum.inr (Sum.inr p)))) (range (oldMap F c (Sum.inr (Sum.inr q))))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:41:20: error: Invalid field notation: Function `cells` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:43:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:45:2: warning: Unused tactic linter: `by_cases hij : i = j` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:46:2: warning: Unused tactic linter: `·
+  subst j
+  exact congrArg (Sigma.mk i) ((T.cellMap_embedding i).injective h)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:48:2: warning: Unused tactic linter: `·
+  exact
+    False.elim
+      ((disjoint_left.mp (oldMaps_separated F c hij)) (T.cellMap_mem_old i p)
+        (h ▸ T.cellMap_mem_old j q))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:45:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:46:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:48:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:52:36: error(lean.unknownIdentifier): Unknown identifier `T.cellMap_embedding`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:55:20: error: Invalid field notation: Function `cells` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:56:19: error: Invalid field notation: Function `face` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:56:28: error: Invalid field notation: Function `cells` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:58:19: error: Invalid field notation: Function `face` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:61:21: error: overloaded, errors 
+  61:37 Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+  
+  Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+  
+  61:37 Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+  
+  Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:62:40: error: Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:63:34: error: Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:69:6: error(lean.invalidField): Invalid field `adjunction`: The environment does not contain `Poincare4D.AllStrataCommonCut.CutFamily.adjunction`, so it is not possible to project the field `adjunction` from an expression
+  T
+of type `CutFamily F c ε`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:71:8: error: overloaded, errors 
+  71:39 Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+  
+  Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+  
+  71:39 Invalid field notation: Function `inclusion` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+  
+  Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:77:5: error: Invalid field notation: Function `unionHomeomorph` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:80:66: error: Invalid field notation: Function `cells` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:81:5: error: Invalid field notation: Function `unionHomeomorph` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:86:48: error(lean.invalidField): Invalid field `adjunction`: The environment does not contain `Poincare4D.AllStrataCommonCut.CutFamily.adjunction`, so it is not possible to project the field `adjunction` from an expression
+  T
+of type `CutFamily F c ε`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:88:37: error(lean.invalidField): Invalid field `lowerCopy`: The environment does not contain `Poincare4D.AllStrataCommonCut.CutFamily.lowerCopy`, so it is not possible to project the field `lowerCopy` from an expression
+  T
+of type `CutFamily F c ε`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:89:12: error: Invalid field notation: Function `cells` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:89:43: error(lean.invalidField): Invalid field `cellCopy`: The environment does not contain `Poincare4D.AllStrataCommonCut.CutFamily.cellCopy`, so it is not possible to project the field `cellCopy` from an expression
+  T
+of type `CutFamily F c ε`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:87:5: error: Invalid field notation: Function `unionHomeomorph` does not have a usable parameter of type `CutFamily ...` for which to substitute `T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_trace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

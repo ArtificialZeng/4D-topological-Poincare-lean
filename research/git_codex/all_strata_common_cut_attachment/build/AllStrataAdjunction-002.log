@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:81:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompactSpace T.cells
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean:80:56: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+inst✝ : T2Space P
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+x : ↑T.lowerSet
+⊢ ↑((T.unionHomeomorph hg) (T.lowerCopy x)) = ↑x
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_trace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
