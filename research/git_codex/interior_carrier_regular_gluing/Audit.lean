@@ -1,0 +1,6 @@
+import WholeOldInteriorGluing
+
+#print axioms LashofInteriorCarrierRegularGluing.eval_eq_on_carrier_of_restriction_germ_eq
+#print axioms LashofInteriorCarrierRegularGluing.interiorUnion
+#print axioms LashofInteriorCarrierRegularGluing.exists_regular_family_on_interior_union
+#print axioms LashofInteriorCarrierRegularGluing.exists_regular_family_of_whole_old_stage_agreement
