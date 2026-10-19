@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "BUSY",
-      "reason": "One fresh bounded DS037 finite-coordinate producer reserved in idle deepseek-4; DS036 is complete by Codex, no repeat.",
+      "status": "PAUSED",
+      "reason": "DS037 bounded API-reading stall preserved; no unchanged automatic retry. Root takes exact target; future CLI packet must require early first compile, not repeated discovery.",
       "model": "deepseek-flash",
       "reasoning": "max",
       "transport": "existing_dsh_bounded_worker",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T05:08:53.497411+00:00"
+      "checked_at": "2026-10-19T05:45:49.426307+00:00"
     }
   },
   "events": [
@@ -1580769,6 +1580769,13 @@
       },
       "exec_session_id": 80211,
       "proof_accepted": false
+    },
+    {
+      "at": "2026-10-19T05:45:49.428622+00:00",
+      "kind": "bounded_worker_stall_transferred",
+      "task": "DS-037",
+      "checkpoint": "60125633612535d6454323461aa7877f860f9d15",
+      "next_task": "CX-BOUNDARY-PARAMETERS"
     }
   ],
   "milestones": [
@@ -1581674,7 +1581681,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T05:09:33.665456+00:00",
+  "updated_at": "2026-10-19T05:45:49.428634+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586136,8 +1586143,8 @@
     "DS-037-FRESH-CLI": {
       "id": "DS-037",
       "owner": "deepseek",
-      "state": "IN_PROGRESS",
-      "status": "AWAITING_HANDOFF",
+      "state": "RETRYABLE_ERROR",
+      "status": "HANDED_OFF_UNPROVED",
       "execution_environment": "isolated_bounded_cli",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1586160,13 +1586167,31 @@
       "model": "deepseek-flash",
       "reasoning": "max",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T05:09:33.257267+00:00",
-      "next_step": "Actual boundary parameter membership/map/naturality only; existing cylinder reused.",
-      "observed_worker_state": "RUNNING",
+      "updated_at": "2026-10-19T05:45:49.426307+00:00",
+      "next_step": "No unchanged retry. Exact target transferred to Codex root in separate boundary_parameter_bridge scope.",
+      "observed_worker_state": "STOPPED_OR_FAILED",
       "process_id": 49000,
       "runner_pid": 48998,
       "exec_session_id": 80211,
-      "session_id": "session-fa69a7f3-1db9-449a-a989-6cc9c6c6974d"
+      "session_id": "session-fa69a7f3-1db9-449a-a989-6cc9c6c6974d",
+      "checkpoint_commit": "60125633612535d6454323461aa7877f860f9d15",
+      "failure": "STEP_LIMIT after 246.41s; zero Lean files and zero compiler attempts; no mathematical obstruction established."
+    },
+    "CX-BOUNDARY-PARAMETERS": {
+      "id": "CX-BOUNDARY-PARAMETERS",
+      "owner": "codex",
+      "state": "IN_PROGRESS",
+      "status": "AWAITING_HANDOFF",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/boundary_parameter_bridge/"
+      ],
+      "packet": "coord/dispatch/deepseek-boundary-parameters/BRIEF.md",
+      "prior_attempt": "60125633612535d6454323461aa7877f860f9d15",
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T05:45:49.426307+00:00",
+      "reason": "Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall."
     }
   },
   "recovery": {
