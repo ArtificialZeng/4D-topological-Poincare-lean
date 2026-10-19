@@ -1,0 +1,28 @@
+def Poincare4D.EndLocalRounding.endRegion : (n : ℕ) → ℝ → Set (MorseModel n × ℝ) :=
+fun n R => {z | 0 ≤ z.2 ∧ morseNorm n z.1 ^ 2 + 2 * z.2 ≤ R ^ 2}
+@nativeBottomPoint : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : JointRoundings F c η) →
+                        (p : BottomAt c) → ↑(EndLocalRounding.endRegion 4 (A.qB p).R₂) → ↑(CappedCylinder ↑U)
+@nativeTopPoint : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : JointRoundings F c η) →
+                        (p : TopAt c) → ↑(EndLocalRounding.endRegion 4 (A.qT p).R₂) → ↑(CappedCylinder ↑U)
