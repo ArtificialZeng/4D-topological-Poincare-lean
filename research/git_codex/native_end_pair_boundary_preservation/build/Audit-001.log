@@ -1,0 +1,65 @@
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_symm_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.ActualFiniteEndPairPasting.endRegionPair.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	_private.NativeEndBoundaryPreservation.0.Poincare4D.NativeEndPairBoundaryPreservation.top_iff_height	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.top_region_height_gt_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.endRegionPair_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.bottom_region_height_lt_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.endRegionPair_symm_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.ActualFiniteEndPairPasting.endCellPastingHomeomorph.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.top_region_not_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	_private.NativeEndBoundaryPreservation.0.Poincare4D.NativeEndPairBoundaryPreservation.bottom_iff_height	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.bottom_region_not_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeEndBoundaryPreservation	Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_ends_iff	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	12
+@Poincare4D.NativeEndPairBoundaryPreservation.endRegionPair_ends_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (i : Poincare4D.ActualNativeRegionContainment.EndIndex)
+  (x :
+    ↑(Poincare4D.ActualFiniteEndPairPasting.endAttachmentSource A ∩
+        Poincare4D.ActualNativeRegionContainment.nativeEndRegion A i)),
+  (↑((Poincare4D.ActualFiniteEndPairPasting.endRegionPair A i) x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualFiniteEndPairPasting.endRegionPair A i) x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+@Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_ends_iff : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (x : ↑(Poincare4D.ActualFiniteEndPairPasting.endAttachmentSource A)),
+  (↑((Poincare4D.ActualFiniteEndPairPasting.endCellPastingHomeomorph A) x) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualFiniteEndPairPasting.endCellPastingHomeomorph A) x) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+@Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_symm_ends_iff : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) [inst_2 : T2Space P]
+  (y : ↑(Poincare4D.ActualFiniteEndPairPasting.endAttachmentTarget A)),
+  (↑((Poincare4D.ActualFiniteEndPairPasting.endCellPastingHomeomorph A).symm y) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+      ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+    (↑((Poincare4D.ActualFiniteEndPairPasting.endCellPastingHomeomorph A).symm y) ∈
+        Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+      ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.NativeEndPairBoundaryPreservation.endRegionPair_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeEndPairBoundaryPreservation.endRegionPair_symm_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeEndPairBoundaryPreservation.endCellPastingHomeomorph_symm_ends_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
