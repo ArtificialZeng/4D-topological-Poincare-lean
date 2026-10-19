@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:28:20.453488+00:00
+Updated: 2026-10-19T19:35:05.096332+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T19:16:11.429145+00:00 | Filled-boundary ACKb25633823; actual original gluing/IOD API proof work seen; no project permission wait. |
-| deepseek | BUSY | 2026-10-19T19:16:11.429145+00:00 | Author-compiled bottom de1abf590; scoped bottom frontier/cap consumer1b55951f7 delivered, real native turn663/5676 Stop generating observed. |
+| deepseek | AVAILABLE | 2026-10-19T19:35:03.557974+00:00 | Old Desktop DS079 formally handed off a6a8479e3 due context; only isolated existing deepseek-4 may claim DS079. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -18,7 +18,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Actual filled boundary CP1/CP2 in exclusive Claude source; preserve running author and wait for actual claim/source, no duplicate dispatch. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CX-NATIVE-TOP-REGION-FRONTIER | codex | IN_PROGRESS | Actual proof and official435 compile; no desired open/interior statement added as premise. DeepSeek explicitly excludes this file/work. |
-| DS-079-END-CELL-ADJUNCTION | deepseek | READY | Deliver existing native DS; actual turn/ACK/source required. CP1–CP4 plus queued original upper transport, no per-lemma approval. |
+| DS-079-END-CELL-ADJUNCTION | deepseek | READY | Fresh bounded CLI uses same original mathematics, then host commits exact successful manifest; do not resume old Desktop same task. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -346,7 +346,8 @@ External reservation DS-077-BOUNDARY-CRITICAL-CAPTURE: AUTHOR_COMPILED —
 External reservation DS-078-NATIVE-REGION-FRONTIER: AUTHOR_COMPILED_BOTH_END_FRONTIER_AND_FULL_KERNEL_CAP_CONSUMERS — 
 External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INTEGRATED — 
 External reservation CX-NATIVE-TOP-REGION-FRONTIER: BOUNDED_AGENT_CONFIRMS_EXACT_OPEN_SUBTYPE_API_FOUND — 
-External reservation DS-079-END-CELL-ADJUNCTION: PRECISE_MODULE_QUEUED_NOT_YET_DELIVERED — 
+External reservation DS-079-END-CELL-ADJUNCTION: DESKTOP_FORMAL_HANDOFF_FRESH_CLI_READY — 
+External reservation CX-ACTUAL-FINITE-END-PASTING: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

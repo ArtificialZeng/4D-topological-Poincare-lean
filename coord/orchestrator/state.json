@@ -1576656,8 +1576656,8 @@
       "project_permission_wait": false
     },
     "deepseek": {
-      "status": "BUSY",
-      "reason": "Author-compiled bottom de1abf590; scoped bottom frontier/cap consumer1b55951f7 delivered, real native turn663/5676 Stop generating observed.",
+      "status": "AVAILABLE",
+      "reason": "Old Desktop DS079 formally handed off a6a8479e3 due context; only isolated existing deepseek-4 may claim DS079.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing_DeepSeek_Harness_desktop",
@@ -1576665,8 +1576665,8 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T19:16:11.429145+00:00",
-      "ui_state": "RUNNING",
+      "checked_at": "2026-10-19T19:35:03.557974+00:00",
+      "ui_state": "DESKTOP_HANDED_OFF",
       "project_permission_wait": false
     }
   },
@@ -1581511,6 +1581511,23 @@
       "task": "DS-079-END-CELL-ADJUNCTION",
       "dependency": "6b8e18cd7",
       "new_model_calls": 0
+    },
+    {
+      "at": "2026-10-19T19:35:04.174628+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FINITE-END-PASTING",
+      "candidate_sha": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb",
+      "record_sha256": "32dbe79168b2c455f0a9c34c9b2302b6b4988e3b59361aef7e4c1c2a64e1b5d6"
+    },
+    {
+      "at": "2026-10-19T19:35:04.174667+00:00",
+      "kind": "deepseek_fresh_context_transfer_prepared",
+      "task": "DS-079-END-CELL-ADJUNCTION",
+      "old_handoff": "a6a8479e31911210497e3c7d4a0b38b6087ddbbe",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "old_session_preserved": true,
+      "old_limits_changed": false,
+      "new_billing_route": false
     }
   ],
   "milestones": [
@@ -1582416,7 +1582433,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T19:28:19.665837+00:00",
+  "updated_at": "2026-10-19T19:35:04.174670+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1589938,22 +1589955,83 @@
       "id": "DS-079-END-CELL-ADJUNCTION",
       "owner": "deepseek",
       "state": "READY",
-      "status": "PRECISE_MODULE_QUEUED_NOT_YET_DELIVERED",
-      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
-      "branch": "agent/deepseek",
+      "status": "DESKTOP_FORMAL_HANDOFF_FRESH_CLI_READY",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
       "allowed_paths": [
         "research/git_deepseek/DS-079-end-cell-adjunction/"
       ],
       "dependencies": [
-        "6b8e18cd7",
-        "6343d57f1"
+        "CX-ACTUAL-FINITE-END-PASTING"
       ],
       "packet": "coord/dispatch/deepseek-end-adjunction/BRIEF.md",
       "theorem_statement": "endAdjunctionUnionHomeomorph A hg : endAdjunction A ≃ₜ ActualFiniteEndPairPasting.endAttachmentSource A; compose with actual endCellPastingHomeomorph and actual original-g upper transport. All original cell/face maps retained.",
       "mathematical_source": "Original AllStrataCommonCut/CutFamily source faces and reference Topology.Attachment.Union; classical same-critical-value Morse attachment consumer.",
       "proof_accepted": false,
       "updated_at": "2026-10-19T19:28:19.229974+00:00",
-      "next_step": "Deliver existing native DS; actual turn/ACK/source required. CP1–CP4 plus queued original upper transport, no per-lemma approval."
+      "next_step": "Fresh bounded CLI uses same original mathematics, then host commits exact successful manifest; do not resume old Desktop same task.",
+      "worker_slot": "deepseek-4",
+      "prompt_path": "coord/dispatch/deepseek-end-adjunction/CLI-PROMPT.txt",
+      "source_worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "desktop_handoff_sha": "a6a8479e31911210497e3c7d4a0b38b6087ddbbe",
+      "obligation_key": "DS079-original-end-adjunction",
+      "spec_approved": true
+    },
+    "CX-ACTUAL-FINITE-END-PASTING": {
+      "id": "CX-ACTUAL-FINITE-END-PASTING",
+      "owner": "codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_codex/actual_finite_end_pair_pasting/"
+      ],
+      "theorem_statement": "Actual same-W finite endCellPastingHomeomorph and original-F end-cell upper transport; interior corrections retained.",
+      "candidate_sha": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "proof_accepted": false,
+      "next_step": "Usable author candidate; full original theorem incomplete.",
+      "development_candidates": {
+        "CX-ACTUAL-FINITE-END-PASTING": {
+          "6b8e18cd762c58ff9aef6dad33e341955a86e6eb": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FINITE-END-PASTING",
+            "candidate_sha": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb",
+            "base_sha": "c4faebe8d911d521d20ef859c0b383a4d718f21b",
+            "sources": {
+              "research/git_codex/actual_finite_end_pair_pasting/InteriorBaselineAndEndCells.lean": "e1edf9f481e4447394e39b150f29f30cb9571c15ad3ffd66c2881c218e8b7134",
+              "research/git_codex/actual_finite_end_pair_pasting/NativeEndSeamFixing.lean": "cb1568cb6e4200868183513cbf08016edcc0c24067bfa3c44bf37bd387e5c888",
+              "research/git_codex/actual_finite_end_pair_pasting/ActualFiniteEndPasting.lean": "24d581148bf42a9e9a5342d2da6ef8415139593f75ff1fb18e12392151b1f1ec",
+              "research/git_codex/actual_finite_end_pair_pasting/ActualEndCellUpperTransport.lean": "4fb85ed200609399c5033a96d4604d28586a3b554f33dcb9abdee753e4089612"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_end_pair_pasting",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_end_pair_pasting/Audit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_end_pair_pasting/objects/Audit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_end_pair_pasting",
+              "exit_code": 0,
+              "finished_at": "2026-10-19T19:35:03.557974+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_end_pair_pasting/build/Audit-002.log",
+              "log_sha256": "37fe600f9d86e97fe2e96beef5e6c3afb4099373dface19f6c087146db483c60",
+              "inherited_commits": [
+                "6343d57f1edef5d11ae015cb5c806bfabdd02ef3",
+                "3f50f7f502327bd89cd60c85fea0f1ea51e1302f",
+                "198393cc4927b09df1f5c07f64f9c979880b96ab"
+              ]
+            },
+            "dependency_pins": [],
+            "record_sha256": "32dbe79168b2c455f0a9c34c9b2302b6b4988e3b59361aef7e4c1c2a64e1b5d6",
+            "recorded_at": "2026-10-19T19:35:04.174608+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FINITE-END-PASTING": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb"
+      }
     }
   },
   "recovery": {
