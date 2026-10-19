@@ -1,0 +1,18 @@
+--- eb24fd83
++++ 0fc9f7a4
+@@ -52,10 +52,11 @@
+ /-- The number of kinks of the root kinky handle. -/
+ abbrev rootKinks : ℕ := T.kinkCount 0 (rootVertex T)
+ 
+-/-- The composite of the first `m` attaching steps `Stage T 0 → Stage T m`. -/
+-def stepTo : (m : ℕ) → C(Stage T 0, Stage T m)
+-  | 0 => ContinuousMap.id _
+-  | m + 1 => (step T m).comp (stepTo m)
++/-- The composite of the first `m` attaching steps `Stage T 0 → Stage T m` (defined by `Nat.rec` so that
++no auxiliary unsafe declaration is generated). -/
++def stepTo (m : ℕ) : C(Stage T 0, Stage T m) :=
++  Nat.rec (motive := fun m => C(Stage T 0, Stage T m)) (ContinuousMap.id _)
++    (fun k ih => (step T k).comp ih) m
+ 
+ /-- The root kinky handle inside `Stage T 0`. -/
+ def rootInclusion : C(FiniteKinkPlumbing.Space (T.sign 0 (rootVertex T)), Stage T 0) :=

@@ -1,0 +1,23 @@
+# Whole ORIGINAL holes push-off — frozen development result
+
+Status: all three complete new sources actually compile with official Lean4.35, zero diagnostics; formal author gate and dependency review/acceptance are PENDING. This is not author FINAL proof acceptance, root integration or S2.
+
+`WholeOriginalHolesPushOff.exists_whole_original_holes_pushoff` takes the original open embedding u:E4→M, R>0, bounded q_i in the ORIGINAL punctured E4, and ORIGINAL partial charts c_i:E4⇸(M\{u0}). ClosedBall2 lies in each actual source; these original closed carriers are pairwise disjoint and locally finite; c_i0 is literally punctureMapu(q_i). Labels are Countable. It does NOT take a fitted family, desired ambient homeomorphism/isotopy, original-point injectivity, original-point LF, separated rays or finite-superlevel certificate as inputs.
+
+The first source derives injectivity and local finiteness of the SAME q from those carriers and the actual puncture-chart injection. The second invokes root's actual OriginalCenterRayFamily producer, then the independently reviewed whole-original-ball compression producer, to construct A and G. The third invokes the actual p309 producer A.toFlatChartFamily.toGlobalIsotopy and DeepSeek DS016 `conjugate_avoids_original`, with literal formula G.symm(F(t,Gx)). The resulting continuous Ψ begins at identity, has open-embedding slices and endpoint RANGE disjoint from SAME union_i c_i''closedBall1. Original holes are never reselected; no whole-hole containment is inferred merely from centers. No claim of total (t,x) openEmbedding is added to the slice statement.
+
+## Version/provenance discipline
+
+Before importing old compression proof bodies, compare the exact accepted whole-hole peer closure with the pending joint35 closure. All5572 common module SOURCE hashes are equal;26 native object hashes differ because the joint bank freshly compiled the impacted same-source modules. The four modules not in the joint bank are original RadialCompression, CompactSupportExtension and the two whole-hole sources. All FOUR were therefore recompiled from their exact peer-bound original sources in THIS scope's private development namespace. No old whole-hole object was mixed into the new namespace. development/dependency-comparison.json and prerequisite-runs.json retain the actual comparison and real compile outcomes.
+
+Root's OriginalCenterRayFamily and transport-helper exact DEVELOPMENT objects are linked into this PRIVATE development namespace; the joint35 old source/main objects are readonly. Their strict reference-nine-generated-companion disposition and final peer receipts remain pending, so this private bank is DEV only. DS016 author-frozen source SHA25c5cd3f811d5153535e83f6b9396efde073a07ed1bf2c35b40bee82b081dc32 was also verbatim freshly compiled here, not loaded from its differently versioned original centered namespace. It is DeepSeek's proof, not new authorship by this scope, and remains pending independent/root acceptance.
+
+## Actual recorded runs and preserved errors
+
+OriginalHoleCenterConfiguration first compile needed `change` to expose a beta-reduced equality to rw; exact failed source/log is retained at development/center01. center02 is official0/zero diagnostics. OriginalHoleFamilyFitting and WholeOriginalHolesPushOff each passed their first whole-source development compile. DS016 and the four original prerequisites all compiled0/zero diagnostics under the same private joint-derived namespace. No sorry/admit/new axiom was introduced. Full all-owned/std3/safety, actual-loader and prospective source/native-family before-after lock must be performed in the later formal gate after the upstream disposition; they are NOT claimed by this development freeze.
+
+## Mathematical boundary and next consumer
+
+The input still explicitly requires all original centers to lie in the one bounded end-chart u, expressed by their original q-coordinates and bound. External original-center compression (DS018) is separate. A further connecting consumer may pull the ORIGINAL hole charts forward by DS018's actual H, run this theorem, and conjugate back once; that needs exact source/image/LF preservation and center-coordinate equations, not a new hole choice. This scope does not assert that every arbitrary manifold or every original family automatically satisfies that bounded-end hypothesis. No supplied global actual immersion or formal realization is hidden here.
+
+Only this new scope was written; no Git/shared state/other author scopes/caches were changed. Root will arrange subsequent formal gate and nonauthor review. Mathematical source hashes are in SOURCE_FREEZE.json; development artifacts are frozen honestly as development, without replacing any old acceptance receipt.

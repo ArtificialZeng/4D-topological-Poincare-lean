@@ -1,0 +1,9 @@
+import ModelWindowSelfCompression
+import FlatCollarGermTransport
+import NormalizedHandleExtension
+#check Homeomorph.Set
+#check Homeomorph.sets
+#check Homeomorph.setCongr
+#check Homeomorph.image
+#check Homeomorph.ofSet
+#check ContinuousMap.comp
