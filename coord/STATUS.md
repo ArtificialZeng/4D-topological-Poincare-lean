@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T13:28:44.623722+00:00
+Updated: 2026-10-19T13:42:16.408904+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -13,9 +13,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| DS-061-DESKTOP | deepseek | IN_PROGRESS | Implement both exact checkpoints continuously; commit compiled checkpoint1 then proceed to checkpoint2 without ordinary review wait. |
 | CL-TAGGED-HEIGHT-SUBINDUCTION | claude | IN_PROGRESS | Finite tagged height construction from depth-one interiors; preserve common fixed depth-zero boundary. |
 | CX-GROUPED-STAGES-COVER-CONSUMER | codex | IN_PROGRESS | Align stage n+1 open-hole CoreCoverage with DS060 closed-prefix consumer; preserve remaining actual ledger/Placement inputs explicitly. |
+| DS-061-ENUMERATION-CLI | deepseek | CLAIMED | Only original EnumerationCheckpoint; exact definitions and 3 single-step lemmas imported from Desktop frozen candidate. |
+| CX-FINITE-RUN-PREFIX | codex | IN_PROGRESS | Only original PrefixPlacementCheckpoint on arbitrary EntryAt enumeration; independent of DS enumeration proof. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -312,9 +313,11 @@ External reservation CX-PERFORATED-EXHAUSTION-INTERIOR-COVER: AUTHOR_COMPILED �
 External reservation DS-060-DESKTOP: AUTHOR_COMPILED —
 External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED —
 External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED —
-External reservation DS-061-DESKTOP: ACTUAL_ACK_AND_SCOPE_FILES —
+External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED —
 External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: ACTUAL_GIT_ACK —
 External reservation CX-GROUPED-STAGES-COVER-CONSUMER: EXACT_CONSUMER_DISPATCHED —
+External reservation DS-061-ENUMERATION-CLI: PREPARED_FOR_BOUNDED_CLI —
+External reservation CX-FINITE-RUN-PREFIX: ACTUAL_COLLABORATION_TASK —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

@@ -1581196,6 +1581196,14 @@
       "cadence_minutes": 5,
       "previous_candidate": "3177b092817e0a6fa5d30f3ed3cf3646d37eb521",
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-19T13:42:15.601571+00:00",
+      "kind": "ds061_partial_and_safe_split",
+      "partial": "22b8b0154059b61ad0e560d707826c9fc8dc8514",
+      "desktop_terminal_turn": 625,
+      "new_cli_task": "DS-061-ENUMERATION-CLI",
+      "overlap": false
     }
   ],
   "milestones": [
@@ -1582101,7 +1582109,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T13:28:43.849656+00:00",
+  "updated_at": "2026-10-19T13:42:15.601584+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1588732,8 +1588740,8 @@
         "research/git_deepseek/DS-061-finite-run-grouping/",
         "coord/handoffs/DS-061*"
       ],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_ACK_AND_SCOPE_FILES",
+      "state": "SUBMITTED",
+      "status": "PARTIAL_HANDOFF_DESKTOP_STOPPED",
       "spec_approved": true,
       "proof_accepted": false,
       "packet": "coord/dispatch/deepseek-finite-run-grouping/BRIEF.md",
@@ -1588742,13 +1588750,14 @@
         "c98870fb0f46855cc87bada7eadd3fa0273df81c",
         "3177b092817e0a6fa5d30f3ed3cf3646d37eb521"
       ],
-      "updated_at": "2026-10-19T13:28:43.093209+00:00",
-      "next_step": "Implement both exact checkpoints continuously; commit compiled checkpoint1 then proceed to checkpoint2 without ordinary review wait.",
+      "updated_at": "2026-10-19T13:42:15.203295+00:00",
+      "next_step": "Desktop turn625 terminal after 3 single-step lemmas; preserve source. Enumeration transferred to isolated deepseek-4 CLI; prefix to separate Codex scope. No duplicate Desktop resume for DS061.",
       "packet_commit": "ed3f32838cb2dcea687686da30e951916965cdf3",
       "ack_commit": "8b959a741ea0305d0cc2c79cd78ccb50d059d76c",
       "delivery_observed": true,
       "author_ack_received": true,
-      "first_scope_files_observed": true
+      "first_scope_files_observed": true,
+      "candidate_sha": "22b8b0154059b61ad0e560d707826c9fc8dc8514"
     },
     "CL-TAGGED-HEIGHT-SUBINDUCTION": {
       "id": "CL-TAGGED-HEIGHT-SUBINDUCTION",
@@ -1588785,6 +1588794,39 @@
       "proof_accepted": false,
       "updated_at": "2026-10-19T13:28:43.093209+00:00",
       "next_step": "Align stage n+1 open-hole CoreCoverage with DS060 closed-prefix consumer; preserve remaining actual ledger/Placement inputs explicitly."
+    },
+    "DS-061-ENUMERATION-CLI": {
+      "id": "DS-061-ENUMERATION-CLI",
+      "owner": "deepseek",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "state": "CLAIMED",
+      "status": "PREPARED_FOR_BOUNDED_CLI",
+      "allowed_paths": [
+        "research/git_deepseek/DS-061-enumeration-completion/"
+      ],
+      "packet": "coord/dispatch/deepseek-finite-run-grouping/CLI-ENUMERATION.md",
+      "dependencies": [
+        "22b8b0154059b61ad0e560d707826c9fc8dc8514"
+      ],
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T13:42:15.203295+00:00",
+      "next_step": "Only original EnumerationCheckpoint; exact definitions and 3 single-step lemmas imported from Desktop frozen candidate."
+    },
+    "CX-FINITE-RUN-PREFIX": {
+      "id": "CX-FINITE-RUN-PREFIX",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "IN_PROGRESS",
+      "status": "ACTUAL_COLLABORATION_TASK",
+      "allowed_paths": [
+        "research/git_codex/finite_run_prefix_completion/"
+      ],
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T13:42:15.203295+00:00",
+      "next_step": "Only original PrefixPlacementCheckpoint on arbitrary EntryAt enumeration; independent of DS enumeration proof."
     }
   },
   "recovery": {
