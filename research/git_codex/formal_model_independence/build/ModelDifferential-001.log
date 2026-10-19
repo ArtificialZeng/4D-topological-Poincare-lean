@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/formal_model_independence/ModelDifferential.lean:45:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    le_rfl
+  has type
+    @LE.le (TopologicalSpace.Opens M) TopologicalSpace.Opens.instPartialOrder.toLE f.domain f.domain
+  but is expected to have type
+    @LE.le (TopologicalSpace.Opens M) TopologicalSpace.Opens.instPartialOrder.toLE f.domain
+      (changeRepresentative (regularDifferentialRepresentative f)).domain
+  in the application
+    totalInclusion ⋯
+'LashofFormalModelIndependence.changeRepresentative_differential_agrees' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofFormalModelIndependence.changeGerm_differential' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofFormalModelIndependence.differential_square' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
