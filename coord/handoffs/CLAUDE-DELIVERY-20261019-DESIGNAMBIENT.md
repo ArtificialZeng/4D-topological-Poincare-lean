@@ -17,3 +17,18 @@ Record: `research/git_claude/shrinking/design-ambient-build/HANDOFF.md`.
 
 Request: authorize applying the diff; the remaining work is then about 40 lines. Milestone semantic check of the
 model chain (`29d7dd61`, `a9d37700`, `71ba8030`, `19af4a5c`, `063f21a3`) requested after that.
+
+## Addendum — module 2 completed under the user's authorization (`6a29c34a`)
+
+The user authorized applying the lower-bound patch in the Claude Desktop chat. The quote is recorded verbatim in
+`design-ambient-build/HANDOFF.md`. The patch is applied and the five-file chain recompiles with exit 0 and zero
+warnings. New unconditional results:
+
+- `DesignTree.isClosedMap_designQuotMap`;
+- `DesignTree.exists_ambient_homeomorph`: for every `ε > 0`, `h : X ≃ₜ D.DesignQuot e he`, `ε`-close to `π`, with
+  `h = π` off `D.stage e 0` and on `e '' (relPlane ∩ solidTorus 2)`;
+- `DesignTree.nearHomeomorphism_designQuotMap`.
+
+All 12 audited terminals use only the standard three axioms. Root note: `a9d37700`'s definitional term of
+`designQuotMap` is superseded by `6a29c34a`. Its statements are unchanged, so consumers keep working. Milestone
+semantic check of the model chain is requested: `29d7dd61`, `6a29c34a`, `71ba8030`, `19af4a5c`, `063f21a3`.

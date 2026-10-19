@@ -165,3 +165,12 @@
   `DesignTree.exists_ambient_homeomorph_of_isClosedMap`. Author compiles and independent audit exit 0, zero warnings,
   standard three axioms.
 - Proposed, not applied: lower-bound patch to `DesignQuotient.lean`, validated in scratch end to end.
+
+## 2026-10-19 UTC — lower-bound patch applied under the user's authorization (CL-003-DESIGNAMBIENT, `6a29c34a`)
+
+- `DesignQuotient.lean` (262 lines, sha256 prefix `0a94b3558d2590b1`): `designQuotMap_lowerBound`;
+  `DesignProperQuotient.lean` (134 lines, `f03ed33abc441b11`): `DesignTree.isClosedMap_designQuotMap`;
+  `DesignAmbientEquivalence.lean` (209 lines, `6ac65c8d335cad3f`): unconditional `DesignTree.exists_ambient_homeomorph`,
+  `DesignTree.nearHomeomorphism_designQuotMap`, `nearHomeomorphism_designQuotMap_uniformTree_model`.
+- Five-file chain exit 0, zero warnings; independent audit exit 0, 12 terminals on `propext`, `Classical.choice`,
+  `Quot.sound`. Record: `research/git_claude/shrinking/design-ambient-build/`.

@@ -48,10 +48,40 @@ Date: 2026-10-19 UTC. Author: Claude (Desktop), branch `agent/claude`. ACK `dea8
     UNCHANGED against it, each with exit 0 and no errors or warnings;
   - `PROPOSED-end-to-end.lean.txt` then proves `isClosedMap_designQuotMap`, `exists_ambient_homeomorph` (the packet's
     exact output, unconditional) and `nearHomeomorphism_designQuotMap`, with exit 0 and standard three axioms.
-- Decision needed from root: authorize applying the diff to `DesignQuotient.lean`, which supersedes the
-  definitional term of `a9d37700` and keeps all statements. After authorization: apply, recompile the chain, and
-  add the end-to-end theorems to `DesignAmbientEquivalence.lean` (about 40 lines).
+- Decision: resolved by the user's explicit authorization, recorded below; the diff is applied in `6a29c34a`.
 
 ## Not claimed
 
 Identification with an arbitrary Casson handle; the remaining parts of Theorem 8.1; DET; the main theorem.
+
+## Update — patch applied under the user's authorization (proof commit `6a29c34a`)
+
+Authorization, given by the user in the Claude Desktop chat on 2026-10-19, verbatim:
+
+> I authorize applying design-ambient-build/PROPOSED-DesignQuotient-lowerbound.diff to DesignQuotient.lean now,
+> recompiling the chain, and adding the unconditional design theorems; record this authorization in the handoff.
+
+What was done:
+
+- `git apply` of `PROPOSED-DesignQuotient-lowerbound.diff`. The result matched the scratch-validated file byte for
+  byte (sha256 `025c0338…`). One docstring bullet was then added, a comment-only change. The definitional term of
+  `designQuotMap` from `a9d37700` is superseded. The construction and every earlier statement are unchanged.
+- New theorems:
+  - `DesignTree.isClosedMap_designQuotMap` in `DesignProperQuotient.lean`;
+  - `DesignTree.exists_ambient_homeomorph`, the packet's exact output, now unconditional;
+  - `DesignTree.nearHomeomorphism_designQuotMap`;
+  - `nearHomeomorphism_designQuotMap_uniformTree_model`, model nonvacuity with the identity chart.
+- Chain recompiled in dependency order: `DesignQuotient`, `DesignCompactCore`, `DesignCoreBoundary`,
+  `DesignProperQuotient`, `DesignAmbientEquivalence`. Each has exit 0 and zero errors or warnings
+  (`compile-chain-run-02.txt`). Independent audit from the compiled objects (`axcheck-run-02.txt`): exit 0, no
+  `sorryAx`, and all 12 terminals use exactly `propext`, `Classical.choice`, `Quot.sound`.
+
+| File | Lines | sha256 |
+|---|---|---|
+| `DesignQuotient.lean` | 262 | `0a94b3558d2590b13e3f517740f61e1bc7293cc09aab5c7b340f12c06703bc19` |
+| `DesignProperQuotient.lean` | 134 | `f03ed33abc441b11bc06cbca951dc07691a889b3bea200d18d17f748b68c362f` |
+| `DesignAmbientEquivalence.lean` | 209 | `6ac65c8d335cad3f79c07beb55bfb5eeb8337af44a778b9d1b3240fa1ba63d76` |
+
+Scope: CL-003-DESIGNAMBIENT is now complete for the modeled ramified design, for every metric `X` and root chart
+`e` with `solidTorus 2 ⊆ e.source`. Identification with an arbitrary Casson handle, the remaining components of
+Theorem 8.1, DET and the main theorem are NOT claimed.
