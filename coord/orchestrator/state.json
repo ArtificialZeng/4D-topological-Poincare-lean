@@ -1581581,6 +1581581,13 @@
       "new_task": "DS080",
       "retry_same_task": false,
       "existing_limits_preserved": true
+    },
+    {
+      "at": "2026-10-19T19:44:58.055310+00:00",
+      "kind": "development_claimed",
+      "task": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+      "claim_id": "development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1582489,7 +1582496,7 @@
       "deepseek": 1
     }
   },
-  "updated_at": "2026-10-19T19:44:55.586282+00:00",
+  "updated_at": "2026-10-19T19:44:58.055346+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1590237,7 +1590244,7 @@
     "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION": {
       "id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "PRECISE_SIMPLE_FULL_ADJUNCTION_CONSUMER_READY",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1590254,8 +1590261,46 @@
       "theorem_statement": "For originalF inputs, ∃rho,A, Nonempty (A.cut.adjunction ≃ₜ {w|g w≤c+A.b/4}); actual lower/cell point formulas and original two-end traces. No new cell/face/compactness model.",
       "obligation_key": "DS080-original-full-adjunction-to-upper",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T19:44:54.977061+00:00",
-      "next_step": "Single fresh bounded existingDS4 CLI; actually write simple composition before API search; author compile then exact host manifest."
+      "updated_at": "2026-10-19T19:44:58.055306+00:00",
+      "next_step": "Development pull claim development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-ALL-STRATA-PAIR-PASTING",
+          "candidate_sha": "f1f93b5474998d1478bea647724b62e8dd160e76"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c",
+          "at": "2026-10-19T19:44:58.055308+00:00"
+        }
+      ]
+    },
+    "development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION"
+      ],
+      "obligation_key": "DS080-original-full-adjunction-to-upper",
+      "allowed_paths": [
+        "research/git_deepseek/DS-080-original-all-cell-adjunction/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "590fe92f4ae5430cabd5ab12a5b239ec",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-ALL-STRATA-PAIR-PASTING",
+          "candidate_sha": "f1f93b5474998d1478bea647724b62e8dd160e76"
+        }
+      ],
+      "claimed_at": "2026-10-19T19:44:58.055293+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
