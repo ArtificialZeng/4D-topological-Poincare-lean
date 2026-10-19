@@ -1,0 +1,50 @@
+(∀ (i : ι), IsClosed[inst✝³] (S i)) →
+  (∀ (p : P), ∃ i, p ∈ S i) →
+    ∀ (r : (i : ι) → Representative (↑(S i)) M Q X),
+      (∀ (i j : ι), germ ((r i).reparam (overlapLeft (S i) (S j))) = germ ((r j).reparam (overlapRight (S i) (S j)))) →
+        ∃ U,
+          ∃ (_ : X ⊆ ↑U) (hUi : ∀ (i : ι), U ≤ (r i).domain),
+            ∃ F, ∀ (i : ι) (p : ↑(S i)) (x : ↥U), F.eval (↑p, x) = (r i).family.eval (p, ⟨↑x, ⋯⟩) : Prop
+(∀ (i : ι), IsClosed[inst✝³] (S i)) →
+  (∀ (p : P), ∃ i, p ∈ S i) →
+    ∀ (g : (i : ι) → Germ (↑(S i)) M Q X),
+      (∀ (i j : ι), reparam (g i) (overlapLeft (S i) (S j)) = reparam (g j) (overlapRight (S i) (S j))) →
+        ∃ R, ∀ (i : ι), reparam (germ R) (parameterInclusion (S i)) = g i : Prop
+(∀ (i : ι), IsClosed[inst✝³] (S i)) →
+  (∀ (p : P), ∃ i, p ∈ S i) →
+    ∀ (r : (i : ι) → Representative (↑(S i)) M Q X) (B : Set P) (rB : Representative (↑B) M Q X),
+      (∀ (i j : ι), germ ((r i).reparam (overlapLeft (S i) (S j))) = germ ((r j).reparam (overlapRight (S i) (S j)))) →
+        (∀ (i : ι), germ ((r i).reparam (overlapLeft (S i) B)) = germ (rB.reparam (overlapRight (S i) B))) →
+          ∃ U,
+            ∃ (_ : X ⊆ ↑U) (hUi : ∀ (i : ι), U ≤ (r i).domain) (hUB : U ≤ rB.domain),
+              ∃ F,
+                (∀ (i : ι) (p : ↑(S i)) (x : ↥U), F.eval (↑p, x) = (r i).family.eval (p, ⟨↑x, ⋯⟩)) ∧
+                  ∀ (p : ↑B) (x : ↥U), F.eval (↑p, x) = rB.family.eval (p, ⟨↑x, ⋯⟩) : Prop
+LashofRegularGerms.exists_common_neighborhood_of_eq.{u_1, u_4, u_5} {P : Type u_1} {M : Type u_4} {Q : Type u_5}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {X : Set M} {f g : Representative P M Q X}
+  (h : germ f = germ g) :
+  ∃ U,
+    ∃ (_ : X ⊆ ↑U) (hUf : U ≤ f.domain) (hUg : U ≤ g.domain),
+      ∀ (p : P) (x : ↥U), f.family.eval (p, ⟨↑x, ⋯⟩) = g.family.eval (p, ⟨↑x, ⋯⟩)
+LashofRegularGerms.exists_representative.{u_1, u_4, u_5} {P : Type u_1} {M : Type u_4} {Q : Type u_5}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {X : Set M} (g : Germ P M Q X) : ∃ f, germ f = g
+LashofRegularGerms.germ_eq_iff.{u_1, u_4, u_5} {P : Type u_1} {M : Type u_4} {Q : Type u_5} [TopologicalSpace P]
+  [TopologicalSpace M] [TopologicalSpace Q] {X : Set M} (f g : Representative P M Q X) :
+  germ f = germ g ↔ AgreeNear X f.family.eval g.family.eval
+LashofFiniteParameterPasting.exists_paste_finite.{u_1, u_2, u_3, u_4} {P : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {ι : Type u_4} [Finite ι] (S : ι → Set P)
+  (hS : ∀ (i : ι), IsClosed (S i)) (hcover : ∀ (p : P), ∃ i, p ∈ S i) (f : (i : ι) → RegularFamily (↑(S i)) M Q)
+  (hjoin :
+    ∀ (i j : ι) (p : P) (hi : p ∈ S i) (hj : p ∈ S j) (x : M), (f i).eval (⟨p, hi⟩, x) = (f j).eval (⟨p, hj⟩, x)) :
+  ∃ F, ∀ (i : ι) (p : ↑(S i)) (x : M), F.eval (↑p, x) = (f i).eval (p, x)
+LashofFiniteParameterPasting.exists_paste_on_union.{u_1, u_2, u_3, u_4} {P : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {ι : Type u_4} [Finite ι] (S : ι → Set P)
+  (hS : ∀ (i : ι), IsClosed (S i)) (f : (i : ι) → RegularFamily (↑(S i)) M Q)
+  (hjoin :
+    ∀ (i j : ι) (p : P) (hi : p ∈ S i) (hj : p ∈ S j) (x : M), (f i).eval (⟨p, hi⟩, x) = (f j).eval (⟨p, hj⟩, x)) :
+  ∃ F, ∀ (i : ι) (p : ↑(S i)) (x : M), F.eval (⟨↑p, ⋯⟩, x) = (f i).eval (p, x)
+LashofRegularGerms.agreeNear_of_finite_parameter_cover.{u_1, u_2, u_3, u_4} {P : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {X : Set M} {ι : Type u_4} [Finite ι] (S : ι → Set P)
+  (hcover : ∀ (p : P), ∃ i, p ∈ S i) (f g : Representative P M Q X)
+  (heq : ∀ (i : ι), germ (f.reparam (parameterInclusion (S i))) = germ (g.reparam (parameterInclusion (S i)))) :
+  AgreeNear X f.family.eval g.family.eval
