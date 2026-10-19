@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T02:06:18.266563+00:00
+Updated: 2026-10-19T02:45:53.190888+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | AVAILABLE | DS033 full square author-compiled ffd7a7ee after bounded guidance; exact DS034 geometric producer queued in independent scope. |
+| deepseek | AVAILABLE | DS034 attempt handed off unproved; Codex repaired producer ac11fad2. Exact DS035 downstream geometry task ready. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -211,7 +211,9 @@ External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author bu
 External reservation CX-REGULAR-DISK-POINT-FIBRATION: PAUSED_RESOURCE — Resource-paused original source preserved; DS034 owns only isolated point ambient producer. No Codex retry or duplicate writer.
 External reservation CL-003-DESIGNAMBIENT: REPAIR_AUTHORIZED_NOT_ACKNOWLEDGED — Concrete quotient-topology gap accepted; repair authorized, not proof acceptance.
 External reservation DS-033-DESKTOP: HANDED_OFF — Guided continuation compiled both triangles and existence wrappers with standard-three terminal axioms.
-External reservation DS-034-DESKTOP: ACTIVE — Existing author explicitly claimed isolated producer from frozen Codex checkpoint; no overlapping writer.
+External reservation DS-034-DESKTOP: HANDED_OFF_UNPROVED — No new proof in author attempt; concrete two-error residual closed by Codex root in isolated scope.
+External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect repair, two new compiles, final exit0 and standard-three terminal axioms; no new model worker.
+External reservation DS-035-DESKTOP: READY_NOT_ACKNOWLEDGED — New geometric consumer of completed point producer; existing Codex source frozen, no duplicate writer.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
