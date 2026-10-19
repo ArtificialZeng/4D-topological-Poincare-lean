@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T04:18:20.643821+00:00
+Updated: 2026-10-19T04:58:52.864982+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | BUSY | DS036 precise continuation acknowledged in Git d17f2074; original scope only, compiled helpers supplied, full relative cylinder still unproved. |
+| deepseek | BUSY | Old session handed off DS036 unproved; same obligation reserved to one fresh bounded CLI in idle deepseek-4. No overlapping author. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -214,7 +214,8 @@ External reservation DS-033-DESKTOP: HANDED_OFF — Guided continuation compiled
 External reservation DS-034-DESKTOP: HANDED_OFF_UNPROVED — No new proof in author attempt; concrete two-error residual closed by Codex root in isolated scope.
 External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect repair, two new compiles, final exit0 and standard-three terminal axioms; no new model worker.
 External reservation DS-035-DESKTOP: HANDED_OFF — Original whole-front and disk-point fibration compiled with standard-three terminal audits; author candidate, not accepted whole-cell theorem.
-External reservation DS-036-DESKTOP: IN_PROGRESS — Unproved statement skeleton handed off; concrete coercion and API diagnosis repaired by root, actual union helpers compiled.
+External reservation DS-036-DESKTOP: HANDED_OFF_UNPROVED — Explicit owner handoff: copied prior helpers only; whole target still sorry. Author reports old-session context limitation. Transfer same obligation to a fresh isolated CLI context; no further old-session continuation.
+External reservation DS-036-FRESH-CLI: AWAITING_HANDOFF — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

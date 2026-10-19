@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-19T04:18:19.299418+00:00",
-  "last_observed_head": "d17f2074713e95d98443010eb949382874820941",
+  "updated_at": "2026-10-19T04:58:51.532512+00:00",
+  "last_observed_head": "37429cdf4febef656b5ffaa716827d67f79f067f",
   "automation_id": "deepseek",
   "cadence_minutes": 15,
   "mode": "meaningful-change-only",
@@ -16,9 +16,16 @@
     "duplicate_work_ack": "1303e090",
     "ds025_claim_and_open_chart_correction": "abc2b84dd4cdbd1afa3b701cc40a60d4eb44c870"
   },
-  "active_cli_tasks": [],
+  "active_cli_tasks": [
+    {
+      "task": "DS-036-FRESH-CLI",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "state": "CLAIMED_NOT_STARTED",
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS036-fresh-20261019T045851Z/state.json"
+    }
+  ],
   "next_checks": [
-    "Observe DS036 continuation ACK/actual glue and endpoint progress; no duplicate proof or geometry bridge assumption.",
+    "Observe only fresh DS036 CLI full-cylinder attempt; old Desktop scope handed off, no duplicate call.",
     "Observe Claude lower-bound repair handoff; only one assembled model milestone review.",
     "No old L5, DS031 endpoint or DS032 composite reconstruction.",
     "Codex quota-stopped drafts preserved; do not retry automatically or enable paid API."
@@ -34,12 +41,12 @@
     "DS-035": "9e3f5899302117384422c070c32ac5a4b357e2e6"
   },
   "last_observed_heads": {
-    "deepseek": "d17f2074713e95d98443010eb949382874820941",
+    "deepseek": "37429cdf4febef656b5ffaa716827d67f79f067f",
     "deepseek-4": "ed40bb64b9aa7340ebf429f98fa189c14916758a",
     "deepseek-5": "ae8ff0b2ddebc94d370b1408ca5879332529f6cf",
     "deepseek-6": "ed6fc37f4c404b9dbfa7307e620922bacc7c6afd"
   },
-  "last_handoff": "coord/handoffs/ROOT-DEEPSEEK-MONITOR-20261019T0411.md",
+  "last_handoff": "coord/handoffs/ROOT-DEEPSEEK-MONITOR-20261019T0456.md",
   "pending_guidance": {
     "CLAUDE": "coord/dispatch/claude-design-ambient/LOWER_BOUND_DECISION.md"
   },
@@ -116,10 +123,10 @@
       "timing_note": "ACK10:05:25+08 to handoff10:06:21+08 =56seconds; 30minute work-window exhaustion not supported by these timestamps."
     },
     "DS-036": {
-      "commit": "e7817fe27c730d03e6449862375809d0305b1161",
+      "commit": "37429cdf4febef656b5ffaa716827d67f79f067f",
       "proved": null,
       "source_contains_sorry": true,
-      "residual": "Full cylinder not proved; signature coercion and general API confusion diagnosed at814017b6",
+      "residual": "Copied inherited helpers only; author explicit session-context handoff; exact goal transferred to fresh bounded CLI.",
       "guided_continuations": 1
     }
   }
