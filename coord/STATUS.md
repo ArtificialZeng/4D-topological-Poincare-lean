@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:11:59.595939+00:00
+Updated: 2026-10-19T20:18:07.610924+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T20:00:42.996644+00:00 | Existing Start psi design clicked; exact Git packet74a9db1b9 sent now, new native reply running and input empty. Git ACK pending; no duplicate CLI. |
-| deepseek | AVAILABLE | 2026-10-19T20:11:54.669608+00:00 | DS081 actually host-submitted d30747b0a; its lease is released. Persistent exact module goal created; DS082 ready without routine review waiting. |
+| deepseek | BUSY | 2026-10-19T20:18:06.827927+00:00 | Current real DS082 running isolatedCLI PID27505; oldDesktop writer leases formally handed off. Supervisor observes this current author and must wait, then release after actual successful host handoff. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -135,7 +135,7 @@ External reservation CX106-SPATIAL-GLOBALIZATION: HANDED_OFF — Exact proof and
 External reservation CX107-PROPER-RAY: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
 External reservation CX107-CHART-HANDLES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX107-SPATIAL-LIMIT: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
-External reservation DS-001-PROPER-TUBES: AWAITING_HANDOFF — DeepSeek active owner; extended exact snapshot fresh1/all143 and bounded semantics checked; whole-range proper-ray producer and total-regularity consumer available by Git; general tube producer still open; no duplicate writer
+External reservation DS-001-PROPER-TUBES: HANDED_OFF — Process-only writer handoff: old Desktop terminal a6a8479e3, actual UI665 has no Stop and its only background job is Finished1. Current author is isolated DS4 CLI under its own live lease. Mathematical open tasks/candidates/drafts remain unchanged; this is not proof acceptance.
 External reservation CX108-PARTIAL-STAGES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX108-NORM-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX108-OPEN-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
@@ -150,7 +150,7 @@ External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and in
 External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual differential parameter naturality proof and internal nonauthor gate handed off; no reciprocal integration acceptance or S2 claim.
 External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
 External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative-level formal disk contraction author + independent Codex peer PASS; no mapping-space equivalence, reciprocal acceptance or mathematics integration asserted.
-External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
+External reservation DS-002-PROPER-RAY-GEOMETRY: HANDED_OFF — Process-only writer handoff: old Desktop terminal a6a8479e3, actual UI665 has no Stop and its only background job is Finished1. Current author is isolated DS4 CLI under its own live lease. Mathematical open tasks/candidates/drafts remain unchanged; this is not proof acceptance.
 External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corridor theorem integrated after independent Codex semantic/kernel verification and another actual integration compilation; ray flatness and normal tubes remain open.
 External reservation DS-002-SEGMENT-REPAIR: MERGED — Scoped L1 bcd2acb1 accepted with actual integration fresh1/all22; original global ray/tube remains open. Separate native opposite-owner task acceptance not inferred.
 External reservation DS-004-EMBEDDED-POLYGONAL-ARC: MERGED — Scoped actual embedded-arc theorem accepted. Globalray/tube producer still OPEN.
