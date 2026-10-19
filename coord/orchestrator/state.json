@@ -1576587,8 +1576587,8 @@
       }
     },
     "claude": {
-      "status": "RESERVED",
-      "reason": "Route1 original longitude disk reserved; awaiting actual existing-session delivery/ACK.",
+      "status": "BUSY",
+      "reason": "Existing Desktop continuing original source task; route1 packet visibly queued. New-scope ACK not yet observed.",
       "capability": {
         "available": true,
         "auth_method": "claude_subscription",
@@ -1576596,7 +1576596,7 @@
         "model_probe_required": true,
         "reason": "subscription_login_present_model_and_quota_unverified"
       },
-      "checked_at": "2026-10-19T08:39:23.180849+00:00",
+      "checked_at": "2026-10-19T08:55:12.246348+00:00",
       "model_receipt": {
         "agent": "claude",
         "status": "PASS",
@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "RESERVED",
-      "reason": "DS045 Cantor gap producer reserved; awaiting actual existing-session delivery/ACK.",
+      "status": "AVAILABLE",
+      "reason": "DS045 all five groups compiled/committed; DS047 nonduplicate capsule-domain packet in preparation.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing_DeepSeek_Harness_desktop",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T08:39:23.180849+00:00"
+      "checked_at": "2026-10-19T08:55:12.246348+00:00"
     }
   },
   "events": [
@@ -1580940,6 +1580940,14 @@
       "deepseek": "DS-045-DESKTOP",
       "no_duplicate_DS046": true,
       "application_installed": false
+    },
+    {
+      "at": "2026-10-19T08:55:12.247446+00:00",
+      "kind": "installed_session_delivery_verified",
+      "task": "DS-045-DESKTOP",
+      "candidate_sha": "bca4b268d037347741a34804e0af84eee3e27864",
+      "application_installed": false,
+      "claude_delivery": "queued_not_acknowledged"
     }
   ],
   "milestones": [
@@ -1581845,7 +1581853,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T08:39:23.232130+00:00",
+  "updated_at": "2026-10-19T08:55:12.247454+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586935,17 +1586943,21 @@
         "coord/handoffs/DS-045*"
       ],
       "packet": "coord/dispatch/deepseek-cantor-gap-intervals/BRIEF.md",
-      "state": "CLAIMED",
-      "status": "RESERVED",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "spec_approved": true,
       "proof_accepted": false,
-      "delivery_observed": false,
-      "author_ack_received": false,
-      "updated_at": "2026-10-19T08:39:23.180849+00:00",
-      "next_step": "Exact source-level nonduplicate proof; see packet. No waiting for routine review.",
+      "delivery_observed": true,
+      "author_ack_received": true,
+      "updated_at": "2026-10-19T08:55:12.246348+00:00",
+      "next_step": "All five groups complete. DS047 generic capsule-domain scope is being prepared separately; no duplicate Cantor work.",
       "dependencies": [
         "Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679; import/data smoke exit0"
-      ]
+      ],
+      "candidate_sha": "bca4b268d037347741a34804e0af84eee3e27864",
+      "author_ack_commit": "0aee213bfa4c240fd5a8863be978fae3f50bc759",
+      "author_lean_status": "Official4.35 exit0; 7 terminal queries standard-three; one push_neg deprecation warning in final build",
+      "observed_activity": "Existing installed app Raise/paste visible/Send, ACK, actual source and compiled commits aaa81fde then bca4b268. No install/restart/duplicate CLI."
     },
     "CL-WHITEHEAD-LONGITUDE-DISK": {
       "id": "CL-WHITEHEAD-LONGITUDE-DISK",
@@ -1586962,11 +1586974,12 @@
       "status": "RESERVED",
       "spec_approved": true,
       "proof_accepted": false,
-      "delivery_observed": false,
+      "delivery_observed": true,
       "author_ack_received": false,
-      "updated_at": "2026-10-19T08:39:23.180849+00:00",
+      "updated_at": "2026-10-19T08:55:12.246348+00:00",
       "next_step": "Exact source-level nonduplicate proof; see packet. No waiting for routine review.",
-      "source_contract_sha": "52b9c27d1c5e40430dfcc05817b16158b12b9b2e"
+      "source_contract_sha": "52b9c27d1c5e40430dfcc05817b16158b12b9b2e",
+      "delivery_status": "Native existing-session message31 visibly queued/unread; no ACK or new source yet"
     },
     "CX-CLOSED-OVERLAP-GERMS": {
       "id": "CX-CLOSED-OVERLAP-GERMS",

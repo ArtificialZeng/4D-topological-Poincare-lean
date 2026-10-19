@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T08:39:24.081266+00:00
+Updated: 2026-10-19T08:55:13.054985+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | BUSY | Actual closed-overlap germ proof assigned via existing subagent; index1 complete. |
-| claude | RESERVED | Route1 original longitude disk reserved; awaiting actual existing-session delivery/ACK. |
-| deepseek | RESERVED | DS045 Cantor gap producer reserved; awaiting actual existing-session delivery/ACK. |
+| claude | BUSY | Existing Desktop continuing original source task; route1 packet visibly queued. New-scope ACK not yet observed. |
+| deepseek | AVAILABLE | DS045 all five groups compiled/committed; DS047 nonduplicate capsule-domain packet in preparation. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -242,7 +242,7 @@ External reservation CL-003-NULLQUOTIENT: SUBMITTED —
 External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED — 
 External reservation CL-003-TWOSTAGESHRINK: AUTHOR_COMPILED — 
 External reservation DS-044-DESKTOP: AUTHOR_COMPILED — 
-External reservation DS-045-DESKTOP: RESERVED — 
+External reservation DS-045-DESKTOP: AUTHOR_COMPILED — 
 External reservation CL-WHITEHEAD-LONGITUDE-DISK: RESERVED — 
 External reservation CX-CLOSED-OVERLAP-GERMS: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.

@@ -34,6 +34,13 @@ results if this split changes. Do not claim an embedded disk before the
 subsequent radial-height resolution. The later consumer removes a boundary
 collar and adds a height function before the genuine threaded-disk proof.
 
+Coordination refinement: DS047 is being prepared for the generic capsule
+domain alone (global square-to-capsule stretching homeomorphism, compactness,
+interior/frontier formulas), with no Whitehead imports. Reuse that producer
+when ready; your exclusive difficult work is the ORIGINAL Δ/core and double
+locus, then the actual graph/clasp geometry. Do not duplicate the generic
+capsule-domain proof or wait for it to analyze the original map.
+
 ## Concrete candidate supplied by root (to prove, not an axiom)
 
 With the actual `WI` of WhiteheadTube,
@@ -57,6 +64,20 @@ boundary/interior roles at the endpoints, so their height difference would
 change sign and force an intersection. The source uses a collar removal and
 a level function with the appropriate branch behavior. A two-sided height
 around the chosen middle level is not ruled out by this elementary test.
+
+A concrete next candidate (unproved) avoids that sign obstruction. Set
+`m=(a+b)/2`, `w(t)=(b-a)/2+d*sqrt(1-t^2)` and `x=(s-m)/w(t)`.
+On Ω, |x|,|t|≤1. For ε>0 take
+
+    h(s,t)=ε*x*(1-x^2)*(1-t^2).
+
+It vanishes on all four boundary arcs and |h|≤ε. On the lower clasp branch
+it is negative except at its boundary endpoint; on the upper branch it is
+positive except at the other endpoint. Hence the paired points never have
+the same height. Once the exact Δ collision classification is proved,
+this suggests an explicit injective graph in a radial band about an interior
+level. It does not supply local flatness, the source's descendant Cantor
+conditions, or properties (1)–(4) automatically. Prove only what is verified.
 
 This formula is a suggested implementation, not a required change to the
 mathematics; you retain implementation freedom. A bounded independent
