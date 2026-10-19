@@ -24,14 +24,14 @@ local critical-value shift. Every global OriginalMorseData field is re-proved,
 all critical locations and indices are preserved, and both full physical ends
 retain their original exact functions. No Boundaryless-W or desired shift,
 regularity, isolation, or new Morse data is a premise. -/
-theorem eventually_exists_actual_critical_value_shift
+theorem eventually_exists_actual_critical_value_shift_with_support
     (D₀ : OriginalMorseData U g f₀ f₁)
     {k : ℕ} {hk : k≤5} {c a b : ℝ}
     (D : MorseChart 5 k hk c fiveModel g)
     (hc : IsCriticalPointAt nativeModel g D.p) (hp : g D.p∈Ioo a b) :
     ∀ᶠ ε in 𝓝 (0:ℝ), ∃ (g' : CappedCylinder (U:Set P)→ℝ)
       (D' : OriginalMorseData U g' f₀ f₁) (K : Set (CappedCylinder (U:Set P))),
-      IsCompact K ∧ K⊆D.χ.target ∧
+      IsCompact K ∧ K⊆D.χ.target ∧ K⊆g ⁻¹' Ioo a b ∧
       (∀x∈K,nativeModel.IsInteriorPoint x) ∧ EqOn g' g Kᶜ ∧
       EqOn g' g D.χ.targetᶜ ∧ ModifiedWithin g a b g' ∧
       (∀x,IsCriticalPointAt nativeModel g' x ↔ IsCriticalPointAt nativeModel g x) ∧
@@ -68,7 +68,8 @@ theorem eventually_exists_actual_critical_value_shift
     exact DifferentialGeometry.Manifold.isInteriorPoint_of_mem_interiorChart_source
       nativeModel ∞ (by simp) ((hVO (hKV hx)).1.2)
   let D' := originalMorseDataOfLocalShift D₀ hK hKi heq hg' hs
-  refine ⟨g',D',K,hK,fun x hx=>(hVO (hKV hx)).1.1,hKi,heq,?_,hm,
+  refine ⟨g',D',K,hK,fun x hx=>(hVO (hKV hx)).1.1,
+    fun x hx=>(hVO (hKV hx)).2,hKi,heq,?_,hm,
     fun x=>(hs x).critical_iff D₀.smooth,fun x hx=>(hs x).index_eq hx,
     hp',hothers,?_,?_,rfl,rfl,rfl⟩
   · intro x hx
@@ -77,6 +78,31 @@ theorem eventually_exists_actual_critical_value_shift
     exact congrFun (ActualIsolatedCriticalValueGap.original_bottom_restriction_eq D') x
   · intro x
     exact congrFun (ActualIsolatedCriticalValueGap.original_top_restriction_eq D') x
+
+/-- The exact historical public interface, obtained by discarding only the
+newly exposed strict support-band conjunct of the genuine strong producer. -/
+theorem eventually_exists_actual_critical_value_shift
+    (D₀ : OriginalMorseData U g f₀ f₁)
+    {k : ℕ} {hk : k≤5} {c a b : ℝ}
+    (D : MorseChart 5 k hk c fiveModel g)
+    (hc : IsCriticalPointAt nativeModel g D.p) (hp : g D.p∈Ioo a b) :
+    ∀ᶠ ε in 𝓝 (0:ℝ), ∃ (g' : CappedCylinder (U:Set P)→ℝ)
+      (D' : OriginalMorseData U g' f₀ f₁) (K : Set (CappedCylinder (U:Set P))),
+      IsCompact K ∧ K⊆D.χ.target ∧
+      (∀x∈K,nativeModel.IsInteriorPoint x) ∧ EqOn g' g Kᶜ ∧
+      EqOn g' g D.χ.targetᶜ ∧ ModifiedWithin g a b g' ∧
+      (∀x,IsCriticalPointAt nativeModel g' x ↔ IsCriticalPointAt nativeModel g x) ∧
+      (∀x,IsCriticalPointAt nativeModel g x → morseIndex nativeModel g' x=morseIndex nativeModel g x) ∧
+      g' D.p=g D.p+ε ∧
+      (∀x,IsCriticalPointAt nativeModel g x → x≠D.p → g' x=g x) ∧
+      (∀x:P,g' (bottom (U:Set P) x)=f₀ x) ∧
+      (∀x:U,g' (top (U:Set P) x)=f₁ x) ∧
+      D'.neighborhood=D₀.neighborhood ∧
+      D'.bottom_neighborhood=D₀.bottom_neighborhood \ K ∧
+      D'.top_neighborhood=D₀.top_neighborhood \ K := by
+  filter_upwards [eventually_exists_actual_critical_value_shift_with_support D₀ D hc hp] with ε hε
+  obtain ⟨g',D',K,hK,hKD,_hKB,hKi,heq,heqD,hm,hcrit,hindex,hp',hothers,hbottom,htop,hN,hBN,hTN⟩ := hε
+  exact ⟨g',D',K,hK,hKD,hKi,heq,heqD,hm,hcrit,hindex,hp',hothers,hbottom,htop,hN,hBN,hTN⟩
 
 /-- A chosen genuine original regular slab remains a native MorseStrip after
 the same actual construction, rather than only being a smooth modification. -/
