@@ -1,0 +1,25 @@
+LashofGoodPosition.postcompose F ⇑e ⋯ : RegularFamily P M Q'
+(LashofGoodPosition.postcompose F ⇑e ⋯).eval z = e (F.eval z) : Prop
+IsLocalHomeomorph.comp (Homeomorph.isLocalHomeomorph ((Homeomorph.refl P).prodCongr e))
+  F.regular : IsLocalHomeomorph (⇑((Homeomorph.refl P).prodCongr e) ∘ fun z => (z.1, F.eval z))
+targetGerm e (reparam f r) = reparam (targetGerm e f) r : Prop
+targetGerm e (LashofLocalGermRestriction.restrict hXK g) =
+  LashofLocalGermRestriction.restrict hXK (targetGerm e g) : Prop
+targetGerm e.symm (targetGerm e f) = f : Prop
+targetGerm e (targetGerm e.symm f') = f' : Prop
+targetGerm (Homeomorph.refl Q) f = f : Prop
+LashofRegularGerms.Representative.{u_1, u_2, u_3} (P : Type u_1) (M : Type u_2) (Q : Type u_3) [TopologicalSpace P]
+  [TopologicalSpace M] [TopologicalSpace Q] (X : Set M) : Type (max (max u_1 u_2) u_3)
+LashofRegularGerms.germ_eq_iff.{u_1, u_4, u_5} {P : Type u_1} {M : Type u_4} {Q : Type u_5} [TopologicalSpace P]
+  [TopologicalSpace M] [TopologicalSpace Q] {X : Set M} (f g : Representative P M Q X) :
+  germ f = germ g ↔ AgreeNear X f.family.eval g.family.eval
+LashofLocalGermRestriction.restrictRepresentative.{u_1, u_2, u_3} {P : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {X K : Set M} (hXK : X ⊆ K)
+  (f : Representative P M Q K) : Representative P M Q X
+LashofRegularGerms.reparam_germ.{u_1, u_2, u_4, u_5} {P : Type u_1} {P' : Type u_2} {M : Type u_4} {Q : Type u_5}
+  [TopologicalSpace P] [TopologicalSpace P'] [TopologicalSpace M] [TopologicalSpace Q] {X : Set M}
+  (f : Representative P M Q X) (r : C(P', P)) : reparam (germ f) r = germ (f.reparam r)
+LashofLocalGermRestriction.restrict_germ.{u_1, u_2, u_3} {P : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace P] [TopologicalSpace M] [TopologicalSpace Q] {X K : Set M} (hXK : X ⊆ K)
+  (f : Representative P M Q K) :
+  LashofLocalGermRestriction.restrict hXK (germ f) = germ (LashofLocalGermRestriction.restrictRepresentative hXK f)
