@@ -1,0 +1,24 @@
+CrossBatchS2Contract.OriginalAnnularBufferSpec.{u, v} : Prop
+exists_compact_between.{u_1} {X : Type u_1} [TopologicalSpace X] [LocallyCompactSpace X] {K U : Set X}
+  (hK : IsCompact K) (hU : IsOpen U) (h_KU : K ⊆ U) : ∃ L, IsCompact L ∧ K ⊆ interior L ∧ L ⊆ U
+CompactExhaustion.subset_interior_succ.{u_1} {X : Type u_1} [TopologicalSpace X] (K : CompactExhaustion X) (n : ℕ) :
+  K n ⊆ interior (K (n + 1))
+DS055BufferedManifoldSelection.exists_buffered_manifold_cell_selection.{u_1} {M : Type u_1} [TopologicalSpace M]
+  [T2Space M] (c : OpenPartialHomeomorph Euclidean4 M) (D VM : Set M) (B C U : Set Euclidean4) (hD : IsClosed D)
+  (hVM : IsOpen VM) (hDV : D ⊆ VM) (hB : IsCompact B) (hBS : B ⊆ c.source) (hC : IsCompact C) (hU : IsOpen U)
+  (hCU : C ⊆ U) (hUB : U ⊆ B) :
+  ∃ R S L,
+    R.faces.Finite ∧
+      DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldWithBoundary 4 R ∧
+        S.faces ⊆ R.faces ∧
+          L.faces ⊆ S.faces ∧
+            C ⊆ ⋃ s ∈ S.faces, EdwardsKirbyCellSelection.cell R s ∧
+              (∀ s ∈ S.faces,
+                  EdwardsKirbyCellSelection.cell R s ⊆ c.source ∩ B ∧
+                    s ∉ (DifferentialGeometry.Topology.PiecewiseLinear.boundaryComplex 4 R).faces ∧
+                      1 ≤ s.card ∧ s.card ≤ 5) ∧
+                ↑c '' ⋃ s ∈ L.faces, EdwardsKirbyCellSelection.cell R s ⊆ VM ∧
+                  (∀ s ∈ S.faces, s ∉ L.faces → Disjoint (↑c '' EdwardsKirbyCellSelection.cell R s) D) ∧
+                    ↑c '' C ⊆ ↑c '' ⋃ s ∈ S.faces, EdwardsKirbyCellSelection.cell R s ∧
+                      ∃ n order, Monotone fun i => (↑(order i)).card
+'CrossBatchS2Contract.OriginalAnnularBufferSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
