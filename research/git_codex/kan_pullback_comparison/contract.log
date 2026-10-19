@@ -1,0 +1,21 @@
+LashofKanPullbackComparison.ComparisonGoal.{u} : Prop
+CategoryTheory.Limits.pullback.map.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S)
+  [HasPullback f₁ f₂] (g₁ : Y ⟶ T) (g₂ : Z ⟶ T) [HasPullback g₁ g₂] (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T)
+  (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) : pullback f₁ f₂ ⟶ pullback g₁ g₂
+CategoryTheory.Limits.pullback.lift_fst.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) : pullback.lift h k w ≫ pullback.fst f g = h
+CategoryTheory.Limits.pullback.lift_snd.{v, u} {C : Type u} [Category.{v, u} C] {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] (h : W ⟶ X) (k : W ⟶ Y) (w : h ≫ f = k ≫ g) : pullback.lift h k w ≫ pullback.snd f g = k
+CategoryTheory.Limits.pullback.condition.{v, u} {C : Type u} [Category.{v, u} C] {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] : pullback.fst f g ≫ f = pullback.snd f g ≫ g
+CategoryTheory.Limits.pullback.hom_ext.{v, u} {C : Type u} [Category.{v, u} C] {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  [HasPullback f g] {W : C} {k l : W ⟶ pullback f g} (h₀ : k ≫ pullback.fst f g = l ≫ pullback.fst f g)
+  (h₁ : k ≫ pullback.snd f g = l ≫ pullback.snd f g) : k = l
+LashofKanExactEdge.exists_exact_edge_lift.{u} {E B : SSet} (p : E ⟶ B) [Fibration p] [B.KanComplex] {x y : E _⦋0⦌}
+  (e : SSet.Edge x y)
+  (b :
+    SSet.Edge ((ConcreteCategory.hom (p.app (Opposite.op ⦋0⦌))) x) ((ConcreteCategory.hom (p.app (Opposite.op ⦋0⦌))) y))
+  (h : SSet.FundamentalGroupoid.homMk (e.map p) = SSet.FundamentalGroupoid.homMk b) :
+  ∃ e', e'.map p = b ∧ SSet.FundamentalGroupoid.homMk e' = SSet.FundamentalGroupoid.homMk e
+LashofKanRepresentatives.homMk_surjective.{u} {X : SSet} [X.KanComplex] {x y : X _⦋0⦌} :
+  Function.Surjective SSet.FundamentalGroupoid.homMk
