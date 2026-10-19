@@ -1,0 +1,16 @@
+import ActualRelativeAllCellAttachment
+
+set_option pp.fullNames true
+set_option pp.proofs false
+
+/-! Inspection only: expose the actual elaborated constants used by all
+three branches, including the controlled rather than old scale producers. -/
+#print Poincare4D.ControlledAllStrataAttachment.controlledAllRegionPair
+#print Poincare4D.ControlledAllStrataAttachment.controlledInteriorFaceHomeomorph
+#print Poincare4D.ControlledDeepPairScale.controlledBottomGlobalPairHomeomorph
+#print Poincare4D.ControlledDeepPairScale.nativeBottomPairHomeomorph
+#print Poincare4D.ControlledDeepPairScale.bottomPhysicalHomeomorph
+#print Poincare4D.ControlledDeepPairScale.controlledTopGlobalPairHomeomorph
+#print Poincare4D.ControlledDeepPairScale.nativeTopPairHomeomorph
+#print Poincare4D.ControlledDeepPairScale.topPhysicalHomeomorph
+#print Poincare4D.ControlledDeepPairScale.controlledCompactCollarScales
