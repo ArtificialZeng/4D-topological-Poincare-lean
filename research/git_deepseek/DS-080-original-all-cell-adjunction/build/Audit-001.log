@@ -1,0 +1,65 @@
+Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (hg : Continuous g) :
+  A.cut.adjunction ≃ₜ ↑(allAttachmentTarget A)
+Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph_lower {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (hg : Continuous g) (x : ↑A.cut.lowerSet) :
+  ↑((originalAdjunctionInitialHomeomorph A hg) (A.cut.lowerCopy x)) = ↑((allStrataPastingHomeomorph A) ⟨↑x, ⋯⟩)
+Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph_cell {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (hg : Continuous g) (q : A.cut.cells) :
+  ↑((originalAdjunctionInitialHomeomorph A hg) (A.cut.cellCopy q)) =
+    ↑((allStrataPastingHomeomorph A) ⟨A.cut.allCellMap q, ⋯⟩)
+Poincare4D.ActualAllStrataPairPasting.exists_originalAdjunction_upper_comparison {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N)
+  (hends : Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints) (c : ℝ)
+  (hc : c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) (η : ℝ) (hη : 0 < η)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hsub : ∀ (a : ℝ), IsCompact {x | g x ≤ a}) (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) :
+  ∃ ρ,
+    0 < ρ ∧
+      ρ ≤ η ∧
+        ∃ A E Φ,
+          (∀ (z : A.cut.adjunction), ↑(Φ z) = E ↑((allStrataPastingHomeomorph A) ((A.cut.unionHomeomorph ⋯) z))) ∧
+            (∀ (x : ↑A.cut.lowerSet), ↑(Φ (A.cut.lowerCopy x)) = E ↑((allStrataPastingHomeomorph A) ⟨↑x, ⋯⟩)) ∧
+              ∀ (q : A.cut.cells), ↑(Φ (A.cut.cellCopy q)) = E ↑((allStrataPastingHomeomorph A) ⟨A.cut.allCellMap q, ⋯⟩)
+Poincare4D.ActualAllStrataPairPasting.exists_originalAdjunction_upper_homeomorph {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N)
+  (hends : Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints) (c : ℝ)
+  (hc : c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) (η : ℝ) (hη : 0 < η)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hsub : ∀ (a : ℝ), IsCompact {x | g x ≤ a}) (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+  (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) :
+  ∃ ρ, 0 < ρ ∧ ρ ≤ η ∧ ∃ A, Nonempty (A.cut.adjunction ≃ₜ ↑{w | g w ≤ c + A.b / 4})
+'Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.exists_originalAdjunction_upper_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.exists_originalAdjunction_upper_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

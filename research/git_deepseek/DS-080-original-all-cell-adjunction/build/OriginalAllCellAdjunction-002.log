@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean:32:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.originalAdjunctionInitialHomeomorph_apply`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean:110:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (↑(CappedCylinder ↑U)) (↑(e ⟨↑x, ⋯⟩)) (E ↑((allStrataPastingHomeomorph A) ⟨↑x, ⋯⟩))
+but is expected to have type
+  @Eq (↑(CappedCylinder ↑U)) (↑(e ((A.cut.unionHomeomorph ⋯) (A.cut.lowerCopy x))))
+    (E ↑((allStrataPastingHomeomorph A) ⟨↑x, ⋯⟩))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean:117:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (↑(CappedCylinder ↑U)) (↑(e ⟨A.cut.allCellMap q, ⋯⟩))
+    (E ↑((allStrataPastingHomeomorph A) ⟨A.cut.allCellMap q, ⋯⟩))
+but is expected to have type
+  @Eq (↑(CappedCylinder ↑U)) (↑(e ((A.cut.unionHomeomorph ⋯) (A.cut.cellCopy q))))
+    (E ↑((allStrataPastingHomeomorph A) ⟨A.cut.allCellMap q, ⋯⟩))
