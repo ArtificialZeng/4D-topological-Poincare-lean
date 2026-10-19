@@ -1,22 +1,22 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T12:10:27.162228+00:00
+Updated: 2026-10-19T12:21:47.225053+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T11:50:42.038848+00:00 | Live collaboration agents: original buffered finite comparison; strict top-cell whole-old-homotopy consumer; global S2 consumer mapping. Root coordinates and integrates. |
-| claude | BUSY | 2026-10-19T11:59:40.417181+00:00 | Flatness proof0cc63da3 completed; Cantor exit task ACK5071ffbb and source13294bytes observed in same worktree/session. |
-| deepseek | BUSY | 2026-10-19T11:59:40.417181+00:00 | DS056 pointer sent and cleared input/Stop generating observed; actual ACK19323280 and new source7234bytes. Original finite holes family task active. |
+| codex | BUSY | 2026-10-19T12:21:45.678439+00:00 | Finite original shell assembly actively compiles; separate crossbatch finite geometry contract. Single-shell bounded milestone PASS; global S2 not closed. |
+| claude | BUSY | 2026-10-19T12:21:45.678439+00:00 | A/B completed80fd491a+3fc14a7b. Existing WhiteheadSpanningDiskSlice WIP observed; exact hook packet queued unread, no duplicate CLI. |
+| deepseek | BUSY | 2026-10-19T12:21:45.678439+00:00 | DS057 resumed after concrete include/import guidance; actual commits8cdc30b3 and916a50f1 close3/7 conclusions. Remaining same scope active. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| CX-GLOBAL-S2-CONSUMER-MAP | codex | IN_PROGRESS | Bounded source map of next actual global exhaustion/hole-removal obligations; find nonduplicate DS056 target, no wrapper proofs. |
-| CX-ORIGINAL-SHELL-ADJOINING | codex | IN_PROGRESS | Original closed overlap gluing for same topcell shell, preserving original A whole-homotopy; coordinate exact shell consumer with boundary_consumer_packet. |
-| DS-057-DESKTOP | deepseek | READY | Exact original low-prefix plus actual closed shells equals original final carrier minus original open holes; derive separation from original source geometry. |
-| CL-WHITEHEAD-SUBINDUCTION | claude | IN_PROGRESS | Continue existing A/B height relevel and distinct nearby original Cantor exits. Preserve actual tube model; hook-slice diagnostics require exact finite-stage evidence. |
+| DS-057-DESKTOP | deepseek | IN_PROGRESS | Three of seven actual geometry conclusions compiled after scoped import/binder guidance; complete unchanged finite perforated carrier equality and coverage. Codex already consumes independent trace helper. |
+| CL-WHITEHEAD-HOOK-SLICES | claude | IN_PROGRESS | Existing generic-slice/tube-containment WIP observed. New actual-hook cap packet8d843280 queued, UI unread; preserve current proof and await read ACK, no duplicate worker. |
+| CX-FINITE-ORIGINAL-SHELL-ASSEMBLY | codex | IN_PROGRESS | Actual finite original topcell shell adjoining with one retained chart family and literal whole old homotopy; consume DS057 trace, preserve original holes. |
+| CX-CROSS-BATCH-S2-CONTRACT | codex | IN_PROGRESS | One precise actual compact-buffer task contract avoiding prior doubled holes; no duplicate globalizer or assumed stationarity. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -291,13 +291,16 @@ External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: AUTHOR_COMPILED �
 External reservation CL-WHITEHEAD-CANTOR-EXIT: AUTHOR_COMPILED — 
 External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: AUTHOR_COMPILED — 
 External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: AUTHOR_COMPILED — 
-External reservation CX-GLOBAL-S2-CONSUMER-MAP: IN_PROGRESS — 
+External reservation CX-GLOBAL-S2-CONSUMER-MAP: MAP_DELIVERED_NO_PROOF_CLAIM — 
 External reservation DS-056-DESKTOP: AUTHOR_COMPILED — 
-External reservation CX-ORIGINAL-SHELL-ADJOINING: IN_PROGRESS — 
+External reservation CX-ORIGINAL-SHELL-ADJOINING: AUTHOR_COMPILED — 
 External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE — 
-External reservation DS-057-DESKTOP: READY — 
-External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_PROPOSED_WIP_APPROVED — 
+External reservation DS-057-DESKTOP: IN_PROGRESS — 
+External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-HOOK-SLICES: PREEXISTING_SLICE_WIP_PRESERVED_HOOK_MESSAGE_QUEUED — 
+External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: IN_PROGRESS — 
+External reservation CX-CROSS-BATCH-S2-CONTRACT: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

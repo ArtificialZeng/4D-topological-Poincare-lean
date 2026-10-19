@@ -26,3 +26,7 @@ These are a bounded producer package for the actual hook caps. If the exact geom
 ## Validation
 
 Reuse the existing official4.35 source/object banks and namespace. Compile only the new module and its named terminal axiom queries; standard three axioms, no sorry/admit/custom axioms. Proof commit followed by handoff SHA. Author-compiled data may be consumed immediately; no routine independent recompile wait. Original Casson/DET/Poincare remain incomplete.
+
+## Preserve current slice WIP (observed before delivery)
+
+The existing session had already started WhiteheadSpanningDiskSlice.lean with original generic-slice classification and tube containment before reading this packet. That exact bounded work is approved and preserved as a direct prerequisite. Finish its current proof, then the hook slice package; no second writer or duplicate reimplementation. The UI notification is queued, not yet an ACK.
