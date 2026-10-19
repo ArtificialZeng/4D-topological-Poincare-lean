@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:45:72: error: Tactic `unfold` failed to unfold `wtr` in
+  15 / 128 + 1 / 32 * (1 / 4) = 1 / 8 + 1 / 8192
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:46:75: error: Tactic `unfold` failed to unfold `wtr` in
+  -(15 / 128) - 1 / 32 * (1 / 4) = -(1 / 8) - 1 / 8192
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:120:4: error: Tactic `rfl` failed: The left-hand side
+  ↑(θA + wtε * ((1 / 4 + wtr) * cos (φA σ)))
+is not definitionally equal to the right-hand side
+  (↑(θA + wtε * (lonD * cos (φA σ))), ↑(lonD * sin (φA σ))).1
+
+case refine_1
+σ : ℝ
+h1 : sW1 ≤ σ
+h2 : σ ≤ sW2
+hc1 : -π < σ - cA
+hc2 : σ - cA ≤ π
+⊢ ↑(θA + wtε * ((1 / 4 + wtr) * cos (φA σ))) = (↑(θA + wtε * (lonD * cos (φA σ))), ↑(lonD * sin (φA σ))).1
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:123:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((1 / 4 + wtr) * sin (φA σ))
+is not definitionally equal to the right-hand side
+  (↑(θA + wtε * (lonD * cos (φA σ))), ↑(lonD * sin (φA σ))).2
+
+case refine_2
+σ : ℝ
+h1 : sW1 ≤ σ
+h2 : σ ≤ sW2
+hc1 : -π < σ - cA
+hc2 : σ - cA ≤ π
+⊢ ↑((1 / 4 + wtr) * sin (φA σ)) = (↑(θA + wtε * (lonD * cos (φA σ))), ↑(lonD * sin (φA σ))).2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:133:2: error: unsolved goals
+case refine_1
+σ : ℝ
+h1 : sW3 ≤ σ
+h2 : σ ≤ sW4 + 2 * π
+hc1 : -π < σ - cB
+hc2 : σ - cB ≤ π
+⊢ θB - wtε * wtr * cos (φB σ) + wtε * cos (φB σ) * (-1 / 4) = θB + wtε * cos (φB σ) * (-1 / 4)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:140:4: error: Tactic `rfl` failed: The left-hand side
+  ↑((1 / 4 + wtr) * sin (φB σ)) * Complex.I
+is not definitionally equal to the right-hand side
+  (↑(θB - wtε * (lonD * cos (φB σ))), ↑(lonD * sin (φB σ)) * Complex.I).2
+
+case refine_2
+σ : ℝ
+h1 : sW3 ≤ σ
+h2 : σ ≤ sW4 + 2 * π
+hc1 : -π < σ - cB
+hc2 : σ - cB ≤ π
+⊢ ↑((1 / 4 + wtr) * sin (φB σ)) * Complex.I = (↑(θB - wtε * (lonD * cos (φB σ))), ↑(lonD * sin (φB σ)) * Complex.I).2
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/longitude-intersection-build/scratch/ControlLon.lean:286:2: error: linarith failed to find a contradiction
+φ t : ℝ
+hφ1 : -(π / 2) ≤ φ
+hφ2 : φ ≤ π / 2
+ht : t = 4 * lonD * sin φ
+htt : |t| ≤ 1
+hle : wtε * (lonD * cos φ) ≤ spanD * √(1 - t ^ 2)
+hc : 0 ≤ cos φ
+ht1 : -1 ≤ t
+ht2 : t ≤ 1
+h1t : 0 ≤ 1 - t ^ 2
+hd : lonD = 64 / 256
+h4 : 4 * lonD * cos φ ≤ √(1 - t ^ 2)
+h0 : 0 ≤ 4 * lonD * cos φ
+hsq : (4 * (64 / 256) * cos φ) ^ 2 ≤ 1 - (4 * (64 / 256) * sin φ) ^ 2
+hpy : sin φ ^ 2 + cos φ ^ 2 = 1
+⊢ False
+failed
+'Poincare4D.BingShrinking.Whitehead.tubeChart_one_eq_spanMap_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.longitude_span_nonvacuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
