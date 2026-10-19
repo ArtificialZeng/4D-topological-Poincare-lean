@@ -3,3 +3,7 @@ import WhiteheadCantorExitDense
 #print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.abs_sub_le_of_mem_cell
 #print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_mem_cell
 #print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_exitLevels_near
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.finite_words_length_eq
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.finite_words_length_lt
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.isClosed_iUnion_closedGap_lt
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_ball_avoiding_gaps

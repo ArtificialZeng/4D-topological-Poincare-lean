@@ -64,4 +64,44 @@ theorem exists_exitLevels_near {x : ℝ} (hx : x ∈ cantorSet) {δ : ℝ} (hδ 
     have := hB (show B + 1 + i ∈ g ⁻¹' (F : Set ℝ) from hF)
     omega
 
+theorem finite_words_length_eq : ∀ m : ℕ, {v : List Bool | v.length = m}.Finite
+  | 0 => (Set.finite_singleton ([] : List Bool)).subset fun v hv => by
+      simpa [List.length_eq_zero_iff] using hv
+  | m + 1 => (((finite_words_length_eq m).image (List.cons false)).union
+      ((finite_words_length_eq m).image (List.cons true))).subset fun v hv => by
+      cases v with
+      | nil => simp at hv
+      | cons b v =>
+        change (b :: v).length = m + 1 at hv
+        rw [List.length_cons, Nat.add_right_cancel_iff] at hv
+        cases b
+        · exact Or.inl ⟨v, hv, rfl⟩
+        · exact Or.inr ⟨v, hv, rfl⟩
+
+theorem finite_words_length_lt : ∀ m : ℕ, {v : List Bool | v.length < m}.Finite
+  | 0 => Set.finite_empty.subset fun v hv => by simp at hv
+  | m + 1 => ((finite_words_length_lt m).union (finite_words_length_eq m)).subset fun v hv => by
+      have : v.length < m ∨ v.length = m := by
+        have h' : v.length < m + 1 := hv; omega
+      rcases this with h | h
+      · exact Or.inl h
+      · exact Or.inr h
+
+/-- The closed gaps of depth `< m` form a closed set (a finite union). -/
+theorem isClosed_iUnion_closedGap_lt (m : ℕ) :
+    IsClosed (⋃ v ∈ {v : List Bool | v.length < m}, closedGap v) :=
+  (finite_words_length_lt m).isClosed_biUnion fun _ _ => isClosed_Icc
+
+/-- **Gap-free neighbourhood**: an exit level has a ball meeting no closed gap of depth `< m`. Any level segment from it
+of length `< δ` therefore avoids all boxes of depth `< m`. -/
+theorem exists_ball_avoiding_gaps {x : ℝ} (hx : x ∈ cantorExitLevels) (m : ℕ) :
+    ∃ δ > 0, ∀ y, |y - x| < δ → ∀ v : List Bool, v.length < m → y ∉ closedGap v := by
+  have hxnot : x ∉ ⋃ v ∈ {v : List Bool | v.length < m}, closedGap v := by
+    intro h
+    obtain ⟨v, -, hv⟩ := Set.mem_iUnion₂.1 h
+    exact hx.2 (Set.mem_iUnion.2 ⟨v, hv⟩)
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 (isClosed_iUnion_closedGap_lt m).isOpen_compl x hxnot
+  refine ⟨δ, hδ, fun y hy v hv hyv => hball (Metric.mem_ball.2 (by rwa [Real.dist_eq])) ?_⟩
+  exact Set.mem_iUnion₂.2 ⟨v, hv, hyv⟩
+
 end Poincare4D.BingShrinking.Whitehead.CantorExit
