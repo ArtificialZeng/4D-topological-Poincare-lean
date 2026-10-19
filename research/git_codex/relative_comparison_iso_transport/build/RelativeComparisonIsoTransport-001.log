@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_comparison_iso_transport/RelativeComparisonIsoTransport.lean:70:10: error: unsolved goals
+A₁ A₂ B₁ B₂ A₁' A₂' B₁' B₂' : SSet
+p : A₁ ⟶ A₂
+q : B₁ ⟶ B₂
+d₁ : A₁ ⟶ B₁
+d₂ : A₂ ⟶ B₂
+p' : A₁' ⟶ A₂'
+q' : B₁' ⟶ B₂'
+d₁' : A₁' ⟶ B₁'
+d₂' : A₂' ⟶ B₂'
+a₁ : A₁ ≅ A₁'
+a₂ : A₂ ≅ A₂'
+b₁ : B₁ ≅ B₁'
+b₂ : B₂ ≅ B₂'
+sqP : p ≫ a₂.hom = a₁.hom ≫ p'
+sqQ : q ≫ b₂.hom = b₁.hom ≫ q'
+sqD₁ : d₁ ≫ b₁.hom = a₁.hom ≫ d₁'
+sqD₂ : d₂ ≫ b₂.hom = a₂.hom ≫ d₂'
+comparison' : StrictRelativeComparison p' q' d₁' d₂'
+K : SSet
+f₂ : K ⟶ A₂
+φ₁ : K ⟶ B₁
+h₂ : SSet.Homotopy (f₂ ≫ d₂) (φ₁ ≫ q)
+f₂' : K ⟶ A₂' := f₂ ≫ a₂.hom
+φ₁' : K ⟶ B₁' := φ₁ ≫ b₁.hom
+h₂' : SSet.Homotopy (f₂' ≫ d₂') (φ₁' ≫ q') := { h := h₂.h ≫ b₂.hom, h₀ := ⋯, h₁ := ⋯, rel := ⋯ }
+f₁' : K ⟶ A₁'
+hf₁' : f₁' ≫ p' = f₂'
+h₁' : SSet.Homotopy (f₁' ≫ d₁') φ₁'
+hh₁' : h₁'.h ≫ q' = h₂'.h
+invP : a₁.inv ≫ p = p' ≫ a₂.inv
+invQ : b₁.inv ≫ q = q' ≫ b₂.inv
+invD₁ : a₁.inv ≫ d₁ = d₁' ≫ b₁.inv
+f₁ : K ⟶ A₁ := f₁' ≫ a₁.inv
+hf₁ : f₁ ≫ p = f₂
+⊢ φ₁ = (SSet.RelativeMorphism.botEquiv.symm φ₁).map
+'LashofRelativeComparisonIsoTransport.inverse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofRelativeComparisonIsoTransport.transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
