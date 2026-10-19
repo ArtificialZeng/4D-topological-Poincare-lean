@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:16:12.708311+00:00
+Updated: 2026-10-19T19:28:20.453488+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,8 +17,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Actual filled boundary CP1/CP2 in exclusive Claude source; preserve running author and wait for actual claim/source, no duplicate dispatch. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| DS-078-NATIVE-REGION-FRONTIER | deepseek | IN_PROGRESS | DS owns bottom frontier plus actual kernel/whole-cap interior consumer perGUIDANCE04; top chart/interior bridge delegated to Codex disjoint directory. Continue unblocked targets without review wait. |
 | CX-NATIVE-TOP-REGION-FRONTIER | codex | IN_PROGRESS | Actual proof and official435 compile; no desired open/interior statement added as premise. DeepSeek explicitly excludes this file/work. |
+| DS-079-END-CELL-ADJUNCTION | deepseek | READY | Deliver existing native DS; actual turn/ACK/source required. CP1–CP4 plus queued original upper transport, no per-lemma approval. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -343,9 +343,10 @@ External reservation CL-LITERAL-LONGITUDE-INTERSECTION: READY —
 External reservation DS-075-ORIGINAL-INTERIOR-MODEL: AUTHOR_COMPILED — 
 External reservation DS-076-CRITICAL-FIBER-CAPTURE: AUTHOR_COMPILED — 
 External reservation DS-077-BOUNDARY-CRITICAL-CAPTURE: AUTHOR_COMPILED — 
-External reservation DS-078-NATIVE-REGION-FRONTIER: BOTTOM_AUTHOR_COMPILED_FRONTIER_CONSUMER_ACTIVE — 
+External reservation DS-078-NATIVE-REGION-FRONTIER: AUTHOR_COMPILED_BOTH_END_FRONTIER_AND_FULL_KERNEL_CAP_CONSUMERS — 
 External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INTEGRATED — 
 External reservation CX-NATIVE-TOP-REGION-FRONTIER: BOUNDED_AGENT_CONFIRMS_EXACT_OPEN_SUBTYPE_API_FOUND — 
+External reservation DS-079-END-CELL-ADJUNCTION: PRECISE_MODULE_QUEUED_NOT_YET_DELIVERED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
