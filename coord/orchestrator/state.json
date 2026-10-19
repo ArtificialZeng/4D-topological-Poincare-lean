@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "PAUSED",
-      "reason": "DS037 bounded API-reading stall preserved; no unchanged automatic retry. Root takes exact target; future CLI packet must require early first compile, not repeated discovery.",
+      "status": "BUSY",
+      "reason": "One distinct DS038 cylinder producer reserved; compiler-first prepared template replaces the failed unbounded reading workflow.",
       "model": "deepseek-flash",
       "reasoning": "max",
       "transport": "existing_dsh_bounded_worker",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T05:45:49.426307+00:00"
+      "checked_at": "2026-10-19T05:49:39.908603+00:00"
     }
   },
   "events": [
@@ -1580776,6 +1580776,13 @@
       "task": "DS-037",
       "checkpoint": "60125633612535d6454323461aa7877f860f9d15",
       "next_task": "CX-BOUNDARY-PARAMETERS"
+    },
+    {
+      "at": "2026-10-19T05:49:39.910346+00:00",
+      "kind": "author_candidate_and_distinct_compiler_first_successor",
+      "candidate": "5a5c4b6cfb8384af0bd886de8a1fa422816cf40e",
+      "task": "DS-038",
+      "packet": "coord/dispatch/deepseek-boundary-cylinder/BRIEF.md"
     }
   ],
   "milestones": [
@@ -1581681,7 +1581688,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T05:45:49.428634+00:00",
+  "updated_at": "2026-10-19T05:49:39.910352+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586180,8 +1586187,8 @@
     "CX-BOUNDARY-PARAMETERS": {
       "id": "CX-BOUNDARY-PARAMETERS",
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "AWAITING_HANDOFF",
+      "state": "SUBMITTED",
+      "status": "HANDED_OFF",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "allowed_paths": [
@@ -1586190,8 +1586197,41 @@
       "packet": "coord/dispatch/deepseek-boundary-parameters/BRIEF.md",
       "prior_attempt": "60125633612535d6454323461aa7877f860f9d15",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T05:45:49.426307+00:00",
-      "reason": "Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall."
+      "updated_at": "2026-10-19T05:49:39.908603+00:00",
+      "reason": "Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.",
+      "proof_commit": "5a5c4b6cfb8384af0bd886de8a1fa422816cf40e",
+      "author_compiled": true,
+      "next_step": "Actual geometric boundary cylinder consumes this map and the existing simplexTime; no DS037 redo."
+    },
+    "DS-038-FRESH-CLI": {
+      "id": "DS-038",
+      "owner": "deepseek",
+      "state": "IN_PROGRESS",
+      "status": "AWAITING_HANDOFF",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-038-boundary-cylinder/"
+      ],
+      "task_ids": [
+        "DS-038"
+      ],
+      "packet": "coord/dispatch/deepseek-boundary-cylinder/BRIEF.md",
+      "base_sha": "60125633612535d6454323461aa7877f860f9d15",
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS038-20261019T054939Z/state.json",
+      "runtime_bounds": {
+        "seconds": 500,
+        "steps": 24,
+        "output_tokens": 36000,
+        "request_tokens": 20000,
+        "automatic_retry": false
+      },
+      "model": "deepseek-flash",
+      "reasoning": "max",
+      "proof_accepted": false,
+      "observed_worker_state": "RESERVED_NOT_STARTED",
+      "updated_at": "2026-10-19T05:49:39.908603+00:00",
+      "next_step": "First tool invokes Lean on existing template; fill original five proof blocks; no general API survey."
     }
   },
   "recovery": {

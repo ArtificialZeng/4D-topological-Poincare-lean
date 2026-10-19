@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T05:45:50.239592+00:00
+Updated: 2026-10-19T05:49:40.720974+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | PAUSED | DS037 bounded API-reading stall preserved; no unchanged automatic retry. Root takes exact target; future CLI packet must require early first compile, not repeated discovery. |
+| deepseek | BUSY | One distinct DS038 cylinder producer reserved; compiler-first prepared template replaces the failed unbounded reading workflow. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -218,7 +218,8 @@ External reservation DS-036-DESKTOP: HANDED_OFF_UNPROVED — Explicit owner hand
 External reservation DS-036-FRESH-CLI: HANDED_OFF_UNPROVED — Step limit after225s; one failed endpoint probe, exact goal still sorry, preserved; no retry.
 External reservation CX-RELATIVE-CYLINDER-LIFT: HANDED_OFF — Exact full DS036 contract proved by root, official435 exit0/no diagnostics/standard-three; five scoped builds, no new model call.
 External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED — 
-External reservation CX-BOUNDARY-PARAMETERS: AWAITING_HANDOFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
+External reservation CX-BOUNDARY-PARAMETERS: HANDED_OFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
+External reservation DS-038-FRESH-CLI: AWAITING_HANDOFF — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
