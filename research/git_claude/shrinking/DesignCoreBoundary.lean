@@ -18,8 +18,10 @@ there. For a design tree `D` in a root chart `e` with `he : solidTorus 2 ⊆ e.s
 * `nearHomeomorphismRel_core_frontier`: agreement on `frontier C`; `supportedIn_core : SupportedIn π C`;
 * `nearHomeomorphism_designQuotMap_of_isClosedMap`: **conditional** ambient statement: if `π` is a closed map, then
   `π` is a near-homeomorphism on all of `X` (Localization's `nearHomeomorphism_of_nearHomeomorphismRel_subtype`).
-  `IsClosedMap π` is an explicit hypothesis here and is NOT proved: it does not follow from the existential statement
-  of `exists_finiteCollapse` (see `design-compact-core-build/HANDOFF.md`, residual 3).
+  `IsClosedMap π` is an explicit hypothesis in this file. It did not follow from the statement of
+  `exists_finiteCollapse` as of `a9d37700` (`design-compact-core-build/HANDOFF.md`, residual 3). After the
+  lower-bound repair (`6a29c34a`) it is proved as `DesignTree.isClosedMap_designQuotMap` in
+  `DesignProperQuotient.lean`.
 -/
 
 noncomputable section

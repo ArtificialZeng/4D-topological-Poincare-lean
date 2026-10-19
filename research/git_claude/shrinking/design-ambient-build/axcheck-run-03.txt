@@ -1,0 +1,53 @@
+DesignTree.exists_ambient_homeomorph : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) {ε : ℝ},
+  0 < ε →
+    ∃ h,
+      (∀ (x : X), dist (h x) (D.designQuotMap e he x) < ε) ∧
+        (∀ x ∉ D.stage e 0, h x = D.designQuotMap e he x) ∧
+          ∀ x ∈ ↑e '' (relPlane ∩ solidTorus 2), h x = D.designQuotMap e he x
+DesignTree.nearHomeomorphism_designQuotMap : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  Poincare4D.NearHomeomorphism (D.designQuotMap e he)
+DesignTree.isClosedMap_designQuotMap : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source), IsClosedMap (D.designQuotMap e he)
+DesignTree.designQuotMap_lowerBound : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) (x y : X),
+  min 1 (min (dist x y) (Metric.infDist x (D.stage e 0))) ≤ dist (D.designQuotMap e he x) (D.designQuotMap e he y)
+DesignTree.designQuotMap_eq_iff : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) (x y : X),
+  D.designQuotMap e he x = D.designQuotMap e he y ↔ x = y ∨ ∀ (k : ℕ), D.sameTorus e k x y
+'Poincare4D.BingShrinking.Whitehead.exists_finiteCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.designQuotMap_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.designQuotMap_lowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.shrinkableRel_designQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.exists_designQuotient_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.nearHomeomorphismRel_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.lemma81_root_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.isClosedMap_designQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.exists_ambient_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.nearHomeomorphism_designQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_designQuotMap_uniformTree_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_whQuotMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
