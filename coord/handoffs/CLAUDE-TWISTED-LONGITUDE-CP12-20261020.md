@@ -1,6 +1,6 @@
 # Handoff — CL twisted longitude (e3ba973b): CP1 + CP2 complete (Claude, receipt 40)
 
-- Proof SHA: see `git log` for "twisted-longitude packet e3ba973b complete" on `agent/claude`. It extends `117bc2f6`.
+- Proof SHA: `256195a4` on `agent/claude`. It extends `117bc2f6`.
   ACK: `ca375bc1`.
 - File: `research/git_claude/shrinking/WhiteheadLongitudeIntersectionTwisted.lean`. Receipt:
   `longitude-intersection-build/RECEIPT-40.md`. Exact types are in `types-twist.txt`. Five terminal results, standard
