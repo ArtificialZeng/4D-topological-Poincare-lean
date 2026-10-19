@@ -101,3 +101,14 @@ Checked `coord/tasks/` and `coord/STATUS.md` at integration `40dd7cdc`:
 
 So no **dispatched** task is outstanding for this worktree; every delivered contract has been
 replayed from Git (rounds 3–9) and the two open items above are not assignments.
+
+## Downstream compatibility note (round 12)
+
+The `claude-thread-flatness` dispatch (`CL-003-THREADFLATNESS`) states explicitly that
+"DeepSeek DS040 generic null transport is disjoint and not needed for your already completed actual
+nullity; do not duplicate it".  So DS-040 correctly stays **generic upstream infrastructure** — it
+is delivered, replay-verified, and deliberately not a dependency of the Claude model-side flatness
+producer.  No duplication and no missing-consumer gap follows from this.
+
+The two `development-pull-*` reservations in the registry belong to the separate `deepseek-4` and
+`deepseek-5` worktrees (host handoff blocked there), not this desktop worktree.
