@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:30:40.267922+00:00
+Updated: 2026-10-19T20:31:12.001371+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T20:28:36.587813+00:00 | Actual explicit-psi task Git ACKd10732f5d; existing native author remains sole writer. No finished psi theorem claimed. |
-| deepseek | BUSY | 2026-10-19T20:28:36.587801+00:00 | Goal supervisor actually claimed guided DS082, activePID29538 with real saved edits and compiler attempts. Currentruntime pinned; no oldDesktop duplicate. |
+| deepseek | AVAILABLE | 2026-10-19T20:31:11.168680+00:00 | Goal-owned successful host handoff; no active lease or actual DS CLI/runner remains. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
