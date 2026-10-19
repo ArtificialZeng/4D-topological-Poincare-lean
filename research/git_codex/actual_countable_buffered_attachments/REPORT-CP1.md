@@ -1,0 +1,13 @@
+# Actual countable buffered source tower — CP1
+
+The single mathematical module ActualCountableTower.lean constructs the genuinely growing source sequence by explicit Nat.rec. Stage0 is the original sublevel g≤r0. Each successor is the actual buffered finite SOURCE from c8fee80c2183742d9893b10a93869c508355fb54 over the already realized previous source: whole original regular product collar followed by every original complete all-three-stratum cell adjunction. It is not defined to be W or a chosen original sublevel.
+
+`transition` is exactly the genuine buffered producer's literal collar/cell lower-copy recursion. Every stage homeomorphism H_n onto originalg≤r_n is constructed internally by the same real producer. The exact ALLpoint equality H_(n+1)(j_n x)=H_n(x) is proved, as is closed embedding of each actualj_n. The original stage end traces are the initial physical-end subsets and at successors the buffered source's genuine collar/complete-cell trace sets; each matches its original physical end separately under H_n.
+
+Explicit supplier `MorseInputs` contains ONLY real cofinallevels r, buffers r_n<s_n<r_(n+1), same-originalg/f0/f1 JointFamilyF_n and its original regularendpoints, and genuine three-stratum regularbuffer conditions. It contains NO desired source tower, homeomorphism, flow, collar, transition or compatibility condition. Original hg/compactsublevels/two baselineidentities and true P smooth/T2 structure remain explicit. Existing same-g regularlevel and JointFamily theorem APIs provide the vocabulary; the full original-W adapter assembling these supplier data is still a separate registered obligation.
+
+Nonemptiness is honest: every stage has exactly the nonemptiness of its original sublevel. Given a genuine originalpoint x0 with g x0≤r0, actual residents in ALL stages are explicitly constructed by each H_n inverse. No impossible unconditional initial nonemptiness is assumed for arbitrary lowr0. In the actual nonemptyW application, cofinality permits selecting a tail containing a real seed; that tail adapter is not asserted by this checkpoint.
+
+CP1 proves countably many real stages and exact coherent closed embeddings, NOT the topology or homeomorphism of their source colimit. CP2 will first define the colimit independently as Quot of SigmaStages by the literal one-stepj relation, with quotient-final topology; only afterwards will actualH prove its realization ontoW. No handlecancellation/Whitney/DET/smoothing/Poincare conclusion is claimed.
+
+Official435 source and AuditCP1 are recorded with exact source hashes in verification-CP1.json/build. All-owned checking includes private and generated declarations and rejects ownedaxioms/unsafe/partial/implementedBy. Author verification is separate from peer acceptance.
