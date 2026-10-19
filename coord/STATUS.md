@@ -1,22 +1,22 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T15:35:46.179059+00:00
+Updated: 2026-10-19T15:47:38.323389+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T15:28:45.286626+00:00 | Native capped-boundary atlas transfer and actual end-rounding pair comparison active; preparing precise DS071 finite support bounds. |
-| claude | BUSY | 2026-10-19T15:28:45.286626+00:00 | ActualSignedCoface CP1 part1 author compile observed; implementing intrinsic boundary/IOD step; native running, no permission wait. |
-| deepseek | BUSY | 2026-10-19T15:35:44.577881+00:00 | DS071 actual native Ongoing Goal, Stop generating and turn646 observed; bounded two-checkpoint original physical scale proof, no review wait. |
+| claude | BUSY | 2026-10-19T15:47:37.483040+00:00 | Actual coface CP0/CP1 e33e1bf1 compiled; framed signed ambient comparison CP2 next, no review wait. |
+| deepseek | DISPATCHING | 2026-10-19T15:47:37.483040+00:00 | DS071582163aa author compiled; actual original three-stratum same-cut DS072 contract18be2aa1 ready. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
-| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Native capped-boundary adapter1bd225fd and corrected cone/initial comparison295bbf4e compiled. Actual rectangular-cell relative cone isotopy and physical/gluing patch remain; separate active Codex scopes. |
-| CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Read existing intrinsic boundary producer; prove exact original coface boundary then full framed signed Whitehead comparison; no new prototype wrappers. |
-| DS-071-ACTUAL-END-ROUNDING-SCALES | deepseek | IN_PROGRESS | CP1 radius-only original chart refinement; CP2 heterogeneous finite family common b with exact R₂/physical extent/original height bounds. No review wait. |
+| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native atlas1bd225fd/5bd9d4f6, cone/normal collar4bedaee8, finite joint zero-extension1e7a00d2, original open-box cores18be2aa1 compiled; actual compact support and rectangular-cap relative glue active. |
+| CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Original whole coface boundary and attaching-torus avoidance closed for both signs; attack actual framed signed Whitehead ambient identification CP2. |
+| DS-072-ACTUAL-JOINT-ROUNDINGS | deepseek | CLAIMED | CP1 one heterogeneous DS071 invocation on actual original Index F c; CP2 actual CutFamily with same epsilon and strict local-energy clearance. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -331,9 +331,10 @@ External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
 External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED —
 External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED —
 External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED —
-External reservation CL-ACTUAL-SIGNED-COFACE: ACTUAL_GIT_ACK_AND_NATIVE_SOURCE_READING_OBSERVED —
+External reservation CL-ACTUAL-SIGNED-COFACE: CP0_CP1_AUTHOR_COMPILED_CP2_OPEN —
 External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED —
-External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: ACTUAL_NATIVE_GOAL_AND_NEW_TURN_OBSERVED —
+External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED —
+External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: PRECISE_CONTRACT_READY_DELIVERY_PENDING —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
