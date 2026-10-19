@@ -1,7 +1,8 @@
 # Original higher-equator differential comparison
 
-Update: [STAGE2.md](STAGE2.md) records the now-proved original index-two
-relative comparison and the actual three-equator piece comparisons. The
+Update: [STAGE3.md](STAGE3.md) records the now-proved original index-three
+relative comparison; [STAGE2.md](STAGE2.md) records the original index-two
+comparison and actual three-equator piece comparisons. The
 stage-one description below remains the historical first delivery.
 
 Task CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON; author Codex.
