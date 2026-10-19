@@ -1,0 +1,19 @@
+DS047CapsuleDomain.capsuleHomeomorph (a b d : ℝ) (hab : a < b) (hd : 0 < d) : ℝ × ℝ ≃ₜ ℝ × ℝ
+DS047CapsuleDomain.isCompact_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+  IsCompact (DS047CapsuleDomain.capsule a b d)
+DS047CapsuleDomain.interior_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+  interior (DS047CapsuleDomain.capsule a b d) =
+    {p | |p.2| < 1 ∧ a - d * √(1 - p.2 ^ 2) < p.1 ∧ p.1 < b + d * √(1 - p.2 ^ 2)}
+DS047CapsuleDomain.frontier_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+  frontier (DS047CapsuleDomain.capsule a b d) =
+    DS047CapsuleDomain.topSide a b ∪ DS047CapsuleDomain.bottomSide a b ∪ DS047CapsuleDomain.leftCap a d ∪
+      DS047CapsuleDomain.rightCap b d
+Poincare4D.BingShrinking.Whitehead.injOn_heightLift_spanHeight {ε : ℝ} (hε : 0 < ε) (y₀ : ℝ) :
+  InjOn (heightLift fun p => y₀ + spanHeight ε p) spanDomain
+Poincare4D.BingShrinking.Whitehead.continuous_heightLift_spanHeight (ε y₀ : ℝ) :
+  Continuous (heightLift fun p => y₀ + spanHeight ε p)
+Poincare4D.BingShrinking.Whitehead.heightLift_spanHeight_image_spanEdge (ε y₀ : ℝ) :
+  (heightLift fun p => y₀ + spanHeight ε p) '' spanEdge =
+    range fun u => ((↑tubeChart (u, 0)).1, y₀, (↑tubeChart (u, 0)).2)
+Poincare4D.BingShrinking.Whitehead.heightLift_spanHeight_mem_solidTorus {ε y₀ : ℝ} (hε : 0 ≤ ε) (hy : |y₀| + ε ≤ 2)
+  {p : ℝ × ℝ} (hp : p ∈ spanDomain) : heightLift (fun p => y₀ + spanHeight ε p) p ∈ solidTorus 2

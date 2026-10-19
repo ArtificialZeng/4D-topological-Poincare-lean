@@ -1,0 +1,62 @@
+# Original higher-handle continuation — disjoint Codex tasks
+
+All development remains in `agent/codex`, `/Users/zeng/Lean4D-worktrees/codex`.
+Authors compile with official Lean 4.35 and record standard-three axiom queries.
+No original definitions may be replaced; no unproved comparison, lifting or
+Quillen model-category assumption may be introduced.
+
+## Author candidates received
+
+**CX-ORIGINAL-HANDLE-MODEL-COMPARISON** (boundary_consumer_packet):
+scope `research/git_codex/original_handle_model_transport/`.
+Actual compact-convex differential comparison generalized to original finite-
+dimensional normed model with finrank four, plus original index2/3 core
+instances. Actual topology, module, formal object and differential are checked
+definitionally unchanged. Proof `19e2e2447caf5afe78f40aaa08460ef8cd0e9317`,
+handoff `1260990b`; two modules/five public declarations, zero warnings/std3.
+
+**CX-STEREOGRAPHIC-HEMISPHERE** (actual_boundary_rlp):
+scope `research/git_codex/higher_handle_descent/`.
+The actual angular-radial ambient chart carries the original hemisphere to a
+compact convex thin carrier in the SAME original space. Four literal ±half
+actual differential comparisons are proved with two inverse homotopies.
+Leaf proof `cb86ea48442f9139851550a05c2321213d6bc69a`; assembled half proof
+`cc675eff3a61017a4eebc3082ddd98bfe102a9d8`, handoff
+`4348ac426932a36221ac7d84b715f3dc9646aa41`. Five new geometry/comparison
+modules plus type smoke, 58 queries, zero warnings/std3. This is not yet the
+whole higher attaching comparison.
+
+## Current task CX-HIGHER-HALF-RESTRICTION-FIBRATION
+
+Owner: actual_boundary_rlp. Exclusive NEW scope:
+`research/git_codex/higher_half_restriction_fibration/`.
+For the ORIGINAL `twoEquator ⊆ twoNegative/twoPositive` and
+`threeEquator ⊆ threeNegative/threePositive` from the frozen `Targets.lean`,
+prove that the actual `LashofRegularGermSSet.restriction` is a fibration,
+with Q equal to the corresponding original Space. Write and compile exact
+contracts before proving them. Literature consumer: Lashof relative handle
+comparison and its hemisphere induction. Existing full-handle fibrations
+do not themselves assert these thin-carrier restrictions. A justified route
+may use cofinal normal thickening inside the actual germ neighborhoods and
+lower-index handle lifting, keeping all parameter and whole-boundary data.
+No equation identifying a thin disk with a full ambient disk is permitted.
+
+## Current task CX-KAN-PULLBACK-COMPARISON
+
+Owner: boundary_consumer_packet. Exclusive NEW scope:
+`research/git_codex/kan_pullback_comparison/`.
+Exact compiled contract is `PullbackComparisonContract.lean` in that scope:
+six Kan simplicial sets in two spans A→C←B and A'→C'←B'; the same-side
+A→C and A'→C' maps are fibrations; the three commuting vertical maps each
+have two-sided actual simplicial inverse homotopies. Produce two-sided
+inverse homotopies for the induced ORIGINAL `pullback.map`. No fibration
+assumption on B→C or B'→C' is added. This is standard homotopy pullback
+invariance specialized to Kan complexes, used by Lashof's handle descent;
+the implementation reuses explicit existing GeneralComparison/Kan lifting,
+not a nonexistent pinned-Mathlib Quillen ModelCategory instance.
+
+Keep these tasks independent. Frozen `closed_overlap_germ_gluing/` already
+provides the strict pullback and differential compatibility. Geometry and
+abstract homotopy descent are separate missing inputs. Submit proof/evidence,
+then handoff with exact SHA. Author candidates are immediately usable;
+assembled semantic review remains pending, and original theorem incomplete.
