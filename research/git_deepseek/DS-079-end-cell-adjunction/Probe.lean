@@ -1,0 +1,22 @@
+import ActualEndCellUpperTransport
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualEndCellAdjunction
+open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open ProperCobordism ProperJointHandles ProperMorseSlabCrossing ProperMorseHandleAttachment
+open CommonEndCutProducer AllStrataCommonCut HCCommonEndCutContract ActualJointRoundingContract
+open ActualBoundedEndPair ActualNativeJointEndPair ActualEndRoundingPatch EndLocalRounding
+open ActualNativeRegionContainment ActualFiniteEndPairPasting
+#check @ActualFiniteEndPairPasting.interiorBaseline
+#check @ActualFiniteEndPairPasting.endCell
+#check @ActualFiniteEndPairPasting.endAttachmentSource
+#check @ActualFiniteEndPairPasting.endAttachmentTarget
+#check @ActualFiniteEndPairPasting.interiorBaseline_on_region
+#check @ActualFiniteEndPairPasting.endCell_subset_region
+#check @AllStrataCommonCut.CutFamily.cellMap_lower_iff
+#check @AllStrataCommonCut.onFace
+#check @AllStrataCommonCut.cellSpace
+#check @ActualNativeRegionContainment.EndIndex
+end Poincare4D.ActualEndCellAdjunction
