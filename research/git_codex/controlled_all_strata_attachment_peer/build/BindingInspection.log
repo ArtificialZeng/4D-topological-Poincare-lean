@@ -1,0 +1,192 @@
+def Poincare4D.ControlledAllStrataAttachment.controlledAllRegionPair : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (i : Poincare4D.AllStrataCommonCut.Index F c) →
+                          ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentSource A ∩
+                                Poincare4D.ActualAllStrataPairPasting.allRegion A i) ≃ₜ
+                            ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentTarget A ∩
+                                Poincare4D.ActualAllStrataPairPasting.allRegion A i) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A
+    i =>
+  (Homeomorph.setCongr ⋯).trans
+    (Sum.casesOn i
+      (fun p =>
+        (Poincare4D.ControlledAllStrataAttachment.controlledInteriorLiteralPairHomeomorph A p).trans
+          (Homeomorph.setCongr ⋯))
+      fun val =>
+      Sum.casesOn val
+        (fun p =>
+          (Poincare4D.ControlledDeepPairScale.controlledBottomGlobalPairHomeomorph A p).trans (Homeomorph.setCongr ⋯))
+        fun p =>
+        (Poincare4D.ControlledDeepPairScale.controlledTopGlobalPairHomeomorph A p).trans (Homeomorph.setCongr ⋯))
+def Poincare4D.ControlledAllStrataAttachment.controlledInteriorFaceHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                          Poincare4D.ActualNativeInteriorPair.interiorSourceFace A p ≃ₜ
+                            Poincare4D.ActualNativeInteriorPair.interiorTargetFace A p :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A p =>
+  (Poincare4D.ActualBoundedEndPair.actualCutPhysicalHomeomorph ⋯ c (Poincare4D.ActualNativeInteriorPair.interiorCut A p)
+        ⋯ (A.qI p) ((Poincare4D.ControlledDeepPairScale.controlledCompactCollarScales A).interior p) ⋯).subtype
+    ⋯
+def Poincare4D.ControlledDeepPairScale.controlledBottomGlobalPairHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                      [T2Space P] →
+                        (p : Poincare4D.HCCommonEndCutContract.BottomAt c) →
+                          ↑(Poincare4D.ActualNativeJointEndPair.bottomGlobalSource A p) ≃ₜ
+                            ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeBottomPoint A p) ∩
+                                {w | Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (w, 0) ≤ 0}) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A [T2Space P]
+    p =>
+  (Homeomorph.setCongr ⋯).trans
+    ((Poincare4D.ControlledDeepPairScale.nativeBottomPairHomeomorph A p).trans (Homeomorph.setCongr ⋯))
+def Poincare4D.ControlledDeepPairScale.nativeBottomPairHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        [T2Space P] →
+                          (p : Poincare4D.HCCommonEndCutContract.BottomAt c) →
+                            ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeBottomSourceMap A p)) ≃ₜ
+                              ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeBottomTargetMap A p)) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A [T2Space P]
+    p =>
+  Poincare4D.ControlledDeepPairScale.nativeRangeTransport✝
+    (Poincare4D.ControlledDeepPairScale.bottomPhysicalHomeomorph A p)
+    (Poincare4D.ActualBoundedEndPair.nativeBottomSourceMap A p)
+    (Poincare4D.ActualBoundedEndPair.nativeBottomTargetMap A p) ⋯ ⋯
+def Poincare4D.ControlledDeepPairScale.bottomPhysicalHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (p : Poincare4D.HCCommonEndCutContract.BottomAt c) →
+                          { z // ↑z ∈ Poincare4D.EndLocalRounding.endRegion 4 (A.qB p).R₂ } ≃ₜ
+                            { z // ↑z ∈ Poincare4D.EndLocalRounding.endRegion 4 (A.qB p).R₂ } :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A p =>
+  Poincare4D.ActualBoundedEndPair.actualCutPhysicalHomeomorph ⋯ c (Poincare4D.ActualBoundedEndPair.bottomCut A p) ⋯
+    (A.qB p) ((Poincare4D.ControlledDeepPairScale.controlledCompactCollarScales A).bottom p) ⋯
+def Poincare4D.ControlledDeepPairScale.controlledTopGlobalPairHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                      [T2Space P] →
+                        (p : Poincare4D.HCCommonEndCutContract.TopAt c) →
+                          ↑(Poincare4D.ActualNativeJointEndPair.topGlobalSource A p) ≃ₜ
+                            ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeTopPoint A p) ∩
+                                {w | Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (w, 0) ≤ 0}) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A [T2Space P]
+    p =>
+  (Homeomorph.setCongr ⋯).trans
+    ((Poincare4D.ControlledDeepPairScale.nativeTopPairHomeomorph A p).trans (Homeomorph.setCongr ⋯))
+def Poincare4D.ControlledDeepPairScale.nativeTopPairHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        [T2Space P] →
+                          (p : Poincare4D.HCCommonEndCutContract.TopAt c) →
+                            ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeTopSourceMap A p)) ≃ₜ
+                              ↑(Set.range (Poincare4D.ActualBoundedEndPair.nativeTopTargetMap A p)) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A [T2Space P]
+    p =>
+  Poincare4D.ControlledDeepPairScale.nativeRangeTransport✝
+    (Poincare4D.ControlledDeepPairScale.topPhysicalHomeomorph A p)
+    (Poincare4D.ActualBoundedEndPair.nativeTopSourceMap A p) (Poincare4D.ActualBoundedEndPair.nativeTopTargetMap A p) ⋯
+    ⋯
+def Poincare4D.ControlledDeepPairScale.topPhysicalHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (p : Poincare4D.HCCommonEndCutContract.TopAt c) →
+                          { z // ↑z ∈ Poincare4D.EndLocalRounding.endRegion 4 (A.qT p).R₂ } ≃ₜ
+                            { z // ↑z ∈ Poincare4D.EndLocalRounding.endRegion 4 (A.qT p).R₂ } :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A p =>
+  Poincare4D.ActualBoundedEndPair.actualCutPhysicalHomeomorph ⋯ c (Poincare4D.ActualBoundedEndPair.topCut A p) ⋯
+    (A.qT p) ((Poincare4D.ControlledDeepPairScale.controlledCompactCollarScales A).top p) ⋯
+def Poincare4D.ControlledDeepPairScale.controlledCompactCollarScales : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        Poincare4D.ActualCompactCollarScaleContract.JointCompactCollarScales A :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} {F} {c η} A =>
+  {
+    interior := fun p =>
+      Poincare4D.ControlledDeepPairScale.clipDepth ((Poincare4D.ActualBoundedEndPair.selectedScales A).interior p) A.b
+        ⋯,
+    bottom := fun p =>
+      Poincare4D.ControlledDeepPairScale.clipDepth ((Poincare4D.ActualBoundedEndPair.selectedScales A).bottom p) A.b ⋯,
+    top := fun p =>
+      Poincare4D.ControlledDeepPairScale.clipDepth ((Poincare4D.ActualBoundedEndPair.selectedScales A).top p) A.b ⋯,
+    interior_base := ⋯, bottom_base := ⋯, top_base := ⋯, bottom_physical := ⋯, top_physical := ⋯ }
