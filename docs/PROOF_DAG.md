@@ -11,8 +11,10 @@
 | 单临界值全部原胞腔的相对附着 | `e6efa5b27`，独审 `f6e8161ee`，集成限定L2 `746631405`，129 owned | 不包括无限迭代/几何消去 |
 | 任意有限原三层临界附着 | `2a07cc979`，实际regular supplier `202f637e5`，独审 `9dfb756f7`；16新相关数学源在integration fresh编译，255 owned标准公理 | 原F的有限结论不自动给出proper无限分解 |
 | 任意指定保护层的有限附着 | `a378ebaa5` 与实际同场protected transport `b00416460`；独审 `bf2ff7387`，限定L2 `CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS` 已集成 | 任意指定d已真实保护；不能替代无限proper极限证明 |
-| 真实完整正规领口附着 | `530cc30a4`，完整Level×Icc沿整face商；全部旧lower逐点固定且正逆/两端迹已证；与buffered组合经305-owned限定L2集成 | 不再把旧carrier不变regular transport当新增领口；无限colimit仍待证 |
-| 实际buffered有限源增长 | `c8fee80c2`，字面领口及cell lower-copy递归transition，H∘j在全部旧点等原realization；闭嵌入、正逆、累计原两端迹及真final新点；独审 `bf2ff7387`，15源305-owned，L2已集成 | 实际countable coherent tower/colimit topology/proper limiting homeomorphism与Whitney/HC/DET均仍分开 |
+| 真实完整正规领口附着 | `530cc30a4`，完整Level×Icc沿整face商；全部旧lower逐点固定且正逆/两端迹已证；与buffered组合经305-owned限定L2集成 | 已被下列真实countable源消费者复用；领口或colimit实现均不等于几何消去或proper product |
+| 实际buffered有限源增长 | `c8fee80c2`，字面领口及cell lower-copy递归transition，H∘j在全部旧点等原realization；闭嵌入、正逆、累计原两端迹及真final新点；独审 `bf2ff7387`，15源305-owned，L2已集成 | 字面countable tower/colimit已由下行限定L2接通；该源实现不等于Whitney/取消/HC proper product |
+| 实际字面可数源及商拓扑 | CP1 `6f0f61394`、CP2 `a5e76dc3a`；System/Step由真实源和字面transition先独立定义，Sigma商实际同胚同一W；全旧点、两端累计迹、闭stage inclusion已证；独审 `adcceeb52`、7源175-owned，限定L2 `CX-ACTUAL-COUNTABLE-MORSE-DECOMPOSITION` 已集成 | 在同一原Morse数据下给出实际源实现；不是柄几何消去、proper product或原题 |
+| 原Morse数据到完整可数附着的供应接线 | `506cc7c50` 内部从同一原g/f0/f1三层局部有限critical values选整个闭正规buffer（`e91c86507`），生成同N的全部原JointFamily；原cofinal levels及H/J五控制完整保留；终端不再外输MorseInputs/desired maps | 原M/S/globalMorse解包adapter仍属native独占active后继，本L2未包含其验证；Whitney/DET、2/3取消及同W proper product仍未闭合 |
 | 原始四维底/顶边界附着商 | DeepSeek `05b0fb413`、`94c9ea1ec`、`b29d2409c` 作者编译 | DS085在同一个实际A上的双端上子水平装配 |
 | 实际内部正则层四维图册 | Codex `17c3f9838`，作者编译66 owned，保原native W及实际非空例 | FullLevel在物理端部的半空间图册正在做；工作群/几何对偶/Whitney disk不由此自动推出 |
 | 有限Casson实际边界标记 | Claude `c55108cc5`整个边界分类；`ab09cbe7e`显式ψ强制部分/接缝 | E1外部延拓、实际gauge与完整ψ仍在构造 |
