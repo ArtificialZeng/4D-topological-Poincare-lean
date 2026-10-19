@@ -49,7 +49,23 @@ but is expected to have type
         (ReferenceCancellation.attachingInclusion r (↑(3 / 4 + ↑t), ⟨↑w, ⋯⟩)) ∈
       filledBoundary negative hr hle ↔
     ‖↑w‖ = r
-/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:903:2: error: Type mismatch
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:901:16: error: Application type mismatch: The argument
+  (cell_mem_filledBoundary_iff negative hr hle c.1 c.2).mp hy
+has type
+  ‖↑c.1‖ = 1
+but is expected to have type
+  c ∈ {c | ‖↑c.2‖ = r}
+in the application
+  And.intro ((cell_mem_filledBoundary_iff negative hr hle c.1 c.2).mp hy)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:907:68: error: Application type mismatch: The argument
+  hc
+has type
+  c ∈ {c | ‖↑c.2‖ = r}
+but is expected to have type
+  ‖↑c.1‖ = 1
+in the application
+  (cell_mem_filledBoundary_iff negative hr hle c.1 c.2).mpr hc
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:928:2: error: Type mismatch
   cell_mem_filledBoundary_iff s (FiniteSingleCancellation.tubeRadius_pos (sgn s))
     (FiniteSingleCancellation.tubeRadius_le (sgn s)) z w
 has type
@@ -117,6 +133,10 @@ but is expected to have type
  Classical.choice,
  Quot.sound]
 'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_foot_end_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.filledBoundary_eq_union' depends on axioms: [propext,
  sorryAx,
  Classical.choice,
  Quot.sound]

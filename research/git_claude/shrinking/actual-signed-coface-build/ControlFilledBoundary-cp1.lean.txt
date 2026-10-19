@@ -881,6 +881,31 @@ theorem lower_mem_filledBoundary_iff (x : closedBall (0 : StandardKirbyReference
           exact hT ⟨t, w, hw.le, he⟩
       · exact fun h => h.1
 
+/-- **The whole fixed boundary, explicitly.** Every point of the fixed filled boundary is a folded cut-ball point
+satisfying the CP2 law or a child coface point; and conversely. -/
+theorem filledBoundary_eq_union :
+    filledBoundary negative hr hle =
+      lowerPoint negative hle '' {x | ‖(x : StandardKirbyReference.E4)‖ = 1 ∧
+        (∀ b p, (x : StandardKirbyReference.E4) =
+          (CutParentBall.ballCocore negative b p : StandardKirbyReference.E4) → p ∈ CocoreBall.boundarySet) ∧
+        (∀ (t : I) (w : CutGeneratorLift.NormalDisk negative), ‖(w : ℂ)‖ < r →
+          (x : StandardKirbyReference.E4) ≠ ActualCutGeneratorBallTube.explicitTubePoint negative t w)} ∪
+      adjunctionCell (ReferenceCancellation.attachingInclusion r) (SingleKinkCancellation.restrictedTube negative hle) ''
+        {c | ‖(c.2 : ℂ)‖ = r} := by
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨a, rfl⟩ := Quot.exists_rep y
+    rcases a with c | q
+    · right
+      exact ⟨c, (cell_mem_filledBoundary_iff negative hr hle c.1 c.2).1 hy, rfl⟩
+    · left
+      obtain ⟨x, rfl⟩ := (CutParentBall.isQuotientMap_ballFold negative).surjective q
+      exact ⟨x, (lower_mem_filledBoundary_iff negative hr hle x).1 hy, rfl⟩
+  · rintro (⟨x, hx, rfl⟩ | ⟨c, hc, rfl⟩)
+    · exact (lower_mem_filledBoundary_iff negative hr hle x).2 hx
+    · exact (cell_mem_filledBoundary_iff negative hr hle c.1 c.2).2 hc
+
 end Parent
 
 /-- **CP2 at the original radius `tubeRadius`.** -/
@@ -999,3 +1024,4 @@ end Poincare4D.ActualFilledCutBallBoundary
 #print axioms Poincare4D.ActualFilledCutBallBoundary.cell_center_not_mem
 #print axioms Poincare4D.ActualFilledCutBallBoundary.lowerPoint_center_not_mem
 #print axioms Poincare4D.ActualFilledCutBallBoundary.lowerPoint_foot_end_mem
+#print axioms Poincare4D.ActualFilledCutBallBoundary.filledBoundary_eq_union

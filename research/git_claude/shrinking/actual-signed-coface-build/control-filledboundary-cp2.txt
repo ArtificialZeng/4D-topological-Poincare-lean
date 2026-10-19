@@ -20,7 +20,43 @@ of type `Real.le✝ ‖↑w‖ r`
 /Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:881:29: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
   hw
 of type `Real.le✝ ‖↑w‖ r`
-/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:894:2: error: Type mismatch
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:904:16: error: Application type mismatch: The argument
+  (lower_mem_filledBoundary_iff negative hr hle x).mp hy
+has type
+  ‖↑x‖ = 1 ∧
+    (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+        ↑x = ↑((CutParentBall.ballCocore negative b) p) → p ∈ CocoreBall.boundarySet) ∧
+      ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk negative)),
+        ‖↑w‖ ≤ r → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint negative t w
+but is expected to have type
+  x ∈
+    {x |
+      ‖↑x‖ = 1 ∧
+        (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+            ↑x = ↑((CutParentBall.ballCocore negative b) p) → p ∈ CocoreBall.boundarySet) ∧
+          ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk negative)),
+            ‖↑w‖ < r → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint negative t w}
+in the application
+  And.intro ((lower_mem_filledBoundary_iff negative hr hle x).mp hy)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:906:63: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈
+    {x |
+      ‖↑x‖ = 1 ∧
+        (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+            ↑x = ↑((CutParentBall.ballCocore negative b) p) → p ∈ CocoreBall.boundarySet) ∧
+          ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk negative)),
+            ‖↑w‖ < r → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint negative t w}
+but is expected to have type
+  ‖↑x‖ = 1 ∧
+    (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+        ↑x = ↑((CutParentBall.ballCocore negative b) p) → p ∈ CocoreBall.boundarySet) ∧
+      ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk negative)),
+        ‖↑w‖ ≤ r → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint negative t w
+in the application
+  (lower_mem_filledBoundary_iff negative hr hle x).mpr hx
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:919:2: error: Type mismatch
   lower_mem_filledBoundary_iff s (FiniteSingleCancellation.tubeRadius_pos (sgn s))
     (FiniteSingleCancellation.tubeRadius_le (sgn s)) x
 has type
@@ -82,6 +118,10 @@ but is expected to have type
  Classical.choice,
  Quot.sound]
 'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_foot_end_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.filledBoundary_eq_union' depends on axioms: [propext,
  sorryAx,
  Classical.choice,
  Quot.sound]
