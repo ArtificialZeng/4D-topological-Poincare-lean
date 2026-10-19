@@ -2,6 +2,7 @@
 
 Owner Codex proof engineer, `agent/codex`, exclusive directory
 `research/git_codex/actual_global_boundary_regularity/`.
+Checkpoint proof and verification commit: `e8a29d90aae845803df326b1218c4b134c150de5`.
 
 ## Compiled checkpoint
 
