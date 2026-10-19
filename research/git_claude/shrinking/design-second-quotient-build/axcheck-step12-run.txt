@@ -1,0 +1,19 @@
+DesignTree.nearHomeomorphism_step12_model : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source),
+  ∃ K,
+    IsCompact K ∧
+      D.stage e 0 ⊆ interior K ∧
+        K ⊆ e.target ∧
+          ∃ X₂ x α₂,
+            Continuous α₂ ∧
+              Function.Surjective α₂ ∧
+                (∀ (y y' : ↑(D.designQuotMap e he '' K)),
+                    α₂ y = α₂ y' ↔ y = y' ∨ ∃ i, y ∈ D.imageDisk e he K i ∧ y' ∈ D.imageDisk e he K i) ∧
+                  Poincare4D.NearHomeomorphism (α₂ ∘ restrictPiece (D.designQuotMap e he) K)
+'Poincare4D.BingShrinking.Whitehead.DesignTree.nearHomeomorphism_step12_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.nearHomeomorphismRel_of_countableNull_of_flatTwoCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
