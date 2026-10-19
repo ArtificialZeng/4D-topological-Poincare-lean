@@ -1,0 +1,57 @@
+{
+  "task": "CX-STRICT-DISK-POINT-RLP",
+  "status": "AUTHOR_COMPILED",
+  "independent_review": false,
+  "original_freedman_theorem_proved": false,
+  "recorded_at": "2026-10-19T07:03:24.818873+00:00",
+  "toolchain": "Lean 4.35.0 official",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "terminal_premises": "E real normed finite-dimensional; Module.finrank \u211d E = 4. No lifting, compatibility, homotopy or replacement-data premises.",
+  "modules": {
+    "StrictBoundaryLift": {
+      "source_sha256": "af3e45c1183e2ebb8d2e81d4888fb5af03b638d2da0ebe7d93fe251ae23d87bf",
+      "receipt": "build/StrictBoundaryLift-004.json",
+      "log": "build/StrictBoundaryLift-004.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    },
+    "BoundaryIdentification": {
+      "source_sha256": "144b0a65ee92240ea58db6ee9564fc51cde649820c99095ebdf88285dab18b5e",
+      "receipt": "build/BoundaryIdentification-001.json",
+      "log": "build/BoundaryIdentification-001.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    },
+    "StrictDiskPointRLP": {
+      "source_sha256": "2db19659b9cb4aab8ff8e547b20a2c6f0a3cf3c37842a6f1602d13540298d3d6",
+      "receipt": "build/StrictDiskPointRLP-001.json",
+      "log": "build/StrictDiskPointRLP-001.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    },
+    "DiskPointEquivalence": {
+      "source_sha256": "7b8c15fa9f058330af7e714422676120bd443fc7da9519296353533897b60ca1",
+      "receipt": "build/DiskPointEquivalence-001.json",
+      "log": "build/DiskPointEquivalence-001.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    }
+  },
+  "dependencies": [
+    "4589f4935e96033ec1ee6dbc3df5ed59ae57c320",
+    "96aaebe62c99c259177edcf9c7c4f0cfef817e46",
+    "e52efb049d0be8b3de5619da4fa1ed18a7e74817",
+    "9e3f5899302117384422c070c32ac5a4b357e2e6",
+    "99b12320808a619a71a931549c7befb9bf51ff04"
+  ],
+  "credit": "Codex: final boundary identification, strict lift assembly and equivalence. DS035 antecedent: shared Codex producers with DeepSeek assembly. DS039: stopped attempt, no proof edit; preserved separately.",
+  "ds035_source_exact_commit_match": true
+}
