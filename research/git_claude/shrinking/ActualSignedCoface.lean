@@ -322,7 +322,143 @@ theorem actualCore_zero_mem_boundary (s : Bool) :
   rw [smul_zero, norm_zero]
   exact outerRadius_pos 0
 
+/-! ### CP2 infrastructure (target-independent): boundary restriction and witness independence
+
+The actual `finitePair` is pinned down only on the parent attaching torus. The reduction
+`framedFaceStatement_witness_iff` shows that the CP2 shape is the same statement for every homeomorphism with that
+outer specification. No target is asserted here. -/
+
+theorem mem_interior_range_handleCoords_iff {q : ℕ} (y : CompactHandle q) :
+    handleCoords q y ∈ interior (range (handleCoords q)) ↔ y ∉ boundarySet q := by
+  have hrange : range (handleCoords q) =
+      closedBall (0 : ℂ) (outerRadius q) ×ˢ closedBall (0 : ℂ) normalRadius := by
+    ext z
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨x.1.2, x.2.2⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨(⟨z.1, h1⟩, ⟨z.2, h2⟩), rfl⟩
+  rw [hrange, interior_prod_eq, interior_closedBall _ (outerRadius_pos q).ne',
+    interior_closedBall _ (by norm_num [normalRadius] : normalRadius ≠ 0)]
+  have h1 := mem_closedBall_zero_iff.1 y.1.2
+  have h2 := mem_closedBall_zero_iff.1 y.2.2
+  simp only [Set.mem_prod, mem_ball_zero_iff, handleCoords, boundarySet, Set.mem_ofPred_eq, not_or]
+  constructor
+  · rintro ⟨a, b⟩
+    exact ⟨a.ne, b.ne⟩
+  · rintro ⟨a, b⟩
+    exact ⟨lt_of_le_of_ne h1 a, lt_of_le_of_ne h2 b⟩
+
+/-- Every homeomorphism between compact handles preserves the literal product boundary (invariance of domain). -/
+theorem homeomorph_mem_boundarySet_iff {q q' : ℕ} (h : CompactHandle q ≃ₜ CompactHandle q')
+    (y : CompactHandle q) : h y ∈ boundarySet q' ↔ y ∈ boundarySet q := by
+  have key : ∀ {q q' : ℕ} (h : CompactHandle q ≃ₜ CompactHandle q') (y : CompactHandle q),
+      y ∉ boundarySet q → h y ∉ boundarySet q' := by
+    intro q q' h y hy
+    rw [← mem_interior_range_handleCoords_iff] at hy ⊢
+    have hg : IsEmbedding (handleCoords q' ∘ h) := (isEmbedding_handleCoords q').comp h.isEmbedding
+    have ht := mem_interior_range_transfer (isEmbedding_handleCoords q) hg hy
+    rw [range_comp, h.surjective.range_eq, image_univ] at ht
+    exact ht
+  constructor
+  · intro hb
+    by_contra hy
+    exact key h y hy hb
+  · intro hb
+    by_contra hy
+    have ht := key h.symm (h y) hy
+    rw [Homeomorph.symm_apply_apply] at ht
+    exact ht hb
+
+/-- The restriction of a compact-handle homeomorphism to the literal boundary spheres. -/
+def boundaryRestrict {q q' : ℕ} (h : CompactHandle q ≃ₜ CompactHandle q') :
+    BoundarySphere q ≃ₜ BoundarySphere q' :=
+  h.subtype (fun y => (homeomorph_mem_boundarySet_iff h y).symm)
+
+theorem boundaryRestrict_val {q q' : ℕ} (h : CompactHandle q ≃ₜ CompactHandle q') (y : BoundarySphere q) :
+    (boundaryRestrict h y).val = h y.val := rfl
+
+/-- The CP2 shape for an arbitrary face map `Φ` and an arbitrary target `T`. -/
+def FramedFaceStatement (Φ T : Parameters → CompactHandle 1) : Prop :=
+  ∃ H : BoundarySphere 1 ≃ₜ BoundarySphere 1,
+    (∀ a : FiniteKinkPorts.OuterTorus 1, H (parentOuter a) = parentOuter a) ∧
+    ∀ a : Parameters, ∃ ha : Φ a ∈ boundarySet 1, (H ⟨Φ a, ha⟩).val = T a
+
+theorem signedFramedWhiteheadCheckpoint_iff :
+    SignedFramedWhiteheadCheckpoint ↔ ∀ s : Bool, ∃ reverseLongitude reverseNormal : Bool,
+      FramedFaceStatement (actualCoface s)
+        (fun a => cofaceParam 1 (signedTubeParam s (parameterGauge reverseLongitude reverseNormal a))) := by
+  constructor
+  · intro h s
+    obtain ⟨rL, rN, H, hH, hface⟩ := h s
+    exact ⟨rL, rN, H, hH, hface⟩
+  · intro h s
+    obtain ⟨rL, rN, H, hH, hface⟩ := h s
+    exact ⟨rL, rN, H, hH, hface⟩
+
+/-- Composing the face with a handle homeomorphism that fixes the whole parent attaching torus does not change the
+CP2 shape. -/
+theorem framedFaceStatement_comp_iff (K : CompactHandle 1 ≃ₜ CompactHandle 1)
+    (hK : ∀ a : FiniteKinkPorts.OuterTorus 1, K (parentOuter a).val = (parentOuter a).val)
+    (Φ T : Parameters → CompactHandle 1) :
+    FramedFaceStatement (fun a => K (Φ a)) T ↔ FramedFaceStatement Φ T := by
+  have hfix : ∀ a : FiniteKinkPorts.OuterTorus 1, boundaryRestrict K (parentOuter a) = parentOuter a :=
+    fun a => Subtype.ext (hK a)
+  constructor
+  · rintro ⟨H, hH, hface⟩
+    refine ⟨(boundaryRestrict K).trans H, fun a => ?_, fun a => ?_⟩
+    · change H (boundaryRestrict K (parentOuter a)) = parentOuter a
+      rw [hfix, hH]
+    · obtain ⟨ha, he⟩ := hface a
+      refine ⟨(homeomorph_mem_boundarySet_iff K (Φ a)).1 ha, ?_⟩
+      exact he
+  · rintro ⟨H, hH, hface⟩
+    refine ⟨(boundaryRestrict K).symm.trans H, fun a => ?_, fun a => ?_⟩
+    · have hs : (boundaryRestrict K).symm (parentOuter a) = parentOuter a := by
+        apply (boundaryRestrict K).injective
+        rw [Homeomorph.apply_symm_apply, hfix]
+      change H ((boundaryRestrict K).symm (parentOuter a)) = parentOuter a
+      rw [hs, hH]
+    · obtain ⟨ha, he⟩ := hface a
+      refine ⟨(homeomorph_mem_boundarySet_iff K (Φ a)).2 ha, ?_⟩
+      have hs : (boundaryRestrict K).symm ⟨K (Φ a), (homeomorph_mem_boundarySet_iff K (Φ a)).2 ha⟩ =
+          ⟨Φ a, ha⟩ := by
+        apply (boundaryRestrict K).injective
+        rw [Homeomorph.apply_symm_apply]
+        rfl
+      change (H ((boundaryRestrict K).symm ⟨K (Φ a), _⟩)).val = T a
+      rw [hs]
+      exact he
+
+/-- **Witness independence.** For ANY homeomorphism `Q` with the actual parent outer specification of `finitePair`,
+the CP2 shape of the actual coface is equivalent to the same statement for `Q`. -/
+theorem framedFaceStatement_witness_iff (s : Bool)
+    (Q : CassonDesignRealization.ArbitraryFinite.Filled (fun _ : Fin 1 => s) ≃ₜ CompactHandle 1)
+    (hQ : ∀ a : FiniteKinkPorts.OuterTorus 1,
+      Q (CassonDesignRealization.ArbitraryFinite.outerIn (fun _ : Fin 1 => s) a) =
+        (⟨a.1, sphere_subset_closedBall a.1.property⟩, a.2))
+    (T : Parameters → CompactHandle 1) :
+    FramedFaceStatement (actualCoface s) T ↔
+      FramedFaceStatement (fun a => Q (childPoint (fun _ : Fin 1 => s) 0 (cofaceParam 0 a))) T := by
+  let K : CompactHandle 1 ≃ₜ CompactHandle 1 := (finitePair (fun _ : Fin 1 => s)).symm.trans Q
+  have hK : ∀ a : FiniteKinkPorts.OuterTorus 1, K (parentOuter a).val = (parentOuter a).val := by
+    intro a
+    change Q ((finitePair (fun _ : Fin 1 => s)).symm (⟨a.1, sphere_subset_closedBall a.1.property⟩, a.2)) =
+      (⟨a.1, sphere_subset_closedBall a.1.property⟩, a.2)
+    rw [← CassonDesignRealization.ArbitraryFinite.finitePair_outer (fun _ : Fin 1 => s) a,
+      Homeomorph.symm_apply_apply, hQ]
+    exact (CassonDesignRealization.ArbitraryFinite.finitePair_outer (fun _ : Fin 1 => s) a).symm
+  rw [← framedFaceStatement_comp_iff K hK (actualCoface s) T]
+  have hfun : (fun a => K (actualCoface s a)) =
+      (fun a => Q (childPoint (fun _ : Fin 1 => s) 0 (cofaceParam 0 a))) := by
+    funext a
+    change Q ((finitePair (fun _ : Fin 1 => s)).symm
+      (finitePair (fun _ : Fin 1 => s) (childPoint (fun _ : Fin 1 => s) 0 (cofaceParam 0 a)))) = _
+    rw [Homeomorph.symm_apply_apply]
+  rw [hfun]
+
 end Poincare4D.ActualSignedRamifiedDesignBridge
 
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.actualCore_zero_mem_boundary
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff
