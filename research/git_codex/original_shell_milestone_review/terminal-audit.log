@@ -1,0 +1,104 @@
+LashofOriginalShellComparison.exists_topcell_comparison_whole_cell_formal_input {E Q : Type} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Q] [ChartedSpace E Q] (h4 : Module.finrank ℝ E = 4)
+  (R : Geometry.SimplicialComplex ℝ E) [Finite ↑R.faces]
+  (hR : DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldWithBoundary 4 R) (s : Finset E)
+  (hs : s ∈ R.faces) (hsB : s ∉ (DifferentialGeometry.Topology.PiecewiseLinear.boundaryComplex 4 R).faces)
+  (hcard : s.card = 5) (ρ : ℝ) (hρ : 0 < ρ) (hρhalf : ρ < 1 / 2)
+  (fOld :
+    LashofRegularGerms.Representative (↑(LashofRegularGermSSet.Parameter { len := 0 })) E Q
+      (EdwardsKirbyDerivedHandlePair.lowerTrace R s))
+  (Φ :
+    LashofFormalSpatialGerms.FormalRepresentative (↑(LashofRegularGermSSet.Parameter { len := 0 })) E Q
+      (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space)
+  (hOld :
+    LashofFormalSpatialGerms.FormalRepresentative (↑unitInterval) E Q (EdwardsKirbyDerivedHandlePair.lowerTrace R s))
+  (h₀ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 0)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.regularDifferentialRepresentative fOld))
+  (h₁ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 1)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.restrictRepresentative ⋯ Φ)) :
+  ∃ c,
+    c.source = Set.univ ∧
+      ↑c '' Metric.closedBall 0 1 = (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ∧
+        ↑c '' Metric.sphere 0 1 = EdwardsKirbyDerivedHandlePair.lowerTrace R s ∧
+          ↑c '' Metric.closedBall 0 (2 * ρ) ⊆
+              interior (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ∧
+            IsClosed
+                ((DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space \
+                  ↑c '' Metric.ball 0 ρ) ∧
+              ∃ (hAS :
+                EdwardsKirbyDerivedHandlePair.lowerTrace R s ⊆
+                  (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space \
+                    ↑c '' Metric.ball 0 ρ),
+                ∃ f H,
+                  LashofLocalGermRestriction.restrict hAS f = LashofRegularGerms.germ fOld ∧
+                    LashofFormalSpatialGerms.reparam H
+                          (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 0) =
+                        LashofFormalSpatialGerms.regularDifferential f ∧
+                      LashofFormalSpatialGerms.reparam H
+                            (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 1) =
+                          LashofFormalSpatialGerms.restrict ⋯ (LashofFormalSpatialGerms.germ Φ) ∧
+                        LashofFormalSpatialGerms.restrict hAS H = LashofFormalSpatialGerms.germ hOld
+LashofOriginalShellAdjoining.exists_original_chart_shell_adjoining {M Q : Type} [TopologicalSpace M]
+  [TopologicalSpace Q] [T2Space M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace Poincare4D.Euclidean4 M]
+  [ChartedSpace Poincare4D.Euclidean4 Q] (e : OpenPartialHomeomorph Poincare4D.Euclidean4 M)
+  (R : Geometry.SimplicialComplex ℝ Poincare4D.Euclidean4) [Finite ↑R.faces]
+  (hR : DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldWithBoundary 4 R)
+  (s : Finset Poincare4D.Euclidean4) (hs : s ∈ R.faces)
+  (hsB : s ∉ (DifferentialGeometry.Topology.PiecewiseLinear.boundaryComplex 4 R).faces) (hcard : s.card = 5)
+  (A K : Set M) (hA : IsClosed A)
+  (hSource : (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ⊆ e.source)
+  (hInter :
+    A ∩ ↑e '' (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space =
+      ↑e '' EdwardsKirbyDerivedHandlePair.lowerTrace R s)
+  (hAK : A ⊆ K) (hCellK : ↑e '' (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ⊆ K)
+  (ρ : ℝ) (hρ : 0 < ρ) (hρhalf : ρ < 1 / 2)
+  (fOld : LashofRegularGerms.Representative (↑(LashofRegularGermSSet.Parameter { len := 0 })) M Q A)
+  (φ : LashofFormalSpatialGerms.FormalRepresentative (↑(LashofRegularGermSSet.Parameter { len := 0 })) M Q K)
+  (hOld : LashofFormalSpatialGerms.FormalRepresentative (↑unitInterval) M Q A)
+  (h₀ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 0)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.regularDifferentialRepresentative fOld))
+  (h₁ :
+    LashofFormalSpatialGerms.germ
+        (hOld.reparam (ContinuousMap.const (↑(LashofRegularGermSSet.Parameter { len := 0 })) 1)) =
+      LashofFormalSpatialGerms.germ (LashofFormalSpatialGerms.restrictRepresentative hAK φ)) :
+  ∃ c,
+    c.source = Set.univ ∧
+      ↑c '' Metric.closedBall 0 1 = (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ∧
+        ↑c '' Metric.sphere 0 1 = EdwardsKirbyDerivedHandlePair.lowerTrace R s ∧
+          ↑c '' Metric.closedBall 0 (2 * ρ) ⊆
+              interior (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space ∧
+            IsClosed
+                (↑e ''
+                  ((DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space \
+                    ↑c '' Metric.ball 0 ρ)) ∧
+              A ∩
+                    ↑e ''
+                      ((DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space \
+                        ↑c '' Metric.ball 0 ρ) =
+                  ↑e '' EdwardsKirbyDerivedHandlePair.lowerTrace R s ∧
+                ∃ (hUnionK :
+                  A ∪
+                      ↑e ''
+                        ((DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell R s).space \
+                          ↑c '' Metric.ball 0 ρ) ⊆
+                    K),
+                  LashofPointRelativeRepresentatives.IntervalRepresentativeComparison fOld
+                    (LashofFormalSpatialGerms.restrictRepresentative hUnionK φ) hOld
+'LashofOriginalShellComparison.exists_topcell_comparison_whole_cell_formal_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofOriginalShellAdjoining.exists_original_chart_shell_adjoining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofOriginalShellComparison.exists_strict_edge_of_common_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofPointRelativeRepresentatives.WholeOldRepresentativeAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
