@@ -1,0 +1,76 @@
+theorem Poincare4D.RegularMorseSphereLevels.exists_original_realization_with_regular_sphere_collars : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ)
+          (q :
+            ↑{x |
+                R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    R.function x}),
+          ∃ S, Nonempty (Poincare4D.RegularMorseSphereLevels.SphereRegularCollars S) :=
+⋯
+theorem Poincare4D.RegularMorseSphereLevels.exists_original_regular_sphere_chart : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {k : ℕ} {hk : k ≤ 5} {c : ℝ}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₀ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  Nonempty (Poincare4D.RegularMorseSphereLevels.RegularSphereChart D₀) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {k} {hk} {c}
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] D D₀ =>
+  Exists.casesOn (Poincare4D.ActualIsolatedCriticalValueGap.exists_original_native_punctured_gap D c) fun δ h =>
+    And.casesOn h fun hδ right =>
+      And.casesOn right fun left hgap =>
+        Nonempty.intro
+          { δ := δ, positive := hδ, chart := Poincare4D.RegularMorseSphereLevels.gapChart D₀ hδ, chart_eq := rfl,
+            regular := hgap }
+theorem Poincare4D.RegularMorseSphereLevels.exists_original_sphere_regular_collars : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {k : ℕ} {hk : k ≤ 5} {c : ℝ}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₀ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  ∃ S, Nonempty (Poincare4D.RegularMorseSphereLevels.SphereRegularCollars S) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {k} {hk} {c}
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] D D₀ =>
+  Nonempty.casesOn (Poincare4D.RegularMorseSphereLevels.exists_original_regular_sphere_chart D D₀) fun S =>
+    have hu := Poincare4D.RegularMorseSphereLevels.sphere_positive_band_regular S;
+    have hl := Poincare4D.RegularMorseSphereLevels.sphere_negative_band_regular S;
+    Nonempty.casesOn
+      (Poincare4D.RegularCollarAttachment.exists_actual_regular_collar_attachment U g
+        (c + Poincare4D.ProperMorseHandleAttachment.handleRadius S.chart ^ 2 / 2) (c + S.δ / 2)
+        (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x))
+        D.smooth D.sublevels (fun x => rfl) (fun x => rfl)
+        (Poincare4D.RegularMorseSphereLevels.regularSphereChart_levels S).right.left
+        (fun x hx => (hu (g x) hx).left x rfl)
+        (fun x hx => (hu (g ((Poincare4D.ProperCobordism.bottom ↑U) x)) hx).right.left x rfl) fun x hx =>
+        (hu (g ((Poincare4D.ProperCobordism.top ↑U) x)) hx).right.right x rfl)
+      fun Cu =>
+      Nonempty.casesOn
+        (Poincare4D.RegularCollarAttachment.exists_actual_regular_collar_attachment U g (c - S.δ / 2)
+          (c - Poincare4D.ProperMorseHandleAttachment.handleHeight S.chart)
+          (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x))
+          D.smooth D.sublevels (fun x => rfl) (fun x => rfl)
+          (Poincare4D.RegularMorseSphereLevels.regularSphereChart_levels S).right.right.left
+          (fun x hx => (hl (g x) hx).left x rfl)
+          (fun x hx => (hl (g ((Poincare4D.ProperCobordism.bottom ↑U) x)) hx).right.left x rfl) fun x hx =>
+          (hl (g ((Poincare4D.ProperCobordism.top ↑U) x)) hx).right.right x rfl)
+        fun Cl => Exists.intro S (Nonempty.intro { upper := Cu, lower := Cl })
+'Poincare4D.RegularMorseSphereLevels.exists_original_realization_with_regular_sphere_collars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularMorseSphereLevels.exists_original_smooth_sphere_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularMorseSphereLevels.exists_original_sphere_regular_collars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+# CX-ACTUAL-REGULAR-MORSE-SPHERE-LEVELS
+
+Owner: Codex root, exclusive actual_regular_morse_sphere_levels/. Consumer: the actual index2 belt/index3 attaching spheres need globally regular full levels before the actual4D manifold/factor/transport can consume them.
+
+Shrink the SAME existing actual Morse chart D by actual chosen positive radius s <= min(D.R,D.smoothRadius), keeping the original chi and critical point. All new R/smoothRadius/epsilon fields and their genuine normal-form/continuity axioms are proved. Derive actual closed-handle radius/height and the true old-defining sphere levels c+s^2/32 and c-s^2/16; choose s from D and a positive punctured critical-value gap delta so both levels lie inside its two open sides. Then consume actual_isolated_critical_value_gap (parallel Codex, disjoint scope) to derive global three-stratum regularity rather than assuming desired sphere regularity. Do not silently identify the smaller closed handle with the original larger one; actual containment/coherence must be proved if needed.
+
+Sources: existing MorseChart, ClosedHandleRealization and ActualNativeLevelSpheres (CP1 ef4cb442); original badValues supplier506cc7. No open smooth Poincare research. No global level fundamental group, dual spheres, Whitney disk, critical reordering, cancellation or proper product is claimed. Target official4.35 source and all-owned standard-three audit, exact theorem type, proof commit and SHA-linked handoff.
