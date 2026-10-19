@@ -1,0 +1,40 @@
+Poincare4D.BingShrinking.Whitehead.exists_tagged_subinduction.{u_1} (I : Type u_1) [Finite I] (v : List Bool) (ε κ : ℝ)
+  (hε : 0 < ε) (hκ : 0 < κ) :
+  ∃ W θ,
+    gapHalfWidth v < W ∧
+      W < gapHalfWidth v + ε ∧
+        gapCentre v - W ∈ cantorExitLevels ∧
+          gapCentre v + W ∈ cantorExitLevels ∧
+            (∀ (t : I),
+                Continuous (θ t) ∧
+                  (∀ (p : ℝ × ℝ), |θ t p - (gapCentre v + boxHeight W p)| ≤ κ) ∧
+                    (∀ p ∉ interior (spanHatchLow 2),
+                        p ∉ interior (spanHatchHigh 2) → θ t p = gapCentre v + boxHeight W p) ∧
+                      (∀ p ∈ truncEdge 2, θ t p = gapCentre v) ∧
+                        (∀ r ∈ Icc (-(1 / 8)) (1 / 8), θ t (r, 0) ≠ θ t (r + 2 * π, 0)) ∧
+                          InjOn (heightLift (θ t)) spanDomain ∧
+                            IsFlatTwoCell (heightLift (θ t) '' truncDisk 2) ∧
+                              (∀ (h : Bool) (z : ℂ),
+                                  ‖z‖ ≤ 2 →
+                                    ∀ (j : ℕ),
+                                      spanMap ((hatchHomeo h) z) ∈ rotStage (j + 1) →
+                                        ∀ (e : List Bool),
+                                          e.length ≤ v.length + j + 1 → θ t ((hatchHomeo h) z) ∉ closedGap e) ∧
+                                Disjoint (heightLift (θ t) '' truncDisk 2)
+                                    (spanOpenBox 2 (gapCentre v) (gapHalfWidth v)) ∧
+                                  InjOn (θ t)
+                                    {p |
+                                      ∃ h z,
+                                        ‖z‖ ≤ 2 ∧ p = (hatchHomeo h) z ∧ ∀ (j : ℕ), spanMap p ∈ rotStage (j + 1)}) ∧
+              InjOn (fun x => θ x.1 x.2)
+                {x | ∃ h z, ‖z‖ ≤ 2 ∧ x.2 = (hatchHomeo h) z ∧ ∀ (j : ℕ), spanMap x.2 ∈ rotStage (j + 1)}
+Poincare4D.BingShrinking.Whitehead.truncDisk_inter_preimage {R : ℝ} (hR : 0 < R) (hR2 : R ≤ 2) :
+  truncDisk R ∩ spanMap ⁻¹' spanClosedTube R = truncEdge R ∪ spanHatchLow R ∪ spanHatchHigh R
+Poincare4D.BingShrinking.Whitehead.rotStage_one : rotStage 1 = ↑tubeChart '' stageT
+Poincare4D.BingShrinking.Whitehead.rotStage_subset_stageT (n : ℕ) : rotStage n ⊆ stageT
+Poincare4D.BingShrinking.Whitehead.injOn_rotChart : InjOn rotChart stageT
+Poincare4D.BingShrinking.Whitehead.norm_spanMap_snd_le {p : ℝ × ℝ} (hp : |p.2| ≤ 1) : ‖(spanMap p).2‖ ≤ 1 / 4
+Poincare4D.BingShrinking.Whitehead.hatchHomeo (h : Bool) : ℂ ≃ₜ ℝ × ℝ
+Poincare4D.BingShrinking.Whitehead.UpperDiagonalDraft.Checkpoint1 : Prop
+Poincare4D.BingShrinking.Whitehead.UpperDiagonalDraft.FutureBoxConsumer : Prop
+Poincare4D.BingShrinking.Whitehead.UpperDiagonalDraft.Checkpoint2 : Prop

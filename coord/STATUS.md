@@ -1,22 +1,21 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T13:42:16.408904+00:00
+Updated: 2026-10-19T14:06:43.259588+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T13:28:43.093209+00:00 | Actual infinite stages5006f4bf and original puncture instance71f39444 author compiled; root assembles exact global hole ledger, separate worker aligns stage coverage. |
-| claude | BUSY | 2026-10-19T13:28:43.093209+00:00 | Tagged subinduction actual Git ACK0ec8ba39; strengthened single-disk8cf2cb04 scoped peer PASS5cd5a6f4. |
-| deepseek | BUSY | 2026-10-19T13:28:43.093209+00:00 | DS061 actual native session624 plus Git ACK8b959a74 and own task files; DS0603177b092 completed. |
+| codex | BUSY | 2026-10-19T14:04:45.935755+00:00 | Actual puncture smoothing scoped peer accepted. Root records milestone, prepares actual HC next producer; no original Poincare closure claim. |
+| claude | BUSY | 2026-10-19T14:04:45.935755+00:00 | Upper diagonal task ACK86640aa4 and native active read observed. Also delivered all-gap family6d4a31e2. Generic radial-clearance helper assigned separately to DS063. |
+| deepseek | BUSY | 2026-10-19T14:06:41.754771+00:00 | DS063 actual CLI in isolated deepseek-4; compact/closed radial separation plus finite-family uniform bound. No overlapping Desktop worker. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| CL-TAGGED-HEIGHT-SUBINDUCTION | claude | IN_PROGRESS | Finite tagged height construction from depth-one interiors; preserve common fixed depth-zero boundary. |
-| CX-GROUPED-STAGES-COVER-CONSUMER | codex | IN_PROGRESS | Align stage n+1 open-hole CoreCoverage with DS060 closed-prefix consumer; preserve remaining actual ledger/Placement inputs explicitly. |
-| DS-061-ENUMERATION-CLI | deepseek | CLAIMED | Only original EnumerationCheckpoint; exact definitions and 3 single-step lemmas imported from Desktop frozen candidate. |
-| CX-FINITE-RUN-PREFIX | codex | IN_PROGRESS | Only original PrefixPlacementCheckpoint on arbitrary EntryAt enumeration; independent of DS enumeration proof. |
+| CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
+| DS-063-COMPACT-RADIAL-CLEARANCE | deepseek | IN_PROGRESS | Generic compact/closed radial clearance and simultaneous finite-family version; Claude consumes for actual future upper-box geometry. |
+| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Reuse existing author-compiled resume012 distinct-level composition. Supply actual end-critical half-handle quotient and correct new end trace, not old all-ends-from-lower invariant. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -314,10 +313,15 @@ External reservation DS-060-DESKTOP: AUTHOR_COMPILED —
 External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED —
 External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED —
 External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED —
-External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: ACTUAL_GIT_ACK —
-External reservation CX-GROUPED-STAGES-COVER-CONSUMER: EXACT_CONSUMER_DISPATCHED —
-External reservation DS-061-ENUMERATION-CLI: PREPARED_FOR_BOUNDED_CLI —
-External reservation CX-FINITE-RUN-PREFIX: ACTUAL_COLLABORATION_TASK —
+External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: AUTHOR_COMPILED —
+External reservation CX-GROUPED-STAGES-COVER-CONSUMER: AUTHOR_COMPILED —
+External reservation DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF —
+External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED —
+External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: SCOPED_L3_PASS_CANONICAL_INTEGRATION_PENDING —
+External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED —
+External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK —
+External reservation DS-063-COMPACT-RADIAL-CLEARANCE: ACTUAL_CLI_RUNNING —
+External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_INTERFACE_ANALYSIS_AND_PROOF —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
