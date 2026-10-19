@@ -1,4 +1,5 @@
 import WhiteheadTaggedRelevel
+import CompactRadialClearance
 
 /-!
 # Upper-diagonal boxes: parent transport and future-box clearance (CL-TAGGED-UPPER-DIAGONAL-CONSUMER)
@@ -14,10 +15,20 @@ parentLift |v| '' (heightLift θ '' truncDisk 2)` with `spatialParent n = rotCha
 `truncDisk 2` whose image lies in a positive rotated stage is on the original boundary `truncEdge 2` or is a hatch
 point (the boundary alternative is kept). Every upper box is compact.
 
-Not claimed here: the future-box avoidance and the finite-layer radial clearance (checkpoint 2); identification with
-the signed/ramified designs; membership of the placed disks in `A`; the outer induction; physical disjointness of
-different tags (they agree off the hatch interiors and on the boundary); smoothness; Casson standardness; DET; the
-Poincaré theorem.
+**Checkpoint 2.**
+* `UpperDiagonal.futureBoxConsumer` (`placedDisk_disjoint_futureUpperBoxes`): every placed disk misses ALL future upper
+  boxes. Its hypotheses are only the producer's boundary level and its all-depth hatch avoidance.
+* `isCompact_placedDisk`.
+* `exists_finite_layer_clearance`: one positive radial clearance for a fixed deeper level, common to all tags and
+  words of that length. The radius comes from compactness, via DeepSeek's DS063
+  `exists_finite_uniform_radial_clearance` (imported, not re-proved).
+* `UpperDiagonal.checkpoint2` (`exists_tagged_upper_diagonal_clearance`): the complete producer output, verbatim,
+  together with compactness, future-union avoidance and finite-layer clearance.
+
+Not claimed: identification with the signed/ramified designs; membership of the placed disks in `A`, which needs a
+separate radial-range argument; the outer induction; physical disjointness of different tags (they agree off the
+hatch interiors and on the boundary); a uniform margin against the infinite future union; smoothness; Casson
+standardness; DET; the Poincaré theorem.
 -/
 
 noncomputable section
@@ -261,6 +272,70 @@ theorem isCompact_placedDisk (v : List Bool) {θ : ℝ × ℝ → ℝ} (hθ : Co
 
 end FutureBoxes
 
+/-! ### Checkpoint 2: finite-layer radial clearance -/
+
+section Clearance
+
+open DS045CantorGapIntervals Poincare4D.BingShrinking.Whitehead.CantorExit
+
+theorem isClosed_rotStage (n : ℕ) : IsClosed (rotStage n) := (isCompact_rotStage n).isClosed
+
+/-- **Finite-layer radial clearance.** Take finitely many continuous heights over the gap `v` with the producer's
+boundary level and all-depth hatch avoidance, and a deeper level `m > |v|`. Then ONE `r > 0` makes every placed disk
+miss the radial `r`-thickening of every upper box of depth `m`. The radius comes from compactness, via DS063's
+`exists_finite_uniform_radial_clearance` (imported, not re-proved), together with the future-box avoidance; no
+clearance or disjointness is assumed. It is a margin for one finite level, not a uniform margin against the infinite
+future union. -/
+theorem exists_finite_layer_clearance {I : Type*} [Finite I] (v : List Bool) (θ : I → ℝ × ℝ → ℝ)
+    (hθ : ∀ t, Continuous (θ t)) (hedge : ∀ t, ∀ p ∈ truncEdge 2, θ t p = gapCentre v)
+    (hgap : ∀ t (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → ∀ j : ℕ, spanMap (hatchHomeo h z) ∈ rotStage (j + 1) →
+      ∀ e : List Bool, e.length ≤ v.length + j + 1 → θ t (hatchHomeo h z) ∉ closedGap e)
+    (m : ℕ) (hm : v.length < m) :
+    ∃ r : ℝ, 0 < r ∧ ∀ (t : I) (e : List Bool), e.length = m →
+      Disjoint (placedDisk v (θ t)) (radialThickening e r) := by
+  have : Finite {e : List Bool // e.length = m} := (finite_words_length_eq m).to_subtype
+  obtain ⟨r, hr, hclear⟩ := DS063CompactRadialClearance.exists_finite_uniform_radial_clearance
+    (I := I) (J := {e : List Bool // e.length = m})
+    (fun t => placedDisk v (θ t)) (fun _ => rotStage m) (fun e => closedGap e.1)
+    (fun x : Ambient => (x.1, x.2.2)) (fun x : Ambient => x.2.1)
+    (fun t => isCompact_placedDisk v (hθ t)) (fun _ => isClosed_rotStage m) (fun _ => isClosed_Icc)
+    (continuous_fst.prodMk (continuous_snd.comp continuous_snd)) (continuous_fst.comp continuous_snd)
+    (fun t e x hx hsp hlev => Set.disjoint_left.1
+      (placedDisk_disjoint_futureUpperBoxes v (θ t) (hedge t) (hgap t)) hx
+      ⟨e.1, by rw [e.2]; exact hm, by rw [e.2]; exact hsp, hlev⟩)
+  refine ⟨r, hr, fun t e he => Set.disjoint_left.2 ?_⟩
+  rintro x hx ⟨hsp, a, ha, hxa⟩
+  have hd := hclear t ⟨e, he⟩ x hx (by rw [← he]; exact hsp) a ha
+  rw [Real.dist_eq] at hd
+  linarith
+
+/-- **The upper-diagonal consumer** (checkpoint 2 terminal). The complete output of `exists_tagged_subinduction`,
+verbatim, together with:
+* compactness of every placed disk;
+* avoidance of the whole union of future upper boxes;
+* for each deeper level `m`, one positive radial clearance, common to all tags and all `2^m` words of length `m`.
+No inter-tag disk disjointness is asserted. -/
+theorem exists_tagged_upper_diagonal_clearance (I : Type*) [Finite I] (v : List Bool) (ε κ : ℝ) (hε : 0 < ε)
+    (hκ : 0 < κ) :
+    ∃ (W : ℝ) (θ : I → ℝ × ℝ → ℝ),
+      TaggedOutput I v ε κ W θ ∧
+      (∀ t : I, IsCompact (placedDisk v (θ t)) ∧ Disjoint (placedDisk v (θ t)) (futureUpperBoxes v)) ∧
+      (∀ m : ℕ, v.length < m → ∃ r : ℝ, 0 < r ∧
+        ∀ (t : I) (e : List Bool), e.length = m → Disjoint (placedDisk v (θ t)) (radialThickening e r)) := by
+  obtain ⟨W, θ, hout⟩ := exists_tagged_subinduction I v ε κ hε hκ
+  have hout' : TaggedOutput I v ε κ W θ := hout
+  obtain ⟨-, -, -, -, hdisk, -⟩ := hout'
+  have hθ : ∀ t, Continuous (θ t) := fun t => (hdisk t).1
+  have hedge : ∀ t, ∀ p ∈ truncEdge 2, θ t p = gapCentre v := fun t => (hdisk t).2.2.2.1
+  have hgap : ∀ t (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → ∀ j : ℕ, spanMap (hatchHomeo h z) ∈ rotStage (j + 1) →
+      ∀ e : List Bool, e.length ≤ v.length + j + 1 → θ t (hatchHomeo h z) ∉ closedGap e :=
+    fun t => (hdisk t).2.2.2.2.2.2.2.1
+  exact ⟨W, θ, hout, fun t => ⟨isCompact_placedDisk v (hθ t),
+    placedDisk_disjoint_futureUpperBoxes v (θ t) (hedge t) (hgap t)⟩,
+    fun m hm => exists_finite_layer_clearance v θ hθ hedge hgap m hm⟩
+
+end Clearance
+
 namespace UpperDiagonal
 
 open DS045CantorGapIntervals Poincare4D.BingShrinking.Whitehead.CantorExit
@@ -295,6 +370,21 @@ def FutureBoxConsumer : Prop :=
 
 theorem futureBoxConsumer : FutureBoxConsumer := fun v θ hedge hgap =>
   placedDisk_disjoint_futureUpperBoxes v θ hedge hgap
+
+/-- The `Checkpoint2` contract of the packet, verbatim. -/
+def Checkpoint2 : Prop :=
+  ∀ (I : Type) [Finite I] (v : List Bool) (ε κ : ℝ),
+    0 < ε → 0 < κ →
+    ∃ (W : ℝ) (θ : I → ℝ × ℝ → ℝ),
+      TaggedOutput I v ε κ W θ ∧
+      (∀ t : I, IsCompact (placedDisk v (θ t)) ∧
+        Disjoint (placedDisk v (θ t)) (futureUpperBoxes v)) ∧
+      (∀ m : ℕ, v.length < m → ∃ r : ℝ, 0 < r ∧
+        ∀ (t : I) (e : List Bool), e.length = m →
+          Disjoint (placedDisk v (θ t)) (radialThickening e r))
+
+/-- **Checkpoint 2.** -/
+theorem checkpoint2 : Checkpoint2 := fun I _ v ε κ hε hκ => exists_tagged_upper_diagonal_clearance I v ε κ hε hκ
 
 end UpperDiagonal
 
