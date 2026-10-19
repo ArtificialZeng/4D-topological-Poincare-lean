@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T21:37:16.336575+00:00
+Updated: 2026-10-19T21:39:57.299370+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T20:45:46.103430+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T21:30:54.275764+00:00 | Existing native actual psi E1 source phase/gauge work running, Stop observed; no project permission wait. |
-| deepseek | BUSY | 2026-10-19T21:30:54.275758+00:00 | DS086 actual bounded dsh writer node43256 alive; tasks and tool activity observed, not a dispatch-only claim. |
+| deepseek | AVAILABLE | 2026-10-19T21:39:56.447212+00:00 | DS086 terminal; exact DS087 diagnostic continuation ready; no concurrent author. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Construct actual end ambient maps, checkpoint, then sublevel restrictions and original-data producer. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS087 exact CP2/CP3 compilation repair with root diagnostics; no new geometry or survey. |
+| DS-087-PROTECTED-REGULAR-END-REPAIR | deepseek | READY | Fix the two exact repetitive compiler patterns, compile existing terminal, Audit and finalize; no expansion. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -371,6 +372,7 @@ External reservation development-pull-5e0d4ac168a84d3dbb7434624f9f512c: HANDED_O
 External reservation DS-086-PROTECTED-REGULAR-END-TRANSPORT: READY_EXACT_PROTECTED_END_CONSUMER — 
 External reservation development-pull-ae47379599a6425382986fedf3c3cc0b: HANDED_OFF — Host handoff blocked; WIP preserved: Compiled source bytes changed
 External reservation CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS: SCOPED_L2_VERIFIED_AND_GIT_INTEGRATED — 
+External reservation DS-087-PROTECTED-REGULAR-END-REPAIR: READY_EXACT_DIAGNOSTIC_GUIDANCE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

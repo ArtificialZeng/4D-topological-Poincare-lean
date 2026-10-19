@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-19T21:30:54.274956+00:00",
+  "updated_at": "2026-10-19T21:39:56.446146+00:00",
   "last_observed_head": "a6a8479e31911210497e3c7d4a0b38b6087ddbbe",
   "automation_id": "deepseek",
   "cadence_minutes": 2,
@@ -555,7 +555,7 @@
   },
   "last_observed_claude_head": "b256338231064bfc0844be0a69ac8611f2962427",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-19T21:30:54.274728+00:00",
+  "last_checked_at": "2026-10-19T21:39:56.446141+00:00",
   "last_observed_commit": "124ca05a17e6328c5bb829c029fbe058c735dc11",
   "last_guidance": "e2991fe31",
   "last_delivery": {
@@ -590,7 +590,7 @@
     "no_duplicate_install_or_worker": true,
     "active_cli_supervisor_poll_seconds": 30
   },
-  "current_task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
+  "current_task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
   "accepted_candidates": {
     "DS-061-ENUMERATION": {
       "sha": "8736b498fea96c7c65af5b103b883b4a71623eda",
@@ -604,7 +604,7 @@
       "proof_accepted": false
     }
   },
-  "next_task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
+  "next_task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
   "dispatches": {
     "DS-073": {
       "packet_commit": "3ec32068",
@@ -703,56 +703,17 @@
     "global_security_or_accounts_changed": false
   },
   "current_execution": {
-    "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
-    "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
-    "runner_pid": 43255,
-    "state": "RUNNING",
-    "model": "deepseek-flash",
-    "reasoning": "max",
-    "provider": "deepseek-official",
-    "max_seconds": 1200,
-    "max_steps": 40,
-    "max_output_tokens": 80000,
-    "steps": 18,
-    "output_tokens": 21181,
-    "missing_usage_steps": 0,
-    "proof_accepted": false,
-    "automatic_retry": false,
-    "pid": 43256,
-    "started_unix": 1792445287.917224,
-    "session_id": "session-30827a0e-45b7-4a7f-8d52-09cd07ddce68",
-    "elapsed_seconds": 162.77,
-    "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-086-PROTECTED-REGULAR-END-TRANSPORT-513489ff938b471b9ffe1226d49eb4b7/state.json",
-    "live_pid_observation": "43256 02:46 node",
-    "observed_at": "2026-10-19T21:30:54.274963+00:00",
-    "actual_tool_activity": true,
-    "author_still_running": true
+    "task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
+    "state": "READY_NOT_STARTED",
+    "packet": "/Users/zeng/Lean4D-worktrees/integration/coord/dispatch/deepseek-protected-regular-end-repair/BRIEF.md",
+    "actual_tool_activity": false
   },
   "previous_execution_terminal": {
-    "task": "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER",
-    "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
-    "runner_pid": 39915,
-    "state": "COMPLETED",
-    "model": "deepseek-flash",
-    "reasoning": "max",
-    "provider": "deepseek-official",
-    "max_seconds": 1200,
-    "max_steps": 40,
-    "max_output_tokens": 80000,
-    "steps": 24,
-    "output_tokens": 35236,
-    "missing_usage_steps": 0,
+    "task": "DS086",
+    "state": "STEP_LIMIT_HOST_BLOCKED_STALE_SOURCE",
+    "draft_baseline_sha": "4211f5a3787f71c2fb4c3122783670bf7a807ee9",
     "proof_accepted": false,
-    "automatic_retry": false,
-    "pid": 39916,
-    "started_unix": 1792444238.1081128,
-    "session_id": "session-41dafc3b-0cec-43ba-ba51-361baf811563",
-    "elapsed_seconds": 271.11,
-    "turn_reason": "completed",
-    "exit_code": 0,
-    "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER-400ac9871cb34c969c0bd4c03615384c/state.json",
-    "candidate_sha": "124ca05a17e6328c5bb829c029fbe058c735dc11",
-    "proved_scope": "Same actual A both 4D boundary quotient-to-original-upper sublevel maps with point/inverse and four literal lower/cell formulas"
+    "root_diagnosis": "Two repetitive Lean elaboration patterns; current terminal not yet proved. Initial environment omission was coordinator fault and is fixed."
   },
   "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-086-PROTECTED-REGULAR-END-TRANSPORT-513489ff938b471b9ffe1226d49eb4b7/state.json",
   "execution_environment": "Fresh bounded CLI in deepseek-4; old exhausted Desktop is intentionally preserved and handed off, not another active writer.",
