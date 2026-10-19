@@ -1,0 +1,36 @@
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.isOpen_openTopNeighborhood._simp_1_2	false	true	#[propext]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	_private.TopNativeRegionFrontier.0.Poincare4D.NativeTopRegionFrontier.continuous_model_norm	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.openTopNeighborhood.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.openTopNeighborhood._proof_1	false	true	#[propext]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.ambientTopChart._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.openTopNeighborhood	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.openTopNeighborhood_subset_range	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.nativeTopPoint_mem_interior_range	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.isOpen_openTopNeighborhood	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopNativeRegionFrontier	Poincare4D.NativeTopRegionFrontier.nativeTopPoint_mem_openTopNeighborhood	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	15
+@Poincare4D.NativeTopRegionFrontier.nativeTopPoint_mem_interior_range : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c η : ℝ}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.HCCommonEndCutContract.TopAt c)
+  (z : ↑(Poincare4D.EndLocalRounding.endRegion 4 (A.qT p).R₂)),
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 4 (↑z).1 ^ 2 + 2 * (↑z).2 < (A.qT p).R₂ ^ 2 →
+    Poincare4D.ActualBoundedEndPair.nativeTopPoint A p z ∈
+      interior (Set.range (Poincare4D.ActualBoundedEndPair.nativeTopPoint A p))
+'Poincare4D.NativeTopRegionFrontier.ambientTopChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.NativeTopRegionFrontier.isOpen_openTopNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeTopRegionFrontier.openTopNeighborhood_subset_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeTopRegionFrontier.nativeTopPoint_mem_interior_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

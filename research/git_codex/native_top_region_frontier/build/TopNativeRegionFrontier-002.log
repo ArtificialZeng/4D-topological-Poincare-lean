@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_top_region_frontier/TopNativeRegionFrontier.lean:61:6: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Topology.continuous_morseNorm.comp_continuousOn`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_top_region_frontier/TopNativeRegionFrontier.lean:63:2: error: Type mismatch: After simplification, term
+  hopen
+ has type
+  @IsOpen (↑(CappedCylinder ↑U)) instTopologicalSpaceSubtype
+    {a |
+      a ∈ {x | (↑x).1 ∈ (ambientTopChart p).target} ∧
+        a ∈ {x | morseNorm 4 (↑(ambientTopChart p).symm (↑x).1) ^ 2 + 2 * (1 - ↑(↑x).2) < (A.qT p).R₂ ^ 2}}
+but is expected to have type
+  @IsOpen (↑(CappedCylinder ↑U)) instTopologicalSpaceSubtype
+    {w |
+      (↑w).1 ∈ (ambientTopChart p).target ∧
+        morseNorm 4 (↑(ambientTopChart p).symm (↑w).1) ^ 2 + 2 * (1 - ↑(↑w).2) < (A.qT p).R₂ ^ 2}
+'Poincare4D.NativeTopRegionFrontier.nativeTopPoint_mem_interior_range' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
