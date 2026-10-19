@@ -457,8 +457,71 @@ theorem framedFaceStatement_witness_iff (s : Bool)
     rw [Homeomorph.symm_apply_apply]
   rw [hfun]
 
+/-! ### The child part of the intrinsic boundary, both directions -/
+
+/-- An unglued actual child point lies on the parent's product boundary exactly when it lies on the child's literal
+normal sphere. -/
+theorem finitePair_childPoint_mem_boundary_iff (sign : Fin n → Bool) (k : Fin n) {x : CompactHandle 0}
+    (hx : ‖(x.1 : ℂ)‖ < outerRadius 0) :
+    finitePair sign (childPoint sign k x) ∈ boundarySet n ↔ ‖(x.2 : ℂ)‖ = normalRadius := by
+  refine ⟨fun hb => ?_, finitePair_childPoint_mem_boundary sign k hx⟩
+  by_contra hw
+  have hw' : ‖(x.2 : ℂ)‖ < normalRadius := lt_of_le_of_ne (mem_closedBall_zero_iff.1 x.2.2) hw
+  let F : unglued 0 → ℂ × ℂ := fun u => handleCoords n (finitePair sign (childPoint sign k u.1))
+  let G : unglued 0 → ℂ × ℂ := fun u => handleCoords 0 u.1
+  have hF : IsEmbedding F :=
+    (isEmbedding_handleCoords n).comp ((finitePair sign).isEmbedding.comp
+      ((isEmbedding_childPoint sign k).comp IsEmbedding.subtypeVal))
+  have hG : IsEmbedding G := (isEmbedding_handleCoords 0).comp IsEmbedding.subtypeVal
+  have hrangeG : range G = handleCoords 0 '' unglued 0 := by
+    ext z
+    constructor
+    · rintro ⟨u, rfl⟩
+      exact ⟨u.1, u.2, rfl⟩
+    · rintro ⟨v, hv, rfl⟩
+      exact ⟨⟨v, hv⟩, rfl⟩
+  have hGu : G ⟨x, hx⟩ ∈ interior (range G) := by
+    rw [hrangeG]
+    exact mem_interior_image_handleCoords (isOpen_unglued 0) hx hx hw'
+  have hFu := mem_interior_range_transfer hG hF hGu
+  have hsub : range F ⊆ range (handleCoords n) := by
+    rintro _ ⟨u, rfl⟩
+    exact ⟨_, rfl⟩
+  have hint := interior_mono hsub hFu
+  exact ((mem_interior_range_handleCoords_iff _).1 hint) hb
+
+/-! ### Proposed corrected CP2 target (a PROPOSAL for root; the fixed contract is unchanged)
+
+The contract's `signedTubeParam` uses `tubeChart`, whose longitude has linking number ±2 with its core
+(`CP2-FRAMING-OBSTRUCTION.md`). The source twist `z ↦ u.toCircle² · z` gives the zero-framed chart. A single global
+sign constant `c` records the orientation convention, which the explicit construction must fix; the two signs must
+still give mirror tubes. -/
+
+theorem norm_twist (u : Real.Angle) (z : ℂ) : ‖(u.toCircle : ℂ) ^ 2 * z‖ = ‖z‖ := by
+  rw [norm_mul, norm_pow, Circle.norm_coe, one_pow, one_mul]
+
+/-- The zero-framed signed tube in coface coordinates (proposal). -/
+def signedTubeParam₀ (s : Bool) (a : Parameters) : Parameters :=
+  let y := BingShrinking.Whitehead.tubeChart (a.1, (a.1.toCircle : ℂ) ^ 2 * (a.2 : ℂ))
+  (y.1, ⟨if s then (starRingEnd ℂ) y.2 else y.2, by
+    rw [mem_closedBall_zero_iff]
+    have hy : ‖y.2‖ ≤ 2 := BingShrinking.Whitehead.norm_tubeChart_le (u := a.1)
+      (by rw [norm_twist]; exact mem_closedBall_zero_iff.1 a.2.property)
+    cases s
+    · change ‖y.2‖ ≤ 2
+      exact hy
+    · change ‖(starRingEnd ℂ) y.2‖ ≤ 2
+      simpa only [Complex.norm_conj] using hy⟩)
+
+/-- The corrected CP2 shape (proposal). The derived convention (report addendum 2) is `c = true`. -/
+def CorrectedSignedFramedCheckpoint (c : Bool) : Prop :=
+  ∀ s : Bool, ∃ reverseLongitude reverseNormal : Bool,
+    FramedFaceStatement (actualCoface s)
+      (fun a => cofaceParam 1 (signedTubeParam₀ (xor s c) (parameterGauge reverseLongitude reverseNormal a)))
+
 end Poincare4D.ActualSignedRamifiedDesignBridge
 
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.actualCore_zero_mem_boundary
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff
