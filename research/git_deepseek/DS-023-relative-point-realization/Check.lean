@@ -1,0 +1,4 @@
+import ActualPointGermInverse
+open PunctureSmoothing PunctureSmoothing.Microbundle
+#check @LashofActualPointGerm.exists_fixed_point_derivative_inverse
+#print LashofActualPointGerm.exists_fixed_point_derivative_inverse

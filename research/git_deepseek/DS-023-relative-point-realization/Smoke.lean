@@ -1,0 +1,6 @@
+import ActualPointGermInverse
+#check @LashofActualPointGerm.exists_fixed_point_derivative_inverse
+#check @LocalFormalRegularRealization.exists_uniform_local_regular_family
+#check @LashofActualDifferential.differential_apply
+#check @LashofHandleContract.RegularFamily
+#check @PunctureSmoothing.Microbundle.tangentFibrePoint

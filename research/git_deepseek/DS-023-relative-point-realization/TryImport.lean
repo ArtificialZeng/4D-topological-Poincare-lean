@@ -1,0 +1,2 @@
+import RelativePointRealization
+#check @DSRelativePointRealization.exists_relative_point_realization
