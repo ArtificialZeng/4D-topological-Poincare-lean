@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:45:00.534067+00:00
+Updated: 2026-10-19T19:47:22.960580+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T19:16:11.429145+00:00 | Filled-boundary ACKb25633823; actual original gluing/IOD API proof work seen; no project permission wait. |
-| deepseek | AVAILABLE | 2026-10-19T19:44:54.977061+00:00 | DS079 bounded run terminal STEP_LIMIT and no math source; complex Sigma task transferred Codex. Independent simpler actual full-adjunction DS080 ready on same isolated slot, no overlapping process. |
+| deepseek | BUSY | 2026-10-19T19:47:21.412982+00:00 | DS079 complex preconditions were solved by Codex after bounded API-search failure. New exact simpler original fulladjunction DS080 runs isolatedDS4 with existing limits; no overlapping Desktop writer. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -345,14 +345,14 @@ External reservation DS-077-BOUNDARY-CRITICAL-CAPTURE: AUTHOR_COMPILED —
 External reservation DS-078-NATIVE-REGION-FRONTIER: AUTHOR_COMPILED_BOTH_END_FRONTIER_AND_FULL_KERNEL_CAP_CONSUMERS — 
 External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INTEGRATED — 
 External reservation CX-NATIVE-TOP-REGION-FRONTIER: AUTHOR_COMPILED — 
-External reservation DS-079-END-CELL-ADJUNCTION: COMPLEX_PRECONDITION_TRANSFERRED_TO_CODEX — 
+External reservation DS-079-END-CELL-ADJUNCTION: CP1_CP3_SAVED_CANDIDATE_FROM_CODEX_ASSISTANCE — 
 External reservation CX-ACTUAL-FINITE-END-PASTING: AUTHOR_COMPILED — 
 External reservation development-pull-5fce2bd38b2346a08710bf14f2439fb6: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-079-end-cell-adjunction/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-NATIVE-INTERIOR-PAIR: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-JOINT-DEEP-TRANSPORT: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
-External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: PRECISE_SIMPLE_FULL_ADJUNCTION_CONSUMER_READY — 
+External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: ACTUAL_FRESH_CLI_RUNNING — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
