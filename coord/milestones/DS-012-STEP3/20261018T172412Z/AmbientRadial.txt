@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:147:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:147:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (∃ i, e i = n) ?m.88 ?m.89
+in the target expression
+  IsOpen ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n)
+
+case pos
+ι : Type u_1
+inst✝ : Countable ι
+B : ι → Set E4
+hB : ∀ (i : ι), IsOpen (B i)
+hne : ∀ (i : ι), (B i).Nonempty
+h0 : ∀ (i : ι), 0 ∉ B i
+e : ι → ℕ
+he : Function.Injective e
+U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU' : U' = fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+n : ℕ
+h : ∃ i, e i = n
+⊢ IsOpen ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:148:15: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:148:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (∃ i, e i = n) ?m.94 ?m.95
+in the target expression
+  IsOpen ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n)
+
+case neg
+ι : Type u_1
+inst✝ : Countable ι
+B : ι → Set E4
+hB : ∀ (i : ι), IsOpen (B i)
+hne : ∀ (i : ι), (B i).Nonempty
+h0 : ∀ (i : ι), 0 ∉ B i
+e : ι → ℕ
+he : Function.Injective e
+U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU' : U' = fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+n : ℕ
+h : ¬∃ i, e i = n
+⊢ IsOpen ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:152:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:152:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (∃ i, e i = n) ?m.119 ?m.120
+in the target expression
+  ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n).Nonempty
+
+case pos
+ι : Type u_1
+inst✝ : Countable ι
+B : ι → Set E4
+hB : ∀ (i : ι), IsOpen (B i)
+hne : ∀ (i : ι), (B i).Nonempty
+h0 : ∀ (i : ι), 0 ∉ B i
+e : ι → ℕ
+he : Function.Injective e
+U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU' : U' = fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU'_open : ∀ (n : ℕ), IsOpen (U' n)
+n : ℕ
+h : ∃ i, e i = n
+⊢ ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n).Nonempty
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:153:15: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:153:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (∃ i, e i = n) ?m.125 ?m.126
+in the target expression
+  ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n).Nonempty
+
+case neg
+ι : Type u_1
+inst✝ : Countable ι
+B : ι → Set E4
+hB : ∀ (i : ι), IsOpen (B i)
+hne : ∀ (i : ι), (B i).Nonempty
+h0 : ∀ (i : ι), 0 ∉ B i
+e : ι → ℕ
+he : Function.Injective e
+U' : ℕ → Set E4 := fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU' : U' = fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ
+hU'_open : ∀ (n : ℕ), IsOpen (U' n)
+n : ℕ
+h : ¬∃ i, e i = n
+⊢ ((fun n => if h : ∃ i, e i = n then B (Classical.choose h) else univ) n).Nonempty
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:161:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲

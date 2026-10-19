@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+      "sha256": "e476d371884cf163bbf9dddb067292eaff92e096b13ddd112f5c2ef18765c210",
+      "module": "AmbientRadial"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AmbientRadial",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-STEP2/20261018T172329Z/objects/AmbientRadial.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:\n  [Countable \u03b9]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Countable \u03b9] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:94:8: error: unexpected token '\u2016'; expected ':=' or '|'\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:94:7: error: Missing cases:\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:86:68: error: unsolved goals\nq : \u2191P0\nU : Set \u2191P0\nhU : IsOpen U\nhq : q \u2208 U\nhcl : closure U \u2286 boundSet\nhqne : \u2191q \u2260 0\nhqbound : \u2016\u2191q\u2016 < bound\n\u03c1 : \u211d\nh\u03c1 : \u03c1 > 0\nh\u03c1U : ball q \u03c1 \u2286 U\n\u22a2 \u2203 \u03b5,\n    0 < \u03b5 \u2227\n      (\u2200 z \u2208 closedBall (\u2191q) \u03b5, z \u2260 0) \u2227\n        (\u2200 (z : E4) (hz : z \u2260 0), z \u2208 closedBall (\u2191q) \u03b5 \u2192 \u27e8z, \u22ef\u27e9 \u2208 U) \u2227 \u2200 z \u2208 closedBall (\u2191q) \u03b5, \u2016z\u2016 < bound\n"
+    }
+  ]
+}

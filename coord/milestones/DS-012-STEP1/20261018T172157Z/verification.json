@@ -1,0 +1,27 @@
+{
+  "status": "COMPILE_FAILED",
+  "sources": [
+    {
+      "path": "research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+      "sha256": "53a585782a5420f3b90c4a183ab498734799be35984f915cbaf114fcdec4b663",
+      "module": "AmbientRadial"
+    }
+  ],
+  "runs": [
+    {
+      "module": "AmbientRadial",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+        "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek/.lake/collaboration/DS-012-STEP1/20261018T172157Z/objects/AmbientRadial.olean"
+      ],
+      "cwd": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization",
+      "exit_code": 1,
+      "diagnostics": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:63:30: error: Application type mismatch: The argument\n  Eq.symm hy\nhas type\n  q j = x\nbut is expected to have type\n  q i = ?m.99\nin the application\n  Eq.trans hx (Eq.symm hy)\n/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:64:66: error: Application type mismatch: The argument\n  continuous_norm\nhas type\n  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun a => \u2016a\u2016\nbut is expected to have type\n  Continuous fun x => \u2016\u2191x\u2016\nin the application\n  isOpen_lt continuous_norm\n"
+    }
+  ]
+}

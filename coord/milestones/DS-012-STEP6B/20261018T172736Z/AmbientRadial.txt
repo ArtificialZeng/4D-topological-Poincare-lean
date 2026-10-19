@@ -1,0 +1,271 @@
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:50:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_neighborhoods`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:148:24: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:151:24: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:157:24: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:160:24: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:170:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:136:33: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:218:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.exists_moves`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:250:0: warning: automatically included section variable(s) unused in theorem `DSTubeModel.isClosed_iUnion_of_locallyFinite`:
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:296:70: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.332 = ?m.332
+but is expected to have type
+  (h i) ((h i).symm y) = (h i).symm y
+in the application
+  ⟨hyb, rfl⟩
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:297:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (h i) ((h i).symm y)
+in the target expression
+  (h i).symm y ∈ closure (U i)
+
+case mpr.inr
+ι : Type u_1
+inst✝ : Countable ι
+U : ι → Set ↑P0
+hU : ∀ (i : ι), IsOpen (U i)
+hUdisj : ∀ (i j : ι), i ≠ j → Disjoint (closure (U i)) (closure (U j))
+hLF : LocallyFinite U
+B : ι → Set ↑P0
+hBsub : ∀ (i : ι), B i ⊆ U i
+h : ι → ↑P0 ≃ₜ ↑P0
+hfix : ∀ (i : ι), ∀ x ∉ B i, (h i) x = x
+hinv_gen : ∀ (g : ↑P0 ≃ₜ ↑P0) (B : Set ↑P0), (∀ x ∉ B, g x = x) → ⇑g '' B = B
+hinv : ∀ (i : ι), ⇑(h i) '' B i = B i
+hBsub_cl : ∀ (i : ι), B i ⊆ closure (U i)
+i : ι
+y : ↑P0
+hy : y ∈ closure (U i)
+hyb : (h i).symm y ∉ B i
+⊢ (h i).symm y ∈ closure (U i)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:317:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:319:69: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:325:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:327:69: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:337:56: error: Type mismatch
+  mem_image_of_mem ?m.635 hi
+has type
+  ?m.635 x ∈ ?m.635 '' closure (U i)
+but is expected to have type
+  (h i).symm x ∈ ⇑(h i) '' closure (U i)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:350:61: error: Type mismatch
+  mem_image_of_mem ?m.733 hi
+has type
+  ?m.733 x ∈ ?m.733 '' closure (U i)
+but is expected to have type
+  (h i).symm x ∈ ⇑(h i) '' closure (U i)
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:360:8: error: Tactic `apply` failed: could not unify the conclusion of `isClosed_iUnion_of_locallyFinite`
+  IsClosed (iUnion fun (i_1 : { j // j ≠ i }) => closure (U ↑i_1))
+with the goal
+  IsClosed (iUnion fun (j : ι) => ⋃ (_ : j ∈ {j | j ≠ i}), closure (U j))
+
+Note: The full type of `isClosed_iUnion_of_locallyFinite` is
+  (∀ (i_1 : { j // j ≠ i }), IsClosed (closure (U ↑i_1))) →
+    (LocallyFinite fun j => closure (U ↑j)) → IsClosed (⋃ i_1, closure (U ↑i_1))
+
+ι : Type u_1
+inst✝ : Countable ι
+U : ι → Set ↑P0
+hU : ∀ (i : ι), IsOpen (U i)
+hUdisj : ∀ (i j : ι), i ≠ j → Disjoint (closure (U i)) (closure (U j))
+hLF : LocallyFinite U
+B : ι → Set ↑P0
+hBsub : ∀ (i : ι), B i ⊆ U i
+h : ι → ↑P0 ≃ₜ ↑P0
+hfix : ∀ (i : ι), ∀ x ∉ B i, (h i) x = x
+hinv_gen : ∀ (g : ↑P0 ≃ₜ ↑P0) (B : Set ↑P0), (∀ x ∉ B, g x = x) → ⇑g '' B = B
+hinv : ∀ (i : ι), ⇑(h i) '' B i = B i
+hBsub_cl : ∀ (i : ι), B i ⊆ closure (U i)
+hinv_cl : ∀ (i : ι), ⇑(h i) '' closure (U i) = closure (U i)
+hSclosed : IsClosed (⋃ i, closure (U i))
+S : Set ↑P0 := ⋃ i, closure (U i)
+hSmem : ∀ x ∈ S, ∃ i, x ∈ closure (U i)
+hSmemS : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → x ∈ S
+huniq : ∀ (x : ↑P0) (i j : ι), x ∈ closure (U i) → x ∈ closure (U j) → i = j
+F : ↑P0 → ↑P0 := fun x => if hx : x ∈ S then (h (Classical.choose ⋯)) x else x
+G : ↑P0 → ↑P0 := fun x => if hx : x ∈ S then (h (Classical.choose ⋯)).symm x else x
+hF_apply : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → F x = (h i) x
+hF_out : ∀ x ∉ S, F x = x
+hG_apply : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → G x = (h i).symm x
+hG_out : ∀ x ∉ S, G x = x
+hFS : ∀ x ∈ S, F x ∈ S
+hGS : ∀ x ∈ S, G x ∈ S
+hFG : Function.LeftInverse G F
+hGF : Function.RightInverse G F
+x : ↑P0
+hxS : x ∈ S
+i : ι
+hi : x ∈ closure (U i)
+⊢ IsClosed (⋃ j ∈ {j | j ≠ i}, closure (U j))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:367:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:375:10: error: Type mismatch
+  Filter.mp_mem (nhdsWithin_le_nhds hV) ?m.904
+has type
+  ?m.909 ∈ 𝓝[?m.913] x
+but is expected to have type
+  ∀ y ∈ S, F y = (h i) y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:380:66: error: Application type mismatch: The argument
+  hji
+has type
+  ¬y ∈ closure (U i)
+but is expected to have type
+  j ≠ i
+in the application
+  Exists.intro hji
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:384:10: error: Type mismatch
+  Filter.mp_mem self_mem_nhdsWithin ?m.1011
+has type
+  ?m.1016 ∈ 𝓝[?m.1020] ?m.1019
+but is expected to have type
+  ∀ y ∈ Sᶜ, F y = id y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:386:36: error: Function expected at
+  hxS
+but this term has type
+  x ∈ S
+
+Note: Expected a function because this term is being applied to the argument
+  hc
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:389:12: error(lean.unknownIdentifier): Unknown constant `continuousWithinAt_univ.mp`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:394:47: error: Application type mismatch: The argument
+  heq
+has type
+  F =ᶠ[𝓝 x] id
+but is expected to have type
+  id =ᶠ[𝓝 x] F
+in the application
+  ContinuousAt.congr continuousAt_id heq
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:402:8: error: Tactic `apply` failed: could not unify the conclusion of `isClosed_iUnion_of_locallyFinite`
+  IsClosed (iUnion fun (i_1 : { j // j ≠ i }) => closure (U ↑i_1))
+with the goal
+  IsClosed (iUnion fun (j : ι) => ⋃ (_ : j ∈ {j | j ≠ i}), closure (U j))
+
+Note: The full type of `isClosed_iUnion_of_locallyFinite` is
+  (∀ (i_1 : { j // j ≠ i }), IsClosed (closure (U ↑i_1))) →
+    (LocallyFinite fun j => closure (U ↑j)) → IsClosed (⋃ i_1, closure (U ↑i_1))
+
+ι : Type u_1
+inst✝ : Countable ι
+U : ι → Set ↑P0
+hU : ∀ (i : ι), IsOpen (U i)
+hUdisj : ∀ (i j : ι), i ≠ j → Disjoint (closure (U i)) (closure (U j))
+hLF : LocallyFinite U
+B : ι → Set ↑P0
+hBsub : ∀ (i : ι), B i ⊆ U i
+h : ι → ↑P0 ≃ₜ ↑P0
+hfix : ∀ (i : ι), ∀ x ∉ B i, (h i) x = x
+hinv_gen : ∀ (g : ↑P0 ≃ₜ ↑P0) (B : Set ↑P0), (∀ x ∉ B, g x = x) → ⇑g '' B = B
+hinv : ∀ (i : ι), ⇑(h i) '' B i = B i
+hBsub_cl : ∀ (i : ι), B i ⊆ closure (U i)
+hinv_cl : ∀ (i : ι), ⇑(h i) '' closure (U i) = closure (U i)
+hSclosed : IsClosed (⋃ i, closure (U i))
+S : Set ↑P0 := ⋃ i, closure (U i)
+hSmem : ∀ x ∈ S, ∃ i, x ∈ closure (U i)
+hSmemS : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → x ∈ S
+huniq : ∀ (x : ↑P0) (i j : ι), x ∈ closure (U i) → x ∈ closure (U j) → i = j
+F : ↑P0 → ↑P0 := fun x => if hx : x ∈ S then (h (Classical.choose ⋯)) x else x
+G : ↑P0 → ↑P0 := fun x => if hx : x ∈ S then (h (Classical.choose ⋯)).symm x else x
+hF_apply : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → F x = (h i) x
+hF_out : ∀ x ∉ S, F x = x
+hG_apply : ∀ (x : ↑P0) (i : ι), x ∈ closure (U i) → G x = (h i).symm x
+hG_out : ∀ x ∉ S, G x = x
+hFS : ∀ x ∈ S, F x ∈ S
+hGS : ∀ x ∈ S, G x ∈ S
+hFG : Function.LeftInverse G F
+hGF : Function.RightInverse G F
+hcont : Continuous F
+x : ↑P0
+hxS : x ∈ S
+i : ι
+hi : x ∈ closure (U i)
+⊢ IsClosed (⋃ j ∈ {j | j ≠ i}, closure (U j))
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:407:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:414:10: error: Type mismatch
+  Filter.mp_mem (nhdsWithin_le_nhds hV) ?m.1275
+has type
+  ?m.1280 ∈ 𝓝[?m.1284] x
+but is expected to have type
+  ∀ y ∈ S, G y = (h i).symm y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:418:66: error: Application type mismatch: The argument
+  hji
+has type
+  y ∉ closure (U i)
+but is expected to have type
+  j ≠ i
+in the application
+  Exists.intro hji
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:422:10: error: Type mismatch
+  Filter.mp_mem self_mem_nhdsWithin ?m.1373
+has type
+  ?m.1378 ∈ 𝓝[?m.1382] ?m.1381
+but is expected to have type
+  ∀ y ∈ Sᶜ, G y = id y
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:424:36: error: Function expected at
+  hxS
+but this term has type
+  x ∈ S
+
+Note: Expected a function because this term is being applied to the argument
+  hc
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:427:12: error(lean.unknownIdentifier): Unknown constant `continuousWithinAt_univ.mp`
+/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-012-ambient-radialization/AmbientRadial.lean:432:47: error: Application type mismatch: The argument
+  heq
+has type
+  G =ᶠ[𝓝 x] id
+but is expected to have type
+  id =ᶠ[𝓝 x] G
+in the application
+  ContinuousAt.congr continuousAt_id heq
