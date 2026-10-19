@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T06:28:50.226264+00:00
+Updated: 2026-10-19T06:37:43.253009+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
@@ -209,7 +209,7 @@ External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED —
 External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author proof preserved after agent quota interruption.
 External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
 External reservation CX-REGULAR-DISK-POINT-FIBRATION: HANDED_OFF_BY_SUCCESSOR — Frozen Codex draft now compiled by DeepSeek after ac11fad2 producer repair; not a homotopy equivalence yet.
-External reservation CL-003-DESIGNAMBIENT: REPAIR_AUTHORIZED_NOT_ACKNOWLEDGED — Concrete quotient-topology gap accepted; repair authorized, not proof acceptance.
+External reservation CL-003-DESIGNAMBIENT: HANDED_OFF — Actual global modeled design near-homeomorphism author-compiled; arbitrary Casson identification still missing.
 External reservation DS-033-DESKTOP: HANDED_OFF — Guided continuation compiled both triangles and existence wrappers with standard-three terminal axioms.
 External reservation DS-034-DESKTOP: HANDED_OFF_UNPROVED — No new proof in author attempt; concrete two-error residual closed by Codex root in isolated scope.
 External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect repair, two new compiles, final exit0 and standard-three terminal axioms; no new model worker.
@@ -220,7 +220,8 @@ External reservation CX-RELATIVE-CYLINDER-LIFT: HANDED_OFF — Exact full DS036 
 External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED — 
 External reservation CX-BOUNDARY-PARAMETERS: HANDED_OFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
 External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED — 
-External reservation CX-BOUNDARY-CYLINDER-REPAIR: AWAITING_HANDOFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
+External reservation CX-BOUNDARY-CYLINDER-REPAIR: HANDED_OFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
+External reservation CL-003-DESIGNSUBTREE: READY_NOT_ACKNOWLEDGED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

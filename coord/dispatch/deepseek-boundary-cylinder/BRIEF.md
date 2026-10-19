@@ -19,7 +19,7 @@ Construct, for the original Germ H on Boundary m × unitInterval and arbitrary o
 - LashofBoundaryParameters.boundaryParameter_natural a θ:
   boundaryParameter (boundary.map a.op θ) = (boundaryParameter θ).comp (parameterMap a).
 - LashofRegularGerms.reparam_comp g r s:
-  reparam g (r.comp s) = reparam (reparam g r) s.
+  reparam (reparam g r) s = reparam g (r.comp s).
 - LashofPointSimplicialContraction.simplexTime_natural a τ:
   simplexTime (Δ1.map a.op τ) = (simplexTime τ).comp (parameterMap a).
 - simplexTime_ι₀/ι₁ turn the original endpoint inclusion's second component into ContinuousMap.const _ 0/1.
@@ -39,3 +39,6 @@ Only if a concrete error needs it, read:
 Environment is already prepared with official Lean435 and actual read-only compiled dependencies. DO NOT rebuild dependencies. Source/command/hash/numbered logs are recorded by compile.py. Final five #print axioms must be standard-three only; successful source contains no unresolved skip. Remove the working-template warning only on success.
 
 Bound500s/24model steps/36000output tokens/8compile calls. No subagents, GUI, goal, permissions, accounts or model changes. Host commits your exact scope after exit; do not broaden Git permissions. Write HANDOFF.md and READY_FOR_COMMIT.json listing source/receipts (not objects) on success OR preserve exact diagnostic on failure. No automatic retry. Spend the budget proving the displayed goals, not surveying libraries. Attribution: template/contracts/inherited producers by Codex; actual new proof blocks by DeepSeek if completed.
+
+## Coordinator correction after actual repair
+The originally supplied reparam_comp orientation was reversed. The formula above is corrected from the actual source. Generic ext also over-unfolded quotient data: use ConcreteCategory.ext_apply; for natural transformations use NatTrans.ext then funext degree. Completed producer4589f493 supersedes this task; DO NOT redo it. Preserve DeepSeek draft777965f1 credit and diagnostics.
