@@ -97,3 +97,24 @@ Relevant exact sources: `comparison_lifting/KanExactEdge.lean`,
 
 This is a source-checked implementation route, not a completed new terminal.
 Root has authorized implementing this exact consumer next in this same scope.
+
+
+## Implementation update: strict original consumer now proved
+
+The exact consumer above is complete in `ActualShellComparison.lean`; its final
+shell is the strengthened closed shell `C \ c '' ball 0 ρ`. DS026 uses `ρ/2`
+only as an internal inclusion argument; the output hole remains the original
+radius-`ρ` open ball in the same chart. The earlier discussion of a still-missing
+consumer and fundamental-groupoid exact-edge route is historical.
+
+The proof uses the shorter direct outer-horn route: the pulled old edge and the
+DS027 edge share their endpoint; the latter projects to a literally constant
+edge. A single `Λ[2,2]` lift for the existing actual formal restriction fibration
+over `σ₁ ≫ old` supplies an edge projecting **exactly** to `old`, with both
+endpoints retained. The existing interval-coordinate inverse maps return the
+original full time interval. No sphere differential equivalence or regular
+shell restriction fibration is required.
+
+See `consumer-verification.json` for the actual official-4.35 success receipts
+and 16 standard-axiom queries. DeepSeek's geometric/isotopy/formal-pullback
+attribution and the prohibition on double-counting d427 geometry are unchanged.

@@ -123,3 +123,55 @@ original-contract module identity and the inner-boundary strengthening; do not
 double-count the main geometry. The next genuine consumer is the point-parameter
 whole-cell-formal-input shell comparison retaining the entire original hOld,
 using the existing exact-edge strictification. It is not yet proved.
+
+
+## Actual whole-cell-formal consumer completed (2026-10-19)
+
+`ActualShellComparison.lean` now proves
+`LashofOriginalShellComparison.exists_topcell_comparison_whole_cell_formal_input`.
+The original regular representative and complete prescribed formal interval on
+`lowerTrace R s` are inputs; the formal datum is defined near the whole actual
+`derivedNeighborhoodCell R s`. Outputs retain the same chart `c` and the closed
+shell `cell \ c '' ball 0 ρ`, including its inner boundary, with original
+`f|trace = fOld`, `H(0) = d f`, `H(1) = Φ|shell`, and `H|trace = hOld`.
+
+The regular/formal data are the existing physical microbundle germs. The final
+statement assumes neither sphere/whole-four-ball differential equivalence nor
+a desired regular lift, isotopy, or comparison theorem. It is the point case,
+not a full parameter-prism result. Actual representative extraction and gluing
+to an old region are the adjoining consumer's separate responsibility.
+
+DS026 is called at radius `ρ/2` solely so that its shell (which excludes a
+closed smaller hole) contains the output closed shell with the **original
+open hole of radius `ρ`**. The output hole and same chart are not subsequently
+rechosen. DS026/DS027 supply the geometry, jointly continuous isotopy, and formal
+physical-pair pullback. They were imported, not reimplemented or recompiled.
+
+New Codex work identifies the actual endpoint pullback/differential, obtains a
+common open agreement neighborhood, and fills one outer horn `Λ[2,2]` over the
+degenerate 2-simplex on the original old edge. This gives a path with the literal
+old restriction. Returning through the inverse interval-coordinate maps retains
+the original time parameter, with no accelerated path or constant tail.
+
+Official Lean 4.35.0: seven new mathematical modules plus `ConsumerAudit` pass,
+zero warnings. All 16 public declarations have only `propext`, `Classical.choice`,
+`Quot.sound`. Exact successful receipts are in `consumer-verification.json`.
+This is author verification; assembled semantic review is separate.
+
+Use **consumer-environment.json** and `compile_consumer.py` for this consumer.
+Do not combine `ActualTopcellShell` (the original frozen Contract module) with
+DS025's historical same-named contract redeclaration in one Lean environment.
+The consumer instead imports `OriginalChartShell` and directly uses original
+cell/trace types, so no duplicate contract is needed. Existing DS author caches
+appear in this saved environment; a portable clean reconstruction is not claimed.
+
+```sh
+python3 research/git_codex/original_punctured_topcell_comparison/compile_consumer.py \
+  ShellIsotopyEndpoint ShellFixedTrace ShellAgreementNeighborhood ShellPointTime \
+  ShellStrictEdge ShellFormalComparison ActualShellComparison ConsumerAudit
+```
+
+The next consumer is `original_shell_adjoining/OriginalShellAdjoining.lean`,
+which transports the result to the original manifold chart and glues it to the
+closed old region, keeping the original old-region interval germ. No global
+immersion, smoothing, or original Freedman theorem is claimed by this packet.
