@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:55:15.396761+00:00
+Updated: 2026-10-19T20:57:01.413370+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T20:45:46.103430+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T20:45:46.103432+00:00 | Actual explicit-psi task Git ACKd10732f5d; existing native author remains sole writer. No finished psi theorem claimed. |
-| deepseek | AVAILABLE | 2026-10-19T20:54:51.746819+00:00 | Root exact guarded host recovery; original author process confirmed stopped; lease released; next exact top-only task prepared. |
+| deepseek | AVAILABLE | 2026-10-19T20:57:00.551868+00:00 | Root exact guarded host recovery; original author process confirmed stopped; lease released; next exact top-only task prepared. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | CP1 real U-valued top data compiled + helper-generated Audit + READY; CP2 top quotient and full lower/cell values, no broad namespace scans. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS084 exact real U-valued TOP quotient. After its complete quotient map exists, compose with DS081 same selected A and DS083 bottom values; data-only CP1 does not discharge that future input. |
 | DS-084-ORIGINAL-TOP-QUOTIENT | deepseek | CLAIMED | Development pull claim development-pull-bc414b8cd8894eccb6127e7053fa0c98 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
