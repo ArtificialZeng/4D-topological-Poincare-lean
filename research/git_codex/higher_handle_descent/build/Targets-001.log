@@ -1,0 +1,58 @@
+Fibration (LashofRegularGermSSet.restriction ⋯) : Prop
+Fibration (LashofRegularGermSSet.restriction ⋯) : Prop
+LashofRegularGermSSet.index_two_restriction_fibration.{u_3} (Q : Type u_3) [TopologicalSpace Q] [T2Space Q] :
+  Fibration (LashofRegularGermSSet.restriction ⋯)
+LashofRegularGermSSet.index_three_restriction_fibration.{u_3} (Q : Type u_3) [TopologicalSpace Q] [T2Space Q] :
+  Fibration (LashofRegularGermSSet.restriction ⋯)
+LashofFormalGermSSet.formal_restriction_fibration.{u_1, u_2, u_3} {E : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGroup E] [TopologicalSpace M] [TopologicalSpace Q]
+  [ChartedSpace E M] [ChartedSpace E Q] [TopologicalSpace.MetrizableSpace M] {X K : Set M} (hXK : X ⊆ K)
+  (hXclosed : IsClosed X) : Fibration (LashofFormalGermSSet.restriction hXK)
+LashofRegularClosedSSet.restriction_isPullback.{u_1, u_2} {M : Type u_1} {Q : Type u_2} [TopologicalSpace M]
+  [TopologicalSpace Q] {X Y : Set M} [NormalSpace M] (hX : IsClosed X) (hY : IsClosed Y) :
+  IsPullback (LashofRegularGermSSet.restriction ⋯) (LashofRegularGermSSet.restriction ⋯)
+    (LashofRegularGermSSet.restriction ⋯) (LashofRegularGermSSet.restriction ⋯)
+LashofFormalClosedSSet.restriction_isPullback.{u_1, u_2, u_3} {E : Type u_1} {M : Type u_2} {Q : Type u_3}
+  [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGroup E] [TopologicalSpace M] [TopologicalSpace Q]
+  [ChartedSpace E M] [ChartedSpace E Q] {X Y : Set M} [NormalSpace M] (hX : IsClosed X) (hY : IsClosed Y) :
+  IsPullback (LashofFormalGermSSet.restriction ⋯) (LashofFormalGermSSet.restriction ⋯)
+    (LashofFormalGermSSet.restriction ⋯) (LashofFormalGermSSet.restriction ⋯)
+LashofComparison.exists_comparison_of_homotopy_equivalences.{u} {A₁ A₂ B₁ B₂ : SSet} [B₁.KanComplex] [B₂.KanComplex]
+  (p : A₁ ⟶ A₂) (q : B₁ ⟶ B₂) [Fibration p] [Fibration q] (d₁ : A₁ ⟶ B₁) (r₁ : B₁ ⟶ A₁)
+  (H₁ : SSet.Homotopy (d₁ ≫ r₁) (𝟙 A₁)) (G₁ : SSet.Homotopy (r₁ ≫ d₁) (𝟙 B₁)) (d₂ : A₂ ⟶ B₂) (r₂ : B₂ ⟶ A₂)
+  (H₂ : SSet.Homotopy (d₂ ≫ r₂) (𝟙 A₂)) (G₂ : SSet.Homotopy (r₂ ≫ d₂) (𝟙 B₂)) (square : p ≫ d₂ = d₁ ≫ q) (K : SSet)
+  (f₂ : K ⟶ A₂) (φ₁ : K ⟶ B₁) (h₂ : SSet.Homotopy (f₂ ≫ d₂) (φ₁ ≫ q)) : ∃ f₁, f₁ ≫ p = f₂ ∧ ∃ h₁, h₁.h ≫ q = h₂.h
+LashofActualCompactConvexDifferential.actual_compact_convex_differential_homotopy_equivalence.{u_1} {E : Type u_1}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {K : Set E} (h4 : Module.finrank ℝ E = 4)
+  (hK : IsCompact K) (hconv : Convex ℝ K) (p : E) (hpK : p ∈ K) :
+  ∃ r,
+    Nonempty (SSet.Homotopy (LashofFormalGermSSet.differential E E K ≫ r) (𝟙 (LashofRegularGermSSet.regular E E K))) ∧
+      Nonempty (SSet.Homotopy (r ≫ LashofFormalGermSSet.differential E E K) (𝟙 (LashofFormalGermSSet.formal E E K)))
+LashofRegularSourceChart.chartIso.{u} {N M Q : Type u} [TopologicalSpace N] [TopologicalSpace M] [TopologicalSpace Q]
+  {X : Set N} {Y : Set M} (e : OpenPartialHomeomorph N M) (hX : X ⊆ e.source) (hY : Y ⊆ e.target)
+  (hXY : MapsTo (↑e) X Y) (hYX : MapsTo (↑e.symm) Y X) :
+  LashofRegularGermSSet.regular M Q Y ≅ LashofRegularGermSSet.regular N Q X
+LashofFormalSourceChart.sourceIsoTo.{u, u_1, u_4} {E : Type u_1} [TopologicalSpace E] [AddCommGroup E]
+  [IsTopologicalAddGroup E] {Q : Type u_4} {N M : Type u} [TopologicalSpace N] [TopologicalSpace M] [TopologicalSpace Q]
+  [ChartedSpace E N] [ChartedSpace E M] [ChartedSpace E Q] (e : OpenPartialHomeomorph N M) {X : Set N} {Y : Set M}
+  (hX : X ⊆ e.source) (hY : Y ⊆ e.target) (hXY : MapsTo (↑e) X Y) (hYX : MapsTo (↑e.symm) Y X) :
+  LashofFormalGermSSet.formal M Q Y ≅ LashofFormalGermSSet.formal N Q X
+LashofSourceChartDifferential.differential_square.{u, u_1} {E : Type u_1} [TopologicalSpace E] [AddCommGroup E]
+  [IsTopologicalAddGroup E] {N M Q : Type u} [TopologicalSpace N] [TopologicalSpace M] [TopologicalSpace Q]
+  [ChartedSpace E N] [ChartedSpace E M] [ChartedSpace E Q] [TopologicalSpace.MetrizableSpace N]
+  [TopologicalSpace.MetrizableSpace M] {X : Set N} {Y : Set M} (e : OpenPartialHomeomorph N M) (hX : X ⊆ e.source)
+  (hXY : MapsTo (↑e) X Y) :
+  LashofFormalGermSSet.differential M Q Y ≫ LashofFormalSourceChart.pullbackMapTo e hX hXY =
+    LashofRegularSourceChart.pullbackMap e hX hXY ≫ LashofFormalGermSSet.differential N Q X
+stereographic.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1) :
+  OpenPartialHomeomorph ↑(sphere 0 1) ↥(ℝ ∙ v)ᗮ
+stereographic_source.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1) :
+  (stereographic hv).source = {⟨v, ⋯⟩}ᶜ
+stereographic_target.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1) :
+  (stereographic hv).target = univ
+stereographic_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1)
+  (x : ↑(sphere 0 1)) : ↑(stereographic hv) x = (2 / (1 - ⟪v, ↑x⟫)) • (ℝ ∙ v)ᗮ.orthogonalProjectionOnto ↑x
+stereoInvFun_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : ‖v‖ = 1)
+  (w : ↥(ℝ ∙ v)ᗮ) : ↑(stereoInvFun hv w) = (‖w‖ ^ 2 + 4)⁻¹ • (4 • ↑w + (‖w‖ ^ 2 - 4) • v)
+Submodule.mem_orthogonal_singleton_iff_inner_left.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 v u = 0
