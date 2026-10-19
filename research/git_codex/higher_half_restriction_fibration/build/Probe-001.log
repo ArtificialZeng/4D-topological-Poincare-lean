@@ -1,0 +1,32 @@
+Homeomorph.smul.{u_2, u_4} {α : Type u_2} {G : Type u_4} [TopologicalSpace α] [Group G] [MulAction G α]
+  [ContinuousConstSMul G α] (γ : G) : α ≃ₜ α
+Homeomorph.smulOfNeZero.{u_2, u_4} {α : Type u_2} {G₀ : Type u_4} [TopologicalSpace α] [GroupWithZero G₀]
+  [MulAction G₀ α] [ContinuousConstSMul G₀ α] (c : G₀) (hc : c ≠ 0) : α ≃ₜ α
+Homeomorph.addRight.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G] [SeparatelyContinuousAdd G] (a : G) : G ≃ₜ G
+Homeomorph.prodAssoc.{u, v, u_2} (X : Type u) (Y : Type v) (Z : Type u_2) [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] : (X × Y) × Z ≃ₜ X × Y × Z
+LinearIsometryEquiv.image_closedBall.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E)
+  (r : ℝ) : ⇑e '' Metric.closedBall x r = Metric.closedBall (e x) r
+IsometryEquiv.image_closedBall.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] [PseudoMetricSpace β] (h : α ≃ᵢ β)
+  (x : α) (r : ℝ) : ⇑h '' Metric.closedBall x r = Metric.closedBall (h x) r
+OrthonormalBasis.fromOrthogonalSpanSingleton.{u_3, u_4} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (n : ℕ) [Fact (Module.finrank 𝕜 E = n + 1)] {v : E} (hv : v ≠ 0) :
+  OrthonormalBasis (Fin n) 𝕜 ↥(𝕜 ∙ v)ᗮ
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+LinearIsometryEquiv.ofBounds.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗ[σ₁₂] E₂)
+  (h₁ : ∀ (x : E), ‖e x‖ ≤ ‖x‖) (h₂ : ∀ (y : E₂), ‖e.symm y‖ ≤ ‖y‖) : E ≃ₛₗᵢ[σ₁₂] E₂
+LinearIsometryEquiv.piLpCongrLeft.{u_1, u_2, u_5, u_6} (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [hp : Fact (1 ≤ p)]
+  [Fintype ι] [Semiring 𝕜] {ι' : Type u_5} [Fintype ι'] (E : Type u_6) [SeminormedAddCommGroup E] [Module 𝕜 E]
+  (e : ι ≃ ι') : (PiLp p fun x => E) ≃ₗᵢ[𝕜] PiLp p fun x => E
+ContinuousLinearEquiv.ofFinrankEq.{u, v, w} {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {F : Type w}
+  [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [CompleteSpace 𝕜]
+  [T2Space E] [T2Space F] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
+  (cond : Module.finrank 𝕜 E = Module.finrank 𝕜 F) : E ≃L[𝕜] F
+LinearEquiv.ofFinrankEq.{u, v, v'} {R : Type u} (M : Type v) (M' : Type v') [Semiring R] [AddCommMonoid M] [Module R M]
+  [Module.Free R M] [AddCommMonoid M'] [Module R M'] [Module.Free R M'] [StrongRankCondition R] [Module.Finite R M]
+  [Module.Finite R M'] (cond : Module.finrank R M = Module.finrank R M') : M ≃ₗ[R] M'

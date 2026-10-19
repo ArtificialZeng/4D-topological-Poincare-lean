@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:44:19: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toOpenPartialHomeomorph_coe`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:45:6: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toOpenPartialHomeomorph_symm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:44:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ K
+but is expected to have type
+  ↑e.toOpenPartialHomeomorph.symm (e x) ∈ K
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:48:19: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toOpenPartialHomeomorph_coe`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:49:6: error(lean.unknownIdentifier): Unknown constant `Homeomorph.toOpenPartialHomeomorph_symm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:48:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ X
+but is expected to have type
+  ↑e.toOpenPartialHomeomorph.symm (e x) ∈ X
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:58:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam (pullbackTo ?e ?hX ?hXY ?f) ?a
+in the target expression
+  reparam (pullbackTo c.symm hKt hKb F) (hornInclusion m i) = f
+
+case refine_1
+N M Q : Type u
+inst✝² : TopologicalSpace N
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+X K : Set N
+hXK : X ⊆ K
+hmodel : HornRestrictionLifting N Q K X hXK
+e : N ≃ₜ M
+c : OpenPartialHomeomorph N M := e.toOpenPartialHomeomorph
+hKs : K ⊆ c.source
+hXs : X ⊆ c.source
+hKi : MapsTo (↑c) K (⇑e '' K)
+hXi : MapsTo (↑c) X (⇑e '' X)
+hKt : ⇑e '' K ⊆ c.target
+hXt : ⇑e '' X ⊆ c.target
+hKb : MapsTo (↑c.symm) (⇑e '' K) K
+hXb : MapsTo (↑c.symm) (⇑e '' X) X
+m : ℕ
+i : Fin (m + 2)
+f : Germ (↑(horn m i)) M Q (⇑e '' K)
+g : Germ (↑(Simplex m)) M Q (⇑e '' X)
+hfg : LashofLocalGermRestriction.restrict ⋯ f = reparam g (hornInclusion m i)
+f' : Germ (↑(horn m i)) N Q K := pullbackTo c hKs hKi f
+g' : Germ (↑(Simplex m)) N Q X := pullbackTo c hXs hXi g
+hfg' : LashofLocalGermRestriction.restrict hXK f' = reparam g' (hornInclusion m i)
+F : Germ (↑(Simplex m)) N Q K
+hF : reparam F (hornInclusion m i) = f'
+hG : LashofLocalGermRestriction.restrict hXK F = g'
+⊢ reparam (pullbackTo c.symm hKt hKb F) (hornInclusion m i) = f
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hKt
+  has type
+    @LE.le (Set M) instLE (⇑e '' K) c.target
+  but is expected to have type
+    @LE.le (Set M) instLE (⇑e '' K) c.symm.source
+  in the application
+    pullbackTo c.symm hKt
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CofinalModelLift.lean:109:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HomotopicalAlgebra.CategoryWithFibrations SSet
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'LashofCofinalModelLift.pullback_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofCofinalModelLift.horn_lift_image' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofCofinalModelLift.horn_lift_of_cofinal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofCofinalModelLift.restriction_fibration_of_cofinal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

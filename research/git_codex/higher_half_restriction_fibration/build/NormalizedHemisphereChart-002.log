@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:36:6: error: 'change' tactic failed, pattern
+  ‖(1 / 2) • a.symm w‖ ≤ 1
+is not definitionally equal to target
+  ((coordinates a) ((w, r), y)).1 ∈ closedBall 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:61:6: error: 'change' tactic failed, pattern
+  ‖(1 / 2) • a.symm w‖ = 1
+is not definitionally equal to target
+  ((coordinates a) ((w, r), y)).1 ∈ sphere 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:103:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.half
+in the target expression
+  ⇑(coordinates a) ∘ ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) ''
+      (fun x => x) '' LashofHemisphereSelfChart.half =
+    thin (closedBall 0 1) (closedBall 0 1)
+
+E A F : Type u
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : NormedAddCommGroup A
+inst✝¹ : NormedSpace ℝ A
+inst✝ : NormedAddCommGroup F
+v : E
+hv : ‖v‖ = 1
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+h :
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.half =
+    (closedBall 0 2 ×ˢ {1}) ×ˢ closedBall 0 1
+⊢ ⇑(coordinates a) ∘ ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) ''
+      (fun x => x) '' LashofHemisphereSelfChart.half =
+    thin (closedBall 0 1) (closedBall 0 1)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:114:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.seam
+in the target expression
+  ⇑(coordinates a) ∘ ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) ''
+      (fun x => x) '' LashofHemisphereSelfChart.seam =
+    thin (sphere 0 1) (closedBall 0 1)
+
+E A F : Type u
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : NormedAddCommGroup A
+inst✝¹ : NormedSpace ℝ A
+inst✝ : NormedAddCommGroup F
+v : E
+hv : ‖v‖ = 1
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+h :
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.seam =
+    (sphere 0 2 ×ˢ {1}) ×ˢ closedBall 0 1
+⊢ ⇑(coordinates a) ∘ ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) ''
+      (fun x => x) '' LashofHemisphereSelfChart.seam =
+    thin (sphere 0 1) (closedBall 0 1)
+'LashofNormalizedHemisphereChart.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.coordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.NormalizedHemisphereChart.0.LashofNormalizedHemisphereChart.image_disk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'_private.NormalizedHemisphereChart.0.LashofNormalizedHemisphereChart.image_sphere' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofNormalizedHemisphereChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.half_subset_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.seam_subset_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.image_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.image_seam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

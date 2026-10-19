@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CompactNormalThickening.lean:82:22: error: Type mismatch
+  (normalScale t ⋯).toOpenPartialHomeomorph
+has type
+  OpenPartialHomeomorph (E × ℝ × F) (E × ℝ × F)
+of sort `Type u` but is expected to have type
+  ∀ (x : E × ℝ × F), ↑(?e t ht) x = ((t, x).2.1, (t, x).1 * (t, x).2.2.1, (t, x).2.2.2)
+of sort `Prop`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CompactNormalThickening.lean:84:4: error: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+case hsource
+E F : Type u
+inst✝¹ : TopologicalSpace E
+inst✝ : TopologicalSpace F
+A S : Set E
+B : Set F
+hA : IsCompact A
+hS : IsCompact S
+hB : IsCompact B
+t : ℝ
+ht : 0 < t
+x : E × ℝ × F
+⊢ x ∈ A ×ˢ Icc (-1) 1 ×ˢ B → x ∈ (OpenPartialHomeomorph.toPartialHomeomorph (?e t ht)).source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CompactNormalThickening.lean:86:4: error: Type mismatch
+  subset_univ ?m.282
+has type
+  ?m.282 ⊆ univ
+but is expected to have type
+  thin A B ⊆ ↑(?e t ht) '' A ×ˢ Icc (-1) 1 ×ˢ B
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CompactNormalThickening.lean:91:6: error: 'change' tactic failed, pattern
+  (x.1, t * x.2.1, x.2.2) = x
+is not definitionally equal to target
+  ↑(?e t ht) x = x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/CompactNormalThickening.lean:94:15: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case e
+E F : Type u
+inst✝¹ : TopologicalSpace E
+inst✝ : TopologicalSpace F
+A S : Set E
+B : Set F
+hA : IsCompact A
+hS : IsCompact S
+hB : IsCompact B
+t : ℝ
+ht : 0 < t
+⊢ OpenPartialHomeomorph (E × ℝ × F) (E × ℝ × F)
+'LashofCompactNormalThickening.cofinal_of_compact_deformation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LashofCompactNormalThickening.normalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofCompactNormalThickening.compact_product_pair_cofinal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

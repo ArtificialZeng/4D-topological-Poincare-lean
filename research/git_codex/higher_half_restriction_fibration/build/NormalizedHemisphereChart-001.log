@@ -1,0 +1,228 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:22:34: error: unexpected token '@['; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:24:8: warning: automatically included section variable(s) unused in theorem `LashofNormalizedHemisphereChart.coordinates_apply`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:35:6: error: 'change' tactic failed, pattern
+  ‖(1 / 2) • a.symm w‖ ≤ 1
+is not definitionally equal to target
+  ((coordinates a) ((w, r), y)).1 ∈ closedBall 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:43:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:43:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r‖
+in the target expression
+  ‖2‖ * ‖a z.1‖ ≤ 2
+
+case mpr.refine_1
+E A F : Type u
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : NormedAddCommGroup A
+inst✝² : NormedSpace ℝ A
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+v : E
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+z : A × ℝ × F
+hz : z ∈ thin (closedBall 0 1) (closedBall 0 1)
+⊢ ‖2‖ * ‖a z.1‖ ≤ 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:50:21: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.310 = ?m.310
+but is expected to have type
+  ((1 / 2) • a.symm (2 • a z.1), 0, z.2.2).1 = z.1
+in the application
+  Prod.ext rfl
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:48:17: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a.symm_apply_apply, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:48:26: warning: This simp argument is unused:
+  a.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:48:45: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:48:55: warning: This simp argument is unused:
+  show (1 / 2 : ℝ) * 2 = 1 by norm_num
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, smul_smul, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:49:8: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:60:6: error: 'change' tactic failed, pattern
+  ‖(1 / 2) • a.symm w‖ = 1
+is not definitionally equal to target
+  ((coordinates a) ((w, r), y)).1 ∈ sphere 0 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:68:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:68:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r‖
+in the target expression
+  ‖2‖ * ‖a z.1‖ = 2
+
+case mpr.refine_1
+E A F : Type u
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : NormedAddCommGroup A
+inst✝² : NormedSpace ℝ A
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+v : E
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+z : A × ℝ × F
+hz : z ∈ thin (sphere 0 1) (closedBall 0 1)
+⊢ ‖2‖ * ‖a z.1‖ = 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:74:21: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.309 = ?m.309
+but is expected to have type
+  ((1 / 2) • a.symm (2 • a z.1), 0, z.2.2).1 = z.1
+in the application
+  Prod.ext rfl
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:72:17: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a.symm_apply_apply, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:72:26: warning: This simp argument is unused:
+  a.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:72:45: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:72:55: warning: This simp argument is unused:
+  show (1 / 2 : ℝ) * 2 = 1 by norm_num
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, smul_smul, one_smul, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:73:8: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul, a.symm_apply_apply, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:81:0: warning: automatically included section variable(s) unused in theorem `LashofNormalizedHemisphereChart.half_subset_source`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:87:0: warning: automatically included section variable(s) unused in theorem `LashofNormalizedHemisphereChart.seam_subset_source`:
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:99:39: error(lean.unknownIdentifier): Unknown constant `Set.image_prod_map`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:102:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.half
+in the target expression
+  ⇑(coordinates a) ∘
+        ↑(((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)).symm.restrOpen
+                (coordinates a).toOpenPartialHomeomorph.source ⋯).symm.toPartialEquiv ''
+      (fun x => x) '' LashofHemisphereSelfChart.half =
+    thin (closedBall 0 1) (closedBall 0 1)
+
+E A F : Type u
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : NormedAddCommGroup A
+inst✝² : NormedSpace ℝ A
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+v : E
+hv : ‖v‖ = 1
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+h :
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.half =
+    (closedBall 0 2 ×ˢ {1}) ×ˢ closedBall 0 1
+⊢ ⇑(coordinates a) ∘
+        ↑(((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)).symm.restrOpen
+                (coordinates a).toOpenPartialHomeomorph.source ⋯).symm.toPartialEquiv ''
+      (fun x => x) '' LashofHemisphereSelfChart.half =
+    thin (closedBall 0 1) (closedBall 0 1)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:110:39: error(lean.unknownIdentifier): Unknown constant `Set.image_prod_map`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_half_restriction_fibration/NormalizedHemisphereChart.lean:113:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.seam
+in the target expression
+  ⇑(coordinates a) ∘
+        ↑(((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)).symm.restrOpen
+                (coordinates a).toOpenPartialHomeomorph.source ⋯).symm.toPartialEquiv ''
+      (fun x => x) '' LashofHemisphereSelfChart.seam =
+    thin (sphere 0 1) (closedBall 0 1)
+
+E A F : Type u
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : NormedAddCommGroup A
+inst✝² : NormedSpace ℝ A
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+v : E
+hv : ‖v‖ = 1
+a : A ≃ₗᵢ[ℝ] ↥(ℝ ∙ v)ᗮ
+h :
+  ↑((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)) '' LashofHemisphereSelfChart.seam =
+    (sphere 0 2 ×ˢ {1}) ×ˢ closedBall 0 1
+⊢ ⇑(coordinates a) ∘
+        ↑(((LashofAmbientStereographicChart.chart hv).prod (OpenPartialHomeomorph.refl F)).symm.restrOpen
+                (coordinates a).toOpenPartialHomeomorph.source ⋯).symm.toPartialEquiv ''
+      (fun x => x) '' LashofHemisphereSelfChart.seam =
+    thin (sphere 0 1) (closedBall 0 1)
+'LashofNormalizedHemisphereChart.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.coordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.NormalizedHemisphereChart.0.LashofNormalizedHemisphereChart.image_disk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'_private.NormalizedHemisphereChart.0.LashofNormalizedHemisphereChart.image_sphere' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofNormalizedHemisphereChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.half_subset_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.seam_subset_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.image_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofNormalizedHemisphereChart.image_seam' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
