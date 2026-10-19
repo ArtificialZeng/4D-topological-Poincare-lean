@@ -21,3 +21,10 @@ Not dispatched / not implemented: DS-011 proposal.  Open research item: DS-001's
 producer.
 
 Standing reports: `DEEPSEEK-DESKTOP-FINAL-SUMMARY.md`, `DS-040-RECONCILIATION-AND-STATUS.md`.
+
+## Round 36 verification
+
+DS-041 replays from the committed source in a fresh directory: 07:26:01Z → 07:26:04Z, exit 0,
+olean 131360 bytes (matching the original build), zero errors, and all three terminal axiom lines
+printed.  With this, every delivery in the index has been rebuilt from Git at least once.
+
