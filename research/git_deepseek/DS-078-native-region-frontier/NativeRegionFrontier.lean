@@ -93,8 +93,26 @@ theorem nativeBottomPoint_mem_interior_range
       (nativeBottomPoint_mem_openBottomNeighborhood A p z hz))
     (openBottomNeighborhood_subset_range A p z))
 
+/-- CP2 (bottom): a frontier point of the native bottom range saturates the energy. -/
+theorem nativeBottom_frontier_energy (p : BottomAt (f₀:=f₀) (u:=u) (v:=v) c)
+    (z : endRegion 4 (A.qB p).R₂)
+    (hz : nativeBottomPoint A p z ∈ frontier (range (nativeBottomPoint A p))) :
+    morseNorm 4 z.val.1 ^ 2 + 2 * z.val.2 = (A.qB p).R₂ ^ 2 := by
+  have hle : morseNorm 4 z.val.1 ^ 2 + 2 * z.val.2 ≤ (A.qB p).R₂ ^ 2 := z.property.2
+  rcases lt_or_eq_of_le hle with hlt | heq
+  · exfalso
+    have hint := nativeBottomPoint_mem_interior_range A p z hlt
+    have hnot : nativeBottomPoint A p z ∉ interior (range (nativeBottomPoint A p)) := by
+      have h2 := hz
+      rw [frontier, Set.mem_sdiff] at h2
+      exact h2.2
+    exact hnot hint
+  · exact heq
+
 end Poincare4D.ActualBoundedEndPair
 
 #print axioms Poincare4D.ActualBoundedEndPair.nativeBottomPoint_mem_interior_range
 
 #print axioms Poincare4D.ActualBoundedEndPair.nativeBottomPoint_mem_interior_range
+
+#print axioms Poincare4D.ActualBoundedEndPair.nativeBottom_frontier_energy
