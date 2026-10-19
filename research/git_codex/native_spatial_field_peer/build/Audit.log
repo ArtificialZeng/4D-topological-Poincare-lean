@@ -1,0 +1,111 @@
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.horizontalLift_smoothAt	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.horizontalLift_height_rate	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.pullback_horizontal_face_rate	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.exists_product_end_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.exists_bottom_joint_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeEndHorizontalSeed.exists_top_joint_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.LocalSpatialFieldNormalization.horizontal_lift_smoothOn	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.LocalSpatialFieldNormalization.spatialRate_smoothOn	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.LocalSpatialFieldNormalization.exists_local_normalization	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.LocalSpatialFieldNormalization.normalizedField_height_zero	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeComparisonTransport.spatial_rate	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.NativeComparisonTransport.glue_compact_fields_with_constraints	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.ActualGlobalSpatialFamilyField.spatial_family_field_of_local_inputs	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.ActualFullRegularJointFamily.exists_actual_full_regular_normalized_family	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.ActualUnconditionalSpatialFamilyField.bottom_local_spatial_field	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.ActualUnconditionalSpatialFamilyField.top_local_spatial_field	#[propext, Classical.choice, Quot.sound]
+PEER_GATE	Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field	#[propext, Classical.choice, Quot.sound]
+PEER_GATE_COUNT	17
+@Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+      ∀ (η : ℝ),
+        0 < η →
+          ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+            (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+              (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                  ∃ ρ,
+                    0 < ρ ∧
+                      ρ ≤ η ∧
+                        ∃ A,
+                          ContMDiff (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+                              (modelWithCornersSelf ℝ ℝ) (↑⊤)
+                              (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A) ∧
+                            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 1) =
+                                  g x - c - A.b / 4) ∧
+                              IsCompact
+                                  {z |
+                                    |Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A z| ≤ 2 * (A.b / 200) ∧
+                                      z.2 ∈ Set.Icc 0 1} ∧
+                                Nonempty
+                                  (Poincare4D.NativeComparisonTransport.SpatialFamilyField U
+                                    (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A)
+                                    {z |
+                                      |Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A z| ≤
+                                          2 * (A.b / 200) ∧
+                                        z.2 ∈ Set.Icc 0 1})
+'Poincare4D.ActualUnconditionalSpatialFamilyField.exists_actual_spatial_family_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure Poincare4D.NativeComparisonTransport.SpatialFamilyField {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (F : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ → ℝ)
+  (K : Set (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ)) : Type
+number of parameters: 7
+fields:
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.V : (z :
+        ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ) →
+      TangentSpace Poincare4D.NativeComparisonTransport.nativeModel z.1
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.smooth : ContMDiff
+      (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+      Poincare4D.NativeComparisonTransport.nativeModel.tangent ↑⊤ fun z => ⟨z.1, self.V z⟩
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.lift_smooth : ContMDiff
+      (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+      (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ)).tangent ↑⊤ fun z =>
+      ⟨z, (self.V z, 0)⟩
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.compact_support : IsCompact (tsupport self.V)
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.rate : ∀ z ∈ K,
+      ((mfderiv% fun x => F (x, z.2)) z.1) (self.V z) = -1
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.rate_bounds : ∀
+      (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ),
+      -1 ≤ (NormedSpace.fromTangentSpace (F z)) (((mfderiv% fun x => F (x, z.2)) z.1) (self.V z)) ∧
+        (NormedSpace.fromTangentSpace (F z)) (((mfderiv% fun x => F (x, z.2)) z.1) (self.V z)) ≤ 0
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.tangent_ends : ∀
+      (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ),
+      z.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) →
+        (mfderiv% (Poincare4D.BoundaryCompatibleSeed.height U) z.1) (self.V z) = 0
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.nonzero : ∀ z ∈ K, self.V z ≠ 0
+constructor:
+  Poincare4D.NativeComparisonTransport.SpatialFamilyField.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+    {F : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ → ℝ}
+    {K : Set (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ)}
+    (V :
+      (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ) →
+        TangentSpace Poincare4D.NativeComparisonTransport.nativeModel z.1)
+    (smooth :
+      ContMDiff (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+        Poincare4D.NativeComparisonTransport.nativeModel.tangent ↑⊤ fun z => ⟨z.1, V z⟩)
+    (lift_smooth :
+      ContMDiff (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ))
+        (Poincare4D.NativeComparisonTransport.nativeModel.prod (modelWithCornersSelf ℝ ℝ)).tangent ↑⊤ fun z =>
+        ⟨z, (V z, 0)⟩)
+    (compact_support : IsCompact (tsupport V)) (rate : ∀ z ∈ K, ((mfderiv% fun x => F (x, z.2)) z.1) (V z) = -1)
+    (rate_bounds :
+      ∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ),
+        -1 ≤ (NormedSpace.fromTangentSpace (F z)) (((mfderiv% fun x => F (x, z.2)) z.1) (V z)) ∧
+          (NormedSpace.fromTangentSpace (F z)) (((mfderiv% fun x => F (x, z.2)) z.1) (V z)) ≤ 0)
+    (tangent_ends :
+      ∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) × ℝ),
+        z.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) →
+          (mfderiv% (Poincare4D.BoundaryCompatibleSeed.height U) z.1) (V z) = 0)
+    (nonzero : ∀ z ∈ K, V z ≠ 0) : Poincare4D.NativeComparisonTransport.SpatialFamilyField U F K
