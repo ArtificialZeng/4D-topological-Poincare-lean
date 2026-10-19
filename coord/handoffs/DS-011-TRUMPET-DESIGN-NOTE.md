@@ -66,3 +66,19 @@ Euclidean space and their continuity lemmas, which require a **full Mathlib obje
 definitions and the concrete map are recorded in the design note above, and the file is preserved
 under the DS-011 scope; switching the contract to an environment that carries the full Mathlib build
 is the prerequisite before any compile can succeed.
+
+## Round 19: candidate overlay checked and ruled out
+
+A partial Mathlib object overlay exists at
+`deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer/overlay/Mathlib` (read-only; it
+does contain `Mathlib/Analysis/SpecialFunctions/Log/Basic.olean`).  Prepending it to LEAN_PATH still
+fails identically at
+
+```
+error: object file '…/overlay/Mathlib/Analysis/NormedSpace/Basic.olean'
+  of module Mathlib.Analysis.NormedSpace.Basic does not exist
+```
+
+so that overlay does not unblock the trumpet file either: it is missing the normed-space layer.  The
+environment conclusion stands — a full Mathlib object build is the prerequisite — and no other
+overlay/build containing it was found under the shared tree in the searched roots.
