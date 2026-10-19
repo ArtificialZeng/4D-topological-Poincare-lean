@@ -12,10 +12,12 @@ import DesignProperQuotient
   `Whitehead.nearHomeomorphism_whQuotMap` for the actual `whQuotMap : Ambient → WhQuot`. Its closedness
   `isClosedMap_whQuotMap` comes from the explicit collapse metric. The fixed sets are `relPlane` and the complement
   of `wStage 0 = solidTorus 2`.
-* **Ramified design, conditional**: `DesignTree.exists_ambient_homeomorph_of_isClosedMap` gives the packet's exact
-  output for the actual `π = D.designQuotMap e he`, under the explicit hypothesis `IsClosedMap π`. That hypothesis
-  is not proved here; the current `choose`-based definition of `π` records no metric data
-  (`design-ambient-build/ACK.md`).
+* **Ramified design, unconditional**: `DesignTree.exists_ambient_homeomorph` gives the packet's exact output for the
+  actual `π = D.designQuotMap e he`. For every `ε > 0` it provides a homeomorphism `h : X ≃ₜ D.DesignQuot e he`,
+  `ε`-close to `π`, equal to `π` off `D.stage e 0` and on the root disk; also
+  `DesignTree.nearHomeomorphism_designQuotMap`. It combines `DesignTree.exists_ambient_homeomorph_of_isClosedMap`
+  with `DesignTree.isClosedMap_designQuotMap` (`DesignProperQuotient.lean`). Nonvacuity:
+  `nearHomeomorphism_designQuotMap_uniformTree_model`.
 
 Not claimed: identification with an arbitrary Casson handle, the remaining parts of Theorem 8.1, DET, the main
 theorem.
@@ -172,7 +174,27 @@ theorem exists_ambient_homeomorph_of_isClosedMap (hclosed : IsClosedMap (D.desig
   exists_homeomorph_glue_rel (D.continuous_designQuotMap e he) (D.surjective_designQuotMap e he) hclosed
     (D.supportedIn_core e he) (D.nearHomeomorphismRel_core_frontier_rel e he) hε
 
+/-- **CL-003-DESIGNAMBIENT, exact output, unconditional.** For every `ε > 0` a homeomorphism
+`h : X ≃ₜ D.DesignQuot e he`, `ε`-close to `π` everywhere, equal to `π` off `C = D.stage e 0` and on the root
+disk. -/
+theorem exists_ambient_homeomorph {ε : ℝ} (hε : 0 < ε) :
+    ∃ h : X ≃ₜ D.DesignQuot e he, (∀ x, dist (h x) (D.designQuotMap e he x) < ε) ∧
+      (∀ x, x ∉ D.stage e 0 → h x = D.designQuotMap e he x) ∧
+      ∀ x ∈ e '' (relPlane ∩ solidTorus 2), h x = D.designQuotMap e he x :=
+  D.exists_ambient_homeomorph_of_isClosedMap e he (D.isClosedMap_designQuotMap e he) hε
+
+/-- **The actual design quotient map is a near-homeomorphism** on all of `X` (no compactness of `X`). -/
+theorem nearHomeomorphism_designQuotMap : NearHomeomorphism (D.designQuotMap e he) := fun ε hε =>
+  let ⟨h, hd, _⟩ := D.exists_ambient_homeomorph e he hε
+  ⟨h, fun x => by rw [dist_comm]; exact hd x⟩
+
 end DesignTree
+
+/-- Nonvacuity: the model chart (identity of `Ambient`) and every uniform design tree. -/
+theorem nearHomeomorphism_designQuotMap_uniformTree_model (r : ℕ) (s : Fin r → Bool) :
+    NearHomeomorphism ((uniformTree r s).designQuotMap (OpenPartialHomeomorph.refl Ambient)
+      solidTorus_subset_refl_source) :=
+  (uniformTree r s).nearHomeomorphism_designQuotMap _ _
 
 end Whitehead
 
@@ -180,5 +202,8 @@ end Whitehead
 #print axioms Poincare4D.BingShrinking.Whitehead.exists_homeomorph_whQuot
 #print axioms Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_whQuotMap
 #print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.exists_ambient_homeomorph_of_isClosedMap
+#print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.exists_ambient_homeomorph
+#print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.nearHomeomorphism_designQuotMap
+#print axioms Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_designQuotMap_uniformTree_model
 
 end Poincare4D.BingShrinking

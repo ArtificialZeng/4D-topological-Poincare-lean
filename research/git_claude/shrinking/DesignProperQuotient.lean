@@ -12,8 +12,10 @@ import DesignCoreBoundary
   nonempty `K`.
 * `Whitehead.isClosedMap_whQuotMap`: the actual single-continuum quotient map is closed.
 
-The ramified design quotient `DesignTree.designQuotMap` is built from `Classical.choose` witnesses that record no
-metric data. No closedness statement for it is made here (see `design-ambient-build/ACK.md`).
+* `Whitehead.DesignTree.isClosedMap_designQuotMap`: the actual ramified design quotient map is closed, from
+  `designQuotMap_lowerBound` of `DesignQuotient.lean` (modulus `δ = min ε 1`, compact set `D.stage e 0`). That
+  lower bound was added to `DesignQuotient.lean` on 2026-10-19 under the user's authorization
+  (`design-ambient-build/HANDOFF.md`).
 -/
 
 noncomputable section
@@ -98,10 +100,35 @@ theorem isClosedMap_collapseMap {X : Type*} [MetricSpace X] {K : Set X} (hK : Is
 theorem isClosedMap_whQuotMap : IsClosedMap whQuotMap :=
   isClosedMap_collapseMap isCompact_whiteheadContinuum whiteheadContinuum_nonempty
 
+namespace DesignTree
+
+variable (D : DesignTree) {X : Type*} [MetricSpace X] (e : OpenPartialHomeomorph Ambient X)
+  (he : solidTorus 2 ⊆ e.source)
+
+include he
+
+/-- **The actual ramified design quotient map is closed.** -/
+theorem isClosedMap_designQuotMap : IsClosedMap (D.designQuotMap e he) := by
+  have hne : (D.stage e 0).Nonempty := by
+    rw [D.stage_zero_eq e]
+    exact (isConnected_solidTorus (by norm_num)).nonempty.image _
+  refine isClosedMap_of_modulus (D.continuous_designQuotMap e he) (D.surjective_designQuotMap e he)
+    (D.isCompact_stage e he 0) hne fun ε hε => ⟨min ε 1, lt_min hε one_pos, fun x y h => ?_⟩
+  have h1 := lt_of_le_of_lt (D.designQuotMap_lowerBound e he x y) h
+  rcases min_choice 1 (min (dist x y) (infDist x (D.stage e 0))) with h2 | h2
+  · rw [h2] at h1
+    exact absurd (lt_of_lt_of_le h1 (min_le_right _ _)) (lt_irrefl _)
+  · rw [h2] at h1
+    exact lt_of_lt_of_le h1 (min_le_left _ _)
+
+end DesignTree
+
 end Whitehead
 
 #print axioms Poincare4D.BingShrinking.isClosedMap_of_modulus
 #print axioms Poincare4D.BingShrinking.Whitehead.isClosedMap_collapseMap
 #print axioms Poincare4D.BingShrinking.Whitehead.isClosedMap_whQuotMap
+#print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.designQuotMap_lowerBound
+#print axioms Poincare4D.BingShrinking.Whitehead.DesignTree.isClosedMap_designQuotMap
 
 end Poincare4D.BingShrinking
