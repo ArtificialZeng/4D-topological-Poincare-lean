@@ -1,0 +1,26 @@
+import DesignThreadDisks
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- The packet's index type, verbatim.
+example (D : DesignTree) :
+    D.ThreadDiskIndex = (Unit ⊕ (Σ k : ℕ, {a : D.N (k+1) // (D.parent k a).2 = true})) := rfl
+
+-- The packet's two defining equations, verbatim.
+example (D : DesignTree) {X : Type*} [MetricSpace X] (e : OpenPartialHomeomorph Ambient X) :
+    D.threadDisk e (Sum.inl ()) = e '' (relPlane ∩ solidTorus 2) := rfl
+example (D : DesignTree) {X : Type*} [MetricSpace X] (e : OpenPartialHomeomorph Ambient X) (k : ℕ)
+    (a : {a : D.N (k+1) // (D.parent k a).2 = true}) :
+    D.threadDisk e (Sum.inr ⟨k,a⟩) = ((D.χ (k+1) a.val).trans e) '' (relPlane ∩ solidTorus 2) := rfl
+
+-- The packet's first terminal, verbatim.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
+    Pairwise (fun i j : D.ThreadDiskIndex => Disjoint (D.threadDisk e i) (D.threadDisk e j)) :=
+  D.threadDisk_pairwise_disjoint e he
+
+#check @DesignTree.threadDisk_fiber_unique
+#check @DesignTree.threadDisk_image_pairwise_disjoint
+#print axioms DesignTree.disjoint_relPlane_highTorus
+#print axioms DesignTree.threadDisk_pairwise_disjoint
+#print axioms DesignTree.threadDisk_fiber_unique
+#print axioms DesignTree.threadDisk_image_pairwise_disjoint
