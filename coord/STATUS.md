@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T02:47:44.077974+00:00
+Updated: 2026-10-19T03:31:07.015562+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | AVAILABLE | DS034 attempt handed off unproved; Codex repaired producer ac11fad2. Exact DS035 downstream geometry task ready. |
+| deepseek | AVAILABLE | DS035 actual whole-front/fibration candidate9e3f5899 received; exact DS036 relative-cylinder successor prepared. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -208,12 +208,13 @@ External reservation CX-FORMAL-DISK-CONTRACTION: HANDED_OFF —
 External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED — 
 External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author proof preserved after agent quota interruption.
 External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
-External reservation CX-REGULAR-DISK-POINT-FIBRATION: PAUSED_RESOURCE — Resource-paused original source preserved; DS034 owns only isolated point ambient producer. No Codex retry or duplicate writer.
+External reservation CX-REGULAR-DISK-POINT-FIBRATION: HANDED_OFF_BY_SUCCESSOR — Frozen Codex draft now compiled by DeepSeek after ac11fad2 producer repair; not a homotopy equivalence yet.
 External reservation CL-003-DESIGNAMBIENT: REPAIR_AUTHORIZED_NOT_ACKNOWLEDGED — Concrete quotient-topology gap accepted; repair authorized, not proof acceptance.
 External reservation DS-033-DESKTOP: HANDED_OFF — Guided continuation compiled both triangles and existence wrappers with standard-three terminal axioms.
 External reservation DS-034-DESKTOP: HANDED_OFF_UNPROVED — No new proof in author attempt; concrete two-error residual closed by Codex root in isolated scope.
 External reservation CX-POINT-AMBIENT-REPAIR: HANDED_OFF — Concrete defect repair, two new compiles, final exit0 and standard-three terminal axioms; no new model worker.
-External reservation DS-035-DESKTOP: DELIVERED_AWAITING_GIT_ACK — Git packet pointer sent in existing idle session; author claim not yet observed, no repeat message sent.
+External reservation DS-035-DESKTOP: HANDED_OFF — Original whole-front and disk-point fibration compiled with standard-three terminal audits; author candidate, not accepted whole-cell theorem.
+External reservation DS-036-DESKTOP: READY_NOT_ACKNOWLEDGED — Original boundary strictification consumer, distinct from completed edge/square lemmas.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
