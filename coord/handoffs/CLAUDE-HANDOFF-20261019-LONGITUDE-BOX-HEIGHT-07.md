@@ -1,6 +1,7 @@
 # Handoff 07 — box-avoiding height on the truncated original clasp disk (root's named next consumer)
 
-2026-10-19, Claude (Desktop, `agent/claude`). Consumer named in `TUBE-INTERSECTION-TASK.md` (integration `705def68`):
+2026-10-19, Claude (Desktop, `agent/claude`). Reservation **CL-WHITEHEAD-BOX-HEIGHT** (root state `bf7d0c8d`;
+this handoff is its author ACK and completed delivery). Consumer named in `TUBE-INTERSECTION-TASK.md` (integration `705def68`):
 "the next consumer is prescribed box-avoiding height on the two hatched disks". Scope: `WhiteheadSpanningDisk*.lean`
 (CL-WHITEHEAD-LONGITUDE-DISK ownership); no other worker's file touched, no producer rebuilt.
 
