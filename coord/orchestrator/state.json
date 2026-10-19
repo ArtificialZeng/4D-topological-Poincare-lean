@@ -1581647,6 +1581647,13 @@
       "task": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
       "predecessor": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
       "source_preseed_only": true
+    },
+    {
+      "at": "2026-10-19T20:00:53.005460+00:00",
+      "kind": "development_claimed",
+      "task": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+      "claim_id": "development-pull-929c728e73aa45a0bd9e0e783693029c",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1582555,7 +1582562,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T20:00:42.997850+00:00",
+  "updated_at": "2026-10-19T20:00:53.005497+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1590523,7 +1590530,7 @@
     "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS": {
       "id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_SUCCESSOR_READY",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1590540,8 +1590547,46 @@
       "theorem_statement": "From original DS080 inputs internally select ONE rho/A/E/Phi, restrict original full-cell adjunction to its literal bottom/top lower-or-cell trace spaces, construct actual homeomorphisms to original f0/f1 upper sublevels with forward/inverse and lower/cell point formulas; no deep-fixing claim or new input homeomorphisms.",
       "obligation_key": "DS081-original-boundary-adjunction-end-sublevels",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T20:00:42.994759+00:00",
-      "next_step": "Claim exactly this nonconflicting DS4 task now. First actual source, compiled checkpoint and READY before reporting; no predecessor rereview/recompile."
+      "updated_at": "2026-10-19T20:00:53.005456+00:00",
+      "next_step": "Development pull claim development-pull-929c728e73aa45a0bd9e0e783693029c",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+          "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-929c728e73aa45a0bd9e0e783693029c",
+          "at": "2026-10-19T20:00:53.005457+00:00"
+        }
+      ]
+    },
+    "development-pull-929c728e73aa45a0bd9e0e783693029c": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS"
+      ],
+      "obligation_key": "DS081-original-boundary-adjunction-end-sublevels",
+      "allowed_paths": [
+        "research/git_deepseek/DS-081-original-adjunction-end-restrictions/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "b7b6b2da7e8d4f12a082c64074b92d8f",
+      "dependency_pins": [
+        {
+          "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+          "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46"
+        }
+      ],
+      "claimed_at": "2026-10-19T20:00:53.005442+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
