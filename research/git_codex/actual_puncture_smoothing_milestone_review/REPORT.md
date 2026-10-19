@@ -1,12 +1,12 @@
 # Actual puncture smoothing: assembled-semantic milestone review
 
-Status: **direct semantic prerequisites checked; final unconditional endpoint and fresh axiom audit pending**. This is not yet a PASS for an assembled unconditional theorem.
+Status: **PASS for the exact Type-0 original-puncture smoothing endpoint**, frozen in `cad0599b815c7faa50345856e194afb228f3f9c5`. The complete final statement has no stage, seed, exhaustion, grouping, placement, ledger or smoothing hypothesis. A fresh exact-type witness and transitive axiom audit passed. This is not a proof of recognition, DET, Casson standardness or Poincare.
 
 Reviewer: Codex subagent `actual_boundary_rlp`. I authored several direct dependencies (local model comparison/transport, initial representative rebasing, finite shell extension, carrier-interior globalization and local-homeomorphism endgame). This inspection can challenge root's new assembly and check its precise premises, but is not a fully independent audit of my own dependencies or human mathematical approval.
 
 ## Exact candidate target and fixed sources
 
-The intended endpoint, for `{M : Type}`, its original `[TopologicalSpace M] [T2Space M] [ChartedSpace Euclidean4 M]`, a genuine `h : M ≃ₕ Sphere4`, and `p : M`, is existence of `atlas : ChartedSpace Euclidean4 ({p}ᶜ : Set M)` for which `IsManifold 𝓘(ℝ,Euclidean4) ∞ ({p}ᶜ : Set M)` holds. The underlying subtype topology must remain fixed. The candidate chain currently has universe-zero M; no all-universe generalization is inferred.
+The intended endpoint, for `{M : Type}`, its original `[TopologicalSpace M] [T2Space M] [ChartedSpace Euclidean4 M]`, a genuine `h : M ≃ₕ Sphere4`, and `p : M`, is existence of `atlas : ChartedSpace Euclidean4 ({p}ᶜ : Set M)` for which `IsManifold 𝓘(ℝ,Euclidean4) ∞ ({p}ᶜ : Set M)` holds. The underlying subtype topology must remain fixed. The accepted endpoint has universe-zero M; no all-universe generalization is inferred.
 
 Reviewed commits:
 
@@ -15,7 +15,10 @@ Reviewed commits:
 - Original puncture instantiation: `71f3944464bd5a2b95e690cb17c0cf013abba1f0`.
 - DS060 grouping consumer: `3177b092817e0a6fa5d30f3ed3cf3646d37eb521`.
 - Shifted grouped-cover consumer: `53d05b28a81b1d9bec4049d62d41b3f30147dbb5`.
-- At initial read DS061 was only `22b8b0154059b61ad0e560d707826c9fc8dc8514`: three single-step ledger identities. Its EnumerationCheckpoint and PrefixPlacementCheckpoint were definitions, not yet proved endpoints. They are not counted as discharged in this report.
+- DS061 original single-step ledgers: `22b8b0154059b61ad0e560d707826c9fc8dc8514`.
+- DeepSeek actual stored-history enumeration: `8736b498fea96c7c65af5b103b883b4a71623eda`.
+- Codex prefix/placement completion: `57186ab8c40e8ce9eb9747c568cc794661ed6008`.
+- Root cross-layer grouping and final actual endpoint: `cad0599b815c7faa50345856e194afb228f3f9c5`. The three producer sources recorded during the fresh audit exactly match this frozen commit.
 
 This bounded audit follows the necessary direct consumers and definitions. It does not recompile existing dependencies or census the repository.
 
@@ -29,7 +32,7 @@ This bounded audit follows the necessary direct consumers and definitions. It do
 
 `FormalImmersionSeed` composes that genuine tangent-germ trivialization with `(b,v) ↦ (f b,f b+v)`. The formal representative has an open source containing the whole section, continuity, projection equality and fibrewise injectivity. It is not required to be regular on the base, and a constant prescribed base map is permitted. `ActualGlobalFormalSeed.ofOriginalBundleMap` adds a parameter by actual pullback/rebase: its application equals the original F on the same physical pair; its source is precisely the inverse image of F.source. The whole spatial domain is univ, but the tangent source remains a genuine neighborhood, not all of the total space by fiat.
 
-`actual_puncture_metrizable` and later `metri[z]ableSpaceMetric` select a compatible metric for the given topology. The puncture charted-space instance is the existing Opens instance for the original open subtype. There is no replaced/coarser/discrete topology.
+`actual_puncture_metrizable` and later `metrizableSpaceMetric` select a compatible metric for the given topology. The puncture charted-space instance is the existing Opens instance for the original open subtype. There is no replaced/coarser/discrete topology.
 
 ## 2. Finite geometry uses genuine low-index handles
 
@@ -51,15 +54,21 @@ The scalar normalization in `OriginalHoleFamily` is exactly `χ(c_s((1/4) • x)
 
 `WholeOldRepresentativeAgreement` gives literal evaluation equality on a common open neighborhood of the full old carrier, and formal-map equality on an open neighborhood of its entire I-parameter section. It retains all t∈I, not just endpoints. Consequently the restricted regular families agree on every old carrier interior. `InteriorCarrierRegularGluing` glues these actual maps on Ω=union interior(D_n), using the existing open-cover regular-family gluer. No extra common-neighborhood-stationarity assertion is needed or assumed. This alone does not globalize the formal homotopies; the intended existence-only smoothing endpoint does not claim that stronger result.
 
-## 4. Exact infinite-hole interface still to inspect at final assembly
+## 4. Exact infinite-hole interface and final assembly
 
 DS060's input `GroupedOriginalBatches.Placement` requires each original batch buffer to avoid K(n) and every lexicographically earlier doubled closed hole. From this it really proves global pairwise separation. Global local finiteness follows from avoidance of K(n) and finiteness of each layer's batches/faces, not from countability alone.
 
-The remaining bridge must enumerate the literal stored finite histories and establish both Placement and the exact identity
+The new bridge now enumerates the literal stored finite histories and establishes both Placement and the exact identity
 
     stateClosed(s(n+1)) = union_{m < n+1} union_j batch(m,j).closedHoles.
 
-Single-step identities alone do not prove that bridge. No positive verdict for the final unconditional theorem is made until it is compiled and consumed. The final audit must check the same original charts/radii and that no Placement/ledger/stage hypothesis remains.
+DeepSeek `enumeration_checkpoint` proves its contract by induction on the literal FiniteRun. The Fin.cases enumeration returns the original head BatchStep and the recursively stored tail; EntryAt witnesses ensure it cannot substitute another freshly selected extension. The three resulting terminal ledger equations retain the original open, closed and doubled holes.
+
+Codex `prefix_placement_checkpoint` first proves head/tail elimination for EntryAt, then inducts on the actual run for an arbitrary EntryAt-certified enumeration. For each position it produces exact preceding open/closed/doubled ledgers. Its final placement is the stored step.placement rewritten using that exact doubled prefix; no new avoidance assumption occurs.
+
+Root `ActualHistoryGrouping` chooses each actual recorded run and its certified enumeration. Every field of the grouped batch is taken from entry.step.g/d, including the original chart, buffer, compact remainder and holes. Its elementary natural-number ledger induction yields the exact closed prefix. Earlier layers of doubled holes are contained in the actual start-of-layer stateDouble, and earlier positions in the same layer are its exact local prefix. These two cases prove the lexicographic Placement required by DS060. No geometric chart, radius, metric or topology changes in this grouping.
+
+These new source inspections find no mathematical defect. The final theorem `LashofActualStageHoleGlobalization.exists_actual_puncture_smoothing` instantiates the two checkpoints with their actual compiled proofs, obtains the genuine stages from h,p, and consumes the resulting Placement and exact closed ledger. Its checked type has only the original M topology/T2/charted-space instances, h and p. There is no residual checkpoint, stage, formal seed, coverage, separation, local-finiteness or smoothing input.
 
 `shifted_grouped_closed_cover` is correctly indexed: state n+1 covers K(n+2) outside its open holes, hence K(n+1) outside its closed holes. The grouped prefix includes layers through n. No boundary point is incorrectly discarded in passing from open-hole to closed-hole coverage.
 
@@ -79,6 +88,13 @@ The actual microbundle endpoint names Milnor, *Microbundles I*, Theorem 3.1 and 
 
 The locally stored Lashof Aarhus text `research/parallel_codex/open_smoothing_source/sources/lashof_aarhus1970_pp282_355.txt`, printed pp.305–309, describes small original Euclidean neighborhoods, ordered handles below top dimension, omission of small top-handle disks, full relative homotopy comparison, and a simultaneous locally finite push-off. Its printed p.306 commuting-fibration lemma retains the whole prior homotopy. These are the consumer-level steps checked above. The present puncture specialization uses the already-proved original puncture whole-hole push-off rather than claiming the general relative end construction is proved here.
 
-## Verification status
+## Fresh verification and exact acceptance boundary
 
-No new Lean audit has yet been run in this review scope. Existing author receipts are reused; final endpoint compile/axioms will be inspected once root supplies the completed module and its exact dependency environment. Human semantic approval remains false.
+`MilestoneAudit.lean` states an explicit `exact_original_target` with only the original hypotheses and applies the final endpoint. Thus the test checks the requested target type, not merely the existence of a declaration of an unknown type. It also prints the full endpoint type and five transitive axiom dependencies: actual enumeration, actual prefix placement, actual cross-layer grouping, final smoothing, and the explicit audit witness.
+
+Official Lean 4.35.0 returned exit 0 in 3.986137167 seconds, with zero warnings. All five queries contain only `propext`, `Classical.choice`, and `Quot.sound`. Receipt: `evidence/1792418177828446000.json`; complete output: corresponding `.txt`. The three new producer sources were unchanged during the check and their SHA256 values exactly match frozen commit `cad0599b815c7faa50345856e194afb228f3f9c5`. Existing producer objects were imported, not rebuilt; there was no full-library hash census.
+
+The preceding audit attempt failed because this reviewer's new audit file omitted `open scoped ContinuousMap`, so the homotopy-equivalence notation failed to elaborate. Its consequent audit-witness sorryAx output is a failed-attempt artifact, not accepted evidence and not a producer defect. That log remains preserved as `evidence/1792418158779115000.txt`; the corrected exact witness passes as above.
+
+Accepted scope is the existence of a smooth atlas on the original puncture topology for M:Type under the original homotopy-four-sphere hypotheses. This does not assert the full generic formal-class realization theorem, all-universe generalization, Euclidean puncture recognition, proper product theorem, Casson/DET or the original Poincare theorem. No unrestricted formal-class or parametric realization is inferred from this existence-only endpoint. Human semantic approval remains false; the reviewer dependency-author limitation is stated at the beginning.
+
