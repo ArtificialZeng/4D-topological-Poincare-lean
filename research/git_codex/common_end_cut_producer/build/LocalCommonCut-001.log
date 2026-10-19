@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/common_end_cut_producer/LocalCommonCut.lean:78:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |factor d q|
+in the target expression
+  c +
+        1 / 2 *
+          (-((2 * d.E + d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2) * ‖factor d q • ↑q.1.1‖ ^ 2) +
+            d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2) +
+      d.e * (d.s * ↑q.2) / 2 =
+    c - d.δ + (d.δ + (d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2 + d.e * d.s * ↑q.2) / 2) * (1 - ‖↑q.1.1‖ ^ 2)
+
+n k : ℕ
+hk : k ≤ n
+c : ℝ
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel n) H
+f : X → ℝ
+D : MorseChart n k hk c I f
+e : ↑unitInterval
+d : CutData
+hE : d.E = handleHeight D
+hR : d.R = handleRadius D
+he : d.e = ↑e
+q : Cell k (n - k)
+hD : 0 < 2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2
+hN : 0 ≤ 2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+hsq :
+  factor d q ^ 2 =
+    (2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2) / (2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2)
+hcancel :
+  (2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q ^ 2 = 2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+⊢ c +
+        1 / 2 *
+          (-((2 * d.E + d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2) * ‖factor d q • ↑q.1.1‖ ^ 2) +
+            d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2) +
+      d.e * (d.s * ↑q.2) / 2 =
+    c - d.δ + (d.δ + (d.R ^ 2 * (|d.s| * ‖↑q.1.2‖) ^ 2 + d.e * d.s * ↑q.2) / 2) * (1 - ‖↑q.1.1‖ ^ 2)
+'Poincare4D.CommonEndCutProducer.parameters_value' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.CommonEndCutProducer.parameters_lower_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CommonEndCutProducer.parameters_band' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

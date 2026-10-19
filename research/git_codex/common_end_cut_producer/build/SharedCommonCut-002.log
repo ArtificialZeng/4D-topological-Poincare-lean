@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/common_end_cut_producer/SharedCommonCut.lean:39:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/common_end_cut_producer/SharedCommonCut.lean:68:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bottomHalf U (closedHandle (F.bottom.D ?p)) (F.bottom.e ?p) (?q, 0)
+in the target expression
+  bottomHalf U (closedHandle (F.bottom.D ↑p)) (F.bottom.e ↑p) (origin (F.bottom.k ↑p) (4 - F.bottom.k ↑p)) =
+    (bottom ↑U) ↑↑p
+
+case refine_1
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ε : ℝ
+hε : 0 < ε
+hne : Nonempty (BottomAt c ⊕ TopAt c)
+δ : ℝ
+hδ : 0 < δ
+hδε : δ < ε
+hδB : ∀ (p : BottomAt c), δ < handleHeight (F.bottom.D ↑p) / 2
+hδT : ∀ (p : TopAt c), δ < handleHeight (F.top.D ↑p) / 2
+dB : BottomAt c → CutData
+hBE : ∀ (p : BottomAt c), (dB p).E = handleHeight (F.bottom.D ↑p)
+hBR : ∀ (p : BottomAt c), (dB p).R = handleRadius (F.bottom.D ↑p)
+hBe : ∀ (p : BottomAt c), (dB p).e = ↑(F.bottom.e ↑p)
+hBδ : ∀ (p : BottomAt c), (dB p).δ = δ
+hBs : ∀ (p : BottomAt c), (dB p).R ^ 2 * (dB p).s ^ 2 + (dB p).e * (dB p).s < ε
+dT : TopAt c → CutData
+hTE : ∀ (p : TopAt c), (dT p).E = handleHeight (F.top.D ↑p)
+hTR : ∀ (p : TopAt c), (dT p).R = handleRadius (F.top.D ↑p)
+hTe : ∀ (p : TopAt c), (dT p).e = ↑(F.top.e ↑p)
+hTδ : ∀ (p : TopAt c), (dT p).δ = δ
+hTs : ∀ (p : TopAt c), (dT p).R ^ 2 * (dT p).s ^ 2 + (dT p).e * (dT p).s < ε
+p : BottomAt c
+⊢ bottomHalf U (closedHandle (F.bottom.D ↑p)) (F.bottom.e ↑p) (origin (F.bottom.k ↑p) (4 - F.bottom.k ↑p)) =
+    (bottom ↑U) ↑↑p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/common_end_cut_producer/SharedCommonCut.lean:72:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  topHalf U (closedHandle (F.top.D ?p)) (F.top.e ?p) (?q, 0)
+in the target expression
+  topHalf U (closedHandle (F.top.D ↑p)) (F.top.e ↑p) (origin (F.top.k ↑p) (4 - F.top.k ↑p)) = (top ↑U) ↑↑p
+
+case refine_2
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ε : ℝ
+hε : 0 < ε
+hne : Nonempty (BottomAt c ⊕ TopAt c)
+δ : ℝ
+hδ : 0 < δ
+hδε : δ < ε
+hδB : ∀ (p : BottomAt c), δ < handleHeight (F.bottom.D ↑p) / 2
+hδT : ∀ (p : TopAt c), δ < handleHeight (F.top.D ↑p) / 2
+dB : BottomAt c → CutData
+hBE : ∀ (p : BottomAt c), (dB p).E = handleHeight (F.bottom.D ↑p)
+hBR : ∀ (p : BottomAt c), (dB p).R = handleRadius (F.bottom.D ↑p)
+hBe : ∀ (p : BottomAt c), (dB p).e = ↑(F.bottom.e ↑p)
+hBδ : ∀ (p : BottomAt c), (dB p).δ = δ
+hBs : ∀ (p : BottomAt c), (dB p).R ^ 2 * (dB p).s ^ 2 + (dB p).e * (dB p).s < ε
+dT : TopAt c → CutData
+hTE : ∀ (p : TopAt c), (dT p).E = handleHeight (F.top.D ↑p)
+hTR : ∀ (p : TopAt c), (dT p).R = handleRadius (F.top.D ↑p)
+hTe : ∀ (p : TopAt c), (dT p).e = ↑(F.top.e ↑p)
+hTδ : ∀ (p : TopAt c), (dT p).δ = δ
+hTs : ∀ (p : TopAt c), (dT p).R ^ 2 * (dT p).s ^ 2 + (dT p).e * (dT p).s < ε
+p : TopAt c
+⊢ topHalf U (closedHandle (F.top.D ↑p)) (F.top.e ↑p) (origin (F.top.k ↑p) (4 - F.top.k ↑p)) = (top ↑U) ↑↑p
+'Poincare4D.CommonEndCutProducer.exists_shared_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.CommonEndCutProducer.common_end_cut_checkpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
