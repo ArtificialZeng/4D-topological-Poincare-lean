@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "AVAILABLE",
-      "reason": "DS035 actual whole-front/fibration candidate9e3f5899 received; exact DS036 relative-cylinder successor prepared.",
+      "status": "BUSY",
+      "reason": "DS036 exact relative-cylinder contract acknowledged in Git 5e144e37; existing author working in isolated scope, no additional worker.",
       "model": "deepseek-flash",
       "reasoning": "max",
       "transport": "existing_dsh_bounded_worker",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T03:31:05.653556+00:00"
+      "checked_at": "2026-10-19T03:35:39.891745+00:00"
     }
   },
   "events": [
@@ -1580671,6 +1580671,14 @@
       "next_task": "DS-036",
       "formal_acceptance_changed": false,
       "new_model_workers": 0
+    },
+    {
+      "at": "2026-10-19T03:35:40.372812+00:00",
+      "kind": "deepseek_monitor_ds036_ack",
+      "task": "DS-036",
+      "packet_commit": "64185db4c1ffd2a39734aa0417bb4f227206b467",
+      "ack_commit": "5e144e3752d7acbedbcb5c6ae849c9722515a289",
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1581576,7 +1581584,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T03:31:06.197136+00:00",
+  "updated_at": "2026-10-19T03:35:40.372834+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1585926,8 +1585934,8 @@
     "DS-036-DESKTOP": {
       "id": "DS-036",
       "owner": "deepseek",
-      "state": "READY",
-      "status": "READY_NOT_ACKNOWLEDGED",
+      "state": "IN_PROGRESS",
+      "status": "IN_PROGRESS",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
       "branch": "agent/deepseek",
       "allowed_paths": [
@@ -1585941,11 +1585949,14 @@
       ],
       "spec_approved": true,
       "proof_accepted": false,
-      "author_ack_received": false,
-      "delivery_observed": false,
+      "author_ack_received": true,
+      "delivery_observed": true,
       "next_step": "Construct exact whole relative cylinder lift from anodyne pushout-product and Fibration; do not assume cylinder filler.",
       "reason": "Original boundary strictification consumer, distinct from completed edge/square lemmas.",
-      "updated_at": "2026-10-19T03:31:05.653556+00:00"
+      "updated_at": "2026-10-19T03:35:39.891745+00:00",
+      "ack_commit": "5e144e3752d7acbedbcb5c6ae849c9722515a289",
+      "last_observed_commit": "5e144e3752d7acbedbcb5c6ae849c9722515a289",
+      "delivery_transport": "Committed Git packet pointer delivered to existing authorized DeepSeek native session; formal ACK in Git"
     }
   },
   "recovery": {
