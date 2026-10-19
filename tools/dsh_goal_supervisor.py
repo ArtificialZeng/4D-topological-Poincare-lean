@@ -214,6 +214,13 @@ class Supervisor:
         return self.previous_elapsed + max(0.0, self.clock() - self.started)
 
     def write(self, status, **detail):
+        # A new observation must not carry stale live PIDs/reservations or
+        # errors from a previous state. Retain only cumulative run metadata.
+        durable = {'goal', 'slot', 'started_calls', 'successful_calls',
+                   'elapsed_seconds', 'attempts', 'proof_accepted', 'last_task'}
+        for key in list(self.record):
+            if key not in durable:
+                self.record.pop(key)
         self.record.update(status=status, supervisor_pid=os.getpid(), updated_at=now(),
                            elapsed_seconds=self.elapsed(), **detail)
         atomic(self.path, self.record)

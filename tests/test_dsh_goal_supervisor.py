@@ -83,6 +83,16 @@ class SupervisorTests(unittest.TestCase):
         self.calls = []
         self.live = []
 
+    def test_new_observation_does_not_retain_stale_live_processes(self):
+        supervisor = self.supervisor()
+        supervisor.write('WAITING_ACTIVE', live_processes=[{'pid': 999}], reservations=['old'])
+        supervisor.write('PAUSED', reason='actual finished process; root repair required')
+        saved = json.loads(supervisor.path.read_text())
+        self.assertNotIn('live_processes', saved)
+        self.assertNotIn('reservations', saved)
+        self.assertEqual(saved['started_calls'], 0)
+        self.assertEqual(saved['status'], 'PAUSED')
+
     def success_queue(self, engine, slot, max_tasks, runner):
         self.assertEqual(max_tasks, 1)
         self.assertEqual(slot, 'deepseek-4')
