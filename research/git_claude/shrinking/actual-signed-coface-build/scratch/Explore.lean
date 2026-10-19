@@ -1,0 +1,23 @@
+import ActualCofaceNonvacuity
+import Poincare4D.Freedman.Casson.FiniteCancellation.GeneratorCompressionSphere
+open Poincare4D
+open Poincare4D.CassonDesignRealization
+#check @ArbitraryTree.capCoordinates
+#check @CassonMarkedFamily.Arbitrary.traceRescale
+#check @CassonMarkedFamily.Arbitrary.baseRescale
+#check @CassonMarkedFamily.Arbitrary.baseRescale_boundary
+#check @ArbitraryFinite.zeroParentCoordinates_outer
+#check @ArbitraryFinite.zeroParentCoordinates
+#check @FiniteCorrectedOuterMark.correctedMark
+#check @ArbitraryFinite.finitePair
+#check @CoreFramedTubeBridge.childrenInclusion
+#check @FiniteKinkPorts.OuterTorus
+#check @StandardKirbyReference.realCoordinates
+#check @DifferentialGeometry.Topology.mem_interior_range_of_eq_of_mem_interior_range_of_isInteriorPoint
+#check @FiniteKinkMarkedAttachment.Children
+#check @FiniteKinkMarkedAttachment.Trace
+#check @DifferentialGeometry.Topology.isQuotientMap_adjunctionMk
+example : (FiniteKinkPorts.outerRadius 0) = FiniteKinkPorts.outerRadius 0 := rfl
+#print FiniteKinkPorts.OuterTorus
+#print GlobalSelfPlumbing.Plane
+#check @GlobalSelfPlumbing.normalRadius
