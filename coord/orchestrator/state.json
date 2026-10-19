@@ -1582182,6 +1582182,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-19",
       "daily_calls": 11
+    },
+    {
+      "at": "2026-10-19T21:41:03.101355+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-1ad4d10b105b4c5b9f020f59f5347079",
+      "reason": "Author compiled a7ff1288c9546bbbb719f6c87daf26d9099fea2a"
+    },
+    {
+      "at": "2026-10-19T21:41:03.101363+00:00",
+      "kind": "author_compiled",
+      "task": "DS-087-PROTECTED-REGULAR-END-REPAIR",
+      "candidate_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+      "record_sha256": "c9156e856b511a446c67a4f96efa901abbf1871c8cae0ab2c05b26e31e23389c"
     }
   ],
   "milestones": [
@@ -1583103,7 +1583116,7 @@
       "deepseek": 11
     }
   },
-  "updated_at": "2026-10-19T21:40:01.356115+00:00",
+  "updated_at": "2026-10-19T21:41:03.101392+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1592460,7 +1592473,7 @@
     "DS-087-PROTECTED-REGULAR-END-REPAIR": {
       "id": "DS-087-PROTECTED-REGULAR-END-REPAIR",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_DIAGNOSTIC_GUIDANCE",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1592494,19 +1592507,120 @@
       "draft_is_proved": false,
       "failed_attempts_predecessor": 1,
       "proof_accepted": false,
-      "updated_at": "2026-10-19T21:39:59.614663+00:00",
-      "next_step": "Development pull claim development-pull-1ad4d10b105b4c5b9f020f59f5347079",
+      "updated_at": "2026-10-19T21:41:03.101360+00:00",
+      "next_step": "CP1-CP3 actual compiled: both original end ambient and literal end-sublevel maps from one internally selected protected transport, with all forward/inverse/fixed point formulas",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-1ad4d10b105b4c5b9f020f59f5347079",
           "at": "2026-10-19T21:39:59.614664+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+          "at": "2026-10-19T21:41:03.101349+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-19T21:41:03.101362+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-087-PROTECTED-REGULAR-END-REPAIR": {
+          "a7ff1288c9546bbbb719f6c87daf26d9099fea2a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-087-PROTECTED-REGULAR-END-REPAIR",
+            "candidate_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+            "base_sha": "4211f5a3787f71c2fb4c3122783670bf7a807ee9",
+            "sources": {
+              "research/git_deepseek/DS-086-protected-regular-end-transport/Audit.lean": "a6746b6bcfa0fa8cdbc692604e771e2be8ff6084c53d4b9ed060e97204714f7e",
+              "research/git_deepseek/DS-086-protected-regular-end-transport/ProtectedRegularEndTransport.lean": "56b510adac8e61e6f2f9da9a141e0b9ef22f4ab7270d71a4b861c6366eef76d7"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/ProtectedRegularEndTransport.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/objects/ProtectedRegularEndTransport.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport",
+              "exit_code": 0,
+              "source_sha256": "56b510adac8e61e6f2f9da9a141e0b9ef22f4ab7270d71a4b861c6366eef76d7",
+              "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.json",
+              "finished_at": "2026-10-19T21:40:32.522243+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "warning_count": 0,
+              "inherited_commits": [
+                "b004164606fdcbe00408339d129d2bac5c8da6fb",
+                "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+              ]
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+                "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+              }
+            ],
+            "record_sha256": "c9156e856b511a446c67a4f96efa901abbf1871c8cae0ab2c05b26e31e23389c",
+            "recorded_at": "2026-10-19T21:41:03.101329+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-087-PROTECTED-REGULAR-END-REPAIR": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a"
+      },
+      "candidate_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+      "base_sha": "4211f5a3787f71c2fb4c3122783670bf7a807ee9",
+      "host_commit": {
+        "candidate_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+        "base_sha": "4211f5a3787f71c2fb4c3122783670bf7a807ee9",
+        "sources": {
+          "research/git_deepseek/DS-086-protected-regular-end-transport/Audit.lean": "a6746b6bcfa0fa8cdbc692604e771e2be8ff6084c53d4b9ed060e97204714f7e",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/ProtectedRegularEndTransport.lean": "56b510adac8e61e6f2f9da9a141e0b9ef22f4ab7270d71a4b861c6366eef76d7"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/ProtectedRegularEndTransport.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/objects/ProtectedRegularEndTransport.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport",
+          "exit_code": 0,
+          "source_sha256": "56b510adac8e61e6f2f9da9a141e0b9ef22f4ab7270d71a4b861c6366eef76d7",
+          "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.json",
+          "finished_at": "2026-10-19T21:40:32.522243+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.txt",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "warning_count": 0,
+          "inherited_commits": [
+            "b004164606fdcbe00408339d129d2bac5c8da6fb",
+            "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+          ]
+        },
+        "next_step": "CP1-CP3 actual compiled: both original end ambient and literal end-sublevel maps from one internally selected protected transport, with all forward/inverse/fixed point formulas",
+        "manifest_sha256": "564da27d83300e8a4fbd18567336a9547cd738f4247c1c0e824542997c5da70d",
+        "committed_files": [
+          "research/git_deepseek/DS-086-protected-regular-end-transport/Audit.lean",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/ProtectedRegularEndTransport.lean",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/REPORT.md",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/build/Audit-004.json",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/build/Audit-004.txt",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.json",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/build/ProtectedRegularEndTransport-008.txt",
+          "research/git_deepseek/DS-086-protected-regular-end-transport/make_audit.py"
+        ]
+      }
     },
     "development-pull-1ad4d10b105b4c5b9f020f59f5347079": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-087-PROTECTED-REGULAR-END-REPAIR"
@@ -1592527,7 +1592641,8 @@
         }
       ],
       "claimed_at": "2026-10-19T21:39:59.614655+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+      "released_at": "2026-10-19T21:41:03.101343+00:00"
     }
   },
   "recovery": {
@@ -1592663,6 +1592778,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "ed79ad7c069bf6846e1e3315da759eee7e96b2e45d4f135148f6955d5c1e1375",
       "updated_at": "2026-10-19T21:15:12.119894+00:00"
+    },
+    "DS087-complete-existing-protected-original-end-consumer": {
+      "task_id": "DS-087-PROTECTED-REGULAR-END-REPAIR",
+      "candidate_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "c9156e856b511a446c67a4f96efa901abbf1871c8cae0ab2c05b26e31e23389c",
+      "updated_at": "2026-10-19T21:41:03.101339+00:00"
     }
   },
   "dispatch_context_policy": {
