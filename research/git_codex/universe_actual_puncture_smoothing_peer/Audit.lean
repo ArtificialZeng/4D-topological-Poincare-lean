@@ -1,0 +1,8 @@
+import UniverseActualPunctureSmoothing
+import ActualProductEndpointUniverse
+
+set_option pp.universes true
+#check @Poincare4D.ActualPunctureSmoothing.exists_actual_puncture_smoothing
+#check @Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product
+#print axioms Poincare4D.ActualPunctureSmoothing.exists_actual_puncture_smoothing
+#print axioms Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product
