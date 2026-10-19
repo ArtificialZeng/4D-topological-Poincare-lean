@@ -17,3 +17,9 @@ NativeEndBoundary additionally proves bottom_native_boundary_regular / top_nativ
 Source credit: end_local_rounding_family@14a2801c supplies the actual profiles, derivative estimates and original boxFamily. The midpoint vertical-curve technique is adapted from the existing private ProperVerticalMorse proof to non-affine actually computed derivatives. No duplicate credit is claimed for profile geometry. The old full-lower pointwise-fixing condition is not introduced.
 
 Next same-scope increment: joint parameter smoothness and explicit common open regions containing full boxes, for actual finite patching and the corrected same-cut/deep-fixed consumer. These have not been claimed in this initial commit. Numerical choices remain assigned elsewhere.
+
+## Joint/open-neighborhood increment
+
+Proof `5bd9d4f636f0e1ad2ec81a63daf167e3b30a2e29` adds NativeJointEndFamilies and NativeEndNeighborhoods. Both compile on official 4.35.0 with zero warnings; sixteen new own declarations pass the standard-three-axiom audit, with no producer rebuild. Exact records: neighborhood-verification.json.
+
+The same original full boxes lie in the explicit bottomNeighborhood/topNeighborhood; joint smoothness and native regularity hold on those open regions. The initial README's joint-neighborhood pending item is closed by this increment. The remaining global-patching warning is recorded in NEIGHBORHOODS.md: box value does not alone imply equality throughout this larger open set. Root's assigned finite-patch route instead places compact correction support in the relative interior of the original closed box, using DS071's strict radius/time bounds, then uses original box values only there. No extra cutoff is introduced by this adapter.
