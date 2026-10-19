@@ -4,6 +4,8 @@ Owner: Codex proof-engineering subagent (not external Claude), `agent/codex`.
 Exclusive scope: `research/git_codex/native_end_horizontal_seed/`.
 Consumer: the actual original-W moving-level spatial-field partition.
 
+Proof and actual verification commit: `0c97199f4d46fa3425a627d3062e8e1c1f3b43ec`.
+
 ## Actual endpoint producer statements
 
 `Poincare4D.NativeEndHorizontalSeed.exists_bottom_joint_horizontal_seed`
