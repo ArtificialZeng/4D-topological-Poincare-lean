@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T07:10:00.046362+00:00
+Updated: 2026-10-19T07:18:22.098610+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | AVAILABLE | 2026-10-19 current account ordinaryUsageAllowed=true (12% weekly used); root plus three collaboration workers started. Historical child quota failure retained; no credit reset, account or paid API change. |
-| claude | BUSY | Existing Desktop Opus5.5 highest continuing original threading disk family; task pointer visibly read; no duplicate CLI. Root patch was approved by human. |
-| deepseek | BUSY | DS039 new isolated CLI running; first tool actually compiled exact template. Old Desktop Goal256 preserved; no duplicate write. |
+| codex | BUSY | Root integration; actual_boundary_rlp relative handle continuation; boundary_consumer_packet assembled semantic review; claude_next_geometry DS041 contract/environment preparation. No redundant proof author. |
+| claude | BUSY | Existing Desktop Opus5.5 highest actively writing and compiling ambient disk flatness; no duplicate CLI. Packet40dd7cdc queued, read acknowledgement pending. |
+| deepseek | BUSY | DS040 complete6fb1aca2. Current existing Desktop goal active, no blocked256 label. Queued explicit direction to stop no-change status commits/old recompiles and pick DS041 compact null-family consumer when committed. No CLI running. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -226,9 +226,11 @@ External reservation CL-003-DESIGNPERDISK: HANDED_OFF — Author continued named
 External reservation CL-003-THREADDISKS: HANDED_OFF — 
 External reservation DS-039-FRESH-CLI: HANDED_OFF_UNPROVED — Only initial author compile; fourth proof unchanged after40steps of API exploration. Exact obligation transferred to Codex isolatedscope and nowclosed.
 External reservation CX-STRICT-DISK-POINT-RLP: HANDED_OFF — 
-External reservation DS-040-DESKTOP: GUIDED_CONTINUATION — 
+External reservation DS-040-DESKTOP: HANDED_OFF — 
 External reservation CL-003-THREADDISK-NULL: HANDED_OFF — Observed active author additions threadDisk_null and threadDisk_image_null; successor prementioned. Generic DS040 separate.
-External reservation CL-003-THREADFLATNESS: READY_NOT_ACKNOWLEDGED — 
+External reservation CL-003-THREADFLATNESS: IN_PROGRESS — 
+External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF — 
+External reservation CX-RELATIVE-HANDLE-COMPARISON: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
