@@ -1,0 +1,87 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:839:26: error: Application type mismatch: The argument
+  hw
+has type
+  r ≤ r
+but is expected to have type
+  ?m.184 < ?m.184
+in the application
+  lt_irrefl ?m.184 hw
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:842:24: error: Application type mismatch: The argument
+  lt_of_le_of_ne hw₀ hne
+has type
+  ‖↑w₀‖ < r
+but is expected to have type
+  ‖↑w₀‖ ≤ r
+in the application
+  htube t₀ w₀ (lt_of_le_of_ne hw₀ hne)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:866:29: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hw
+of type `Real.le✝ ‖↑w‖ r`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:881:29: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hw
+of type `Real.le✝ ‖↑w‖ r`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB2.lean:894:2: error: Type mismatch
+  lower_mem_filledBoundary_iff s (FiniteSingleCancellation.tubeRadius_pos (sgn s))
+    (FiniteSingleCancellation.tubeRadius_le (sgn s)) x
+has type
+  lowerPoint s ⋯ x ∈ filledBoundary s ⋯ ⋯ ↔
+    ‖↑x‖ = 1 ∧
+      (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+          ↑x = ↑((CutParentBall.ballCocore s b) p) → p ∈ CocoreBall.boundarySet) ∧
+        ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk s)),
+          ‖↑w‖ ≤ FiniteSingleCancellation.tubeRadius (sgn s) → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint s t w
+but is expected to have type
+  lowerPoint s ⋯ x ∈ actualBoundary s ↔
+    ‖↑x‖ = 1 ∧
+      (∀ (b : Bool) (p : ActualParentKirbyBridge.Cocore),
+          ↑x = ↑((CutParentBall.ballCocore s b) p) → p ∈ CocoreBall.boundarySet) ∧
+        ∀ (t : ↑I) (w : ↑(CutGeneratorLift.NormalDisk s)),
+          ‖↑w‖ < FiniteSingleCancellation.tubeRadius (sgn s) → ↑x ≠ ActualCutGeneratorBallTube.explicitTubePoint s t w
+'Poincare4D.ActualFilledCutBallBoundary.homeomorph_mem_bidiskBoundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.cell_mem_filledBoundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.finitePair_mem_boundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.framedFaceStatement_of_filledBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.exists_filledBoundary_of_framedFaceStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.childPoint_mem_boundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_mem_iff_of_off' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_ballTube_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_ballCocore_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lower_mem_filledBoundary_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lower_mem_actualBoundary_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.cell_mem_actualBoundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.cell_corner_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.cell_center_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_center_not_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.lowerPoint_foot_end_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
