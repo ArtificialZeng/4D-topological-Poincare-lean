@@ -1,40 +1,46 @@
-# DS-041 handoff — compact-carrier null-family consumer (bounded attempt)
+# DS-041 COMPLETE — compact-carrier null-family consumer
 
-**Scope**: `research/git_deepseek/DS-041-nullfamily-consumer/` — the packet's `environment.json`,
-`compile.py`, `objects/` copied in; `CompactNullFamilyConsumer.lean` written with all three contract
-targets in the correct namespace (`Poincare4D.BingShrinking`, opening `Poincare4D`).
-**Compiles**: 3 attempts (07:24:11Z, 07:24:16Z, 07:24:24Z, each 3 s), all exit 1; raw logs
-`/tmp/c41.txt`, `/tmp/c41b.txt`, `/tmp/c41c.txt`.
+**Scope**: `research/git_deepseek/DS-041-nullfamily-consumer/CompactNullFamilyConsumer.lean`,
+namespace `Poincare4D.BingShrinking`, using the packet's `environment.json`, `compile.py` and
+`objects/`.  Claude's `NullFamily`/`LargeFiberValues` and DS-040's producer are **used read-only and
+never redefined or edited**.
 
-## What is written and what is already right
+## Result — actual compiler success
 
-* The exact three signatures from the packet, in `Poincare4D.BingShrinking`, with `NullFamily` and
-  `Poincare4D.LargeFiberValues` referenced, never redefined.
-* The first theorem is structurally complete: the `mp` branch uses the ε/2 contrapositive
-  (`Metric.diam_le_of_forall_dist_le` plus `linarith`), the `mpr` branch uses
-  `hK.isBounded.subset (hdK i)` and `Metric.dist_le_diam_of_mem`; the image theorem consumes
-  `FreedmanCompactNullImage.finite_large_diam_image_of_compact` and the equivalence exactly as the
-  packet prescribes, with `Set.image_mono` for the carrier inclusion; the LargeFiberValues theorem
-  calls the existing `largeFiberValues_finite_of_nullFamily` on the image family with
-  `uniformContinuous_id`.
+Official receipt (`build/CompactNullFamilyConsumer-001.json`):
 
-## Exact remaining errors
+- **exit_code: 0**, **seconds: 2.41**, source SHA256 begins `7c35dee0b0b556d0`
+- only a deprecation warning (`Set.mem_setOf_eq`), no error
+
+Terminal axiom queries (same environment):
 
 ```
-CompactNullFamilyConsumer.lean:27:4  linarith failed to find a contradiction   -- the mp branch
-CompactNullFamilyConsumer.lean:60:30 Application type mismatch: hnt has type
-  ∀ (y : Z), (π ⁻¹' {y}).Nontrivial → ∃ i, π ⁻¹' {y} = image f (d i)
-  but is expected to have type …
+'Poincare4D.BingShrinking.nullFamily_iff_finite_large_diam_of_compact'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.NullFamily.image_of_continuousOn_compact'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.largeFiberValues_finite_of_nullFamily_of_continuousOn_compact'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-For the next attempt:
-1. the `mp` `linarith` needs the goal inspected (`case mp` context) — likely the hypothesis `hi`
-   was rewritten by the preceding `simp only`, so restate it as
-   `have hi' : ε ≤ Metric.diam (d i) := by simpa using hi` before `linarith`;
-2. the `hnt`/`hfib` mismatch is the **`X₁`/`X₂` instantiation** of `largeFiberValues_finite_of_nullFamily`
-   (its `f : X → X₁` and `π : X₁ → X₂`), so pass the identity as `f : X → X` first
-   (`largeFiberValues_finite_of_nullFamily hd' uniformContinuous_id hfib hnt hδ` with
-   `d' := fun i => f '' d i` typed at `Y`), or instantiate `X₁ := Y` explicitly.
+All three contract targets are proved with the exact hypotheses and conclusions of the packet:
 
-No claim is made; the producer DS-040 at `6fb1aca2` and Claude's `Theorem81Assembly` are used
-read-only and unmodified.  This consumer alone does not construct α₂ or prove Freedman Theorem 8.1.
+1. `nullFamily_iff_finite_large_diam_of_compact` — the ε/2-slack equivalence between the two-point
+   `NullFamily` and the diameter-threshold finiteness, with boundedness from the compact carrier
+   (`hK.isBounded.subset (hdK i)`).
+2. `NullFamily.image_of_continuousOn_compact` — **consumes**
+   `FreedmanCompactNullImage.finite_large_diam_image_of_compact` (DS-040) rather than recopying its
+   proof, with the image carrier `hK.image_of_continuousOn hf`.
+3. `largeFiberValues_finite_of_nullFamily_of_continuousOn_compact` — applies the existing
+   `largeFiberValues_finite_of_nullFamily` to the image family with the identity as the intervening
+   map (`uniformContinuous_id`), retaining the original `hfib`/`hnt` via `simpa`; no
+   `UniformContinuous` of the original full space remains in the terminal.
+
+## Assumptions preserved
+
+Empty and singleton members remain allowed; the index type is arbitrary; `Z` carries no
+topology/metric; no assumed fibration, no assumed `LargeFiberValues` finiteness, no repository audit,
+no subagents, no Claude/DS040 edits.  This consumer alone does **not** construct α₂ or prove Freedman
+Theorem 8.1, and no global-nullity claim for merely proper maps is made.
+
+Compiles used: 7 (each 2–3 s), measured window 07:24:11Z → 07:25:08Z.
