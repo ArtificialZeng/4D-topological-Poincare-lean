@@ -200,3 +200,10 @@
 
 - Commit `f4ed17e7`; 289 lines, sha256 prefix `e74d22e952c3d9f0`: `threadDisk_diam_le`, `threadDisk_null`,
   `threadDisk_image_null`. Author compile and independent audit exit 0, zero warnings, standard three axioms.
+
+## 2026-10-19 UTC — ChartPlaneFlat.lean and DesignThreadFlat.lean (CL-003-THREADFLATNESS)
+
+- Commit `2667e693`, record `research/git_claude/shrinking/design-thread-flatness-build/`: `isFlatTwoCell_chartPlane`
+  (380 lines, sha256 prefix `29ad187de1d4d6c4`), `threadDisk_flat`, `nearHomeomorphismRel_threadDisk`,
+  `threadDisk_image_flat` (58 lines, `ca4446e6b63e7a5a`). Author compiles and independent audit exit 0, zero warnings,
+  standard three axioms.
