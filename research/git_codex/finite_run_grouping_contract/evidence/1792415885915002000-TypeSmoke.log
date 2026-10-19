@@ -1,0 +1,16 @@
+EnumerationCheckpoint : Prop
+PrefixPlacementCheckpoint : Prop
+LashofFiniteAnnularStageIteration.FiniteRun.emptyHistory {M : Type} [TopologicalSpace M]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace Euclidean4 M]
+  {φ : FormalRepresentative (↑(Parameter { len := 0 })) M Euclidean4 univ} {K : CompactExhaustion M} {n : ℕ}
+  (state : RecurrenceState φ) : FiniteRun K n state [] state
+LashofFiniteAnnularStageIteration.FiniteRun.extendHistory {M : Type} [TopologicalSpace M]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace Euclidean4 M]
+  {φ : FormalRepresentative (↑(Parameter { len := 0 })) M Euclidean4 univ} {K : CompactExhaustion M} {n : ℕ}
+  {s t : RecurrenceState φ} {p : AnnularPiece K n} {ps : List (AnnularPiece K n)} (batch : BatchStep K n s p) :
+  FiniteRun K n batch.result ps t → FiniteRun K n s (p :: ps) t
+LashofFiniteAnnularStageIteration.BatchStep.result {M : Type} [TopologicalSpace M] [TopologicalSpace.MetrizableSpace M]
+  [ChartedSpace Euclidean4 M] {φ : FormalRepresentative (↑(Parameter { len := 0 })) M Euclidean4 univ}
+  {K : CompactExhaustion M} {n : ℕ} {s : RecurrenceState φ} {p : AnnularPiece K n} (b : BatchStep K n s p) :
+  RecurrenceState φ
+DS060GroupedAnnularHolesContract.GroupedOriginalBatches (M : Type) [TopologicalSpace M] (k : ℕ → ℕ) : Type
