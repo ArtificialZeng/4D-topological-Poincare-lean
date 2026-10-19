@@ -217,3 +217,12 @@
   `nearHomeomorphismRel_threadDisk_on_compact`, `exists_compact_thread_flat_images`.
 - All compiles and audits exit 0, zero warnings, standard three axioms. Record:
   `research/git_claude/shrinking/design-compact-step2-build/`.
+
+## 2026-10-19 UTC — NullDecomposition.lean and DesignSecondQuotient.lean (Step 2 second quotient, author work)
+
+- `NullDecomposition.lean` (212 lines, sha256 prefix `87afe35e2b72719c`; `37c5fc6a`, `e887b7fa`): `isClosed_nullRel`,
+  `isClosedMap_mk_nullSetoid`, `t2Space_quotient_nullSetoid`, `secondCountable_quotient_nullSetoid`,
+  `exists_nullQuotient`.
+- `DesignSecondQuotient.lean` (138 lines, `3d50ed5ff88a2b0e`; `180777e3`): `exists_step2_model`.
+- Compiles and audit exit 0, zero warnings, standard three axioms. Record:
+  `research/git_claude/shrinking/design-second-quotient-build/`.
