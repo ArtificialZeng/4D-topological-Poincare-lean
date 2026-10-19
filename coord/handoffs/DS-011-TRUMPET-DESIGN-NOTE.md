@@ -147,3 +147,19 @@ non-negative scalars, and the strict contraction `norm3 (u / (1 + norm3 u)) < 1`
 inverse inside the ball.  Remaining for the trumpet proper: the two round trips
 (`radial3 (radial3Inv u) = u`, `radial3Inv (radial3 w) = w` on `norm3 w < 1`), continuity of `axial`,
 `radial3` and `radial3Inv`, and assembling the `Umodel r ≃ₜ Model` homeomorphism from them.
+
+## Round 27: the radial round trips compile
+
+`TrumpetCore.lean` now also proves, and the file still compiles (exit 0, olean 220952 B):
+
+```lean
+theorem smul3_smul3 (a b : ℝ) (v : E3) : smul3 a (smul3 b v) = smul3 (a * b) v
+theorem norm3_radial3 {w : E3} (h : norm3 w < 1) :
+    norm3 (radial3 w) = norm3 w / (1 - norm3 w)
+theorem radial3_radial3Inv (u : E3) : radial3 (radial3Inv u) = u
+theorem radial3Inv_radial3 {w : E3} (h : norm3 w < 1) : radial3Inv (radial3 w) = w
+```
+
+So the radial ball-to-space map is a genuine two-sided inverse pair on the open unit ball of
+`norm3`.  Remaining for the trumpet proper: continuity of `axial`, of `radial3` and `radial3Inv`, the
+axial round trips (`Real.log`/`Real.exp`), and the assembly of `Umodel r ≃ₜ Model`.

@@ -46,3 +46,58 @@ theorem norm3_inv_lt_one (u : E3) : norm3 (radial3Inv u) < 1 := by
         linarith
 
 end DSTubeModel
+
+namespace DSTubeModel
+
+theorem smul3_smul3 (a b : ℝ) (v : E3) : smul3 a (smul3 b v) = smul3 (a * b) v := by
+  unfold smul3
+  ext <;> ring
+
+theorem norm3_radial3 {w : E3} (h : norm3 w < 1) :
+    norm3 (radial3 w) = norm3 w / (1 - norm3 w) := by
+  have h0 := norm3_nonneg w
+  have h1 : 0 < 1 - norm3 w := by linarith
+  calc norm3 (radial3 w) = (1 / (1 - norm3 w)) * norm3 w :=
+        norm3_smul3 _ (by positivity) w
+    _ = norm3 w / (1 - norm3 w) := by ring
+
+theorem radial3_radial3Inv (u : E3) : radial3 (radial3Inv u) = u := by
+  have h0 := norm3_nonneg u
+  have h1 : 0 < 1 + norm3 u := by linarith
+  have hn : norm3 (radial3Inv u) < 1 := norm3_inv_lt_one u
+  have hval : norm3 (radial3Inv u) = norm3 u / (1 + norm3 u) := by
+    calc norm3 (radial3Inv u) = (1 / (1 + norm3 u)) * norm3 u :=
+          norm3_smul3 _ (by positivity) u
+      _ = norm3 u / (1 + norm3 u) := by ring
+  have hden : 1 - norm3 (radial3Inv u) = 1 / (1 + norm3 u) := by
+    rw [hval]
+    field_simp
+    ring
+  unfold radial3
+  rw [hden]
+  rw [show (1 / (1 / (1 + norm3 u))) = 1 + norm3 u from by field_simp]
+  unfold radial3Inv
+  rw [smul3_smul3]
+  rw [show (1 + norm3 u) * (1 / (1 + norm3 u)) = 1 from by field_simp]
+  rw [smul3]
+  ext <;> simp
+
+theorem radial3Inv_radial3 {w : E3} (h : norm3 w < 1) :
+    radial3Inv (radial3 w) = w := by
+  have h0 := norm3_nonneg w
+  have h1 : 0 < 1 - norm3 w := by linarith
+  have hval : norm3 (radial3 w) = norm3 w / (1 - norm3 w) := norm3_radial3 h
+  have hden : 1 + norm3 (radial3 w) = 1 / (1 - norm3 w) := by
+    rw [hval]
+    field_simp
+    ring
+  unfold radial3Inv
+  rw [hden]
+  rw [show (1 / (1 / (1 - norm3 w))) = 1 - norm3 w from by field_simp]
+  unfold radial3
+  rw [smul3_smul3]
+  rw [show (1 - norm3 w) * (1 / (1 - norm3 w)) = 1 from by field_simp]
+  rw [smul3]
+  ext <;> simp
+
+end DSTubeModel
