@@ -184,3 +184,14 @@ Integration unchanged at `eb1b360b`; no new dispatch; working tree clean.  No st
 round 23 (all dispatched contracts complete and verified; DS-011 blocked on the Mathlib build with
 its definitions preserved).
 
+
+## Round 34: DS-041 complete
+
+`coord/handoffs/DS-041-NULLFAMILY-CONSUMER-HANDOFF.md` records the finished consumer: all three
+contract targets proved in `Poincare4D.BingShrinking`, official receipt exit 0 in 2.41 s, all three
+terminals on the standard three axioms.  Integration unchanged at `a15fd588`; no new dispatch; tree
+clean.  The delivery index table gains this row:
+
+| id | deliverable | proof commit | evidence | replay |
+|---|---|---|---|---|
+| DS-041 | `DS-041-nullfamily-consumer/CompactNullFamilyConsumer.lean` | `d1b83cb1` | `build/CompactNullFamilyConsumer-001.json` (exit 0, 2.41 s, std3) | not replayed yet |
