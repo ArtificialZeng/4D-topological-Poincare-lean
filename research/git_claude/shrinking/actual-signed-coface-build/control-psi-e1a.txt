@@ -1,0 +1,25 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlE1.lean:16:84: error: unsolved goals
+case e_a.e_6
+s rN : Bool
+v : ℝ
+hv : |v| < 1 / 2
+z : ↑(closedBall 0 2)
+hg : (parameterGauge true rN (↑v, z)).1 = ↑(2 * Real.pi - v)
+h1 : -(1 / 2) < v
+h2 : v < 1 / 2
+⊢ -3 / 4 + Real.pi + v * 4 = -3 / 4 + Real.pi - v * 4
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlE1.lean:37:2: error: linarith failed to find a contradiction
+s : Bool
+v : ℝ
+hv : |v| ≤ 1 / 4
+hr : 0 ≤ FiniteSingleCancellation.tubeRadius (sgn s)
+hs : 0 ≤ Real.sin v * v
+a✝ : rad s * Real.sin v * (Real.pi - 3 / 4 - 4 * v - (Real.pi - 3 / 4)) < 0
+⊢ False
+failed
