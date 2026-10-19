@@ -12,14 +12,14 @@ namespace DS036
 
 universe u
 
-open SSet.modelCategoryQuillen
+open scoped SSet.modelCategoryQuillen
 
 variable {X Y Z : SSet.{u}}
 
 /-- Exact relative cylinder lifting against the actual fibration. -/
 theorem exists_relative_cylinder_lift
     (A : X.Subcomplex) (p : Y ⟶ Z) [Fibration p]
-    (f : A ⟶ Y) (u : X ⟶ Y) (g : X ⟶ Z) (hu : u ≫ p = g)
+    (f : (A : SSet.{u}) ⟶ Y) (u : X ⟶ Y) (g : X ⟶ Z) (hu : u ≫ p = g)
     (H : SSet.Homotopy f (A.ι ≫ u))
     (hH : H.h ≫ p = SemiCartesianMonoidalCategory.fst (A : SSet.{u}) Δ[1] ≫ A.ι ≫ g) :
     ∃ v : X ⟶ Y, A.ι ≫ v = f ∧ v ≫ p = g ∧
