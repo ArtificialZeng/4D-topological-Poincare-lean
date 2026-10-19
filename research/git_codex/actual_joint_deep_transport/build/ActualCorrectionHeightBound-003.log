@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_deep_transport/ActualCorrectionHeightBound.lean:77:4: error: linarith failed to find a contradiction
+case inl
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+N : Set ↑(CappedCylinder ↑U)
+u v c η : ℝ
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c η
+x : ↑(CappedCylinder ↑U)
+p : InteriorAt c
+h :
+  morseRoundedFunction ⋯ (g ↑↑p) (A.qI p).ε (A.qI p).r (A.b / 20) (A.qI p).R₀ (A.qI p).R₁ (A.DI p) x ≤
+    g x + (A.qI p).ε + A.b / 20 / 2
+a✝ :
+  A.b / 40 <
+    morseRoundedFunction ⋯ (g ↑↑p) (A.qI p).ε (A.qI p).r (A.qI p).δ (A.qI p).R₀ (A.qI p).R₁ (A.DI p) x - g x -
+      (A.qI p).ε
+⊢ False
+failed

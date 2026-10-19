@@ -1,0 +1,87 @@
+AUDIT	ActualJointHeightBound	Poincare4D.ActualJointDeepTransport.attached_le_baseline_add_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointHeightBound	_private.ActualJointHeightBound.0.Poincare4D.ActualJointDeepTransport.blend_le_baseline_add_error	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.normalizedFamily_le_baseline	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointHeightBound	Poincare4D.ActualJointDeepTransport.endRounded_le_baseline_add_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointHeightBound	Poincare4D.ActualJointDeepTransport.boxFamily_zero_le_baseline_add_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.jointFunction_zero_le_baseline	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointHeightBound	Poincare4D.ActualJointDeepTransport.modelRounded_le_baseline_add_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.bottomCorrection_zero_le_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeepSuspension	Poincare4D.ActualJointDeepTransport.exists_actual_deep_suspension	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.morseRounded_le_baseline_add_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RelativeGeneralSuspension	Poincare4D.ActualJointDeepTransport.exists_general_comparison_suspension_in_open	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.topCorrection_zero_le_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCorrectionHeightBound	Poincare4D.ActualJointDeepTransport.correction_zero_le_error	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeepSuspension	Poincare4D.ActualJointDeepTransport.normalized_strip_above_deep	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeepUpperTransport	Poincare4D.ActualJointDeepTransport.exists_actual_joint_upper_transport_fixing_deep	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	15
+@Poincare4D.ActualJointDeepTransport.normalizedFamily_le_baseline : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {u v c η : ℝ}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} [T2Space P]
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  ∀ s ∈ Set.Icc 0 1, Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, s) ≤ g x - c + 11 * A.b / 40
+@Poincare4D.ActualJointDeepTransport.exists_actual_joint_upper_transport_fixing_deep : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+      ∀ (η : ℝ),
+        0 < η →
+          ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+            (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+              (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                  ∃ ρ,
+                    0 < ρ ∧
+                      ρ ≤ η ∧
+                        ∃ A S E,
+                          E = S.endpointHomeomorph ∧
+                            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                g x ≤ c - A.b → E x = x ∧ E.symm x = x) ∧
+                              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                  g (E x) ≤ c + A.b / 4 ↔
+                                    Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 0) ≤ 0) ∧
+                                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                    (E x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                        x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                      (E x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                        x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                      (E.symm x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                          x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                        (E.symm x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                          x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                                    ∃ e,
+                                      (∀
+                                          (x :
+                                            ↑{x |
+                                                Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 0) ≤
+                                                  0}),
+                                          ↑(e x) = E ↑x) ∧
+                                        (∀ (y : ↑{x | g x ≤ c + A.b / 4}), ↑(e.symm y) = E.symm ↑y) ∧
+                                          (∀
+                                              (x :
+                                                ↑{x |
+                                                    Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A
+                                                        (x, 0) ≤
+                                                      0}),
+                                              (↑(e x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                                  ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                                (↑(e x) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                                  ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                                            ∀ (y : ↑{x | g x ≤ c + A.b / 4}),
+                                              (↑(e.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                                  ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                                (↑(e.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                                  ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.ActualJointDeepTransport.jointFunction_zero_le_baseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualJointDeepTransport.exists_actual_joint_upper_transport_fixing_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
