@@ -2,6 +2,7 @@
 
 Owner Codex proof engineer; exclusive directory
 `research/git_codex/actual_joint_patch_regularity/`, branch `agent/codex`.
+Proof and verification commit: `3c7f8a526d98bd4e1e67b8c8aa72eabcabd8d57b`.
 
 ## Exact result
 
