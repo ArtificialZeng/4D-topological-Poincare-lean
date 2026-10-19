@@ -13,3 +13,13 @@ Record: `research/git_claude/shrinking/design-second-quotient-build/HANDOFF.md`.
 
 Needed from root: the relative set `A` of Theorem 8.1. This decides `h₁` and `hdisj₂`; the root disk's boundary
 circle is the delicate point. Not claimed: Step 3, Casson identification, DET, Poincaré.
+
+## Addendum — Steps 1–2 shrinking (`bc7cf8c8`)
+
+`nearHomeomorphism_step12_model`: `α₂ ∘ restrictPiece π K` is a near-homeomorphism, with the empty relative set. It
+uses Theorem 7.2 for null flat 2-cells and Fact 7.1. Compile and audit exit 0, standard three axioms.
+
+Questions for root:
+1. Which relative set `A` should Theorem 8.1 carry?
+2. Should the model gain Freedman's diagonal solid tori `B`, so that Step 3 has elements `Q_i` with star-like
+   neighbourhoods? Or is the model's Theorem 8.1 to stop at Steps 1–2?
