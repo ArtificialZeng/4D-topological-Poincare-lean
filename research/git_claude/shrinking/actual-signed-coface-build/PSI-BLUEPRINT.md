@@ -95,3 +95,35 @@ Honest scale: several thousand Lean lines over several checkpoints. No step is "
   - Target: arc `u ∈ [π, 2π]` through hook A, and arc `u ∈ [0, π]` through hook B.
 
   This is the E2 identification.
+
+## Refinement after E1 part 1 (`1c512e661`)
+
+- **Source exterior in plumbing coordinates.** Take outside coordinates `(q, v)` with `|v| = normalRadius` and the
+  Seifert phase `α_Y = arg v - arg sp(q)`. Then the source exterior is `(PP × S¹ - tube)/G`:
+  - `PP = D(3)` minus the two port disks.
+  - The port tori are glued by `G_α(θ₁) = ±α + pc - θ₁`. The monodromy of the page fibration is a Dehn twist `τ_c`
+    along the port curve.
+  - With a footprint-wide phase, the tube is the round tube `{(γ(t,u), v) : u² + v² ≤ r²}` around `γ_PP × {0}`
+    (`outsidePoint_normal`).
+- **Source tangle ball.** Cut off the slab `|α_Y| ≤ δ`. What remains is `F × I ∪ h_∩ ∪ h_∪`, where `F` is the punctured
+  torus page, `h_∩` is attached along `γ × 0` and `h_∪` along `τ⁻¹γ × 1`.
+- **Target clasp window** (`α ∈ [θB - η, θA + η]`, below the connectors).
+  - The ∩ (both legs plus hook A) lies in the plane `Im q = 0`.
+  - The ∪ (legs at `±i` plus hook B) lies in the plane `Re q = 0`. This uses `tubeChart_hookA/B` and `WI = liq` for
+    `θ < 3/8 - 1/128`.
+  - `D_A := {Im q = 0} - (C_∩ ∪ ∩-tube)` and `D_B := {Re q = 0} - (C_∪ ∪ ∪-tube)` are DISJOINT planar meridian disks of
+    the clasp complement. On the axis, `D_A` lies above hook A and `D_B` below hook B. Their intersection numbers with
+    the meridians `(x, y)` form the identity matrix, so cutting along them gives a 3-cell.
+  - The capping disks meet along the axis segment `σ` between the hook tips: `C_∩ ∩ C_∪ = σ`.
+- **E2 correspondence.**
+  - `C_∩ ∩ H ↔ τ⁻¹γ × I` and `C_∪ ∩ H ↔ γ × I`. These two vertical annuli meet along `{p₀} × I ↔ σ`.
+  - `D_A, D_B ↔ a₁ × I, a₂ × I`.
+  - The four quadrants `{±Re q > 0, ±Im q > 0}` of the window correspond to the four product pieces `F_i × I`. Each
+    quadrant's product structure rotates from the face `Im q = 0` to the face `Re q = 0` near the axis; this is the
+    clasp's twist.
+  - Collars of `W` and of the coface are explicit on both sides: `tubeChart` for `|ζ| < 3`, and the actual tube for
+    `r ≤ |w| ≤ ExplicitPeriodicTube.radius`.
+- **Gauge.**
+  - `rL = true` is forced locally (`coorient_true`/`coorient_false`).
+  - `rN = s` is tentative. It comes from the ribbon frame at the fold being negatively oriented, together with the cap
+    bases `-lq - wtr·conj ζ` and `lq + wtr·ζ` and the `xor s true` conjugation.
