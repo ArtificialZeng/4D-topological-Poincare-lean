@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T07:51:34.938561+00:00
+Updated: 2026-10-19T08:07:52.234420+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | BUSY | Root integration; actual_boundary_rlp relative handle continuation; boundary_consumer_packet assembled semantic review; claude_next_geometry DS041 contract/environment preparation. No redundant proof author. |
-| claude | BUSY | Actual compact-domain file writing/compile observed; author contract0e3f4e70 aligned with root packet, scoped original producer strengthening approved. |
-| deepseek | AVAILABLE | DS043 completed8ae24b52 and handed to active Codex consumer; ready for next nonduplicated exact obligation. No running CLI or repeated status loop. |
+| codex | BUSY | Whole attaching formal continuation and one compactconvex milestone peer. |
+| claude | AVAILABLE | Actual model quotient complete; two-stage successor READY, not yet delivered. |
+| deepseek | AVAILABLE | DS043 already consumed; protected-only DS044 READY, not yet delivered. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -233,9 +233,15 @@ External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF —
 External reservation CX-RELATIVE-HANDLE-COMPARISON: HANDED_OFF — 
 External reservation DS-041-DESKTOP: HANDED_OFF — 
 External reservation DS-042-DESKTOP: HANDED_OFF — 
-External reservation CL-003-COMPACTTHREADFLAT: IN_PROGRESS — 
-External reservation CX-COMPACT-CONVEX-REGULAR-COMPRESSION: IN_PROGRESS — 
+External reservation CL-003-COMPACTTHREADFLAT: AUTHOR_COMPILED — 
+External reservation CX-COMPACT-CONVEX-REGULAR-COMPRESSION: AUTHOR_COMPILED — 
 External reservation DS-043-DESKTOP: HANDED_OFF — 
+External reservation CX-COMPACT-CONVEX-DIFFERENTIAL: SUBMITTED — 
+External reservation CX-WHOLE-ATTACHING-FORMAL-COMPARISON: IN_PROGRESS — 
+External reservation CL-003-NULLQUOTIENT: SUBMITTED — 
+External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED — 
+External reservation CL-003-TWOSTAGESHRINK: READY — 
+External reservation DS-044-DESKTOP: READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
