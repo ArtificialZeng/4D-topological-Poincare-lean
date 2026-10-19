@@ -1,0 +1,51 @@
+@Poincare4D.ActualPunctureSmoothing.exists_actual_puncture_smoothing.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ChartedSpace.{0, u_1} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{u_1, 0} M ↑Poincare4D.Sphere4) (p : M),
+  ∃ atlas,
+    have this := atlas;
+    IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0}
+      ↑(compl.{u_1} (singleton.{u_1, u_1} p))
+@Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ChartedSpace.{0, u_1} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{u_1, 0} M ↑Poincare4D.Sphere4) (p : M),
+  (∀ (U : TopologicalSpace.Opens.{u_1} ↑(compl.{u_1} (singleton.{u_1, u_1} p)))
+      (c : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 ↑(compl.{u_1} (singleton.{u_1, u_1} p))),
+      IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0}
+          ↑(compl.{u_1} (singleton.{u_1, u_1} p)) →
+        IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0} ↥U →
+          IsManifold.{0, 0, 0, u_1}
+              (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                (modelWithCornersEuclideanHalfSpace 1))
+              ↑Top.top.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) →
+            SecondCountableTopology.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) →
+              SimplyConnectedSpace.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) →
+                Poincare4D.SimplyConnectedAtInfinity.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) →
+                  Poincare4D.ActualProductConsumer.CappedEndEquivalences.{u_1} U →
+                    Eq.{u_1 + 1}
+                        (ModelWithCorners.boundary.{0, 0, 0, u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U))
+                        (Union.union.{u_1} (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.bottom.{u_1} ↑U))
+                          (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.top.{u_1} ↑U))) →
+                      Disjoint.{u_1} (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.bottom.{u_1} ↑U))
+                          (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.top.{u_1} ↑U)) →
+                        Eq.{u_1 + 1}
+                            (sdiff.{u_1}
+                              (ModelWithCorners.boundary.{0, 0, 0, u_1}
+                                ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U))
+                              (Union.union.{u_1}
+                                (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.bottom.{u_1} ↑U))
+                                (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.top.{u_1} ↑U))))
+                            EmptyCollection.emptyCollection.{u_1} →
+                          Eq.{1}
+                              (Module.finrank.{0, 0} ℝ
+                                (Prod.{0, 0} Poincare4D.Euclidean4 (EuclideanSpace.{0, 0} ℝ (Fin 1))))
+                              5 →
+                            Nonempty.{u_1 + 1}
+                              (Homeomorph.{u_1, u_1} (↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U))
+                                (Prod.{u_1, 0} ↑(compl.{u_1} (singleton.{u_1, u_1} p)) ↑unitInterval))) →
+    Nonempty.{u_1 + 1} (Homeomorph.{u_1, 0} M ↑Poincare4D.Sphere4)
+'Poincare4D.ActualPunctureSmoothing.exists_actual_puncture_smoothing' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

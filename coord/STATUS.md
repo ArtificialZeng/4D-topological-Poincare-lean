@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T14:46:08.376488+00:00
+Updated: 2026-10-19T14:53:07.912586+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -15,8 +15,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Shared delta for all same-value original bottom/top cells now provedf4ec49bc. Independent Codex next producer includes same-value interior cells and simultaneous original-W full-face adjunction; whole-upper rounding/flow remains. |
-| CL-PROTOTYPE-LIMIT-QUOTIENT | claude | IN_PROGRESS | Preserve newly proved components91edf7e8; complete literal trace iff and actual levelCollapse injectivity without redoing components. |
-| DS-067-ALL-STRATA-ORDERED-BANDS | deepseek | IN_PROGRESS | Currently setting up own compiler environment; proof source/ACK not yet observed, do not misreport a proof checkpoint. |
+| DS-068-PROTOTYPE-QUOTIENT-NULLITY | deepseek | CLAIMED | Actual levelCollapse images of upperBox uniform-by-depth pair distance decay and finite large-diameter family. Does not prove image local flatness or signed/ramified alpha. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -326,9 +325,10 @@ External reservation CX-ACTUAL-HC-NEXT-PRODUCER: COMMON_END_CUT_AUTHOR_COMPILED_
 External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: AUTHOR_COMPILED —
 External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: AUTHOR_COMPILED —
 External reservation DS-066-SMOOTH-ATLAS-TRANSPORT: AUTHOR_COMPILED —
-External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: AUTHOR_COMPILED —
-External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: NATIVE_DELIVERY_AND_GIT_ACK_OBSERVED —
-External reservation DS-067-ALL-STRATA-ORDERED-BANDS: NATIVE_DELIVERY_SETUP_SOURCE_OBSERVED —
+External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: SCOPED_PEER_PASS_SOURCE_INTEGRATED_FRESH_BUILD_PASS —
+External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
+External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED —
+External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: CONTRACT_READY_DELIVERY_PENDING —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

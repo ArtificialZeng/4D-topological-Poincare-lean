@@ -1,0 +1,9 @@
+import ActualPunctureSmoothing
+import TopologicalUniverseReduction
+#check Homeomorph.t2Space
+#check Homeomorph.symm
+#check Homeomorph.chartedSpace
+#check Homeomorph.subtype
+#check Homeomorph.toHomotopyEquiv
+#check Poincare4D.secondCountableTopology_of_homotopyEquiv_sphere4
+#check DS065TopologicalUniverseReduction.exists_type0_homeomorph
