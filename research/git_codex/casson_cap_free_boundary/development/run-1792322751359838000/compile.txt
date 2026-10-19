@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:387:106: error: don't know how to synthesize placeholder for argument `hp`
+context:
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : ℕ
+this : Nonempty ↑(FiniteKinkCore.SourceDisk n)
+ε : ℝ
+hε : 0 < ε
+hε1 : ε < 1
+hsep :
+  ∀ (a : ↑(FiniteKinkCore.SourceDisk n)) (b : ↑ReferenceCancellation.Disk),
+    ↑((parentCoreDisk sign) a).1 ≠ ↑((capCoCore sign k q) b).1 ∨
+      (1 - ε) • ↑((parentCoreDisk sign) a).2 ≠ ↑((capCoCore sign k q) b).2
+⊢ ∀ (x : ↑(FiniteKinkCore.SourceDisk n)),
+    ((1 - ε) • Subtype.val ∘ fun x => ((parentCoreDisk sign) x).2) x ∈ closedBall 0 normalRadius
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:372:2: error: don't know how to synthesize placeholder
+context:
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : ℕ
+this : Nonempty ↑(FiniteKinkCore.SourceDisk n)
+⊢ ∃ F,
+    (∀ (z : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))), F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, GlobalPlumbingCore.normalZero)) ∧
+      (∀ (z : ↑(FiniteKinkCore.SourceDisk n)), ‖↑(F z).2‖ < normalRadius) ∧
+        Disjoint (range ⇑F) (range ⇑(capCoCore sign k q))

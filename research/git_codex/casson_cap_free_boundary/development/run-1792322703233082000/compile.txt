@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:372:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:391:54: error: Application type mismatch: The argument
+  parentCoreDisk_boundary sign z
+has type
+  (parentCoreDisk sign) ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, GlobalPlumbingCore.normalZero)
+but is expected to have type
+  F ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, GlobalPlumbingCore.normalZero)
+in the application
+  congrArg (fun x => x.1) (parentCoreDisk_boundary sign z)

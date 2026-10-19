@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/handle_neighborhood_lifting/LocalStandardFaceLifting.lean:25:58: error: unsolved goals
+case e'_2
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+i : Fin (m + 2)
+fr gr : Representative (↑(horn m i)) M Q K
+heq : ∀ (j : { j // j ≠ i }), reparam (germ fr) (faceInHorn ↑j ⋯) = reparam (germ gr) (faceInHorn ↑j ⋯)
+W : { j // j ≠ i } → TopologicalSpace.Opens M
+hKW : ∀ (j : { j // j ≠ i }), K ⊆ ↑(W j)
+hWf : ∀ (j : { j // j ≠ i }), W j ≤ ((fun f => f.reparam (faceInHorn ↑j ⋯)) fr).domain
+hWg : ∀ (j : { j // j ≠ i }), W j ≤ ((fun f => f.reparam (faceInHorn ↑j ⋯)) gr).domain
+hW :
+  ∀ (j : { j // j ≠ i }) (p : ↑(Face m)) (x : ↥(W j)),
+    ((fun f => f.reparam (faceInHorn ↑j ⋯)) fr).family.eval (p, ⟨↑x, ⋯⟩) =
+      ((fun f => f.reparam (faceInHorn ↑j ⋯)) gr).family.eval (p, ⟨↑x, ⋯⟩)
+V : TopologicalSpace.Opens M := { carrier := ↑fr.domain ∩ ↑gr.domain ∩ ⋂ j, ↑(W j), is_open' := ⋯ }
+hKV : K ⊆ ↑V
+p : ↑(horn m i)
+x : ↥V
+j : Fin (m + 2)
+hj : j ≠ i
+hz : ↑↑p j = 0
+z : ↑(VertexSimplex (m + 1))
+he : coface j z = ↑p
+hp : (faceInHorn j hj) z = p
+h : fr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2) = gr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2)
+⊢ fr.family.eval (p, ⟨↑x, ⋯⟩) = fr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2)
+
+case e'_3
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+i : Fin (m + 2)
+fr gr : Representative (↑(horn m i)) M Q K
+heq : ∀ (j : { j // j ≠ i }), reparam (germ fr) (faceInHorn ↑j ⋯) = reparam (germ gr) (faceInHorn ↑j ⋯)
+W : { j // j ≠ i } → TopologicalSpace.Opens M
+hKW : ∀ (j : { j // j ≠ i }), K ⊆ ↑(W j)
+hWf : ∀ (j : { j // j ≠ i }), W j ≤ ((fun f => f.reparam (faceInHorn ↑j ⋯)) fr).domain
+hWg : ∀ (j : { j // j ≠ i }), W j ≤ ((fun f => f.reparam (faceInHorn ↑j ⋯)) gr).domain
+hW :
+  ∀ (j : { j // j ≠ i }) (p : ↑(Face m)) (x : ↥(W j)),
+    ((fun f => f.reparam (faceInHorn ↑j ⋯)) fr).family.eval (p, ⟨↑x, ⋯⟩) =
+      ((fun f => f.reparam (faceInHorn ↑j ⋯)) gr).family.eval (p, ⟨↑x, ⋯⟩)
+V : TopologicalSpace.Opens M := { carrier := ↑fr.domain ∩ ↑gr.domain ∩ ⋂ j, ↑(W j), is_open' := ⋯ }
+hKV : K ⊆ ↑V
+p : ↑(horn m i)
+x : ↥V
+j : Fin (m + 2)
+hj : j ≠ i
+hz : ↑↑p j = 0
+z : ↑(VertexSimplex (m + 1))
+he : coface j z = ↑p
+hp : (faceInHorn j hj) z = p
+h : fr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2) = gr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2)
+⊢ gr.family.eval (p, ⟨↑x, ⋯⟩) = gr.family.eval (p, (z, ⟨↑⟨↑x, ⋯⟩, ⋯⟩).2)

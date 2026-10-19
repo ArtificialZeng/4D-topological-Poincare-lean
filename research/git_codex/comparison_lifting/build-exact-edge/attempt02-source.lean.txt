@@ -1,0 +1,79 @@
+import KanSingleEdge
+import KanPathLifting
+import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
+
+/-! A prescribed base edge is lifted EXACTLY from equality of fundamental
+-groupoid classes. We first map the free-groupoid construction to the actual
+edge-homotopy quotient, then lift its genuine triangular homotopy. -/
+noncomputable section
+set_option autoImplicit false
+universe u
+open CategoryTheory SSet HomotopicalAlgebra
+open scoped Simplicial
+open SSet.modelCategoryQuillen
+
+namespace LashofKanExactEdge
+
+private abbrev HC (X : SSet.{u}) :=
+  SSet.Truncated.HomotopyCategory₂ ((truncation 2).obj X)
+
+private theorem hc_right_inverse (X : SSet.{u}) [KanComplex X]
+    {a b : HC X} (f : a ⟶ b) : ∃ g : b ⟶ a, f ≫ g = 𝟙 a := by
+  obtain ⟨x,rfl⟩ := SSet.Truncated.HomotopyCategory₂.mk_surjective a
+  obtain ⟨y,rfl⟩ := SSet.Truncated.HomotopyCategory₂.mk_surjective b
+  obtain ⟨e,rfl⟩ := SSet.Truncated.HomotopyCategory₂.homMk_surjective f
+  obtain ⟨r,⟨h⟩⟩ := LashofKanRepresentatives.exists_right_inverse_triangle
+    (Edge.ofTruncated e)
+  refine ⟨SSet.Truncated.HomotopyCategory₂.homMk r.toTruncated,?_⟩
+  have ht := h.toTruncated.homotopyCategory₂_fac
+  change SSet.Truncated.HomotopyCategory₂.homMk e ≫
+    SSet.Truncated.HomotopyCategory₂.homMk r.toTruncated =
+    SSet.Truncated.HomotopyCategory₂.homMk
+      (SSet.Truncated.Edge.id (X := (truncation 2).obj X) x) at ht
+  exact ht.trans (SSet.Truncated.HomotopyCategory₂.homMk_id
+    (SSet.Truncated.HomotopyCategory₂.mk x))
+
+private theorem hc_isIso (X : SSet.{u}) [KanComplex X]
+    {a b : HC X} (f : a ⟶ b) : IsIso f := by
+  obtain ⟨g,hfg⟩ := hc_right_inverse X f
+  obtain ⟨h,hgh⟩ := hc_right_inverse X g
+  have hh : h = f := by
+    calc
+      h = 𝟙 a ≫ h := by simp
+      _ = (f ≫ g) ≫ h := by rw [hfg]
+      _ = f ≫ (g ≫ h) := Category.assoc _ _ _
+      _ = f := by rw [hgh]; simp
+  exact ⟨⟨g,hfg,by simpa [hh] using hgh⟩⟩
+
+@[instance_reducible]
+private def hcGroupoid (X : SSet.{u}) [KanComplex X] : Groupoid (HC X) :=
+  Groupoid.ofIsIso (fun f => hc_isIso X f)
+
+private noncomputable instance (X : SSet.{u}) [KanComplex X] : Groupoid (HC X) :=
+  hcGroupoid X
+
+/-- Equality in Mathlib's free-groupoid construction yields an actual triangle
+between the original two edges, with the common TARGET edge degenerate. -/
+theorem exists_homotopy_triangle_of_homMk_eq {X : SSet.{u}} [KanComplex X]
+    {x y : X _⦋0⦌} (e b : Edge x y)
+    (h : FundamentalGroupoid.homMk e = FundamentalGroupoid.homMk b) :
+    Nonempty (Edge.CompStruct e (Edge.id y) b) := by
+  let F : FundamentalGroupoid X ⥤ HC X :=
+    FundamentalGroupoid.desc
+      (fun x => SSet.Truncated.HomotopyCategory₂.mk x)
+      (fun e => SSet.Truncated.HomotopyCategory₂.homMk e.toTruncated)
+      (fun t => t.toTruncated.homotopyCategory₂_fac)
+  have he : SSet.Truncated.HomotopyCategory₂.homMk e.toTruncated =
+      SSet.Truncated.HomotopyCategory₂.homMk b.toTruncated := by
+    simpa only [F,FundamentalGroupoid.desc_map_homMk] using congrArg F.map h
+  have hc : SSet.Truncated.HomotopyCategory₂.homMk e.toTruncated ≫
+      SSet.Truncated.HomotopyCategory₂.homMk
+        (SSet.Truncated.Edge.id (X := (truncation 2).obj X) y) =
+      SSet.Truncated.HomotopyCategory₂.homMk b.toTruncated := by
+    simpa using he
+  exact ⟨Edge.CompStruct.ofTruncated
+    (SSet.Truncated.Edge.CompStruct.ofHomotopyCategory₂Fac hc)⟩
+
+end LashofKanExactEdge
+
+#print axioms LashofKanExactEdge.exists_homotopy_triangle_of_homMk_eq

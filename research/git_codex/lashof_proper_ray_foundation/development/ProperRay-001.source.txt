@@ -1,0 +1,47 @@
+import Mathlib.Topology.Connected.LocallyPathConnected
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Compactness.LocallyFinite
+import Mathlib.Combinatorics.SimpleGraph.Ends.Properties
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import Mathlib.Topology.Instances.Real.Lemmas
+import DifferentialGeometry.Topology.PathConcatenation
+import Mathlib.Tactic
+
+/-! A proper continuous ray, before any local flatness or tube construction. -/
+noncomputable section
+open Set Filter Topology
+namespace LashofProperRay
+
+universe u v
+variable {M : Type u} [TopologicalSpace M]
+
+/-- The cover is produced from the original local topological assumptions. -/
+theorem exists_precompact_pathConnected_cover
+    [T2Space M] [LocallyCompactSpace M] [SigmaCompactSpace M]
+    [LocallyPathConnectedSpace M] :
+    ∃ (α : Type u) (U : α → Set M) (c : α → M),
+      (∀ i, IsOpen (U i) ∧ c i ∈ U i ∧ IsPathConnected (U i) ∧
+        IsCompact (closure (U i))) ∧
+      (⋃ i, U i) = univ ∧ LocallyFinite U := by
+  have hb (x : M) : (𝓝 x).HasBasis
+      (fun U : Set M => IsOpen U ∧ x ∈ U ∧ IsPathConnected U ∧
+        IsCompact (closure U)) id := by
+    refine hasBasis_self.mpr ?_
+    intro s hs
+    obtain ⟨K, hK, hKs, hKc⟩ := local_compact_nhds hs
+    obtain ⟨U, ⟨hU, hx, hpath⟩, hUK⟩ :=
+      (isOpen_isPathConnected_basis x).mem_iff.mp (interior_mem_nhds.mpr hK)
+    refine ⟨U, ⟨hU, hx, hpath, ?_⟩, hUK.trans (interior_subset.trans hKs)⟩
+    exact hKc.of_isClosed_subset isClosed_closure
+      (closure_minimal (hUK.trans interior_subset) hKc.isClosed)
+  obtain ⟨α, c, U, hp, hcov, hlf⟩ :=
+    refinement_of_locallyCompact_sigmaCompact_of_nhds_basis hb
+  exact ⟨α, fun i => U i, c, hp, hcov, hlf⟩
+
+/-- Two distinct cover pieces are adjacent exactly when they meet. -/
+def overlapGraph {α : Type v} (U : α → Set M) : SimpleGraph α where
+  Adj i j := i ≠ j ∧ (U i ∩ U j).Nonempty
+  symm i j h := ⟨h.1.symm, h.2.symm⟩
+  loopless i h := h.1 rfl
+
+end LashofProperRay

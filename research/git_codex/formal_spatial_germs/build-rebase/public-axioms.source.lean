@@ -1,0 +1,15 @@
+import RebaseRepresentative
+
+#print axioms LashofFormalRebase.rebasePoint
+#print axioms LashofFormalRebase.rebasePoint_val
+#print axioms LashofFormalRebase.rebasePoint_section
+#print axioms LashofFormalRebase.rebaseRepresentative
+#print axioms LashofFormalRebase.rebaseRepresentative_source
+#print axioms LashofFormalRebase.rebaseRepresentative_apply
+#print axioms LashofFormalRebase.rebaseRepresentative_section
+#print axioms LashofFormalRebase.rebasePoint_id
+#print axioms LashofFormalRebase.rebaseRepresentative_id_apply
+#print axioms LashofFormalRebase.rebaseRepresentative_id_source
+#print axioms LashofFormalRebase.rebasePoint_comp
+#print axioms LashofFormalRebase.rebaseRepresentative_comp_apply
+#print axioms LashofFormalRebase.rebaseRepresentative_comp_source

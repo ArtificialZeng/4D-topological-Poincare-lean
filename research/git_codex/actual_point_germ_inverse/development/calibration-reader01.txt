@@ -1,0 +1,40 @@
+import ActualPointGermInverse
+open Set Topology
+open scoped ContinuousMap
+open LashofHandleContract (RegularFamily)
+open PunctureSmoothing PunctureSmoothing.Microbundle
+noncomputable section
+
+/-- The original formal base is spatially CONSTANT, so no existing actual
+immersion is being supplied in place of the formal input. -/
+def parameterBase : C(unitInterval × ℝ,ℝ) :=
+  ⟨fun z => (z.1 : ℝ),continuous_subtype_val.comp continuous_fst⟩
+
+example : ¬Function.Injective (fun x : ℝ => parameterBase (0,x)) := by
+  intro h
+  have bad := h (show parameterBase (0,(0:ℝ)) = parameterBase (0,(1:ℝ)) from rfl)
+  norm_num at bad
+
+example : ∃ (F : BundleMapRepresentative
+      (pullback (tangentMicrobundle (E := ℝ) (M := ℝ))
+        (ContinuousMap.snd : C(unitInterval × ℝ,ℝ)))
+      (tangentMicrobundle (E := ℝ) (M := ℝ)) parameterBase)
+    (U : TopologicalSpace.Opens ℝ) (hp : (0:ℝ) ∈ U)
+    (G : RegularFamily unitInterval U ℝ)
+    (V : TopologicalSpace.Opens ℝ) (hpV : (0:ℝ) ∈ V) (hVU : V ≤ U),
+    (∀ a, G.eval (a,⟨0,hp⟩) = (a:ℝ)) ∧
+    ∀ a (y : V), tangentFibrePoint (E := ℝ) 0 a y.val ∈ F.source ∧
+      tangentFibrePoint (E := ℝ) (P := U) ⟨0,hp⟩ a
+        ⟨y.val,hVU y.property⟩ ∈
+        (LashofActualDifferential.differential (E := ℝ) G).source ∧
+      (LashofActualDifferential.differential (E := ℝ) G).toFun
+        (tangentFibrePoint (E := ℝ) (P := U) ⟨0,hp⟩ a
+          ⟨y.val,hVU y.property⟩) =
+        F.toFun (tangentFibrePoint (E := ℝ) 0 a y.val) := by
+  have ht : (pullback (tangentMicrobundle (E := ℝ) (M := ℝ))
+      (ContinuousMap.snd : C(unitInterval × ℝ,ℝ))).IsTrivial :=
+    (model_tangent_isTrivial ℝ).pullback ContinuousMap.snd
+  obtain ⟨F⟩ := nonempty_modelTangentRepresentative_of_isTrivial _ ht parameterBase
+  obtain ⟨U,hp,G,_htotal,_hslices,hcenter,V,hpV,hVU,hvalue⟩ :=
+    LashofActualPointGerm.exists_fixed_point_derivative_inverse 0 parameterBase F
+  exact ⟨F,U,hp,G,V,hpV,hVU,hcenter,hvalue⟩

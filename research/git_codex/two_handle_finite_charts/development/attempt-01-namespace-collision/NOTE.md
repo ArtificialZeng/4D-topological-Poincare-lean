@@ -1,0 +1,1 @@
+First whole-source compile failed because opening both flat Contract and index-two geometry made attaching/collar/expanded names ambiguous. The parser recovery warnings do not represent a passing source. Fix: open only RegularFamily/AgreeNear/Cube/front from the flat Contract and the actual p2 namespace for geometry. No old proof was modified.

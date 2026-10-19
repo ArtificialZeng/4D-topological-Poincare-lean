@@ -1,0 +1,92 @@
+import FormalDiskContraction
+import Lean
+noncomputable section
+open Set Metric Topology
+open scoped ContinuousMap
+open PunctureSmoothing PunctureSmoothing.Microbundle
+open LashofFormalDiskComparison
+
+namespace FormalDiskCalibration
+
+def realWindow : TopologicalSpace.Opens ℝ := ⟨ball 0 2,isOpen_ball⟩
+
+theorem realWindow_convex : Convex ℝ (realWindow : Set ℝ) := convex_ball 0 2
+
+theorem realWindow_zero : (0:ℝ) ∈ realWindow := mem_ball_self (by norm_num)
+
+/-- An explicit original formal representative over the actual proper open
+ball, with no assumed contraction or formal homotopy as input. -/
+def originalFormal : BundleMapRepresentative (FamilyBundle Unit realWindow)
+    (tangentMicrobundle (E := ℝ) (M := realWindow))
+    (ContinuousMap.snd : C(Unit × realWindow,realWindow)) where
+  source := univ
+  open_source := isOpen_univ
+  section_mem_source _ := mem_univ _
+  toFun z := z.val.2
+  continuousOn_toFun := (continuous_snd.comp continuous_subtype_val).continuousOn
+  map_section _ := rfl
+  projection_eq z _ := z.property.symm
+  fibre_injective _ := by
+    intro z hz w hw heq
+    exact Subtype.ext (Prod.ext (hz.2.trans hw.2.symm) heq)
+
+/-- This actual output is nonconstant in time, on an off-diagonal physical
+point, while the transported original domain stays the proper ball2. -/
+theorem actual_nonconstant_formal_homotopy :
+    ∃ (x y : realWindow),
+      (contractRepresentative realWindow realWindow_convex realWindow_zero
+        ContinuousMap.snd originalFormal).toFun (familyPoint realWindow ((),0) x y) ≠
+      (contractRepresentative realWindow realWindow_convex realWindow_zero
+        ContinuousMap.snd originalFormal).toFun (familyPoint realWindow ((),1) x y) := by
+  let x : realWindow := ⟨1,by norm_num [realWindow,mem_ball_zero_iff]⟩
+  let y : realWindow := ⟨3/2,by norm_num [realWindow,mem_ball_zero_iff]⟩
+  have hy : y.val-x.val ∈ realWindow := by norm_num [x,y,realWindow,mem_ball_zero_iff]
+  refine ⟨x,y,?_⟩
+  rw [contract_apply_zero realWindow realWindow_convex realWindow_zero
+    ContinuousMap.snd originalFormal () x y (mem_univ _),
+    contract_apply_one realWindow realWindow_convex realWindow_zero
+    ContinuousMap.snd originalFormal () x y hy (mem_univ _)]
+  intro heq
+  have bad := congrArg (fun v : realWindow × realWindow => v.1.val) heq
+  norm_num [originalFormal,familyPoint,x] at bad
+
+/-- The final formula really excludes points whose translated physical fibre
+leaves U. Both original physical points are in U but their difference is not. -/
+theorem actual_final_source_is_not_whole_tangent :
+    ∃ (x y : realWindow),
+      familyPoint realWindow ((),1) x y ∉
+        (contractRepresentative realWindow realWindow_convex realWindow_zero
+          ContinuousMap.snd originalFormal).source := by
+  let x : realWindow := ⟨-3/2,by norm_num [realWindow,mem_ball_zero_iff]⟩
+  let y : realWindow := ⟨3/2,by norm_num [realWindow,mem_ball_zero_iff]⟩
+  refine ⟨x,y,?_⟩
+  rw [contract_source_one_iff]
+  rintro ⟨hy,_hF⟩
+  norm_num [x,y,realWindow,mem_ball_zero_iff] at hy
+
+/-- Whole zero fibre has the exact original value for ALL times, not merely
+the two endpoints or a parameter-dependent selected small neighbourhood. -/
+theorem actual_fixed_zero_fibre (t : unitInterval) (y : realWindow) :
+    (contractRepresentative realWindow realWindow_convex realWindow_zero
+      ContinuousMap.snd originalFormal).toFun
+        (familyPoint realWindow ((),t) ⟨0,realWindow_zero⟩ y) = (⟨0,realWindow_zero⟩,y) :=
+  contract_apply_origin realWindow realWindow_convex realWindow_zero
+    ContinuousMap.snd originalFormal () t y (mem_univ _)
+
+end FormalDiskCalibration
+
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`FormalDiskCalibration.realWindow, `FormalDiskCalibration.realWindow_convex,
+   `FormalDiskCalibration.realWindow_zero, `FormalDiskCalibration.originalFormal,
+   `FormalDiskCalibration.actual_nonconstant_formal_homotopy,
+   `FormalDiskCalibration.actual_final_source_is_not_whole_tangent,
+   `FormalDiskCalibration.actual_fixed_zero_fibre] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Rejected calibration declaration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+   throwError "Forbidden calibration axioms {n}: {axs}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

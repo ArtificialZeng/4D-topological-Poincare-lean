@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:290:3: error: Ambiguous term
+  block
+Possible interpretations:
+  CassonDesignRealization.ArbitraryTree.block sign : C(FiniteKinkPlumbing.Space sign, CompactHandle n)
+  
+  CassonDesignRealization.ArbitraryFinite.block sign : (k : Fin n) → C(Space (sign k), FiniteKinkPlumbing.Space sign)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:296:2: error: 'change' tactic failed, pattern
+  (CassonDesignRealization.ArbitraryTree.block sign) ((FiniteKinkCore.coreDisk sign) ?m.35) = ?m.37
+is not definitionally equal to target
+  (parentCoreDisk sign) ⟨↑z, ⋯⟩ = (⟨↑z, ⋯⟩, GlobalPlumbingCore.normalZero)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/CapFreeBoundary.lean:303:2: error: Application type mismatch: The argument
+  disjoint_block_capCoCore sign k q
+has type
+  Disjoint (range ⇑(CassonDesignRealization.ArbitraryTree.block sign)) (range ⇑(capCoCore sign k q))
+but is expected to have type
+  Disjoint (range ⇑(parentCoreDisk sign)) (range ⇑(capCoCore sign k q))
+in the application
+  Disjoint.mono_left (range_comp_subset_range (fun x => x) ⇑(parentCoreDisk sign)) (disjoint_block_capCoCore sign k q)

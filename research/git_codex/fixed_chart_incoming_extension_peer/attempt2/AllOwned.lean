@@ -1,0 +1,17 @@
+import FixedChartIncomingExtension
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for m in env.header.moduleNames do
+  liftIO <| IO.println s!"LOAD\t{m}\t{← findOLean m}"
+ let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+ for (n,ci) in env.constants.toList do
+  if let some i := env.getModuleIdxFor? n then
+   let owner := env.header.moduleNames[i.toNat]!
+   if owner == `FixedChartIncomingExtension then
+    if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+     throwError "Rejected declaration {n}"
+    let axs ← collectAxioms n
+    unless axs.all allowed.contains do throwError "Rejected axioms {n}: {axs}"
+    liftIO <| IO.println s!"DECL\t{n}\t{axs.toList}"

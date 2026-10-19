@@ -1,0 +1,1 @@
+Preparation session 69718 exited 1 before evidence directory creation or Lean execution. Missing binding GoodPositionGluing in the inherited sample chain; source is explicitly recorded in old periodic016/source-sha256.json. Added both original full good-position source bindings and checked their recorded source SHA. No source or freeze change.

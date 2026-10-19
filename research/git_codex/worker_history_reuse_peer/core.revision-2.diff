@@ -1,0 +1,159 @@
+--- research/git_codex/worker_history_reuse/core-before.py.txt	2026-10-18 14:21:23
++++ tools/proof_orchestrator/core.py	2026-10-18 14:45:22
+@@ -9,6 +9,7 @@
+ from pathlib import Path
+ import re
+ import signal
++import stat
+ import subprocess
+ import sys
+ import time
+@@ -421,6 +422,118 @@
+         day=now()[:10]
+         cap=self.cfg.get('agents',{}).get(a,{}).get('daily_calls',self.cfg['daily_calls_per_worker'])
+         return self.state['daily_calls'].get(day,{}).get(a,0)<cap
++    def _retained_worker_handoff(self,a,head,base,tree,path):
++        from .validation import _blob, _git, _tree_entry, _in_scope, _scopes
++        parts=path.split('/')
++        if (len(parts)!=4 or parts[:2]!=['coord','handoffs'] or parts[3]!='submission.json'
++            or not ID.fullmatch(parts[2])):
++            raise RuntimeError('Worker merge would retain unaccepted source/code or bookkeeping: '+path)
++        t=self.state['tasks'].get(parts[2],{})
++        try:
++            accepted=(t.get('id')==parts[2] and t.get('owner')==a and t.get('state')=='MERGED'
++                      and _accepted(t,self.runtime) and self.ready(t))
++        except (OSError,ValueError,TypeError,KeyError,AttributeError):
++            accepted=False
++        if not accepted: raise RuntimeError('Worker handoff lacks exact sealed merged acceptance: '+path)
++        if (_git(self.root,'merge-base','--is-ancestor',t['candidate_sha'],head,check=False).returncode
++            or _git(self.root,'merge-base','--is-ancestor',t['integration_sha'],base,check=False).returncode):
++            raise RuntimeError('Accepted worker/integration history is not ancestral')
++        entry=_tree_entry(self.root,tree,path)
++        if (not entry or entry[:2]!=('100644','blob') or _tree_entry(self.root,base,path) is not None
++            or entry!=_tree_entry(self.root,head,path)
++            or not _in_scope(path,_scopes(t['allowed_paths']))):
++            raise RuntimeError('Worker handoff must be a literal scoped new regular file')
++        raw=_blob(self.root,tree,path)
++        if len(raw)>65536: raise RuntimeError('Worker handoff exceeds bounded metadata size')
++        try: envelope=json.loads(raw)
++        except (ValueError,UnicodeError): raise RuntimeError('Worker handoff is not JSON')
++        binding={'task_id':t['id'],'owner':a,'candidate_sha':t['candidate_sha'],
++                 'base_sha':t['base_sha'],'outcome':'SUBMITTED'}
++        if not isinstance(envelope,dict) or any(envelope.get(k)!=v for k,v in binding.items()):
++            raise RuntimeError('Worker handoff is not bound to the accepted submission')
++        return {'path':path,'task':t['id'],'candidate_sha':t['candidate_sha'],
++                'sha256':hashlib.sha256(raw).hexdigest()}
++
++    def _assert_worker_writes_preserved(self,w,head,tree):
++        from .validation import _blob, _git, _tree_entry
++        writes=_git(w,'diff-tree','--no-commit-id','-r','--name-only','-z',head,tree,'--').stdout
++        for raw in writes.split(b'\0'):
++            if not raw: continue
++            name=raw.decode();dest=w/name;parent=w
++            for part in Path(name).parts[:-1]:
++                parent=parent/part
++                if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
++                    raise RuntimeError('Worker merge has a physical path obstruction: '+name)
++            old=_tree_entry(w,head,name)
++            if old is not None:
++                # Status may hide WIP under assume-unchanged/skip-worktree.
++                # Compare raw bytes, without clean/smudge filters, even for deletion.
++                if old[:2] not in [('100644','blob'),('100755','blob')]:
++                    raise RuntimeError('Worker changed tracked path is not a regular blob: '+name)
++                try:
++                    fd=os.open(dest,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
++                    with os.fdopen(fd,'rb') as stream:
++                        mode=os.fstat(stream.fileno()).st_mode
++                        if (not stat.S_ISREG(mode) or bool(mode&0o111)!=(old[0]=='100755')
++                            or stream.read()!=_blob(w,head,name)):
++                            raise RuntimeError('Worker changed tracked content/mode differs from HEAD: '+name)
++                except OSError as error:
++                    raise RuntimeError('Worker changed tracked path cannot be safely read: '+name) from error
++            elif dest.exists() or dest.is_symlink():
++                raise RuntimeError('Worker merge would overwrite ignored/untracked material: '+name)
++
++    def _reuse_worker_history(self,a,slot,w,head,base):
++        """Only reconcile already integrated content plus sealed submission bookkeeping.
++
++        merge-tree may create unreachable preview objects; it never changes the
++        index/worktree. The subsequent normal merge preserves both histories.
++        """
++        from .validation import _common, _git, _repo
++        cfg=worker_slots(self.cfg,a)[slot]
++        def actual(path,*args): return _git(path,*args).stdout.decode().strip()
++        if (not cfg['branch'].startswith('auto/') or _repo(w)!=w.resolve()
++            or _common(w)!=self.common or actual(w,'branch','--show-current')!=cfg['branch']
++            or actual(self.root,'branch','--show-current')!='integration'):
++            raise RuntimeError('Worker reuse requires the exact dedicated automatic branch/repository')
++        with (self.runtime/(slot+'.lock')).open('a+') as lock:
++            try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++            except BlockingIOError: raise RuntimeError('Worker slot lock is busy; history preserved')
++            def unchanged():
++                if not self.claiming_allowed():
++                    raise RuntimeError('Durable pause forbids worker history reconciliation')
++                busy=any(j.get('worker_slot',j.get('agent'))==slot
++                         or (j.get('cwd') and Path(j['cwd']).resolve()==w.resolve())
++                         for j in self.state['jobs'].values())
++                if (busy or actual(w,'status','--porcelain') or actual(w,'rev-parse','HEAD')!=head
++                    or actual(self.root,'rev-parse','HEAD')!=base
++                    or actual(w,'branch','--show-current')!=cfg['branch']):
++                    raise RuntimeError('Worker reuse needs an idle clean slot and unchanged pinned heads')
++                for marker in ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply','sequencer']:
++                    raw=actual(w,'rev-parse','--git-path',marker);p=Path(raw)
++                    if (p if p.is_absolute() else w/p).exists():
++                        raise RuntimeError('Unfinished worker Git operation; preserve and diagnose')
++            unchanged()
++            preview=_git(w,'merge-tree','--write-tree',head,base,check=False)
++            if preview.returncode: raise RuntimeError('Worker merge preview conflicts; history and edits preserved')
++            tree=preview.stdout.decode().splitlines()[0]
++            if not SHA.fullmatch(tree): raise RuntimeError('Invalid native worker merge preview')
++            changed=_git(w,'diff-tree','--no-commit-id','-r','--name-only','-z',base,tree,'--').stdout
++            retained=[self._retained_worker_handoff(a,head,base,tree,p.decode())
++                      for p in changed.split(b'\0') if p]
++            unchanged()
++            self._assert_worker_writes_preserved(w,head,tree)
++            unchanged()
++            result=_git(w,'-c','user.name=Proof orchestrator','-c','user.email=orchestrator@local.invalid',
++                        'merge','--no-edit','--no-autostash','--no-overwrite-ignore',base,check=False)
++            if result.returncode: raise RuntimeError('Worker merge failed; preserve Git state for diagnosis')
++            after=actual(w,'rev-parse','HEAD')
++            if (actual(w,'rev-parse','HEAD^{tree}')!=tree or actual(w,'status','--porcelain')
++                or actual(self.root,'rev-parse','HEAD')!=base or actual(w,'branch','--show-current')!=cfg['branch']
++                or any(_git(w,'merge-base','--is-ancestor',old,after,check=False).returncode for old in [head,base])):
++                raise RuntimeError('Unexpected worker merge result; retain all history for diagnosis')
++            self.event('worker_history_reconciled',worker_slot=slot,previous_head=head,
++                       integration_sha=base,merged_head=after,merged_tree=tree,retained_handoffs=retained)
++
+     def prepare_worktree(self,a,task,kind,worker_slot=None):
+         if not self.claiming_allowed(): raise RuntimeError('Durable pause forbids a new worker claim')
+         w=Path(worker_slots(self.cfg,a)[worker_slot or a]['worktree'])
+@@ -438,17 +551,25 @@
+         head=git(w,'rev-parse','HEAD')
+         if head!=base:
+             p=subprocess.run(['git','merge-base','--is-ancestor',head,base],cwd=w,capture_output=True)
+-            if p.returncode==0: git(w,'merge','--ff-only',base)
++            if p.returncode==0:
++                from .validation import _git
++                self._assert_worker_writes_preserved(w,head,base)
++                if not self.claiming_allowed() or git(w,'rev-parse','HEAD')!=head:
++                    raise RuntimeError('Pause or changed worker HEAD forbids fast-forward')
++                _git(w,'merge','--ff-only','--no-autostash','--no-overwrite-ignore',base)
+             elif kind=='proof':
+-                # Keep all commits, only a conflict-free merge in this dedicated worker tree.
+-                raise RuntimeError('Worker branch diverged; diagnostic integration required, no reset')
++                if task.get('candidate_sha'):
++                    raise RuntimeError('Worker diverged from an existing candidate; preserve for diagnosis')
++                self._reuse_worker_history(a,worker_slot or a,w,head,base)
+         return w
+     def prompt(self,t,kind,a):
+         common=('You are an equal core proof engineer, not a subordinate. Obey AGENTS.md, CLAUDE.md and '
+                 'docs/GOAL_AND_RULES.md. Work only in this dedicated automatic worktree. Never touch other '
+                 'worktrees or desktop sessions, change permissions, push, reset --hard, clean -fd, or use '
+                 'paid APIs/account switching. No sorry/admit/axiom/unsafe shortcuts. Ordinary failure is a '
+-                'recorded outcome, never proof. Return one final JSON object, no markdown.\n')
++                'recorded outcome, never proof. Do not dump full coord/orchestrator/state.json or kernel receipts; '
++                'parse JSON and select only id/state/owner/paths/SHA/next_step for the relevant task, then '
++                'read any specific bound artifact separately. Return one final JSON object, no markdown.\n')
+         if kind=='diagnostic':
+             return common+'''Read the failed task and its Git evidence. Do not edit files or change its theorem.
+ Return {"outcome":"DIAGNOSED", "reason":"root cause with evidence", "next_step":"bounded repair or independent alternative",

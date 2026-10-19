@@ -1,0 +1,227 @@
+{
+  "schema": "worker-reuse-peer/hidden-index-wip-probe/v1",
+  "source_sha256": {
+    "tools/proof_orchestrator/core.py": "11683ebc27b4c5013b419c2ec3ce08642102b35a7ef18f154e2f01162125659f",
+    "tests/test_worker_reuse.py": "c01d1de75ac25a1d2bc3099920f3e01b30427e7ccd19f77c5961879d093fe525"
+  },
+  "source_sha256_after": {
+    "tools/proof_orchestrator/core.py": "11683ebc27b4c5013b419c2ec3ce08642102b35a7ef18f154e2f01162125659f",
+    "tests/test_worker_reuse.py": "c01d1de75ac25a1d2bc3099920f3e01b30427e7ccd19f77c5961879d093fe525"
+  },
+  "records": [
+    {
+      "case": "assume-unchanged-replace",
+      "flag": "--assume-unchanged",
+      "operation": "replace",
+      "git_version": "git version 2.39.5 (Apple Git-154)",
+      "before": {
+        "worker_head": "3735142f657e3087cd1def0aca0afd9ffe917b24",
+        "integration_head": "ae023bbe0e5a411bb3ac7ede6b44902b00ccd27a",
+        "index_tree": "963f77d85ac6f697e4e67616f26c04694ad307fc",
+        "status": "",
+        "ls_files_v": "h README.md",
+        "raw_file_sha256": "30931762bc9a6d8c4d6f7511eb6764d074493d99b611ea382328d0a8e845a0d3",
+        "head_blob_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac"
+      },
+      "after": {
+        "worker_head": "3735142f657e3087cd1def0aca0afd9ffe917b24",
+        "integration_head": "ae023bbe0e5a411bb3ac7ede6b44902b00ccd27a",
+        "index_tree": "963f77d85ac6f697e4e67616f26c04694ad307fc",
+        "status": "",
+        "ls_files_v": "h README.md",
+        "file_exists": true,
+        "raw_file_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac",
+        "merge_head_exists": false
+      },
+      "outcome": "raised",
+      "error": {
+        "type": "RuntimeError",
+        "message": "Worker merge failed; preserve Git state for diagnosis"
+      },
+      "native_merge_calls": [
+        {
+          "args": [
+            "-c",
+            "user.name=Proof orchestrator",
+            "-c",
+            "user.email=orchestrator@local.invalid",
+            "merge",
+            "--no-edit",
+            "--no-autostash",
+            "--no-overwrite-ignore",
+            "ae023bbe0e5a411bb3ac7ede6b44902b00ccd27a"
+          ],
+          "returncode": 2,
+          "stdout": "",
+          "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        }
+      ],
+      "manual_wip_preserved": false,
+      "worker_head_preserved": true,
+      "integration_head_preserved": true,
+      "synthetic_software_acceptances_only": true,
+      "shared_project_git_operations": false
+    },
+    {
+      "case": "assume-unchanged-delete",
+      "flag": "--assume-unchanged",
+      "operation": "delete",
+      "git_version": "git version 2.39.5 (Apple Git-154)",
+      "before": {
+        "worker_head": "3a64dd25adc2c8e8e1fde60806cfac7f071e4fcc",
+        "integration_head": "1781d054dd403108376c041ca3f105e8cbaee3f8",
+        "index_tree": "28ff1ad39dd4c0e91c191c9425c4cda6398a38b6",
+        "status": "",
+        "ls_files_v": "h README.md",
+        "raw_file_sha256": "e0f46ebe97f0b50794a6a0304adfe2b925e6ef78974a118ebd773bbcda94a0a6",
+        "head_blob_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac"
+      },
+      "after": {
+        "worker_head": "3a64dd25adc2c8e8e1fde60806cfac7f071e4fcc",
+        "integration_head": "1781d054dd403108376c041ca3f105e8cbaee3f8",
+        "index_tree": "28ff1ad39dd4c0e91c191c9425c4cda6398a38b6",
+        "status": "",
+        "ls_files_v": "h README.md",
+        "file_exists": true,
+        "raw_file_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac",
+        "merge_head_exists": false
+      },
+      "outcome": "raised",
+      "error": {
+        "type": "RuntimeError",
+        "message": "Worker merge failed; preserve Git state for diagnosis"
+      },
+      "native_merge_calls": [
+        {
+          "args": [
+            "-c",
+            "user.name=Proof orchestrator",
+            "-c",
+            "user.email=orchestrator@local.invalid",
+            "merge",
+            "--no-edit",
+            "--no-autostash",
+            "--no-overwrite-ignore",
+            "1781d054dd403108376c041ca3f105e8cbaee3f8"
+          ],
+          "returncode": 2,
+          "stdout": "",
+          "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        }
+      ],
+      "manual_wip_preserved": false,
+      "worker_head_preserved": true,
+      "integration_head_preserved": true,
+      "synthetic_software_acceptances_only": true,
+      "shared_project_git_operations": false
+    },
+    {
+      "case": "skip-worktree-replace",
+      "flag": "--skip-worktree",
+      "operation": "replace",
+      "git_version": "git version 2.39.5 (Apple Git-154)",
+      "before": {
+        "worker_head": "816cd7453899a2e238e8c961eb1177a00a21fa44",
+        "integration_head": "4fa1039c1b84a1d3e8769754f64a37e5205f9669",
+        "index_tree": "73d38b9faf9682595e67b0b008844b3c4d70c24d",
+        "status": "",
+        "ls_files_v": "S README.md",
+        "raw_file_sha256": "0022ac7dec4c900aba798c5bf02012e72d93327b9f4e48399e424e7125f628e7",
+        "head_blob_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac"
+      },
+      "after": {
+        "worker_head": "816cd7453899a2e238e8c961eb1177a00a21fa44",
+        "integration_head": "4fa1039c1b84a1d3e8769754f64a37e5205f9669",
+        "index_tree": "73d38b9faf9682595e67b0b008844b3c4d70c24d",
+        "status": "",
+        "ls_files_v": "S README.md",
+        "file_exists": true,
+        "raw_file_sha256": "0022ac7dec4c900aba798c5bf02012e72d93327b9f4e48399e424e7125f628e7",
+        "merge_head_exists": false
+      },
+      "outcome": "raised",
+      "error": {
+        "type": "RuntimeError",
+        "message": "Worker merge failed; preserve Git state for diagnosis"
+      },
+      "native_merge_calls": [
+        {
+          "args": [
+            "-c",
+            "user.name=Proof orchestrator",
+            "-c",
+            "user.email=orchestrator@local.invalid",
+            "merge",
+            "--no-edit",
+            "--no-autostash",
+            "--no-overwrite-ignore",
+            "4fa1039c1b84a1d3e8769754f64a37e5205f9669"
+          ],
+          "returncode": 2,
+          "stdout": "",
+          "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        }
+      ],
+      "manual_wip_preserved": true,
+      "worker_head_preserved": true,
+      "integration_head_preserved": true,
+      "synthetic_software_acceptances_only": true,
+      "shared_project_git_operations": false
+    },
+    {
+      "case": "skip-worktree-delete",
+      "flag": "--skip-worktree",
+      "operation": "delete",
+      "git_version": "git version 2.39.5 (Apple Git-154)",
+      "before": {
+        "worker_head": "617b4680b0c792e615dc44869f2e11c59dc0de5a",
+        "integration_head": "4406a5f9790f774c133f83dc20007fa1daff724b",
+        "index_tree": "275b1b9facf21f47e84ab1b8a746f9198c9bafc2",
+        "status": "",
+        "ls_files_v": "S README.md",
+        "raw_file_sha256": "5c721d18fd3af5a340c7e187ca050c7f090579b742c4e0d42948deed876176c7",
+        "head_blob_sha256": "f34848ca92665c342abd5816c9e3eda0e82180671195362bcd0080544a3bc2ac"
+      },
+      "after": {
+        "worker_head": "617b4680b0c792e615dc44869f2e11c59dc0de5a",
+        "integration_head": "4406a5f9790f774c133f83dc20007fa1daff724b",
+        "index_tree": "275b1b9facf21f47e84ab1b8a746f9198c9bafc2",
+        "status": "",
+        "ls_files_v": "S README.md",
+        "file_exists": true,
+        "raw_file_sha256": "5c721d18fd3af5a340c7e187ca050c7f090579b742c4e0d42948deed876176c7",
+        "merge_head_exists": false
+      },
+      "outcome": "raised",
+      "error": {
+        "type": "RuntimeError",
+        "message": "Worker merge failed; preserve Git state for diagnosis"
+      },
+      "native_merge_calls": [
+        {
+          "args": [
+            "-c",
+            "user.name=Proof orchestrator",
+            "-c",
+            "user.email=orchestrator@local.invalid",
+            "merge",
+            "--no-edit",
+            "--no-autostash",
+            "--no-overwrite-ignore",
+            "4406a5f9790f774c133f83dc20007fa1daff724b"
+          ],
+          "returncode": 2,
+          "stdout": "",
+          "stderr": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n"
+        }
+      ],
+      "manual_wip_preserved": true,
+      "worker_head_preserved": true,
+      "integration_head_preserved": true,
+      "synthetic_software_acceptances_only": true,
+      "shared_project_git_operations": false
+    }
+  ],
+  "all_mutation_in_disposable_repositories": true,
+  "manual_wip_lost_in_any_case": true
+}

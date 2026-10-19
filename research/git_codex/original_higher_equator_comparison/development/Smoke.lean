@@ -1,0 +1,13 @@
+import Targets
+import NormedCompactConvexDifferential
+import FormalSeparatedSSet
+import SeparatedTraceSSet
+#check EuclideanSpace.single
+#check EuclideanSpace.norm_single
+#check PiLp.norm_single
+#check EuclideanSpace.real_norm_sq_eq
+#check convex_singleton
+#check LashofSeparatedTraceSSet.exists_unique_cover_map
+#check LashofSeparatedTraceSSet.exists_cover_homotopy
+#check LashofFormalSeparatedSSet.exists_cover_homotopy
+#check LashofFormalGermSSet.differential_restriction

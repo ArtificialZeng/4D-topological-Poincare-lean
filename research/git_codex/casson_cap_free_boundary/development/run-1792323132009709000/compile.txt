@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:22:16: error: unsolved goals
+case fst
+p q : (E2 × ℝ) × ℝ
+⊢ Complex.equivRealProdCLM.symm (p.1.2 + q.1.2, p.2 + q.2) =
+    Complex.equivRealProdCLM.symm (p.1.2, p.2) + Complex.equivRealProdCLM.symm (q.1.2, q.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:23:17: error: unsolved goals
+case fst
+a : ℝ
+p : (E2 × ℝ) × ℝ
+⊢ Complex.equivRealProdCLM.symm (a * p.1.2, a * p.2) = ↑a * Complex.equivRealProdCLM.symm (p.1.2, p.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:20:16: error: unsolved goals
+case fst.fst
+p : (E2 × ℝ) × ℝ
+i✝ : Fin 2
+⊢ ![p.1.1.ofLp 0, 0] i✝ + ![0, p.1.1.ofLp 1] i✝ = p.1.1.ofLp i✝
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:21:17: error: unsolved goals
+case fst
+p : ℂ × ℂ
+⊢ Complex.equivRealProdCLM.symm (p.1.re, p.1.im) = p.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:44:31: error: unsolved goals
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1))
+w : ℂ
+⊢ ‖↑(((sphereRadialExtension ρ) (Complex.orthonormalBasisOneI.repr w)).ofLp 0) +
+        ↑(((sphereRadialExtension ρ) (Complex.orthonormalBasisOneI.repr w)).ofLp 1) * Complex.I‖ =
+    ‖w‖
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:45:20: warning: This simp argument is unused:
+  LinearIsometryEquiv.norm_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexCone]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/casson_cap_free_boundary/ConeProductCoordinates.lean:104:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  euclideanLocalDegree (euclideanProductField ?m.22) 0 ⋯
+in the target expression
+  euclideanLocalDegree (doubleProductField ρ) 0 ⋯ = euclideanSphereDegree ρ
+
+ρ : C(↑(EuclideanSphere 1), ↑(EuclideanSphere 1))
+⊢ euclideanLocalDegree (doubleProductField ρ) 0 ⋯ = euclideanSphereDegree ρ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Exists.intro 1 (cone_isolatingRadius ρ)
+  has type
+    ∃ R, IsolatingRadius (⇑(sphereRadialExtension ρ)) 0 R
+  but is expected to have type
+    isolatedZero (⇑(sphereRadialExtension ρ)) 0
+  in the application
+    isolatedZero_euclideanProduct (Exists.intro 1 (cone_isolatingRadius ρ))

@@ -1,0 +1,44 @@
+{
+  "case": "skip-worktree-delete",
+  "flag": "--skip-worktree",
+  "operation": "delete",
+  "git_version": "git version 2.39.5 (Apple Git-154)",
+  "before": {
+    "worker_head": "163f1e67487f762271ccc79563868f0722ca6bfc",
+    "integration_head": "415199e6fdc67aa10e63b17c21cee509fa409d0a",
+    "index_tree": "1fbb1891591d2923dc0a5e7c6063a8739ca3f8d7",
+    "status": "",
+    "ls_files_v": "S README.md",
+    "raw_file_sha256": "2fbb9f6bea330941a30f01bd28b4018caa3da2d0093867b7671aab1ad6051efc"
+  },
+  "after": {
+    "worker_head": "163f1e67487f762271ccc79563868f0722ca6bfc",
+    "integration_head": "415199e6fdc67aa10e63b17c21cee509fa409d0a",
+    "index_tree": "1fbb1891591d2923dc0a5e7c6063a8739ca3f8d7",
+    "status": "",
+    "ls_files_v": "S README.md",
+    "file_exists": true,
+    "raw_file_sha256": "2fbb9f6bea330941a30f01bd28b4018caa3da2d0093867b7671aab1ad6051efc"
+  },
+  "outcome": "raised",
+  "error": {
+    "type": "RuntimeError",
+    "message": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting"
+  },
+  "native_merge_calls": [
+    {
+      "args": [
+        "merge",
+        "--ff-only",
+        "415199e6fdc67aa10e63b17c21cee509fa409d0a"
+      ],
+      "outcome": "raised",
+      "error_type": "RuntimeError",
+      "error": "error: Your local changes to the following files would be overwritten by merge:\n\tREADME.md\nPlease commit your changes or stash them before you merge.\nAborting"
+    }
+  ],
+  "manual_wip_preserved": true,
+  "worker_head_preserved": true,
+  "integration_head_preserved": true,
+  "only_disposable_git_operations": true
+}

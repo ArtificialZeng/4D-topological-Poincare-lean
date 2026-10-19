@@ -1,0 +1,31 @@
+import ActualDifferentialNaturality
+import Lean
+noncomputable section
+open Set Topology
+open scoped ContinuousMap
+open LashofHandleContract
+open LashofDifferentialNaturality
+namespace ActualNaturalityCalibration
+
+def collapse : C(unitInterval,Unit) := ContinuousMap.const _ ()
+theorem collapse_not_injective : ¬Function.Injective collapse := by
+  intro hi
+  have h : (0 : unitInterval) = 1 := hi rfl
+  have h' : (0 : ℝ) = 1 := congrArg Subtype.val h
+  exact zero_ne_one h'
+def genuine := exists_common_parameter_differential_source
+  (E := ℝ) (RegularFamily.identity Unit ℝ) collapse
+end ActualNaturalityCalibration
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for n in #[`ActualNaturalityCalibration.collapse,
+             `ActualNaturalityCalibration.collapse_not_injective,
+             `ActualNaturalityCalibration.genuine] do
+  let ci ← getConstInfo n
+  if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+   throwError "Rejected calibration {n}"
+  let axs ← collectAxioms n
+  unless axs.all (#[`propext, `Classical.choice, `Quot.sound].contains) do
+   throwError "Forbidden calibration axioms {n}"
+  liftIO <| IO.println s!"CALIBRATION\t{n}\t{axs.toList}"

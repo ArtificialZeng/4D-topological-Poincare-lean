@@ -1,0 +1,62 @@
+import Mathlib.Topology.LocallyFinite
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Tactic
+
+/-! Lashof printed p306(5): locally finite chartwise shrinking preserves one
+actual open source neighborhood. No manifold smoothing or global extension is
+assumed; the exterior-preservation hypothesis must be supplied by the geometry. -/
+set_option autoImplicit false
+open Set Topology Filter
+
+namespace LashofSpatialGlobalization
+
+variable {M : Type*} [TopologicalSpace M]
+
+/-- A decreasing sequence of open source domains has an open intersection when
+each successive loss is confined to a locally finite family of chart carriers. -/
+theorem isOpen_iInter_of_locally_finite_shrinking
+    (U : ℕ → Set M) (hU : LocallyFinite U)
+    (V : ℕ → TopologicalSpace.Opens M)
+    (hmono : Antitone (fun n => (V n : Set M)))
+    (houtside : ∀ n, (V n : Set M) \ U n ⊆ V (n+1)) :
+    IsOpen (⋂ n, (V n : Set M)) := by
+  rw [isOpen_iff_mem_nhds]
+  intro x hx
+  obtain ⟨T,hTx,hfin⟩ := hU x
+  obtain ⟨N,hN⟩ := hfin.bddAbove
+  have hstable : ∀ n, N+1 ≤ n → ∀ y ∈ T, y ∈ V (N+1) → y ∈ V n := by
+    intro n hn
+    induction n,hn using Nat.le_induction with
+    | base => exact fun _ _ hy => hy
+    | @succ k hk ih =>
+      intro y hyT hyV
+      apply houtside k
+      refine ⟨ih y hyT hyV,?_⟩
+      intro hyU
+      have hb : k ≤ N := hN ⟨y,hyU,hyT⟩
+      omega
+  apply mem_of_superset (inter_mem
+    ((V (N+1)).isOpen.mem_nhds (mem_iInter.mp hx (N+1))) hTx)
+  intro y hy
+  apply mem_iInter.mpr
+  intro n
+  by_cases hn : n ≤ N+1
+  · exact hmono hn hy.1
+  · exact hstable n (by omega) y hy.2 hy.1
+
+/-- The common physical neighborhood is actually produced and works for every
+stage, hence for all parameters of any stagewise uniform germ agreement. -/
+theorem exists_uniform_spatial_neighborhood
+    (U : ℕ → Set M) (hU : LocallyFinite U)
+    (V : ℕ → TopologicalSpace.Opens M)
+    (hmono : Antitone (fun n => (V n : Set M)))
+    (houtside : ∀ n, (V n : Set M) \ U n ⊆ V (n+1))
+    (X : Set M) (hX : ∀ n, X ⊆ V n) :
+    ∃ W : TopologicalSpace.Opens M,
+      X ⊆ W ∧ (∀ n, W ≤ V n) ∧ (W : Set M) = ⋂ n, (V n : Set M) := by
+  let W : TopologicalSpace.Opens M :=
+    ⟨⋂ n, (V n : Set M),isOpen_iInter_of_locally_finite_shrinking U hU V hmono houtside⟩
+  exact ⟨W,(fun x hx => mem_iInter.mpr (fun n => hX n hx)),
+    (fun n _ hx => mem_iInter.mp hx n),rfl⟩
+
+end LashofSpatialGlobalization
