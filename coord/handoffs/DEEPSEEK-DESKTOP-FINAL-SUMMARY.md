@@ -119,3 +119,12 @@ No new integration commit and no new dispatch for this worktree (checked 2026-10
 against integration `40dd7cdc`).  The only outstanding decision upstream is the DS-011 hypothesis
 choice recorded in `DS-011-MODEL-LAYER-FEASIBILITY-NOTE.md`; the worker does not start an
 unassigned implementation while that choice is open, and no dispatched contract is pending.
+
+## Round 15 conformance re-checks
+
+* **DS-040 statement**: the committed `finite_large_diam_image_of_compact` still matches the contract
+  line for line (same hypotheses and conclusion as `coord/dispatch/deepseek-compact-null-image/`).
+* **DS-026 frozen spec**: `Commit`'s spec file is **byte-identical** to the dispatch's `Spec.lean`
+  (`diff -q` clean, identical SHA256), so the module still compiles against exactly the frozen
+  specification.
+* Integration unchanged at `40dd7cdc`; no new dispatch for this worktree.
