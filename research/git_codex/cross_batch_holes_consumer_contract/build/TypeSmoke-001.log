@@ -1,0 +1,49 @@
+DS058OriginalAnnularBuffer.exists_original_annular_buffer.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [T2Space M]
+  {ι : Type u_2} [Finite ι] (K : CompactExhaustion M) (n : ℕ) (old : ι → OpenPartialHomeomorph Euclidean4 M) (ρ : ι → ℝ)
+  (χ : OpenPartialHomeomorph Euclidean4 M) (C₀ : Set Euclidean4) (D : Set M)
+  (hsrc : ∀ (i : ι), closedBall 0 1 ⊆ (old i).source) (hρ : ∀ (i : ι), 0 < ρ i ∧ ρ i < 1 / 2) (hC₀ : IsCompact C₀)
+  (hC₀χ : C₀ ⊆ χ.source) (hC₀K : ↑χ '' C₀ ⊆ interior (K (n + 3)))
+  (hcore : K (n + 1) \ ⋃ i, ↑(old i) '' ball 0 (ρ i) ⊆ D)
+  (hshell : ∀ (i : ι), ↑(old i) '' (closedBall 0 1 \ ball 0 (ρ i)) ⊆ D) :
+  have H := ⋃ i, ↑(old i) '' ball 0 (ρ i);
+  have F := ⋃ i, ↑(old i) '' closedBall 0 (2 * ρ i);
+  have O := ⋃ i, ↑(old i) '' ball 0 ((1 + 2 * ρ i) / 2);
+  have C := C₀ \ ↑χ ⁻¹' (interior (K (n + 1)) ∪ O);
+  IsCompact C ∧
+    ∃ U B,
+      IsOpen U ∧
+        IsCompact B ∧
+          C ⊆ U ∧ U ⊆ B ∧ B ⊆ χ.source ∧ ↑χ '' B ⊆ interior (K (n + 3)) \ (K n ∪ F) ∧ ↑χ '' C₀ \ H ⊆ D ∪ ↑χ '' C
+LashofActualPerforatedCompactExtension.exists_actual_perforated_compact_extension {M : Type} [TopologicalSpace M]
+  [T2Space M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace Euclidean4 M] (χ : OpenPartialHomeomorph Euclidean4 M)
+  (D K : Set M) (B C U : Set Euclidean4) (hD : IsClosed D) (hB : IsCompact B) (hBS : B ⊆ χ.source) (hC : IsCompact C)
+  (hU : IsOpen U) (hCU : C ⊆ U) (hUB : U ⊆ B) (hDK : D ⊆ K) (hBK : ↑χ '' B ⊆ K)
+  (fOld : LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) M Euclidean4 D)
+  (φ : FormalRepresentative (↑(Parameter ⦋0⦌)) M Euclidean4 K)
+  (hOld : FormalRepresentative (↑unitInterval) M Euclidean4 D)
+  (h₀ : germ (hOld.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 0)) = germ (regularDifferentialRepresentative fOld))
+  (h₁ : germ (hOld.reparam (ContinuousMap.const (↑(Parameter ⦋0⦌)) 1)) = germ (restrictRepresentative hDK φ)) :
+  ∃ g d, ExactPerforatedGeometry g d ∧ IntervalRepresentativeComparison fOld (restrictRepresentative ⋯ φ) hOld
+LashofTubeAssembly.locallyFinite_of_avoids_exhaustion.{u_1} {M : Type u_1} [TopologicalSpace M] {T K : ℕ → Set M}
+  (hKcov : ∀ (x : M), ∃ n, x ∈ K n) (hKint : ∀ (n : ℕ), K n ⊆ interior (K (n + 1)))
+  (hT : ∀ (n : ℕ), Disjoint (T n) (K n)) : LocallyFinite T
+CompactExhaustion.exists_mem.{u_1} {X : Type u_1} [TopologicalSpace X] (K : CompactExhaustion X) (x : X) : ∃ n, x ∈ K n
+CompactExhaustion.subset_interior_succ.{u_1} {X : Type u_1} [TopologicalSpace X] (K : CompactExhaustion X) (n : ℕ) :
+  K n ⊆ interior (K (n + 1))
+LashofActualPerforatedCompactExtension.OriginalHoleFamily.doubleInside {M : Type} [TopologicalSpace M]
+  {χ : OpenPartialHomeomorph Euclidean4 M} {D K : Set M} {B C : Set Euclidean4} {g : BufferedShellData χ D K B C}
+  (self : OriginalHoleFamily g) (s : ↑(TopFaces g.S g.L)) :
+  ↑(self.charts s) '' closedBall 0 2 ⊆
+    ↑χ '' interior (DifferentialGeometry.Topology.PiecewiseLinear.derivedNeighborhoodCell g.R ↑s).space
+LashofActualPerforatedCompactExtension.OriginalHoleFamily.separated2 {M : Type} [TopologicalSpace M]
+  {χ : OpenPartialHomeomorph Euclidean4 M} {D K : Set M} {B C : Set Euclidean4} {g : BufferedShellData χ D K B C}
+  (self : OriginalHoleFamily g) :
+  Pairwise fun s t => Disjoint (↑(self.charts s) '' closedBall 0 2) (↑(self.charts t) '' closedBall 0 2)
+LashofActualPerforatedCompactExtension.OriginalHoleFamily.finiteFaces {M : Type} [TopologicalSpace M]
+  {χ : OpenPartialHomeomorph Euclidean4 M} {D K : Set M} {B C : Set Euclidean4} {g : BufferedShellData χ D K B C}
+  (self : OriginalHoleFamily g) : (TopFaces g.S g.L).Finite
+Set.Finite.sigma.{u_1, u_2} {α : Type u_1} {β : α → Type u_2} {s : Set α} {t : (i : α) → Set (β i)} (hs : s.Finite)
+  (ht : ∀ i ∈ s, (t i).Finite) : (s.sigma t).Finite
+CrossBatchHolesConsumerContract.ActualBatchPlacementSpec : Prop
+CrossBatchHolesConsumerContract.GeneratedAnnularBatchSpec : Prop
+CrossBatchHolesConsumerContract.ActualBatchSigmaFamilySpec : Prop
