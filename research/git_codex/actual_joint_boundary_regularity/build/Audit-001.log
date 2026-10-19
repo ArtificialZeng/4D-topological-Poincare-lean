@@ -1,0 +1,64 @@
+AUDIT	Poincare4D.ActualJointBoundaryRegularity.jointFunction_top_noncritical_on_own_kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointBoundaryRegularity.top_kernel_end_coordinates	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointBoundaryRegularity.bottom_kernel_end_coordinates	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointBoundaryRegularity.jointFunction_bottom_noncritical_on_own_kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualJointBoundaryRegularity.noncritical_of_eventuallyEq_add_const	#[propext, Classical.choice, Quot.sound]
+COUNT	5
+@Poincare4D.ActualJointBoundaryRegularity.jointFunction_bottom_noncritical_on_own_kernel : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v c η : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.HCCommonEndCutContract.BottomAt c)
+  (x : P),
+  Membership.mem.{0, 0} (Poincare4D.ActualThreeStratumJointPatch.kernel A (Sum.inr.{0, 0} (Sum.inl.{0, 0} p)))
+      ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x) →
+    ∀ (s : ℝ),
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+        LE.le.{0}
+            (abs.{0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0}
+                  (Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                    (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x) s))
+                  c)
+                (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))))
+            (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+              (fun z =>
+                Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                  (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.bottom.{0} ↑U) z) s))
+              x
+@Poincare4D.ActualJointBoundaryRegularity.jointFunction_top_noncritical_on_own_kernel : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v c η : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.HCCommonEndCutContract.TopAt c)
+  (x : ↥U),
+  Membership.mem.{0, 0} (Poincare4D.ActualThreeStratumJointPatch.kernel A (Sum.inr.{0, 0} (Sum.inr.{0, 0} p)))
+      ((Poincare4D.ProperCobordism.top.{0} ↑U) x) →
+    ∀ (s : ℝ),
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+        LE.le.{0}
+            (abs.{0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0}
+                  (Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                    (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.top.{0} ↑U) x) s))
+                  c)
+                (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))))
+            (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+              (fun z =>
+                Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                  (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.top.{0} ↑U) z) s))
+              x
+'Poincare4D.ActualJointBoundaryRegularity.jointFunction_bottom_noncritical_on_own_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualJointBoundaryRegularity.jointFunction_top_noncritical_on_own_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
