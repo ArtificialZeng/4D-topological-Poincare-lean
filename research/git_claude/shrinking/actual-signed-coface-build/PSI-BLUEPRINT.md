@@ -61,3 +61,37 @@ source side the coface already misses the parent torus (CP1 of the earlier packe
 3. The clasp-ball identification (E2).
 
 Honest scale: several thousand Lean lines over several checkpoints. No step is "automatic from S³".
+
+## Refinement after CP1 part 1 (`ab09cbe7e`)
+
+- **Source meridian disk, exactly.** The library capped compression lives in the SAME `RestrictedFilled`:
+  `GeneratorCompressionSphere.cancellation := SingleKinkCancellation.cancellation`, valid because
+  `tubeRadius < ExplicitProtectedTube.radius`.
+  - The kept Seifert surface is glued along the two tube longitudes `restrictedTube (θ, ±r)` (`keptAttach`).
+  - The two caps are child cells `(d, endNormal b)` with `endNormal b = ±r` (`capMap`). In coface parameters they
+    are the meridian disks at `u = 0` (`w = r`) and `u = π` (`w = −r`).
+- **Target meridian disk.** With `sOf π = π` (arc I) and `sOf 0 = 2π` (arc III), the forced images
+  `T(π, ·)` and `T(0, ·)` are FLAT meridian disks:
+  - `T(π, ·)`: around base `+1` at `α = ΘI(π) = π + 3/4`;
+  - `T(0, ·)`: around base `−1` at `α = ΘIII(2π) = π − 3/4`.
+
+  Both have radius `4·2·wtr = 1/32`, since `WI = ±1/4` and the frame angle is 0 there. So the target meridian disk
+  is a GRAPH `Σ'_X = {α = f(q)}` over `D(8)`:
+  - `f ≡ π + 3/4` on the strand-I disk and `f ≡ π − 3/4` on the strand-III disk;
+  - `f` on `‖q‖ = 8` is read from the source Seifert boundary through the forced parent map.
+
+  Its slab is `{α ∈ f(q) + [−δ, δ]}`.
+- **Gauge computation route.** The slab normal direction must be ONE orientation along the whole meridian disk:
+  - Near `∂P`, the source phase `α_Y = arg v − arg surfacePhase(q)` increases with the target normal angle, by
+    `sourceOuter_v`: `v = phase^{correction} · a.2`.
+  - At the caps, the source `α_Y = Im w = r sin u` has `dα_Y/du = ±r` (at `u = 0` and `π`).
+  - The target `dα/du` is `+4` (arc I) and `−4` (arc III).
+
+  Matching all three fixes the longitude bit `rL`; on this sketch `rL = true`, still to be confirmed against the
+  exact `phaseConstant`/`epsilon` conventions. The cap disk orientation against the tubeChart frame (`frameMap`
+  with the strand flag, and the `xor s true` conjugation) fixes `rN`. The table is produced per sign `s`.
+- **Exterior after the slab.** Both complements are balls holding a two-arc clasp tangle.
+  - Source: the two coface hooks around `u = ±π/2`, where `α_Y = ±r` is extremal.
+  - Target: arc `u ∈ [π, 2π]` through hook A, and arc `u ∈ [0, π]` through hook B.
+
+  This is the E2 identification.
