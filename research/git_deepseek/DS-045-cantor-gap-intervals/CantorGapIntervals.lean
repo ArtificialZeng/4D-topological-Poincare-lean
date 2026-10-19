@@ -278,9 +278,347 @@ theorem closedGap_pairwise_disjoint :
   · linarith [hx'.2, hxv'.1]
   · linarith [hxv'.2, hx'.1]
 
+
+/-! ### Interval images and the level-one pre-Cantor set -/
+
+theorem image_div_three_Icc :
+    (fun x : ℝ => x / 3) '' Set.Icc (0 : ℝ) 1 = Set.Icc 0 (1 / 3) := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · intro hy
+    refine ⟨3 * y, ⟨by linarith [hy.1], by linarith [hy.2]⟩, ?_⟩
+    ring
+
+theorem image_two_add_div_three_Icc :
+    (fun x : ℝ => (2 + x) / 3) '' Set.Icc (0 : ℝ) 1 = Set.Icc (2 / 3) 1 := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  · intro hy
+    refine ⟨3 * y - 2, ⟨by linarith [hy.1], by linarith [hy.2]⟩, ?_⟩
+    ring
+
+theorem preCantorSet_one :
+    preCantorSet 1 = Set.Icc (0 : ℝ) (1 / 3) ∪ Set.Icc (2 / 3) 1 := by
+  have h := preCantorSet_succ 0
+  simpa [image_div_three_Icc, image_two_add_div_three_Icc] using h
+
+/-! ### Cells: the ambient intervals indexed by words -/
+
+noncomputable def cell (w : List Bool) : Set ℝ := wordMap w '' Set.Icc (0 : ℝ) 1
+
+theorem cell_nil : cell [] = Set.Icc (0 : ℝ) 1 := by
+  unfold cell
+  rw [show wordMap ([] : List Bool) = id from rfl]
+  exact Set.image_id _
+
+theorem cell_append (u v : List Bool) : cell (u ++ v) = wordMap u '' cell v := by
+  unfold cell
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨wordMap v y, ⟨y, hy, rfl⟩, (wordMap_append u v y).symm⟩
+  · rintro ⟨z, ⟨y, hy, rfl⟩, rfl⟩
+    exact ⟨y, hy, wordMap_append u v y⟩
+
+theorem cell_single_false : cell [false] = Set.Icc (0 : ℝ) (1 / 3) := by
+  unfold cell
+  have h : wordMap [false] = fun x : ℝ => x / 3 := by
+    funext x
+    simp [wordMap]
+  rw [h, image_div_three_Icc]
+
+theorem cell_single_true : cell [true] = Set.Icc (2 / 3 : ℝ) 1 := by
+  unfold cell
+  have h : wordMap [true] = fun x : ℝ => (2 + x) / 3 := by
+    funext x
+    simp [wordMap]
+  rw [h, image_two_add_div_three_Icc]
+
+theorem cell_cons (b : Bool) (w : List Bool) :
+    cell (b :: w) = (fun y : ℝ => ((if b then (2 : ℝ) else 0) + y) / 3) '' cell w := by
+  unfold cell
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨wordMap w y, ⟨y, hy, rfl⟩, rfl⟩
+  · rintro ⟨z, ⟨y, hy, rfl⟩, rfl⟩
+    exact ⟨y, hy, rfl⟩
+
+theorem cell_subset_preCantorSet (w : List Bool) : cell w ⊆ preCantorSet w.length := by
+  induction w with
+  | nil =>
+    rw [cell_nil]
+    simp
+  | cons b w ih =>
+    rw [cell_cons, List.length_cons, preCantorSet_succ]
+    cases b
+    · rintro x ⟨y, hy, rfl⟩
+      left
+      exact ⟨y, ih hy, by norm_num⟩
+    · rintro x ⟨y, hy, rfl⟩
+      right
+      exact ⟨y, ih hy, by norm_num⟩
+
+theorem exists_cell_of_mem_preCantorSet {n : ℕ} {x : ℝ} (h : x ∈ preCantorSet n) :
+    ∃ w : List Bool, w.length = n ∧ x ∈ cell w := by
+  induction n generalizing x with
+  | zero =>
+    exact ⟨[], rfl, by rw [cell_nil]; simpa using h⟩
+  | succ n ih =>
+    rw [preCantorSet_succ] at h
+    rcases h with ⟨y, hy, rfl⟩ | ⟨y, hy, rfl⟩
+    · obtain ⟨w, hw, hxw⟩ := ih hy
+      refine ⟨false :: w, by simp [hw], ?_⟩
+      rw [cell_cons]
+      exact ⟨y, hxw, by simp⟩
+    · obtain ⟨w, hw, hxw⟩ := ih hy
+      refine ⟨true :: w, by simp [hw], ?_⟩
+      rw [cell_cons]
+      exact ⟨y, hxw, by simp⟩
+
+/-! ### Members of the open gaps are outside the Cantor set -/
+
+theorem openGap_subset_wordMap_image (w : List Bool) :
+    openGap w ⊆ wordMap w '' Set.Ioo (1 / 3) (2 / 3) := by
+  intro x hx
+  have hxL : wordMap w (1 / 3) < x := hx.1
+  have hxR : x < wordMap w (2 / 3) := hx.2
+  refine ⟨x * 3 ^ w.length - wordShift w, ⟨?_, ?_⟩, ?_⟩
+  · have ht : wordMap w (x * 3 ^ w.length - wordShift w) = x := by
+      rw [wordMap_eq]
+      have hp : (0 : ℝ) < 3 ^ w.length := by positivity
+      field_simp
+      ring
+    by_contra h
+    push_neg at h
+    have := wordMap_mono w h
+    rw [ht] at this
+    linarith
+  · have ht : wordMap w (x * 3 ^ w.length - wordShift w) = x := by
+      rw [wordMap_eq]
+      have hp : (0 : ℝ) < 3 ^ w.length := by positivity
+      field_simp
+      ring
+    by_contra h
+    push_neg at h
+    have := wordMap_mono w h
+    rw [ht] at this
+    linarith
+  · rw [wordMap_eq]
+    have hp : (0 : ℝ) < 3 ^ w.length := by positivity
+    field_simp
+    ring
+
+theorem openGap_subset_Icc (w : List Bool) : openGap w ⊆ Set.Icc (0 : ℝ) 1 := by
+  intro x hx
+  exact ⟨by linarith [(zero_lt_leftEndpoint w), hx.1],
+    by linarith [(rightEndpoint_lt_one w), hx.2]⟩
+
+theorem notMem_preCantorSet_of_mem_wordMap_gap :
+    ∀ (w : List Bool) {x : ℝ}, x ∈ wordMap w '' Set.Ioo (1 / 3) (2 / 3) →
+      x ∉ preCantorSet (w.length + 1)
+  | [], x, hx => by
+    obtain ⟨t, ht, htx⟩ := hx
+    have hx' : x = t := by rw [← htx]; rfl
+    rw [hx']
+    show t ∉ preCantorSet 1
+    rw [preCantorSet_one]
+    rintro (h | h)
+    · exact absurd h.2 (not_le.mpr ht.1)
+    · exact absurd h.1 (not_le.mpr ht.2)
+  | b :: w, x, hx => by
+    obtain ⟨t, ht, htx⟩ := hx
+    have hy : wordMap w t ∈ Set.Icc (0 : ℝ) 1 :=
+      wordMap_mem_Icc ⟨le_trans (by norm_num) (le_of_lt ht.1),
+        le_trans (le_of_lt ht.2) (by norm_num)⟩ w
+    have ih : wordMap w t ∉ preCantorSet (w.length + 1) :=
+      notMem_preCantorSet_of_mem_wordMap_gap w ⟨t, ht, rfl⟩
+    have hxform : x = ((if b then (2 : ℝ) else 0) + wordMap w t) / 3 := by
+      rw [← htx]
+      rfl
+    rw [hxform, List.length_cons, preCantorSet_succ]
+    rintro (⟨z, hz, hze⟩ | ⟨z, hz, hze⟩)
+    · have hz' : z = (if b then (2 : ℝ) else 0) + wordMap w t := by nlinarith [hze]
+      cases b
+      · have hz2 : z = wordMap w t := by
+          simp only [Bool.false_eq_true, if_false, zero_add] at hz'
+          linarith
+        exact ih (by rw [← hz2]; exact hz)
+      · have hz1 := preCantorSet_subset_unitInterval hz
+        simp only [if_true] at hz'
+        linarith [hz1.2, hy.1, hz']
+    · have hz' : z = (if b then (2 : ℝ) else 0) + wordMap w t - 2 := by nlinarith [hze]
+      cases b
+      · have hz1 := preCantorSet_subset_unitInterval hz
+        simp only [Bool.false_eq_true, if_false, zero_add] at hz'
+        linarith [hz1.1, hy.2, hz']
+      · have hz2 : z = wordMap w t := by
+          simp only [if_true] at hz'
+          linarith
+        exact ih (by rw [← hz2]; exact hz)
+
+theorem notMem_cantorSet_of_mem_openGap {w : List Bool} {x : ℝ} (hx : x ∈ openGap w) :
+    x ∉ cantorSet := by
+  obtain ⟨t, ht, htx⟩ := openGap_subset_wordMap_image w hx
+  have hpre : x ∉ preCantorSet (w.length + 1) := by
+    rw [← htx]
+    exact notMem_preCantorSet_of_mem_wordMap_gap w ⟨t, ht, rfl⟩
+  intro hc
+  rw [cantorSet] at hc
+  exact hpre (Set.mem_iInter.mp hc _)
+
+theorem exists_openGap_of_mem_compl {x : ℝ} (hx1 : x ∈ Set.Icc (0 : ℝ) 1)
+    (hx2 : x ∉ cantorSet) :
+    ∃ w : List Bool, x ∈ openGap w := by
+  classical
+  have hex : ∃ n, x ∉ preCantorSet n := by
+    by_contra h
+    push_neg at h
+    exact hx2 (by rw [cantorSet]; exact Set.mem_iInter.mpr h)
+  let n := Nat.find hex
+  have hn : x ∉ preCantorSet n := Nat.find_spec hex
+  have hn0 : 0 < n := by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · rw [h] at hn
+      exact absurd (by simpa using hx1) hn
+    · exact h
+  obtain ⟨m, hm⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  rw [hm] at hn
+  have hmem : x ∈ preCantorSet m := by
+    by_contra hc
+    exact Nat.find_min hex (by omega) hc
+  obtain ⟨w, hw, hxc⟩ := exists_cell_of_mem_preCantorSet hmem
+  obtain ⟨t, ht, htx⟩ := hxc
+  -- the two children of `w` are level `m+1 = n` cells
+  have hchildF : x ∉ cell (w ++ [false]) := by
+    intro h
+    exact hn (by
+      have := cell_subset_preCantorSet (w ++ [false]) h
+      rwa [List.length_append, hw, List.length_singleton] at this)
+  have hchildT : x ∉ cell (w ++ [true]) := by
+    intro h
+    exact hn (by
+      have := cell_subset_preCantorSet (w ++ [true]) h
+      rwa [List.length_append, hw, List.length_singleton] at this)
+  have htgt : 1 / 3 < t := by
+    by_contra h
+    push_neg at h
+    apply hchildF
+    rw [cell_append, cell_single_false]
+    exact ⟨t, ⟨ht.1, h⟩, htx⟩
+  have htlt : t < 2 / 3 := by
+    by_contra h
+    push_neg at h
+    apply hchildT
+    rw [cell_append, cell_single_true]
+    exact ⟨t, ⟨h, ht.2⟩, htx⟩
+  refine ⟨w, ?_, ?_⟩
+  · rw [← htx]
+    exact wordMap_strictMono w htgt
+  · rw [← htx]
+    exact wordMap_strictMono w htlt
+
+theorem iUnion_openGap :
+    (⋃ w : List Bool, openGap w) = Set.Icc (0 : ℝ) 1 \ cantorSet := by
+  ext x
+  constructor
+  · intro hx
+    rw [Set.mem_iUnion] at hx
+    obtain ⟨w, hw⟩ := hx
+    exact ⟨openGap_subset_Icc w hw, notMem_cantorSet_of_mem_openGap hw⟩
+  · rintro ⟨hx1, hx2⟩
+    obtain ⟨w, hw⟩ := exists_openGap_of_mem_compl hx1 hx2
+    exact Set.mem_iUnion.mpr ⟨w, hw⟩
+
+/-! ### Group 5: finitely many large closed gaps -/
+
+theorem diam_Icc_real {a b : ℝ} (hab : a ≤ b) : Metric.diam (Set.Icc a b) = b - a := by
+  apply le_antisymm
+  · apply Metric.diam_le_of_forall_dist_le (by linarith)
+    intro x hx y hy
+    rw [Real.dist_eq, abs_sub_le_iff]
+    constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
+  · have hbdd : Bornology.IsBounded (Set.Icc a b) := by
+      rw [Metric.isBounded_iff]
+      exact ⟨b - a, fun x hx y hy => by
+        rw [Real.dist_eq, abs_sub_le_iff]
+        constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]⟩
+    have h := Metric.dist_le_diam_of_mem hbdd (Set.left_mem_Icc.mpr hab) (Set.right_mem_Icc.mpr hab)
+    rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg (by linarith : (0 : ℝ) ≤ b - a)] at h
+    exact h
+
+theorem closedGap_diam (w : List Bool) :
+    Metric.diam (closedGap w) = (1 / 3 : ℝ) ^ (w.length + 1) := by
+  unfold closedGap
+  rw [diam_Icc_real (le_of_lt (leftEndpoint_lt_rightEndpoint w)), gap_width]
+
+theorem finite_length_eq (n : ℕ) : {w : List Bool | w.length = n}.Finite := by
+  induction n with
+  | zero =>
+    have h : {w : List Bool | w.length = 0} = {[]} := by
+      ext w
+      simp
+    rw [h]
+    exact Set.finite_singleton _
+  | succ n ih =>
+    have h : {w : List Bool | w.length = n + 1} =
+        (fun v => false :: v) '' {w : List Bool | w.length = n} ∪
+          (fun v => true :: v) '' {w : List Bool | w.length = n} := by
+      ext w
+      constructor
+      · intro hw
+        cases w with
+        | nil => simp at hw
+        | cons b v =>
+          have hv : v.length = n := by simpa using hw
+          cases b
+          · exact Or.inl ⟨v, hv, rfl⟩
+          · exact Or.inr ⟨v, hv, rfl⟩
+      · rintro (⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩) <;>
+          (simp only [Set.mem_setOf_eq] at hv; simp [hv])
+    rw [h]
+    exact (ih.image _).union (ih.image _)
+
+theorem finite_length_le (N : ℕ) : {w : List Bool | w.length ≤ N}.Finite := by
+  have h : {w : List Bool | w.length ≤ N} =
+      ⋃ n ∈ Finset.range (N + 1), {w : List Bool | w.length = n} := by
+    ext w
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range]
+    constructor
+    · intro hw
+      exact ⟨w.length, by omega, rfl⟩
+    · rintro ⟨n, hn, rfl⟩
+      omega
+  rw [h]
+  exact Set.Finite.biUnion (Finset.finite_toSet _) (fun n _ => finite_length_eq n)
+
+theorem finite_large_closedGap (ε : ℝ) (hε : 0 < ε) :
+    {w : List Bool | ε ≤ Metric.diam (closedGap w)}.Finite := by
+  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε (by norm_num : (1 / 3 : ℝ) < 1)
+  refine (finite_length_le N).subset ?_
+  intro w hw
+  simp only [Set.mem_setOf_eq] at hw ⊢
+  rw [closedGap_diam] at hw
+  by_contra h
+  push_neg at h
+  have hNat : (3 : ℕ) ^ N ≤ (3 : ℕ) ^ (w.length + 1) :=
+    Nat.pow_le_pow_right (by norm_num) (by omega)
+  have hR : (3 : ℝ) ^ N ≤ (3 : ℝ) ^ (w.length + 1) := by
+    exact_mod_cast hNat
+  have hle : (1 / 3 : ℝ) ^ (w.length + 1) ≤ (1 / 3) ^ N := by
+    rw [one_div_pow, one_div_pow]
+    exact one_div_le_one_div_of_le (by positivity) hR
+  linarith
+
 end DS045CantorGapIntervals
 #print axioms DS045CantorGapIntervals.leftEndpoint_lt_rightEndpoint
 #print axioms DS045CantorGapIntervals.gap_width
 #print axioms DS045CantorGapIntervals.leftEndpoint_mem_cantorSet
 #print axioms DS045CantorGapIntervals.rightEndpoint_mem_cantorSet
 #print axioms DS045CantorGapIntervals.closedGap_pairwise_disjoint
+#print axioms DS045CantorGapIntervals.iUnion_openGap
+#print axioms DS045CantorGapIntervals.finite_large_closedGap
