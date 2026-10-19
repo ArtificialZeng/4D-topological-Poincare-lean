@@ -1,0 +1,94 @@
+@Poincare4D.ProtectedCriticalBoundaryQuotients.exists_protected_critical_boundary_quotients : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ (d c : ℝ),
+      d < c →
+        c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+          ∀ (η : ℝ),
+            0 < η →
+              ∀ (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g),
+                (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+                  ∀ (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x)
+                    (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x),
+                    ∃ C, Nonempty (Poincare4D.ProtectedCriticalBoundaryQuotients.BoundaryComparison C d hbottom htop ⋯)
+@Poincare4D.ProtectedCriticalBoundaryQuotients.BoundaryComparison.bottomMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η} →
+                        {d : ℝ} →
+                          {hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x} →
+                            {htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x} →
+                              {hg : Continuous g} →
+                                Poincare4D.ProtectedCriticalBoundaryQuotients.BoundaryComparison C d hbottom htop hg →
+                                  Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAdjunction C.scales.cut hbottom ≃ₜ
+                                    { x // f₀ x ≤ c + C.scales.b / 4 }
+@Poincare4D.ProtectedCriticalBoundaryQuotients.BoundaryComparison.topMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η} →
+                        {d : ℝ} →
+                          {hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x} →
+                            {htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x} →
+                              {hg : Continuous g} →
+                                Poincare4D.ProtectedCriticalBoundaryQuotients.BoundaryComparison C d hbottom htop hg →
+                                  Poincare4D.ActualAllStrataPairPasting.topBoundaryAdjunction C.scales.cut htop ≃ₜ
+                                    { x // f₁ x ≤ c + C.scales.b / 4 }
+@Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_inverse_fixes : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η d : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η),
+  d ≤ c - C.scales.b →
+    (∀ (x : ↑C.scales.cut.lowerSet), g ↑x ≤ d → ↑(C.homeo (C.scales.cut.lowerCopy x)) = ↑x) →
+      ∀ (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) (hg : Continuous g)
+        (y : { x // f₀ x ≤ c + C.scales.b / 4 }),
+        f₀ ↑y ≤ d →
+          ∃ (hlow : f₀ ↑y ≤ c - C.scales.cut.δ),
+            (Poincare4D.ProtectedCriticalBoundaryQuotients.bottomHomeomorph C hbottom hg).symm y =
+              DifferentialGeometry.Topology.adjunctionLower
+                (Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAttaching C.scales.cut hbottom) ⟨↑y, hlow⟩
+@Poincare4D.ProtectedCriticalBoundaryQuotients.top_inverse_fixes : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η d : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η),
+  d ≤ c - C.scales.b →
+    (∀ (x : ↑C.scales.cut.lowerSet), g ↑x ≤ d → ↑(C.homeo (C.scales.cut.lowerCopy x)) = ↑x) →
+      ∀ (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) (hg : Continuous g)
+        (y : { x // f₁ x ≤ c + C.scales.b / 4 }),
+        f₁ ↑y ≤ d →
+          ∃ (hlow : f₁ ↑y ≤ c - C.scales.cut.δ),
+            (Poincare4D.ProtectedCriticalBoundaryQuotients.topHomeomorph C htop hg).symm y =
+              DifferentialGeometry.Topology.adjunctionLower
+                (Poincare4D.ActualAllStrataPairPasting.topBoundaryAttaching C.scales.cut htop) ⟨↑y, hlow⟩
+'Poincare4D.ProtectedCriticalBoundaryQuotients.exists_protected_critical_boundary_quotients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_inverse_fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ProtectedCriticalBoundaryQuotients.top_inverse_fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
