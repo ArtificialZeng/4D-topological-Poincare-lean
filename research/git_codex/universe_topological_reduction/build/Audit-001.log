@@ -1,0 +1,97 @@
+AUDIT	Poincare4D.UniverseTopologicalReduction.compactChartedSpace_small	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.liftedSphere4ChartedSpace	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.chartSource_small	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.shrinkChartedSpace	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.liftedSphere4_small	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.liftedSphere4ShrinkHomeomorph	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.shrink_compact_t2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.compactChartedSpace_small._simp_1_1	#[propext]
+AUDIT	Poincare4D.UniverseTopologicalReduction.homotopySphere4_small	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.shrinkHomotopyEquiv	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.poincare4d_of_type0	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.liftedSphere4_original_hypotheses	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.UniverseTopologicalReduction.lift_compact_charted_homeomorph	#[propext, Classical.choice, Quot.sound]
+MODULE	CompactChartedSmall	3
+MODULE	ShrinkChartedTransfer	4
+MODULE	PoincareUniverseLift	2
+MODULE	UniverseResidents	4
+COUNT	13
+@Poincare4D.UniverseTopologicalReduction.chartSource_small.{u_1,
+    u_2} : ∀ {H : Type u_2} {M : Type u_1} [inst : TopologicalSpace.{u_2} H] [inst_1 : TopologicalSpace.{u_1} M]
+  (e : OpenPartialHomeomorph.{u_1, u_2} M H),
+  Small.{u_2, u_1}
+    ↑(PartialEquiv.source.{u_1, u_2}
+        (PartialHomeomorph.toPartialEquiv.{u_1, u_2} (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, u_2} e)))
+'Poincare4D.UniverseTopologicalReduction.chartSource_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.UniverseTopologicalReduction.compactChartedSpace_small.{u_1,
+  u_2} : ∀ (H : Type u_2) (M : Type u_1) [inst : TopologicalSpace.{u_2} H] [inst_1 : TopologicalSpace.{u_1} M]
+  [ChartedSpace.{u_2, u_1} H M] [CompactSpace.{u_1} M], Small.{u_2, u_1} M
+'Poincare4D.UniverseTopologicalReduction.compactChartedSpace_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.UniverseTopologicalReduction.shrinkChartedSpace.{u_1,
+  u_2} : (H : Type u_2) →
+  (M : Type u_1) →
+    [inst : TopologicalSpace.{u_2} H] →
+      [inst_1 : TopologicalSpace.{u_1} M] →
+        [ChartedSpace.{u_2, u_1} H M] → [inst_3 : Small.{u_2, u_1} M] → ChartedSpace.{u_2, u_2} H (Shrink.{u_2, u_1} M)
+'Poincare4D.UniverseTopologicalReduction.shrinkChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.UniverseTopologicalReduction.shrinkHomotopyEquiv.{u_1, u_2,
+    u_3} : {M : Type u_1} →
+  {S : Type u_3} →
+    [inst : TopologicalSpace.{u_1} M] →
+      [inst_1 : TopologicalSpace.{u_3} S] →
+        [inst_2 : Small.{u_2, u_1} M] →
+          ContinuousMap.HomotopyEquiv.{u_1, u_3} M S → ContinuousMap.HomotopyEquiv.{u_2, u_3} (Shrink.{u_2, u_1} M) S
+'Poincare4D.UniverseTopologicalReduction.shrinkHomotopyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.UniverseTopologicalReduction.lift_compact_charted_homeomorph.{u_1, u_2,
+  u_3} : ∀ (H : Type u_2) (S : Type u_3) [inst : TopologicalSpace.{u_2} H] [inst_1 : TopologicalSpace.{u_3} S],
+  (∀ (N : Type u_2) [inst_2 : TopologicalSpace.{u_2} N] [T2Space.{u_2} N] [ChartedSpace.{u_2, u_2} H N]
+      (a : ContinuousMap.HomotopyEquiv.{u_2, u_3} N S),
+      Nonempty.{max (u_3 + 1) (u_2 + 1)} (Homeomorph.{u_2, u_3} N S)) →
+    ∀ {M : Type u_1} [inst_2 : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ChartedSpace.{u_2, u_1} H M]
+      [CompactSpace.{u_1} M] (h : ContinuousMap.HomotopyEquiv.{u_1, u_3} M S),
+      Nonempty.{max (u_3 + 1) (u_1 + 1)} (Homeomorph.{u_1, u_3} M S)
+'Poincare4D.UniverseTopologicalReduction.lift_compact_charted_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.UniverseTopologicalReduction.shrink_compact_t2.{u_1,
+  u_2} : ∀ (H : Type u_2) (M : Type u_1) [inst : TopologicalSpace.{u_2} H] [inst_1 : TopologicalSpace.{u_1} M]
+  [inst_2 : ChartedSpace.{u_2, u_1} H M] [inst_3 : CompactSpace.{u_1} M] [T2Space.{u_1} M],
+  have this := ⋯;
+  CompactSpace.{u_2} (Shrink.{u_2, u_1} M) ∧ T2Space.{u_2} (Shrink.{u_2, u_1} M)
+'Poincare4D.UniverseTopologicalReduction.shrink_compact_t2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.UniverseTopologicalReduction.homotopySphere4_small.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ChartedSpace.{0, u_1} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{u_1, 0} M ↑Poincare4D.Sphere4), Small.{0, u_1} M
+'Poincare4D.UniverseTopologicalReduction.homotopySphere4_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.UniverseTopologicalReduction.poincare4d_of_type0.{u_1} : (∀ (N : Type) [inst : TopologicalSpace.{0} N]
+    [T2Space.{0} N] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 N]
+    (a : ContinuousMap.HomotopyEquiv.{0, 0} N ↑Poincare4D.Sphere4),
+    Nonempty.{1} (Homeomorph.{0, 0} N ↑Poincare4D.Sphere4)) →
+  ∀ {M : Type u_1} [inst : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ChartedSpace.{0, u_1} Poincare4D.Euclidean4 M]
+    (h : ContinuousMap.HomotopyEquiv.{u_1, 0} M ↑Poincare4D.Sphere4),
+    Nonempty.{u_1 + 1} (Homeomorph.{u_1, 0} M ↑Poincare4D.Sphere4)
+'Poincare4D.UniverseTopologicalReduction.poincare4d_of_type0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.UniverseTopologicalReduction.liftedSphere4ChartedSpace.{u_1} : ChartedSpace.{0, u_1} Poincare4D.Euclidean4
+  (ULift.{u_1, 0} ↑Poincare4D.Sphere4)
+'Poincare4D.UniverseTopologicalReduction.liftedSphere4ChartedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.UniverseTopologicalReduction.liftedSphere4_small.{u_1} : Small.{0, u_1} (ULift.{u_1, 0} ↑Poincare4D.Sphere4)
+'Poincare4D.UniverseTopologicalReduction.liftedSphere4_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.UniverseTopologicalReduction.liftedSphere4_original_hypotheses.{u_1} : have this :=
+  Poincare4D.UniverseTopologicalReduction.liftedSphere4ChartedSpace.{u_1};
+T2Space.{u_1} (ULift.{u_1, 0} ↑Poincare4D.Sphere4) ∧
+  Nonempty.{u_1 + 1} (ContinuousMap.HomotopyEquiv.{u_1, 0} (ULift.{u_1, 0} ↑Poincare4D.Sphere4) ↑Poincare4D.Sphere4)
+'Poincare4D.UniverseTopologicalReduction.liftedSphere4_original_hypotheses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.UniverseTopologicalReduction.liftedSphere4ShrinkHomeomorph.{u_1} : have this :=
+  Poincare4D.UniverseTopologicalReduction.liftedSphere4_small.{u_1};
+Homeomorph.{u_1, 0} (ULift.{u_1, 0} ↑Poincare4D.Sphere4) (Shrink.{0, u_1} (ULift.{u_1, 0} ↑Poincare4D.Sphere4))
+'Poincare4D.UniverseTopologicalReduction.liftedSphere4ShrinkHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

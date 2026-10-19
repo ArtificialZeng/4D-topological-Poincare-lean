@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/CanonicalCellSphere.lean:27:2: error: Type mismatch: After simplification, term
+  inferInstance
+ has type
+  ChartedSpace E2 ↑{y | dist y 0 = 1}
+but is expected to have type
+  ChartedSpace E2 { x // ‖x‖ = 1 }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/CanonicalCellSphere.lean:31:2: error: Type mismatch: After simplification, term
+  inferInstance
+ has type
+  IsManifold 𝓘(ℝ, E2) ∞ ↑{y | dist y 0 = 1}
+but is expected to have type
+  IsManifold 𝓘(ℝ, E2) ∞ { x // ‖x‖ = 1 }
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/CanonicalCellSphere.lean:31:14: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/CanonicalCellSphere.lean:36:2: error: Type mismatch: After simplification, term
+  contMDiff_coe_sphere
+ has type
+  ContMDiff (𝓡 2) (𝓡 3) ∞ (@Subtype.val (EuclideanSpace ℝ (Fin 3)) fun x => x ∈ {y | dist y 0 = 1})
+but is expected to have type
+  ContMDiff 𝓘(ℝ, E2) (𝓡 3) ∞ (@Subtype.val (EuclideanSpace ℝ (Fin 3)) fun x => ‖x‖ = 1)
