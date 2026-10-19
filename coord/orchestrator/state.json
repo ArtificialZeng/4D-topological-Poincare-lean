@@ -1580816,6 +1580816,13 @@
         "claude_next_geometry",
         "actual_boundary_rlp"
       ]
+    },
+    {
+      "at": "2026-10-19T06:52:41.525030+00:00",
+      "kind": "claude_per_disk_handoff_and_thread_disks_dispatch",
+      "candidate": "1473870d",
+      "handoff": "632a3713",
+      "next_task": "CL-003-THREADDISKS"
     }
   ],
   "milestones": [
@@ -1581721,7 +1581728,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T06:50:31.140677+00:00",
+  "updated_at": "2026-10-19T06:52:41.525042+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586323,23 +1586330,50 @@
     "CL-003-DESIGNPERDISK": {
       "id": "CL-003-DESIGNPERDISK",
       "owner": "claude",
+      "state": "SUBMITTED",
+      "status": "HANDED_OFF",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "allowed_paths": [
+        "research/git_claude/shrinking/DesignDiskLemma81.lean",
+        "research/git_claude/shrinking/design-disk-lemma81-build/"
+      ],
+      "packet": "coord/dispatch/claude-design-per-disk/BRIEF.md",
+      "spec_approved": true,
+      "author_ack_received": true,
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T06:52:41.524446+00:00",
+      "dependencies": [
+        "b19cbca5"
+      ],
+      "next_step": "Whole original tail ShrinksInside relative to one actual descendant disk; no review wait.",
+      "candidate_sha": "1473870d",
+      "handoff_sha": "632a3713",
+      "author_compiled": true,
+      "independent_accepted": false,
+      "reason": "Author continued named successor immediately and compiled actual per-disk+core+ambient forms. Registered filename reconciled; no duplicate requested."
+    },
+    "CL-003-THREADDISKS": {
+      "id": "CL-003-THREADDISKS",
+      "owner": "claude",
       "state": "READY",
       "status": "READY_NOT_ACKNOWLEDGED",
       "worktree": "/Users/zeng/Lean4D-worktrees/claude",
       "branch": "agent/claude",
       "allowed_paths": [
-        "research/git_claude/shrinking/DesignPerDisk.lean",
-        "research/git_claude/shrinking/design-per-disk-build/"
+        "research/git_claude/shrinking/DesignThreadDisks.lean",
+        "research/git_claude/shrinking/design-thread-disks-build/"
       ],
-      "packet": "coord/dispatch/claude-design-per-disk/BRIEF.md",
-      "spec_approved": true,
+      "packet": "coord/dispatch/claude-thread-disks/BRIEF.md",
       "author_ack_received": false,
       "proof_accepted": false,
-      "updated_at": "2026-10-19T06:50:31.140248+00:00",
+      "spec_approved": true,
       "dependencies": [
+        "1473870d",
         "b19cbca5"
       ],
-      "next_step": "Whole original tail ShrinksInside relative to one actual descendant disk; no review wait."
+      "updated_at": "2026-10-19T06:52:41.524446+00:00",
+      "next_step": "Actual selected threading disk family, pairwise separation then original quotient-image separation."
     }
   },
   "recovery": {
