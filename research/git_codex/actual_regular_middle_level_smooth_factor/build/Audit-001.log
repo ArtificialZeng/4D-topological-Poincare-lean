@@ -1,0 +1,213 @@
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiffAt_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiff_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiffWithinAt_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffAt_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffWithinAt_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiffOn_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_factor	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffOn_iff	#[propext, Classical.choice, Quot.sound]
+MODULE	AmbientSmoothLevelFactor	1
+MODULE	ActualFullLevelSmoothFactor	8
+COUNT	9
+@Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiffWithinAt_iff : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup.{0} E] [inst_1 : NormedSpace.{0, 0} ℝ E] [inst_2 : TopologicalSpace.{0} H]
+  (I : ModelWithCorners.{0, 0, 0} ℝ E H) [inst_3 : TopologicalSpace.{0} M] [inst_4 : ChartedSpace.{0, 0} H M]
+  (A Bd : M → Prop)
+  (D : (x : Subtype.{1} fun x => A x) → Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart I A Bd x)
+  {F G X : Type} [inst_5 : NormedAddCommGroup.{0} F] [inst_6 : NormedSpace.{0, 0} ℝ F] [inst_7 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_8 : TopologicalSpace.{0} X] [inst_9 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ {f : X → Subtype.{1} fun x => A x} {s : Set.{0} X} {z : X},
+      have x := Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevelChartedSpace I A Bd D;
+      ContMDiffWithinAt.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n f s z ↔
+        ContMDiffWithinAt.{0, 0, 0, 0, 0, 0, 0} J I n (Function.comp.{1, 1, 1} Subtype.val.{1} f) s z
+'Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiffWithinAt_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffWithinAt_iff : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p)
+  {F G X : Type} [inst_3 : NormedAddCommGroup.{0} F] [inst_4 : NormedSpace.{0, 0} ℝ F] [inst_5 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_6 : TopologicalSpace.{0} X] [inst_7 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ {f : X → Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c} {s : Set.{0} X} {z : X},
+      have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+      ContMDiffWithinAt.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n f s z ↔
+        ContMDiffWithinAt.{0, 0, 0, 0, 0, 0, 0} J Poincare4D.NativeComparisonTransport.nativeModel n
+          (Function.comp.{1, 1, 1} Subtype.val.{1} f) s z
+'Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffWithinAt_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffAt_iff : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p)
+  {F G X : Type} [inst_3 : NormedAddCommGroup.{0} F] [inst_4 : NormedSpace.{0, 0} ℝ F] [inst_5 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_6 : TopologicalSpace.{0} X] [inst_7 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ {f : X → Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c} {z : X},
+      have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+      ContMDiffAt.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n f z ↔
+        ContMDiffAt.{0, 0, 0, 0, 0, 0, 0} J Poincare4D.NativeComparisonTransport.nativeModel n
+          (Function.comp.{1, 1, 1} Subtype.val.{1} f) z
+'Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffAt_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffOn_iff : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p)
+  {F G X : Type} [inst_3 : NormedAddCommGroup.{0} F] [inst_4 : NormedSpace.{0, 0} ℝ F] [inst_5 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_6 : TopologicalSpace.{0} X] [inst_7 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ {f : X → Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c} {s : Set.{0} X},
+      have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+      ContMDiffOn.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n f s ↔
+        ContMDiffOn.{0, 0, 0, 0, 0, 0, 0} J Poincare4D.NativeComparisonTransport.nativeModel n
+          (Function.comp.{1, 1, 1} Subtype.val.{1} f) s
+'Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiffOn_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_iff : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p)
+  {F G X : Type} [inst_3 : NormedAddCommGroup.{0} F] [inst_4 : NormedSpace.{0, 0} ℝ F] [inst_5 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_6 : TopologicalSpace.{0} X] [inst_7 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ {f : X → Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c},
+      have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+      ContMDiff.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n f ↔
+        ContMDiff.{0, 0, 0, 0, 0, 0, 0} J Poincare4D.NativeComparisonTransport.nativeModel n
+          (Function.comp.{1, 1, 1} Subtype.val.{1} f)
+'Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_factor : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p)
+  {F G X : Type} [inst_3 : NormedAddCommGroup.{0} F] [inst_4 : NormedSpace.{0, 0} ℝ F] [inst_5 : TopologicalSpace.{0} G]
+  {J : ModelWithCorners.{0, 0, 0} ℝ F G} [inst_6 : TopologicalSpace.{0} X] [inst_7 : ChartedSpace.{0, 0} G X]
+  {n : WithTop.{0} ℕ∞},
+  LE.le.{0} n ↑Top.top.{0} →
+    ∀ (a : X → ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+      ContMDiff.{0, 0, 0, 0, 0, 0, 0} J Poincare4D.NativeComparisonTransport.nativeModel n a →
+        ∀ (hlevel : ∀ (x : X), Eq.{1} (g (a x)) c),
+          have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+          ContMDiff.{0, 0, 0, 0, 0, 0, 0} J (modelWithCornersEuclideanHalfSpace 4) n fun x => Subtype.mk.{1} (a x) ⋯
+'Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevel_contMDiff_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
