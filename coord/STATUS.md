@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:06:00.030317+00:00
+Updated: 2026-10-19T20:07:29.381828+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
 | claude | BUSY | 2026-10-19T20:00:42.996644+00:00 | Existing Start psi design clicked; exact Git packet74a9db1b9 sent now, new native reply running and input empty. Git ACK pending; no duplicate CLI. |
-| deepseek | AVAILABLE | 2026-10-19T20:05:53.530247+00:00 | DS081 first saved source hit step limit after actual first compile. One bounded continuation has exact source/diagnostic guidance, no new interface search. |
+| deepseek | BUSY | 2026-10-19T20:07:28.486960+00:00 | Actual DS081 source saved and concretely guided compiler repair running, PID25977. Old Desktop handed off; no duplicate writer. Reopen availability after actual host submission/lease release. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
-| DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS | deepseek | CLAIMED | Development pull claim development-pull-d91eb4cd36eb46d2b8e11840796ed7f2 |
+| DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS | deepseek | CLAIMED | Actual first source is saved; one concretely guided continuation is fixing exact constructor/iff errors and compiling. Preserve all attempts; create successful source/Audit/READY before report. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -355,7 +355,7 @@ External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED —
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
 External reservation CL-ACTUAL-BOUNDARY-PSI: NATIVE_START_AND_GIT_POINTER_DELIVERED — 
-External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: GUIDED_SAVED_SOURCE_REPAIR_READY — 
+External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
