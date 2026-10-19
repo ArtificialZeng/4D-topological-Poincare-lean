@@ -1,0 +1,28 @@
+import DesignCompactThreadFlat
+open Set Metric Topology Function
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- CL-003-COMPACTTHREADFLAT Delivery B, the packet's producer, verbatim.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source)
+    {K : Set X} (hK : IsCompact K) (hcore : D.stage e 0 ⊆ K)
+    (i : D.ThreadDiskIndex) :
+    NearHomeomorphismRel (restrictPiece (D.designQuotMap e he) K)
+      {x : K | (x : X) ∈ D.threadDisk e i} :=
+  D.nearHomeomorphismRel_threadDisk_on_compact e he hK hcore i
+
+-- The packet's combined terminal, verbatim.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
+    ∃ K : Set X, IsCompact K ∧ D.stage e 0 ⊆ interior K ∧ K ⊆ e.target ∧
+      ∀ i : D.ThreadDiskIndex,
+        IsFlatTwoCell {x : K | (x : X) ∈ D.threadDisk e i} ∧
+        NearHomeomorphismRel (restrictPiece (D.designQuotMap e he) K)
+          {x : K | (x : X) ∈ D.threadDisk e i} ∧
+        IsFlatTwoCell
+          ((restrictPiece (D.designQuotMap e he) K) ''
+            {x : K | (x : X) ∈ D.threadDisk e i}) :=
+  D.exists_compact_thread_flat_images e he
+
+#print axioms DesignTree.nearHomeomorphismRel_threadDisk_on_compact
+#print axioms DesignTree.exists_compact_thread_flat_images
