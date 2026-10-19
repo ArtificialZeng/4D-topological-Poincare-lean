@@ -1,0 +1,8 @@
+import OriginalSelectedShellAssembly
+
+#print axioms LashofFiniteOriginalShellAssembly.restriction_germs_of_wholeOldRepresentativeAgreement
+#print axioms LashofFiniteOriginalShellAssembly.actualShell
+#print axioms LashofFiniteOriginalShellAssembly.finiteShellCarrier
+#print axioms LashofFiniteOriginalShellAssembly.TopChartData
+#print axioms LashofFiniteOriginalShellAssembly.exists_finite_shell_adjoining
+#print axioms LashofFiniteOriginalShellAssembly.exists_original_selected_shell_representatives

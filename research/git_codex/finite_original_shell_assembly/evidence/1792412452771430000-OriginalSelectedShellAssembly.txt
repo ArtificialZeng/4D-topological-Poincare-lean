@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/OriginalSelectedShellAssembly.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/OriginalSelectedShellAssembly.lean:59:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/OriginalSelectedShellAssembly.lean:65:4: error: Type mismatch
+  LE.le.trans (image_mono (subset_iUnion₂ (↑s) s.property.left)) subset_union_right
+has type
+  @image ?m.408 ?m.404 ?m.405 (?m.411 ↑s ⋯) ⊆ ?m.424 ∪ ?m.405 '' ⋃ i', ⋃ (j' : i' ∈ S.faces), ?m.411 i' j'
+but is expected to have type
+  @image Euclidean4 M (↑χ) (cell R ↑s) ⊆ D ∪ ↑χ '' ⋃ t ∈ S.faces, cell R t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_original_shell_assembly/OriginalSelectedShellAssembly.lean:82:4: error: Type mismatch: After simplification, term
+  have this := Exists.intro hBK hcomp;
+  this
+ has type
+  ∃ (h : manifoldCarrier R S L order χ D m ∪ ⋃ s, actualShell χ R (↑s) (c s) ⊆ K),
+    IntervalRepresentativeComparison fBase (restrictRepresentative ⋯ φ) hBase
+but is expected to have type
+  ∃ (h : manifoldCarrier R S L order χ D m ∪ ⋃ s, actualShell χ R (↑s) (c s) ⊆ K),
+    IntervalRepresentativeComparison fBase (restrictRepresentative ⋯ φ) hBase
+'LashofFiniteOriginalShellAssembly.exists_original_selected_shell_representatives' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
