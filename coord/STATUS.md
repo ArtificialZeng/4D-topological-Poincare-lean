@@ -1,22 +1,22 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T12:21:47.225053+00:00
+Updated: 2026-10-19T12:29:05.911620+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T12:21:45.678439+00:00 | Finite original shell assembly actively compiles; separate crossbatch finite geometry contract. Single-shell bounded milestone PASS; global S2 not closed. |
-| claude | BUSY | 2026-10-19T12:21:45.678439+00:00 | A/B completed80fd491a+3fc14a7b. Existing WhiteheadSpanningDiskSlice WIP observed; exact hook packet queued unread, no duplicate CLI. |
-| deepseek | BUSY | 2026-10-19T12:21:45.678439+00:00 | DS057 resumed after concrete include/import guidance; actual commits8cdc30b3 and916a50f1 close3/7 conclusions. Remaining same scope active. |
+| claude | BUSY | 2026-10-19T12:29:04.389696+00:00 | Actual hook ACKd73a3da6 and proofcbbe60be observed; no-wrap correction accepted; latest handoff pending intake. |
+| deepseek | DISPATCHING | 2026-10-19T12:29:04.389696+00:00 | DS057 three compiled conclusions handed off; Codex isolated completion owns remaining geometry. DS058 exact nonoverlapping annular-buffer task ready for existing Desktop. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| DS-057-DESKTOP | deepseek | IN_PROGRESS | Three of seven actual geometry conclusions compiled after scoped import/binder guidance; complete unchanged finite perforated carrier equality and coverage. Codex already consumes independent trace helper. |
-| CL-WHITEHEAD-HOOK-SLICES | claude | IN_PROGRESS | Existing generic-slice/tube-containment WIP observed. New actual-hook cap packet8d843280 queued, UI unread; preserve current proof and await read ACK, no duplicate worker. |
-| CX-FINITE-ORIGINAL-SHELL-ASSEMBLY | codex | IN_PROGRESS | Actual finite original topcell shell adjoining with one retained chart family and literal whole old homotopy; consume DS057 trace, preserve original holes. |
-| CX-CROSS-BATCH-S2-CONTRACT | codex | IN_PROGRESS | One precise actual compact-buffer task contract avoiding prior doubled holes; no duplicate globalizer or assumed stationarity. |
+| CL-WHITEHEAD-HOOK-SLICES | claude | IN_PROGRESS | Actual hook one-stage proof commit observed; read final handoff before status/next consumer. No-wrap correction accepted. |
+| CX-DS057-COMPLETION | codex | IN_PROGRESS | Finish original DS057 conclusions2/3/6/7 and exact terminal by importing author three proofs. Preserve original charts/radii and DS draft attribution. |
+| DS-058-DESKTOP | deepseek | READY | Construct same-old-hole actual annular compact buffer from prior shell/core coverage; consume fixed contract, no global LF/stationarity assumption. |
+| CX-ACTUAL-PERFORATED-COMPACT-EXTENSION | codex | IN_PROGRESS | Actual originalD whole homotopy through buffered finite shell extension, same normalized hole family, actual compact coverage. Await only genuine DS057 completion terminal. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -295,12 +295,15 @@ External reservation CX-GLOBAL-S2-CONSUMER-MAP: MAP_DELIVERED_NO_PROOF_CLAIM —
 External reservation DS-056-DESKTOP: AUTHOR_COMPILED — 
 External reservation CX-ORIGINAL-SHELL-ADJOINING: AUTHOR_COMPILED — 
 External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE — 
-External reservation DS-057-DESKTOP: IN_PROGRESS — 
+External reservation DS-057-DESKTOP: HANDED_OFF_PARTIAL_3_OF_7 — 
 External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED — 
-External reservation CL-WHITEHEAD-HOOK-SLICES: PREEXISTING_SLICE_WIP_PRESERVED_HOOK_MESSAGE_QUEUED — 
-External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: IN_PROGRESS — 
-External reservation CX-CROSS-BATCH-S2-CONTRACT: IN_PROGRESS — 
+External reservation CL-WHITEHEAD-HOOK-SLICES: AUTHOR_ACK_ACTIVE — 
+External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: AUTHOR_COMPILED — 
+External reservation CX-CROSS-BATCH-S2-CONTRACT: SPECIFICATION_DELIVERED_NOT_A_PROOF — 
+External reservation CX-DS057-COMPLETION: IN_PROGRESS — 
+External reservation DS-058-DESKTOP: READY — 
+External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
