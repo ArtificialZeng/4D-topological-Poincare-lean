@@ -8,7 +8,7 @@ The spatial stages are literally `LashofOrderedManifoldCells.manifoldCarrier R S
 
 R finite and a combinatorial 4-manifold with boundary; L subcomplex of S subcomplex of R; original cardinality-sorted relative face order; all selected original faces off the boundary of R; whole selected original cells in c.source; original D closed; selected new cell images disjoint D. The low-index cutoff is constructed by DS054 from the original order, not assumed. M requires its actual Euclidean4 charted topology, Hausdorffness and metrizability, not a global PL structure.
 
-The old input representatives live on A0 = D union the images of the L-cells. A0 is NOT silently identified with D. InitialCarrierRepresentatives at 6a209cde separately supplies a legitimate common neighborhood for rebasing old D-data, and the next buffered manifold selection supplies image(L-cells) inside that neighborhood. Faces with five vertices remain outside this comparison. Top-cell shell extension, infinite globalization, smoothing and Freedman deep geometry are still required. This is not S2 or the original 4D Poincare theorem.
+The old input representatives live on A0 = D union the images of the L-cells. A0 is NOT silently identified with D. InitialCarrierRepresentatives at 6a209cde separately supplies a legitimate common neighborhood for rebasing old D-data, and the next buffered manifold selection supplies image(L-cells) inside that neighborhood. No new relative faces with five vertices are attached by this comparison; the fixed initial L may already contain such faces. Top-cell shell extension, infinite globalization, smoothing and Freedman deep geometry are still required. This is not S2 or the original 4D Poincare theorem.
 
 ## Sources and development dependencies
 
