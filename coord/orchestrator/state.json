@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "AVAILABLE",
-      "reason": "Fresh DS036 worker exited at step limit; failed source preserved60a682aa. No automatic retry; root now owns exact cylinder proof.",
+      "status": "BUSY",
+      "reason": "One fresh bounded DS037 finite-coordinate producer reserved in idle deepseek-4; DS036 is complete by Codex, no repeat.",
       "model": "deepseek-flash",
       "reasoning": "max",
       "transport": "existing_dsh_bounded_worker",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T05:03:52.732713+00:00"
+      "checked_at": "2026-10-19T05:08:53.497411+00:00"
     }
   },
   "events": [
@@ -1580736,6 +1580736,12 @@
       "kind": "root_relative_cylinder_author_candidate",
       "proof_commit": "96aaebe62c99c259177edcf9c7c4f0cfef817e46",
       "proof_accepted": false
+    },
+    {
+      "at": "2026-10-19T05:08:53.937004+00:00",
+      "kind": "ds037_bounded_dispatch",
+      "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS037-20261019T050853Z",
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1581641,7 +1581647,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T05:07:57.059207+00:00",
+  "updated_at": "2026-10-19T05:08:53.937016+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586099,6 +1586105,36 @@
       "author_compiled": true,
       "proof_commit": "96aaebe62c99c259177edcf9c7c4f0cfef817e46",
       "next_step": "Actual geometric boundary-to-simplicial cylinder producer, then strict boundary RLP; use candidate immediately."
+    },
+    "DS-037-FRESH-CLI": {
+      "id": "DS-037",
+      "owner": "deepseek",
+      "state": "CLAIMED",
+      "status": "AWAITING_HANDOFF",
+      "execution_environment": "isolated_bounded_cli",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-037-boundary-parameters/"
+      ],
+      "task_ids": [
+        "DS-037"
+      ],
+      "packet": "coord/dispatch/deepseek-boundary-parameters/BRIEF.md",
+      "base_sha": "60a682aa3a8d5673a0bd23ef1395be27a99a91bf",
+      "runtime_state_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS037-20261019T050853Z/state.json",
+      "runtime_bounds": {
+        "seconds": 600,
+        "steps": 30,
+        "output_tokens": 40000,
+        "request_tokens": 24000,
+        "automatic_retry": false
+      },
+      "model": "deepseek-flash",
+      "reasoning": "max",
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T05:08:53.497411+00:00",
+      "next_step": "Actual boundary parameter membership/map/naturality only; existing cylinder reused."
     }
   },
   "recovery": {
