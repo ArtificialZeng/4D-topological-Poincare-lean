@@ -1,7 +1,0 @@
-import Poincare4D.GlobalPlumbingBoundaryLoop
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.phasePhysical_one
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.injective_localPhysicalPath
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.outsideBoundaryPoint_eq_port
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.local_outside_intersection
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.isClosedEmbedding_circleLoop
-#print axioms Poincare4D.GlobalPlumbingBoundaryLoop.boundaryLoop_eq_iff

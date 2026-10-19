@@ -1,6 +1,0 @@
-import DumbbellBoundaryCover
-
-#print axioms Poincare4D.DumbbellBoundaryCover.S3
-#print axioms Poincare4D.DumbbellBoundaryCover.foot_subset_ball
-#print axioms Poincare4D.DumbbellBoundaryCover.foot_boundaryPredicate_of_mem_frontier
-#print axioms Poincare4D.DumbbellBoundaryCover.frontier_cases

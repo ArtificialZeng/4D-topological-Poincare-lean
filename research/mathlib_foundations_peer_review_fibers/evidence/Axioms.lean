@@ -1,7 +1,0 @@
-import FiniteRegularFiber
-#print axioms IsCompact.finite_fiber_of_eventually_ne
-#print axioms HasStrictFDerivAt.exists_injOn_of_injective
-#print axioms IsCompact.finite_fiber_of_hasFDerivWithinAt
-#print axioms IsCompact.finite_fiber_of_hasFDerivAt
-#print axioms IsCompact.finite_fiber_of_hasStrictFDerivAt
-#print axioms IsCompact.finite_fiber_of_contDiffAt

@@ -1,7 +1,0 @@
-import Poincare4D.FlatAvoidance
-
-#print axioms Poincare4D.FlatAvoidance.isSigmaCompact_inter_open
-#print axioms Poincare4D.FlatAvoidance.dense_avoidance_closure_inter_support
-#print axioms Poincare4D.FlatAvoidance.dense_avoidance_of_flat_sigmaCompact
-#print axioms Poincare4D.FlatAvoidance.exists_small_avoidance_of_flat_sigmaCompact
-#print axioms Poincare4D.FlatAvoidance.exists_close_avoidance_of_flat_sigmaCompact

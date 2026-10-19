@@ -1,5 +1,0 @@
-import CompactRegularStability
-#print axioms IsCompact.exists_pos_forall_injective_at_zero_of_norm_sub_lt
-#check @IsCompact.exists_pos_forall_injective_at_zero_of_norm_sub_lt
-#print axioms IsCompact.exists_pos_forall_injective_fderiv_at_zero_of_norm_sub_lt
-#check @IsCompact.exists_pos_forall_injective_fderiv_at_zero_of_norm_sub_lt

@@ -1,2 +1,0 @@
-import ReusableFiniteWhitneySelfPosition
-#print axioms Poincare4D.CoreReembedding.ReusableFiniteWhitneySelfPosition.exists_relative_finite_self_position

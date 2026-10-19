@@ -1,7 +1,0 @@
-import NormalCrossingMeridians
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.bijective_meridian_map
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.normal_complement_generated
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.crossing_complement_generated
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.crossingCoordinates
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.regular_complement_generated
-#print axioms Poincare4D.CoreReembedding.NormalCrossingMeridians.product_right_generated

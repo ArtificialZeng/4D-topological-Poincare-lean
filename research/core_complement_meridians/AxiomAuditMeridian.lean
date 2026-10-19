@@ -1,5 +1,0 @@
-import LocalNormalMeridianNullity
-#print axioms Poincare4D.ComplementMeridians.LocalNormalMeridianNullity.Ambient
-#print axioms Poincare4D.ComplementMeridians.LocalNormalMeridianNullity.crossingMap
-#print axioms Poincare4D.ComplementMeridians.LocalNormalMeridianNullity.good_of_geometric_dual
-#print axioms Poincare4D.ComplementMeridians.LocalNormalMeridianNullity.good_crossing_chart

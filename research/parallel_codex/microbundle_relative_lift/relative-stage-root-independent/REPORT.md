@@ -1,9 +1,0 @@
-# Independent acceptance — relative normalized time-one transport
-
-Root is not an author of the three source modules and read their complete definitions/proofs. ConstantFamilyRaise uses a true same-base germ isomorphism, with both inverse and forward domains retained. SupportedConstantFamilyRaise actually constructs an open representative domain by closed-cover pasting; source containment is proved, not an assumed certificate. The local family may be nontrivial.
-
-RelativeConstantFamilyTransport constructs three nested neighbourhoods and two Urysohn cutoffs. The first cutoff has closed support inside V, equals one near C; the complementary cutoff is zero near C, and their maximum is one everywhere. The second, absolute constant-family equivalence comes from the independently accepted initial-face transport and literal pullback equivalences; no relative transport result is reused circularly. Composition keeps both actual domains. Above the resulting open neighbourhood of C, at every time, its second stage is the identity and its first stage agrees with the actual normalized e_one composed with e_time inverse, with source membership proved explicitly. The whole time-one fibre is fixed on the representative source.
-
-Independent fresh-three-source gate: official Lean 4.35.0; zero source diagnostics; all38 constants/public10 only standard three axioms; actual5073 headers; scoped51764 hashes unchanged. All new modules load from the fresh overlay. Accepted canonical dependencies are reused read-only, not claimed freshly re-proved. Exact evidence is verification.json.
-
-This closes normalized relative time-one transport. It does not yet assert literal preservation of a prescribed unnormalized map family, the time-zero version, the horn/collar extension of Lashof Theorem A, or realization by an immersion of the base.

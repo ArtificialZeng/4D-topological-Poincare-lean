@@ -1,6 +1,0 @@
-import ConnectedCleanDoubleChart
-#print axioms Poincare4D.CoreReembedding.ConnectedCleanDoubleChart.proper_map
-#print axioms Poincare4D.CoreReembedding.ConnectedCleanDoubleChart.double_mem_cleanTarget
-#print axioms Poincare4D.CoreReembedding.ConnectedCleanDoubleChart.entire_preimage_iff
-#print axioms Poincare4D.CoreReembedding.ConnectedCleanDoubleChart.mem_whole_immersion_iff_axes
-#print axioms Poincare4D.CoreReembedding.ConnectedCleanDoubleChart.exists_closed_bidisk_in_source

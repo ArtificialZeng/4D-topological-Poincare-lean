@@ -1,8 +1,0 @@
-import ConnectedWhitneyMove
-import WhitneyWholeImmersion
-#print axioms Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_actual_whitney_move
-#print axioms Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_whole_connected_whitney_move
-#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.contDiff_moved
-#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.isImmersionAt_moved
-#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.injective_moved_final
-#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.proper_moved

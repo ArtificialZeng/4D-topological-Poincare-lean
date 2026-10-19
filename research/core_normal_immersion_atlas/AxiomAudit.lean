@@ -1,7 +1,0 @@
-import WholeDoubleChart
-
-#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient
-#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates
-#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.sumCoordinates
-#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.hasFDerivAt_sumCoordinates
-#print axioms Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.exists_whole_double_chart

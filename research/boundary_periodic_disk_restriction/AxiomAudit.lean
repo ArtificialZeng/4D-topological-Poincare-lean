@@ -1,8 +1,0 @@
-import Poincare4D.BoundaryPeriodicDiskRestriction
-
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.planeCoordinates
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.isOpenEmbedding_planeCoordinates
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.planeCoordinates_zero
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.planeCoordinatesOn
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.isOpenEmbedding_planeCoordinatesOn
-#print axioms Poincare4D.BoundaryPeriodicDiskRestriction.exists_closedDisk_restriction

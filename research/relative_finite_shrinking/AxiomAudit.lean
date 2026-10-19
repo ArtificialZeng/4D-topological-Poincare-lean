@@ -1,5 +1,0 @@
-import Poincare4D.RelativeFiniteShrinking
-
-#print axioms Poincare4D.AdmissibleDiagram.exists_shrinking_cell_cover_avoiding_closed
-#print axioms Poincare4D.AdmissibleDiagram.exists_clear_finite_disjoint_cells_relative
-#print axioms Poincare4D.AdmissibleDiagram.exists_relative_finite_right_shrinking

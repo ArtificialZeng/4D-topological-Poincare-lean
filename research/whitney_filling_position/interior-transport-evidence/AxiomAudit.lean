@@ -1,2 +1,0 @@
-import HalfDiskInteriorPositionTransport
-#print axioms Poincare4D.WhitneyFillingPosition.HalfDiskInteriorPositionTransport.parameterized_interior_position

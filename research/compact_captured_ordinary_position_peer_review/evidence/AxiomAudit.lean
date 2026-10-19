@@ -1,2 +1,0 @@
-import CompactCapturedOrdinaryPosition
-#print axioms Poincare4D.CoreReembedding.CompactCapturedOrdinaryPosition.exists_captured_ordinary_position

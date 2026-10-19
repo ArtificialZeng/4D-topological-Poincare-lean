@@ -1,2 +1,0 @@
-import CassonNormalPreservation
-#print axioms Poincare4D.CoreReembedding.CassonNormalPreservation.final_normal_data

@@ -1,7 +1,0 @@
-import FiniteKinkChildrenKills
-
-#print axioms Poincare4D.FiniteKinkActualChildren.parent_kills_canonicalBasedLoop
-#print axioms Poincare4D.FiniteKinkActualChildren.parent_kills_free_generator
-#print axioms Poincare4D.FiniteKinkActualChildren.parent_map_comp_freeGroup_eq_one
-#print axioms Poincare4D.FiniteKinkActualChildren.parent_fundamentalGroup_map_eq_one
-#print axioms Poincare4D.FiniteKinkActualChildren.parent_fundamentalGroup_hom_eq_one

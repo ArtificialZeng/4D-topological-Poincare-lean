@@ -1,6 +1,0 @@
-import ActualBareProductConsumer
-
-#print axioms Poincare4D.ActualProductConsumer.capped_homeomorph_boundary
-#print axioms Poincare4D.ActualProductConsumer.capped_homeomorph_end_permutation
-#print axioms Poincare4D.ActualProductConsumer.endRespectingProduct_of_unmarked
-#print axioms Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product

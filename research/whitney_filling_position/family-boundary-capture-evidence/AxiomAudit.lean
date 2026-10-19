@@ -1,3 +1,0 @@
-import FamilyBoundaryCapture
-#print axioms Poincare4D.WhitneyFillingPosition.exists_boundary_disjoint_capture
-#print axioms Poincare4D.WhitneyFillingPosition.exists_family_boundary_capture

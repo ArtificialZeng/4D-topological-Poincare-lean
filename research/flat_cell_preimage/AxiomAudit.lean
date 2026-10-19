@@ -1,5 +1,0 @@
-import Poincare4D.FlatCellPreimage
-
-#print axioms Poincare4D.FlatCellPreimage.dist_normalize_eq_abs_norm_sub_one
-#print axioms Poincare4D.FlatCellPreimage.exists_annulus_width_of_disjoint_sphere
-#print axioms Poincare4D.FlatCellPreimage.exists_four_disk_preimage_of_regular_flat_boundary

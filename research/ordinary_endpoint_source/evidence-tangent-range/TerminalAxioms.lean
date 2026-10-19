@@ -1,4 +1,0 @@
-import EndpointTangentRange
-#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.parametrization_tangent_range
-#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.boundary_germ_first_vector_mem
-#print axioms Poincare4D.CoreReembedding.OrdinaryEndpointSource.boundary_germ_transverse

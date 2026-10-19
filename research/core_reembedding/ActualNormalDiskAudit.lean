@@ -1,4 +1,0 @@
-import ActualNormalDiskClearing
-import FiniteObstacleExitArc
-#print axioms Poincare4D.CoreReembedding.ActualNormalDiskClearing.exists_actual_normal_disk_clearing
-#print axioms Poincare4D.CoreReembedding.FiniteObstacleExitArc.exists_finite_avoiding_exit_arc

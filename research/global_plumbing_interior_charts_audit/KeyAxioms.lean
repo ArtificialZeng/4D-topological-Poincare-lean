@@ -1,8 +1,0 @@
-import Poincare4D.GlobalPlumbingInteriorCharts
-
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.realization_localLift
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.preimage_range_localChart
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.isOpenEmbedding_localChart
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.outsidePorts_not_mem_outsideRegion
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.preimage_range_outsideChart
-#print axioms Poincare4D.GlobalPlumbingInteriorCharts.isOpenEmbedding_outsideChart

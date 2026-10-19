@@ -1,8 +1,0 @@
-import Poincare4D.GlobalPlumbingSeam
-
-#print axioms Poincare4D.GlobalPlumbingSeam.isOpen_source
-#print axioms Poincare4D.GlobalPlumbingSeam.continuous_seamMap
-#print axioms Poincare4D.GlobalPlumbingSeam.tubeMap_eq_port
-#print axioms Poincare4D.GlobalPlumbingSeam.injective_seamMap
-#print axioms Poincare4D.GlobalPlumbingSeam.seamMap_port
-#print axioms Poincare4D.GlobalPlumbingSeam.seamMap_port_outside

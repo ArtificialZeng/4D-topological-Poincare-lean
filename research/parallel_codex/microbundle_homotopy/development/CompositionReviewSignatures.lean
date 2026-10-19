@@ -1,6 +1,0 @@
-import LocallyFiniteLiftComposition
-import HalfIntervalTriviality
-set_option pp.universes true in
-#check @PunctureSmoothing.Microbundle.exists_pasting_of_filtered_words
-set_option pp.universes true in
-#check @PunctureSmoothing.Microbundle.isTrivial_of_two_interval_restrictions

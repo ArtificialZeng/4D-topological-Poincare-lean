@@ -1,9 +1,0 @@
-import Poincare4D.KinkyGeneratorFilling
-import Poincare4D.ActualKinkLoop
-
-#print axioms Poincare4D.KinkyGeneratorFilling.attachedBoundary_nullhomotopic
-#print axioms Poincare4D.KinkyGeneratorFilling.adjunction_kills_attaching_core_class
-#print axioms Poincare4D.KinkyGeneratorFilling.ordinary_attachment_kills_core_class
-#print axioms Poincare4D.ActualKinkLoop.CoreData.attached_circleLoop_nullhomotopic
-#print axioms Poincare4D.ActualKinkLoop.CoreData.next_kills_actual_doublePointPath
-#print axioms Poincare4D.ActualKinkLoop.CoreData.next_kills_doublePointLoop_class

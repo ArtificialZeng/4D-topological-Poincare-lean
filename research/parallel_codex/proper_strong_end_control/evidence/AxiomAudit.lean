@@ -1,3 +1,0 @@
-import StrongSmoothEndControl
-#print axioms Poincare4D.ProperStrongEndControl.exists_actual_strong_controlled_ends
-#print axioms Poincare4D.ProperStrongEndControl.exists_actual_strong_smooth_controlled_barriers

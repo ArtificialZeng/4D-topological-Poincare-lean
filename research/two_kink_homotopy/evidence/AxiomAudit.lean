@@ -1,4 +1,0 @@
-import TwoKinkHomotopyType
-
-#print axioms Poincare4D.TwoKinkHomotopyType.homotopyEquivPinchedInterval
-#print axioms Poincare4D.TwoKinkHomotopyType.inverse_quotient_mk

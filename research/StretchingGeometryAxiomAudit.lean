@@ -1,6 +1,0 @@
-import Poincare4D.StretchingGeometry
-
-#print axioms Poincare4D.StretchingGeometry.interior_chart_closedBall_radius
-#print axioms Poincare4D.StretchingGeometry.frontier_chart_closedBall_radius
-#print axioms Poincare4D.StretchingGeometry.exists_unperturbed_stretching_geometry
-#print axioms Poincare4D.StretchingGeometry.exists_stretching_geometry

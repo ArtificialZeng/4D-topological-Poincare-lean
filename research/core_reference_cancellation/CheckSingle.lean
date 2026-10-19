@@ -1,8 +1,0 @@
-import SingleKinkCancellation
-#print axioms Poincare4D.SingleKinkCancellation.parentComparison_restrictedTube
-#print axioms Poincare4D.SingleKinkCancellation.filledToReference
-#print axioms Poincare4D.SingleKinkCancellation.cancellation
-#print axioms Poincare4D.SingleKinkCancellation.cancellationBall
-#print axioms Poincare4D.SingleKinkCancellation.cancellation_cell
-#print axioms Poincare4D.SingleKinkCancellation.cancellation_cell_normal
-#print axioms Poincare4D.SingleKinkCancellation.cancellation_parent

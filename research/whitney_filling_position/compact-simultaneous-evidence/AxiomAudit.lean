@@ -1,4 +1,0 @@
-import CompactSimultaneousPosition
-
-#print axioms Poincare4D.CoreReembedding.CompactSimultaneousPosition.exists_relative_simultaneous_position
-#print axioms Poincare4D.CoreReembedding.CompactSimultaneousPosition.exists_relative_simultaneous_filling

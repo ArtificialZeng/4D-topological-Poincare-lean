@@ -1,9 +1,0 @@
-# Independent review: actual seam-edge marked boundary
-
-FINAL PASS for the frozen `CutSeamEdgeBoundary.lean`, two public declarations, SHA256 `33ade7616f8a1d5320a40a481272f51ba15501e1a478bdec48067faba15058df`. No source, canonical, reference or configuration was changed. No correction is requested.
-
-The complete source and canonical `DumbbellBoundary.lean` were read. The actual `exists_edge_halfSpace_chart` supplies the real S3 open partial homeomorphism, the same original endpoint, its zero image and the entire-source actual sphereBall half-space membership equivalence. Thus the generic HalfSpaceChartBoundary premise is fully discharged by actual geometry, rather than reintroduced as a desired hypothesis. The actual `sphereBoundary` range is rewritten using the already proved equality with the ambient frontier of the same sphereBall range. Native frontier/interior transport then yields the entire-source boundary-zero and positive-interior equivalences, and the exact image equality with both chart source and target restrictions present.
-
-The endpoint retains every original sphere-radius complex parameter and both signs/port labels. This proves actual local marked-boundary flattening at the attaching-circle points. It does not assert a global collar, whole-boundary standard placement, or Kirby/preferred framing.
-
-Independent fresh verification rebuilt the complete source into this review directory's own object, then queried both public declarations. All runs exit 0, the source log is empty, and there are no warnings; only propext/Classical.choice/Quot.sound occur. The actual import-header closure has 5748 sources and all 5786 tracked hashes remain unchanged. Freeze matching, forbidden-token and unresolved-import checks pass. Full commands and environment are in evidence/verification.json. No author object was used.

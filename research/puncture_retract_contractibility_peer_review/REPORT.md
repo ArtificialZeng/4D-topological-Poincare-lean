@@ -1,5 +1,0 @@
-# Independent review: actual retract contractibility
-
-The root reviewer read the complete frozen source. The hypotheses are genuine maps s:N→M and r:M→N, an equality r∘s=id_N, the supplied homotopy equivalence M≃ₕS, and nullity of every map S→N. The proof applies universal nullity to r∘h.invFun, precomposes with h.toFun∘s, and uses the actual left-inverse homotopy of h plus the retraction equality to identify this map up to homotopy with id_N. The nullhomotopy therefore yields ContractibleSpace N. The pointwise variant derives the equality of continuous maps by extensionality.
-
-No CW-type or geometric recognition hypothesis is added. This is a valid generic auxiliary theorem; an original-puncture theorem must still construct its geometric inputs. The root freshly elaborated the complete source and both axiom queries in a separate review output. Both exited successfully with zero warnings; only the standard three axioms occurred, and all six recorded hashes stayed unchanged. See verification.json.

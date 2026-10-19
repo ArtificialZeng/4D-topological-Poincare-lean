@@ -1,4 +1,0 @@
-import CorneredSmoothFilling
-import CorneredCutoffPerturbation
-#print axioms Poincare4D.CoreReembedding.CorneredSmoothFilling.exists_smooth_relative_filling_off_closed_set
-#print axioms Poincare4D.CoreReembedding.CorneredCutoffPerturbation.exists_small_relative_doublePerturbation
