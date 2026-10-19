@@ -82,3 +82,12 @@ error: object file '…/overlay/Mathlib/Analysis/NormedSpace/Basic.olean'
 so that overlay does not unblock the trumpet file either: it is missing the normed-space layer.  The
 environment conclusion stands — a full Mathlib object build is the prerequisite — and no other
 overlay/build containing it was found under the shared tree in the searched roots.
+
+## Round 22: broader search for a full Mathlib build
+
+A broader `find /Users/zeng -name Basic.olean -path "*Mathlib/Analysis/NormedSpace/Basic.olean"`
+(bounded to 120 s) returned **nothing**.  Combined with rounds 18–19, this confirms that no full
+Mathlib object build exists anywhere on this machine's accessible tree; the DS-011 trumpet
+implementation therefore needs either a full Mathlib build to be produced (hours-scale, outside any
+bounded task) or an environment that already carries one.  The definitions and the concrete map stay
+preserved in `research/git_deepseek/DS-011-slide-trumpet/TrumpetModel.lean` and the design note above.
