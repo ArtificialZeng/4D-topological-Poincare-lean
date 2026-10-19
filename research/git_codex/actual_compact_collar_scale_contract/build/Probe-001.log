@@ -1,0 +1,37 @@
+CollarScaleData : ℝ → ℝ → ℝ → ℝ → Type
+@rounding_gap : ∀ {n k : ℕ} {hk : k ≤ n} {c η : ℝ} {H : Type u_1} {X : Type u_2} [inst : TopologicalSpace H]
+  [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} {f : X → ℝ}
+  {D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f}
+  (q : Poincare4D.NativeCriticalAttachment.RoundingData D η) (σ : ℝ),
+  0 ≤ σ → σ < q.R₀ ^ 2 / 64 → max (q.r ^ 2) σ < q.R₂ ^ 2 / 2 - q.ε
+@CompactCollarScaleInput : {n k : ℕ} →
+  {hk : k ≤ n} →
+    {c : ℝ} →
+      {η : ℝ} →
+        {H : Type u_1} →
+          {X : Type u_2} →
+            [inst : TopologicalSpace H] →
+              [inst_1 : TopologicalSpace X] →
+                [inst_2 : ChartedSpace H X] →
+                  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} →
+                    {f : X → ℝ} →
+                      {D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f} → Prop
+@JointCompactCollarScales : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} → Poincare4D.ActualJointRoundingContract.JointRoundings F c η → Type
+@JointCompactCollarScaleInput : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop
+'Poincare4D.ActualCompactCollarScaleContract.rounding_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
