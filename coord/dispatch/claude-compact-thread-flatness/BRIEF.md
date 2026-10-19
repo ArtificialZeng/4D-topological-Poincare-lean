@@ -174,3 +174,7 @@ returned exit 0 with no warnings (`smoke-result.json`, `smoke.log`). No object
 bank was modified. This preflight establishes that the stated subtype and
 quotient-image targets elaborate in the current environment, not that the
 requested geometric construction has been proved.
+
+## Reconcile already-started author work (2026-10-19)
+
+Root read author contract0e3f4e70 and the actual ChartPlaneFlat diff. Continue existing `DesignCompactStep2.lean` and `design-compact-step2-build/` instead of renaming/recreating files merely to match suggested names. The specific reported strengthening `exists_flatChart_subset` in ChartPlaneFlat.lean is approved: the original isFlatTwoCell_chartPlane statement is preserved as its corollary, and range control is a concrete prerequisite for compact subtype flatness. Compile the affected original consumer once after the change. Do not recopy the geometry or redo the nullity API. The exact ambient-flatness proof2667e693 remains preserved in Git. An explicit positive radius with source inclusion is acceptable in component lemmas; the final existence theorem must produce that radius, not leave it as the original missing input.
