@@ -85,3 +85,19 @@ OpenRegion, RelativeAgree, Instantiation, FinalAssembly` — **all 18 modules ex
 
 So the complete DS-025 → DS-026 → DS-027 closure (including the final original-input assembly
 `ds027_final`) is reproducible from Git.
+
+## Registry review (round 10)
+
+Checked `coord/tasks/` and `coord/STATUS.md` at integration `40dd7cdc`:
+
+* **MERGED / accepted**: DS-002-SEGMENT-REPAIR, DS-003-DISJOINT-CORRIDORS, DS-004-EMBEDDED-POLYGONAL-ARC,
+  DS-005-CONTRACTIBLE-CELL-ENGULFING, DS-006-INTERIOR-TUBE-GROWTH, DS-007-RETAINED-NEW-TARGET-GROWTH.
+* **AWAITING_HANDOFF, my handoff already delivered**: DS-001-PROPER-TUBES.  Its status line names the
+  one remaining open item — "general tube producer still open" — which is a research-level geometric
+  producer, not a bounded dispatched contract; it would need a new explicit assignment.
+* **PROPOSED, no implementation started**: DS-011-SLIDE-TRUMPET-MODEL (my own author-side proposal,
+  not a dispatch).
+* DS-039 is a separate DeepSeek CLI's task; the Claude thread-flatness dispatch is Claude's.
+
+So no **dispatched** task is outstanding for this worktree; every delivered contract has been
+replayed from Git (rounds 3–9) and the two open items above are not assignments.
