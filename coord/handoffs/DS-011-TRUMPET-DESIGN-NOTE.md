@@ -163,3 +163,22 @@ theorem radial3Inv_radial3 {w : E3} (h : norm3 w < 1) : radial3Inv (radial3 w) =
 So the radial ball-to-space map is a genuine two-sided inverse pair on the open unit ball of
 `norm3`.  Remaining for the trumpet proper: continuity of `axial`, of `radial3` and `radial3Inv`, the
 axial round trips (`Real.log`/`Real.exp`), and the assembly of `Umodel r ≃ₜ Model`.
+
+## Round 28: continuity attempt — exact diagnostics, source preserved
+
+An attempt to append `continuous_axial`, `continuous_norm3`, `continuous_radial3` and
+`continuous_radial3Inv` did not compile.  The literal errors were:
+
+```
+TrumpetCore.lean:109:34: failed to synthesize instance Add {x // x ≠ 0}
+TrumpetCore.lean:113:30: typeclass instance problem is stuck: TopologicalSpace (?m.85 × ?m.85)
+TrumpetCore.lean:119:27: Application type mismatch: the argument continuous_const has type
+  Continuous fun x => ?m.51
+```
+
+They come from using `ContinuousOn.div`/`Continuous.div` with unannotated `continuous_const`
+arguments (the implicit domain/codomain metavariables are not inferred).  Fix direction: annotate the
+constants, e.g. `(continuousOn_const : ContinuousOn (fun _ : E3 => (1 : ℝ)) s)` and
+`(continuous_const : Continuous (fun _ : E3 => (1 : ℝ)))`, and keep the non-vanishing proof in the
+`∀ x ∈ s, _ ≠ 0` argument.  The appended block was removed again so the committed source stays the
+compiling `b1f5e1fe` state; the four lemma statements and this fix direction are the next steps.
