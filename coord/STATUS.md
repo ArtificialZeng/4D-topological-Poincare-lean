@@ -1,15 +1,25 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T11:42:29.606002+00:00
+Updated: 2026-10-19T11:50:42.896699+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
-| Worker | Availability | Reason |
-|---|---|---|
-| codex | BUSY | Closed-overlap+differential proof9f27734f complete; bounded exact higher-index consumer/API specification now active. |
-| claude | BUSY | Original longitude disk task ACK8f48d140; source stage starts in existing session. |
-| deepseek | BUSY | DS047 ACKdd925e15 and actual CapsuleDomain source observed. |
+| Worker | Availability | Last observation | Reason |
+|---|---|---|---|
+| codex | BUSY | 2026-10-19T11:50:42.038848+00:00 | Live collaboration agents: original buffered finite comparison; strict top-cell whole-old-homotopy consumer; global S2 consumer mapping. Root coordinates and integrates. |
+| claude | BUSY | 2026-10-19T11:50:42.038848+00:00 | Existing Desktop session visibly running CL-WHITEHEAD-LONGITUDE-FLATNESS; compiler correction activity observed. Cantor exit successor remains queued. |
+| deepseek | AWAITING_NEXT_TASK | 2026-10-19T11:50:42.038848+00:00 | DS055 completed2133b71a, official435 author exit0/std3. Desktop turn614 completed; next nonduplicate packet is being prepared by root. |
 
-| Execution slot | Engineer | Worktree | Active task |
+Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
+
+| External task | Engineer | State | Observation / next step |
+|---|---|---|---|
+| CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON | codex | IN_PROGRESS | Do not duplicate DeepSeek DS025 shell / DS026 isotopy / DS027 actual formal source action. Original contract identity and boundary strengthening supplied; exact prescribed whole-relative-homotopy consumer remains. |
+| CL-WHITEHEAD-CANTOR-EXIT | claude | READY | Actual symmetric Cantor exits for original gap, then original lifted disk versus all closed-gap layers. |
+| CL-WHITEHEAD-LONGITUDE-FLATNESS | claude | IN_PROGRESS | Actual flat chart for original height-lifted truncated longitude disk; active original Desktop proof session observed, preserve work. |
+| CX-BUFFERED-FINITE-MANIFOLD-COMPARISON | codex | IN_PROGRESS | Actual DS055 selection plus original initial representatives and finite low-index comparison; preserve original D and whole I homotopy. |
+| CX-GLOBAL-S2-CONSUMER-MAP | codex | IN_PROGRESS | Bounded source map of next actual global exhaustion/hole-removal obligations; find nonduplicate DS056 target, no wrapper proofs. |
+
+| CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -78,7 +88,7 @@ Scheduler enabled: True. Original theorem complete: **false**.
 | CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active jobs: 0. Milestones: 33.
+Active scheduler CLI jobs: 0. Milestones: 33.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -274,13 +284,15 @@ External reservation CX-DERIVED-CELL-RELATIVE-COMPARISON: AUTHOR_COMPILED —
 External reservation CX-POINT-RELATIVE-REPRESENTATIVES: AUTHOR_COMPILED — 
 External reservation CX-ORDERED-MANIFOLD-CELL-GEOMETRY: AUTHOR_COMPILED — 
 External reservation DS-054-DESKTOP: AUTHOR_COMPILED — 
-External reservation DS-055-DESKTOP: IN_PROGRESS — 
+External reservation DS-055-DESKTOP: AUTHOR_COMPILED — 
 External reservation CX-RELATIVE-COMPARISON-COMPOSITION: AUTHOR_COMPILED — 
 External reservation CX-INITIAL-CARRIER-REPRESENTATIVES: AUTHOR_COMPILED — 
 External reservation CX-FINITE-ORDERED-CELL-COMPARISON: AUTHOR_COMPILED — 
 External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: IN_PROGRESS — 
 External reservation CL-WHITEHEAD-CANTOR-EXIT: QUEUED_AFTER_ACTIVE — 
 External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: IN_PROGRESS — 
+External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: IN_PROGRESS — 
+External reservation CX-GLOBAL-S2-CONSUMER-MAP: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

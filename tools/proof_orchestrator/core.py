@@ -344,9 +344,18 @@ class Engine:
     def write_status(self):
         rows=['# Freedman 4D orchestration status','',f'Updated: {now()}',
               f"Scheduler enabled: {self.state['enabled']}. Original theorem complete: **false**.",'',
-              '| Worker | Availability | Reason |','|---|---|---|']
-        for n,w in self.state['workers'].items(): rows.append(f"| {n} | {w.get('status','UNKNOWN')} | {w.get('reason','')} |")
-        rows += ['', '| Execution slot | Engineer | Worktree | Active task |',
+              '| Worker | Availability | Last observation | Reason |','|---|---|---|---|']
+        for n,w in self.state['workers'].items(): rows.append(f"| {n} | {w.get('status','UNKNOWN')} | {w.get('checked_at','Not recorded')} | {w.get('reason','')} |")
+        rows += ['', 'Desktop and collaboration tasks are separate from the CLI slots below. '
+                 'An idle CLI slot does not imply its engineer is idle. '
+                 'Recorded activity is an observation, not a live process check.', '',
+                 '| External task | Engineer | State | Observation / next step |',
+                 '|---|---|---|---|']
+        for ident,lease in self.state.get('external_reservations',{}).items():
+            if lease.get('state',lease.get('status')) in {'IN_PROGRESS','CLAIMED','READY'}:
+                detail=lease.get('next_step',lease.get('reason','')).replace('|','/')
+                rows.append(f"| {ident} | {lease.get('owner','Unknown')} | {lease.get('state',lease.get('status'))} | {detail} |")
+        rows += ['', '| CLI execution slot | Engineer | Worktree | Active task |',
                  '|---|---|---|---|']
         for a in self.cfg.get('agents',{}):
             for slot,c in worker_slots(self.cfg,a).items():
@@ -355,7 +364,7 @@ class Engine:
                 rows.append(f"| {slot} | {a} | {c['worktree']} | {', '.join(active) or 'Idle'} |")
         rows += ['', '| Task | Owner | State | Next step |','|---|---|---|---|']
         for t in self.state['tasks'].values(): rows.append(f"| {t['id']} | {t['owner']} | {t['state']} | {t.get('next_step','').replace('|','/')} |")
-        rows+=['',f"Active jobs: {len(self.state['jobs'])}. Milestones: {len(self.state['milestones'])}.",
+        rows+=['',f"Active scheduler CLI jobs: {len(self.state['jobs'])}. Milestones: {len(self.state['milestones'])}.",
                '','L3 kernel closure and human expert semantic confirmation are separate fields.',
                'Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.',
                'CLI logs (local only): '+str(self.runtime),
