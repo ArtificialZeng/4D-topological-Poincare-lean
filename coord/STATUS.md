@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T21:49:18.839486+00:00
+Updated: 2026-10-19T21:50:51.244825+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T20:45:46.103430+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
-| claude | BUSY | 2026-10-19T21:30:54.275764+00:00 | Existing native actual psi E1 source phase/gauge work running, Stop observed; no project permission wait. |
-| deepseek | AVAILABLE | 2026-10-19T21:43:10.999234+00:00 | DS087 completed17steps/57sec, a7ff1288 compiled. Exact DS088 protected critical quotient producer ready after root import preflight. |
+| codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Actual original Type0 Morse-to-countable source adapter passed; core actual level spheres and smooth wholelevel atlas active; original product/DET incomplete. |
+| claude | BUSY | 2026-10-19T21:50:50.450941+00:00 | Existing native actual psi E1 source phase/gauge work running, Stop observed; no project permission wait. |
+| deepseek | BUSY | 2026-10-19T21:50:50.450921+00:00 | DS088 actual runtime/PID observed; completed DS08769-owned candidate retained; no repeated review wait. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
