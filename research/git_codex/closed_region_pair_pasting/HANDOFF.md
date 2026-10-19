@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent (not external Claude).
 Task/scope: `closed_region_pair_pasting`, `agent/codex`.
 
+Proof and actual verification commit: `eab291281b14b6934b76393c784fd797bf64bf1a`.
+
 ## Exact construction and original hypotheses
 
 `Poincare4D.ClosedRegionPairPasting.closedRegionPairHomeomorph`
