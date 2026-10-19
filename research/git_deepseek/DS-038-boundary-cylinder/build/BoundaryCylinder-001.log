@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-038-boundary-cylinder/BoundaryCylinder.lean:24:22: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K X : Set M
+m : ℕ
+F : Germ (↑(Boundary m)) M Q K
+x✝² x✝¹ : SimplexCategoryᵒᵖ
+x✝ : x✝² ⟶ x✝¹
+⊢ (∂Δ[m + 1].toSSet.map x✝ ≫ ↾fun θ => reparam F (boundaryParameter θ)) =
+    (↾fun θ => reparam F (boundaryParameter θ)) ≫ (regular M Q K).map x✝
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-038-boundary-cylinder/BoundaryCylinder.lean:31:22: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K X : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+x✝² x✝¹ : SimplexCategoryᵒᵖ
+x✝ : x✝² ⟶ x✝¹
+⊢ ((∂Δ[m + 1].toSSet ⊗ Δ[1]).map x✝ ≫ ↾fun z => reparam H ((boundaryParameter z.1).prodMk (simplexTime z.2))) =
+    (↾fun z => reparam H ((boundaryParameter z.1).prodMk (simplexTime z.2))) ≫ (regular M Q K).map x✝
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-038-boundary-cylinder/BoundaryCylinder.lean:35:68: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+⊢ SSet.ι₀ ≫ cylinderMap H = boundaryMap (reparam H (atTime 0))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-038-boundary-cylinder/BoundaryCylinder.lean:39:68: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+⊢ SSet.ι₁ ≫ cylinderMap H = boundaryMap (reparam H (atTime 1))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-038-boundary-cylinder/BoundaryCylinder.lean:45:65: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K X : Set M
+m : ℕ
+hXK : X ⊆ K
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+⊢ cylinderMap H ≫ restriction hXK = cylinderMap (LashofLocalGermRestriction.restrict hXK H)
+'DS038.boundaryMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DS038.cylinderMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DS038.cylinderMap_start' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DS038.cylinderMap_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DS038.cylinderMap_restrict' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
