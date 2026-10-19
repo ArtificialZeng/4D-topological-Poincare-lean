@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/LowerFixedObstruction.lean:68:4: error: linarith failed to find a contradiction
+c ε r δ R₀ R₁ : ℝ
+hε : 0 < ε
+hδ : 0 < δ
+hR0 : 0 ≤ R₀
+hR : R₀ < R₁
+hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2
+a : ℝ := r ^ 2 + 2 * ε + δ / 2
+b : ℝ := r ^ 2 + δ / 2
+ha : 0 ≤ a
+hb : 0 ≤ b
+u : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 fun x => √a
+v : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 fun i => if i = 0 then √b else 0
+y : MorseModel 4 := recombine ⋯ u v
+hu : ‖u‖ ^ 2 = a
+hv : ‖v‖ ^ 2 = b
+hneg : ‖CellAttachment.negPart ⋯ y‖ ^ 2 = a
+hpos : ‖CellAttachment.posPart ⋯ y‖ ^ 2 = b
+hsq : morseNorm 4 y ^ 2 = a + b
+hn : 0 ≤ morseNorm 4 y
+a✝ : R₀ < morseNorm 4 y
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/LowerFixedObstruction.lean:59:13: warning: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, Real.sq_sqrt hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
