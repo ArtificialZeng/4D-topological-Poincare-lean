@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T09:00:43.907175+00:00
+Updated: 2026-10-19T09:12:00.747773+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
-| codex | BUSY | Actual closed-overlap germ proof assigned via existing subagent; index1 complete. |
-| claude | BUSY | Existing Desktop continuing original source task; route1 packet visibly queued. New-scope ACK not yet observed. |
-| deepseek | RESERVED | DS047 official typed smoke ready and scoped; awaiting existing-session delivery. |
+| codex | BUSY | Closed-overlap+differential proof9f27734f complete; bounded exact higher-index consumer/API specification now active. |
+| claude | BUSY | Original longitude disk task ACK8f48d140; source stage starts in existing session. |
+| deepseek | BUSY | DS047 ACKdd925e15 and actual CapsuleDomain source observed. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -243,9 +243,9 @@ External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED —
 External reservation CL-003-TWOSTAGESHRINK: AUTHOR_COMPILED — 
 External reservation DS-044-DESKTOP: AUTHOR_COMPILED — 
 External reservation DS-045-DESKTOP: AUTHOR_COMPILED — 
-External reservation CL-WHITEHEAD-LONGITUDE-DISK: RESERVED — 
-External reservation CX-CLOSED-OVERLAP-GERMS: IN_PROGRESS — 
-External reservation DS-047-DESKTOP: RESERVED — 
+External reservation CL-WHITEHEAD-LONGITUDE-DISK: IN_PROGRESS — 
+External reservation CX-CLOSED-OVERLAP-GERMS: AUTHOR_COMPILED — 
+External reservation DS-047-DESKTOP: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
