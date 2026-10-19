@@ -1,0 +1,57 @@
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.interior_kernel_isInteriorPoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_top_noncritical_on_allKernels	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.bottom_mem_allKernels_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.top_not_mem_bottom_kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.top_mem_allKernels_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.bottom_not_mem_top_kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_bottom_noncritical_on_allKernels	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.top_isBoundaryPoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.bottom_isBoundaryPoint	#[propext, Classical.choice, Quot.sound]
+COUNT	9
+@Poincare4D.ActualGlobalBoundaryRegularity.bottom_mem_allKernels_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (x : P),
+  (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.allKernels A ↔
+    ∃ p,
+      (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.kernel A (Sum.inr (Sum.inl p))
+@Poincare4D.ActualGlobalBoundaryRegularity.top_mem_allKernels_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (x : ↥U),
+  (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.allKernels A ↔
+    ∃ p, (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.kernel A (Sum.inr (Sum.inr p))
+@Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_bottom_noncritical_on_allKernels : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (x : P),
+  (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.allKernels A →
+    ∀ s ∈ Set.Icc 0 1,
+      |Poincare4D.ActualThreeStratumJointPatch.jointFunction A ((Poincare4D.ProperCobordism.bottom ↑U) x, s) - c +
+              A.b / 4 * (1 - 2 * s)| ≤
+          2 * (A.b / 200) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun z =>
+              Poincare4D.ActualThreeStratumJointPatch.jointFunction A ((Poincare4D.ProperCobordism.bottom ↑U) z, s))
+            x
+@Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_top_noncritical_on_allKernels : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (x : ↥U),
+  (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualThreeStratumJointPatch.allKernels A →
+    ∀ s ∈ Set.Icc 0 1,
+      |Poincare4D.ActualThreeStratumJointPatch.jointFunction A ((Poincare4D.ProperCobordism.top ↑U) x, s) - c +
+              A.b / 4 * (1 - 2 * s)| ≤
+          2 * (A.b / 200) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun z =>
+              Poincare4D.ActualThreeStratumJointPatch.jointFunction A ((Poincare4D.ProperCobordism.top ↑U) z, s))
+            x
