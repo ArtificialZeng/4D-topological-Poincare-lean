@@ -1,0 +1,17 @@
+import ActualFullLevelSmoothFactor
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+#check contMDiffOn_chart_symm
+#check contMDiffOn_chart
+#check mdifferentiable_chart
+#check mfderivWithin_comp_of_preimage_mem_nhdsWithin
+#check mfderivWithin_of_mem_nhds
+#check mfderivWithin_univ
+#check Filter.EventuallyEq.mfderiv_eq
+#check MDifferentiableWithinAt.mfderivWithin_mono_of_mem_nhdsWithin
+#check mfderiv_id
+#check ContMDiffWithinAt.mdifferentiableWithinAt
+#check Function.LeftInverse.injective
+#check LinearMap.finrank_range_add_finrank_ker
+#check Submodule.eq_of_le_of_finrank_eq
+#check LinearMap.finrank_range_of_inj
+#check mfderiv_const
