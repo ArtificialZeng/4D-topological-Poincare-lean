@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T07:33:20.205172+00:00
+Updated: 2026-10-19T07:35:46.062258+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | BUSY | Root integration; actual_boundary_rlp relative handle continuation; boundary_consumer_packet assembled semantic review; claude_next_geometry DS041 contract/environment preparation. No redundant proof author. |
-| claude | AVAILABLE | Ambient threading flatness author-complete2667e693; compact-neighbourhood successor being pinned, no acceptance wait. |
-| deepseek | AVAILABLE | DS041 complete d1b83cb1. New DS042 committed and exclusively reserved; actual ACK still required. Current Desktop UI observations lag Git, so do not claim native message delivery without evidence. No CLI duplicate. |
+| claude | AVAILABLE | 2667e693 delivered; next compact-neighbourhood A+B packet registered, waiting actual delivery/ACK. |
+| deepseek | BUSY | DS042 actual ACK d1b3f4a2 plus new Lean source observed in original Desktop worktree. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -232,7 +232,8 @@ External reservation CL-003-THREADFLATNESS: HANDED_OFF —
 External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF — 
 External reservation CX-RELATIVE-HANDLE-COMPARISON: IN_PROGRESS — 
 External reservation DS-041-DESKTOP: HANDED_OFF — 
-External reservation DS-042-DESKTOP: READY_NOT_ACKNOWLEDGED — 
+External reservation DS-042-DESKTOP: IN_PROGRESS — 
+External reservation CL-003-COMPACTTHREADFLAT: READY_NOT_ACKNOWLEDGED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
