@@ -23,6 +23,27 @@ DeepSeek remains under its existing local daily call cap; no new invocation,
 counter reset, account switch or paid fallback is used. These internal Codex
 subagents are NOT attributed to external Claude/DeepSeek.
 
+## Accepted original finite geometry and exact universe interface — 2026-10-20
+
+Integration5cd80475 adds actual fresh20-source/all186-standard3 bounded L2.
+It closes same-actual-handle collars, true smooth original tube/inverse maps,
+finite mixed target separation, and the original M/h/p sameR geometry
+consumer. The exact Type0-to-Typeu topological reduction is accepted as a
+CONDITIONAL theorem, retaining the whole original Type0 solve input. It is
+not the original theorem. New native continuous-normal representatives/
+fiberwise bases96 and original-data consumer29 have real author gates and
+are under one separate11-source independent milestone review. Their exact
+scope does not include normalquotientbundle or Whitney boundary-framing
+extension. No percentage revision follows from declaration counts.
+
+All three internal Codex authors have current nonoverlapping successors:
+actual smooth regular-level transport, actual native critical value small
+shift, and the11-source original-normal-frame milestone. External Claude
+really committed707acd301/receipt50 (35-owned) and continues marked source/
+target slab work; no permission wait. Full original theorem unproved and
+unsubmitted. Reference proper-route compact-piece/index/Whitney/DET/product
+obligations remain explicit in PROOF_DAG.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.

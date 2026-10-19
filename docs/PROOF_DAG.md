@@ -49,6 +49,33 @@ framing are disjoint active Codex tasks. External Claude committed `8bf3bc421`
 (18-owned, receipt49), consumed the radius transport, and is building the
 original source slab; its full psi is not yet proved.
 
+### New original-input finite geometry and universe bridge: accepted20
+
+Integration `5cd80475b99cba34b08b7b1ea4b92894ac3bbfc6`, review `2ecb3f71`
+/handoff `7335232d`: exactly20 new math sources, fresh official435 zero
+warnings/all186-owned standard3. Semantic16 by nonauthor progress_deepseek,
+separation4 by nonauthor rootc3995086; no self-review hidden. No old19/23/
+tangent library rebuild. Same-D collars and real tube inverse smoothness,
+finite mixed target separation, original M/h/p one-R consumer2ec0582f are
+now accepted for this bounded scope. Universe bridge df656aa7 is truly
+Typeu, adds no original compact/Small premise, and leaves whole Type0 solve
+EXPLICIT and UNPROVIDED. That solves a universe interface, not Poincare.
+
+New author-only native framing ddca62de (10 sources/96-owned) and original
+M/h/p frame consumer266ea225 (1 source/29-owned) prove actual continuous
+TangentBundle representatives and a basis in the literal normal tangent
+quotient, sharing ONE full-level atlas with the original smooth maps. They
+are undergoing ONE fresh11-source independent milestone review, not included
+in the accepted20. No quotient normal bundle/C-infinity frame/Whitney disk
+boundary-framing extension is claimed. Source-level relative-ordering helper
+54490c3c (10-owned) does not prove ordering. Actual native small critical-
+value shifts and real C-infinity regular-level flow transports are active
+proof tasks; do not use them as supplied primitives yet.
+
+External Claude's source slab formulas/seams now have actual receipt50/
+commit707acd301 (35-owned official435zero/std3). The assembled slab and final
+marked psi remain unproved; author is active, not waiting on permission.
+
 ### Proper-route guard
 
 Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up

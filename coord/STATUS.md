@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T23:22:26.616742+00:00
+Updated: 2026-10-19T23:25:55.029927+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,7 +18,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
-| CX-ACTUAL-ORIGINAL-NORMAL-FRAMES-PEER | codex | CLAIMED |  |
+| CX-ACTUAL-ORIGINAL-NORMAL-FRAMES-PEER | codex | IN_PROGRESS |  |
 | CX-ACTUAL-REGULAR-LEVEL-SMOOTH-TRANSPORT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-NATIVE-CRITICAL-VALUE-SHIFT | codex | IN_PROGRESS |  |
 
@@ -404,7 +404,7 @@ External reservation CX-ACTUAL-RELATIVE-INDEX-ORDERING: AUTHOR_COMPILED_INTERFAC
 External reservation CX-UNIVERSE-TOPOLOGICAL-REDUCTION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-ORIGINAL-FINITE-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-ORIGINAL-CONTINUOUS-NORMAL-FRAMES: AUTHOR_COMPILED — 
-External reservation CX-ACTUAL-ORIGINAL-NORMAL-FRAMES-PEER: FROZEN_PACKET_COMPLETE_AWAIT_ACTUAL_ACK — 
+External reservation CX-ACTUAL-ORIGINAL-NORMAL-FRAMES-PEER: ACTUAL_AGENT_ACK_FROZEN_NEW11_MILESTONE_REVIEW — 
 External reservation CX-ACTUAL-REGULAR-LEVEL-SMOOTH-TRANSPORT: ACTUAL_ACK_SOURCE_AND_COMPILER_RUNNING — 
 External reservation CX-ACTUAL-NATIVE-CRITICAL-VALUE-SHIFT: ACTUAL_ACK_LOCAL_MORSE_PRODUCER_DEVELOPMENT — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
