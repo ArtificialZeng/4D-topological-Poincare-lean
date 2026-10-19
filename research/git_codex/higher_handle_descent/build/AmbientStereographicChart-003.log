@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/AmbientStereographicChart.lean:14:8: warning: automatically included section variable(s) unused in theorem `_private.AmbientStereographicChart.0.LashofAmbientStereographicChart.puncture_nonempty`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/AmbientStereographicChart.lean:33:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (OpenPartialHomeomorph.trans ?e ?e').source
+in the target expression
+  ((puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans
+        (homeomorphUnitSphereProd E).toOpenPartialHomeomorph).source =
+    {0}ᶜ
+
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+v : E
+hv : ‖v‖ = 1
+⊢ ((puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans
+        (homeomorphUnitSphereProd E).toOpenPartialHomeomorph).source =
+    {0}ᶜ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (homeomorphUnitSphereProd E).toOpenPartialHomeomorph
+  has type
+    @OpenPartialHomeomorph (↑{0}ᶜ) (↑(sphere 0 1) × ↑(Ioi 0)) instTopologicalSpaceSubtype instTopologicalSpaceProd
+  but is expected to have type
+    @OpenPartialHomeomorph (↥puncture) (↑(sphere 0 1) × ↑(Ioi 0)) instTopologicalSpaceSubtype instTopologicalSpaceProd
+  in the application
+    (puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans (homeomorphUnitSphereProd E).toOpenPartialHomeomorph
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/AmbientStereographicChart.lean:40:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (OpenPartialHomeomorph.trans ?e ?e').target
+in the target expression
+  ((puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans
+        (homeomorphUnitSphereProd E).toOpenPartialHomeomorph).target =
+    univ
+
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+v : E
+hv : ‖v‖ = 1
+⊢ ((puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans
+        (homeomorphUnitSphereProd E).toOpenPartialHomeomorph).target =
+    univ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (homeomorphUnitSphereProd E).toOpenPartialHomeomorph
+  has type
+    @OpenPartialHomeomorph (↑{0}ᶜ) (↑(sphere 0 1) × ↑(Ioi 0)) instTopologicalSpaceSubtype instTopologicalSpaceProd
+  but is expected to have type
+    @OpenPartialHomeomorph (↥puncture) (↑(sphere 0 1) × ↑(Ioi 0)) instTopologicalSpaceSubtype instTopologicalSpaceProd
+  in the application
+    (puncture.openPartialHomeomorphSubtypeCoe ⋯).symm.trans (homeomorphUnitSphereProd E).toOpenPartialHomeomorph
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/AmbientStereographicChart.lean:86:2: error: Tactic `rfl` failed: The left-hand side
+  z.2 ∈ ↑radial ∧
+    (↑(stereographic hv).symm z.1, ↑(radial.openPartialHomeomorphSubtypeCoe radial_nonempty).symm z.2) ∈ univ
+is not definitionally equal to the right-hand side
+  z ∈ {z | 0 < z.2}
+
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+v : E
+hv : ‖v‖ = 1
+z : ↥(ℝ ∙ v)ᗮ × ℝ
+⊢ z.2 ∈ ↑radial ∧
+      (↑(stereographic hv).symm z.1, ↑(radial.openPartialHomeomorphSubtypeCoe radial_nonempty).symm z.2) ∈ univ ↔
+    z ∈ {z | 0 < z.2}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/AmbientStereographicChart.lean:85:127: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stereographic_target, polar_target, TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target,
+    mem_univ, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LashofAmbientStereographicChart.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.polar_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.polar_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.polar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.polar_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.chart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.chart_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.chart_source_of_normalized' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofAmbientStereographicChart.chart_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.hemisphere_subset_source' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofAmbientStereographicChart.equator_subset_source' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'LashofAmbientStereographicChart.image_hemisphere' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofAmbientStereographicChart.image_equator' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

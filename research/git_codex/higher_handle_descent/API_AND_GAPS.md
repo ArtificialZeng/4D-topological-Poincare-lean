@@ -71,3 +71,28 @@ introduce an unproved ModelCategory instance to bridge this gap.
 No upper-level index2/index3 comparison, smoothing, or original Poincare
 completion is claimed. The mathematical theorem is classical; these are
 specific unclosed formalization obligations.
+
+## Author update after the initial bounded map
+
+The product-model obstacle above has since been closed by another Codex worker
+in `original_handle_model_transport`, proof
+`19e2e2447caf5afe78f40aaa08460ef8cd0e9317`: the actual compact-convex differential
+comparison now covers original finite-dimensional normed spaces. Its local
+Hilbert renorming preserves original topology, module, formal complex and
+differential definitionally. This scope consumes that exact compiled terminal.
+
+Leaves 1 and 2 are now closed here. `AmbientStereographicChart` constructs the
+actual ambient angular-radial open chart and proves exact half/seam images.
+`HemisphereSelfChart` composes the orthogonal coordinate equivalence back into
+the original vector space and leaves the original free disk untouched. The
+image of the original curved half is a proved compact convex thin carrier in
+the same original source/model/target space.
+`HemisphereDifferential.original_half_differential_homotopy_equivalence`
+therefore transports the original actual differential, with both inverse
+homotopies, using the genuine chart-pair isomorphisms and differential square.
+`OriginalHigherHalves` proves four literal original index2/index3 positive and
+negative half comparisons with no remaining comparison hypothesis.
+
+The remaining consumer obligations are still original equator-to-half regular
+restriction fibration and correct homotopy descent over the overlap. The four
+half comparisons do not prove the complete attaching comparison.

@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/HemisphereDifferential.lean:25:31: error(lean.unknownIdentifier): Unknown identifier `hv`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/higher_handle_descent/HemisphereDifferential.lean:24:18: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+v : E
+h4 : Module.finrank ℝ (E × F) = 4
+⊢ ∃ r,
+    Nonempty
+        (SSet.Homotopy (LashofFormalGermSSet.differential (E × F) (E × F) half ≫ r)
+          (𝟙 (LashofRegularGermSSet.regular (E × F) (E × F) half))) ∧
+      Nonempty
+        (SSet.Homotopy (r ≫ LashofFormalGermSSet.differential (E × F) (E × F) half)
+          (𝟙 (LashofFormalGermSSet.formal (E × F) (E × F) half)))
+'LashofHemisphereDifferential.original_half_differential_homotopy_equivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
