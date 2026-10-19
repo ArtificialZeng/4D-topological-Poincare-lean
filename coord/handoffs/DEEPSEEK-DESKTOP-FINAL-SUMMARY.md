@@ -62,3 +62,9 @@ So both are reproducible from Git, not only from the working tree.
 | deliverable | replay window (UTC) | exit | olean |
 |---|---|---|---|
 | DS-030 `SSetIsoHomotopyTransport.lean` | 07:11:57Z → 07:11:58Z | 0 | 124752 (matches the original build) |
+
+## Replay verification (round 7)
+
+| deliverable | replay window (UTC) | exit | olean |
+|---|---|---|---|
+| DS-029 `FormalPathReversal.lean` | 07:12:12Z → 07:12:15Z | 0 | 139120 (matches the original build) |
