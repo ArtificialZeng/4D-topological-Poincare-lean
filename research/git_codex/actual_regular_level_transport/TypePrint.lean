@@ -1,0 +1,8 @@
+import ActualLevelTransport
+
+set_option pp.universes true in
+#print Poincare4D.RegularLevelTransport.exists_actual_regular_level_transport
+
+#print axioms Poincare4D.RegularLevelTransport.exists_actual_regular_level_transport
+#print axioms Poincare4D.RegularLevelTransport.between_comp
+#print axioms Poincare4D.RegularLevelTransport.sweep_ends
