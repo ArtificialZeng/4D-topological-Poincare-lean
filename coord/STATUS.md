@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:57:59.253350+00:00
+Updated: 2026-10-19T20:00:43.789445+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
-| claude | AVAILABLE | 2026-10-19T19:57:58.395508+00:00 | Final filled boundary c55108cc5/handoff461738c6f delivered. Actual psi bounded next packet ready; awaiting immediate existing-window Start dispatch. |
-| deepseek | AVAILABLE | 2026-10-19T19:57:58.395515+00:00 | DS080 all3CP source/audit succeeded; actual DeepSeek proof2b16db224 committed, next distinct end-restriction consumer being prepared. |
+| claude | BUSY | 2026-10-19T20:00:42.996644+00:00 | Existing Start psi design clicked; exact Git packet74a9db1b9 sent now, new native reply running and input empty. Git ACK pending; no duplicate CLI. |
+| deepseek | AVAILABLE | 2026-10-19T20:00:42.996635+00:00 | Actual DS080 candidate2b16db224 is recorded and releases task lease; exact same-A boundary restriction successor DS081 ready for immediate isolated CLI. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -16,7 +16,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| CL-ACTUAL-BOUNDARY-PSI | claude | READY | Deliver exact Git pointer to existing Claude Start psi design prompt and confirm actual execution; no new overlapping worker. |
+| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
+| DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS | deepseek | READY | Claim exactly this nonconflicting DS4 task now. First actual source, compiled checkpoint and READY before reporting; no predecessor rereview/recompile. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -353,7 +354,8 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: GIT_PACKET_READY_NOT_YET_ACKNOWLEDGED — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: NATIVE_START_AND_GIT_POINTER_DELIVERED — 
+External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: EXACT_SUCCESSOR_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
