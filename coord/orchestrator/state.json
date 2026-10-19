@@ -1581955,6 +1581955,14 @@
       "proof": "2a07cc9797cebe20410a75bd682e8b3540fbb8a6",
       "peer": "9dfb756f70dd6f058d42082d0488df711a56eb86",
       "full_original_theorem_proved": false
+    },
+    {
+      "at": "2026-10-19T21:10:32.107473+00:00",
+      "kind": "bounded_cycle_explicitly_planned",
+      "cycle": "explicit-cycle-002-DS085",
+      "task": "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER",
+      "old_cumulative_calls": 3,
+      "counter_reset": false
     }
   ],
   "milestones": [
@@ -1582863,7 +1582871,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-19T21:06:42.255348+00:00",
+  "updated_at": "2026-10-19T21:10:32.107478+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1591273,16 +1591281,45 @@
         "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
         "DS-082-ORIGINAL-BOUNDARY-ADJUNCTION",
         "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
-        "DS-084-ORIGINAL-TOP-QUOTIENT"
+        "DS-084-ORIGINAL-TOP-QUOTIENT",
+        "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER"
       ],
       "completion_condition": "Continue precise child modules toward the full topological theorem. A local theorem, review queue or child completion does not end this engineering goal. Final theorem closure or explicit root/human formal handoff is required. If all child contracts are exhausted, request a new precise consumer from root internally, do not claim theorem completion or make empty model calls.",
-      "next_step": "DS084 exact real U-valued TOP quotient. After its complete quotient map exists, compose with DS081 same selected A and DS083 bottom values; data-only CP1 does not discharge that future input.",
-      "updated_at": "2026-10-19T20:57:00.551848+00:00",
+      "next_step": "One actual selected A, both original quotient-to-upper maps, then four literal lower/cell formulas; no predecessor rebuild or broad searches.",
+      "updated_at": "2026-10-19T21:10:31.538444+00:00",
       "packet": "coord/dispatch/deepseek-original-boundary-adjunction/BRIEF.md",
       "supervisor_runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
       "supervisor_pid": 36476,
       "supervisor_poll_seconds": 30,
-      "supervisor_code_commit": "2306f0ab6"
+      "supervisor_code_commit": "2306f0ab6",
+      "bounded_cycles": {
+        "initial-three-call-cycle": {
+          "status": "CLOSED_CALL_BUDGET_REACHED",
+          "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
+          "record_sha256": "dd68c936c6d5a87e1fb7a39cd4a820daa15a075fa443226b9142b28e53ab8e35",
+          "started_calls": 3,
+          "successful_calls": 2,
+          "administratively_recovered_candidates": [
+            "94c9ea1ecedfd3005b3c1df1c6712c359a537861"
+          ],
+          "historical_counters_unchanged": true
+        },
+        "explicit-cycle-002-DS085": {
+          "status": "APPROVED",
+          "approved_at": "2026-10-19T21:10:31.538406+00:00",
+          "task": "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER",
+          "max_calls": 1,
+          "max_tasks": 1,
+          "max_seconds_per_call": 1200,
+          "max_steps": 40,
+          "existing_daily_cap": 12,
+          "prior_runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
+          "prior_record_sha256": "dd68c936c6d5a87e1fb7a39cd4a820daa15a075fa443226b9142b28e53ab8e35",
+          "prior_counters_reset": false,
+          "runner": "coord/dispatch/deepseek-both-boundary-adjunction-upper/RUN_ONE_CYCLE.py"
+        }
+      },
+      "execution_mode": "explicit bounded one-task cycle over existing queue"
     },
     "development-pull-e3cf8455ee2d4fd28980a91b9f1c8f1b": {
       "status": "HANDED_OFF",
@@ -1591735,6 +1591772,45 @@
       "claimed_at": "2026-10-19T20:55:12.755012+00:00",
       "reason": "Author compiled b29d2409ccbcf312ddab8ea5d7a43b18d711f358",
       "released_at": "2026-10-19T21:03:34.078414+00:00"
+    },
+    "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER": {
+      "id": "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER",
+      "owner": "deepseek",
+      "state": "READY",
+      "status": "READY_EXACT_SAME_A_COMPOSITION",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-085-both-boundary-adjunction-upper/"
+      ],
+      "dependencies": [
+        "DS-084-ORIGINAL-TOP-QUOTIENT",
+        "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+        "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-084-ORIGINAL-TOP-QUOTIENT",
+          "candidate_sha": "b29d2409ccbcf312ddab8ea5d7a43b18d711f358"
+        },
+        {
+          "task_id": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+          "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861"
+        },
+        {
+          "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+          "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+        }
+      ],
+      "prompt_path": "coord/dispatch/deepseek-both-boundary-adjunction-upper/CLI-PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-both-boundary-adjunction-upper/BRIEF.md",
+      "spec_approved": true,
+      "theorem_statement": "Invoke actual original-F DS081 producer once, select the same A/E/Phi, compose actual bottom/top boundary adjunction maps to original f0/f1 upper-sublevels; return arbitrary-point, inverse and complete original lower/cell point compatibility. No desired maps or independently selected A as final inputs.",
+      "obligation_key": "DS085-same-original-A-both-4D-quotient-upper-consumer",
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T21:10:31.535605+00:00",
+      "next_step": "One actual selected A, both original quotient-to-upper maps, then four literal lower/cell formulas; no predecessor rebuild or broad searches."
     }
   },
   "recovery": {
