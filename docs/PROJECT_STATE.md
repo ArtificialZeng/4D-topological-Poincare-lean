@@ -44,6 +44,24 @@ target slab work; no permission wait. Full original theorem unproved and
 unsubmitted. Reference proper-route compact-piece/index/Whitney/DET/product
 obligations remain explicit in PROOF_DAG.
 
+## Accepted original normal-frame milestone and live successors
+
+The exact11-source/125-owned original continuous normal-frame assembly is now
+independently accepted: review14fcf795, handoff06d0d1f7, scoped milestone
+CX-ACTUAL-ORIGINAL-CONTINUOUS-NORMAL-FRAMES. This supersedes the author-only
+framing status above. True df.range quotient bases and actual tangent-bundle
+continuity share the same atlas as the original smooth sphere/tube maps.
+Whitney-circle framing extension is still missing.
+
+Actual smooth level transport2223bed1 (5 sources/89-owned) and actual native
+critical-value shift370100b0 (6 sources/31-owned) are newly author-compiled
+frozen candidates, usable by disjoint active successors: transported genuine
+normal frames; actual finite critical-value separation; and locally-finite
+Morse perturbation assembly. The last must derive global properness from
+actual cofinal level control, not merely local finiteness. A real compact
+support/band interface is being retained rather than re-proving local shifts.
+The original theorem is unproved and no completion percentage is changed.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.

@@ -76,6 +76,23 @@ External Claude's source slab formulas/seams now have actual receipt50/
 commit707acd301 (35-owned official435zero/std3). The assembled slab and final
 marked psi remain unproved; author is active, not waiting on permission.
 
+### Accepted literal normal frames and actual new producers
+
+The11-source native+original frame milestone is independently accepted with
+actual125-owned official435 fresh/std3 gate: review14fcf795/handoff06d0d1f7.
+It supplies continuous real tangent representatives and bases of the literal
+normal tangent quotient on one original atlas. It does NOT supply a Whitney
+disk or extend its prescribed boundary framing. Earlier author-only framing
+status is superseded for exactly those11 sources.
+
+New frozen author producers are true same-band smooth regular-level transport
+2223bed1 (89-owned) and native critical-value small shift370100b0 (31-owned).
+Finite critical-value separation and globally locally-finite perturbation
+assembly consume the latter; actual sphere normal-frame transport consumes
+the former. These are not index ordering, a common cancellation working-piece
+or a way to transport through critical values. Accepted scope remains local
+geometry; corrected DET and actual handle cancellation/product are missing.
+
 ### Proper-route guard
 
 Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up
