@@ -50,3 +50,9 @@ Both recent completions were replayed in fresh directories from the committed so
 | DS-035 `DS035PointRestrictionLift.lean` | 07:11:22Z → 07:11:25Z | 0 | 274448 | all four std3 | `a27b4ba4…` |
 
 So both are reproducible from Git, not only from the working tree.
+
+## Replay verification (round 5)
+
+| deliverable | replay window (UTC) | exit | olean | notes |
+|---|---|---|---|---|
+| DS-033 `SquareHomotopyEquivalence.lean` | 07:11:42Z → 07:11:43Z | 0 | 87872 (matches) | only a `linter.unusedSimpArgs` hint, no error; the four terminals were already axiom-checked at completion (`DS-033-EVIDENCE.md`) |
