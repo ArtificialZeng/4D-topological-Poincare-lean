@@ -1,0 +1,30 @@
+'DS057OriginalPerforatedCarrier.shell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.carrier_disjoint_closedHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.top_cells_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.faces_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.carrier_eq_low_union_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.perforated_carrier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS057OriginalPerforatedCarrier.original_perforated_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+DS057OriginalPerforatedCarrier.original_perforated_carrier.{u_1} {M : Type u_1} [TopologicalSpace M] [T2Space M]
+  (R S L : Geometry.SimplicialComplex ℝ Euclidean4) [Finite ↑R.faces] (_hSR : S.faces ⊆ R.faces)
+  (_hLS : L.faces ⊆ S.faces) {n : ℕ} (order : Fin n ≃ ↑(S.faces \ L.faces)) (_he : Monotone fun j => (↑(order j)).card)
+  (_hcard : ∀ (i : Fin n), (↑(order i)).card ≤ 5) (m : ℕ) (_hm : m ≤ n)
+  (_hcut : ∀ (i : Fin n), ↑i < m ↔ (↑(order i)).card ≤ 4) (χ : OpenPartialHomeomorph Euclidean4 M) (D : Set M)
+  (_hCell : ∀ t ∈ S.faces, cell R t ⊆ χ.source) (_hDisj : ∀ (i : Fin n), Disjoint (↑χ '' cell R ↑(order i)) D)
+  (c : ↑(TopFaces S L) → OpenPartialHomeomorph Euclidean4 Euclidean4)
+  (_hsrc : ∀ (s : ↑(TopFaces S L)), (c s).source = univ)
+  (_hunit : ∀ (s : ↑(TopFaces S L)), ↑(c s) '' closedBall 0 1 = cell R ↑s)
+  (_hsphere : ∀ (s : ↑(TopFaces S L)), ↑(c s) '' sphere 0 1 = lowerTrace R ↑s) (ρ : ↑(TopFaces S L) → ℝ)
+  (_hρ : ∀ (s : ↑(TopFaces S L)), 0 < ρ s) (_hρhalf : ∀ (s : ↑(TopFaces S L)), ρ s < 1 / 2) :
+  have hole := fun s => ↑χ '' ↑(c s) '' ball 0 (ρ s);
+  have closedHole := fun s => ↑χ '' ↑(c s) '' closedBall 0 (ρ s);
+  have shell := fun s => ↑χ '' cell R ↑s \ hole s;
+  have A := manifoldCarrier R S L order χ D;
+  (∀ (s : ↑(TopFaces S L)), A m ∩ ↑χ '' cell R ↑s = ↑χ '' lowerTrace R ↑s) ∧
+    Disjoint (A m) (⋃ s, closedHole s) ∧
+      A m ∪ ⋃ s, shell s = A n \ ⋃ s, hole s ∧
+        Disjoint D (⋃ s, closedHole s) ∧
+          D \ ⋃ s, hole s = D ∧
+            (∀ (s : ↑(TopFaces S L)), shell s = ↑χ '' ↑(c s) '' (closedBall 0 1 \ ball 0 (ρ s))) ∧
+              ∀ C ⊆ ⋃ t ∈ S.faces, cell R t, ↑χ '' C \ ⋃ s, closedHole s ⊆ A m ∪ ⋃ s, shell s
