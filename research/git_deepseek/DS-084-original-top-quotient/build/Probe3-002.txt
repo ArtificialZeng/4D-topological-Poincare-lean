@@ -1,0 +1,6 @@
+def Poincare4D.ProperCobordism.bottom.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(X, ↑(CappedCylinder U)) :=
+fun {X} [TopologicalSpace X] U => { toFun := fun x => ⟨(x, 0), ⋯⟩, continuous_toFun := ⋯ }
+fun x => (bottom ↑U) x : P → ↑(CappedCylinder ↑U)
+fun x => (top ↑U) x : ↥U → ↑(CappedCylinder ↑U)
+fun x hx => (top ↑U) ⟨x, hx⟩ : (x : P) → x ∈ U → ↑(CappedCylinder ↑U)

@@ -1,0 +1,9 @@
+Poincare4D.ProperCobordism.CappedCylinder.{u} {X : Type u} (U : Set X) : Set (X × ↑unitInterval)
+fun w => ↑w : ↑(CappedCylinder ↑U) → P × ↑unitInterval
+fun w => (↑w).1 : ↑(CappedCylinder ↑U) → P
+fun x => ↑x : ↥U → P
+fun x hx => ⟨x, hx⟩ : (x : P) → x ∈ U → ↥U
+fun w => g w : ↑(CappedCylinder ↑U) → ℝ
+fun q => T.allCellMap q : T.cells → ↑(CappedCylinder ↑U)
+fun q => (↑(T.allCellMap q)).1 : T.cells → P
+fun x => (top ↑U) x : ↥U → ↑(CappedCylinder ↑U)

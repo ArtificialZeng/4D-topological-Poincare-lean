@@ -1,0 +1,17 @@
+originalTopEndHomeomorph.subtype : (∀ (x : ↥U),
+    x ∈ topBoundaryLower T ∪ range (topBoundaryCellMap T) ↔
+      g ↑(originalTopEndHomeomorph x) ≤ c - T.δ ∨
+        ↑(originalTopEndHomeomorph x) ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q)) →
+  { x // x ∈ topBoundaryLower T ∪ range (topBoundaryCellMap T) } ≃ₜ
+    { y // g ↑y ≤ c - T.δ ∨ ↑y ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) }
+subtypeInterHomeomorph (fun w => w ∈ range ⇑(top ↑U)) fun w =>
+  g w ≤ c - T.δ ∨
+    w ∈
+      range fun q =>
+        T.allCellMap
+          (topBoundaryCellInclusion T
+            q) : { w // g ↑w ≤ c - T.δ ∨ ↑w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) } ≃ₜ
+  { w // w ∈ range ⇑(top ↑U) ∧ (g w ≤ c - T.δ ∨ w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q)) }
+originalTopEndHomeomorph.subtype
+  ⋯ : { x // x ∈ topBoundaryLower T ∪ range (topBoundaryCellMap T) } ≃ₜ
+  { y // g ↑y ≤ c - T.δ ∨ ↑y ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) }

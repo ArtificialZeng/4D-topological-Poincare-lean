@@ -1,0 +1,50 @@
+Poincare4D.AllStrataCommonCut.CutFamily.interior_cell_avoids_ends {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : InteriorAt c)
+  (q : cellSpace F c (Sum.inl p)) : T.cellMap (Sum.inl p) q ∉ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.bottom_cell_not_top {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : BottomAt c) (q : cellSpace F c (Sum.inr (Sum.inl p))) :
+  T.cellMap (Sum.inr (Sum.inl p)) q ∉ range ⇑(top ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.top_cell_not_bottom {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : TopAt c) (q : cellSpace F c (Sum.inr (Sum.inr p))) :
+  T.cellMap (Sum.inr (Sum.inr p)) q ∉ range ⇑(bottom ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.bottom_cell_mem_bottom_iff {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : BottomAt c)
+  (q : cellSpace F c (Sum.inr (Sum.inl p))) : T.cellMap (Sum.inr (Sum.inl p)) q ∈ range ⇑(bottom ↑U) ↔ q.2 = 0
+Poincare4D.AllStrataCommonCut.CutFamily.top_cell_mem_top_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : TopAt c) (q : cellSpace F c (Sum.inr (Sum.inr p))) :
+  T.cellMap (Sum.inr (Sum.inr p)) q ∈ range ⇑(top ↑U) ↔ q.2 = 0
+Poincare4D.AllStrataCommonCut.CutFamily.lowerSet {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) : Set ↑(CappedCylinder ↑U)
+DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage_lower.{v, u_1, u_2} {Y : Type v} [TopologicalSpace Y]
+  {A : Type u_1} {B : Type u_2} [TopologicalSpace B] {X₀ : Set Y} (i : A → B) (φ : A → ↑X₀) (c : B → Y)
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)) (hc : Injective c) (hcont : Continuous c)
+  (hboundary : ∀ (d : B), c d ∈ X₀ → d ∈ range i) (hclosed : IsClosed X₀) [CompactSpace B] [T2Space Y] (x : ↑X₀) :
+  (DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage i φ c hφ hc hcont hboundary hclosed)
+      (adjunctionLower φ x) =
+    ⟨↑x, ⋯⟩
+DifferentialGeometry.Topology.Handle.adjunctionHomeomorphUnionImage_cell.{v} {k l : ℕ} {Y : Type v} [TopologicalSpace Y]
+  {X₀ : Set Y} (φ : AttachingRegion k l → ↑X₀) (c : StandardHandle k l → Y)
+  (hφ : ∀ (a : AttachingRegion k l), ↑(φ a) = c (attachingInclusion k l a)) (hc : Injective c) (hcont : Continuous c)
+  (hmeet : Disjoint (c '' (univ \ attachingRegion k l)) X₀) (hclosed : IsClosed X₀) [T2Space Y]
+  (d : StandardHandle k l) : (Handle.adjunctionHomeomorphUnionImage φ c hφ hc hcont hmeet hclosed) (cell φ d) = ⟨c d, ⋯⟩
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+isClosed_le.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsClosed {b | f b ≤ g b}
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+Poincare4D.ActualAllStrataPairPasting.isEmbedding_originalTop {P : Type} [TopologicalSpace P] {U : Opens P} :
+  IsEmbedding ⇑(top ↑U)
+fun x hx => (top ↑U) ⟨x, hx⟩ : (x : P) → x ∈ U → ↑(CappedCylinder ↑U)
+fun y => (top ↑U) y : ↥U → ↑(CappedCylinder ↑U)
+Set.range.{u, u_1} {α : Type u} {ι : Sort u_1} (f : ι → α) : Set α
+fun q =>
+  ⟨Sum.inr (Sum.inr q.fst),
+    (q.snd, 0)⟩ : (p : TopAt c) × StandardHandle (F.top.k ↑p) (4 - F.top.k ↑p) → (i : Index F c) × cellSpace F c i

@@ -1,0 +1,19 @@
+def Poincare4D.ProperCobordism.bottom.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(X, ↑(CappedCylinder U)) :=
+fun {X} [TopologicalSpace X] U => { toFun := fun x => ⟨(x, 0), ⋯⟩, continuous_toFun := ⋯ }
+fun x => (bottom ↑U) x : P → ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe3.lean:25:37: error: Application type mismatch: The argument
+  x
+has type
+  P
+but is expected to have type
+  ↑↑U
+in the application
+  (top ↑U) x
+fun x => (top ↑U) sorry : P → ↑(CappedCylinder ↑U)
+fun x => (top ↑U) x : ↥U → ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe3.lean:27:53: error: Invalid `⟨...⟩` notation: The expected type `P` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+fun x hx => (bottom ↑U) sorry : (x : P) → x ∈ U → ↑(CappedCylinder ↑U)
+fun x hx => (top ↑U) ⟨x, hx⟩ : (x : P) → x ∈ U → ↑(CappedCylinder ↑U)

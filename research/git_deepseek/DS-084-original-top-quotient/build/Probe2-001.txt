@@ -1,0 +1,34 @@
+Poincare4D.ProperCobordism.CappedCylinder.{u} {X : Type u} (U : Set X) : Set (X × ↑unitInterval)
+fun w => ↑w : ↑(CappedCylinder ↑U) → P × ↑unitInterval
+fun w => (↑w).1 : ↑(CappedCylinder ↑U) → P
+fun x => ↑x : ↥U → P
+fun x hx => ⟨x, hx⟩ : (x : P) → x ∈ U → ↥U
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe2.lean:29:46: error: Type mismatch
+  (↑w).1
+has type
+  P
+but is expected to have type
+  ↥U
+fun w => sorry : (w : ↑(CappedCylinder ↑U)) → ?m.44 w
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe2.lean:30:48: error: Application type mismatch: The argument
+  ↑w
+has type
+  P × ↑unitInterval
+but is expected to have type
+  ↑(CappedCylinder ↑U)
+in the application
+  g ↑w
+fun w => g sorry : ↑(CappedCylinder ↑U) → ℝ
+fun w => g w : ↑(CappedCylinder ↑U) → ℝ
+fun q => T.allCellMap q : T.cells → ↑(CappedCylinder ↑U)
+fun q => (↑(T.allCellMap q)).1 : T.cells → P
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe2.lean:34:62: error: Application type mismatch: The argument
+  (↑x).1
+has type
+  P
+but is expected to have type
+  ↑↑U
+in the application
+  (top ↑U) (↑x).1
+fun x => (top ↑U) sorry : ↑(CappedCylinder ↑U) → ↑(CappedCylinder ↑U)
+fun x => (top ↑U) x : ↥U → ↑(CappedCylinder ↑U)

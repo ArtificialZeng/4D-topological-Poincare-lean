@@ -1,0 +1,83 @@
+Poincare4D.HCCommonEndCutContract.TopAt {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U : Opens P}
+  {f₁ : ↥U → ℝ} {u v : ℝ} (c : ℝ) : Type
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.HCCommonEndCutContract.TopAt.val`
+Poincare4D.AllStrataCommonCut.CutFamily.cells {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (_T : CutFamily F c ε) : Type
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (i : Index F c) : cellSpace F c i → ↑(CappedCylinder ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.allCellMap {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (q : T.cells) : ↑(CappedCylinder ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_embedding {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (i : Index F c) : IsClosedEmbedding (T.cellMap i)
+Poincare4D.AllStrataCommonCut.CutFamily.allCellMap_injective {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) : Injective T.allCellMap
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) [T2Space P] (hg : Continuous g) :
+  T.adjunction ≃ₜ ↑(T.lowerSet ∪ range T.allCellMap)
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_lower {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) [T2Space P] (hg : Continuous g)
+  (x : ↑T.lowerSet) : ↑((T.unionHomeomorph hg) (T.lowerCopy x)) = ↑x
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_cell {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) [T2Space P] (hg : Continuous g) (q : T.cells) :
+  ↑((T.unionHomeomorph hg) (T.cellCopy q)) = T.allCellMap q
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_trace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) [T2Space P] (hg : Continuous g)
+  (Q : Set ↑(CappedCylinder ↑U)) (z : T.adjunction) :
+  ↑((T.unionHomeomorph hg) z) ∈ Q ↔ (∃ x, ↑x ∈ Q ∧ z = T.lowerCopy x) ∨ ∃ q, T.allCellMap q ∈ Q ∧ z = T.cellCopy q
+Poincare4D.AllStrataCommonCut.CutFamily.top_cell_mem_top_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (p : TopAt c) (q : cellSpace F c (Sum.inr (Sum.inr p))) :
+  T.cellMap (Sum.inr (Sum.inr p)) q ∈ range ⇑(top ↑U) ↔ q.2 = 0
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_lower_iff {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (i : Index F c) (q : cellSpace F c i) :
+  g (T.cellMap i q) ≤ c - T.δ ↔ onFace F c i q
+Poincare4D.AllStrataCommonCut.CutFamily.lowerSet {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) : Set ↑(CappedCylinder ↑U)
+Poincare4D.AllStrataCommonCut.CutFamily.lowerCopy {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) :
+  ↑T.lowerSet → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching
+Poincare4D.AllStrataCommonCut.CutFamily.cellCopy {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) :
+  T.cells → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe.lean:40:7: error(lean.unknownIdentifier): Unknown identifier `unionHomeomorph_top_trace`
+DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage.{v, u_1, u_2} {Y : Type v} [TopologicalSpace Y]
+  {A : Type u_1} {B : Type u_2} [TopologicalSpace B] {X₀ : Set Y} (i : A → B) (φ : A → ↑X₀) (c : B → Y)
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)) (hc : Injective c) (hcont : Continuous c)
+  (hboundary : ∀ (d : B), c d ∈ X₀ → d ∈ range i) (hclosed : IsClosed X₀) [CompactSpace B] [T2Space Y] :
+  DifferentialGeometry.Topology.AdjunctionSpace i φ ≃ₜ { y // y ∈ X₀ ∪ range c }
+DifferentialGeometry.Topology.adjunctionLower.{u, v, w} {A : Type v} {B : Type w} {X : Type u} {i : A → B} (φ : A → X) :
+  X → DifferentialGeometry.Topology.AdjunctionSpace i φ
+DifferentialGeometry.Topology.adjunctionCell.{u, v, w} {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) :
+  B → DifferentialGeometry.Topology.AdjunctionSpace i φ
+Poincare4D.ProperJointHandles.JointFamily.top.{u_1} {P : Type u_1} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  (self : JointFamily U g f₀ f₁ a b N) : TopFamily U g f₁ a b N
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/Probe.lean:45:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ProperJointHandles.JointFamily.top.finite`
+Poincare4D.ActualAllStrataPairPasting.originalTopEndHomeomorph {P : Type} [TopologicalSpace P] {U : Opens P} :
+  ↥U ≃ₜ ↑(range ⇑(top ↑U))
+Poincare4D.ActualAllStrataPairPasting.originalTopEndHomeomorph_apply {P : Type} [TopologicalSpace P] {U : Opens P}
+  (x : ↥U) : ↑(originalTopEndHomeomorph x) = (top ↑U) x
+Poincare4D.ProperCobordism.top.{u} {X : Type u} [TopologicalSpace X] (U : Set X) : C(↑U, ↑(CappedCylinder U))
+DifferentialGeometry.Topology.Handle.StandardHandle (k l : ℕ) : Type
+Poincare4D.ActualAllStrataPairPasting.originalTopTrace {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ρ : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (A : JointRoundings F c ρ) (z : A.cut.adjunction) : Prop
+Poincare4D.AllStrataCommonCut.CutFamily.adjunction {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) : Type
+Poincare4D.AllStrataCommonCut.CutFamily.cells {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (_T : CutFamily F c ε) : Type

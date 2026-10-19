@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:157:5: warning: Variable name `htop` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htop
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:224:29: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c η
+htop : ∀ (x : ↥U), g ((top ↑U) x) = f₁ x
+y : { y // y ∈ topBoundaryLower T ∪ range (topBoundaryCellMap T) }
+⊢ ↑(originalTopEndHomeomorph ↑y) = (top ↑U) ↑y
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:226:4: warning: This simp argument is unused:
+  originalTopEndHomeomorph_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [topBoundaryEmbedHomeomorph, subtypeInterHomeomorph]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

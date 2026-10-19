@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:142:4: error: Application type mismatch: The argument
+  subtypeInterHomeomorph (fun w => w ∈ range ⇑(top ↑U)) fun w =>
+    g w ≤ c - T.δ ∨ w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q)
+has type
+  { w // g ↑w ≤ c - T.δ ∨ ↑w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) } ≃ₜ
+    { w : ↑(CappedCylinder ↑U) //
+      w ∈ range ⇑(top ↑U) ∧ (g w ≤ c - T.δ ∨ w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q)) }
+but is expected to have type
+  { y // g ↑y ≤ c - T.δ ∨ ↑y ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) } ≃ₜ
+    { w : ↑(range ⇑(top ↑U)) // g ↑w ≤ c - T.δ ∨ ↑w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q) }
+in the application
+  (originalTopEndHomeomorph.subtype ⋯).trans
+    (subtypeInterHomeomorph (fun w => w ∈ range ⇑(top ↑U)) fun w =>
+      g w ≤ c - T.δ ∨ w ∈ range fun q => T.allCellMap (topBoundaryCellInclusion T q))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:140:29: error: Application type mismatch: The argument
+  top_topBoundaryCellMap T r
+has type
+  (top ↑U) (topBoundaryCellMap T r) = T.allCellMap (topBoundaryCellInclusion T r)
+but is expected to have type
+  (fun q => T.allCellMap (topBoundaryCellInclusion T q)) r = (top ↑U) ?m.492
+in the application
+  Eq.trans (Eq.symm hr) (top_topBoundaryCellMap T r)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:156:5: warning: Variable name `htop` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htop
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:223:29: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c η
+htop : ∀ (x : ↥U), g ((top ↑U) x) = f₁ x
+y : { y // y ∈ topBoundaryLower T ∪ range (topBoundaryCellMap T) }
+⊢ ↑↑((sorry ()) ((originalTopEndHomeomorph.subtype ⋯) y)) = (top ↑U) ↑y
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:224:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:224:36: warning: This simp argument is unused:
+  subtypeInterHomeomorph
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [topBoundaryEmbedHomeomorph, originalTopEndHomeomorph_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:225:4: warning: This simp argument is unused:
+  originalTopEndHomeomorph_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [topBoundaryEmbedHomeomorph, subtypeInterHomeomorph]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:262:6: error: Application type mismatch: The argument
+  (Homeomorph.setCongr ⋯).trans (topBoundaryTraceUnionHomeomorph A hg).symm
+has type
+  ↑{w |
+        w ∈ range ⇑(top ↑U) ∧
+          (g w ≤ c - A.cut.δ ∨ w ∈ range fun q => A.cut.allCellMap (topBoundaryCellInclusion A.cut q))} ≃ₜ
+    { z // originalTopTrace A z }
+but is expected to have type
+  { w // g ↑w ≤ c - A.cut.δ ∨ ↑w ∈ range fun q => A.cut.allCellMap (topBoundaryCellInclusion A.cut q) } ≃ₜ
+    { z // originalTopTrace A z }
+in the application
+  (topBoundaryEmbedHomeomorph A.cut htop).trans
+    ((Homeomorph.setCongr ⋯).trans (topBoundaryTraceUnionHomeomorph A hg).symm)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:277:6: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:269:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:279:2: warning: Unused tactic linter: `rw [topBoundaryTraceUnionHomeomorph_symm_union]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:280:2: warning: Unused tactic linter: `exact topBoundaryEmbedHomeomorph_apply (T := A.cut) htop _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-084-original-top-quotient/TopBoundaryQuotient.lean:280:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

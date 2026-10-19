@@ -1,0 +1,146 @@
+@[reducible] def Poincare4D.HCCommonEndCutContract.TopAt : {P : Type} →
+  [inst : TopologicalSpace P] → [ChartedSpace Euclidean4 P] → {U : Opens P} → {f₁ : ↥U → ℝ} → {u v : ℝ} → ℝ → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {f₁} {u v} c => { p // f₁ ↑p = c }
+structure Poincare4D.ProperJointHandles.TopFamily.{u_1} {P : Type u_1} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  (U : Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (f : ↥U → ℝ) (a b : ℝ) (N : Set ↑(CappedCylinder ↑U)) : Type u_1
+number of parameters: 9
+fields:
+  Poincare4D.ProperJointHandles.TopFamily.finite : {p |
+        f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}.Finite
+  Poincare4D.ProperJointHandles.TopFamily.k : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p} → ℕ
+  Poincare4D.ProperJointHandles.TopFamily.hk : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), self.k p ≤ 4
+  Poincare4D.ProperJointHandles.TopFamily.D : (p :
+        ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}) →
+      Morse.ManifoldCellAttachment.MorseChart 4 (self.k p) ⋯ (f ↑p) ProperMorseSlabCrossing.fourModel f
+  Poincare4D.ProperJointHandles.TopFamily.e : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p} →
+      ↑unitInterval
+  Poincare4D.ProperJointHandles.TopFamily.center : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), (self.D p).p = ↑p
+  Poincare4D.ProperJointHandles.TopFamily.positive : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), 0 < ↑(self.e p)
+  Poincare4D.ProperJointHandles.TopFamily.small : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), ↑(self.e p) < 1
+  Poincare4D.ProperJointHandles.TopFamily.embedding : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}),
+      IsClosedEmbedding
+        (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p))
+  Poincare4D.ProperJointHandles.TopFamily.band : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p) × ↑unitInterval),
+      a < g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) q) ∧
+        g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) q) < b
+  Poincare4D.ProperJointHandles.TopFamily.value : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p) × ↑unitInterval),
+      g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) q) =
+        f (ProperMorseHandleAttachment.closedHandle (self.D p) q.1) + ↑(self.e p) * ↑q.2 / 2
+  Poincare4D.ProperJointHandles.TopFamily.zero : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p)),
+      ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) (q, 0) =
+        (top ↑U) (ProperMorseHandleAttachment.closedHandle (self.D p) q)
+  Poincare4D.ProperJointHandles.TopFamily.bent_embedding : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}),
+      IsClosedEmbedding
+        (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) ∘
+          ProperMorseSlabCrossing.bentParameters (self.D p) (self.e p))
+  Poincare4D.ProperJointHandles.TopFamily.bent_value : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p) × ↑unitInterval),
+      g
+          (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p)
+            (ProperMorseSlabCrossing.bentParameters (self.D p) (self.e p) q)) =
+        ProperMorseSlabCrossing.halfNormalForm (self.D p) (self.e p) q
+  Poincare4D.ProperJointHandles.TopFamily.bent_lower : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p) × ↑unitInterval),
+      g
+            (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p)
+              (ProperMorseSlabCrossing.bentParameters (self.D p) (self.e p) q)) ≤
+          f ↑p - ProperMorseHandleAttachment.handleHeight (self.D p) / 2 ↔
+        ‖↑q.1.1‖ = 1
+  Poincare4D.ProperJointHandles.TopFamily.separated : Pairwise fun p q =>
+      Disjoint
+        (range (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p)))
+        (range (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D q)) (self.e q)))
+  Poincare4D.ProperJointHandles.TopFamily.in_neighborhood : ∀
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+      (q : StandardHandle (self.k p) (4 - self.k p) × ↑unitInterval),
+      ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (self.D p)) (self.e p) q ∈ N
+constructor:
+  Poincare4D.ProperJointHandles.TopFamily.mk.{u_1} {P : Type u_1} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f : ↥U → ℝ} {a b : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+    (finite : {p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}.Finite)
+    (k : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p} → ℕ)
+    (hk : ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), k p ≤ 4)
+    (D :
+      (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}) →
+        Morse.ManifoldCellAttachment.MorseChart 4 (k p) ⋯ (f ↑p) ProperMorseSlabCrossing.fourModel f)
+    (e : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p} → ↑unitInterval)
+    (center : ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), (D p).p = ↑p)
+    (positive : ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), 0 < ↑(e p))
+    (small : ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}), ↑(e p) < 1)
+    (embedding :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}),
+        IsClosedEmbedding (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p)))
+    (band :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+        (q : StandardHandle (k p) (4 - k p) × ↑unitInterval),
+        a < g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) q) ∧
+          g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) q) < b)
+    (value :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+        (q : StandardHandle (k p) (4 - k p) × ↑unitInterval),
+        g (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) q) =
+          f (ProperMorseHandleAttachment.closedHandle (D p) q.1) + ↑(e p) * ↑q.2 / 2)
+    (zero :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}) (q : StandardHandle (k p) (4 - k p)),
+        ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) (q, 0) =
+          (top ↑U) (ProperMorseHandleAttachment.closedHandle (D p) q))
+    (bent_embedding :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p}),
+        IsClosedEmbedding
+          (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) ∘
+            ProperMorseSlabCrossing.bentParameters (D p) (e p)))
+    (bent_value :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+        (q : StandardHandle (k p) (4 - k p) × ↑unitInterval),
+        g
+            (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p)
+              (ProperMorseSlabCrossing.bentParameters (D p) (e p) q)) =
+          ProperMorseSlabCrossing.halfNormalForm (D p) (e p) q)
+    (bent_lower :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+        (q : StandardHandle (k p) (4 - k p) × ↑unitInterval),
+        g
+              (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p)
+                (ProperMorseSlabCrossing.bentParameters (D p) (e p) q)) ≤
+            f ↑p - ProperMorseHandleAttachment.handleHeight (D p) / 2 ↔
+          ‖↑q.1.1‖ = 1)
+    (separated :
+      Pairwise fun p q =>
+        Disjoint (range (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p)))
+          (range (ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D q)) (e q))))
+    (in_neighborhood :
+      ∀ (p : ↑{p | f p ∈ Icc a b ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f p})
+        (q : StandardHandle (k p) (4 - k p) × ↑unitInterval),
+        ProperMorseSlabCrossing.topHalf U (ProperMorseHandleAttachment.closedHandle (D p)) (e p) q ∈ N) :
+    TopFamily U g f a b N
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_top_trace {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) [T2Space P] (hg : Continuous g)
+  (z : T.adjunction) :
+  ↑((T.unionHomeomorph hg) z) ∈ range ⇑(top ↑U) ↔
+    (∃ x, ↑x ∈ range ⇑(top ↑U) ∧ z = T.lowerCopy x) ∨ ∃ p q, q.2 = 0 ∧ z = T.cellCopy ⟨Sum.inr (Sum.inr p), q⟩
+F.top.finite : {p | f₁ p ∈ Icc u v ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ p}.Finite
+⋯.fintype : Fintype ↑{p | f₁ p ∈ Icc u v ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ p}
+F.top.k : ↑{p | f₁ p ∈ Icc u v ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ p} → ℕ
+fun p => ↑p : TopAt c → ↑{x | f₁ x ∈ Icc u v ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x}
+fun q => q.fst : T.cells → Index F c
+fun q => q.snd : (q : T.cells) → cellSpace F c q.fst
+Poincare4D.AllStrataCommonCut.onFace {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) (i : Index F c) : cellSpace F c i → Prop
+fun p => F.top.k ↑p : TopAt c → ℕ
+fun p => ↑p : TopAt c → ↑{x | f₁ x ∈ Icc u v ∧ Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x}
