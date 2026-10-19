@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:48:66: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:55:78: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:94:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * ε + ‖R • ↑qv‖ ^ 2 + 2 * h * ↑qt
+in the target expression
+  recombine hk (√(2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * h * ↑qt) • ↑qu) (CellAttachment.posPart hk z.1) =
+    z.1
+
+case a.fst
+n k : ℕ
+hk : k ≤ n
+ε R h : ℝ
+hε : 0 < ε
+hR : 0 < R
+hh : 0 < h
+z : MorseModel n × ℝ
+hz : z ∈ rectangularCap hk ε R h
+A : ℝ := √(2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * z.2)
+hA : 0 < A
+hAsq : A ^ 2 = 2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * z.2
+hneg : ‖CellAttachment.negPart hk z.1‖ ≤ A
+qu : { u // ‖u‖ ≤ 1 } := ⟨A⁻¹ • CellAttachment.negPart hk z.1, ⋯⟩
+qv : { v // ‖v‖ ≤ 1 } := ⟨R⁻¹ • CellAttachment.posPart hk z.1, ⋯⟩
+qt : ↑unitInterval := ⟨z.2 / h, ⋯⟩
+hv : R • ↑qv = CellAttachment.posPart hk z.1
+ht : h * ↑qt = z.2
+harg : 2 * ε + ‖R • ↑qv‖ ^ 2 + 2 * h * ↑qt = 2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * z.2
+⊢ recombine hk (√(2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * h * ↑qt) • ↑qu) (CellAttachment.posPart hk z.1) =
+    z.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:132:4: error: linarith failed to find a contradiction
+case h1
+n k : ℕ
+hk : k ≤ n
+d : CutData
+q : Cell k (n - k)
+hD : 0 < 2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2
+hN : 0 < 2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+hnorm : ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 = d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2
+hsquare :
+  (√(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q) ^ 2 =
+    2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+hright : 0 ≤ 2 * d.δ + ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2
+hsqright :
+  √(2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2) ^ 2 =
+    2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2
+hleft : 0 ≤ √(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q
+a✝ :
+  √(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q <
+    √(2 * d.δ + ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2)
+⊢ False
+failed

@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:48:66: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:55:78: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/end_rounding_same_cut_comparison/OriginalBoxCap.lean:90:4: error: linarith failed to find a contradiction
+case h1
+n k : ℕ
+hk : k ≤ n
+d : CutData
+q : Cell k (n - k)
+hD : 0 < 2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2
+hN : 0 < 2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+hnorm : ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 = d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2
+hsquare :
+  (√(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q) ^ 2 =
+    2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + d.e * d.s * ↑q.2
+hright : 0 ≤ 2 * d.δ + ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2
+hsqright :
+  √(2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2) ^ 2 =
+    2 * d.δ + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2
+hleft : 0 ≤ √(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q
+a✝ :
+  √(2 * d.E + d.R ^ 2 * ‖d.s • ↑q.1.2‖ ^ 2) * factor d q <
+    √(2 * d.δ + ‖(d.R * d.s) • ↑q.1.2‖ ^ 2 + 2 * (d.e * d.s / 2) * ↑q.2)
+⊢ False
+failed

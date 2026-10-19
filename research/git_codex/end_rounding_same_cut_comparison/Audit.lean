@@ -1,10 +1,10 @@
-import EndInitialComparison
+import LowerNormalCollar
 import Lean
 
 open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
-  let targets : Array Name := #[`LowerFixedObstruction, `EndConeRounding, `EndInitialComparison]
+  let targets : Array Name := #[`LowerFixedObstruction, `EndConeRounding, `EndInitialComparison, `EndConeSlab, `OriginalBoxCap, `LowerNormalCollar]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut count := 0
   for (n, ci) in env.constants.toList do
