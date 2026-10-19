@@ -28,7 +28,7 @@ theorem continuous_morseNorm4 : Continuous (fun y : MorseModel 4 => morseNorm 4 
 
 /-- The actual open W-neighbourhood of a strict-energy bottom region point. -/
 def openBottomNeighborhood (p : BottomAt (f₀ := f₀) (u := u) (v := v) c)
-    (z : endRegion 4 (A.qB p).R₂) : Set (CappedCylinder (U : Set P)) :=
+    (_z : endRegion 4 (A.qB p).R₂) : Set (CappedCylinder (U : Set P)) :=
   {w | w.val.1 ∈ (F.bottom.D p.val).χ.target ∧
     morseNorm 4 ((F.bottom.D p.val).χ.symm w.val.1) ^ 2 + 2 * (w.val.2 : ℝ) <
       (A.qB p).R₂ ^ 2}
@@ -47,8 +47,8 @@ theorem isOpen_openBottomNeighborhood (p : BottomAt (f₀ := f₀) (u := u) (v :
       (fun w : CappedCylinder (U : Set P) =>
         morseNorm 4 (D.χ.symm (base w)) ^ 2 + 2 * hgt w) (base ⁻¹' D.χ.target) :=
     ((continuous_morseNorm4.comp_continuousOn hinv).pow 2).add (hhgt.continuousOn.const_mul 2)
-  have := hs.inter (ContinuousOn.isOpen_inter_preimage hs hG isOpen_Iio)
-  simpa [openBottomNeighborhood, base, hgt, Set.preimage, Set.mem_Iio, hD] using this
+  have := hG.isOpen_inter_preimage (t := Set.Iio ((A.qB p).R₂ ^ 2)) hs isOpen_Iio
+  simpa [openBottomNeighborhood, base, hgt, Set.preimage, Set.mem_Iio, Set.inter_def, hD] using this
 
 theorem nativeBottomPoint_mem_openBottomNeighborhood
     (p : BottomAt (f₀ := f₀) (u := u) (v := v) c) (z : endRegion 4 (A.qB p).R₂)
@@ -60,7 +60,9 @@ theorem nativeBottomPoint_mem_openBottomNeighborhood
   have hleft : D.χ.symm (D.χ z.val.1) = z.val.1 := D.χ.left_inv hsrc
   refine ⟨?_, ?_⟩
   · simpa [nativeBottomPoint] using htarget
-  · simpa [nativeBottomPoint, hleft, hD] using hz
+  · change morseNorm 4 (D.χ.symm (D.χ z.val.1))^2 + 2*z.val.2 < (A.qB p).R₂^2
+    rw [hleft]
+    exact hz
 
 theorem openBottomNeighborhood_subset_range
     (p : BottomAt (f₀ := f₀) (u := u) (v := v) c) (z : endRegion 4 (A.qB p).R₂) :
@@ -76,15 +78,23 @@ theorem openBottomNeighborhood_subset_range
   have hz'2 : z'.val.2 = (w.val.2 : ℝ) := rfl
   have hχ : D.χ z'.val.1 = w.val.1 := by rw [hz'1]; exact hright
   apply Subtype.ext
+  apply Prod.ext
+  · exact hχ
   · apply Subtype.ext
-    · apply Prod.ext
-      · exact hχ
-      · apply Subtype.ext
-        · rw [hz'2]
-          rfl
-        · -- side conditions on the height belong to propositions
-          exact Subtype.ext (by rw [hz'2]; rfl)
-  · -- the half-cylinder side selector is a proposition in the height branch
-    rfl
+    exact hz'2
+
+theorem nativeBottomPoint_mem_interior_range
+    (p : BottomAt (f₀:=f₀) (u:=u) (v:=v) c)
+    (z : endRegion 4 (A.qB p).R₂)
+    (hz : morseNorm 4 z.val.1^2+2*z.val.2 < (A.qB p).R₂^2) :
+    nativeBottomPoint A p z ∈ interior (range (nativeBottomPoint A p)) := by
+  exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
+    ((isOpen_openBottomNeighborhood A p z).mem_nhds
+      (nativeBottomPoint_mem_openBottomNeighborhood A p z hz))
+    (openBottomNeighborhood_subset_range A p z))
 
 end Poincare4D.ActualBoundedEndPair
+
+#print axioms Poincare4D.ActualBoundedEndPair.nativeBottomPoint_mem_interior_range
+
+#print axioms Poincare4D.ActualBoundedEndPair.nativeBottomPoint_mem_interior_range
