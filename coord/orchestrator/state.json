@@ -1576657,7 +1576657,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "Actual DS080 candidate2b16db224 is recorded and releases task lease; exact same-A boundary restriction successor DS081 ready for immediate isolated CLI.",
+      "reason": "DS081 first saved source hit step limit after actual first compile. One bounded continuation has exact source/diagnostic guidance, no new interface search.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing_DeepSeek_Harness_desktop",
@@ -1576665,7 +1576665,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T20:00:42.996635+00:00",
+      "checked_at": "2026-10-19T20:05:53.530247+00:00",
       "ui_state": "DS080_FRESH_CLI_RUNNING",
       "project_permission_wait": false
     }
@@ -1581675,6 +1581675,13 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-19T20:05:53.530251+00:00",
+      "kind": "specific_compile_repair_dispatched",
+      "task": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+      "guided_attempt": 1,
+      "prior_source_preserved": true
     }
   ],
   "milestones": [
@@ -1582583,7 +1582590,7 @@
       "deepseek": 3
     }
   },
-  "updated_at": "2026-10-19T20:04:33.222607+00:00",
+  "updated_at": "2026-10-19T20:05:53.530254+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1590551,8 +1590558,8 @@
     "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS": {
       "id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
       "owner": "deepseek",
-      "state": "BLOCKED",
-      "status": "EXACT_SUCCESSOR_READY",
+      "state": "READY",
+      "status": "GUIDED_SAVED_SOURCE_REPAIR_READY",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
       "worker_slot": "deepseek-4",
@@ -1590562,14 +1590569,14 @@
       "dependencies": [
         "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION"
       ],
-      "prompt_path": "coord/dispatch/deepseek-original-end-restrictions/CLI-PROMPT.txt",
+      "prompt_path": "coord/dispatch/deepseek-original-end-restrictions/RUN2-PROMPT.txt",
       "packet": "coord/dispatch/deepseek-original-end-restrictions/BRIEF.md",
       "spec_approved": true,
       "theorem_statement": "From original DS080 inputs internally select ONE rho/A/E/Phi, restrict original full-cell adjunction to its literal bottom/top lower-or-cell trace spaces, construct actual homeomorphisms to original f0/f1 upper sublevels with forward/inverse and lower/cell point formulas; no deep-fixing claim or new input homeomorphisms.",
       "obligation_key": "DS081-original-boundary-adjunction-end-sublevels",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T20:04:33.222593+00:00",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'",
+      "updated_at": "2026-10-19T20:05:53.530242+00:00",
+      "next_step": "Saved16794-byte real Lean source and actual compiler diagnostics: explicitly repair data constructors/iff, then compile; no unchanged broad-search retry.",
       "development_dependency_pins": [
         {
           "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
@@ -1590588,9 +1590595,25 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'",
           "at": "2026-10-19T20:04:33.222598+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Saved16794-byte real Lean source and actual compiler diagnostics: explicitly repair data constructors/iff, then compile; no unchanged broad-search retry.",
+          "at": "2026-10-19T20:05:53.530244+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "guided_attempts": [
+        {
+          "at": "2026-10-19T20:05:53.529755+00:00",
+          "prior_runtime_state": null,
+          "observed_source_sha256": "60cad813f7d680830b804a69bd0200128e999ba83ae6a9560eb4ea8243115d91",
+          "first_actual_build": "OriginalAdjunctionEndRestrictions-001.txt",
+          "concrete_guidance": "Four homeomorphism constructors were wrongly theorem rather than def; setCongr goal is iff, not propext equality. Preserve all saved source and repair these exact diagnostics.",
+          "unchanged_automatic_retry": false
+        }
+      ]
     },
     "development-pull-929c728e73aa45a0bd9e0e783693029c": {
       "status": "HANDED_OFF",

@@ -1,0 +1,203 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:65:4: error: Type mismatch
+  propext and_comm
+has type
+  (?m.43 ∧ ?m.44) = (?m.44 ∧ ?m.43)
+but is expected to have type
+  (w ∈ fun w => p w ∧ q w) ↔ w ∈ fun w => q w ∧ p w
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:70:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.isEmbedding_originalBottom`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:83:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.isEmbedding_originalTop`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:122:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.originalBottomTraceHomeomorph`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:117:0: error: type of theorem `Poincare4D.ActualAllStrataPairPasting.originalBottomTraceHomeomorph` is not a proposition
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Euclidean4 P] →
+        [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          [T2Space P] →
+            {U : Opens P} →
+              {g : ↑(CappedCylinder ↑U) → ℝ} →
+                {f₀ : P → ℝ} →
+                  {f₁ : ↥U → ℝ} →
+                    {u v c ρ : ℝ} →
+                      {N : Set ↑(CappedCylinder ↑U)} →
+                        {F : JointFamily U g f₀ f₁ u v N} →
+                          (A : JointRoundings F c ρ) →
+                            (Φ : A.cut.adjunction ≃ₜ ↑{w | g w ≤ c + A.b / 4}) →
+                              (∀ (z : A.cut.adjunction), ↑(Φ z) ∈ range ⇑(bottom ↑U) ↔ originalBottomTrace A z) →
+                                { z // originalBottomTrace A z } ≃ₜ { w // g w ≤ c + A.b / 4 ∧ w ∈ range ⇑(bottom ↑U) }
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:139:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualAllStrataPairPasting.originalTopTraceHomeomorph`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:136:0: error: type of theorem `Poincare4D.ActualAllStrataPairPasting.originalTopTraceHomeomorph` is not a proposition
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Euclidean4 P] →
+        [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          [T2Space P] →
+            {U : Opens P} →
+              {g : ↑(CappedCylinder ↑U) → ℝ} →
+                {f₀ : P → ℝ} →
+                  {f₁ : ↥U → ℝ} →
+                    {u v c ρ : ℝ} →
+                      {N : Set ↑(CappedCylinder ↑U)} →
+                        {F : JointFamily U g f₀ f₁ u v N} →
+                          (A : JointRoundings F c ρ) →
+                            (Φ : A.cut.adjunction ≃ₜ ↑{w | g w ≤ c + A.b / 4}) →
+                              (∀ (z : A.cut.adjunction), ↑(Φ z) ∈ range ⇑(top ↑U) ↔ originalTopTrace A z) →
+                                { z // originalTopTrace A z } ≃ₜ { w // g w ≤ c + A.b / 4 ∧ w ∈ range ⇑(top ↑U) }
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:162:2: error: Tactic `rfl` failed: The left-hand side
+  ↑((originalBottomTraceHomeomorph A Φ hΦ) z)
+is not definitionally equal to the right-hand side
+  ↑(Φ ↑z)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+Φ : A.cut.adjunction ≃ₜ ↑{w | g w ≤ c + A.b / 4}
+hΦ : ∀ (z : A.cut.adjunction), ↑(Φ z) ∈ range ⇑(bottom ↑U) ↔ originalBottomTrace A z
+z : { z // originalBottomTrace A z }
+⊢ ↑((originalBottomTraceHomeomorph A Φ hΦ) z) = ↑(Φ ↑z)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:155:8: error: (kernel) unknown constant 'Poincare4D.ActualAllStrataPairPasting.originalBottomTraceHomeomorph'
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:173:2: error: Tactic `rfl` failed: The left-hand side
+  ↑((originalTopTraceHomeomorph A Φ hΦ) z)
+is not definitionally equal to the right-hand side
+  ↑(Φ ↑z)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+Φ : A.cut.adjunction ≃ₜ ↑{w | g w ≤ c + A.b / 4}
+hΦ : ∀ (z : A.cut.adjunction), ↑(Φ z) ∈ range ⇑(top ↑U) ↔ originalTopTrace A z
+z : { z // originalTopTrace A z }
+⊢ ↑((originalTopTraceHomeomorph A Φ hΦ) z) = ↑(Φ ↑z)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:166:8: error: (kernel) unknown constant 'Poincare4D.ActualAllStrataPairPasting.originalTopTraceHomeomorph'
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:175:0: error: type of theorem `Poincare4D.ActualAllStrataPairPasting.originalBottomSublevelHomeomorph` is not a proposition
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Euclidean4 P] →
+        [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          [T2Space P] →
+            {U : Opens P} →
+              {g : ↑(CappedCylinder ↑U) → ℝ} →
+                {f₀ : P → ℝ} →
+                  {f₁ : ↥U → ℝ} →
+                    {u v c ρ : ℝ} →
+                      {N : Set ↑(CappedCylinder ↑U)} →
+                        {F : JointFamily U g f₀ f₁ u v N} →
+                          (A : JointRoundings F c ρ) →
+                            (∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+                              { x // f₀ x ≤ c + A.b / 4 } ≃ₜ { w // g w ≤ c + A.b / 4 ∧ w ∈ range ⇑(bottom ↑U) }
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:197:0: error: type of theorem `Poincare4D.ActualAllStrataPairPasting.originalTopSublevelHomeomorph` is not a proposition
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Euclidean4 P] →
+        [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          [T2Space P] →
+            {U : Opens P} →
+              {g : ↑(CappedCylinder ↑U) → ℝ} →
+                {f₀ : P → ℝ} →
+                  {f₁ : ↥U → ℝ} →
+                    {u v c ρ : ℝ} →
+                      {N : Set ↑(CappedCylinder ↑U)} →
+                        {F : JointFamily U g f₀ f₁ u v N} →
+                          (A : JointRoundings F c ρ) →
+                            (∀ (x : ↥U), g ((top ↑U) x) = f₁ x) →
+                              { x // f₁ x ≤ c + A.b / 4 } ≃ₜ { w // g w ≤ c + A.b / 4 ∧ w ∈ range ⇑(top ↑U) }
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:225:2: error: Tactic `rfl` failed: The left-hand side
+  ↑((originalBottomSublevelHomeomorph A hbottom) x)
+is not definitionally equal to the right-hand side
+  (bottom ↑U) ↑x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x
+x : { x // f₀ x ≤ c + A.b / 4 }
+⊢ ↑((originalBottomSublevelHomeomorph A hbottom) x) = (bottom ↑U) ↑x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:220:8: error: (kernel) unknown constant 'Poincare4D.ActualAllStrataPairPasting.originalBottomSublevelHomeomorph'
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:234:2: error: Tactic `rfl` failed: The left-hand side
+  ↑((originalTopSublevelHomeomorph A htop) x)
+is not definitionally equal to the right-hand side
+  (top ↑U) ↑x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+htop : ∀ (x : ↥U), g ((top ↑U) x) = f₁ x
+x : { x // f₁ x ≤ c + A.b / 4 }
+⊢ ↑((originalTopSublevelHomeomorph A htop) x) = (top ↑U) ↑x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:229:8: error: (kernel) unknown constant 'Poincare4D.ActualAllStrataPairPasting.originalTopSublevelHomeomorph'
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:284:16: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean:236:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
