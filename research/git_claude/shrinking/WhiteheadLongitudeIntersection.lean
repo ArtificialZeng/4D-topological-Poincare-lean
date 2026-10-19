@@ -1,4 +1,6 @@
 import WhiteheadSpanningDisk
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # The literal `ζ = 1` longitude of the original Whitehead tube against the spanning chain
@@ -553,7 +555,322 @@ theorem longitude_span_nonvacuous :
         (cA : Real.Angle) ≠ (cB : Real.Angle) :=
   ⟨tipA_mem_spanDomain, tubeChart_cA_one, tipB_mem_spanDomain, tubeChart_cB_one, cA_ne_cB⟩
 
+/-! ### CP3: local derivative and orientation certificates
+
+These are derivatives of the REAL lifted local chart pieces (`HasDerivAt`), not stated vectors. Oriented volumes are
+taken in the coordinates `(θ, Re w, Im w)`, with the spanning chain oriented by `(s, t)`. The boundary-edge and ambient
+orientation signs are exposed separately. No linking number is claimed: turning these local signs into a linking
+integer needs the classical linking/intersection theorem and an oriented boundary chain, which are NOT formalized here. -/
+
+/-- Oriented volume `a · (b × c)` of three vectors of `ℝ × ℝ × ℝ`. -/
+def det3 (a b c : ℝ × ℝ × ℝ) : ℝ :=
+  a.1 * (b.2.1 * c.2.2 - b.2.2 * c.2.1) - a.2.1 * (b.1 * c.2.2 - b.2.2 * c.1) +
+    a.2.2 * (b.1 * c.2.1 - b.2.1 * c.1)
+
+/-- Oriented area of two vectors of `ℝ × ℝ`, in the `(s, t)` orientation of `spanDomain`. -/
+def det2 (a b : ℝ × ℝ) : ℝ := a.1 * b.2 - a.2 * b.1
+
+/-- The point of `Real.Angle × ℂ` with real coordinates `(θ, Re w, Im w)`. -/
+def ofLift (v : ℝ × ℝ × ℝ) : Real.Angle × ℂ := ((v.1 : Real.Angle), (v.2.1 : ℂ) + (v.2.2 : ℂ) * Complex.I)
+
+/-- Real lift of hook A of the `ζ = 1` longitude. -/
+def lonLiftA (σ : ℝ) : ℝ × ℝ × ℝ := (θA + wtε * (lonD * Real.cos (φA σ)), lonD * Real.sin (φA σ), 0)
+
+/-- Real lift of hook B of the `ζ = 1` longitude. -/
+def lonLiftB (σ : ℝ) : ℝ × ℝ × ℝ := (θB - wtε * (lonD * Real.cos (φB σ)), 0, lonD * Real.sin (φB σ))
+
+/-- Real lift of the imaginary sheet `WI = i/4` of the spanning chain. -/
+def sheetLiftI (q : ℝ × ℝ) : ℝ × ℝ × ℝ := (q.1, 0, q.2 / 4)
+
+/-- Real lift of the real sheet `WI = 1/4`, on the angle branch `θ = s - 2π`. -/
+def sheetLiftR (q : ℝ × ℝ) : ℝ × ℝ × ℝ := (q.1 - 2 * π, q.2 / 4, 0)
+
+theorem tubeChart_one_hookA_lift {σ : ℝ} (h1 : sW1 ≤ σ) (h2 : σ ≤ sW2) :
+    tubeChart ((σ : Real.Angle), 1) = ofLift (lonLiftA σ) := by
+  rw [tubeChart_one_hookA h1 h2]
+  simp [ofLift, lonLiftA]
+
+theorem tubeChart_one_hookB_lift {σ : ℝ} (h1 : sW3 ≤ σ) (h2 : σ ≤ sW4 + 2 * π) :
+    tubeChart ((σ : Real.Angle), 1) = ofLift (lonLiftB σ) := by
+  rw [tubeChart_one_hookB h1 h2]
+  simp [ofLift, lonLiftB]
+
+theorem spanMap_sheetI {s t : ℝ} (hs : s ≤ 3 / 8 - 1 / 128) : spanMap (s, t) = ofLift (sheetLiftI (s, t)) := by
+  rw [spanMap_apply, WI_of_le hs]
+  refine Prod.ext rfl ?_
+  simp [ofLift, sheetLiftI, liq]
+  ring
+
+theorem spanMap_sheetR {s t : ℝ} (hs : 3 / 8 + 1 / 128 ≤ s) : spanMap (s, t) = ofLift (sheetLiftR (s, t)) := by
+  rw [spanMap_apply, WI_of_ge hs]
+  refine Prod.ext ?_ ?_
+  · show ((s : ℝ) : Real.Angle) = ((s - 2 * π : ℝ) : Real.Angle)
+    rw [Real.Angle.coe_sub, Real.Angle.coe_two_pi, sub_zero]
+  · simp [ofLift, sheetLiftR, lq]
+    ring
+
+theorem hasDerivAt_φA (σ : ℝ) : HasDerivAt φA (-κH) σ := by
+  have h := ((hasDerivAt_id σ).sub_const cA).const_mul (-κH)
+  rw [mul_one] at h
+  exact h
+
+theorem hasDerivAt_φB (σ : ℝ) : HasDerivAt φB κH σ := by
+  have h := ((hasDerivAt_id σ).sub_const cB).const_mul κH
+  rw [mul_one] at h
+  exact h
+
+/-- The actual derivative of the real lift of hook A. -/
+theorem hasDerivAt_lonLiftA (σ : ℝ) :
+    HasDerivAt lonLiftA
+      (wtε * (lonD * (-Real.sin (φA σ) * -κH)), lonD * (Real.cos (φA σ) * -κH), (0 : ℝ)) σ := by
+  have hc := (Real.hasDerivAt_cos (φA σ)).comp σ (hasDerivAt_φA σ)
+  have hs := (Real.hasDerivAt_sin (φA σ)).comp σ (hasDerivAt_φA σ)
+  exact (((hc.const_mul lonD).const_mul wtε).const_add θA).prodMk
+    ((hs.const_mul lonD).prodMk (hasDerivAt_const σ (0 : ℝ)))
+
+/-- The actual derivative of the real lift of hook B. -/
+theorem hasDerivAt_lonLiftB (σ : ℝ) :
+    HasDerivAt lonLiftB
+      (-(wtε * (lonD * (-Real.sin (φB σ) * κH))), (0 : ℝ), lonD * (Real.cos (φB σ) * κH)) σ := by
+  have hc := (Real.hasDerivAt_cos (φB σ)).comp σ (hasDerivAt_φB σ)
+  have hs := (Real.hasDerivAt_sin (φB σ)).comp σ (hasDerivAt_φB σ)
+  exact (((hc.const_mul lonD).const_mul wtε).const_sub θB).prodMk
+    ((hasDerivAt_const σ (0 : ℝ)).prodMk (hs.const_mul lonD))
+
+theorem hasDerivAt_lonLiftA_tip : HasDerivAt lonLiftA (0, -(κH * lonD), 0) cA := by
+  refine (hasDerivAt_lonLiftA cA).congr_deriv ?_
+  rw [φA_cA, Real.sin_zero, Real.cos_zero]
+  refine Prod.ext ?_ (Prod.ext ?_ rfl)
+  · show wtε * (lonD * (-0 * -κH)) = 0
+    ring
+  · show lonD * (1 * -κH) = -(κH * lonD)
+    ring
+
+theorem hasDerivAt_lonLiftB_tip : HasDerivAt lonLiftB (0, 0, κH * lonD) cB := by
+  refine (hasDerivAt_lonLiftB cB).congr_deriv ?_
+  rw [φB_cB, Real.sin_zero, Real.cos_zero]
+  refine Prod.ext ?_ (Prod.ext rfl ?_)
+  · show -(wtε * (lonD * (-0 * κH))) = 0
+    ring
+  · show lonD * (1 * κH) = κH * lonD
+    ring
+
+theorem hasDerivAt_sheetLiftI_s (s t : ℝ) : HasDerivAt (fun s => sheetLiftI (s, t)) (1, 0, 0) s :=
+  (hasDerivAt_id s).prodMk ((hasDerivAt_const s (0 : ℝ)).prodMk (hasDerivAt_const s (t / 4)))
+
+theorem hasDerivAt_sheetLiftI_t (s t : ℝ) : HasDerivAt (fun t => sheetLiftI (s, t)) (0, 0, 1 / 4) t :=
+  (hasDerivAt_const t s).prodMk ((hasDerivAt_const t (0 : ℝ)).prodMk ((hasDerivAt_id t).div_const 4))
+
+theorem hasDerivAt_sheetLiftR_s (s t : ℝ) : HasDerivAt (fun s => sheetLiftR (s, t)) (1, 0, 0) s :=
+  ((hasDerivAt_id s).sub_const (2 * π)).prodMk ((hasDerivAt_const s (t / 4)).prodMk (hasDerivAt_const s (0 : ℝ)))
+
+theorem hasDerivAt_sheetLiftR_t (s t : ℝ) : HasDerivAt (fun t => sheetLiftR (s, t)) (0, 1 / 4, 0) t :=
+  (hasDerivAt_const t (s - 2 * π)).prodMk (((hasDerivAt_id t).div_const 4).prodMk (hasDerivAt_const t (0 : ℝ)))
+
+theorem lonLiftA_tip : lonLiftA cA = sheetLiftI (tipA, 0) := by
+  simp [lonLiftA, sheetLiftI, φA_cA, tipA]
+
+theorem lonLiftB_tip : lonLiftB cB = sheetLiftR (tipB + 2 * π, 0) := by
+  simp [lonLiftB, sheetLiftR, φB_cB, tipB]
+
+theorem tip_volume_pos : 0 < κH * lonD / 4 := by
+  have := κH_pos
+  rw [lonD_eq]
+  positivity
+
+/-- **CP3, hook A.**
+* The actual chart piece is the lift `lonLiftA` on `[sW1, sW2]`, a neighbourhood of `cA`.
+* Its actual derivative at `cA` is `(0, -κH·d, 0)`.
+* Near `(tipA, 0)` the chain is the lifted imaginary sheet, with partial derivatives `(1,0,0)` and `(0,0,1/4)`.
+* The two lifted points agree, and `det3 (∂s, ∂t, ℓ') = κH·d/4 > 0`: a transverse crossing of sign `+1` in
+  `(θ, Re w, Im w)`. -/
+theorem tipA_certificate :
+    (sW1 < cA ∧ cA < sW2) ∧
+    (∀ σ, sW1 ≤ σ → σ ≤ sW2 → tubeChart ((σ : Real.Angle), 1) = ofLift (lonLiftA σ)) ∧
+    HasDerivAt lonLiftA (0, -(κH * lonD), 0) cA ∧
+    (∀ s t : ℝ, s ≤ 3 / 8 - 1 / 128 → spanMap (s, t) = ofLift (sheetLiftI (s, t))) ∧
+    HasDerivAt (fun s => sheetLiftI (s, 0)) (1, 0, 0) tipA ∧
+    HasDerivAt (fun t => sheetLiftI (tipA, t)) (0, 0, 1 / 4) 0 ∧
+    lonLiftA cA = sheetLiftI (tipA, 0) ∧
+    det3 (1, 0, 0) (0, 0, 1 / 4) (0, -(κH * lonD), 0) = κH * lonD / 4 ∧ 0 < κH * lonD / 4 := by
+  have hL := LH_pos
+  refine ⟨⟨?_, ?_⟩, fun σ h1 h2 => tubeChart_one_hookA_lift h1 h2, hasDerivAt_lonLiftA_tip,
+    fun s t hs => spanMap_sheetI hs, hasDerivAt_sheetLiftI_s tipA 0, hasDerivAt_sheetLiftI_t tipA 0,
+    lonLiftA_tip, by unfold det3; ring, tip_volume_pos⟩
+  · unfold cA; linarith
+  · rw [sW2_eq]; linarith
+
+/-- **CP3, hook B.** The same certificate on the real sheet, with the angle branch `θ = s - 2π`. The volume is
+`det3 (∂s, ∂t, ℓ') = κH·d/4 > 0`. -/
+theorem tipB_certificate :
+    (sW3 < cB ∧ cB < sW4 + 2 * π) ∧
+    (∀ σ, sW3 ≤ σ → σ ≤ sW4 + 2 * π → tubeChart ((σ : Real.Angle), 1) = ofLift (lonLiftB σ)) ∧
+    HasDerivAt lonLiftB (0, 0, κH * lonD) cB ∧
+    (∀ s t : ℝ, 3 / 8 + 1 / 128 ≤ s → spanMap (s, t) = ofLift (sheetLiftR (s, t))) ∧
+    HasDerivAt (fun s => sheetLiftR (s, 0)) (1, 0, 0) (tipB + 2 * π) ∧
+    HasDerivAt (fun t => sheetLiftR (tipB + 2 * π, t)) (0, 1 / 4, 0) 0 ∧
+    lonLiftB cB = sheetLiftR (tipB + 2 * π, 0) ∧
+    det3 (1, 0, 0) (0, 1 / 4, 0) (0, 0, κH * lonD) = κH * lonD / 4 ∧ 0 < κH * lonD / 4 := by
+  have hL := LH_pos
+  refine ⟨⟨?_, ?_⟩, fun σ h1 h2 => tubeChart_one_hookB_lift h1 h2, hasDerivAt_lonLiftB_tip,
+    fun s t hs => spanMap_sheetR hs, hasDerivAt_sheetLiftR_s (tipB + 2 * π) 0,
+    hasDerivAt_sheetLiftR_t (tipB + 2 * π) 0, lonLiftB_tip, by unfold det3; ring, tip_volume_pos⟩
+  · unfold cB; linarith
+  · rw [sW4_eq]; linarith
+
+/-! #### Boundary-edge orientation of the core
+
+The capsule is oriented by `(s, t)`; its induced boundary orientation is "outward normal first". On every piece the
+core of `tubeChart` runs AGAINST that induced orientation: `det2 (outward normal, core tangent) < 0`, so the local
+edge degree is `−1`. This is the sign that Codex's review flagged (top edge `t = 1` has boundary direction `−∂s`). -/
+
+/-- Domain coordinates of hook A of the core (`spanCap` in its cosine form). -/
+def coreQA (σ : ℝ) : ℝ × ℝ := (spanB + spanD * Real.cos (φA σ), Real.sin (φA σ))
+
+/-- Domain coordinates of hook B of the core. -/
+def coreQB (σ : ℝ) : ℝ × ℝ := (spanA - spanD * Real.cos (φB σ), Real.sin (φB σ))
+
+theorem tubeChart_zero_hookA' {σ : ℝ} (h1 : sW1 ≤ σ) (h2 : σ ≤ sW2) :
+    tubeChart ((σ : Real.Angle), 0) = spanMap (coreQA σ) := by
+  obtain ⟨hφ1, hφ2⟩ := φA_mem h1 h2
+  rw [tubeChart_zero_hookA h1 h2, spanCap, ← Real.cos_eq_sqrt_one_sub_sin_sq hφ1 hφ2]
+  rfl
+
+theorem tubeChart_zero_hookB' {σ : ℝ} (h1 : sW3 ≤ σ) (h2 : σ ≤ sW4 + 2 * π) :
+    tubeChart ((σ : Real.Angle), 0) = spanMap (coreQB σ) := by
+  obtain ⟨hφ1, hφ2⟩ := φB_mem h1 h2
+  rw [tubeChart_zero_hookB h1 h2, spanCap, ← Real.cos_eq_sqrt_one_sub_sin_sq hφ1 hφ2]
+  rfl
+
+theorem hasDerivAt_coreQA_apex : HasDerivAt coreQA (0, -κH) cA := by
+  have hc := (Real.hasDerivAt_cos (φA cA)).comp cA (hasDerivAt_φA cA)
+  have hs := (Real.hasDerivAt_sin (φA cA)).comp cA (hasDerivAt_φA cA)
+  refine (((hc.const_mul spanD).const_add spanB).prodMk hs).congr_deriv ?_
+  rw [φA_cA, Real.sin_zero, Real.cos_zero]
+  refine Prod.ext ?_ ?_
+  · show spanD * (-0 * -κH) = 0
+    ring
+  · show 1 * -κH = -κH
+    ring
+
+theorem hasDerivAt_coreQB_apex : HasDerivAt coreQB (0, κH) cB := by
+  have hc := (Real.hasDerivAt_cos (φB cB)).comp cB (hasDerivAt_φB cB)
+  have hs := (Real.hasDerivAt_sin (φB cB)).comp cB (hasDerivAt_φB cB)
+  refine (((hc.const_mul spanD).const_sub spanA).prodMk hs).congr_deriv ?_
+  rw [φB_cB, Real.sin_zero, Real.cos_zero]
+  refine Prod.ext ?_ ?_
+  · show -(spanD * (-0 * κH)) = 0
+    ring
+  · show 1 * κH = κH
+    ring
+
+theorem hasDerivAt_ΘI (σ : ℝ) : HasDerivAt ΘI 4 σ := by
+  have h := (((hasDerivAt_id σ).const_mul (4 : ℝ)).sub_const (3 * π)).add_const (3 / 4)
+  rw [mul_one] at h
+  exact h
+
+theorem hasDerivAt_ΘIII (σ : ℝ) : HasDerivAt ΘIII (-4) σ := by
+  have h := ((hasDerivAt_id σ).const_mul (4 : ℝ)).const_sub (9 * π - 3 / 4)
+  rw [mul_one] at h
+  exact h
+
+theorem outward_top (s ε : ℝ) (hε : 0 < ε) : (s, 1 + ε) ∉ spanDomain := fun h => by
+  have := (abs_le.1 (mem_spanDomain.1 h).1).2
+  change 1 + ε ≤ 1 at this
+  linarith
+
+theorem outward_bottom (s ε : ℝ) (hε : 0 < ε) : (s, -1 - ε) ∉ spanDomain := fun h => by
+  have := (abs_le.1 (mem_spanDomain.1 h).1).1
+  change -1 ≤ -1 - ε at this
+  linarith
+
+theorem outward_apexA (ε : ℝ) (hε : 0 < ε) : (spanB + spanD + ε, (0 : ℝ)) ∉ spanDomain := fun h => by
+  have := (mem_spanDomain.1 h).2.2
+  change spanB + spanD + ε ≤ spanB + spanCap 0 at this
+  rw [spanCap_zero] at this
+  linarith
+
+theorem outward_apexB (ε : ℝ) (hε : 0 < ε) : (spanA - spanD - ε, (0 : ℝ)) ∉ spanDomain := fun h => by
+  have := (mem_spanDomain.1 h).2.1
+  change spanA - spanCap 0 ≤ spanA - spanD - ε at this
+  rw [spanCap_zero] at this
+  linarith
+
+/-- **CP3, boundary degree.** On each of the four core pieces the core tangent is negatively oriented against the
+outward normal of `spanDomain`:
+* top edge `t = 1` (arc I, outward `+∂t`): the tangent is `(4, 0)`;
+* bottom edge `t = -1` (arc III, outward `-∂t`): the tangent is `(-4, 0)`;
+* right cap apex (hook A at `cA`, outward `+∂s`): the tangent is `(0, -κH)`;
+* left cap apex (hook B at `cB`, outward `-∂s`): the tangent is `(0, κH)`.
+
+So the `(s, t)`-oriented chain has boundary degree `−1` along the core, locally on every piece. -/
+theorem core_edge_orientation :
+    (∀ σ, sW4 < σ → σ < sW1 → tubeChart ((σ : Real.Angle), 0) = spanMap (ΘI σ, 1)) ∧
+    (∀ σ, HasDerivAt ΘI 4 σ) ∧ (∀ s ε : ℝ, 0 < ε → (s, 1 + ε) ∉ spanDomain) ∧
+      det2 (0, 1) (4, 0) < 0 ∧
+    (∀ σ, sW2 < σ → σ < sW3 → tubeChart ((σ : Real.Angle), 0) = spanMap (ΘIII σ, -1)) ∧
+    (∀ σ, HasDerivAt ΘIII (-4) σ) ∧ (∀ s ε : ℝ, 0 < ε → (s, -1 - ε) ∉ spanDomain) ∧
+      det2 (0, -1) (-4, 0) < 0 ∧
+    tubeChart ((cA : Real.Angle), 0) = spanMap (coreQA cA) ∧ coreQA cA = (spanB + spanD, 0) ∧
+      HasDerivAt coreQA (0, -κH) cA ∧ (∀ ε : ℝ, 0 < ε → (spanB + spanD + ε, (0 : ℝ)) ∉ spanDomain) ∧
+      det2 (1, 0) (0, -κH) < 0 ∧
+    tubeChart ((cB : Real.Angle), 0) = spanMap (coreQB cB) ∧ coreQB cB = (spanA - spanD, 0) ∧
+      HasDerivAt coreQB (0, κH) cB ∧ (∀ ε : ℝ, 0 < ε → (spanA - spanD - ε, (0 : ℝ)) ∉ spanDomain) ∧
+      det2 (-1, 0) (0, κH) < 0 := by
+  have hk := κH_pos
+  refine ⟨fun σ h1 h2 => tubeChart_zero_arcI h1 h2, hasDerivAt_ΘI, outward_top,
+    by unfold det2; norm_num, fun σ h1 h2 => tubeChart_zero_arcIII h1 h2, hasDerivAt_ΘIII, outward_bottom,
+    by unfold det2; norm_num, tubeChart_zero_hookA' cA_mem.1 cA_mem.2, ?_, hasDerivAt_coreQA_apex,
+    outward_apexA, by unfold det2; linarith, tubeChart_zero_hookB' cB_mem.1 cB_mem.2, ?_,
+    hasDerivAt_coreQB_apex, outward_apexB, by unfold det2; linarith⟩
+  · simp [coreQA, φA_cA]
+  · simp [coreQB, φB_cB]
+
+/-! #### Ambient orientation signs -/
+
+/-- **CP3, ambient orientation (target sphere).** The coface chart `(θ, x, y) ↦ (b, n) = ((R/2)(x + iy), r e^{iθ})`
+lands on the bidisk boundary face `|n| = r`. Read in `(Re b, Im b, Re n, Im n)`, the frame
+(outward normal, ∂θ, ∂x, ∂y) has determinant `(R/2)²·r > 0`. So `(θ, Re w, Im w)` is POSITIVELY oriented for the
+outward-first boundary orientation of `∂(D²_R × D²_r)`. -/
+theorem cofaceChart_orientation (R r θ : ℝ) (hR : 0 < R) (hr : 0 < r) :
+    Matrix.det !![(0 : ℝ), 0, R / 2, 0; 0, 0, 0, R / 2;
+      Real.cos θ, -(r * Real.sin θ), 0, 0; Real.sin θ, r * Real.cos θ, 0, 0] = (R / 2) ^ 2 * r ∧
+      0 < (R / 2) ^ 2 * r := by
+  refine ⟨?_, by positivity⟩
+  rw [Matrix.det_succ_row_zero]
+  simp [Fin.sum_univ_succ, Matrix.det_succ_row_zero, Matrix.submatrix, Fin.succAbove]
+  have h := Real.sin_sq_add_cos_sq θ
+  linear_combination (R / 2) ^ 2 * r * h
+
+/-- The actual derivatives of the coface chart's normal coordinate in `θ` (the `∂θ` column above). -/
+theorem hasDerivAt_cofaceNormal (r θ : ℝ) :
+    HasDerivAt (fun θ => (r * Real.cos θ, r * Real.sin θ)) (r * -Real.sin θ, r * Real.cos θ) θ :=
+  ((Real.hasDerivAt_cos θ).const_mul r).prodMk ((Real.hasDerivAt_sin θ).const_mul r)
+
+/-- **CP3, ambient orientation (numerical model).** The ℝ³ embedding
+`(θ, x, y) ↦ ((R₀+x) cos θ, (R₀+x) sin θ, y)` used for the Gauss-integral diagnostics has Jacobian determinant
+`−(R₀ + x)`. It REVERSES the `(θ, Re w, Im w)` orientation. -/
+theorem gaussModel_orientation (R₀ x θ : ℝ) :
+    det3 (-(R₀ + x) * Real.sin θ, (R₀ + x) * Real.cos θ, 0) (Real.cos θ, Real.sin θ, 0) (0, 0, 1) = -(R₀ + x) := by
+  unfold det3
+  have h := Real.sin_sq_add_cos_sq θ
+  linear_combination (-(R₀ + x)) * h
+
+/-! **Sign bookkeeping (a remark, not a theorem).** In `(θ, Re w, Im w)`, with the chain oriented by `(s, t)`, both
+exhaustive intersections are transverse with sign `+1` (`tipA_certificate`, `tipB_certificate`). The chain's boundary
+runs along the core with local degree `−1` (`core_edge_orientation`).
+
+IF the classical linking/intersection theorem were applied (not formalized), the ζ = 1 longitude would have linking
+number `(−1)·(1 + 1) = −2` with the core in the outward-first orientation of the bidisk boundary
+(`cofaceChart_orientation`). It would be `+2` in the reversed Gauss model (`gaussModel_orientation`), which is
+consistent with the numerical diagnostics. The absolute value 2 is the framing concern. -/
+
 end Poincare4D.BingShrinking.Whitehead
 
 #print axioms Poincare4D.BingShrinking.Whitehead.tubeChart_one_eq_spanMap_iff
 #print axioms Poincare4D.BingShrinking.Whitehead.longitude_span_nonvacuous
+#print axioms Poincare4D.BingShrinking.Whitehead.tipA_certificate
+#print axioms Poincare4D.BingShrinking.Whitehead.tipB_certificate
+#print axioms Poincare4D.BingShrinking.Whitehead.core_edge_orientation
+#print axioms Poincare4D.BingShrinking.Whitehead.cofaceChart_orientation
+#print axioms Poincare4D.BingShrinking.Whitehead.gaussModel_orientation
