@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:25:32.921156+00:00
+Updated: 2026-10-19T20:28:37.458014+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
-| claude | BUSY | 2026-10-19T20:00:42.996644+00:00 | Existing Start psi design clicked; exact Git packet74a9db1b9 sent now, new native reply running and input empty. Git ACK pending; no duplicate CLI. |
-| deepseek | AVAILABLE | 2026-10-19T20:25:25.982819+00:00 | Old DS082 run terminal, sources preserved. Root reviewed exact compiler defect and supplies a bounded namespace/subtype repair, author not waiting for review. |
+| claude | BUSY | 2026-10-19T20:28:36.587813+00:00 | Actual explicit-psi task Git ACKd10732f5d; existing native author remains sole writer. No finished psi theorem claimed. |
+| deepseek | BUSY | 2026-10-19T20:28:36.587801+00:00 | Goal supervisor actually claimed guided DS082, activePID29538 with real saved edits and compiler attempts. Currentruntime pinned; no oldDesktop duplicate. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -18,7 +18,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
 | DS-082-ORIGINAL-BOUNDARY-ADJUNCTION | deepseek | CLAIMED | Development pull claim development-pull-47da61c6e0e545b486b3694a65c97e0f |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | CurrentDS082; then root adds the actual original boundary-Morse consumers after source/dependency assessment. No unchanged repeated failed proof loops. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Monitor exact current guided child; continue approved real consumers after host handoff. Parent stays active; root handles concrete compiler/specification diagnoses without asking user to dispatch. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -355,11 +355,11 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: NATIVE_START_AND_GIT_POINTER_DELIVERED — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_GIT_ACK_AND_EXISTING_NATIVE_RUN — 
 External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
-External reservation DS-082-ORIGINAL-BOUNDARY-ADJUNCTION: CONCRETE_NAMESPACE_AND_SUBTYPE_REPAIR_READY — 
+External reservation DS-082-ORIGINAL-BOUNDARY-ADJUNCTION: ACTUAL_SUPERVISED_GUIDED_COMPILE_RUNNING — 
 External reservation DS-CONTINUOUS-FREEDMAN: ACTIVE_CONTINUOUS_MODULE_GOAL — 
 External reservation development-pull-e3cf8455ee2d4fd28980a91b9f1c8f1b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/READY_FOR_COMMIT.json'
 External reservation development-pull-47da61c6e0e545b486b3694a65c97e0f: AWAITING_HANDOFF — Explicit development pull claim
