@@ -217,7 +217,10 @@ theorem originalBottomSublevelHomeomorph_point
     (x : {x : P // f0 x ≤ a}) :
     bottom (U : Set P) (originalBottomSublevelHomeomorph R hbottom x).val =
       (R.transport.map
-        (⟨bottom (U : Set P) x.val, by rw [hbottom]; exact x.property⟩ :
+        (⟨bottom (U : Set P) x.val, by
+            change g (bottom (U : Set P) x.val) ≤ a
+            rw [hbottom]
+            exact x.property⟩ :
           SublevelSpace g a)).val := by
   rw [originalBottomSublevelHomeomorph_apply, bottomEndHomeomorph_apply,
     R.transport.point]
@@ -231,7 +234,10 @@ theorem originalBottomSublevelHomeomorph_symm_point
     (y : {y : P // f0 y ≤ b}) :
     bottom (U : Set P) ((originalBottomSublevelHomeomorph R hbottom).symm y).val =
       (R.transport.map.symm
-        (⟨bottom (U : Set P) y.val, by rw [hbottom]; exact y.property⟩ :
+        (⟨bottom (U : Set P) y.val, by
+            change g (bottom (U : Set P) y.val) ≤ b
+            rw [hbottom]
+            exact y.property⟩ :
           SublevelSpace g b)).val := by
   rw [originalBottomSublevelHomeomorph_symm_apply,
     bottomEndHomeomorph_symm_apply, R.transport.inverse_point]
@@ -243,8 +249,7 @@ theorem originalBottomSublevelHomeomorph_fixed
     (R : ProtectedTransport U g d a b)
     (hbottom : ∀ x : P, g (bottom (U : Set P) x) = f0 x)
     (x : {x : P // f0 x ≤ a}) (hx : f0 x.val ≤ d) :
-    originalBottomSublevelHomeomorph R hbottom x = x := by
-  apply Subtype.ext
+    (originalBottomSublevelHomeomorph R hbottom x).val = x.val := by
   rw [originalBottomSublevelHomeomorph_apply,
     bottomEndHomeomorph_fixed R hbottom hx]
 
@@ -255,8 +260,7 @@ theorem originalBottomSublevelHomeomorph_symm_fixed
     (R : ProtectedTransport U g d a b)
     (hbottom : ∀ x : P, g (bottom (U : Set P) x) = f0 x)
     (y : {y : P // f0 y ≤ b}) (hy : f0 y.val ≤ d) :
-    (originalBottomSublevelHomeomorph R hbottom).symm y = y := by
-  apply Subtype.ext
+    ((originalBottomSublevelHomeomorph R hbottom).symm y).val = y.val := by
   rw [originalBottomSublevelHomeomorph_symm_apply,
     bottomEndHomeomorph_symm_fixed R hbottom hy]
 
@@ -323,7 +327,10 @@ theorem originalTopSublevelHomeomorph_point
     (x : {x : U // f1 x ≤ a}) :
     top (U : Set P) (originalTopSublevelHomeomorph R htop x).val =
       (R.transport.map
-        (⟨top (U : Set P) x.val, by rw [htop]; exact x.property⟩ :
+        (⟨top (U : Set P) x.val, by
+            change g (top (U : Set P) x.val) ≤ a
+            rw [htop]
+            exact x.property⟩ :
           SublevelSpace g a)).val := by
   rw [originalTopSublevelHomeomorph_apply, topEndHomeomorph_apply,
     R.transport.point]
@@ -337,7 +344,10 @@ theorem originalTopSublevelHomeomorph_symm_point
     (y : {y : U // f1 y ≤ b}) :
     top (U : Set P) ((originalTopSublevelHomeomorph R htop).symm y).val =
       (R.transport.map.symm
-        (⟨top (U : Set P) y.val, by rw [htop]; exact y.property⟩ :
+        (⟨top (U : Set P) y.val, by
+            change g (top (U : Set P) y.val) ≤ b
+            rw [htop]
+            exact y.property⟩ :
           SublevelSpace g b)).val := by
   rw [originalTopSublevelHomeomorph_symm_apply,
     topEndHomeomorph_symm_apply, R.transport.inverse_point]
@@ -349,8 +359,7 @@ theorem originalTopSublevelHomeomorph_fixed
     (R : ProtectedTransport U g d a b)
     (htop : ∀ x : U, g (top (U : Set P) x) = f1 x)
     (x : {x : U // f1 x ≤ a}) (hx : f1 x.val ≤ d) :
-    originalTopSublevelHomeomorph R htop x = x := by
-  apply Subtype.ext
+    (originalTopSublevelHomeomorph R htop x).val = x.val := by
   rw [originalTopSublevelHomeomorph_apply,
     topEndHomeomorph_fixed R htop hx]
 
@@ -361,8 +370,7 @@ theorem originalTopSublevelHomeomorph_symm_fixed
     (R : ProtectedTransport U g d a b)
     (htop : ∀ x : U, g (top (U : Set P) x) = f1 x)
     (y : {y : U // f1 y ≤ b}) (hy : f1 y.val ≤ d) :
-    (originalTopSublevelHomeomorph R htop).symm y = y := by
-  apply Subtype.ext
+    ((originalTopSublevelHomeomorph R htop).symm y).val = y.val := by
   rw [originalTopSublevelHomeomorph_symm_apply,
     topEndHomeomorph_symm_fixed R htop hy]
 
@@ -395,35 +403,47 @@ structure ProtectedRegularEndTransportData (U : Opens P)
   bottomSublevel_point : ∀ x : {x : P // f0 x ≤ a},
     bottom (U : Set P) (bottomSublevel x).val =
       (transport.transport.map
-        (⟨bottom (U : Set P) x.val, by rw [hbottom]; exact x.property⟩ :
+        (⟨bottom (U : Set P) x.val, by
+            change g (bottom (U : Set P) x.val) ≤ a
+            rw [hbottom]
+            exact x.property⟩ :
           SublevelSpace g a)).val
   topSublevel_point : ∀ x : {x : U // f1 x ≤ a},
     top (U : Set P) (topSublevel x).val =
       (transport.transport.map
-        (⟨top (U : Set P) x.val, by rw [htop]; exact x.property⟩ :
+        (⟨top (U : Set P) x.val, by
+            change g (top (U : Set P) x.val) ≤ a
+            rw [htop]
+            exact x.property⟩ :
           SublevelSpace g a)).val
   bottomSublevel_inverse_point : ∀ y : {y : P // f0 y ≤ b},
     bottom (U : Set P) (bottomSublevel.symm y).val =
       (transport.transport.map.symm
-        (⟨bottom (U : Set P) y.val, by rw [hbottom]; exact y.property⟩ :
+        (⟨bottom (U : Set P) y.val, by
+            change g (bottom (U : Set P) y.val) ≤ b
+            rw [hbottom]
+            exact y.property⟩ :
           SublevelSpace g b)).val
   topSublevel_inverse_point : ∀ y : {y : U // f1 y ≤ b},
     top (U : Set P) (topSublevel.symm y).val =
       (transport.transport.map.symm
-        (⟨top (U : Set P) y.val, by rw [htop]; exact y.property⟩ :
+        (⟨top (U : Set P) y.val, by
+            change g (top (U : Set P) y.val) ≤ b
+            rw [htop]
+            exact y.property⟩ :
           SublevelSpace g b)).val
   bottomEnd_fixed : ∀ x : P, f0 x ≤ d → bottomEnd x = x
   topEnd_fixed : ∀ x : U, f1 x ≤ d → topEnd x = x
   bottomEnd_inverse_fixed : ∀ x : P, f0 x ≤ d → bottomEnd.symm x = x
   topEnd_inverse_fixed : ∀ x : U, f1 x ≤ d → topEnd.symm x = x
   bottomSublevel_fixed : ∀ x : {x : P // f0 x ≤ a},
-    f0 x.val ≤ d → bottomSublevel x = x
+    f0 x.val ≤ d → (bottomSublevel x).val = x.val
   topSublevel_fixed : ∀ x : {x : U // f1 x ≤ a},
-    f1 x.val ≤ d → topSublevel x = x
+    f1 x.val ≤ d → (topSublevel x).val = x.val
   bottomSublevel_inverse_fixed : ∀ y : {y : P // f0 y ≤ b},
-    f0 y.val ≤ d → bottomSublevel.symm y = y
+    f0 y.val ≤ d → (bottomSublevel.symm y).val = y.val
   topSublevel_inverse_fixed : ∀ y : {y : U // f1 y ≤ b},
-    f1 y.val ≤ d → topSublevel.symm y = y
+    f1 y.val ≤ d → (topSublevel.symm y).val = y.val
 
 /-- CP3: the original-data supplier is invoked ONCE to select the actual
 protected regular transport `R`.  The SAME `R` then supplies both original end

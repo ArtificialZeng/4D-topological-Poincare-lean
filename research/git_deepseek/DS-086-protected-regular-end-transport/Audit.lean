@@ -5,12 +5,13 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let targets : Array Name := #[`ProtectedRegularEndTransport]
+  let moduleNames := env.header.moduleNames
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut count : Nat := 0
   let mut seen : Array Name := #[]
   for (n,ci) in env.constants.toList do
     if let some idx := env.getModuleIdxFor? n then
-      let m := env.header.moduleNames[idx.toNat]!
+      let m := moduleNames[idx.toNat]!
       if targets.contains m then
         let axs ← collectAxioms n
         unless axs.all allowed.contains do
