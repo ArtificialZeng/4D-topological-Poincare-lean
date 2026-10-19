@@ -1,0 +1,5 @@
+import WhiteheadCantorExitDense
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_cell_of_mem_cantorSet
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.abs_sub_le_of_mem_cell
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.quarterPoint_mem_cell
+#print axioms Poincare4D.BingShrinking.Whitehead.CantorExit.exists_exitLevels_near

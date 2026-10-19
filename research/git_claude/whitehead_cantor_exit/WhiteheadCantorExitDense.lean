@@ -1,0 +1,67 @@
+import WhiteheadCantorExit
+
+/-!
+# Exit levels are dense in the Cantor set (input B of the Cantor sub-induction)
+
+Freedman 1982, p. 408: "make `q+1θ` assume distinct constant values `∈ C.S.⁻` on the components … Finding the nearby
+new values is possible since the Cantor set is a perfect set." With the quarter points of `WhiteheadCantorExit.lean`
+(`72bbe652`):
+
+* `abs_sub_le_of_mem_cell`: DS045's cell `cell w` has diameter `≤ (1/3)^|w|`;
+* `exists_exitLevels_near`: for every `x ∈ cantorSet`, `δ > 0` and finite set `F` of already used values there is an
+  injective sequence of exit levels (`cantorExitLevels`), all within `δ` of `x` and outside `F`.
+
+Not claimed: the choice of the components, the descendant stages, or the sub-induction itself.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace Poincare4D.BingShrinking.Whitehead.CantorExit
+
+open Set Metric Topology
+open DS045CantorGapIntervals
+
+theorem exists_cell_of_mem_cantorSet {x : ℝ} (hx : x ∈ cantorSet) (n : ℕ) :
+    ∃ w : List Bool, w.length = n ∧ x ∈ cell w :=
+  exists_cell_of_mem_preCantorSet (Set.mem_iInter.1 hx n)
+
+/-- A cell of depth `n` has diameter at most `(1/3)^n`. -/
+theorem abs_sub_le_of_mem_cell {w : List Bool} {a b : ℝ} (ha : a ∈ cell w) (hb : b ∈ cell w) :
+    |a - b| ≤ (1 / 3) ^ w.length := by
+  obtain ⟨y, hy, rfl⟩ := ha
+  obtain ⟨z, hz, rfl⟩ := hb
+  have h3 : (0 : ℝ) < 3 ^ w.length := by positivity
+  have e : wordMap w y - wordMap w z = (y - z) / 3 ^ w.length := by rw [wordMap_eq, wordMap_eq]; ring
+  rw [e, abs_div, abs_of_pos h3, one_div_pow]
+  exact div_le_div_of_nonneg_right (abs_sub_le_iff.2 ⟨by linarith [hy.2, hz.1], by linarith [hy.1, hz.2]⟩) h3.le
+
+theorem quarterPoint_mem_cell (w u : List Bool) : wordMap (w ++ u) (1 / 4) ∈ cell w := by
+  rw [wordMap_append]
+  exact ⟨wordMap u (1 / 4), ⟨wordMap_nonneg (by norm_num) u, wordMap_le_one (by norm_num) u⟩, rfl⟩
+
+/-- **Infinitely many distinct exit levels near every Cantor point**, avoiding any finite set of used values. -/
+theorem exists_exitLevels_near {x : ℝ} (hx : x ∈ cantorSet) {δ : ℝ} (hδ : 0 < δ) (F : Finset ℝ) :
+    ∃ y : ℕ → ℝ, Function.Injective y ∧ ∀ i, y i ∈ cantorExitLevels ∧ |y i - x| < δ ∧ y i ∉ F := by
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hδ (by norm_num : (1 / 3 : ℝ) < 1)
+  obtain ⟨w, hw, hxw⟩ := exists_cell_of_mem_cantorSet hx n
+  set g : ℕ → ℝ := fun m => wordMap (w ++ List.replicate m false) (1 / 4) with hgdef
+  have hg : Function.Injective g := by
+    intro m m' h
+    simp only [hgdef, wordMap_append, wordMap_replicate_false] at h
+    have h' := (wordMap_strictMono w).injective h
+    have : (1 / 3 : ℝ) ^ m = (1 / 3) ^ m' := by linarith
+    exact pow_right_injective₀ (by norm_num) (by norm_num) this
+  -- only finitely many `m` have `g m ∈ F`
+  have hfin : (g ⁻¹' (F : Set ℝ)).Finite := Set.Finite.preimage hg.injOn F.finite_toSet
+  obtain ⟨B, hB⟩ := hfin.bddAbove
+  refine ⟨fun i => g (B + 1 + i), fun i j h => by simpa using hg h, fun i => ⟨?_, ?_, ?_⟩⟩
+  · exact quarterPoint_mem_cantorExitLevels _
+  · calc |g (B + 1 + i) - x| ≤ (1 / 3) ^ w.length := abs_sub_le_of_mem_cell (quarterPoint_mem_cell w _) hxw
+      _ = (1 / 3) ^ n := by rw [hw]
+      _ < δ := hn
+  · intro hF
+    have := hB (show B + 1 + i ∈ g ⁻¹' (F : Set ℝ) from hF)
+    omega
+
+end Poincare4D.BingShrinking.Whitehead.CantorExit
