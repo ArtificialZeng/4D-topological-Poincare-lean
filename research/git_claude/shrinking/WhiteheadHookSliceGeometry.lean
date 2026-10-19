@@ -23,6 +23,14 @@ Proved for source radius `0 ≤ R ≤ 2`:
   parameter angle by `2·arccos (a/dmin) > 0` (`hookSlice_split`);
 * `hookSlice_cap`: on the slice `|φ| ≤ arccos (a/dmax)` (the cap confinement, for every `a > 0`).
 
+* the no-wrap inclusion `hookDmax_lt_noWrap` (every relevant `a ≤ dmax` has `a < 64π`), the `_of_le` forms of the
+  slice equations, and the angle-plane emptiness `hookA_plane_empty`, `hookB_plane_empty` (`dmax < a < 64π`);
+* **M1, the complete one-stage classification** of the constant-angle slices of `Φ '' stageT` (with
+  `slice_generic` from `WhiteheadSpanningDiskSlice.lean`): `slice_clasp` (`θB < θ₀ < θA`: exactly four meridian
+  disks), `slice_hookA` / `slice_hookB` (`θA + wtε a`, resp. `θB - wtε a`, `0 < a ≤ dmax`: exactly the two arc meridian
+  disks and the exact hook slice `hookAPoint '' hookSlice 2 a`, resp. `hookBPoint '' …`), `slice_junctionA` /
+  `slice_junctionB` (`θ₀ = θA`, resp. `θB`: two arc meridian disks and the two hook end disks `φ = ±π/2`).
+
 Not claimed: connectedness, finiteness of components, homeomorphism types, diameters, any multi-stage statement.
 -/
 
@@ -308,5 +316,395 @@ theorem hookSlice_split {R a : ℝ} (hR : R ≤ 2) (ha0 : 0 < a) (ha : a < hookD
     rw [abs_of_nonpos h1] at hp'
     rw [abs_of_nonneg h2] at hq'
     linarith
+
+/-! ### The relevant range is inside the no-wrap range; plane emptiness -/
+
+/-- Every relevant `a ≤ dmax` satisfies the no-wrap bound `a < 64π = 2π/wtε`. -/
+theorem hookDmax_lt_noWrap {R : ℝ} (hR : R ≤ 2) : hookDmax R < 64 * π := by
+  have := hookDmax_le hR; have := pi_gt'; linarith
+
+theorem hookA_angle_eq_iff_of_le {R a : ℝ} (hR : R ≤ 2) (ha0 : 0 < a) (ha : a ≤ hookDmax R) {φ : ℝ}
+    (h1 : -(π / 2) ≤ φ) (h2 : φ ≤ π / 2) {ζ : ℂ} (hζ : ‖ζ‖ ≤ R) :
+    (hookAPoint (φ, ζ)).1 = ((θA + wtε * a : ℝ) : Real.Angle) ↔ hookD ζ * Real.cos φ = a :=
+  hookA_angle_eq_iff hR ha0 (ha.trans_lt (hookDmax_lt_noWrap hR)) h1 h2 hζ
+
+theorem hookB_angle_eq_iff_of_le {R a : ℝ} (hR : R ≤ 2) (ha0 : 0 < a) (ha : a ≤ hookDmax R) {φ : ℝ}
+    (h1 : -(π / 2) ≤ φ) (h2 : φ ≤ π / 2) {ζ : ℂ} (hζ : ‖ζ‖ ≤ R) :
+    (hookBPoint (φ, ζ)).1 = ((θB - wtε * a : ℝ) : Real.Angle) ↔ hookD ζ * Real.cos φ = a :=
+  hookB_angle_eq_iff hR ha0 (ha.trans_lt (hookDmax_lt_noWrap hR)) h1 h2 hζ
+
+/-- **Angle-plane emptiness** (needs the no-wrap bound): for `dmax < a < 64π` the plane `θA + wtε a` misses hook A. -/
+theorem hookA_plane_empty {R a : ℝ} (hR : R ≤ 2) (ha0 : 0 < a) (ha : hookDmax R < a) (ha' : a < 64 * π) :
+    tubeChart '' hookASource R ∩ {x | x.1 = ((θA + wtε * a : ℝ) : Real.Angle)} = ∅ := by
+  rw [← hookAPoint_image_hookSlice hR ha0 ha', hookSlice_eq_empty hR ha, image_empty]
+
+theorem hookB_plane_empty {R a : ℝ} (hR : R ≤ 2) (ha0 : 0 < a) (ha : hookDmax R < a) (ha' : a < 64 * π) :
+    tubeChart '' hookBSource R ∩ {x | x.1 = ((θB - wtε * a : ℝ) : Real.Angle)} = ∅ := by
+  rw [← hookBPoint_image_hookSlice hR ha0 ha', hookSlice_eq_empty hR ha, image_empty]
+
+/-! ### M1: the complete one-stage classification of constant-angle slices of `Φ '' stageT` -/
+
+theorem hookASource_subset_stageT {R : ℝ} (hR : R ≤ 2) : hookASource R ⊆ stageT :=
+  fun _ hx => ⟨mem_univ _, closedBall_subset_closedBall hR hx.2⟩
+
+theorem hookBSource_subset_stageT {R : ℝ} (hR : R ≤ 2) : hookBSource R ⊆ stageT :=
+  fun _ hx => ⟨mem_univ _, closedBall_subset_closedBall hR hx.2⟩
+
+/-- A meridian disk of an arc-I parameter lies in the slice of its own angle. -/
+theorem arcI_disk_subset_slice {σ θ₀ : ℝ} (h1 : sW4 < σ) (h2 : σ < sW1) (he : ΘI σ = θ₀) :
+    tubeChart '' ({(σ : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ⊆ tubeChart '' stageT ∩ {x | x.1 = (θ₀ : Real.Angle)} := by
+  rintro _ ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩
+  rw [mem_singleton_iff] at hu
+  subst hu
+  refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+  show (tubeChart ((σ : Real.Angle), ζ)).1 = (θ₀ : Real.Angle)
+  rw [tubeChart_arcI_fst h1 h2, he]
+
+theorem arcIII_disk_subset_slice {σ θ₀ : ℝ} (h1 : sW2 < σ) (h2 : σ < sW3) (he : ΘIII σ = θ₀) :
+    tubeChart '' ({(σ : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ⊆ tubeChart '' stageT ∩ {x | x.1 = (θ₀ : Real.Angle)} := by
+  rintro _ ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩
+  rw [mem_singleton_iff] at hu
+  subst hu
+  refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+  show (tubeChart ((σ : Real.Angle), ζ)).1 = (θ₀ : Real.Angle)
+  rw [tubeChart_arcIII_fst h1 h2, he]
+
+theorem mem_disk_of_sOf {u : Real.Angle} {ζ : ℂ} (hζ : ζ ∈ closedBall (0 : ℂ) 2) {σ : ℝ} (h : sOf u = σ) :
+    tubeChart (((sOf u : ℝ) : Real.Angle), ζ) ∈ tubeChart '' ({(σ : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) :=
+  ⟨((sOf u : ℝ), ζ), ⟨by rw [h]; exact mem_singleton _, hζ⟩, rfl⟩
+
+/-- **Clasp angles**: the slice consists of exactly four meridian disks. -/
+theorem slice_clasp {θ₀ : ℝ} (h1 : -(15 / 128) < θ₀) (h2 : θ₀ < 15 / 128) :
+    tubeChart '' stageT ∩ {x | x.1 = (θ₀ : Real.Angle)} =
+      (tubeChart '' ({(((θ₀ + 3 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((θ₀ + 5 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) ∪
+      (tubeChart '' ({(((9 * π - 3 / 4 - θ₀) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((7 * π - 3 / 4 - θ₀) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) := by
+  have hπ := pi_gt'
+  have hπ4 := pi_lt'
+  ext x
+  constructor
+  · rintro ⟨⟨⟨u, ζ⟩, ⟨-, hζ⟩, rfl⟩, hang⟩
+    have hζ' : ‖ζ‖ ≤ 2 := mem_closedBall_zero_iff.1 hζ
+    have hu : u = ((sOf u : ℝ) : Real.Angle) := (coe_sOf u).symm
+    change (tubeChart (u, ζ)).1 = (θ₀ : Real.Angle) at hang
+    rw [hu] at hang ⊢
+    rcases sOf_cases u with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rw [tubeChart_arcI_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘI_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inl (Or.inl (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+      · exact Or.inl (Or.inr (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookA_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+    · rw [tubeChart_arcIII_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘIII_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inr (Or.inl (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+      · exact Or.inr (Or.inr (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookB_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+  · rintro ((h | h) | (h | h))
+    · exact arcI_disk_subset_slice (by unfold sW4; linarith) (by unfold sW1; linarith)
+        (by unfold ΘI; ring) h
+    · exact (arcI_disk_subset_slice (θ₀ := θ₀ + 2 * π) (by unfold sW4; linarith) (by unfold sW1; linarith)
+        (by unfold ΘI; ring) h).imp_right fun hx => by
+          change _ = ((θ₀ + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = (θ₀ : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+    · exact arcIII_disk_subset_slice (by unfold sW2; linarith) (by unfold sW3; linarith)
+        (by unfold ΘIII; ring) h
+    · exact (arcIII_disk_subset_slice (θ₀ := θ₀ + 2 * π) (by unfold sW2; linarith) (by unfold sW3; linarith)
+        (by unfold ΘIII; ring) h).imp_right fun hx => by
+          change _ = ((θ₀ + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = (θ₀ : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+
+/-- **Hook-A-range angles** `θA + wtε a`, `0 < a ≤ dmax`: the two arc meridian disks and the exact hook-A slice. -/
+theorem slice_hookA {a : ℝ} (ha0 : 0 < a) (ha : a ≤ hookDmax 2) :
+    tubeChart '' stageT ∩ {x | x.1 = ((θA + wtε * a : ℝ) : Real.Angle)} =
+      (tubeChart '' ({((((θA + wtε * a) + 3 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((9 * π - 3 / 4 - (θA + wtε * a)) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) ∪
+      hookAPoint '' hookSlice 2 a := by
+  have hπ := pi_gt'
+  have hπ4 := pi_lt'
+  have hwa : wtε * a ≤ 33 / 4096 := by
+    have := hookDmax_le (le_refl (2 : ℝ)); unfold wtε; nlinarith
+  have hwa0 : 0 < wtε * a := mul_pos wtε_pos ha0
+  have hnw : a < 64 * π := ha.trans_lt (hookDmax_lt_noWrap (le_refl _))
+  have himg := hookAPoint_image_hookSlice (le_refl (2 : ℝ)) ha0 hnw
+  unfold θA at himg ⊢
+  ext x
+  constructor
+  · rintro ⟨⟨⟨u, ζ⟩, ⟨-, hζ⟩, rfl⟩, hang⟩
+    have hζ' : ‖ζ‖ ≤ 2 := mem_closedBall_zero_iff.1 hζ
+    have hu : u = ((sOf u : ℝ) : Real.Angle) := (coe_sOf u).symm
+    change (tubeChart (u, ζ)).1 = ((15 / 128 + wtε * a : ℝ) : Real.Angle) at hang
+    rw [hu] at hang ⊢
+    rcases sOf_cases u with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rw [tubeChart_arcI_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘI_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inl (Or.inl (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+      · exfalso; linarith
+    · right
+      rw [himg]
+      exact ⟨⟨((sOf u : ℝ), ζ), ⟨⟨sOf u, ⟨a1, a2⟩, rfl⟩, hζ⟩, rfl⟩, hang⟩
+    · rw [tubeChart_arcIII_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘIII_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inl (Or.inr (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+      · exfalso; linarith
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookB_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+  · rintro ((h | h) | h)
+    · exact arcI_disk_subset_slice (by unfold sW4; linarith) (by unfold sW1; linarith) (by unfold ΘI; ring) h
+    · exact arcIII_disk_subset_slice (by unfold sW2; linarith) (by unfold sW3; linarith) (by unfold ΘIII; ring) h
+    · rw [himg] at h
+      exact ⟨image_mono (hookASource_subset_stageT (le_refl _)) h.1, h.2⟩
+
+/-- **Hook-B-range angles** `θB - wtε a`, `0 < a ≤ dmax`: the two arc meridian disks and the exact hook-B slice. -/
+theorem slice_hookB {a : ℝ} (ha0 : 0 < a) (ha : a ≤ hookDmax 2) :
+    tubeChart '' stageT ∩ {x | x.1 = ((θB - wtε * a : ℝ) : Real.Angle)} =
+      (tubeChart '' ({((((θB - wtε * a) + 5 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((7 * π - 3 / 4 - (θB - wtε * a)) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) ∪
+      hookBPoint '' hookSlice 2 a := by
+  have hπ := pi_gt'
+  have hπ4 := pi_lt'
+  have hwa : wtε * a ≤ 33 / 4096 := by
+    have := hookDmax_le (le_refl (2 : ℝ)); unfold wtε; nlinarith
+  have hwa0 : 0 < wtε * a := mul_pos wtε_pos ha0
+  have hnw : a < 64 * π := ha.trans_lt (hookDmax_lt_noWrap (le_refl _))
+  have himg := hookBPoint_image_hookSlice (le_refl (2 : ℝ)) ha0 hnw
+  unfold θB at himg ⊢
+  ext x
+  constructor
+  · rintro ⟨⟨⟨u, ζ⟩, ⟨-, hζ⟩, rfl⟩, hang⟩
+    have hζ' : ‖ζ‖ ≤ 2 := mem_closedBall_zero_iff.1 hζ
+    have hu : u = ((sOf u : ℝ) : Real.Angle) := (coe_sOf u).symm
+    change (tubeChart (u, ζ)).1 = ((-(15 / 128) - wtε * a : ℝ) : Real.Angle) at hang
+    rw [hu] at hang ⊢
+    rcases sOf_cases u with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rw [tubeChart_arcI_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘI_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exfalso; linarith
+      · exact Or.inl (Or.inl (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookA_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+    · rw [tubeChart_arcIII_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘIII_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exfalso; linarith
+      · exact Or.inl (Or.inr (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+    · right
+      rw [himg]
+      exact ⟨⟨((sOf u : ℝ), ζ), ⟨⟨sOf u, ⟨a1, a2⟩, rfl⟩, hζ⟩, rfl⟩, hang⟩
+  · rintro ((h | h) | h)
+    · exact (arcI_disk_subset_slice (θ₀ := -(15 / 128) - wtε * a + 2 * π) (by unfold sW4; linarith)
+        (by unfold sW1; linarith) (by unfold ΘI; ring) h).imp_right fun hx => by
+          change _ = ((-(15 / 128) - wtε * a + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = ((-(15 / 128) - wtε * a : ℝ) : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+    · exact (arcIII_disk_subset_slice (θ₀ := -(15 / 128) - wtε * a + 2 * π) (by unfold sW2; linarith)
+        (by unfold sW3; linarith) (by unfold ΘIII; ring) h).imp_right fun hx => by
+          change _ = ((-(15 / 128) - wtε * a + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = ((-(15 / 128) - wtε * a : ℝ) : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+    · rw [himg] at h
+      exact ⟨image_mono (hookBSource_subset_stageT (le_refl _)) h.1, h.2⟩
+
+/-! ### The two junction angles -/
+
+theorem sW1_le_sW2 : sW1 ≤ sW2 := by unfold sW1 sW2; linarith [pi_gt']
+theorem sW3_le_sW4 : sW3 ≤ sW4 + 2 * π := by unfold sW3 sW4; linarith [pi_gt']
+
+/-- On a hook, `d(ζ)·cos φ = 0` forces `φ = ±π/2`. -/
+theorem eq_of_hookD_cos_eq_zero {R : ℝ} (hR : R ≤ 2) {φ : ℝ} (h1 : -(π / 2) ≤ φ) (h2 : φ ≤ π / 2) {ζ : ℂ}
+    (hζ : ‖ζ‖ ≤ R) (h : hookD ζ * Real.cos φ = 0) : φ = π / 2 ∨ φ = -(π / 2) := by
+  have hd := hookD_pos hR hζ
+  have hc : Real.cos φ = 0 := by
+    rcases mul_eq_zero.1 h with h' | h'
+    · exact absurd h' hd.ne'
+    · exact h'
+  rcases eq_or_lt_of_le h2 with e | e
+  · exact Or.inl e
+  rcases eq_or_lt_of_le h1 with e' | e'
+  · exact Or.inr e'.symm
+  exact absurd hc (Real.cos_pos_of_mem_Ioo ⟨e', e⟩).ne'
+
+/-- **The junction angle `θA`**: two arc meridian disks and the two hook-A end disks (`φ = ±π/2`). -/
+theorem slice_junctionA :
+    tubeChart '' stageT ∩ {x | x.1 = (θA : Real.Angle)} =
+      (tubeChart '' ({(((θA + 3 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((9 * π - 3 / 4 - θA) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) ∪
+      (tubeChart '' ({(sW1 : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(sW2 : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) := by
+  have hπ := pi_gt'
+  have hπ4 := pi_lt'
+  have hk := κH_pos
+  have hm := κH_mul_LH
+  unfold θA
+  ext x
+  constructor
+  · rintro ⟨⟨⟨u, ζ⟩, ⟨-, hζ⟩, rfl⟩, hang⟩
+    have hζ' : ‖ζ‖ ≤ 2 := mem_closedBall_zero_iff.1 hζ
+    have hu : u = ((sOf u : ℝ) : Real.Angle) := (coe_sOf u).symm
+    change (tubeChart (u, ζ)).1 = ((15 / 128 : ℝ) : Real.Angle) at hang
+    rw [hu] at hang ⊢
+    rcases sOf_cases u with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rw [tubeChart_arcI_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘI_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inl (Or.inl (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+      · exfalso; linarith
+    · obtain ⟨p1, p2⟩ := φA_mem a1 a2
+      obtain ⟨o1, o2⟩ := hook_offset_bounds (le_refl (2 : ℝ)) p1 p2 hζ'
+      rw [tubeChart_hookA_eq a1 a2] at hang
+      change ((θA + wtε * (hookD ζ * Real.cos (φA (sOf u))) : ℝ) : Real.Angle) = _ at hang
+      unfold θA at hang
+      have hdm := hookDmax_le (le_refl (2 : ℝ))
+      rcases coe_eq_cases hang (by unfold wtε; nlinarith) (by unfold wtε; nlinarith) with e | e | e
+      · exfalso; unfold wtε at e; nlinarith
+      · have hz : hookD ζ * Real.cos (φA (sOf u)) = 0 := by unfold wtε at e; linarith
+        rcases eq_of_hookD_cos_eq_zero (le_refl (2 : ℝ)) p1 p2 hζ' hz with f | f
+        · refine Or.inr (Or.inl (mem_disk_of_sOf hζ ?_))
+          unfold φA at f
+          have : sOf u - cA = -(LH / 2) := by
+            have h' : κH * (sOf u - cA) = κH * (-(LH / 2)) := by linarith
+            exact mul_left_cancel₀ hk.ne' h'
+          unfold cA at this; linarith
+        · refine Or.inr (Or.inr (mem_disk_of_sOf hζ ?_))
+          unfold φA at f
+          have : sOf u - cA = LH / 2 := by
+            have h' : κH * (sOf u - cA) = κH * (LH / 2) := by linarith
+            exact mul_left_cancel₀ hk.ne' h'
+          rw [sW2_eq]; linarith
+      · exfalso; unfold wtε at e; nlinarith
+    · rw [tubeChart_arcIII_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘIII_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exact Or.inl (Or.inr (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+      · exfalso; linarith
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookB_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+  · rintro ((h | h) | (h | h))
+    · exact arcI_disk_subset_slice (by unfold sW4; linarith) (by unfold sW1; linarith) (by unfold ΘI; ring) h
+    · exact arcIII_disk_subset_slice (by unfold sW2; linarith) (by unfold sW3; linarith) (by unfold ΘIII; ring) h
+    · obtain ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩ := h
+      rw [mem_singleton_iff] at hu
+      subst hu
+      refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+      show (tubeChart ((sW1 : Real.Angle), ζ)).1 = ((15 / 128 : ℝ) : Real.Angle)
+      rw [tubeChart_hookA_eq le_rfl sW1_le_sW2, φA_sW1]
+      show ((θA + wtε * (hookD ζ * Real.cos (π / 2)) : ℝ) : Real.Angle) = _
+      rw [Real.cos_pi_div_two, mul_zero, mul_zero, add_zero]; rfl
+    · obtain ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩ := h
+      rw [mem_singleton_iff] at hu
+      subst hu
+      refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+      show (tubeChart ((sW2 : Real.Angle), ζ)).1 = ((15 / 128 : ℝ) : Real.Angle)
+      rw [tubeChart_hookA_eq sW1_le_sW2 le_rfl, φA_sW2]
+      show ((θA + wtε * (hookD ζ * Real.cos (-(π / 2))) : ℝ) : Real.Angle) = _
+      rw [Real.cos_neg, Real.cos_pi_div_two, mul_zero, mul_zero, add_zero]; rfl
+
+/-- **The junction angle `θB`**: two arc meridian disks and the two hook-B end disks. -/
+theorem slice_junctionB :
+    tubeChart '' stageT ∩ {x | x.1 = (θB : Real.Angle)} =
+      (tubeChart '' ({(((θB + 5 * π - 3 / 4) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({(((7 * π - 3 / 4 - θB) / 4 : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) ∪
+      (tubeChart '' ({(sW3 : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2) ∪
+        tubeChart '' ({((sW4 + 2 * π : ℝ) : Real.Angle)} ×ˢ closedBall (0 : ℂ) 2)) := by
+  have hπ := pi_gt'
+  have hπ4 := pi_lt'
+  have hk := κH_pos
+  have hm := κH_mul_LH
+  unfold θB
+  ext x
+  constructor
+  · rintro ⟨⟨⟨u, ζ⟩, ⟨-, hζ⟩, rfl⟩, hang⟩
+    have hζ' : ‖ζ‖ ≤ 2 := mem_closedBall_zero_iff.1 hζ
+    have hu : u = ((sOf u : ℝ) : Real.Angle) := (coe_sOf u).symm
+    change (tubeChart (u, ζ)).1 = ((-(15 / 128) : ℝ) : Real.Angle) at hang
+    rw [hu] at hang ⊢
+    rcases sOf_cases u with ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rw [tubeChart_arcI_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘI_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exfalso; linarith
+      · exact Or.inl (Or.inl (mem_disk_of_sOf hζ (by unfold ΘI at e; linarith)))
+    · obtain ⟨δ, hδ0, hδ1, hδ⟩ := tubeChart_hookA_angle a1 a2 hζ'
+      rw [hδ] at hang
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e <;> exfalso <;> linarith
+    · rw [tubeChart_arcIII_fst a1 a2] at hang
+      obtain ⟨b1, b2⟩ := ΘIII_mem a1 a2
+      rcases coe_eq_cases hang (by linarith) (by linarith) with e | e | e
+      · exfalso; linarith
+      · exfalso; linarith
+      · exact Or.inl (Or.inr (mem_disk_of_sOf hζ (by unfold ΘIII at e; linarith)))
+    · obtain ⟨p1, p2⟩ := φB_mem a1 a2
+      obtain ⟨o1, o2⟩ := hook_offset_bounds (le_refl (2 : ℝ)) p1 p2 hζ'
+      rw [tubeChart_hookB_eq a1 a2] at hang
+      change ((θB - wtε * (hookD ζ * Real.cos (φB (sOf u))) : ℝ) : Real.Angle) = _ at hang
+      unfold θB at hang
+      have hdm := hookDmax_le (le_refl (2 : ℝ))
+      rcases coe_eq_cases hang (by unfold wtε; nlinarith) (by unfold wtε; nlinarith) with e | e | e
+      · exfalso; unfold wtε at e; nlinarith
+      · have hz : hookD ζ * Real.cos (φB (sOf u)) = 0 := by unfold wtε at e; linarith
+        rcases eq_of_hookD_cos_eq_zero (le_refl (2 : ℝ)) p1 p2 hζ' hz with f | f
+        · refine Or.inr (Or.inr (mem_disk_of_sOf hζ ?_))
+          unfold φB at f
+          have : sOf u - cB = LH / 2 := by
+            have h' : κH * (sOf u - cB) = κH * (LH / 2) := by linarith
+            exact mul_left_cancel₀ hk.ne' h'
+          rw [sW4_eq]; linarith
+        · refine Or.inr (Or.inl (mem_disk_of_sOf hζ ?_))
+          unfold φB at f
+          have : sOf u - cB = -(LH / 2) := by
+            have h' : κH * (sOf u - cB) = κH * (-(LH / 2)) := by linarith
+            exact mul_left_cancel₀ hk.ne' h'
+          unfold cB at this; linarith
+      · exfalso; unfold wtε at e; nlinarith
+  · rintro ((h | h) | (h | h))
+    · exact (arcI_disk_subset_slice (θ₀ := -(15 / 128) + 2 * π) (by unfold sW4; linarith)
+        (by unfold sW1; linarith) (by unfold ΘI; ring) h).imp_right fun hx => by
+          change _ = ((-(15 / 128) + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = ((-(15 / 128) : ℝ) : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+    · exact (arcIII_disk_subset_slice (θ₀ := -(15 / 128) + 2 * π) (by unfold sW2; linarith)
+        (by unfold sW3; linarith) (by unfold ΘIII; ring) h).imp_right fun hx => by
+          change _ = ((-(15 / 128) + 2 * π : ℝ) : Real.Angle) at hx
+          change _ = ((-(15 / 128) : ℝ) : Real.Angle)
+          rw [hx, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero]
+    · obtain ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩ := h
+      rw [mem_singleton_iff] at hu
+      subst hu
+      refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+      show (tubeChart ((sW3 : Real.Angle), ζ)).1 = ((-(15 / 128) : ℝ) : Real.Angle)
+      rw [tubeChart_hookB_eq le_rfl sW3_le_sW4, φB_sW3]
+      show ((θB - wtε * (hookD ζ * Real.cos (-(π / 2))) : ℝ) : Real.Angle) = _
+      rw [Real.cos_neg, Real.cos_pi_div_two, mul_zero, mul_zero, sub_zero]; rfl
+    · obtain ⟨⟨u, ζ⟩, ⟨hu, hζ⟩, rfl⟩ := h
+      rw [mem_singleton_iff] at hu
+      subst hu
+      refine ⟨⟨_, ⟨mem_univ _, hζ⟩, rfl⟩, ?_⟩
+      show (tubeChart (((sW4 + 2 * π : ℝ) : Real.Angle), ζ)).1 = ((-(15 / 128) : ℝ) : Real.Angle)
+      rw [tubeChart_hookB_eq sW3_le_sW4 le_rfl, φB_sW4]
+      show ((θB - wtε * (hookD ζ * Real.cos (π / 2)) : ℝ) : Real.Angle) = _
+      rw [Real.cos_pi_div_two, mul_zero, mul_zero, sub_zero]; rfl
 
 end Poincare4D.BingShrinking.Whitehead
