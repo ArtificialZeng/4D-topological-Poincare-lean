@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:31:32: error: unsolved goals
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c η
+y : { y // y ∈ bottomBoundaryLower T ∪ range (bottomBoundaryCellMap T) }
+⊢ ↑((subtypeInterHomeomorph (fun w => w ∈ range ⇑(bottom ↑U)) fun w =>
+          (↑w).1 ∈ bottomBoundaryLower T ∪ range (bottomBoundaryCellMap T))
+        ((originalBottomEndHomeomorph.subtype ⋯) y)) =
+    (bottom ↑U) ↑y
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:32:39: warning: This simp argument is unused:
+  originalBottomEndHomeomorph_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bottomBoundaryEmbedHomeomorph]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:35:0: error: cannot omit referenced section variable `inst✝`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:45:0: error: cannot omit referenced section variable `inst✝`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:73:0: error: cannot omit referenced section variable `inst✝`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean:94:0: error: cannot omit referenced section variable `inst✝`
