@@ -122,4 +122,97 @@ theorem generated_annular_batch_spec : GeneratedAnnularBatchSpec := by
 #print axioms DS059CrossBatchHoles.actual_batch_placement_spec
 #print axioms DS059CrossBatchHoles.generated_annular_batch_spec
 
+/-- Copy of the checkpoint-3 specification (specification text only). -/
+def ActualBatchSigmaFamilySpec : Prop :=
+  ∀ {M : Type} [TopologicalSpace M]
+    (K : CompactExhaustion M)
+    (χ : ℕ → OpenPartialHomeomorph Euclidean4 M)
+    (D F : ℕ → Set M) (B C : ℕ → Set Euclidean4)
+    (g : ∀ n, BufferedShellData (χ n) (D n) (F n) (B n) (C n))
+    (d : ∀ n, OriginalHoleFamily (g n)),
+    (∀ n, χ n '' B n ⊆ interior (K (n+3)) \
+      (K n ∪ ⋃ m : ℕ, ⋃ (_ : m < n),
+        ⋃ s : TopFaces (g m).S (g m).L, (d m).charts s '' closedBall 0 2)) →
+    let I := Σ n : ℕ, TopFaces (g n).S (g n).L
+    let charts : I → OpenPartialHomeomorph Euclidean4 M :=
+      fun i => (d i.1).charts i.2
+    (∀ i, closedBall 0 2 ⊆ (charts i).source) ∧
+    (∀ i, IsCompact (charts i '' closedBall 0 2)) ∧
+    Pairwise (fun i j => Disjoint (charts i '' closedBall 0 2)
+      (charts j '' closedBall 0 2)) ∧
+    LocallyFinite (fun i => charts i '' closedBall 0 2)
+
+/-- Checkpoint 3 proved: the sigma-index family of the actual generated batches has
+double-ball sources, compact carriers, pairwise separation and local finiteness. -/
+theorem actual_batch_sigma_family_spec : ActualBatchSigmaFamilySpec := by
+  intro M _ K χ D F B C g d hplace
+  dsimp only
+  let I := Σ n : ℕ, TopFaces (g n).S (g n).L
+  let charts : I → OpenPartialHomeomorph Euclidean4 M := fun i => (d i.1).charts i.2
+  have hcarrier : ∀ (n : ℕ) (s : TopFaces (g n).S (g n).L),
+      (d n).charts s '' closedBall (0 : Euclidean4) 2 ⊆ χ n '' (B n) := by
+    intro n s
+    refine ((d n).doubleInside s).trans ?_
+    apply Set.image_mono
+    intro x hx
+    exact (((g n).selected s.val s.property.1).1 (interior_subset hx)).2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro i
+    exact (d i.1).source2 i.2
+  · intro i
+    exact (d i.1).compact2 i.2
+  · intro i j hij
+    rcases i with ⟨ni, si⟩
+    rcases j with ⟨nj, sj⟩
+    by_cases hn : ni = nj
+    · subst hn
+      have h2 : si ≠ sj := fun h => hij (by rw [h])
+      exact (d ni).separated2 h2
+    · rcases Nat.lt_or_gt_of_ne hn with hlt | hgt
+      · rw [Set.disjoint_left]
+        intro y hy hyj
+        have hyold : y ∈ ⋃ m : ℕ, ⋃ (_ : m < nj),
+            ⋃ s : TopFaces (g m).S (g m).L, (d m).charts s '' closedBall (0 : Euclidean4) 2 :=
+          Set.mem_iUnion.mpr ⟨ni, Set.mem_iUnion.mpr ⟨hlt, Set.mem_iUnion.mpr ⟨si, hy⟩⟩⟩
+        exact (hplace nj (hcarrier nj sj hyj)).2 (Set.mem_union_right _ hyold)
+      · rw [Set.disjoint_left]
+        intro y hy hyj
+        have hyold : y ∈ ⋃ m : ℕ, ⋃ (_ : m < ni),
+            ⋃ s : TopFaces (g m).S (g m).L, (d m).charts s '' closedBall (0 : Euclidean4) 2 :=
+          Set.mem_iUnion.mpr ⟨nj, Set.mem_iUnion.mpr ⟨hgt, Set.mem_iUnion.mpr ⟨sj, hyj⟩⟩⟩
+        exact (hplace ni (hcarrier ni si hy)).2 (Set.mem_union_right _ hyold)
+  · let T : ℕ → Set M := fun n =>
+      ⋃ s : TopFaces (g n).S (g n).L, (d n).charts s '' closedBall (0 : Euclidean4) 2
+    have hT : ∀ n, Disjoint (T n) (K n) := by
+      intro n
+      rw [Set.disjoint_left]
+      intro y hy hyK
+      obtain ⟨s, hys⟩ := Set.mem_iUnion.mp hy
+      exact (hplace n (hcarrier n s hys)).2 (Set.mem_union_left _ hyK)
+    have hlf := LashofTubeAssembly.locallyFinite_of_avoids_exhaustion
+      (fun x => K.exists_mem x) (fun n => CompactExhaustion.subset_interior_succ K n) hT
+    intro x
+    obtain ⟨u, hu, hfin⟩ := hlf x
+    refine ⟨u, hu, ?_⟩
+    let Bad : Set ℕ := fun n => (T n ∩ u).Nonempty
+    have hBad : Bad.Finite := hfin
+    have hsub : ∀ i : (Σ n : ℕ, TopFaces (g n).S (g n).L),
+        ((d i.1).charts i.2 '' closedBall (0 : Euclidean4) 2 ∩ u).Nonempty →
+        i ∈ ⋃ n, ⋃ (_ : n ∈ Bad),
+          (fun s : TopFaces (g n).S (g n).L =>
+            (⟨n, s⟩ : Σ n : ℕ, TopFaces (g n).S (g n).L)) '' Set.univ := by
+      rintro ⟨n, s⟩ ⟨y, hy, hyu⟩
+      exact Set.mem_iUnion.mpr ⟨n, Set.mem_iUnion.mpr
+        ⟨⟨y, Set.mem_iUnion.mpr ⟨s, hy⟩, hyu⟩,
+          Set.mem_image_of_mem _ (Set.mem_univ s)⟩⟩
+    have hfin' : (⋃ n, ⋃ (_ : n ∈ Bad),
+        (fun s : TopFaces (g n).S (g n).L =>
+          (⟨n, s⟩ : Σ n : ℕ, TopFaces (g n).S (g n).L)) '' Set.univ).Finite :=
+      hBad.biUnion (fun n _ => by
+        haveI : Finite (TopFaces (g n).S (g n).L) := (d n).finiteFaces.to_subtype
+        exact Set.finite_univ.image _)
+    exact hfin'.subset (fun i hi => hsub i hi)
+
+#print axioms DS059CrossBatchHoles.actual_batch_sigma_family_spec
+
 end DS059CrossBatchHoles
