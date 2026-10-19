@@ -138,7 +138,203 @@ theorem capsuleHomeomorph_image_square (a b d : ℝ) (hab : a < b) (hd : 0 < d) 
         ring
       · rfl
 
+
+theorem radius_one (a b d : ℝ) : radius a b d 1 = (b - a) / 2 := by
+  unfold radius
+  norm_num
+
+theorem radius_neg_one (a b d : ℝ) : radius a b d (-1) = (b - a) / 2 := by
+  unfold radius
+  norm_num
+
+theorem isCompact_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    IsCompact (capsule a b d) := by
+  rw [← capsuleHomeomorph_image_square a b d hab hd]
+  have hsq : IsCompact unitSquare := isCompact_Icc.prod isCompact_Icc
+  exact hsq.image (capsuleHomeomorph a b d hab hd).continuous
+
+theorem interior_unitSquare : interior unitSquare = Set.Ioo (-1 : ℝ) 1 ×ˢ Set.Ioo (-1) 1 := by
+  unfold unitSquare
+  rw [interior_prod_eq, interior_Icc]
+
+theorem interior_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    interior (capsule a b d) =
+      {p : ℝ × ℝ | |p.2| < 1 ∧ a - d * Real.sqrt (1 - p.2 ^ 2) < p.1 ∧
+        p.1 < b + d * Real.sqrt (1 - p.2 ^ 2)} := by
+  rw [← capsuleHomeomorph_image_square a b d hab hd, ← Homeomorph.image_interior,
+    interior_unitSquare]
+  ext p
+  constructor
+  · rintro ⟨q, ⟨hq1, hq2⟩, rfl⟩
+    have hr := radius_pos hab hd q.2
+    have hmid1 := mid_sub_radius (a := a) (b := b) (d := d) q.2
+    have hmid2 := mid_add_radius (a := a) (b := b) (d := d) q.2
+    refine ⟨?_, ?_, ?_⟩
+    · show |q.2| < 1
+      rw [abs_lt]
+      exact hq2
+    · show a - d * Real.sqrt (1 - q.2 ^ 2) < mid a b + q.1 * radius a b d q.2
+      rw [← hmid1]
+      nlinarith [hr, hq1.1]
+    · show mid a b + q.1 * radius a b d q.2 < b + d * Real.sqrt (1 - q.2 ^ 2)
+      rw [← hmid2]
+      nlinarith [hr, hq1.2]
+  · rintro ⟨hp2, hp1, hp3⟩
+    have hpabs := abs_lt.mp hp2
+    have hr := radius_pos hab hd p.2
+    have h1 : mid a b - radius a b d p.2 < p.1 := by
+      rw [mid_sub_radius]; exact hp1
+    have h2 : p.1 < mid a b + radius a b d p.2 := by
+      rw [mid_add_radius]; exact hp3
+    refine ⟨((p.1 - mid a b) / radius a b d p.2, p.2), ⟨⟨?_, ?_⟩, hpabs⟩, ?_⟩
+    · rw [lt_div_iff₀ hr]
+      nlinarith
+    · rw [div_lt_iff₀ hr]
+      nlinarith
+    · ext
+      · show mid a b + ((p.1 - mid a b) / radius a b d p.2) * radius a b d p.2 = p.1
+        rw [div_mul_cancel₀ (p.1 - mid a b) (ne_of_gt hr)]
+        ring
+      · rfl
+
+theorem image_leftCap (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    capsuleHomeomorph a b d hab hd '' ({-1} ×ˢ Set.Icc (-1 : ℝ) 1) = leftCap a d := by
+  ext p
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨hq1, hq2⟩ := hq
+    have hr := radius_pos hab hd q.2
+    have hm := mid_sub_radius (a := a) (b := b) (d := d) q.2
+    refine ⟨q.2, hq2, ?_⟩
+    have hx : mid a b + q.1 * radius a b d q.2 = a - d * Real.sqrt (1 - q.2 ^ 2) := by
+      rw [hq1]
+      have hm' : mid a b + -1 * radius a b d q.2 = mid a b - radius a b d q.2 := by ring
+      rw [hm', hm]
+    ext
+    · exact hx.symm
+    · rfl
+  · rintro ⟨t, ht, rfl⟩
+    have hm := mid_sub_radius (a := a) (b := b) (d := d) t
+    refine ⟨(-1, t), ⟨rfl, ht⟩, ?_⟩
+    have hx : mid a b + (-1) * radius a b d t = a - d * Real.sqrt (1 - t ^ 2) := by
+      have hm' : mid a b + (-1) * radius a b d t = mid a b - radius a b d t := by ring
+      rw [hm', hm]
+    ext
+    · exact hx
+    · rfl
+
+theorem image_rightCap (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    capsuleHomeomorph a b d hab hd '' ({1} ×ˢ Set.Icc (-1 : ℝ) 1) = rightCap b d := by
+  ext p
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨hq1, hq2⟩ := hq
+    have hm := mid_add_radius (a := a) (b := b) (d := d) q.2
+    refine ⟨q.2, hq2, ?_⟩
+    have hx : mid a b + q.1 * radius a b d q.2 = b + d * Real.sqrt (1 - q.2 ^ 2) := by
+      rw [hq1]
+      have hm' : mid a b + 1 * radius a b d q.2 = mid a b + radius a b d q.2 := by ring
+      rw [hm', hm]
+    ext
+    · exact hx.symm
+    · rfl
+  · rintro ⟨t, ht, rfl⟩
+    have hm := mid_add_radius (a := a) (b := b) (d := d) t
+    refine ⟨(1, t), ⟨rfl, ht⟩, ?_⟩
+    have hx : mid a b + 1 * radius a b d t = b + d * Real.sqrt (1 - t ^ 2) := by
+      have hm' : mid a b + 1 * radius a b d t = mid a b + radius a b d t := by ring
+      rw [hm', hm]
+    ext
+    · exact hx
+    · rfl
+
+theorem image_topSide (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    capsuleHomeomorph a b d hab hd '' (Set.Icc (-1 : ℝ) 1 ×ˢ {1}) = topSide a b := by
+  ext p
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨hq1, hq2⟩ := hq
+    have hq2' : q.2 = 1 := hq2
+    have hm := radius_one a b d
+    refine ⟨?_, ?_⟩
+    · rw [capsuleHomeomorph_apply, hq2', hm, Set.mem_Icc]
+      constructor <;> (simp only [mid]; nlinarith [hq1.1, hq1.2, hab])
+    · rw [capsuleHomeomorph_apply, hq2']
+      rfl
+  · rintro ⟨hp1, hp2⟩
+    have hp2' : p.2 = 1 := hp2
+    have hm := radius_one a b d
+    have hpos : (0 : ℝ) < (b - a) / 2 := by linarith
+    refine ⟨((p.1 - mid a b) / ((b - a) / 2), 1), ⟨?_, rfl⟩, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor
+      · rw [le_div_iff₀ hpos]
+        simp only [mid]
+        nlinarith [hp1.1]
+      · rw [div_le_iff₀ hpos]
+        simp only [mid]
+        nlinarith [hp1.2]
+    · ext
+      · show mid a b + ((p.1 - mid a b) / ((b - a) / 2)) * radius a b d 1 = p.1
+        rw [hm, div_mul_cancel₀ _ (ne_of_gt hpos)]
+        ring
+      · show (1 : ℝ) = p.2
+        rw [hp2']
+
+theorem image_bottomSide (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    capsuleHomeomorph a b d hab hd '' (Set.Icc (-1 : ℝ) 1 ×ˢ {-1}) = bottomSide a b := by
+  ext p
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨hq1, hq2⟩ := hq
+    have hq2' : q.2 = -1 := hq2
+    have hm := radius_neg_one a b d
+    refine ⟨?_, ?_⟩
+    · rw [capsuleHomeomorph_apply, hq2', hm, Set.mem_Icc]
+      constructor <;> (simp only [mid]; nlinarith [hq1.1, hq1.2, hab])
+    · rw [capsuleHomeomorph_apply, hq2']
+      rfl
+  · rintro ⟨hp1, hp2⟩
+    have hp2' : p.2 = -1 := hp2
+    have hm := radius_neg_one a b d
+    have hpos : (0 : ℝ) < (b - a) / 2 := by linarith
+    refine ⟨((p.1 - mid a b) / ((b - a) / 2), -1), ⟨?_, rfl⟩, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor
+      · rw [le_div_iff₀ hpos]
+        simp only [mid]
+        nlinarith [hp1.1]
+      · rw [div_le_iff₀ hpos]
+        simp only [mid]
+        nlinarith [hp1.2]
+    · ext
+      · show mid a b + ((p.1 - mid a b) / ((b - a) / 2)) * radius a b d (-1) = p.1
+        rw [hm, div_mul_cancel₀ _ (ne_of_gt hpos)]
+        ring
+      · show (-1 : ℝ) = p.2
+        rw [hp2']
+
+theorem frontier_unitSquare :
+    frontier unitSquare =
+      (({-1} ×ˢ Set.Icc (-1 : ℝ) 1) ∪ ({1} ×ˢ Set.Icc (-1) 1)) ∪
+        ((Set.Icc (-1 : ℝ) 1 ×ˢ {-1}) ∪ (Set.Icc (-1) 1 ×ˢ {1})) := by
+  unfold unitSquare
+  rw [frontier_prod_eq, frontier_Icc (by norm_num : (-1 : ℝ) ≤ 1), closure_Icc]
+  ext p
+  simp only [Set.mem_union, Set.mem_prod, Set.mem_singleton_iff, Set.mem_insert_iff]
+  tauto
+
+theorem frontier_capsule (a b d : ℝ) (hab : a < b) (hd : 0 < d) :
+    frontier (capsule a b d) =
+      topSide a b ∪ bottomSide a b ∪ leftCap a d ∪ rightCap b d := by
+  rw [← capsuleHomeomorph_image_square a b d hab hd, ← Homeomorph.image_frontier,
+    frontier_unitSquare]
+  rw [Set.image_union, Set.image_union, Set.image_union,
+    image_leftCap a b d hab hd, image_rightCap a b d hab hd,
+    image_topSide a b d hab hd, image_bottomSide a b d hab hd]
+  ac_rfl
+
 end DS047CapsuleDomain
-#print axioms DS047CapsuleDomain.capsuleHomeomorph_apply
-#print axioms DS047CapsuleDomain.capsuleHomeomorph_symm_apply
-#print axioms DS047CapsuleDomain.capsuleHomeomorph_image_square
+#print axioms DS047CapsuleDomain.isCompact_capsule
+#print axioms DS047CapsuleDomain.interior_capsule
+#print axioms DS047CapsuleDomain.frontier_capsule
