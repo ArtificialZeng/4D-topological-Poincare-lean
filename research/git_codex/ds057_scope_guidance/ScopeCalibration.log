@@ -1,0 +1,10 @@
+LashofOrderedManifoldCells.manifoldCarrier_inter_cell.{u_1} {M : Type u_1} [TopologicalSpace M]
+  (R S L : Geometry.SimplicialComplex ℝ Euclidean4) {n : ℕ} (order : Fin n ≃ ↑(S.faces \ L.faces))
+  (c : OpenPartialHomeomorph Euclidean4 M) (D : Set M) (hSR : S.faces ⊆ R.faces) (hLS : L.faces ⊆ S.faces)
+  (he : Monotone fun j => (↑(order j)).card) (hCell : ∀ t ∈ S.faces, cell R t ⊆ c.source) (i : Fin n)
+  (hDisj : Disjoint (↑c '' cell R ↑(order i)) D) :
+  manifoldCarrier R S L order c D ↑i ∩ ↑c '' cell R ↑(order i) = ↑c '' lowerTrace R ↑(order i)
+LashofOrderedManifoldCells.manifoldCarrier_mono.{u_1} {M : Type u_1} [TopologicalSpace M]
+  (R S L : Geometry.SimplicialComplex ℝ Euclidean4) {n : ℕ} (order : Fin n ≃ ↑(S.faces \ L.faces))
+  (c : OpenPartialHomeomorph Euclidean4 M) (D : Set M) : Monotone (manifoldCarrier R S L order c D)
+'DS057ScopeGuidance.topIndex_not_low' depends on axioms: [propext, Classical.choice, Quot.sound]
