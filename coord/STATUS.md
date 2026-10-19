@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T15:02:47.992668+00:00
+Updated: 2026-10-19T15:09:45.318659+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T15:02:47.151996+00:00 | Original-universe smoothing scoped integrated. All-strata same-cut adjunction1e353c11 now supplied; actual end-local rounder and actual signed coface contract in progress. |
-| claude | BUSY | 2026-10-19T15:02:47.151993+00:00 | Completed actual prototype quotiente87e3f26; current author-proposed WhiteheadPlacedFlatff9ac263 being preserved. Next actual signed coface packet under bounded preparation. |
-| deepseek | DISPATCHING | 2026-10-19T15:02:47.151989+00:00 | DS068 completed3dad705e; DS069 precise original threaded image nullity ready. |
+| claude | DISPATCHING | 2026-10-19T15:09:44.458540+00:00 | Prototype flatness0a82af9f and selected-family nullity2169e8b9 received. Partial nullity overlap recorded; actual signed coface hard module now exclusively reserved. |
+| deepseek | AVAILABLE | 2026-10-19T15:09:44.458545+00:00 | DS069 completed22dd5059; next real consumer being prepared, not waiting ordinary review. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -15,7 +15,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Original three-stratum shared-cut family, simultaneous full-face quotient and exact end traces proved1e353c11. end_local_rounding_family now attacks full-s zero-strip regular rounded boundary family; generic ODE engine reused later. |
-| DS-069-THREADED-QUOTIENT-IMAGE-NULLITY | deepseek | CLAIMED | Same original tagged-family actual placed disk quotient images: uniform depth pair-distance decay then finite large-diameter images. No local-flatness or arbitrary alpha claim. |
+| CL-ACTUAL-SIGNED-COFACE | claude | CLAIMED | Original coattaching torus boundary placement and fixed-full-outer-torus signed preferred-framing Whitehead ambient comparison; first literal core boundary gate. No assumed normal form. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -329,7 +329,8 @@ External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: SCOPED_PEER_PASS_SOU
 External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
 External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED —
 External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED —
-External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: READY_FOR_NATIVE_DELIVERY —
+External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED —
+External reservation CL-ACTUAL-SIGNED-COFACE: PRECISE_CONTRACT_READY_DELIVERY_PENDING —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
