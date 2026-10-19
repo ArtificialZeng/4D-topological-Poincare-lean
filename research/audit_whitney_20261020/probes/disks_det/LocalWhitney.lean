@@ -1,0 +1,32 @@
+import ConnectedWhitneyMove
+import ActualFingerWhitneyDisk
+import ConnectedWhitneyFraming
+set_option pp.universes true
+set_option pp.explicit false
+set_option pp.fullNames true
+set_option format.width 180
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.maxSteps 10000000
+#check @Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_actual_whitney_move
+#print axioms Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_actual_whitney_move
+#check @Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_whole_connected_whitney_move
+#print axioms Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_whole_connected_whitney_move
+#check @Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isClosedEmbedding_fromUnitDiskActual
+#print axioms Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isClosedEmbedding_fromUnitDiskActual
+#check @Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualDisk_meets_sheets_iff_frontier
+#print axioms Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualDisk_meets_sheets_iff_frontier
+#check @Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isOpenEmbedding_actualNeighborhood
+#print axioms Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isOpenEmbedding_actualNeighborhood
+#check @Poincare4D.CoreWhitneyFraming.bijective_ambientFrame
+#print axioms Poincare4D.CoreWhitneyFraming.bijective_ambientFrame
+#check @Poincare4D.CoreWhitneyFraming.left_upper_tangent
+#print axioms Poincare4D.CoreWhitneyFraming.left_upper_tangent
+#check @Poincare4D.CoreWhitneyFraming.right_lower_tangent
+#print axioms Poincare4D.CoreWhitneyFraming.right_lower_tangent
+#check @Poincare4D.CoreWhitneyFraming.right_upper_normal
+#print axioms Poincare4D.CoreWhitneyFraming.right_upper_normal
+#check @Poincare4D.CoreWhitneyFraming.left_lower_normal
+#print axioms Poincare4D.CoreWhitneyFraming.left_lower_normal
+#check @Poincare4D.CoreWhitneyFraming.frame_at_corners
+#print axioms Poincare4D.CoreWhitneyFraming.frame_at_corners

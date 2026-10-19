@@ -1,0 +1,21 @@
+import WhitneyWholeImmersion
+import WhitneyChartTransport
+import RelativeWhitneyFilling
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.maxSteps 10000000
+set_option format.width 180
+#check @Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move
+#print axioms Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move
+#check @Poincare4D.CoreReembedding.WhitneyWholeImmersion.contDiff_moved
+#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.contDiff_moved
+#check @Poincare4D.CoreReembedding.WhitneyWholeImmersion.isImmersionAt_moved
+#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.isImmersionAt_moved
+#check @Poincare4D.CoreReembedding.WhitneyWholeImmersion.injective_moved_final
+#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.injective_moved_final
+#check @Poincare4D.CoreReembedding.WhitneyWholeImmersion.proper_moved
+#print axioms Poincare4D.CoreReembedding.WhitneyWholeImmersion.proper_moved
+#check @Poincare4D.CoreReembedding.RelativeWhitneyFilling.exists_relative_patch_filling
+#print axioms Poincare4D.CoreReembedding.RelativeWhitneyFilling.exists_relative_patch_filling
