@@ -1,0 +1,73 @@
+@originalCutInitialHomeomorph : {n k : ℕ} →
+  (hk : k ≤ n) →
+    (c : ℝ) →
+      (d : CutData) →
+        0 < d.R →
+          (r : ℝ) →
+            ℝ →
+              (δ R₀ R₁ : ℝ) →
+                0 < r →
+                  0 < δ →
+                    δ < r ^ 2 →
+                      R₀ < R₁ →
+                        0 ≤ R₀ →
+                          2 * (r ^ 2 + 2 * d.δ + δ) ≤ R₀ ^ 2 →
+                            ↑(lowerCone hk c d.δ ∪
+                                  range fun q =>
+                                    (modelHandleMap hk d.E d.R (parameters d q).1, d.e * ↑(parameters d q).2 / 2)) ≃ₜ
+                              ↑(initialCone hk c d.δ r δ R₀ R₁)
+@modelInitial_end_iff : ∀ {n k : ℕ} (hk : k ≤ n) (c ε R h r D δ R₀ R₁ : ℝ) (hε : 0 < ε) (hR : 0 < R) (hh : 0 < h)
+  (hr : 0 < r) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hRR : R₀ < R₁) (hR₀ : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
+  (z : ↑(lowerCone hk c ε ∪ rectangularCap hk ε R h)),
+  (↑((modelInitialHomeomorph hk c ε R h r D δ R₀ R₁ hε hR hh hr hδ hδr hRR hR₀ hbig) z)).2 = 0 ↔ (↑z).2 = 0
+@modelInitial_deep_fixed : ∀ {n k : ℕ} (hk : k ≤ n) (c ε R h r D δ R₀ R₁ : ℝ) (hε : 0 < ε) (hR : 0 < R) (hh : 0 < h)
+  (hr : 0 < r) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hRR : R₀ < R₁) (hR₀ : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2),
+  0 < D →
+    ∀ (η : ℝ),
+      D ≤ 2 * η →
+        r ^ 2 + δ ≤ 2 * η →
+          ∀ (z : ↑(lowerCone hk c ε ∪ rectangularCap hk ε R h)),
+            0 ≤ (↑z).2 →
+              morseNormalForm hk c (↑z).1 + (↑z).2 ≤ c - ε - η →
+                ↑((modelInitialHomeomorph hk c ε R h r D δ R₀ R₁ hε hR hh hr hδ hδr hRR hR₀ hbig) z) = ↑z
+@original_attaching_comparison : ∀ {n k : ℕ} (hk : k ≤ n) (c ε R h r D : ℝ) (hε : 0 < ε) (hR : 0 < R) (hh : 0 < h)
+  (hr : 0 < r) (z : OriginalFace hk c ε R h),
+  ↑((actualLowerRectangleHomeomorph hk c ε R h r D hε hR hh hr) (originalAttaching hk c ε R h z)) =
+    comparisonCell hk ε R h r hε hR hh hr ↑z
+@boundary_representation : ∀ {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) (z : ↑(filledCap hk ε)),
+  ↑z ∈ lowerCone hk c ε → ∃ u w, ↑(boundaryLower hk c ε hε u w) = ↑z ∧ boundaryCap hk ε hε u w = z
+@DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage : {Y : Type u_1} →
+  [inst : TopologicalSpace Y] →
+    {A : Type u_2} →
+      {B : Type u_3} →
+        [inst_1 : TopologicalSpace B] →
+          {X₀ : Set Y} →
+            (i : A → B) →
+              (φ : A → ↑X₀) →
+                (c : B → Y) →
+                  (∀ (a : A), ↑(φ a) = c (i a)) →
+                    Function.Injective c →
+                      Continuous c →
+                        (∀ (d : B), c d ∈ X₀ → d ∈ range i) →
+                          IsClosed X₀ →
+                            [CompactSpace B] →
+                              [T2Space Y] →
+                                DifferentialGeometry.Topology.AdjunctionSpace i φ ≃ₜ { y // y ∈ X₀ ∪ range c }
+@DifferentialGeometry.Topology.adjunctionHomeoOfLowerEquiv : {A : Type u_2} →
+  {B : Type u_3} →
+    [inst : TopologicalSpace B] →
+      {X : Type u_1} →
+        [inst_1 : TopologicalSpace X] →
+          {X' : Type u_4} →
+            [inst_2 : TopologicalSpace X'] →
+              (i : A → B) →
+                (φ : A → X) →
+                  (h : X ≃ₜ X') →
+                    DifferentialGeometry.Topology.AdjunctionSpace i (⇑h ∘ φ) ≃ₜ
+                      DifferentialGeometry.Topology.AdjunctionSpace i φ
+'Poincare4D.EndRoundingSameCut.originalCutInitialHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.EndRoundingSameCut.modelInitial_end_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.EndRoundingSameCut.modelInitial_deep_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.EndRoundingSameCut.original_attaching_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModelEndPairMilestoneReview.zeroIndexExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModelEndPairMilestoneReview.topIndexExample' depends on axioms: [propext, Classical.choice, Quot.sound]
