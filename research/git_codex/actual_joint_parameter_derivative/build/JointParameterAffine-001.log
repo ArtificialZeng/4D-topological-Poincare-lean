@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_parameter_derivative/JointParameterAffine.lean:42:13: warning: Possibly looping simp theorem: `correction_scale`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_parameter_derivative/JointParameterAffine.lean:42:13: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_parameter_derivative/JointParameterAffine.lean:74:45: error: unsolved goals
+case e'_8
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c η
+x : ↑(CappedCylinder ↑U)
+s : ℝ
+heq :
+  (fun t => normalizedFamily A (x, t)) = fun t =>
+    normalizedFamily A (x, 0) + t * (g x - jointFunction A (x, 0) - A.b / 2)
+⊢ (fun t => normalizedFamily A (x, 0) + t * g x - t * jointFunction A (x, 0) + t * A.b * (-1 / 2)) =
+    (fun x_1 => normalizedFamily A (x, 0)) + fun y => g x * id y - jointFunction A (x, 0) * id y + A.b * id y * (-1 / 2)

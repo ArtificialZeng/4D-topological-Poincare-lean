@@ -1,0 +1,54 @@
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.correction_scale	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.normalizedFamily_hasDerivAt_parameter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.normalizedFamily_parameter_slope_off_allKernels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.topCorrection_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.topCorrection_scale	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.CappedEndRounding.topEndFamily.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.normalizedFamily_off_allKernels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.endFamily_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.topEndFamily_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.normalizedFamily_affine_slope	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.normalizedFamily_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.bottomCorrection_scale	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.bottomCorrection_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndCorrectionAffine	Poincare4D.ActualJointParameterDerivative.bottomEndFamily_affine	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JointParameterAffine	Poincare4D.ActualJointParameterDerivative.jointFunction_affine_baseline	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	15
+@Poincare4D.ActualJointParameterDerivative.correction_scale : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (i : Poincare4D.AllStrataCommonCut.Index F c)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+  Poincare4D.ActualThreeStratumJointPatch.correction A i (x, s) =
+    (1 - s) * Poincare4D.ActualThreeStratumJointPatch.correction A i (x, 0)
+@Poincare4D.ActualJointParameterDerivative.normalizedFamily_affine : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+  Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, s) =
+    (1 - s) * Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 0) +
+      s * Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 1)
+@Poincare4D.ActualJointParameterDerivative.normalizedFamily_hasDerivAt_parameter : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+  HasDerivAt (fun t => Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, t))
+    (g x - Poincare4D.ActualThreeStratumJointPatch.jointFunction A (x, 0) - A.b / 2) s
+'Poincare4D.ActualJointParameterDerivative.correction_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualJointParameterDerivative.normalizedFamily_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualJointParameterDerivative.normalizedFamily_hasDerivAt_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualJointParameterDerivative.normalizedFamily_off_allKernels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

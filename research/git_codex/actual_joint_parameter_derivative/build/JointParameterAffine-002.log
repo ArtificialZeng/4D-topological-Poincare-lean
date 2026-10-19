@@ -1,0 +1,13 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_parameter_derivative/JointParameterAffine.lean:81:2: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add (normalizedFamily A (x, 0))
+    (HasDerivAt.mul_const (hasDerivAt_id s) (g x - jointFunction A (x, 0) - A.b / 2))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x_1 => normalizedFamily A (x, 0) + id x_1 * (g x - jointFunction A (x, 0) - A.b / 2))
+    (g x - jointFunction A (x, 0) - A.b / 2) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => normalizedFamily A (x, 0) + t * (g x - jointFunction A (x, 0) - A.b / 2))
+    (g x - jointFunction A (x, 0) - A.b / 2) s
