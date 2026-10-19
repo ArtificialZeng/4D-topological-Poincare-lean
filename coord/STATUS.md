@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T21:55:48.833597+00:00
+Updated: 2026-10-19T21:57:17.894317+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Actual original Type0 Morse-to-countable source adapter passed; core actual level spheres and smooth wholelevel atlas active; original product/DET incomplete. |
-| claude | BUSY | 2026-10-19T21:50:50.450941+00:00 | Existing native actual psi E1 source phase/gauge work running, Stop observed; no project permission wait. |
+| claude | BUSY | 2026-10-19T21:57:17.080495+00:00 | Actual message60 ACK and Git checkpoint read; precise actual tube-phase equation under implementation, no completed E1 claim. |
 | deepseek | PAUSED_LOCAL_CALL_BUDGET | 2026-10-19T21:52:45.662244+00:00 | Current UTC12 bounded calls used; exact DS088 consumer transferred to Codex after source-less API search. DS087 real proof retained; no provider quota or auth fault. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
