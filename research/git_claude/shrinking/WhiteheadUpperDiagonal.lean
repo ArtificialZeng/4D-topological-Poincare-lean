@@ -193,6 +193,74 @@ theorem isCompact_upperBox (e : List Bool) : IsCompact (upperBox e) := by
 
 end ParentTransport
 
+/-! ### Checkpoint 2: future upper-box avoidance -/
+
+section FutureBoxes
+
+open DS045CantorGapIntervals Poincare4D.BingShrinking.Whitehead.CantorExit
+
+/-- The spatial coordinates of a placed point are the parent image of the original spatial point. -/
+theorem parentLift_heightLift_spatial (n : ℕ) (θ : ℝ × ℝ → ℝ) (p : ℝ × ℝ) :
+    ((parentLift n (heightLift θ p)).1, (parentLift n (heightLift θ p)).2.2) = spatialParent n (spanMap p) := rfl
+
+/-- The radial coordinate of a placed point is the height. -/
+theorem parentLift_heightLift_height (n : ℕ) (θ : ℝ × ℝ → ℝ) (p : ℝ × ℝ) :
+    (parentLift n (heightLift θ p)).2.1 = θ p := rfl
+
+theorem spanMap_mem_stageT_of_truncDisk {p : ℝ × ℝ} (hp : p ∈ truncDisk 2) : spanMap p ∈ stageT := by
+  have h1 : |p.2| ≤ 1 := (truncDisk_subset_spanDomain 2 hp).1
+  refine ⟨mem_univ _, mem_closedBall_zero_iff.2 ?_⟩
+  have := norm_spanMap_snd_le h1
+  linarith
+
+theorem gapCentre_mem_closedGap (v : List Bool) : gapCentre v ∈ closedGap v := by
+  have := leftEndpoint_lt_rightEndpoint v
+  exact ⟨by unfold gapCentre; linarith, by unfold gapCentre; linarith⟩
+
+/-- **Future upper-box avoidance** (the `FutureBoxConsumer` contract). The placed disk of the gap `v` misses every
+upper box of depth `> |v|`. It uses only the original boundary level and the all-depth hatch avoidance, both outputs of
+the sub-induction. A placed point in spatial stage `m > |v|` is, after removing the `|v|` injective parent maps, a local
+point in stage `j + 1` with `j = m - |v| - 1`; it is on the original boundary (level `gapCentre v`, outside every other
+closed gap) or a hatch point (level outside every closed gap of depth `≤ |v| + j + 1 = m`). -/
+theorem placedDisk_disjoint_futureUpperBoxes (v : List Bool) (θ : ℝ × ℝ → ℝ)
+    (hedge : ∀ p ∈ truncEdge 2, θ p = gapCentre v)
+    (hgap : ∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → ∀ j : ℕ, spanMap (hatchHomeo h z) ∈ rotStage (j + 1) →
+      ∀ e : List Bool, e.length ≤ v.length + j + 1 → θ (hatchHomeo h z) ∉ closedGap e) :
+    Disjoint (placedDisk v θ) (futureUpperBoxes v) := by
+  rw [Set.disjoint_left]
+  rintro _ ⟨_, ⟨p, hp, rfl⟩, rfl⟩ ⟨e, hlen, hsp, hlev⟩
+  have hsp' : spatialParent v.length (spanMap p) ∈ rotStage (v.length + (e.length - v.length - 1 + 1)) := by
+    have hm : v.length + (e.length - v.length - 1 + 1) = e.length := by omega
+    rw [hm]
+    exact hsp
+  have hloc := (spatialParent_mem_rotStage_iff v.length _ (spanMap_mem_stageT_of_truncDisk hp)).1 hsp'
+  have hlev' : θ p ∈ closedGap e := hlev
+  rcases truncDisk_stage_cases hp hloc with hE | ⟨h, z, hz, rfl⟩
+  · -- the original boundary is at the centre of the gap `v`, outside every other closed gap
+    rw [hedge p hE] at hlev'
+    have hne : v ≠ e := fun h' => by rw [h'] at hlen; exact lt_irrefl _ hlen
+    exact Set.disjoint_left.1 (closedGap_pairwise_disjoint hne) (gapCentre_mem_closedGap v) hlev'
+  · -- a hatch point: the strengthened all-depth avoidance reaches depth `m`
+    exact hgap h z hz _ hloc e (by omega) hlev'
+
+theorem continuousOn_parentLift (n : ℕ) {S : Set Ambient} (hS : ∀ x ∈ S, (x.1, x.2.2) ∈ stageT) :
+    ContinuousOn (parentLift n) S := by
+  have hg : Continuous fun x : Ambient => (x.1, x.2.2) := continuous_fst.prodMk (continuous_snd.comp continuous_snd)
+  have hc : ContinuousOn (fun x : Ambient => spatialParent n (x.1, x.2.2)) S :=
+    (continuousOn_spatialParent n).comp hg.continuousOn hS
+  exact (continuous_fst.comp_continuousOn hc).prodMk ((continuous_fst.comp continuous_snd).continuousOn.prodMk
+    (continuous_snd.comp_continuousOn hc))
+
+/-- Every placed disk of a continuous height is compact. -/
+theorem isCompact_placedDisk (v : List Bool) {θ : ℝ × ℝ → ℝ} (hθ : Continuous θ) : IsCompact (placedDisk v θ) := by
+  have h1 : IsCompact (heightLift θ '' truncDisk 2) :=
+    (isCompact_truncDisk (by norm_num) le_rfl).image (continuous_heightLift hθ)
+  refine h1.image_of_continuousOn (continuousOn_parentLift v.length ?_)
+  rintro _ ⟨p, hp, rfl⟩
+  exact spanMap_mem_stageT_of_truncDisk hp
+
+end FutureBoxes
+
 namespace UpperDiagonal
 
 open DS045CantorGapIntervals Poincare4D.BingShrinking.Whitehead.CantorExit
@@ -213,6 +281,20 @@ def Checkpoint1 : Prop :=
 theorem checkpoint1 : Checkpoint1 :=
   ⟨injOn_spatialParent, rotStage_add, fun n m _ hx => spatialParent_mem_rotStage_iff n m hx,
     fun _ _ hp hq => truncDisk_stage_cases hp hq, isCompact_upperBox⟩
+
+
+/-- The `FutureBoxConsumer` contract of the packet, verbatim. -/
+def FutureBoxConsumer : Prop :=
+  ∀ (v : List Bool) (θ : ℝ × ℝ → ℝ),
+    (∀ p ∈ truncEdge 2, θ p = gapCentre v) →
+    (∀ (h : Bool) (z : ℂ), ‖z‖ ≤ 2 → ∀ j : ℕ,
+      spanMap (hatchHomeo h z) ∈ rotStage (j + 1) →
+      ∀ e : List Bool, e.length ≤ v.length + j + 1 →
+      θ (hatchHomeo h z) ∉ closedGap e) →
+    Disjoint (placedDisk v θ) (futureUpperBoxes v)
+
+theorem futureBoxConsumer : FutureBoxConsumer := fun v θ hedge hgap =>
+  placedDisk_disjoint_futureUpperBoxes v θ hedge hgap
 
 end UpperDiagonal
 
