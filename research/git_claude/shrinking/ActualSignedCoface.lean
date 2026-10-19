@@ -490,6 +490,55 @@ theorem finitePair_childPoint_mem_boundary_iff (sign : Fin n → Bool) (k : Fin 
   have hint := interior_mono hsub hFu
   exact ((mem_interior_range_handleCoords_iff _).1 hint) hb
 
+/-! ### The actual child product chart: proper, locally flat product disks (actual side of the framing question)
+
+Codex's review (`actual_signed_coface_framing_review`) proves that the actual fibres `cap s 0 0 (b, ·)` are closed
+embeddings, pairwise disjoint, and bound the coface circles. What remains for those disks, before any linking
+statement, is proved here:
+* properness: a fibre with `‖b‖ < outerRadius 0` meets the parent sphere EXACTLY in its normal circle, and its open
+  disk lies in the open 4-ball;
+* local flatness including the boundary collar: one open embedding of the whole unglued child region onto an OPEN subset
+  of the parent handle carries every such fibre to a flat product slice.
+
+The classical linking/intersection theorem is not proved or assumed. -/
+
+/-- The actual child chart on the unglued child region. -/
+def childChart (s : Bool) (x : unglued 0) : CompactHandle 1 :=
+  finitePair (fun _ : Fin 1 => s) (childPoint (fun _ : Fin 1 => s) 0 x.1)
+
+theorem childChart_eq_cap (s : Bool) (x : unglued 0) :
+    childChart s x = cap (fun _ : Fin 1 => s) 0 0 x.1 := rfl
+
+/-- **Local flatness with collar.** The actual child chart is an open embedding into the parent handle. -/
+theorem isOpenEmbedding_childChart (s : Bool) : IsOpenEmbedding (childChart s) := by
+  have hemb : IsEmbedding (childChart s) :=
+    (finitePair (fun _ : Fin 1 => s)).isEmbedding.comp
+      ((isEmbedding_childPoint (fun _ : Fin 1 => s) 0).comp IsEmbedding.subtypeVal)
+  refine ⟨hemb, ?_⟩
+  have hr : range (childChart s) =
+      finitePair (fun _ : Fin 1 => s) '' (childPoint (fun _ : Fin 1 => s) 0 '' unglued 0) := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨_, ⟨x.1, x.2, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+      exact ⟨⟨v, hv⟩, rfl⟩
+  rw [hr]
+  exact (finitePair (fun _ : Fin 1 => s)).isOpenMap _ (isOpen_childPoint_image (fun _ : Fin 1 => s) 0)
+
+/-- **Properness.** An actual product disk over a base point inside the child base disk meets the parent product
+boundary exactly in its normal circle. -/
+theorem cap_fiber_mem_boundary_iff (s : Bool) {b : closedBall (0 : ℂ) (outerRadius 0)}
+    (hb : ‖(b : ℂ)‖ < outerRadius 0) (w : closedBall (0 : ℂ) normalRadius) :
+    cap (fun _ : Fin 1 => s) 0 0 (b, w) ∈ boundarySet 1 ↔ ‖(w : ℂ)‖ = normalRadius :=
+  finitePair_childPoint_mem_boundary_iff (fun _ : Fin 1 => s) 0 (x := (b, w)) hb
+
+/-- The coface circles are the boundaries of these product disks: for `‖z‖ < 2` the base point is inside the child
+base disk, so `cap_fiber_mem_boundary_iff` applies to every coface longitude and to the core. -/
+theorem cofaceParam_base_mem_unglued {a : Parameters} (ha : ‖(a.2 : ℂ)‖ < 2) :
+    cofaceParam 0 a ∈ unglued 0 :=
+  cofaceParam_base_norm_lt ha
+
 /-! ### Proposed corrected CP2 target (a PROPOSAL for root; the fixed contract is unchanged)
 
 The contract's `signedTubeParam` uses `tubeChart`, whose longitude has linking number ±2 with its core
@@ -525,3 +574,5 @@ end Poincare4D.ActualSignedRamifiedDesignBridge
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff
 #print axioms Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.isOpenEmbedding_childChart
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.cap_fiber_mem_boundary_iff
