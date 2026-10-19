@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T18:26:59.159878+00:00
+Updated: 2026-10-19T18:33:07.724498+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -15,7 +15,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
-| CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Exact original cut-ball outer attaching torus and both entire co-core feet explicit, receipts41/42; next bounded generator tube / filled boundary; no corrected CP2 or linking claimed. |
+| CL-ACTUAL-SIGNED-COFACE | claude | READY | Precise raw full cut generator ball formula preserving actual original sign, phase, whole normal disk and four quarter times. Deliver existing session, verify ACK. No duplicate worker. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | DS-078-NATIVE-REGION-FRONTIER | deepseek | READY | Deliver to existing installed Desktop and confirm actual ACK/source activity. No new overlapping worker. |
 
@@ -332,7 +332,7 @@ External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
 External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED — 
 External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED — 
 External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED — 
-External reservation CL-ACTUAL-SIGNED-COFACE: CUT_BALL_OUTER_TORUS_AND_FEET_AUTHOR_COMPILED_CP2_OPEN — 
+External reservation CL-ACTUAL-SIGNED-COFACE: NEXT_EXPLICIT_TUBE_READY_NOT_DELIVERED — 
 External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED — 
 External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED — 
 External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: AUTHOR_COMPILED — 
