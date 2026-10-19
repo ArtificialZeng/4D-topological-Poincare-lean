@@ -1,0 +1,206 @@
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondAttaching_original_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataRegularGap	Poincare4D.TwoCommonCriticalAttachments.exists_all_strata_gap_transport	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalDeep	Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut._proof_1	false	true	#[propext]
+AUDIT	AllStrataRegularGap	Poincare4D.TwoCommonCriticalAttachments.allCriticalValue_mem_slab	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualTwoCommonCriticalAttachments	Poincare4D.TwoCommonCriticalAttachments.twoCommonTrace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalDeep	Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut_lt_first_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_second_cell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.toSecondAdjunction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondAttaching	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.toSecondAdjunction_second_cell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondLowerCast._proof_1	false	true	#[propext]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.twoCommonModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalDeep	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_deep_first_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AllStrataRegularGap	Poincare4D.TwoCommonCriticalAttachments.all_strata_gap_regular	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalDeep	Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualTwoCommonCriticalAttachments	Poincare4D.TwoCommonCriticalAttachments.exists_actual_two_common_critical_attachments	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondLowerCast	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.twoCommon_seam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.previousRealization_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_first	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.toSecondAdjunction_first	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondCellCopy	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.previousRealization	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalTraces	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_one_stage_trace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.firstCopy	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalTraces	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_complete_trace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalDeep	Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_inverse_deep	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TwoCommonCriticalModel	Poincare4D.TwoCommonCriticalAttachments.secondLowerCast._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualTwoCommonCriticalAttachments	Poincare4D.TwoCommonCriticalAttachments.twoCommonTrace._proof_1	false	true	#[propext]
+COUNT	30
+@Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c₁ c₂ η₁ η₂ : ℝ} →
+                      (A₁ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₁ η₁) →
+                        (A₂ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₂ η₂) →
+                          (J₁ :
+                              A₁.cut.adjunction ≃ₜ
+                                DifferentialGeometry.Topology.Morse.SublevelSpace g (c₁ + A₁.b / 4)) →
+                            (R : Poincare4D.OrderedInteriorSlabs.RegularTransport U g (c₁ + A₁.b / 4) (c₂ - A₂.b / 4)) →
+                              A₂.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c₂ + A₂.b / 4) →
+                                Poincare4D.TwoCommonCriticalAttachments.twoCommonModel A₁ A₂ J₁ R ≃ₜ
+                                  DifferentialGeometry.Topology.Morse.SublevelSpace g (c₂ + A₂.b / 4)
+@Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_complete_trace : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c₁ c₂ η₁ η₂ : ℝ}
+  (A₁ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₁ η₁)
+  (A₂ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₂ η₂)
+  (J₁ : A₁.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c₁ + A₁.b / 4))
+  (R : Poincare4D.OrderedInteriorSlabs.RegularTransport U g (c₁ + A₁.b / 4) (c₂ - A₂.b / 4))
+  (J₂ : A₂.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c₂ + A₂.b / 4))
+  (Q : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), R.ambient x ∈ Q ↔ x ∈ Q) →
+    (∀ (z : A₁.cut.adjunction),
+        ↑(J₁ z) ∈ Q ↔ (∃ y, ↑y ∈ Q ∧ z = A₁.cut.lowerCopy y) ∨ ∃ q, A₁.cut.allCellMap q ∈ Q ∧ z = A₁.cut.cellCopy q) →
+      (∀ (z : A₂.cut.adjunction),
+          ↑(J₂ z) ∈ Q ↔ (∃ y, ↑y ∈ Q ∧ z = A₂.cut.lowerCopy y) ∨ ∃ q, A₂.cut.allCellMap q ∈ Q ∧ z = A₂.cut.cellCopy q) →
+        ∀ (z : Poincare4D.TwoCommonCriticalAttachments.twoCommonModel A₁ A₂ J₁ R),
+          ↑((Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph A₁ A₂ J₁ R J₂) z) ∈ Q ↔
+            (∃ x, ↑x ∈ Q ∧ z = Poincare4D.TwoCommonCriticalAttachments.firstCopy A₁ A₂ J₁ R (A₁.cut.lowerCopy x)) ∨
+              (∃ q,
+                  A₁.cut.allCellMap q ∈ Q ∧
+                    z = Poincare4D.TwoCommonCriticalAttachments.firstCopy A₁ A₂ J₁ R (A₁.cut.cellCopy q)) ∨
+                ∃ q, A₂.cut.allCellMap q ∈ Q ∧ z = Poincare4D.TwoCommonCriticalAttachments.secondCellCopy A₁ A₂ J₁ R q
+@Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_inverse_deep : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c₁ c₂ η₁ η₂ : ℝ}
+  (A₁ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₁ η₁)
+  (A₂ : Poincare4D.ActualJointRoundingContract.JointRoundings F c₂ η₂)
+  (J₁ : A₁.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c₁ + A₁.b / 4))
+  (R : Poincare4D.OrderedInteriorSlabs.RegularTransport U g (c₁ + A₁.b / 4) (c₂ - A₂.b / 4))
+  (J₂ : A₂.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c₂ + A₂.b / 4)),
+  (∀ (x : ↑A₁.cut.lowerSet), g ↑x ≤ c₁ - A₁.b → ↑(J₁ (A₁.cut.lowerCopy x)) = ↑x) →
+    (∀ (x : ↑A₂.cut.lowerSet), g ↑x ≤ c₂ - A₂.b → ↑(J₂ (A₂.cut.lowerCopy x)) = ↑x) →
+      ∀ (y : DifferentialGeometry.Topology.Morse.SublevelSpace g (c₂ + A₂.b / 4)),
+        g ↑y ≤ Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut A₁ A₂ R →
+          ∃ (hx : g ↑y ≤ c₁ - A₁.cut.δ),
+            (Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph A₁ A₂ J₁ R J₂).symm y =
+              Poincare4D.TwoCommonCriticalAttachments.firstCopy A₁ A₂ J₁ R (A₁.cut.lowerCopy ⟨↑y, hx⟩)
+@Poincare4D.TwoCommonCriticalAttachments.all_strata_gap_regular : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) {c₁ c₂ l r : ℝ},
+  c₁ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+    c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+      (∀ d ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F, d ≤ c₁ ∨ c₂ ≤ d) →
+        c₁ < l →
+          r < c₂ →
+            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                g x ∈ Set.Icc l r →
+                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                      ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g
+                      x) ∧
+              (∀ (x : P),
+                  f₀ x ∈ Set.Icc l r →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) ∧
+                ∀ (x : ↥U),
+                  f₁ x ∈ Set.Icc l r →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x
+@Poincare4D.TwoCommonCriticalAttachments.exists_all_strata_gap_transport : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N)
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P],
+  ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    Poincare4D.NativeRegularSlabProduct.HasAllNativeRegularSlabProducts U g f₀ f₁ →
+      ∀ {c₁ c₂ l r : ℝ},
+        c₁ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+          c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+            (∀ d ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F, d ≤ c₁ ∨ c₂ ≤ d) →
+              c₁ < l → r < c₂ → l < r → Nonempty (Poincare4D.OrderedInteriorSlabs.RegularTransport U g l r)
+@Poincare4D.TwoCommonCriticalAttachments.exists_actual_two_common_critical_attachments : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ (c₁ c₂ : ℝ),
+      c₁ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+        c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F →
+          c₁ < c₂ →
+            (∀ d ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F, d ≤ c₁ ∨ c₂ ≤ d) →
+              ∀ (η : ℝ),
+                0 < η →
+                  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+                    (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+                      (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                        (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                          Poincare4D.NativeRegularSlabProduct.HasAllNativeRegularSlabProducts U g f₀ f₁ →
+                            ∃ ρ₁,
+                              0 < ρ₁ ∧
+                                ρ₁ ≤ η ∧
+                                  ∃ A₁ J₁ ρ₂,
+                                    0 < ρ₂ ∧
+                                      ρ₂ ≤ η ∧
+                                        ∃ A₂ J₂ R,
+                                          c₁ + A₁.b / 4 < c₂ - A₂.b / 4 ∧
+                                            Nonempty
+                                                (Poincare4D.TwoCommonCriticalAttachments.twoCommonModel A₁ A₂ J₁ R) ∧
+                                              (∀ (x : ↑A₁.cut.lowerSet),
+                                                  g ↑x ≤
+                                                      Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut A₁ A₂ R →
+                                                    ↑((Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph
+                                                            A₁ A₂ J₁ R J₂)
+                                                          (Poincare4D.TwoCommonCriticalAttachments.firstCopy A₁ A₂ J₁ R
+                                                            (A₁.cut.lowerCopy x))) =
+                                                      ↑x) ∧
+                                                (∀
+                                                    (y :
+                                                      DifferentialGeometry.Topology.Morse.SublevelSpace g
+                                                        (c₂ + A₂.b / 4)),
+                                                    g ↑y ≤
+                                                        Poincare4D.TwoCommonCriticalAttachments.twoCommonDeepCut A₁ A₂
+                                                          R →
+                                                      ∃ (hx : g ↑y ≤ c₁ - A₁.cut.δ),
+                                                        (Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph
+                                                                A₁ A₂ J₁ R J₂).symm
+                                                            y =
+                                                          Poincare4D.TwoCommonCriticalAttachments.firstCopy A₁ A₂ J₁ R
+                                                            (A₁.cut.lowerCopy ⟨↑y, hx⟩)) ∧
+                                                  ∀
+                                                    (z :
+                                                      Poincare4D.TwoCommonCriticalAttachments.twoCommonModel A₁ A₂ J₁
+                                                        R),
+                                                    (↑((Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph
+                                                                A₁ A₂ J₁ R J₂)
+                                                              z) ∈
+                                                          Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                                        Poincare4D.TwoCommonCriticalAttachments.twoCommonTrace A₁ A₂ J₁
+                                                          R (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) z) ∧
+                                                      (↑((Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph
+                                                                A₁ A₂ J₁ R J₂)
+                                                              z) ∈
+                                                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                                        Poincare4D.TwoCommonCriticalAttachments.twoCommonTrace A₁ A₂ J₁
+                                                          R (Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) z)
+'Poincare4D.TwoCommonCriticalAttachments.twoCommonUpperHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.TwoCommonCriticalAttachments.twoCommonUpper_complete_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.TwoCommonCriticalAttachments.all_strata_gap_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.TwoCommonCriticalAttachments.exists_actual_two_common_critical_attachments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
