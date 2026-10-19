@@ -182,3 +182,23 @@ constants, e.g. `(continuousOn_const : ContinuousOn (fun _ : E3 => (1 : ℝ)) s)
 `(continuous_const : Continuous (fun _ : E3 => (1 : ℝ)))`, and keep the non-vanishing proof in the
 `∀ x ∈ s, _ ≠ 0` argument.  The appended block was removed again so the committed source stays the
 compiling `b1f5e1fe` state; the four lemma statements and this fix direction are the next steps.
+
+## Round 29: exact continuity API and the next fix
+
+The annotations alone did not suffice; a targeted probe gives the pinned signatures:
+
+```
+@ContinuousOn.div : ContinuousOn f s → ContinuousOn g s → (∀ x ∈ s, g x ≠ 0) →
+  ContinuousOn (f / g) s
+@Continuous.div   : Continuous f → Continuous g → (∀ x, g x ≠ 0) → Continuous (f / g)
+@ContinuousOn.smul : ContinuousOn f s → ContinuousOn g s → ContinuousOn (f • g) s
+@Continuous.smul   : Continuous f → Continuous g → Continuous (f • g)
+```
+
+The remaining blocker is that `radial3`/`radial3Inv` are written with the **custom** `smul3`, not the
+pointwise `•`, so `ContinuousOn.smul` does not apply syntactically.  Next step, in order:
+1. prove `smul3_eq_smul (a) (v) : smul3 a v = a • v` (should be `rfl` on the product `ℝ × ℝ × ℝ`);
+2. restate `radial3`/`radial3Inv` (or rewite them in the proofs) as `(fun w => (1/(1 - norm3 w)) • w)`,
+   then apply `ContinuousOn.div`/`Continuous.div` exactly as pinned above and `.smul` with
+   `continuousOn_id`/`continuous_id`.
+The committed source is again the compiling `b1f5e1fe` state; the appended block was removed.
