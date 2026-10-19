@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:15:25: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 1
+  0 ≤ b ≤ 1
+  b - c ≤ -1
+  0 ≤ a ≤ 1
+  a - b ≥ 1
+where
+ a := ↑↑0
+ b := ↑↑j
+ c := ↑↑1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:20:30: error: Application type mismatch: The argument
+  hne
+has type
+  ↑z k ≠ 0
+of sort `Prop` but is expected to have type
+  Fin 2
+of sort `Type` in the application
+  Fin.eq_one_of_ne_zero hne
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:25:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+X : SSet
+⊢ (X ◁ Λ[1, 1].ι).app = (fst X Λ[1, 1].toSSet ≫ ι₁).app
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:67:32: error: unsolved goals
+X Y Z : SSet
+A : X.Subcomplex
+p : Y ⟶ Z
+inst✝ : Fibration p
+f : A.toSSet ⟶ Y
+u : X ⟶ Y
+g : X ⟶ Z
+hu : u ≫ p = g
+H : Homotopy f (A.ι ≫ u)
+hH : H.h ≫ p = fst A.toSSet Δ[1] ≫ A.ι ≫ g
+B : Δ[1].Subcomplex := Λ[1, 1]
+⊢ fst A.toSSet B.toSSet ≫ A.ι ≫ u = fst A.toSSet Λ[1, 1].toSSet ≫ A.ι ≫ u
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:76:6: error: Type mismatch: After simplification, term
+  congrArg (fun t => fst X B.toSSet ≫ t) hu
+ has type
+  fst X B.toSSet ≫ u ≫ p = fst X B.toSSet ≫ g
+but is expected to have type
+  Subcomplex.unionProd.ι₁ A B ≫ a ≫ p = Subcomplex.unionProd.ι₁ A B ≫ (A.unionProd B).ι ≫ fst X Δ[1] ≫ g
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:78:6: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:90:10: error(lean.unknownIdentifier): Unknown constant `SSet.ι₀_naturality_assoc`
+'LashofRelativeCylinder.exists_relative_cylinder_lift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

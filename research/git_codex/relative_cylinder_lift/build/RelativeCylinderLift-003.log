@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:26:6: warning: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_cylinder_lift/RelativeCylinderLift.lean:27:2: error: Tactic `apply` failed: could not unify the conclusion of `@Prod.ext`
+  ?x = ?y
+with the goal
+  ConcreteCategory.hom ((X ◁ Λ[1, 1].ι).app n) = ConcreteCategory.hom ((fst X Λ[1, 1].toSSet ≫ ι₁).app n)
+
+Note: The full type of `@Prod.ext` is
+  ∀ {α : Type ?u.29} {β : Type ?u.28} {x y : α × β}, x.1 = y.1 → x.2 = y.2 → x = y
+
+X : SSet
+n : SimplexCategoryᵒᵖ
+⊢ ConcreteCategory.hom ((X ◁ Λ[1, 1].ι).app n) = ConcreteCategory.hom ((fst X Λ[1, 1].toSSet ≫ ι₁).app n)
+'LashofRelativeCylinder.exists_relative_cylinder_lift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
