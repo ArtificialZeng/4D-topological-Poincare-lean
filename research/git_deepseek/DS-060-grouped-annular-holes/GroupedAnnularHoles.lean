@@ -166,4 +166,50 @@ theorem grouped_family_checkpoint : GroupedFamilyCheckpoint := by
     simp only [Set.mem_iUnion, Sigma.exists, GroupedOriginalBatches.charts,
       GroupedOriginalBatches.select, OriginalHoleFamily.closedHoles]
 
+/-- Checkpoint 2: consume checkpoint 1 and the existing whole-old consumer. -/
+def GroupedPunctureConsumerCheckpoint : Prop :=
+  ∀ {M : Type} [MetricSpace M] [CompactSpace M] [ChartedSpace Euclidean4 M]
+    (p : M) [ContractibleSpace ({p}ᶜ : Set M)] [ChartedSpace Euclidean4 ({p}ᶜ : Set M)]
+    (K : CompactExhaustion ({p}ᶜ : Set M)) (k : ℕ → ℕ)
+    (b : GroupedOriginalBatches ({p}ᶜ : Set M) k), b.Placement K →
+    ∀ (D : ℕ → Set ({p}ᶜ : Set M)) (_hD : ∀ n, D n ⊆ D (n+1))
+      (f : ∀ n, LashofRegularGerms.Representative (Parameter ⦋0⦌)
+        ({p}ᶜ : Set M) Euclidean4 (D n))
+      (H : ∀ n, FormalRepresentative (E := Euclidean4) unitInterval
+        ({p}ᶜ : Set M) Euclidean4 (D n)),
+      (∀ n, WholeOldRepresentativeAgreement (f n) (H n) (f (n+1)) (H (n+1))) →
+      (∀ n, K (n+1) \
+        (⋃ m : Fin (n+1), ⋃ j : Fin (k m.val), (b.holes m.val j).closedHoles) ⊆ D n) →
+      ∃ (Ψ : C(unitInterval × ({p}ᶜ : Set M), ({p}ᶜ : Set M)))
+        (G : LashofHandleContract.RegularFamily (Parameter ⦋0⦌) ({p}ᶜ : Set M) Euclidean4),
+        (∀ x, Ψ (0,x) = x) ∧
+        (∀ t, IsOpenEmbedding (fun x => Ψ (t,x))) ∧
+        Disjoint (range (fun x => Ψ (1,x)))
+          (⋃ n, ⋃ j : Fin (k n), (b.holes n j).closedHoles) ∧
+        ∀ (n : ℕ) (a : Parameter ⦋0⦌) (x : ({p}ᶜ : Set M))
+          (hx : Ψ (1,x) ∈ interior (D n)),
+          G.eval (a,x) = (f n).family.eval
+            (a,⟨Ψ (1,x),(f n).contains (interior_subset hx)⟩)
+
+/-- Checkpoint 2 proved. -/
+theorem grouped_puncture_consumer_checkpoint : GroupedPunctureConsumerCheckpoint := by
+  intro M _ _ _ p _ _ K k b hplace D hD f H hOld hcover
+  obtain ⟨hsource, -, hpair, hlf, hfin, hunion, hprefix⟩ :=
+    grouped_family_checkpoint K k b hplace
+  have hcover' : ∀ n, K (n+1) \
+      (⋃ j : b.Prefix n, b.charts (b.select n j) '' closedBall (0 : Euclidean4) 1) ⊆ D n := by
+    intro n
+    rw [hprefix n]
+    exact hcover n
+  obtain ⟨Ψ, G, h0, hemp, hdisj, heval⟩ :=
+    LashofPerforatedExhaustionInteriorCover.exists_original_puncture_regular_family_of_whole_old_stages
+      (E := Euclidean4) (Q := Euclidean4) (ι := b.Index) p b.charts hsource hpair hlf K D hD
+      (fun n => b.Prefix n) (fun n i => b.select n i) hcover' f H hOld
+  refine ⟨Ψ, G, h0, hemp, ?_, heval⟩
+  rw [← hunion]
+  exact hdisj
+
+end DS060GroupedAnnularHolesContract
+
 #print axioms DS060GroupedAnnularHolesContract.grouped_family_checkpoint
+#print axioms DS060GroupedAnnularHolesContract.grouped_puncture_consumer_checkpoint
