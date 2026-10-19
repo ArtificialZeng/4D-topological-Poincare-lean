@@ -1,0 +1,43 @@
+{
+  "task_id": "CX-ACTUAL-NATIVE-CRITICAL-VALUE-SHIFT",
+  "contributor": "Codex",
+  "status": "SUBMITTED",
+  "proof_commit": "370100b0df9e6451b2d715cf644e821e05d38340",
+  "submitted_at": "2026-10-19T23:32:54.480303+00:00",
+  "scope": "research/git_codex/actual_native_critical_value_shift",
+  "math_modules": 6,
+  "owned_declarations": 31,
+  "author_compile": "OFFICIAL_435_PASS_ZERO_WARNING",
+  "axiom_audit": "ALL_OWNED_STANDARD_THREE",
+  "entry_module": "ActualNativeCriticalValueShift",
+  "nonzero_entry_module": "ActualNonzeroShift",
+  "terminals": [
+    "Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_critical_value_shift",
+    "Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_morse_strip_shift",
+    "Poincare4D.ActualNativeCriticalValueShift.exists_arbitrarily_small_nonzero_actual_shift"
+  ],
+  "actual_final_inputs": [
+    "OriginalMorseData U g f0 f1",
+    "Given original 5D Morse chart D and actual native critical point D.p",
+    "g D.p in desired open slab"
+  ],
+  "actual_final_inputs_not_assumed": [
+    "Boundaryless W",
+    "Desired shift/Morse/regularity/isolation certificates",
+    "Entire-flow-invariant cutoff"
+  ],
+  "outputs": [
+    "New full OriginalMorseData U gprime f0 f1",
+    "Same exact native critical locations and Morse indices",
+    "Specified point value plus epsilon; other old critical values fixed",
+    "Actual compact interior support inside given original chart target",
+    "Whole physical ends retain exact f0/f1",
+    "Protected neighborhood unchanged; exact old end neighborhoods minus compact support",
+    "Genuine native MorseStrip on original regular slab",
+    "Arbitrarily small strictly positive nonneutral shifts"
+  ],
+  "next_consumer": "Codex actual_finite_critical_value_separation already assigned; use current full OriginalMorseData to regenerate actual separated charts",
+  "next_chart_api": "ProperMorseHandleCharts.hasSeparatedHandleCharts_of_morse U Di.smooth Di.morse Di.neighborhood Di.neighborhood_open Di.boundary_in Di.noncritical",
+  "finite_separation_or_ordering_proved_here": false,
+  "full_original_theorem_proved": false
+}
