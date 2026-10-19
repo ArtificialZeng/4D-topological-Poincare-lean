@@ -56,3 +56,9 @@ So both are reproducible from Git, not only from the working tree.
 | deliverable | replay window (UTC) | exit | olean | notes |
 |---|---|---|---|---|
 | DS-033 `SquareHomotopyEquivalence.lean` | 07:11:42Z → 07:11:43Z | 0 | 87872 (matches) | only a `linter.unusedSimpArgs` hint, no error; the four terminals were already axiom-checked at completion (`DS-033-EVIDENCE.md`) |
+
+## Replay verification (round 6)
+
+| deliverable | replay window (UTC) | exit | olean |
+|---|---|---|---|
+| DS-030 `SSetIsoHomotopyTransport.lean` | 07:11:57Z → 07:11:58Z | 0 | 124752 (matches the original build) |
