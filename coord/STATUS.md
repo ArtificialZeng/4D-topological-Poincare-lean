@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:42:31.524083+00:00
+Updated: 2026-10-19T20:45:46.923497+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
-| claude | BUSY | 2026-10-19T20:28:36.587813+00:00 | Actual explicit-psi task Git ACKd10732f5d; existing native author remains sole writer. No finished psi theorem claimed. |
-| deepseek | AVAILABLE | 2026-10-19T20:31:11.168680+00:00 | Goal-owned successful host handoff; no active lease or actual DS CLI/runner remains. |
+| codex | BUSY | 2026-10-19T20:45:46.103430+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
+| claude | BUSY | 2026-10-19T20:45:46.103432+00:00 | Actual explicit-psi task Git ACKd10732f5d; existing native author remains sole writer. No finished psi theorem claimed. |
+| deepseek | AVAILABLE | 2026-10-19T20:45:46.103426+00:00 | Goal-owned successful host handoff; no active lease or actual DS CLI/runner remains. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS083 exact original top boundary quotient and same-A paired consumer READY; root starts existing bounded supervisor. Parent remains ACTIVE. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Finish DS083 actual U-valued top quotient and same-A paired consumer; preserve compiled bottom-composite checkpoint, no duplicate proof worker. |
 | DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION | deepseek | CLAIMED | Development pull claim development-pull-89f06414354240808567d65ddb801610 |
 
 | CLI execution slot | Engineer | Worktree | Active task |

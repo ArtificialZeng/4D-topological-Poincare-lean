@@ -17,3 +17,8 @@ DS082 内依次完成底端商、顶端商、原同 A 的双端组合。真实�
 实际运行监督：`tools/dsh_goal_supervisor.py` 每30秒轮询，继承既有 Engine 任务锁、依赖、host 提交和每日调用预算；已有子进程活跃时等待，不重启；它自己启动的子进程由原有有界 runner 持续监测。app 心跳每两分钟负责恢复与需要主控数学判断的诊断。20项安全测试通过，已实际自动领取并启动一次有具体诊断修复的续接；具体最新PID以 runtime 记录为准，不以本文静态数字作判断。
 
 若同一个具体缺口三轮仍无实质推进，保存草稿与归属并转 Codex/合适模型；不反复 API 遍历、不用更大含糊目标替代缺失规格。额度/认证/新增计费故障暂停相应执行器，不能切收费 API。原有单轮界限保留；长期目标通过相继有界上下文推进，而不是删除限制或制造无限调用。
+
+
+## Actual continuation 2026-10-20 04:45 UTC+8
+
+DS08205b0fb413585d9102198c10d4ff8f87915770708 proves BOTTOM quotient only. DS083 original TOP/both-end consumer is the next registered child (dispatch16102034d); actual CLI33461/runner33460 and first saved BottomCompositeValues exit0 have been observed. Supervisor33432 preserves existing cumulative bounds. Read the shared monitor and live runtime rather than treating historical PIDs as permanent. Parent remains ACTIVE.
