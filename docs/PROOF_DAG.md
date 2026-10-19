@@ -281,3 +281,7 @@ The final endpoint consumer `DS062ActualProductEndpoint.poincare_of_actual_bare_
 ## 2026-10-19 original-universe smoothing and actual end-cut candidates
 
 Root `5359cc33` now derives original-puncture compatible smoothing for the original `M : Type u` with no residual smoothing or universe-smallness premise, consuming Type0 source `cad0599b`, DeepSeek `a96ec8f9` and `4a2c59f5`. Both that theorem and the unchanged-bare-product conditional endpoint actually compile on official4.35 with only standard three axioms; this extension is author-compiled, not newly peer-accepted or canonical-integrated. Codex `f4ec49bc` separately proves `CommonEndCutCheckpoint` for all original same-value bottom/top half-cells with one shared delta. The next actual HC obligation must also align same-value interior cells and compare simultaneous attachments to the entire original upper, preserving new end traces. No proper-product/DET/Poincare completion claim follows. DeepSeek DS067 supplies the non-duplicate all-three-strata ordered band schedule; Claude continues literal prototype continuum/quotient injectivity after outer induction.
+
+## Original-data Morse realization update
+
+- Original Type0 homotopy-sphere inputs now internally produce the SAME actual puncture/W and complete literal countable Morse realization: `exists_original_countable_morse_decomposition` (proof4fbe6baf, peer2f48cb52; scoped L3,54owned). No S/D/A/desired tower input remains at this Type0 endpoint. This does not prove cancellation, Whitney/DET or proper product; Typeu is not claimed.
