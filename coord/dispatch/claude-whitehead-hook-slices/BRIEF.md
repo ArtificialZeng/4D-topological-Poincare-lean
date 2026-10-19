@@ -30,3 +30,7 @@ Reuse the existing official4.35 source/object banks and namespace. Compile only 
 ## Preserve current slice WIP (observed before delivery)
 
 The existing session had already started WhiteheadSpanningDiskSlice.lean with original generic-slice classification and tube containment before reading this packet. That exact bounded work is approved and preserved as a direct prerequisite. Finish its current proof, then the hook slice package; no second writer or duplicate reimplementation. The UI notification is queued, not yet an ACK.
+
+## Accepted no-wrap correction (author ACK d73a3da6)
+
+Claude correctly identified a missing condition in root's Angle-plane wording: positive a alone does not prevent a shift by64π from returning to the same angle. The actual Angle equivalence and angle-plane emptiness statement must include 0<a<64π (or a stronger original relevant-range bound proved from the consumer). The real-parameter slice defined by d(ζ)cosφ=a is empty for a>dmax without this extra bound; do not conflate these two assertions. All sub-induction relevant 0<a≤dmax satisfy the no-wrap range; prove that inclusion. Root accepts this correction; implementation may continue immediately and this is not an unproved mathematical input or a change to the original Poincare goal.
