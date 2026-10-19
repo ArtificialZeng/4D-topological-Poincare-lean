@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/ActualSmoothLevelResident.lean:29:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑ResidentW
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/ActualSmoothLevelResident.lean:38:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% Subtype.val w
+in the target expression
+  (mfderiv% (Prod.fst ∘ Subtype.val) w) v = (mfderiv% Prod.fst ↑w) ((mfderiv% Subtype.val w) v)
+
+w : ↑ResidentW
+U : Opens Euclidean4 := ⊤
+b : Euclidean4 := EuclideanSpace.single 0 1
+v : TangentSpace nativeModel w := (b, 0)
+P₀ : ↑ResidentW → Euclidean4 := fun z => (↑z).1
+hPsmooth : ContMDiff nativeModel 𝓘(ℝ, Euclidean4) ∞ P₀
+hP : MDiffAt P₀ w
+hc : (mfderiv% (Prod.fst ∘ Subtype.val) w) v = (mfderiv% Prod.fst ↑w) ((mfderiv% Subtype.val w) v)
+hval : mfderiv% Subtype.val w = ContinuousLinearMap.id ℝ (Euclidean4 × EuclideanSpace ℝ (Fin 1))
+⊢ (mfderiv% P₀ w) v = b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/ActualSmoothLevelResident.lean:47:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, ℝ) (residentFunction w)) ((mfderiv% residentFunction w) v) 1
+but is expected to have type
+  @Eq (TangentSpace 𝓘(ℝ, ℝ) (residentFunction w)) ((mfderiv% residentFunction w) v) 1

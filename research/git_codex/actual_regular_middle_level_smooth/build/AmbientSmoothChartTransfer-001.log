@@ -1,0 +1,88 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/AmbientSmoothChartTransfer.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.toOpenPartialHomeomorph.symm ↑w
+in the target expression
+  ↑e.symm.toPartialEquiv ↑w ∈ C.domain
+
+case refine_1
+E✝ F H K X Y : Type
+inst✝⁹ : NormedAddCommGroup E✝
+inst✝⁸ : NormedSpace ℝ E✝
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : TopologicalSpace H
+inst✝⁴ : TopologicalSpace K
+I : ModelWithCorners ℝ E✝ H
+J : ModelWithCorners ℝ F K
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace H X
+inst✝¹ : TopologicalSpace Y
+inst✝ : ChartedSpace K Y
+e : PartialDiffeomorph I J X Y ∞
+f : X → ℝ
+g : Y → ℝ
+c : ℝ
+h : ∀ x ∈ e.source, g (↑e.toPartialEquiv x) = f x
+x₀ : X
+hx₀ : x₀ ∈ e.source
+hc₀ : f x₀ = c
+BdX : X → Prop
+BdY : Y → Prop
+C : AmbientSmoothLevelChart I (fun x => f x = c) BdX ⟨x₀, hc₀⟩
+hsource : ∀ x ∈ C.chart.source, ↑x ∈ e.source
+hboundary : BdX x₀ ↔ BdY (↑e.toPartialEquiv x₀)
+L : OpenPartialHomeomorph { x // f x = c } { y // g y = c } :=
+  levelRestriction e.toOpenPartialHomeomorph f g c h x₀ hx₀ hc₀
+q₀ : { x // f x = c } := ⟨x₀, hc₀⟩
+w₀ : { y // g y = c } := ⟨↑e.toPartialEquiv x₀, ⋯⟩
+hL₀ : ↑L q₀ = w₀
+hw₀ : w₀ ∈ L.target
+hinv₀ : ↑L.symm w₀ = q₀
+E : OpenPartialHomeomorph { y // g y = c } (EuclideanHalfSpace 4) := L.symm ≫ₕ C.chart
+w : { x // g x = c }
+hw : w ∈ E.source
+hval : ↑(↑(levelRestriction e.toOpenPartialHomeomorph f g c h x₀ hx₀ hc₀).symm w) = ↑e.toOpenPartialHomeomorph.symm ↑w
+⊢ ↑e.symm.toPartialEquiv ↑w ∈ C.domain
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/AmbientSmoothChartTransfer.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.toOpenPartialHomeomorph.symm ↑w
+in the target expression
+  C.forward (↑e.symm.toPartialEquiv ↑w) = ↑C.chart (↑L.symm w)
+
+case refine_2
+E✝ F H K X Y : Type
+inst✝⁹ : NormedAddCommGroup E✝
+inst✝⁸ : NormedSpace ℝ E✝
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : TopologicalSpace H
+inst✝⁴ : TopologicalSpace K
+I : ModelWithCorners ℝ E✝ H
+J : ModelWithCorners ℝ F K
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace H X
+inst✝¹ : TopologicalSpace Y
+inst✝ : ChartedSpace K Y
+e : PartialDiffeomorph I J X Y ∞
+f : X → ℝ
+g : Y → ℝ
+c : ℝ
+h : ∀ x ∈ e.source, g (↑e.toPartialEquiv x) = f x
+x₀ : X
+hx₀ : x₀ ∈ e.source
+hc₀ : f x₀ = c
+BdX : X → Prop
+BdY : Y → Prop
+C : AmbientSmoothLevelChart I (fun x => f x = c) BdX ⟨x₀, hc₀⟩
+hsource : ∀ x ∈ C.chart.source, ↑x ∈ e.source
+hboundary : BdX x₀ ↔ BdY (↑e.toPartialEquiv x₀)
+L : OpenPartialHomeomorph { x // f x = c } { y // g y = c } :=
+  levelRestriction e.toOpenPartialHomeomorph f g c h x₀ hx₀ hc₀
+q₀ : { x // f x = c } := ⟨x₀, hc₀⟩
+w₀ : { y // g y = c } := ⟨↑e.toPartialEquiv x₀, ⋯⟩
+hL₀ : ↑L q₀ = w₀
+hw₀ : w₀ ∈ L.target
+hinv₀ : ↑L.symm w₀ = q₀
+E : OpenPartialHomeomorph { y // g y = c } (EuclideanHalfSpace 4) := L.symm ≫ₕ C.chart
+w : { x // g x = c }
+hw : w ∈ E.source
+hval : ↑(↑(levelRestriction e.toOpenPartialHomeomorph f g c h x₀ hx₀ hc₀).symm w) = ↑e.toOpenPartialHomeomorph.symm ↑w
+⊢ C.forward (↑e.symm.toPartialEquiv ↑w) = ↑C.chart (↑L.symm w)

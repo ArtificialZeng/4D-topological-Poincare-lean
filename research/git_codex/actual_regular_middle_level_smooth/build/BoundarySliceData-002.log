@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_middle_level_smooth/BoundarySliceData.lean:72:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+S : Type
+inst✝² : TopologicalSpace S
+inst✝¹ : ChartedSpace Euclidean4 S
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ S
+f : S × ↑unitInterval → ℝ
+c : ℝ
+p : S
+hc : f (p, 0) = c
+V : Opens (S × ℝ)
+hp : (p, 0) ∈ V
+hV : ↑V ⊆ {z | z.2 < 1 / 2}
+G : S × ℝ → ℝ
+hG : ContMDiffOn (𝓘(ℝ, Euclidean4).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G ↑V
+heq : ∀ (q : S × ↑unitInterval), nativeProductCoordinates q ∈ V → G (nativeProductCoordinates q) = f q
+hs : Surjective ⇑((mfderiv% fun z => (G z - c, z.2)) (p, 0))
+I : ModelWithCorners ℝ (Euclidean4 × ℝ) (ModelProd Euclidean4 ℝ) := 𝓘(ℝ, Euclidean4).prod 𝓘(ℝ, ℝ)
+Ψ : ↥V → ℝ := fun z => G ↑z - c
+B : ↥V → ℝ := fun z => (↑z).2
+x : ↥V := ⟨(p, 0), hp⟩
+hGM : ContMDiff I 𝓘(ℝ, ℝ) ∞ fun z => G ↑z
+hΨ : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ
+hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B
+hd : (MDiffAt fun z => (G z - c, z.2)) (p, 0)
+hder : (mfderiv% fun z => (Ψ z, B z)) x = (mfderiv% fun z => (G z - c, z.2)) (p, 0)
+hsurj : Surjective ⇑((mfderiv% fun z => (Ψ z, B z)) x)
+hdim : Module.finrank ℝ (Euclidean4 × ℝ) = 3 + 1 + Module.finrank ℝ ℝ
+x✝ : ∃ Φ, x ∈ Φ.source ∧ ∀ y ∈ Φ.source, (↑(↑Φ.toPartialEquiv y).1).ofLp 0 = B y + 1 ∧ (↑Φ.toPartialEquiv y).2 = Ψ y
+⊢ ProductBoundarySliceData f c p
