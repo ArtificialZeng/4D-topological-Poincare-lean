@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T06:54:41.575961+00:00
+Updated: 2026-10-19T06:56:17.797602+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | AVAILABLE | 2026-10-19 current account ordinaryUsageAllowed=true (12% weekly used); root plus three collaboration workers started. Historical child quota failure retained; no credit reset, account or paid API change. |
-| claude | AVAILABLE | Desktop actual subtree proof b19cbca5 handed off; next per-disk packet ready; no permission prompt observed. Old root patch approved by user. |
-| deepseek | AVAILABLE | Fresh isolated DS039 claimed; old Desktop Goal256 remains preserved and not duplicated; previous failures not retried. |
+| claude | BUSY | Existing Desktop Opus5.5 highest continuing original threading disk family; task pointer visibly read; no duplicate CLI. Root patch was approved by human. |
+| deepseek | BUSY | DS039 new isolated CLI running; first tool actually compiled exact template. Old Desktop Goal256 preserved; no duplicate write. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -223,8 +223,9 @@ External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED —
 External reservation CX-BOUNDARY-CYLINDER-REPAIR: HANDED_OFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
 External reservation CL-003-DESIGNSUBTREE: HANDED_OFF — 
 External reservation CL-003-DESIGNPERDISK: HANDED_OFF — Author continued named successor immediately and compiled actual per-disk+core+ambient forms. Registered filename reconciled; no duplicate requested.
-External reservation CL-003-THREADDISKS: READY_NOT_ACKNOWLEDGED — 
-External reservation DS-039-FRESH-CLI: CLAIMED — 
+External reservation CL-003-THREADDISKS: IN_PROGRESS — 
+External reservation DS-039-FRESH-CLI: IN_PROGRESS — 
+External reservation CX-STRICT-DISK-POINT-RLP: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
