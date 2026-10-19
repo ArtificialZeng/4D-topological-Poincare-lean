@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T11:59:41.372229+00:00
+Updated: 2026-10-19T12:10:27.162228+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -13,12 +13,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
-| CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON | codex | IN_PROGRESS | Do not duplicate DeepSeek DS025 shell / DS026 isotopy / DS027 actual formal source action. Original contract identity and boundary strengthening supplied; exact prescribed whole-relative-homotopy consumer remains. |
-| CL-WHITEHEAD-CANTOR-EXIT | claude | IN_PROGRESS | Author read queued Git packet, ACK and new source13294bytes observed. No duplicate Desktop message or worker launched. |
 | CX-GLOBAL-S2-CONSUMER-MAP | codex | IN_PROGRESS | Bounded source map of next actual global exhaustion/hole-removal obligations; find nonduplicate DS056 target, no wrapper proofs. |
-| DS-056-DESKTOP | deepseek | IN_PROGRESS | Normalize original selected topcell holes to existing whole-hole push-off chart family: preserve original c/radii/outer chart and prove doubled-carrier source, separation and LF. No duplicate isotopy. |
 | CX-ORIGINAL-SHELL-ADJOINING | codex | IN_PROGRESS | Original closed overlap gluing for same topcell shell, preserving original A whole-homotopy; coordinate exact shell consumer with boundary_consumer_packet. |
-| CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW | codex | IN_PROGRESS | Independent bounded semantic check of genuine model disk flatness0cc63da3. No routine full dependency rebuild. |
+| DS-057-DESKTOP | deepseek | READY | Exact original low-prefix plus actual closed shells equals original final carrier minus original open holes; derive separation from original source geometry. |
+| CL-WHITEHEAD-SUBINDUCTION | claude | IN_PROGRESS | Continue existing A/B height relevel and distinct nearby original Cantor exits. Preserve actual tube model; hook-slice diagnostics require exact finite-stage evidence. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -289,14 +287,17 @@ External reservation DS-055-DESKTOP: AUTHOR_COMPILED —
 External reservation CX-RELATIVE-COMPARISON-COMPOSITION: AUTHOR_COMPILED — 
 External reservation CX-INITIAL-CARRIER-REPRESENTATIVES: AUTHOR_COMPILED — 
 External reservation CX-FINITE-ORDERED-CELL-COMPARISON: AUTHOR_COMPILED — 
-External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: IN_PROGRESS — 
-External reservation CL-WHITEHEAD-CANTOR-EXIT: IN_PROGRESS — 
+External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-CANTOR-EXIT: AUTHOR_COMPILED — 
 External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: AUTHOR_COMPILED — 
 External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: AUTHOR_COMPILED — 
 External reservation CX-GLOBAL-S2-CONSUMER-MAP: IN_PROGRESS — 
-External reservation DS-056-DESKTOP: IN_PROGRESS — 
+External reservation DS-056-DESKTOP: AUTHOR_COMPILED — 
 External reservation CX-ORIGINAL-SHELL-ADJOINING: IN_PROGRESS — 
-External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: IN_PROGRESS — 
+External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE — 
+External reservation DS-057-DESKTOP: READY — 
+External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_PROPOSED_WIP_APPROVED — 
+External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
