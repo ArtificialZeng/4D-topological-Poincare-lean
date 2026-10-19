@@ -1,0 +1,28 @@
+import FiniteWhitneyCancellation
+import GeometricDualMeridian
+set_option pp.universes true
+set_option pp.explicit false
+set_option pp.fullNames true
+set_option format.width 180
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 10000000
+#check @Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData
+#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData
+#check @Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.exists_move
+#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.exists_move
+#check @Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_finite_moves
+#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_finite_moves
+#check @Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_single_intersection
+#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_single_intersection
+#check @Poincare4D.CoreReembedding.GeometricDualMeridian.loop_nullhomotopic
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.loop_nullhomotopic
+#check @Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian_class_eq_one
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian_class_eq_one
+#check @Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian_last_kills
+#print axioms Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian_last_kills
+
+#print Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData
+
+#check @Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.mk

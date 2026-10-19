@@ -1,0 +1,339 @@
+/Users/zeng/Lean4D-worktrees/codex/research/audit_whitney_20261020/probes/actual_middle_level/MiddleLevelProbe.lean:6:0: error: Unknown option `pp.width`
+@Poincare4D.ActualProductConsumer.exists_actual_W_package.{u_1} : ∀ {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [T2Space.{u_1} M] [ChartedSpace.{0, u_1} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{u_1, 0} M ↑Poincare4D.Sphere4) (p : M),
+  ∃ U,
+    Set.Nonempty.{u_1} ↑U ∧
+      Nonempty.{u_1 + 1} (Homeomorph.{u_1, 0} (↥U) Poincare4D.Euclidean4) ∧
+        ContractibleSpace.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ∧
+          SimplyConnectedSpace.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ∧
+            Poincare4D.SimplyConnectedAtInfinity.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ∧
+              Poincare4D.ActualProductConsumer.CappedEndEquivalences.{u_1} U ∧
+                ∃ b,
+                  Topology.IsClosedEmbedding.{0, u_1} b ∧
+                    Eq.{u_1 + 1} (Set.image.{0, u_1} b (DifferentialGeometry.Topology.diskInterior 4)) ↑U
+@Poincare4D.CappedBoundary.cappedChartedSpace.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    {X : Type u_1} →
+      [inst_1 : TopologicalSpace.{u_1} X] →
+        [ChartedSpace.{u_2, u_1} E X] →
+          (U : TopologicalSpace.Opens.{u_1} X) →
+            ChartedSpace.{u_2, u_1} (ModelProd.{u_2, 0} E (EuclideanHalfSpace 1))
+              ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)
+@Poincare4D.CappedBoundary.isManifold_capped.{u_1,
+    u_2} : ∀ {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : NormedSpace.{0, u_2} ℝ E] {X : Type u_1}
+  [inst_2 : TopologicalSpace.{u_1} X] [inst_3 : ChartedSpace.{u_2, u_1} E X]
+  [IsManifold.{0, u_2, u_2, u_1} (modelWithCornersSelf.{0, u_2} ℝ E) (↑Top.top.{0}) X]
+  (U : TopologicalSpace.Opens.{u_1} X),
+  IsManifold.{0, u_2, u_2, u_1}
+    (ModelWithCorners.prod.{0, u_2, u_2, 0, 0} (modelWithCornersSelf.{0, u_2} ℝ E)
+      (modelWithCornersEuclideanHalfSpace 1))
+    ↑Top.top.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)
+@Poincare4D.CappedBoundary.boundary_eq_ends.{u_1,
+    u_2} : ∀ {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : NormedSpace.{0, u_2} ℝ E] {X : Type u_1}
+  [inst_2 : TopologicalSpace.{u_1} X] [inst_3 : ChartedSpace.{u_2, u_1} E X] (U : TopologicalSpace.Opens.{u_1} X),
+  Eq.{u_1 + 1} (ModelWithCorners.boundary.{0, u_2, u_2, u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U))
+    (Union.union.{u_1} (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.bottom.{u_1} ↑U))
+      (Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.top.{u_1} ↑U)))
+Poincare4D.CappedBoundary.four_dimensional_model_finrank : Eq.{1}
+  (Module.finrank.{0, 0} ℝ (Prod.{0, 0} (EuclideanSpace.{0, 0} ℝ (Fin 4)) (EuclideanSpace.{0, 0} ℝ (Fin 1)))) 5
+@Poincare4D.NativeRegularSlabProduct.native_slab_product_of_complete_family.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace.{u_1} P] [inst_1 : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 P]
+  (U : TopologicalSpace.Opens.{u_1} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) → ℝ),
+  ContMDiff.{0, 0, 0, u_1, 0, 0, 0}
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+        (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g →
+    ∀
+      (V :
+        (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)) →
+          TangentSpace.{0, 0, 0, u_1}
+            (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+              (modelWithCornersEuclideanHalfSpace 1))
+            z)
+      {a b : ℝ},
+      LT.lt.{0} a b →
+        IsCompact.{u_1} (tsupport.{u_1, 0} V) →
+          (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+              Membership.mem.{0, 0} (Set.Icc.{0} a b) (g z) →
+                Eq.{1} ((NormedSpace.fromTangentSpace.{0, 0} (g z)) ((mfderiv% g z) (V z))) (-1)) →
+            (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                LE.le.{0} (-1) ((NormedSpace.fromTangentSpace.{0, 0} (g z)) ((mfderiv% g z) (V z))) ∧
+                  LE.le.{0} ((NormedSpace.fromTangentSpace.{0, 0} (g z)) ((mfderiv% g z) (V z))) 0) →
+              Poincare4D.NativeBoundaryFlow.HasNativeCompleteSolutionFamily.{u_1} U V →
+                Poincare4D.NativeRegularSlabProduct.NativeSlabProductRealization.{u_1} U g V a b
+@Poincare4D.OrderedInteriorSlabs.exists_actual_joint_handles_and_ordered_slab_attachments : ∀ {M : Type}
+  [inst : TopologicalSpace.{0} M] [inst_1 : T2Space.{0} M] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{0, 0} M ↑Poincare4D.Sphere4) (p : M)
+  (c : ChartedSpace.{0, 0} Poincare4D.Euclidean4 ↑(Compl.compl.{0} (Singleton.singleton.{0, 0} p)))
+  (hc :
+    IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0}
+      ↑(Compl.compl.{0} (Singleton.singleton.{0, 0} p))),
+  ∃ U,
+    Set.Nonempty.{0} ↑U ∧
+      Nonempty.{1} (Homeomorph.{0, 0} (↥U) Poincare4D.Euclidean4) ∧
+        (∃ d,
+            Topology.IsClosedEmbedding.{0, 0} d ∧
+              Eq.{1} (Set.image.{0, 0} d (DifferentialGeometry.Topology.diskInterior 4)) ↑U ∧
+                ∃ φ,
+                  Eq.{1}
+                      (PartialEquiv.source.{0, 0}
+                        (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} φ)))
+                      ↑U ∧
+                    Eq.{1}
+                      (PartialEquiv.target.{0, 0}
+                        (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} φ)))
+                      (Poincare4D.ProperCobordism.UnitCap.{0} Poincare4D.Euclidean4)) ∧
+          ContractibleSpace.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) ∧
+            SimplyConnectedSpace.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) ∧
+              Poincare4D.SimplyConnectedAtInfinity.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) ∧
+                ∃ a b R S K,
+                  Eq.{1} (ContinuousMap.comp.{0, 0, 0} a (Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                      (ContinuousMap.id.{0} ↑(Compl.compl.{0} (Singleton.singleton.{0, 0} p))) ∧
+                    Eq.{1} (ContinuousMap.comp.{0, 0, 0} b (Poincare4D.ProperCobordism.top.{0} ↑U))
+                        (ContinuousMap.id.{0} ↥U) ∧
+                      IsProperMap.{0, 0} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U) ∧
+                        IsProperMap.{0, 0} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U) ∧
+                          IsProperMap.{0, 0} ⇑a ∧
+                            IsProperMap.{0, 0} ⇑b ∧
+                              IsProperMap.{0, 0} ⇑R ∧
+                                IsProperMap.{0, 0} ⇑S ∧
+                                  (∀ (n : ℕ),
+                                      Poincare4D.ProperEndExhaustion.StepControl.{0, 0, 0}
+                                        (Poincare4D.ProperCobordism.bottom.{0} ↑U)
+                                        (Poincare4D.ProperCobordism.top.{0} ↑U)
+                                        (ContinuousMap.Homotopy.toContinuousMap.{0, 0}
+                                          (ContinuousMap.HomotopyWith.toHomotopy.{0, 0} R))
+                                        (ContinuousMap.Homotopy.toContinuousMap.{0, 0}
+                                          (ContinuousMap.HomotopyWith.toHomotopy.{0, 0} S))
+                                        (K n) (K (HAdd.hAdd.{0, 0, 0} n 1))) ∧
+                                    ∃ g f₀ f₁,
+                                      ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                                          (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                            (modelWithCornersEuclideanHalfSpace 1))
+                                          (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g ∧
+                                        IsProperMap.{0, 0} g ∧
+                                          (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                              LT.lt.{0} (-3) (g z)) ∧
+                                            (∀ (a : ℝ), IsCompact.{0} (Set.ofPred.{0} fun z => LE.le.{0} (g z) a)) ∧
+                                              (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                                      (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                        (modelWithCornersEuclideanHalfSpace 1))
+                                                      g z →
+                                                    DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0,
+                                                        0, 0}
+                                                      (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                        (modelWithCornersEuclideanHalfSpace 1))
+                                                      g z) ∧
+                                                (∀ (K' : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                                    IsCompact.{0} K' →
+                                                      Set.Finite.{0}
+                                                        (Set.ofPred.{0} fun z =>
+                                                          Membership.mem.{0, 0} K' z ∧
+                                                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0,
+                                                                0}
+                                                              (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                                (modelWithCornersEuclideanHalfSpace 1))
+                                                              g z)) ∧
+                                                  ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                                                      (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                      (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₀ ∧
+                                                    IsProperMap.{0, 0} f₀ ∧
+                                                      (∀ (x : ↑(Compl.compl.{0} (Singleton.singleton.{0, 0} p))),
+                                                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0,
+                                                                0}
+                                                              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀
+                                                              x →
+                                                            DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0,
+                                                                0, 0}
+                                                              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀
+                                                              x) ∧
+                                                        ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                                                            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                            (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₁ ∧
+                                                          IsProperMap.{0, 0} f₁ ∧
+                                                            (∀ (x : ↥U),
+                                                                DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0,
+                                                                      0, 0}
+                                                                    (modelWithCornersSelf.{0, 0} ℝ
+                                                                      Poincare4D.Euclidean4)
+                                                                    f₁ x →
+                                                                  DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0,
+                                                                      0, 0}
+                                                                    (modelWithCornersSelf.{0, 0} ℝ
+                                                                      Poincare4D.Euclidean4)
+                                                                    f₁ x) ∧
+                                                              Eq.{1}
+                                                                  (Function.comp.{1, 1, 1} g
+                                                                    ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                                                  f₀ ∧
+                                                                Eq.{1}
+                                                                    (Function.comp.{1, 1, 1} g
+                                                                      ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                                                    f₁ ∧
+                                                                  (∃ O, IsOpen.{0} O ∧ ⋯ ⊆ O ∧ ∀ (z : ⋯), ⋯) ∧
+                                                                    (∃ NB NT, ⋯ ∧ ⋯) ∧ ∃ ℓ D, StrictMono.{0, 0} ℓ ∧ ⋯
+@Poincare4D.ProperJointHandles.exists_joint_family.{u_1} : ∀ {P : Type u_1} [inst : TopologicalSpace.{u_1} P]
+  [inst_1 : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{u_1} P]
+  (U : TopologicalSpace.Opens.{u_1} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) → ℝ),
+  ContMDiff.{0, 0, 0, u_1, 0, 0, 0}
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+        (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g →
+    (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+            (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+              (modelWithCornersEuclideanHalfSpace 1))
+            g p →
+          DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0, 0, u_1}
+            (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+              (modelWithCornersEuclideanHalfSpace 1))
+            g p) →
+      (∀ (a : ℝ), IsCompact.{u_1} (Set.ofPred.{u_1} fun p => LE.le.{0} (g p) a)) →
+        (∀ (K : Set.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+            IsCompact.{u_1} K →
+              Set.Finite.{u_1}
+                (Set.ofPred.{u_1} fun p =>
+                  Membership.mem.{u_1, u_1} K p ∧
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersEuclideanHalfSpace 1))
+                      g p)) →
+          ∀ (f₀ : P → ℝ),
+            ContMDiff.{0, 0, 0, u_1, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₀ →
+              IsProperMap.{u_1, 0} f₀ →
+                (∀ (p : P),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ p →
+                      DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0, 0, u_1}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ p) →
+                  ∀ (f₁ : ↥U → ℝ),
+                    ContMDiff.{0, 0, 0, u_1, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f₁ →
+                      IsProperMap.{u_1, 0} f₁ →
+                        (∀ (p : ↥U),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ p →
+                              DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{0, 0, u_1}
+                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ p) →
+                          ∀ (N : Set.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                            IsOpen.{u_1} N →
+                              ModelWithCorners.boundary.{0, 0, 0, u_1}
+                                    ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ⊆
+                                  N →
+                                (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                                    Membership.mem.{u_1, u_1} N p →
+                                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+                                          (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                            (modelWithCornersEuclideanHalfSpace 1))
+                                          g p) →
+                                  ∀ (NB NT : Set.{u_1} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                                    IsOpen.{u_1} NB →
+                                      IsOpen.{u_1} NT →
+                                        Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.bottom.{u_1} ↑U) ⊆ NB →
+                                          Set.range.{u_1, u_1 + 1} ⇑(Poincare4D.ProperCobordism.top.{u_1} ↑U) ⊆ NT →
+                                            Set.EqOn.{u_1, 0} g (fun z => HAdd.hAdd.{0, 0, 0} (f₀ (↑z).1) ↑(↑z).2) NB →
+                                              Set.EqOn.{u_1, 0} g
+                                                  (fun z =>
+                                                    if hp : Membership.mem.{u_1, u_1} U (↑z).1 then
+                                                      HAdd.hAdd.{0, 0, 0} (f₁ (Subtype.mk.{u_1 + 1} (↑z).1 hp))
+                                                        (HSub.hSub.{0, 0, 0} 1 ↑(↑z).2)
+                                                    else 0)
+                                                  NT →
+                                                ∀ (a b : ℝ),
+                                                  (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                                                      Eq.{1} (g p) a →
+                                                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0,
+                                                              u_1}
+                                                            (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                                              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                              (modelWithCornersEuclideanHalfSpace 1))
+                                                            g p) →
+                                                    (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U)),
+                                                        Eq.{1} (g p) b →
+                                                          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0,
+                                                                u_1}
+                                                              (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                                                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                                (modelWithCornersEuclideanHalfSpace 1))
+                                                              g p) →
+                                                      (∀ (p : P),
+                                                          Eq.{1} (f₀ p) a →
+                                                            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0,
+                                                                  0, u_1}
+                                                                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀
+                                                                p) →
+                                                        (∀ (p : P),
+                                                            Eq.{1} (f₀ p) b →
+                                                              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0,
+                                                                    0, u_1}
+                                                                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                                                                  f₀ p) →
+                                                          (∀ (p : ↥U),
+                                                              Eq.{1} (f₁ p) a →
+                                                                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0,
+                                                                      0, u_1}
+                                                                    (modelWithCornersSelf.{0, 0} ℝ
+                                                                      Poincare4D.Euclidean4)
+                                                                    f₁ p) →
+                                                            (∀ (p : ↥U),
+                                                                Eq.{1} (f₁ p) b →
+                                                                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0,
+                                                                        0, u_1}
+                                                                      (modelWithCornersSelf.{0, 0} ℝ
+                                                                        Poincare4D.Euclidean4)
+                                                                      f₁ p) →
+                                                              Nonempty.{u_1 + 1}
+                                                                (Poincare4D.ProperJointHandles.JointFamily.{u_1} U g f₀
+                                                                  f₁ a b N)
+@Poincare4D.AllStrataCommonCut.oldMaps_separated : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N) (c : ℝ),
+  Pairwise.{0} fun i j =>
+    Disjoint.{0} (Set.range.{0, 1} (Poincare4D.AllStrataCommonCut.oldMap F c i))
+      (Set.range.{0, 1} (Poincare4D.AllStrataCommonCut.oldMap F c j))
+@Poincare4D.AllStrataCommonCut.CutFamily.regular_off_cells : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Poincare4D.AllStrataCommonCut.IsolatedBand F c ε →
+    (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        Membership.mem.{0, 0} (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c ε) (HAdd.hAdd.{0, 0, 0} c ε)) (g z) →
+          z ∉ Set.range.{0, 1} T.allCellMap →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                  (modelWithCornersEuclideanHalfSpace 1))
+                g z) ∧
+      (∀ (x : P),
+          Membership.mem.{0, 0} (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c ε) (HAdd.hAdd.{0, 0, 0} c ε)) (f₀ x) →
+            (Poincare4D.ProperCobordism.bottom.{0} ↑U) x ∉ Set.range.{0, 1} T.allCellMap →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) ∧
+        ∀ (x : ↥U),
+          Membership.mem.{0, 0} (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c ε) (HAdd.hAdd.{0, 0, 0} c ε)) (f₁ x) →
+            (Poincare4D.ProperCobordism.top.{0} ↑U) x ∉ Set.range.{0, 1} T.allCellMap →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x
+AXIOMS	Poincare4D.ActualProductConsumer.exists_actual_W_package	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.CappedBoundary.cappedChartedSpace	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.CappedBoundary.isManifold_capped	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.CappedBoundary.boundary_eq_ends	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.CappedBoundary.four_dimensional_model_finrank	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.NativeRegularSlabProduct.native_slab_product_of_complete_family	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.OrderedInteriorSlabs.exists_actual_joint_handles_and_ordered_slab_attachments	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.ProperJointHandles.exists_joint_family	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.AllStrataCommonCut.oldMaps_separated	#[propext, Classical.choice, Quot.sound]
+AXIOMS	Poincare4D.AllStrataCommonCut.CutFamily.regular_off_cells	#[propext, Classical.choice, Quot.sound]

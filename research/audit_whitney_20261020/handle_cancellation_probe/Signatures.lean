@@ -1,0 +1,47 @@
+import DifferentialGeometry.Topology.Cobordism.HCobordism
+import Poincare4D.Freedman.Proper.ActualBareProductConsumer
+import WholeUpperComparisonContract
+set_option pp.universes true
+set_option pp.explicit true
+set_option maxRecDepth 2048
+#check @DifferentialGeometry.Topology.exists_whitney_isotopy
+#print axioms DifferentialGeometry.Topology.exists_whitney_isotopy
+#check @DifferentialGeometry.Topology.dimH_whitney_bad_params_lt
+#print axioms DifferentialGeometry.Topology.dimH_whitney_bad_params_lt
+#check @DifferentialGeometry.Topology.GradientLikeStrip.WhitneyDisc
+#print axioms DifferentialGeometry.Topology.GradientLikeStrip.WhitneyDisc
+#check @DifferentialGeometry.Topology.GradientLikeStrip.exists_whitney_embedding
+#print axioms DifferentialGeometry.Topology.GradientLikeStrip.exists_whitney_embedding
+#check @DifferentialGeometry.Topology.BlockConfig.exists_whitneyDisc
+#print axioms DifferentialGeometry.Topology.BlockConfig.exists_whitneyDisc
+#check @DifferentialGeometry.Topology.BlockConfig.exists_whitneyChart
+#print axioms DifferentialGeometry.Topology.BlockConfig.exists_whitneyChart
+#check @DifferentialGeometry.Topology.BlockConfig.whitney_removes_pair
+#print axioms DifferentialGeometry.Topology.BlockConfig.whitney_removes_pair
+#check @DifferentialGeometry.Topology.BlockConfig.whitney_pair_removal
+#print axioms DifferentialGeometry.Topology.BlockConfig.whitney_pair_removal
+#check @DifferentialGeometry.Topology.BlockConfig.exists_unit_count
+#print axioms DifferentialGeometry.Topology.BlockConfig.exists_unit_count
+#check @DifferentialGeometry.Topology.BlockConfig.exists_single_zero
+#print axioms DifferentialGeometry.Topology.BlockConfig.exists_single_zero
+#check @DifferentialGeometry.Topology.BlockConfig.exists_isolated
+#print axioms DifferentialGeometry.Topology.BlockConfig.exists_isolated
+#check @DifferentialGeometry.Topology.isCancellingPair
+#print axioms DifferentialGeometry.Topology.isCancellingPair
+#check @DifferentialGeometry.Topology.exists_cancel_pair
+#print axioms DifferentialGeometry.Topology.exists_cancel_pair
+#check @DifferentialGeometry.Topology.middle_target
+#print axioms DifferentialGeometry.Topology.middle_target
+#check @DifferentialGeometry.Topology.product_of_middle_indices
+#print axioms DifferentialGeometry.Topology.product_of_middle_indices
+#check @DifferentialGeometry.Topology.hcobordism_strip
+#print axioms DifferentialGeometry.Topology.hcobordism_strip
+#check @Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#print axioms Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#check @Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison
+#print axioms Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison
+#check @Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper
+#print axioms Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper
+
+#print DifferentialGeometry.Topology.isCancellingPair
+#print DifferentialGeometry.Topology.GradientLikeStrip.WhitneyDisc

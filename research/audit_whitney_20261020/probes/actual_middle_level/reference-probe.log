@@ -1,0 +1,48 @@
+@DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace.{u_1,
+    u_2} : {m : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace.{u_1} H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace.{u_2} M] →
+          [inst_2 : ChartedSpace.{u_1, u_2} H M] →
+            (I :
+                ModelWithCorners.{0, 0, u_1} ℝ
+                  (DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)) H) →
+              [ModelWithCorners.Boundaryless.{0, 0, u_1} I] →
+                [IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] →
+                  {f : M → ℝ} →
+                    {a : ℝ} →
+                      ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+                        (∀ (x : M), Eq.{1} (f x) a → Ne.{1} (mfderiv% f x) 0) →
+                          ChartedSpace.{0, u_2} (DifferentialGeometry.Topology.Morse.MorseModel m)
+                            (Subtype.{u_2 + 1} fun y => Eq.{1} (f y) a)
+'DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@DifferentialGeometry.Manifold.RegularLevel.levelIsManifold.{u_1,
+    u_2} : ∀ {m : ℕ} {H : Type u_1} [inst : TopologicalSpace.{u_1} H] {M : Type u_2} [inst_1 : TopologicalSpace.{u_2} M]
+  [inst_2 : ChartedSpace.{u_1, u_2} H M]
+  (I : ModelWithCorners.{0, 0, u_1} ℝ (DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)) H)
+  [inst_3 : ModelWithCorners.Boundaryless.{0, 0, u_1} I] [inst_4 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M]
+  {f : M → ℝ} {a : ℝ} (hf : ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f)
+  (hr : ∀ (x : M), Eq.{1} (f x) a → Ne.{1} (mfderiv% f x) 0),
+  have x := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace.{u_1, u_2} I hf hr;
+  IsManifold.{0, 0, 0, u_2} (modelWithCornersSelf.{0, 0} ℝ (DifferentialGeometry.Topology.Morse.MorseModel m))
+    (↑Top.top.{0}) (Subtype.{u_2 + 1} fun y => Eq.{1} (f y) a)
+'DifferentialGeometry.Manifold.RegularLevel.levelIsManifold' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@DifferentialGeometry.Manifold.RegularLevel.isSmoothEmbedding_level_inclusion.{u_1,
+    u_2} : ∀ {m : ℕ} {H : Type u_1} [inst : TopologicalSpace.{u_1} H] {M : Type u_2} [inst_1 : TopologicalSpace.{u_2} M]
+  [inst_2 : ChartedSpace.{u_1, u_2} H M]
+  (I : ModelWithCorners.{0, 0, u_1} ℝ (DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)) H)
+  [inst_3 : ModelWithCorners.Boundaryless.{0, 0, u_1} I] [inst_4 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M]
+  {f : M → ℝ} {a : ℝ} (hf : ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f)
+  (hr : ∀ (x : M), Eq.{1} (f x) a → Ne.{1} (mfderiv% f x) 0),
+  have x := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace.{u_1, u_2} I hf hr;
+  Manifold.IsSmoothEmbedding.{0, 0, 0, 0, u_1, u_2, u_2}
+    (modelWithCornersSelf.{0, 0} ℝ (DifferentialGeometry.Topology.Morse.MorseModel m)) I (↑Top.top.{0})
+    Subtype.val.{u_2 + 1}
+'DifferentialGeometry.Manifold.RegularLevel.isSmoothEmbedding_level_inclusion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

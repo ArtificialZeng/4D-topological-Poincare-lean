@@ -1,0 +1,298 @@
+@Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1,
+    u_2} : {X : Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} X] →
+      [inst_1 : TopologicalSpace.{u_2} M] → Set.{u_2} M → ContinuousMap.{u_1, u_2} X M → Type (max u_1 u_2)
+'Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.exists_move.{u_1,
+    u_2} : ∀ {X : Type u_1} {M : Type u_2} [inst : TopologicalSpace.{u_1} X] [T2Space.{u_1} X]
+  [inst_2 : TopologicalSpace.{u_2} M] {S : Set.{u_2} M} {f : ContinuousMap.{u_1, u_2} X M}
+  (d : Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} S f),
+  ∃ (C : Set.{u_1} X),
+    IsCompact.{u_1} C ∧
+      C ⊆ Set.range.{u_1, 1} (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} d) ∧
+        ∃ (G : ContinuousMap.{u_1, u_2} (Prod.{0, u_1} ℝ X) M),
+          (∀ (t : ℝ) (x : X), LE.le.{0} t 0 → Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (f x)) ∧
+            (∀ (t : ℝ), ∀ x ∉ C, Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (f x)) ∧
+              (∀ (t : ℝ) (x : X), LE.le.{0} 1 t → Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (G (Prod.mk.{0, u_1} 1 x))) ∧
+                ∀ (x : X),
+                  Membership.mem.{u_2, u_2} S (G (Prod.mk.{0, u_1} 1 x)) ↔
+                    x ∉
+                        Set.range.{u_1, 1}
+                          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} d) ∧
+                      Membership.mem.{u_2, u_2} S (f x)
+'Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.exists_move' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_finite_moves.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {M : Type u_2} {ι : Type u_3} [inst : TopologicalSpace.{u_1} X] [T2Space.{u_1} X]
+  [inst_2 : TopologicalSpace.{u_2} M] [Finite.{u_3 + 1} ι] (S : Set.{u_2} M) (f : ContinuousMap.{u_1, u_2} X M)
+  (d : ι → Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} S f),
+  (Pairwise.{u_3} fun (i k : ι) =>
+      Disjoint.{u_1}
+        (Set.range.{u_1, 1} (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d i)))
+        (Set.range.{u_1, 1}
+          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d k)))) →
+    ∃ (C : Set.{u_1} X),
+      IsCompact.{u_1} C ∧
+        C ⊆
+            ⋃ (i : ι),
+              Set.range.{u_1, 1}
+                (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d i)) ∧
+          ∃ (G : ContinuousMap.{u_1, u_2} (Prod.{0, u_1} ℝ X) M),
+            (∀ (t : ℝ) (x : X), LE.le.{0} t 0 → Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (f x)) ∧
+              (∀ (t : ℝ), ∀ x ∉ C, Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (f x)) ∧
+                (∀ (t : ℝ) (x : X),
+                    LE.le.{0} 1 t → Eq.{u_2 + 1} (G (Prod.mk.{0, u_1} t x)) (G (Prod.mk.{0, u_1} 1 x))) ∧
+                  ∀ (x : X),
+                    Membership.mem.{u_2, u_2} S (G (Prod.mk.{0, u_1} 1 x)) ↔
+                      (∀ (i : ι),
+                          x ∉
+                            Set.range.{u_1, 1}
+                              (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2}
+                                (d i))) ∧
+                        Membership.mem.{u_2, u_2} S (f x)
+'Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_finite_moves' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_single_intersection.{u_1, u_2,
+    u_3} : ∀ {X : Type u_1} {M : Type u_2} {ι : Type u_3} [inst : TopologicalSpace.{u_1} X] [T2Space.{u_1} X]
+  [inst_2 : TopologicalSpace.{u_2} M] [Finite.{u_3 + 1} ι] (S : Set.{u_2} M) (f : ContinuousMap.{u_1, u_2} X M)
+  (d : ι → Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} S f),
+  (Pairwise.{u_3} fun (i k : ι) =>
+      Disjoint.{u_1}
+        (Set.range.{u_1, 1} (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d i)))
+        (Set.range.{u_1, 1}
+          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d k)))) →
+    ∀ (p : X),
+      (∀ (x : X),
+          (∀ (i : ι),
+                x ∉
+                  Set.range.{u_1, 1}
+                    (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d i))) ∧
+              Membership.mem.{u_2, u_2} S (f x) ↔
+            Eq.{u_1 + 1} x p) →
+        ∀ (A : Set.{u_1} X),
+          (∀ (x : X),
+              Membership.mem.{u_1, u_1} A x →
+                ∀ (i : ι),
+                  x ∉
+                    Set.range.{u_1, 1}
+                      (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} (d i))) →
+            ∃ (g : ContinuousMap.{u_1, u_2} X M),
+              Nonempty.{max (u_1 + 1) (u_2 + 1)} (ContinuousMap.HomotopyRel.{u_1, u_2} f g A) ∧
+                (∀ (x : X), Membership.mem.{u_2, u_2} S (g x) ↔ Eq.{u_1 + 1} x p) ∧
+                  ∀ (x : X), Membership.mem.{u_1, u_1} A x → Eq.{u_2 + 1} (g x) (f x)
+'Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_single_intersection' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.GeometricDualMeridian.loop_nullhomotopic.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] (S : Set.{u_1} M)
+  (f : ContinuousMap.{0, u_1} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+  (p : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere)
+  (h : ∀ (x : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere), Membership.mem.{u_1, u_1} S (f x) ↔ Eq.{1} x p)
+  (x : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Puncture p)) (γ : Path.{0} x x),
+  Path.Homotopic.{u_1}
+    (Path.map.{0, u_1} γ
+      (ContinuousMap.continuous.{0, u_1}
+        (Poincare4D.CoreReembedding.GeometricDualMeridian.complementMap.{u_1} S f p h)))
+    (Path.refl.{u_1} ((Poincare4D.CoreReembedding.GeometricDualMeridian.complementMap.{u_1} S f p h) x))
+'Poincare4D.CoreReembedding.GeometricDualMeridian.loop_nullhomotopic' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian_class_eq_one.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] {r : ℝ} (hr : LT.lt.{0} 0 r)
+  (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M)
+  (hc :
+    ∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)),
+      Membership.mem.{0, 0}
+        (PartialEquiv.source.{0, u_1}
+          (PartialHomeomorph.toPartialEquiv.{0, u_1} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)))
+        (Prod.mk.{0, 0} 0 ↑w))
+  (S : Set.{u_1} M) (f : ContinuousMap.{0, u_1} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+  (σ :
+    ContinuousMap.{0, 0} ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)
+      ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere)
+  (hσ : Function.Injective.{1, 1} ⇑σ)
+  (h :
+    ∀ (x : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+      Membership.mem.{u_1, u_1} S (f x) ↔ Eq.{1} x (σ (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter hr)))
+  (hpatch :
+    ∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)),
+      Eq.{u_1 + 1} (f (σ w)) (↑c (Prod.mk.{0, 0} 0 ↑w))),
+  Eq.{u_1 + 1}
+    ((FundamentalGroup.map.{0, u_1}
+        (Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian.{u_1} hr c hc S f σ hσ h hpatch) 0)
+      (FundamentalGroup.fromPath.{0} ⟦Poincare4D.TwoKinkFundamentalGroup.standardCircleLoop⟧))
+    1
+'Poincare4D.CoreReembedding.GeometricDualMeridian.chartMeridian_class_eq_one' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian_last_kills.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] {r : ℝ} (hr : LT.lt.{0} 0 r) (S : Set.{u_1} M)
+  (F : ContinuousMap.{0, u_1} (Prod.{0, 0} ↑unitInterval ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)) M)
+  (havoid :
+    ∀ (t : ↑unitInterval) (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)),
+      Ne.{1} (↑w) 0 → F (Prod.mk.{0, 0} t w) ∉ S)
+  (f : ContinuousMap.{0, u_1} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+  (σ :
+    ContinuousMap.{0, 0} ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)
+      ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+  Function.Injective.{1, 1} ⇑σ →
+    (∀ (x : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+        Membership.mem.{u_1, u_1} S (f x) ↔
+          Eq.{1} x (σ (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter hr))) →
+      (∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk r)),
+          Eq.{u_1 + 1} (F (Prod.mk.{0, 0} 0 w)) (f (σ w))) →
+        ∀ (g : FundamentalGroup.{0} DifferentialGeometry.Topology.loopCircle 0),
+          Eq.{u_1 + 1}
+            ((FundamentalGroup.map.{0, u_1}
+                (Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian.{u_1} hr S F havoid 1) 0)
+              g)
+            1
+'Poincare4D.CoreReembedding.GeometricDualMeridian.tubeMeridian_last_kills' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+structure Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} {X : Type u_1} {M : Type u_2}
+  [TopologicalSpace.{u_1} X] [TopologicalSpace.{u_2} M] (S : Set.{u_2} M) (f : ContinuousMap.{u_1, u_2} X M) :
+  Type (max u_1 u_2)
+number of parameters: 6
+fields:
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} : ℝ
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.positive.{u_1,
+    u_2} : LT.lt.{0} 0 (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self)
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1,
+    u_2} : Set.{0}
+      ↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base
+          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self))
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.open_U.{u_1,
+    u_2} : IsOpen.{0} (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self)
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.contains_boundary.{u_1,
+    u_2} : Poincare4D.CoreReembedding.BoundaryWhitneyMove.boundaryRegion
+        (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self) ⊆
+      Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.disk.{u_1,
+    u_2} : ContinuousMap.{0, u_2}
+      (↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base
+          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self)))
+      M
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.collar.{u_1,
+    u_2} : ContinuousMap.{0, u_2}
+      (Prod.{0, 0} ↑(Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self)
+        ↑(Metric.ball.{0} 0
+            (HMul.hMul.{0, 0, 0} 2
+              (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self))))
+      M
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.zero.{u_1,
+    u_2} : ∀ (p : ↑(Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self)),
+      Eq.{u_2 + 1}
+        ((Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.collar.{u_1, u_2} self)
+          (Prod.mk.{0, 0} p (Subtype.mk.{1} 0 ⋯)))
+        ((Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.disk.{u_1, u_2} self) ↑p)
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.stationary.{u_1,
+    u_2} : ∀ (p : ↑(Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self))
+      (z :
+        ↑(Metric.ball.{0} 0
+            (HMul.hMul.{0, 0, 0} 2
+              (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self)))),
+      Membership.mem.{u_2, u_2} S
+          ((Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.collar.{u_1, u_2} self)
+            (Prod.mk.{0, 0} p z)) ↔
+        Membership.mem.{0, 0}
+            (Poincare4D.CoreReembedding.BoundaryWhitneyMove.fixedArc
+              (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self))
+            ↑p ∧
+          Eq.{1} (↑z).re 0
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.interior.{u_1,
+    u_2} : ∀ p ∉ Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.U.{u_1, u_2} self,
+      (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.disk.{u_1, u_2} self) p ∉ S
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1,
+    u_2} : ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch
+          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self)) →
+      X
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.open_patch.{u_1,
+    u_2} : Topology.IsOpenEmbedding.{0, u_1}
+      (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} self)
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.moving.{u_1,
+    u_2} : ∀
+      (y :
+        ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch
+            (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.η.{u_1, u_2} self))),
+      Eq.{u_2 + 1} (f (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{u_1, u_2} self y))
+        ((Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.collar.{u_1, u_2} self)
+          (Prod.mk.{0, 0}
+            (Subtype.mk.{1} (Poincare4D.CoreReembedding.BoundaryWhitneyMove.basePoint ⋯ (Subtype.mk.{1} ↑y ⋯)) ⋯)
+            (Poincare4D.CoreReembedding.BoundaryWhitneyMove.normalPoint ⋯ (Subtype.mk.{1} ↑y ⋯))))
+constructor:
+  Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.mk.{u_1, u_2} {X : Type u_1} {M : Type u_2}
+    [TopologicalSpace.{u_1} X] [TopologicalSpace.{u_2} M] {S : Set.{u_2} M} {f : ContinuousMap.{u_1, u_2} X M} (η : ℝ)
+    (positive : LT.lt.{0} 0 η) (U : Set.{0} ↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base η))
+    (open_U : IsOpen.{0} U) (contains_boundary : Poincare4D.CoreReembedding.BoundaryWhitneyMove.boundaryRegion η ⊆ U)
+    (disk : ContinuousMap.{0, u_2} (↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base η)) M)
+    (collar : ContinuousMap.{0, u_2} (Prod.{0, 0} ↑U ↑(Metric.ball.{0} 0 (HMul.hMul.{0, 0, 0} 2 η))) M)
+    (zero : ∀ (p : ↑U), Eq.{u_2 + 1} (collar (Prod.mk.{0, 0} p (Subtype.mk.{1} 0 ⋯))) (disk ↑p))
+    (stationary :
+      ∀ (p : ↑U) (z : ↑(Metric.ball.{0} 0 (HMul.hMul.{0, 0, 0} 2 η))),
+        Membership.mem.{u_2, u_2} S (collar (Prod.mk.{0, 0} p z)) ↔
+          Membership.mem.{0, 0} (Poincare4D.CoreReembedding.BoundaryWhitneyMove.fixedArc η) ↑p ∧ Eq.{1} (↑z).re 0)
+    (interior : ∀ p ∉ U, disk p ∉ S) (patch : ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch η) → X)
+    (open_patch : Topology.IsOpenEmbedding.{0, u_1} patch)
+    (moving :
+      ∀ (y : ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch η)),
+        Eq.{u_2 + 1} (f (patch y))
+          (collar
+            (Prod.mk.{0, 0}
+              (Subtype.mk.{1} (Poincare4D.CoreReembedding.BoundaryWhitneyMove.basePoint positive (Subtype.mk.{1} ↑y ⋯))
+                ⋯)
+              (Poincare4D.CoreReembedding.BoundaryWhitneyMove.normalPoint positive (Subtype.mk.{1} ↑y ⋯))))) :
+    Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} S f
+@Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.mk.{u_1,
+    u_2} : {X : Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} X] →
+      [inst_1 : TopologicalSpace.{u_2} M] →
+        {S : Set.{u_2} M} →
+          {f : ContinuousMap.{u_1, u_2} X M} →
+            (η : ℝ) →
+              (positive : LT.lt.{0} 0 η) →
+                (U : Set.{0} ↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base η)) →
+                  IsOpen.{0} U →
+                    (contains_boundary : Poincare4D.CoreReembedding.BoundaryWhitneyMove.boundaryRegion η ⊆ U) →
+                      (disk : ContinuousMap.{0, u_2} (↑(Poincare4D.CoreReembedding.BoundaryWhitneyMove.Base η)) M) →
+                        (collar :
+                            ContinuousMap.{0, u_2} (Prod.{0, 0} ↑U ↑(Metric.ball.{0} 0 (HMul.hMul.{0, 0, 0} 2 η))) M) →
+                          (∀ (p : ↑U),
+                              Eq.{u_2 + 1}
+                                (collar
+                                  (Prod.mk.{0, 0} p
+                                    (Subtype.mk.{1} 0
+                                      (Metric.mem_ball_self.{0}
+                                        (mul_pos.{0}
+                                          (Mathlib.Meta.NormNum.isNat_lt_true.{0}
+                                            (Mathlib.Meta.NormNum.isNat_ofNat.{0} ℝ Nat.cast_zero.{0})
+                                            (Mathlib.Meta.NormNum.isNat_ofNat.{0} ℝ (Eq.refl.{1} 2))
+                                            (Eq.refl.{1} Bool.false))
+                                          positive)))))
+                                (disk ↑p)) →
+                            (∀ (p : ↑U) (z : ↑(Metric.ball.{0} 0 (HMul.hMul.{0, 0, 0} 2 η))),
+                                Membership.mem.{u_2, u_2} S (collar (Prod.mk.{0, 0} p z)) ↔
+                                  Membership.mem.{0, 0} (Poincare4D.CoreReembedding.BoundaryWhitneyMove.fixedArc η) ↑p ∧
+                                    Eq.{1} (↑z).re 0) →
+                              (∀ p ∉ U, disk p ∉ S) →
+                                (patch : ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch η) → X) →
+                                  Topology.IsOpenEmbedding.{0, u_1} patch →
+                                    (∀ (y : ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch η)),
+                                        Eq.{u_2 + 1} (f (patch y))
+                                          (collar
+                                            (Prod.mk.{0, 0}
+                                              (Subtype.mk.{1}
+                                                (Poincare4D.CoreReembedding.BoundaryWhitneyMove.basePoint positive
+                                                  (Subtype.mk.{1} (↑y) (Subtype.property.{1} y).right))
+                                                (contains_boundary
+                                                  (Poincare4D.CoreReembedding.BoundaryWhitneyMove.patch_base_mem
+                                                    positive y)))
+                                              (Poincare4D.CoreReembedding.BoundaryWhitneyMove.normalPoint positive
+                                                (Subtype.mk.{1} (↑y) (Subtype.property.{1} y).right))))) →
+                                      Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{u_1, u_2} S f

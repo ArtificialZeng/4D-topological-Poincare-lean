@@ -1,0 +1,14 @@
+import RelativeWhitneyImmersion
+import RelativeWhitneyFilling
+import SimultaneousWhitneyPosition
+set_option pp.universes true
+set_option pp.explicit false
+set_option pp.fullNames true
+set_option format.width 180
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.maxSteps 10000000
+#check @Poincare4D.CoreReembedding.RelativeWhitneyImmersion.exists_relative_immersion
+#print axioms Poincare4D.CoreReembedding.RelativeWhitneyImmersion.exists_relative_immersion
+#check @Poincare4D.CoreReembedding.SimultaneousWhitneyPosition.exists_relative_simultaneous_filling
+#print axioms Poincare4D.CoreReembedding.SimultaneousWhitneyPosition.exists_relative_simultaneous_filling

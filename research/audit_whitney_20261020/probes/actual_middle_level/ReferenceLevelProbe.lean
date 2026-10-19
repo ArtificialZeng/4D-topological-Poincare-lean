@@ -1,0 +1,9 @@
+import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+set_option pp.universes true
+set_option pp.fullNames true
+#check @DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace
+#print axioms DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace
+#check @DifferentialGeometry.Manifold.RegularLevel.levelIsManifold
+#print axioms DifferentialGeometry.Manifold.RegularLevel.levelIsManifold
+#check @DifferentialGeometry.Manifold.RegularLevel.isSmoothEmbedding_level_inclusion
+#print axioms DifferentialGeometry.Manifold.RegularLevel.isSmoothEmbedding_level_inclusion

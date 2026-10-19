@@ -1,0 +1,175 @@
+@Poincare4D.ComplementMeridians.WeakWhitneyComplement.complement_bijective_of_cleared_whitney_disks.{u_1, u_2, u_3,
+    u_4} : ∀ {M : Type u_1} [inst : TopologicalSpace.{u_1} M] {ι : Type u_2} [Finite.{u_2 + 1} ι] [T2Space.{u_1} M]
+  [ConnectedSpace.{u_1} M] [LocallyPathConnectedSpace.{u_1} M] {E : Type u_3} [inst_5 : NormedAddCommGroup.{u_3} E]
+  [inst_6 : NormedSpace.{0, u_3} ℝ E] {N : Type u_4} [inst_7 : TopologicalSpace.{u_4} N] [ChartedSpace.{u_3, u_4} E N]
+  [ConnectedSpace.{u_4} N],
+  LT.lt.{u_3 + 1} 1 (Module.rank.{0, u_3} ℝ E) →
+    ∀ (f : ContinuousMap.{u_4, u_1} N M) {D : Set.{u_4} N},
+      Set.Finite.{u_4} D →
+        IsClosed.{u_1} (Set.range.{u_1, u_4 + 1} ⇑f) →
+          (∀ x ∉ D,
+              ∃ (r : ℝ) (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M),
+                LT.lt.{0} 0 r ∧
+                  Metric.ball.{0} 0 r ⊆
+                      PartialEquiv.source.{0, u_1}
+                        (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                          (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)) ∧
+                    (∀ (p : Prod.{0, 0} ℂ ℂ),
+                        Membership.mem.{0, 0} (Metric.ball.{0} 0 r) p →
+                          (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_4 + 1} ⇑f) (↑c p) ↔ Eq.{1} p.2 0)) ∧
+                      Membership.mem.{u_1, u_1} (Set.image.{0, u_1} (↑c) (Metric.ball.{0} 0 r)) (f x)) →
+            (∀ (x : M),
+                Membership.mem.{u_1, u_1} (Set.range.{u_1, u_4 + 1} ⇑f) x →
+                  ∃ (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M) (crossing : Bool),
+                    Membership.mem.{0, 0}
+                        (PartialEquiv.source.{0, u_1}
+                          (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                            (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)))
+                        0 ∧
+                      Eq.{u_1 + 1} (↑c 0) x ∧
+                        ∀ (p : Prod.{0, 0} ℂ ℂ),
+                          Membership.mem.{0, 0}
+                              (PartialEquiv.source.{0, u_1}
+                                (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                                  (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)))
+                              p →
+                            (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_4 + 1} ⇑f) (↑c p) ↔
+                              Membership.mem.{0, 0} (Poincare4D.ComplementMeridians.NormalChartBasis.sheets crossing)
+                                p)) →
+              ∀ q ∉ D,
+                ∀ {r : ℝ},
+                  LT.lt.{0} 0 r →
+                    ∀ (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M),
+                      Metric.ball.{0} 0 r ⊆
+                          PartialEquiv.source.{0, u_1}
+                            (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                              (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)) →
+                        (∀ (p : Prod.{0, 0} ℂ ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 r) p →
+                              (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_4 + 1} ⇑f) (↑c p) ↔ Eq.{1} p.2 0)) →
+                          Eq.{u_1 + 1} (f q) (↑c 0) →
+                            ∀ (a : ↑(Poincare4D.CoreReembedding.NormalCrossingMeridians.Radius r))
+                              (dual :
+                                ContinuousMap.{0, u_1} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+                              (σ :
+                                ContinuousMap.{0, 0} ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)
+                                  ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                              Function.Injective.{1, 1} ⇑σ →
+                                ∀
+                                  (d :
+                                    ι →
+                                      Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.{0, u_1}
+                                        (Set.range.{u_1, u_4 + 1} ⇑f) dual),
+                                  (Pairwise.{u_2} fun (i k : ι) =>
+                                      Disjoint.{0}
+                                        (Set.range.{0, 1}
+                                          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{0,
+                                              u_1}
+                                            (d i)))
+                                        (Set.range.{0, 1}
+                                          (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{0,
+                                              u_1}
+                                            (d k)))) →
+                                    (∀ (z : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                                        (∀ (i : ι),
+                                              z ∉
+                                                Set.range.{0, 1}
+                                                  (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{0,
+                                                      u_1}
+                                                    (d i))) ∧
+                                            Membership.mem.{u_1, u_1} (Set.range.{u_1, u_4 + 1} ⇑f) (dual z) ↔
+                                          Eq.{1} z
+                                            (σ
+                                              (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter
+                                                (Subtype.property.{1} a).left))) →
+                                      (∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)) (i : ι),
+                                          σ w ∉
+                                            Set.range.{0, 1}
+                                              (Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData.patch.{0,
+                                                  u_1}
+                                                (d i))) →
+                                        (∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)),
+                                            Eq.{u_1 + 1} (dual (σ w)) (↑c (Prod.mk.{0, 0} 0 ↑w))) →
+                                          ∀ (x : ↑(Compl.compl.{u_1} (Set.range.{u_1, u_4 + 1} ⇑f))),
+                                            Function.Bijective.{u_1 + 1, u_1 + 1}
+                                              ⇑(FundamentalGroup.map.{u_1, u_1}
+                                                  (DifferentialGeometry.Topology.VanKampen.subsetToAmbient.{u_1}
+                                                    (Compl.compl.{u_1} (Set.range.{u_1, u_4 + 1} ⇑f)))
+                                                  x)
+'Poincare4D.ComplementMeridians.WeakWhitneyComplement.complement_bijective_of_cleared_whitney_disks' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_geometric_dual.{u_1, u_2,
+    u_3} : ∀ {M : Type u_1} [inst : TopologicalSpace.{u_1} M] [T2Space.{u_1} M] [ConnectedSpace.{u_1} M]
+  [LocallyPathConnectedSpace.{u_1} M] {E : Type u_2} [inst_4 : NormedAddCommGroup.{u_2} E]
+  [inst_5 : NormedSpace.{0, u_2} ℝ E] {N : Type u_3} [inst_6 : TopologicalSpace.{u_3} N] [ChartedSpace.{u_2, u_3} E N]
+  [ConnectedSpace.{u_3} N],
+  LT.lt.{u_2 + 1} 1 (Module.rank.{0, u_2} ℝ E) →
+    ∀ (f : ContinuousMap.{u_3, u_1} N M) {D : Set.{u_3} N},
+      Set.Finite.{u_3} D →
+        IsClosed.{u_1} (Set.range.{u_1, u_3 + 1} ⇑f) →
+          (∀ x ∉ D,
+              ∃ (r : ℝ) (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M),
+                LT.lt.{0} 0 r ∧
+                  Metric.ball.{0} 0 r ⊆
+                      PartialEquiv.source.{0, u_1}
+                        (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                          (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)) ∧
+                    (∀ (p : Prod.{0, 0} ℂ ℂ),
+                        Membership.mem.{0, 0} (Metric.ball.{0} 0 r) p →
+                          (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_3 + 1} ⇑f) (↑c p) ↔ Eq.{1} p.2 0)) ∧
+                      Membership.mem.{u_1, u_1} (Set.image.{0, u_1} (↑c) (Metric.ball.{0} 0 r)) (f x)) →
+            (∀ (x : M),
+                Membership.mem.{u_1, u_1} (Set.range.{u_1, u_3 + 1} ⇑f) x →
+                  ∃ (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M) (crossing : Bool),
+                    Membership.mem.{0, 0}
+                        (PartialEquiv.source.{0, u_1}
+                          (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                            (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)))
+                        0 ∧
+                      Eq.{u_1 + 1} (↑c 0) x ∧
+                        ∀ (p : Prod.{0, 0} ℂ ℂ),
+                          Membership.mem.{0, 0}
+                              (PartialEquiv.source.{0, u_1}
+                                (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                                  (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)))
+                              p →
+                            (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_3 + 1} ⇑f) (↑c p) ↔
+                              Membership.mem.{0, 0} (Poincare4D.ComplementMeridians.NormalChartBasis.sheets crossing)
+                                p)) →
+              ∀ q ∉ D,
+                ∀ {r : ℝ},
+                  LT.lt.{0} 0 r →
+                    ∀ (c : OpenPartialHomeomorph.{0, u_1} (Prod.{0, 0} ℂ ℂ) M),
+                      Metric.ball.{0} 0 r ⊆
+                          PartialEquiv.source.{0, u_1}
+                            (PartialHomeomorph.toPartialEquiv.{0, u_1}
+                              (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} c)) →
+                        (∀ (p : Prod.{0, 0} ℂ ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 r) p →
+                              (Membership.mem.{u_1, u_1} (Set.range.{u_1, u_3 + 1} ⇑f) (↑c p) ↔ Eq.{1} p.2 0)) →
+                          Eq.{u_1 + 1} (f q) (↑c 0) →
+                            ∀ (a : ↑(Poincare4D.CoreReembedding.NormalCrossingMeridians.Radius r))
+                              (dual :
+                                ContinuousMap.{0, u_1} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+                              (σ :
+                                ContinuousMap.{0, 0} ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)
+                                  ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                              Function.Injective.{1, 1} ⇑σ →
+                                (∀ (z : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                                    Membership.mem.{u_1, u_1} (Set.range.{u_1, u_3 + 1} ⇑f) (dual z) ↔
+                                      Eq.{1} z
+                                        (σ
+                                          (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter
+                                            (Subtype.property.{1} a).left))) →
+                                  (∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)),
+                                      Eq.{u_1 + 1} (dual (σ w)) (↑c (Prod.mk.{0, 0} 0 ↑w))) →
+                                    ∀ (x : ↑(Compl.compl.{u_1} (Set.range.{u_1, u_3 + 1} ⇑f))),
+                                      Function.Bijective.{u_1 + 1, u_1 + 1}
+                                        ⇑(FundamentalGroup.map.{u_1, u_1}
+                                            (DifferentialGeometry.Topology.VanKampen.subsetToAmbient.{u_1}
+                                              (Compl.compl.{u_1} (Set.range.{u_1, u_3 + 1} ⇑f)))
+                                            x)
+'Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_geometric_dual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

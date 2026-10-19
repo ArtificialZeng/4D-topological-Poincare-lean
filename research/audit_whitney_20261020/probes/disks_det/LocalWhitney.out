@@ -1,0 +1,129 @@
+@Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_actual_whitney_move : ∀ {s : ℝ},
+  LT.lt.{0} 0 s →
+    ∃ (ρ : ℝ),
+      LT.lt.{0} 0 ρ ∧
+        LE.le.{0} ρ (1 / 4) ∧
+          ∃ (C : Set.{0} Poincare4D.KinkyPlumbing.Ambient),
+            IsCompact.{0} C ∧
+              ∃ (Φ :
+                ℝ →
+                  Diffeomorph.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) Poincare4D.KinkyPlumbing.Ambient
+                    Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0}),
+                (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) =>
+                    (Φ p.1) p.2) ∧
+                  (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) =>
+                      (Diffeomorph.symm.{0, 0, 0, 0, 0, 0, 0} (Φ p.1)) p.2) ∧
+                    (∀ (t : ℝ),
+                        ∀ x ∉ C, Eq.{1} ((Φ t) x) x ∧ Eq.{1} ((Diffeomorph.symm.{0, 0, 0, 0, 0, 0, 0} (Φ t)) x) x) ∧
+                      (∀ (t : ℝ), LE.le.{0} t 0 → ∀ (x : Poincare4D.KinkyPlumbing.Ambient), Eq.{1} ((Φ t) x) x) ∧
+                        (∀ (t : ℝ),
+                            LE.le.{0} 1 t → ∀ (x : Poincare4D.KinkyPlumbing.Ambient), Eq.{1} ((Φ t) x) ((Φ 1) x)) ∧
+                          Disjoint.{0}
+                            (Set.image.{0, 0} (⇑(Φ 1))
+                              (Set.image.{0, 0}
+                                (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+                                (Set.ofPred.{0} fun (z : Poincare4D.KinkyPlumbing.Plane) =>
+                                  LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} z.re 1)) ρ)))
+                            (Set.image.{0, 0} (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+                              (Set.ofPred.{0} fun (z : Poincare4D.KinkyPlumbing.Plane) =>
+                                LT.lt.{0} (abs.{0} (HAdd.hAdd.{0, 0, 0} z.re 1)) ρ))
+'Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_actual_whitney_move' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_whole_connected_whitney_move : ∀ {s : ℝ},
+  LT.lt.{0} 0 s →
+    ∃ (L : Set.{0} Poincare4D.KinkyPlumbing.Plane),
+      IsCompact.{0} L ∧
+        ∃ (G : ℝ → Poincare4D.KinkyPlumbing.Plane → Poincare4D.KinkyPlumbing.Ambient),
+          (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Plane) => G p.1 p.2) ∧
+            (∀ (t : ℝ) (z : Poincare4D.KinkyPlumbing.Plane),
+                Manifold.IsImmersionAt.{0, 0, 0, 0, 0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Plane)
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) (↑Top.top.{0}) (G t) z) ∧
+              (∀ (t : ℝ),
+                  LE.le.{0} t 0 →
+                    ∀ (z : Poincare4D.KinkyPlumbing.Plane),
+                      Eq.{1} (G t z) (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z)) ∧
+                (∀ (t : ℝ),
+                    ∀ z ∉ L,
+                      Eq.{1} (G t z) (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z)) ∧
+                  Topology.IsClosedEmbedding.{0, 0} (G 1)
+'Poincare4D.CoreReembedding.ConnectedWhitneyMove.exists_whole_connected_whitney_move' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isClosedEmbedding_fromUnitDiskActual : ∀ {n : ℕ} {s : ℝ}
+  (sign : Fin n → Bool) (hs0 : LT.lt.{0} 0 s) (hs : LE.le.{0} s (1 / 128)),
+  Topology.IsClosedEmbedding.{0, 0} (Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.fromUnitDiskActual sign hs0 hs)
+'Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isClosedEmbedding_fromUnitDiskActual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualDisk_meets_sheets_iff_frontier : ∀ {n : ℕ} {s : ℝ}
+  (sign : Fin n → Bool) (hs0 : LT.lt.{0} 0 s) (hs : LE.le.{0} s (1 / 128))
+  (z : ↑(Poincare4D.CoreReembedding.FingerWhitneyDisk.lens s)),
+  Membership.mem.{0, 0}
+      (Union.union.{0} (Set.range.{0, 1} (Poincare4D.CoreReembedding.ActualFingerPair.fixed sign))
+        (Set.range.{0, 1}
+          (Poincare4D.CoreReembedding.ActualFingerPair.moving sign
+            (Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.positiveTime hs0 hs))))
+      (Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualDisk sign hs0 hs z) ↔
+    Membership.mem.{0, 0} (frontier.{0} (Poincare4D.CoreReembedding.FingerWhitneyDisk.lens s)) ↑z
+'Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualDisk_meets_sheets_iff_frontier' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isOpenEmbedding_actualNeighborhood : ∀ {n : ℕ}
+  (sign : Fin n → Bool),
+  Topology.IsOpenEmbedding.{0, 0} (Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.actualNeighborhood sign)
+'Poincare4D.CoreReembedding.ActualFingerWhitneyDisk.isOpenEmbedding_actualNeighborhood' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.bijective_ambientFrame : ∀ (s : ℝ) (z : Poincare4D.KinkyPlumbing.Plane),
+  Function.Bijective.{1, 1} ⇑(Poincare4D.CoreWhitneyFraming.ambientFrame s z)
+'Poincare4D.CoreWhitneyFraming.bijective_ambientFrame' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.left_upper_tangent : ∀ (s r : ℝ),
+  Eq.{1} (Poincare4D.CoreWhitneyFraming.leftVector s ↑r)
+    ((fderiv.{0, 0, 0} ℝ (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+        (Poincare4D.CoreReembedding.ConnectedFinger.negativeSource r))
+      1)
+'Poincare4D.CoreWhitneyFraming.left_upper_tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.right_lower_tangent : ∀ (s r : ℝ),
+  Eq.{1}
+    (Poincare4D.CoreWhitneyFraming.rightVector s
+      { re := r, im := HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} s 2) })
+    ((fderiv.{0, 0, 0} ℝ (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+        (Poincare4D.CoreReembedding.ConnectedFinger.positiveSource r))
+      1)
+'Poincare4D.CoreWhitneyFraming.right_lower_tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.right_upper_normal : ∀ (s r : ℝ) (u : Poincare4D.KinkyPlumbing.Plane),
+  Eq.{1}
+    (Poincare4D.CoreWhitneyFraming.dot (Poincare4D.CoreWhitneyFraming.rightVector s ↑r)
+      ((fderiv.{0, 0, 0} ℝ (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+          (Poincare4D.CoreReembedding.ConnectedFinger.negativeSource r))
+        u))
+    0
+'Poincare4D.CoreWhitneyFraming.right_upper_normal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.left_lower_normal : ∀ (s r : ℝ) (u : Poincare4D.KinkyPlumbing.Plane),
+  Eq.{1}
+    (Poincare4D.CoreWhitneyFraming.dot
+      (Poincare4D.CoreWhitneyFraming.leftVector s
+        { re := r, im := HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} s 2) })
+      ((fderiv.{0, 0, 0} ℝ (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2))
+          (Poincare4D.CoreReembedding.ConnectedFinger.positiveSource r))
+        u))
+    0
+'Poincare4D.CoreWhitneyFraming.left_lower_normal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreWhitneyFraming.frame_at_corners : ∀ (s r : ℝ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} s 2) →
+    Eq.{1} (Poincare4D.CoreWhitneyFraming.leftVector s ↑r) (Poincare4D.CoreWhitneyFraming.vector (-2) 0 2 0) ∧
+      Eq.{1} (Poincare4D.CoreWhitneyFraming.rightVector s ↑r) (Poincare4D.CoreWhitneyFraming.vector 2 0 2 0) ∧
+        Eq.{1}
+            (Poincare4D.CoreWhitneyFraming.leftVector s
+              { re := r, im := HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} s 2) })
+            (Poincare4D.CoreWhitneyFraming.vector (-2) 0 2 0) ∧
+          Eq.{1}
+            (Poincare4D.CoreWhitneyFraming.rightVector s
+              { re := r, im := HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} s 2) })
+            (Poincare4D.CoreWhitneyFraming.vector 2 0 2 0)
+'Poincare4D.CoreWhitneyFraming.frame_at_corners' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

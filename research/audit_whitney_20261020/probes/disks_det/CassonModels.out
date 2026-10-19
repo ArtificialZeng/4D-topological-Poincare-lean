@@ -1,0 +1,90 @@
+Poincare4D.CassonFiniteStandardPair.exists_actual_finite_marked_pair : ∀ (sign : Fin 1 → Bool),
+  ∃ (H :
+    Homeomorph.{0, 0} (Poincare4D.FiniteSingleCancellation.Filled sign)
+      Poincare4D.CassonFiniteStandardPair.OriginalCompactHandle),
+    ∀ (p : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+      Eq.{1} (H (Poincare4D.CassonFiniteStandardPair.correctedInclusion sign p))
+        (Prod.mk.{0, 0} (Subtype.mk.{1} (↑p.1) (Metric.sphere_subset_closedBall.{0} (Subtype.property.{1} p.1))) p.2)
+'Poincare4D.CassonFiniteStandardPair.exists_actual_finite_marked_pair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CassonMarkedFamily.Arbitrary.exists_two_level_finite_marked_pair : ∀ {n : ℕ} (parentSign : Fin n → Bool)
+  (count : Fin n → ℕ) (childSign : (i : Fin n) → Fin (count i) → Bool),
+  ∃ (H :
+    Homeomorph.{0, 0} (Poincare4D.CassonMarkedFamily.Arbitrary.CappedChildrenSource parentSign count childSign)
+      (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n)),
+    ∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus n),
+      Eq.{1}
+        (H
+          ((Poincare4D.CassonMarkedFamily.Arbitrary.sourceParentInclusion parentSign count childSign)
+            (Poincare4D.FiniteCorrectedOuterMark.correctedMark parentSign a)))
+        (Prod.mk.{0, 0} (Subtype.mk.{1} (↑a.1) (Metric.sphere_subset_closedBall.{0} (Subtype.property.{1} a.1))) a.2)
+'Poincare4D.CassonMarkedFamily.Arbitrary.exists_two_level_finite_marked_pair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.InfiniteBranchingPlumbingTower.system : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  DifferentialGeometry.SeqSystem.{0} fun (n : ℕ) => ↑(Poincare4D.InfiniteBranchingPlumbingTower.OpenStage T n)
+'Poincare4D.InfiniteBranchingPlumbingTower.system' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.InfiniteBranchingPlumbingTower.compact_subset_wholeInclusion : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  {K : Set.{0} (Poincare4D.InfiniteBranchingPlumbingTower.Limit T)},
+  IsCompact.{0} K → ∃ (n : ℕ), K ⊆ Set.range.{0, 1} ⇑(Poincare4D.InfiniteBranchingPlumbingTower.wholeInclusion T n)
+'Poincare4D.InfiniteBranchingPlumbingTower.compact_subset_wholeInclusion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.InfiniteBranchingPlumbingTower.Interior.isManifold_zero : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.InfiniteBranchingPlumbingTower.Interior.E4) 0
+    ↑(Poincare4D.InfiniteBranchingPlumbingTower.Interior.Space T)
+'Poincare4D.InfiniteBranchingPlumbingTower.Interior.isManifold_zero' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Homeomorph.{0, 0} (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T)
+    ↑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.Complement T)
+'Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreCassonTarget.CandidatePairStandard : Poincare4D.CoreCassonTarget.Tree → Prop
+'Poincare4D.CoreCassonTarget.CandidatePairStandard' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreCassonTarget.CandidateMarkedStandard : Poincare4D.CoreCassonTarget.Tree → Prop
+'Poincare4D.CoreCassonTarget.CandidateMarkedStandard' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard : Prop
+'Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+def Poincare4D.CoreCassonTarget.CandidatePairStandard : Poincare4D.CoreCassonTarget.Tree → Prop :=
+fun (T : Poincare4D.CoreCassonTarget.Tree) =>
+  ∃ (h :
+    Homeomorph.{0, 0} (↑(Poincare4D.CoreCassonTarget.CandidateCassonSpace T))
+      (Poincare4D.CoreCassonTarget.StandardOpenHandle T)),
+    Eq.{1} (Set.image.{0, 0} (⇑h) (Set.range.{0, 1} ⇑(Poincare4D.CoreCassonTarget.attachingMap T)))
+      (Set.range.{0, 1} ⇑(Poincare4D.CoreCassonTarget.standardAttachingMap T))
+def Poincare4D.CoreCassonTarget.CandidateMarkedStandard : Poincare4D.CoreCassonTarget.Tree → Prop :=
+fun (T : Poincare4D.CoreCassonTarget.Tree) =>
+  ∃ (h :
+    Homeomorph.{0, 0} (↑(Poincare4D.CoreCassonTarget.CandidateCassonSpace T))
+      (Poincare4D.CoreCassonTarget.StandardOpenHandle T)),
+    ∀ (a : Poincare4D.CoreCassonTarget.OpenAttachingRegion T),
+      Eq.{1} (h ((Poincare4D.CoreCassonTarget.attachingMap T) a))
+        ((Poincare4D.CoreCassonTarget.standardAttachingMap T) a)
+def Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard : Prop :=
+∀ (T : Poincare4D.CoreCassonTarget.Tree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T → Poincare4D.CoreCassonTarget.CandidatePairStandard T
+structure Poincare4D.FiniteBranchingPlumbingTower.LevelTree : Type
+number of parameters: 0
+fields:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width : ℕ → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.width_zero : Eq.{1} (self.width 0) 1
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.kinkCount : (d : ℕ) → Fin (self.width d) → ℕ
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.sign : (d : ℕ) →
+      (v : Fin (self.width d)) → Fin (self.kinkCount d v) → Bool
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.children : (d : ℕ) →
+      Equiv.{1, 1} (Fin (self.width (HAdd.hAdd.{0, 0, 0} d 1))) ((v : Fin (self.width d)) × Fin (self.kinkCount d v))
+constructor:
+  Poincare4D.FiniteBranchingPlumbingTower.LevelTree.mk (width : ℕ → ℕ) (width_zero : Eq.{1} (width 0) 1)
+    (kinkCount : (d : ℕ) → Fin (width d) → ℕ) (sign : (d : ℕ) → (v : Fin (width d)) → Fin (kinkCount d v) → Bool)
+    (children :
+      (d : ℕ) → Equiv.{1, 1} (Fin (width (HAdd.hAdd.{0, 0, 0} d 1))) ((v : Fin (width d)) × Fin (kinkCount d v))) :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree

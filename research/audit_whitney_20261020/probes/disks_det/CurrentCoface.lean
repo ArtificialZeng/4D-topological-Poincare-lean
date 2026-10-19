@@ -1,0 +1,17 @@
+import ActualSignedCoface
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 10000000
+set_option format.width 180
+#check @Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint
+#check @Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff
+#check @Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff
+#check @Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint
+#print axioms Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint
+#print Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint
