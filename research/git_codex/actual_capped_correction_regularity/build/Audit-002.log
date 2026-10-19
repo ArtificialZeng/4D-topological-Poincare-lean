@@ -1,0 +1,71 @@
+AUDIT	TopCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.top_corrected_eventually_uniform	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_mfderiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.top_corrected_on_core	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_noncritical	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_on_core	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	TangentSpace.eq_1	true	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.top_corrected_noncritical	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.top_corrected_moving_sublevel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_moving_sublevel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_eventually_uniform	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrectionRegularity	Poincare4D.ActualCappedCorrectionRegularity.top_corrected_mfderiv	false	false	#[propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_capped_correction_regularity/Audit.lean:5:0: error: Expected ten owned declarations, found 11
+theorem Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_noncritical.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (B : Poincare4D.ProperJointHandles.BottomFamily U g f₀ a b N)
+  (p :
+    ↑{p |
+        f₀ p ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ p})
+  (ε r δ R₀ R₁ s : ℝ),
+  0 < δ →
+    40 * δ < R₁ ^ 2 - R₀ ^ 2 →
+      s ∈ Set.Icc 0 1 →
+        ∀ z ∈ Poincare4D.ActualEndRoundingPatch.bottomBoxCore U (B.D p) (B.e p),
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+              ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+              (fun y => g y + Poincare4D.ActualCappedLocalCorrection.bottomCorrection U B p ε r δ R₀ R₁ (y, s)) z :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U {g} {f₀} {a b} {N} B p ε r δ R₀ R₁ s hδ hδR hs z
+    hz =>
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a ≠ 0)
+          (Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_mfderiv U B p ε r δ R₀ R₁ s z hz)))
+      (Poincare4D.CappedEndRounding.bottom_regular_on_neighborhood U (B.D p) ε r δ R₀ R₁ s hδ hδR hs z
+        (Poincare4D.CappedEndRounding.bottom_box_subset_neighborhood U (B.D p) (B.e p)
+          (Poincare4D.ActualEndRoundingPatch.bottomBoxCore_subset_original_box U (B.D p) (B.e p) (B.positive p) hz))))
+theorem Poincare4D.ActualCappedCorrectionRegularity.top_corrected_noncritical.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (T : Poincare4D.ProperJointHandles.TopFamily U g f₁ a b N)
+  (p :
+    ↑{p |
+        f₁ p ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ p})
+  (ε r δ R₀ R₁ s : ℝ),
+  0 < δ →
+    40 * δ < R₁ ^ 2 - R₀ ^ 2 →
+      s ∈ Set.Icc 0 1 →
+        ∀ z ∈ Poincare4D.ActualEndRoundingPatch.topBoxCore U (T.D p) (T.e p),
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+              ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+              (fun y => g y + Poincare4D.ActualCappedLocalCorrection.topCorrection U T p ε r δ R₀ R₁ (y, s)) z :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U {g} {f₁} {a b} {N} T p ε r δ R₀ R₁ s hδ hδR hs z
+    hz =>
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a ≠ 0)
+          (Poincare4D.ActualCappedCorrectionRegularity.top_corrected_mfderiv U T p ε r δ R₀ R₁ s z hz)))
+      (Poincare4D.CappedEndRounding.top_regular_on_neighborhood U (T.D p) ε r δ R₀ R₁ s hδ hδR hs z
+        (Poincare4D.CappedEndRounding.top_box_subset_neighborhood U (T.D p) (T.e p)
+          (Poincare4D.ActualEndRoundingPatch.topBoxCore_subset_original_box U (T.D p) (T.e p) (T.positive p) hz))))
+'Poincare4D.ActualCappedCorrectionRegularity.bottom_corrected_noncritical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCappedCorrectionRegularity.top_corrected_noncritical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

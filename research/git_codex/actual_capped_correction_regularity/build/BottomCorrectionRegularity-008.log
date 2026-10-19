@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_capped_correction_regularity/BottomCorrectionRegularity.lean:69:29: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_capped_correction_regularity/BottomCorrectionRegularity.lean:69:60: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_capped_correction_regularity/BottomCorrectionRegularity.lean:69:2: error: Type mismatch: After simplification, term
+  ha
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, ℝ) ((bottomEndFamily U (B.D p) ε r δ R₀ R₁ s + fun x => f₀ ↑p - ε * (1 - 2 * s)) z))
+    ((mfderiv% (bottomEndFamily U (B.D p) ε r δ R₀ R₁ s + fun x => f₀ ↑p - ε * (1 - 2 * s)) z) v)
+    ((mfderiv% (bottomEndFamily U (B.D p) ε r δ R₀ R₁ s) z) v)
+but is expected to have type
+  @Eq (TangentSpace 𝓘(ℝ, ℝ) (bottomEndFamily U (B.D p) ε r δ R₀ R₁ s z + (f₀ ↑p - ε * (1 - 2 * s))))
+    (((mfderiv% fun y => bottomEndFamily U (B.D p) ε r δ R₀ R₁ s y + (f₀ ↑p - ε * (1 - 2 * s))) z) v)
+    ((mfderiv% (bottomEndFamily U (B.D p) ε r δ R₀ R₁ s) z) v)
