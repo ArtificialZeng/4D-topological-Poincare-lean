@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T21:30:55.081805+00:00
+Updated: 2026-10-19T21:37:14.606160+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,7 +18,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Construct actual end ambient maps, checkpoint, then sublevel restrictions and original-data producer. |
-| DS-086-PROTECTED-REGULAR-END-TRANSPORT | deepseek | CLAIMED | Development pull claim development-pull-ae47379599a6425382986fedf3c3cc0b |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -370,7 +369,7 @@ External reservation development-pull-bc414b8cd8894eccb6127e7053fa0c98: HANDED_O
 External reservation DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER: READY_EXACT_SAME_A_COMPOSITION — 
 External reservation development-pull-5e0d4ac168a84d3dbb7434624f9f512c: HANDED_OFF — Author compiled 124ca05a17e6328c5bb829c029fbe058c735dc11
 External reservation DS-086-PROTECTED-REGULAR-END-TRANSPORT: READY_EXACT_PROTECTED_END_CONSUMER — 
-External reservation development-pull-ae47379599a6425382986fedf3c3cc0b: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-ae47379599a6425382986fedf3c3cc0b: HANDED_OFF — Host handoff blocked; WIP preserved: Compiled source bytes changed
 External reservation CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS: SCOPED_L2_VERIFIED_AND_GIT_INTEGRATED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

@@ -1582128,6 +1582128,18 @@
       "pid": 43256,
       "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-086-PROTECTED-REGULAR-END-TRANSPORT-513489ff938b471b9ffe1226d49eb4b7/state.json",
       "claude_running": true
+    },
+    {
+      "at": "2026-10-19T21:37:13.785585+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-ae47379599a6425382986fedf3c3cc0b",
+      "reason": "Host handoff blocked; WIP preserved: Compiled source bytes changed"
+    },
+    {
+      "at": "2026-10-19T21:37:13.785587+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
+      "reason": "Host handoff blocked; WIP preserved: Compiled source bytes changed"
     }
   ],
   "milestones": [
@@ -1583049,7 +1583061,7 @@
       "deepseek": 10
     }
   },
-  "updated_at": "2026-10-19T21:30:54.275771+00:00",
+  "updated_at": "2026-10-19T21:37:13.785589+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1592176,7 +1592188,7 @@
     "DS-086-PROTECTED-REGULAR-END-TRANSPORT": {
       "id": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY_EXACT_PROTECTED_END_CONSUMER",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1592209,19 +1592221,26 @@
       "completion_criteria": "CP1-CP3 actual Lean source, all-owned audit, zero warnings, standard axioms, host manifest binds exact sources; scope claims no farther than saved proof.",
       "consumer": "Literal finite 4D boundary Morse attachment source through regular gaps; same ambient compatibility and original low cut preserved.",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T21:28:04.984937+00:00",
-      "next_step": "Development pull claim development-pull-ae47379599a6425382986fedf3c3cc0b",
+      "updated_at": "2026-10-19T21:37:13.785579+00:00",
+      "next_step": "Host handoff blocked; WIP preserved: Compiled source bytes changed",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-ae47379599a6425382986fedf3c3cc0b",
           "at": "2026-10-19T21:28:04.984938+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: Compiled source bytes changed",
+          "at": "2026-10-19T21:37:13.785581+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-ae47379599a6425382986fedf3c3cc0b": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-086-PROTECTED-REGULAR-END-TRANSPORT"
@@ -1592242,7 +1592261,8 @@
         }
       ],
       "claimed_at": "2026-10-19T21:28:04.984930+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: Compiled source bytes changed",
+      "released_at": "2026-10-19T21:37:13.785558+00:00"
     },
     "CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS": {
       "id": "CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS",
