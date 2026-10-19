@@ -1,0 +1,12 @@
+import CompactNullImage
+import Theorem81Assembly
+set_option autoImplicit false
+#check FreedmanCompactNullImage.finite_large_diam_image_of_compact
+#check Poincare4D.BingShrinking.NullFamily
+#check Poincare4D.BingShrinking.largeFiberValues_finite_of_nullFamily
+#check Poincare4D.LargeFiberValues
+#check IsCompact.image_of_continuousOn
+#check Metric.diam_le_of_forall_dist_le
+#check Metric.dist_le_diam_of_mem
+#print axioms FreedmanCompactNullImage.finite_large_diam_image_of_compact
+#print axioms Poincare4D.BingShrinking.largeFiberValues_finite_of_nullFamily
