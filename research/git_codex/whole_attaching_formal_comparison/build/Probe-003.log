@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.homeomorphOfContinuousOpen`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofContinuousOpen`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.homeomorphOfContinuousClosed`
+Topology.IsOpenEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsOpenEmbedding f) (hg : IsOpenEmbedding g) : IsOpenEmbedding (Prod.map f g)
+Homeomorph.prodCongr.{u, v, u_5, u_6} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {X' : Type u_5} {Y' : Type u_6} [TopologicalSpace X'] [TopologicalSpace Y'] (h₁ : X ≃ₜ X') (h₂ : Y ≃ₜ Y') :
+  X × Y ≃ₜ X' × Y'
+continuous_sum_dom.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X ⊕ Y → Z} : Continuous f ↔ Continuous (f ∘ Sum.inl) ∧ Continuous (f ∘ Sum.inr)
+Continuous.sumElim.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Z} {g : Y → Z} (hf : Continuous f) (hg : Continuous g) : Continuous (Sum.elim f g)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.sumElim`
+IsOpenMap.sumElim.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X → Z} {g : Y → Z} (hf : IsOpenMap f) (hg : IsOpenMap g) : IsOpenMap (Sum.elim f g)
+isOpen_sum_iff.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set (X ⊕ Y)} :
+  IsOpen s ↔ IsOpen (Sum.inl ⁻¹' s) ∧ IsOpen (Sum.inr ⁻¹' s)
+Homeomorph.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  IsOpenMap ⇑h
+Equiv.sumCongr.{u_10, u_11, u_12, u_9} {α₁ : Type u_9} {α₂ : Type u_10} {β₁ : Type u_11} {β₂ : Type u_12} (ea : α₁ ≃ α₂)
+  (eb : β₁ ≃ β₂) : α₁ ⊕ β₁ ≃ α₂ ⊕ β₂
+isOpenMap_sum.{u, v, u_2} {X : Type u} {Y : Type v} {Z : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [TopologicalSpace Z] {f : X ⊕ Y → Z} :
+  IsOpenMap f ↔ (IsOpenMap fun a => f (Sum.inl a)) ∧ IsOpenMap fun b => f (Sum.inr b)
+Topology.IsOpenEmbedding.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) : IsOpenMap f
+Topology.IsOpenEmbedding.isEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X]
+  [TopologicalSpace Y] (hf : IsOpenEmbedding f) : IsEmbedding f
+Topology.IsEmbedding.toHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : IsEmbedding f) : X ≃ₜ ↑(Set.range f)

@@ -1,0 +1,26 @@
+Equiv.toHomeomorphOfContinuousOpen.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ Y) (h₁ : Continuous ⇑e) (h₂ : IsOpenMap ⇑e) : X ≃ₜ Y
+Equiv.toHomeomorphOfIsInducing.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : X ≃ Y) (hf : IsInducing ⇑f) : X ≃ₜ Y
+Homeomorph.mk.{u_4, u_5} {X : Type u_4} {Y : Type u_5} [TopologicalSpace X] [TopologicalSpace Y] (toEquiv : X ≃ Y)
+  (continuous_toFun : Continuous toEquiv.toFun := by
+    first
+    | fun_prop
+    | eta_expand; dsimp; fun_prop
+    | skip)
+  (continuous_invFun : Continuous toEquiv.invFun := by
+    first
+    | fun_prop
+    | eta_expand; dsimp; fun_prop
+    | skip) :
+  X ≃ₜ Y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `IsOpenMap.continuous_symm`
+ContinuousOn.continuousAt.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s : Set α} {x : α} (h : ContinuousOn f s) (hx : s ∈ 𝓝 x) : ContinuousAt f x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `continuousOn_sum_dom`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `continuousOn_sum`
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+ContinuousOn.congr.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} (h : ContinuousOn f s) (h' : Set.EqOn g f s) : ContinuousOn g s

@@ -1,0 +1,22 @@
+ContinuousMap.liftCover.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {ι : Type u_5} (S : ι → Set α) (φ : (i : ι) → C(↑(S i), β))
+  (hφ : ∀ (i j : ι) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), (φ i) ⟨x, hxi⟩ = (φ j) ⟨x, hxj⟩)
+  (hS : ∀ (x : α), ∃ i, S i ∈ nhds x) : C(α, β)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.of_comp`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.prodMap`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.isOpenMap`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.union`
+ContinuousOn.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ s ∩ frontier {a | p a}, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure {a | p a})) (hg : ContinuousOn g (s ∩ closure {a | ¬p a})) :
+  ContinuousOn (fun a => if p a then f a else g a) s
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.of_restrict`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.continuousOn_iff`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `continuousOn_image_iff`
+ContinuousOn.comp.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α] [TopologicalSpace β]
+  [TopologicalSpace γ] {f : α → β} {s : Set α} {g : β → γ} {t : Set β} (hg : ContinuousOn g t) (hf : ContinuousOn f s)
+  (h : Set.MapsTo f s t) : ContinuousOn (g ∘ f) s
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `continuousOn_iff_locally`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_attaching_formal_comparison/Probe.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.continuousAt_iff`
