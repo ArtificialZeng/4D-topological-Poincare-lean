@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:212:6: error: Type mismatch
+  h
+has type
+  ‖↑w‖ = r
+but is expected to have type
+  ‖↑z‖ = 1
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:213:4: error: Type mismatch
+  Or.inr
+has type
+  ?m.122 → ?m.121 ∨ ?m.122
+but is expected to have type
+  ‖↑z‖ = 1 → ‖↑(SingleKinkCancellation.diskShift z)‖ = 2 ∨ ‖↑w‖ = r
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlFB1.lean:350:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((FiniteSingleCancellation.childrenCoordinates ⋯) ⟨0, (capCoordinates 0) x⟩).2
+in the target expression
+  ‖↑((FiniteSingleCancellation.childrenCoordinates ⋯) ⟨0, (capCoordinates 0) x⟩).1‖ = 1 ↔
+    ‖↑x.2‖ = GlobalSelfPlumbing.normalRadius
+
+s : Bool
+x : CompactHandle 0
+h2 : ↑((FiniteKinkPlumbing.zeroHomeomorph FiniteSingleCancellation.zeroSign) ((capCoordinates 0) x)).2 = ↑x.2
+hw :
+  ↑((FiniteSingleCancellation.childrenCoordinates ⋯) ⟨0, (capCoordinates 0) x⟩).2 =
+    (FiniteSingleCancellation.tubeRadius (sgn s) / GlobalSelfPlumbing.normalRadius) • ↑x.2
+hr : 0 < FiniteSingleCancellation.tubeRadius (sgn s)
+hn : 0 < GlobalSelfPlumbing.normalRadius
+⊢ ‖↑((FiniteSingleCancellation.childrenCoordinates ⋯) ⟨0, (capCoordinates 0) x⟩).1‖ = 1 ↔
+    ‖↑x.2‖ = GlobalSelfPlumbing.normalRadius
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (capCoordinates 0) x
+  has type
+    @FiniteKinkPlumbing.Space 0 Fin.elim0
+  but is expected to have type
+    @FiniteKinkPlumbing.Space (FiniteSingleCancellation.zeroCount 0) (FiniteSingleCancellation.childSigns 0)
+  in the application
+    ⟨0, (capCoordinates 0) x⟩
+'Poincare4D.ActualFilledCutBallBoundary.homeomorph_mem_bidiskBoundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.cell_mem_filledBoundary_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.finitePair_mem_boundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.framedFaceStatement_of_filledBoundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.exists_filledBoundary_of_framedFaceStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFilledCutBallBoundary.childPoint_mem_boundary_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
