@@ -101,3 +101,47 @@ to the actual `X_n`.
 
 A zero-framed prototype would iterate `tubeChart₀ ∘ rotSrc`, i.e. insert the source twist `(u, z) ↦ (u, e^{2iu} z)`
 between stages. Stage 1 is unchanged as a set; stages `n ≥ 2` change.
+
+## Addendum 2: the sign convention also appears reversed (derived; needs confirmation by the explicit construction)
+
+This is separate from the framing obstruction, which is unconditional. Here is the chirality check for a zero-framed
+target.
+
+**Universal relation.** The unordered Whitehead link `{attaching circle, dotted circle}` of a one-kink kinky handle has
+a chirality `f(ε)` that depends only on the kink sign `ε`. The map `f` is injective: mirroring flips `ε`, and the
+Whitehead link is chiral. The exchange symmetry of the Whitehead link makes `f` independent of which component is drawn
+dotted.
+
+**Actual side.**
+- `K_P` is the parent attaching circle, i.e. the core of `T_std`. It bounds the parent core, an immersed disk with one
+  kink.
+- `K_C` is the coface core. It bounds the child cocore, an embedded disk disjoint from the parent core, and the
+  double-point loop is the generator.
+- So `{K_P, K_C}` is the Kirby link of the parent: `f(ε_actual)`.
+- Library convention: `KinkyPlumbing.signedSwap false (z₁, z₂) = (z₂, z₁)` gives a +1 double point in the complex
+  orientation, and `true` (conjugate both) gives −1.
+- `finitePair` is orientation-preserving (χ = +1). On the outer torus it is `(z, phase(z)^c · w) ↦ (z, w)` in the same
+  `(base, normal)` coordinates as `CompactHandle n` (`FiniteKinkPlumbing.outerMark`, `markingTwist`).
+- Hence `ε_actual(false) = +1` and `ε_actual(true) = −1`, measured in `CompactHandle 1 ⊂ ℂ²`.
+
+**Target side.**
+- `B` is the target core and `A` is the core of `T_std`. `A` bounds the embedded `D² × {0}`.
+- `B` bounds the Lean clasp chain `spanMap`, pushed inward: `n ↦ r(1 − λ) e^{is'}`, with `λ ≥ 0` vanishing on
+  `∂spanDomain`. It avoids `D² × {0}`, and its double-point loop winds once around the `n`-circle.
+- The double points satisfy `t = 0`, `s'₂ = s'₁ + 2π`, `s'₁ ∈ [−1/8, 1/8]` and `λ(ρ, 0) = λ(ρ + 2π, 0)`. Here
+  `g(ρ) = λ(ρ, 0) − λ(ρ + 2π, 0)` goes from `−` at `ρ = −1/8` (left cap) to `+` at `1/8` (right cap).
+- In real coordinates `(Re b, Im b, Re n, Im n)`, at the double point:
+  - first sheet `(∂s', ∂t) = ((0, 0, −r a₁, m), (0, R/8, −r c₁, 0))`;
+  - second sheet `((0, 0, −r a₂, m), (R/8, 0, −r c₂, 0))`;
+  - here `a_i = ∂λ/∂s'`, `m = r(1 − λ₀) > 0`, and `det = (R/8)² · r · m · (a₂ − a₁)`.
+- Since `g' = a₁ − a₂ > 0`, the algebraic double-point sign is **−1** for the un-conjugated `tubeChart`. The base
+  conjugation of the `s = true` target is orientation-reversing on `B⁴`, so that target gives **+1**.
+
+**Conclusion.** With the contract's map, `s = false` (`ε_actual = +1`) is paired with `ε_target = −1`, and `s = true`
+the other way round. The zero-framed target should conjugate iff `s = false`. Equivalently, the contract's
+`if s then conj` should read `if !s then conj`.
+
+The derivation rests on the Kirby identification of the actual parent and of the pushed clasp disk as standard one-kink
+handles. The explicit S³ construction would confirm or refute it. A safe contract form is
+`∀ s, … signedTubeParam₀ (xor s c) …` with a single global constant `c : Bool` fixed by the proof. That is not a
+weakening: the two signs must still give mirror tubes.
