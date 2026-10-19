@@ -82,3 +82,22 @@ stages `n ≥ 2` are ±2-twisted Whitehead doubles, not the zero-framed doubles 
 identification of actual `X_n` with prototype `rotStage n` needs the zero-framed chart.
 
 CP1 (`e33e1bf1`) is unaffected.
+
+## Addendum: the stage-2 knot type separates the two towers
+
+`rotSrc` is a constant rotation of the longitude, `x ↦ (x.1 + rotA, x.2)`, with no twist. So `rotChart` has the same
+framing ±2 as `tubeChart`.
+
+The prototype stage-2 core is the image of the Whitehead pattern under the stage-1 parametrization. It is therefore the
+±2-twisted Whitehead double `D(U, ±2)` of the unknotted stage-1 core: a twist knot with four half-twists, i.e. `5₂` or
+`6₁`. That is a nontrivial knot in S³.
+
+The actual stage-2 core, the grandchild coface core inside the child coface, is the zero-framed double `D(U, 0)`. That
+is an unknot.
+
+So the nested pair `(stage 1, stage 2)` of the prototype is not equivalent to the actual pair under any homeomorphism
+of S³. This holds independently of parametrizations, which matters for any consumer that transfers prototype results
+to the actual `X_n`.
+
+A zero-framed prototype would iterate `tubeChart₀ ∘ rotSrc`, i.e. insert the source twist `(u, z) ↦ (u, e^{2iu} z)`
+between stages. Stage 1 is unchanged as a set; stages `n ≥ 2` change.
