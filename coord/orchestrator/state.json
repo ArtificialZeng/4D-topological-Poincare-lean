@@ -1581706,6 +1581706,19 @@
       "pid": 25977,
       "steps": 12,
       "source_bytes": 17154
+    },
+    {
+      "at": "2026-10-19T20:09:02.769177+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-d91eb4cd36eb46d2b8e11840796ed7f2",
+      "reason": "Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e"
+    },
+    {
+      "at": "2026-10-19T20:09:02.769184+00:00",
+      "kind": "author_compiled",
+      "task": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+      "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e",
+      "record_sha256": "5ad1299be4dd07d8837853d07c7bb2f6177648f42d806ad5cb5a5b1233ecc243"
     }
   ],
   "milestones": [
@@ -1582614,7 +1582627,7 @@
       "deepseek": 4
     }
   },
-  "updated_at": "2026-10-19T20:07:28.487064+00:00",
+  "updated_at": "2026-10-19T20:09:02.769207+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1590585,7 +1590598,7 @@
     "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS": {
       "id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1590602,8 +1590615,8 @@
       "theorem_statement": "From original DS080 inputs internally select ONE rho/A/E/Phi, restrict original full-cell adjunction to its literal bottom/top lower-or-cell trace spaces, construct actual homeomorphisms to original f0/f1 upper sublevels with forward/inverse and lower/cell point formulas; no deep-fixing claim or new input homeomorphisms.",
       "obligation_key": "DS081-original-boundary-adjunction-end-sublevels",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T20:07:28.398963+00:00",
-      "next_step": "Actual first source is saved; one concretely guided continuation is fixing exact constructor/iff errors and compiling. Preserve all attempts; create successful source/Audit/READY before report.",
+      "updated_at": "2026-10-19T20:09:02.769181+00:00",
+      "next_step": "DS-081 CP1-CP3 complete: one actual DS080 A/E/Phi restricts both literal original bottom/top traces to the original f0/f1 upper sublevels, with actual lower/whole-cell values and forward/inverse endpoint formulas. Audit axioms are exactly propext, Classical.choice, Quot.sound. Proceed to the next separately scoped consumer; the original theorem remains incomplete.",
       "development_dependency_pins": [
         {
           "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
@@ -1590634,9 +1590647,20 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-d91eb4cd36eb46d2b8e11840796ed7f2",
           "at": "2026-10-19T20:05:56.776484+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e",
+          "at": "2026-10-19T20:09:02.769171+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-19T20:09:02.769183+00:00"
         }
       ],
-      "auto_unblock": false,
       "guided_attempts": [
         {
           "at": "2026-10-19T20:05:53.529755+00:00",
@@ -1590649,7 +1590673,103 @@
       ],
       "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS-395eca57ddd44cd194bfb54a2f7292f2/state.json",
       "runtime_pid": 25977,
-      "runtime_session_id": "session-ac617df6-0afe-48dc-8969-bfb6809fca71"
+      "runtime_session_id": "session-ac617df6-0afe-48dc-8969-bfb6809fca71",
+      "development_candidates": {
+        "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS": {
+          "d30747b0a6ddd843ef820221bf7f6e24a464273e": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+            "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e",
+            "base_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+            "sources": {
+              "research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean": "56151793939b9d1d88243a69d3406f3eef4ceb740c0a7287b07304a5c7d9e374",
+              "research/git_deepseek/DS-081-original-adjunction-end-restrictions/Audit.lean": "d65e6f36b1e41b284055f9927bbfb6bed87fe0b99b6751f486bcde4c22bea197"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/objects/OriginalAdjunctionEndRestrictions.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions",
+              "exit_code": 0,
+              "finished_at": "2026-10-19T20:08:03.364740+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-007.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "inherited_commits": [
+                "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+                "8bf985e3caa4a9aba99bbc93676572ac0a428dbe"
+              ]
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+                "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46"
+              }
+            ],
+            "record_sha256": "5ad1299be4dd07d8837853d07c7bb2f6177648f42d806ad5cb5a5b1233ecc243",
+            "recorded_at": "2026-10-19T20:09:02.769148+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS": "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+      },
+      "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e",
+      "base_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+      "host_commit": {
+        "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e",
+        "base_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+        "sources": {
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean": "56151793939b9d1d88243a69d3406f3eef4ceb740c0a7287b07304a5c7d9e374",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/Audit.lean": "d65e6f36b1e41b284055f9927bbfb6bed87fe0b99b6751f486bcde4c22bea197"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/objects/OriginalAdjunctionEndRestrictions.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions",
+          "exit_code": 0,
+          "finished_at": "2026-10-19T20:08:03.364740+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-007.txt",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "inherited_commits": [
+            "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+            "8bf985e3caa4a9aba99bbc93676572ac0a428dbe"
+          ]
+        },
+        "next_step": "DS-081 CP1-CP3 complete: one actual DS080 A/E/Phi restricts both literal original bottom/top traces to the original f0/f1 upper sublevels, with actual lower/whole-cell values and forward/inverse endpoint formulas. Audit axioms are exactly propext, Classical.choice, Quot.sound. Proceed to the next separately scoped consumer; the original theorem remains incomplete.",
+        "manifest_sha256": "161281e929495b3815ddc25d1448a2a1a1c777356c75410934ea2ce4daff51a4",
+        "committed_files": [
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/Audit.lean",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/REPORT.md",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/Audit-001.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/Audit-001.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-001.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-001.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-002.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-002.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-003.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-003.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-004.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-004.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-005.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-005.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-006.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-006.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-007.json",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/build/OriginalAdjunctionEndRestrictions-007.txt",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/compile.py",
+          "research/git_deepseek/DS-081-original-adjunction-end-restrictions/environment.json"
+        ]
+      }
     },
     "development-pull-929c728e73aa45a0bd9e0e783693029c": {
       "status": "HANDED_OFF",
@@ -1590677,7 +1590797,7 @@
       "released_at": "2026-10-19T20:04:33.222570+00:00"
     },
     "development-pull-d91eb4cd36eb46d2b8e11840796ed7f2": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS"
@@ -1590698,7 +1590818,8 @@
         }
       ],
       "claimed_at": "2026-10-19T20:05:56.776464+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e",
+      "released_at": "2026-10-19T20:09:02.769165+00:00"
     }
   },
   "recovery": {
@@ -1590799,6 +1590920,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "b308991bc1579d72bd668f44a1c98eb7fb6d5fd2f8aba78c52759a03a263af3d",
       "updated_at": "2026-10-19T19:56:57.832243+00:00"
+    },
+    "DS081-original-boundary-adjunction-end-sublevels": {
+      "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+      "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "5ad1299be4dd07d8837853d07c7bb2f6177648f42d806ad5cb5a5b1233ecc243",
+      "updated_at": "2026-10-19T20:09:02.769161+00:00"
     }
   },
   "dispatch_context_policy": {
