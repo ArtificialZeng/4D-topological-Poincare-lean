@@ -1,0 +1,82 @@
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.kernels_pairwise_disjoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.allKernels_isCompact	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_compact_sublevels	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction_one	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_tsupport_subset	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_mfderiv_on_oldMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction._proof_2	#[propext]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_one	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_eventually_selected_on_oldMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.kernel_subset_oldMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatchProducer	Poincare4D.ActualThreeStratumJointPatch.exists_actual_joint_smooth_compact_perturbation	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_off_allKernels	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.interior_correction_native_smooth	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction_off_kernel	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction_native_smooth	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.kernel_isCompact	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.allKernels	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointCorrections	Poincare4D.ActualThreeStratumJointPatch.correction.match_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_correction_hasCompactSupport	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_joint_compact_sublevels	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualJointPatch	Poincare4D.ActualThreeStratumJointPatch.jointFunction_smooth	#[propext, Classical.choice, Quot.sound]
+COUNT	27
+@Poincare4D.ActualThreeStratumJointPatch.jointFunction_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} [T2Space P]
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η),
+  ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ContMDiff
+      (((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).prod
+        (modelWithCornersSelf ℝ ℝ))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) (Poincare4D.ActualThreeStratumJointPatch.jointFunction A)
+@Poincare4D.ActualThreeStratumJointPatch.jointFunction_joint_compact_sublevels : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} [T2Space P]
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η),
+  ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+      ∀ (a l r : ℝ), IsCompact {z | Poincare4D.ActualThreeStratumJointPatch.jointFunction A z ≤ a ∧ z.2 ∈ Set.Icc l r}
+'Poincare4D.ActualThreeStratumJointPatch.jointFunction_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualThreeStratumJointPatch.jointFunction_joint_compact_sublevels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualThreeStratumJointPatch.exists_actual_joint_smooth_compact_perturbation : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} [T2Space P]
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) (c η : ℝ),
+  0 < η →
+    ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+        (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+      (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+        ∃ A,
+          ContMDiff
+              (((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).prod
+                (modelWithCornersSelf ℝ ℝ))
+              (modelWithCornersSelf ℝ ℝ) (↑⊤) (Poincare4D.ActualThreeStratumJointPatch.jointFunction A) ∧
+            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                Poincare4D.ActualThreeStratumJointPatch.jointFunction A (x, 1) = g x) ∧
+              (∀ (s : ℝ),
+                  HasCompactSupport fun x => Poincare4D.ActualThreeStratumJointPatch.jointFunction A (x, s) - g x) ∧
+                (∀ (a l r : ℝ),
+                    IsCompact {z | Poincare4D.ActualThreeStratumJointPatch.jointFunction A z ≤ a ∧ z.2 ∈ Set.Icc l r}) ∧
+                  ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                    ∀ x ∈ Set.range (Poincare4D.AllStrataCommonCut.oldMap F c i),
+                      ∀ᶠ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) in nhds x,
+                        ∀ (s : ℝ),
+                          Poincare4D.ActualThreeStratumJointPatch.jointFunction A (y, s) =
+                            g y + Poincare4D.ActualThreeStratumJointPatch.correction A i (y, s)
