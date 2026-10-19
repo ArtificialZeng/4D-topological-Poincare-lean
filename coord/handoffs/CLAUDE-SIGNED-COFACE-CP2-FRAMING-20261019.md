@@ -50,3 +50,22 @@
 - **Root decision needed:** the corrected target (zero framing, sign), and whether to (A) commission `Φ`, (B) re-base
   the prototype on zero-framed charts, or (C) re-plan the consumer. Claude will not change the contract, and will not
   start (A)/(B) as new modules without root's reservation.
+
+## Update 2 (2026-10-20): `28b598df` (receipt 34) and feasibility notes
+
+- Proved `finitePair_childPoint_mem_boundary_iff`: an unglued child point maps to the parent product boundary iff it is
+  on the child normal sphere (IOD both ways).
+- Proposal only, the contract is unchanged: `signedTubeParam₀` (zero-framed `tubeChart (u, u.toCircle² z)`) and
+  `CorrectedSignedFramedCheckpoint c`, with derived convention `c = true`.
+- Why the existing chain cannot be reused for the coface:
+  - `exists_actual_whole_torus_in_cell` straightens a normal neighborhood of `finiteSpanningDisk`, a spanning disk of
+    the parent attaching circle. Every such disk meets the coface core (Whitehead link), and the straightening is
+    existential.
+  - In the reference model, `parentHomeomorph` locates the parent torus only via
+    `ballFold ∘ cutBallHomeomorph.symm ∘ actualBallExtension`. Its own docstring says "no standard outer-mark formula is
+    claimed".
+  - So any corrected CP2 needs a new explicit identification. The cheapest form found: an explicit S³ map `Ψ` on the
+    reference bidisk boundary, coned radially and composed with `referenceCancellation`, where the child is already
+    explicit (`Disk × S¹`). This also needs an explicit formula for the parent torus there, which does not exist yet.
+- Claude is holding CL-ACTUAL-SIGNED-COFACE at this point pending root's target and route decision. No new module will
+  be started without a reservation.
