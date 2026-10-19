@@ -1581528,6 +1581528,13 @@
       "old_session_preserved": true,
       "old_limits_changed": false,
       "new_billing_route": false
+    },
+    {
+      "at": "2026-10-19T19:36:04.874623+00:00",
+      "kind": "development_claimed",
+      "task": "DS-079-END-CELL-ADJUNCTION",
+      "claim_id": "development-pull-5fce2bd38b2346a08710bf14f2439fb6",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1582433,7 +1582440,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T19:35:04.174670+00:00",
+  "updated_at": "2026-10-19T19:36:04.874659+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1589954,7 +1589961,7 @@
     "DS-079-END-CELL-ADJUNCTION": {
       "id": "DS-079-END-CELL-ADJUNCTION",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "DESKTOP_FORMAL_HANDOFF_FRESH_CLI_READY",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1589968,14 +1589975,28 @@
       "theorem_statement": "endAdjunctionUnionHomeomorph A hg : endAdjunction A ≃ₜ ActualFiniteEndPairPasting.endAttachmentSource A; compose with actual endCellPastingHomeomorph and actual original-g upper transport. All original cell/face maps retained.",
       "mathematical_source": "Original AllStrataCommonCut/CutFamily source faces and reference Topology.Attachment.Union; classical same-critical-value Morse attachment consumer.",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T19:28:19.229974+00:00",
-      "next_step": "Fresh bounded CLI uses same original mathematics, then host commits exact successful manifest; do not resume old Desktop same task.",
+      "updated_at": "2026-10-19T19:36:04.874619+00:00",
+      "next_step": "Development pull claim development-pull-5fce2bd38b2346a08710bf14f2439fb6",
       "worker_slot": "deepseek-4",
       "prompt_path": "coord/dispatch/deepseek-end-adjunction/CLI-PROMPT.txt",
       "source_worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "desktop_handoff_sha": "a6a8479e31911210497e3c7d4a0b38b6087ddbbe",
       "obligation_key": "DS079-original-end-adjunction",
-      "spec_approved": true
+      "spec_approved": true,
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-FINITE-END-PASTING",
+          "candidate_sha": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-5fce2bd38b2346a08710bf14f2439fb6",
+          "at": "2026-10-19T19:36:04.874621+00:00"
+        }
+      ]
     },
     "CX-ACTUAL-FINITE-END-PASTING": {
       "id": "CX-ACTUAL-FINITE-END-PASTING",
@@ -1590032,6 +1590053,30 @@
       "development_heads": {
         "CX-ACTUAL-FINITE-END-PASTING": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb"
       }
+    },
+    "development-pull-5fce2bd38b2346a08710bf14f2439fb6": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-079-END-CELL-ADJUNCTION"
+      ],
+      "obligation_key": "DS079-original-end-adjunction",
+      "allowed_paths": [
+        "research/git_deepseek/DS-079-end-cell-adjunction/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "4663e0f7efcc4c72886efa68cf754895",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-FINITE-END-PASTING",
+          "candidate_sha": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb"
+        }
+      ],
+      "claimed_at": "2026-10-19T19:36:04.874608+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {

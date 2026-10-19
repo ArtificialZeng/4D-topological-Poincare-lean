@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:35:05.096332+00:00
+Updated: 2026-10-19T19:36:05.730759+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,7 +18,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Actual filled boundary CP1/CP2 in exclusive Claude source; preserve running author and wait for actual claim/source, no duplicate dispatch. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CX-NATIVE-TOP-REGION-FRONTIER | codex | IN_PROGRESS | Actual proof and official435 compile; no desired open/interior statement added as premise. DeepSeek explicitly excludes this file/work. |
-| DS-079-END-CELL-ADJUNCTION | deepseek | READY | Fresh bounded CLI uses same original mathematics, then host commits exact successful manifest; do not resume old Desktop same task. |
+| DS-079-END-CELL-ADJUNCTION | deepseek | CLAIMED | Development pull claim development-pull-5fce2bd38b2346a08710bf14f2439fb6 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -348,6 +348,7 @@ External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INT
 External reservation CX-NATIVE-TOP-REGION-FRONTIER: BOUNDED_AGENT_CONFIRMS_EXACT_OPEN_SUBTYPE_API_FOUND — 
 External reservation DS-079-END-CELL-ADJUNCTION: DESKTOP_FORMAL_HANDOFF_FRESH_CLI_READY — 
 External reservation CX-ACTUAL-FINITE-END-PASTING: AUTHOR_COMPILED — 
+External reservation development-pull-5fce2bd38b2346a08710bf14f2439fb6: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
