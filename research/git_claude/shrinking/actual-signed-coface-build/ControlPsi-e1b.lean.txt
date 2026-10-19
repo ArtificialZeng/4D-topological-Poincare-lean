@@ -1,0 +1,27 @@
+import ActualBoundaryPsiSlab
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+
+/-- CONTROL 1 (must fail at `ring`): the cap-π flat level claimed as `π - 3/4`. -/
+theorem control_graphLevel_capPi_wrong {q : ℂ} (hq : ‖q - 1‖ ≤ 1/16) : graphLevel q = Real.pi - 3/4 := by
+  have hn : ‖q‖ ≤ 2 := norm_le_of_near (by simp) hq
+  have h3 := two_le_norm_add_norm q
+  unfold graphLevel
+  rw [min_eq_left (by linarith), capBump_of_le hq, capBump_of_ge (by linarith)]
+  ring
+
+/-- CONTROL 2 (must leave an unsolved goal): the cap-π slab offset claimed as `+4v`. -/
+theorem control_graphSlab_capPi_wrong (s rN : Bool) (v : ℝ) (hv : |v| ≤ 1/8) (z : closedBall (0 : ℂ) 2)
+    (hnear : ‖((target s true rN ((((Real.pi + v) : ℝ) : Real.Angle), z)).1 : ℂ) - 1‖ ≤ 1/32) :
+    ((target s true rN ((((Real.pi + v) : ℝ) : Real.Angle), z)).2 : ℂ) = GlobalSelfPlumbing.normalRadius •
+      (Circle.exp (graphLevel ((target s true rN ((((Real.pi + v) : ℝ) : Real.Angle), z)).1 : ℂ) + 4 * v) : ℂ) := by
+  rw [target_capPi_normal s rN v (by linarith [abs_le.1 hv]) z, graphLevel_capPi (by linarith)]
+
+end Poincare4D.ActualBoundaryPsi
