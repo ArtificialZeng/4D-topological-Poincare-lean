@@ -1,0 +1,50 @@
+Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint : Poincare4D.ActualSignedRamifiedDesignBridge.CofaceBoundaryCheckpoint
+'Poincare4D.ActualSignedRamifiedDesignBridge.coface_boundary_checkpoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n) {x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 0},
+  LT.lt.{0} (Norm.norm.{0} ↑x.1) (Poincare4D.FiniteKinkPorts.outerRadius 0) →
+    (Membership.mem.{0, 0} (Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet n)
+        ((Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign)
+          (Poincare4D.ActualSignedRamifiedDesignBridge.childPoint sign k x)) ↔
+      Eq.{1} (Norm.norm.{0} ↑x.2) Poincare4D.GlobalSelfPlumbing.normalRadius)
+'Poincare4D.ActualSignedRamifiedDesignBridge.finitePair_childPoint_mem_boundary_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff : ∀ (s : Bool)
+  (Q :
+    Homeomorph.{0, 0} (Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled fun (x : Fin 1) => s)
+      (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 1)),
+  (∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+      Eq.{1} (Q (Poincare4D.CassonDesignRealization.ArbitraryFinite.outerIn (fun (x : Fin 1) => s) a))
+        (Prod.mk.{0, 0} (Subtype.mk.{1} (↑a.1) (Metric.sphere_subset_closedBall.{0} (Subtype.property.{1} a.1))) a.2)) →
+    ∀
+      (T :
+        Poincare4D.ActualSignedRamifiedDesignBridge.Parameters →
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 1),
+      Poincare4D.ActualSignedRamifiedDesignBridge.FramedFaceStatement
+          (Poincare4D.ActualSignedRamifiedDesignBridge.actualCoface s) T ↔
+        Poincare4D.ActualSignedRamifiedDesignBridge.FramedFaceStatement
+          (fun (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters) =>
+            Q
+              (Poincare4D.ActualSignedRamifiedDesignBridge.childPoint (fun (x : Fin 1) => s) 0
+                (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam 0 a)))
+          T
+'Poincare4D.ActualSignedRamifiedDesignBridge.framedFaceStatement_witness_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint : Bool → Prop
+'Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+def Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint : Bool → Prop :=
+fun (c : Bool) =>
+  ∀ (s : Bool),
+    ∃ (reverseLongitude : Bool) (reverseNormal : Bool),
+      Poincare4D.ActualSignedRamifiedDesignBridge.FramedFaceStatement
+        (Poincare4D.ActualSignedRamifiedDesignBridge.actualCoface s)
+        fun (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters) =>
+        Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam 1
+          (Poincare4D.ActualSignedRamifiedDesignBridge.signedTubeParam₀ (s ^^ c)
+            (Poincare4D.ActualSignedRamifiedDesignBridge.parameterGauge reverseLongitude reverseNormal a))

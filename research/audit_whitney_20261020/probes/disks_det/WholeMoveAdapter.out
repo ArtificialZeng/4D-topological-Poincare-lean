@@ -1,0 +1,180 @@
+Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move : ∀
+  (c :
+    OpenPartialHomeomorph.{0, 0} Poincare4D.CoreReembedding.WhitneyChartTransport.Standard
+      Poincare4D.KinkyPlumbing.Ambient),
+  ContDiffOn.{0, 0, 0} ℝ (↑Top.top.{0}) (↑c)
+      (PartialEquiv.source.{0, 0}
+        (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c))) →
+    ContDiffOn.{0, 0, 0} ℝ (↑Top.top.{0}) (↑(OpenPartialHomeomorph.symm.{0, 0} c))
+        (PartialEquiv.target.{0, 0}
+          (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c))) →
+      ∀ {η : ℝ},
+        LT.lt.{0} 0 η →
+          Poincare4D.ReferenceWhitneyIsotopy.whitneyDom 4 η ⊆
+              PartialEquiv.source.{0, 0}
+                (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c)) →
+            ∃ (C : Set.{0} Poincare4D.KinkyPlumbing.Ambient),
+              IsCompact.{0} C ∧
+                C ⊆
+                    PartialEquiv.target.{0, 0}
+                      (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c)) ∧
+                  C ⊆ Set.image.{0, 0} (↑c) (Poincare4D.ReferenceWhitneyIsotopy.whitneyDom 4 η) ∧
+                    ∃ (Φ :
+                      ℝ →
+                        Diffeomorph.{0, 0, 0, 0, 0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+                          Poincare4D.KinkyPlumbing.Ambient Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0}),
+                      (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) =>
+                          (Φ p.1) p.2) ∧
+                        (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) =>
+                            (Diffeomorph.symm.{0, 0, 0, 0, 0, 0, 0} (Φ p.1)) p.2) ∧
+                          (∀ (t : ℝ),
+                              ∀ x ∉ C,
+                                Eq.{1} ((Φ t) x) x ∧ Eq.{1} ((Diffeomorph.symm.{0, 0, 0, 0, 0, 0, 0} (Φ t)) x) x) ∧
+                            (∀ (t : ℝ), LE.le.{0} t 0 → ∀ (x : Poincare4D.KinkyPlumbing.Ambient), Eq.{1} ((Φ t) x) x) ∧
+                              (∀ (t : ℝ),
+                                  LE.le.{0} 1 t →
+                                    ∀ (x : Poincare4D.KinkyPlumbing.Ambient), Eq.{1} ((Φ t) x) ((Φ 1) x)) ∧
+                                (∀ (t : ℝ),
+                                    Set.MapsTo.{0, 0} (⇑(Φ t))
+                                      (PartialEquiv.target.{0, 0}
+                                        (PartialHomeomorph.toPartialEquiv.{0, 0}
+                                          (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c)))
+                                      (PartialEquiv.target.{0, 0}
+                                        (PartialHomeomorph.toPartialEquiv.{0, 0}
+                                          (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c)))) ∧
+                                  Disjoint.{0}
+                                    (Set.image.{0, 0} (⇑(Φ 1))
+                                      (Set.image.{0, 0} (↑c)
+                                        (Inter.inter.{0} (Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2)
+                                          (PartialEquiv.source.{0, 0}
+                                            (PartialHomeomorph.toPartialEquiv.{0, 0}
+                                              (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c))))))
+                                    (Set.image.{0, 0} (↑c)
+                                      (Inter.inter.{0} (Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2)
+                                        (PartialEquiv.source.{0, 0}
+                                          (PartialHomeomorph.toPartialEquiv.{0, 0}
+                                            (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} c)))))
+'Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreReembedding.WhitneyWholeImmersion.contDiff_moved : ∀ (s : ℝ)
+  (Φ :
+    ℝ →
+      Diffeomorph.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) Poincare4D.KinkyPlumbing.Ambient
+        Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0}),
+  (ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) => (Φ p.1) p.2) →
+    ∀ {C : Set.{0} Poincare4D.KinkyPlumbing.Ambient},
+      IsClosed.{0} C →
+        (∀ (t : ℝ), ∀ x ∉ C, Eq.{1} ((Φ t) x) x) →
+          (∀ (z : Poincare4D.KinkyPlumbing.Plane),
+              Eq.{1} z.re 0 → Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z ∉ C) →
+            ContDiff.{0, 0, 0} ℝ ↑Top.top.{0} fun (p : Prod.{0, 0} ℝ Poincare4D.KinkyPlumbing.Plane) =>
+              Poincare4D.CoreReembedding.WhitneyWholeImmersion.moved s Φ p.1 p.2
+'Poincare4D.CoreReembedding.WhitneyWholeImmersion.contDiff_moved' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreReembedding.WhitneyWholeImmersion.isImmersionAt_moved : ∀ (s : ℝ)
+  (Φ :
+    ℝ →
+      Diffeomorph.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) Poincare4D.KinkyPlumbing.Ambient
+        Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0})
+  {C : Set.{0} Poincare4D.KinkyPlumbing.Ambient},
+  IsClosed.{0} C →
+    (∀ (t : ℝ), ∀ x ∉ C, Eq.{1} ((Φ t) x) x) →
+      (∀ (z : Poincare4D.KinkyPlumbing.Plane),
+          Eq.{1} z.re 0 → Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z ∉ C) →
+        ∀ (t : ℝ) (z : Poincare4D.KinkyPlumbing.Plane),
+          Manifold.IsImmersionAt.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Plane)
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) (↑Top.top.{0})
+            (Poincare4D.CoreReembedding.WhitneyWholeImmersion.moved s Φ t) z
+'Poincare4D.CoreReembedding.WhitneyWholeImmersion.isImmersionAt_moved' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreReembedding.WhitneyWholeImmersion.injective_moved_final : ∀ (s : ℝ)
+  (Φ :
+    ℝ →
+      Diffeomorph.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) Poincare4D.KinkyPlumbing.Ambient
+        Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0})
+  {C A B : Set.{0} Poincare4D.KinkyPlumbing.Ambient},
+  (∀ (t : ℝ), ∀ x ∉ C, Eq.{1} ((Φ t) x) x) →
+    (∀ (z : Poincare4D.KinkyPlumbing.Plane),
+        LT.lt.{0} 0 z.re →
+          Membership.mem.{0, 0} C (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z) →
+            Membership.mem.{0, 0} A (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z)) →
+      (∀ (z : Poincare4D.KinkyPlumbing.Plane),
+          LE.le.{0} z.re 0 →
+            Membership.mem.{0, 0} C (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z) →
+              Membership.mem.{0, 0} B (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z)) →
+        (∀ (z w : Poincare4D.KinkyPlumbing.Plane),
+            LT.lt.{0} 0 z.re →
+              LE.le.{0} w.re 0 →
+                Eq.{1} (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z)
+                    (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) w) →
+                  Membership.mem.{0, 0} A (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) z) ∧
+                    Membership.mem.{0, 0} B
+                      (Poincare4D.CoreReembedding.ConnectedFinger.map (HPow.hPow.{0, 0, 0} s 2) w)) →
+          Disjoint.{0} (Set.image.{0, 0} (⇑(Φ 1)) A) B →
+            Function.Injective.{1, 1} (Poincare4D.CoreReembedding.WhitneyWholeImmersion.moved s Φ 1)
+'Poincare4D.CoreReembedding.WhitneyWholeImmersion.injective_moved_final' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Poincare4D.CoreReembedding.WhitneyWholeImmersion.proper_moved : ∀ (s : ℝ)
+  (Φ :
+    ℝ →
+      Diffeomorph.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient)
+        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.KinkyPlumbing.Ambient) Poincare4D.KinkyPlumbing.Ambient
+        Poincare4D.KinkyPlumbing.Ambient ↑Top.top.{0})
+  {C : Set.{0} Poincare4D.KinkyPlumbing.Ambient},
+  IsCompact.{0} C →
+    (∀ (t : ℝ), ∀ x ∉ C, Eq.{1} ((Φ t) x) x) →
+      ∀ (t : ℝ),
+        Continuous.{0, 0} (Poincare4D.CoreReembedding.WhitneyWholeImmersion.moved s Φ t) →
+          IsProperMap.{0, 0} (Poincare4D.CoreReembedding.WhitneyWholeImmersion.moved s Φ t)
+'Poincare4D.CoreReembedding.WhitneyWholeImmersion.proper_moved' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.RelativeWhitneyFilling.exists_relative_patch_filling.{u_1} : ∀ {ι : Type u_1}
+  [Finite.{u_1 + 1} ι] (δ : ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient)
+  (f : ι → ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) δ →
+    (∀ (i : ι), ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (f i)) →
+      ∀ {S U K : Set.{0} ℂ},
+        IsCompact.{0} S →
+          IsOpen.{0} U →
+            U ⊆ S →
+              (∀ (z : ℂ), Membership.mem.{0, 0} S z → z ∉ U → Function.Injective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ δ z)) →
+                IsCompact.{0} K →
+                  K ⊆ U →
+                    ∀ (L : ι → Set.{0} ℂ),
+                      (∀ (i : ι), IsCompact.{0} (L i)) →
+                        ∀ {ε : ℝ},
+                          LT.lt.{0} 0 ε →
+                            ∃ (g : ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                              ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) g ∧
+                                (∀ (z : ℂ),
+                                    Membership.mem.{0, 0} S z → Function.Injective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ g z)) ∧
+                                  (∀ (z : ℂ), LT.lt.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (g z) (δ z))) ε) ∧
+                                    (∀ (i : ι),
+                                        Set.Finite.{0}
+                                          (Set.ofPred.{0}
+                                            fun (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient) =>
+                                            Membership.mem.{0, 0} K p.1 ∧
+                                              Membership.mem.{0, 0} (L i) p.2 ∧ Eq.{1} (g p.1) (f i p.2))) ∧
+                                      (∀ (i : ι) (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                                          Membership.mem.{0, 0} K p.1 →
+                                            Eq.{1} (g p.1) (f i p.2) →
+                                              Function.Bijective.{1, 1}
+                                                ⇑(fderiv.{0, 0, 0} ℝ
+                                                    (Poincare4D.CoreReembedding.WhitneyGeneralPosition.difference g
+                                                      (f i))
+                                                    p)) ∧
+                                        ∃ (C : Set.{0} ℂ),
+                                          IsCompact.{0} C ∧ C ⊆ U ∧ ∀ z ∉ C, Filter.EventuallyEq.{0, 0} (nhds.{0} z) g δ
+'Poincare4D.CoreReembedding.RelativeWhitneyFilling.exists_relative_patch_filling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

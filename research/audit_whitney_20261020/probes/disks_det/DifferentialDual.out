@@ -1,0 +1,188 @@
+@Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.RegularDifferentialData.{u_1,
+    u_2} : {N : Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} N] → [inst_1 : TopologicalSpace.{u_2} M] → ContinuousMap.{u_1, u_2} N M → M → Prop
+'Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.RegularDifferentialData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.DoubleDifferentialData.{u_1,
+    u_2} : {N : Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} N] → [inst_1 : TopologicalSpace.{u_2} M] → ContinuousMap.{u_1, u_2} N M → M → Prop
+'Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.DoubleDifferentialData' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.complement_bijective_of_differential_geometric_dual.{u_1,
+    u_2} : ∀ {N : Type u_1} {M : Type u_2} [inst : TopologicalSpace.{u_1} N] [inst_1 : TopologicalSpace.{u_2} M]
+  [T2Space.{u_2} M] [ConnectedSpace.{u_2} M] [LocallyPathConnectedSpace.{u_2} M] [ChartedSpace.{0, u_1} ℂ N]
+  [ConnectedSpace.{u_1} N] (f : ContinuousMap.{u_1, u_2} N M),
+  IsProperMap.{u_1, u_2} ⇑f →
+    ∀ {D : Set.{u_1} N},
+      Set.Finite.{u_1} D →
+        (∀ x ∉ D,
+            Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.RegularDifferentialData.{u_1, u_2} f
+              (f x)) →
+          (∀ (x : N),
+              Membership.mem.{u_1, u_1} D x →
+                Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.DoubleDifferentialData.{u_1, u_2} f
+                  (f x)) →
+            ∀ q ∉ D,
+              ∀ {r : ℝ},
+                LT.lt.{0} 0 r →
+                  ∀ (c : OpenPartialHomeomorph.{0, u_2} Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient M),
+                    Metric.ball.{0} 0 r ⊆
+                        PartialEquiv.source.{0, u_2}
+                          (PartialHomeomorph.toPartialEquiv.{0, u_2}
+                            (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_2} c)) →
+                      (∀ (p : Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient),
+                          Membership.mem.{0, 0} (Metric.ball.{0} 0 r) p →
+                            (Membership.mem.{u_2, u_2} (Set.range.{u_2, u_1 + 1} ⇑f) (↑c p) ↔ Eq.{1} p.2 0)) →
+                        Eq.{u_2 + 1} (f q) (↑c 0) →
+                          ∀ (a : ↑(Poincare4D.CoreReembedding.NormalCrossingMeridians.Radius r))
+                            (dual : ContinuousMap.{0, u_2} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+                            (σ :
+                              ContinuousMap.{0, 0} ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)
+                                ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                            Function.Injective.{1, 1} ⇑σ →
+                              (∀ (z : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                                  Membership.mem.{u_2, u_2} (Set.range.{u_2, u_1 + 1} ⇑f) (dual z) ↔
+                                    Eq.{1} z
+                                      (σ
+                                        (Poincare4D.CoreReembedding.GeometricDualMeridian.diskCenter
+                                          (Subtype.property.{1} a).left))) →
+                                (∀ (w : ↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk ↑a)),
+                                    Eq.{u_2 + 1} (dual (σ w)) (↑c (Prod.mk.{0, 0} 0 ↑w))) →
+                                  ∀ (x : ↑(Compl.compl.{u_2} (Set.range.{u_2, u_1 + 1} ⇑f))),
+                                    Function.Bijective.{u_2 + 1, u_2 + 1}
+                                      ⇑(FundamentalGroup.map.{u_2, u_2}
+                                          (DifferentialGeometry.Topology.VanKampen.subsetToAmbient.{u_2}
+                                            (Compl.compl.{u_2} (Set.range.{u_2, u_1 + 1} ⇑f)))
+                                          x)
+'Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.complement_bijective_of_differential_geometric_dual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreNormalImmersionAtlas.TransverseDualSeed.complement_bijective_of_transverse_dual.{u_1,
+    u_2} : ∀ {N : Type u_1} {M : Type u_2} [inst : TopologicalSpace.{u_1} N] [inst_1 : TopologicalSpace.{u_2} M]
+  [T2Space.{u_2} M] [ConnectedSpace.{u_2} M] [LocallyPathConnectedSpace.{u_2} M] [ChartedSpace.{0, u_1} ℂ N]
+  [ConnectedSpace.{u_1} N] (f : ContinuousMap.{u_1, u_2} N M),
+  IsProperMap.{u_1, u_2} ⇑f →
+    ∀ {D : Set.{u_1} N},
+      Set.Finite.{u_1} D →
+        (∀ x ∉ D,
+            Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.RegularDifferentialData.{u_1, u_2} f
+              (f x)) →
+          (∀ (x : N),
+              Membership.mem.{u_1, u_1} D x →
+                Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.DoubleDifferentialData.{u_1, u_2} f
+                  (f x)) →
+            ∀ (dual : ContinuousMap.{0, u_2} (↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere) M)
+              (a : OpenPartialHomeomorph.{0, u_1} ℂ N)
+              (b : OpenPartialHomeomorph.{0, 0} ℂ ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere)
+              (c : OpenPartialHomeomorph.{0, u_2} Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient M),
+              Membership.mem.{0, 0}
+                  (PartialEquiv.source.{0, u_1}
+                    (PartialHomeomorph.toPartialEquiv.{0, u_1} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} a)))
+                  0 →
+                Membership.mem.{0, 0}
+                    (PartialEquiv.source.{0, 0}
+                      (PartialHomeomorph.toPartialEquiv.{0, 0} (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0} b)))
+                    0 →
+                  Membership.mem.{0, 0}
+                      (PartialEquiv.source.{0, u_2}
+                        (PartialHomeomorph.toPartialEquiv.{0, u_2}
+                          (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_2} c)))
+                      0 →
+                    ↑a 0 ∉ D →
+                      Eq.{u_2 + 1} (f (↑a 0)) (↑c 0) →
+                        Eq.{u_2 + 1} (dual (↑b 0)) (↑c 0) →
+                          (∀ (z : ↑Poincare4D.CoreReembedding.GeometricDualMeridian.Sphere),
+                              Membership.mem.{u_2, u_2} (Set.range.{u_2, u_1 + 1} ⇑f) (dual z) ↔ Eq.{1} z (↑b 0)) →
+                            ContDiffAt.{0, 0, 0} ℝ 1
+                                (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f a
+                                  c)
+                                0 →
+                              ContDiffAt.{0, 0, 0} ℝ 1
+                                  (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{0, u_2} dual
+                                    b c)
+                                  0 →
+                                Function.Bijective.{1, 1}
+                                    ⇑(ContinuousLinearMap.coprod.{0, 0, 0, 0}
+                                        (fderiv.{0, 0, 0} ℝ
+                                          (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1,
+                                              u_2}
+                                            f a c)
+                                          0)
+                                        (fderiv.{0, 0, 0} ℝ
+                                          (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{0,
+                                              u_2}
+                                            dual b c)
+                                          0)) →
+                                  ∀ (x : ↑(Compl.compl.{u_2} (Set.range.{u_2, u_1 + 1} ⇑f))),
+                                    Function.Bijective.{u_2 + 1, u_2 + 1}
+                                      ⇑(FundamentalGroup.map.{u_2, u_2}
+                                          (DifferentialGeometry.Topology.VanKampen.subsetToAmbient.{u_2}
+                                            (Compl.compl.{u_2} (Set.range.{u_2, u_1 + 1} ⇑f)))
+                                          x)
+'Poincare4D.CoreNormalImmersionAtlas.TransverseDualSeed.complement_bijective_of_transverse_dual' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+def Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.RegularDifferentialData.{u_1, u_2} : {N :
+    Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} N] → [inst_1 : TopologicalSpace.{u_2} M] → ContinuousMap.{u_1, u_2} N M → M → Prop :=
+fun {N : Type u_1} {M : Type u_2} [TopologicalSpace.{u_1} N] [TopologicalSpace.{u_2} M]
+    (f : ContinuousMap.{u_1, u_2} N M) (y : M) =>
+  ∃ (a : OpenPartialHomeomorph.{0, u_1} ℂ N) (c :
+    OpenPartialHomeomorph.{0, u_2} Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient M),
+    Membership.mem.{0, 0}
+        (PartialEquiv.source.{0, u_1}
+          (PartialHomeomorph.toPartialEquiv.{0, u_1} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} a)))
+        0 ∧
+      Membership.mem.{0, 0}
+          (PartialEquiv.source.{0, u_2}
+            (PartialHomeomorph.toPartialEquiv.{0, u_2} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_2} c)))
+          0 ∧
+        Eq.{u_2 + 1} (f (↑a 0)) y ∧
+          Eq.{u_2 + 1} (↑c 0) y ∧
+            (∀ (x : N), Eq.{u_2 + 1} (f x) y → Eq.{u_1 + 1} x (↑a 0)) ∧
+              ContDiffAt.{0, 0, 0} ℝ 1
+                  (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f a c) 0 ∧
+                Function.Injective.{1, 1}
+                  ⇑(fderiv.{0, 0, 0} ℝ
+                      (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f a c) 0)
+def Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement.DoubleDifferentialData.{u_1, u_2} : {N :
+    Type u_1} →
+  {M : Type u_2} →
+    [inst : TopologicalSpace.{u_1} N] → [inst_1 : TopologicalSpace.{u_2} M] → ContinuousMap.{u_1, u_2} N M → M → Prop :=
+fun {N : Type u_1} {M : Type u_2} [TopologicalSpace.{u_1} N] [TopologicalSpace.{u_2} M]
+    (f : ContinuousMap.{u_1, u_2} N M) (y : M) =>
+  ∃ (a : OpenPartialHomeomorph.{0, u_1} ℂ N) (b : OpenPartialHomeomorph.{0, u_1} ℂ N) (c :
+    OpenPartialHomeomorph.{0, u_2} Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.Ambient M),
+    Membership.mem.{0, 0}
+        (PartialEquiv.source.{0, u_1}
+          (PartialHomeomorph.toPartialEquiv.{0, u_1} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} a)))
+        0 ∧
+      Membership.mem.{0, 0}
+          (PartialEquiv.source.{0, u_1}
+            (PartialHomeomorph.toPartialEquiv.{0, u_1} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_1} b)))
+          0 ∧
+        Membership.mem.{0, 0}
+            (PartialEquiv.source.{0, u_2}
+              (PartialHomeomorph.toPartialEquiv.{0, u_2} (OpenPartialHomeomorph.toPartialHomeomorph.{0, u_2} c)))
+            0 ∧
+          Eq.{u_2 + 1} (f (↑a 0)) y ∧
+            Eq.{u_2 + 1} (f (↑b 0)) y ∧
+              Eq.{u_2 + 1} (↑c 0) y ∧
+                (∀ (x : N), Eq.{u_2 + 1} (f x) y → Eq.{u_1 + 1} x (↑a 0) ∨ Eq.{u_1 + 1} x (↑b 0)) ∧
+                  ContDiffAt.{0, 0, 0} ℝ 1
+                      (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f a c) 0 ∧
+                    ContDiffAt.{0, 0, 0} ℝ 1
+                        (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f b c) 0 ∧
+                      Function.Bijective.{1, 1}
+                        ⇑(ContinuousLinearMap.coprod.{0, 0, 0, 0}
+                            (fderiv.{0, 0, 0} ℝ
+                              (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f a c)
+                              0)
+                            (fderiv.{0, 0, 0} ℝ
+                              (Poincare4D.CoreNormalImmersionAtlas.WholeDoubleChart.branchCoordinates.{u_1, u_2} f b c)
+                              0))

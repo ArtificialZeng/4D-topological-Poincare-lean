@@ -1,0 +1,11 @@
+import WeakWhitneyComplement
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.maxSteps 10000000
+set_option format.width 180
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+#check @Poincare4D.ComplementMeridians.WeakWhitneyComplement.complement_bijective_of_cleared_whitney_disks
+#print axioms Poincare4D.ComplementMeridians.WeakWhitneyComplement.complement_bijective_of_cleared_whitney_disks
+#check @Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_geometric_dual
+#print axioms Poincare4D.ComplementMeridians.NormalImmersionComplement.complement_bijective_of_geometric_dual

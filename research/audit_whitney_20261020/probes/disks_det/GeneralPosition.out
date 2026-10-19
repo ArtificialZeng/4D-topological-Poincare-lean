@@ -1,0 +1,103 @@
+Poincare4D.CoreReembedding.RelativeWhitneyImmersion.exists_relative_immersion : ∀
+  (δ : ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient) (ρ : ℂ → ℝ),
+  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) δ →
+    ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) ρ →
+      HasCompactSupport.{0, 0} ρ →
+        ∀ {S K : Set.{0} ℂ},
+          IsClosed.{0} S →
+            (∀ (z : ℂ), Membership.mem.{0, 0} S z → z ∉ K → Function.Injective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ δ z)) →
+              (∀ (z : ℂ), Membership.mem.{0, 0} K z → Filter.EventuallyEq.{0, 0} (nhds.{0} z) ρ fun (x : ℂ) => 1) →
+                ∀ {ε : ℝ},
+                  LT.lt.{0} 0 ε →
+                    ∃ (v : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient) (w :
+                      Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                      LT.lt.{0} (Norm.norm.{0} v) ε ∧
+                        LT.lt.{0} (Norm.norm.{0} w) ε ∧
+                          ContDiff.{0, 0, 0} ℝ (↑Top.top.{0})
+                              (Poincare4D.CoreReembedding.RelativeWhitneyImmersion.cutoffAffine δ ρ v w) ∧
+                            (∀ (z : ℂ),
+                                Membership.mem.{0, 0} S z →
+                                  Function.Injective.{1, 1}
+                                    ⇑(fderiv.{0, 0, 0} ℝ
+                                        (Poincare4D.CoreReembedding.RelativeWhitneyImmersion.cutoffAffine δ ρ v w) z)) ∧
+                              ∀ z ∉ tsupport.{0, 0} ρ,
+                                Filter.EventuallyEq.{0, 0} (nhds.{0} z)
+                                  (Poincare4D.CoreReembedding.RelativeWhitneyImmersion.cutoffAffine δ ρ v w) δ
+'Poincare4D.CoreReembedding.RelativeWhitneyImmersion.exists_relative_immersion' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.CoreReembedding.SimultaneousWhitneyPosition.exists_relative_simultaneous_filling.{u_1} : ∀ {ι : Type u_1}
+  [Finite.{u_1 + 1} ι] (δ : ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient)
+  (f : ι → ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+  Continuous.{0, 0} δ →
+    (∀ (i : ι), ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) (f i)) →
+      (∀ (i : ι), IsProperMap.{0, 0} (f i)) →
+        ∀ (R : ℝ) {U N K : Set.{0} ℂ},
+          IsOpen.{0} U →
+            U ⊆ Metric.closedBall.{0} 0 R →
+              IsCompact.{0} N →
+                N ⊆ U →
+                  ContDiffOn.{0, 0, 0} ℝ (↑Top.top.{0}) δ (Compl.compl.{0} N) →
+                    (∀ (z : ℂ),
+                        Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) z →
+                          z ∉ U → Function.Injective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ δ z)) →
+                      (∀ (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                          Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) p.1 →
+                            Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) p.2 →
+                              Ne.{1} p.1 p.2 →
+                                p.1 ∉ U →
+                                  p.2 ∉ U →
+                                    Eq.{1} (δ p.1) (δ p.2) →
+                                      Function.Bijective.{1, 1}
+                                        ⇑(fderiv.{0, 0, 0} ℝ
+                                            (Poincare4D.CoreReembedding.WhitneyGeneralPosition.difference δ δ) p)) →
+                        IsCompact.{0} K →
+                          K ⊆ U →
+                            ∀ {ε : ℝ},
+                              LT.lt.{0} 0 ε →
+                                ∃ (g : ℂ → Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                                  ContDiff.{0, 0, 0} ℝ (↑Top.top.{0}) g ∧
+                                    (∀ (z : ℂ),
+                                        Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) z →
+                                          Function.Injective.{1, 1} ⇑(fderiv.{0, 0, 0} ℝ g z)) ∧
+                                      (∀ (z : ℂ), LT.lt.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (g z) (δ z))) ε) ∧
+                                        (∀ (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                                            Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) p.1 →
+                                              Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) p.2 →
+                                                Ne.{1} p.1 p.2 →
+                                                  Eq.{1} (g p.1) (g p.2) →
+                                                    Function.Bijective.{1, 1}
+                                                      ⇑(fderiv.{0, 0, 0} ℝ
+                                                          (Poincare4D.CoreReembedding.WhitneyGeneralPosition.difference
+                                                            g g)
+                                                          p)) ∧
+                                          (∃ (E : Set.{0} ℂ),
+                                              Set.Finite.{0} E ∧
+                                                E ⊆ Metric.closedBall.{0} 0 R ∧
+                                                  ∀ (z : ℂ),
+                                                    Membership.mem.{0, 0}
+                                                        (SDiff.sdiff.{0} (Metric.closedBall.{0} 0 R) E) z →
+                                                      ∀ (w : ℂ),
+                                                        Membership.mem.{0, 0} (Metric.closedBall.{0} 0 R) w →
+                                                          Eq.{1} (g w) (g z) → Eq.{1} w z) ∧
+                                            (∀ (i : ι),
+                                                Set.Finite.{0}
+                                                  (Set.ofPred.{0}
+                                                    fun
+                                                      (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient) =>
+                                                    Membership.mem.{0, 0} K p.1 ∧ Eq.{1} (g p.1) (f i p.2))) ∧
+                                              (∀ (i : ι)
+                                                  (p : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient),
+                                                  Membership.mem.{0, 0} K p.1 →
+                                                    Eq.{1} (g p.1) (f i p.2) →
+                                                      Function.Bijective.{1, 1}
+                                                        ⇑(fderiv.{0, 0, 0} ℝ
+                                                            (Poincare4D.CoreReembedding.WhitneyGeneralPosition.difference
+                                                              g (f i))
+                                                            p)) ∧
+                                                ∃ (C : Set.{0} ℂ),
+                                                  IsCompact.{0} C ∧
+                                                    C ⊆ U ∧ ∀ z ∉ C, Filter.EventuallyEq.{0, 0} (nhds.{0} z) g δ
+'Poincare4D.CoreReembedding.SimultaneousWhitneyPosition.exists_relative_simultaneous_filling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

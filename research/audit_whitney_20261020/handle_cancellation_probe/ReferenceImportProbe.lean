@@ -1,0 +1,3 @@
+import DifferentialGeometry.Topology.Cobordism.HCobordism
+#check @DifferentialGeometry.Topology.hcobordism_strip
+#print axioms DifferentialGeometry.Topology.hcobordism_strip

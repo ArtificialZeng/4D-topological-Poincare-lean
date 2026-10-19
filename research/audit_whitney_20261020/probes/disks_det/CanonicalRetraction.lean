@@ -1,0 +1,14 @@
+import Poincare4D.DiskEmbeddingRetraction
+set_option pp.universes true
+set_option pp.explicit false
+set_option pp.fullNames true
+set_option format.width 180
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.maxSteps 10000000
+#check @Poincare4D.PunctureCoreRetraction.diskOutside
+#print axioms Poincare4D.PunctureCoreRetraction.diskOutside
+#check @Poincare4D.PunctureCoreRetraction.exists_retraction_of_disk_filling
+#print axioms Poincare4D.PunctureCoreRetraction.exists_retraction_of_disk_filling
+#check @Poincare4D.PunctureCoreRetraction.exists_retraction_of_diskSphere_nullhomotopic
+#print axioms Poincare4D.PunctureCoreRetraction.exists_retraction_of_diskSphere_nullhomotopic

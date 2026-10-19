@@ -1,0 +1,22 @@
+import Poincare4D.Freedman.Proper.ActualBareProductConsumer
+import WholeUpperComparisonContract
+import ActualOrderedSlabAttachments
+set_option pp.universes true
+set_option pp.explicit true
+set_option maxRecDepth 4096
+#check @Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#print axioms Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#check @Poincare4D.ActualProductConsumer.endRespectingProduct_of_unmarked
+#print axioms Poincare4D.ActualProductConsumer.endRespectingProduct_of_unmarked
+#check @Poincare4D.CappedBoundary.four_dimensional_model_finrank
+#print axioms Poincare4D.CappedBoundary.four_dimensional_model_finrank
+#check @Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison
+#print axioms Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison
+#check @Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper
+#print axioms Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper
+#check @Poincare4D.OrderedInteriorSlabs.exists_actual_joint_handles_and_ordered_slab_attachments
+#print axioms Poincare4D.OrderedInteriorSlabs.exists_actual_joint_handles_and_ordered_slab_attachments
+#check @Poincare4D.OrderedInteriorSlabs.HasOrderedInteriorSlabAttachments
+#print axioms Poincare4D.OrderedInteriorSlabs.HasOrderedInteriorSlabAttachments
+#check @Poincare4D.OrderedInteriorSlabs.OrderedSlabData.homeomorph
+#print axioms Poincare4D.OrderedInteriorSlabs.OrderedSlabData.homeomorph

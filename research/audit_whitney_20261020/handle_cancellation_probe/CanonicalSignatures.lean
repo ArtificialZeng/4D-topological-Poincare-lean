@@ -1,0 +1,10 @@
+import Poincare4D.Freedman.Proper.ActualBareProductConsumer
+set_option pp.universes true
+set_option pp.explicit true
+set_option maxRecDepth 4096
+#check @Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#print axioms Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_bare_proper_product
+#check @Poincare4D.ActualProductConsumer.endRespectingProduct_of_unmarked
+#print axioms Poincare4D.ActualProductConsumer.endRespectingProduct_of_unmarked
+#check @Poincare4D.CappedBoundary.four_dimensional_model_finrank
+#print axioms Poincare4D.CappedBoundary.four_dimensional_model_finrank

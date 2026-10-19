@@ -1,0 +1,35 @@
+import Poincare4D.InfiniteBranchingTower
+import Poincare4D.InfiniteBranchingInterior
+import Poincare4D.Freedman.Casson.FiniteCancellation.ActualFiniteMarkedPair
+import Poincare4D.Freedman.Casson.TreeRealization.ArbitraryChildReplacement
+import Poincare4D.Freedman.Casson.TreeRealization.InfiniteCorrectedBlockQuotient
+import CandidateTargets
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.maxSteps 10000000
+set_option format.width 180
+#check @Poincare4D.CassonFiniteStandardPair.exists_actual_finite_marked_pair
+#print axioms Poincare4D.CassonFiniteStandardPair.exists_actual_finite_marked_pair
+#check @Poincare4D.CassonMarkedFamily.Arbitrary.exists_two_level_finite_marked_pair
+#print axioms Poincare4D.CassonMarkedFamily.Arbitrary.exists_two_level_finite_marked_pair
+#check @Poincare4D.InfiniteBranchingPlumbingTower.system
+#print axioms Poincare4D.InfiniteBranchingPlumbingTower.system
+#check @Poincare4D.InfiniteBranchingPlumbingTower.compact_subset_wholeInclusion
+#print axioms Poincare4D.InfiniteBranchingPlumbingTower.compact_subset_wholeInclusion
+#check @Poincare4D.InfiniteBranchingPlumbingTower.Interior.isManifold_zero
+#print axioms Poincare4D.InfiniteBranchingPlumbingTower.Interior.isManifold_zero
+#check @Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph
+#print axioms Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph
+#check @Poincare4D.CoreCassonTarget.CandidatePairStandard
+#print axioms Poincare4D.CoreCassonTarget.CandidatePairStandard
+#check @Poincare4D.CoreCassonTarget.CandidateMarkedStandard
+#print axioms Poincare4D.CoreCassonTarget.CandidateMarkedStandard
+#check @Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard
+#print axioms Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard
+#print Poincare4D.CoreCassonTarget.CandidatePairStandard
+#print Poincare4D.CoreCassonTarget.CandidateMarkedStandard
+#print Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard
+
+#print Poincare4D.FiniteBranchingPlumbingTower.LevelTree

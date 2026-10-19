@@ -1,0 +1,29 @@
+@Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} : {M : Type u_1} →
+  (DifferentialGeometry.Topology.Disk 4 → M) → Set.{u_1} M
+'Poincare4D.PunctureCoreRetraction.diskOutside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Poincare4D.PunctureCoreRetraction.exists_retraction_of_disk_filling.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] (d : DifferentialGeometry.Topology.Disk 4 → M)
+  (hd : Topology.IsClosedEmbedding.{0, u_1} d),
+  IsOpen.{u_1} (Set.image.{0, u_1} d (DifferentialGeometry.Topology.diskInterior 4)) →
+    ∀
+      (F :
+        ContinuousMap.{0, u_1} (DifferentialGeometry.Topology.Disk 4)
+          ↑(Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} d)),
+      (∀ (x : ↑(Metric.sphere.{0} 0 1)),
+          Eq.{u_1 + 1} (F (Subtype.mk.{1} (↑x) (Metric.sphere_subset_closedBall.{0} (Subtype.property.{1} x))))
+            ((Poincare4D.PunctureCoreRetraction.diskSphereInOutside.{u_1} d hd) x)) →
+        ∃ (r : ContinuousMap.{u_1, u_1} M ↑(Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} d)),
+          ∀ (x : ↑(Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} d)), Eq.{u_1 + 1} (r ↑x) x
+'Poincare4D.PunctureCoreRetraction.exists_retraction_of_disk_filling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@Poincare4D.PunctureCoreRetraction.exists_retraction_of_diskSphere_nullhomotopic.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] (d : DifferentialGeometry.Topology.Disk 4 → M)
+  (hd : Topology.IsClosedEmbedding.{0, u_1} d),
+  IsOpen.{u_1} (Set.image.{0, u_1} d (DifferentialGeometry.Topology.diskInterior 4)) →
+    ContinuousMap.Nullhomotopic.{0, u_1} (Poincare4D.PunctureCoreRetraction.diskSphereInOutside.{u_1} d hd) →
+      ∃ (r : ContinuousMap.{u_1, u_1} M ↑(Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} d)),
+        ∀ (x : ↑(Poincare4D.PunctureCoreRetraction.diskOutside.{u_1} d)), Eq.{u_1 + 1} (r ↑x) x
+'Poincare4D.PunctureCoreRetraction.exists_retraction_of_diskSphere_nullhomotopic' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
