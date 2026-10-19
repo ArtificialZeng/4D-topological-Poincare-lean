@@ -230,3 +230,24 @@ theorem continuous_norm3 : Continuous norm3 := by
 
 and only then the div/smul-based `continuous_radial3`/`continuous_radial3Inv` (with the `smul3 = (·) • (·)`
 rewrite) are expected to close.  Compiling source is again the `b1f5e1fe` state.
+
+## Round 31: continuity sub-part handed off with exact diagnostics
+
+The explicit-typed-projection fix was applied; the two basic lemmas still fail:
+
+```
+:109:34 failed to synthesize instance Add {x // x ≠ 0}        -- in continuous_axial
+:116:2  Type mismatch: Continuous.add (Continuous.comp continuous_abs h1)
+          (Continuous.add (… h2) (… h3)) has type …            -- in continuous_norm3
+```
+
+Interpretation for whoever continues: (a) `Real.continuous_log` is a **`ContinuousOn`** on `Ioi 0`
+in the pinned version, so `continuous_axial` must use the `ContinuousOn` composition with the
+preimage `(fun s => s + 2) ⁻¹' Ioi 0 = Ioi (-2)` (or `Real.continuousAt_log` plus a pointwise
+argument), not a bare `Continuous.comp`; (b) the `Continuous.add` mismatch is the same
+unfold-shape issue on `norm3`, so state the goal with `show Continuous (fun p : E3 => |p.1| +
+|p.2.1| + |p.2.2|)` before applying `.add`.
+
+Compiling source remains `b1f5e1fe`.  Since this continuity sub-part has now had four attempts
+(rounds 28–31), it is handed off with these diagnostics rather than retried blindly; the core
+definitions and the radial round trips are proved and preserved.
