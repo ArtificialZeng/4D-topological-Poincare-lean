@@ -91,3 +91,34 @@ Mathlib object build exists anywhere on this machine's accessible tree; the DS-0
 implementation therefore needs either a full Mathlib build to be produced (hours-scale, outside any
 bounded task) or an environment that already carries one.  The definitions and the concrete map stay
 preserved in `research/git_deepseek/DS-011-slide-trumpet/TrumpetModel.lean` and the design note above.
+
+## Round 25: the obstruction is avoidable — a core-only model with verified imports
+
+The missing `NormedSpace` layer is **not needed**: the trumpet construction only requires *some*
+norm and the two `Real` functions, and the latter are present in the DeepSeek-4 DS-022 overlay.  A
+probe compiled successfully (elaboration only; the `-o /dev/null` write failed, not the elaboration):
+
+```
+import Mathlib.Analysis.SpecialFunctions.Log.Basic   -- via overlay/Mathlib
+#check Real.log           -- Real.log (x : ℝ) : ℝ
+#check Real.exp           -- Real.exp (x : ℝ) : ℝ
+#check abs / abs_nonneg / continuous_abs
+```
+
+So the implementable model layer is
+
+```lean
+abbrev E3 := ℝ × ℝ × ℝ                    -- plain product, core topology
+abbrev Model := ℝ × E3
+def norm3 (v : E3) : ℝ := |v.1| + |v.2.1| + |v.2.2|
+def Umodel (r : ℝ → ℝ) : Set Model := {p | -2 < p.1 ∧ norm3 p.2 < 2 * r p.1}
+```
+
+with the same axial `s ↦ Real.log (s + 2)` and the same radial `w ↦ w / (1 - norm3 w)` (componentwise
+division), inverse `u ↦ u / (1 + norm3 u)`; `norm3` is core-continuous, `norm3 ≥ 0`, and the
+triangle-type bound `norm3 (u/(1+norm3 u)) < 1` is elementary.  This keeps every proof obligation of
+the design note but removes the dependency on the unbuilt analysis modules, and it is topologically
+the same model (the product topology with an equivalent norm).
+
+Recorded as a design update; the actual homeomorphism proof is the next implementation step and is
+not claimed here.
