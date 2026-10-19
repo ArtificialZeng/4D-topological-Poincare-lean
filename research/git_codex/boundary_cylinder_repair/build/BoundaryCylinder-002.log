@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_cylinder_repair/BoundaryCylinder.lean:31:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f.unop.op)) θ)
+in the target expression
+  reparam F (boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f)) θ)) =
+    reparam (reparam F (boundaryParameter θ)) (parameterMap f.unop)
+
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K X : Set M
+m : ℕ
+F : Germ (↑(Boundary m)) M Q K
+x✝¹ x✝ : SimplexCategoryᵒᵖ
+f : x✝¹ ⟶ x✝
+θ : ∂Δ[m + 1].toSSet.obj x✝¹
+⊢ reparam F (boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f)) θ)) =
+    reparam (reparam F (boundaryParameter θ)) (parameterMap f.unop)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_cylinder_repair/BoundaryCylinder.lean:46:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f.unop.op)) θ)
+in the target expression
+  reparam H
+      ((boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f)) θ)).prodMk
+        (simplexTime ((ConcreteCategory.hom (Δ[1].map f)) τ))) =
+    reparam (reparam H ((boundaryParameter θ).prodMk (simplexTime τ))) (parameterMap f.unop)
+
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K X : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+x✝¹ x✝ : SimplexCategoryᵒᵖ
+f : x✝¹ ⟶ x✝
+θ : ∂Δ[m + 1].toSSet.obj x✝¹
+τ : Δ[1].obj x✝¹
+⊢ reparam H
+      ((boundaryParameter ((ConcreteCategory.hom (∂Δ[m + 1].toSSet.map f)) θ)).prodMk
+        (simplexTime ((ConcreteCategory.hom (Δ[1].map f)) τ))) =
+    reparam (reparam H ((boundaryParameter θ).prodMk (simplexTime τ))) (parameterMap f.unop)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_cylinder_repair/BoundaryCylinder.lean:58:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam ?g (ContinuousMap.comp ?r ?s)
+in the target expression
+  reparam H ((boundaryParameter θ).prodMk (ContinuousMap.const (↑(Parameter (unop n))) 0)) =
+    reparam (reparam H (atTime 0)) (boundaryParameter θ)
+
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+n : SimplexCategoryᵒᵖ
+θ : ∂Δ[m + 1].toSSet.obj n
+⊢ reparam H ((boundaryParameter θ).prodMk (ContinuousMap.const (↑(Parameter (unop n))) 0)) =
+    reparam (reparam H (atTime 0)) (boundaryParameter θ)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_cylinder_repair/BoundaryCylinder.lean:73:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  reparam ?g (ContinuousMap.comp ?r ?s)
+in the target expression
+  reparam H ((boundaryParameter θ).prodMk (ContinuousMap.const (↑(Parameter (unop n))) 1)) =
+    reparam (reparam H (atTime 1)) (boundaryParameter θ)
+
+M : Type u_1
+Q : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace Q
+K : Set M
+m : ℕ
+H : Germ (↑(Boundary m) × ↑unitInterval) M Q K
+n : SimplexCategoryᵒᵖ
+θ : ∂Δ[m + 1].toSSet.obj n
+⊢ reparam H ((boundaryParameter θ).prodMk (ContinuousMap.const (↑(Parameter (unop n))) 1)) =
+    reparam (reparam H (atTime 1)) (boundaryParameter θ)
+'LashofBoundaryCylinder.boundaryMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofBoundaryCylinder.cylinderMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofBoundaryCylinder.cylinderMap_start' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofBoundaryCylinder.cylinderMap_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofBoundaryCylinder.cylinderMap_restrict' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

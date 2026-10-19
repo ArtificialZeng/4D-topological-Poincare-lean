@@ -1,0 +1,40 @@
+{
+  "task": "CX-BOUNDARY-CYLINDER-REPAIR",
+  "original_task": "DS-038",
+  "status": "AUTHOR_COMPILED",
+  "proof_accepted": false,
+  "prior_attempt": "777965f1e1b3f4b2148e322a1b130a08c78f24a4",
+  "original_statements_unchanged": true,
+  "compiler": "official Lean4.35.0",
+  "builds": [
+    {
+      "module": "BoundaryCylinder",
+      "record": "build/BoundaryCylinder-003.json",
+      "source_sha256": "4622eba14defe3160322b48bc5f9ad71a2a1a4678b2c16197af4f519d2420cca",
+      "exit_code": 0
+    },
+    {
+      "module": "BoundaryHomotopy",
+      "record": "build/BoundaryHomotopy-002.json",
+      "source_sha256": "573404b1ed872ec6eda6267cec6cec725bf828ce3f31c46af96243fc1fe2c686",
+      "exit_code": 0
+    }
+  ],
+  "all_public_declarations_queried": 8,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "root_compiles": 5,
+  "attribution": {
+    "codex": "Original template/contracts and dependencies; corrected categorical/naturality/endpoint proofs; actual Homotopy and constant-base consumer.",
+    "deepseek": "Preserved attempted five proof bodies777965f1; successful compile-first attempt, but no successful build before transfer."
+  },
+  "dependencies": [
+    "5a5c4b6cfb8384af0bd886de8a1fa422816cf40e",
+    "96aaebe62c99c259177edcf9c7c4f0cfef817e46",
+    "original SimplexIntervalTime and RegularDiskBoundaryCompression"
+  ],
+  "remaining": "Identify geometric boundaryMap endpoints with the original arbitrary boundary square, then instantiate relative cylinder lifting for strict disk-to-point boundary RLP. Full S2/DET/Poincare remain open in the formalization."
+}
