@@ -62,6 +62,26 @@ actual cofinal level control, not merely local finiteness. A real compact
 support/band interface is being retained rather than re-proving local shifts.
 The original theorem is unproved and no completion percentage is changed.
 
+## Accepted actual smooth transport geometry and global Morse candidate
+
+Actual14-source/216-owned smooth transport geometry is now independently
+accepted (reviewa6131ca3/handoff9d06715b); actual same-flow level diffeomorphisms,
+literal derivative-quotient frame transport, entire original tube transport,
+and original R buffers/initial-inclusive slab partition. The original-M/R
+buffer endpoint has NOT placed every sphere into one of those bands or a
+common cancellation layer; the explicit hs/ht conditions remain essential.
+
+Actual native small shift, finite separation61aff297 and global LF assembly
+c0cb9102 are frozen author candidates. The latter produces true globally
+distinct native critical values and complete new OriginalMorseData on SAME W,
+with old physical functions, proper/sublevel and actual lower bounda0. It does
+not yet provide a rebuilt countable source for newg or retain the fixed>-3
+normalization. Root and another Codex author are supplying real height
+translation and all-new inputs/source/realization, with proper controls
+retained. Generic high-index cell inclusion pi1 invariance is separately
+active; this is not construction of an actual common working piece or its
+group. No original theorem or completion percentage claim follows.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.
