@@ -1576551,8 +1576551,8 @@
   "jobs": {},
   "workers": {
     "codex": {
-      "status": "PAUSED",
-      "reason": "Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback.",
+      "status": "AVAILABLE",
+      "reason": "2026-10-19 current account ordinaryUsageAllowed=true (12% weekly used); root plus three collaboration workers started. Historical child quota failure retained; no credit reset, account or paid API change.",
       "capability": {
         "available": true,
         "auth_method": "chatgpt",
@@ -1576588,7 +1576588,7 @@
     },
     "claude": {
       "status": "AVAILABLE",
-      "reason": "Authenticated model probe passed",
+      "reason": "Desktop actual subtree proof b19cbca5 handed off; next per-disk packet ready; no permission prompt observed. Old root patch approved by user.",
       "capability": {
         "available": true,
         "auth_method": "claude_subscription",
@@ -1580804,6 +1580804,18 @@
       "codex_candidate": "4589f4935e96033ec1ee6dbc3df5ed59ae57c320",
       "claude_candidate": "6a29c34a9f87e940c617051c3a9cd53e3822de69",
       "claude_next": "CL-003-DESIGNSUBTREE"
+    },
+    {
+      "at": "2026-10-19T06:50:31.140670+00:00",
+      "kind": "execution_authority_and_successor",
+      "claude_proof": "b19cbca5",
+      "claude_next": "CL-003-DESIGNPERDISK",
+      "desktop_deepseek": "old Goal256 blocked; preserve history, fresh isolated worker pending precise new consumer",
+      "codex_subagents": [
+        "boundary_consumer_packet",
+        "claude_next_geometry",
+        "actual_boundary_rlp"
+      ]
     }
   ],
   "milestones": [
@@ -1581709,7 +1581721,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T06:37:42.427286+00:00",
+  "updated_at": "2026-10-19T06:50:31.140677+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1586288,8 +1586300,8 @@
     "CL-003-DESIGNSUBTREE": {
       "id": "CL-003-DESIGNSUBTREE",
       "owner": "claude",
-      "state": "READY",
-      "status": "READY_NOT_ACKNOWLEDGED",
+      "state": "SUBMITTED",
+      "status": "HANDED_OFF",
       "worktree": "/Users/zeng/Lean4D-worktrees/claude",
       "branch": "agent/claude",
       "allowed_paths": [
@@ -1586297,11 +1586309,37 @@
         "research/git_claude/shrinking/design-subtree-build/"
       ],
       "packet": "coord/dispatch/claude-design-subtree/BRIEF.md",
-      "author_ack_received": false,
+      "author_ack_received": true,
       "proof_accepted": false,
       "spec_approved": true,
-      "updated_at": "2026-10-19T06:37:42.402676+00:00",
-      "next_step": "Actual descendant subtree and whole stage intersection identity; no review wait; no new CLI launched."
+      "updated_at": "2026-10-19T06:50:31.140248+00:00",
+      "next_step": "Continue whole-stage per-disk consumer immediately; author candidate reusable.",
+      "ack_commit": "72d35ecd",
+      "candidate_sha": "b19cbca5",
+      "handoff_sha": "8341428d",
+      "author_compiled": true,
+      "independent_accepted": false
+    },
+    "CL-003-DESIGNPERDISK": {
+      "id": "CL-003-DESIGNPERDISK",
+      "owner": "claude",
+      "state": "READY",
+      "status": "READY_NOT_ACKNOWLEDGED",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "allowed_paths": [
+        "research/git_claude/shrinking/DesignPerDisk.lean",
+        "research/git_claude/shrinking/design-per-disk-build/"
+      ],
+      "packet": "coord/dispatch/claude-design-per-disk/BRIEF.md",
+      "spec_approved": true,
+      "author_ack_received": false,
+      "proof_accepted": false,
+      "updated_at": "2026-10-19T06:50:31.140248+00:00",
+      "dependencies": [
+        "b19cbca5"
+      ],
+      "next_step": "Whole original tail ShrinksInside relative to one actual descendant disk; no review wait."
     }
   },
   "recovery": {
