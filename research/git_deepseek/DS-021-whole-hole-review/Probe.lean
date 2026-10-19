@@ -1,0 +1,9 @@
+import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+#check Homeomorph.addRight
+#check Homeomorph.smulOfNeZero
+#check IsometryEquiv.addRight
+#check Homeomorph.toOpenPartialHomeomorphOfImageEq
+#check Metric.isOpen_ball
+#check isOpen_ball
+#check mem_ball_self
