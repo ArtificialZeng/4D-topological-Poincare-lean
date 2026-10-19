@@ -2,6 +2,7 @@
 
 Owner: Codex proof engineer, branch `agent/codex`. Exclusive directory:
 `research/git_codex/actual_interior_correction_regularity/`.
+Proof and verification commit: `4e4ceeff1b2674f21aa5d49467751d966c29ee05`.
 
 ## Proved
 
