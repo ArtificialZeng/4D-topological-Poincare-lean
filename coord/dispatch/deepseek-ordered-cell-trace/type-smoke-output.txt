@@ -1,0 +1,31 @@
+S.faces ⊆ R.faces →
+  L.faces ⊆ S.faces →
+    (Monotone fun j => (↑(e j)).card) →
+      Disjoint (cell R ↑(e i)) D → cell R ↑(e i) ∩ protectedCarrier S L e R D ↑i = lowerTrace R ↑(e i) : Prop
+lowerTrace R ↑(e i) ⊆ protectedCarrier S L e R D ↑i : Prop
+(derivedNeighborhoodCell R ↑(e i)).space ∩ protectedCarrier S L e R D ↑i ⊆ lowerTrace R ↑(e i) : Prop
+EdwardsKirbyCellSelection.previousFaces_subset.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (S L : Geometry.SimplicialComplex ℝ E) {n : ℕ} (e : Fin n ≃ ↑(S.faces \ L.faces)) (hLS : L.faces ⊆ S.faces) (m : ℕ) :
+  previousFaces S L e m ⊆ S.faces
+EdwardsKirbyCellSelection.previousFaces_no_coface.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (S L : Geometry.SimplicialComplex ℝ E) {n : ℕ} (e : Fin n ≃ ↑(S.faces \ L.faces))
+  (he : Monotone fun i => (↑(e i)).card) (i : Fin n) (t : Finset E) : t ∈ previousFaces S L e ↑i → ¬↑(e i) ⊆ t
+EdwardsKirbyCellSelection.proper_faces_previous.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (S L : Geometry.SimplicialComplex ℝ E) {n : ℕ} (e : Fin n ≃ ↑(S.faces \ L.faces))
+  (he : Monotone fun i => (↑(e i)).card) (i : Fin n) {t : Finset E} (ht : t.Nonempty) (hti : t ⊂ ↑(e i)) :
+  t ∈ previousFaces S L e ↑i
+DifferentialGeometry.Topology.PiecewiseLinear.subset_or_subset_of_nonempty_derivedNeighborhoodCell_inter.{u_1}
+  {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (K : Geometry.SimplicialComplex ℝ E) {s t : Finset E}
+  (hs : s ∈ K.faces) (ht : t ∈ K.faces)
+  (hne : ((derivedNeighborhoodCell K s).space ∩ (derivedNeighborhoodCell K t).space).Nonempty) : s ⊆ t ∨ t ⊆ s
+Geometry.SimplicialComplex.nonempty_of_mem_faces.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Ring 𝕜] [PartialOrder 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] {K : Geometry.SimplicialComplex 𝕜 E} {s : Finset E} (hs : s ∈ K.faces) : s.Nonempty
+EdwardsKirbyCellSelection.protectedCarrier.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (S L : Geometry.SimplicialComplex ℝ E) {n : ℕ} (e : Fin n ≃ ↑(S.faces \ L.faces)) (R : Geometry.SimplicialComplex ℝ E)
+  (D : Set E) (m : ℕ) : Set E
+EdwardsKirbyDerivedHandlePair.lowerTrace.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) : Set E
+EdwardsKirbyDerivedHandlePair.lowerTrace_eq_preceding_filtration.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces) :
+  lowerTrace K s =
+    (derivedNeighborhoodCell K s).space ∩ ⋃ t ∈ {t | t ∈ K.faces ∧ t.card < s.card}, (derivedNeighborhoodCell K t).space
