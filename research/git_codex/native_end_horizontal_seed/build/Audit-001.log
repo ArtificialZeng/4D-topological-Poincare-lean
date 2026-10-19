@@ -1,0 +1,129 @@
+AUDIT	Poincare4D.NativeEndHorizontalSeed.exists_product_end_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.exists_bottom_joint_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.pullback_rate	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.pullback_horizontal_face_rate	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.horizontalLift_smoothAt	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.exists_top_joint_horizontal_seed	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeEndHorizontalSeed.horizontalLift_height_rate	#[propext, Classical.choice, Quot.sound]
+COUNT	7
+@Poincare4D.NativeEndHorizontalSeed.exists_product_end_horizontal_seed.{u_1, u_2, u_3,
+    u_4} : ∀ {P : Type u_1} [inst : TopologicalSpace.{u_1} P] [inst_1 : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] {E : Type u_2}
+  {H : Type u_3} {X : Type u_4} [inst_3 : NormedAddCommGroup.{u_2} E] [inst_4 : NormedSpace.{0, u_2} ℝ E]
+  [inst_5 : TopologicalSpace.{u_3} H] [inst_6 : TopologicalSpace.{u_4} X] [inst_7 : ChartedSpace.{u_3, u_4} H X]
+  {J : ModelWithCorners.{0, u_2, u_3} ℝ E H} [inst_8 : IsManifold.{0, u_2, u_3, u_4} J (↑Top.top.{0}) X]
+  (e :
+    PartialDiffeomorph.{0, 0, u_2, 0, u_3, u_1, u_4}
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+        (modelWithCornersEuclideanHalfSpace 1))
+      J (Prod.{u_1, 0} P ↑unitInterval) X ↑Top.top.{0})
+  (g height : X → ℝ),
+  ContMDiff.{0, u_2, u_3, u_4, 0, 0, 0} J (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g →
+    ∀ (t₀ : ↑unitInterval),
+      (∀ (p : P),
+          Membership.mem.{u_1, u_1}
+            (PartialEquiv.source.{u_1, u_4} (PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e))
+            (Prod.mk.{u_1, 0} p t₀)) →
+        (∀ (q : Prod.{u_1, 0} P ↑unitInterval),
+            Membership.mem.{u_1, u_1}
+                (PartialEquiv.source.{u_1, u_4} (PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e)) q →
+              Eq.{1} (height (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e) q)) ↑q.2) →
+          ∀ (p : P),
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                  (fun x =>
+                    g (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e) (Prod.mk.{u_1, 0} x t₀)))
+                  p →
+              ∃ O,
+                Membership.mem.{u_4, u_4} O
+                    (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e) (Prod.mk.{u_1, 0} p t₀)) ∧
+                  IsOpen.{u_4} O ∧
+                    O ⊆
+                        PartialEquiv.target.{u_1, u_4}
+                          (PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e) ∧
+                      ∃ V,
+                        ContMDiffOn.{0, u_2, u_3, u_4, u_2, max u_2 u_3, max u_2 u_4} J
+                            (ModelWithCorners.tangent.{0, u_2, u_3} J) (↑Top.top.{0}) (fun x => ⟨x, V x⟩) O ∧
+                          Eq.{1}
+                              ((mfderiv% g
+                                  (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e)
+                                    (Prod.mk.{u_1, 0} p t₀)))
+                                (V
+                                  (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, u_2, 0, u_3, u_1, u_4} e)
+                                    (Prod.mk.{u_1, 0} p t₀))))
+                              (-1) ∧
+                            ∀ (x : X), Membership.mem.{u_4, u_4} O x → Eq.{1} ((mfderiv% height x) (V x)) 0
+@Poincare4D.NativeEndHorizontalSeed.exists_bottom_joint_horizontal_seed.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace.{u_1} P] [inst_1 : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{u_1} P) (H : Prod.{u_1, 0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ℝ → ℝ),
+  ContMDiff.{0, 0, 0, u_1, 0, 0, 0}
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+        (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+          (modelWithCornersEuclideanHalfSpace 1))
+        (modelWithCornersSelf.{0, 0} ℝ ℝ))
+      (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) H →
+    ∀ (s₀ : ℝ) (p : P),
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => H (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.bottom.{u_1} ↑U) x) s₀)) p →
+        ∃ O,
+          Membership.mem.{u_1, u_1} O (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.bottom.{u_1} ↑U) p) s₀) ∧
+            IsOpen.{u_1} O ∧
+              ∃ V,
+                ContMDiffOn.{0, 0, 0, u_1, 0, 0, u_1}
+                    (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersEuclideanHalfSpace 1))
+                      (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                    (ModelWithCorners.tangent.{0, 0, 0}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersEuclideanHalfSpace 1)))
+                    (↑Top.top.{0}) (fun z => ⟨z.1, V z⟩) O ∧
+                  Eq.{1}
+                      (((mfderiv% fun x => H (Prod.mk.{u_1, 0} x s₀)) ((Poincare4D.ProperCobordism.bottom.{u_1} ↑U) p))
+                        (V (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.bottom.{u_1} ↑U) p) s₀)))
+                      (-1) ∧
+                    ∀ (z : Prod.{u_1, 0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ℝ),
+                      Membership.mem.{u_1, u_1} O z →
+                        Eq.{1} ((mfderiv% (Poincare4D.BoundaryCompatibleSeed.height.{u_1} U) z.1) (V z)) 0
+@Poincare4D.NativeEndHorizontalSeed.exists_top_joint_horizontal_seed.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace.{u_1} P] [inst_1 : ChartedSpace.{0, u_1} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{u_1} P) (H : Prod.{u_1, 0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ℝ → ℝ),
+  ContMDiff.{0, 0, 0, u_1, 0, 0, 0}
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+        (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+          (modelWithCornersEuclideanHalfSpace 1))
+        (modelWithCornersSelf.{0, 0} ℝ ℝ))
+      (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) H →
+    ∀ (s₀ : ℝ) (p : ↥U),
+      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, u_1}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+            (fun x => H (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.top.{u_1} ↑U) x) s₀)) p →
+        ∃ O,
+          Membership.mem.{u_1, u_1} O (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.top.{u_1} ↑U) p) s₀) ∧
+            IsOpen.{u_1} O ∧
+              ∃ V,
+                ContMDiffOn.{0, 0, 0, u_1, 0, 0, u_1}
+                    (ModelWithCorners.prod.{0, 0, 0, 0, 0}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersEuclideanHalfSpace 1))
+                      (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                    (ModelWithCorners.tangent.{0, 0, 0}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (modelWithCornersEuclideanHalfSpace 1)))
+                    (↑Top.top.{0}) (fun z => ⟨z.1, V z⟩) O ∧
+                  Eq.{1}
+                      (((mfderiv% fun x => H (Prod.mk.{u_1, 0} x s₀)) ((Poincare4D.ProperCobordism.top.{u_1} ↑U) p))
+                        (V (Prod.mk.{u_1, 0} ((Poincare4D.ProperCobordism.top.{u_1} ↑U) p) s₀)))
+                      (-1) ∧
+                    ∀ (z : Prod.{u_1, 0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{u_1} ↑U) ℝ),
+                      Membership.mem.{u_1, u_1} O z →
+                        Eq.{1} ((mfderiv% (Poincare4D.BoundaryCompatibleSeed.height.{u_1} U) z.1) (V z)) 0
+'Poincare4D.NativeEndHorizontalSeed.exists_bottom_joint_horizontal_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeEndHorizontalSeed.exists_top_joint_horizontal_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
