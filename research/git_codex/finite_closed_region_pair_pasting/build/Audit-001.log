@@ -1,0 +1,70 @@
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.continuous_finiteRegionMap._simp_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_on_region	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.outside_interiors_of_region_seam	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.continuous_finiteRegionMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph._proof_1	#[]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap._proof_1	#[Classical.choice]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_outside_regions._simp_1_1	#[propext]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_leftInverse	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.region_index_unique	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_outside_interiors	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph_outside_interiors	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap.congr_simp	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_outside_regions	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_outside_interiors._simp_1_1	#[propext]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph_on_region	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap.eq_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteRegionMap_leftInverse._simp_1_1	#[propext]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph._proof_2	#[]
+AUDIT	Poincare4D.FiniteClosedRegionPairPasting.symm_fixes_seams	#[propext, Classical.choice, Quot.sound]
+COUNT	25
+@Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph.{u_1,
+    u_2} : {X : Type u_1} →
+  {ι : Type u_2} →
+    [inst : TopologicalSpace.{u_1} X] →
+      {S T : Set.{u_1} X} →
+        {K : ι → Set.{u_1} X} →
+          [Fintype.{u_2} ι] →
+            (∀ (i : ι), IsClosed.{u_1} (K i)) →
+              (Pairwise.{u_2} fun i j => Disjoint.{u_1} (K i) (K j)) →
+                (h : (i : ι) → Homeomorph.{u_1, u_1} ↑(Inter.inter.{u_1} S (K i)) ↑(Inter.inter.{u_1} T (K i))) →
+                  (∀ (x : X),
+                      (∀ (i : ι), x ∉ interior.{u_1} (K i)) →
+                        (Membership.mem.{u_1, u_1} S x ↔ Membership.mem.{u_1, u_1} T x)) →
+                    (∀ (i : ι) (x : ↑(Inter.inter.{u_1} S (K i))),
+                        ↑x ∉ interior.{u_1} (K i) → Eq.{u_1 + 1} ↑((h i) x) ↑x) →
+                      Homeomorph.{u_1, u_1} ↑S ↑T
+@Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph_on_region.{u_1,
+    u_2} : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace.{u_1} X] {S T : Set.{u_1} X} {K : ι → Set.{u_1} X}
+  [inst_1 : Fintype.{u_2} ι] (hK : ∀ (i : ι), IsClosed.{u_1} (K i))
+  (hd : Pairwise.{u_2} fun i j => Disjoint.{u_1} (K i) (K j))
+  (h : (i : ι) → Homeomorph.{u_1, u_1} ↑(Inter.inter.{u_1} S (K i)) ↑(Inter.inter.{u_1} T (K i)))
+  (houtside :
+    ∀ (x : X), (∀ (i : ι), x ∉ interior.{u_1} (K i)) → (Membership.mem.{u_1, u_1} S x ↔ Membership.mem.{u_1, u_1} T x))
+  (hfix : ∀ (i : ι) (x : ↑(Inter.inter.{u_1} S (K i))), ↑x ∉ interior.{u_1} (K i) → Eq.{u_1 + 1} ↑((h i) x) ↑x) (i : ι)
+  (x : ↑S) (hx : Membership.mem.{u_1, u_1} (K i) ↑x),
+  Eq.{u_1 + 1}
+    ↑((Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph.{u_1, u_2} hK hd h houtside hfix) x)
+    ↑((h i) (Subtype.mk.{u_1 + 1} ↑x ⋯))
+@Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph_outside_interiors.{u_1,
+    u_2} : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace.{u_1} X] {S T : Set.{u_1} X} {K : ι → Set.{u_1} X}
+  [inst_1 : Fintype.{u_2} ι] (hK : ∀ (i : ι), IsClosed.{u_1} (K i))
+  (hd : Pairwise.{u_2} fun i j => Disjoint.{u_1} (K i) (K j))
+  (h : (i : ι) → Homeomorph.{u_1, u_1} ↑(Inter.inter.{u_1} S (K i)) ↑(Inter.inter.{u_1} T (K i)))
+  (houtside :
+    ∀ (x : X), (∀ (i : ι), x ∉ interior.{u_1} (K i)) → (Membership.mem.{u_1, u_1} S x ↔ Membership.mem.{u_1, u_1} T x))
+  (hfix : ∀ (i : ι) (x : ↑(Inter.inter.{u_1} S (K i))), ↑x ∉ interior.{u_1} (K i) → Eq.{u_1 + 1} ↑((h i) x) ↑x)
+  (x : ↑S),
+  ↑x ∉ ⋃ i, interior.{u_1} (K i) →
+    Eq.{u_1 + 1}
+      ↑((Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph.{u_1, u_2} hK hd h houtside hfix) x)
+      ↑x
+'Poincare4D.FiniteClosedRegionPairPasting.finiteClosedRegionPairHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
