@@ -1582081,6 +1582081,19 @@
       "cycle": "explicit-cycle-003-DS086",
       "source_proof": "b004164606fdcbe00408339d129d2bac5c8da6fb",
       "previous_candidate": "124ca05a17e6328c5bb829c029fbe058c735dc11"
+    },
+    {
+      "at": "2026-10-19T21:28:04.983611+00:00",
+      "kind": "explicit_bounded_cycle_started",
+      "cycle": "explicit-cycle-003-DS086",
+      "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT"
+    },
+    {
+      "at": "2026-10-19T21:28:04.984940+00:00",
+      "kind": "development_claimed",
+      "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
+      "claim_id": "development-pull-ae47379599a6425382986fedf3c3cc0b",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1582989,7 +1583002,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-19T21:28:02.062702+00:00",
+  "updated_at": "2026-10-19T21:28:04.984975+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1591449,7 +1591462,7 @@
           "full_original_theorem_proved": false
         },
         "explicit-cycle-003-DS086": {
-          "status": "APPROVED",
+          "status": "RUNNING",
           "approved_at": "2026-10-19T21:28:02.061138+00:00",
           "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
           "max_calls": 1,
@@ -1591457,7 +1591470,8 @@
           "max_seconds": 1200,
           "max_steps": 40,
           "prior_counters_reset": false,
-          "daily_cap_unchanged": 12
+          "daily_cap_unchanged": 12,
+          "started_at": "2026-10-19T21:28:04.983608+00:00"
         }
       },
       "execution_mode": "explicit bounded one-task cycle over existing queue"
@@ -1592115,7 +1592129,7 @@
     "DS-086-PROTECTED-REGULAR-END-TRANSPORT": {
       "id": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_PROTECTED_END_CONSUMER",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1592148,8 +1592162,40 @@
       "completion_criteria": "CP1-CP3 actual Lean source, all-owned audit, zero warnings, standard axioms, host manifest binds exact sources; scope claims no farther than saved proof.",
       "consumer": "Literal finite 4D boundary Morse attachment source through regular gaps; same ambient compatibility and original low cut preserved.",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T21:28:02.061117+00:00",
-      "next_step": "Construct actual end ambient maps, checkpoint, then sublevel restrictions and original-data producer."
+      "updated_at": "2026-10-19T21:28:04.984937+00:00",
+      "next_step": "Development pull claim development-pull-ae47379599a6425382986fedf3c3cc0b",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-ae47379599a6425382986fedf3c3cc0b",
+          "at": "2026-10-19T21:28:04.984938+00:00"
+        }
+      ]
+    },
+    "development-pull-ae47379599a6425382986fedf3c3cc0b": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-086-PROTECTED-REGULAR-END-TRANSPORT"
+      ],
+      "obligation_key": "DS086-protected-original-end-ambient-and-sublevel-transport",
+      "allowed_paths": [
+        "research/git_deepseek/DS-086-protected-regular-end-transport/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "096bef02019b49528a585d5b42fbe5a6",
+      "dependency_pins": [
+        {
+          "task_id": "DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS",
+          "candidate_sha": "d30747b0a6ddd843ef820221bf7f6e24a464273e"
+        }
+      ],
+      "claimed_at": "2026-10-19T21:28:04.984930+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
