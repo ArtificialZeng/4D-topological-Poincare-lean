@@ -216,3 +216,22 @@ Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  No st
 round 37; all delivered contracts remain complete, standard-three and Git-replayable, and the standing
 offer (round 23) still describes what this environment can take next.
 
+
+## Round 39 standing status
+
+Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  If the session pauses
+here, this is the complete state of the worktree:
+
+* **Complete, standard-three, Git-replayable**: DS-025/026/027 chain (18-module closure), DS-029,
+  DS-030, DS-033, DS-035, DS-040 (upstream-accepted at `6fb1aca2`), DS-041 (`d1b83cb1`, exit 0,
+  2.41 s).
+* **Preserved but unfinished**: DS-011 slide/trumpet (core definitions and radial round trips proved
+  in `TrumpetCore.lean`; continuity sub-part handed off with exact diagnostics in
+  `DS-011-TRUMPET-DESIGN-NOTE.md`).
+* **Transferred elsewhere**: DS-028 gluing, DS-031 endpoint, DS-034, DS-036–039 (Codex); the Claude
+  thread-flatness dispatch.
+* **Not dispatched**: DS-011 as a whole; DS-001's general tube producer remains the open research
+  item.
+
+The original four-dimensional topological Poincaré goal is unchanged and **not** complete.
+
