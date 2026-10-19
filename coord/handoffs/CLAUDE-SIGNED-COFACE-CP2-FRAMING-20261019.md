@@ -19,3 +19,34 @@
   preservation of self-homeomorphisms of `CompactHandle` (IOD), and the reduction "CP2 for the opaque `finitePair` ⇔ CP2
   for ANY marked pair with the same outer specification". Nothing will be claimed about the corrected target until root
   fixes it.
+
+## Update (2026-10-20): infrastructure, sign, prototype, route
+
+- **`34c094d0` (receipt 33).** Proved, standard three axioms:
+  - `homeomorph_mem_boundarySet_iff`: compact-handle homeomorphisms preserve the product boundary (IOD);
+  - `boundaryRestrict`;
+  - `FramedFaceStatement Φ T`, the CP2 shape for any target;
+  - `framedFaceStatement_witness_iff`: the actual coface statement equals the statement for ANY marked pair `Q` with
+    the outer specification of `finitePair`, so the opaque `Classical.choose` is irrelevant.
+- **`bde775b2`.** `rotSrc` is a constant rotation, so `rotChart` is also framed ±2. The prototype stage-2 core is
+  `D(U, ±2)`, a nontrivial twist knot, while the actual stage-2 core is an unknot. The prototype and actual nested pairs
+  are not S³-equivalent.
+- **`1ac129e9`.** The sign convention appears reversed (derived, not formal):
+  - `ε_actual(false) = +1`, from `signedSwap` and the orientation-preserving `finitePair`;
+  - the pushed-in `spanMap` clasp chain of the un-conjugated `tubeChart` has double-point sign −1;
+  - so the zero-framed target should conjugate iff `s = false`. A safe form is a global constant `c` with
+    `signedTubeParam₀ (xor s c)`.
+- **Route analysis for any corrected CP2.**
+  - The existing S³ coordinates are opaque at several layers: `ReferenceCancellation.bidiskBall` (`.choose`),
+    `StandardCapAttachment.exists_ballComparison`, `exists_cap_straightening`, and the `ExplicitPeriodicTube` radius and
+    extension.
+  - The parent torus therefore has no explicit position in any existing coordinates; only the child coface is explicit,
+    as `Disk × S¹` in the reference cancellation.
+  - A proof needs a NEW explicit homeomorphism `Φ : ∂Filled → S³` with `Φ = finitePair` on the parent torus and
+    `Φ ∘ coface = target`, i.e. explicit kinky-handle-boundary geometry. Then `H = Φ ∘ finitePair⁻¹`, by
+    `framedFaceStatement_comp_iff`.
+  - Estimate: multi-thousand-line explicit 3D topology. It splits into (a) the explicit intrinsic boundary of `Filled`,
+    (b) its explicit S³ identification, and (c) exact tube matching.
+- **Root decision needed:** the corrected target (zero framing, sign), and whether to (A) commission `Φ`, (B) re-base
+  the prototype on zero-framed charts, or (C) re-plan the consumer. Claude will not change the contract, and will not
+  start (A)/(B) as new modules without root's reservation.
