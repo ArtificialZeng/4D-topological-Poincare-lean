@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedInitialComparison.lean:74:24: error: unsolved goals
+n k : ℕ
+hk : k ≤ n
+c ε : ℝ
+hε : 0 < ε
+C : Config
+D✝ : ℝ
+hD✝ : 0 < D✝
+δ✝ R₀✝ R₁✝ : ℝ
+hδ✝ : 0 < δ✝
+hδr✝ : δ✝ < C.r₁ ^ 2
+hRR✝ : R₀✝ < R₁✝
+hR₀✝ : 0 ≤ R₀✝
+hbig✝ : 2 * (C.r₁ ^ 2 + 2 * ε + δ✝) ≤ R₀✝ ^ 2
+d : CutData
+hRd : 0 < d.R
+r L D δ R₀ R₁ : ℝ
+hr : 0 < r
+hD : 0 < D
+hs : √((d.R * d.s) ^ 2 + 2 * (d.e * d.s / 2)) < L
+hrL : r < L
+hδ : 0 < δ
+hδr : δ < r ^ 2
+hRR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hbig : 2 * (r ^ 2 + 2 * d.δ + δ) ≤ R₀ ^ 2
+⊢ lowerCone hk c d.δ ∪ rectangularCap hk d.δ (d.R * d.s) (d.e * d.s / 2) =
+    lowerCone hk c d.δ ∪
+      rectangularCap hk d.δ (originalCutConfig d hRd r L hr hs hrL).r₀ (originalCutConfig d hRd r L hr hs hrL).h

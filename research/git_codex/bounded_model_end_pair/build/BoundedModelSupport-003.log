@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:116:33: error(lean.unknownIdentifier): Unknown identifier `nitialQuadraticBound`
+
+Note: It is not possible to treat `nitialQuadraticBound` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:116:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT (morseNorm n (↑z).1 ^ 2 + 2 * (↑z).2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:116:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℝ ℝ (Type ?u.89)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:147:24: error(lean.unknownIdentifier): Unknown identifier `boundedModelInitial_moved_size_lt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:167:13: error(lean.unknownIdentifier): Unknown identifier `boundedModelInitial_moved_size_lt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/bounded_model_end_pair/BoundedModelSupport.lean:160:91: error: unsolved goals
+n k : ℕ
+hk : k ≤ n
+c ε : ℝ
+hε : 0 < ε
+C : Config
+D : ℝ
+hD : 0 < D
+δ R₀ R₁ : ℝ
+hδ : 0 < δ
+hδr : δ < C.r₁ ^ 2
+hRR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hbig : 2 * (C.r₁ ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2
+hK : IsCompact (Subtype.val ⁻¹' endRegion n √(initialQuadraticBound ε C D δ))
+z : { x // x ∈ lowerCone hk c ε ∪ rectangularCap hk ε C.r₀ C.h }
+hz : z ∈ support (boundedInitialDisplacement hk c ε hε C D hD δ R₀ R₁ hδ hδr hRR hR₀ hbig)
+hm : ↑((boundedModelInitialHomeomorph hk c ε hε C D hD δ R₀ R₁ hδ hδr hRR hR₀ hbig) z) ≠ ↑z
+⊢ z ∈ Subtype.val ⁻¹' endRegion n √(initialQuadraticBound ε C D δ)
