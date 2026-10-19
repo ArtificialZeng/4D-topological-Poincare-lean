@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent (not external Claude), `agent/codex`.
 Exclusive scope: `research/git_codex/actual_joint_upper_transport/`.
 
+Proof and actual verification commit: `198393cc4927b09df1f5c07f64f9c979880b96ab`.
+
 ## Actual original-data terminal
 
 `Poincare4D.ActualJointUpperTransport.exists_actual_joint_upper_transport`
