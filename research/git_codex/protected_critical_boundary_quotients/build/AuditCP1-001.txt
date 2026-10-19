@@ -1,0 +1,48 @@
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.topHomeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.top_cell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottomHomeomorph._proof_1	false	true	#[propext]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottomHomeomorph._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.top_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_cell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottomHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.top_inverse_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.top_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_inverse_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.topHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProtectedCriticalBoundaryQuotients	Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_point	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	13
+@Poincare4D.ProtectedCriticalBoundaryQuotients.bottomHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      (C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η) →
+                        (hbottom : ∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                          Continuous g →
+                            Poincare4D.ActualAllStrataPairPasting.bottomBoundaryAdjunction C.scales.cut hbottom ≃ₜ
+                              { x // f₀ x ≤ c + C.scales.b / 4 }
+@Poincare4D.ProtectedCriticalBoundaryQuotients.topHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      (C : Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing F c η) →
+                        (htop : ∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                          Continuous g →
+                            Poincare4D.ActualAllStrataPairPasting.topBoundaryAdjunction C.scales.cut htop ≃ₜ
+                              { x // f₁ x ≤ c + C.scales.b / 4 }
+'Poincare4D.ProtectedCriticalBoundaryQuotients.bottom_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ProtectedCriticalBoundaryQuotients.top_point' depends on axioms: [propext, Classical.choice, Quot.sound]
