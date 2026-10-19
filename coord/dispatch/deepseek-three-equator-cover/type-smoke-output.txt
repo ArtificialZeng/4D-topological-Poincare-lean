@@ -1,0 +1,18 @@
+threeSecondNegative : Set LashofThreeHandleGeometry.Space
+threeSecondPositive : Set LashofThreeHandleGeometry.Space
+threeSubEquator : Set LashofThreeHandleGeometry.Space
+IsClosed threeSecondNegative : Prop
+IsClosed threeSecondPositive : Prop
+IsClosed threeSubEquator : Prop
+IsCompact threeSecondNegative : Prop
+IsCompact threeSecondPositive : Prop
+IsCompact threeSubEquator : Prop
+threeSecondNegative ∪ threeSecondPositive = threeEquator : Prop
+threeSecondNegative ∩ threeSecondPositive = threeSubEquator : Prop
+threeSubEquator ⊆ threeSecondNegative : Prop
+threeSubEquator ⊆ threeSecondPositive : Prop
+threeSecondNegative ⊆ threeEquator : Prop
+threeSecondPositive ⊆ threeEquator : Prop
+DS049HigherHalfCover.isClosed_threeEquator : IsClosed threeEquator
+DS049HigherHalfCover.isCompact_threeEquator : IsCompact threeEquator
+Continuous.comp (PiLp.continuous_apply 2 (fun x => ℝ) 1) continuous_fst : Continuous ((fun f => f.ofLp 1) ∘ Prod.fst)
