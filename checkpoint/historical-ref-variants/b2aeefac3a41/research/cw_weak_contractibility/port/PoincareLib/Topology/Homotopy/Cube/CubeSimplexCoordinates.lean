@@ -1,0 +1,1 @@
+/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/general_hurewicz_puncture/port/PoincareLib/Topology/Homotopy/Cube/CubeSimplexCoordinates.lean
