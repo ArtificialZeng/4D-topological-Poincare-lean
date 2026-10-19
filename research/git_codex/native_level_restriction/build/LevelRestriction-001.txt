@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:35:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:40:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:78:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:82:38: error: Type mismatch
+  Eq.trans (h (↑↑x) x.property) (↑x).property
+has type
+  g (↑e ↑↑x) = c
+but is expected to have type
+  ?m.308 (↑e ↑↑x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:87:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:92:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f (↑e.symm ↑↑y)
+in the target expression
+  ?m.400 (↑e.symm ↑↑y)
+
+X : Type u_1
+Y : Type u_2
+Z : Type u_3
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : OpenPartialHomeomorph X Y
+f : X → Z
+g : Y → Z
+c : Z
+h : ∀ x ∈ e.source, g (↑e x) = f x
+x₀ : X
+hx₀ : x₀ ∈ e.source
+hc₀ : f x₀ = c
+he : Continuous fun y => ↑e.symm ↑↑y
+y : { y // ↑y ∈ e.target }
+⊢ ?m.400 (↑e.symm ↑↑y)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_level_restriction/LevelRestriction.lean:86:25: error: unsolved goals
+X : Type u_1
+Y : Type u_2
+Z : Type u_3
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : OpenPartialHomeomorph X Y
+f : X → Z
+g : Y → Z
+c : Z
+h : ∀ x ∈ e.source, g (↑e x) = f x
+x₀ : X
+hx₀ : x₀ ∈ e.source
+hc₀ : f x₀ = c
+he : Continuous fun y => ↑e.symm ↑↑y
+⊢ Continuous ((Subtype.val ⁻¹' e.target).domRestrict (backward e f g c h x₀ hc₀))
