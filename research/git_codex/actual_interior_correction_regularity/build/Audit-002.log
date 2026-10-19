@@ -1,0 +1,106 @@
+AUDIT	NativeInteriorRegularity	Poincare4D.ActualInteriorCorrectionRegularity.actual_interior_corrected_noncritical	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorChartTransport	Poincare4D.ActualInteriorCorrectionRegularity.chart_and_inverse_contMDiffAt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalInteriorRegularity	Poincare4D.ActualInteriorCorrectionRegularity.function_add_interiorCorrection_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorChartTransport	Poincare4D.ActualInteriorCorrectionRegularity.model_pullback_mfderiv_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorChartTransport	Poincare4D.ActualInteriorCorrectionRegularity.pullback_mfderiv_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalInteriorRegularity	Poincare4D.ActualInteriorCorrectionRegularity.add_interiorCorrection_mfderiv_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalInteriorRegularity	Poincare4D.ActualInteriorCorrectionRegularity.original_family_mdifferentiableAt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalInteriorRegularity	Poincare4D.ActualInteriorCorrectionRegularity.original_family_mfderiv_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorChartTransport	Poincare4D.ActualInteriorCorrectionRegularity.chart_inverse_mfderiv_comp	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	9
+@Poincare4D.ActualInteriorCorrectionRegularity.original_family_mfderiv_ne_zero : ∀ {m k : ℕ}
+  {hk : LE.le.{0} k (HAdd.hAdd.{0, 0, 0} m 1)} {c η : ℝ} {H X : Type} [inst : TopologicalSpace.{0} H]
+  [inst_1 : TopologicalSpace.{0} X] [inst_2 : ChartedSpace.{0, 0} H X]
+  {I : ModelWithCorners.{0, 0, 0} ℝ (DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)) H}
+  {f : X → ℝ}
+  {D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} (HAdd.hAdd.{0, 0, 0} m 1) k hk c I f}
+  {q : Poincare4D.NativeCriticalAttachment.RoundingData.{0, 0} D η}
+  {y : DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)},
+  LT.lt.{0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm (HAdd.hAdd.{0, 0, 0} m 1) y)
+      (Poincare4D.NativeCriticalAttachment.RoundingData.R₂.{0, 0} q) →
+    ∀ (s : ℝ),
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+        LE.le.{0}
+            (abs.{0}
+              (DifferentialGeometry.Topology.Morse.CellAttachment.modelSublevelFamily hk c
+                (Poincare4D.NativeCriticalAttachment.RoundingData.ε.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.r.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.δ.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₀.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₁.{0, 0} q) s y))
+            (HMul.hMul.{0, 0, 0} 2 (Poincare4D.NativeCriticalAttachment.RoundingData.τ.{0, 0} q)) →
+          Ne.{1}
+            (mfderiv%
+                (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseSublevelIsotopyFamily hk c
+                  (Poincare4D.NativeCriticalAttachment.RoundingData.ε.{0, 0} q)
+                  (Poincare4D.NativeCriticalAttachment.RoundingData.r.{0, 0} q)
+                  (Poincare4D.NativeCriticalAttachment.RoundingData.δ.{0, 0} q)
+                  (Poincare4D.NativeCriticalAttachment.RoundingData.R₀.{0, 0} q)
+                  (Poincare4D.NativeCriticalAttachment.RoundingData.R₁.{0, 0} q) D s)
+              (↑(DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.χ.{0, 0} D) y))
+            0
+@Poincare4D.ActualInteriorCorrectionRegularity.add_interiorCorrection_mfderiv_ne_zero : ∀ {m k : ℕ}
+  {hk : LE.le.{0} k (HAdd.hAdd.{0, 0, 0} m 1)} {c η : ℝ} {H X : Type} [inst : TopologicalSpace.{0} H]
+  [inst_1 : TopologicalSpace.{0} X] [inst_2 : ChartedSpace.{0, 0} H X]
+  {I : ModelWithCorners.{0, 0, 0} ℝ (DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)) H}
+  {f : X → ℝ}
+  {D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} (HAdd.hAdd.{0, 0, 0} m 1) k hk c I f}
+  {q : Poincare4D.NativeCriticalAttachment.RoundingData.{0, 0} D η}
+  {y : DifferentialGeometry.Topology.Morse.MorseModel (HAdd.hAdd.{0, 0, 0} m 1)},
+  LT.lt.{0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm (HAdd.hAdd.{0, 0, 0} m 1) y)
+      (Poincare4D.NativeCriticalAttachment.RoundingData.R₂.{0, 0} q) →
+    ∀ (s : ℝ),
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+        LE.le.{0}
+            (abs.{0}
+              (DifferentialGeometry.Topology.Morse.CellAttachment.modelSublevelFamily hk c
+                (Poincare4D.NativeCriticalAttachment.RoundingData.ε.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.r.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.δ.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₀.{0, 0} q)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₁.{0, 0} q) s y))
+            (HMul.hMul.{0, 0, 0} 2 (Poincare4D.NativeCriticalAttachment.RoundingData.τ.{0, 0} q)) →
+          Ne.{1}
+            ((mfderiv% fun z =>
+                HAdd.hAdd.{0, 0, 0} (f z)
+                  (Poincare4D.ActualInteriorMorseCorrection.interiorCorrection (Prod.mk.{0, 0} z s)))
+              (↑(DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.χ.{0, 0} D) y))
+            0
+@Poincare4D.ActualInteriorCorrectionRegularity.actual_interior_corrected_noncritical : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N} {c η : ℝ}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.AllStrataCommonCut.InteriorAt c)
+  {y : DifferentialGeometry.Topology.Morse.MorseModel 5},
+  LT.lt.{0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y)
+      (Poincare4D.NativeCriticalAttachment.RoundingData.R₂.{0, 0} (A.qI p)) →
+    ∀ (s : ℝ),
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+        LE.le.{0}
+            (abs.{0}
+              (DifferentialGeometry.Topology.Morse.CellAttachment.modelSublevelFamily ⋯ (g ↑↑p)
+                (Poincare4D.NativeCriticalAttachment.RoundingData.ε.{0, 0} (A.qI p))
+                (Poincare4D.NativeCriticalAttachment.RoundingData.r.{0, 0} (A.qI p))
+                (Poincare4D.NativeCriticalAttachment.RoundingData.δ.{0, 0} (A.qI p))
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₀.{0, 0} (A.qI p))
+                (Poincare4D.NativeCriticalAttachment.RoundingData.R₁.{0, 0} (A.qI p)) s y))
+            (HMul.hMul.{0, 0, 0} 2 (Poincare4D.NativeCriticalAttachment.RoundingData.τ.{0, 0} (A.qI p))) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                (modelWithCornersEuclideanHalfSpace 1))
+              (fun z =>
+                HAdd.hAdd.{0, 0, 0} (g z)
+                  (Poincare4D.ActualInteriorMorseCorrection.interiorCorrection (Prod.mk.{0, 0} z s)))
+              (↑(DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.χ.{0, 0} (A.DI p)) y)
+'Poincare4D.ActualInteriorCorrectionRegularity.original_family_mfderiv_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualInteriorCorrectionRegularity.add_interiorCorrection_mfderiv_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualInteriorCorrectionRegularity.actual_interior_corrected_noncritical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
