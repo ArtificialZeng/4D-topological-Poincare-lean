@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlCBfeet.lean:401:2: error: Type mismatch
+  h
+has type
+  ↑((CutParentBall.homeomorph negative) ((cutLower negative) ⟨b, footHalf b p⟩)) =
+    ballPoint negative b ↑(↑(footHalf b p)).1 ↑(↑(footHalf b p)).2
+but is expected to have type
+  ↑((CutParentBall.ballCocore negative b) p) = ballPoint negative (!b) (imaginaryPoint ↑p.1) ↑p.2
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlCBfeet.lean:412:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlCBfeet.lean:427:16: error: Application type mismatch: The argument
+  Eq.symm (ballCocore_eq negative b p)
+has type
+  ballPoint negative (!b) (imaginaryPoint ↑p.1) ↑p.2 = ↑((CutParentBall.ballCocore negative b) p)
+but is expected to have type
+  ↑⟨ballPoint negative b (imaginaryPoint ↑p.1) ↑p.2, ⋯⟩ = ↑((CutParentBall.ballCocore negative b) p)
+in the application
+  Subtype.ext (Eq.symm (ballCocore_eq negative b p))
+'Poincare4D.ActualCofaceCutBall.homeomorph_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.ballFold_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.ballFold_actualCorrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.ballCocore_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.feet_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.norm_ballCocore' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.ActualCofaceCutBall.ballFold_feet_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
