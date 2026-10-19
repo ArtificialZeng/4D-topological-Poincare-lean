@@ -202,3 +202,10 @@ Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  DS-04
 completed delivery (proof `d1b83cb1`, receipt exit 0, std3); every earlier contract is complete and
 replay-verified.
 
+
+## Round 37 status
+
+Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  All delivered contracts
+(DS-025/026/027 chain, DS-029, DS-030, DS-033, DS-035, DS-040, DS-041) are complete, on the standard
+three axioms, and rebuilt from Git at least once.
+
