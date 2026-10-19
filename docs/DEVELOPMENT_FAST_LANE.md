@@ -12,6 +12,27 @@ One task waiting for review does not reserve an entire engineer or an execution 
 
 ## Shared queue
 
+### Five-minute supervision and continuous module goals (2026-10-19)
+
+The existing `deepseek` heartbeat is ACTIVE every five minutes. This is a
+recovery cadence, not a requirement to interrupt an active proof every five
+minutes. At each check persist the actual HEAD, current scoped task, latest
+source/build/handoff activity, and next action in `coord/monitoring/deepseek.json`.
+No new commit alone is not evidence of inactivity. After two observations with
+no source, compiler, session or handoff activity, diagnose the actual wait and
+resume a ready nonconflicting task. Three unchanged failed attempts call for
+specific guidance or transfer, preserving the author's drafts and credit.
+
+Assign a bounded module goal with two or three explicit checkpoints where the
+interfaces are already known. A successful checkpoint may immediately consume
+its fixed-SHA predecessor and continue the next authorized checkpoint. Keep one
+or two real consumer tasks ready; never stop an author merely for routine review.
+A goal must name the exact final theorem, dependency SHAs, writable scope and
+build command. It must not substitute a broad aspiration for a missing contract.
+Record any goal UI change, actual delivery/ACK and source activity separately;
+do not report a Git packet as an active task. No overlapping worker, unrestricted
+permission change, installation, account switch or paid fallback is authorized.
+
 `tools/proof_queue.py` uses the existing `coord/orchestrator/state.json`, existing Engine lock and normal Git persistence. No second task database exists. It provides `status`, `submit`, `claim-next`, `release`, `quarantine` and `request-milestone-review`. Run it with integration's `coord/orchestrator/config.json`; each writing engineer retains their own worktree.
 
 An author build records the full candidate/base SHA, scoped source hashes, actual command, exit code and small log, plus exact task dependency commits. No repeated reference-library hash census is needed. Historical compiled baselines may list `build.inherited_commits`; an empty task-dependency list for such a baseline does NOT mean the Lean source has no imports or deep dependencies.
