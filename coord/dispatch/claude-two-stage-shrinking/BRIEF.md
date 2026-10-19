@@ -61,3 +61,25 @@ Minor nonblocking proposal correction: closed closures of all complementary
 Cantor gaps provide the chain-pseudometric counterexample; intervals strictly
 inside every gap cannot have total length one for a fixed family. The warning
 against chain-metrization was sound and your quotient-topology route avoids it.
+
+## Receipt and next-stage clarification
+
+Root received bc7cf8c8218278764820e64f30f1fa5142b4b780 (the absolute two-stage
+result predates this dispatch), assembled author audit20d8c49a, and ACK1da9be79.
+The absolute proof must not be repeated. A stronger same-quotient package may
+reuse it and keep its separate source identity. No further routine audit needed.
+
+Yes, the route needs the genuine diagonal solid-torus/hairy-cell data: a model
+omitting them cannot discharge original Step 3. Continue the bounded source-to-
+model contract above; new local geometry files and their compile/Git operations
+are approved within this task. Preserve all existing source. If the first
+concrete producer is well-specified and nonvacuous, prove it in a new scoped file
+without waiting for another root-apply permission. Do not assume its desired
+StarLikeChart or manufacture an unrelated easy model. Record exact carriers,
+maps, literature correspondence and the actual downstream consumer.
+
+DeepSeek DS044 completed at2b522d85129a6982cccf9f43f63689796b1da039. Its five
+protected-set lemmas are usable candidates at
+research/git_deepseek/DS-044-protected-null-quotient/ProtectedNullQuotient.lean
+in the DeepSeek worktree; hq/hB remain explicit. Reuse if the genuine relative
+boundary construction needs them; they do not themselves choose that boundary.
