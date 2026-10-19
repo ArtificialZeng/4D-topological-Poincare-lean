@@ -1,0 +1,39 @@
+import ActualBoundaryPsiE1
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.BingShrinking.Whitehead
+open Poincare4D.ActualFilledCutBallBoundary
+
+/-- CONTROL 1 (must fail at `ring`): the rL = true cap-zero angle with the WRONG sign `- 4v`. -/
+theorem control_capZero_wrong_sign (s rN : Bool) (v : ℝ) (hv : |v| < 1/2) (z : closedBall (0 : ℂ) 2) :
+    ((target s true rN ((v : Real.Angle), z)).2 : ℂ) =
+      GlobalSelfPlumbing.normalRadius • (Circle.exp (Real.pi - 3/4 - 4 * v) : ℂ) := by
+  rw [target_normal]
+  have hg : (parameterGauge true rN ((v : Real.Angle), z)).1 = (((2 * Real.pi - v) : ℝ) : Real.Angle) := by
+    change -((v : Real.Angle)) = _
+    exact angle_neg_eq v
+  rw [hg]
+  obtain ⟨h1, h2⟩ := abs_lt.1 hv
+  rw [tubeChart_arcIII (show sW2 < 2 * Real.pi - v by unfold sW2; linarith [pi_gt_three'])
+    (show 2 * Real.pi - v < sW3 by unfold sW3; linarith [pi_gt_three'])]
+  change GlobalSelfPlumbing.normalRadius • ((((ΘIII (2 * Real.pi - v) : ℝ) : Real.Angle).toCircle : ℂ)) = _
+  rw [Real.Angle.toCircle_coe]
+  congr 3
+  unfold ΘIII
+  ring
+
+/-- CONTROL 2 (must fail at `nlinarith`): the rL = true coorientation claimed for the REVERSED gauge numbers. -/
+theorem control_coorient_wrong (s : Bool) (v : ℝ) (hv : |v| ≤ 1/4) :
+    0 ≤ (rad s * Real.Angle.sin ((v : Real.Angle))) * ((Real.pi - 3/4 - 4 * v) - (Real.pi - 3/4)) := by
+  have hr := (FiniteSingleCancellation.tubeRadius_pos (sgn s)).le
+  have hs := sin_mul_self_nonneg hv
+  rw [Real.Angle.sin_coe]
+  nlinarith
+
+end Poincare4D.ActualBoundaryPsi
