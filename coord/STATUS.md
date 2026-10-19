@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T14:28:55.516409+00:00
+Updated: 2026-10-19T14:30:39.947252+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T14:04:45.935755+00:00 | Actual puncture smoothing scoped peer accepted. Root records milestone, prepares actual HC next producer; no original Poincare closure claim. |
 | claude | BUSY | 2026-10-19T14:04:45.935755+00:00 | Upper diagonal task ACK86640aa4 and native active read observed. Also delivered all-gap family6d4a31e2. Generic radial-clearance helper assigned separately to DS063. |
-| deepseek | BUSY | 2026-10-19T14:28:54.656416+00:00 | DS064 actual Desktop goal resumed, ACK and Probe.lean observed; DS065 precise typed successor queued. DS063 complete8bf985e3. |
+| deepseek | BUSY | 2026-10-19T14:30:39.131459+00:00 | DS064 completed69df5697 with both real theorems. DS065 successor Git/UI queued; checking successor ACK. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -15,7 +15,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Reuse existing author-compiled resume012 distinct-level composition. Supply actual end-critical half-handle quotient and correct new end trace, not old all-ends-from-lower invariant. |
-| DS-064-ALL-STRATA-CRITICAL-VALUES | deepseek | IN_PROGRESS | Desktop prove exact membership then common isolated band across original interior/bottom/top critical values; no routine review wait. |
 | DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION | deepseek | READY | After author-compiled DS064, prove smallness and Type0 homeomorphic representative; no routine review wait. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -323,7 +322,7 @@ External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED —
 External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK —
 External reservation DS-063-COMPACT-RADIAL-CLEARANCE: AUTHOR_COMPILED_HOST_COMPATIBILITY_REPAIR —
 External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_INTERFACE_ANALYSIS_AND_PROOF —
-External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: DESKTOP_ACK_AND_SOURCE_OBSERVED —
+External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: AUTHOR_COMPILED —
 External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: QUEUED_AFTER_DS064 —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
