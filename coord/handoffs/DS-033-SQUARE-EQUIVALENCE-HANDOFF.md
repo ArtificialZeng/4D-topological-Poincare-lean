@@ -56,3 +56,38 @@ recorded environment, and the terminal axiom query is:
 ```
 'DS033.left_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## FINISH round — the full contract compiles
+
+The missing end links were exactly as the coordinator diagnosed: the snapshot's `exact ⟨hchain⟩`
+omitted `hIns` and `Hbr`.  Replacing it by `exact ⟨DS032.comp hIns (DS032.comp hchain Hbr)⟩` made
+the whole right triangle compile after one further explicit transport inside `hSm` (the square
+equality, transported with `rw [show … from by simp only [Category.assoc]]` then `rw [hSq]`, not by
+rewriting the chain).
+
+Final source compiles with **exit 0** (olean 87872 bytes) and all four terminals were axiom-checked
+in the same environment:
+
+```
+'DS033.left_triangle'             [propext, Classical.choice, Quot.sound]
+'DS033.right_triangle'            [propext, Classical.choice, Quot.sound]
+'DS033.exists_square_transport'   [propext, Classical.choice, Quot.sound]
+'DS033.nonempty_square_transport' [propext, Classical.choice, Quot.sound]
+```
+
+The combined terminal is
+
+```lean
+theorem exists_square_transport [SSet.KanComplex A] [SSet.KanComplex B] … :
+    ∃ r : B ⟶ A, Nonempty (SSet.Homotopy (d ≫ r) (𝟙 A)) ∧
+      Nonempty (SSet.Homotopy (r ≫ d) (𝟙 B))
+```
+
+with `r := b ≫ q ≫ ra`, plus the `Nonempty`-input wrapper `nonempty_square_transport`.  Only
+`[KanComplex A]` and `[KanComplex B]` are used; `rb ≫ b` is assumed by the wrapper's interface only
+as one of the transferred homotopies and is not needed by the right-triangle proof (noted); no
+inverse/he/fibration premise about `d`, no changed square, no full `ModelCategory`, no extra Kan
+instances.
+
+Evidence file: `coord/handoffs/DS-033-EVIDENCE.md` (exit 0, olean size, the four axiom lines and
+the source SHA256).  Compiles used this continuation: 5 of the permitted 6.
