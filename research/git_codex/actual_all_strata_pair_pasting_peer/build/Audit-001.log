@@ -1,0 +1,185 @@
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allAttachmentTarget	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllPasting	Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.interiorTarget_eq_global	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllPasting	Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph_on_region	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegion_subset_originalMap	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegions_pairwise_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allSource_inter_region_eq_local	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allCell_subset_interiorRegion	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allCell_subset_region	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair._proof_1	false	true	#[propext]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegion.match_1	false	true	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegion_isClosed	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegion	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllPasting	Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph_outside_interiors	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllPasting	Poincare4D.ActualAllStrataPairPasting.allSourceTarget_outside_interiors	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allLocalSource	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allAttachmentSource	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.mem_allCellMap_iff	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair_fixes_seam	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allRegion_isCompact	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allLocalSource._proof_1	false	true	#[propext]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.allRegionPair._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	ActualAllCellUpperTransport	Poincare4D.ActualAllStrataPairPasting.exists_actual_all_cell_upper_transport	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllRegions	Poincare4D.ActualAllStrataPairPasting.allKernel_subset_interiorRegion	false	false	#[propext, Classical.choice, Quot.sound]
+PEER_AUDIT	AllLocalPairs	Poincare4D.ActualAllStrataPairPasting.normalizedFamily_on_interiorRegion	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	29
+def Poincare4D.ActualAllStrataPairPasting.allAttachmentSource : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.ActualJointRoundingContract.JointRoundings F c η →
+                      Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A =>
+  A.cut.lowerSet ∪ Set.range A.cut.allCellMap
+def Poincare4D.ActualAllStrataPairPasting.allRegion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.ActualJointRoundingContract.JointRoundings F c η →
+                      Poincare4D.AllStrataCommonCut.Index F c → Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A x =>
+  match x with
+  | Sum.inl p => Poincare4D.ActualNativeInteriorPair.nativeInteriorRegion A p
+  | Sum.inr i => Poincare4D.ActualNativeRegionContainment.nativeEndRegion A i
+@Poincare4D.ActualNativeInteriorPair.interiorPhysicalFaceHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) → { z // (↑↑z).2 = 0 } ≃ₜ { z // (↑↑z).2 = 0 }
+@Poincare4D.ActualNativeInteriorPair.nativeInteriorSource_original_cell : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c η : ℝ}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.AllStrataCommonCut.InteriorAt c)
+  (x : DifferentialGeometry.Topology.Handle.StandardHandle (F.interior.k ↑p) (5 - F.interior.k ↑p)),
+  Poincare4D.ActualNativeInteriorPair.nativeInteriorSourceMap A p
+      (Poincare4D.ActualNativeInteriorPair.interiorCellPhysical A p x) =
+    A.cut.cellMap (Sum.inl p) x
+@Poincare4D.ActualNativeInteriorPair.nativeInteriorSource_range_eq : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c η : ℝ}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  Set.range (Poincare4D.ActualNativeInteriorPair.nativeInteriorSourceMap A p) =
+    Poincare4D.ActualNativeInteriorPair.nativeInteriorRegion A p ∩ {x | g x ≤ c - A.b / 4} ∪
+      Set.range (A.cut.cellMap (Sum.inl p))
+@Poincare4D.ActualNativeInteriorPair.nativeInteriorLiteralPairHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        [T2Space P] →
+                          (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                            ↑(Poincare4D.ActualNativeInteriorPair.nativeInteriorRegion A p ∩ {x | g x ≤ c - A.b / 4} ∪
+                                  Set.range (A.cut.cellMap (Sum.inl p))) ≃ₜ
+                              ↑(Poincare4D.ActualNativeInteriorPair.nativeInteriorRegion A p ∩
+                                  {x | Poincare4D.ActualNativeInteriorPair.interiorInitialValue A p x ≤ c - A.b / 4})
+@Poincare4D.ActualAllStrataPairPasting.allRegionPair : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c η : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                        (i : Poincare4D.AllStrataCommonCut.Index F c) →
+                          ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentSource A ∩
+                                Poincare4D.ActualAllStrataPairPasting.allRegion A i) ≃ₜ
+                            ↑(Poincare4D.ActualAllStrataPairPasting.allAttachmentTarget A ∩
+                                Poincare4D.ActualAllStrataPairPasting.allRegion A i)
+@Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) →
+                      [T2Space P] →
+                        ↑(A.cut.lowerSet ∪ Set.range A.cut.allCellMap) ≃ₜ
+                          ↑{x | Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 0) ≤ 0}
+@Poincare4D.ActualAllStrataPairPasting.exists_actual_all_cell_upper_transport : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  [inst_3 : T2Space P] {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+      ∀ (η : ℝ),
+        0 < η →
+          ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+            (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+              (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                  ∃ ρ,
+                    0 < ρ ∧
+                      ρ ≤ η ∧
+                        ∃ A E e,
+                          (∀ (x : ↑(A.cut.lowerSet ∪ Set.range A.cut.allCellMap)),
+                              ↑(e x) = E ↑((Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph A) x)) ∧
+                            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                (E x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                    x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                  (E x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                    x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                              ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                (E.symm x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                    x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                  (E.symm x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                    x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.ActualAllStrataPairPasting.allSource_inter_region_eq_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.allRegionPair_fixes_seam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.allSourceTarget_outside_interiors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.allStrataPastingHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualAllStrataPairPasting.exists_actual_all_cell_upper_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
