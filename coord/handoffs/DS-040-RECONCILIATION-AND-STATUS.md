@@ -45,3 +45,15 @@ Poincaré goal is unchanged and **not** complete; nothing here claims S2 or the 
   `agent/deepseek`.
 * This worktree's outstanding queue is empty: DS-040 is complete with an exit-0 receipt, and the
   earlier contracts (DS-025/026/027/029/030/033/035) are handed off.
+
+## Replay verification (round 3)
+
+Replayed the DS-040 build from the **committed source alone** in a fresh directory
+(`/tmp/replay40`) against the recorded `environment.json` LEAN_PATH:
+
+- `R_START 07:11:02Z → R_END 07:11:04Z`, **exit 0**, olean 103040 bytes;
+- terminal axiom output: `[propext, Classical.choice, Quot.sound]`;
+- source SHA256 `393efc49321b74a547610810b803ce2f38e58982d9337ea2a5e4e65a2fe5434b`, **identical**
+  to the official receipt `build/CompactNullImage-005.json`.
+
+So the deliverable is reproducible from Git, not only from the working tree.
