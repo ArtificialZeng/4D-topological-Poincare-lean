@@ -1,0 +1,91 @@
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection._proof_1	true	false	#[propext]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_on_core	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_hasCompactSupport	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection.eq_1	true	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_off_kernel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_joint_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_hasCompactSupport	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_off_kernel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_tsupport_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_joint_smoothOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	BottomCorrection	Poincare4D.ActualCappedLocalCorrection.bottomCorrection_joint_smoothOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_joint_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection._proof_1	true	false	#[propext]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_tsupport_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection_on_core	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TopCorrection	Poincare4D.ActualCappedLocalCorrection.topCorrection.eq_1	true	false	#[propext, Classical.choice, Quot.sound]
+COUNT	20
+theorem Poincare4D.ActualCappedLocalCorrection.bottomCorrection_joint_smooth.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} [T2Space P]
+  (B : Poincare4D.ProperJointHandles.BottomFamily U g f₀ a b N)
+  (p :
+    ↑{p |
+        f₀ p ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ p})
+  (ε r δ R₀ R₁ : ℝ),
+  ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    R₀ < R₁ →
+      0 ≤ R₀ →
+        R₁ < Poincare4D.ProperMorseHandleAttachment.handleRadius (B.D p) →
+          R₁ ^ 2 < ↑(B.e p) →
+            ContMDiff
+              (((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).prod
+                (modelWithCornersSelf ℝ ℝ))
+              (modelWithCornersSelf ℝ ℝ) (↑⊤)
+              (Poincare4D.ActualCappedLocalCorrection.bottomCorrection U B p ε r δ R₀ R₁) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U {g} {f₀} {a b} {N} [T2Space P] B p ε r δ R₀ R₁ hg
+    hR hR₀ hsmall htime =>
+  Poincare4D.FiniteJointCorrectionPatch.joint_contMDiff_of_compact_spatial_support
+    ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+    (Poincare4D.ActualCappedLocalCorrection.bottomCorrection U B p ε r δ R₀ R₁)
+    (Poincare4D.ActualEndRoundingPatch.bottomBoxCore U (B.D p) (B.e p))
+    (Poincare4D.ActualEndRoundingPatch.bottomKernel U (B.D p) (B.e p) R₁)
+    (Poincare4D.ActualEndRoundingPatch.bottomBoxCore_isOpen U (B.D p) (B.e p))
+    (Poincare4D.ActualEndRoundingPatch.bottomKernel_isCompact U (B.D p) (B.e p) R₁
+      (Topology.IsClosedEmbedding.continuous (B.embedding p)))
+    (Poincare4D.ActualEndRoundingPatch.bottomKernel_subset_core U (B.D p) (B.e p) R₁ (LE.le.trans hR₀ (LT.lt.le hR))
+      hsmall htime)
+    (Poincare4D.ActualCappedLocalCorrection.bottomCorrection_joint_smoothOn U B p ε r δ R₀ R₁ hg)
+    (Poincare4D.ActualCappedLocalCorrection.bottomCorrection_off_kernel U B p ε r δ R₀ R₁ hR hR₀)
+theorem Poincare4D.ActualCappedLocalCorrection.topCorrection_joint_smooth.{u_1} : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} [T2Space P]
+  (T : Poincare4D.ProperJointHandles.TopFamily U g f₁ a b N)
+  (p :
+    ↑{p |
+        f₁ p ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ p})
+  (ε r δ R₀ R₁ : ℝ),
+  ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    R₀ < R₁ →
+      0 ≤ R₀ →
+        R₁ < Poincare4D.ProperMorseHandleAttachment.handleRadius (T.D p) →
+          R₁ ^ 2 < ↑(T.e p) →
+            ContMDiff
+              (((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).prod
+                (modelWithCornersSelf ℝ ℝ))
+              (modelWithCornersSelf ℝ ℝ) (↑⊤)
+              (Poincare4D.ActualCappedLocalCorrection.topCorrection U T p ε r δ R₀ R₁) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U {g} {f₁} {a b} {N} [T2Space P] T p ε r δ R₀ R₁ hg
+    hR hR₀ hsmall htime =>
+  Poincare4D.FiniteJointCorrectionPatch.joint_contMDiff_of_compact_spatial_support
+    ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+    (Poincare4D.ActualCappedLocalCorrection.topCorrection U T p ε r δ R₀ R₁)
+    (Poincare4D.ActualEndRoundingPatch.topBoxCore U (T.D p) (T.e p))
+    (Poincare4D.ActualEndRoundingPatch.topKernel U (T.D p) (T.e p) R₁)
+    (Poincare4D.ActualEndRoundingPatch.topBoxCore_isOpen U (T.D p) (T.e p))
+    (Poincare4D.ActualEndRoundingPatch.topKernel_isCompact U (T.D p) (T.e p) R₁
+      (Topology.IsClosedEmbedding.continuous (T.embedding p)))
+    (Poincare4D.ActualEndRoundingPatch.topKernel_subset_core U (T.D p) (T.e p) R₁ (LE.le.trans hR₀ (LT.lt.le hR)) hsmall
+      htime)
+    (Poincare4D.ActualCappedLocalCorrection.topCorrection_joint_smoothOn U T p ε r δ R₀ R₁ hg)
+    (Poincare4D.ActualCappedLocalCorrection.topCorrection_off_kernel U T p ε r δ R₀ R₁ hR hR₀)
