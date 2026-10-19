@@ -43,6 +43,16 @@ beyond); `d = boxLift W L '' truncDisk R`, `boxLift W L = heightLift (L + θ)`; 
    `r < ½(1/3)^(k+1)`. Under the reading "within distance `r` of the closed middle third" (`|θ| ≤ w + r`),
    `W = w + r'/2 < w + r` holds. The instantiating consumer must fix this convention. Nothing in this file depends
    on it.
+2b. Cantor exit levels (scan of printed p. 408 confirms the literal value `±½((1/3)^(k+1) + r')`, with
+   `0 < r' < min(r, (1/3)^(k+1))`, `r' ∈ C.S.⁻`, and the requirement that `θ` "lifts to C.S.⁻ level"). Put `δ` at the
+   centre `L` of a (k+1)-st middle third `(e' , e)` (half-width `w = ½(1/3)^(k+1)`). Then the literal upper exit
+   level is `L + W = e + r'/2`. Since `C ∩ [e, e + 3^-(k+1)] = e + 3^-(k+1)·C`, this is a Cantor level iff
+   `(3^(k+1)/2)·r' ∈ C`, which `r' ∈ C.S.⁻` does not imply. Exact check: `k + 1 = 1`, `L = 1/2`, `r' = 1/4 = 0.0202…₃
+   ∈ C.S.⁻` give `L ± W = 19/24, 5/24`, inside the second-stage gaps `(7/9, 8/9)` and `(1/9, 2/9)`. Reading the value
+   as `½(1/3)^(k+1) + r'` instead gives `L ± W = e + r', e' - r' ∈ C.S.⁻` for every admissible `r'`, because
+   `r' ∈ C ∩ [0, 3^-(k+1))` iff `3^(k+1)·r' ∈ C`. The same example gives `11/12, 1/12`. Either the radial normalisation
+   differs from this centring, or `W` must be chosen as `w + r'`, or `r'` must be restricted. Whoever instantiates
+   `L, w, W` from DS045's gaps must make `L ± W ∈ C.S.⁻` explicit. The theorems here hold for any `0 ≤ w < W`.
 3. Sign assignment: the lower hatched disk (hook-A tip, near the interior end `r = 1/8` of the lower clasp arc) goes
    down, the upper (hook-B tip) goes up, matching the separation `θ(r, 0) < θ(r + 2π, 0)`.
 4. DS048's `isClosedEmbedding_lift` is specific to `spanHeight ε` on the capsule, so it was not reused. The new
