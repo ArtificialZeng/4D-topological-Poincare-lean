@@ -1,0 +1,13 @@
+import DesignDiskLemma81
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- CL-003-DESIGNPERDISK's exact terminal, verbatim, proved by the theorem delivered in 1473870d.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source)
+    (k : ℕ) (a : D.N k) :
+    ShrinksInside (fun i => D.stage e (k + i))
+      (((D.χ k a).trans e) '' (relPlane ∩ solidTorus 2)) :=
+  D.shrinksInside_rel_disk e he k a
+
+#print axioms DesignTree.shrinksInside_rel_disk
+#print axioms DesignTree.lemma81_disk
