@@ -1,0 +1,46 @@
+DS060GroupedAnnularHolesContract.GroupedFamilyCheckpoint : Prop
+DS060GroupedAnnularHolesContract.GroupedPunctureConsumerCheckpoint : Prop
+DS059CrossBatchHoles.actual_batch_sigma_family_spec : DS059CrossBatchHoles.ActualBatchSigmaFamilySpec
+LashofTubeAssembly.locallyFinite_of_avoids_exhaustion.{u_1} {M : Type u_1} [TopologicalSpace M] {T K : ℕ → Set M}
+  (hKcov : ∀ (x : M), ∃ n, x ∈ K n) (hKint : ∀ (n : ℕ), K n ⊆ interior (K (n + 1)))
+  (hT : ∀ (n : ℕ), Disjoint (T n) (K n)) : LocallyFinite T
+LashofPerforatedExhaustionInteriorCover.exists_original_puncture_regular_family_of_whole_old_stages {E M Q ι : Type}
+  [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGroup E] [MetricSpace M] [CompactSpace M]
+  [ChartedSpace LashofPerforatedExhaustionInteriorCover.E4 M] [TopologicalSpace Q] (p : M) [ContractibleSpace ↑{p}ᶜ]
+  [ChartedSpace E ↑{p}ᶜ] [ChartedSpace E Q]
+  (c : ι → OpenPartialHomeomorph LashofPerforatedExhaustionInteriorCover.E4 ↑{p}ᶜ)
+  (hc : ∀ (i : ι), closedBall 0 2 ⊆ (c i).source)
+  (hsep : Pairwise fun i j => Disjoint (↑(c i) '' closedBall 0 2) (↑(c j) '' closedBall 0 2))
+  (hLF : LocallyFinite fun i => ↑(c i) '' closedBall 0 2) (K : CompactExhaustion ↑{p}ᶜ) (D : ℕ → Set ↑{p}ᶜ)
+  (hD : ∀ (n : ℕ), D n ⊆ D (n + 1)) (J : ℕ → Type) [∀ (n : ℕ), Finite (J n)] (select : (n : ℕ) → J n → ι)
+  (hcover : ∀ (n : ℕ), K (n + 1) \ ⋃ j, ↑(c (select n j)) '' closedBall 0 1 ⊆ D n)
+  (f : (n : ℕ) → LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) (↑{p}ᶜ) Q (D n))
+  (H : (n : ℕ) → FormalRepresentative (↑unitInterval) (↑{p}ᶜ) Q (D n))
+  (hOld : ∀ (n : ℕ), WholeOldRepresentativeAgreement (f n) (H n) (f (n + 1)) (H (n + 1))) :
+  ∃ Ψ G,
+    (∀ (x : ↑{p}ᶜ), Ψ (0, x) = x) ∧
+      (∀ (t : ↑unitInterval), IsOpenEmbedding fun x => Ψ (t, x)) ∧
+        Disjoint (range fun x => Ψ (1, x)) (⋃ i, ↑(c i) '' closedBall 0 1) ∧
+          ∀ (n : ℕ) (a : ↑(Parameter ⦋0⦌)) (x : ↑{p}ᶜ) (hx : Ψ (1, x) ∈ interior (D n)),
+            G.eval (a, x) = (f n).family.eval (a, ⟨Ψ (1, x), ⋯⟩)
+fun {M} [MetricSpace M] [CompactSpace M] [ChartedSpace Euclidean4 M] p [ContractibleSpace ↑{p}ᶜ]
+    [ChartedSpace Euclidean4 ↑{p}ᶜ] k b =>
+  LashofPerforatedExhaustionInteriorCover.exists_original_puncture_regular_family_of_whole_old_stages p
+    b.charts : ∀ {M : Type} [inst : MetricSpace M] [CompactSpace M] [ChartedSpace Euclidean4 M] (p : M)
+  [ContractibleSpace ↑{p}ᶜ] [inst_4 : ChartedSpace Euclidean4 ↑{p}ᶜ] (k : ℕ → ℕ) (b : GroupedOriginalBatches (↑{p}ᶜ) k),
+  (∀ (i : b.Index), closedBall 0 2 ⊆ (b.charts i).source) →
+    (Pairwise fun i j => Disjoint (↑(b.charts i) '' closedBall 0 2) (↑(b.charts j) '' closedBall 0 2)) →
+      (LocallyFinite fun i => ↑(b.charts i) '' closedBall 0 2) →
+        ∀ (K : CompactExhaustion ↑{p}ᶜ) (D : ℕ → Set ↑{p}ᶜ),
+          (∀ (n : ℕ), D n ⊆ D (n + 1)) →
+            ∀ (J : ℕ → Type) [∀ (n : ℕ), Finite (J n)] (select : (n : ℕ) → J n → b.Index),
+              (∀ (n : ℕ), K (n + 1) \ ⋃ j, ↑(b.charts (select n j)) '' closedBall 0 1 ⊆ D n) →
+                ∀ (f : (n : ℕ) → LashofRegularGerms.Representative (↑(Parameter ⦋0⦌)) (↑{p}ᶜ) Euclidean4 (D n))
+                  (H : (n : ℕ) → FormalRepresentative (↑unitInterval) (↑{p}ᶜ) Euclidean4 (D n)),
+                  (∀ (n : ℕ), WholeOldRepresentativeAgreement (f n) (H n) (f (n + 1)) (H (n + 1))) →
+                    ∃ Ψ G,
+                      (∀ (x : ↑{p}ᶜ), Ψ (0, x) = x) ∧
+                        (∀ (t : ↑unitInterval), IsOpenEmbedding fun x => Ψ (t, x)) ∧
+                          Disjoint (range fun x => Ψ (1, x)) (⋃ i, ↑(b.charts i) '' closedBall 0 1) ∧
+                            ∀ (n : ℕ) (a : ↑(Parameter ⦋0⦌)) (x : ↑{p}ᶜ) (hx : Ψ (1, x) ∈ interior (D n)),
+                              G.eval (a, x) = (f n).family.eval (a, ⟨Ψ (1, x), ⋯⟩)
