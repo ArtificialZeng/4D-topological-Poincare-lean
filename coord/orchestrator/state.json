@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "BUSY",
-      "reason": "Old session handed off DS036 unproved; same obligation reserved to one fresh bounded CLI in idle deepseek-4. No overlapping author.",
+      "status": "AVAILABLE",
+      "reason": "Fresh DS036 worker exited at step limit; failed source preserved60a682aa. No automatic retry; root now owns exact cylinder proof.",
       "model": "deepseek-flash",
       "reasoning": "max",
       "transport": "existing_dsh_bounded_worker",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T04:58:51.532512+00:00"
+      "checked_at": "2026-10-19T05:03:52.732713+00:00"
     }
   },
   "events": [
@@ -1580701,6 +1580701,35 @@
       "prior_handoff": "37429cdf4febef656b5ffaa716827d67f79f067f",
       "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-workers/DS036-fresh-20261019T045851Z",
       "proof_accepted": false
+    },
+    {
+      "at": "2026-10-19T05:03:53.142602+00:00",
+      "kind": "ds036_root_takeover",
+      "checkpoint": "60a682aa3a8d5673a0bd23ef1395be27a99a91bf",
+      "runtime": {
+        "task": "DS-036-FRESH-CLI",
+        "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+        "runner_pid": 47722,
+        "state": "STOPPED_OR_FAILED",
+        "model": "deepseek-flash",
+        "reasoning": "max",
+        "provider": "deepseek-official",
+        "max_seconds": 1200,
+        "max_steps": 40,
+        "max_output_tokens": 80000,
+        "steps": 41,
+        "output_tokens": 43259,
+        "missing_usage_steps": 0,
+        "proof_accepted": false,
+        "automatic_retry": false,
+        "pid": 47724,
+        "started_unix": 1792385943.648766,
+        "session_id": "session-0a3b00f0-9e56-418e-81f5-321bcda6b3a9",
+        "elapsed_seconds": 225.44,
+        "stop_reason": "STEP_LIMIT",
+        "exit_code": 130
+      },
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1581606,7 +1581635,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T04:58:52.030509+00:00",
+  "updated_at": "2026-10-19T05:03:53.142615+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1585989,8 +1586018,8 @@
     "DS-036-FRESH-CLI": {
       "id": "DS-036-FRESH-CLI",
       "owner": "deepseek",
-      "state": "CLAIMED",
-      "status": "AWAITING_HANDOFF",
+      "state": "BLOCKED",
+      "status": "HANDED_OFF_UNPROVED",
       "execution_environment": "isolated_bounded_cli",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1586016,8 +1586045,51 @@
       "model": "deepseek-flash",
       "reasoning": "max",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T04:58:51.532512+00:00",
-      "next_step": "Prove exact full relative cylinder lift in fresh isolated scope; host commits after bounded process exit."
+      "updated_at": "2026-10-19T05:03:52.732713+00:00",
+      "next_step": "Prove exact full relative cylinder lift in fresh isolated scope; host commits after bounded process exit.",
+      "observed_worker_state": "EXITED",
+      "runtime_result": {
+        "task": "DS-036-FRESH-CLI",
+        "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+        "runner_pid": 47722,
+        "state": "STOPPED_OR_FAILED",
+        "model": "deepseek-flash",
+        "reasoning": "max",
+        "provider": "deepseek-official",
+        "max_seconds": 1200,
+        "max_steps": 40,
+        "max_output_tokens": 80000,
+        "steps": 41,
+        "output_tokens": 43259,
+        "missing_usage_steps": 0,
+        "proof_accepted": false,
+        "automatic_retry": false,
+        "pid": 47724,
+        "started_unix": 1792385943.648766,
+        "session_id": "session-0a3b00f0-9e56-418e-81f5-321bcda6b3a9",
+        "elapsed_seconds": 225.44,
+        "stop_reason": "STEP_LIMIT",
+        "exit_code": 130
+      },
+      "checkpoint_commit": "60a682aa3a8d5673a0bd23ef1395be27a99a91bf",
+      "reason": "Step limit after225s; one failed endpoint probe, exact goal still sorry, preserved; no retry."
+    },
+    "CX-RELATIVE-CYLINDER-LIFT": {
+      "id": "CX-RELATIVE-CYLINDER-LIFT",
+      "owner": "codex",
+      "state": "IN_PROGRESS",
+      "status": "IN_PROGRESS",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/relative_cylinder_lift/"
+      ],
+      "prior_attempt": "60a682aa3a8d5673a0bd23ef1395be27a99a91bf",
+      "packet": "coord/dispatch/deepseek-relative-cylinder/BRIEF.md",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "reason": "Root takeover after Desktop and fresh-CLI bounded handoffs; unchanged mathematical contract; no new Codex model call.",
+      "updated_at": "2026-10-19T05:03:52.732713+00:00"
     }
   },
   "recovery": {

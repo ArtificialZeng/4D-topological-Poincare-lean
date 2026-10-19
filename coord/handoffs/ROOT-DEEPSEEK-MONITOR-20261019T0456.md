@@ -1,3 +1,5 @@
 # Incremental monitor 2026-10-19T04:58:51.532512+00:00
 
 New DS37429cdf: only copies Codex helpers and corrected statement; body sorry, no new mathematical result. Explicit handoff reports old-session context limitation, 3/18 compiles and about60 seconds. Preserved, no repeated author compilation. Instead of another identical old-context instruction, transfer SAME exact DS036 obligation to one fresh bounded CLI, idle deepseek-4, new exclusive scope. Existing task registry/locks used, old Desktop reservation released by handoff. Actual CLI version0.2.0-rc.2 found at previously configured path; no account/model/provider change. No active queued job or live recorded DS4 runtime. Model launch/outcome recorded separately below. Original theorem incomplete.
+
+Actual fresh CLI ran deepseek-flash/Max with existing deepseek-official configuration. Exit130 STEP_LIMIT at225.44s,41ststep rejected,43259 output tokens. One ProbeA compiler failure, no solved target. Snapshot60a682aa preserved after process exit; no billing/auth error. Root takes exact cylinder task in isolated relative_cylinder_lift scope, not another repeated agent call.
