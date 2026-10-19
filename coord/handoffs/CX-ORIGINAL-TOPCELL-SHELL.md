@@ -86,3 +86,15 @@ The compact-support library already has
 family inputs have not been supplied by this packet. No unproved sphere or
 whole-four-ball differential equivalence may be substituted for this remaining
 consumer. Global immersion, smoothing, and Freedman remain unproved here.
+
+
+## Source reuse correction (2026-10-19)
+
+The historical next-producer description above is superseded by
+`research/git_codex/original_punctured_topcell_comparison/SOURCE_REUSE_CORRECTION.md`.
+DeepSeek DS025/26/27 already supply the main shell geometry, actual ambient
+isotopy and original formal source pullback. Codex d4277761 primarily supplies
+original-contract module identity and the inner-boundary strengthening; do not
+double-count the main geometry. The next genuine consumer is the point-parameter
+whole-cell-formal-input shell comparison retaining the entire original hOld,
+using the existing exact-edge strictification. It is not yet proved.

@@ -111,3 +111,15 @@ In particular, no homotopy equivalence of the sphere differential or whole
 four-ball differential is assumed or concluded here. This is a necessary
 geometric producer for the original top-cell step, not a completed strict
 relative comparison, global immersion, smoothing theorem, or Freedman theorem.
+
+
+## Source reuse correction (2026-10-19)
+
+The historical next-producer description above is superseded by
+`research/git_codex/original_punctured_topcell_comparison/SOURCE_REUSE_CORRECTION.md`.
+DeepSeek DS025/26/27 already supply the main shell geometry, actual ambient
+isotopy and original formal source pullback. Codex d4277761 primarily supplies
+original-contract module identity and the inner-boundary strengthening; do not
+double-count the main geometry. The next genuine consumer is the point-parameter
+whole-cell-formal-input shell comparison retaining the entire original hOld,
+using the existing exact-edge strictification. It is not yet proved.
