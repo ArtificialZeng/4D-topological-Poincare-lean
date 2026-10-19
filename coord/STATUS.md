@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:50:34.502623+00:00
+Updated: 2026-10-19T19:56:58.703770+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -351,7 +351,7 @@ External reservation CX-ACTUAL-NATIVE-INTERIOR-PAIR: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-JOINT-DEEP-TRANSPORT: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
-External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: ACTUAL_FRESH_CLI_RUNNING — 
+External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

@@ -1581618,6 +1581618,21 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-19T19:56:57.832246+00:00",
+      "kind": "author_compiled",
+      "task": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+      "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+      "record_sha256": "b308991bc1579d72bd668f44a1c98eb7fb6d5fd2f8aba78c52759a03a263af3d"
+    },
+    {
+      "at": "2026-10-19T19:56:57.833363+00:00",
+      "kind": "dsh_manifest_recovered_after_completed_proof",
+      "task": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+      "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+      "source_edited": false,
+      "accepted": false
     }
   ],
   "milestones": [
@@ -1582526,7 +1582541,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T19:50:33.663086+00:00",
+  "updated_at": "2026-10-19T19:56:57.834118+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1590276,8 +1590291,8 @@
     "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION": {
       "id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
       "owner": "deepseek",
-      "state": "BLOCKED",
-      "status": "ACTUAL_FRESH_CLI_RUNNING",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
       "worker_slot": "deepseek-4",
@@ -1590293,8 +1590308,8 @@
       "theorem_statement": "For originalF inputs, ∃rho,A, Nonempty (A.cut.adjunction ≃ₜ {w|g w≤c+A.b/4}); actual lower/cell point formulas and original two-end traces. No new cell/face/compactness model.",
       "obligation_key": "DS080-original-full-adjunction-to-upper",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T19:50:33.663069+00:00",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'",
+      "updated_at": "2026-10-19T19:56:57.832275+00:00",
+      "next_step": "Actual final author source and seven terminal axiom queries succeeded; coordinator recovered only manifest after bounded step stop.",
       "development_dependency_pins": [
         {
           "task_id": "CX-ACTUAL-ALL-STRATA-PAIR-PASTING",
@@ -1590313,12 +1590328,116 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'",
           "at": "2026-10-19T19:50:33.663079+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Actual final author source and seven terminal axiom queries succeeded; coordinator recovered only manifest after bounded step stop.",
+          "at": "2026-10-19T19:56:57.832276+00:00"
         }
       ],
       "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-080-ORIGINAL-ALL-CELL-ADJUNCTION-d4868d66fe98456085da2b58cec8e924/state.json",
       "runtime_pid": 22918,
       "runtime_session_id": "session-38b4ea40-cafe-47bd-afa2-1b019190f932",
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION": {
+          "2b16db2245ba56f4d2bca2c5878050608ee7bd46": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+            "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+            "base_sha": "8bf985e3caa4a9aba99bbc93676572ac0a428dbe",
+            "sources": {
+              "research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean": "cf6b85972b372a5a14916998376f112f89688b79f83941166ff68d0b4d865b89",
+              "research/git_deepseek/DS-080-original-all-cell-adjunction/Audit.lean": "17741c1183110a07d9c1e04e149935af5ea1eba71815a08b39a723976e45a138"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/objects/OriginalAllCellAdjunction.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction",
+              "exit_code": 0,
+              "finished_at": "2026-10-19T19:50:00.042935+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-007.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "inherited_commits": [
+                "f1f93b5474998d1478bea647724b62e8dd160e76",
+                "2c63c2b6a4bc014341fab1ed8bb574c992e9e868"
+              ]
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ALL-STRATA-PAIR-PASTING",
+                "candidate_sha": "f1f93b5474998d1478bea647724b62e8dd160e76"
+              }
+            ],
+            "record_sha256": "b308991bc1579d72bd668f44a1c98eb7fb6d5fd2f8aba78c52759a03a263af3d",
+            "recorded_at": "2026-10-19T19:56:57.832227+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION": "2b16db2245ba56f4d2bca2c5878050608ee7bd46"
+      },
+      "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+      "base_sha": "8bf985e3caa4a9aba99bbc93676572ac0a428dbe",
+      "host_commit": {
+        "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+        "base_sha": "8bf985e3caa4a9aba99bbc93676572ac0a428dbe",
+        "sources": {
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean": "cf6b85972b372a5a14916998376f112f89688b79f83941166ff68d0b4d865b89",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/Audit.lean": "17741c1183110a07d9c1e04e149935af5ea1eba71815a08b39a723976e45a138"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/objects/OriginalAllCellAdjunction.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction",
+          "exit_code": 0,
+          "finished_at": "2026-10-19T19:50:00.042935+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-007.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "inherited_commits": [
+            "f1f93b5474998d1478bea647724b62e8dd160e76",
+            "2c63c2b6a4bc014341fab1ed8bb574c992e9e868"
+          ]
+        },
+        "next_step": "Author CP1-CP3 complete: full original all-cell adjunction to actual upper sublevel, actual lower/cell values and both original end traces. Proceed to separately scoped relative/deep-fixed next consumer without waiting for ordinary review. Original theorem remains incomplete.",
+        "manifest_sha256": "1240c20889080735d67ddc36011425d323ff650c9ecef8fabdd7656a6748384b",
+        "committed_files": [
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/Audit.lean",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/REPORT.md",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/Audit-001.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/Audit-001.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/Audit-002.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/Audit-002.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-001.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-001.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-002.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-002.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-003.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-003.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-004.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-004.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-005.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-005.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-006.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-006.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-007.json",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/build/OriginalAllCellAdjunction-007.log",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/compile.py",
+          "research/git_deepseek/DS-080-original-all-cell-adjunction/environment.json"
+        ]
+      }
     },
     "development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c": {
       "status": "HANDED_OFF",
@@ -1590437,6 +1590556,13 @@
       "review_sha": "fd5eefd44177518422d4a70321a3e4e53491f996",
       "canonical_integration": "PENDING",
       "full_original_theorem_proved": false
+    },
+    "DS080-original-full-adjunction-to-upper": {
+      "task_id": "DS-080-ORIGINAL-ALL-CELL-ADJUNCTION",
+      "candidate_sha": "2b16db2245ba56f4d2bca2c5878050608ee7bd46",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "b308991bc1579d72bd668f44a1c98eb7fb6d5fd2f8aba78c52759a03a263af3d",
+      "updated_at": "2026-10-19T19:56:57.832243+00:00"
     }
   },
   "dispatch_context_policy": {
@@ -1590688,6 +1590814,13 @@
       "source": "author request, observed handoff21e37f80",
       "human_expert_semantics_confirmed": false,
       "at": "2026-10-19T06:37:42.402676+00:00"
+    }
+  },
+  "external_workers": {
+    "deepseek": {
+      "availability": "AVAILABLE",
+      "last_observed_at": "2026-10-19T19:56:57.833360+00:00",
+      "reason": "DS080 CP1-CP3 actually author compiled; host receipt recovered after step budget. Next exact consumer being prepared."
     }
   }
 }
