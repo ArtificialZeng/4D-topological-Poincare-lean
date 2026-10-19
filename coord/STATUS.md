@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T01:22:45.308704+00:00
+Updated: 2026-10-19T01:59:07.507638+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Reason |
 |---|---|---|
 | codex | PAUSED | Two active Codex child agents reported subscription usage limit. New automatic dispatch paused conservatively; CLI capacity not retested. Existing work preserved; no account/API fallback. |
 | claude | AVAILABLE | Authenticated model probe passed |
-| deepseek | AVAILABLE | Latest observed author build DS0329712bba9 passed; DS033 Git packet ready for existing author. No new CLI launched. |
+| deepseek | AVAILABLE | DS033 left triangle author-compiled; exact two-link omission found in partial handoff. Bounded finishing packet pending. |
 
 | Execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -210,7 +210,7 @@ External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author pr
 External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
 External reservation CX-REGULAR-DISK-POINT-FIBRATION: PAUSED_RESOURCE — Author subagent usage limit; completed uniform embedding and failed ambient extension preserved. No automatic retry.
 External reservation CL-003-DESIGNAMBIENT: REPAIR_AUTHORIZED_NOT_ACKNOWLEDGED — Concrete quotient-topology gap accepted; repair authorized, not proof acceptance.
-External reservation DS-033-DESKTOP: ACTIVE — Existing author explicitly claimed DS033 in Git; bounded new task, no duplicate worker or old-goal extension.
+External reservation DS-033-DESKTOP: FINISH_GUIDANCE_PENDING — Partial handoff found: two outer homotopy links omitted; targeted finishing guidance, no duplicate producer.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
