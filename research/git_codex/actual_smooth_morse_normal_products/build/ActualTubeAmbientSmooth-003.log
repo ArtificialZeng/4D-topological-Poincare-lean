@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/ActualTubeAmbientSmooth.lean:38:2: error: failed to synthesize
+  IsManifold NormalProductModel ∞ (NormalSphereProduct (handleRadius D))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/ActualTubeAmbientSmooth.lean:50:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (E2 × E2) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd E2 E2) (instTopologicalSpaceModelProd E2 E2) NormalProductModel (BeltTubeDomain D)
+    instTopologicalSpaceProd (prodChartedSpace E2 (NormalBall (handleRadius D)) E2 (CellBoundary 3)) (MorseModel 5)
+    Pi.normedAddCommGroup Pi.normedSpace H inst✝² I X inst✝¹ inst✝ ∞
+    (fun x => ↑D.χ (recombine two_le_five (↑x.1) (√(handleRadius D ^ 2 + ‖↑x.1‖ ^ 2) • ↑x.2))) w
+but is expected to have type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (E2 × E2) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd E2 E2) (instTopologicalSpaceModelProd E2 E2) NormalProductModel (BeltTubeDomain D)
+    instTopologicalSpaceProd (beltTubeDomainCharted D) (MorseModel 5) Pi.normedAddCommGroup Pi.normedSpace H inst✝² I X
+    inst✝¹ inst✝ ∞ (fun w => ↑D.χ (recombine two_le_five (↑w.1) (√(handleRadius D ^ 2 + ‖↑w.1‖ ^ 2) • ↑w.2))) w
