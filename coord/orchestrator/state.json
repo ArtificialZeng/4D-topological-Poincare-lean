@@ -1581422,6 +1581422,26 @@
       "new_cli_workers": 0,
       "app_installed_or_restarted": false,
       "account_or_permissions_changed": false
+    },
+    {
+      "at": "2026-10-19T16:20:49.280407+00:00",
+      "kind": "external_author_compiled",
+      "task": "DS-073-COMPACT-COLLAR-SCALES",
+      "candidate_sha": "bfd06e64",
+      "receipt": "actual compiler4.21s exit0; two terminal std3 author evidence"
+    },
+    {
+      "at": "2026-10-19T16:20:49.280433+00:00",
+      "kind": "bounded_proof_packet_ready",
+      "task": "DS-074-INTERIOR-MORSE-CORRECTION",
+      "packet": "coord/dispatch/deepseek-interior-morse-correction/BRIEF.md"
+    },
+    {
+      "at": "2026-10-19T16:23:08.885592+00:00",
+      "kind": "bounded_geometric_producer_ready",
+      "task": "CL-LITERAL-LONGITUDE-INTERSECTION",
+      "packet": "coord/dispatch/claude-longitude-span-intersection/BRIEF.md",
+      "auxiliary_framing_defect_under_review": true
     }
   ],
   "milestones": [
@@ -1582327,7 +1582347,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T16:13:48.440826+00:00",
+  "updated_at": "2026-10-19T16:23:08.885618+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1589613,8 +1589633,8 @@
     "DS-073-COMPACT-COLLAR-SCALES": {
       "id": "DS-073-COMPACT-COLLAR-SCALES",
       "owner": "deepseek",
-      "state": "IN_PROGRESS",
-      "status": "NATIVE_ACTIVE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
       "branch": "agent/deepseek",
       "worker_slot": "deepseek-desktop",
@@ -1589630,11 +1589650,11 @@
       "target": "compact_collar_scale_input and joint_compact_collar_scale_input",
       "consumer": "Actual original-W compact cone localization and lower normal collar; same F/cut/chart/extent",
       "packet": "coord/dispatch/deepseek-compact-collar-scales/BRIEF.md",
-      "producer_proved": false,
+      "producer_proved": true,
       "proof_accepted": false,
       "original_theorem_complete": false,
-      "updated_at": "2026-10-19T16:13:47.671863+00:00",
-      "next_step": "CP1 scalar producer with existing rounding_gap, then CP2 same actual family. Source and ACK observed; no review wait.",
+      "updated_at": "2026-10-19T16:20:48.570030+00:00",
+      "next_step": "DS074 interior correction; same geometry, no repeat numerical scales.",
       "delivery": {
         "packet_commit": "3ec32068",
         "specification_sha": "099a9316",
@@ -1589649,7 +1589669,67 @@
         "app_installed_or_restarted": false,
         "account_or_permissions_changed": false,
         "at": "2026-10-19T16:13:47.671863+00:00"
+      },
+      "candidate_sha": "bfd06e64",
+      "build": {
+        "exit_code": 0,
+        "receipt": "research/git_deepseek/DS-073-compact-collar-scales/build/CompactCollarScales-001.json",
+        "terminal_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       }
+    },
+    "DS-074-INTERIOR-MORSE-CORRECTION": {
+      "id": "DS-074-INTERIOR-MORSE-CORRECTION",
+      "owner": "deepseek",
+      "state": "READY",
+      "status": "READY",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek",
+      "branch": "agent/deepseek",
+      "worker_slot": "deepseek-desktop",
+      "allowed_paths": [
+        "research/git_deepseek/DS-074-interior-morse-correction/"
+      ],
+      "dependencies": [
+        "18be2aa1",
+        "3f298545",
+        "bfd06e64"
+      ],
+      "packet": "coord/dispatch/deepseek-interior-morse-correction/BRIEF.md",
+      "target": "interiorCorrection joint smooth, original compact support, exact model agreement and actual original-handle containment",
+      "consumer": "Same original-W finite three-stratum rounding patch, not desired HC product as an input",
+      "proof_accepted": false,
+      "producer_proved": false,
+      "original_theorem_complete": false,
+      "updated_at": "2026-10-19T16:20:48.570030+00:00",
+      "next_step": "Deliver existing session, verify real ACK/source. Reuse canonical family; CP1 then CP2/CP3."
+    },
+    "CL-LITERAL-LONGITUDE-INTERSECTION": {
+      "id": "CL-LITERAL-LONGITUDE-INTERSECTION",
+      "owner": "claude",
+      "state": "READY",
+      "status": "READY",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "worker_slot": "claude-desktop",
+      "allowed_paths": [
+        "research/git_claude/shrinking/WhiteheadLongitudeIntersection.lean",
+        "research/git_claude/shrinking/WhiteheadLongitudeIntersection*"
+      ],
+      "dependencies": [
+        "e33e1bf1",
+        "0aacbeb4"
+      ],
+      "packet": "coord/dispatch/claude-longitude-span-intersection/BRIEF.md",
+      "target": "literal ζ1 longitude vs spanDomain exact two-intersection classification with actual local derivatives",
+      "consumer": "Source-backed framed prototype correction before actual Casson identification",
+      "proof_accepted": false,
+      "producer_proved": false,
+      "original_theorem_complete": false,
+      "updated_at": "2026-10-19T16:23:05.213296+00:00",
+      "next_step": "Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task."
     }
   },
   "recovery": {
