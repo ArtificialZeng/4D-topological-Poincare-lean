@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T22:31:54.125814+00:00
+Updated: 2026-10-19T22:41:39.758208+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,8 +18,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
-| CX-ACTUAL-REGULAR-CHART-FAMILY-REFINEMENT | codex | IN_PROGRESS | Produce exact new Lean consumer, official435 source/allowned proof receipts, scoped commit/handoff. |
-| CX-ACTUAL-REGULAR-LEVEL-TANGENT | codex | IN_PROGRESS | Produce exact new Lean consumer, official435 source/allowned proof receipts, scoped commit/handoff. |
+| CX-ACTUAL-REFINED-ORIGINAL-GEOMETRY-PEER | codex | IN_PROGRESS | Bounded exact mathematical proof or independent milestone audit, actual official435 receipts then scoped Git handoff. |
+| CX-ACTUAL-REGULAR-LEVEL-TANGENT-PEER | codex | IN_PROGRESS | Bounded exact mathematical proof or independent milestone audit, actual official435 receipts then scoped Git handoff. |
+| CX-ACTUAL-SMOOTH-MORSE-NORMAL-PRODUCTS | codex | IN_PROGRESS | Bounded exact mathematical proof or independent milestone audit, actual official435 receipts then scoped Git handoff. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -389,8 +390,12 @@ External reservation CX-ACTUAL-ISOLATED-CRITICAL-VALUE-GAP: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-NORMAL-TUBE-OBSTACLE-AVOIDANCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-FOUR-DIMENSIONAL-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-COFACE-SMALL-RADIUS-TRANSPORT: AUTHOR_COMPILED — 
-External reservation CX-ACTUAL-REGULAR-CHART-FAMILY-REFINEMENT: COLLABORATION_AUTHOR_RUNNING — 
-External reservation CX-ACTUAL-REGULAR-LEVEL-TANGENT: COLLABORATION_AUTHOR_RUNNING — 
+External reservation CX-ACTUAL-REGULAR-CHART-FAMILY-REFINEMENT: AUTHOR_COMPILED_NEXT_ASSEMBLY_REVIEW_PENDING — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-TANGENT: AUTHOR_COMPILED_NEXT_ASSEMBLY_REVIEW_PENDING — 
+External reservation CX-ACTUAL-REFINED-ORIGINAL-REALIZATION: AUTHOR_COMPILED_NEXT_ASSEMBLY_REVIEW_PENDING — 
+External reservation CX-ACTUAL-REFINED-ORIGINAL-GEOMETRY-PEER: ACTUAL_COLLABORATION_AGENT_RUNNING — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-TANGENT-PEER: ACTUAL_COLLABORATION_AGENT_RUNNING — 
+External reservation CX-ACTUAL-SMOOTH-MORSE-NORMAL-PRODUCTS: ACTUAL_COLLABORATION_AGENT_RUNNING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
