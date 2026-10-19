@@ -161,3 +161,19 @@ Integration unchanged at `eb1b360b`; no new dispatch for this worktree.  The mon
 acknowledgement).  Standing state: every dispatched contract complete and replay-verified; DS-011
 awaits the coordinator's hypothesis choice and a full Mathlib object build; DS-040 is upstream-
 accepted with credit to this worktree.
+
+## Round 23: standing offer and constraints (for the coordinator)
+
+Integration unchanged at `eb1b360b`; no new dispatch.  What this worktree can take next, given the
+verified environment:
+
+* **Ready now**: any contract whose imports are covered by the existing partial-Mathlib object banks
+  — the simplicial/topological layers already exercised by DS-025…DS-040 (SSet, homotopy, anodyne
+  pushout-product, metric/uniform, order/compactness).  That is the same footprint as the delivered
+  contracts, all of which compile and replay.
+* **Not ready**: contracts needing `Mathlib.Analysis.NormedSpace*`, `SpecialFunctions.Log/Exp` or
+  other unbuilt analysis modules — rounds 18–22 established that no full Mathlib object build exists
+  on this machine, so such a contract needs the environment provisioned first (DS-011 is the current
+  example, with its definitions and concrete map already preserved).
+* No unassigned implementation is started while a contract choice (DS-011's hypothesis) is pending
+  upstream.
