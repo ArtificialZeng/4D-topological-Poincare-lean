@@ -44,3 +44,25 @@ trumpet⁻¹ (t, u)         = (Real.exp t - 2, 2 * r (Real.exp t - 2) * (u / (1 
 Design only; no source, no compile, no claim.  The remaining risk is bookkeeping in step 3 (norms
 and positivity side conditions), which is routine `field_simp`/`linarith` work rather than a
 mathematical obstacle.
+
+## Environment obstacle found while attempting the implementation (round 18)
+
+A first implementation attempt (`research/git_deepseek/DS-011-slide-trumpet/TrumpetModel.lean`,
+definitions only: `E3`, `Model`, `halfSpace`, `Umodel`, `axial`, `radial`, `radialInv`, `trumpetFun`,
+`trumpetInv`) fails at the **import** stage, not at any proof step:
+
+```
+error: object file '…/git_codex/formal_spatial_germs/build-sset/union/Mathlib/Analysis/NormedSpace/Basic.olean'
+  of module Mathlib.Analysis.NormedSpace.Basic does not exist
+```
+
+Both inherited LEAN_PATHs tried (the DS-040 compact-null-image environment and the
+manifold_equivalence environment) front a **partial** Mathlib build (`build-sset/union`) that does not
+contain `Mathlib.Analysis.NormedSpace.Basic` or `Mathlib.Analysis.SpecialFunctions.Log.Basic`, and no
+full Mathlib olean build exists under the shared stable435 tree or the toolchain `lib/lean`.
+
+So the trumpet implementation is **environment-blocked**: it needs `Real.log`/`Real.exp`, norms on
+Euclidean space and their continuity lemmas, which require a **full Mathlib object build**.  The
+definitions and the concrete map are recorded in the design note above, and the file is preserved
+under the DS-011 scope; switching the contract to an environment that carries the full Mathlib build
+is the prerequisite before any compile can succeed.
