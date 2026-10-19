@@ -209,3 +209,10 @@ Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  All d
 (DS-025/026/027 chain, DS-029, DS-030, DS-033, DS-035, DS-040, DS-041) are complete, on the standard
 three axioms, and rebuilt from Git at least once.
 
+
+## Round 38 status
+
+Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  No state change since
+round 37; all delivered contracts remain complete, standard-three and Git-replayable, and the standing
+offer (round 23) still describes what this environment can take next.
+
