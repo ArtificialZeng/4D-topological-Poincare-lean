@@ -2,15 +2,15 @@
 
 - Dispatch `0ac2fa616` (CL-ACTUAL-FILLED-CUT-BALL-BOUNDARY); ACK `b25633823`; checkpoint 1 `b29ba10c7`
   (receipt 44). This receipt supersedes receipt 44 for the final source.
-- Source: `research/git_claude/shrinking/ActualFilledCutBallBoundary.lean`, 1001 lines, sha256
-  `1f178e5f6a3016ea997d159a80dca500722039e2643ccda4ab9957a4d6e86f9c`.
+- Source: `research/git_claude/shrinking/ActualFilledCutBallBoundary.lean`, 1027 lines, sha256
+  `e7112e21ea8c3023ddb3d6847328760447be4c084b3758d94c4955b5fc6f5622`.
   - Imports: own `ActualCutGeneratorBallTube` (receipt 43) and `ActualSignedCoface` (receipts 32–34, 37).
   - Original objects are used unchanged: `SingleKinkCancellation.RestrictedFilled`/`cancellation`,
     `FiniteSingleCancellation.tubeRadius`/`filledToSingle`, the original parent and child inclusions.
 - Compiler: official Lean 4.35.0 via `actual-signed-coface-build/compile.sh`. Exit 0, with no errors and no
-  warnings. `compile-filledboundary.txt` holds 16 terminal queries, all `[propext, Classical.choice, Quot.sound]`.
+  warnings. `compile-filledboundary.txt` holds 17 terminal queries, all `[propext, Classical.choice, Quot.sound]`.
 - **Full owned audit:** `AuditFilledBoundary.lean.txt` runs `Lean.collectAxioms` on every namespace constant,
-  generated ones included: `AUDIT declarations=93 nonstandard=0` (`audit-filledboundary.txt`).
+  generated ones included: `AUDIT declarations=94 nonstandard=0` (`audit-filledboundary.txt`).
 - Grep for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern` and `choose` finds nothing.
 - **Controls, both rejected (exit 1, `sorryAx` in dependents):**
   - `ControlFilledBoundary-cp1.lean.txt`: the CP1 child boundary is claimed to be the base circle `‖z‖ = 1`.
@@ -47,6 +47,8 @@
     (`lowerPoint_ballTube`), so CP1 applies.
   - Fold-fibre bookkeeping comes from `CutParentBall.ballFold_eq_iff` and `ballTube_mem_ballCocore_iff`.
     `tubeCutDisk` lies on the co-core boundary (`middleCocore_normal`).
+- **Whole set:** `filledBoundary_eq_union`: the fixed boundary EQUALS the image of the cut-ball points that satisfy
+  the CP2 law, together with the coface cells `‖w‖ = r`. Every boundary point is accounted for.
 - **Non-vacuity:** both truth values occur.
   - `cell_corner_mem` and `cell_center_not_mem` for CP1.
   - `lowerPoint_center_not_mem` and `lowerPoint_foot_end_mem` for CP2. The second is the foot end centre `(3, 0)`
