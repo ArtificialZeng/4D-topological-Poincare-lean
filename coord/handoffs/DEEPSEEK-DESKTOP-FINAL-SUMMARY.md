@@ -128,3 +128,10 @@ unassigned implementation while that choice is open, and no dispatched contract 
   (`diff -q` clean, identical SHA256), so the module still compiles against exactly the frozen
   specification.
 * Integration unchanged at `40dd7cdc`; no new dispatch for this worktree.
+
+## Round 16 status
+
+Integration unchanged at `40dd7cdc`; no new dispatch for this worktree; working tree clean.  All
+delivered contracts are complete, replay-verified and conformance-checked (rounds 3–15).  The DS-011
+hypothesis decision remains the only item awaiting an upstream contract, and this worker does not
+start unassigned implementations in the meantime.
