@@ -1,0 +1,152 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:51:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:89:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:91:4: error: Application type mismatch: The argument
+  fun hp =>
+    Eq.trans
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.atom_pf (f₁ ⟨(↑z).1, hp⟩) rfl
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1 =
+                    f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * _a)
+                (Eq.symm rfl)))
+            (Eq.refl (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1))))
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑(↑z).2) rfl
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => ↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑(↑z).2 ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑(↑z).2) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+      (congr (congrArg HAdd.hAdd Mathlib.Tactic.RingNF.nat_rawCast_1)
+        (congr
+          (congrArg HAdd.hAdd
+            (congr
+              (congrArg HMul.hMul
+                (congrArg (HPow.hPow (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩))
+                  Mathlib.Tactic.RingNF.nat_rawCast_1))
+              Mathlib.Tactic.RingNF.nat_rawCast_1))
+          (Eq.trans
+            (congrFun'
+              (congrArg HAdd.hAdd
+                (Eq.trans
+                  (Eq.trans
+                    (congr
+                      (congrArg HMul.hMul
+                        (Eq.trans (congrArg (HPow.hPow ↑(↑z).2) Mathlib.Tactic.RingNF.nat_rawCast_1) (pow_one ↑(↑z).2)))
+                      (Eq.trans Mathlib.Tactic.RingNF.int_rawCast_neg
+                        (congrArg Neg.neg Mathlib.Tactic.RingNF.nat_rawCast_1)))
+                    (Mathlib.Tactic.RingNF.mul_neg (↑(↑z).2) 1))
+                  (congrArg Neg.neg (mul_one ↑(↑z).2))))
+              0)
+            (add_zero (-↑(↑z).2)))))
+has type
+  ∀ (hp : (↑z).1 ∈ U), f₁ ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) = 1 + (f₁ ⟨(↑z).1, ⋯⟩ ^ 1 * 1 + -↑(↑z).2)
+but is expected to have type
+  ∀ (x : ?α), ?f x = ?g x
+in the application
+  funext fun hp =>
+    Eq.trans
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.atom_pf (f₁ ⟨(↑z).1, hp⟩) rfl
+          (Eq.mpr
+            (id
+              (congrArg
+                (fun _a =>
+                  f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1 =
+                    f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * _a)
+                (Eq.symm rfl)))
+            (Eq.refl (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1))))
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑(↑z).2) rfl
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => ↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑(↑z).2 ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑(↑z).2) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+      (congr (congrArg HAdd.hAdd Mathlib.Tactic.RingNF.nat_rawCast_1)
+        (congr
+          (congrArg HAdd.hAdd
+            (congr
+              (congrArg HMul.hMul
+                (congrArg (HPow.hPow (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.14629⟩))
+                  Mathlib.Tactic.RingNF.nat_rawCast_1))
+              Mathlib.Tactic.RingNF.nat_rawCast_1))
+          (Eq.trans
+            (congrFun'
+              (congrArg HAdd.hAdd
+                (Eq.trans
+                  (Eq.trans
+                    (congr
+                      (congrArg HMul.hMul
+                        (Eq.trans (congrArg (HPow.hPow ↑(↑z).2) Mathlib.Tactic.RingNF.nat_rawCast_1) (pow_one ↑(↑z).2)))
+                      (Eq.trans Mathlib.Tactic.RingNF.int_rawCast_neg
+                        (congrArg Neg.neg Mathlib.Tactic.RingNF.nat_rawCast_1)))
+                    (Mathlib.Tactic.RingNF.mul_neg (↑(↑z).2) 1))
+                  (congrArg Neg.neg (mul_one ↑(↑z).2))))
+              0)
+            (add_zero (-↑(↑z).2)))))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:89:15: warning: This simp argument is unused:
+  dif_pos hz.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:94:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_neighborhoods`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:100:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_iff`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:106:41: warning: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
