@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T19:11:11.922339+00:00
+Updated: 2026-10-19T19:16:12.708311+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T18:38:25.482972+00:00 | Global regular family ad8368e18/full5c931b63e, actual global local pair743061b5, finite closed gluing205a32e2, boundary tangent31e960b0f author compiled; local joint normalization/horizontal seed/glue active. |
-| claude | BUSY | 2026-10-19T19:11:10.299507+00:00 | Filled-boundary consumer: user selected Start it now; native UI confirms reservation/overlap check and reading exact packet0ac2fa616, thinking/running. |
-| deepseek | BUSY | 2026-10-19T19:11:10.299507+00:00 | DS078 compiled bottom repair d034de48a delivered to existing session; cleared input and actual turn662/5671 Stop generating observed; top/frontier continuation. |
+| claude | BUSY | 2026-10-19T19:16:11.429145+00:00 | Filled-boundary ACKb25633823; actual original gluing/IOD API proof work seen; no project permission wait. |
+| deepseek | BUSY | 2026-10-19T19:16:11.429145+00:00 | Author-compiled bottom de1abf590; scoped bottom frontier/cap consumer1b55951f7 delivered, real native turn663/5676 Stop generating observed. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Actual filled boundary CP1/CP2 in exclusive Claude source; preserve running author and wait for actual claim/source, no duplicate dispatch. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| DS-078-NATIVE-REGION-FRONTIER | deepseek | IN_PROGRESS | Adopt repaired own bottom body, then top interior and both frontier energy equalities; no review wait. |
+| DS-078-NATIVE-REGION-FRONTIER | deepseek | IN_PROGRESS | DS owns bottom frontier plus actual kernel/whole-cap interior consumer perGUIDANCE04; top chart/interior bridge delegated to Codex disjoint directory. Continue unblocked targets without review wait. |
+| CX-NATIVE-TOP-REGION-FRONTIER | codex | IN_PROGRESS | Actual proof and official435 compile; no desired open/interior statement added as premise. DeepSeek explicitly excludes this file/work. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -332,7 +333,7 @@ External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
 External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED — 
 External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED — 
 External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED — 
-External reservation CL-ACTUAL-SIGNED-COFACE: USER_START_AND_ACTUAL_PACKET_READ_OBSERVED — 
+External reservation CL-ACTUAL-SIGNED-COFACE: ACK_AND_ACTUAL_PROOF_WORK_OBSERVED — 
 External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED — 
 External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED — 
 External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: AUTHOR_COMPILED — 
@@ -342,8 +343,9 @@ External reservation CL-LITERAL-LONGITUDE-INTERSECTION: READY —
 External reservation DS-075-ORIGINAL-INTERIOR-MODEL: AUTHOR_COMPILED — 
 External reservation DS-076-CRITICAL-FIBER-CAPTURE: AUTHOR_COMPILED — 
 External reservation DS-077-BOUNDARY-CRITICAL-CAPTURE: AUTHOR_COMPILED — 
-External reservation DS-078-NATIVE-REGION-FRONTIER: COMPILED_BOTTOM_REPAIR_DELIVERED_REAL_TURN662 — 
+External reservation DS-078-NATIVE-REGION-FRONTIER: BOTTOM_AUTHOR_COMPILED_FRONTIER_CONSUMER_ACTIVE — 
 External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INTEGRATED — 
+External reservation CX-NATIVE-TOP-REGION-FRONTIER: BOUNDED_AGENT_CONFIRMS_EXACT_OPEN_SUBTYPE_API_FOUND — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
