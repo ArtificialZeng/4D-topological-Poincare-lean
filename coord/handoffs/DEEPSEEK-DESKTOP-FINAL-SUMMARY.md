@@ -135,3 +135,21 @@ Integration unchanged at `40dd7cdc`; no new dispatch for this worktree; working 
 delivered contracts are complete, replay-verified and conformance-checked (rounds 3–15).  The DS-011
 hypothesis decision remains the only item awaiting an upstream contract, and this worker does not
 start unassigned implementations in the meantime.
+
+## Round 20: DS-040 officially acknowledged upstream
+
+Integration `eb1b360b` (`coord/handoffs/ROOT-EXISTING-APP-RECOVERY-20261019.md`) records verbatim:
+
+> "DS040 is author-proved at `6fb1aca2b5e17543bca677ad04f4dc44ede9855d`; source and official build005
+> receipt read, exit0 with standard three axioms. User sent continuation before completion; root
+> guidance `164bb691` arrived after successful proof, so do not credit it for the success."
+
+So DS-040 is **accepted as an author-proved delivery with the credit to this worktree**, the receipt
+was independently read, and Codex's three-hint guidance is correctly recorded as post-hoc.  The same
+commit notes that the old 256-round blocked goal is no longer current (the current Desktop goal is
+active) and that accounts, models and global permissions are unchanged.
+
+`coord/monitoring/deepseek.json` also tracks this worktree (`last_observed_head` was `d4536ec0`, the
+DS-011 definitions/obstacle commit), so the status reports here are being observed.
+
+No new dispatch for this worktree at `eb1b360b`.
