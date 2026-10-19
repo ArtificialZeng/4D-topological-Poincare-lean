@@ -210,3 +210,11 @@ owned/private/generated declaration for only the standard three axioms,
 commit proof and exact-SHA handoff. No progress percentage changes or full
 dumbbell/CP2/framing/DET claim are part of this packet. Root decides the
 formal task assignment; this note starts no worker and takes no task lock.
+
+## Root pre-delivery reuse correction (author's current source survey is valid)
+
+The library ALREADY contains `CutTubeBoundary.ballTube_mem_sphere`, `ballTube_boundary_formula`, `CutTubeSeamRead.cutFamily_first_quarter`, `cutFamily_last_quarter`, `cutTube_end_read`, and `cutTube_end_physical` / `sphereTube_end_chart` with their explicit original `ha/hy` domain. Reuse these. Do not reprove sphere membership or the public endpoint quarter readings. The earlier note only examined private Fold quarter lemmas and must not be read as claiming there are no public ones. Only middle quarter bookkeeping may need exposure.
+
+The actual new deliverable is an unconditional explicit whole ORIGINAL parameter-domain raw ambient tube formula (both signs, entire disk, all quarters), with definition independent of ballTube/cutCrossHomeomorph. It may be obtained by removing/proving the existing `ha/hy` domain restrictions where applicable and using a general original collarTime formula for the rest. Current native author survey is observed and should finish safely; no interruption, overlapping worker or duplicate boundary computation is authorized. If existing source already proves the exact unconditional formula, report that source and commit instead of rewriting it; then advance to the explicit filled-boundary consumer with a precise proposed signature.
+
+Outside physical normal is the original `normalRadius • exp(normalAngle negative sigma w.re w.im)`, not w itself. Exact original outside times are `1/2−2t` / `5/2−2t`; preserve this non-product dependence.
