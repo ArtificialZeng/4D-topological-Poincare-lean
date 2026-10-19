@@ -1,0 +1,24 @@
+LashofGoodPosition.adjustmentTotal.{u_1, u_3} {P : Type u_1} {X : Type u_3} [TopologicalSpace P] [TopologicalSpace X]
+  (K : (P × ↑unitInterval) × X ≃ₜ (P × ↑unitInterval) × X) (hp : ∀ (z : (P × ↑unitInterval) × X), (K z).1 = z.1) :
+  (P × ↑unitInterval) × X ≃ₜ (P × ↑unitInterval) × X
+Homeomorph.Set.univ.{u_5} (X : Type u_5) [TopologicalSpace X] : ↑Set.univ ≃ₜ X
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_disk_point_fibration/Api.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.setUniv`
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_disk_point_fibration/Api.lean:9:7: error(lean.unknownIdentifier): Unknown constant `TopologicalSpace.IsOpenEmbedding.toHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_disk_point_fibration/Api.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsOpenEmbedding.toHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_disk_point_fibration/Api.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsOpenEmbedding.toHomeomorphOfSurjective`
+Topology.IsEmbedding.toHomeomorph.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Topology.IsEmbedding f) : X ≃ₜ ↑(Set.range f)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_disk_point_fibration/Api.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofEmbedding`
+Homeomorph.prodPUnit.{u, u_7} (X : Type u) [TopologicalSpace X] : X × PUnit.{u_7 + 1} ≃ₜ X
+Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [TopologicalSpace X] [TopologicalSpace Y] (h₁ : Continuous f) (h₂ : Function.Injective f) (h₃ : IsOpenMap f) :
+  Topology.IsOpenEmbedding f
+IsLocalHomeomorph.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : IsLocalHomeomorph f) : IsOpenMap f
+LashofHandleContract.RegularFamily.reparam.{u_1, u_2, u_3, u_4} {P : Type u_1} {P' : Type u_2} {M : Type u_3}
+  {Q : Type u_4} [TopologicalSpace P] [TopologicalSpace P'] [TopologicalSpace M] [TopologicalSpace Q]
+  (f : LashofHandleContract.RegularFamily P M Q) (r : C(P', P)) : LashofHandleContract.RegularFamily P' M Q
+LashofCubeExtension.cubical_extension.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [LocallyCompactSpace E] (h4 : Module.finrank ℝ E = 4) (k : ℕ) :
+  LashofCubeExtension.ExtensionProperty E (Fin k → ↑unitInterval) 0
