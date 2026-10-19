@@ -1,0 +1,22 @@
+import DesignSubtree
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- The packet's exact terminal statement, checked against the proved theorem.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source)
+    (k : ℕ) (a : D.N k) (i : ℕ) :
+    (D.sub k a).stage ((D.χ k a).trans e) i =
+      D.stage e (k + i) ∩ D.torus e k a :=
+  D.sub_stage e he k a i
+
+#check @DesignTree.sub
+#check @DesignTree.sub_χ_apply
+#check @DesignTree.shrinksInside_rel_sub
+#print axioms DesignTree.sub_χ_apply
+#print axioms DesignTree.sub_torus
+#print axioms DesignTree.sub_stage
+#print axioms DesignTree.sub_root_source
+#print axioms DesignTree.shrinksInside_rel_sub
+#print axioms DesignTree.sub_stage_zero
+#print axioms DesignTree.sub_stage_root
+#print axioms DesignTree.sub_stage_empty

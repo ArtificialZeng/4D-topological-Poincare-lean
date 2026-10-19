@@ -1,0 +1,27 @@
+DesignTree.sub : (D : DesignTree) → (k : ℕ) → D.N k → DesignTree
+DesignTree.sub_χ_apply : ∀ (D : DesignTree) (k : ℕ) (a : D.N k) (i : ℕ) (b : (D.sub k a).N i) (p : Ambient),
+  ↑(D.χ k a) (↑((D.sub k a).χ i b) p) = ↑(D.χ (k + i) ↑b) p
+DesignTree.shrinksInside_rel_sub : ∀ (D : DesignTree) {X : Type u_1} [inst : MetricSpace X]
+  (e : OpenPartialHomeomorph Ambient X),
+  solidTorus 2 ⊆ e.source →
+    ∀ (k : ℕ) (a : D.N k),
+      ShrinksInside (fun i => D.stage e (k + i) ∩ D.torus e k a) (↑((D.χ k a).trans e) '' (relPlane ∩ solidTorus 2))
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_χ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_root_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.shrinksInside_rel_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_stage_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_stage_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.BingShrinking.Whitehead.DesignTree.sub_stage_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
