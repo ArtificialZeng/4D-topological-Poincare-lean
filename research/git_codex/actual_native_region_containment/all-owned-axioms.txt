@@ -1,0 +1,33 @@
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion.match_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion_isCompact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.whole_original_top_cell_subset_nativeRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.topKernel_in_strict_nativeRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion_isClosed	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.whole_original_bottom_cell_subset_nativeRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.bottomKernel_in_strict_nativeRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion_subset_originalMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegions_pairwise_disjoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.nativeEndRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.end_kernel_subset_nativeEndRegion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegionContainment.EndIndex	#[propext, Classical.choice, Quot.sound]
+COUNT	14
+@Poincare4D.ActualNativeRegionContainment.nativeEndRegions_pairwise_disjoint : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η),
+  Pairwise fun i j =>
+    Disjoint (Poincare4D.ActualNativeRegionContainment.nativeEndRegion A i)
+      (Poincare4D.ActualNativeRegionContainment.nativeEndRegion A j)
+'Poincare4D.ActualNativeRegionContainment.nativeEndRegions_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRegionContainment.end_kernel_subset_nativeEndRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRegionContainment.nativeEndRegion_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
