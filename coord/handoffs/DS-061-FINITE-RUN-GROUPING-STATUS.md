@@ -51,3 +51,20 @@ three lemmas above, but the following concrete Lean obstacles remain:
 `FiniteRunGrouping.lean` was left in the compiling state (definitions + three lemmas) so the repository
 module is never broken; the failing checkpoint-1 attempt is not committed.  No theorem is claimed beyond
 the three lemmas above, no `sorry`/`admit`/custom axiom exists, and no producer was rebuilt.
+
+## Update after integration `cf807c75` / `9e9bb58d` / `76112c9c` (Desktop queue)
+
+The DS061 work was **coordinated-split** by root after the partial handoff, and the Desktop worker has
+no remaining DS061 action:
+
+* `enumeration_checkpoint` moved to the DeepSeek CLI in the independent worktree
+  `deepseek-4/research/git_deepseek/DS-061-enumeration-completion/` (`CLI-ENUMERATION.md`), and
+  `coord/STATUS.md` records `DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF`.
+* `PrefixPlacementCheckpoint` moved to Codex in `codex/research/git_codex/finite_run_prefix_completion/`
+  (`NEXT.md`), recorded as `CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED`.
+* This Desktop session's contribution is frozen at `22b8b015` — the three single-step ledger lemmas
+  `result_holes`, `result_closed`, `result_double`, which both downstream proofs import — and
+  `coord/STATUS.md` records `DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED`.
+
+No further edit to this scope is made from the Desktop worker; the module is left in its compiling state
+with no `sorry`, and the two checkpoint proofs are the CLI's and Codex's deliverables.
