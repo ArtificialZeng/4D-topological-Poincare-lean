@@ -47,3 +47,12 @@ all-owned/library census was run.  This is not S2 and not Freedman.
 
 No terminal axiom query is claimed for the right triangle (it does not yet compile); the left
 triangle compiled in the recorded environment.
+
+## Build evidence for the committed source
+
+The committed `SquareHomotopyEquivalence.lean` (left triangle only) compiles with **0 errors** in the
+recorded environment, and the terminal axiom query is:
+
+```
+'DS033.left_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
