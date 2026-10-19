@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_tangent/AmbientLevelTangent.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x
+in the target expression
+  let x_1 := ambientSmoothLevelChartedSpace I A Bd D;
+  mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x =
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+
+E H M : Type
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+A Bd : M → Prop
+D : (x : { x // A x }) → AmbientSmoothLevelChart I A Bd x
+x : { x // A x }
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) { x // A x } := ambientSmoothLevelChartedSpace I A Bd D
+x✝ : IsManifold (𝓡∂ 4) ∞ { x // A x } := ambientSmoothLevel_isManifold I A Bd D
+hinc : MDiffAt Subtype.val x
+hret : MDiffAt[(D x).domain] (localRetraction I A Bd D x) ↑x
+hdom : Subtype.val ⁻¹' (D x).domain ∈ 𝓝 x
+hc :
+  mfderiv% (localRetraction I A Bd D x ∘ Subtype.val) x =
+    mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x
+⊢ let x_1 := ambientSmoothLevelChartedSpace I A Bd D;
+  mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x =
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (TangentSpace (𝓡∂ 4) x)
+      (instTopologicalSpaceTangentSpace (𝓡∂ 4) x) (instAddCommGroupTangentSpace (𝓡∂ 4) x).toAddCommMonoid
+      (TangentSpace (𝓡∂ 4) x) (instTopologicalSpaceTangentSpace (𝓡∂ 4) x)
+      (instAddCommGroupTangentSpace (𝓡∂ 4) x).toAddCommMonoid (instModuleTangentSpace (𝓡∂ 4) x)
+      (instModuleTangentSpace (𝓡∂ 4) x)
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace (𝓡∂ 4) x) (instTopologicalSpaceTangentSpace (𝓡∂ 4) x)
+      (instAddCommGroupTangentSpace (𝓡∂ 4) x).toAddCommMonoid (TangentSpace (𝓡∂ 4) (localRetraction I A Bd D x ↑x))
+      (instTopologicalSpaceTangentSpace (𝓡∂ 4) (localRetraction I A Bd D x ↑x))
+      (instAddCommGroupTangentSpace (𝓡∂ 4) (localRetraction I A Bd D x ↑x)).toAddCommMonoid
+      (instModuleTangentSpace (𝓡∂ 4) x) (instModuleTangentSpace (𝓡∂ 4) (localRetraction I A Bd D x ↑x))
+  in the application
+    mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x =
+      ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_tangent/AmbientLevelTangent.lean:76:24: error: Application type mismatch: The argument
+  hvw
+has type
+  TangentSpace (𝓡∂ 4) x
+of sort `Type` but is expected to have type
+  ?m.96 = ?m.97
+of sort `Prop` in the application
+  congrArg (⇑(mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x)) hvw
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_tangent/AmbientLevelTangent.lean:71:73: error: unsolved goals
+E H M : Type
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+A Bd : M → Prop
+D : (x : { x // A x }) → AmbientSmoothLevelChart I A Bd x
+x : { x // A x }
+x✝ : ChartedSpace (EuclideanHalfSpace 4) { x // A x } := ambientSmoothLevelChartedSpace I A Bd D
+h :
+  have x_1 := ambientSmoothLevelChartedSpace I A Bd D;
+  mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x =
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+v : ChartedSpace (EuclideanHalfSpace 4) { x // A x } := ambientSmoothLevelChartedSpace I A Bd D
+w hvw : TangentSpace (𝓡∂ 4) x
+⊢ (mfderiv% Subtype.val x) w = (mfderiv% Subtype.val x) hvw → w = hvw

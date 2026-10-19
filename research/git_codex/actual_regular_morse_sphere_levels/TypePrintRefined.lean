@@ -1,0 +1,8 @@
+import ActualRefinedOriginalRealization
+
+set_option pp.proofs false in
+#print Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization
+
+#print axioms Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization
+#print axioms Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization_actual_levels_regular
+#print axioms Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization

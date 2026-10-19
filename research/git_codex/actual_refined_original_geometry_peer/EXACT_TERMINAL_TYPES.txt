@@ -1,0 +1,219 @@
+@Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4)
+  (p : M),
+  ∃ c,
+    let this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ)
+          (q :
+            ↑{x |
+                R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    R.function x}),
+          Poincare4D.CountableMorseSupplier.RegularAt
+              (R.function ↑q +
+                Poincare4D.ProperMorseHandleAttachment.handleRadius ((R.inputs.family n).interior.D q) ^ 2 / 2) ∧
+            Poincare4D.CountableMorseSupplier.RegularAt
+              (R.function ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight ((R.inputs.family n).interior.D q))
+@Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization_actual_levels_regular : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p :
+    ↑{x |
+        (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function x ∈
+            Set.Icc ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.buffer n)
+              ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.level (n + 1)) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+            (Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function x}),
+  Poincare4D.CountableMorseSupplier.RegularAt
+      ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function ↑p +
+        Poincare4D.ProperMorseHandleAttachment.handleRadius
+              (((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.family n).interior.D p) ^
+            2 /
+          2) ∧
+    Poincare4D.CountableMorseSupplier.RegularAt
+      ((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).function ↑p -
+        Poincare4D.ProperMorseHandleAttachment.handleHeight
+          (((Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization R).inputs.family n).interior.D p))
+@Poincare4D.RegularChartFamilyRefinement.refinedJointFamily : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  {a b : ℝ} →
+                    {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                      Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁ →
+                        Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N →
+                          Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N
+@Poincare4D.RegularChartFamilyRefinement.refinedJointFamily_closedHandle_subset : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {a b : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (p :
+    ↑{p |
+        g p ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g p}),
+  Set.range
+      (Poincare4D.ProperMorseHandleAttachment.closedHandle
+        ((Poincare4D.RegularChartFamilyRefinement.refinedJointFamily D F).interior.D p)) ⊆
+    Set.range (Poincare4D.ProperMorseHandleAttachment.closedHandle (F.interior.D p))
+@Poincare4D.RegularChartFamilyRefinement.exists_original_refined_countable_morse_decomposition : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (H J :
+    C(↑unitInterval × ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U), ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)))
+  (K : CompactExhaustion ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ (n : ℕ),
+      Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) H J (K n) (K (n + 1))) →
+    have hbottom := ⋯;
+    have htop := ⋯;
+    ∃ A₀ A,
+      A = Poincare4D.RegularChartFamilyRefinement.refinedMorseInputs D A₀ ∧
+        A.level = A₀.level ∧
+          A.buffer = A₀.buffer ∧
+            A.neighborhood = D.neighborhood ∧
+              (∀ (n : ℕ)
+                  (p :
+                    ↑{p |
+                        g p ∈ Set.Icc (A.buffer n) (A.level (n + 1)) ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+                            g p}),
+                  Poincare4D.CountableMorseSupplier.RegularAt
+                      (g ↑p + Poincare4D.ProperMorseHandleAttachment.handleRadius ((A.family n).interior.D p) ^ 2 / 2) ∧
+                    Poincare4D.CountableMorseSupplier.RegularAt
+                      (g ↑p - Poincare4D.ProperMorseHandleAttachment.handleHeight ((A.family n).interior.D p))) ∧
+                ∃ Q,
+                  (∀ (n : ℕ), Q n = {x | g x ≤ A.level n}) ∧
+                    (∀ (n : ℕ), K n ⊆ interior (Q n)) ∧
+                      (∀ (n : ℕ),
+                          Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                            (Poincare4D.ProperCobordism.top ↑U) H J (Q n) (Q (n + 1))) ∧
+                        ∃ E,
+                          E = Poincare4D.CountableBufferedAttachments.actualCountableHomeomorph A ⋯ ⋯ hbottom htop ∧
+                            (∀ (n : ℕ)
+                                (x : (Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).carrier),
+                                E (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n x) =
+                                  ↑((Poincare4D.CountableBufferedAttachments.stages A ⋯ ⋯ hbottom htop n).homeo x)) ∧
+                              (∀ (z : Poincare4D.CountableBufferedAttachments.actualColimit A ⋯ ⋯ hbottom htop),
+                                  (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                      z ∈
+                                        Poincare4D.CountableBufferedAttachments.colimitBottomTrace A ⋯ ⋯ hbottom htop) ∧
+                                    (E z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                      z ∈ Poincare4D.CountableBufferedAttachments.colimitTopTrace A ⋯ ⋯ hbottom htop)) ∧
+                                ∀ (n : ℕ),
+                                  Topology.IsClosedEmbedding
+                                    (Poincare4D.CountableBufferedAttachments.colimitInclusion A ⋯ ⋯ hbottom htop n)
+@Poincare4D.RegularMorseSphereLevels.exists_original_sphere_regular_collars : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {k : ℕ} {hk : k ≤ 5} {c : ℝ}
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₀ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  ∃ S, Nonempty (Poincare4D.RegularMorseSphereLevels.SphereRegularCollars S)
+@Poincare4D.ActualIsolatedCriticalValueGap.exists_original_native_punctured_gap : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (c : ℝ),
+  ∃ δ,
+    0 < δ ∧
+      δ ≤ 1 ∧
+        ∀ (t : ℝ),
+          |t - c| < δ →
+            t ≠ c →
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g x = t →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                (∀ (x : P),
+                    g ((Poincare4D.ProperCobordism.bottom ↑U) x) = t →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                          (fun y => g ((Poincare4D.ProperCobordism.bottom ↑U) y)) x) ∧
+                  ∀ (x : ↥U),
+                    g ((Poincare4D.ProperCobordism.top ↑U) x) = t →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                          (fun y => g ((Poincare4D.ProperCobordism.top ↑U) y)) x
+@Poincare4D.ActualNormalTubeObstacleAvoidance.exists_joint_belt_protected_product : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (p :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g x}),
+  ∃ epsilon,
+    ∃ (hp : 0 < epsilon) (he : epsilon ≤ Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D p)),
+      IsOpen (Poincare4D.ActualNormalTubeObstacleAvoidance.BeltRestrictedTarget (F.interior.D p) epsilon) ∧
+        (∀ (v : DifferentialGeometry.Topology.CellBoundary (5 - F.interior.k p)),
+            ↑((Poincare4D.ActualNormalTubeObstacleAvoidance.beltRestrictedProduct (F.interior.D p) he) (⟨0, ⋯⟩, v)) =
+              Poincare4D.ActualMorseLevelSpheres.beltSphereAt (F.interior.D p) v) ∧
+          ∀ (z : ↑(Poincare4D.ActualNormalTubeObstacleAvoidance.BeltRestrictedTarget (F.interior.D p) epsilon)),
+            ↑↑z ∉ Poincare4D.ActualNormalTubeObstacleAvoidance.actualHandleObstacle F p
+@Poincare4D.ActualNormalTubeObstacleAvoidance.exists_joint_attaching_protected_product : ∀ {P : Type u_1}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (p :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g x}),
+  ∃ epsilon,
+    ∃ (hp : 0 < epsilon) (he : epsilon ≤ Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D p)),
+      IsOpen (Poincare4D.ActualNormalTubeObstacleAvoidance.AttachingRestrictedTarget (F.interior.D p) epsilon) ∧
+        (∀ (u : DifferentialGeometry.Topology.CellBoundary (F.interior.k p)),
+            ↑((Poincare4D.ActualNormalTubeObstacleAvoidance.attachingRestrictedProduct (F.interior.D p) he)
+                  (⟨0, ⋯⟩, u)) =
+              Poincare4D.ActualMorseLevelSpheres.attachingSphereAt (F.interior.D p) u) ∧
+          ∀ (z : ↑(Poincare4D.ActualNormalTubeObstacleAvoidance.AttachingRestrictedTarget (F.interior.D p) epsilon)),
+            ↑↑z ∉ Poincare4D.ActualNormalTubeObstacleAvoidance.actualHandleObstacle F p
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph : (s : Bool) →
+  ↑(Poincare4D.ActualFilledCutBallBoundary.actualBoundary s) ≃ₜ
+    ↑(Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary s ⋯ ⋯)
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceCoface : ∀ (s : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  (Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph s)
+      (Poincare4D.ActualBoundaryPsi.sourceCoface s a) =
+    Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface s a
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceOuter : ∀ (s : Bool)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+  (Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph s)
+      (Poincare4D.ActualBoundaryPsi.sourceOuter s a) =
+    Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceOuter s a
+Poincare4D.ActualCofaceSmallRadiusTransport.smallCoface_normal_re_abs_lt_ribbon : ∀ (s : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  |(Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.smallRadius (Poincare4D.ActualBoundaryPsi.rad s) •
+          ↑a.1.toCircle).re| <
+    Poincare4D.CoreFramedTubeBridge.GeneratorOutsideRibbon.radius
+'Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularChartFamilyRefinement.refinedJointFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNormalTubeObstacleAvoidance.exists_joint_belt_protected_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

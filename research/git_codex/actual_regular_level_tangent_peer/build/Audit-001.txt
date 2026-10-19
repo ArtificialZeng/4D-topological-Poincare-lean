@@ -1,0 +1,155 @@
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.localRetraction._proof_1	false	true	#[propext]
+AUDIT	ActualLevelTangent	Poincare4D.ActualRegularLevelTangent.actualFullLevel_native_derivative_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.localRetraction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.inclusion_derivative_leftInverse	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualLevelTangentIdentification	Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_eq_ker._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.localRetraction_smoothWithin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualLevelTangent	Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_derivative_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.localRetraction_eventually_leftInverse	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualLevelTangentIdentification	Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_eq_ker	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualLevelTangent	Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_le_ker	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AmbientLevelTangent	Poincare4D.ActualRegularLevelTangent.inclusion_derivative_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualLevelTangent	Poincare4D.ActualRegularLevelTangent.actualFullLevel_derivative_comp_inclusion	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	12
+@Poincare4D.ActualRegularLevelTangent.localRetraction_eventually_leftInverse : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] (A Bd : M → Prop)
+  (D : (x : { x // A x }) → Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart I A Bd x)
+  (x : { x // A x }), (fun y => Poincare4D.ActualRegularLevelTangent.localRetraction I A Bd D x ↑y) =ᶠ[nhds x] id
+@Poincare4D.ActualRegularLevelTangent.localRetraction_smoothWithin : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (A Bd : M → Prop)
+  (D : (x : { x // A x }) → Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart I A Bd x)
+  (x : { x // A x }),
+  have x_1 := Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevelChartedSpace I A Bd D;
+  ContMDiffWithinAt I (modelWithCornersEuclideanHalfSpace 4) (↑⊤)
+    (Poincare4D.ActualRegularLevelTangent.localRetraction I A Bd D x) (D x).domain ↑x
+@Poincare4D.ActualRegularLevelTangent.inclusion_derivative_leftInverse : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (A Bd : M → Prop)
+  (D : (x : { x // A x }) → Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart I A Bd x)
+  (x : { x // A x }),
+  have x_1 := Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevelChartedSpace I A Bd D;
+  ∃ L, L ∘SL mfderiv% Subtype.val x = ContinuousLinearMap.id ℝ (TangentSpace (modelWithCornersEuclideanHalfSpace 4) x)
+@Poincare4D.ActualRegularLevelTangent.inclusion_derivative_injective : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (A Bd : M → Prop)
+  (D : (x : { x // A x }) → Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart I A Bd x)
+  (x : { x // A x }),
+  have x_1 := Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevelChartedSpace I A Bd D;
+  Function.Injective ⇑(mfderiv% Subtype.val x)
+@Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_derivative_injective : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+  have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+  Function.Injective ⇑(mfderiv% Subtype.val w)
+@Poincare4D.ActualRegularLevelTangent.actualFullLevel_derivative_comp_inclusion : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+  have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+  mfderiv% g ↑w ∘SL mfderiv% Subtype.val w = 0
+@Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_le_ker : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+  have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+  (↑(mfderiv% Subtype.val w)).range ≤ (↑(mfderiv% g ↑w)).ker
+@Poincare4D.ActualRegularLevelTangent.actualFullLevel_native_derivative_ne_zero : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ),
+  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (c : ℝ),
+      (∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+          Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g
+                ↑w) →
+        (∀ (p : P),
+            g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                  (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p) →
+          (∀ (p : ↥U),
+              g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                    (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p) →
+            ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c), mfderiv% g ↑w ≠ 0
+@Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_eq_ker : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p)
+  (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+  have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+  (↑(mfderiv% Subtype.val w)).range = (↑(mfderiv% g ↑w)).ker
+'Poincare4D.ActualRegularLevelTangent.inclusion_derivative_leftInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_derivative_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRegularLevelTangent.actualFullLevel_inclusion_range_eq_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
