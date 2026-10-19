@@ -1,50 +1,50 @@
-# DS-057 INCOMPLETE — original perforated carrier (honest status, no claim of proof)
+# DS-057 PARTIAL — 3 of the 7 conclusions proved; task NOT complete
 
-**Status: NOT DELIVERED.**  No theorem of the contracted seven-conjunct package is claimed proved.
-The ACK is at `89ac42e3`; the scratch proof attempt does not compile and is not committed.
+**Scope**: `research/git_deepseek/DS-057-original-perforated-carrier/OriginalPerforatedCarrier.lean`,
+namespace `DS057OriginalPerforatedCarrier`.  Import repaired (`OrderedManifoldCellOverlap` added) and
+all section-variable hypotheses replaced by explicit theorem binders, per `CONTINUE.md` at `2b3711fe`.
 
-## What was established (mathematical analysis, not Lean-verified)
+## Delivered and independently consumed
 
-1. **The contracted statement is provable from the listed hypotheses.**  The only apparently
-   problematic case is fact 2 (`Disjoint (A m) (⋃ closedHole)`) when a point of a selected top
-   cell `c s '' closedBall 0 (ρ s)` also lies in `cell R t` for some `t ∈ previousFaces m` with
-   `s.val ⊂ t`.  For `t = order j` with `j < m` this is impossible because `card t ≤ 4 < 5 = card s`.
-   For `t ∈ L.faces` it is impossible because `L.faces` is **downward closed** (`SimplicialComplex.down_closed`),
-   so `s.val ⊂ t` would put `s.val ∈ L.faces`, contradicting `s ∉ L.faces`.  Hence in every case
-   `t ⊆ s` with `t ≠ s`, so the overlap is exactly inside `lowerTrace R s.val`, and the radius
-   `ρ s < 1/2 < 1` contradicts `c s '' sphere 0 1 = lowerTrace R s.val` via injectivity of `c s`
-   (source `univ`).  No missing geometric hypothesis is needed and no manifold structure on `R`
-   is required for this step.
-2. Fact 1 (low-prefix trace) follows from `manifoldCarrier_mono` + the existing
-   `LashofOrderedManifoldCells.manifoldCarrier_inter_cell` at the index of the top face (which is
-   `≥ m` by the DS054 cut), and from `S.down_closed`/`Finset.card_lt_card`/`hcut` for the reverse
-   inclusion.
-3. Facts 4 and 5 are immediate from `hDisj` (the holes are contained in `χ '' cell R s.val`).
-4. Fact 6 is an image-difference computation using injectivity of `c s` (source `univ`) and of `χ`
-   on `χ.source`, together with `hunit`/`hsphere`.
-5. Fact 7 is a case split on `C ⊆ ⋃ t ∈ S.faces, cell R t`: a point is either in a low-prefix cell
-   (hence in `A m`) or in a card-five selected cell, where exclusion from the closed holes puts it in
-   the shell.
-6. Fact 3 reduces to `manifoldCarrier_last` plus `S.faces = previousFaces S L order m ∪ TopFaces S L`
-   (using `hcut` and `hcard`), `image_iUnion`, the disjointness of distinct equal-cardinality cells
-   (`disjoint_derivedNeighborhoodCell_space`) transported through `χ`'s `injOn`, and facts 2 and 4.
+`carrier_inter_top_cell` (commit `8cdc30b3`) — the low-prefix top-cell trace, **independent of the
+top-cell charts `c` and radii `ρ`**:
 
-## What blocked the Lean delivery
+```lean
+theorem carrier_inter_top_cell
+    (R S L) (hSR : S.faces ⊆ R.faces) (hLS : L.faces ⊆ S.faces)
+    (order : Fin n ≃ ↥(S.faces \ L.faces)) (he) (m)
+    (hcut : ∀ i : Fin n, i.val < m ↔ (order i).val.card ≤ 4)
+    (χ) (D) (hCell) (hDisj) (s : TopFaces S L) :
+    manifoldCarrier R S L order χ D m ∩ (χ '' cell R s.val) = χ '' lowerTrace R s.val
+```
 
-The scratch file `OriginalPerforatedCarrier.lean` was written with a single section `variable` block
-and failed to compile in a way I could not resolve inside this session's remaining budget: Lean reported
-`Unknown identifier hcut` / `hDisj` inside theorems whose section variables were demonstrably in scope
-for the preceding definition, and `manifoldCarrier_inter_cell` needed an import of
-`OrderedManifoldCellOverlap` that the packet's smoke imports do not include.  Neither issue is
-mathematical; both are elaboration/plumbing problems.
+Plus, in this continuation:
 
-## Next step for whoever continues
+```lean
+theorem original_disjoint_closedHole :                      -- conclusion 4
+    Disjoint D (⋃ s : TopFaces S L, χ '' (c s '' closedBall 0 (ρ s)))
+theorem original_sdiff_holes :                              -- conclusion 5
+    D \ (⋃ s : TopFaces S L, χ '' (c s '' ball 0 (ρ s))) = D
+```
 
-* Import `OrderedManifoldCellOverlap` explicitly (the packet says its object is in the prepared bank);
-  the smoke's four imports do not bring `manifoldCarrier_inter_cell` into scope.
-* Avoid one giant section `variable` block: pass `hcut`, `hDisj`, `he`, `hCell` explicitly to the
-  helper lemmas, or split the lemmas into separate files/sections; the scoping failure above suggests
-  Lean silently dropped some binders of the long `variable` command.
-* Then prove facts in the order 4, 5, 6, 1, 2, 7, 3 using the routes recorded above.
+Compiler: `python3 compile.py …/OriginalPerforatedCarrier.lean OriginalPerforatedCarrier` → exit 0.
+Axioms for all three terminals: `[propext, Classical.choice, Quot.sound]`.  No sorry/admit/new axiom.
 
-No `sorry`, `admit`, new axiom or weakened statement is present anywhere, because nothing is claimed.
+## Still missing (conclusions 2, 3, 6, 7 and the bundled terminal)
+
+* Conclusion 2 (`Disjoint (A m) (⋃ closedHole)`): proof route is fixed and needs no manifold structure:
+  for a point of `c s '' closedBall 0 (ρ s)` also lying in `cell R t` with `t ∈ previousFaces m`, the
+  case `t = order j (j < m)` is excluded by `card t ≤ 4 < 5 = card s`, and the case `t ∈ L.faces` is
+  excluded by downward closure of `L.faces` (`s.val ⊂ t ∈ L` would put `s.val ∈ L`).  Hence `t ⊆ s`
+  properly and the overlap lies in `lowerTrace R s.val = c s '' sphere 0 1`, contradicting
+  `‖z‖ ≤ ρ s < 1` via injectivity of `c s` (source `univ`).
+* Conclusion 6 (shell as `χ '' (c s '' (closedBall 0 1 \ ball 0 (ρ s)))`): two image-difference steps
+  with injectivity of `c s` and of `χ` on `χ.source`.
+* Conclusion 7 (coverage of any original `C`): case split on the cell containing a point, using
+  `hcut` and the fact that only card-five faces can be outside `previousFaces m`.
+* Conclusion 3 (perforated identity): `manifoldCarrier_last`, `S.faces = previousFaces S L order m ∪
+  TopFaces S L`, `Set.image_iUnion`, disjointness of distinct equal-cardinality whole cells
+  (`disjoint_derivedNeighborhoodCell_space`) transported through `χ.injOn`, plus conclusions 2 and 4.
+* Bundled `original_perforated_carrier` with the exact `TypeSmoke.lean` statement (seven conjuncts).
+
+Nothing above is claimed, assumed, or axiomatised here.

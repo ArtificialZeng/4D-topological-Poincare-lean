@@ -96,4 +96,74 @@ theorem carrier_inter_top_cell
       unfold lowerTrace at hx
       exact Set.mem_image_of_mem _ (inter_subset_left hx)
 
+
+/-- The original closed holes avoid the original `D`. -/
+theorem original_disjoint_closedHole
+    {M : Type*} [TopologicalSpace M]
+    (R S L : Geometry.SimplicialComplex ℝ Euclidean4)
+    (hSR : S.faces ⊆ R.faces) (hLS : L.faces ⊆ S.faces)
+    {n : ℕ} (order : Fin n ≃ ↥(S.faces \ L.faces))
+    (he : Monotone fun j => (order j).val.card)
+    (χ : OpenPartialHomeomorph Euclidean4 M) (D : Set M)
+    (hCell : ∀ t ∈ S.faces, cell R t ⊆ χ.source)
+    (hDisj : ∀ i : Fin n, Disjoint (χ '' cell R (order i).val) D)
+    (c : TopFaces S L → OpenPartialHomeomorph Euclidean4 Euclidean4)
+    (hsrc : ∀ s, (c s).source = univ)
+    (hunit : ∀ s, c s '' closedBall (0 : Euclidean4) 1 = cell R s.val)
+    (hsphere : ∀ s, c s '' sphere (0 : Euclidean4) 1 = lowerTrace R s.val)
+    (ρ : TopFaces S L → ℝ) (hρ : ∀ s, 0 < ρ s) (hρhalf : ∀ s, ρ s < 1/2) :
+    Disjoint D (⋃ s : TopFaces S L, χ '' (c s '' closedBall (0 : Euclidean4) (ρ s))) := by
+  classical
+  rw [Set.disjoint_left]
+  intro y hyD hyU
+  obtain ⟨s, hyS⟩ := Set.mem_iUnion.mp hyU
+  obtain ⟨w, hw, hwy⟩ := hyS
+  obtain ⟨z, hz, hwz⟩ := hw
+  have hzcell : c s z ∈ cell R s.val := by
+    rw [← hunit s]
+    refine ⟨z, ?_, rfl⟩
+    rw [mem_closedBall, dist_zero_right] at hz ⊢
+    linarith [hρhalf s]
+  have hmem : χ (c s z) ∈ χ '' cell R (order (topIndex order s)).val := by
+    rw [topIndex_val order s]
+    exact ⟨c s z, hzcell, rfl⟩
+  rw [hwz, hwy] at hmem
+  exact (Set.disjoint_left.mp (hDisj (topIndex order s))) hmem hyD
+
+/-- Deleting only the open holes leaves the original set unchanged. -/
+theorem original_sdiff_holes
+    {M : Type*} [TopologicalSpace M]
+    (R S L : Geometry.SimplicialComplex ℝ Euclidean4)
+    (hSR : S.faces ⊆ R.faces) (hLS : L.faces ⊆ S.faces)
+    {n : ℕ} (order : Fin n ≃ ↥(S.faces \ L.faces))
+    (he : Monotone fun j => (order j).val.card)
+    (χ : OpenPartialHomeomorph Euclidean4 M) (D : Set M)
+    (hCell : ∀ t ∈ S.faces, cell R t ⊆ χ.source)
+    (hDisj : ∀ i : Fin n, Disjoint (χ '' cell R (order i).val) D)
+    (c : TopFaces S L → OpenPartialHomeomorph Euclidean4 Euclidean4)
+    (hsrc : ∀ s, (c s).source = univ)
+    (hunit : ∀ s, c s '' closedBall (0 : Euclidean4) 1 = cell R s.val)
+    (hsphere : ∀ s, c s '' sphere (0 : Euclidean4) 1 = lowerTrace R s.val)
+    (ρ : TopFaces S L → ℝ) (hρ : ∀ s, 0 < ρ s) (hρhalf : ∀ s, ρ s < 1/2) :
+    D \ (⋃ s : TopFaces S L, χ '' (c s '' ball (0 : Euclidean4) (ρ s))) = D := by
+  classical
+  have hdisj := original_disjoint_closedHole R S L hSR hLS order he χ D hCell hDisj c hsrc
+    hunit hsphere ρ hρ hρhalf
+  apply Set.Subset.antisymm
+  · exact Set.diff_subset
+  · intro y hy
+    refine ⟨hy, ?_⟩
+    intro hyt
+    have hyclosed : y ∈ ⋃ s : TopFaces S L,
+        χ '' (c s '' closedBall (0 : Euclidean4) (ρ s)) := by
+      obtain ⟨s, hyS⟩ := Set.mem_iUnion.mp hyt
+      obtain ⟨w, hw, hwy⟩ := hyS
+      obtain ⟨z, hz, hwz⟩ := hw
+      refine Set.mem_iUnion.mpr ⟨s, ?_⟩
+      rw [← hwy, ← hwz]
+      exact ⟨c s z, ⟨z, ball_subset_closedBall hz, rfl⟩, rfl⟩
+    exact (Set.disjoint_left.mp hdisj) hy hyclosed
+
 #print axioms DS057OriginalPerforatedCarrier.carrier_inter_top_cell
+#print axioms DS057OriginalPerforatedCarrier.original_disjoint_closedHole
+#print axioms DS057OriginalPerforatedCarrier.original_sdiff_holes
