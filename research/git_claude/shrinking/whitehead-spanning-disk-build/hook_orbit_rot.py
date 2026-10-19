@@ -21,4 +21,5 @@ def run(alpha_name, alpha, depthmax=12):
     print(alpha_name, out)
 run('alpha=0 (actual chart)', (F(0),F(0)), 8)
 run('alpha=cB', cB)
+run('alpha=cB+1/4 (proposed)', add(cB,(F(1,4),F(0))))
 run('alpha=cB+1/2', add(cB,(F(1,2),F(0))))
