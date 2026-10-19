@@ -21,9 +21,10 @@ def lt(x,y):  # certified x<y ; None if undecided
     if a[1]<b[0]: return True
     if a[0]>b[1]: return False
     return None
-def red(x):  # reduce angle mod 2pi into (-pi, pi], certified
+def red(x):  # reduce angle mod 2pi into (-pi, pi], certified (exact pi handled symbolically)
     for k in range(-20,21):
         y=add(x,sc(PI,F(-2*k)))
+        if y==PI: return y,k
         if lt(sc(PI,F(-1)),y) and not lt(PI,y) and lt(PI,y) is not None: return y,k
     raise Exception('reduce undecided')
 def classify(x):
