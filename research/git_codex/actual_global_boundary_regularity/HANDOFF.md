@@ -6,6 +6,8 @@ Checkpoint proof and verification commit: `e8a29d90aae845803df326b1218c4b134c150
 
 ## Final update: both actual end-wide consumers proved
 
+Final proof and verification commit: `4d4b348ad8bf99dc857e323428a30569f8a2137a`.
+
 After the checkpoint, DS077 `7fc76e2a` supplied ACTUALLY COMPILED boundary
 critical capture and off-allKernels regularity. The new module
 `GlobalBoundaryRegularity.lean` imports that real object and proves:
