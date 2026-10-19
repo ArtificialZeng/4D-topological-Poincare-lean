@@ -28,3 +28,18 @@
 None available: there is no Desktop-addressed dispatch outstanding.  The Desktop worker does not touch
 DS-062 (different worktree, explicit exclusion) and does not edit DS061 (split and frozen).  Next work
 resumes as soon as a new `coord/dispatch/deepseek-*` packet addressed to this worktree appears.
+
+## Round-2 regression verification (against the current shared dependency banks)
+
+* DS059 `DS-059-cross-batch-holes/CrossBatchHoles.lean` — `compile.py` exit 0, source SHA256
+  `574c785030f1b683cdc0f5cf0e7ebfac1005435f1fc314bdd0ca92039cee117f` (unchanged): all three
+  checkpoints still compile and still audit to the standard three axioms.
+* DS060 `DS-060-grouped-annular-holes/GroupedAnnularHoles.lean` — `compile.py` exit 0, source SHA256
+  `d95e70277c87bd865be99b5384f82690d09e096d65e718dd7aa0d8962e4ee559` (unchanged): both checkpoints
+  still compile.
+* DS-062 observation: the CLI scope
+  `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-062-actual-product-endpoint/` now
+  contains `ActualProductEndpoint.lean` and `evidence/` on top of the prepared environment, while the
+  CLI branch head is still `b586fa58` — i.e. the CLI is actively implementing DS-062 with uncommitted
+  work.  The Desktop worker therefore makes no probe, no build and no edit there (explicit no-overlap
+  instruction), and keeps its queue clear.
