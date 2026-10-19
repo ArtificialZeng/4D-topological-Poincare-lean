@@ -1,0 +1,81 @@
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_top_noncritical	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_bottom_noncritical	#[propext, Classical.choice, Quot.sound]
+COUNT	2
+@Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_bottom_noncritical : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v c η : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) {a : ℝ},
+  LT.lt.{0} 0 a →
+    Set.Icc.{0} (HSub.hSub.{0, 0, 0} c a) (HAdd.hAdd.{0, 0, 0} c a) ⊆ Set.Icc.{0} u v →
+      (∀ (x : P), Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) →
+        (∀ (x : P),
+            Membership.mem.{0, 0} (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c a) (HAdd.hAdd.{0, 0, 0} c a)) (f₀ x) →
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x →
+                Eq.{1} (f₀ x) c) →
+          LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4) (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)))
+              a →
+            ∀ (s : ℝ),
+              Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+                ∀ (x : P),
+                  LE.le.{0}
+                      (abs.{0}
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HSub.hSub.{0, 0, 0}
+                            (Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                              (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x) s))
+                            c)
+                          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4)
+                            (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))))
+                      (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (fun z =>
+                          Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                            (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.bottom.{0} ↑U) z) s))
+                        x
+@Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_top_noncritical : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] [T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) {a : ℝ},
+  LT.lt.{0} 0 a →
+    Set.Icc.{0} (HSub.hSub.{0, 0, 0} c a) (HAdd.hAdd.{0, 0, 0} c a) ⊆ Set.Icc.{0} u v →
+      (∀ (x : ↥U), Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) →
+        (∀ (x : ↥U),
+            Membership.mem.{0, 0} (Set.Icc.{0} (HSub.hSub.{0, 0, 0} c a) (HAdd.hAdd.{0, 0, 0} c a)) (f₁ x) →
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x →
+                Eq.{1} (f₁ x) c) →
+          LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4) (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)))
+              a →
+            ∀ (s : ℝ),
+              Membership.mem.{0, 0} (Set.Icc.{0} 0 1) s →
+                ∀ (x : ↥U),
+                  LE.le.{0}
+                      (abs.{0}
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HSub.hSub.{0, 0, 0}
+                            (Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                              (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.top.{0} ↑U) x) s))
+                            c)
+                          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A.b 4)
+                            (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))))
+                      (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                        (fun z =>
+                          Poincare4D.ActualThreeStratumJointPatch.jointFunction A
+                            (Prod.mk.{0, 0} ((Poincare4D.ProperCobordism.top.{0} ↑U) z) s))
+                        x
+'Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_bottom_noncritical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualGlobalBoundaryRegularity.jointFunction_top_noncritical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

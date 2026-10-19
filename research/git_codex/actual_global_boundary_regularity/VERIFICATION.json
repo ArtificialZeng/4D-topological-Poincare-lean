@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-10-19T17:32:20.427760+00:00",
+  "verified_at": "2026-10-19T17:53:08.742852+00:00",
   "compiler": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "dependencies": {
     "root_joint_patch": "5f67fa59",
     "own_end_boundary_regularity": "fa28cc10",
-    "DS077": "active assigned dependency; no source-only target imported"
+    "DS077": "7fc76e2a (CP1: 0d5d0e94); actual BoundaryCriticalCapture object imported"
   },
   "successful_builds": {
     "BoundaryKernelClassification": {
@@ -27,9 +27,23 @@
       "warnings": 0,
       "seconds": 52.433064333,
       "source_sha256": "322be6f947f03ac14f9c0fc222ecb5f8b93246ef0d1fca3824f3c86736520f4e"
+    },
+    "GlobalBoundaryRegularity": {
+      "receipt": "build/GlobalBoundaryRegularity-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 5.776978,
+      "source_sha256": "256a638c838b9bbdf6e342c34144ca1fc038f83ebf9bceb73e369d538617fee3"
+    },
+    "GlobalAudit": {
+      "receipt": "build/GlobalAudit-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 55.439866834,
+      "source_sha256": "eece0517303515a36e315e3fad8f8dd722d97cd995e746f27788d0767ae6cf22"
     }
   },
-  "owned_declarations": 9,
+  "owned_declarations": 11,
   "owned_axiom_gate": "PASS",
   "allowed_axioms": [
     "propext",
@@ -40,6 +54,20 @@
   "exact_same_end_classification": true,
   "no_whole_W_boundaryless_assumption": true,
   "no_ambient_regularity_substitution": true,
-  "global_boundary_off_support_assembled": false,
-  "full_original_theorem_proved": false
+  "global_boundary_off_support_assembled": true,
+  "full_original_theorem_proved": false,
+  "audit_coverage": {
+    "checkpoint": "Audit-001: nine unchanged owned declarations",
+    "final": "GlobalAudit-001: two new global end-wide declarations; exact full types printed"
+  },
+  "global_bottom_and_top_boundary_restrictions": true,
+  "kernel_membership_hypothesis_in_global_terminals": false,
+  "retained_hypotheses": [
+    "original baseline end identities",
+    "isolated critical VALUES in original band",
+    "positive band radius a and band subset original u/v",
+    "b/4 + 2*(b/200) <= a",
+    "s in [0,1] and actual moving strip"
+  ],
+  "flow_constructed": false
 }
