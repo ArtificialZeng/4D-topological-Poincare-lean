@@ -1,0 +1,48 @@
+{
+  "task": "CX-ACTUAL-DISK-DIFFERENTIAL",
+  "status": "AUTHOR_COMPILED",
+  "independent_review": false,
+  "original_freedman_theorem_proved": false,
+  "recorded_at": "2026-10-19T07:10:33.027391+00:00",
+  "toolchain": "Lean 4.35.0 official",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": {
+    "HomotopySquareComparison": {
+      "source_sha256": "51eea456a1f5c4f59e1567ab0a7faee0a43918d785363023a21c014874f7be52",
+      "receipt": "build/HomotopySquareComparison-002.json",
+      "log": "build/HomotopySquareComparison-002.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    },
+    "ActualDiskDifferential": {
+      "source_sha256": "e025eb7744ddc5e3c461bfdb2d29bb05ee893eaa56eb7f8bfd86c2d9bde6059f",
+      "receipt": "build/ActualDiskDifferential-002.json",
+      "log": "build/ActualDiskDifferential-002.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    },
+    "E4Instantiation": {
+      "source_sha256": "235cc1e6f97e958503e47db8614fdcde7fd641b1c769637191ee4ca700a0c6eb",
+      "receipt": "build/E4Instantiation-001.json",
+      "log": "build/E4Instantiation-001.log",
+      "exit_code": 0,
+      "warnings": 0,
+      "axioms": "standard_three_only"
+    }
+  },
+  "dependencies": {
+    "regular_disk_point": "77d2532bf15c4141d594105f271a1fa5dd60c11b",
+    "formal_compact_convex": "56c034beaa61a2c5ae48636056a2329b5a671bbd",
+    "point_comparison": "2a52830632a6a007a3a130267b8f6c261fbaa35e",
+    "actual_restriction_square": "aea05880f799f6182ff535f4c8a332372f64afe8",
+    "whisker_right_transport": "1e8fab2152cf47787be80b7b12a109adadbf2376"
+  },
+  "credit": "New commuting-square inverse and actual disk comparison: Codex. Existing DS030 whiskerRight reused. All existing producer provenance retained.",
+  "nonvacuity": "E4Instantiation.lean actually compiled, including finrank E4 = 4."
+}

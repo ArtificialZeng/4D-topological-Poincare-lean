@@ -1,0 +1,13 @@
+@LashofActualDiskDifferential.actual_unitDisk_differential_homotopy_equivalence : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E],
+  Module.finrank ℝ E = 4 →
+    ∃ r,
+      Nonempty
+          (SSet.Homotopy (LashofFormalGermSSet.differential E E (Metric.closedBall 0 1) ≫ r)
+            (𝟙 (LashofRegularGermSSet.regular E E (Metric.closedBall 0 1)))) ∧
+        Nonempty
+          (SSet.Homotopy (r ≫ LashofFormalGermSSet.differential E E (Metric.closedBall 0 1))
+            (𝟙 (LashofFormalGermSSet.formal E E (Metric.closedBall 0 1))))
+'LashofActualDiskDifferential.actual_unitDisk_differential_homotopy_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
