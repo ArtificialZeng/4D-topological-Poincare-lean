@@ -1,0 +1,11 @@
+coreBoundaryParam : Real.Angle ≃ₜ { p // p ∈ spanEdge }
+spanMap_coreBoundaryParam : ∀ (u : Real.Angle), spanMap ↑(coreBoundaryParam u) = ↑tubeChart (u, 0)
+@coreBoundaryParam_arcI : ∀ {s : ℝ}, sW4 < s → s < sW1 → ↑(coreBoundaryParam ↑s) = (ΘI s, 1)
+@coreBoundaryParam_hookA : ∀ {s : ℝ}, sW1 ≤ s → s ≤ sW2 → ↑(coreBoundaryParam ↑s) = coreQA s
+@coreBoundaryParam_arcIII : ∀ {s : ℝ}, sW2 < s → s < sW3 → ↑(coreBoundaryParam ↑s) = (ΘIII s, -1)
+@coreBoundaryParam_hookB : ∀ {s : ℝ}, sW3 ≤ s → s ≤ sW4 + 2 * Real.pi → ↑(coreBoundaryParam ↑s) = coreQB s
+exists_clockwise_boundary_lift : ∃ β,
+  Continuous β ∧
+    (∀ (s : ℝ), ↑(β s) = ↑(radial ↑(coreBoundaryParam ↑s)).arg) ∧ ∀ (s : ℝ), β (s + 2 * Real.pi) = β s - 2 * Real.pi
+def Poincare4D.BingShrinking.Whitehead.BoundaryParam.radial : ℝ × ℝ → ℂ :=
+fun p => ↑(p.1 - Real.pi) + ↑p.2 * Complex.I
