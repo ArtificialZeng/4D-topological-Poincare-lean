@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T20:54:52.627607+00:00
+Updated: 2026-10-19T20:55:09.220739+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Verify short Git ACK and actual piece construction; existing Opus5.5 highest retained. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Finish DS083 actual U-valued top quotient and same-A paired consumer; preserve compiled bottom-composite checkpoint, no duplicate proof worker. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | CP1 real U-valued top data compiled + helper-generated Audit + READY; CP2 top quotient and full lower/cell values, no broad namespace scans. |
+| DS-084-ORIGINAL-TOP-QUOTIENT | deepseek | READY | CP1 real U-valued top data compiled + helper-generated Audit + READY; CP2 top quotient and full lower/cell values, no broad namespace scans. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -364,6 +365,7 @@ External reservation development-pull-e3cf8455ee2d4fd28980a91b9f1c8f1b: HANDED_O
 External reservation development-pull-47da61c6e0e545b486b3694a65c97e0f: HANDED_OFF — Author compiled 05b0fb413585d9102198c10d4ff8f87915770708
 External reservation DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION: AUTHOR_COMPILED_CP1_ONLY — 
 External reservation development-pull-89f06414354240808567d65ddb801610: HANDED_OFF — Author compiled 94c9ea1ecedfd3005b3c1df1c6712c359a537861
+External reservation DS-084-ORIGINAL-TOP-QUOTIENT: READY_EXACT_TOP_ONLY_SUCCESSOR — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
