@@ -1,0 +1,13 @@
+# CX-ACTUAL-FINITE-CRITICAL-VALUE-SEPARATION
+
+Author: internal Codex progress_deepseek, not external DeepSeek. Exclusive scope actual_finite_critical_value_separation. Real TOP mainline consumer: finite actual native critical values in a regular compact slab made distinct before later relative handle ordering. Not arbitrary index ordering or2/3 cancellation.
+
+Input original actual D₀:OriginalMorseData U g f₀ f₁, a<b and actual all-three-stratum RegularAt a/b. Produce genuine new g′/OriginalMorseData on SAME W, ModifiedWithin g a b g′, global native critical-location equivalence and true native Morse-index equality, injectivity of g′ on all actual segment critical points, unchanged complete original end functions and a/b still all-three-stratum regular. Endpoint no desired perturbation/MorseData/chart/separation input.
+
+Proof plan: use D₀ compact sublevels+finite critical loci to obtain original slab finite set. Finite induction internally obtains the CURRENT function's chart at each point from hasSeparatedHandleCharts_of_morse (singleton compact set). Invoke genuine eventually_exists_actual_critical_value_shift; pick epsilon in its real0-neighborhood outside the finite forbidden differences. All other critical values are unchanged. ModifiedWithin.trans preserves original segment membership, old endpoints and outside function; critical/index correspondence composes. End neighborhoods may lawfully shrink by compact interior support, while original protected neighborhood can remain equal.
+
+Dependencies: actual_native_critical_value_shift candidate is compiled by author; freeze its actual proofSHA when supplied before final gate/commit. Existing MorseHandleCharts producer direct source read, no false Boundaryless native W. Reference DistinctValues compact-bump finite-separation method is reused as mathematical pattern, not its Boundaryless global premise. Source-compatible same-original producer is the actual Lean consumer.
+
+Official435 actual new sources plus all-owned/private/generated std3/no unsafe/partial/implementedBy gate, preserved errors/source hashes/logs; no old library rebuild, no architecture/percent change, no source outside this scope, C index only after root grant. No SC(level), Whitney/DET, cancellation/product/Poincare completion.
+
+Actual stronger support dependency frozen e76837b4f8e6c985e988bf7feca169b6a33f9261 (base370100b0), handoff b92146d7. All finite steps retain true compact interior K inside the ORIGINAL g-open-band, external EqOn, and exact D′ bottom/top neighborhoods = original neighborhoods minus K. Those fields are the real locally-finite global-pasting consumer input; they are not assumed.
