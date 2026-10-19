@@ -3,6 +3,8 @@
 Owner: Codex proof-engineering subagent (not external Claude), `agent/codex`.
 Exclusive scope: `research/git_codex/actual_joint_suspension_producer/`.
 
+Proof and actual verification commit: `f814c71bcfe172c3ceda2db0bd968809c47c482b`.
+
 ## Actual terminal statement
 
 `Poincare4D.ActualJointSuspensionProducer.exists_actual_joint_suspension`
