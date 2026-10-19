@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T13:50:38.133453+00:00
+Updated: 2026-10-19T13:57:44.167743+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -14,6 +14,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
 | CX-ACTUAL-STAGE-HOLE-GLOBALIZATION | codex | IN_PROGRESS | Supply actual DS enumeration and CX prefix proofs; compile no-stage-hypothesis smoothing theorem for original puncture. One assembled semantic review follows. |
+| DS-062-ACTUAL-PRODUCT-ENDPOINT | deepseek | CLAIMED | Eliminate only smoothing input from original actual bare-product endpoint; preserve literal remaining product hypothesis and original topology. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -316,6 +317,7 @@ External reservation CX-GROUPED-STAGES-COVER-CONSUMER: AUTHOR_COMPILED —
 External reservation DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF —
 External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: ACTUAL_FINAL_ASSEMBLY —
+External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: EXACT_PACKET_READY_TO_START —
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
