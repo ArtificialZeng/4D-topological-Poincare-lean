@@ -1,5 +1,24 @@
 # 原题证明主线与实际依赖边界
 
+## 当前增量入口：2026-10-20（优先于下方2026-10-18历史状态）
+
+下面保留旧快照，不能把其中的 OPEN 当成当前派单依据。原题依旧未完成；原题所需的**同一原宇宙 puncture 光滑化实例**现已闭合：`ActualPunctureSmoothing.exists_actual_puncture_smoothing`，源 `research/git_codex/universe_actual_puncture_smoothing/UniverseActualPunctureSmoothing.lean`，集成 `ad585e0e`，独审 `57f7bf4c`；限定收据 `coord/milestones/CX-UNIVERSE-PUNCTURE-SMOOTHING/SCOPED_L3.json`。旧通用 OpenImmersionInput 或全参数 h-principle 的条目不能据此全部宣布完成，也不能据旧条目重新派同一实际S实例。
+
+现行原题外层 consumer 是 `ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product`（同目录 `ActualProductEndpointUniverse.lean`）。它已内部供给实际 puncture 光滑化，仍明确需要同一实际 W 的 bare proper product。该输入尚未消除；后续目标继续是原拓扑同胚，未改成任何光滑猜想。
+
+| 当前节点 | 精确已证/正在做范围 | 仍缺 |
+|---|---|---|
+| 单临界值全部原胞腔的相对附着 | `e6efa5b27`，独审 `f6e8161ee`，集成限定L2 `746631405`，129 owned | 不包括无限迭代/几何消去 |
+| 任意有限原三层临界附着 | `2a07cc979`，实际regular supplier `202f637e5`，独审 `9dfb756f7`；16新相关数学源在integration fresh编译，255 owned标准公理 | 原F的有限结论不自动给出proper无限分解 |
+| 任意指定保护层的有限附着 | `a378ebaa5`，实际protected transport `b00416460`，作者编译 | 新literal source仍须显式添加正规领口 |
+| 真实完整正规领口附着 | `530cc30a4`，作者编译75 owned；source为完整Level×Icc沿整face的商，逐点固定全部原lower | 正在实现buffered finite consumer，再到countable实际塔；不能用旧carrier不变的regular transport冒充新增领口 |
+| 原始四维底/顶边界附着商 | DeepSeek `05b0fb413`、`94c9ea1ec`、`b29d2409c` 作者编译 | DS085在同一个实际A上的双端上子水平装配 |
+| 实际内部正则层四维图册 | Codex `17c3f9838`，作者编译66 owned，保原native W及实际非空例 | FullLevel在物理端部的半空间图册正在做；工作群/几何对偶/Whitney disk不由此自动推出 |
+| 有限Casson实际边界标记 | Claude `c55108cc5`整个边界分类；`ab09cbe7e`显式ψ强制部分/接缝 | E1外部延拓、实际gauge与完整ψ仍在构造 |
+| 真正深层闭合 | 既有相对Thm9.1继续有效 | design/gaps、Edwards α收缩、任意Casson标准性、通用Whitney/DET、实际2/3消去、同一W的proper product均未闭合 |
+
+作者编译候选可立即用于后继开发；表中作者结果没有被改成全工程或人类语义验收。实际引用以完整提交、源码、Handoff和收据为准。最新分工与运行状态见 `coord/monitoring/deepseek.json` 和共享Engine；旧PID/旧任务编号不是永久指令。外部评审继续只为拓扑形式化服务，光滑猜想资源规则见 `GOAL_AND_RULES.md`。
+
 快照：2026-10-18；源码导入库存提取于 2026-10-18T03:09:24.024242+00:00。这是现有工程的依赖说明，不是新的数学证明或编译验收。**完整原题 Lean 形式化尚未完成。**
 
 本文件保留旧 [critical-path registry](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/critical-path.json) 的历史意义，以实际源码陈述与精确 receipt 校正当前状态。它不改写旧 registry、证明、冻结清单或验收证据。语义 DAG 只刻画主线及关键深叶；完整 canonical **源码直接导入**邻接另见 [canonical-imports.json](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/coord/audit/canonical-imports.json)。两种图的含义不同。
