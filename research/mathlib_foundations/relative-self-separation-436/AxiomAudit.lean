@@ -1,3 +1,0 @@
-import RelativeSelfSeparation
-#print axioms IsCompact.exists_pos_self_separation_of_eqOn_protected
-#check @IsCompact.exists_pos_self_separation_of_eqOn_protected

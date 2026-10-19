@@ -1,7 +1,0 @@
-import ActualProductConsumer
-#print axioms Poincare4D.ActualProductConsumer.CappedEndEquivalences
-#print axioms Poincare4D.ActualProductConsumer.capHomeomorph
-#print axioms Poincare4D.ActualProductConsumer.exists_actual_W_package
-#print axioms Poincare4D.ActualProductConsumer.EndRespectingProduct
-#print axioms Poincare4D.ActualProductConsumer.capToBaseOfProduct
-#print axioms Poincare4D.ActualProductConsumer.poincare_of_actual_smoothing_and_proper_product

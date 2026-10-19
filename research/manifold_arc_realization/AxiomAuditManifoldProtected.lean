@@ -1,3 +1,0 @@
-import ManifoldProtectedUnitDiskClearing
-
-#print axioms Poincare4D.ManifoldArcRealization.exists_manifold_protected_unit_disk_clearing

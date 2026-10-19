@@ -1,4 +1,0 @@
-from pathlib import Path
-import sys,json,os,subprocess,time
-W=Path(__file__).resolve().parent;D=W/'child-replacement-development';C=json.loads((W/'child-replacement-environment.json').read_text());env=os.environ.copy();env.pop('LEAN_SYSROOT',None);env.pop('LEAN_SRC_PATH',None);env['LEAN_PATH']=C['LEAN_PATH']
-M='ArbitraryChildReplacement';cmd=[C['tool'],'-DautoImplicit=false','-DmaxHeartbeats=2000000','--root='+str(W),str(W/(M+'.lean')),'-o',str(D/'objects'/(M+'.olean'))];st=time.monotonic();r=subprocess.run(cmd,cwd=C['cwd'],env=env,capture_output=True,text=True);log=r.stdout+r.stderr;(D/'whole-source.log').write_text(log);(D/'run.json').write_text(json.dumps(dict(command=cmd,exit_code=r.returncode,diagnostic_bytes=len(log.encode()),seconds=time.monotonic()-st),indent=2)+'\n');print(M,r.returncode,len(log.encode()),flush=True);print(log if log else '',end='');raise SystemExit(r.returncode)

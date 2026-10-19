@@ -1,5 +1,0 @@
-import TwoKinkChildrenNullhomotopy
-
-#print axioms Poincare4D.PinchedIntervalNullity.nullhomotopic_of_two_circle_nullhomotopic
-#print axioms Poincare4D.TwoKinkActualChildren.attached_canonicalCircle_nullhomotopic
-#print axioms Poincare4D.TwoKinkActualChildren.parentInclusion_nullhomotopic

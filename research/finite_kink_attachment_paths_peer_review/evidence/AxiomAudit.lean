@@ -1,8 +1,0 @@
-import FiniteKinkAttachmentPaths
-
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.blockPathConnected
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.markingPoint
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.joined_parent_to_child
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.joined_parent_to_point
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.familyPathConnected
-#print axioms Poincare4D.FiniteKinkAttachmentPaths.nextPathConnected

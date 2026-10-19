@@ -1,3 +1,0 @@
-import CorneredCutoffPerturbation
-#print axioms Poincare4D.CoreReembedding.CorneredCutoffPerturbation.exists_small_relative_doublePerturbation
-#check @Poincare4D.CoreReembedding.CorneredCutoffPerturbation.exists_small_relative_doublePerturbation

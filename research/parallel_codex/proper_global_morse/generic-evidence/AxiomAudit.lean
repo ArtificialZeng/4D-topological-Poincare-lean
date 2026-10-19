@@ -1,3 +1,0 @@
-import GlobalProperMorse
-#print axioms Poincare4D.GlobalProperMorse.exists_global_proper_morse_near
-#print axioms Poincare4D.GlobalProperMorse.exists_nonnegative_global_proper_morse

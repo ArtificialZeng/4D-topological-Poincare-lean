@@ -1,2 +1,0 @@
-import FinitePointAvoidance
-#print axioms Poincare4D.CoreReembedding.FinitePointAvoidance.exists_relative_avoiding_countable_set

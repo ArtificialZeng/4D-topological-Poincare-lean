@@ -1,5 +1,0 @@
-import WhitneyChartTransport
-#print axioms Poincare4D.CoreReembedding.WhitneyStandardCoordinates.contDiffOn_lensChart
-#print axioms Poincare4D.CoreReembedding.WhitneyStandardCoordinates.contDiffOn_lensChart_symm
-#print axioms Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.exists_whitney_diffeomorph
-#print axioms Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move

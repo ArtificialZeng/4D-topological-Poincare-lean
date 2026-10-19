@@ -1,3 +1,0 @@
-import CylinderTorusHomeomorph
-#check EdwardsKirbyPeriodization.instFactLtRealOfNat_cylinderQuotient
-#check EdwardsKirbyPeriodization.instFactLtRealOfNat_cylinderTorusHomeomorph

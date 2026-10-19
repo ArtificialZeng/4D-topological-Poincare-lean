@@ -1,9 +1,0 @@
-import Poincare4D.BoundaryLocalFlowbox
-#print axioms Poincare4D.BoundaryLocalFlowbox.shear
-#print axioms Poincare4D.BoundaryLocalFlowbox.isOpenEmbedding_flowbox
-#print axioms Poincare4D.BoundaryLocalFlowbox.flowbox_physical
-#print axioms Poincare4D.BoundaryLocalFlowbox.zeroSection_phasePath
-#print axioms Poincare4D.BoundaryLocalFlowbox.zeroSection_rightRadial
-#print axioms Poincare4D.BoundaryLocalFlowbox.isOpenEmbedding_positiveFlowbox
-#print axioms Poincare4D.BoundaryLocalFlowbox.localBoundaryPath_false_mem_range
-#print axioms Poincare4D.BoundaryLocalFlowbox.localBoundaryPath_true_mem_range

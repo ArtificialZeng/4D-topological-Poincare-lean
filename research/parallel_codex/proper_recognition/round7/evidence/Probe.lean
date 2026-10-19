@@ -1,2 +1,0 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-#check DifferentialGeometry.Analysis.exists_localInverse_of_hasFDerivAt_equiv

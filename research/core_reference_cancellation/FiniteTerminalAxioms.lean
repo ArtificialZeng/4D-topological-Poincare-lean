@@ -1,9 +1,0 @@
-import FiniteSingleCancellation
-#print axioms Poincare4D.FiniteSingleCancellation.zeroChildCoordinates_correctedMark
-#print axioms Poincare4D.FiniteSingleCancellation.homeomorph_correctedMark
-#print axioms Poincare4D.FiniteSingleCancellation.parent_trace
-#print axioms Poincare4D.FiniteSingleCancellation.filledToSingle
-#print axioms Poincare4D.FiniteSingleCancellation.cancellationBall
-#print axioms Poincare4D.FiniteSingleCancellation.cancellation_children_base
-#print axioms Poincare4D.FiniteSingleCancellation.cancellation_children_normal
-#print axioms Poincare4D.FiniteSingleCancellation.cancellation_parent

@@ -1,9 +1,0 @@
-import CoincidenceStability
-#print axioms IsCompact.exists_pos_forall_injective_at_zero_of_norm_sub_lt
-#check @IsCompact.exists_pos_forall_injective_at_zero_of_norm_sub_lt
-#print axioms IsCompact.exists_pos_forall_injective_fderiv_at_zero_of_norm_sub_lt
-#check @IsCompact.exists_pos_forall_injective_fderiv_at_zero_of_norm_sub_lt
-#print axioms norm_fderiv_prod_sub_sub_le
-#check @norm_fderiv_prod_sub_sub_le
-#print axioms IsCompact.exists_pos_forall_injective_fderiv_coincidence_of_norm_sub_lt
-#check @IsCompact.exists_pos_forall_injective_fderiv_coincidence_of_norm_sub_lt

@@ -1,5 +1,0 @@
-import RelativeSmoothGerm
-#print axioms ContDiff.smul_of_tsupport_subset
-#print axioms ContDiff.exists_germ_replacement
-#print axioms ContDiff.exists_compactlySupported_germ_replacement
-#print axioms ContDiff.exists_germ_replacement_relative

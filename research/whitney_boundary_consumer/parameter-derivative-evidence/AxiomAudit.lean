@@ -1,3 +1,0 @@
-import HalfDiskParameterDerivative
-#print axioms Poincare4D.WhitneyBoundaryConsumer.HalfDiskParameter.injective_fderiv_phi
-#check @Poincare4D.WhitneyBoundaryConsumer.HalfDiskParameter.injective_fderiv_phi

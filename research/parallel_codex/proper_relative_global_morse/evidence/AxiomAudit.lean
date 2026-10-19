@@ -1,3 +1,0 @@
-import RelativeGlobalMorse
-#print axioms Poincare4D.RelativeGlobalMorse.exists_global_relative_proper_morse
-#print axioms Poincare4D.RelativeGlobalMorse.exists_global_proper_morse_preserving_boundary

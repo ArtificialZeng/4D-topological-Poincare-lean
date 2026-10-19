@@ -1,3 +1,0 @@
-import OrdinaryDiskPosition
-
-#print axioms Poincare4D.CoreReembedding.OrdinaryDiskPosition.exists_relative_disk_ordinary_position

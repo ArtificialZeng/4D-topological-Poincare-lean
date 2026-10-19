@@ -1,3 +1,0 @@
-import ProperSelfIntersections
-#print axioms IsProperMap.finite_doubleValues_of_injective_fderiv_difference
-#check @IsProperMap.finite_doubleValues_of_injective_fderiv_difference

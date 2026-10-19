@@ -1,5 +1,0 @@
-import Poincare4D.RegularCollarPreimage
-
-#print axioms Poincare4D.exists_height_collar_preimage_of_regular_band
-#print axioms Poincare4D.exists_side_disks_preimage_of_regular_height_collar
-#print axioms Poincare4D.exists_four_disks_preimage_of_regular_height_collar

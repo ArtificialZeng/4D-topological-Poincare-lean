@@ -1,4 +1,0 @@
-import TwoSidedOrdinaryPosition
-#print axioms Poincare4D.CoreReembedding.FinitePointAvoidance.exists_relative_avoiding_countable_set
-#print axioms Poincare4D.CoreReembedding.TwoSidedOrdinaryPosition.exists_small_preserving_disk_ordinary_position
-#print axioms Poincare4D.CoreReembedding.TwoSidedOrdinaryPosition.exists_relative_two_sided_ordinary_position

@@ -1,7 +1,0 @@
-import ManifoldFiniteRegularClearing
-import ManifoldOrdinaryEndpoint
-
-#print axioms Poincare4D.ManifoldArcRealization.FiniteFamilyDiskClearing.exists_finite_family_regular_clearing
-#print axioms Poincare4D.ManifoldArcRealization.FiniteFamilyDiskClearing.tangentPlane
-#print axioms Poincare4D.ManifoldArcRealization.FiniteFamilyDiskClearing.parametrization_tangentPlane
-#print axioms Poincare4D.ManifoldArcRealization.FiniteFamilyDiskClearing.exists_start_data_of_interior

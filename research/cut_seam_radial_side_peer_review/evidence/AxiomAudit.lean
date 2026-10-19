@@ -1,8 +1,0 @@
-import CutSeamRadialSide
-
-#print axioms Poincare4D.CutSeamRadialSide.longLength_sub_one
-#print axioms Poincare4D.CutSeamRadialSide.one_le_longLength_iff
-#print axioms Poincare4D.CutSeamRadialSide.one_lt_longLength_iff
-#print axioms Poincare4D.CutSeamRadialSide.chart_mem_cocore_iff
-#print axioms Poincare4D.CutSeamRadialSide.gamma_re_nonpos_iff
-#print axioms Poincare4D.CutSeamRadialSide.gamma_chart_mem_cocore_iff

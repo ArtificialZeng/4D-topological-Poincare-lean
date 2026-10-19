@@ -1,9 +1,0 @@
-import Poincare4D.KinkCoreCircle
-
-#print axioms Poincare4D.KinkCoreCircle.exists_connector_parameter
-#print axioms Poincare4D.KinkCoreCircle.exists_circle_strong_retraction
-#print axioms Poincare4D.KinkCoreCircle.exists_circle_retraction
-#print axioms Poincare4D.KinkCoreCircle.homotopyEquivCircle
-#print axioms Poincare4D.KinkCoreCircle.nullhomotopic_of_circle_comp
-#print axioms Poincare4D.KinkCoreCircle.oldInclusion_nullhomotopic
-#print axioms Poincare4D.KinkCoreCircle.next_kills_all_classes

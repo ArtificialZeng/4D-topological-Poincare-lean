@@ -1,3 +1,0 @@
-import Poincare4D.AutomaticSingleCell
-
-#print axioms Poincare4D.AdmissibleDiagram.automaticSingleCell

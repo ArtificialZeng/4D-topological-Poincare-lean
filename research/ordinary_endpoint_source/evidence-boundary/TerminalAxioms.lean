@@ -1,3 +1,0 @@
-import BoundaryEndpointSource
-#print axioms Poincare4D.CoreReembedding.BoundaryEndpointSource.exists_axis_chart
-#print axioms Poincare4D.CoreReembedding.BoundaryEndpointSource.exists_boundary_endpoint_source

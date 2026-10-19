@@ -1,5 +1,0 @@
-import ActualArcCassonTransport
-#print axioms Poincare4D.CoreReembedding.ActualArcCassonTransport.exists_matched_radius_in_open
-#print axioms Poincare4D.CoreReembedding.ActualArcCassonTransport.actualMove_isDiffImmersionAt
-#print axioms Poincare4D.CoreReembedding.ActualArcCassonTransport.exists_whole_arc_family
-#print axioms Poincare4D.CoreReembedding.ActualArcCassonTransport.exists_actual_whole_arc_family

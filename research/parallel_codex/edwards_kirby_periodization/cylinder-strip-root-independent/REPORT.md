@@ -1,5 +1,0 @@
-# Independent review: PASS
-
-Root read the complete frozen source and independently reran the complete source and all compiled declarations in a fresh target overlay. CylinderImageStrip does not assume the central strip lies in the image: it proves this from compactness, connectedness of X, interior-image openness, and the actual height bound. Compact image intersected with the strip is closed and relatively open; h(0,x) supplies a nonempty point. The arbitrary parameter version is fibrewise and assumes no compactness of P. The identity instance confirms nonvacuity. Interior-image openness is still an explicit input; no invariance-of-domain or cylinder embedding is silently supplied.
-
-Official Lean 4.35.0: session25541 exited0; fresh1, all8 compiled constants (6 public), zero diagnostics, standard three axioms only. Actual3193-module loader equals source-header closure; all9583 tracked hashes unchanged; no target fallback. Source SHA a1b0cd43ef738c2f740d95c81a9bbf1070a58b084e918e6ba6fbce87bc1a2ab8. See verification.json for exact commands and evidence. Not canonical yet; no E-K deformation or original Poincare completion.

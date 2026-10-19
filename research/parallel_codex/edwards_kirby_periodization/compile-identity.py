@@ -1,4 +1,0 @@
-from pathlib import Path
-import json,os,subprocess,sys
-w=Path(__file__).resolve().parent;cfg=json.loads((w/'cylinder-stretch-environment.json').read_text());e=os.environ.copy();e['LEAN_PATH']=':'.join(str(w/x) for x in ['cylinder-quotient-evidence/objects','cylinder-pasting-evidence/objects','cylinder-orbit-evidence/objects','cylinder-stretch-control-evidence/objects','cylinder-stretch-evidence/objects','cylinder-strip-root-independent/objects','conjugation-evidence/objects'])+':'+cfg['LEAN_PATH'];out=w/'cylinder-identity-development';out.mkdir(exist_ok=True)
-r=subprocess.run([cfg['tool'],'-DautoImplicit=false','--root='+str(w),str(w/'CylinderIdentity.lean'),'-o',str(out/'CylinderIdentity.olean')],cwd=cfg['cwd'],env=e,capture_output=True,text=True);(out/'whole.log').write_text(r.stdout+r.stderr);print(r.stdout+r.stderr);print('EXIT',r.returncode);sys.exit(r.returncode)

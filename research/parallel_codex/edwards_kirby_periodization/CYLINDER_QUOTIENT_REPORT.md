@@ -1,9 +1,0 @@
-# Actual native circle descent: author PASS
-
-Frozen CylinderQuotient.lean SHAe3e3835813b87084a4c55e93ca0aec990592d15fa84ca8dc25b616a4b954a823. Development2337 and author fresh14147 exited0. Eight complete sources (this target plus7 frozen prerequisites) freshly compiled with zero diagnostics. All176 compiled/public109 standard-three only; this target27 compiled/public17. Actual4790-module loader agrees with source closure;49133 hashes stable; target objects cannot fall back to prior author builds. Evidence: cylinder-quotient-evidence/verification.json.
-
-The target is the native AddCircle8 x X. Its projection from the whole closed [-4,4] cylinder is genuinely surjective and proper; multiplication by arbitrary parameter space P remains quotient. The native group equality is proved equivalent to an integer period-eight difference and equality of X coordinates. On the original source interval it is exactly literal equality or the same-X two endpoint faces.
-
-The actual projected h2 has exactly the same fibres as that native source projection, by the already proved quantitative h2 result. Only then is the native continuous-map quotient lift used. This supplies a joint continuous descended family, a literal evaluation formula on the entire original closed cylinder, and per-parameter injectivity. Native quotient machinery internally uses the kernel of the ORIGINAL circle projection; the desired output relation is not defined as a kernel to make injectivity tautological.
-
-Original continuous-injective h and delta<=1/72 hypotheses are retained. Output surjectivity/homeomorphism, actual alpha, isotopy/relative support and full E-K are not claimed. Actual torus/manifold input and compactness are being supplied by CylinderTorusHomeomorph. Independent quotient review is running. Canonical unchanged718.

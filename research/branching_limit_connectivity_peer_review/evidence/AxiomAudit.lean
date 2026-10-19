@@ -1,5 +1,0 @@
-import WholeStageFactor
-
-#print axioms Poincare4D.InfiniteBranchingConnectivity.exists_wholeStage_factor
-#print axioms Poincare4D.InfiniteBranchingConnectivity.limitPathConnected
-#print axioms Poincare4D.InfiniteBranchingConnectivity.exists_wholeStage_loop_factor

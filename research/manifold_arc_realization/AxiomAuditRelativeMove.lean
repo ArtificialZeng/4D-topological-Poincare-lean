@@ -1,4 +1,0 @@
-import ManifoldArcRelativeDiskMove
-
-#print axioms Poincare4D.ManifoldArcRealization.RelativeManifoldWholeDiskMoveResult
-#print axioms Poincare4D.ManifoldArcRealization.exists_actual_manifold_clean_disk_move_within

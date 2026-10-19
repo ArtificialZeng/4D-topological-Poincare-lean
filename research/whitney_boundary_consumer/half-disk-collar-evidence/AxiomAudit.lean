@@ -1,5 +1,0 @@
-import HalfDiskCollarDomain
-#print axioms Poincare4D.WhitneyBoundaryConsumer.halfBoundary
-#check @Poincare4D.WhitneyBoundaryConsumer.halfBoundary
-#print axioms Poincare4D.WhitneyBoundaryConsumer.exists_halfDisk_collar_domain
-#check @Poincare4D.WhitneyBoundaryConsumer.exists_halfDisk_collar_domain

@@ -1,6 +1,0 @@
-import Poincare4D.FlatCellSelection
-#print axioms Poincare4D.HasFlatCellNeighborhoods.mono
-#print axioms Poincare4D.exists_flat_cell_fiber_rectangle
-#print axioms Poincare4D.exists_flat_regular_cell_fiber_rectangle
-#print axioms Poincare4D.exists_homeomorph_preimage_of_regular_closed_set
-#print axioms Poincare4D.exists_homeomorph_between_regular_preimages

@@ -1,9 +1,0 @@
-# Actual ambient-relative whole-disk Casson move
-
-`ActualArcAmbientDiskMove.lean` extends the frozen actual disk move without editing its source or changing any existing object. In addition to a prescribed source-open set `U` containing the moving center, it takes an arbitrary ambient open set `O` containing the entire actual central arc. It constructs actual `a`, `b`, and `E` with `a.source ⊆ U` and `E.target ⊆ O`.
-
-The new output predicate `AmbientWholeDiskMoveResult` retains every field of `WholeDiskMoveResult`. In the very same existential family `G`, it additionally proves every point of the moving source chart stays in `O` at every time and all points outside that source chart are fixed at every time. Its field order matches the generic manifold relative result, with the Euclidean target specialized. `AmbientWholeDiskMoveResult.toWholeDiskMoveResult` extracts the exact old result.
-
-The construction first restricts the actual starting source chart to `U`, constructs the genuine endpoint-matched ambient chart, restricts its actual target to `O`, and only then excludes remote auxiliary sheets and remote original sheets, chooses the complete trace radius, and glues the whole-source family. Neither trace containment nor a desired relative move is an input. The full original-source fiber classification and full auxiliary-disk intersection deletion concern the same `G` as the relative conclusions.
-
-Official Lean 4.35 whole-source direct check passed with an empty diagnostic log. Final fresh own-object and all three public declaration axiom checks are recorded in `evidence-actual-ambient-disk-move/verification.json`; source freeze is `source-freeze-actual-ambient-disk-move.json`. This is a bounded research check, not a recursive-header audit. Earlier frozen files are tracked unchanged.

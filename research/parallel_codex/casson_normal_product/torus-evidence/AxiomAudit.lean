@@ -1,6 +1,0 @@
-import CorrectedTorusCoordinates
-#print axioms Poincare4D.CassonNormalProduct.exists_outerNormalCoordinates_in
-#print axioms Poincare4D.CassonNormalProduct.exists_outerNormalCoordinates
-#print axioms Poincare4D.CassonNormalProduct.exists_marked_normal_neighborhood
-#print axioms Poincare4D.CassonNormalProduct.surfacePhase_corrected_mark
-#print axioms Poincare4D.CassonNormalProduct.exists_corrected_torus_normal_coordinates

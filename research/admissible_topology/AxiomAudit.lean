@@ -1,9 +1,0 @@
-import Poincare4D.AdmissibleTopology
-
-#print axioms Poincare4D.AdmissibleDiagram.singular_r_eq_left_union_common
-#print axioms Poincare4D.AdmissibleDiagram.singular_s_eq_right_union_common
-#print axioms Poincare4D.AdmissibleDiagram.singular_r_regular
-#print axioms Poincare4D.AdmissibleDiagram.singular_union_regular
-#print axioms Poincare4D.AdmissibleDiagram.leftPart_disjoint_closure_singular_s
-#print axioms Poincare4D.AdmissibleDiagram.isCompact_large_leftPart
-#print axioms Poincare4D.AdmissibleDiagram.exists_open_rectangle_at_leftPart
