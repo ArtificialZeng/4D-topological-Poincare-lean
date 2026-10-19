@@ -35,3 +35,13 @@ No dispatched task is outstanding for this worktree at integration `164bb691`.  
 status report upward required by the current objective; the next contract will be taken up when it
 appears in `coord/dispatch/` or the task registry.  The original four-dimensional topological
 Poincaré goal is unchanged and **not** complete; nothing here claims S2 or the theorem.
+
+## Registry check at integration `40dd7cdc`
+
+* The new dispatch at that commit is `coord/dispatch/claude-thread-flatness/` — **Claude's**
+  task (thread flatness), not this worktree's.
+* The registry lists `deepseek | BUSY | DS039 new isolated CLI running` — that is a **different**
+  DeepSeek session (an isolated CLI), not this desktop worktree; no duplicate write is implied for
+  `agent/deepseek`.
+* This worktree's outstanding queue is empty: DS-040 is complete with an exit-0 receipt, and the
+  earlier contracts (DS-025/026/027/029/030/033/035) are handed off.
