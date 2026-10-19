@@ -1,20 +1,20 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T12:45:22.055487+00:00
+Updated: 2026-10-19T12:46:20.251305+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T12:42:17.325122+00:00 | Finite original punctured compact extension866bb0fb complete candidate. Separate scopes now prove interior-carrier regular gluing and prepare DS059 exact consumer; Claude M2 contract also in progress. |
 | claude | BUSY | 2026-10-19T12:29:04.389696+00:00 | Actual hook ACKd73a3da6 and proofcbbe60be observed; no-wrap correction accepted; latest handoff pending intake. |
-| deepseek | DISPATCHING | 2026-10-19T12:42:17.325122+00:00 | DS058 proof86b12a11 compiled, actual UI turn620 completed; preparing exact DS059 continuous module contract. Not currently running. Initial DS058 turn stopped; human continued at20:35, author finished20:36. |
+| deepseek | BUSY | 2026-10-19T12:46:19.455365+00:00 | DS059 actual existing-session start observed at20:45; three-checkpoint continuous module goal, no routine review wait. ACK/source confirmation pending. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
 | CL-WHITEHEAD-HOOK-SLICES | claude | IN_PROGRESS | Actual hook one-stage proof commit observed; read final handoff before status/next consumer. No-wrap correction accepted. |
-| DS-059-DESKTOP | deepseek | READY | Prove actual batch placement, generate next actual batch, then sigma family separation/LF. Continue between checkpoints without review wait. |
+| DS-059-DESKTOP | deepseek | IN_PROGRESS | Continue checkpoint1→2→3 in owned scope; inspect actual source/compiler/ACK at next check. No duplicate writer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -302,7 +302,7 @@ External reservation CX-CROSS-BATCH-S2-CONTRACT: SPECIFICATION_DELIVERED_NOT_A_P
 External reservation CX-DS057-COMPLETION: AUTHOR_COMPILED —
 External reservation DS-058-DESKTOP: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: AUTHOR_COMPILED —
-External reservation DS-059-DESKTOP: READY — Exact three-checkpoint module goal ready; existing Desktop only, no duplicate worker.
+External reservation DS-059-DESKTOP: SESSION_RUNNING_ACK_PENDING — Existing DeepSeek native session accepted exact packet pointer; input cleared, new message and Stop generating/Deep diving observed. Git ACK/source not yet observed.
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

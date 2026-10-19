@@ -1576654,8 +1576654,8 @@
       }
     },
     "deepseek": {
-      "status": "DISPATCHING",
-      "reason": "DS058 proof86b12a11 compiled, actual UI turn620 completed; preparing exact DS059 continuous module contract. Not currently running. Initial DS058 turn stopped; human continued at20:35, author finished20:36.",
+      "status": "BUSY",
+      "reason": "DS059 actual existing-session start observed at20:45; three-checkpoint continuous module goal, no routine review wait. ACK/source confirmation pending.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing_DeepSeek_Harness_desktop",
@@ -1576663,7 +1576663,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T12:42:17.325122+00:00"
+      "checked_at": "2026-10-19T12:46:19.455365+00:00"
     }
   },
   "events": [
@@ -1581150,6 +1581150,13 @@
       "kind": "continuous_module_dispatch_ready",
       "task": "DS-059-DESKTOP",
       "checkpoints": 3
+    },
+    {
+      "at": "2026-10-19T12:46:19.455637+00:00",
+      "kind": "desktop_task_actual_start_observed",
+      "task": "DS-059-DESKTOP",
+      "packet_commit": "31a919bff36cfd527e4dd76b2fe4616b32a29984",
+      "source_or_build_observed": false
     }
   ],
   "milestones": [
@@ -1582055,7 +1582062,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-19T12:45:21.269864+00:00",
+  "updated_at": "2026-10-19T12:46:19.455642+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1588462,20 +1588469,22 @@
         "research/git_deepseek/DS-059-cross-batch-holes/",
         "coord/handoffs/DS-059*"
       ],
-      "state": "READY",
-      "status": "READY",
+      "state": "IN_PROGRESS",
+      "status": "SESSION_RUNNING_ACK_PENDING",
       "packet": "coord/dispatch/deepseek-cross-batch-holes/BRIEF.md",
       "spec_approved": true,
       "proof_accepted": false,
-      "delivery_observed": false,
+      "delivery_observed": true,
       "author_ack_received": false,
-      "updated_at": "2026-10-19T12:45:21.266616+00:00",
+      "updated_at": "2026-10-19T12:46:19.455365+00:00",
       "inherited_commits": [
         "86b12a11e25ab553b63f07f4f99b538b2ac71ada",
         "866bb0fbd404c2a9f999129c5bebfb5aea0092d0"
       ],
-      "reason": "Exact three-checkpoint module goal ready; existing Desktop only, no duplicate worker.",
-      "next_step": "Prove actual batch placement, generate next actual batch, then sigma family separation/LF. Continue between checkpoints without review wait."
+      "reason": "Existing DeepSeek native session accepted exact packet pointer; input cleared, new message and Stop generating/Deep diving observed. Git ACK/source not yet observed.",
+      "next_step": "Continue checkpoint1→2→3 in owned scope; inspect actual source/compiler/ACK at next check. No duplicate writer.",
+      "packet_commit": "31a919bff36cfd527e4dd76b2fe4616b32a29984",
+      "specification_commit": "0e8b9dc4e11c6d4047fe3443410f72b28f75ec79"
     }
   },
   "recovery": {
