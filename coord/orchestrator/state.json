@@ -1576659,7 +1576659,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "Goal-owned successful host handoff; no active lease or actual DS CLI/runner remains.",
+      "reason": "Root exact guarded host recovery; original author process confirmed stopped; lease released; next exact top-only task prepared.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1576667,7 +1576667,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-19T20:45:46.103426+00:00",
+      "checked_at": "2026-10-19T20:54:51.746819+00:00",
       "ui_state": "DS083_CLI_ACTUALLY_RUNNING",
       "project_permission_wait": false
     }
@@ -1581868,6 +1581868,26 @@
       "message_number": 56,
       "original_scope_unchanged": true,
       "actual_running_observed": true
+    },
+    {
+      "at": "2026-10-19T20:54:51.746778+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-89f06414354240808567d65ddb801610",
+      "reason": "Author compiled 94c9ea1ecedfd3005b3c1df1c6712c359a537861"
+    },
+    {
+      "at": "2026-10-19T20:54:51.746787+00:00",
+      "kind": "author_compiled",
+      "task": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+      "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+      "record_sha256": "a213e66faeaa03d520e080a509335f3dbb3f3370dc9e743496d424086856b260"
+    },
+    {
+      "at": "2026-10-19T20:54:51.746825+00:00",
+      "kind": "deepseek_cp1_partial_recovered",
+      "task": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+      "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+      "full_task_contract_closed": false
     }
   ],
   "milestones": [
@@ -1582776,7 +1582796,7 @@
       "deepseek": 7
     }
   },
-  "updated_at": "2026-10-19T20:47:12.489097+00:00",
+  "updated_at": "2026-10-19T20:54:51.746827+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1591249,8 +1591269,8 @@
     "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION": {
       "id": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
       "owner": "deepseek",
-      "state": "CLAIMED",
-      "status": "READY_EXACT_SUCCESSOR",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_CP1_ONLY",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
       "worker_slot": "deepseek-4",
@@ -1591272,19 +1591292,142 @@
       "theorem_statement": "For one actual original A, prove full composite bottom quotient lower/cell values, construct original U-valued top 4D zero-time adjunction homeomorphism to literal originalTopTrace (including U empty), and select A once through DS081 to produce both original boundary quotient to f0/f1 upper-sublevel homeomorphisms and exact point formulas. No desired maps assumed.",
       "obligation_key": "DS083-original-top-boundary-quotient-and-both-end-consumer",
       "proof_accepted": false,
-      "updated_at": "2026-10-19T20:42:29.106755+00:00",
-      "next_step": "Development pull claim development-pull-89f06414354240808567d65ddb801610",
+      "updated_at": "2026-10-19T20:54:51.746784+00:00",
+      "next_step": "PARTIAL CP1 ONLY: complete bottom composite values proved. TOP quotient and paired producer remain. Root supplied safety Audit only; external DeepSeek mathematical source unchanged.",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-89f06414354240808567d65ddb801610",
           "at": "2026-10-19T20:42:29.106757+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+          "at": "2026-10-19T20:54:51.746765+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-19T20:54:51.746785+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION": {
+          "94c9ea1ecedfd3005b3c1df1c6712c359a537861": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+            "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+            "base_sha": "05b0fb413585d9102198c10d4ff8f87915770708",
+            "sources": {
+              "research/git_deepseek/DS-083-original-top-boundary-adjunction/Audit.lean": "182911c51980e4b507f18d5544549d3912cc4726336a8dbf908c1a34d8c22cbe",
+              "research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean": "97b0829044f70019e59d02897faf3c588cbea5541f8c0de805a7bc7bc8b4140d"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/objects/BottomCompositeValues.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction",
+              "exit_code": 0,
+              "source_sha256": "97b0829044f70019e59d02897faf3c588cbea5541f8c0de805a7bc7bc8b4140d",
+              "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.json",
+              "finished_at": "2026-10-19T20:44:51.377782+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "warning_count": 0,
+              "inherited_commits": [
+                "05b0fb413585d9102198c10d4ff8f87915770708"
+              ]
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-082-ORIGINAL-BOUNDARY-ADJUNCTION",
+                "candidate_sha": "05b0fb413585d9102198c10d4ff8f87915770708"
+              }
+            ],
+            "record_sha256": "a213e66faeaa03d520e080a509335f3dbb3f3370dc9e743496d424086856b260",
+            "recorded_at": "2026-10-19T20:54:51.746498+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION": "94c9ea1ecedfd3005b3c1df1c6712c359a537861"
+      },
+      "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+      "base_sha": "05b0fb413585d9102198c10d4ff8f87915770708",
+      "host_commit": {
+        "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+        "base_sha": "05b0fb413585d9102198c10d4ff8f87915770708",
+        "sources": {
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/Audit.lean": "182911c51980e4b507f18d5544549d3912cc4726336a8dbf908c1a34d8c22cbe",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean": "97b0829044f70019e59d02897faf3c588cbea5541f8c0de805a7bc7bc8b4140d"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/objects/BottomCompositeValues.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction",
+          "exit_code": 0,
+          "source_sha256": "97b0829044f70019e59d02897faf3c588cbea5541f8c0de805a7bc7bc8b4140d",
+          "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.json",
+          "finished_at": "2026-10-19T20:44:51.377782+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.txt",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "warning_count": 0,
+          "inherited_commits": [
+            "05b0fb413585d9102198c10d4ff8f87915770708"
+          ]
+        },
+        "next_step": "PARTIAL CP1 ONLY: complete bottom composite values proved. TOP quotient and paired producer remain. Root supplied safety Audit only; external DeepSeek mathematical source unchanged.",
+        "manifest_sha256": "26e074b3714b4fe8eeaadd46724cf000d3e69f53a9c1d6d57fb60795593a3070",
+        "committed_files": [
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/Audit.lean",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/BottomCompositeValues.lean",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/ROOT-HOST-CHECKPOINT.md",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/ROOT-OWNED-GATE.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/ROOT-OWNED-GATE.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/Audit-001.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/Audit-001.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/Audit-002.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/Audit-002.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-001.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-001.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-002.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-002.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-003.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-003.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-004.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-004.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-005.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-005.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/build/BottomCompositeValues-006.txt",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/compile.py",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/environment.json",
+          "research/git_deepseek/DS-083-original-top-boundary-adjunction/finalize.py"
+        ]
+      },
+      "full_task_contract_closed": false,
+      "proved_scope": "Complete original bottom composite lower/cell point values only; top and final both-end producer missing.",
+      "recovery": {
+        "at": "2026-10-19T20:54:51.746817+00:00",
+        "reason": "Step limit after successful source; host failure-handler lock contention left orphan lease. Exact source preserved; root all-owned metadata Audit and host handoff only.",
+        "root_mathematical_source_changed": false,
+        "owned_gate_count": 12
+      }
     },
     "development-pull-89f06414354240808567d65ddb801610": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION"
@@ -1591305,7 +1591448,8 @@
         }
       ],
       "claimed_at": "2026-10-19T20:42:29.106748+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+      "released_at": "2026-10-19T20:54:51.746755+00:00"
     }
   },
   "recovery": {
@@ -1591420,6 +1591564,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "29e183825b30deae46c563d49c06bab618dced67567dd96dcf5144a6c2529578",
       "updated_at": "2026-10-19T20:30:39.424180+00:00"
+    },
+    "DS083-original-top-boundary-quotient-and-both-end-consumer": {
+      "task_id": "DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION",
+      "candidate_sha": "94c9ea1ecedfd3005b3c1df1c6712c359a537861",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "a213e66faeaa03d520e080a509335f3dbb3f3370dc9e743496d424086856b260",
+      "updated_at": "2026-10-19T20:54:51.746750+00:00"
     }
   },
   "dispatch_context_policy": {

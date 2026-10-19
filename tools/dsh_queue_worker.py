@@ -21,6 +21,7 @@ sets ready_for_commit_path. Invalid or absent handoffs leave all WIP intact and
 block this task without automatic retry. Existing staged work is never reset.
 """
 import argparse
+import contextlib
 import copy
 import hashlib
 import json
@@ -30,6 +31,7 @@ import re
 import stat
 import subprocess
 import sys
+import time
 import uuid
 
 from proof_orchestrator.core import Engine, contract_digest, now
@@ -43,6 +45,34 @@ FORBIDDEN = {'.git', '.lake', '.cache', 'cache', 'caches', 'node_modules', '__py
 SECRET_NAME = re.compile(r'(^|[._-])(env|secret|secrets|credential|credentials|password|token|tokens|auth)([._-]|$)', re.I)
 SECRET_DATA = re.compile(rb'-----BEGIN [A-Z ]*PRIVATE KEY-----|(?im:^\s*(?:api[_-]?key|access[_-]?token|password)\s*[:=]\s*["\']?\S+)')
 SHA256 = re.compile(r'^[0-9a-f]{64}$')
+
+
+@contextlib.contextmanager
+def shared_lock(engine, attempts=100, delay=0.2, sleep=time.sleep):
+    """Wait briefly for the existing lock, without retrying its body.
+
+    A root status commit may hold the lock precisely when a worker exits.
+    Contention must not strand an author claim or rerun a model/host commit.
+    Only __enter__ is retried; any failure after acquisition is propagated.
+    """
+    for attempt in range(attempts):
+        manager = engine.lock()
+        try:
+            manager.__enter__()
+            break
+        except BlockingIOError:
+            if attempt + 1 == attempts:
+                raise
+            sleep(delay)
+    else:
+        raise ValueError('Positive lock-attempt bound required')
+    try:
+        yield
+    except BaseException:
+        if not manager.__exit__(*sys.exc_info()):
+            raise
+    else:
+        manager.__exit__(None, None, None)
 
 
 def git(worktree, *args):
@@ -208,7 +238,7 @@ def run_queue(engine, slot, max_tasks=1, runner=subprocess.run):
         raise ValueError('Use an explicitly configured DeepSeek pull slot')
     results = []
     for _ in range(max_tasks):
-        with engine.lock():
+        with shared_lock(engine):
             claim = claim_next(engine, 'deepseek', slot)
             if claim is None:
                 break
@@ -235,7 +265,7 @@ def run_queue(engine, slot, max_tasks=1, runner=subprocess.run):
             # Reserve under the shared lock immediately before launch. A second
             # slot may have consumed the last call since this task was claimed.
             # Persist first; a failed process start still consumes this attempt.
-            with engine.lock():
+            with shared_lock(engine):
                 if not engine.quota_ok('deepseek'):
                     raise ValueError('DeepSeek daily call budget exhausted before launch')
                 day = now()[:10]
@@ -249,7 +279,7 @@ def run_queue(engine, slot, max_tasks=1, runner=subprocess.run):
             after = _read_file(worktree, manifest, task['allowed_paths'], 256 * 1024)
             if after == before:
                 raise ValueError('No fresh READY_FOR_COMMIT handoff from this run')
-            with engine.lock():
+            with shared_lock(engine):
                 current = lookup(engine.state, task['id'])
                 lease = engine.state['external_reservations'][claim['claim_id']]
                 if (lease.get('status') != 'AWAITING_HANDOFF' or lease.get('lease_token') != claim['lease_token']
@@ -265,7 +295,7 @@ def run_queue(engine, slot, max_tasks=1, runner=subprocess.run):
             results.append({'task': task['id'], 'status': 'AUTHOR_COMPILED', 'candidate_sha': outcome['candidate_sha']})
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             reason = 'Host handoff blocked; WIP preserved: ' + str(exc)
-            with engine.lock():
+            with shared_lock(engine):
                 _blocked(engine, claim, reason, outcome)
                 engine.save()
             results.append({'task': task['id'], 'status': 'BLOCKED', 'reason': reason})
