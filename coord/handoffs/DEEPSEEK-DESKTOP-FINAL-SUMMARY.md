@@ -195,3 +195,10 @@ clean.  The delivery index table gains this row:
 | id | deliverable | proof commit | evidence | replay |
 |---|---|---|---|---|
 | DS-041 | `DS-041-nullfamily-consumer/CompactNullFamilyConsumer.lean` | `d1b83cb1` | `build/CompactNullFamilyConsumer-001.json` (exit 0, 2.41 s, std3) | not replayed yet |
+
+## Round 35 status
+
+Integration unchanged at `a15fd588`; no new dispatch; working tree clean.  DS-041 remains the latest
+completed delivery (proof `d1b83cb1`, receipt exit 0, std3); every earlier contract is complete and
+replay-verified.
+
