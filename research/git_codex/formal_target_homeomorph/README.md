@@ -37,11 +37,23 @@ compact Hausdorff parameter and metrizable original source assumptions of
 regularDifferential. The actual microbundle differential is not a smooth
 Fréchet derivative.
 
-The separate DS051 producer owns the actual regular target family/germ map.
-Its completed point-value formula will instantiate this lemma, without an
-extra premise in the final differential square. RegularTargetSSet and
-TargetDifferential are currently unverified consumer drafts until that
-producer arrives; they are not imported by this delivered formal block.
+The separately completed DS051 producer (DeepSeek proof commit
+24a8b91e8e12d3fd25c3b1a7cd119d5f1c52f0f2) supplies the actual regular
+target family/germ map and its point-value formula. RegularTargetSSet now
+constructs the actual regular target simplicial isomorphism and restriction
+square. TargetDifferential proves germ-level actual differential naturality
+and the full simplicial square, with no further naturality premise:
+
+```lean
+differential (E := E) M Q X ≫
+  (LashofFormalTargetHomeomorph.targetIso e X).hom =
+  (LashofRegularTargetHomeomorph.targetIso e X).hom ≫
+    differential (E := E) M Q' X
+```
+
+The same E, M, X, representative spatial domains and literal regular/formal
+objects occur on both sides. This theorem consumes DS051; it does not
+reimplement the regular producer.
 
 ## Consumer and boundaries
 
@@ -55,9 +67,10 @@ claimed.
 
 ## Author evidence
 
-Four mathematical modules and FormalAudit compiled using official Lean
-4.35.0 with zero warnings/errors. All 15 public declarations use only
+Six mathematical modules and FormalAudit compiled using official Lean
+4.35.0 with zero warnings/errors. All 20 public declarations use only
 propext/Classical.choice/Quot.sound. Exact commands, source digests and final
-logs are in formal-author-verification.json. Existing producers were not
+logs are in formal-author-verification.json (first 15 statements) and
+target-square-author-verification.json (final 5 statements). Existing producers were not
 recompiled. Independent semantic review belongs to the assembled consumer
 milestone. Temporary failed exploratory receipts remain locally retained.
