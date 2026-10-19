@@ -218,14 +218,17 @@ theorem mem_relPlane_inter_iff {p : Ambient} :
     rw [Prod.norm_def, max_le_iff, h2, Real.norm_eq_abs]
     exact ⟨by unfold cz; norm_num, h3⟩
 
-/-- **CL-003-THREADFLATNESS, producer.** The original plane disk of a chart whose source contains `solidTorus 2` is a
-flat 2-cell: the image of `plane ∩ closedBall 0 1` under an open embedding of the whole of `ℝ⁴`. -/
-theorem isFlatTwoCell_chartPlane {X : Type*} [TopologicalSpace X]
-    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
-    IsFlatTwoCell (e '' (relPlane ∩ solidTorus 2)) := by
+/-- **The flat chart with prescribed range.** For any open `V ⊆ e.source` containing the original plane disk, there is
+an open embedding of the whole of `ℝ⁴` into `X`, with range in `e '' V`, carrying `plane ∩ closedBall 0 1` exactly onto
+`e '' (relPlane ∩ solidTorus 2)`. -/
+theorem exists_flatChart_subset {X : Type*} [TopologicalSpace X] (e : OpenPartialHomeomorph Ambient X)
+    {V : Set Ambient} (hV : IsOpen V) (hVs : V ⊆ e.source) (hPV : relPlane ∩ solidTorus 2 ⊆ V) :
+    ∃ φ : Poincare4D.BingShrinking.E4 → X, IsOpenEmbedding φ ∧
+      φ '' (plane ∩ closedBall (0 : Poincare4D.BingShrinking.E4) 1) = e '' (relPlane ∩ solidTorus 2) ∧
+      range φ ⊆ e '' V := by
   -- room around the original disk inside the source
   have hPc : IsCompact (relPlane ∩ solidTorus 2) := (isCompact_solidTorus 2).inter_left isClosed_relPlane
-  obtain ⟨ε, hε, hthick⟩ := hPc.exists_thickening_subset_open e.open_source (inter_subset_right.trans he)
+  obtain ⟨ε, hε, hthick⟩ := hPc.exists_thickening_subset_open hV hPV
   obtain ⟨δ, hδ, hδε⟩ := Metric.continuousAt_iff.1
     (Real.Angle.continuous_coe.continuousAt (x := π - 1 / 4)) ε hε
   -- parameters
@@ -278,7 +281,7 @@ theorem isFlatTwoCell_chartPlane {X : Type*} [TopologicalSpace X]
     have := Real.two_le_pi
     exact ⟨⟨by linarith, by linarith⟩, mem_univ _⟩
   -- (S2) and in the thickening, hence in the source of `e`
-  have hS2 : ∀ x, coeProd (ψ₁ x) ∈ e.source := fun x => by
+  have hS2 : ∀ x, coeProd (ψ₁ x) ∈ V := fun x => by
     apply hthick
     rw [Metric.mem_thickening_iff]
     have hwK : ‖2 * ((compress M x 0 : ℂ) + (compress M x 1 : ℂ) * Complex.I)‖ < 2 * K := by
@@ -309,20 +312,20 @@ theorem isFlatTwoCell_chartPlane {X : Type*} [TopologicalSpace X]
         have h3 : (1 - K⁻¹) * (2 * K) = 2 * (K - 1) := by field_simp
         linarith
   -- the flat chart
-  refine ⟨fun x => e (coeProd (ψ₁ x)), ?_, ?_⟩
+  refine ⟨fun x => e (coeProd (ψ₁ x)), ?_, ?_, ?_⟩
   · have hcont : Continuous fun x => e (coeProd (ψ₁ x)) := by
       have h1 : Continuous fun x => coeProd (ψ₁ x) := coeProd.continuousOn.comp_continuous hψ₁c hS1
-      exact e.continuousOn.comp_continuous h1 hS2
+      exact e.continuousOn.comp_continuous h1 fun x => hVs (hS2 x)
     have hinj : Injective fun x => e (coeProd (ψ₁ x)) := by
       intro x x' h
-      have h1 : coeProd (ψ₁ x) = coeProd (ψ₁ x') := e.injOn (hS2 x) (hS2 x') h
+      have h1 : coeProd (ψ₁ x) = coeProd (ψ₁ x') := e.injOn (hVs (hS2 x)) (hVs (hS2 x')) h
       exact hψ₁i (coeProd.injOn (hS1 x) (hS1 x') h1)
     have hopen : IsOpenMap fun x => e (coeProd (ψ₁ x)) := by
       intro U hU
       have h2 : IsOpen (coeProd '' (ψ₁ '' U)) :=
         coeProd.isOpen_image_of_subset_source (hψ₁o U hU) (by rintro _ ⟨x, -, rfl⟩; exact hS1 x)
       have h3 : IsOpen (e '' (coeProd '' (ψ₁ '' U))) :=
-        e.isOpen_image_of_subset_source h2 (by rintro _ ⟨_, ⟨x, -, rfl⟩, rfl⟩; exact hS2 x)
+        e.isOpen_image_of_subset_source h2 (by rintro _ ⟨_, ⟨x, -, rfl⟩, rfl⟩; exact hVs (hS2 x))
       have h4 : (fun x => e (coeProd (ψ₁ x))) '' U = e '' (coeProd '' (ψ₁ '' U)) := by
         rw [image_image, image_image]
       rw [h4]
@@ -372,9 +375,20 @@ theorem isFlatTwoCell_chartPlane {X : Type*} [TopologicalSpace X]
           ring
     show (fun x => e (coeProd (ψ₁ x))) '' (plane ∩ closedBall (0 : Poincare4D.BingShrinking.E4) 1) = e '' (relPlane ∩ solidTorus 2)
     rw [← hψ, image_image]
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨_, hS2 x, rfl⟩
+
+/-- **CL-003-THREADFLATNESS, producer.** The original plane disk of a chart whose source contains `solidTorus 2` is a
+flat 2-cell: the image of `plane ∩ closedBall 0 1` under an open embedding of the whole of `ℝ⁴`. -/
+theorem isFlatTwoCell_chartPlane {X : Type*} [TopologicalSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
+    IsFlatTwoCell (e '' (relPlane ∩ solidTorus 2)) :=
+  let ⟨φ, h1, h2, _⟩ := exists_flatChart_subset e e.open_source subset_rfl (inter_subset_right.trans he)
+  ⟨φ, h1, h2⟩
 
 end Whitehead
 
 end Poincare4D.BingShrinking
 
+#print axioms Poincare4D.BingShrinking.Whitehead.exists_flatChart_subset
 #print axioms Poincare4D.BingShrinking.Whitehead.isFlatTwoCell_chartPlane

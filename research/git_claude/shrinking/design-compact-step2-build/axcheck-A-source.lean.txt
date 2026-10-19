@@ -1,0 +1,16 @@
+import DesignCompactStep2
+open Set Metric Topology Function
+open Poincare4D.BingShrinking Poincare4D.BingShrinking.Whitehead
+
+-- CL-003-COMPACTTHREADFLAT Delivery A, the packet's exact terminal.
+example (D : DesignTree) {X : Type*} [MetricSpace X]
+    (e : OpenPartialHomeomorph Ambient X) (he : solidTorus 2 ⊆ e.source) :
+    ∃ K : Set X, IsCompact K ∧ D.stage e 0 ⊆ interior K ∧ K ⊆ e.target ∧
+      ∀ i : D.ThreadDiskIndex,
+        IsFlatTwoCell {x : K | (x : X) ∈ D.threadDisk e i} :=
+  D.exists_compact_thread_neighborhood e he
+
+#print axioms DesignTree.exists_compact_thread_neighborhood
+#print axioms DesignTree.threadDisk_flat_compactNbhd
+#print axioms isFlatTwoCell_subtype
+#print axioms exists_flatChart_subset
