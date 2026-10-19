@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-10-19T03:35:39.891745+00:00",
-  "last_observed_head": "5e144e3752d7acbedbcb5c6ae849c9722515a289",
+  "updated_at": "2026-10-19T04:17:04.959472+00:00",
+  "last_observed_head": "e7817fe27c730d03e6449862375809d0305b1161",
   "automation_id": "deepseek",
   "cadence_minutes": 15,
   "mode": "meaningful-change-only",
@@ -18,7 +18,7 @@
   },
   "active_cli_tasks": [],
   "next_checks": [
-    "Observe DS036 actual relative cylinder task ACK/proof; geometric boundary-to-simplicial cylinder conversion is separately unproved, no duplicate DS035.",
+    "Observe DS036 continuation ACK/actual glue and endpoint progress; no duplicate proof or geometry bridge assumption.",
     "Observe Claude lower-bound repair handoff; only one assembled model milestone review.",
     "No old L5, DS031 endpoint or DS032 composite reconstruction.",
     "Codex quota-stopped drafts preserved; do not retry automatically or enable paid API."
@@ -34,14 +34,15 @@
     "DS-035": "9e3f5899302117384422c070c32ac5a4b357e2e6"
   },
   "last_observed_heads": {
-    "deepseek": "5e144e3752d7acbedbcb5c6ae849c9722515a289",
+    "deepseek": "e7817fe27c730d03e6449862375809d0305b1161",
     "deepseek-4": "ed40bb64b9aa7340ebf429f98fa189c14916758a",
     "deepseek-5": "ae8ff0b2ddebc94d370b1408ca5879332529f6cf",
     "deepseek-6": "ed6fc37f4c404b9dbfa7307e620922bacc7c6afd"
   },
-  "last_handoff": "coord/handoffs/ROOT-DEEPSEEK-MONITOR-20261019T0326.md",
+  "last_handoff": "coord/handoffs/ROOT-DEEPSEEK-MONITOR-20261019T0411.md",
   "pending_guidance": {
-    "CLAUDE": "coord/dispatch/claude-design-ambient/LOWER_BOUND_DECISION.md"
+    "CLAUDE": "coord/dispatch/claude-design-ambient/LOWER_BOUND_DECISION.md",
+    "DS-036-CONTINUE": "coord/dispatch/deepseek-relative-cylinder/CONTINUE.md"
   },
   "guidance_delivery": {
     "DS-033": {
@@ -102,6 +103,13 @@
       "proved": null,
       "residual": "Original two errors only; closed by separate Codex ac11fad2",
       "timing_note": "ACK10:05:25+08 to handoff10:06:21+08 =56seconds; 30minute work-window exhaustion not supported by these timestamps."
+    },
+    "DS-036": {
+      "commit": "e7817fe27c730d03e6449862375809d0305b1161",
+      "proved": null,
+      "source_contains_sorry": true,
+      "residual": "Full cylinder not proved; signature coercion and general API confusion diagnosed at814017b6",
+      "guided_continuations": 1
     }
   }
 }
