@@ -15,7 +15,8 @@ This file proves the three stage-independent ingredients, for an arbitrary metri
 * `exists_uniform_limit`: steps of size `≤ ε q` with `ε` summable converge uniformly to a continuous limit, within the
   tail `∑' j, ε (j + q)` of every stage;
 * `limit_ne_of_separated`: if two points are `3τ` apart at stage `q` and the remaining tail is `≤ τ`, their limit
-  values differ — the mechanism for injectivity on the limit set Γ.
+  values differ; `injOn_limit_of_pieces`: with stage-wise constant values on pieces, `3τ_q`-separated across
+  distinct pieces of a stage, and any two points of `Γ` eventually in distinct pieces, the limit is injective on `Γ`.
 
 The stage geometry (which compact pieces, and the actual descendant stages) is NOT fixed here.
 -/
@@ -169,5 +170,21 @@ theorem limit_ne_of_separated {X : Type*} {θl θq : X → ℝ} {p p' : X} {τ :
       _ = |θq p - θl p| + |θl p' - θq p'| := by rw [h]
       _ ≤ 2 * τ := by linarith
   linarith
+
+/-- **Injectivity on a nested limit set.** If the limit is within `τ q` of stage `q`, stage `q` is constant `= val q i`
+on its pieces `K q i`, distinct pieces of one stage carry values at least `3 τ q` apart, and any two distinct points
+of `Γ` lie in distinct pieces of some stage, then the limit is injective on `Γ` (Freedman p. 409, `θ|Γ` injective). -/
+theorem injOn_limit_of_pieces {X : Type*} {θ : ℕ → X → ℝ} {θl : X → ℝ} {τ : ℕ → ℝ} (hτ : ∀ q, 0 < τ q)
+    (htail : ∀ q x, |θl x - θ q x| ≤ τ q) {ι : ℕ → Type*} (K : ∀ q, ι q → Set X) (val : ∀ q, ι q → ℝ)
+    (hconst : ∀ q i, ∀ x ∈ K q i, θ q x = val q i)
+    (hsepv : ∀ q (i j : ι q), i ≠ j → 3 * τ q ≤ |val q i - val q j|) {Γ : Set X}
+    (hΓ : ∀ p ∈ Γ, ∀ p' ∈ Γ, p ≠ p' → ∃ q, ∃ i j : ι q, i ≠ j ∧ p ∈ K q i ∧ p' ∈ K q j) :
+    InjOn θl Γ := by
+  intro p hp p' hp' h
+  by_contra hne
+  obtain ⟨q, i, j, hij, hpi, hpj⟩ := hΓ p hp p' hp' hne
+  have hsep : 3 * τ q ≤ |θ q p - θ q p'| := by
+    rw [hconst q i p hpi, hconst q j p' hpj]; exact hsepv q i j hij
+  exact limit_ne_of_separated (htail q p) (htail q p') hsep (hτ q) h
 
 end Poincare4D.BingShrinking.Whitehead
