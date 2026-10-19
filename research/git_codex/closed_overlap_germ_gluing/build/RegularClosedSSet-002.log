@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/RegularClosedSSet.lean:50:57: error: don't know how to synthesize placeholder for argument `hfg`
+context:
+M : Type u_1
+Q : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : TopologicalSpace Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ regular M Q X
+g : K ⟶ regular M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+    LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/RegularClosedSSet.lean:49:73: error: don't know how to synthesize placeholder for argument `hfg`
+context:
+M : Type u_1
+Q : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : TopologicalSpace Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ regular M Q X
+g : K ⟶ regular M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x)) =
+    LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/RegularClosedSSet.lean:46:18: error: unsolved goals
+M : Type u_1
+Q : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : TopologicalSpace Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ regular M Q X
+g : K ⟶ regular M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofLocalGermRestriction.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ (ConcreteCategory.hom
+          (K.map a ≫
+            ↾fun x =>
+              gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) x) ((ConcreteCategory.hom (g.app m)) x) ⋯)).toFun
+      x =
+    (ConcreteCategory.hom
+          ((↾fun x => gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ⋯) ≫
+            (regular M Q (X ∪ Y)).map a)).toFun
+      x
+'LashofRegularClosedSSet.restriction_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofRegularClosedSSet.gluedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofRegularClosedSSet.gluedGerm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofRegularClosedSSet.exists_unique_union_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofRegularClosedSSet.restriction_isPullback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofRegularClosedSSet.exists_union_homotopy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

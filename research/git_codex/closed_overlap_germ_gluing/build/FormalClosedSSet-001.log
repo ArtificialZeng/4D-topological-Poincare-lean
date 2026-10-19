@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/FormalClosedSSet.lean:55:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LashofFormalSpatialGerms.restrict ⋯ (gluedGerm hX hY ?m.412 ?m.413 ?m.414)
+in the target expression
+  LashofFormalSpatialGerms.restrict ⋯
+      (gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+        ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) ⋯) =
+    LashofFormalSpatialGerms.restrict ⋯
+      (reparam (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ⋯)
+        (parameterMap a.unop))
+
+case hX
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E M
+inst✝¹ : ChartedSpace E Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ formal M Q X
+g : K ⟶ formal M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ LashofFormalSpatialGerms.restrict ⋯
+      (gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+        ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) ⋯) =
+    LashofFormalSpatialGerms.restrict ⋯
+      (reparam (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ⋯)
+        (parameterMap a.unop))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x)
+  has type
+    (fun X => X) ((formal M Q X).obj m)
+  but is expected to have type
+    FormalGerm (↑(LashofRegularGermSSet.Parameter (Opposite.unop m))) M Q X
+  in the application
+    gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/FormalClosedSSet.lean:58:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LashofFormalSpatialGerms.restrict ⋯ (gluedGerm hX hY ?m.432 ?m.433 ?m.434)
+in the target expression
+  LashofFormalSpatialGerms.restrict ⋯
+      (gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+        ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) ⋯) =
+    LashofFormalSpatialGerms.restrict ⋯
+      (reparam (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ⋯)
+        (parameterMap a.unop))
+
+case hY
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E M
+inst✝¹ : ChartedSpace E Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ formal M Q X
+g : K ⟶ formal M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+n m : SimplexCategoryᵒᵖ
+a : n ⟶ m
+x : K.obj n
+⊢ LashofFormalSpatialGerms.restrict ⋯
+      (gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+        ((ConcreteCategory.hom (g.app m)) ((ConcreteCategory.hom (K.map a)) x)) ⋯) =
+    LashofFormalSpatialGerms.restrict ⋯
+      (reparam (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ⋯)
+        (parameterMap a.unop))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x)
+  has type
+    (fun X => X) ((formal M Q X).obj m)
+  but is expected to have type
+    FormalGerm (↑(LashofRegularGermSSet.Parameter (Opposite.unop m))) M Q X
+  in the application
+    gluedGerm hX hY ((ConcreteCategory.hom (f.app m)) ((ConcreteCategory.hom (K.map a)) x))
+'LashofFormalClosedSSet.restriction_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.gluedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.gluedGerm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.exists_unique_union_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.restriction_isPullback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.exists_union_homotopy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

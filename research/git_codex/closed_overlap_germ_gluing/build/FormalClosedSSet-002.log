@@ -1,0 +1,107 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/FormalClosedSSet.lean:69:10: error: don't know how to synthesize implicit argument `b`
+  @And.left
+    (LashofFormalSpatialGerms.restrict subset_union_left
+        (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834) =
+      (ConcreteCategory.hom (f.app n)) x)
+    (LashofFormalSpatialGerms.restrict subset_union_right
+        (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834) =
+      (ConcreteCategory.hom (g.app n)) x)
+    (gluedGerm_restrict hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834)
+context:
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E M
+inst✝¹ : ChartedSpace E Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ formal M Q X
+g : K ⟶ formal M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+G : K ⟶ formal M Q (X ∪ Y) := ⋯
+n : SimplexCategoryᵒᵖ
+x : K.obj n
+⊢ Prop
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/FormalClosedSSet.lean:69:10: error: don't know how to synthesize implicit argument `a`
+  @And.left
+    (LashofFormalSpatialGerms.restrict subset_union_left
+        (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834) =
+      (ConcreteCategory.hom (f.app n)) x)
+    (LashofFormalSpatialGerms.restrict subset_union_right
+        (gluedGerm hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834) =
+      (ConcreteCategory.hom (g.app n)) x)
+    (gluedGerm_restrict hX hY ((ConcreteCategory.hom (f.app n)) x) ((ConcreteCategory.hom (g.app n)) x) ?m.834)
+context:
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E M
+inst✝¹ : ChartedSpace E Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ formal M Q X
+g : K ⟶ formal M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+G : K ⟶ formal M Q (X ∪ Y) := ⋯
+n : SimplexCategoryᵒᵖ
+x : K.obj n
+⊢ Prop
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/FormalClosedSSet.lean:69:40: error: don't know how to synthesize placeholder for argument `hfg`
+context:
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : ChartedSpace E M
+inst✝¹ : ChartedSpace E Q
+X Y : Set M
+inst✝ : NormalSpace M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+f : K ⟶ formal M Q X
+g : K ⟶ formal M Q Y
+hfg : f ≫ restriction ⋯ = g ≫ restriction ⋯
+hc :
+  ∀ (n : SimplexCategoryᵒᵖ) (x : (fun X => X) (K.obj n)),
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+      LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+G : K ⟶ formal M Q (X ∪ Y) := ⋯
+n : SimplexCategoryᵒᵖ
+x : K.obj n
+⊢ LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (f.app n)) x) =
+    LashofFormalSpatialGerms.restrict ⋯ ((ConcreteCategory.hom (g.app n)) x)
+'LashofFormalClosedSSet.restriction_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.gluedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.gluedGerm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.exists_unique_union_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.restriction_isPullback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LashofFormalClosedSSet.exists_union_homotopy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

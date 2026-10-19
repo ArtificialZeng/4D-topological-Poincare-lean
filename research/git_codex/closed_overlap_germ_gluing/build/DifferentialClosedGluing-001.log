@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/DifferentialClosedGluing.lean:106:10: error: unsolved goals
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace.MetrizableSpace M
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X Y : Set M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+F0 : K ⟶ regular M Q (X ∪ Y)
+F1 : K ⟶ regular M Q (X ∪ Y)
+HX : SSet.Homotopy (F0 ≫ LashofRegularGermSSet.restriction ⋯) (F1 ≫ LashofRegularGermSSet.restriction ⋯)
+HY : SSet.Homotopy (F0 ≫ LashofRegularGermSSet.restriction ⋯) (F1 ≫ LashofRegularGermSSet.restriction ⋯)
+hXY : HX.h ≫ LashofRegularGermSSet.restriction ⋯ = HY.h ≫ LashofRegularGermSSet.restriction ⋯
+H : SSet.Homotopy F0 F1
+hHX : H.h ≫ LashofRegularGermSSet.restriction ⋯ = HX.h
+hHY : H.h ≫ LashofRegularGermSSet.restriction ⋯ = HY.h
+⊢ F0 ≫ differential M Q (X ∪ Y) = (SSet.RelativeMorphism.botEquiv.symm (F0 ≫ differential M Q (X ∪ Y))).map
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/DifferentialClosedGluing.lean:107:10: error: unsolved goals
+E : Type u_1
+M : Type u_2
+Q : Type u_3
+inst✝⁷ : TopologicalSpace E
+inst✝⁶ : AddCommGroup E
+inst✝⁵ : IsTopologicalAddGroup E
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace Q
+inst✝² : TopologicalSpace.MetrizableSpace M
+inst✝¹ : ChartedSpace E M
+inst✝ : ChartedSpace E Q
+X Y : Set M
+hX : IsClosed X
+hY : IsClosed Y
+K : SSet
+F0 : K ⟶ regular M Q (X ∪ Y)
+F1 : K ⟶ regular M Q (X ∪ Y)
+HX : SSet.Homotopy (F0 ≫ LashofRegularGermSSet.restriction ⋯) (F1 ≫ LashofRegularGermSSet.restriction ⋯)
+HY : SSet.Homotopy (F0 ≫ LashofRegularGermSSet.restriction ⋯) (F1 ≫ LashofRegularGermSSet.restriction ⋯)
+hXY : HX.h ≫ LashofRegularGermSSet.restriction ⋯ = HY.h ≫ LashofRegularGermSSet.restriction ⋯
+H : SSet.Homotopy F0 F1
+hHX : H.h ≫ LashofRegularGermSSet.restriction ⋯ = HX.h
+hHY : H.h ≫ LashofRegularGermSSet.restriction ⋯ = HY.h
+⊢ F1 ≫ differential M Q (X ∪ Y) = (SSet.RelativeMorphism.botEquiv.symm (F1 ≫ differential M Q (X ∪ Y))).map
+'LashofDifferentialClosedGluing.differential_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofDifferentialClosedGluing.differential_gluedGerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofDifferentialClosedGluing.exists_compatible_union_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LashofDifferentialClosedGluing.exists_compatible_union_homotopies' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

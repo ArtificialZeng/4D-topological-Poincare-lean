@@ -1,0 +1,13 @@
+IsClosed.nhdsSet_inter_eq.{u_1} {X : Type u_1} [TopologicalSpace X] [NormalSpace X] {s t : Set X} (hs : IsClosed s)
+  (ht : IsClosed t) : 𝓝ˢ (s ∩ t) = 𝓝ˢ s ⊓ 𝓝ˢ t
+IsOpen.mem_nhdsSet.{u_2} {X : Type u_2} [TopologicalSpace X] {s t : Set X} (hU : IsOpen s) : s ∈ 𝓝ˢ t ↔ t ⊆ s
+Filter.mem_inf_iff_superset.{u} {α : Type u} {f g : Filter α} {s : Set α} : s ∈ f ⊓ g ↔ ∃ t₁ ∈ f, ∃ t₂ ∈ g, t₁ ∩ t₂ ⊆ s
+mem_nhdsSet_iff_exists.{u_2} {X : Type u_2} [TopologicalSpace X] {s t : Set X} :
+  s ∈ 𝓝ˢ t ↔ ∃ U, IsOpen U ∧ t ⊆ U ∧ U ⊆ s
+normal_exists_closure_subset.{u_1} {X : Type u_1} [TopologicalSpace X] [NormalSpace X] {s t : Set X} (hs : IsClosed s)
+  (ht : IsOpen t) (hst : s ⊆ t) : ∃ u, IsOpen u ∧ s ⊆ u ∧ closure u ⊆ t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.exists_isOpen`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.exists_isOpen_superset_and_closure_subset`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `exists_isOpen_closure_subset`
+exists_mem_nhdsSet_isClosed_subset.{u_1} {X : Type u_1} [TopologicalSpace X] [NormalSpace X] {u s : Set X}
+  (h : s ∈ 𝓝ˢ u) (hu : IsClosed u) : ∃ t ∈ 𝓝ˢ u, IsClosed t ∧ t ⊆ s

@@ -1,0 +1,17 @@
+CategoryTheory.IsPullback.of_isLimit.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  {c : PullbackCone f g} (h : IsLimit c) : IsPullback c.fst c.snd f g
+CategoryTheory.Limits.PullbackCone.IsLimit.mk.{v, u} {C : Type u} [Category.{v, u} C] {X Y Z : C} {f : X ⟶ Z}
+  {g : Y ⟶ Z} {W : C} {fst : W ⟶ X} {snd : W ⟶ Y} (eq : fst ≫ f = snd ≫ g) (lift : (s : PullbackCone f g) → s.pt ⟶ W)
+  (fac_left : ∀ (s : PullbackCone f g), lift s ≫ fst = s.fst)
+  (fac_right : ∀ (s : PullbackCone f g), lift s ≫ snd = s.snd)
+  (uniq : ∀ (s : PullbackCone f g) (m : s.pt ⟶ W), m ≫ fst = s.fst → m ≫ snd = s.snd → m = lift s) :
+  IsLimit (PullbackCone.mk fst snd eq)
+CategoryTheory.Limits.PullbackCone.mk.{v, u} {C : Type u} [Category.{v, u} C] {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z}
+  {W : C} (fst : W ⟶ X) (snd : W ⟶ Y) (eq : fst ≫ f = snd ≫ g := by cat_disch) : PullbackCone f g
+CategoryTheory.IsPullback.mk.{v₁, u₁} {C : Type u₁} [Category.{v₁, u₁} C] {P X Y Z : C} {fst : P ⟶ X} {snd : P ⟶ Y}
+  {f : X ⟶ Z} {g : Y ⟶ Z} (toCommSq : CommSq fst snd f g) (isLimit' : Nonempty (IsLimit (PullbackCone.mk fst snd ⋯))) :
+  IsPullback fst snd f g
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `isPullback_iff_isLimit`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `LashofFormalSpatialGerms.restrict_comp`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `LashofLocalGermRestriction.restrict_comp`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/closed_overlap_germ_gluing/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `LashofLocalGermRestriction.restrict_trans`
