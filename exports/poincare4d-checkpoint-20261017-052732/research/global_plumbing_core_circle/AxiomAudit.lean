@@ -1,0 +1,10 @@
+import Poincare4D.GlobalPlumbingCoreCircle
+
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.CoreImage
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.coreImageMap
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.pinchData
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.circleLoop
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.circleLoop_isClosedEmbedding
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.exists_circle_strong_retraction
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.homotopyEquivCircle
+#print axioms Poincare4D.GlobalPlumbingCoreCircle.instCompactSpaceElemSpaceCoreImage

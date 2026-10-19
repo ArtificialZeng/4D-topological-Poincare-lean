@@ -1,0 +1,20 @@
+import Poincare4D.FlatCellHeightCollar
+#print axioms Poincare4D.FlatCellHeightCollar.heightProfile
+#print axioms Poincare4D.FlatCellHeightCollar.heightProfile_le_zero_iff
+#print axioms Poincare4D.FlatCellHeightCollar.heightProfile_eq_zero_iff
+#print axioms Poincare4D.FlatCellHeightCollar.heightProfile_mem_band_iff
+#print axioms Poincare4D.FlatCellHeightCollar.heightProfile_eq_two_of_two_le
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight_apply
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight_eq_two_of_not_mem_ball
+#print axioms Poincare4D.FlatCellHeightCollar.continuous_flatCellHeight
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight_nonpos_set
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight_zero_set
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeight_band_set
+#print axioms Poincare4D.FlatCellHeightCollar.heightRadiusHomeomorph
+#print axioms Poincare4D.FlatCellHeightCollar.heightBandChart
+#print axioms Poincare4D.FlatCellHeightCollar.heightBandChart_apply
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeightCollar
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeightCollar_apply
+#print axioms Poincare4D.FlatCellHeightCollar.flatCellHeightCollar_height
+#print axioms Poincare4D.FlatCellHeightCollar.exists_flatCell_height_collar

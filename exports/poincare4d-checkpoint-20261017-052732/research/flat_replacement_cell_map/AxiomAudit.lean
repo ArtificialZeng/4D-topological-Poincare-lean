@@ -1,0 +1,8 @@
+import Poincare4D.FlatReplacementCellMap
+
+#print axioms Poincare4D.FlatReplacementCellMap.closedCellCoordinates
+#print axioms Poincare4D.FlatReplacementCellMap.closedCellCoordinates_apply
+#print axioms Poincare4D.FlatReplacementCellMap.coordinateBoundary_iff_of_image
+#print axioms Poincare4D.FlatReplacementCellMap.coordinateBoundaryPreimage
+#print axioms Poincare4D.FlatReplacementCellMap.inverseImageBoundary
+#print axioms Poincare4D.FlatReplacementCellMap.exists_localReplacement_map_of_flat_geometry

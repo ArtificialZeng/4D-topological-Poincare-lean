@@ -1,0 +1,35 @@
+import FootAwayHalfSpace
+
+#print axioms Poincare4D.UnitBallHalfSpace.E3
+#print axioms Poincare4D.UnitBallHalfSpace.Spatial
+#print axioms Poincare4D.UnitBallHalfSpace.north
+#print axioms Poincare4D.UnitBallHalfSpace.norm_north
+#print axioms Poincare4D.UnitBallHalfSpace.rotation
+#print axioms Poincare4D.UnitBallHalfSpace.rotation_center
+#print axioms Poincare4D.UnitBallHalfSpace.shear
+#print axioms Poincare4D.UnitBallHalfSpace.shear_nonneg_iff
+#print axioms Poincare4D.UnitBallHalfSpace.coordinates
+#print axioms Poincare4D.UnitBallHalfSpace.positiveSource
+#print axioms Poincare4D.UnitBallHalfSpace.isOpen_positiveSource
+#print axioms Poincare4D.UnitBallHalfSpace.chart
+#print axioms Poincare4D.UnitBallHalfSpace.chart_source
+#print axioms Poincare4D.UnitBallHalfSpace.center_mem_chart_source
+#print axioms Poincare4D.UnitBallHalfSpace.chart_center
+#print axioms Poincare4D.UnitBallHalfSpace.mem_closedBall_iff_chart_nonneg
+#print axioms Poincare4D.FootAwayHalfSpace.E3
+#print axioms Poincare4D.FootAwayHalfSpace.S3
+#print axioms Poincare4D.FootAwayHalfSpace.Spatial
+#print axioms Poincare4D.FootAwayHalfSpace.awayNeighborhood
+#print axioms Poincare4D.FootAwayHalfSpace.isOpen_awayNeighborhood
+#print axioms Poincare4D.FootAwayHalfSpace.footPoint_not_mem_tube
+#print axioms Poincare4D.FootAwayHalfSpace.footPoint_mem_awayNeighborhood
+#print axioms Poincare4D.FootAwayHalfSpace.mem_sphereBall_iff_foot
+#print axioms Poincare4D.FootAwayHalfSpace.ambientInverse
+#print axioms Poincare4D.FootAwayHalfSpace.ambientInverse_source
+#print axioms Poincare4D.FootAwayHalfSpace.ambientInverse_apply
+#print axioms Poincare4D.FootAwayHalfSpace.ambientInverse_right_inv
+#print axioms Poincare4D.FootAwayHalfSpace.chart
+#print axioms Poincare4D.FootAwayHalfSpace.chart_source
+#print axioms Poincare4D.FootAwayHalfSpace.mem_sphereBall_iff_chart_nonneg
+#print axioms Poincare4D.FootAwayHalfSpace.ambientChart_homeomorph
+#print axioms Poincare4D.FootAwayHalfSpace.exists_foot_away_halfSpace_chart

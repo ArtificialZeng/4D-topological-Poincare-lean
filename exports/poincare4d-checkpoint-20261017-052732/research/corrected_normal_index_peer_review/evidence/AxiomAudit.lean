@@ -1,0 +1,18 @@
+import CorrectedNormalIndex
+
+#print axioms Poincare4D.CorrectedNormalIndex.continuous_actualNormal
+#print axioms Poincare4D.CorrectedNormalIndex.actualNormal_eq_zero_iff
+#print axioms Poincare4D.CorrectedNormalIndex.actualZeroSet_eq_pair
+#print axioms Poincare4D.CorrectedNormalIndex.finite_actualZeroSet
+#print axioms Poincare4D.CorrectedNormalIndex.boundary_nonzero
+#print axioms Poincare4D.CorrectedNormalIndex.actualNormal_differentiableAt_zero
+#print axioms Poincare4D.CorrectedNormalIndex.det_actualNormal_zero
+#print axioms Poincare4D.CorrectedNormalIndex.det_actualNormal_zero_ne
+#print axioms Poincare4D.CorrectedNormalIndex.actualNormal_differentiableAt_zeros
+#print axioms Poincare4D.CorrectedNormalIndex.det_actualNormal_zeros_ne
+#print axioms Poincare4D.CorrectedNormalIndex.sign_det_actualNormal_zero
+#print axioms Poincare4D.CorrectedNormalIndex.actual_normal_sign_sum
+#print axioms Poincare4D.CorrectedNormalIndex.zeroSet_eq_pair
+#print axioms Poincare4D.CorrectedNormalIndex.finite_zeroSet
+#print axioms Poincare4D.CorrectedNormalIndex.normalIndex_actualNormal
+#print axioms Poincare4D.CorrectedNormalIndex.normalIndex_normalDisk

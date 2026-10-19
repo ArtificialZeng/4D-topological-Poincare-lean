@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryPeriodicGenerator
+
+#print axioms Poincare4D.BoundaryPeriodicGenerator.spaceCircle
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coordinate_localFamily
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coordinate_outsideFamily
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coordinate_spaceCircle_eq
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coordinate_spaceCircle_homotopic
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coreCircleHomotopyEquiv
+#print axioms Poincare4D.BoundaryPeriodicGenerator.coreCircleHomotopyEquiv_apply
+#print axioms Poincare4D.BoundaryPeriodicGenerator.nullhomotopic_of_coreCircle_comp

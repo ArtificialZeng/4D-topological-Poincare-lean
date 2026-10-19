@@ -1,0 +1,7 @@
+import Poincare4D.RetainedExpansion
+
+#print axioms Poincare4D.RetainedExpansion.exists_retained_expansion_of_openEmbedding
+#print axioms Poincare4D.RetainedExpansion.expandedCellChart
+#print axioms Poincare4D.RetainedExpansion.isOpenEmbedding_expandedCellChart
+#print axioms Poincare4D.RetainedExpansion.expandedCellChart_image
+#print axioms Poincare4D.RetainedExpansion.exists_retained_expansion_with_chart

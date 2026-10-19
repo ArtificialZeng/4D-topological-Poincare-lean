@@ -1,0 +1,8 @@
+import Poincare4D.DoubleCylinderRetraction
+
+#print axioms Poincare4D.DoubleCylinderRetraction.cylinderToChild
+#print axioms Poincare4D.DoubleCylinderRetraction.cylinderToChild_freeEnd
+#print axioms Poincare4D.DoubleCylinderRetraction.retraction
+#print axioms Poincare4D.DoubleCylinderRetraction.retraction_child
+#print axioms Poincare4D.DoubleCylinderRetraction.retraction_comp_child
+#print axioms Poincare4D.DoubleCylinderRetraction.isEmbedding_child

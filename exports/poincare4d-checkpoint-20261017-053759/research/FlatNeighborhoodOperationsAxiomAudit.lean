@@ -1,0 +1,6 @@
+import Poincare4D.FlatNeighborhoodOperations
+
+#print axioms Poincare4D.HasFlatCellNeighborhoods.image
+#print axioms Poincare4D.HasFlatCellNeighborhoods.preimage
+#print axioms Poincare4D.hasFlatCellNeighborhoods_image_iff
+#print axioms Poincare4D.HasFlatCellNeighborhoods.union_of_mutually_separated

@@ -1,0 +1,28 @@
+import Poincare4D.LocalPlumbingRetraction
+
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient_nonneg
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient_le_one
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient_eq_zero
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient_eq_one
+#print axioms Poincare4D.LocalPlumbingRetraction.scaled
+#print axioms Poincare4D.LocalPlumbingRetraction.norm_scaled_le
+#print axioms Poincare4D.LocalPlumbingRetraction.continuous_scaled
+#print axioms Poincare4D.LocalPlumbingRetraction.retractionAmbient
+#print axioms Poincare4D.LocalPlumbingRetraction.continuous_retractionAmbient
+#print axioms Poincare4D.LocalPlumbingRetraction.retraction_axes
+#print axioms Poincare4D.LocalPlumbingRetraction.scaled_axis
+#print axioms Poincare4D.LocalPlumbingRetraction.retraction_fixed_axes
+#print axioms Poincare4D.LocalPlumbingRetraction.retraction_mem_tube
+#print axioms Poincare4D.LocalPlumbingRetraction.convex_closedTube
+#print axioms Poincare4D.LocalPlumbingRetraction.homotopyAmbient
+#print axioms Poincare4D.LocalPlumbingRetraction.continuous_homotopyAmbient
+#print axioms Poincare4D.LocalPlumbingRetraction.homotopy_mem_cross
+#print axioms Poincare4D.LocalPlumbingRetraction.axisSet
+#print axioms Poincare4D.LocalPlumbingRetraction.ratio_ge_one
+#print axioms Poincare4D.LocalPlumbingRetraction.strongDeformationRetractAxes
+#print axioms Poincare4D.LocalPlumbingRetraction.coefficient_outer
+#print axioms Poincare4D.LocalPlumbingRetraction.retraction_outer
+#print axioms Poincare4D.LocalPlumbingRetraction.homotopy_outer
+#print axioms Poincare4D.LocalPlumbingRetraction.retraction_signedSwap
+#print axioms Poincare4D.LocalPlumbingRetraction.homotopy_signed_outer

@@ -1,0 +1,11 @@
+import Poincare4D.GlobalPlumbingFilling
+
+#print axioms Poincare4D.GlobalPlumbingFilling.sourceCell
+#print axioms Poincare4D.GlobalPlumbingFilling.boundaryParameter
+#print axioms Poincare4D.GlobalPlumbingFilling.attachingCoreParameter
+#print axioms Poincare4D.GlobalPlumbingFilling.coreDisk
+#print axioms Poincare4D.GlobalPlumbingFilling.coreDisk_boundary
+#print axioms Poincare4D.GlobalPlumbingFilling.attachedCoreFilling
+#print axioms Poincare4D.GlobalPlumbingFilling.attachedCoreFilling_boundary
+#print axioms Poincare4D.GlobalPlumbingFilling.attachedCore_nullhomotopic
+#print axioms Poincare4D.GlobalPlumbingFilling.attachment_kills_core_classes

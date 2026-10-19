@@ -1,0 +1,10 @@
+import OpenAdjunctionAtlasTransfer
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.Model
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.leftMap
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.rightMap
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.leftMap_cell
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.rightMap_cell
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.isOpenEmbedding_leftMap
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.isOpenEmbedding_rightMap
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.exists_chart_cell
+#print axioms Poincare4D.OpenAdjunctionAtlasTransfer.exists_chart

@@ -1,0 +1,6 @@
+import Poincare4D.GlobalPlumbingRetraction
+
+#print axioms Poincare4D.GlobalPlumbingRetraction.homotopyFun_continuous
+#print axioms Poincare4D.GlobalPlumbingRetraction.homotopyFun_outerMark
+#print axioms Poincare4D.GlobalPlumbingRetraction.strongDeformationRetractActualCore
+#print axioms Poincare4D.GlobalPlumbingRetraction.homotopyEquivActualCore

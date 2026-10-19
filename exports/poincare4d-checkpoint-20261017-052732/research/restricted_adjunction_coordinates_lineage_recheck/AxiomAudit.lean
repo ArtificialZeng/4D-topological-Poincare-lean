@@ -1,0 +1,16 @@
+import RestrictedAdjunctionCoordinates
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.mapRep
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.mapRep_rel
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.map
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.continuous_map
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.injective_map
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.lift_representative
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.preimage_image
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.isOpenMap_map
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.isOpenEmbedding_map
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.traceC_of_range_lift
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.traceP_of_range_lift
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.isOpenEmbedding_map_of_range_lifts
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.rangeHomeomorph
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.map_child
+#print axioms Poincare4D.RestrictedAdjunctionCoordinates.map_parent

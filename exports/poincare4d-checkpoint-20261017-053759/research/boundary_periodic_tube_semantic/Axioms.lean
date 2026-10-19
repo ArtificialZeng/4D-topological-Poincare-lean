@@ -1,0 +1,9 @@
+import Poincare4D.BoundaryPeriodicTube
+#print axioms Poincare4D.BoundaryPeriodicTube.core_mem_inverseLocus
+#print axioms Poincare4D.BoundaryPeriodicTube.exists_closedDisk_tube
+#print axioms Poincare4D.BoundaryPeriodicTube.radius_pos
+#print axioms Poincare4D.BoundaryPeriodicTube.isClosedEmbedding_tube
+#print axioms Poincare4D.BoundaryPeriodicTube.tube_center
+#print axioms Poincare4D.BoundaryPeriodicTube.isOpenEmbedding_interiorTube
+#print axioms Poincare4D.BoundaryPeriodicTube.core_mem_range_interiorTube
+#print axioms Poincare4D.BoundaryPeriodicTube.central_inclusion_eq_generator

@@ -1,0 +1,12 @@
+import DifferentialGeometry.Topology.Homotopy.ClosedCell
+import DifferentialGeometry.Bundle.TangentSpace
+import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallHomology
+
+#print axioms DifferentialGeometry.Topology.Homotopy.radialStep
+#print axioms DifferentialGeometry.Topology.Homotopy.continuous_radialStep
+#print axioms DifferentialGeometry.Topology.Homotopy.closedCellRetract
+#print axioms DifferentialGeometry.tangentBilinearFormToModel
+#print axioms DifferentialGeometry.tangentBilinearFormToModel_apply
+#print axioms DifferentialGeometry.Topology.integralSingularSmallInclusion_quasiIsoAt_zero
+#print axioms DifferentialGeometry.Topology.integralSingularSmallInclusion_quasiIso
+#print axioms DifferentialGeometry.Topology.integralSingularSmallHomologyIso

@@ -1,0 +1,11 @@
+import Poincare4D.ActualAttachmentHomotopyType
+
+#print axioms Poincare4D.ActualAttachmentHomotopyType.collarRescalingEquiv
+#print axioms Poincare4D.ActualAttachmentHomotopyType.throughCylinder
+#print axioms Poincare4D.ActualAttachmentHomotopyType.throughCylinder_apply
+#print axioms Poincare4D.ActualAttachmentHomotopyType.candidate
+#print axioms Poincare4D.ActualAttachmentHomotopyType.candidate_homotopic_child
+#print axioms Poincare4D.ActualAttachmentHomotopyType.childEquiv
+#print axioms Poincare4D.ActualAttachmentHomotopyType.childEquiv_apply
+#print axioms Poincare4D.ActualAttachmentHomotopyType.coreCircleEquiv
+#print axioms Poincare4D.ActualAttachmentHomotopyType.coreCircleEquiv_apply

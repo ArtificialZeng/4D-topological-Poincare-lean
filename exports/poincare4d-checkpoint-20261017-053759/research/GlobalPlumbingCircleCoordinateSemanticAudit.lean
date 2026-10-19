@@ -1,0 +1,6 @@
+import Poincare4D.GlobalPlumbingCircleCoordinate
+#print axioms Poincare4D.GlobalPlumbingCircleCoordinate.parameter_hole
+#print axioms Poincare4D.GlobalPlumbingCircleCoordinate.coordinate_local
+#print axioms Poincare4D.GlobalPlumbingCircleCoordinate.coordinate_outside
+#print axioms Poincare4D.GlobalPlumbingCircleCoordinate.coordinate_markedCircle_homotopic
+#print axioms Poincare4D.GlobalPlumbingCircleCoordinate.homotopyEquivCircle

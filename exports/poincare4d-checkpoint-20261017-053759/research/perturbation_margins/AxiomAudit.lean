@@ -1,0 +1,5 @@
+import Poincare4D.PerturbationMargins
+
+#print axioms Poincare4D.PerturbationMargins.exists_inverse_margin
+#print axioms Poincare4D.PerturbationMargins.exists_uniform_inverse_margin
+#print axioms Poincare4D.PerturbationMargins.exists_close_mutual_separation_preserving_compact

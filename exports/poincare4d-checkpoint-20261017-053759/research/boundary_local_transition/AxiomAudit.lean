@@ -1,0 +1,34 @@
+import Poincare4D.BoundaryLocalTransition
+
+#print axioms Poincare4D.BoundaryLocalTransition.phaseTwist
+#print axioms Poincare4D.BoundaryLocalTransition.phaseTwist_coe
+#print axioms Poincare4D.BoundaryLocalTransition.phaseTwist_involutive
+#print axioms Poincare4D.BoundaryLocalTransition.lowSource
+#print axioms Poincare4D.BoundaryLocalTransition.LowSource
+#print axioms Poincare4D.BoundaryLocalTransition.isOpen_lowSource
+#print axioms Poincare4D.BoundaryLocalTransition.basePoint
+#print axioms Poincare4D.BoundaryLocalTransition.continuous_basePoint
+#print axioms Poincare4D.BoundaryLocalTransition.basePoint_norm_gt
+#print axioms Poincare4D.BoundaryLocalTransition.basePoint_norm_pos
+#print axioms Poincare4D.BoundaryLocalTransition.basePhase
+#print axioms Poincare4D.BoundaryLocalTransition.continuous_basePhase
+#print axioms Poincare4D.BoundaryLocalTransition.normalPhase
+#print axioms Poincare4D.BoundaryLocalTransition.continuous_normalPhase
+#print axioms Poincare4D.BoundaryLocalTransition.sigma
+#print axioms Poincare4D.BoundaryLocalTransition.sigma_mem
+#print axioms Poincare4D.BoundaryLocalTransition.transition
+#print axioms Poincare4D.BoundaryLocalTransition.continuous_transition
+#print axioms Poincare4D.BoundaryLocalTransition.transition_radii
+#print axioms Poincare4D.BoundaryLocalTransition.basePhase_reconstruct
+#print axioms Poincare4D.BoundaryLocalTransition.transition_physical
+#print axioms Poincare4D.BoundaryLocalTransition.boundaryChart_transition
+#print axioms Poincare4D.BoundaryLocalTransition.isOpenEmbedding_transition
+#print axioms Poincare4D.BoundaryLocalTransition.range_transition
+#print axioms Poincare4D.BoundaryLocalTransition.transitionHomeomorph
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalBase
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalNormal
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalBase_transition
+#print axioms Poincare4D.BoundaryLocalTransition.canonicalNormal_transition
+#print axioms Poincare4D.BoundaryLocalTransition.inverseCoordinates
+#print axioms Poincare4D.BoundaryLocalTransition.inverseCoordinates_transition
+#print axioms Poincare4D.BoundaryLocalTransition.transitionHomeomorph_symm_coordinates

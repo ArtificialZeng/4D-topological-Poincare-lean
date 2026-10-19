@@ -1,0 +1,4 @@
+import InfiniteLinearFinalTopology
+
+#print axioms Poincare4D.InfiniteActualTower.isOpen_iff_wholeInclusion
+#print axioms Poincare4D.InfiniteActualTower.continuous_iff_wholeInclusion

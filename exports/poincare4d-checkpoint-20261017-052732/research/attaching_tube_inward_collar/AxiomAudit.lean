@@ -1,0 +1,18 @@
+import Poincare4D.AttachingTubeInwardCollar
+
+#print axioms Poincare4D.AttachingTubeInwardCollar.sideMark
+#print axioms Poincare4D.AttachingTubeInwardCollar.continuous_sideMark
+#print axioms Poincare4D.AttachingTubeInwardCollar.isClosedEmbedding_sideMark
+#print axioms Poincare4D.AttachingTubeInwardCollar.Source
+#print axioms Poincare4D.AttachingTubeInwardCollar.collar
+#print axioms Poincare4D.AttachingTubeInwardCollar.isEmbedding_collar
+#print axioms Poincare4D.AttachingTubeInwardCollar.collar_zero
+#print axioms Poincare4D.AttachingTubeInwardCollar.range_mark_subset_open_collar
+#print axioms Poincare4D.AttachingTubeInwardCollar.mem_interior_of_height_lt_one
+#print axioms Poincare4D.AttachingTubeInwardCollar.collar_mem_interior
+#print axioms Poincare4D.AttachingTubeInwardCollar.HalfTime
+#print axioms Poincare4D.AttachingTubeInwardCollar.halfTime
+#print axioms Poincare4D.AttachingTubeInwardCollar.continuous_halfTime
+#print axioms Poincare4D.AttachingTubeInwardCollar.compactCollar
+#print axioms Poincare4D.AttachingTubeInwardCollar.isClosedEmbedding_compactCollar
+#print axioms Poincare4D.AttachingTubeInwardCollar.compactCollar_zero

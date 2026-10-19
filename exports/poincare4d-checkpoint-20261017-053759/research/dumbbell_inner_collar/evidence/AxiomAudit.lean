@@ -1,0 +1,28 @@
+import DumbbellInnerCollar
+
+#print axioms Poincare4D.DumbbellInnerCollar.E3
+#print axioms Poincare4D.DumbbellInnerCollar.S3
+#print axioms Poincare4D.DumbbellInnerCollar.Boundary
+#print axioms Poincare4D.DumbbellInnerCollar.Time
+#print axioms Poincare4D.DumbbellInnerCollar.timeRadius
+#print axioms Poincare4D.DumbbellInnerCollar.annulusParameters
+#print axioms Poincare4D.DumbbellInnerCollar.annulusParameters_value
+#print axioms Poincare4D.DumbbellInnerCollar.ballParameters
+#print axioms Poincare4D.DumbbellInnerCollar.continuous_ballParameters
+#print axioms Poincare4D.DumbbellInnerCollar.injective_ballParameters
+#print axioms Poincare4D.DumbbellInnerCollar.norm_ballParameters
+#print axioms Poincare4D.DumbbellInnerCollar.tube
+#print axioms Poincare4D.DumbbellInnerCollar.isClosedEmbedding_tube
+#print axioms Poincare4D.DumbbellInnerCollar.tube_zero
+#print axioms Poincare4D.DumbbellInnerCollar.tube_mem_ball
+#print axioms Poincare4D.DumbbellInnerCollar.tube_mem_boundary_iff
+#print axioms Poincare4D.DumbbellInnerCollar.tube_mem_interior_iff
+#print axioms Poincare4D.DumbbellInnerCollar.initialTimes
+#print axioms Poincare4D.DumbbellInnerCollar.image_ballParameters_initialTimes
+#print axioms Poincare4D.DumbbellInnerCollar.ballHomeomorph
+#print axioms Poincare4D.DumbbellInnerCollar.tubeInBall
+#print axioms Poincare4D.DumbbellInnerCollar.tubeInBall_value
+#print axioms Poincare4D.DumbbellInnerCollar.isOpen_initialStrip
+#print axioms Poincare4D.DumbbellInnerCollar.boundaryInBall
+#print axioms Poincare4D.DumbbellInnerCollar.boundaryInBall_value
+#print axioms Poincare4D.DumbbellInnerCollar.boundary_mem_initialStrip

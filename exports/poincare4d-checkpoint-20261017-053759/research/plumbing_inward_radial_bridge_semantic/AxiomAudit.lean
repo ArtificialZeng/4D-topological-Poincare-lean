@@ -1,0 +1,10 @@
+import Poincare4D.PlumbingInwardRadialBridge
+
+#print axioms Poincare4D.PlumbingInwardRadialBridge.normalizeLocal_height
+#print axioms Poincare4D.PlumbingInwardRadialBridge.local_homotopy_recover
+#print axioms Poincare4D.PlumbingInwardRadialBridge.normalizeLocal_homotopy
+#print axioms Poincare4D.PlumbingInwardRadialBridge.continuous_normalizeOutside
+#print axioms Poincare4D.PlumbingInwardRadialBridge.outside_homotopy_recover
+#print axioms Poincare4D.PlumbingInwardRadialBridge.normalizeOutside_homotopy
+#print axioms Poincare4D.PlumbingInwardRadialBridge.normalizeLocal_port
+#print axioms Poincare4D.PlumbingInwardRadialBridge.normalize_port_coherence

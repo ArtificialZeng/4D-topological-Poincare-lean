@@ -1,0 +1,30 @@
+import InfiniteTowerBoundary
+import InfiniteTowerInterior
+
+#print axioms Poincare4D.InfiniteActualTower.Boundary.Model
+#print axioms Poincare4D.InfiniteActualTower.Boundary.openBoundary
+#print axioms Poincare4D.InfiniteActualTower.Boundary.physicalBoundaryLimit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.step_mem_openBoundary_iff
+#print axioms Poincare4D.InfiniteActualTower.Boundary.map_mem_openBoundary_iff
+#print axioms Poincare4D.InfiniteActualTower.Boundary.incl_mem_physicalBoundaryLimit_iff
+#print axioms Poincare4D.InfiniteActualTower.Boundary.preimage_incl_physicalBoundaryLimit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.isClosed_openBoundary
+#print axioms Poincare4D.InfiniteActualTower.Boundary.isClosed_physicalBoundaryLimit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.exists_compatible_chart_limit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.boundaryChart_limit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.boundaryChart_limit_mem_source
+#print axioms Poincare4D.InfiniteActualTower.Boundary.boundaryChart_limit_compatible
+#print axioms Poincare4D.InfiniteActualTower.Boundary.boundaryChartedSpace_limit
+#print axioms Poincare4D.InfiniteActualTower.Boundary.isBoundaryPoint_iff
+#print axioms Poincare4D.InfiniteActualTower.Boundary.manifoldBoundary_eq
+#print axioms Poincare4D.InfiniteActualTower.Boundary.isManifold_zero
+#print axioms Poincare4D.InfiniteActualTower.Interior.Space
+#print axioms Poincare4D.InfiniteActualTower.Interior.E4
+#print axioms Poincare4D.InfiniteActualTower.Interior.isOpen_interior
+#print axioms Poincare4D.InfiniteActualTower.Interior.isOpenEmbedding_inclusion
+#print axioms Poincare4D.InfiniteActualTower.Interior.exists_chart
+#print axioms Poincare4D.InfiniteActualTower.Interior.chosenChart
+#print axioms Poincare4D.InfiniteActualTower.Interior.chosenChart_mem_source
+#print axioms Poincare4D.InfiniteActualTower.Interior.chartedSpace
+#print axioms Poincare4D.InfiniteActualTower.Interior.isManifold_zero
+#print axioms Poincare4D.InfiniteActualTower.Interior.secondCountableSpace

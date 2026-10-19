@@ -1,0 +1,10 @@
+import NumerableChartBallCover
+
+#print axioms Poincare4D.PunctureNumerableCover.chartBall
+#print axioms Poincare4D.PunctureNumerableCover.chartBall_properties
+#print axioms Poincare4D.PunctureNumerableCover.nhds_basis_chartBall
+#print axioms Poincare4D.PunctureNumerableCover.exists_countable_locallyFinite_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_puncture_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_subordinate_partition
+#print axioms Poincare4D.PunctureNumerableCover.exists_numerable_chartBall_cover
+#print axioms Poincare4D.PunctureNumerableCover.exists_puncture_numerable_chartBall_cover

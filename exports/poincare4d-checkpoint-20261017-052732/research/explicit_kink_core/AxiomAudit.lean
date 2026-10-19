@@ -1,0 +1,19 @@
+import Poincare4D.ExplicitKinkCore
+#print axioms Poincare4D.ExplicitKinkCore.polynomial
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_zero_coord
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_one_coord
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_two_coord
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_three_coord
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_contDiff
+#print axioms Poincare4D.ExplicitKinkCore.north
+#print axioms Poincare4D.ExplicitKinkCore.south
+#print axioms Poincare4D.ExplicitKinkCore.equator
+#print axioms Poincare4D.ExplicitKinkCore.north_ne_south
+#print axioms Poincare4D.ExplicitKinkCore.core
+#print axioms Poincare4D.ExplicitKinkCore.core_continuous
+#print axioms Poincare4D.ExplicitKinkCore.core_north
+#print axioms Poincare4D.ExplicitKinkCore.core_south
+#print axioms Poincare4D.ExplicitKinkCore.eq_pole_of_first_coordinates_zero
+#print axioms Poincare4D.ExplicitKinkCore.core_eq_iff
+#print axioms Poincare4D.ExplicitKinkCore.exists_source_disk
+#print axioms Poincare4D.ExplicitKinkCore.exists_disk_with_one_double_point

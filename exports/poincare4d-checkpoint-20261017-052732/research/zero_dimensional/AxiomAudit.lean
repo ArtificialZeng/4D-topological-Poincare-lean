@@ -1,0 +1,3 @@
+import Poincare4D.CellNeighborhoodBasis
+#print axioms Poincare4D.totallySeparatedSpace_of_hasClopenCellBasis
+#print axioms Poincare4D.exists_finite_small_disjoint_open_cover

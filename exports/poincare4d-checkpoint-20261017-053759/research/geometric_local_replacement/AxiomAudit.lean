@@ -1,0 +1,3 @@
+import Poincare4D.GeometricLocalReplacement
+
+#print axioms Poincare4D.exists_localReplacement_of_flat_geometry

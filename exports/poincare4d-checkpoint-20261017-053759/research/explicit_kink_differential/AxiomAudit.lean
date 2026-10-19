@@ -1,0 +1,12 @@
+import Poincare4D.ExplicitKinkDifferential
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_fderiv_apply
+#print axioms Poincare4D.ExplicitKinkCore.polynomial_tangent_kernel_eq_zero
+#print axioms Poincare4D.ExplicitKinkCore.core_contMDiff
+#print axioms Poincare4D.ExplicitKinkCore.inclusionDerivative
+#print axioms Poincare4D.ExplicitKinkCore.coreDerivative
+#print axioms Poincare4D.ExplicitKinkCore.coreDerivative_apply
+#print axioms Poincare4D.ExplicitKinkCore.coreDerivative_injective
+#print axioms Poincare4D.ExplicitKinkCore.core_isImmersionAt
+#print axioms Poincare4D.ExplicitKinkCore.exists_north_tangent_lift
+#print axioms Poincare4D.ExplicitKinkCore.exists_south_tangent_lift
+#print axioms Poincare4D.ExplicitKinkCore.core_double_point_transverse

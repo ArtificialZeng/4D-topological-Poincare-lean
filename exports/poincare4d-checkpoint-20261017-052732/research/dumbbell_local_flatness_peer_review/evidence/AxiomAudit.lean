@@ -1,0 +1,6 @@
+import DumbbellLocalFlatness
+
+#print axioms Poincare4D.DumbbellLocalFlatness.S3
+#print axioms Poincare4D.DumbbellLocalFlatness.Spatial
+#print axioms Poincare4D.DumbbellLocalFlatness.exists_frontier_halfSpace_chart
+#print axioms Poincare4D.DumbbellLocalFlatness.exists_marked_boundary_chart

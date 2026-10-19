@@ -1,0 +1,9 @@
+import Poincare4D.MappingCylinderHomotopy
+#print axioms Poincare4D.MappingCylinderHomotopy.continuous_contraction
+#print axioms Poincare4D.MappingCylinderHomotopy.contraction_original
+#print axioms Poincare4D.MappingCylinderHomotopy.contractionHomotopy
+#print axioms Poincare4D.MappingCylinderHomotopy.originalEquiv
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndEquiv
+#print axioms Poincare4D.MappingCylinderHomotopy.freeRetraction_comp_freeEnd
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEnd_comp_freeRetraction_homotopic
+#print axioms Poincare4D.MappingCylinderHomotopy.freeEndRetractionEquiv

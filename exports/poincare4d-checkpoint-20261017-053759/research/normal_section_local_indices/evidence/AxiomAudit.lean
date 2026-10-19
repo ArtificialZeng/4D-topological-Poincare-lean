@@ -1,0 +1,33 @@
+import NormalGraphCoreFrame
+
+#print axioms Poincare4D.NormalSectionLocalIndices.complexMul
+#print axioms Poincare4D.NormalSectionLocalIndices.complexMul_apply
+#print axioms Poincare4D.NormalSectionLocalIndices.det_complexMul
+#print axioms Poincare4D.NormalSectionLocalIndices.polynomial
+#print axioms Poincare4D.NormalSectionLocalIndices.zeroPoint
+#print axioms Poincare4D.NormalSectionLocalIndices.normalGraph
+#print axioms Poincare4D.NormalSectionLocalIndices.normalDerivative
+#print axioms Poincare4D.NormalSectionLocalIndices.hasFDerivAt_polynomial
+#print axioms Poincare4D.NormalSectionLocalIndices.hasFDerivAt_normalGraph
+#print axioms Poincare4D.NormalSectionLocalIndices.fderiv_normalGraph
+#print axioms Poincare4D.NormalSectionLocalIndices.norm_polynomial_derivative_zero
+#print axioms Poincare4D.NormalSectionLocalIndices.det_normalDerivative_zero
+#print axioms Poincare4D.NormalSectionLocalIndices.polynomial_zeroPoint
+#print axioms Poincare4D.NormalSectionLocalIndices.normalGraph_zeroPoint
+#print axioms Poincare4D.NormalSectionLocalIndices.upperFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.det_upperFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.graphFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.graphFrame_factorization
+#print axioms Poincare4D.NormalSectionLocalIndices.det_graphFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.graphMap
+#print axioms Poincare4D.NormalSectionLocalIndices.hasFDerivAt_graphMap
+#print axioms Poincare4D.NormalSectionLocalIndices.fderiv_graphMap
+#print axioms Poincare4D.NormalSectionLocalIndices.graphCoreFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.graphCoreFrame_eq
+#print axioms Poincare4D.NormalSectionLocalIndices.det_graphCoreFrame_zero
+#print axioms Poincare4D.NormalSectionLocalIndices.determinant_magnitude_positive
+#print axioms Poincare4D.NormalSectionLocalIndices.det_graphCoreFrame_zero_ne
+#print axioms Poincare4D.NormalSectionLocalIndices.bijective_graphCoreFrame_zero
+#print axioms Poincare4D.NormalSectionLocalIndices.graphMap_zeroPoint
+#print axioms Poincare4D.NormalSectionLocalIndices.det_intersectionFrame
+#print axioms Poincare4D.NormalSectionLocalIndices.bijective_intersectionFrame

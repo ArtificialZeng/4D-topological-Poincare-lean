@@ -1,0 +1,27 @@
+import ExplicitPeriodicTube
+
+#print axioms Poincare4D.ExplicitPeriodicTube.re_mem_width
+#print axioms Poincare4D.ExplicitPeriodicTube.transverseCoordinates
+#print axioms Poincare4D.ExplicitPeriodicTube.transverseCoordinates_re
+#print axioms Poincare4D.ExplicitPeriodicTube.transverseCoordinates_im
+#print axioms Poincare4D.ExplicitPeriodicTube.continuous_transverseCoordinates
+#print axioms Poincare4D.ExplicitPeriodicTube.planeCoordinates_transverseCoordinates
+#print axioms Poincare4D.ExplicitPeriodicTube.injective_transverseCoordinates
+#print axioms Poincare4D.ExplicitPeriodicTube.diskMap
+#print axioms Poincare4D.ExplicitPeriodicTube.diskMap_apply
+#print axioms Poincare4D.ExplicitPeriodicTube.diskInteriorMap
+#print axioms Poincare4D.ExplicitPeriodicTube.exists_radius
+#print axioms Poincare4D.ExplicitPeriodicTube.radius
+#print axioms Poincare4D.ExplicitPeriodicTube.radius_pos
+#print axioms Poincare4D.ExplicitPeriodicTube.radius_lt_width
+#print axioms Poincare4D.ExplicitPeriodicTube.SolidTorus
+#print axioms Poincare4D.ExplicitPeriodicTube.tube
+#print axioms Poincare4D.ExplicitPeriodicTube.tube_apply
+#print axioms Poincare4D.ExplicitPeriodicTube.isClosedEmbedding_tube
+#print axioms Poincare4D.ExplicitPeriodicTube.center
+#print axioms Poincare4D.ExplicitPeriodicTube.tube_center
+#print axioms Poincare4D.ExplicitPeriodicTube.interiorTube
+#print axioms Poincare4D.ExplicitPeriodicTube.isOpenEmbedding_interiorTube
+#print axioms Poincare4D.ExplicitPeriodicTube.pushOff
+#print axioms Poincare4D.ExplicitPeriodicTube.pushOff_apply
+#print axioms Poincare4D.ExplicitPeriodicTube.pushOff_disjoint_core

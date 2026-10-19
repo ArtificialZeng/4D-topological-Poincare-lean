@@ -1,0 +1,11 @@
+import BoundaryWindingCount
+
+#print axioms Poincare4D.BoundaryWindingCount.boundaryMap
+#print axioms Poincare4D.BoundaryWindingCount.boundaryMap_apply
+#print axioms Poincare4D.BoundaryWindingCount.boundaryMap_canonical
+#print axioms Poincare4D.BoundaryWindingCount.actual_push_boundary
+#print axioms Poincare4D.BoundaryWindingCount.loopOfMap_corrected
+#print axioms Poincare4D.BoundaryWindingCount.corrected_boundary_actualNormal
+#print axioms Poincare4D.BoundaryWindingCount.peripheralParallel_homotopic_corrected
+#print axioms Poincare4D.BoundaryWindingCount.signedCount_eq_of_boundary_winding_eq
+#print axioms Poincare4D.BoundaryWindingCount.signedCount_eq_zero_of_boundary_winding

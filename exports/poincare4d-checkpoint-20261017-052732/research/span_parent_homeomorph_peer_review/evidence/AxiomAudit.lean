@@ -1,0 +1,9 @@
+import SpanParentHomeomorph
+
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_cell
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_lower
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_symm_cell
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_symm_lower
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_child
+#print axioms Poincare4D.SpanParentHomeomorph.homeomorph_symm_child

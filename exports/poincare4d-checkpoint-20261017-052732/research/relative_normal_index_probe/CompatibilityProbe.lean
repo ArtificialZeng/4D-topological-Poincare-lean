@@ -1,0 +1,12 @@
+import DifferentialGeometry.Topology.LocalDegree.FiniteHomotopy
+import DifferentialGeometry.Topology.LocalDegree.Determinant
+import Poincare4D.CorrectedCrossingGerms
+
+-- Same-environment import compatibility only; no new theorem is asserted.
+#check Complex.orthonormalBasisOneI.repr
+#check Poincare4D.CorrectedPushOffGerms.actualNormal
+#check Poincare4D.CorrectedPushOffGerms.hasFDerivAt_actualNormal_zero
+#check Poincare4D.CorrectedPushOffGerms.det_outsideFrame
+#check Poincare4D.CorrectedPushOffGerms.det_crossingFrame
+#check DifferentialGeometry.LocalDegree.finsum_localDegrees_eq_of_eqOn_sphere
+#check DifferentialGeometry.LocalDegree.euclideanLocalDegree_eq_sign_det_fderiv

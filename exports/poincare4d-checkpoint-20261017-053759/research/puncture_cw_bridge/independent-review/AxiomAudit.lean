@@ -1,0 +1,11 @@
+import PunctureLocalPrerequisites
+#print axioms Poincare4D.PunctureCWBridge.exists_precompact_contractible_chart_neighborhood
+#print axioms Poincare4D.PunctureCWBridge.stronglyLocallyContractible_of_euclidean_atlas
+#print axioms Poincare4D.PunctureCWBridge.metrizableSpace_of_homotopyEquiv_sphere4
+#print axioms Poincare4D.PunctureCWBridge.secondCountable_puncture
+#print axioms Poincare4D.PunctureCWBridge.metrizable_puncture
+#print axioms Poincare4D.PunctureCWBridge.separable_puncture
+#print axioms Poincare4D.PunctureCWBridge.punctureChartedSpace
+#print axioms Poincare4D.PunctureCWBridge.locallyCompact_puncture
+#print axioms Poincare4D.PunctureCWBridge.stronglyLocallyContractible_puncture
+#print axioms Poincare4D.PunctureCWBridge.exists_puncture_contractible_open_neighborhood

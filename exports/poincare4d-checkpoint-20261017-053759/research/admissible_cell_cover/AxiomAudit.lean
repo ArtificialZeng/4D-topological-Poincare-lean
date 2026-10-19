@@ -1,0 +1,3 @@
+import Poincare4D.AdmissibleCellCover
+#print axioms Poincare4D.AdmissibleDiagram.exists_shrinking_cell_cover
+#print axioms Poincare4D.AdmissibleDiagram.large_leftPart_cell_trace

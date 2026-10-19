@@ -1,0 +1,30 @@
+import FiniteKinkHomotopyType
+
+#print axioms Poincare4D.FiniteKinkRetraction.outsideZero
+#print axioms Poincare4D.FiniteKinkRetraction.localAxes
+#print axioms Poincare4D.FiniteKinkRetraction.coreSet
+#print axioms Poincare4D.FiniteKinkRetraction.traceContraction
+#print axioms Poincare4D.FiniteKinkRetraction.outsideHomotopy
+#print axioms Poincare4D.FiniteKinkRetraction.continuous_outsideHomotopy
+#print axioms Poincare4D.FiniteKinkRetraction.outsideHomotopy_port
+#print axioms Poincare4D.FiniteKinkRetraction.localsHomotopy
+#print axioms Poincare4D.FiniteKinkRetraction.continuous_localsHomotopy
+#print axioms Poincare4D.FiniteKinkRetraction.localsHomotopy_port
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun
+#print axioms Poincare4D.FiniteKinkRetraction.continuous_homotopyFun
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_local
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_outside
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_outerMark
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_zero
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_one_mem_core
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_fixed
+#print axioms Poincare4D.FiniteKinkRetraction.strongDeformationRetractCore
+#print axioms Poincare4D.FiniteKinkRetraction.sourceHolePoint
+#print axioms Poincare4D.FiniteKinkRetraction.sourceHolePoint_mem_hole
+#print axioms Poincare4D.FiniteKinkRetraction.holeCoordinate_sourceHolePoint
+#print axioms Poincare4D.FiniteKinkRetraction.range_coreDisk
+#print axioms Poincare4D.FiniteKinkRetraction.strongDeformationRetractActualCore
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyFun_actualCore
+#print axioms Poincare4D.FiniteKinkRetraction.homotopyEquivActualCore
+#print axioms Poincare4D.FiniteKinkHomotopyType.homotopyEquivPinchedInterval
+#print axioms Poincare4D.FiniteKinkHomotopyType.inverse_quotient_mk

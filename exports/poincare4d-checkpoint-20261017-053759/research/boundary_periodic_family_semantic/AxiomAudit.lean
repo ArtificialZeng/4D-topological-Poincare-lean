@@ -1,0 +1,10 @@
+import Poincare4D.BoundaryPeriodicFamily
+
+#print axioms Poincare4D.BoundaryPeriodicFamily.width_pos
+#print axioms Poincare4D.BoundaryPeriodicFamily.continuous_outsidePoint
+#print axioms Poincare4D.BoundaryPeriodicFamily.outsidePoint_mem_boundary
+#print axioms Poincare4D.BoundaryPeriodicFamily.faces_zero
+#print axioms Poincare4D.BoundaryPeriodicFamily.faces_one
+#print axioms Poincare4D.BoundaryPeriodicFamily.periodicFamily
+#print axioms Poincare4D.BoundaryPeriodicFamily.periodicFamily_interval
+#print axioms Poincare4D.BoundaryPeriodicFamily.coreCircle

@@ -1,0 +1,14 @@
+import VariablePlumbingPushOff
+
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_apply
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_eq_core_of_zero
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_on_outerPiece
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_on_holePiece
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_outerCircle
+#print axioms Poincare4D.VariablePlumbingPushOff.sectionPush_eq_core_iff
+#print axioms Poincare4D.VariablePlumbingPushOff.intersection_eq_zeros_union_pair
+#print axioms Poincare4D.VariablePlumbingPushOff.zero_ne_center
+#print axioms Poincare4D.VariablePlumbingPushOff.core_injOn_zeros
+#print axioms Poincare4D.VariablePlumbingPushOff.core_zero_ne_crossing
+#print axioms Poincare4D.VariablePlumbingPushOff.disjoint_zero_image_crossings

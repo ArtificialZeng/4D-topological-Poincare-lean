@@ -1,0 +1,13 @@
+import CompactPlumbingManifold
+
+#print axioms Poincare4D.CompactPlumbingManifold.Model
+#print axioms Poincare4D.CompactPlumbingManifold.interior_covered
+#print axioms Poincare4D.CompactPlumbingManifold.side_covered
+#print axioms Poincare4D.CompactPlumbingManifold.corner_covered
+#print axioms Poincare4D.CompactPlumbingManifold.retained_boundary_covered
+#print axioms Poincare4D.CompactPlumbingManifold.exists_chart
+#print axioms Poincare4D.CompactPlumbingManifold.chosenChart
+#print axioms Poincare4D.CompactPlumbingManifold.chosenChart_mem_source
+#print axioms Poincare4D.CompactPlumbingManifold.chartedSpace
+#print axioms Poincare4D.CompactPlumbingManifold.secondCountableSpace
+#print axioms Poincare4D.CompactPlumbingManifold.isManifold_zero

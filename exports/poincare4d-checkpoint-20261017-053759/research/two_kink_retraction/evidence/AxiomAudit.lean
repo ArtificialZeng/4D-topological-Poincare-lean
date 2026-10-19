@@ -1,0 +1,28 @@
+import TwoKinkRetraction
+
+#print axioms Poincare4D.TwoKinkRetraction.outsideZero
+#print axioms Poincare4D.TwoKinkRetraction.localAxes
+#print axioms Poincare4D.TwoKinkRetraction.coreSet
+#print axioms Poincare4D.TwoKinkRetraction.sourceHolePoint
+#print axioms Poincare4D.TwoKinkRetraction.sourceHolePoint_mem_hole
+#print axioms Poincare4D.TwoKinkRetraction.holeCoordinate_sourceHolePoint
+#print axioms Poincare4D.TwoKinkRetraction.range_coreDisk
+#print axioms Poincare4D.TwoKinkRetraction.traceContraction
+#print axioms Poincare4D.TwoKinkRetraction.outsideHomotopy
+#print axioms Poincare4D.TwoKinkRetraction.continuous_outsideHomotopy
+#print axioms Poincare4D.TwoKinkRetraction.outsideHomotopy_port
+#print axioms Poincare4D.TwoKinkRetraction.localsHomotopy
+#print axioms Poincare4D.TwoKinkRetraction.continuous_localsHomotopy
+#print axioms Poincare4D.TwoKinkRetraction.localsHomotopy_port
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun
+#print axioms Poincare4D.TwoKinkRetraction.continuous_homotopyFun
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_local
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_outside
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_outerMark
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_zero
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_one_mem_core
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_fixed
+#print axioms Poincare4D.TwoKinkRetraction.strongDeformationRetractCore
+#print axioms Poincare4D.TwoKinkRetraction.strongDeformationRetractActualCore
+#print axioms Poincare4D.TwoKinkRetraction.homotopyFun_actualCore
+#print axioms Poincare4D.TwoKinkRetraction.homotopyEquivActualCore

@@ -1,0 +1,25 @@
+import CutSeamEdgeChart
+
+#print axioms Poincare4D.OpenCoordinateComparison.comparison
+#print axioms Poincare4D.OpenCoordinateComparison.comparison_source
+#print axioms Poincare4D.OpenCoordinateComparison.comparison_apply
+#print axioms Poincare4D.OpenCoordinateComparison.comparison_mem_source
+#print axioms Poincare4D.CutSeamEdgeChart.cornerComparison
+#print axioms Poincare4D.CutSeamEdgeChart.cornerComparison_source
+#print axioms Poincare4D.CutSeamEdgeChart.cornerComparison_apply
+#print axioms Poincare4D.CutSeamEdgeChart.parameterMap_mem_cornerComparison_source
+#print axioms Poincare4D.CutSeamEdgeChart.cornerComparison_center
+#print axioms Poincare4D.CutSeamEdgeChart.cornerComparison_nonneg_iff
+#print axioms Poincare4D.CutSeamEdgeChart.Localized
+#print axioms Poincare4D.CutSeamEdgeChart.localizedCenter
+#print axioms Poincare4D.CutSeamEdgeChart.localizedCoordinates
+#print axioms Poincare4D.CutSeamEdgeChart.isOpenEmbedding_localizedCoordinates
+#print axioms Poincare4D.CutSeamEdgeChart.originalComparison
+#print axioms Poincare4D.CutSeamEdgeChart.originalComparison_source
+#print axioms Poincare4D.CutSeamEdgeChart.originalComparison_apply
+#print axioms Poincare4D.CutSeamEdgeChart.localMap_center
+#print axioms Poincare4D.CutSeamEdgeChart.edgeChart
+#print axioms Poincare4D.CutSeamEdgeChart.endpoint_mem_edgeChart_source
+#print axioms Poincare4D.CutSeamEdgeChart.edgeChart_endpoint
+#print axioms Poincare4D.CutSeamEdgeChart.mem_sphereBall_iff_edgeChart_nonneg
+#print axioms Poincare4D.CutSeamEdgeChart.exists_edge_halfSpace_chart

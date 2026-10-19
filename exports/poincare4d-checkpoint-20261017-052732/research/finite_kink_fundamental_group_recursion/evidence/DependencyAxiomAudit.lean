@@ -1,0 +1,17 @@
+import FiniteKinkCoreCircles
+
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector_injective
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector_coe
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector_real
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector_eq_imp_index
+#print axioms Poincare4D.FiniteKinkCoreCircles.connector_center_imp_index
+#print axioms Poincare4D.FiniteKinkCoreCircles.loopPath
+#print axioms Poincare4D.FiniteKinkCoreCircles.circleMap
+#print axioms Poincare4D.FiniteKinkCoreCircles.circleMap_interval
+#print axioms Poincare4D.FiniteKinkCoreCircles.circleMap_zero
+#print axioms Poincare4D.FiniteKinkCoreCircles.circleMap_one
+#print axioms Poincare4D.FiniteKinkCoreCircles.injective_circleMap
+#print axioms Poincare4D.FiniteKinkCoreCircles.isClosedEmbedding_circleMap
+#print axioms Poincare4D.FiniteKinkCoreCircles.disjoint_circle_images
+#print axioms Poincare4D.FiniteKinkCoreCircles.range_circle_subset_actualCore

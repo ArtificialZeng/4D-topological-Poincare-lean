@@ -1,0 +1,6 @@
+import ChartBallRetraction
+#print axioms Poincare4D.PunctureCoreRetraction.outside
+#print axioms Poincare4D.PunctureCoreRetraction.sphere_mem_outside
+#print axioms Poincare4D.PunctureCoreRetraction.sphereInOutside
+#print axioms Poincare4D.PunctureCoreRetraction.exists_retraction_of_disk_extension
+#print axioms Poincare4D.PunctureCoreRetraction.exists_retraction_of_sphere_nullhomotopic

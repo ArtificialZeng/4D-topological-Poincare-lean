@@ -1,0 +1,11 @@
+import Poincare4D.CircleGeneratorIndex
+import Poincare4D.PuncturedNormalWinding
+#check FundamentalGroup.map
+#check FundamentalGroup.mapOfEq
+#check FundamentalGroup.mapOfEq_apply
+#check FundamentalGroup.fromPath
+#check CategoryTheory.End.of
+#check AddCircle.windingNumber_zsmulLoop
+#check AddCircle.windingNumberIso
+#check AddCircle.windingNumber
+#check ContinuousMap.HomotopyEquiv

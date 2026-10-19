@@ -1,0 +1,6 @@
+import Poincare4D.FlatCellBasis
+#print axioms Poincare4D.flatCell_trace_eq_closedBall_trace
+#print axioms Poincare4D.hasClopenCellBasis_of_hasFlatCellNeighborhoods_of_isClosed
+#print axioms Poincare4D.hasClopenCellBasis_of_hasFlatCellNeighborhoods_of_isCompact
+#print axioms Poincare4D.HasFlatCellNeighborhoods.hasClopenCellBasis_of_isClosed
+#print axioms Poincare4D.HasFlatCellNeighborhoods.hasClopenCellBasis_of_isCompact

@@ -1,0 +1,23 @@
+import Poincare4D.ActualPlumbingAttachment
+
+#print axioms Poincare4D.ActualPlumbingAttachment.attachingMap
+#print axioms Poincare4D.ActualPlumbingAttachment.isClosedEmbedding_attachingMap
+#print axioms Poincare4D.ActualPlumbingAttachment.Next
+#print axioms Poincare4D.ActualPlumbingAttachment.instT2SpaceNext
+#print axioms Poincare4D.ActualPlumbingAttachment.instCompactSpaceNext
+#print axioms Poincare4D.ActualPlumbingAttachment.childInclusion
+#print axioms Poincare4D.ActualPlumbingAttachment.parentInclusion
+#print axioms Poincare4D.ActualPlumbingAttachment.isClosedEmbedding_childInclusion
+#print axioms Poincare4D.ActualPlumbingAttachment.isClosedEmbedding_parentInclusion
+#print axioms Poincare4D.ActualPlumbingAttachment.attaching_coherence
+#print axioms Poincare4D.ActualPlumbingAttachment.retainedOuterMark
+#print axioms Poincare4D.ActualPlumbingAttachment.isClosedEmbedding_retainedOuterMark
+#print axioms Poincare4D.ActualPlumbingAttachment.disjoint_retainedOuterMark_child
+#print axioms Poincare4D.ActualPlumbingAttachment.childCoreFilling
+#print axioms Poincare4D.ActualPlumbingAttachment.childCoreFilling_apply
+#print axioms Poincare4D.ActualPlumbingAttachment.childCoreFilling_boundary
+#print axioms Poincare4D.ActualPlumbingAttachment.parentCoreCircle
+#print axioms Poincare4D.ActualPlumbingAttachment.attachedBoundary_eq_parentCoreCircle
+#print axioms Poincare4D.ActualPlumbingAttachment.parentCoreCircle_nullhomotopic
+#print axioms Poincare4D.ActualPlumbingAttachment.parentInclusion_nullhomotopic
+#print axioms Poincare4D.ActualPlumbingAttachment.parentInclusion_kills_fundamentalGroup

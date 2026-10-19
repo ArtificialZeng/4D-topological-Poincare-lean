@@ -1,0 +1,35 @@
+import Poincare4D.AdmissibleDiagram
+
+#print axioms Poincare4D.LocalReplacementCommonGraph.gluePreimageHomeomorph_graph
+#print axioms Poincare4D.LocalReplacementCommonGraph.localReplacementCommonHomeomorph_graph
+#print axioms Poincare4D.DiagramSphere
+#print axioms Poincare4D.AdmissibleDiagram
+#print axioms Poincare4D.AdmissibleDiagram.mk
+#print axioms Poincare4D.AdmissibleDiagram.singularValues_id
+#print axioms Poincare4D.AdmissibleDiagram.regularPart_empty
+#print axioms Poincare4D.AdmissibleDiagram.initialCommonHomeomorph
+#print axioms Poincare4D.AdmissibleDiagram.initial
+#print axioms Poincare4D.AdmissibleDiagram.initial_r
+#print axioms Poincare4D.AdmissibleDiagram.initial_s
+#print axioms Poincare4D.AdmissibleDiagram.sourceSphere
+#print axioms Poincare4D.AdmissibleDiagram.targetSphere
+#print axioms Poincare4D.AdmissibleDiagram.baseSphere
+#print axioms Poincare4D.AdmissibleDiagram.r
+#print axioms Poincare4D.AdmissibleDiagram.s
+#print axioms Poincare4D.AdmissibleDiagram.r_continuous
+#print axioms Poincare4D.AdmissibleDiagram.s_continuous
+#print axioms Poincare4D.AdmissibleDiagram.r_surjective
+#print axioms Poincare4D.AdmissibleDiagram.s_surjective
+#print axioms Poincare4D.AdmissibleDiagram.relation
+#print axioms Poincare4D.AdmissibleDiagram.relation_closed
+#print axioms Poincare4D.AdmissibleDiagram.relation_left_full
+#print axioms Poincare4D.AdmissibleDiagram.relation_right_full
+#print axioms Poincare4D.AdmissibleDiagram.relation_base
+#print axioms Poincare4D.AdmissibleDiagram.left_regular
+#print axioms Poincare4D.AdmissibleDiagram.right_regular
+#print axioms Poincare4D.AdmissibleDiagram.common_regular
+#print axioms Poincare4D.AdmissibleDiagram.left_right_separated
+#print axioms Poincare4D.AdmissibleDiagram.left_common_separated
+#print axioms Poincare4D.AdmissibleDiagram.right_common_separated
+#print axioms Poincare4D.AdmissibleDiagram.commonHomeomorph
+#print axioms Poincare4D.AdmissibleDiagram.common_graph

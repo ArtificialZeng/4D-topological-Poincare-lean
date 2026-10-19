@@ -1,0 +1,15 @@
+import FiniteAdjunctionGroupGeneration
+
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_parentRegion
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_childRegion
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_span_of_overlap
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_span
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_of_precomp_homeomorph
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_indexedStar
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_indexedSpan
+#print axioms Poincare4D.AdjunctionGroupGeneration.outerTorusPathConnected
+#print axioms Poincare4D.AdjunctionGroupGeneration.parentMap
+#print axioms Poincare4D.AdjunctionGroupGeneration.absorptionOriginal
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_wholeChildren
+#print axioms Poincare4D.AdjunctionGroupGeneration.comparison_originalChild
+#print axioms Poincare4D.AdjunctionGroupGeneration.killsPi1_finiteMarkedAttachment

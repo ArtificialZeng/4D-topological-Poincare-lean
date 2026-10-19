@@ -1,0 +1,21 @@
+import CorrectedSignedCount
+
+#print axioms Poincare4D.CorrectedSignedCount.pointFrame
+#print axioms Poincare4D.CorrectedSignedCount.pointFrame_bijective
+#print axioms Poincare4D.CorrectedSignedCount.outside_sign
+#print axioms Poincare4D.CorrectedSignedCount.crossing_sign
+#print axioms Poincare4D.CorrectedSignedCount.pointFrame_sign
+#print axioms Poincare4D.CorrectedSignedCount.sum_parameter_signs
+#print axioms Poincare4D.CorrectedSignedCount.pointFrame_sign_after_transition
+#print axioms Poincare4D.CorrectedSignedCount.sum_signs_after_transitions
+#print axioms Poincare4D.CorrectedSignedCount.intersectionPoints
+#print axioms Poincare4D.CorrectedSignedCount.mem_intersectionPoints
+#print axioms Poincare4D.CorrectedSignedCount.pointSign
+#print axioms Poincare4D.CorrectedSignedCount.pointSign_intersectionPoint
+#print axioms Poincare4D.CorrectedSignedCount.signedCount
+#print axioms Poincare4D.CorrectedSignedCount.signedCount_zero
+#print axioms Poincare4D.CorrectedSignedCount.correctedPush_boundary_twist
+#print axioms Poincare4D.CorrectedSignedCount.four_intersections_with_zero_count_and_boundary
+#print axioms Poincare4D.CorrectedSignedCount.rawSignedCount
+#print axioms Poincare4D.CorrectedSignedCount.rawSignedCount_eq
+#print axioms Poincare4D.CorrectedSignedCount.count_change_eq_boundary_winding

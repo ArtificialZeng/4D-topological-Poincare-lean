@@ -1,0 +1,12 @@
+import Poincare4D.GlobalSelfPlumbing
+
+#check Poincare4D.GlobalSelfPlumbing.instCompactSpaceElemPlaneOutsideBase
+#print axioms Poincare4D.GlobalSelfPlumbing.instCompactSpaceElemPlaneOutsideBase
+#check Poincare4D.GlobalSelfPlumbing.instT2SpaceLocalPatch
+#print axioms Poincare4D.GlobalSelfPlumbing.instT2SpaceLocalPatch
+#check Poincare4D.GlobalSelfPlumbing.instCompactSpaceLocalPatch
+#print axioms Poincare4D.GlobalSelfPlumbing.instCompactSpaceLocalPatch
+#check Poincare4D.GlobalSelfPlumbing.instT2SpaceSpace
+#print axioms Poincare4D.GlobalSelfPlumbing.instT2SpaceSpace
+#check Poincare4D.GlobalSelfPlumbing.instCompactSpaceSpace
+#print axioms Poincare4D.GlobalSelfPlumbing.instCompactSpaceSpace

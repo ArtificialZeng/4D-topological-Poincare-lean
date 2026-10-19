@@ -1,0 +1,15 @@
+import CorrectedPlumbingPushOff
+
+#print axioms Poincare4D.CorrectedPlumbingPushOff.correctedPush
+#print axioms Poincare4D.CorrectedPlumbingPushOff.section_constant_on_hole
+#print axioms Poincare4D.CorrectedPlumbingPushOff.section_center
+#print axioms Poincare4D.CorrectedPlumbingPushOff.correctedPush_eq_core_iff
+#print axioms Poincare4D.CorrectedPlumbingPushOff.zero_set
+#print axioms Poincare4D.CorrectedPlumbingPushOff.intersection_eq_four
+#print axioms Poincare4D.CorrectedPlumbingPushOff.zero_core_injective
+#print axioms Poincare4D.CorrectedPlumbingPushOff.crossing_injective
+#print axioms Poincare4D.CorrectedPlumbingPushOff.disjoint_zero_crossing_pairs
+#print axioms Poincare4D.CorrectedPlumbingPushOff.intersectionPoint
+#print axioms Poincare4D.CorrectedPlumbingPushOff.injective_intersectionPoint
+#print axioms Poincare4D.CorrectedPlumbingPushOff.range_intersectionPoint
+#print axioms Poincare4D.CorrectedPlumbingPushOff.intersection_ncard

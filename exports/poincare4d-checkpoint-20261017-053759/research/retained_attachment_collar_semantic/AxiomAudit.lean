@@ -1,0 +1,10 @@
+import Poincare4D.RetainedAttachmentCollar
+
+#print axioms Poincare4D.RetainedAttachmentCollar.isClosedEmbedding_collar
+#print axioms Poincare4D.RetainedAttachmentCollar.collar_zero
+#print axioms Poincare4D.RetainedAttachmentCollar.disjoint_collar_child
+#print axioms Poincare4D.RetainedAttachmentCollar.preimage_outerNeighborhood
+#print axioms Poincare4D.RetainedAttachmentCollar.isOpen_outerNeighborhood
+#print axioms Poincare4D.RetainedAttachmentCollar.outerNeighborhood_subset_range_collar
+#print axioms Poincare4D.RetainedAttachmentCollar.retainedOuterMark_subset_interior_range_collar
+#print axioms Poincare4D.RetainedAttachmentCollar.collarHomeomorph

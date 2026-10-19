@@ -1,0 +1,28 @@
+import PoincareLib.Topology.Homotopy.Sphere.SphereDiskExtension
+import PoincareLib.Topology.CWComplex.Construction.CWCellExtension
+import PoincareLib.Topology.CWComplex.Construction.CWCellPasting
+import PoincareLib.Topology.Homotopy.Extension.DiskRelativeHomotopy
+import PoincareLib.Topology.CWComplex.Construction.CWRelativeHomotopy
+import PoincareLib.Topology.CWComplex.Construction.CWHomotopyPasting
+import CWLimitPasting
+import CWNullHomotopy
+import CWPunctureMaps
+
+#print axioms Poincare.Topology.exists_cube_ball_coordinates
+#print axioms Poincare.Topology.exists_open_complement_quotient
+#print axioms Poincare.Topology.exists_cube_boundary_sphere_quotient
+#print axioms Poincare.Topology.sphere_map_nullhomotopic_of_pi_trivial
+#print axioms Poincare.Topology.unitSphereHomeomorph
+#print axioms Poincare.Topology.exists_disk_extension_of_nullhomotopic
+#print axioms Poincare.Topology.exists_characteristic_disk_extension
+#print axioms Poincare.Topology.continuous_of_cw_disks
+#print axioms Poincare.Topology.exists_cw_skeleton_extension
+#print axioms Poincare.Topology.exists_cw_skeleton_pasting
+#print axioms Poincare.Topology.exists_characteristic_prism_coordinates
+#print axioms Poincare.Topology.exists_disk_relative_homotopy_of_pi_trivial
+#print axioms Poincare.Topology.exists_cw_skeleton_relative_homotopy
+#print axioms Poincare.Topology.exists_cw_skeleton_homotopy_pasting
+#print axioms Poincare4D.CWLimitPasting.exists_limit
+#print axioms Poincare4D.CWNullHomotopy.homotopic_const
+#print axioms Poincare4D.CWNullHomotopy.nullhomotopic
+#print axioms Poincare4D.CWPunctureMaps.nullhomotopic
