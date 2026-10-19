@@ -1,33 +1,36 @@
-# DS-078 STATUS — ACK + scope + first Lean attempts; four theorems NOT yet compiled
+# DS-078 STATUS (guided continuation, attempt 2) — CP1 bottom structurally in place, four compiler errors
 
-**No checkpoint compiled.**  This round wrote the ACK (packet `f2d43f868`), created the exclusive scope
-with the Codex `actual_bounded_end_pair` environment, and invoked official Lean 4.35 twice on the first
-helper.  Concrete findings:
+Guidance-01/02 read and applied: the neighbourhood lives in W with the VARYING height
+`{w | w.val.1 ∈ D.χ.target ∧ morseNorm 4 (D.χ.symm w.val.1)^2 + 2*(w.val.2:ℝ) < R₂^2}`.
+The file `NativeRegionFrontier.lean` now contains the full CP1-bottom spine:
 
-1. `endRegion` used by `nativeBottomPoint` is the one from `EndLocalRounding` (the Codex file opens
-   `EndLocalRounding EndRoundingSameCut`), not the root `Opens`-indexed one — omitting those opens makes
-   `endRegion 4` fail with `OfNat (Opens ?m) 4`;
-2. the chart `(F.bottom.D p.val).χ : OpenPartialHomeomorph (MorseModel 4) P` has **`target : Set P`**, so
-   the neighbourhood helper must live in `P`:
-   ```lean
-   chartCoreBottom A p z : Set P :=
-     (F.bottom.D p.val).χ.target ∩
-       (fun x : P => morseNorm 4 ((F.bottom.D p.val).χ.symm x) ^ 2 + 2 * z.val.2) ⁻¹' Iio ((A.qB p).R₂ ^ 2)
-   ```
-   and its openness should follow from `χ.open_target` together with
-   `ContinuousOn.isOpen_inter_preimage` (the inverse is continuous on the target), which is exactly the
-   missing API step in the current draft (`IsOpen.inter` with a whole-space set was the wrong form).
+* `continuous_morseNorm4` (compiled-proven pattern from the reference);
+* `openBottomNeighborhood` (the W-neighbourhood);
+* `isOpen_openBottomNeighborhood` (via `base`/`hgt` continuity, `χ.open_target.preimage`,
+  `ContinuousOn.comp` on `base ⁻¹' target` and `ContinuousOn.isOpen_inter_preimage`);
+* `nativeBottomPoint_mem_openBottomNeighborhood` (`map_source` + `left_inv` + strict energy);
+* `openBottomNeighborhood_subset_range` (inverse χ yields the region witness `z'`, `right_inv` gives the
+  identical basepoint, then `Subtype.ext`).
 
-## Exact next steps
+## Verbatim compiler errors (official 4.35, log committed as build-attempt1.log)
 
-1. state `chartCoreBottom/chartCoreTop` in `P` (resp. `U`) as above and prove openness via
-   `(F.bottom.D p.val).χ.open_target.inter (ContinuousOn.isOpen_inter_preimage … χ.symm.continuousOn …)`;
-2. CP1: the point `nativeBottomPoint A p z` is in this open set (use `χ.right_inv` at the target point and
-   the strict energy hypothesis), and every point of the set is in the range (use `χ.left_inv` plus
-   `z.1.2 < (e:ℝ)/2 < 1` from `bottomRegion_bounds`, so the bottom `Or.inl` branch applies);
-3. CP2: with the energy-shaped `endRegion` (energy ≤ R²) and CP1, a frontier point cannot be interior, so
-   the strict inequality is impossible, giving the energy equality; closedness of the range is available
-   from `isEmbedding_nativeBottomPoint` + compact domain or from the compactness argument.
+1. `ContinuousOn.isOpen_inter_preimage` argument order: `hs` is expected second —
+   `… hG hs isOpen_Iio` (signature `hf hs hu`);
+2. `hhgt`'s continuity composition leaves a goal — replace by `fun_prop` on
+   `fun w => (w.val.2 : ℝ)`;
+3. `simpa [nativeBottomPoint, hleft]` does not fire because `set D := …` introduces `D.χ` while `hleft`
+   is stated for `(F.bottom.D p.val).χ` (defeq but not syntactic): drop the `set D` alias and state the
+   lemmas with the literal chart, or `rw [show D = F.bottom.D p.val from hD]` first;
+4. the final equality `↑(nativeBottomPoint A p z') = ↑w` needs the actual two-layer cylinder structure
+   (the `Or.inl` branch selector and the height subtype proof are propositions); use `Subtype.ext` on the
+   value pair and `rfl`/`Subtype.ext` for the height, or `congr`/proof irrelevance.
 
-The draft keeps the confirmed parts (namespace header, variable header, `chartCoreBottom` shape) and no
-theorem is claimed.  No previous proof, Codex file, account/model/permission was touched.
+## Next step
+
+Fix 1–4 (all local); then the interior membership follows by
+`hOopen.mem_nhds hmem |> Filter.mem_of_superset hsub` and
+`mem_interior_iff_mem_nhds.mpr`.  Top is the same construction with `χ` into `U` (open subtype inclusion or
+the base∈U open restriction) and normal coordinate `1 − height`; frontier then equals energy by CP1 plus
+`endRegion`'s `energy ≤ R²`.
+
+No theorem is claimed; the draft and the compile log are preserved.  No source outside this scope touched.
