@@ -1,0 +1,8 @@
+# Actual buffered finite original critical attachment
+ID CODEX-BUFFERED-FINITE-ATTACHMENT. Owner Codex native_spatial_field_peer. Status SUBMITTED. Exclusive scope research/git_codex/actual_buffered_finite_critical_attachments/.
+
+Given a<s<v, actual original regular collar[a,s], originalF on[s,v] and its regularendpoints, internally produce protected finite data with d=a. Initial source explicitly adds ENTIRE regular productcollar. Subsequent stages add the COMPLETE original all3 cells through literal original adjunctions. Transition from originalg≤a is DEFINED as original collar lowercopy followed by successive literalcell lowercopies; prove whole finalH(jx)=x at EVERY original oldpoint. No transition defined via desired nextH.symm.
+
+A reusable intermediate allows a genuine PREVIOUS e:Y≃g≤a as input: initialsource=Adjunction face(e.symm∘originalAttaching), initialrealization via already proved lower-homeo transport+actualcollarE, j:Y→finalsource still literalcollar/cell lowercopies. Prove finalH(jx)=e(x) at ALL oldpoints. Original-data terminal specializes e=refl and does not assume a desired new map. New finite recursion starts depth=a<s, and allgap/crossing bounds protect a by a378+b004.
+
+Retain exact all3cells/seams/recursive endtrace including entire originalcollar, zero-critical source STILL wholecollarAdjunction (not oldcarrier), nonvacuity and official435/allownedstd3. Consumer actual countable coherentMorse tower; countabletopology/glue, cancellation, DET and Poincare remain distinct missing statements. Dependencies actualregularcollar530cc30a4b5edeb4bd7e6feaf86244d53eb3c308; protectedfinitea378ebaa546aacfb8d269d3759738d4868db1634. Oldsourcesunchanged.
