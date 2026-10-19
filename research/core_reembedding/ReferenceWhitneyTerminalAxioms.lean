@@ -1,7 +1,0 @@
-import ReferenceWhitneyIsotopy
-import WhitneyCayleyCoordinates
-#print axioms Poincare4D.ReferenceWhitneyIsotopy.exists_whitney_isotopy
-#print axioms Poincare4D.CoreReembedding.WhitneyCayleyCoordinates.chart
-#print axioms Poincare4D.CoreReembedding.WhitneyCayleyCoordinates.contDiffOn_forward
-#print axioms Poincare4D.CoreReembedding.WhitneyCayleyCoordinates.contDiffOn_backward
-#print axioms Poincare4D.CoreReembedding.WhitneyCayleyCoordinates.circle_to_upper_line

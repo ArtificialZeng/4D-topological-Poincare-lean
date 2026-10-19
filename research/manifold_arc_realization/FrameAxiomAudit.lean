@@ -1,4 +1,0 @@
-import ManifoldArcFrame
-#print axioms Poincare4D.ManifoldArcRealization.frameCoordinates
-#print axioms Poincare4D.ManifoldArcRealization.contDiffOn_metric_pair
-#print axioms Poincare4D.ManifoldArcRealization.exists_smooth_arc_tangent_coordinates

@@ -1,6 +1,0 @@
-import UpperArcExitParameter
-
-#print axioms Poincare4D.WhitneyExit.UpperArcExitParameter.circle_data
-#print axioms Poincare4D.WhitneyExit.UpperArcExitParameter.exitParameter
-#print axioms Poincare4D.WhitneyExit.UpperArcExitParameter.exitParameter_data
-#print axioms Poincare4D.WhitneyExit.UpperArcExitParameter.exists_avoiding_exceptional

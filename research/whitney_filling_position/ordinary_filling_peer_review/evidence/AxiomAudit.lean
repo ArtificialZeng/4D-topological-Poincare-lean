@@ -1,2 +1,0 @@
-import HalfDiskOrdinaryFilling
-#print axioms Poincare4D.WhitneyFillingPosition.exists_halfDisk_ordinary_filling

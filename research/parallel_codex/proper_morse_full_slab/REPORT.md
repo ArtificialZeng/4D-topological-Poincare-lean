@@ -1,9 +1,0 @@
-# Author result and scope
-
-FINAL PASS for four complete new sources, 22 primary public declarations plus one generated public simp congruence declaration (23 total queries), 13 private declarations. Official Lean4.35, session97530 DONE0/reaped; fresh target objects were absent initially and all four whole-source logs are empty. All queried declarations use only the standard three axioms. 6418 actual recursive source headers and 56895 tracked hashes are unchanged. 6414 old modules, including113 accepted research objects, are reused read-only with explicit provenance; no old library rebuild is claimed.
-
-The substantive result is a full attaching quotient homeomorphism for the actual entire linear-normal boundary Morse model `Q₄(x)+t`, t≥0. It constructs the whole compact closed half-handle and exact lower intersection, consumes the generic actual adjunction realization, and maps to the whole original upper sublevel. All halfspace directions and the coordinate-zero face are retained. Square-root normal coordinates are only topological at the boundary. Full lower/cell formulas are proved.
-
-The old complete bent half-handle parameters are read exactly, with their actual lower attaching iff. The source cylinder and new round half-ball are explicitly distinguished; only a stated containment is proved. Neither the model map nor the new quotient theorem by itself gives localization inside an actual W chart. The model map is globally radial and not identity at chart infinity. Native boundary-tangent compact family flow and whole cutoff transition control remain the precise core obstacle for original-W global assembly; see REMAINING_INPUT.md.
-
-No reference/canonical/frozen prior source or cache was edited. No new axioms or sorry are present. Root's subsequent independent fresh4/all23 has separately reported PASS in proper_morse_full_slab_peer_review; this report remains the author report.

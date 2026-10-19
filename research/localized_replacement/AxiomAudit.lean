@@ -1,3 +1,0 @@
-import Poincare4D.LocalizedReplacement
-
-#print axioms Poincare4D.rightFiber_diam_localReplacementRelation_inside_lt

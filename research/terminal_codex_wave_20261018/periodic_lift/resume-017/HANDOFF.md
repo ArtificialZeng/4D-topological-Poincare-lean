@@ -1,9 +1,0 @@
-# Independent Casson010 source-normalization review
-
-PASS within the stated bounded scope; root acceptance remains separate. All six complete frozen sources were read independently and freshly compiled with official Lean4.35.0 into this reviewer's initially empty `objects/`. All203 owned declarations pass recursive std3 and strict native safety, including197 mathematical,6 auditor and103 internal/generated names (0 private-tagged). Actual loader:6982; exact accepted008 reused pairs:6976. No author target fallback,009 import, old-proof rebuild or old declaration recensus.
-
-The actual original S3 normalization has explicit ray/plane inverses, full signed-band normal disks, both complete feet with a common semicircle homeomorphism/inverse, original-radius1/8 coverage and the whole literal finite-generator formula. No source defect was found. REPORT.md gives the source-level assessment, exact next consumer and limitations.
-
-**This is not mixedBand comparison, K descent, final framing, extendable generator seam, original-filling recognition, Casson standardness or Poincare completion.** A simultaneous actual whole-configuration G remains required. Core-only calculations and the existing chosen dumbbell map do not supply its missing restrictions.
-
-Evidence: `verification.json`, `FINAL_REVIEW_FREEZE.json`, complete names in `ALL_OWNED_DECLARATIONS.tsv`/`evidence/compiled-declarations.json`, six whole-source logs and full native audit logs. The original auxiliary auditor PATH failure is retained; the saved fresh6/independent203 pass was completed with the official toolchain directory supplied only to the child process environment. No old/author file was changed. All76 author fixed files, selected accepted source/cache identities and four prior016 receipt controls are unchanged. See `FREEZE_SCOPE.md` for mutable orchestration exclusions.

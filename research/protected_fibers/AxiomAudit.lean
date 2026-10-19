@@ -1,7 +1,0 @@
-import Poincare4D.ProtectedFibers
-
-#print axioms Poincare4D.ProtectedFibers.fiber_eq_of_protected
-#print axioms Poincare4D.ProtectedFibers.singularValues_inter_eq_of_protected
-#print axioms Poincare4D.ProtectedFibers.singularValues_subset_union_of_protected_compl
-#print axioms Poincare4D.ProtectedFibers.closure_singularValues_subset_union_of_protected_compl
-#print axioms Poincare4D.ProtectedFibers.disjoint_closure_singularValues_of_protected_compl

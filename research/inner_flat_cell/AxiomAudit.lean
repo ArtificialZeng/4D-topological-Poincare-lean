@@ -1,5 +1,0 @@
-import Poincare4D.InnerFlatCell
-
-#print axioms Poincare4D.InnerFlatCell.image_eq_self_of_fixing_complement
-#print axioms Poincare4D.InnerFlatCell.exists_compatible_inner_chart
-#print axioms Poincare4D.InnerFlatCell.exists_inner_flat_cell

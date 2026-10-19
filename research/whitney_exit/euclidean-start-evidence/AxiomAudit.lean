@@ -1,4 +1,0 @@
-import EuclideanDiskStartData
-#print axioms Poincare4D.WhitneyExit.tangentPlane_eq_range
-#print axioms Poincare4D.WhitneyExit.disjoint_tangent_of_difference_injective
-#print axioms Poincare4D.WhitneyExit.exists_euclidean_start_data

@@ -1,9 +1,0 @@
-import Poincare4D.GlobalPlumbingCore
-
-#print axioms Poincare4D.GlobalPlumbingCore.continuous_core
-#print axioms Poincare4D.GlobalPlumbingCore.core_eq_iff
-#print axioms Poincare4D.GlobalPlumbingCore.core_outerCircle
-#print axioms Poincare4D.GlobalPlumbingCore.isCompact_core_image
-#print axioms Poincare4D.GlobalPlumbingCore.range_core
-#print axioms Poincare4D.GlobalPlumbingCore.localAxes_iff
-#print axioms Poincare4D.GlobalPlumbingCore.outsideCore_eq_holeCore_imp

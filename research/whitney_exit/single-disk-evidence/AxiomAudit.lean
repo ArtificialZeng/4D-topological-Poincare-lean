@@ -1,3 +1,0 @@
-import SingleDiskClearing
-
-#print axioms Poincare4D.WhitneyExit.SingleDiskClearing.exists_single_disk_clearing

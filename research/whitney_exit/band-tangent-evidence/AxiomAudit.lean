@@ -1,4 +1,0 @@
-import BandExitTangent
-#print axioms Poincare4D.WhitneyExit.BandExitTangent.third_column_not_mem_derivative_range
-#print axioms Poincare4D.WhitneyExit.BandExitTangent.parametrization_tangentPlane_at
-#print axioms Poincare4D.WhitneyExit.BandExitTangent.band_exit_tangent_noncontainment

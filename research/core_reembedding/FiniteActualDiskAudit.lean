@@ -1,7 +1,0 @@
-import FiniteActualDiskClearing
-#print axioms Poincare4D.CoreReembedding.ActualNormalDiskClearing.exists_actual_normal_disk_clearing
-#print axioms Poincare4D.CoreReembedding.ActualUnitDiskClearing.exists_actual_unit_disk_clearing_within
-#print axioms Poincare4D.CoreReembedding.ActualUnitDiskClearing.exists_actual_unit_disk_clearing
-#print axioms Poincare4D.CoreReembedding.FiniteActualDiskClearing.exists_step
-#print axioms Poincare4D.CoreReembedding.FiniteActualDiskClearing.exists_finite_clearing
-#print axioms Poincare4D.CoreReembedding.FiniteActualDiskClearing.no_interior_intersections

@@ -1,7 +1,0 @@
-import WeakWhitneyComplement
-#print axioms Poincare4D.CoreReembedding.SingularWhitneyMove.exists_singular_whitney_move
-#print axioms Poincare4D.CoreReembedding.SingularNormalExtension.exists_singular_extension
-#print axioms Poincare4D.CoreReembedding.BoundaryWhitneyMove.exists_move_from_boundary_data
-#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_finite_moves
-#print axioms Poincare4D.CoreReembedding.FiniteWhitneyCancellation.exists_single_intersection
-#print axioms Poincare4D.ComplementMeridians.WeakWhitneyComplement.complement_bijective_of_cleared_whitney_disks

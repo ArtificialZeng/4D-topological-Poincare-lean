@@ -1,5 +1,0 @@
-import ActualTopStrongDeformation
-#print axioms Poincare4D.ProperCobordism.exists_actual_stationary_cap_control
-#print axioms Poincare4D.ProperCobordism.exists_actual_stationary_unitcap_control
-#print axioms Poincare4D.ProperCobordism.capped_top_strong_deformation
-#print axioms Poincare4D.ProperCobordism.exists_actual_top_strong_deformation

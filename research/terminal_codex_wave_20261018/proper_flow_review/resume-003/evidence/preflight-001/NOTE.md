@@ -1,1 +1,0 @@
-Setup attempt stopped before any Lean compile or source freeze: the accepted resume-010 closure did not contain a BasicTopology prerequisite. Final setup also checks the already accepted proper_flow_review/resume-002 physical source/cache pairs. No imported file was changed.

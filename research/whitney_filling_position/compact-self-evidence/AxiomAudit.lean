@@ -1,4 +1,0 @@
-import CompactWhitneySelfPosition
-
-#print axioms Poincare4D.CoreReembedding.CompactWhitneySelfPosition.exists_uniform_self_separation
-#print axioms Poincare4D.CoreReembedding.CompactWhitneySelfPosition.exists_relative_finite_self_position

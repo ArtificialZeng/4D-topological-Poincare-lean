@@ -1,4 +1,0 @@
-import CutSeamEdgeBoundary
-
-#print axioms Poincare4D.CutSeamEdgeBoundary.endpoint
-#print axioms Poincare4D.CutSeamEdgeBoundary.exists_edge_boundary_chart

@@ -1,4 +1,0 @@
-import CompactEngulfingEndpoint
-#print axioms DifferentialGeometry.Topology.nonempty_homeomorph_sphere_of_two_open_cells
-#print axioms Poincare4D.CompactEngulfingEndpoint.nonempty_homeomorph_of_compact_engulfing
-#print axioms Poincare4D.CompactEngulfingEndpoint.nonempty_homeomorph_of_homotopyEquiv_and_compact_engulfing

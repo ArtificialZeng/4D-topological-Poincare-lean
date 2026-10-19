@@ -1,4 +1,0 @@
-import LocallyFiniteControlCover
-#print axioms PunctureSmoothing.MicrobundleHomotopy.exists_locallyFinite_control_cover
-#print axioms PunctureSmoothing.MicrobundleHomotopy.control_cover_active_words_eq
-#print axioms PunctureSmoothing.MicrobundleHomotopy.sorted_active_words_eq

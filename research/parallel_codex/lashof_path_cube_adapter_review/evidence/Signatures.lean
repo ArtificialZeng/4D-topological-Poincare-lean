@@ -1,9 +1,0 @@
-import OneParameterAmbientExtension
-import CubeParameters
-import CubicalExtensionInput
-import TheoremCAdapter
-
-#check @LashofOneParameterExtension.exists_one_parameter_ambient_extension
-#check @LashofCubeAdapter.cubeProductHomeomorph
-#check @LashofCubeAdapter.CubicalExtensionInput
-#check @LashofCubeAdapter.theoremCOpenEuclidean_of_cubical

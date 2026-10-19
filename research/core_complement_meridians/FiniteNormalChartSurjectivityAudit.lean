@@ -1,4 +1,0 @@
-import FiniteNormalChartSurjectivity
-#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartSurjectivity.union_step
-#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartSurjectivity.finite_region_surjective
-#print axioms Poincare4D.ComplementMeridians.FiniteNormalChartSurjectivity.finite_cover_surjective

@@ -1,8 +1,0 @@
-import Poincare4D.GlobalPlumbingCircle
-
-#print axioms Poincare4D.GlobalPlumbingCircle.coreInclusion
-#print axioms Poincare4D.GlobalPlumbingCircle.markedCircle
-#print axioms Poincare4D.GlobalPlumbingCircle.markedCircle_isClosedEmbedding
-#print axioms Poincare4D.GlobalPlumbingCircle.homotopyEquivCircle
-#print axioms Poincare4D.GlobalPlumbingCircle.homotopyEquivCircle_symm_apply
-#print axioms Poincare4D.GlobalPlumbingCircle.nullhomotopic_of_markedCircle_comp

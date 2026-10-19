@@ -1,5 +1,0 @@
-import PiecewiseDiskHalfPlane
-
-#print axioms Poincare4D.ManifoldArcRealization.piecewiseDiskMap
-#print axioms Poincare4D.ManifoldArcRealization.exists_piecewise_clean_disk_source_strip
-#print axioms Poincare4D.ManifoldArcRealization.exists_piecewise_disk_halfplane_chart

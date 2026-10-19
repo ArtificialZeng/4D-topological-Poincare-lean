@@ -1,9 +1,0 @@
-import PlumbingFrameTransport
-
-#print axioms Poincare4D.PlumbingFrameTransport.derivativeFrame
-#print axioms Poincare4D.PlumbingFrameTransport.frameSign
-#print axioms Poincare4D.PlumbingFrameTransport.hasFDerivAt_transition_comp
-#print axioms Poincare4D.PlumbingFrameTransport.derivativeFrame_transition_comp
-#print axioms Poincare4D.PlumbingFrameTransport.det_derivativeFrame_transition_comp
-#print axioms Poincare4D.PlumbingFrameTransport.frameSign_transition_comp
-#print axioms Poincare4D.PlumbingFrameTransport.actual_overlap_frames

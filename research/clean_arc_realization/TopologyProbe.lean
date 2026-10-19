@@ -1,9 +1,0 @@
-import VolumeComplement
-#check PseudoMetricSpace.toUniformSpace
-#check UniformSpace.toTopologicalSpace
-#check PseudoMetricSpace.toTopologicalSpace
-#check NormedAddCommGroup.toMetricSpace
-#check HasFDerivAt.congr_fderiv
-#check ContinuousLinearMap.ext_iff
-#check LinearMap.disjoint_range_iff
-#check Submodule.disjoint_def

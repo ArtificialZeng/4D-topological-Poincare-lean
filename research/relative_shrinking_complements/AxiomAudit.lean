@@ -1,5 +1,0 @@
-import Poincare4D.RelativeShrinkingComplements
-#print axioms Poincare4D.preimage_eq_of_homeomorph_eqOn_preimage
-#print axioms Poincare4D.homeomorph_compl_of_preimage_eq
-#print axioms Poincare4D.exists_homeomorph_complements_approximating_flat_singularValues
-#print axioms Poincare4D.exists_homeomorph_punctures_approximating_flat_singularValues

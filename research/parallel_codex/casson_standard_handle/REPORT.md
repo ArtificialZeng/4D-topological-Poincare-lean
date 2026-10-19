@@ -1,7 +1,0 @@
-# Explicit standard two-handle/ball pair
-
-The actual canonical `ClosedCrossBall.homeomorph` at equal radii 1 is the explicit radial homeomorphism from the product of two unit complex disks to the Euclidean closed four-ball. `markedBall_attaching_image` proves that the image of the entire standard attaching region is exactly the independent standard sphere tube of radius sqrt(1/2), including its full normal rim.
-
-Both inverse coordinates on every standard tube parameter are explicit: the first is the longitude phase; the second is the original normal coordinate divided by its positive sphere height. This is a fixed nonlinear normal reparameterization; the statement does not assert that the normal parameter is unchanged. The two set-inclusion proofs establish equality of the complete attaching sets, without assuming a normal-disk surjectivity certificate.
-
-Author gate: one complete source rebuilt from absent target object, 18 compiled public declarations (including the two abbreviations and the explicit definitions), zero diagnostics, only the standard three axioms. All 5,131 actual dependency headers and 47,569 source/cache/configuration hashes fixed. Old canonical and pinned library objects are reused and explicitly recorded, not newly recompiled. This identifies the standard model pair; it does not yet identify the original finite Filled pair, an arbitrary Casson handle, or the original Poincare theorem.

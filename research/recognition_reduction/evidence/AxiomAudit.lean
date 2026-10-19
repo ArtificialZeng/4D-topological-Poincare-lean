@@ -1,6 +1,0 @@
-import RecognitionReduction
-
-#print axioms Poincare4D.RecognitionReduction.punctureChartedSpace
-#print axioms Poincare4D.RecognitionReduction.CofinalConnectedComplements
-#print axioms Poincare4D.RecognitionReduction.cofinalConnectedComplements_puncture
-#print axioms Poincare4D.RecognitionReduction.poincare_4d_topological_of_recognition

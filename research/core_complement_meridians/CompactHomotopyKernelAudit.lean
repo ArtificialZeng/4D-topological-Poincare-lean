@@ -1,2 +1,0 @@
-import CompactHomotopyKernel
-#print axioms Poincare4D.ComplementMeridians.CompactHomotopyKernel.complement_bijective

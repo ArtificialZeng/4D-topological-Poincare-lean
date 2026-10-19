@@ -1,7 +1,0 @@
-import TorusWholeChart
-#print axioms Poincare4D.CassonTorusCell.normalBoxInverse
-#print axioms Poincare4D.CassonTorusCell.normalBoxInverse_map
-#print axioms Poincare4D.CassonTorusCell.torusRawCoordinates
-#print axioms Poincare4D.CassonTorusCell.torusCellCoordinates
-#print axioms Poincare4D.CassonTorusCell.exists_torus_cell_neighborhood
-#print axioms Poincare4D.CassonTorusCell.exists_actual_whole_torus_in_cell
