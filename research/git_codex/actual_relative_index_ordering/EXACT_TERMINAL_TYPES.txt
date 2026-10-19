@@ -1,0 +1,68 @@
+@Poincare4D.ActualRelativeIndexOrdering.original_morse_strip : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {a b : ℝ},
+  a < b →
+    Poincare4D.CountableMorseSupplier.RegularAt a →
+      Poincare4D.CountableMorseSupplier.RegularAt b →
+        DifferentialGeometry.Topology.MorseStrip Poincare4D.NativeComparisonTransport.nativeModel g a b
+@Poincare4D.ActualRelativeIndexOrdering.original_critical_interior : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x →
+    x ∉ D.neighborhood ∧ Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x
+@Poincare4D.ActualRelativeIndexOrdering.original_critical_set_compact : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (a b : ℝ),
+  IsCompact
+    {x |
+      g x ∈ Set.Icc a b ∧
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x}
+@Poincare4D.ActualRelativeIndexOrdering.relativeFormula_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ),
+  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) μ →
+    ∀ (ρ : ℝ → ℝ),
+      ContDiff ℝ (↑⊤) ρ →
+        ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤)
+          (Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ)
+@Poincare4D.ActualRelativeIndexOrdering.relativeFormula_modifiedWithin : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  (μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (ρ : ℝ → ℝ) {a b : ℝ},
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), μ x ∈ Set.Icc 0 1) →
+    (∀ t ∉ Set.Ioo a b, ρ t = t) →
+      Set.MapsTo ρ (Set.Ioo a b) (Set.Ioo a b) →
+        DifferentialGeometry.Topology.ModifiedWithin g a b
+          (Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ)
+@Poincare4D.ActualRelativeIndexOrdering.relativeFormula_eqOn : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  (μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (ρ : ℝ → ℝ)
+  (C : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ x ∈ C, μ x = 0) → Set.EqOn (Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ) g C
+@Poincare4D.ActualRelativeIndexOrdering.relativeFormula_original_end_formulas : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (ρ : ℝ → ℝ),
+  (∀ x ∈ D.bottom_neighborhood ∪ D.top_neighborhood, μ x = 0) →
+    Set.EqOn (Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ) (fun z => f₀ (↑z).1 + ↑(↑z).2)
+        D.bottom_neighborhood ∧
+      Set.EqOn (Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ)
+          (fun z => if hp : (↑z).1 ∈ U then f₁ ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) D.top_neighborhood ∧
+        (∀ (x : P),
+            Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ ((Poincare4D.ProperCobordism.bottom ↑U) x) =
+              f₀ x) ∧
+          ∀ (x : ↥U),
+            Poincare4D.ActualRelativeIndexOrdering.relativeFormula g μ ρ ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x
+@Poincare4D.ActualRelativeIndexOrdering.relativeFormula_zero : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} (ρ : ℝ → ℝ),
+  Poincare4D.ActualRelativeIndexOrdering.relativeFormula g (fun x => 0) ρ = g
+'Poincare4D.ActualRelativeIndexOrdering.original_morse_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRelativeIndexOrdering.relativeFormula_original_end_formulas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

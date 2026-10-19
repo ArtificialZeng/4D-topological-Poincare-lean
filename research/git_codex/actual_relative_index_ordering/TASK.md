@@ -1,0 +1,15 @@
+# CX-ACTUAL-RELATIVE-INDEX-ORDERING-INTERFACE
+
+Owner Codex subagent progress_deepseek, not external DeepSeek. Exclusive actual_relative_index_ordering/. Bounded10-15minute exact API investigation and first actual consumer, not a full new handle-calculus project. No whole repository survey; no author source edits.
+
+Goal: actual finite compact/slab2/3 middle-level preparation. A replacement g-prime is allowed and necessary: original W/actual g are inputs, not a demand g-prime=g. Distinguish (A) a relative local modification keeping specified protected end neighborhoods/functions fixed, from(B) a new end-compatible function with new endfunctions/neighborhood/control all reconstructed. Neither may be declared available solely by a top-level function renaming.
+
+Established first producer target: OriginalMorseData D plus two actual regular values a<b -> MorseStrip nativeModel g a b, true compactness and native critical points in the actual interior. Relative rearrangement algebra target: original g, actual smooth scalar cutoff mu vanishing on D.neighborhood, actual real smooth rho with true strip support/maps -> construct explicit g-prime =g+mu*(rho(g)-g), prove native smoothness, true ModifiedWithin, original bottom/top baseline and physical-end neighborhood formulas unchanged. This is a conditional consumer of a not-yet-produced special cutoff, not a completed ordering producer.
+
+Smallest missing geometric supplier: a compact-piece relative adjacent-inversion swap on actual native W (or equivalent controlled trajectory-cutoff/general-position producer with real physical-end support control), producing a NEW g-prime, critical/index correspondence and prescribed relative control. Reference exists_selfIndexing/Swap require a Boundaryless Fin5-function model; actual W cannot receive that instance. Restriction to interior loses closed-strip compactness. Boundary restriction critical points prevent a boundary-tangent field with strict dg(V)<0 on the whole native slab; a stratified/relative producer must express the correct exceptional end strata.
+
+Nonvacuity: original D/regular slabs are actually supplied by previously proved original M/h/p realization and cofinal regular levels; the available neutral relative formula mu=0 returns exactly original g. A genuinely inverted critical pair is not asserted to exist in every original Morse slab. Existence of the special nonzero swap cutoff remains MISSING, not vacuously certified.
+
+Outputs: exact source-level reference signatures/Boundaryless consumers; actual new-source compile and all-owned std3 audit if producer/helper code is written; explicit residual primitive, no sorry/axiom/Boundaryless fabrication/working-level pi1 or cancellation claims. Sources/reference annotations retained and new proof/Handoff commits only after C index coordination.
+
+Final status: bounded investigation complete; actual prerequisites/conditional native algebra author-verified (2sources,10owned,official435zero/std3); relative ordering/new-Morse guarantees remain unproved. Exact proposed adjacent-swap target and(A)/(B) alternatives in REPORT.md.
