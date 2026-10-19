@@ -1,0 +1,82 @@
+{
+  "task": "independent-L2-finite-original-end-cell-pasting",
+  "reviewer": "Codex subagent /root/native_spatial_field_peer",
+  "verdict": "PASS_EXACT_BOUNDED_MILESTONE",
+  "proof_commit": "6b8e18cd762c58ff9aef6dad33e341955a86e6eb",
+  "verified_at": "2026-10-19T19:40:29.218100+00:00",
+  "compiler": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_extraction": "exact git show bytes, manifest retained",
+  "four_frozen_modules_independent_objects_initially_empty": true,
+  "author_four_module_object_prefix_removed": true,
+  "other_object_candidates_for_four_modules": false,
+  "old_dependencies_reused_not_recompiled": true,
+  "builds": [
+    {
+      "module": "InteriorBaselineAndEndCells",
+      "receipt": "build/InteriorBaselineAndEndCells-001.json",
+      "source_sha256": "e1edf9f481e4447394e39b150f29f30cb9571c15ad3ffd66c2881c218e8b7134",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 4.03551125
+    },
+    {
+      "module": "NativeEndSeamFixing",
+      "receipt": "build/NativeEndSeamFixing-001.json",
+      "source_sha256": "cb1568cb6e4200868183513cbf08016edcc0c24067bfa3c44bf37bd387e5c888",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 4.302579625
+    },
+    {
+      "module": "ActualFiniteEndPasting",
+      "receipt": "build/ActualFiniteEndPasting-001.json",
+      "source_sha256": "24d581148bf42a9e9a5342d2da6ef8415139593f75ff1fb18e12392151b1f1ec",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 4.251346374999999
+    },
+    {
+      "module": "ActualEndCellUpperTransport",
+      "receipt": "build/ActualEndCellUpperTransport-001.json",
+      "source_sha256": "4fb85ed200609399c5033a96d4604d28586a3b554f33dcb9abdee753e4089612",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 4.785769792
+    },
+    {
+      "module": "Audit",
+      "receipt": "build/Audit-001.json",
+      "source_sha256": "13881701a0e4f2877d7f2ee5a6a492a8d876b3a23199ca68e63ffd5783c8cc99",
+      "exit_code": 0,
+      "warnings": 0,
+      "seconds": 54.231679207999996
+    }
+  ],
+  "all_owned_declarations": 34,
+  "including_private_generated": true,
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rejects_owned_axiom_unsafe_partial_implementedBy": true,
+  "source_semantics_accepted": [
+    "all interior corrections explicitly retained",
+    "whole original physical end cells and same A cuts retained",
+    "actual closed disjoint native W regions",
+    "actual strict kernel/cap interior support",
+    "source/target restrictions and real noninterior seam fixing",
+    "outside membership iff with interior baseline retained",
+    "actual finite gluing inverse and both continuities",
+    "original-F end-cell upper transport with no hidden certificate"
+  ],
+  "not_proved_by_reviewed_commit": [
+    "full interior attached-cell replacement",
+    "separate end preservation of the full composite e",
+    "pointwise deep fixing",
+    "handle cancellation/proper product/DET/original Poincare"
+  ],
+  "original_author_sources_modified": false,
+  "human_expert_original_problem_correspondence_confirmed": false,
+  "global_completion_percent_changed": false
+}
