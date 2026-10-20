@@ -1,0 +1,34 @@
+AUDIT	Poincare4D.RetainedInstantPushDensity.instant_push_mem_retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedInstantPushDensity.closure_retained_inter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedInstantPushDensity.retained_eq_closure_interior	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	RetainedInstantPushDensity	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.RetainedInstantPushDensity.instant_push_mem_retained : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {A : Set X} (H : C(↑unitInterval × ↑A, ↑A)),
+  (∀ (z : ↑A), H (0, z) = z) →
+    ∀ {x : X} (hx : x ∈ Poincare4D.RetainedClosedComponents.retained A) (s : ↑unitInterval),
+      ↑(H (s, ⟨x, ⋯⟩)) ∈ Poincare4D.RetainedClosedComponents.retained A
+@Poincare4D.RetainedInstantPushDensity.closure_retained_inter : ∀ {X : Type u_1} [inst : TopologicalSpace X] {A : Set X}
+  [LocallyConnectedSpace X] {B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              closure (Poincare4D.RetainedClosedComponents.retained A ∩ B) =
+                Poincare4D.RetainedClosedComponents.retained A
+@Poincare4D.RetainedInstantPushDensity.retained_eq_closure_interior : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {A : Set X} [LocallyConnectedSpace X] {B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              Poincare4D.RetainedClosedComponents.retained A =
+                closure (interior (Poincare4D.RetainedClosedComponents.retained A))
+'Poincare4D.RetainedInstantPushDensity.retained_eq_closure_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
