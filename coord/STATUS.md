@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:33:48.944897+00:00
+Updated: 2026-10-20T17:34:20.131542+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -698,7 +698,7 @@ hint: Use -f if you really want to add them.
 hint: Turn this message off by running
 hint: "git config advice.addIgnoredFile false"
 
-External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: EXACT_ACTUAL_NEW_TAIL_INTERIOR_AND_LATERAL_FRONTIER — 
+External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: AUTHOR_COMPILED_HOST_COMMITTED_BOUNDED_STOP_METADATA_RECOVERY — 
 External reservation development-pull-c14486f9145a4637aab8b1599e1e093e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_NEXT_ASSEMBLED_MILESTONE — 
 External reservation CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY: AUTHOR_COMPILED_ALL20_STD3_PENDING_NEW_ASSEMBLED_SEMANTIC_REVIEW — 
