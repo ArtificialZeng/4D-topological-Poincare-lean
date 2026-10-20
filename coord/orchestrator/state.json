@@ -1588143,6 +1588143,37 @@
       ],
       "total_owned": 176,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T20:59:39.052798+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FOOT-ADJOINING-REGION",
+      "candidate_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba",
+      "record_sha256": "d5c70b2c351f91a28379cd71770694cf8fdc27707ab997fa974704a2c22c3ec5"
+    },
+    {
+      "at": "2026-10-20T20:59:39.214330+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING",
+      "candidate_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+      "record_sha256": "348c19d78bfb54d03c9ee910e019be159b15589332bf0d16ecb33a6cdfcb7ed0"
+    },
+    {
+      "at": "2026-10-20T20:59:39.369343+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+      "candidate_sha": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a",
+      "record_sha256": "143f5e22f1a75ce8b77a84bbbdf50ccff0d364cc6c5866b357661c11b45f2f83"
+    },
+    {
+      "at": "2026-10-20T20:59:39.369393+00:00",
+      "kind": "actual_adjoining_regions_forests_and_hard_successors_registered",
+      "candidate_shas": [
+        "a2279795c814669e606d46cdbfd80ca8517a74ba",
+        "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+        "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a"
+      ],
+      "parent_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1589067,7 +1589098,7 @@
       "deepseek": 77
     }
   },
-  "updated_at": "2026-10-20T20:57:57.983916+00:00",
+  "updated_at": "2026-10-20T20:59:39.369396+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1621227,6 +1621258,300 @@
       ],
       "claimed_at": "2026-10-20T20:56:17.846636+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-ACTUAL-FOOT-ADJOINING-REGION": {
+      "id": "CX-ACTUAL-FOOT-ADJOINING-REGION",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_foot_adjoining_region/"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-foot-adjoining-region",
+      "dependencies": [
+        "CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART",
+        "CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET"
+      ],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP",
+      "candidate_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba",
+      "theorem_statement": "# Actual foot adjoining region: author handoff\n\nStatus: **AUTHOR_COMPILED_ALL24_STD3**. Five new mathematical modules, one all-owned audit. No Git/index/Engine operation or old-source edit.\n\n`Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_adjoining_foot_chart` and its `Top` analogue take ANY already selected original smooth retained whole halfhandle S, the original signed endpoint derivatives and c=0 or1. They internally supply one genuine OPEN `OpenFootPairChart B` around the COMPLETE original closed foot, and prove on EVERY z in B.chart.source:\n\n```text\nB.chart z in range S.calibrated.map iff\n  (if c=0 then 0<=z.time else z.time<=1) and\n  norm z.normal<=S.calibrated.base.radius and\n  (z.nativeclock : Real)<=1/2.\n```\n\nThe normal coordinate remains the original `Fin 3 -> Real` sup norm. The clock is the original native halfclock, with the entire old roof at1/2. There is no replacement by a Euclidean ball or reduced old foot. The output OpenFootPairChart still fixes the original old foot pointwise, preserves transverse/native labels in the coordinate change and inverse, and proves retained iff the exterior time halfspace on its whole open source. The selected old S and its whole map are unchanged.\n\n## Actual construction and the source issue\n\n`FootChartRestriction` obtains the existing internally proved pairchart, then genuinely restricts its coordinate source by `|oldtime-c|<eta`. The physical chart is the true restricted inverse composed with the SAME S.chart. All old complete-foot parameters remain in the restricted source because their oldtime is exactlyc. The restriction acts on the actual OLD-time source, so no unsupported source-band property is assumed for newtime. Inverse foot fixing is derived from the old pairchart's physical pointwise fixing and S.chart's actual source inverse identities.\n\n`FootParameterBox` constructs `fullClock s = 2*s` when the given native label is<=1/2 and proves `halfClock(fullClock s)=s`. It constructs actual FootParameters and WholeHalfHandleDomain labels with the original closed Fin3 normal ball. The scalar order comparison explicitly uses old/new exterior-side equivalence plus equality-at-foot, not a Morse-height inference from nonretention.\n\n`WholeImageInFootChart` proves equality-at-foot for the old inverse time and the new time by complete-foot fixing, inverse labels and actual chart-source injectivity. The old ambient retained iff and new pairchart retained iff then compare the two exterior sides. Since the OLD time lies in the actual eta<1/4 band, this gives exactly oldtime in[0,1] iff the indicated new inward halfspace.\n\nFor the forward whole-image implication, every original whole parameter is in the SAME old source by S.whole_source; S.restriction and real chart-source injectivity identify it with the selected inverse parameter. This supplies all original normal/clock bounds and oldtime interval. For the reverse implication the proof constructs a literal original whole parameter from the inverse labels and bounds and applies S.restriction. No desired range-membership statement, inverse, regularity or physical-clock certificate is an added terminal input.\n\nThe only ambient membership used by the generic core is the previously proved retained-set germ, supplied internally at the actual terminal by `ActualWholeHalfhandleAmbientFeet.Bottom/Top.exists_ambient_foot`. The returned whole-image theorem does not assume its own membership law. `not retained` is never converted into `g<a`.\n\n## Compile and audit evidence\n\n- First complete bottom-left terminal: `BottomLeftCheckpoint-001`, official4.35 exit0, empty log. This checkpoint passed before the double-end/double-foot terminal was added.\n- General Bottom/Top, bothc=0/1 terminal: `ActualFootAdjoiningRegion-001`, official4.35 exit0, empty log.\n- All five mathematical modules have empty final logs, current source hashes matching their source-stable success receipts and exact current object hashes. Historical development failures and the removed unused-simp warning remain preserved in build records.\n- ONE all-owned `Audit-001` exit0: **24 declarations**, including generated/internal declarations, module counts FootChartRestriction3 / FootParameterBox13 / WholeImageInFootChart4 / BottomLeftCheckpoint2 / ActualFootAdjoiningRegion2. Every transitive axiom set is standard-three only. The audit rejects owned axioms and unsafe/partial/implementedBy and separately prints the three actual terminal signatures and their axioms.\n- Existing frozen dependencies were reused without rebuilding; ownobjects is first in LEAN_PATH. This is neither a whole-library rebuild nor independent semantic acceptance. Root owns exact proof SHA pinning, review and integration.\n\n## Consumer boundary\n\nThis closes the exact local whole-image region needed when consuming an original halfhandle foot chart in actual Aplus/corner/relative-exchange work. It does not assert a linear physical W-clock for an arbitrary opaqueS, nor complete rounding, exchange/globalpi0, Whitney/DET, Casson standardness, same-W proper product or original Poincare. New physical coherence remains a separately available record if a later consumer selects it; it is not assumed here.\n\nExact source hashes and receipts: source-manifest.json, successful-receipts.json and PROVENANCE.json. No old frozen source was changed. Root may freeze this packet.\n",
+      "consumer": "Original actual halfhandle neighborhood and finite relation-control consumers; not fullrounding/exchange/product",
+      "updated_at": "2026-10-20T20:59:38.850750+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-FOOT-ADJOINING-REGION": {
+          "a2279795c814669e606d46cdbfd80ca8517a74ba": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FOOT-ADJOINING-REGION",
+            "candidate_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba",
+            "base_sha": "d8986edf19666a64c7fbe26c807d08a9a2a2579f",
+            "sources": {
+              "research/git_codex/actual_foot_adjoining_region/FootChartRestriction.lean": "10e673034ac3ef00feeafd8ff893eed1f8ab056297201b9c57e01c73d397879e",
+              "research/git_codex/actual_foot_adjoining_region/FootParameterBox.lean": "c96eb66d8352df82152a1ced4c126713077553264f186592db38b668ad2608b9",
+              "research/git_codex/actual_foot_adjoining_region/WholeImageInFootChart.lean": "a35d971d51d431a3064ed5906d208dcca62626d28af61554ae4cf2365fdf0296",
+              "research/git_codex/actual_foot_adjoining_region/BottomLeftCheckpoint.lean": "d09ee3b998936076605344b2a254d783202c6abd67f392e1b116981c98c2da26",
+              "research/git_codex/actual_foot_adjoining_region/ActualFootAdjoiningRegion.lean": "7f0f86721ceb4fa6ee8d22c5e5ec779081d2bf9b4fef1bd9f0bc692d739b6d3b",
+              "research/git_codex/actual_foot_adjoining_region/Audit.lean": "a95344e82cc45a1d3c5bff7915d3a81adf02409f904adf024ca82e2119aad1a7"
+            },
+            "build": {
+              "module": "ActualFootAdjoiningRegion",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/ActualFootAdjoiningRegion.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/objects/ActualFootAdjoiningRegion.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region",
+              "exit_code": 0,
+              "started_at": "2026-10-20T20:40:56.400642+00:00",
+              "finished_at": "2026-10-20T20:41:06.811268+00:00",
+              "seconds": 10.409247959,
+              "source_sha256": "7f0f86721ceb4fa6ee8d22c5e5ec779081d2bf9b4fef1bd9f0bc692d739b6d3b",
+              "source_sha256_after": "7f0f86721ceb4fa6ee8d22c5e5ec779081d2bf9b4fef1bd9f0bc692d739b6d3b",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/build/ActualFootAdjoiningRegion-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "2a08890198236532b7f2036eab4b41a53e13e4ff8d3313f1e66163f105c98f0b",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/objects/ActualFootAdjoiningRegion.olean",
+              "olean_sha256": "104d55f64f047e64f5c7b8c76d90312ce3a5d9b3edf14801d08e71bfd8178c7c"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART",
+                "candidate_sha": "73163b85e66a0bf01768e1faa97a3bd822069199"
+              },
+              {
+                "task_id": "CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET",
+                "candidate_sha": "0e7d6bd00d3fac7174585463abe9f210d71cda6d"
+              }
+            ],
+            "record_sha256": "d5c70b2c351f91a28379cd71770694cf8fdc27707ab997fa974704a2c22c3ec5",
+            "recorded_at": "2026-10-20T20:59:39.052773+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FOOT-ADJOINING-REGION": "a2279795c814669e606d46cdbfd80ca8517a74ba"
+      },
+      "base_sha": "d8986edf19666a64c7fbe26c807d08a9a2a2579f"
+    },
+    "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING": {
+      "id": "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_foot_corner_straightening/"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-foot-corner-straightening",
+      "dependencies": [
+        "CX-ACTUAL-FOOT-ADJOINING-REGION"
+      ],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP",
+      "candidate_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+      "theorem_statement": "# Actual foot corner: scoped author checkpoint\n\n**AUTHOR_COMPILED_ALL61_STD3_SCOPED_CP.** Four mathematical sources and one all-owned audit. This freezes the actual union, finite concave homeomorphism and actual active-source checkpoint requested by root. It does **not** certify the final actual signed-coordinate/native-chart pullback or full corner straightening.\n\n## Actual single Aplus on the SAME chart\n\n`ActualFootUnion.adjoining_union_iff` consumes the already selected actual B and its proved whole-image shape; it does not choose another chart. The Bottom/Top `exists_adjoining_union_chart` terminals internally obtain that SAME B once and return BOTH the original whole-image law AND, on EVERY point of its actual open source:\n\n```text\nB.chart z in retainedSet R m union range S.calibrated.map iff\n  outside_time(c,z.time) OR\n  (norm z.normal<=S.calibrated.base.radius AND nativeclock(z)<=1/2).\n```\n\nBoth actual physical ends and bothc=0/1 are covered for ANY original selected S with only the original endpoint derivative signs. The normal norm is unchanged Fin3 supnorm. The union is the literal single-branch adjoining set, not a newly recognized model and not an unproved claim about other branches entering the chart.\n\n## Explicit finite concave homeomorphism\n\nFor every NONEMPTY finite indexI, `FiniteConcave.homeomorph` is a genuine GLOBAL homeomorphism of `Real × (I -> Real)`:\n\n```text\nH(t,x) = (min(t,max_i x_i), fun i => x_i-t)\na = min(0,max_i d_i)\nH^-1(y,d) = (y-a, fun i => d_i+y-a).\n```\n\nThe proof constructs the finite maximum, proves translation equivariance and continuity, proves BOTH inverse identities, and proves `halfspace_iff` and `image_junction` for `{t<=0 OR forall i,x_i<=0}`. `withInactive Y` and its laws retain every inactive Y coordinate literally. In particular a native interval can be an identity factor when it is inactive. No smoothness, isotopy or rounding is asserted for this min/max map.\n\n## Actual active constraints and local source\n\n`ActiveFoot.Index = Option(Fin3 × Bool)` contains six real inequalities `+/-v_i-r<=0` and the original roof `s-1/2<=0`. `closed_box_iff` proves these are exactly the original closed supnorm cube and roof. The finite active set is defined by equality at the ACTUAL pointz0.\n\n`inactiveNeighborhood` is a genuine OPEN set in the full original ArcEndParameters, and containsz0 whenever it belongs to the actual normal/roof box. Every inactive constraint is strictly negative throughout this neighborhood. `local_box_iff_active` reduces the actual box to its active constraints there.\n\nCrucially, `slot : Index -> Fin4` assigns only the three normal coordinates and one roof clock. `active_slot_injective r hr z0` proves from ORIGINAL r>0 that distinct active constraints have different physical slots: the positive and negative signs of one normal coordinate cannot both be active. The seven inequalities are never treated as seven independent physical dimensions.\n\nActive nonemptiness is supplied at a genuine normal-coordinate/roof boundary point by `active_nonempty_of_normal_or_roof`. At nativeclock0, `physical_zero_roof_inactive` rules out an active roof. At an active roof, `active_roof_is_native_interior` gives0<s<1. These facts justify the separate remaining native-boundary and native-interior constructions; they do not themselves construct their chart.\n\n`LocalActualUnionShape.Bottom/Top.exists_actual_active_union_chart` internally supply the same actual B and, for every relevant actual source pointz0, a genuine ambient OPEN V containingz0 and contained in B.chart.source. On EVERY point ofV the literal actual single Aplus is exactly outside-time OR all actual active inequalities<=0. No desired homeomorphism, regularity or final halfspace certificate is an input.\n\n## Validation and freeze\n\nAll four mathematical sources compiled with official Lean4.35 and EMPTY final logs. Current source and object hashes match their source-stable success receipts. ONE `Audit-001` passes every owned declaration, including generated/internal declarations: **61 total**, module counts ActualFootUnion4 / FiniteConcaveStraightening25 / ActualActiveFootConstraints29 / LocalActualUnionShape3. Every transitive axiom set is a subset of propext/Classical.choice/Quot.sound. The audit rejects owned axioms and unsafe/partial/implementedBy and prints actual terminal signatures and axiom reports. Exact source/log/object/receipt bindings are in the manifests.\n\nFrozen predecessor objects were reused; no dependency-source rebuild or whole-library gate is claimed. A bounded canonical search found no same min/max homeomorphism; the unrelated old two-dimensional square constructions were neither repeated nor modified. Root owns proof-SHA pinning, independent review and integration. No Git/index/Engine operation or frozen old source edit occurred.\n\n## Exact remaining consumer\n\nThe actual signed affine active/inactive coordinate producer is assigned by root to the separate `actual_active_slot_coordinates` scope. This packet's min/max theorem is its sole concave homeomorphism and must be reused. After that producer compiles, the remaining actual B-chart consumer must combine the time orientation, signed coordinate reindexing and, for an active roof, a genuine native-interior open coordinate chart.\n\nAt clock INTERIOR points, that consumer should prove the actual topological halfspace chart. At nativeclock0 the tail frontier meets the original native boundary in a real TWO-FACE corner; it must be reported and modeled as such, not called a single smooth halfspace. Nativeclock stays an identity factor when roof is inactive. Full C-infinity rounding, ambient isotopy, relative exchange/globalpi0, Whitney/DET, Casson standardness, proper product and original theorem completion remain outside this checkpoint. `NEXT_ACTUAL_PRODUCER.md` records the exact unproved assembly and adds no Prop certificate.\n",
+      "consumer": "Original actual halfhandle neighborhood and finite relation-control consumers; not fullrounding/exchange/product",
+      "updated_at": "2026-10-20T20:59:39.053043+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING": {
+          "0a93e60b4ac5a46bc8d30c022df3746884311d03": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING",
+            "candidate_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+            "base_sha": "68661eb8718fa692d5fd0591e9ceee8ddc614e32",
+            "sources": {
+              "research/git_codex/actual_foot_corner_straightening/ActualFootUnion.lean": "b8edefd9f1f69a2f90e7a84ebd5f5b55b50c2d47ac8ae47ac769155bf84385dc",
+              "research/git_codex/actual_foot_corner_straightening/FiniteConcaveStraightening.lean": "f74e67b4025d952e9f1e653c8091617f01941e9e4e3650db842d01c4ab273bd6",
+              "research/git_codex/actual_foot_corner_straightening/ActualActiveFootConstraints.lean": "12e63108a341badd29918422020fa290fc2e4c25e2dd758b790455eecd9a15cd",
+              "research/git_codex/actual_foot_corner_straightening/LocalActualUnionShape.lean": "1e9bc415cd1c13ac12532ef28346ddb042a0c8a94943db6e3566367a4c33691a",
+              "research/git_codex/actual_foot_corner_straightening/Audit.lean": "e3323af39a892ba2724b03bcddca27b18eb02096846bd2e314b29e8384fb0bfe"
+            },
+            "build": {
+              "module": "LocalActualUnionShape",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening/LocalActualUnionShape.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening/objects/LocalActualUnionShape.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening",
+              "exit_code": 0,
+              "started_at": "2026-10-20T20:53:31.251217+00:00",
+              "finished_at": "2026-10-20T20:53:44.859888+00:00",
+              "seconds": 13.608335541999999,
+              "source_sha256": "1e9bc415cd1c13ac12532ef28346ddb042a0c8a94943db6e3566367a4c33691a",
+              "source_sha256_after": "1e9bc415cd1c13ac12532ef28346ddb042a0c8a94943db6e3566367a4c33691a",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening/build/LocalActualUnionShape-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "8e57ee5c1f81e33ff0eef13430d29edc69f3e507446d49fd9ba362db71deeedf",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_straightening/objects/LocalActualUnionShape.olean",
+              "olean_sha256": "7ff1ac8fede193af57859d621aa7de4944a5c7701bc55e588579d7a5f6c26b2d"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-FOOT-ADJOINING-REGION",
+                "candidate_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba"
+              }
+            ],
+            "record_sha256": "348c19d78bfb54d03c9ee910e019be159b15589332bf0d16ecb33a6cdfcb7ed0",
+            "recorded_at": "2026-10-20T20:59:39.214303+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING": "0a93e60b4ac5a46bc8d30c022df3746884311d03"
+      },
+      "base_sha": "68661eb8718fa692d5fd0591e9ceee8ddc614e32"
+    },
+    "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY": {
+      "id": "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_physical_forest_connectivity/"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-physical-forest-connectivity",
+      "dependencies": [
+        "CX-ACTUAL-FINITE-BOUNDARY-COMPONENT-SELECTION",
+        "DS-123-FINITE-FIBRE-FOREST"
+      ],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP",
+      "candidate_sha": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a",
+      "theorem_statement": "# Actual original-R physical finite-forest connectivity\n\nTask: CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY. Author: Codex proof engineer. Status: author compiled; independent mathematical milestone acceptance remains separate. No Git/Engine or old source modifications.\n\n## Exact new consumer\n\nFor the SAME `R : OriginalRealization U`, original stage indices `m ≤ n`, physical trace `Sᵉₐ := e ⁻¹' retainedSet R a`, and `K := ConnectedComponents Sᵉₙ`, define the natural maps\n\n* `q : K → ConnectedComponents (retainedSet R n)` by the actual physical inclusion into W;\n* `b : K → ConnectedComponents Sᵉₘ` by the actual original-stage inclusion.\n\n`retainedStarEdges R e hmn` is EXACTLY DS123 `starEdges q`, filtered by `b(edge.1) ≠ b(edge.2)`. It does not use or assert the invalid implication `b i = b j → q i = q j`. The actual bottom/top edge Finsets discharge K-finiteness internally from the fixed predecessor. Each selected edge is non-loop, has equal q-values and different b-values.\n\n`original_bottom_forest_connectivity` and `original_top_forest_connectivity` then prove:\n\nGiven T containing Sᵉₘ, endpoints p_edge/q_edge in Sᵉₙ representing the two prescribed deep physical components, and a JoinedIn T for EACH selected finite edge, ALL actual x,y in Sᵉₙ with equal q-values are JoinedIn T. The bottom ambient is P, the top ambient is U throughout.\n\nThese terminal statements have NO extra finite-components, local-path-connectedness, component-path, original-stage-inclusion or desired final all-points connectivity hypotheses. The selected-edge endpoints and JoinedIn paths are explicit still-undischarged GEOMETRY inputs, intentionally provided for DS147 + actual halfhandle-family realization. Endpoint distinctness is not needed for this consumer and is not claimed here.\n\n## Proof and reuse\n\n`original_retained_stage_antitone` is derived from the already-proved literal identity `retainedSet R a = (interior (filledHull (R.exhaustion a)))ᶜ`, actual exhaustion inclusion and existing filledHull_mono. No selected j/k or alternate original R is introduced.\n\n`componentMap` is a small quotient adapter for a genuine continuous map, using Mathlib connected-image containment; both maps evaluate exactly on mk. DS123 starRoot/starEdges and `eqvGen_starEdges_iff` are consumed verbatim, not re-proved. The relation lift uses existing actual deep physical LPC to join points in a common deep component; if b-values are equal, actual middle LPC produces a path already contained in T. Otherwise it concatenates the supplied finite edge path with the two actual deep-component paths. EqvGen transport yields the all-points conclusion.\n\n## Mathematical source and limitations\n\nFreedman, *The topology of four-dimensional manifolds* (1982), §10, printed pp. 440–441, local `research/sources/freedman1982.txt` lines 3474–3497 (second improvement). This packet formalizes the finite component-merger CONNECTIVITY consumer underlying that improvement.\n\nIt does not construct new embedded arcs/halfhandles, realize edge paths, round corners, prove a relative (5,4) exchange, construct cofinal back-and-forth neighborhoods, establish reverse/global π₀ injectivity or surjectivity, prove DET or a product structure, or complete the original Poincaré theorem. True halfhandle geometry and later cofinal exchange remain separate obligations.\n\n## Validation and frozen handoff\n\nOfficial Lean 4.35.0: ActualRetainedComponentMaps-002, PhysicalForestConnectivity-001 and ActualBottomTopForestConnectivity-001 all exit 0 with empty logs. ONE Audit-001 covers ALL32 owned declarations (including generated auxiliaries): modules 19/7/6. Every transitive axiom set is contained in propext/Classical.choice/Quot.sound; owned axioms, unsafe/partial/implementedBy are rejected. Seven precise critical declarations additionally have actual #print axioms output.\n\nThe actual physical finite/LPC supplier is fixed at `96aa87da06eb83186cdef54f89971a91fc80c6ba`. Infinite-point supplier `d8986edf19666a64c7fbe26c807d08a9a2a2579f` is for DS147 and NOT required/imported here. Existing DS123 source hash is recorded as provenance without mutating its files or rebuilding it; root will pin its existing Git candidate if needed.\n\nRoot owns Git commit and formal handoff; exact selected files are in host-files.txt.\n",
+      "consumer": "Original actual halfhandle neighborhood and finite relation-control consumers; not fullrounding/exchange/product",
+      "updated_at": "2026-10-20T20:59:39.215079+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY": {
+          "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+            "candidate_sha": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a",
+            "base_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba",
+            "sources": {
+              "research/git_codex/actual_physical_forest_connectivity/source/ActualBottomTopForestConnectivity.lean": "fa2a8063fb4d783e7256c461b9755b9bfc7bd83a55f1991e397f401503c40916",
+              "research/git_codex/actual_physical_forest_connectivity/source/ActualRetainedComponentMaps.lean": "428f437d1db1f29b2bb4fa8cb294892ec07bfc3b7d8abc20db09c6f696c4cd72",
+              "research/git_codex/actual_physical_forest_connectivity/source/Audit.lean": "4aefac7bdb7be0d71836061b7c84753431f0241f80ac72998fffead8e0e8f9d8",
+              "research/git_codex/actual_physical_forest_connectivity/source/PhysicalForestConnectivity.lean": "7ccd11026de24f0b59cd5509fe130979ee11b16a3adbc560bc998436826ab439"
+            },
+            "build": {
+              "module": "ActualBottomTopForestConnectivity",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/source/ActualBottomTopForestConnectivity.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/objects/ActualBottomTopForestConnectivity.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity",
+              "started_at": "2026-10-20T20:47:29.607197+00:00",
+              "finished_at": "2026-10-20T20:47:40.651661+00:00",
+              "exit_code": 0,
+              "source_sha256": "fa2a8063fb4d783e7256c461b9755b9bfc7bd83a55f1991e397f401503c40916",
+              "source_sha256_after": "fa2a8063fb4d783e7256c461b9755b9bfc7bd83a55f1991e397f401503c40916",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/build/ActualBottomTopForestConnectivity-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_forest_connectivity/objects/ActualBottomTopForestConnectivity.olean",
+              "olean_sha256": "0d223991a80f07697e74c50329244b3ba1c2b73015efd770339af19d9f74235d"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-FINITE-BOUNDARY-COMPONENT-SELECTION",
+                "candidate_sha": "96aa87da06eb83186cdef54f89971a91fc80c6ba"
+              },
+              {
+                "task_id": "DS-123-FINITE-FIBRE-FOREST",
+                "candidate_sha": "608e98630933158325fa2742a17d518854f90085"
+              }
+            ],
+            "record_sha256": "143f5e22f1a75ce8b77a84bbbdf50ccff0d364cc6c5866b357661c11b45f2f83",
+            "recorded_at": "2026-10-20T20:59:39.369318+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a"
+      },
+      "base_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba"
+    },
+    "CX-ACTUAL-ACTIVE-SLOT-COORDINATES": {
+      "id": "CX-ACTUAL-ACTIVE-SLOT-COORDINATES",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_active_slot_coordinates/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-active-slot-coordinates",
+      "theorem_statement": "Faithful active signed-affine coordinates with actual native4slot injection, inverse and inactive identity; not duplicate union/minmax, preserveclock whenroofinactive.",
+      "consumer": "Actual original properhandle exchange path",
+      "updated_at": "2026-10-20T20:59:39.369382+00:00"
+    },
+    "CX-ACTUAL-FOOT-CORNER-PULLBACK": {
+      "id": "CX-ACTUAL-FOOT-CORNER-PULLBACK",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_foot_corner_pullback/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-foot-corner-pullback",
+      "theorem_statement": "ActualB chart pullback: true nativeclock interior chart andrighttimeflip then signedslot/concavehomeo; physicalclock0 treated genuine2facecorner not falselysmoothhalfspace.",
+      "consumer": "Actual original properhandle exchange path",
+      "updated_at": "2026-10-20T20:59:39.369388+00:00"
+    },
+    "CX-ORIGINAL-FINITE-PI0-AUGMENTATION": {
+      "id": "CX-ORIGINAL-FINITE-PI0-AUGMENTATION",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/original_finite_pi0_augmentation/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+        "DS-147-ACTUAL-FINITE-COMPONENT-ENDPOINTS",
+        "CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY",
+        "CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-original-finite-pi0-augmentation",
+      "theorem_statement": "OriginalR supplies samej/k/all originalgeom witnesses, samefiniteDS140Aplus anduniform both-end deepWCC=>physicalAplusJoinedIn without p/q ordesiredjoin finalinputs. Notrounded/exchange/globalpi0/product.",
+      "consumer": "Actual original properhandle exchange path",
+      "updated_at": "2026-10-20T20:59:39.369390+00:00"
     }
   },
   "recovery": {
@@ -1622454,6 +1622779,27 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "36ca0d0198f91c4c9a534a6cb36f5bbcd88f73130fbab8c5975558a4f681f982",
       "updated_at": "2026-10-20T20:52:44.971977+00:00"
+    },
+    "cx-actual-foot-adjoining-region": {
+      "task_id": "CX-ACTUAL-FOOT-ADJOINING-REGION",
+      "candidate_sha": "a2279795c814669e606d46cdbfd80ca8517a74ba",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "d5c70b2c351f91a28379cd71770694cf8fdc27707ab997fa974704a2c22c3ec5",
+      "updated_at": "2026-10-20T20:59:39.052790+00:00"
+    },
+    "cx-actual-foot-corner-straightening": {
+      "task_id": "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING",
+      "candidate_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "348c19d78bfb54d03c9ee910e019be159b15589332bf0d16ecb33a6cdfcb7ed0",
+      "updated_at": "2026-10-20T20:59:39.214325+00:00"
+    },
+    "cx-actual-physical-forest-connectivity": {
+      "task_id": "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+      "candidate_sha": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "143f5e22f1a75ce8b77a84bbbdf50ccff0d364cc6c5866b357661c11b45f2f83",
+      "updated_at": "2026-10-20T20:59:39.369339+00:00"
     }
   },
   "dispatch_context_policy": {

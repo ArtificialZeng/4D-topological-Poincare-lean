@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T20:57:58.867049+00:00
+Updated: 2026-10-20T20:59:40.359967+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,6 +40,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | DS-148-ACTUAL-COMPACT-SUPPORT-PROPER-COLLAPSE | deepseek | CLAIMED | Development pull claim development-pull-41bd44a6422240f4842ac0edb7fa8121 |
+| CX-ACTUAL-ACTIVE-SLOT-COORDINATES | codex | IN_PROGRESS |  |
+| CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
+| CX-ORIGINAL-FINITE-PI0-AUGMENTATION | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -761,6 +764,12 @@ External reservation DS-147-ACTUAL-FINITE-COMPONENT-ENDPOINTS: AUTHOR_MATH_COMPI
 External reservation development-pull-b16923670fc346028cda572d7794edb7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-147-actual-finite-component-endpoints/READY_FOR_COMMIT.json'
 External reservation DS-148-ACTUAL-COMPACT-SUPPORT-PROPER-COLLAPSE: ROOT_SCAFFOLD_COMPILED_ACTUAL_COMPACT_PROPER_CONTROL — 
 External reservation development-pull-41bd44a6422240f4842ac0edb7fa8121: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-ACTUAL-FOOT-ADJOINING-REGION: AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP — 
+External reservation CX-ACTUAL-FOOT-CORNER-STRAIGHTENING: AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP — 
+External reservation CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY: AUTHOR_COMPILED_STD3_EXPLICIT_SCOPED_CP — 
+External reservation CX-ACTUAL-ACTIVE-SLOT-COORDINATES: AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY — 
+External reservation CX-ACTUAL-FOOT-CORNER-PULLBACK: AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY — 
+External reservation CX-ORIGINAL-FINITE-PI0-AUGMENTATION: AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
