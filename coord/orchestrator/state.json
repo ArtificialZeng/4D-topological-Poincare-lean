@@ -1584044,6 +1584044,13 @@
       "consumer": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME",
       "consumer_actual_ACK": true,
       "predecessor_sha": "d4420df43580279a2a9910f42484578c8958cb29"
+    },
+    {
+      "at": "2026-10-20T08:12:07.110437+00:00",
+      "kind": "development_claimed",
+      "task": "DS-105-MIXED-CORNER-FRAME",
+      "claim_id": "development-pull-c5b59e40c66a457d9b8989bbb96708a7",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1584968,7 +1584975,7 @@
       "deepseek": 21
     }
   },
-  "updated_at": "2026-10-20T08:12:05.030073+00:00",
+  "updated_at": "2026-10-20T08:12:07.110475+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1601778,7 +1601785,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_CONSUMER_ACKED_LINEAR_FRAME",
       "allowed_paths": [
         "research/git_deepseek/DS-105-mixed-corner-frame/"
@@ -1601794,8 +1601801,22 @@
       "obligation_key": "ds105-actual-mixed-tangent-normal-full-linear-frame",
       "theorem_statement": "Exact packet quarterTurn:E2→L E2 with both coordinate formulas, nonzeroa,b produce actual CL equivalence L:((R×R)×(R×R))≃L(E2×E2) evaluating L((s,t),(u,v))=(t•b+u•Jb,s•a+v•Ja). No desired equivalence/basis asinput.",
       "consumer": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME actual normalquotient basis of SAME H patch, author has ACKed exact helper formula. Not global Whitney framing.",
-      "next_step": "Actually claim released slot, write source first, exact finite-dimensional normedlinear algebra only.",
-      "updated_at": "2026-10-20T08:12:05.029797+00:00"
+      "next_step": "Development pull claim development-pull-c5b59e40c66a457d9b8989bbb96708a7",
+      "updated_at": "2026-10-20T08:12:07.110432+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+          "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-c5b59e40c66a457d9b8989bbb96708a7",
+          "at": "2026-10-20T08:12:07.110434+00:00"
+        }
+      ]
     },
     "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME": {
       "id": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME",
@@ -1601814,6 +1601835,30 @@
       "proof_accepted": false,
       "theorem_statement": "Produce ContinuousNormalFrameOn SAME H/openSquare eps: actual derivativeinjective, continuous TN-vector sections, Fin2basis of genuine derivative-range quotient with literal representatives. Actual inverse-chart differential applied to (J betaPrime,0),(0,J alphaPrime); no desiredframe/basis or changedpatch inputs. Mandatory once-only same-tube producer retainsCepsHhH.",
       "next_step": "Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension."
+    },
+    "development-pull-c5b59e40c66a457d9b8989bbb96708a7": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-105-MIXED-CORNER-FRAME"
+      ],
+      "obligation_key": "ds105-actual-mixed-tangent-normal-full-linear-frame",
+      "allowed_paths": [
+        "research/git_deepseek/DS-105-mixed-corner-frame/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "fb486676edb04af99278d28684f7998c",
+      "dependency_pins": [
+        {
+          "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+          "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29"
+        }
+      ],
+      "claimed_at": "2026-10-20T08:12:07.110417+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {

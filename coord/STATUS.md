@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:12:05.827430+00:00
+Updated: 2026-10-20T08:12:07.944691+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -24,12 +24,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS | codex | IN_PROGRESS | Actual original tube definition check succeeded; active isolated author source. No framing/product/DET claim. |
 | CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION | codex | IN_PROGRESS | Real chart derivative and actual coordinate velocity proof plus H chainrule and mandatory two-tube consumer. DS104 pure mixed normed derivative kept separate. |
 | CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING | codex | IN_PROGRESS | Actual source frame/smoothness/closedembedding then exact canonicalOPEN E transport and endpointregularity derivation; root genericframe89b14aa reused. |
-| DS-105-MIXED-CORNER-FRAME | deepseek | READY | Actually claim released slot, write source first, exact finite-dimensional normedlinear algebra only. |
+| DS-105-MIXED-CORNER-FRAME | deepseek | CLAIMED | Development pull claim development-pull-c5b59e40c66a457d9b8989bbb96708a7 |
 | CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-105-MIXED-CORNER-FRAME |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -518,6 +518,7 @@ External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_O
 External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: ACTUAL_AUTHOR_ACK_EXACT_PRODUCER — 
 External reservation DS-105-MIXED-CORNER-FRAME: READY_EXACT_CONSUMER_ACKED_LINEAR_FRAME — 
 External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: ACTUAL_AUTHOR_ACK_EXACT_LOCAL_FRAME — 
+External reservation development-pull-c5b59e40c66a457d9b8989bbb96708a7: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
