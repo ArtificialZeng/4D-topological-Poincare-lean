@@ -1,0 +1,42 @@
+AUDIT	Poincare4D.RegularLevelArcStraightening.exists_regular_level_arc_straightening	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.translateHeight._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.HeightFootModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.translateHeight._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.translateHeight._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.translateHeight	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.TransverseSpace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.translateHeight._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcStraightening.localHeightGraphShear._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	LocalHeightGraphShear	15
+MODULE	RegularLevelArcStraightening	1
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.RegularLevelArcStraightening.localHeightGraphShear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularLevelArcStraightening.exists_regular_level_arc_straightening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.RegularLevelArcStraightening.exists_regular_level_arc_straightening : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M] {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ (γ : ℝ → M),
+      ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ →
+        ∀ (t₀ a : ℝ),
+          f (γ t₀) = a →
+            deriv (fun t => f (γ t)) t₀ ≠ 0 →
+              ∃ C,
+                γ t₀ ∈ C.source ∧
+                  ↑C.toPartialEquiv (γ t₀) = (0, 0) ∧
+                    (∀ y ∈ C.source, (↑C.toPartialEquiv y).1 = f y - a) ∧
+                      ∃ ε,
+                        0 < ε ∧
+                          ∀ t ∈ Set.Ioo (t₀ - ε) (t₀ + ε), γ t ∈ C.source ∧ ↑C.toPartialEquiv (γ t) = (f (γ t) - a, 0)
