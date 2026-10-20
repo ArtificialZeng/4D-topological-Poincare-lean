@@ -1,0 +1,69 @@
+@Poincare4D.HighIndexCellPi1.simplyConnected_overlap : ∀ {X : Type u_1} [inst : TopologicalSpace X] (k : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.CellBoundary k → X),
+      SimplyConnectedSpace
+        ↑(DifferentialGeometry.Topology.CellAttachment.outer k φ ∩
+            DifferentialGeometry.Topology.CellAttachment.inner k φ)
+@Poincare4D.HighIndexCellPi1.highCellAdjunctionLower_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (k : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.CellBoundary k → X),
+      Continuous φ →
+        ∀ (x : X),
+          Function.Bijective
+            ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.CellAttachment.cellAdjunctionLowerContinuousMap k φ)
+                x)
+@Poincare4D.HighIndexCellPi1.highCellAdjunctionLowerEquiv_toMonoidHom : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : PathConnectedSpace X] (k : ℕ) (hk : 3 ≤ k) (φ : DifferentialGeometry.Topology.CellBoundary k → X)
+  (hφ : Continuous φ) (x : X),
+  (Poincare4D.HighIndexCellPi1.highCellAdjunctionLowerEquiv k hk φ hφ x).toMonoidHom =
+    FundamentalGroup.map (DifferentialGeometry.Topology.CellAttachment.cellAdjunctionLowerContinuousMap k φ) x
+@Poincare4D.HighIndexCellPi1.fourCellAdjunctionLower_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (φ : DifferentialGeometry.Topology.CellBoundary 4 → X),
+  Continuous φ →
+    ∀ (x : X),
+      Function.Bijective
+        ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.CellAttachment.cellAdjunctionLowerContinuousMap 4 φ) x)
+@Poincare4D.HighIndexCellPi1.HighCellSequence.map_bijective : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [PathConnectedSpace X]
+  (S : Poincare4D.HighIndexCellPi1.HighCellSequence X Y i) (x : X), Function.Bijective ⇑(FundamentalGroup.map i x)
+@Poincare4D.HighIndexCellPi1.HighCellSequence.pi1Equiv_toMonoidHom : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [inst_2 : PathConnectedSpace X]
+  (S : Poincare4D.HighIndexCellPi1.HighCellSequence X Y i) (x : X),
+  (S.pi1Equiv x).toMonoidHom = FundamentalGroup.map i x
+@Poincare4D.HighIndexCellPi1.HighCellSequence.simplyConnected_iff : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [PathConnectedSpace X]
+  (S : Poincare4D.HighIndexCellPi1.HighCellSequence X Y i), SimplyConnectedSpace X ↔ SimplyConnectedSpace Y
+Poincare4D.HighIndexCellPi1.pointThreeFourSequence : Poincare4D.HighIndexCellPi1.HighCellSequence PUnit.{u_1 + 1}
+  Poincare4D.HighIndexCellPi1.PointThreeFourCellSpace Poincare4D.HighIndexCellPi1.pointThreeFourLowerMap
+Poincare4D.HighIndexCellPi1.threeCell_center_not_in_lower : DifferentialGeometry.Topology.CellAttachment.cellInteriorMap
+    3 Poincare4D.HighIndexCellPi1.pointThreeAttaching ⟨0, ⋯⟩ ∉
+  Set.range (DifferentialGeometry.Topology.adjunctionLower Poincare4D.HighIndexCellPi1.pointThreeAttaching)
+'Poincare4D.HighIndexCellPi1.highCellAdjunctionLower_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.HighIndexCellPi1.HighCellSequence.map_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.HighIndexCellPi1.HighCellSequence.simplyConnected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialGeometry.Topology.CellAttachment.fundamentalGroup_cellAdjunctionLower_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.HighIndexCellPi1.simplyConnected_iff_based_pi1_trivial : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (x : X), SimplyConnectedSpace X ↔ ∀ (g : FundamentalGroup X x), g = 1
+@Poincare4D.HighIndexCellPi1.HighCellSequence.targetPathConnected : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [PathConnectedSpace X]
+  (S : Poincare4D.HighIndexCellPi1.HighCellSequence X Y i), PathConnectedSpace Y
+Poincare4D.HighIndexCellPi1.pointThreeFour_pi1_bijective : Function.Bijective
+  ⇑(FundamentalGroup.map Poincare4D.HighIndexCellPi1.pointThreeFourLowerMap PUnit.unit)
+Poincare4D.HighIndexCellPi1.pointThreeFour_simplyConnected : SimplyConnectedSpace
+  Poincare4D.HighIndexCellPi1.PointThreeFourCellSpace
+'Poincare4D.HighIndexCellPi1.simplyConnected_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.HighIndexCellPi1.highCellAdjunctionLowerEquiv_toMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.HighIndexCellPi1.HighCellSequence.pi1Equiv_toMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.HighIndexCellPi1.pointThreeFour_simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.HighIndexCellPi1.threeCell_center_not_in_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
