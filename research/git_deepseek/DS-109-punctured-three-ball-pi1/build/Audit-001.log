@@ -1,0 +1,33 @@
+AUDIT	Poincare4D.PuncturedThreeBallPi1.simplyConnectedSpace_puncturedBall	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.inc._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.E3	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.tubeInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.inc	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.fundamentalGroup_map_comp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.tubeInclusion_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.inc_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.tubeInclusion_fundamentalGroup_map_bijective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.simplyConnectedSpace_ball	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.inc._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.PB	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.tubeInclusion._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.inc._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PuncturedThreeBallPi1.B	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	PuncturedThreeBallPi1	15
+COUNT	15
+Poincare4D.PuncturedThreeBallPi1.inc : (r : ℝ) →
+  C(Poincare4D.PuncturedThreeBallPi1.PB r, Poincare4D.PuncturedThreeBallPi1.B r)
+Poincare4D.PuncturedThreeBallPi1.tubeInclusion : (r : ℝ) →
+  C(Poincare4D.PuncturedThreeBallPi1.PB r × Circle, Poincare4D.PuncturedThreeBallPi1.B r × Circle)
+Poincare4D.PuncturedThreeBallPi1.simplyConnectedSpace_puncturedBall : ∀ (r : ℝ),
+  0 < r → SimplyConnectedSpace (Poincare4D.PuncturedThreeBallPi1.PB r)
+Poincare4D.PuncturedThreeBallPi1.tubeInclusion_fundamentalGroup_map_bijective : ∀ (r : ℝ),
+  0 < r →
+    ∀ (x : Poincare4D.PuncturedThreeBallPi1.PB r × Circle),
+      Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.PuncturedThreeBallPi1.tubeInclusion r) x)
+'Poincare4D.PuncturedThreeBallPi1.simplyConnectedSpace_puncturedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PuncturedThreeBallPi1.tubeInclusion_fundamentalGroup_map_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

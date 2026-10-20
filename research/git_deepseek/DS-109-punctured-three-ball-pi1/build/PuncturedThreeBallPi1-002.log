@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:40:63: error(lean.invalidField): Invalid field `prod_mk`: The environment does not contain `Continuous.prod_mk`, so it is not possible to project the field `prod_mk` from an expression
+  Continuous.comp (ContinuousMap.continuous (inc r)) continuous_fst
+of type
+  Continuous (⇑(inc r) ∘ Prod.fst)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:62:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (Set E3) ?m.61
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:80:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (Set E3) ?m.83
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:57:35: error: unsolved goals
+r : ℝ
+hr : 0 < r
+h1 : SimplyConnectedSpace (PB 1)
+hset : sorry
+⊢ SimplyConnectedSpace (PB r)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:107:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:108:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:128:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FundamentalGroup.map ?g (?f ?x)).comp (FundamentalGroup.map ?f ?x)
+in the target expression
+  (FundamentalGroup.map ContinuousMap.snd ((inc r) x.1, x.2)).comp (FundamentalGroup.map (tubeInclusion r) x) =
+    FundamentalGroup.map ContinuousMap.snd x
+
+r : ℝ
+hr : 0 < r
+x : PB r × Circle
+this✝ : SimplyConnectedSpace (PB r)
+this : SimplyConnectedSpace (B r)
+eB : FundamentalGroup (B r × Circle) ((inc r) x.1, x.2) ≃* FundamentalGroup Circle x.2 :=
+  fundamentalGroupProdRightEquivOfSimplyConnected ((inc r) x.1) x.2
+eP : FundamentalGroup (PB r × Circle) x ≃* FundamentalGroup Circle x.2 :=
+  fundamentalGroupProdRightEquivOfSimplyConnected x.1 x.2
+hB : ↑eB = FundamentalGroup.map ContinuousMap.snd ((inc r) x.1, x.2)
+hP : ↑eP = FundamentalGroup.map ContinuousMap.snd x
+⊢ (FundamentalGroup.map ContinuousMap.snd ((inc r) x.1, x.2)).comp (FundamentalGroup.map (tubeInclusion r) x) =
+    FundamentalGroup.map ContinuousMap.snd x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    FundamentalGroup.map ContinuousMap.snd ((inc r) x.1, x.2)
+  has type
+    @MonoidHom (FundamentalGroup (B r × Circle) ((inc r) x.1, x.2))
+      (FundamentalGroup Circle (ContinuousMap.snd ((inc r) x.1, x.2))) CategoryTheory.End.monoid.toMulOneClass.toMulOne
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  but is expected to have type
+    @MonoidHom (FundamentalGroup (B r × Circle) ((inc r) x.1, x.2)) (FundamentalGroup Circle x.2)
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  in the application
+    (FundamentalGroup.map ContinuousMap.snd ((inc r) x.1, x.2)).comp
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean:138:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  @Eq (FundamentalGroup Circle x.2) (((↑eB).comp (FundamentalGroup.map (tubeInclusion r) x)) p) (↑eP p)
+but is expected to have type
+  @Eq (FundamentalGroup Circle x.2) (eB ((FundamentalGroup.map (tubeInclusion r) x) p)) (eP p)
