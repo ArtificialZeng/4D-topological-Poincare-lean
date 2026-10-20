@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T02:05:02.746964+00:00
+Updated: 2026-10-20T02:07:58.023939+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -19,8 +19,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
 | CX-ACTUAL-LEVEL-ISOTOPY-SLAB-EXTENSION | codex | IN_PROGRESS |  |
-| CX-ACTUAL-REVERSE-LOCAL-JOINT-FAMILY | codex | IN_PROGRESS |  |
 | CX-CURVE-AVOIDING-PARALLEL-BELT | codex | IN_PROGRESS |  |
+| CX-ACTUAL-SUPERLEVEL-REGULAR-DEFORMATION | codex | READY |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -445,11 +445,12 @@ External reservation CX-ORIGINAL-SLAB-ORDERED-REALIZATION: SCOPED_ACTUAL_ORIGINA
 External reservation CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
 External reservation CX-ACTUAL-FINITE-HIGH-SLAB-PI1: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
 External reservation CX-ACTUAL-MORSE-INDEX-REVERSAL: AUTHOR_COMPILED_ARBITRARY_MODEL_INDEX_NEG_FINRANK_TRUE_NATIVE_FIVE_INSTANTIATION — 
-External reservation CX-ACTUAL-LEVEL-ISOTOPY-SLAB-EXTENSION: ACTUAL_ACK_TOP_SUBLEVEL_HOMEOMORPHISM_FROM_REAL_REGULAR_SLAB_PRODUCT — 
+External reservation CX-ACTUAL-LEVEL-ISOTOPY-SLAB-EXTENSION: ACTUAL_ORIGINAL_G_SUPPLIER_AND_7_MATH_SOURCES_OFFICIAL435_PASS_CP2_TRUE_ATTACHMENT_EQUIVARIANCE_COMPILING — 
 External reservation CX-SIMULTANEOUS-AMBIENT-MILESTONE-PEER: INDEPENDENT_SCOPED_KERNEL_SEMANTIC_REVIEW_INTEGRATED — 
 External reservation CX-ORIGINAL-HIGH-SLAB-GEOMETRY: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
-External reservation CX-ACTUAL-REVERSE-LOCAL-JOINT-FAMILY: ACTUAL_AGENT_ACK_TRUE_EMPTY_PHYSICAL_FAMILIES_AND_FINITE_NEGATIVE_NATIVE_CHARTS — 
-External reservation CX-CURVE-AVOIDING-PARALLEL-BELT: ACTUAL_AGENT_ACK_GENUINE_COMPACT_1D_CURVE_SARD_AVOIDANCE — 
+External reservation CX-ACTUAL-REVERSE-LOCAL-JOINT-FAMILY: AUTHOR_COMPILED_TRUE_NEGATIVE_LOCAL_JOINT_FAMILY_WITHOUT_FALSE_GLOBAL_DNEG — 
+External reservation CX-CURVE-AVOIDING-PARALLEL-BELT: ACTUAL_FIRST_SOURCE_CURVENORMALREADING_OFFICIAL435_EXIT0_WITHOUT_CURVE_NORMALFRAME — 
+External reservation CX-ACTUAL-SUPERLEVEL-REGULAR-DEFORMATION: PRECISE_NEXT_MODULE_APPROVED_NO_ROUTINE_REVIEW_WAIT — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
