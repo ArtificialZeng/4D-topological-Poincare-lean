@@ -1,0 +1,7 @@
+# Original R supplies protected open foot-pair families
+
+From SAME original R, internally select the original cofinal interleaved j/k and retain the complete original endpoint hypotheses. All original finite endpoint, curve/tube, collar refinement, zero-foot and separation fields are retained. For the SAME returned actual G and disjoint protected N, construct actual open native foot paircharts with target in the lower protected retained interior. Per-piece signed derivatives are supplied internally by the original piece_derivative_signs. There is no desired chart, protected target or derivative certificate as an added final premise.
+
+The actual whole map agrees with N.chart on the entire closed domain. Each pairchart is produced by the previously checked arbitrary-S openpair theorem. This terminal does not export hheight and does not assert literal physical face coherence for this arbitrary prechosen G. The separate physical-clock producer supplies a NEW coherent S; a genuine finite coherent-family upgrade is the next independent author task. No hidden identification of independently chosen charts is used.
+
+OriginalProtectedOpenFootPairFamily-002 and one Audit-001 pass official4.35 warningfree. All1 owned declaration standard3/safety. Root independent semantic peer recorded open_physical_foot_family_peer REPORT. No older library source rebuilt. This does not prove rounding, exchange/globalpi0, 2/3 cancellation, DET or product.
