@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T07:10:19.232285+00:00
+Updated: 2026-10-20T07:18:20.105859+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,11 +17,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Claude receipt59 real original pants homeomorphism, author compiled18 std3; no routine repeated build. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS100 author compiled0aeac42f; DS101 exact same-object piecewise smooth circle ready for immediate shared queue claim, no review wait. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS101 actual piecewise smooth circle author-compiled26f1cd37; DS102 exact prescribed corner-patch packet under Codex preparation from actual53. No repeated review wait. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| CX-ACTUAL-RADIAL-OUTER-COLLAR-AGREEMENT | codex | IN_PROGRESS | Prove actual open collar geometry and SAME-J equality for gluing; no full attachment/cancellation claim. |
+| CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Replacement internal Gpt6.1-sol max context active after prior selected-model capacity error before edits. Exact source branch/consumer pinned79e728/e2225; preserve all WIP, no duplicate writer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -497,8 +497,9 @@ External reservation CX-ACTUAL-CANONICAL-SMOOTH-COMPLEMENT: AUTHOR_COMPILED —
 External reservation CX-ORIGINAL-SELECTED-CRITICAL-COMPLEMENT-DIFFEOMORPH: AUTHOR_COMPILED — 
 External reservation CX-WHITNEY-CIRCLE-LOCAL-DERIVATIVE-HINT: AUTHOR_COMPILED — 
 External reservation development-pull-c21190ee36464dcb90e4a1880b897dcb: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-101-piecewise-smooth-whitney-circle/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-RADIAL-OUTER-COLLAR-AGREEMENT: ACTUAL_SOURCE_AUTHOR_ACTIVE — 
+External reservation CX-ACTUAL-RADIAL-OUTER-COLLAR-AGREEMENT: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-TRANSVERSE-SPHERE-CORNER-CHART: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT: ACTUAL_SCOPED_AUTHOR_STARTED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
