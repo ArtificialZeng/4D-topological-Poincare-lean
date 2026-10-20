@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:15:06.501252+00:00
+Updated: 2026-10-20T17:17:04.261995+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -688,7 +688,7 @@ External reservation CX-NEAT-TUBE-AMBIENT-CHART: AUTHOR_COMPILED_STD3_SAFETY_PEN
 External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_AUTHOR_COMPILED_PARENT_PRODUCT_OPEN — 
 External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21_STD3_PENDING_ASSEMBLED_SEMANTIC_REVIEW — 
-External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: ROOT_CORRECTED_POSTPUSH_AXIS_SPEC_MINIMAL_SOURCE_SCAFFOLD — 
+External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
 External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
 External reservation CX-RETAINED-COLLAR-HALFSPACE: EXACT_DISJOINT_ACTUAL_CONSUMER_STARTED — 
