@@ -1,0 +1,257 @@
+{
+  "task": "CX-ACTUAL-UPPER-SURGERY-ADJUNCTION",
+  "status": "AUTHOR_COMPILED_ALL_OWNED_AUDITED",
+  "ready_for_root_commit": true,
+  "frozen_at": "2026-10-20T09:28:10.312065+00:00",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+  "namespace": "Poincare4D.ActualUpperSurgeryAdjunction",
+  "mathematical_modules": [
+    "ClosedBeltBlock",
+    "UpperSurgeryAdjunction",
+    "UpperSurgeryTraces"
+  ],
+  "headline_declarations": [
+    "closedBeltBlockMap_range",
+    "wholeUpper_cover",
+    "wholeUpper_intersection",
+    "closedBeltBlockMap_boundary_iff",
+    "surgeryAdjunction_isQuotientMap",
+    "upperSurgeryHomeomorph",
+    "upperSurgeryHomeomorph_incoming",
+    "upperSurgeryHomeomorph_block",
+    "actual_wholeUpper_range_pair",
+    "actual_cross_fiber_iff",
+    "surgeryAdjunction_t2Space",
+    "closedBeltBlockMap_nativeInterior",
+    "upperSurgeryHomeomorph_ends",
+    "upperSurgeryHomeomorph_symm_ends"
+  ],
+  "actual_upper_surgery_geometry": {
+    "same_original_chart_spheres_rho_field_and_flow": true,
+    "seam": "CellBoundary 3 times CellBoundary 2",
+    "block": "closed radius-gamma disk in EuclideanSpace R (Fin 2) times CellBoundary 3",
+    "source": "AdjunctionSpace beltBoundaryInclusion attachingBoundaryMap over block plus incomingSeamComplement",
+    "actual_source_attaching_map": "(u,v) maps to original (tau*u,v) attaching tube point",
+    "actual_block_seam_inclusion": "(u,v) maps to (gamma*v,u)",
+    "target": "ENTIRE FullLevel U g (c+handleHeight Dq/2)",
+    "derived_radii": "tau=2*rho/3, gamma=sqrt(tau^2+handleHeight Dq/2)",
+    "exact_original_closed_block_range": true,
+    "whole_upper_range_pair_equals_univ": true,
+    "exact_boundary_only_intersection_and_cross_fibers": true,
+    "all_interior_and_boundary_points_retained": true,
+    "quotient_map_in_inherited_quotient_topology": true,
+    "actual_quotient_Hausdorff": true,
+    "existing_Union_adjunction_API_reused": true,
+    "whole_block_original_native_interior_and_no_physical_ends": true,
+    "both_forward_inverse_physical_end_SET_iff_laws": true,
+    "desired_coverage_map_seam_or_fiber_certificate_input": false,
+    "strongest_original_M_h_p_adapter_owner": "root, explicitly reserved separate scope"
+  },
+  "all_owned_audit": {
+    "counts": {
+      "ClosedBeltBlock": 31,
+      "UpperSurgeryAdjunction": 27,
+      "UpperSurgeryTraces": 5
+    },
+    "total": 63,
+    "allowed_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "includes_generated_private_internal": true,
+    "rejects": [
+      "owned axioms",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ]
+  },
+  "toolchain": {
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--version"
+    ],
+    "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+    "checked_at": "2026-10-20T09:24:30.219289+00:00",
+    "exit_code": 0,
+    "output": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+    "environment_sha256": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c"
+  },
+  "sources_and_tools": {
+    "ClosedBeltBlock.lean": "7dccc9b3ff18797adb4a83611688e60114bfe0c6f0176d9afe65a76bd1367497",
+    "UpperSurgeryAdjunction.lean": "a242bab7503f6eb7d7bb2532d67d741eb3b6119e828c9fef0f499d4ef8a44987",
+    "UpperSurgeryTraces.lean": "aa33896959b42c7a88ef4b5547d2fa3bc28bf7998e0b505b20ecb37cbfefbb7b",
+    "Audit.lean": "97a79d7c19a777d46835d13adbaaef07b3bc80974c8c59b044bd076176900b00",
+    "environment.json": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c",
+    "compile.py": "31ba0ac83d87b9e3ccfea0ae5085824822c9b3a098ca80e5333a4b1d92231b90",
+    "freeze.py": "21337b5e533b33c724a14a298d5d0f56ed7cc534051b01db3e91a8a317b3907c",
+    "REPORT.md": "34c8565c8c865eaca144bd49e60411c67bdfa3865e034f0a9c461d5e7806bc39",
+    "TASK.md": "5a0cbb1cf6849ba83bb55c20d6914cd859a7e6c57bcbabf465ac984dbe5b6a16",
+    ".gitignore": "bdd79daa0bdb28e3d33920ad697bcd44c0cab17e92c96efe0f8b3ab2cab186ad",
+    "build/toolchain-version.json": "f993541d29f2666cc71b84afd8cc95767c46cd7f4f05ff3a99fe4e4ac6845e43",
+    "build/final-check-console.log": "201923a4a63ac70158bff3dbeb2d72dfb1442da98e25cad6f20ac5a8f4b9be4a"
+  },
+  "final_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/ClosedBeltBlock-005.json",
+      "sha256": "ee1616353c1bbff19178d2d5864e35f7f6913468b63ea98fdb47804c290b1777",
+      "receipt": {
+        "module": "ClosedBeltBlock",
+        "finished_at": "2026-10-20T09:24:37.125685+00:00",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/ClosedBeltBlock.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/ClosedBeltBlock.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+        "exit_code": 0,
+        "source_sha256": "7dccc9b3ff18797adb4a83611688e60114bfe0c6f0176d9afe65a76bd1367497",
+        "source_sha256_after": "7dccc9b3ff18797adb4a83611688e60114bfe0c6f0176d9afe65a76bd1367497",
+        "source_stable": true,
+        "seconds": 8.070175333,
+        "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/ClosedBeltBlock-005.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment": "environment.json",
+        "environment_sha256": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c"
+      },
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/ClosedBeltBlock.olean",
+      "object_sha256": "a7897256413bdf0ec8338af78ee436b33e26075f2c45c49d0ba7d25bdd1aa8a7"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/UpperSurgeryAdjunction-004.json",
+      "sha256": "27fe76850fd28ba7e1f14ac10a8fdf91a3ce24f313f488d29ff815d99cb49dec",
+      "receipt": {
+        "module": "UpperSurgeryAdjunction",
+        "finished_at": "2026-10-20T09:24:43.847696+00:00",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/UpperSurgeryAdjunction.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/UpperSurgeryAdjunction.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+        "exit_code": 0,
+        "source_sha256": "a242bab7503f6eb7d7bb2532d67d741eb3b6119e828c9fef0f499d4ef8a44987",
+        "source_sha256_after": "a242bab7503f6eb7d7bb2532d67d741eb3b6119e828c9fef0f499d4ef8a44987",
+        "source_stable": true,
+        "seconds": 6.720532875,
+        "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/UpperSurgeryAdjunction-004.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment": "environment.json",
+        "environment_sha256": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c"
+      },
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/UpperSurgeryAdjunction.olean",
+      "object_sha256": "ca26c5a891a422bc6f5a9527252c212e22417c7d4d9672fdff3e9cb6a46d90a2"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/UpperSurgeryTraces-002.json",
+      "sha256": "2265b7dbec7e5be6bb2575f0317bf71324490a4d6cde18db7e8730f85743dc76",
+      "receipt": {
+        "module": "UpperSurgeryTraces",
+        "finished_at": "2026-10-20T09:24:50.746500+00:00",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/UpperSurgeryTraces.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/UpperSurgeryTraces.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+        "exit_code": 0,
+        "source_sha256": "aa33896959b42c7a88ef4b5547d2fa3bc28bf7998e0b505b20ecb37cbfefbb7b",
+        "source_sha256_after": "aa33896959b42c7a88ef4b5547d2fa3bc28bf7998e0b505b20ecb37cbfefbb7b",
+        "source_stable": true,
+        "seconds": 6.897715083000001,
+        "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/UpperSurgeryTraces-002.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment": "environment.json",
+        "environment_sha256": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c"
+      },
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/UpperSurgeryTraces.olean",
+      "object_sha256": "6e67d1be269609e117ccf78e9aa0c2b9a344c8086f16d014d36eff733eb5f493"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/Audit-001.json",
+      "sha256": "2a4f8392057beda3375d7c626ae06f11d13308d1ff32222b240e6b3db0af8925",
+      "receipt": {
+        "module": "Audit",
+        "finished_at": "2026-10-20T09:25:00.144904+00:00",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/Audit.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/Audit.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction",
+        "exit_code": 0,
+        "source_sha256": "97a79d7c19a777d46835d13adbaaef07b3bc80974c8c59b044bd076176900b00",
+        "source_sha256_after": "97a79d7c19a777d46835d13adbaaef07b3bc80974c8c59b044bd076176900b00",
+        "source_stable": true,
+        "seconds": 9.396535667000002,
+        "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/build/Audit-001.log",
+        "log_sha256": "b714eecf1b05c0df3628689dd0a2c55f07ad9cf01f8f01ac13e0093a2d39273c",
+        "environment": "environment.json",
+        "environment_sha256": "2b4fa60cf25869592ce0b2599f9002f26f50d7dd6274d360bdc9ec150c892c6c"
+      },
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_upper_surgery_adjunction/objects/Audit.olean",
+      "object_sha256": "4a1d8dd6c0cecf707c0370482c6e413b59f8f4b9e2b91a10582ba415db12a4b6"
+    }
+  ],
+  "dependency_commits": {
+    "outer_collar": "79e72852e1e498dbe5d5ef25e8a98a1ff13ea335",
+    "original_selected_canonical": "e2225da72c370f4e23dc57af8d4fa1f51a583d47",
+    "canonical_smooth": "eef31876c8204c39204d396caccd78f85bd39253",
+    "actual_inverse": "5c25a7650665dcf9d8843dd4e5e979a74ca405d4",
+    "local_complement": "90dd70f66a796989c05ac6e8ce291b9befe79d04",
+    "actual_global_union": "8b67ea93c",
+    "actual_global_union_final_logs": "b7e5a32c04210771389c28df54bc03d3ee86a1f9",
+    "literal_complements_manifest": "27c07db8fccff9ab81dc6b32cfd27050bc5c441110498ef16dd6d351deb37b10",
+    "literal_complements_proof": "9ad1cf5a550361e03bece10089a7fadcda77678b",
+    "actual_global_union_checkpoint": "b7e5a32c04210771389c28df54bc03d3ee86a1f9",
+    "smooth_literal_complement": "56fe61392bfc3b0c7eca6fae24fd6637dec8f3a8",
+    "smooth_literal_manifest": "079e3c0a7f15a4de368d6d6bc518fc51daf36fc7391d5eb2af16ea2cd7bfa005",
+    "actual_closed_seam": "b3f612eeffb1fc2ca98acc542ca3ed5306851378",
+    "actual_closed_seam_manifest": "603b79644b0af55e93c0c17741d3b68bfda0edbd0e2af72052e5f923bc042d68"
+  },
+  "selected_dependency_source_hashes": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_closed_tube_seam/SeamTubeGeometry.lean": "15fa7a2ae1b6abe00b3f320441ee2af7c7b4d04dc2450cc0bbc22873139d64ee",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_closed_tube_seam/CriticalClosedSeam.lean": "7fbf8c93dc0ec8394546cb5eae658d2554450dad58e755c48e43c5c573d61403",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_closed_tube_seam/OriginalSelectedClosedSeam.lean": "ff395654c24a43b4cbf6bd08aa752c043a56fce5a6b42485888895f0b41f5792",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_closed_tube_seam/READY_FOR_COMMIT.json": "603b79644b0af55e93c0c17741d3b68bfda0edbd0e2af72052e5f923bc042d68",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_literal_critical_tube_complements/ClosedTubeImages.lean": "77a5933b1e00239e9aaf89ca563be4a871ec23ef17ef76b833486b99fdd78501",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/ActualBeltProductNeighborhood.lean": "4d7ef9af8be6e005821e1a5638e5a26afec50f0249dbc24c2ac30af74aa6c171",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/BeltNormalCoordinates.lean": "05f410093a73413220cc972322b68ebd5efbc920142f47b4eaf62eefaad22b4a",
+    "/Users/zeng/Lean4D-worktrees/codex/research/parallel_codex/actual_critical_belt_barrier_20261020/JointChartBallInterior.lean": "d634c2216105d79458404383d49e937c5cb03b70a27b11f5785926a34b0f6cde",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Attachment/Defs.lean": "9fca800cab2964b45b28a74b9c4d2c1307f54dceb1264e959c3d631d9718049f",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Attachment/Basic.lean": "bee5af009400946a3129364750015ab0844c92617cf00d766bec8598b3974641",
+    "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Attachment/Union.lean": "8afc0b60193f015a43a1e19d33b52b8153d5c295208e11647e4beff76c8a4552"
+  },
+  "api_discovery_precedent_source_hashes": {
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/OriginalAllCellAdjunction.lean": "cf6b85972b372a5a14916998376f112f89688b79f83941166ff68d0b4d865b89",
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/OriginalAdjunctionEndRestrictions.lean": "56151793939b9d1d88243a69d3406f3eef4ceb740c0a7287b07304a5c7d9e374",
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean": "2a245903b41b9aced816ab37729226e81ca7c348104f72aca43e5d819f830b09"
+  },
+  "api_precedent_note": "Inspected DS080/081/082 API usage; their different whole-sublevel conclusions are not imported or claimed here.",
+  "remaining_mathematics": [
+    "Root-reserved strongest original M/h/p adaptation of this original-J whole-upper result.",
+    "Full five-dimensional critical attachment/cobordism, corners and relative cancellation.",
+    "Whitney/Casson/DET, proper product and final topological Poincare."
+  ],
+  "full_upper_level_adjunction_proved": true,
+  "full_five_dimensional_attachment_claimed": false,
+  "original_theorem_complete": false,
+  "scope_controls": {
+    "git_index_or_global_state_operations": false,
+    "prior_frozen_or_synced_source_edits": false,
+    "unchanged_library_rebuilds": false,
+    "global_environment_edits": false,
+    "root_normal_frame_or_other_worker_edits": false,
+    "other_worker_or_ui_operations": false
+  },
+  "acceptance_note": "Author kernel and all-owned evidence; independent semantic acceptance and Git integration remain root tasks."
+}
