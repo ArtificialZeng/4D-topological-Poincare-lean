@@ -1585061,6 +1585061,12 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 37
+    },
+    {
+      "at": "2026-10-20T12:02:53.608990+00:00",
+      "kind": "same_R_retained_tail_assembly_started",
+      "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+      "dependencies_fixed": true
     }
   ],
   "milestones": [
@@ -1585985,7 +1585991,7 @@
       "deepseek": 37
     }
   },
-  "updated_at": "2026-10-20T12:02:36.555237+00:00",
+  "updated_at": "2026-10-20T12:02:53.608994+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1607150,6 +1607156,37 @@
       ],
       "claimed_at": "2026-10-20T12:02:34.894683+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION": {
+      "id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_closed_compact_component_deletion/"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "INTERNAL_AUTHOR_SAME_R_ASSEMBLY",
+      "dependencies": [
+        "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+          "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25"
+        },
+        {
+          "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+          "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+        }
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "SAME original R,n alone: literal retained noncompact closed-tail components form closed nonempty tail with compact changed-region closure, unchanged noncompact components touching both ends, frontier contained in original regular level, clopen retention on that original level.",
+      "consumer": "True regular collar restricted to retained components, compatible end improvement.",
+      "next_step": "Collared frontier and exact compact-piece interior formula; no pi0 injectivity or product conclusion.",
+      "updated_at": "2026-10-20T12:02:53.608732+00:00"
     }
   },
   "recovery": {
