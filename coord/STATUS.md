@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:39:55.809878+00:00
+Updated: 2026-10-20T14:39:58.217313+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,7 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-WHOLE-REGULAR-ARC-TUBE | codex | IN_PROGRESS |  |
 | CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -641,7 +640,7 @@ External reservation CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC: SCOPED_L2_SOURCE_I
 External reservation DS-126-ORIGINAL-TOP-REGULAR-FOOT: READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN — 
 External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_OFF — Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f
 External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
-External reservation CX-WHOLE-REGULAR-ARC-TUBE: INTERNAL_AUTHOR_NORMAL_FRAME_AND_ACTUAL_METRIC_SOURCE_ACTIVE — 
+External reservation CX-WHOLE-REGULAR-ARC-TUBE: AUTHOR_COMPILED_ALL57_STD3_REFERENCE_COMPATIBILITY_EXPLICIT — 
 External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: AUTHOR_COMPILED_ALL15_STD3 — 
 External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_GUIDED_NATIVE_SUBTYPE_AND_TRUE_INVERSE_REPAIR — 
 External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-127-original-top-open-corner/READY_FOR_COMMIT.json'
