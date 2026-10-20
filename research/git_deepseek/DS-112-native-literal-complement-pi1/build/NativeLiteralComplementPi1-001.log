@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-112-native-literal-complement-pi1/NativeLiteralComplementPi1.lean:79:7: error(lean.unknownIdentifier): Unknown identifier `subsetToAmbient`
+
+Note: It is not possible to treat `subsetToAmbient` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-112-native-literal-complement-pi1/NativeLiteralComplementPi1.lean:81:48: error(lean.unknownIdentifier): Unknown identifier `subsetToAmbient`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-112-native-literal-complement-pi1/NativeLiteralComplementPi1.lean:79:67: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+ρ : ℝ
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+inst✝ : PathConnectedSpace (AttachingLevel Dq)
+x : ↑(incomingTubeComplement Dq)
+⊢ Bijective ⇑(FundamentalGroup.map sorry x)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-112-native-literal-complement-pi1/NativeLiteralComplementPi1.lean:106:2: error: Type mismatch: After simplification, term
+  incomingTubeComplement_simplyConnected Dq hρ hρr
+ has type
+  @SimplyConnectedSpace (↑(incomingTubeComplement Dq)) instTopologicalSpaceSubtype
+but is expected to have type
+  @SimplyConnectedSpace (↥{ carrier := incomingTubeComplement Dq, is_open' := ⋯ }) instTopologicalSpaceSubtype

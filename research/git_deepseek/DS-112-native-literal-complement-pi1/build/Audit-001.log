@@ -1,0 +1,54 @@
+AUDIT	Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_inclusion_bijective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_pathConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeLiteralComplementPi1.incomingLiteralOpen_simplyConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_simplyConnected	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeLiteralComplementPi1	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_pathConnected : ∀ {P : Type} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ [PathConnectedSpace (Poincare4D.ActualMorseLevelSpheres.AttachingLevel Dq)],
+        PathConnectedSpace ↑(Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq)
+@Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_simplyConnected : ∀ {P : Type} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ [SimplyConnectedSpace (Poincare4D.ActualMorseLevelSpheres.AttachingLevel Dq)],
+        SimplyConnectedSpace ↑(Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq)
+@Poincare4D.NativeLiteralComplementPi1.incomingTubeComplement_inclusion_bijective : ∀ {P : Type}
+  [inst : TopologicalSpace P] [T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ [PathConnectedSpace (Poincare4D.ActualMorseLevelSpheres.AttachingLevel Dq)]
+        (x : ↑(Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq)),
+        Function.Bijective
+          ⇑(FundamentalGroup.map
+              (DifferentialGeometry.Topology.VanKampen.subsetToAmbient
+                (Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq))
+              x)
+@Poincare4D.NativeLiteralComplementPi1.incomingLiteralOpen_simplyConnected : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ} (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq)
+  [SimplyConnectedSpace (Poincare4D.ActualMorseLevelSpheres.AttachingLevel Dq)],
+  SimplyConnectedSpace ↥(Poincare4D.ActualSmoothLiteralCriticalComplement.incomingLiteralOpen hρ hρr)
