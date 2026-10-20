@@ -1,0 +1,5 @@
+# Original protected native halfhandle family
+
+For the SAME original R, internally choose the same j/k interleaving and preserve every existing conditional endpoint-family input and witness. The same actual chosen G maps acquire true simultaneous pairwise-disjoint OPEN native targets inside the original lower retained-tail INTERIOR. The original entire closed source survives restriction (including full roof/lateral/corners/feet) and its map remains exactly G.calibrated.map. This is supplied as explicit output, not a target-neighborhood certificate input.
+
+Official435 primary003 warningfree; Audit001 ALL1 standard3/safety PASS. Direct source candidates0980c614cfa94fd3f7b8781e0a0984d23f956138 and74fb92a465457f10f8502bb076129f28c40d8cdb reused without rebuilding. The generic separation basis overlaps an existing canonical helper and is not counted as an independent new foundational contribution. No full two-sided open foot-pair straightening, boundary rounding, exchange/globalpi0 or product is claimed here.
