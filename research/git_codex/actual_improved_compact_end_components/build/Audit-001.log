@@ -1,0 +1,85 @@
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_meets_both_ends_of_control	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_compact_control	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_connectedSpace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filledHull_isCompact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.actual_locallyConnectedSpace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_noncompact_component_meets_both_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_meets_both_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_trajectories_of_control	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_compact_end_cleanup	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_noncompact_univ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filled_complement_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.actual_locallyCompactSpace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filledHull_control	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_trajectories	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualImprovedCompactEndComponents.original_noncompact_component_trajectories	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalCompactEndControl	7
+MODULE	ActualFilledEndComponents	8
+COUNT	15
+@Poincare4D.ActualImprovedCompactEndComponents.original_compact_control : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {K : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsCompact K →
+    ∃ L,
+      IsCompact L ∧
+        K ⊆ interior L ∧
+          Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+            (Poincare4D.ProperCobordism.top ↑U) R.bottom_deformation.toContinuousMap R.top_deformation.toContinuousMap K
+            L
+@Poincare4D.ActualImprovedCompactEndComponents.original_noncompact_component_trajectories : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {K L : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsCompact L →
+    Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+        (Poincare4D.ProperCobordism.top ↑U) R.bottom_deformation.toContinuousMap R.top_deformation.toContinuousMap K L →
+      ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        ¬IsCompact (closure (connectedComponentIn Kᶜ x)) →
+          ∃ y ∈ connectedComponentIn Kᶜ x,
+            y ∉ L ∧
+              (∀ (t : ↑unitInterval), R.bottom_deformation (t, y) ∈ connectedComponentIn Kᶜ x) ∧
+                ∀ (t : ↑unitInterval), R.top_deformation (t, y) ∈ connectedComponentIn Kᶜ x
+@Poincare4D.ActualImprovedCompactEndComponents.original_filled_component_trajectories : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {K : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsCompact K →
+    ∀ x ∈ (Poincare4D.FilledCompactHull.filledHull K)ᶜ,
+      ∃ L,
+        IsCompact L ∧
+          Poincare4D.FilledCompactHull.filledHull K ⊆ interior L ∧
+            Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                (Poincare4D.ProperCobordism.top ↑U) R.bottom_deformation.toContinuousMap
+                R.top_deformation.toContinuousMap (Poincare4D.FilledCompactHull.filledHull K) L ∧
+              ∃ y ∈ connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x,
+                y ∉ L ∧
+                  (∀ (t : ↑unitInterval),
+                      R.bottom_deformation (t, y) ∈
+                        connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x) ∧
+                    ∀ (t : ↑unitInterval),
+                      R.top_deformation (t, y) ∈ connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x
+@Poincare4D.ActualImprovedCompactEndComponents.original_compact_end_cleanup : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {K : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsCompact K →
+    IsCompact (Poincare4D.FilledCompactHull.filledHull K) ∧
+      K ⊆ Poincare4D.FilledCompactHull.filledHull K ∧
+        (Poincare4D.FilledCompactHull.filledHull K)ᶜ.Nonempty ∧
+          ∀ x ∈ (Poincare4D.FilledCompactHull.filledHull K)ᶜ,
+            connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x = connectedComponentIn Kᶜ x ∧
+              ¬IsCompact (closure (connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x)) ∧
+                (∃ p,
+                    (Poincare4D.ProperCobordism.bottom ↑U) p ∈
+                      connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x) ∧
+                  ∃ q,
+                    (Poincare4D.ProperCobordism.top ↑U) q ∈
+                      connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x
+'Poincare4D.ActualImprovedCompactEndComponents.original_compact_end_cleanup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
