@@ -1,0 +1,69 @@
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.selected_chart_slab_in_gap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.selected_chart_physical_windows	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.indexTwoChart_handleHeight	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.selected_chart_native_singleton	#[propext, Classical.choice, Quot.sound]
+MODULE	SelectedCriticalSlabConditions	4
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.exists_refined_joint_safe_slab_field_and_flow	#[propext, Classical.choice, Quot.sound]
+MODULE	SelectedCriticalSlabFields	1
+AUDIT	Poincare4D.ActualSelectedCriticalSlabFields.exists_original_selected_critical_slab_dynamics	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalSelectedCriticalSlabDynamics	1
+COUNT	6
+@Poincare4D.ActualSelectedCriticalSlabFields.exists_original_selected_critical_slab_dynamics : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ cs,
+    let this := cs;
+    ∃ (hs : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hs;
+      ∃ U R,
+        Set.InjOn R.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                R.function x} ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                  R.function x →
+                (∀ (y : ↑{p}ᶜ),
+                    R.bottom_function y = R.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+                  ∀ (y : ↥U),
+                    R.top_function y = R.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R.top_function y) ∧
+            Poincare4D.OriginalSmoothBufferTransport.HasOriginalStageFrames R ∧
+              (∀ (n : ℕ),
+                  Nonempty
+                    (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                      (R.inputs.buffer n) ⋯)) ∧
+                ∀ (n : ℕ)
+                  (q :
+                    ↑{x |
+                        R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel R.function x})
+                  (hq : (R.inputs.family n).interior.k q = 2) {ρ : ℝ} (_hρ : 0 < ρ)
+                  (_hρr :
+                    ρ <
+                      Poincare4D.ProperMorseHandleAttachment.handleRadius
+                        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq)),
+                  ∃ V Φ,
+                    have Dq := Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq;
+                    have ell := R.function ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq;
+                    have upper := R.function ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2;
+                    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                      R.function x = ell →
+                        x ∉
+                            Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+                              (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ) →
+                          (∀ t ∈ Set.Icc 0 (upper - ell),
+                              Φ.flow x t ∉
+                                  Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+                                    (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ) ∧
+                                Φ.flow x t ∈ Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ ∧
+                                  R.function (Φ.flow x t) = R.function x + t) ∧
+                            R.function (Φ.flow x (upper - ell)) =
+                              R.function ↑q + Poincare4D.ProperMorseHandleAttachment.handleRadius Dq ^ 2 / 2
+'Poincare4D.ActualSelectedCriticalSlabFields.exists_original_selected_critical_slab_dynamics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

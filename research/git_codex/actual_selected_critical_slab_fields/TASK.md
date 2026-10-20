@@ -1,0 +1,3 @@
+# Actual selected critical-slab field supplier
+
+Owner root Codex, exclusive this scope. Consume real RegularSphereChart punctured three-stratum gap and existing refinedJointFamily, not another shrinking construction. Prove native singleton and entire physical-end regularity on the LITERAL selected [c-h,c+h/2] slab from actual injective critical values and physical regularity at c. Then produce same selected-Dq safeK/A field and actual complete flow without hwindow/hOnly/hB/hT as original endpoint inputs. Preserve original g/chart maps; refined handles are genuinely smaller and must be used consistently. No identification with old handle images or global crossing/Whitney/DET claims. Official435 and all-owned std3/safety audit.
