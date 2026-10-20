@@ -1585045,6 +1585045,13 @@
       "task_id": "DS-118-RETAINED-COLLAR-COMPONENTS",
       "previous": "DS117 transferred, no source",
       "new_consumer": true
+    },
+    {
+      "at": "2026-10-20T12:02:34.894697+00:00",
+      "kind": "development_claimed",
+      "task": "DS-118-RETAINED-COLLAR-COMPONENTS",
+      "claim_id": "development-pull-e324741d38f8422facad7fa4b7f2ee79",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1585969,7 +1585976,7 @@
       "deepseek": 36
     }
   },
-  "updated_at": "2026-10-20T12:02:17.947003+00:00",
+  "updated_at": "2026-10-20T12:02:34.894731+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1607081,7 +1607088,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-118-retained-collar-components/"
       ],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_UNIT_INTERVAL_COLLAR_COMPONENT_PATH",
       "dependencies": [
         "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY"
@@ -1607100,8 +1607107,40 @@
       "obligation_key": "actual-product-collar-same-closed-tail-component-retention",
       "theorem_statement": "For arbitrary actual ProductCollar C, its points stay in SAME closed-superlevel component as footpoint; hence retention of noncompact component iff retained footpoint. No desired equality input.",
       "consumer": "Restrict SAME original R product collar to retained noncompact tail components.",
-      "next_step": "Root actual retained collar Homeomorph restriction, preserving both physical ends.",
-      "updated_at": "2026-10-20T12:02:17.946717+00:00"
+      "next_step": "Development pull claim development-pull-e324741d38f8422facad7fa4b7f2ee79",
+      "updated_at": "2026-10-20T12:02:34.894693+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-e324741d38f8422facad7fa4b7f2ee79",
+          "at": "2026-10-20T12:02:34.894694+00:00"
+        }
+      ]
+    },
+    "development-pull-e324741d38f8422facad7fa4b7f2ee79": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-118-RETAINED-COLLAR-COMPONENTS"
+      ],
+      "obligation_key": "actual-product-collar-same-closed-tail-component-retention",
+      "allowed_paths": [
+        "research/git_deepseek/DS-118-retained-collar-components/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "a64ab6bede464f6e8ceb7f2c931b5084",
+      "dependency_pins": [
+        {
+          "task_id": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+          "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25"
+        }
+      ],
+      "claimed_at": "2026-10-20T12:02:34.894683+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
