@@ -1,0 +1,1 @@
+Root exclusive. Actual local smooth thickening chart of SAME prescribed H corner using actual mixed tangent/normal CL equivalence and genuine normed IFT; no desired chart/inverse as input. Local parameter neighborhood may be selected, original C/eps/H unchanged. Not global Whitney disk, boundary-framing extension or DET.
