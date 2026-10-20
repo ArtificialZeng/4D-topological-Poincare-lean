@@ -1,0 +1,28 @@
+AUDIT	Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_meets_both_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_trajectories	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalTailComponentEnds	2
+COUNT	2
+@Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_trajectories : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  ¬IsCompact (closure (connectedComponentIn (R.exhaustion n)ᶜ x)) →
+    ∃ y ∈ connectedComponentIn (R.exhaustion n)ᶜ x,
+      y ∉ R.exhaustion (n + 1) ∧
+        (∀ (t : ↑unitInterval), R.bottom_deformation (t, y) ∈ connectedComponentIn (R.exhaustion n)ᶜ x) ∧
+          ∀ (t : ↑unitInterval), R.top_deformation (t, y) ∈ connectedComponentIn (R.exhaustion n)ᶜ x
+@Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_meets_both_ends : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  ¬IsCompact (closure (connectedComponentIn (R.exhaustion n)ᶜ x)) →
+    (∃ p, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ connectedComponentIn (R.exhaustion n)ᶜ x) ∧
+      ∃ q, (Poincare4D.ProperCobordism.top ↑U) q ∈ connectedComponentIn (R.exhaustion n)ᶜ x
+'Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_trajectories' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWorkingLevelEndComponents.original_noncompact_tail_component_meets_both_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
