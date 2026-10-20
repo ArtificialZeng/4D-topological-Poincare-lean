@@ -1,0 +1,13 @@
+# CX-NATIVE-RELATIVE-CRITICAL-SWAP — actual CP2a handoff
+
+- Proof commit: `a4f1c3622ade2693c9b2d0e5ed82ef3fe067c2fb`.
+- Contributor: Codex, not external Claude.
+- State: CP2a AUTHOR_COMPILED / SUBMITTED. Full relative general-position, sphere disjointness, trajectory cutoff and critical swap remain IN_PROGRESS.
+- Six NEW mathematical modules plus AuditCP2 compile on official4.35, zero warnings, **73 NEW owned declarations** standard-three only. CP1's 71 are not counted again. Exact source hashes/successful receipts: verification-cp2.json. GPProbe is a successful diagnostic, not a mathematical contribution.
+- Entry: `NativeSardTwistedGradient`; namespace `Poincare4D.NativeRelativeCriticalSwap`.
+- Main `exists_native_sard_twisted_gradient F hg htan hint hp hq hε hη hρ hεR hηc hcq hlev hidx hsupp hηrm hr₀η` constructs genuine small z avoiding the ACTUAL F-flow Sard map image, actual reference twisted D′ and actual complete smooth native/five flow of D′. Whole original χ-family stays identical, field unchanged outside original p-chart, actual dg(V′)=dg(V), actual whole physical-end tangency proved. No desired new flow/GP/cutoff/disjointness premise.
+- NativeGradientFlowModel proves actual integral-equation and joint C∞ model transfer. NativeRelativeGradientFlow internally produces a real reference-shaped (t,x) flow from original D. NativeGradientFlowLaws proves true time diffeomorphisms, physical-interior preservation, critical stationarity and agreeing-field/agreeing-flow comparison via native uniqueness. NativeGradientRegularTransport gives true derivative bounds and regular-level path values. NativeRelativeSard constructs literal landing, true landing value, actual open Sard domain, differentiable map and small avoided parameter by finite-dimensional Sard.
+- Old reference StripFlow/Transversality unchanged sources compiled into own dependency cache; only legitimate pure/model statements are consumed. Important printed API distinction: twisted/shrink₂ have no Boundaryless, while old disjoint_spheres_twisted does and is NOT invoked on fiveModel.
+- Next: genuine actual twisted-ascent identification using actual flow and local model ODE; then actual left/right common-level sphere disjointness from z. No small-shift substitution for true large swap. No arbitrary crossing of boundary-critical values: explicit full boundary-regular window remains required.
+- No Whitney/DET/cancellation/product/original Poincare completion claim.
+- Only ownscope staged; no public push; C shared index released empty after this handoff commit. Continue next actual consumer without waiting for ordinary repeat review.
