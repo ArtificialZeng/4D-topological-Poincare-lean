@@ -1588549,6 +1588549,13 @@
       "task": "DS-155-LOCAL-FINITE-COLLAR-SUPPORTS",
       "prior_candidate": "0ff7c955f25197233dc897292543dd9139d8e453",
       "preflight": "LocalFiniteCollarSupports-002 import-only exit0; no mathematics yet"
+    },
+    {
+      "at": "2026-10-20T22:50:07.968465+00:00",
+      "kind": "development_claimed",
+      "task": "DS-155-LOCAL-FINITE-COLLAR-SUPPORTS",
+      "claim_id": "development-pull-ddcfdc7f92bf4725968294b4c6753fdc",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1589473,7 +1589480,7 @@
       "deepseek": 83
     }
   },
-  "updated_at": "2026-10-20T22:49:54.712663+00:00",
+  "updated_at": "2026-10-20T22:50:07.968499+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1623610,7 +1623617,7 @@
         "DS-152-COFINAL-COMPACT-CUTS"
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_LOCAL_FINITE_COLLAR_SUPPORT_BANDS",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1623618,8 +1623625,46 @@
       "theorem_statement": "# DS-155-LOCAL-FINITE-COLLAR-SUPPORTS\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-155-local-finite-collar-supports/. DS154 actually completed and host committed0ff7c955f25197233dc897292543dd9139d8e453. Do not repeat thinned kernels/cuts/exhaustion. Root is directly proving strict nesting for SAME original physical tails, and two Codex writers own actual local collar charts. Your new generic producer has a genuine consumer: local compact collar supports for countable protected modifications in Freedman1982 pp440-441; a global collar/exchange is NOT assumed or concluded.\n\nUse only Mathlib and a tiny directly required API lookup. Own namespace Poincare4D.LocalFiniteCollarSupports, module LocalFiniteCollarSupports. For arbitrary X [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] and A:Nat->Set X, legit hypotheses:\nhclosed: forall n,IsClosed(A n),\nhstrict: forall n,A(n+1) subset interior(A n),\nhcompact: forall n,IsCompact(closure((A n)^c)),\nhescape: forall K:Set X,IsCompact K -> exists n,Disjoint K (A n).\nNo manifold/desiredcollar/desiredlocalfiniteness assumptions. These are generic theorem premises, not new inputs on original R; root supplies them in its separate geometry consumer.\n\nDefine band A n := interior(A n) \\ A(n+2). Prove:\n1 band_isOpen (hclosed) n; band_subset_outer (band n subset A n); band_avoids_inner (Disjoint(band n)(A(n+2))).\n2 frontier_next_subset_band using hstrict n and hstrict(n+1): frontier(A(n+1)) subset band A n. Need closure_eq hclosed; exclude deeper A(n+2) subset interior(A(n+1)), frontier misses interior. No assumed frontier formula.\n3 closure_band_isCompact: closure band n subset closure((A(n+2))^c) (since band subset that complement) => compact closed subset. No compactness of entire A n or arbitrary closed union.\n4 distant_bands_disjoint {m n}, m+2<=n -> Disjoint(band A m)(band A n), using antitonicity from hstrict/interior_subset, hence band n subset A n subset A(m+2), while band m disjoint A(m+2). Need correct contravariance.\n5 same parity pairwise disjoint: Pairwise(fun i j =>Disjoint(band A (2*i))(band A(2*j)))) and odd2i+1 if convenient, by ordering indices+arithmetic. Keep strict form m+2<=n first so later consumer can use arbitrary indices; no reindexing original geometry.\n6 LocallyFinite (band A): for x use a COMPACT neighborhood K of x (actual localcompact API), hescape K chooses n, antitone A means all m>=n avoid K; a true open neighborhood inside K meets only finitely many initial bands m<n. The stronger desired conclusion is LocallyFinite(fun n=>closure(band A n)), if achievable: closureband m subset A m (closed A m), same argument. Then open band LF by subset. This is not a global compact support or countably compact union.\nOptional final conjunction bundles exactly these true formulas, not necessary if wasted boilerplate. No actual P/U/R context or geometry wrappers in this task. Original frontiers0 not covered by band n: theorem deliberately covers frontier A(n+1) for all n, matching paper n>0. Do not hide index0.\n\nActual first compile by CP1-3, then final SINGLE all-owned/std3/safety Audit incl private/generated+critical #print axioms. Official build python3 research/git_deepseek/DS-155-local-finite-collar-supports/environment/build.py LocalFiniteCollarSupports. Dependency object sources not rebuilt. Reserve six tool steps for REPORT and READY_FOR_COMMIT exact file/source manifest; first import-only receipt is NOT mathematical result. Root trusted host commits, so no Git/Engine/other scopes/accounts/model/API/permission/budget changes. No sorry/admit/axiom/unsafe/partial/implementedBy. Mathematical author DeepSeek; root provides real downstream consumer and mathematical route. No human user dispatch/review wait after completed candidate; root already has true geometric specialization underway.\n",
       "consumer": "Same original physical tail compact relative collar support bands; root strict nesting supplies assumptions",
       "prompt_path": "coord/dispatch/deepseek-local-finite-collar-supports/PROMPT.txt",
-      "next_step": "Prove exact frontier-covering support bands with compact closures, local finiteness and gap-two separation.",
-      "updated_at": "2026-10-20T22:49:53.249775+00:00"
+      "next_step": "Development pull claim development-pull-ddcfdc7f92bf4725968294b4c6753fdc",
+      "updated_at": "2026-10-20T22:50:07.968461+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-152-COFINAL-COMPACT-CUTS",
+          "candidate_sha": "c707f888d9caf84bec8f1a30d83d8bb62c5f931b"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-ddcfdc7f92bf4725968294b4c6753fdc",
+          "at": "2026-10-20T22:50:07.968463+00:00"
+        }
+      ]
+    },
+    "development-pull-ddcfdc7f92bf4725968294b4c6753fdc": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-155-LOCAL-FINITE-COLLAR-SUPPORTS"
+      ],
+      "obligation_key": "strict-tail-compact-closure-localfinite-two-colour-collar-support-bands",
+      "allowed_paths": [
+        "research/git_deepseek/DS-155-local-finite-collar-supports/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "21890d9fd64c490e98388cee8a0155ca",
+      "dependency_pins": [
+        {
+          "task_id": "DS-152-COFINAL-COMPACT-CUTS",
+          "candidate_sha": "c707f888d9caf84bec8f1a30d83d8bb62c5f931b"
+        }
+      ],
+      "claimed_at": "2026-10-20T22:50:07.968452+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
