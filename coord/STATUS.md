@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T13:52:48.623264+00:00
+Updated: 2026-10-20T14:02:10.275183+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T12:43:21.308012+00:00 | Exact compact piece/retained collar L2 source-integrated and fresh13 Kernel/axiom pass; next author actually implementing even-stage ALL FIVE controls for original CLOSED tails. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T13:45:51.847660+00:00 | DS124 complete; actualnative retainedfoot consumer pinned and ready. |
+| deepseek | AVAILABLE | 2026-10-20T14:02:09.390433+00:00 | DS125 actual same-R retained foot preimages author compiled ALL16 and host committed; exact opposite-end foot contract being prepared. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -632,7 +632,7 @@ External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: SCOPED_L2_SOURCE
 External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation CX-ACTUAL-REGULAR-FOOT-HALFCORNER: AUTHOR_COMPILED_ALL61_STD3_PENDING_GEOMETRIC_ASSEMBLY_MILESTONE — 
 External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
-External reservation DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE: READY_EXACT_ACTUAL_NATIVE_RETAINED_FOOT_PREIMAGE — 
+External reservation DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE: AUTHOR_COMPILED_ALL16_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-b559e3f8dcd24163932c7fa034679ee9: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-125-actual-retained-foot-preimage/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
