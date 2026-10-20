@@ -1,0 +1,5 @@
+# CX-ACTUAL-AUGMENTED-TAIL-COMPONENTS
+
+ANY SAME F : FiniteSmoothRetainedFamily, literal Enlarged F. New nonvacuous geometric producer: for every actual whole branchpoint, keep its exact normal and clock labels and vary its actual axial I-coordinate to zero; actual saved whole map continuity gives a connected range, original point occurs at its own axis coordinate, and zero-foot membership is proved by actual handle_mem_Aold_iff_foot. Therefore every actual enlarged component contains an actual old point.
+
+The ENTIRE old component image then lies in the new component. Reuse old retained-component both-end contact and noncompactness only AFTER this new-branch supplier; use closed old component in literal W to rule out a compact new component. Finally form natural actual physical-trace CC maps into actual Enlarged F and prove BOTH surjective. No new A-connected, whole-domain connectivity certificate, compact old-tail, support or ends hypothesis. No cofinalA_n/DS150 same-G adaptation work.
