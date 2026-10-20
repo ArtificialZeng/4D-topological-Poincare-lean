@@ -1,0 +1,72 @@
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualLocallyFiniteMorsePerturbation.exists_original_global_boundary_avoiding_morse_perturbation	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support._simp_1_5	#[propext]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support._simp_1_1	#[propext]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support._simp_1_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support._simp_1_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteForbiddenCriticalValues.exists_actual_finset_critical_value_separation_avoiding_with_support._simp_1_4	#[propext]
+MODULE	ActualBoundaryAvoidingMorsePerturbation	1
+MODULE	ActualFiniteForbiddenCriticalValues	7
+COUNT	8
+@Poincare4D.ActualLocallyFiniteMorsePerturbation.exists_original_global_boundary_avoiding_morse_perturbation : ∀
+  {P : Type} [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ g' D' K,
+    (∀ (n : ℕ), IsCompact.{0} (K n)) ∧
+      (∀ (n : ℕ),
+          K n ⊆
+            Set.preimage.{0, 0} R.function
+              (Set.Ioo.{0} (Poincare4D.OriginalSmoothBufferTransport.slabLevel R n)
+                (Poincare4D.OriginalSmoothBufferTransport.slabLevel R (HAdd.hAdd.{0, 0, 0} n 1)))) ∧
+        (∀ (n : ℕ) (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+            Membership.mem.{0, 0} (K n) x →
+              ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel x) ∧
+          LocallyFinite.{0, 0} K ∧
+            IsClosed.{0} (⋃ n, K n) ∧
+              Set.EqOn.{0, 0} g' R.function (compl.{0} (⋃ n, K n)) ∧
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x) ∧
+                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                        Eq.{1}
+                          (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                          (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel R.function x)) ∧
+                    Set.InjOn.{0, 0} g'
+                        (Set.ofPred.{0} fun x =>
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x) ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g' x →
+                            g' x ∉
+                              Poincare4D.CountableMorseSupplier.badValues U R.function R.bottom_function
+                                R.top_function) ∧
+                        (∀ (n : ℕ),
+                            Set.MapsTo.{0, 0} g'
+                              (Set.preimage.{0, 0} R.function
+                                (Set.Ioo.{0} (Poincare4D.OriginalSmoothBufferTransport.slabLevel R n)
+                                  (Poincare4D.OriginalSmoothBufferTransport.slabLevel R (HAdd.hAdd.{0, 0, 0} n 1))))
+                              (Set.Ioo.{0} (Poincare4D.OriginalSmoothBufferTransport.slabLevel R n)
+                                (Poincare4D.OriginalSmoothBufferTransport.slabLevel R (HAdd.hAdd.{0, 0, 0} n 1)))) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                              LT.lt.{0} (Poincare4D.OriginalSmoothBufferTransport.slabLevel R 0) (g' x)) ∧
+                            (∀ (x : P),
+                                Eq.{1} (g' ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (R.bottom_function x)) ∧
+                              (∀ (x : ↥U), Eq.{1} (g' ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (R.top_function x)) ∧
+                                Eq.{1} D'.neighborhood R.data.neighborhood ∧
+                                  Eq.{1} D'.bottom_neighborhood (sdiff.{0} R.data.bottom_neighborhood (⋃ n, K n)) ∧
+                                    Eq.{1} D'.top_neighborhood (sdiff.{0} R.data.top_neighborhood (⋃ n, K n))
+'Poincare4D.ActualLocallyFiniteMorsePerturbation.exists_original_global_boundary_avoiding_morse_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+AuditGlobal EXIT 0
