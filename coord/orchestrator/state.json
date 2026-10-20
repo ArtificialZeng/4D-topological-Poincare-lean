@@ -1583503,6 +1583503,20 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T06:18:12.461119+00:00",
+      "kind": "author_compiled",
+      "task": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+      "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+      "record_sha256": "5cea56a461bb0bd01b8ab0586d60f28ca3cc2e01c313ef0bfcd8a25ac6d754f0"
+    },
+    {
+      "at": "2026-10-20T06:18:12.461156+00:00",
+      "kind": "root_recovered_actual_ds099_handoff",
+      "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+      "math_source_edits": false,
+      "repeat_build": false
     }
   ],
   "milestones": [
@@ -1584427,7 +1584441,7 @@
       "deepseek": 14
     }
   },
-  "updated_at": "2026-10-20T06:08:25.449870+00:00",
+  "updated_at": "2026-10-20T06:18:12.461159+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1599069,8 +1599083,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "READY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "allowed_paths": [
         "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/"
       ],
@@ -1599085,8 +1599099,8 @@
       "obligation_key": "ds099-same-actual-two-sphere-ambient-regular-pieces",
       "theorem_statement": "sphere_curve_comp_regular: actual smooth immersion e of canonical S2 and globally smooth source Γ with nonzero ambient derivative imply smooth e∘Γ and nonzero mfderiv at1. Consumer retains DS098 SAME actual aΓΔ and appends ambient regularity using normalSlice derivative injectivity and original Cf.",
       "consumer": "Actual regular immersed Whitney boundary pieces before corner rounding, not locally flat disk or Whitney move.",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/READY_FOR_COMMIT.json'",
-      "updated_at": "2026-10-20T06:08:25.449857+00:00",
+      "next_step": "Actual helper and whole-original-data ambient regularity consumer compiled with owned audit; root administrative handoff recovery only.",
+      "updated_at": "2026-10-20T06:18:12.461150+00:00",
       "history": [
         {
           "from": "BLOCKED",
@@ -1599105,6 +1599119,12 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/READY_FOR_COMMIT.json'",
           "at": "2026-10-20T06:08:25.449862+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Actual helper and whole-original-data ambient regularity consumer compiled with owned audit; root administrative handoff recovery only.",
+          "at": "2026-10-20T06:18:12.461152+00:00"
         }
       ],
       "development_dependency_pins": [
@@ -1599113,7 +1599133,118 @@
           "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS": {
+          "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+            "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+            "base_sha": "e8b72364728975fb283682380ed02adf53416e19",
+            "sources": {
+              "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/RegularAmbientArcComposition.lean": "83cd47758118e642cdf2749e4fe8d569b3b5be0c6bbb07e657cf4bf7157cc678",
+              "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/ActualAmbientRegularWhitneyBoundaryArcs.lean": "10018ddf5a0c46ba1eeff995f0082dd77fe72a69b15de550e4963c108c0d2d60",
+              "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/Audit.lean": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3"
+            },
+            "build": {
+              "module": "Audit",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/Audit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/objects/Audit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T06:08:17.902803+00:00",
+              "source_sha256": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3",
+              "source_sha256_after": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3",
+              "source_stable": true,
+              "seconds": 7.939720875,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/Audit-001.log",
+              "log_sha256": "f804e6af9055ccc7c6e7b19e61c335dd44b003d4bf2af5426d1946f7031677eb",
+              "environment": "environment.json",
+              "environment_sha256": "161151dc67d47a911fad0f3dec4b11dde218d133ca1bb6e1e0153a0ed6a25828",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/objects/Audit.olean",
+              "olean_sha256": "a552b2dfa3c0936ee31a3d4626dde7f44af387425c769d90a1648c8a5f08d418"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+                "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
+              }
+            ],
+            "record_sha256": "5cea56a461bb0bd01b8ab0586d60f28ca3cc2e01c313ef0bfcd8a25ac6d754f0",
+            "recorded_at": "2026-10-20T06:18:12.459449+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da"
+      },
+      "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+      "base_sha": "e8b72364728975fb283682380ed02adf53416e19",
+      "host_commit": {
+        "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+        "base_sha": "e8b72364728975fb283682380ed02adf53416e19",
+        "sources": {
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/RegularAmbientArcComposition.lean": "83cd47758118e642cdf2749e4fe8d569b3b5be0c6bbb07e657cf4bf7157cc678",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/ActualAmbientRegularWhitneyBoundaryArcs.lean": "10018ddf5a0c46ba1eeff995f0082dd77fe72a69b15de550e4963c108c0d2d60",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/Audit.lean": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3"
+        },
+        "build": {
+          "module": "Audit",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/Audit.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/objects/Audit.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T06:08:17.902803+00:00",
+          "source_sha256": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3",
+          "source_sha256_after": "180c0f904e65840a5f54737b3a40a56c01f6832ac3a2bfdb3cbeb9f541e3f6b3",
+          "source_stable": true,
+          "seconds": 7.939720875,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/Audit-001.log",
+          "log_sha256": "f804e6af9055ccc7c6e7b19e61c335dd44b003d4bf2af5426d1946f7031677eb",
+          "environment": "environment.json",
+          "environment_sha256": "161151dc67d47a911fad0f3dec4b11dde218d133ca1bb6e1e0153a0ed6a25828",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/objects/Audit.olean",
+          "olean_sha256": "a552b2dfa3c0936ee31a3d4626dde7f44af387425c769d90a1648c8a5f08d418"
+        },
+        "next_step": "Actual same-piece endpoint corner velocity independence from existing transversality; no disk/framing/move/DET claim.",
+        "manifest_sha256": "b4dc9320e7293c5221874d46a671fee29c92c776c1a4610ad3a2b1d78aa1c053",
+        "committed_files": [
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/ActualAmbientRegularWhitneyBoundaryArcs.lean",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/Audit.lean",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/RESULT.md",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/RegularAmbientArcComposition.lean",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build.py",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/ActualAmbientRegularWhitneyBoundaryArcs-002.json",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/ActualAmbientRegularWhitneyBoundaryArcs-002.log",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/Audit-001.json",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/Audit-001.log",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/RegularAmbientArcComposition-002.json",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/build/RegularAmbientArcComposition-002.log",
+          "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/environment.json"
+        ]
+      },
+      "owned_declarations": 2,
+      "bounded_attempts": [
+        {
+          "outcome": "STEP_LIMIT",
+          "steps": 41,
+          "seconds": 322.82,
+          "math_and_audit_actually_compiled": true,
+          "root_recovery": "manifest/report only, no mathematical source edit or repeat compile",
+          "provider_auth_quota_error": false
+        }
+      ]
     },
     "development-pull-76cc5557aad94d31b1c5b71c35281a28": {
       "status": "HANDED_OFF",
@@ -1599407,6 +1599538,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "df1b2f3ef7cf38c2bafba60d71711b1ceeee1db8c289eef9f74e6fdaca05b09d",
       "updated_at": "2026-10-20T06:00:23.987166+00:00"
+    },
+    "ds099-same-actual-two-sphere-ambient-regular-pieces": {
+      "task_id": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+      "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "5cea56a461bb0bd01b8ab0586d60f28ca3cc2e01c313ef0bfcd8a25ac6d754f0",
+      "updated_at": "2026-10-20T06:18:12.461114+00:00"
     }
   },
   "dispatch_context_policy": {
