@@ -1,31 +1,18 @@
-# DS099 — actual ambient regular Whitney boundary pieces
+# DS099 — ACTIVE exact ambient regular Whitney boundary consumer
 
-**Status: PLANNED — WAITING FOR THE ACTUAL SOURCE-BOUND DS098 CANDIDATE. NOT READY.**
+Root ACTUAL dispatch2026-10-20. DS098 finished and trusted host committed `e8b72364728975fb283682380ed02adf53416e19`. It is author-compiled, NOT final accepted mathematics. Its original main `ActualRegularWhitneyBoundaryArcs-002` and all-owned `Audit-001` both exited0, one owned declaration standard3. Previous PLANNED document is preserved in Git; this dispatch activates it only after the actual prerequisite exists.
 
-This is a saved successor specification, not a registration, claim, dispatch,
-or assertion that DS098 has finished. Root may activate it only after the
-actual DS098 mathematical source, exact module/terminal, successful official
-4.35 source-bound build, owned audit, and trusted host candidate identity are
-available. A planned filename, queue run, transcript, or STEP_LIMIT status is
-not prerequisite completion. Root binds the exact DS098 candidate before
-dispatch; do not invent its commit, hash, receipt or final module name.
+Owner DeepSeek; existing `/Users/zeng/Lean4D-worktrees/deepseek-4`, branch `agent/deepseek-4`. Write ONLY NEW `research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/`. Preserve previous WIP and other agents. No Git/index or prior math edits.
 
-Planned owner: DeepSeek in isolated `/Users/zeng/Lean4D-worktrees/deepseek-4`,
-branch `agent/deepseek-4`. Planned exclusive NEW writable scope:
-`research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/`.
-Do not create worker sources or modify any registration/state now. Upon actual
-dispatch, preserve every other work-in-progress file and write only that new
-scope. No old task, Codex/Claude source, Git index or Git mutation is allowed.
+ACTUAL delivered input:
+- Module `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/ActualRegularWhitneyBoundaryArcs.lean`.
+- Terminal `Poincare4D.ActualRegularWhitneyBoundaryArcs.exists_actual_regular_parallel_whitney_boundary_arcs` (compiled exact DS098 contract).
+- Official environment `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/environment.json`.
+- Its actual objects bank `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects`; prepend your own new objects then this DS098 objects bank to its existing environment LEAN_PATH, retaining original Codex regular-sphere and reference banks.
 
-## Exact prerequisite and new contribution
+Actual source SHA256: `d8565aaa669a80e6c5a4b8eaa73a3f0b85b225ac291d13dad5bffb6f3520ac6b`. Manifest and real receipt/log paths are in that same DS098 folder. Use them; no new reference census.
 
-DS098's contract is the actual original two-sphere source-piece assembly in
-`coord/dispatch/deepseek-actual-regular-whitney-arcs/BRIEF.md`. Its expected
-terminal is
-`Poincare4D.ActualRegularWhitneyBoundaryArcs.exists_actual_regular_parallel_whitney_boundary_arcs`;
-root must confirm this against the delivered source and bind the ACTUAL
-module/object bank before dispatch. Do not treat this expected name as a
-verified delivered artifact.
+## Existing producer: verified actual input, not a new task
 
 The already compiled canonical source-atlas, original normal differential and
 frame APIs are inherited reference dependencies. In particular, the original
