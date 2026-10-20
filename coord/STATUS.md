@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:57:30.786673+00:00
+Updated: 2026-10-20T16:58:00.943705+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,7 +39,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS |  |
-| CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -686,7 +685,7 @@ External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_S
 External reservation CX-NEAT-TUBE-AMBIENT-CHART: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
 External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: APPROVED_ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_PHI_REMAINS_OPEN — 
 External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
-External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: ROOT_ACTUAL_FINAL_SAME_R_CHARTED_FAMILY_ASSEMBLY — 
+External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21_STD3_PENDING_ASSEMBLED_SEMANTIC_REVIEW — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
