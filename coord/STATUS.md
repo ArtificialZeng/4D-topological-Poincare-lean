@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:49:47.993516+00:00
+Updated: 2026-10-20T19:50:38.561578+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
 | claude | BUSY | 2026-10-20T19:38:16.125984+00:00 | 本轮直接读取原生UI：正在回复、运行中命令、Stop按钮、空输入、Opus5.5最高，周用量55%，无许可等待；已继续band/A。 |
-| deepseek | BUSY | 2026-10-20T19:38:16.125987+00:00 | DS142 STEP_LIMIT41，仅导入骨架，无新证明；原WIP保留。独立DS143已真实启动，runtime RUNNING/PIDs49760/49761，正在读取精确接口，尚无完成证明。 |
+| deepseek | AVAILABLE | 2026-10-20T19:50:37.735973+00:00 | DS143 terminal and actual PIDs dead. DS144 exact CP2 READY, candidate2fd49be6 registered. Existing task/slot lease is concurrency authority; observational BUSY flag must not block next claim. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
