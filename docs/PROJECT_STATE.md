@@ -105,6 +105,22 @@ deepseek-4 via existing bounded CLI after NATURAL UTC new-day allowance;
 its exact linear IFT block was handed off by the Codex author, not duplicated.
 No completion percentage or original theorem success is claimed.
 
+## Accepted actual high-cell pi1 and active geometric consumers
+
+The five-source generic high-index cell milestone is independently accepted
+(review5668726e/handoff16f62636;81 new-owned,194 reused reference). It proves
+the ORIGINAL lower-induced pi1 map and literal finite cell composites, with
+actual sphere/shell simpleconnectivity and a genuine3then4 resident. It does
+not identify the original W with such a construction or provide its middle.
+The successor now proves arbitrary FULL thickhandle attachment phi(u,y),
+not the existing coreProjection-only comparison. ActualW realization remains
+separate. CP1 native gradientlike/fullsmoothcompleteflow7math71owned is author
+compiledbb3bbbfac; relativeGP/largecriticalswap is unproved. ExternalDeepSeek
+DS0897fb2b826 is authorcompiled and ACTUALLY imported by the Codex localIFT
+consumer; combined finite-transverse-intersection milestone is developing.
+Claude continues actual marked boundary source-slab code/compile, no current
+permission wait. No original theorem completion or percentage revision.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.
