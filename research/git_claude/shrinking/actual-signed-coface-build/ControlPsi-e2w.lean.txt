@@ -1,0 +1,24 @@
+import ActualBoundaryPsiSigmaSurf
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open TorusCore (sI sIII Bpar bconj)
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the band transport claimed to fix the ceiling left edge. -/
+theorem control_aff : aff s (eL s thC) = eL s thC := by
+  rw [aff_eL]
+
+/-- CONTROL 2 (must fail): `σF` claimed to swap the two ends of the band. -/
+theorem control_σF : σF s sI = sIII := by
+  rw [σF_sI]
+
+/-- CONTROL 3 (must fail): at hole I the page part of `Σ'` claimed to be the identity. -/
+theorem control_holeI {ζ : ℂ} (hζ : ‖ζ‖ = 2) :
+    sigmaPage s (1 + ((1 / 64 : ℝ) : ℂ) * bconj (xor s true) ζ) = 1 + ((1 / 64 : ℝ) : ℂ) * bconj (xor s true) ζ := by
+  rw [sigmaPage_holeI s hζ]
+
+end Poincare4D.ActualBoundaryPsi
