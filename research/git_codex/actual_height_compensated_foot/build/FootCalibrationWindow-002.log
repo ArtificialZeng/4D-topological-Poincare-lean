@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_height_compensated_foot/FootCalibrationWindow.lean:32:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousOn.isOpen_inter_preimage
+  (OpenPartialHomeomorph.continuousOn Ψ.toOpenPartialHomeomorph) Ψ.open_source`
+  IsOpen (Ψ.toOpenPartialHomeomorph.source ∩ ↑Ψ.toOpenPartialHomeomorph ⁻¹' ?m.250)
+with the goal
+  IsOpen O
+
+Note: The full type of `ContinuousOn.isOpen_inter_preimage
+  (OpenPartialHomeomorph.continuousOn Ψ.toOpenPartialHomeomorph) Ψ.open_source` is
+  IsOpen ?m.250 → IsOpen (Ψ.toOpenPartialHomeomorph.source ∩ ↑Ψ.toOpenPartialHomeomorph ⁻¹' ?m.250)
+
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+c : ℝ
+hd : deriv h c ≠ 0
+d : ℝ
+hdpos : 0 < d
+Ψ : PartialDiffeomorph NormalPlaneModel NormalPlaneModel (ℝ × ℝ) (ℝ × ℝ) ∞
+hc : (c, 0) ∈ Ψ.source
+hread : ∀ z ∈ Ψ.source, (↑Ψ.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ.toPartialEquiv z).1 + (↑Ψ.toPartialEquiv z).2 = h z.1
+η : ℝ
+hη : 0 < η
+hrect : ∀ (t ν : ℝ), |t - c| < η → |ν| ≤ η → (t, ν) ∈ Ψ.source
+haxis : ∀ (t : ℝ), |t - c| < η → ↑Ψ.toPartialEquiv (t, 0) = (t, 0)
+hcenter : ↑Ψ.toPartialEquiv (c, 0) = (c, 0)
+O : Set (ℝ × ℝ) := Ψ.source ∩ {z | |(↑Ψ.toPartialEquiv z).1 - c| < d}
+⊢ IsOpen O
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_height_compensated_foot/FootCalibrationWindow.lean:37:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲

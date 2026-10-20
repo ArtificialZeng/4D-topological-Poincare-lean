@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_height_compensated_foot/ActualHeightCompensatedFoot.lean:98:35: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+D : Set P
+p q✝ : P
+T : RegularArcTube D p q✝
+a : ℝ
+C : CollaredNeatTube T R.bottom_function a {x | (bottom ↑U) x ∈ retained {y | a ≤ R.function y}}
+H : RetainedHalfspaceChart C R.function ⇑(bottom ↑U)
+c : ℝ
+F : BottomCompensatedFoot R C H c
+q : InwardFootBox c F.parameters.width F.base.radius
+⊢ F.collar.width * ↑q.2 / F.collar.width = ↑q.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_height_compensated_foot/ActualHeightCompensatedFoot.lean:148:37: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+D : Set ↥U
+p q✝ : ↥U
+T : RegularArcTube D p q✝
+a : ℝ
+C : CollaredNeatTube T R.top_function a {x | (top ↑U) x ∈ retained {y | a ≤ R.function y}}
+H : RetainedHalfspaceChart C R.function ⇑(top ↑U)
+c : ℝ
+F : TopCompensatedFoot R C H c
+q : InwardFootBox c F.parameters.width F.base.radius
+⊢ 1 - F.collar.width * ↑q.2 / F.collar.width = 1 - ↑q.2
