@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:43:22.178061+00:00
+Updated: 2026-10-20T12:45:56.193801+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T12:43:21.308012+00:00 | Exact compact piece/retained collar L2 source-integrated and fresh13 Kernel/axiom pass; next author actually implementing even-stage ALL FIVE controls for original CLOSED tails. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T12:38:24.037289+00:00 | DS119 succeeded ALL4, committedb0113d7c; DS120 exact literal-frontier consumer READY. |
+| deepseek | AVAILABLE | 2026-10-20T12:45:55.317494+00:00 | DS120 real literal-frontier homeomorphism/compact/LC/finite proofs compiled and audited; root metadata recovered only. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -616,7 +616,7 @@ research/git_deepseek/DS
 External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
 External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
-External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: READY_LITERAL_FRONTIER_HOMEOMORPH_AND_FINITE_TRANSFER — 
+External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: AUTHOR_COMPILED_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-11660b64d02b4a2e8746467e6cadc32b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-120-actual-frontier-transport/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION: INTERNAL_AUTHOR_EVEN_STAGE_ALL_FIVE_CLOSED_TAIL_CONTROLS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
