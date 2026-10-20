@@ -1,0 +1,98 @@
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.wholeLabels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.footLabels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.fullClock._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.footAmbient_footLabels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.exists_restricted_foot_pair	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.Top.exists_adjoining_foot_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.wholeBox._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.chart_source_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.whole_image_iff_box	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.inverse_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.footLabels._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_adjoining_foot_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.halfClock_fullClock	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.inward_time_comparison._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.fullClock	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.wholeBox.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_left_adjoining_foot_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.wholeAmbient_wholeLabels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.whole_image_iff_box._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.wholeBox	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.inward_time_comparison	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.inverse_time_eq_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.old_interval_iff_inward	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootAdjoiningRegion.footLabels._simp_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	FootChartRestriction	3
+MODULE	FootParameterBox	13
+MODULE	WholeImageInFootChart	4
+MODULE	BottomLeftCheckpoint	2
+MODULE	ActualFootAdjoiningRegion	2
+COUNT	24
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_left_adjoining_foot_chart : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m : ℕ}
+  {D : Set P} {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (S : Poincare4D.ActualSmoothRetainedHalfhandle.BottomSmoothRetainedHalfhandle R m C H),
+  deriv (fun t => R.bottom_function (T.center t)) 0 < 0 →
+    0 < deriv (fun t => R.bottom_function (T.center t)) 1 →
+      ∃ B,
+        ∀ z ∈ B.chart.source,
+          ↑B.chart.toPartialEquiv z ∈ Set.range S.calibrated.map ↔
+            0 ≤ z.1.1 ∧ ‖z.1.2‖ ≤ S.calibrated.base.radius ∧ ↑z.2 ≤ 1 / 2
+@Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_adjoining_foot_chart : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m : ℕ}
+  {D : Set P} {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (S : Poincare4D.ActualSmoothRetainedHalfhandle.BottomSmoothRetainedHalfhandle R m C H),
+  deriv (fun t => R.bottom_function (T.center t)) 0 < 0 →
+    0 < deriv (fun t => R.bottom_function (T.center t)) 1 →
+      ∀ (c : ℝ),
+        c = 0 ∨ c = 1 →
+          ∃ B,
+            ∀ z ∈ B.chart.source,
+              ↑B.chart.toPartialEquiv z ∈ Set.range S.calibrated.map ↔
+                (if c = 0 then 0 ≤ z.1.1 else z.1.1 ≤ 1) ∧ ‖z.1.2‖ ≤ S.calibrated.base.radius ∧ ↑z.2 ≤ 1 / 2
+@Poincare4D.ActualFootAdjoiningRegion.Top.exists_adjoining_foot_chart : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m : ℕ}
+  {D : Set ↥U} {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (S : Poincare4D.ActualSmoothRetainedHalfhandle.TopSmoothRetainedHalfhandle R m C H),
+  deriv (fun t => R.top_function (T.center t)) 0 < 0 →
+    0 < deriv (fun t => R.top_function (T.center t)) 1 →
+      ∀ (c : ℝ),
+        c = 0 ∨ c = 1 →
+          ∃ B,
+            ∀ z ∈ B.chart.source,
+              ↑B.chart.toPartialEquiv z ∈ Set.range S.calibrated.map ↔
+                (if c = 0 then 0 ≤ z.1.1 else z.1.1 ≤ 1) ∧ ‖z.1.2‖ ≤ S.calibrated.base.radius ∧ ↑z.2 ≤ 1 / 2
+'Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_left_adjoining_foot_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFootAdjoiningRegion.Bottom.exists_adjoining_foot_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFootAdjoiningRegion.Top.exists_adjoining_foot_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

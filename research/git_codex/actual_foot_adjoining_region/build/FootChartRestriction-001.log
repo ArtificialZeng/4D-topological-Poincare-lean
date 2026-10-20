@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/FootChartRestriction.lean:77:32: error: Type mismatch
+  B.retained_iff z (hsource z hz)
+has type
+  ↑B.chart.toPartialEquiv z ∈ A ↔ if c = 0 then z.1.1 ≤ 0 else 1 ≤ z.1.1
+but is expected to have type
+  ↑Ψ.toPartialEquiv z ∈ A ↔ if c = 0 then z.1.1 ≤ 0 else 1 ≤ z.1.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_adjoining_region/FootChartRestriction.lean:80:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Θ.symm.toPartialEquiv (footAmbient c ?y)
+in the target expression
+  footAmbient c y ∈ ↑Θ.symm.toOpenPartialHomeomorph.symm.symm ⁻¹' old.toOpenPartialHomeomorph.source
+
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+H : Type u_2
+inst✝² : TopologicalSpace H
+J : ModelWithCorners ℝ E H
+X : Type u_3
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+old : PartialDiffeomorph arcEndModel J ArcEndParameters X ∞
+A : Set X
+r c : ℝ
+B : OpenFootPairChart old A r c
+hfoot : ∀ (y : FootParameters r), footAmbient c y ∈ old.source
+η : ℝ
+hη : 0 < η
+O : Set ArcEndParameters := {z | |z.1.1 - c| < η}
+hO : IsOpen O
+Θ : PartialDiffeomorph arcEndModel arcEndModel ArcEndParameters ArcEndParameters ∞ :=
+  DifferentialGeometry.Topology.PartialDiffeomorph.restrict B.coordinates O hO
+Ψ : PartialDiffeomorph arcEndModel J ArcEndParameters X ∞ := Θ.symm.trans old
+hInv : ∀ (y : FootParameters r), ↑Θ.symm.toPartialEquiv (footAmbient c y) = footAmbient c y
+hΘfoot : ∀ (y : FootParameters r), footAmbient c y ∈ Θ.target
+hsource : ∀ z ∈ Ψ.source, z ∈ B.chart.source
+y : FootParameters r
+⊢ footAmbient c y ∈ ↑Θ.symm.toOpenPartialHomeomorph.symm.symm ⁻¹' old.toOpenPartialHomeomorph.source
