@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/CompactFootStraightening.lean:60:87: error: unsolved goals
+O : Set ArcEndParameters
+hO : IsOpen O
+f : ArcEndParameters → ℝ
+hf : ContMDiffOn arcEndModel 𝓘(ℝ, ℝ) ∞ f O
+r : ℝ
+hr : 0 ≤ r
+c a d : ℝ
+hd : d ≠ 0
+hfoot : ∀ (y : FootParameters r), footAmbient c y ∈ O
+hheight : ∀ (y : FootParameters r), f (footAmbient c y) = a
+hderiv : ∀ (y : FootParameters r), timeDerivative f (footAmbient c y) = d
+N : ArcEndParameters → ℝ := normalizedHeight f c a d
+K : Set ArcEndParameters := range (footAmbient c)
+hcont : Continuous (footAmbient c)
+hK : IsCompact K
+hne : K.Nonempty
+y : FootParameters r
+⊢ f ((c, ↑y.1), halfClock y.2) - a = 0 ∨ d = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/CompactFootStraightening.lean:61:40: warning: This simp argument is unused:
+  hheight y
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [timeChange, N, normalizedHeight, footAmbient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/CompactFootStraightening.lean:92:54: error: Application type mismatch: The argument
+  h
+has type
+  timeChange N (↑Θ.symm.toPartialEquiv z) = z
+but is expected to have type
+  ↑Θ.symm.toPartialEquiv z = z
+in the application
+  congrArg (fun w => w.1.2) h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/CompactFootStraightening.lean:93:47: error: Application type mismatch: The argument
+  h
+has type
+  timeChange N (↑Θ.symm.toPartialEquiv z) = z
+but is expected to have type
+  ↑Θ.symm.toPartialEquiv z = z
+in the application
+  congrArg (fun w => w.2) h

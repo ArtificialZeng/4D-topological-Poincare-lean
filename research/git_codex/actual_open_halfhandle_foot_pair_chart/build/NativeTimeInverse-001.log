@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/NativeTimeInverse.lean:60:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (NativeParameterLift.embed w)
+in the target expression
+  F (nativeEmbed w) = f w
+
+O : Set ArcEndParameters
+hO : IsOpen O
+f : ArcEndParameters → ℝ
+hf : ContMDiffOn arcEndModel 𝓘(ℝ, ℝ) ∞ f O
+z : ArcEndParameters
+hz : z ∈ O
+hz1 : ↑z.2 < 1
+hdt : timeDerivative f z ≠ 0
+V : Set AmbientParameters
+hV : IsOpen V
+hzV : nativeEmbed z ∈ V
+F : AmbientParameters → ℝ
+hF : ContDiffOn ℝ ∞ F V
+hEq : ∀ w ∈ V, 0 ≤ w.2 → F w = f (nativeClamp w)
+hdF : DifferentiableAt ℝ F (nativeEmbed z)
+hchain : HasDerivAt (fun t => F ((t, z.1.2), ↑z.2)) ((fderiv ℝ F (nativeEmbed z)) ((1, 0), 0)) z.1.1
+hvertical : (fderiv ℝ F (nativeEmbed z)) ((1, 0), 0) ≠ 0
+P :
+  PartialDiffeomorph NativeParameterLift.ParameterModel NativeParameterLift.ParameterModel NativeParameterLift.Ambient
+    NativeParameterLift.Ambient ∞
+hzP : nativeEmbed z ∈ P.source
+hPV : P.source ⊆ V
+hformula : ∀ (q : NativeParameterLift.Ambient), ↑P.toPartialEquiv q = ((F q, q.1.2), q.2)
+hclock : ∀ w ∈ P.source, (↑P.toPartialEquiv w).2 = w.2
+Q : PartialDiffeomorph arcEndModel arcEndModel ArcEndParameters ArcEndParameters ∞ :=
+  NativeParameterLift.nativeParameterLift P hclock
+hzQ : z ∈ Q.source
+w : ArcEndParameters
+hw : w ∈ Q.source
+⊢ F (nativeEmbed w) = f w
