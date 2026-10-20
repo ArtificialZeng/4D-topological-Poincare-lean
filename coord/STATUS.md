@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:21:38.889550+00:00
+Updated: 2026-10-20T16:22:36.169455+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -672,7 +672,7 @@ External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJEC
 External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
 External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
 External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
-External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: ROOT_GUIDED_RETRY_NO_MIXED_END_TYPE_SEPARATE_THEOREMS — 
+External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_HOST_COMMITTED_METADATA_ONLY_RECOVERY — 
 External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
 External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: ROOT_AUTHOR_ACTUAL_TWO_END_CALIBRATION_SPLICE — 
 External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: INTERNAL_CODEX_EXACT_WHOLE_NORMAL_BOX_CONSUMER — 
