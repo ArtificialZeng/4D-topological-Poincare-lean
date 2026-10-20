@@ -1,0 +1,1 @@
+Author compiled: ALL30 standard-three-axiom/safety audit. Import UniformNativeFootBox, or NativeArcNormalLift for the actual whole-halfhandle extension. See REPORT and source-manifest. Original theorem incomplete.
