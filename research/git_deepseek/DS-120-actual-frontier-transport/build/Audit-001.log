@@ -1,0 +1,64 @@
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_finite_components	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_compact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_10	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_locallyConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalActualFrontierFinite	15
+COUNT	15
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n : ℕ) →
+                { q // ↑q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n } ≃ₜ
+                  ↑(frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n))
+@Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph_apply : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (q : { q // ↑q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n }),
+  ↑((Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph R n) q) = ↑↑q
+@Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_compact : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  CompactSpace ↑(frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n))
+@Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_locallyConnected : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  LocallyConnectedSpace ↑(frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n))
+@Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_finite_components : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Finite (ConnectedComponents ↑(frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)))
+'Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalActualFrontierFinite.original_frontier_homeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_locallyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalActualFrontierFinite.original_actual_frontier_finite_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
