@@ -1,0 +1,30 @@
+AUDIT	Poincare4D.InstantPushPathComponents.pushPath._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushPathComponents.isPathConnected_connectedComponent	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushPathComponents.pushPath._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComponentPaths.actual_locallyPathConnectedSpace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushPathComponents.pushPath	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComponentPaths.original_retained_component_isPathConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComponentPaths.original_retained_component_joinedIn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushPathComponents.joined_of_mem_connectedComponent	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComponentPaths.original_retained_both_end_path	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	InstantPushPathComponents	5
+MODULE	ActualRetainedComponentPaths	4
+COUNT	9
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.InstantPushPathComponents.isPathConnected_connectedComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComponentPaths.original_retained_component_isPathConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComponentPaths.original_retained_both_end_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRetainedComponentPaths.original_retained_both_end_path : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  ∀ x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n,
+    ∃ p q,
+      JoinedIn (connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n) x)
+        ((Poincare4D.ProperCobordism.bottom ↑U) p) ((Poincare4D.ProperCobordism.top ↑U) q)
