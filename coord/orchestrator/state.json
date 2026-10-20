@@ -1584598,6 +1584598,20 @@
       "kind": "ds111_actual_author_success_host_schema_recovery",
       "task": "DS-111-NATIVE-CLOSED-TUBE-IMAGE",
       "candidate_sha": "566a8746cda5a2282e22e7307ba8295b379dad9b"
+    },
+    {
+      "at": "2026-10-20T10:02:33.486893+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1",
+      "candidate_sha": "450b0378d98df10ef110fdbb9d8ab548eae19b38",
+      "record_sha256": "21f72d196c5c6071a88e5dec2ff6786c781e66dd4bcd7172521ae4787410583b"
+    },
+    {
+      "at": "2026-10-20T10:02:33.486931+00:00",
+      "kind": "closed_positive_tube_pi1_author_compiled",
+      "task": "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1",
+      "candidate_sha": "450b0378d98df10ef110fdbb9d8ab548eae19b38",
+      "all_owned_count": 7
     }
   ],
   "milestones": [
@@ -1585522,7 +1585536,7 @@
       "deepseek": 29
     }
   },
-  "updated_at": "2026-10-20T10:01:51.367399+00:00",
+  "updated_at": "2026-10-20T10:02:33.486934+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1604736,12 +1604750,71 @@
       ],
       "state": "IN_PROGRESS",
       "status": "ACTUAL_SOURCE_AND_COMPILER_ACTIVE",
-      "dependencies": [],
+      "dependencies": [
+        "CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37",
+        "CX-OPEN-COVER-PI1-REPLACEMENT13",
+        "DS-110-THREE-ANNULUS-PI1"
+      ],
       "sources": [],
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-closed-tube-exterior-pi1",
-      "next_step": "Finish genuine named original consumer; no unrelated wrappers or current-source duplicate writer."
+      "next_step": "Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress.",
+      "development_candidates": {
+        "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1": {
+          "450b0378d98df10ef110fdbb9d8ab548eae19b38": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1",
+            "candidate_sha": "450b0378d98df10ef110fdbb9d8ab548eae19b38",
+            "base_sha": "231247318dc0b339b0b1b9f76668a9e57e1dbc7d",
+            "sources": {
+              "research/git_codex/actual_closed_tube_exterior_pi1/Audit.lean": "1bc6099ceaa945edbe15b22257ac5f98ebfc78bca37204277e2430aca8219161",
+              "research/git_codex/actual_closed_tube_exterior_pi1/ClosedTubeExteriorPi1.lean": "047a9f622e559b8aecb554fe87d90307b0ac467ef83fa216d4076dd2b8c53b36"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1/ClosedTubeExteriorPi1.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1/objects/ClosedTubeExteriorPi1.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1",
+              "started_utc": "2026-10-20T09:57:59.214779+00:00",
+              "completed_utc": "2026-10-20T09:58:04.916167+00:00",
+              "source_sha256": "047a9f622e559b8aecb554fe87d90307b0ac467ef83fa216d4076dd2b8c53b36",
+              "source_sha256_after": "047a9f622e559b8aecb554fe87d90307b0ac467ef83fa216d4076dd2b8c53b36",
+              "source_stable": true,
+              "environment_sha256": "fc1401c90c7740377096ec34bb966867b111ca4c94b66fc89291bcae56bf7d33",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "exit_code": 0,
+              "seconds": 5.7019249169999995,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1/build/ClosedTubeExteriorPi1-002.log",
+              "finished_at": "2026-10-20T09:58:04.916167+00:00"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37",
+                "candidate_sha": "231247318dc0b339b0b1b9f76668a9e57e1dbc7d"
+              },
+              {
+                "task_id": "CX-OPEN-COVER-PI1-REPLACEMENT13",
+                "candidate_sha": "d86a81904bb29ecc21422a63c147e01f435ad821"
+              },
+              {
+                "task_id": "DS-110-THREE-ANNULUS-PI1",
+                "candidate_sha": "b2a80fa85b75d1ca43c736e07a7d8fa6db8e10ca"
+              }
+            ],
+            "record_sha256": "21f72d196c5c6071a88e5dec2ff6786c781e66dd4bcd7172521ae4787410583b",
+            "recorded_at": "2026-10-20T10:02:33.485649+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1": "450b0378d98df10ef110fdbb9d8ab548eae19b38"
+      },
+      "all_owned_count": 7
     },
     "CX-ACTUAL-UPPER-LEVEL-PI1": {
       "id": "CX-ACTUAL-UPPER-LEVEL-PI1",
@@ -1605223,6 +1605296,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "91a1d671e9cc44fac85edd1dafd146535bb845ab42db28aa833eb7dfc4619b89",
       "updated_at": "2026-10-20T10:01:51.367345+00:00"
+    },
+    "cx-actual-closed-tube-exterior-pi1": {
+      "task_id": "CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1",
+      "candidate_sha": "450b0378d98df10ef110fdbb9d8ab548eae19b38",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "21f72d196c5c6071a88e5dec2ff6786c781e66dd4bcd7172521ae4787410583b",
+      "updated_at": "2026-10-20T10:02:33.486883+00:00"
     }
   },
   "dispatch_context_policy": {

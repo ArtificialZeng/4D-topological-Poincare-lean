@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T10:01:52.221052+00:00
+Updated: 2026-10-20T10:02:34.384069+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -35,7 +35,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-INDEX-TWO-CIRCLE-TUBE14 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
 | CX-ACTUAL-ATTACHING-CIRCLE-PI1 | codex | IN_PROGRESS | Positive actual closedtube annular exterior, originalimage equality and upper-level group induction. |
 | CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37 | codex | IN_PROGRESS | Parent commits/reviews this exact frozen geometry candidate and combines its literal overlap inclusion with separately owned DS110 annulus fundamental-group input and the original positive closed-tube identification. Root owns the final original-data endpoint; no dependency rebuild or original-theorem completion is asserted. |
-| CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Finish genuine named original consumer; no unrelated wrappers or current-source duplicate writer. |
+| CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | Finish genuine named original consumer; no unrelated wrappers or current-source duplicate writer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
