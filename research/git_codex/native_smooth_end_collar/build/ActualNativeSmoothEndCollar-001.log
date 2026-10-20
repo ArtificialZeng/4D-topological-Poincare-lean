@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_smooth_end_collar/ActualNativeSmoothEndCollar.lean:188:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(↑(↑(bottomRawChart U u C.width ⋯ hw1).toPartialEquiv q)).2
+in the target expression
+  ↑(↑(↑A'.toPartialEquiv q)).2 = 2 * D.width * ↑q.2
+
+case refine_1
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝² : T2Space P
+U : Opens P
+K : Type u_1
+inst✝¹ : TopologicalSpace K
+inst✝ : CompactSpace K
+R : OriginalRealization U
+h : K → P
+hc : Continuous[inst✝¹, inst✝⁵] h
+C : BottomCompactCollar R h
+p : P
+hp : p ∈ ↑U
+u : ↥U := ⟨p, hp⟩
+hw1 : C.width < 1
+A : PartialDiffeomorph endModel endModel (P × ↑unitInterval) ↑(CappedCylinder ↑U) ∞ := bottomRawChart U u C.width ⋯ hw1
+D : BottomCompactCollar R h := halfBottomCollar C
+hE : ∀ (q : K × ↑unitInterval), ↑A.toPartialEquiv (h q.1, halfClock q.2) = D.map q
+A' : PartialDiffeomorph endModel endModel (P × ↑unitInterval) ↑(CappedCylinder ↑U) ∞ :=
+  restrictNativeTarget A R.data.bottom_neighborhood ⋯
+q : P × ↑unitInterval
+hx :
+  (↑(↑(bottomRawChart U u C.width ⋯ hw1).toPartialEquiv q)).1 = q.1 ∧
+    ↑(↑(↑(bottomRawChart U u C.width ⋯ hw1).toPartialEquiv q)).2 = C.width * ↑q.2
+⊢ ↑(↑(↑A'.toPartialEquiv q)).2 = 2 * D.width * ↑q.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_smooth_end_collar/ActualNativeSmoothEndCollar.lean:228:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(↑(↑(topRawChart U u C.width ⋯ hw1).toPartialEquiv q)).2
+in the target expression
+  ↑(↑(↑A'.toPartialEquiv q)).2 = 1 - 2 * D.width * ↑q.2
+
+case refine_1
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝² : T2Space P
+U : Opens P
+K : Type u_1
+inst✝¹ : TopologicalSpace K
+inst✝ : CompactSpace K
+R : OriginalRealization U
+h : K → ↥U
+hc : Continuous[inst✝¹, instTopologicalSpaceSubtype] h
+C : TopCompactCollar R h
+p : P
+hp : p ∈ ↑U
+u : ↥U := ⟨p, hp⟩
+hw1 : C.width < 1
+A : PartialDiffeomorph endModel endModel (↥U × ↑unitInterval) ↑(CappedCylinder ↑U) ∞ := topRawChart U u C.width ⋯ hw1
+D : TopCompactCollar R h := halfTopCollar C
+hE : ∀ (q : K × ↑unitInterval), ↑A.toPartialEquiv (h q.1, halfClock q.2) = D.map q
+A' : PartialDiffeomorph endModel endModel (↥U × ↑unitInterval) ↑(CappedCylinder ↑U) ∞ :=
+  restrictNativeTarget A R.data.top_neighborhood ⋯
+q : ↥U × ↑unitInterval
+hx :
+  (↑(↑(topRawChart U u C.width ⋯ hw1).toPartialEquiv q)).1 = ↑q.1 ∧
+    ↑(↑(↑(topRawChart U u C.width ⋯ hw1).toPartialEquiv q)).2 = 1 - C.width * ↑q.2
+⊢ ↑(↑(↑A'.toPartialEquiv q)).2 = 1 - 2 * D.width * ↑q.2
