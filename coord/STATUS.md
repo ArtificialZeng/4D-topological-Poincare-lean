@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:07:49.540028+00:00
+Updated: 2026-10-20T19:08:35.887278+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,12 +39,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| DS-140-ACTUAL-WHOLE-HALFHANDLE-TAIL-ADJUNCTION | deepseek | CLAIMED | Development pull claim development-pull-cbca44a9da334eef8b5ed9fdff316072 |
 | CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-140-ACTUAL-WHOLE-HALFHANDLE-TAIL-ADJUNCTION |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -728,7 +727,7 @@ External reservation DS-139-ACTUAL-WHOLE-HALFHANDLE-SEPARATION: AUTHOR_COMPILED_
 External reservation development-pull-54744eb22a994416a02a7b6e8f60f681: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-139-actual-whole-halfhandle-separation/READY_FOR_COMMIT.json'
 External reservation DS-140-ACTUAL-WHOLE-HALFHANDLE-TAIL-ADJUNCTION: WAIT_EXACT_DS139_AUTHOR_CANDIDATE_NOT_A_MODEL_FAILURE — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-NATIVE-EXTENSION: AUTHOR_COMPILED_ALL20_STD3_NOT_MILESTONE_ACCEPTED — 
-External reservation development-pull-cbca44a9da334eef8b5ed9fdff316072: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-cbca44a9da334eef8b5ed9fdff316072: HANDED_OFF — Author compiled 1a95abb46535b7a5604708da430dd11998ba79cb
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION: AUTHOR_COMPILED_ALL25_STD3_SHARED_CLOCK_RESTRICTION — 
 External reservation CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE: ACTUAL_COMBINED_BOTHEND_PRODUCER_002_COMPILED_AUDIT_RUNNING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
