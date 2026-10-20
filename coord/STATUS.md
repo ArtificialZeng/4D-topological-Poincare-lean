@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T05:08:25.011719+00:00
+Updated: 2026-10-20T05:11:18.622593+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -21,12 +21,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| DS-095-ACTUAL-WHITNEY-CIRCLE | deepseek | CLAIMED | Development pull claim development-pull-9125395e2ac24afc90519260065bbae7 |
 | CX-ACTUAL-CRITICAL-SHELL-FIELD | codex | IN_PROGRESS | Active internal Codex author constructing original chart supplier; no desired shell field or complete protected crossing input is assumed. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-095-ACTUAL-WHITNEY-CIRCLE |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -469,7 +468,7 @@ External reservation development-pull-b194d974a54643478fc8ed029eacc961: HANDED_O
 External reservation CX-ACTUAL-NEXT-ATTACHING-TUBE-CLEARANCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT: LOCAL_MILESTONE_AUTHOR_COMPILED_GLOBAL_CROSSING_IN_PROGRESS — 
 External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: READY — 
-External reservation development-pull-9125395e2ac24afc90519260065bbae7: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-9125395e2ac24afc90519260065bbae7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CRITICAL-SHELL-FIELD: SUBAGENT_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

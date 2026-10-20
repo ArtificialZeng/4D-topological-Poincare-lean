@@ -1583159,6 +1583159,18 @@
       "band": "5ddd9e91c",
       "local": "90dd70f66",
       "new_task": "CX-ACTUAL-CRITICAL-SHELL-FIELD"
+    },
+    {
+      "at": "2026-10-20T05:11:17.799119+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-9125395e2ac24afc90519260065bbae7",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T05:11:17.799121+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'"
     }
   ],
   "milestones": [
@@ -1584083,7 +1584095,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-20T05:08:24.176989+00:00",
+  "updated_at": "2026-10-20T05:11:17.799124+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1597441,7 +1597453,7 @@
     "DS-095-ACTUAL-WHITNEY-CIRCLE": {
       "id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY",
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1597461,8 +1597473,8 @@
       "theorem_statement": "exists_embedded_circle_of_two_arcs: from two injective Paths x y with endpoint-only crossing, produce e:C(loopCircle,X), IsClosedEmbedding e, exact firstHalf/secondHalf evaluations, range e=range γ∪range δ. exists_actual_parallel_whitney_boundary_circles: invoke DS094 internally from its unchanged original manifold/tube/family data, retain the single small normal value/transversality/finiteness, return actual source arcs and their embedded circle with the exact original normalSlice/f_i half equations.",
       "mathematical_source": "Elementary quotient-circle boundary construction for an actual two-surface Whitney circle, reusing the published reference-library pathToCircle_trans_injective theorem in DifferentialGeometry.Topology.LoopSpace.InjectiveLoop; no local flatness/disk/framing claim.",
       "consumer": "The actual boundary map required by a subsequent correctly specified Whitney disk/nullhomotopy producer in the same four-dimensional working level. It does not supply a filling, framing or move.",
-      "next_step": "Development pull claim development-pull-9125395e2ac24afc90519260065bbae7",
-      "updated_at": "2026-10-20T05:04:48.045054+00:00",
+      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'",
+      "updated_at": "2026-10-20T05:11:17.799109+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
@@ -1597475,11 +1597487,18 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-9125395e2ac24afc90519260065bbae7",
           "at": "2026-10-20T05:04:48.045056+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'",
+          "at": "2026-10-20T05:11:17.799114+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-9125395e2ac24afc90519260065bbae7": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-095-ACTUAL-WHITNEY-CIRCLE"
@@ -1597500,7 +1597519,8 @@
         }
       ],
       "claimed_at": "2026-10-20T05:04:48.045040+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'",
+      "released_at": "2026-10-20T05:11:17.799088+00:00"
     },
     "CX-ACTUAL-CRITICAL-SHELL-FIELD": {
       "id": "CX-ACTUAL-CRITICAL-SHELL-FIELD",
