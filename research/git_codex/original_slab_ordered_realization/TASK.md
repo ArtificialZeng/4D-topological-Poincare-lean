@@ -1,0 +1,11 @@
+# CX-ORIGINAL-SLAB-ORDERED-REALIZATION
+
+Owner: Codex. Exclusive files: this new directory only.
+
+Given an actual `R : OriginalRealization U`, global native critical-value injectivity, regularity of every native critical value for both physical functions, a real boundary-regular closed slab `[a,b]`, `a < b`, and the explicit normalization bound `-3 ≤ a`, internally produce an actual new function and complete original-data record by `exists_original_ordered_slab_smooth_cut`. Rebuild NEW Morse inputs, controlled compact exhaustion, literal countable source and realization from the NEW data, then refine that same new realization and provide its true stage frames and buffer flows. Preserve original f0/f1, topological retractions/homotopies and original exhaustion; do not reuse old function-dependent source fields.
+
+The output on that SAME returned realization must include global native critical-value injectivity, physical regularity at every native critical value, true slab index sorting, an actual new regular index2/index3 cut, canonical smooth four-dimensional level-with-boundary geometry and real conditional resident construction. The global injectivity/physical-regularity properties must be derived by ModifiedWithin old/new-band correspondence and exterior equality, not assumed for the new function. The fixed lower bound follows from the old `-3 < g` outside the slab and `a < g′` inside.
+
+Mathematics: relative Morse rearrangement and finite extrema as recorded by the actual cut dependency; existing original-data actual countable Morse source and chart-family refinement producers; no new Freedman axiom. No global sorting across boundary critical values, index0/1 or4/5 elimination, whole regular sphere-to-cut transport, working-group, dual sphere, Whitney, DET, cancellation or product/Poincare conclusion.
+
+Precise terminal will be `Poincare4D.OriginalSlabOrderedRealization.exists_original_slab_ordered_realization` in `OriginalSlabOrderedRealization.lean`. Actual official Lean 4.35.0 compilation and owned standard-axiom gate are required before proof/handoff freezing. Input and output are the real, inhabited-from-original-project `OriginalRealization` record, not a second substitute realization structure.
