@@ -1,0 +1,20 @@
+import ActualBoundaryPsiPlanar
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology Schoenflies
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
+namespace Poincare4D.PlanarStraighten
+
+/-- CONTROL 1 (must fail): the inverse affine map claimed with `r` instead of `r⁻¹`, same proof. -/
+theorem control_affine_symm (c : Plane) {r : ℝ} (hr : 0 < r) (z : Plane) :
+    (affine c hr).symm z = r • (z - c) := by
+  apply (affine c hr).injective
+  rw [Homeomorph.apply_symm_apply, affine_apply, smul_smul, mul_inv_cancel₀ hr.ne', one_smul, add_sub_cancel]
+
+/-- CONTROL 2 (must fail): the round image claimed with the doubled radius, same final computation. -/
+theorem control_image_radius (c : Plane) {r : ℝ} (hr : 0 < r) :
+    affine c hr '' closedBall (0 : Plane) 1 = closedBall c (2 * r) := by
+  rw [affine_image_closedBall, mul_one]
+
+end Poincare4D.PlanarStraighten
