@@ -1,0 +1,28 @@
+import ActualBoundaryPsiFloorCorr
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric
+open Poincare4D.CoreFramedTubeBridge
+open TorusCore (π Tor)
+
+variable (s : Bool) (kW : ℤ) (h : HRegion s)
+
+/-- CONTROL 1 (must fail): the shear profile on the band claimed without the forced height. -/
+theorem control_Gsh {x : ℝ} (h1 : 1 / 4 ≤ x) (h2 : x ≤ 3 / 4) : Gsh s kW x = 0 := by
+  rw [Gsh_band s kW h1 h2]
+
+/-- CONTROL 2 (must fail): `A⁻¹` of the forced band chart value claimed to be the LEFT kept strip edge. -/
+theorem control_band {z : closedBall (0 : ℂ) 2} (hz : ‖(z : ℂ)‖ = 2) {u : ℝ} (h1 : vR thF ≤ u)
+    (h2 : u ≤ Real.pi - vL thF) (hm : TorusCore.bandChart (xor s true) (bandPar s z u) ∈ TorusCore.torSurf) :
+    (Achart s kW h).symm ⟨_, hm⟩ = pageChart s (loopOf z hz, leftEdge s) := by
+  rw [Achart_symm_band s kW h hz h1 h2 hm]
+
+/-- CONTROL 3 (must fail): `A⁻¹` of a floor-page point claimed to be unstretched (no `pageStr θF`). -/
+theorem control_page {q : ℂ} (hq : q ∈ TorusCore.floorPage) (hm : TorusCore.floorChart q ∈ TorusCore.torSurf) :
+    (Achart s kW h).symm ⟨_, hm⟩ = lamN s kW h (levelNormal s thF q) := by
+  rw [Achart_symm_page s kW h hq hm]
+
+end Poincare4D.ActualBoundaryPsi
