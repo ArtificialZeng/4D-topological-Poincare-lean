@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:26:41: error: unsolved goals
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+q : P × ↑NonnegativeNormal
+⊢ ?m.55 < ?m.56
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:39:4: error: 'change' tactic failed, pattern
+  min (↑q.2) (1 / 2) < 1 / 2
+is not definitionally equal to target
+  bottomHalfspaceInverse U q ∈ {w | ↑(↑w).2 < 1 / 2}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:45:20: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.118 = ?m.118
+but is expected to have type
+  (↑(bottomHalfspaceInverse U (bottomHalfspaceForward U w))).1 = (↑w).1
+in the application
+  Prod.ext rfl
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:50:20: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.130 = ?m.130
+but is expected to have type
+  (bottomHalfspaceForward U (bottomHalfspaceInverse U q)).1 = q.1
+in the application
+  Prod.ext rfl
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:62:4: error: `fun_prop` was unable to prove `Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] sorry`
+
+Issues:
+  No theorems found for `sorryAx` in order to prove `Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => sorry q`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:86:4: error: Tactic `apply` failed: could not unify the type of `Prod.ext ?m.70 rfl`
+  ?m.68 = ?m.68
+with the goal
+  (fun q => ((a + q.1.1 - ↑q.2, q.1.2), q.2)) ((fun q => ((q.1.1 - a + ↑q.2, q.1.2), q.2)) q) = q
+
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+a : ℝ
+q : OpenFootModel
+⊢ (fun q => ((a + q.1.1 - ↑q.2, q.1.2), q.2)) ((fun q => ((q.1.1 - a + ↑q.2, q.1.2), q.2)) q) = q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_open_corner_chart/NativeBottomHalfspaceChart.lean:91:4: error: Tactic `apply` failed: could not unify the type of `Prod.ext ?m.77 rfl`
+  ?m.75 = ?m.75
+with the goal
+  (fun q => ((q.1.1 - a + ↑q.2, q.1.2), q.2)) ((fun q => ((a + q.1.1 - ↑q.2, q.1.2), q.2)) q) = q
+
+P : Type
+inst✝ : TopologicalSpace P
+U : Opens P
+a : ℝ
+q : OpenFootModel
+⊢ (fun q => ((q.1.1 - a + ↑q.2, q.1.2), q.2)) ((fun q => ((a + q.1.1 - ↑q.2, q.1.2), q.2)) q) = q
