@@ -1,0 +1,30 @@
+import ActualBoundaryPsiHLow
+import ActualBoundaryPsiRectLoop
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+open Poincare4D.CoreFramedTubeBridge
+open GeneratorCompressionDisk GeneratorAnnulusCut GeneratorLocalCutBoundary GeneratorLocalCutDisk
+open Poincare4D.BoundaryPeriodicLocal
+
+/-- CONTROL 1 (must fail): the crosscut claimed to lie at the port height `gap` instead of `ρ`. -/
+theorem control_Pc_height (u : ℝ) :
+    (Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr.symm (Pc u)).re = gap := by
+  rw [Pc_height]
+
+/-- CONTROL 2 (must fail): the lower cell claimed to be the kept local region at heights `≥ ρ`. -/
+theorem control_D_low :
+    closure (Schoenflies.inside (Alow '' unitInterval ∪ Pc '' unitInterval)) =
+      {z | z ∈ Set.range pm ∧ rho true ≤ (Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr.symm z).re} := by
+  rw [D_low_eq]
+
+/-- CONTROL 3 (must fail): the inside of the rectangle loop claimed to be the closed rectangle. -/
+theorem control_inside_rect {a b c d : ℝ} (hab : a < b) (hcd : c < d) :
+    Schoenflies.inside (OutsideCells.Rect.rectLoop a b c d '' unitInterval) =
+      Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr '' OutsideCells.Rect.cRect a b c d := by
+  rw [OutsideCells.Rect.inside_rect hab hcd]
+
+end Poincare4D.ActualBoundaryPsi
