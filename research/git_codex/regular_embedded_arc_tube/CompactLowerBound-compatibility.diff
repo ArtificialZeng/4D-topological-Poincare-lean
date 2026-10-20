@@ -1,0 +1,21 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Geometry/Metric/Comparison/CompactLowerBound.lean
++++ /Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_embedded_arc_tube/reference_sources/DifferentialGeometry/Geometry/Metric/Comparison/CompactLowerBound.lean
+@@ -4,6 +4,7 @@
+ import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+ 
+ set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
+ 
+ noncomputable section
+ 
+@@ -202,7 +203,9 @@
+     rw [hz, map_zero] at hleft
+     exact hv hleft.symm
+   obtain ⟨c, hc, hbound⟩ := exists_pos_mul_norm_sq_le_bilinear_of_isCompact (hJc.prod hKc) A hA hpos
+-  obtain ⟨C, hC, hupper⟩ := ((hJc.prod hKc).image_of_continuousOn hA).isBounded.exists_pos_norm_le
++  have hbounded : Bornology.IsBounded (A '' (J ×ˢ K)) :=
++    ((hJc.prod hKc).image_of_continuousOn hA).isBounded
++  obtain ⟨C, hC, hupper⟩ := hbounded.exists_pos_norm_le
+   refine ⟨c, C, hc, hC, ?_⟩
+   intro p hp v
+   refine ⟨by simpa only [hAeval p hp] using hbound p hp v, ?_⟩
