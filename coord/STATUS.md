@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T18:17:02.634662+00:00
+Updated: 2026-10-20T18:21:13.549256+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,13 +39,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| DS-137-ACTUAL-FOOT-CORNER-FRONTIER | deepseek | CLAIMED | Development pull claim development-pull-f09aa99c25cb43f6ac72a259478d6d27 |
 | CX-NORMAL-PRESERVING-NATIVE-LIFT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-COMPENSATED-RETAINED-FOOT | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-137-ACTUAL-FOOT-CORNER-FRONTIER |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -715,7 +714,7 @@ External reservation DS-137-ACTUAL-FOOT-CORNER-FRONTIER: GUIDED_SECOND_ATTEMPT_E
 External reservation development-pull-e702b88e358f4df9adad37e3a7602727: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/READY_FOR_COMMIT.json'
 External reservation CX-COMPENSATED-RETAINED-SIDE: AUTHOR_COMPILED_ACTUAL_IMAGE_RETENTION_ALL11_STD3 — 
 External reservation CX-NORMAL-PRESERVING-NATIVE-LIFT: ACTUAL_SCOPED_MATHEMATICAL_PRODUCER — 
-External reservation development-pull-f09aa99c25cb43f6ac72a259478d6d27: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-f09aa99c25cb43f6ac72a259478d6d27: HANDED_OFF — Author compiled 4a411f08aa545e9263e3458a1c88b0f947bc0122
 External reservation CX-ACTUAL-COMPENSATED-RETAINED-FOOT: ACTUAL_ORIGINAL_R_FOUR_FOOT_RETENTION_PRODUCER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
