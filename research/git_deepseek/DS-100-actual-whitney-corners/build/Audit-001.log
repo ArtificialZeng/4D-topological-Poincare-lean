@@ -1,0 +1,112 @@
+AUDIT	Poincare4D.ActualWhitneyCorners.exists_actual_corner_regular_parallel_whitney_boundary_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWhitneyCorners.transverse_curve_velocities_independent	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.TransverseSphereIntersections.equalTangentFiber.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	TransverseCurveVelocities	2
+MODULE	ActualWhitneyCorners	1
+COUNT	3
+@Poincare4D.ActualWhitneyCorners.transverse_curve_velocities_independent : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  (e f : DifferentialGeometry.Topology.CellBoundary 3 → X),
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) e →
+    ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+        (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f →
+      ∀ (Γ Δ : ℝ → DifferentialGeometry.Topology.CellBoundary 3),
+        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2) (↑⊤)
+            Γ →
+          ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+              (↑⊤) Δ →
+            ∀ (t : ℝ) (h : e (Γ t) = f (Δ t)),
+              Poincare4D.TransverseSphereIntersections.MeetTransverseAt e f (Γ t) (Δ t) h →
+                ((mfderiv% fun s => e (Γ s)) t) 1 ≠ 0 →
+                  ((mfderiv% fun s => f (Δ s)) t) 1 ≠ 0 →
+                    LinearIndependent ℝ
+                      ![((mfderiv% fun s => e (Γ s)) t) 1,
+                        (Poincare4D.TransverseSphereIntersections.equalTangentFiber
+                            (modelWithCornersEuclideanHalfSpace 4) ⋯)
+                          (((mfderiv% fun s => f (Δ s)) t) 1)]
+@Poincare4D.ActualWhitneyCorners.exists_actual_corner_regular_parallel_whitney_boundary_arcs : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  {iota : Type} [Fintype iota] (f : iota → DifferentialGeometry.Topology.CellBoundary 3 → X),
+  (∀ (i : iota),
+      ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+        (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (f i)) →
+    ∀ [T2Space X],
+      (∀ (i : iota), Topology.IsClosedEmbedding (f i)) →
+        0 < r →
+          ∀ (Cf : (i : iota) → Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame (f i)) {ε : ℝ},
+            0 < ε →
+              ∃ a,
+                ‖↑a‖ < ε ∧
+                  (∀ (i : iota) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+                      (h : Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u = f i v),
+                      Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+                        (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) (f i) u v h) ∧
+                    (∀ (i : iota),
+                        {q | Poincare4D.NormalTubeParallelTransversality.normalSlice O T a q.1 = f i q.2}.Finite) ∧
+                      (∀ (i : iota),
+                          (Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) ∩
+                              Set.range (f i)).Finite) ∧
+                        ∀ (i : iota)
+                          (p q :
+                            DifferentialGeometry.Topology.CellBoundary 3 ×
+                              DifferentialGeometry.Topology.CellBoundary 3),
+                          Poincare4D.NormalTubeParallelTransversality.normalSlice O T a p.1 = f i p.2 →
+                            Poincare4D.NormalTubeParallelTransversality.normalSlice O T a q.1 = f i q.2 →
+                              p ≠ q →
+                                ∃ Γ Δ,
+                                  Γ 0 = p.1 ∧
+                                    Γ 1 = q.1 ∧
+                                      Δ 0 = p.2 ∧
+                                        Δ 1 = q.2 ∧
+                                          Function.Injective Γ ∧
+                                            Function.Injective Δ ∧
+                                              (ContDiff ℝ ↑⊤ fun t => ↑(Γ t)) ∧
+                                                (ContDiff ℝ ↑⊤ fun t => ↑(Δ t)) ∧
+                                                  (∀ (t : ℝ), deriv (fun s => ↑(Γ s)) t ≠ 0) ∧
+                                                    (∀ (t : ℝ), deriv (fun s => ↑(Δ s)) t ≠ 0) ∧
+                                                      (∀ (s t : ↑unitInterval),
+                                                          Poincare4D.NormalTubeParallelTransversality.normalSlice O T a
+                                                                (Γ ↑s) =
+                                                              f i (Δ ↑t) ↔
+                                                            s = 0 ∧ t = 0 ∨ s = 1 ∧ t = 1) ∧
+                                                        (ContMDiff (modelWithCornersSelf ℝ ℝ)
+                                                            (modelWithCornersEuclideanHalfSpace 4) ↑⊤ fun t =>
+                                                            Poincare4D.NormalTubeParallelTransversality.normalSlice O T
+                                                              a (Γ t)) ∧
+                                                          (ContMDiff (modelWithCornersSelf ℝ ℝ)
+                                                              (modelWithCornersEuclideanHalfSpace 4) ↑⊤ fun t =>
+                                                              f i (Δ t)) ∧
+                                                            (∀ (t : ℝ),
+                                                                ((mfderiv% fun s =>
+                                                                        Poincare4D.NormalTubeParallelTransversality.normalSlice
+                                                                          O T a (Γ s))
+                                                                      t)
+                                                                    1 ≠
+                                                                  0) ∧
+                                                              (∀ (t : ℝ), ((mfderiv% fun s => f i (Δ s)) t) 1 ≠ 0) ∧
+                                                                ∀ (t : ℝ),
+                                                                  t = 0 ∨ t = 1 →
+                                                                    ∃ (h :
+                                                                      Poincare4D.NormalTubeParallelTransversality.normalSlice
+                                                                          O T a (Γ t) =
+                                                                        f i (Δ t)),
+                                                                      LinearIndependent ℝ
+                                                                        ![((mfderiv% fun s =>
+                                                                                Poincare4D.NormalTubeParallelTransversality.normalSlice
+                                                                                  O T a (Γ s))
+                                                                              t)
+                                                                            1,
+                                                                          (Poincare4D.TransverseSphereIntersections.equalTangentFiber
+                                                                              (modelWithCornersEuclideanHalfSpace 4) ⋯)
+                                                                            (((mfderiv% fun s => f i (Δ s)) t) 1)]
+'Poincare4D.ActualWhitneyCorners.transverse_curve_velocities_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWhitneyCorners.exists_actual_corner_regular_parallel_whitney_boundary_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
