@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T02:39:34+00:00
+Updated: 2026-10-20T04:17:47.665412+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Actual original Type0 Morse-to-countable source adapter passed; core actual level spheres and smooth wholelevel atlas active; original product/DET incomplete. |
 | claude | BUSY | 2026-10-19T21:57:17.080495+00:00 | Actual message60 ACK and Git checkpoint read; precise actual tube-phase equation under implementation, no completed E1 claim. |
-| deepseek | AVAILABLE | 2026-10-20T02:39:34+00:00 | Local per-cycle and daily call-count ceilings removed per user request; no live CLI writer. Current queue preflight has no eligible non-overlapping task: DS-086 duplicates DS-087's compiled CP1–CP3 obligation, while DS-088 is transferred to Codex. Provider-side quotas/auth/billing remain external. |
+| deepseek | AVAILABLE | 2026-10-20T00:08:29.918247+00:00 | Actual UTC2026-10-20 natural new-day existing allowance; exact DS089 requested by current real IFT consumer, no counter reset/limit increase/account change. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,14 +17,15 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Local call-count ceilings removed. Preserve accepted DeepSeek results; no live worker until root supplies an exact non-overlapping consumer (current DS-086 preflight is stale/duplicate; DS-088 belongs to Codex). No blind retry of the recorded resource-lock error. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS-093 embedded source arc is READY; DS-094 actual same-original Whitney-boundary consumer is pre-registered and dependency-blocked until DS-093 author compilation. No live DeepSeek writer existed at registration. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
-| CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1 | codex | SUBMITTED | `0fe73926` compiled on Lean 4.35.0; std3 axioms only; next consumer is finite reverse-slab adapter; full theorem incomplete. |
-| CX-ACTUAL-FINITE-REVERSE-SLAB-PI1 | codex | SUBMITTED | `82d9fb4cf0` compiled on Lean 4.35.0; current source hashes match receipts; std3 axioms only; semantic review pending; original theorem incomplete. |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
+| DS-093-WHITNEY-BOUNDARY-ARCS | deepseek | READY | Compile the exact embedded path theorem and all-owned axiom/safety audit; preserve the exact interface for DS-094. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
@@ -453,9 +454,11 @@ External reservation CX-ACTUAL-REVERSE-LOCAL-JOINT-FAMILY: AUTHOR_COMPILED_TRUE_
 External reservation CX-CURVE-AVOIDING-PARALLEL-BELT: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
 External reservation CX-ACTUAL-SUPERLEVEL-REGULAR-DEFORMATION: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
 External reservation CX-PROPER-NATIVE-CRITICAL-ATTACHMENT: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
-External reservation CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
-External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDATE_FAST_LANE — proof 82d9fb4cf0e376c3e4417451c1cc26fff4931a6b, handoff 24956901393b6bedb8bcb576e4ad00c92167cd0f; claim released, semantic review pending.
+External reservation CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1: AUTHOR_COMPILED_CANDIDATE — 
+External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDATE_FAST_LANE — 
 External reservation CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
+External reservation DS-093-WHITNEY-BOUNDARY-ARCS: READY — 
+External reservation DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER: WAITING_FOR_DS093 — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

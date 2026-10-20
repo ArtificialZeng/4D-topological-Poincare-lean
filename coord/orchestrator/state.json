@@ -1582953,6 +1582953,20 @@
       ],
       "proof_accepted": false,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T04:16:23.132324+00:00",
+      "kind": "external_proof_task_registered",
+      "task": "DS-093-WHITNEY-BOUNDARY-ARCS",
+      "owner": "deepseek",
+      "consumer": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER"
+    },
+    {
+      "at": "2026-10-20T04:16:23.132326+00:00",
+      "kind": "external_proof_task_registered",
+      "task": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+      "owner": "deepseek",
+      "dependency_blocked_by": "DS-093-WHITNEY-BOUNDARY-ARCS"
     }
   ],
   "milestones": [
@@ -1583877,7 +1583891,7 @@
       "deepseek": 4
     }
   },
-  "updated_at": "2026-10-20T03:09:49+00:00",
+  "updated_at": "2026-10-20T04:16:23.711744+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1592318,11 +1592332,13 @@
         "DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER",
         "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
         "DS-087-PROTECTED-REGULAR-END-REPAIR",
-        "DS-088-PROTECTED-CRITICAL-BOUNDARY-QUOTIENTS"
+        "DS-088-PROTECTED-CRITICAL-BOUNDARY-QUOTIENTS",
+        "DS-093-WHITNEY-BOUNDARY-ARCS",
+        "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER"
       ],
       "completion_condition": "Continue precise child modules toward the full topological theorem. A local theorem, review queue or child completion does not end this engineering goal. Final theorem closure or explicit root/human formal handoff is required. If all child contracts are exhausted, request a new precise consumer from root internally, do not claim theorem completion or make empty model calls.",
-      "next_step": "DeepSeek local per-cycle and daily call-count ceilings are disabled (config daily_calls=null; supervisor max_calls/max_seconds omitted). Preserve historical counters. The old supervisor exited at its former 3-call cap. No live supervisor now; current queue has no eligible non-overlapping task: DS-083 is partial, DS-086 duplicates DS-087, and DS-088 was transferred to Codex. Root must provide the next exact consumer; do not spend an empty model call.",
-      "updated_at": "2026-10-19T21:52:45.660839+00:00",
+      "next_step": "DS-093 embedded source arc is READY; DS-094 actual same-original Whitney-boundary consumer is pre-registered and dependency-blocked until DS-093 author compilation. No live DeepSeek writer existed at registration.",
+      "updated_at": "2026-10-20T04:16:23.132316+00:00",
       "packet": "coord/dispatch/deepseek-original-boundary-adjunction/BRIEF.md",
       "supervisor_runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
       "supervisor_pid": 36476,
@@ -1596601,6 +1596617,66 @@
       "candidate_sha": null,
       "handoff_sha": null,
       "original_theorem_complete": false
+    },
+    "DS-093-WHITNEY-BOUNDARY-ARCS": {
+      "owner": "deepseek",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "sources": [],
+      "proof_accepted": false,
+      "spec_approved": true,
+      "history": [],
+      "development_candidates": {},
+      "development_heads": {},
+      "updated_at": "2026-10-20T04:16:23.131170+00:00",
+      "id": "DS-093-WHITNEY-BOUNDARY-ARCS",
+      "state": "READY",
+      "status": "READY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-093-whitney-boundary-arcs/"
+      ],
+      "dependencies": [
+        "DS-092-FINITE-PARALLEL-TRANSVERSALITY"
+      ],
+      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-093-PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-whitney-boundary-arcs/BRIEF.md",
+      "obligation_key": "DS093-embedded-arc-avoiding-finite-set-on-actual-sphere",
+      "theorem_statement": "Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset : for F : Finset (CellBoundary 3), distinct x y outside F, there exists an injective Path x y whose entire image avoids F.",
+      "mathematical_source": "Elementary topology of S^2: the complement of a finite set admits an embedded arc between any two remaining points; this is the source-arc step in constructing Whitney-circle boundaries from finite transverse intersections.",
+      "consumer": "DS-094 uses this exact source arc on each of the actual original S2 maps to turn DS-092 finite transverse intersection pairs into embedded two-arc Whitney boundaries.",
+      "next_step": "Compile the exact embedded path theorem and all-owned axiom/safety audit; preserve the exact interface for DS-094."
+    },
+    "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER": {
+      "owner": "deepseek",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "sources": [],
+      "proof_accepted": false,
+      "spec_approved": true,
+      "history": [],
+      "development_candidates": {},
+      "development_heads": {},
+      "updated_at": "2026-10-20T04:16:23.131170+00:00",
+      "id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+      "state": "BLOCKED",
+      "status": "WAITING_FOR_DS093",
+      "auto_unblock": true,
+      "allowed_paths": [
+        "research/git_deepseek/DS-094-actual-whitney-boundary-consumer/"
+      ],
+      "dependencies": [
+        "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+        "DS-093-WHITNEY-BOUNDARY-ARCS"
+      ],
+      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-094-PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-whitney-boundary-arcs/BRIEF.md",
+      "obligation_key": "DS094-actual-parallel-sphere-pair-whitney-boundary-consumer",
+      "theorem_statement": "Poincare4D.WhitneyBoundaryArcs.exists_actual_parallel_whitney_boundary_arcs : from original finite family data, one DS-092 common small normal value and actual embeddings, return for every pair of distinct actual intersection parameters two injective source paths whose actual ambient images meet exactly at the corresponding two endpoints.",
+      "mathematical_source": "Whitney-circle boundary construction for two embedded surfaces with a finite transverse intersection set: join the two selected intersection preimages by arcs in each S2, avoiding all other preimages. Uses the actual finite transversality producer DS-092 and the exact embedded-arc lemma DS-093.",
+      "consumer": "Next Whitney-disk producer: a selected oppositely signed pair receives an actual embedded two-arc boundary in the same 4D intermediate level; sign pairing, disk filling, framing extension and Whitney moves remain separate.",
+      "next_step": "Wait only for the exact DS-093 candidate SHA; then consume DS-093 and DS-092 without routine review."
     }
   },
   "recovery": {
