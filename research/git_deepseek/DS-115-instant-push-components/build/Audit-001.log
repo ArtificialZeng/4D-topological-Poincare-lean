@@ -1,0 +1,29 @@
+AUDIT	Poincare4D.InstantPushComponents.positive_time_mem_B_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushComponents.component_eq_closure_of_instant_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushComponents.isCompact_component_iff_closure_component_of_instant_push	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	InstantPushComponents	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.InstantPushComponents.positive_time_mem_B_component : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {A B : Set X} (H : C(↑unitInterval × ↑A, ↑A)),
+  (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+    ∀ (x : X) (hx : x ∈ A),
+      ∀ z ∈ connectedComponent ⟨x, hx⟩,
+        ∀ (s : ↑unitInterval), 0 < ↑s → ↑(H (s, z)) ∈ connectedComponentIn B ↑(H (1, ⟨x, hx⟩))
+@Poincare4D.InstantPushComponents.component_eq_closure_of_instant_push : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (A B : Set X),
+  IsClosed A →
+    B ⊆ A →
+      ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+        (∀ (z : ↑A), H (0, z) = z) →
+          (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+            ∀ (x : X) (hx : x ∈ A), connectedComponentIn A x = closure (connectedComponentIn B ↑(H (1, ⟨x, hx⟩)))
+@Poincare4D.InstantPushComponents.isCompact_component_iff_closure_component_of_instant_push : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] (A B : Set X),
+  IsClosed A →
+    B ⊆ A →
+      ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+        (∀ (z : ↑A), H (0, z) = z) →
+          (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+            ∀ (x : X) (hx : x ∈ A),
+              IsCompact (connectedComponentIn A x) ↔ IsCompact (closure (connectedComponentIn B ↑(H (1, ⟨x, hx⟩))))
