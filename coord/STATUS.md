@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:53:17.091369+00:00
+Updated: 2026-10-20T08:53:19.318933+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -25,11 +25,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS |  |
-| DS-107-CORNER-SPHERE-TANGENCY | deepseek | READY | Run exact shared queue once, observe source and Lean, no ordinary review wait. |
+| DS-107-CORNER-SPHERE-TANGENCY | deepseek | CLAIMED | Development pull claim development-pull-6fb29d81c73b485a8334a2c81c346671 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-107-CORNER-SPHERE-TANGENCY |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -525,6 +525,7 @@ External reservation CX-ACTUAL-CORNER-THICKENING-CHART: ACTUAL_SOURCE_AND_COMPIL
 External reservation DS-106-WHOLE-OPEN-CORNER-EMBEDDING: TRANSFERRED_TO_CODEX — 
 External reservation development-pull-58fef48339fa4922a501e69a18af2638: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/READY_FOR_COMMIT.json'
 External reservation DS-107-CORNER-SPHERE-TANGENCY: READY_EXACT_TANGENT_KERNEL_PRODUCER — 
+External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
