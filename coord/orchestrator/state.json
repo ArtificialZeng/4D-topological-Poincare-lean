@@ -1585764,6 +1585764,19 @@
       "task": "CX-WHOLE-REGULAR-ARC-TUBE",
       "candidate_sha": "96f63f23c213db6f4e6e9952b6d8cebc22f4e272",
       "record_sha256": "32567f1106fd02b15949403cacfca5d38ee35b6ac898456654a3235e7d99c9fb"
+    },
+    {
+      "at": "2026-10-20T14:39:59.709940+00:00",
+      "kind": "author_compiled",
+      "task": "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY",
+      "candidate_sha": "4213cd8c32812494501e3214338cdc204c8de058",
+      "record_sha256": "3c36a86fca920171a3031107fb6ce1ddb4d797881f9b00026c286353fdcd8543"
+    },
+    {
+      "at": "2026-10-20T14:39:59.709977+00:00",
+      "kind": "original_finite_arc_consumer_completed",
+      "task": "CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS",
+      "parent_sha": "4213cd8c32812494501e3214338cdc204c8de058"
     }
   ],
   "milestones": [
@@ -1586688,7 +1586701,7 @@
       "deepseek": 48
     }
   },
-  "updated_at": "2026-10-20T14:39:57.413593+00:00",
+  "updated_at": "2026-10-20T14:39:59.709980+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1610813,14 +1610826,67 @@
         "CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_AUTHOR_ACTUAL_PREFIX_INDUCTION_ACTIVE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL32_STD3",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "finite-actual-pairwise-disjoint-regular-arcs-from-distinct-feet-and-paths",
       "theorem_statement": "Finite paired endpoints all distinct, each JoinedIn original openD: internally produce smooth regular injective arcs with exact endpoints and pairwise disjoint actual interval images. No complement path input.",
       "consumer": "Actual finite independent handle attaching arcs within original physical-end component branches.",
-      "updated_at": "2026-10-20T14:25:29.898776+00:00"
+      "updated_at": "2026-10-20T14:39:59.709967+00:00",
+      "development_candidates": {
+        "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY": {
+          "4213cd8c32812494501e3214338cdc204c8de058": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY",
+            "candidate_sha": "4213cd8c32812494501e3214338cdc204c8de058",
+            "base_sha": "96f63f23c213db6f4e6e9952b6d8cebc22f4e272",
+            "sources": {
+              "research/git_codex/finite_disjoint_regular_arc_family/source/FiniteObstacleAvoidance.lean": "6ca2b59c2c2dc5388e5baea0493073b28c6a233945c61b1d48b905123074dd1d",
+              "research/git_codex/finite_disjoint_regular_arc_family/source/FiniteDisjointRegularArcFamily.lean": "6f704eb1580b598ba9ddd1ac890134529c355254decefe00e4b178ce0c65015d",
+              "research/git_codex/finite_disjoint_regular_arc_family/source/Audit.lean": "0f004e9c1ce1fe9560f87f2cd85d535928ffa67bbb6a534b7a13946c6e037fcb"
+            },
+            "build": {
+              "module": "FiniteDisjointRegularArcFamily",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family/source/FiniteDisjointRegularArcFamily.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family/objects/FiniteDisjointRegularArcFamily.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family",
+              "started_at": "2026-10-20T14:28:15.416279+00:00",
+              "finished_at": "2026-10-20T14:28:22.108404+00:00",
+              "exit_code": 0,
+              "source_sha256": "6f704eb1580b598ba9ddd1ac890134529c355254decefe00e4b178ce0c65015d",
+              "source_sha256_after": "6f704eb1580b598ba9ddd1ac890134529c355254decefe00e4b178ce0c65015d",
+              "source_stable": true,
+              "seconds": 6.6918345,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family/build/FiniteDisjointRegularArcFamily-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "e4b34eecb4bab66aa5fee1da8115ab3ca3ccdc039ea1fcfcdc38c79b72fd16fa",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_disjoint_regular_arc_family/objects/FiniteDisjointRegularArcFamily.olean",
+              "olean_sha256": "add831ce05933090a3c8395be71777f9d5e3f296c5be33555fc2a2e5daccdae9"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE",
+                "candidate_sha": "90f8a25ca05641bc4055ab69e39f012d2ee871e0"
+              }
+            ],
+            "record_sha256": "3c36a86fca920171a3031107fb6ce1ddb4d797881f9b00026c286353fdcd8543",
+            "recorded_at": "2026-10-20T14:39:59.709922+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY": "4213cd8c32812494501e3214338cdc204c8de058"
+      },
+      "candidate_sha": "4213cd8c32812494501e3214338cdc204c8de058",
+      "base_sha": "96f63f23c213db6f4e6e9952b6d8cebc22f4e272",
+      "next_step": "Original Euclidean4 R-alone separated end arcs and same-arc disjoint tubes."
     },
     "development-pull-9d2f5ccf58f841e399281903fbdb1eb7": {
       "status": "HANDED_OFF",
@@ -1610850,6 +1610916,28 @@
       "claimed_at": "2026-10-20T14:29:49.034488+00:00",
       "reason": "Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step",
       "released_at": "2026-10-20T14:35:25.439775+00:00"
+    },
+    "CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS": {
+      "id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_original_disjoint_end_arcs/"
+      ],
+      "dependencies": [
+        "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY",
+        "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS"
+      ],
+      "sources": [],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_COMPILED_ALL19_STD3_FREEZING",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "same-original-finite-disjoint-open-end-arcs-and-T2-open-neighborhoods",
+      "theorem_statement": "Same R alone, one cofinal j for both P/U, finite all-distinct next-tail component feet: actual originalEuclidean4 regular disjoint arcs and pairwise disjoint open neighborhoods within original previous OPEN physicalends.",
+      "consumer": "Actual finite disjoint closed tubes preserving same core arc family.",
+      "updated_at": "2026-10-20T14:39:59.709973+00:00"
     }
   },
   "recovery": {
@@ -1611552,6 +1611640,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "32567f1106fd02b15949403cacfca5d38ee35b6ac898456654a3235e7d99c9fb",
       "updated_at": "2026-10-20T14:39:57.413558+00:00"
+    },
+    "finite-actual-pairwise-disjoint-regular-arcs-from-distinct-feet-and-paths": {
+      "task_id": "CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY",
+      "candidate_sha": "4213cd8c32812494501e3214338cdc204c8de058",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "3c36a86fca920171a3031107fb6ce1ddb4d797881f9b00026c286353fdcd8543",
+      "updated_at": "2026-10-20T14:39:59.709933+00:00"
     }
   },
   "dispatch_context_policy": {
