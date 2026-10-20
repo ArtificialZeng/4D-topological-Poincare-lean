@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T05:04:42.965588+00:00
+Updated: 2026-10-20T05:04:48.886890+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -22,11 +22,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-BAND-AMBIENT-EXTENSION | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Local SAME-chart C∞ complement and crossing track author-compiled; freeze/audit local result, then explicitly discharge actual outside-chart field/gluing supplier without false regular-band-through-q premise. |
-| DS-095-ACTUAL-WHITNEY-CIRCLE | deepseek | READY | Reuse already compiled quotient-loop injectivity; prove only half/range wrapper and actual DS094 consumer. Compile main plus all-owned audit and write manifest before optional cleanup. |
+| DS-095-ACTUAL-WHITNEY-CIRCLE | deepseek | CLAIMED | Development pull claim development-pull-9125395e2ac24afc90519260065bbae7 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-095-ACTUAL-WHITNEY-CIRCLE |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -469,6 +469,7 @@ External reservation development-pull-b194d974a54643478fc8ed029eacc961: HANDED_O
 External reservation CX-ACTUAL-NEXT-ATTACHING-TUBE-CLEARANCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT: SUBAGENT_ACTIVE — 
 External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: READY — 
+External reservation development-pull-9125395e2ac24afc90519260065bbae7: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

@@ -1583122,6 +1583122,13 @@
       "kind": "DS095 precise consumer registered",
       "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "dependency": "092c064dfbefb211c0269b308c12633e1794730e"
+    },
+    {
+      "at": "2026-10-20T05:04:48.045058+00:00",
+      "kind": "development_claimed",
+      "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "claim_id": "development-pull-9125395e2ac24afc90519260065bbae7",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1584046,7 +1584053,7 @@
       "deepseek": 7
     }
   },
-  "updated_at": "2026-10-20T05:04:42.170104+00:00",
+  "updated_at": "2026-10-20T05:04:48.045095+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1597277,7 +1597284,7 @@
     "DS-095-ACTUAL-WHITNEY-CIRCLE": {
       "id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY",
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1597297,14 +1597304,46 @@
       "theorem_statement": "exists_embedded_circle_of_two_arcs: from two injective Paths x y with endpoint-only crossing, produce e:C(loopCircle,X), IsClosedEmbedding e, exact firstHalf/secondHalf evaluations, range e=range γ∪range δ. exists_actual_parallel_whitney_boundary_circles: invoke DS094 internally from its unchanged original manifold/tube/family data, retain the single small normal value/transversality/finiteness, return actual source arcs and their embedded circle with the exact original normalSlice/f_i half equations.",
       "mathematical_source": "Elementary quotient-circle boundary construction for an actual two-surface Whitney circle, reusing the published reference-library pathToCircle_trans_injective theorem in DifferentialGeometry.Topology.LoopSpace.InjectiveLoop; no local flatness/disk/framing claim.",
       "consumer": "The actual boundary map required by a subsequent correctly specified Whitney disk/nullhomotopy producer in the same four-dimensional working level. It does not supply a filling, framing or move.",
-      "next_step": "Reuse already compiled quotient-loop injectivity; prove only half/range wrapper and actual DS094 consumer. Compile main plus all-owned audit and write manifest before optional cleanup.",
-      "updated_at": "2026-10-20T05:04:42.168070+00:00",
+      "next_step": "Development pull claim development-pull-9125395e2ac24afc90519260065bbae7",
+      "updated_at": "2026-10-20T05:04:48.045054+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
           "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
         }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-9125395e2ac24afc90519260065bbae7",
+          "at": "2026-10-20T05:04:48.045056+00:00"
+        }
       ]
+    },
+    "development-pull-9125395e2ac24afc90519260065bbae7": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-095-ACTUAL-WHITNEY-CIRCLE"
+      ],
+      "obligation_key": "DS095-actual-original-two-arcs-embedded-quotient-circle",
+      "allowed_paths": [
+        "research/git_deepseek/DS-095-actual-whitney-circle/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "8817a457115549438ec44a64a62e1d54",
+      "dependency_pins": [
+        {
+          "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+          "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
+        }
+      ],
+      "claimed_at": "2026-10-20T05:04:48.045040+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
