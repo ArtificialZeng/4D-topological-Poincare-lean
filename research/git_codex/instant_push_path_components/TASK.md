@@ -1,0 +1,1 @@
+CX-INSTANT-PUSH-PATH-COMPONENTS: actual paths in intrinsic closed-tail components from positive-time push into locally path-connected open tail. No LC/LPC of closed tail assumption. Consumer: same-original retained tail actual arc needed for Freedman1982 printed441 relative1handle exchanges. No arc embedding, framing, exchange or product claim. Root owns this scope.
