@@ -1,0 +1,36 @@
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.arcPartialDiffeomorphOfNormed._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.exists_local_height_normal_coordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.arcPartialDiffeomorphOfNormed._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.arcPartialDiffeomorphOfNormed._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.arcPartialDiffeomorphOfNormed._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.arcPartialDiffeomorphOfNormed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.LocalSameTubeLevelCalibration.exists_local_same_tube_level_calibration	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	HeightNormalBlockInverse	6
+MODULE	LocalSameTubeLevelCalibration	1
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.LocalSameTubeLevelCalibration.exists_local_height_normal_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.LocalSameTubeLevelCalibration.exists_local_same_tube_level_calibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.LocalSameTubeLevelCalibration.exists_local_same_tube_level_calibration : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M] {D : Set M} {p q : M}
+  (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q) {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ t₀ ∈ Set.Icc 0 1,
+      deriv (fun t => f (T.center t)) t₀ ≠ 0 →
+        ∃ Ψ,
+          (t₀, 0) ∈ Ψ.source ∧
+            (∀ z ∈ Ψ.source,
+                ↑Ψ.toPartialEquiv z ∈ T.chart.source ∧
+                  (↑Ψ.toPartialEquiv z).2 = z.2 ∧
+                    f (↑T.chart.toPartialEquiv (↑Ψ.toPartialEquiv z)) = f (T.center z.1)) ∧
+              ∃ ε,
+                0 < ε ∧
+                  ∃ r,
+                    0 < r ∧
+                      (∀ (t : ℝ) (v : Fin 3 → ℝ), |t - t₀| < ε → ‖v‖ ≤ r → (t, v) ∈ Ψ.source) ∧
+                        ∀ (t : ℝ), |t - t₀| < ε → ↑Ψ.toPartialEquiv (t, 0) = (t, 0)
