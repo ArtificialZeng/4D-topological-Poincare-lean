@@ -1,0 +1,147 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_endpoint_splice/EndpointCalibrationSplice.lean:144:16: error: linarith failed to find a contradiction
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+D : Set M
+p q : M
+T : RegularArcTube D p q
+f : M → ℝ
+hf : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f
+h₀ : deriv (fun t => f (T.center t)) 0 ≠ 0
+h₁ : deriv (fun t => f (T.center t)) 1 ≠ 0
+Ψ₀ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+left✝⁵ : (0, 0) ∈ Ψ₀.source
+hread₀ :
+  ∀ z ∈ Ψ₀.source,
+    ↑Ψ₀.toPartialEquiv z ∈ T.chart.source ∧
+      (↑Ψ₀.toPartialEquiv z).2 = z.2 ∧ f (↑T.chart.toPartialEquiv (↑Ψ₀.toPartialEquiv z)) = f (T.center z.1)
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+r₀ : ℝ
+hr₀ : 0 < r₀
+hrect₀ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 0| < ε₀ → ‖v‖ ≤ r₀ → (t, v) ∈ Ψ₀.source
+haxis₀ : ∀ (t : ℝ), |t - 0| < ε₀ → ↑Ψ₀.toPartialEquiv (t, 0) = (t, 0)
+Ψ₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+left✝⁴ : (1, 0) ∈ Ψ₁.source
+hread₁ :
+  ∀ z ∈ Ψ₁.source,
+    ↑Ψ₁.toPartialEquiv z ∈ T.chart.source ∧
+      (↑Ψ₁.toPartialEquiv z).2 = z.2 ∧ f (↑T.chart.toPartialEquiv (↑Ψ₁.toPartialEquiv z)) = f (T.center z.1)
+ε₁ : ℝ
+hε₁ : 0 < ε₁
+r₁ : ℝ
+hr₁ : 0 < r₁
+hrect₁ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 1| < ε₁ → ‖v‖ ≤ r₁ → (t, v) ∈ Ψ₁.source
+haxis₁ : ∀ (t : ℝ), |t - 1| < ε₁ → ↑Ψ₁.toPartialEquiv (t, 0) = (t, 0)
+b₀ : ArcParameters → ℝ
+left✝³ : ContDiff ℝ ∞ b₀
+hc₀ : ContDiff ℝ ∞ fun z => b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1)
+ha₀ : ∀ (t : ℝ), b₀ (t, 0) * ((↑Ψ₀.toPartialEquiv (t, 0)).1 - t) = 0
+hz₀ : ∀ (z : ArcParameters), 1 / 4 ≤ |z.1 - 0| → b₀ z = 0
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+left✝² : δ₀ < 1 / 4
+hn₀ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 0| < δ₀ → ‖v‖ ≤ δ₀ → b₀ (t, v) = 1 ∧ (t, v) ∈ Ψ₀.source
+b₁ : ArcParameters → ℝ
+left✝¹ : ContDiff ℝ ∞ b₁
+hc₁ : ContDiff ℝ ∞ fun z => b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+ha₁ : ∀ (t : ℝ), b₁ (t, 0) * ((↑Ψ₁.toPartialEquiv (t, 0)).1 - t) = 0
+hz₁ : ∀ (z : ArcParameters), 1 / 4 ≤ |z.1 - 1| → b₁ z = 0
+δ₁ : ℝ
+hδ₁ : 0 < δ₁
+left✝ : δ₁ < 1 / 4
+hn₁ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 1| < δ₁ → ‖v‖ ≤ δ₁ → b₁ (t, v) = 1 ∧ (t, v) ∈ Ψ₁.source
+s : ArcParameters → ℝ :=
+  fun z => z.1 + b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1) + b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+G : ArcParameters → ArcParameters := fun z => (s z, z.2)
+hs : ContDiff ℝ ∞ s
+η : ℝ := min δ₀ (min δ₁ (1 / 8))
+hη : 0 < η
+hη₀ : η ≤ δ₀
+hη₁ : η ≤ δ₁
+hηsmall : η ≤ 1 / 8
+t : ℝ
+ht : t ∈ Icc (1 / 3) (2 / 3)
+v : Fin 3 → ℝ
+a✝ : t < 1 / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_endpoint_splice/EndpointCalibrationSplice.lean:146:28: error: linarith failed to find a contradiction
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+D : Set M
+p q : M
+T : RegularArcTube D p q
+f : M → ℝ
+hf : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f
+h₀ : deriv (fun t => f (T.center t)) 0 ≠ 0
+h₁ : deriv (fun t => f (T.center t)) 1 ≠ 0
+Ψ₀ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+left✝⁵ : (0, 0) ∈ Ψ₀.source
+hread₀ :
+  ∀ z ∈ Ψ₀.source,
+    ↑Ψ₀.toPartialEquiv z ∈ T.chart.source ∧
+      (↑Ψ₀.toPartialEquiv z).2 = z.2 ∧ f (↑T.chart.toPartialEquiv (↑Ψ₀.toPartialEquiv z)) = f (T.center z.1)
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+r₀ : ℝ
+hr₀ : 0 < r₀
+hrect₀ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 0| < ε₀ → ‖v‖ ≤ r₀ → (t, v) ∈ Ψ₀.source
+haxis₀ : ∀ (t : ℝ), |t - 0| < ε₀ → ↑Ψ₀.toPartialEquiv (t, 0) = (t, 0)
+Ψ₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+left✝⁴ : (1, 0) ∈ Ψ₁.source
+hread₁ :
+  ∀ z ∈ Ψ₁.source,
+    ↑Ψ₁.toPartialEquiv z ∈ T.chart.source ∧
+      (↑Ψ₁.toPartialEquiv z).2 = z.2 ∧ f (↑T.chart.toPartialEquiv (↑Ψ₁.toPartialEquiv z)) = f (T.center z.1)
+ε₁ : ℝ
+hε₁ : 0 < ε₁
+r₁ : ℝ
+hr₁ : 0 < r₁
+hrect₁ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 1| < ε₁ → ‖v‖ ≤ r₁ → (t, v) ∈ Ψ₁.source
+haxis₁ : ∀ (t : ℝ), |t - 1| < ε₁ → ↑Ψ₁.toPartialEquiv (t, 0) = (t, 0)
+b₀ : ArcParameters → ℝ
+left✝³ : ContDiff ℝ ∞ b₀
+hc₀ : ContDiff ℝ ∞ fun z => b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1)
+ha₀ : ∀ (t : ℝ), b₀ (t, 0) * ((↑Ψ₀.toPartialEquiv (t, 0)).1 - t) = 0
+hz₀ : ∀ (z : ArcParameters), 1 / 4 ≤ |z.1 - 0| → b₀ z = 0
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+left✝² : δ₀ < 1 / 4
+hn₀ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 0| < δ₀ → ‖v‖ ≤ δ₀ → b₀ (t, v) = 1 ∧ (t, v) ∈ Ψ₀.source
+b₁ : ArcParameters → ℝ
+left✝¹ : ContDiff ℝ ∞ b₁
+hc₁ : ContDiff ℝ ∞ fun z => b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+ha₁ : ∀ (t : ℝ), b₁ (t, 0) * ((↑Ψ₁.toPartialEquiv (t, 0)).1 - t) = 0
+hz₁ : ∀ (z : ArcParameters), 1 / 4 ≤ |z.1 - 1| → b₁ z = 0
+δ₁ : ℝ
+hδ₁ : 0 < δ₁
+left✝ : δ₁ < 1 / 4
+hn₁ : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - 1| < δ₁ → ‖v‖ ≤ δ₁ → b₁ (t, v) = 1 ∧ (t, v) ∈ Ψ₁.source
+s : ArcParameters → ℝ :=
+  fun z => z.1 + b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1) + b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+G : ArcParameters → ArcParameters := fun z => (s z, z.2)
+hs : ContDiff ℝ ∞ s
+η : ℝ := min δ₀ (min δ₁ (1 / 8))
+hη : 0 < η
+hη₀ : η ≤ δ₀
+hη₁ : η ≤ δ₁
+hηsmall : η ≤ 1 / 8
+t : ℝ
+ht : t ∈ Icc (1 / 3) (2 / 3)
+v : Fin 3 → ℝ
+hb₀ : b₀ (t, v) = 0
+a✝ : 0 < t - 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_endpoint_splice/EndpointCalibrationSplice.lean:170:37: error: Type mismatch
+  LE.le.trans_lt (neg_abs_le (t - 1)) ?m.1221
+has type
+  -|t - 1| < ?m.1209
+but is expected to have type
+  -1 / 8 < t - 1
