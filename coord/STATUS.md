@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T13:32:35.489424+00:00
+Updated: 2026-10-20T13:36:46.837173+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,6 +38,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| CX-ACTUAL-REGULAR-FOOT-HALFCORNER | codex | IN_PROGRESS | Produce actualsource/compile; missing uncompiledreference dependency may be built once inownscope, no full library rebuild. |
+| CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER | codex | IN_PROGRESS | Produce actualsource/compile; missing uncompiledreference dependency may be built once inownscope, no full library rebuild. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -626,6 +628,11 @@ External reservation DS-123-FINITE-FIBRE-FOREST: AUTHOR_COMPILED_STD3_ROOT_RECEI
 External reservation development-pull-a447dce7d4964c4ebdba844e6ceb6276: HANDED_OFF — Host handoff blocked; WIP preserved: Missing successful build record
 External reservation DS-124-RELATIVE-HALFHANDLE-HEIGHT-SHEAR: READY_LOCAL_REGULAR_FOOT_SHEAR_GEOMETRY — 
 External reservation development-pull-182d19fe5e144c20a9d70609e1a2af33: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-RETAINED-COMPONENT-PATHS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
+External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
+External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
+External reservation CX-ACTUAL-REGULAR-FOOT-HALFCORNER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
+External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
