@@ -1,0 +1,41 @@
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion._proof_1_4	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion._proof_1_2	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion._proof_1_5	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion._proof_1_3	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion._proof_1_1	false	true	#[propext, Quot.sound]
+MODULE	ActualControlledClosedTailExhaustion	6
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualControlledClosedTailExhaustion.exists_original_controlled_closed_tail_exhaustion : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j F T,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          (∀ (n : ℕ), F n = Poincare4D.FilledCompactHull.filledHull (R.exhaustion (j n))) ∧
+            (∀ (n : ℕ), R.exhaustion n ⊆ F n) ∧
+              (∀ (n : ℕ), F n ⊆ interior (F (n + 1))) ∧
+                ⋃ n, F n = Set.univ ∧
+                  (∀ (n : ℕ), T n = Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n)) ∧
+                    (∀ (n : ℕ), T n = (interior (F n))ᶜ) ∧
+                      (∀ (n : ℕ),
+                          IsClosed (T n) ∧
+                            (T n).Nonempty ∧
+                              IsCompact (closure (T n)ᶜ) ∧
+                                frontier (T n) = T n ∩ {x | R.function x = R.inputs.level (j n)} ∧
+                                  ∀ x ∈ T n,
+                                    connectedComponentIn (T n) x =
+                                        connectedComponentIn {z | R.inputs.level (j n) ≤ R.function z} x ∧
+                                      ¬IsCompact (connectedComponentIn (T n) x) ∧
+                                        (∃ p, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ connectedComponentIn (T n) x) ∧
+                                          ∃ q, (Poincare4D.ProperCobordism.top ↑U) q ∈ connectedComponentIn (T n) x) ∧
+                        ∀ (n : ℕ),
+                          Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                            (Poincare4D.ProperCobordism.top ↑U) R.bottom_deformation.toContinuousMap
+                            R.top_deformation.toContinuousMap (interior (F n)) (interior (F (n + 1)))
