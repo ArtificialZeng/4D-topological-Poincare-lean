@@ -1,0 +1,51 @@
+import FiniteTransverseLevelCrossings
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Data.Finset.Max
+
+noncomputable section
+open Set Function Filter Topology TopologicalSpace
+open scoped Classical
+
+#check isPreconnected_Ioo
+#check IsPreconnected.intermediate_value
+#check HasDerivAt.tendsto_slope
+#check nhdsLT_le_nhdsNE
+#check nhdsGT_le_nhdsNE
+#check Ioo_mem_nhdsLT
+#check Ioo_mem_nhdsGT
+#check slope_def_field
+#check le_of_tendsto
+#check ge_of_tendsto
+#check ContinuousAt.eventually_lt
+#check Metric.mem_nhds_iff
+#check Finset.min'_mem
+#check Finset.min'_le
+#check StrictMono.lt_iff_lt
+#check Fin.zero_le
+#check lt_of_le_of_ne
+#check even_iff_exists_two_mul
+#check Odd
+#check Even
+#check Set.mem_range
+#check levelCrossingSet
+#check exists_strictMono_ordered_crossings_interior
+#check ContDiff.differentiable_one
+#check DifferentiableAt.hasDerivAt
+#check div_neg_of_pos_of_neg
+#check div_neg_of_neg_of_pos
+#check div_pos_of_pos_of_pos
+#check div_pos_of_neg_of_neg
+#check lt_of_le_of_ne
+#check Nat.even_or_odd
+#check Nat.not_even_iff_odd
+#check even_iff_exists_two_mul
+#check Nat.sub_lt
+#check Nat.sub_one_lt
+#check tsub_lt_self
+#check Nat.sub_lt_left_of_lt_add
+#check Nat.lt_of_lt_of_le
+#check not_lt_of_ge
+#check Fin.is_lt
+#check Fin.val_fin_lt

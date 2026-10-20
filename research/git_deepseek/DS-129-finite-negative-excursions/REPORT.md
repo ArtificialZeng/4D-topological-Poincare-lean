@@ -1,0 +1,7 @@
+# DS129 complete finite negative excursions
+
+DeepSeek implemented the full original requested theorem finite_negative_excursions: actual finite strictly separated intervals, exact negative-set union, literal same-level endpoints, and true downward/upward derivative signs, from C1/transverse-crossing/positive-endpoint assumptions only. It internally consumes committed DS128, not given interval decomposition/parity/finiteness.
+
+Two bounded calls: helpers004 compiled; root gave exact minimal elaboration corrections and a route for the parity/finite-min gap cover; DeepSeek completed source edits but reached its step limit before recompiling those last edits. Both PIDs were confirmed gone. Root then compiled the UNCHANGED authored source once (primary007 exit0), wrote only the standard audit/administrative metadata, and audited ALL70 (includes generated proofs; not70 independent mathematical results). Standard3 axioms/safety passed. No mathematical proof source was edited by root, no new model call or accounting reset. Keep actual harmless warnings and failed receipts.
+
+Mathematical implementation DeepSeek; Codex concrete combination guidance and final compilation/audit/recovery recorded separately. This is an author-source compiled development candidate, not independent milestone semantic acceptance. Consumer actual middle-level outside-tail subarcs and same normal tube restrictions; no handle/Whitney/DET/product/original theorem completion.
