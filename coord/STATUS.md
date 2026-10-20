@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T22:03:54.444187+00:00
+Updated: 2026-10-20T22:07:55.999139+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
-| claude | BUSY | 2026-10-20T19:38:16.125984+00:00 | 本轮直接读取原生UI：正在回复、运行中命令、Stop按钮、空输入、Opus5.5最高，周用量55%，无许可等待；已继续band/A。 |
-| deepseek | AVAILABLE | 2026-10-20T21:59:50.267426+00:00 | Previous exact writer terminal. Fresh nonoverlapping DS151 after actual repaired CP1 compile; queue eligibility is separate from occupancy. |
+| claude | BUSY | 2026-10-20T22:07:54.948401+00:00 | Current native UI: running command/thinking, Stop, empty composer, no approval wait. Receipt86 actual commit5e32f6fa, Opus5.5highest weekly55%; preserve current author. |
+| deepseek | AVAILABLE | 2026-10-20T22:07:54.948320+00:00 | DS151 actual completed37steps228.51s and host-committed db5005ca, ALL13/std3. Exact successor is being fixed to new root physical-cofinal source; no quota/auth fault. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
