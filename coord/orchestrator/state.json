@@ -1584864,6 +1584864,26 @@
       "task": "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE",
       "candidate_sha": "e1da8067f40d37c625e021314bf5465fac2ff270",
       "record_sha256": "cb4f628e9a512b57da385d75623a67f8ce0cff7a40d82b1e1810b11561a46133"
+    },
+    {
+      "at": "2026-10-20T11:24:14.053380+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-COMPACT-END-CLEANUP",
+      "candidate_sha": "259258ff9172b84e9f5c4d4b882de60d4c46f5e7",
+      "record_sha256": "e6a9ca2bc10bbda9732b0780d0ddcbfb4f4ba59c16eab7fa5f04cb49797c5c8b"
+    },
+    {
+      "at": "2026-10-20T11:24:14.152431+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH",
+      "candidate_sha": "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc",
+      "record_sha256": "cefac11cc0dfa73b4732329d23461e3fe16b6773a643fef02928af4f3a995ac8"
+    },
+    {
+      "at": "2026-10-20T11:24:14.152475+00:00",
+      "kind": "root_closed_tail_actual_dependencies_registered",
+      "new_bridge": "CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE",
+      "ds115": "e1da8067f40d37c625e021314bf5465fac2ff270"
     }
   ],
   "milestones": [
@@ -1585788,7 +1585808,7 @@
       "deepseek": 34
     }
   },
-  "updated_at": "2026-10-20T11:21:28.490234+00:00",
+  "updated_at": "2026-10-20T11:24:14.152479+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605995,17 +1606015,73 @@
       "allowed_paths": [
         "research/git_codex/actual_regular_tail_instant_push/"
       ],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_FIELD_FLOW_PRODUCER_ACTIVE",
-      "dependencies": [],
-      "sources": [],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE",
+      "dependencies": [
+        "CX-ORIGINAL-COUNTABLE-MORSE-DECOMPOSITION"
+      ],
+      "sources": [
+        "research/git_codex/actual_regular_tail_instant_push/ActualRegularTailPush.lean",
+        "research/git_codex/actual_regular_tail_instant_push/OriginalRegularTailPush.lean",
+        "research/git_codex/actual_regular_tail_instant_push/Audit.lean"
+      ],
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "actual-native-regular-closed-tail-instant-push-into-open-tail",
       "theorem_statement": "From original native smooth proper sublevels, original end restrictions, and genuine all-three-strata regular band a<b, construct jointlycontinuous H:I×{g>=a}->{g>=a}, H0=id, Hs(x) in {g>a} for s>0, identity g>=b, preserving each literal physical end in both directions; no supplied field, flow, collar or homotopy.",
       "consumer": "Closed original Morse-tail versus open-complement component correspondence via actual instant push. Not a homeomorphism closedTail->openTail, not handle exchange or product.",
-      "next_step": "Actual field from existing regular supplier; use underlying complete flow joint continuity and exact negative-time slab height to build H(s,x)=flow x (s*min0(gx-b)).",
-      "updated_at": "2026-10-20T11:09:58.210261+00:00"
+      "next_step": "DS115 component-closure consumer and original closed-tail cleanup.",
+      "updated_at": "2026-10-20T11:24:14.053861+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH": {
+          "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH",
+            "candidate_sha": "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc",
+            "base_sha": "259258ff9172b84e9f5c4d4b882de60d4c46f5e7",
+            "sources": {
+              "research/git_codex/actual_regular_tail_instant_push/ActualRegularTailPush.lean": "d26eb5e9422d7a541539cc74b0c3b723621ad122770bed1f0aacc11745f32a53",
+              "research/git_codex/actual_regular_tail_instant_push/OriginalRegularTailPush.lean": "518d85b609dc4423a34f6d7dc80319f0a973afc5412f22bb420a74288c92fe2a",
+              "research/git_codex/actual_regular_tail_instant_push/Audit.lean": "826fea5260d15d98150e2bdc994b53b6a31d1cb89c4eca86a487500355ba3ecc"
+            },
+            "build": {
+              "module": "OriginalRegularTailPush",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/OriginalRegularTailPush.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/objects/OriginalRegularTailPush.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push",
+              "exit_code": 0,
+              "started_at": "2026-10-20T11:16:09.470982+00:00",
+              "finished_at": "2026-10-20T11:16:18.858082+00:00",
+              "seconds": 9.38644175,
+              "source_sha256": "518d85b609dc4423a34f6d7dc80319f0a973afc5412f22bb420a74288c92fe2a",
+              "source_sha256_after": "518d85b609dc4423a34f6d7dc80319f0a973afc5412f22bb420a74288c92fe2a",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/build/OriginalRegularTailPush-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "original_environment.json",
+              "environment_sha256": "3bacac3cf5cea5a6b54971b837f3d827d437fdf6893c2bf193dea3976bfbe606",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/objects/OriginalRegularTailPush.olean",
+              "olean_sha256": "0b7c9cb2f22408aa228f03bc83b7dd3f101221833a63a05c74ed85882c1910ec"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ORIGINAL-COUNTABLE-MORSE-DECOMPOSITION",
+                "candidate_sha": "4fd4c894bd2e4d03ac317b9efb8eaa03860d001c"
+              }
+            ],
+            "record_sha256": "cefac11cc0dfa73b4732329d23461e3fe16b6773a643fef02928af4f3a995ac8",
+            "recorded_at": "2026-10-20T11:24:14.152413+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH": "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc"
+      }
     },
     "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE": {
       "id": "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE",
@@ -1606164,6 +1606240,106 @@
       "claimed_at": "2026-10-20T11:18:05.210420+00:00",
       "reason": "Author compiled e1da8067f40d37c625e021314bf5465fac2ff270",
       "released_at": "2026-10-20T11:21:28.490192+00:00"
+    },
+    "CX-ACTUAL-COMPACT-END-CLEANUP": {
+      "id": "CX-ACTUAL-COMPACT-END-CLEANUP",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_improved_compact_end_components/"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-compact-end-cleanup",
+      "dependencies": [
+        "CX-ORIGINAL-COUNTABLE-MORSE-DECOMPOSITION",
+        "CX-FILLED-COMPACT-HULL"
+      ],
+      "sources": [
+        "research/git_codex/actual_improved_compact_end_components/OriginalCompactEndControl.lean",
+        "research/git_codex/actual_improved_compact_end_components/ActualFilledEndComponents.lean",
+        "research/git_codex/actual_improved_compact_end_components/Audit.lean"
+      ],
+      "updated_at": "2026-10-20T11:24:13.935879+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-COMPACT-END-CLEANUP": {
+          "259258ff9172b84e9f5c4d4b882de60d4c46f5e7": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-COMPACT-END-CLEANUP",
+            "candidate_sha": "259258ff9172b84e9f5c4d4b882de60d4c46f5e7",
+            "base_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d",
+            "sources": {
+              "research/git_codex/actual_improved_compact_end_components/OriginalCompactEndControl.lean": "bd62f00732e9d89e8d00638c588a5bad4c966ca499fdb67b1cd05fbf348b4667",
+              "research/git_codex/actual_improved_compact_end_components/ActualFilledEndComponents.lean": "8548ac917a1a8dfdba5c095dc15ccabb91a079823ec76a2016077885fae43eb0",
+              "research/git_codex/actual_improved_compact_end_components/Audit.lean": "88a1b8c0e4a85e8fa325eba40c480d6916c3c106f4d08ff040bda23aa7afe4c1"
+            },
+            "build": {
+              "module": "ActualFilledEndComponents",
+              "finished_at": "2026-10-20T11:05:54.803343+00:00",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components/ActualFilledEndComponents.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components/objects/ActualFilledEndComponents.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components",
+              "exit_code": 0,
+              "source_sha256": "8548ac917a1a8dfdba5c095dc15ccabb91a079823ec76a2016077885fae43eb0",
+              "source_sha256_after": "8548ac917a1a8dfdba5c095dc15ccabb91a079823ec76a2016077885fae43eb0",
+              "source_stable": true,
+              "seconds": 6.639937124999999,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components/build/ActualFilledEndComponents-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "e6c8dfc61dd4fe43595d63f20b013b262a66dcc0990ee6a26d5b0485b6984483"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ORIGINAL-COUNTABLE-MORSE-DECOMPOSITION",
+                "candidate_sha": "4fd4c894bd2e4d03ac317b9efb8eaa03860d001c"
+              },
+              {
+                "task_id": "CX-FILLED-COMPACT-HULL",
+                "candidate_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
+              }
+            ],
+            "record_sha256": "e6a9ca2bc10bbda9732b0780d0ddcbfb4f4ba59c16eab7fa5f04cb49797c5c8b",
+            "recorded_at": "2026-10-20T11:24:14.053359+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-COMPACT-END-CLEANUP": "259258ff9172b84e9f5c4d4b882de60d4c46f5e7"
+      },
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE",
+      "next_step": "Actual-R end-cleanup and closed-tail component bridge; no handle exchange/DET/product claim."
+    },
+    "CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE": {
+      "id": "CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_closed_tail_component_bridge/"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "ACTUAL_ORIGINAL_CLOSED_TAIL_CONSUMER_ACTIVE",
+      "dependencies": [
+        "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH",
+        "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE",
+        "CX-ACTUAL-COMPACT-END-CLEANUP"
+      ],
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "actual-closed-regular-Morse-tail-component-compactness-and-two-ends",
+      "theorem_statement": "On SAME R each original closed regular tail component equals closure of actual open-tail component at internally produced pushed endpoint; compactness iff endpoint lies in filled hull of SAME original stage; every noncompact closed-tail component meets both literal ends. No component equality/flow/closed-tail collar input.",
+      "consumer": "Freedman1982 p440 actual closed regular tails rather than only open complements; first end improvement, not component injectivity or handle exchange.",
+      "next_step": "Assemble actual root InstantTailPush24, DS115 generic topology3, and actual original compact-end cleanup15; compile and milestone semantic review.",
+      "updated_at": "2026-10-20T11:24:14.152470+00:00"
     }
   },
   "recovery": {
@@ -1606691,6 +1606867,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "cb4f628e9a512b57da385d75623a67f8ce0cff7a40d82b1e1810b11561a46133",
       "updated_at": "2026-10-20T11:21:28.490187+00:00"
+    },
+    "cx-actual-compact-end-cleanup": {
+      "task_id": "CX-ACTUAL-COMPACT-END-CLEANUP",
+      "candidate_sha": "259258ff9172b84e9f5c4d4b882de60d4c46f5e7",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "e6a9ca2bc10bbda9732b0780d0ddcbfb4f4ba59c16eab7fa5f04cb49797c5c8b",
+      "updated_at": "2026-10-20T11:24:14.053376+00:00"
+    },
+    "actual-native-regular-closed-tail-instant-push-into-open-tail": {
+      "task_id": "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH",
+      "candidate_sha": "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "cefac11cc0dfa73b4732329d23461e3fe16b6773a643fef02928af4f3a995ac8",
+      "updated_at": "2026-10-20T11:24:14.152427+00:00"
     }
   },
   "dispatch_context_policy": {

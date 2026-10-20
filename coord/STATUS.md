@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:21:29.354376+00:00
+Updated: 2026-10-20T11:24:15.027537+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,7 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH | codex | IN_PROGRESS | Actual field from existing regular supplier; use underlying complete flow joint continuity and exact negative-time slab height to build H(s,x)=flow x (s*min0(gx-b)). |
+| CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE | codex | IN_PROGRESS | Assemble actual root InstantTailPush24, DS115 generic topology3, and actual original compact-end cleanup15; compile and milestone semantic review. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -571,9 +571,11 @@ External reservation CX-COMPACT-COMPONENT-FRONTIER-COVER: AUTHOR_COMPILED_PENDIN
 External reservation CX-FILLED-COMPACT-HULL: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation DS-114-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-9a44b57144a945dc99466cf3b17a829a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH: ACTUAL_FIELD_FLOW_PRODUCER_ACTIVE — 
+External reservation CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation DS-115-INSTANT-PUSH-COMPONENT-CLOSURE: READY_EXACT_INSTANT_PUSH_COMPONENT_CLOSURE — 
 External reservation development-pull-ffa0196640984385a72e322866eeaea7: HANDED_OFF — Author compiled e1da8067f40d37c625e021314bf5465fac2ff270
+External reservation CX-ACTUAL-COMPACT-END-CLEANUP: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: ACTUAL_ORIGINAL_CLOSED_TAIL_CONSUMER_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
