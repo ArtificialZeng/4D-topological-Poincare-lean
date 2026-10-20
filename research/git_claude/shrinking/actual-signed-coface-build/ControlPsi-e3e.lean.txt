@@ -1,0 +1,22 @@
+import ActualBoundaryPsiChainA
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): the interpolated spiral profile claimed to vanish on the corner disk. -/
+theorem control_βt_corner (P : SpData) (t : unitInterval) {r : ℝ} (hr : r ≤ 1 / 40) : βt P t r = 0 := by
+  rw [βt_corner P t hr]
+
+/-- CONTROL 2 (must fail): the column family claimed to lose the net vertical turns at its end. -/
+theorem control_gt_turn (D : ColData) (x : ℝ) : gt D 1 (x + 1) = gt D 1 x := by
+  rw [gt_add_one]
+
+/-- CONTROL 3 (must fail): the end of the first half claimed to be the bare twist `T_a`. -/
+theorem control_end_Ta (z : ℂ) : (braidT.H 2).trans (colHom colB2) (π z) = π (Ta z) := by
+  rw [braid2_col]
+
+end Poincare4D.ActualBoundaryPsi
