@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T05:50:58.198680+00:00
+Updated: 2026-10-20T05:54:18.520114+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -16,13 +16,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS095 complete authorcandidatefabf5f04; DS096 transferred with credit; DS097 exact finite signed pairing READY. |
+| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Claude receipt59 real original pants homeomorphism, author compiled18 std3; no routine repeated build. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS097 actual finite signed pairing5b38e52b author compiled; root preparing exact original regular-arc assembly successor from Codex9f7be77. Parent original theorem remains incomplete. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| CX-ACTUAL-CRITICAL-SHELL-FIELD | codex | IN_PROGRESS | Active internal Codex author constructing original chart supplier; no desired shell field or complete protected crossing input is assumed. |
-| CX-REGULAR-SPHERE-ARCS-TAKEOVER | codex | IN_PROGRESS | Gpt author active in isolated scope; no DeepSeek writer on old DS096 scope. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -361,7 +359,7 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_E13B_CONDITIONAL_PANTS_MAP_SLAB_SEAMS_FROZEN_E13C_ACTIVELY_CONSTRUCTING_PANTS — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_PANTS_SURJ_COMPILED_E2_ACTIVE — 
 External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
@@ -470,14 +468,18 @@ External reservation CX-ACTUAL-NEXT-ATTACHING-TUBE-CLEARANCE: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT: LOCAL_MILESTONE_AUTHOR_COMPILED_GLOBAL_CROSSING_IN_PROGRESS — 
 External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: AUTHOR_COMPILED — 
 External reservation development-pull-9125395e2ac24afc90519260065bbae7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-CRITICAL-SHELL-FIELD: SUBAGENT_ACTIVE — 
+External reservation CX-ACTUAL-CRITICAL-SHELL-FIELD: AUTHOR_COMPILED — 
 External reservation development-pull-5342632202c7413bbc7ebbec9d581f20: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
 External reservation DS-096-REGULAR-SPHERE-ARCS: TRANSFERRED_TO_CODEX — 
 External reservation development-pull-c15dc6b114874584bf1458488d7112ba: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-096-regular-sphere-arcs/READY_FOR_COMMIT.json'
 External reservation development-pull-b5d74d263fdd4eafb80e6f5b59803874: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-096-regular-sphere-arcs/READY_FOR_COMMIT.json'
-External reservation CX-REGULAR-SPHERE-ARCS-TAKEOVER: SUBAGENT_ACTIVE — 
+External reservation CX-REGULAR-SPHERE-ARCS-TAKEOVER: AUTHOR_COMPILED — 
 External reservation DS-097-OPPOSITE-SIGN-PAIRING: AUTHOR_COMPILED — 
 External reservation development-pull-9fe72d2f37df4a37ab1f501d0f983cc5: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-097-opposite-sign-pairing/.gitignore
+External reservation CX-ACTUAL-CRITICAL-BELT-BARRIER: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-RADIAL-EXTERIOR-PATCH: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-SAFE-SLAB: AUTHOR_COMPILED — 
+External reservation CL-ACTUAL-BOUNDARY-PSI-PANTS-SURJ: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
