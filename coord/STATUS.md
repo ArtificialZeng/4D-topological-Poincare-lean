@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:17:47.357572+00:00
+Updated: 2026-10-20T14:21:30.734466+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
 | claude | BUSY | 2026-10-20T14:17:46.526793+00:00 | Actual supported native UI shows real E2.6b page/band source and compiler activity, Stop button, empty input, no permission wait; latest author commit5944d0a0c. No message/permission/model change. |
-| deepseek | AVAILABLE | 2026-10-20T14:05:23.219682+00:00 | DS125 complete and committed; exact real opposite-end geometry DS126 READY. |
+| deepseek | AVAILABLE | 2026-10-20T14:21:29.895713+00:00 | DS126 complete ALL60 and hostcommit0b34175fd; exact TOP openchart task DS127 now durably registered after explicit state event. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -41,6 +41,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS | codex | IN_PROGRESS |  |
 | CX-WHOLE-REGULAR-ARC-TUBE | codex | IN_PROGRESS |  |
 | CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE | codex | IN_PROGRESS |  |
+| DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | READY | Actual source then author official435 compile/all-owned audit/handoff before optional probes. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -644,6 +645,7 @@ External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_O
 External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: ROOT_ACTUAL_SOURCE_MODEL_TRANSPORT_COMPILED_SOFT_INSTANCE_AUDIT_RUNNING — 
 External reservation CX-WHOLE-REGULAR-ARC-TUBE: INTERNAL_AUTHOR_NORMAL_FRAME_AND_ACTUAL_METRIC_SOURCE_ACTIVE — 
 External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: INTERNAL_AUTHOR_REFERENCE_BALL_THIN_COMPILED_MAIN_PROOF_ACTIVE — 
+External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_EXACT_GENUINE_TOP_OPENCHART_SAME_D_COMPATIBILITY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
