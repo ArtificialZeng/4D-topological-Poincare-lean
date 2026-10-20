@@ -1,0 +1,74 @@
+{
+  "task_id": "CX-ACTUAL-OPPOSITE-CLOSED-COLLAR-DATA",
+  "status": "author_verified_candidate",
+  "independent_review": "NOT_PERFORMED_FOR_NEW_AUTHOR_PACKET",
+  "terminal": "Poincare4D.ActualOppositeClosedCollarData.exists_actual_closed_opposite_physical_collar_patch",
+  "explicit_inputs": [
+    "F : CofinalFamily R",
+    "n : \u2115",
+    "x : frontier (oppositePhysicalTail F n)"
+  ],
+  "actual_side": "oppositePhysicalTail F n",
+  "support": "actualBand F n",
+  "same_patch_both_literal_physical_markers": true,
+  "sources": [
+    {
+      "path": "source/ActualOppositeClosedCollarData.lean",
+      "sha256": "a4a4547cb3ea8b19284e206a38ed81c1ab0f9cd324b45a52f9c4465602dbbec7"
+    },
+    {
+      "path": "source/Audit.lean",
+      "sha256": "a581895d968c42324ebe0c87316559fb12bab7bdccf6c0338b170560384b9b40"
+    }
+  ],
+  "validation": {
+    "lean": "official Lean4.35.0",
+    "primary_receipt": "ActualOppositeClosedCollarData-001",
+    "primary_empty_log": true,
+    "audit_receipt": "Audit-001",
+    "all_owned": 2,
+    "named": 1,
+    "generated": 1,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "safety": "PASS",
+    "explicit_axiom_queries": 1,
+    "dependency_rebuild": false,
+    "repeated_audit": false
+  },
+  "dependencies": [
+    {
+      "name": "actual opposite pair atlas",
+      "commit": "14bac81d5518cf2e422963953462e3430fe56a81",
+      "module": "ActualOppositePhysicalPairAtlas"
+    },
+    {
+      "name": "DS158 actual opposite frontier",
+      "commit": "37fe72be98cd40166f1d7b5ac13d12215e740aab",
+      "module": "ActualOppositePhysicalFrontier"
+    },
+    {
+      "name": "two marked closed patch constructor",
+      "commit": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a",
+      "module": "MarkedClosedCollarPatch"
+    }
+  ],
+  "freeze_observed_environment_sha256": "b55c984fcdf7bc36181699430dde1482a8e86d19f7ce9bd06b390efa53460b79",
+  "environment_at_build_start_recorded": false,
+  "nonclaims": [
+    "finite cover and cutoffs",
+    "outside global collar",
+    "ambient bicollar",
+    "ambient extension",
+    "smooth rounding",
+    "relative exchange",
+    "Whitney/DET",
+    "proper product",
+    "original Freedman/Poincare theorem"
+  ],
+  "write_scope_only": true,
+  "git_engine_ui_used": false
+}
