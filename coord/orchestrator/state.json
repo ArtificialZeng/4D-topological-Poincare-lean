@@ -1576663,7 +1576663,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "DS120 complete; DS121 exact closed component/frontier successor ready.",
+      "reason": "DS121 actually compiled/committed; next exact finite component consumer.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1576671,7 +1576671,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-20T12:58:31.925083+00:00",
+      "checked_at": "2026-10-20T13:06:06.149650+00:00",
       "ui_state": "AUTHOR_COMPILED_NEXT_SPEC",
       "project_permission_wait": false,
       "next_step": "Precisely specify finite actual retained-frontier component consumer; do not repeat completed collar path.",
@@ -1585345,6 +1585345,11 @@
       "task": "DS-121-CLOSED-COMPONENT-FRONTIER",
       "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
       "record_sha256": "93828e8f9317643ab81b7d5b1bab85b704766f3678d91d2e87fea004210dd98e"
+    },
+    {
+      "at": "2026-10-20T13:06:06.149671+00:00",
+      "kind": "precise_successor_registered",
+      "task": "DS-122-FINITE-CLOSED-COMPONENTS"
     }
   ],
   "milestones": [
@@ -1586269,7 +1586274,7 @@
       "deepseek": 41
     }
   },
-  "updated_at": "2026-10-20T13:01:44.778786+00:00",
+  "updated_at": "2026-10-20T13:06:06.149677+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608559,6 +1608564,37 @@
       "claimed_at": "2026-10-20T12:58:39.311169+00:00",
       "reason": "Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903",
       "released_at": "2026-10-20T13:01:44.778740+00:00"
+    },
+    "DS-122-FINITE-CLOSED-COMPONENTS": {
+      "id": "DS-122-FINITE-CLOSED-COMPONENTS",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-122-finite-closed-components/"
+      ],
+      "dependencies": [
+        "DS-121-CLOSED-COMPONENT-FRONTIER"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-121-CLOSED-COMPONENT-FRONTIER",
+          "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903"
+        }
+      ],
+      "sources": [],
+      "state": "READY",
+      "status": "READY_PRECISE_QUOTIENT_FRONTIER_FINITE_CONSUMER",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "prompt_path": "coord/dispatch/deepseek-finite-closed-components/PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-finite-closed-components/BRIEF.md",
+      "obligation_key": "closed-proper-locally-component-open-finite-frontier-implies-finite-components",
+      "theorem_statement": "Connected X; closed proper S with intrinsically open components and Finite ConnectedComponents(frontier S) ->Finite ConnectedComponents S, by actual induced boundary inclusion quotient and DS121 surjection.",
+      "consumer": "Original retained closed-tail finite component producer; root owns actual instantiation.",
+      "next_step": "Real quotient/surjection/Finite proof, no desired witness input.",
+      "updated_at": "2026-10-20T13:06:06.149268+00:00"
     }
   },
   "recovery": {
