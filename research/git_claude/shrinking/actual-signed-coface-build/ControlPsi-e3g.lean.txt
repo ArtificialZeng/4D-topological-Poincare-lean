@@ -1,0 +1,24 @@
+import ActualBoundaryPsiChainInst
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): the shear turns claimed to be the same for both signs. -/
+theorem control_kW_sign : kW0 true = kW0 false := by
+  unfold kW0
+  norm_num
+
+/-- CONTROL 2 (must fail): a corner spiral claimed to commute with conjugation without reversing. -/
+theorem control_spiral_conj (z : ℂ) :
+    TorusCore.spiral (betaK false) ((starRingEnd ℂ) z) = (starRingEnd ℂ) (TorusCore.spiral (betaK false) z) := by
+  rw [spiral_conj (betaK false) (R := 1 / 10) (by norm_num) (fun r hr => betaK_far false hr)]
+
+/-- CONTROL 3 (must fail): `Σ'_tor ∘ ρ` claimed to be the column map alone for `s = false`. -/
+theorem control_sigRho_col (x : Tor) (hx : x ∈ torSurf) : (sigRho false ⟨x, hx⟩ : Tor) = colHom colData x := by
+  rw [sigRho_false]
+
+end Poincare4D.ActualBoundaryPsi
