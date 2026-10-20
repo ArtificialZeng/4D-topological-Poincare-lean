@@ -1,0 +1,1 @@
+Isolated Codex repair of preserved DeepSeek DS150 draft after exact original tube/domain mismatch was verified and its CLI/compiler groups confirmed terminal. No old source edited. Root originally supplied an incorrect API hint; this is a type/interface defect, not a mathematical obstruction or auth/quota fault. Canonical SAME-G family binding remains the unchanged target.
