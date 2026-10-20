@@ -1,0 +1,123 @@
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality.termE3	true	true	#[]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality._aux_SupportedRegularField___macroRules__private_SupportedRegularField_0_Poincare4D_RegularLevelArcTransversality_termE3_1	true	true	#[]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_close_scalar_regular_value	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompactFlowLocalization.0.Poincare4D.RegularLevelArcTransversality._aux_CompactFlowLocalization___macroRules__private_CompactFlowLocalization_0_Poincare4D_RegularLevelArcTransversality_termI1_1	true	true	#[]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality.termI4	true	true	#[]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_uniform_level_flow_localization	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_arc_level_supported_field	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_local_normalized_field	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_uniform_level_flow_localization._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_close_scalar_regular_value._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompactFlowLocalization.0.Poincare4D.RegularLevelArcTransversality._aux_CompactFlowLocalization___macroRules__private_CompactFlowLocalization_0_Poincare4D_RegularLevelArcTransversality_termI4_1	true	true	#[]
+AUDIT	Poincare4D.RegularLevelArcTransversality.height_add_time_germ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompactFlowLocalization.0.Poincare4D.RegularLevelArcTransversality.termI4	true	true	#[]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_supported_normalized_field	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_uniform_level_flow_localization._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality._aux_SupportedRegularField___macroRules__private_SupportedRegularField_0_Poincare4D_RegularLevelArcTransversality_termI1_1	true	true	#[]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality._aux_SupportedRegularField___macroRules__private_SupportedRegularField_0_Poincare4D_RegularLevelArcTransversality_termI4_1	true	true	#[]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality.termI1	true	true	#[]
+AUDIT	_private.CompactFlowLocalization.0.Poincare4D.RegularLevelArcTransversality.termI1	true	true	#[]
+AUDIT	Poincare4D.RegularLevelArcTransversality.exists_supported_regular_level_arc_transversality	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.SupportedRegularField.0.Poincare4D.RegularLevelArcTransversality._aux_SupportedRegularField___unexpand_EuclideanSpace_1	true	true	#[]
+MODULE	SupportedRegularField	10
+MODULE	ScalarRegularValues	2
+MODULE	CompactFlowLocalization	9
+COUNT	21
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.RegularLevelArcTransversality.exists_supported_normalized_field : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M] [SigmaCompactSpace M]
+  {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ {K G : Set M},
+      IsCompact K →
+        IsOpen G →
+          K ⊆ G →
+            (∀ x ∈ K, mfderiv% f x ≠ 0) →
+              ∃ O,
+                IsOpen O ∧
+                  K ⊆ O ∧
+                    ∃ V,
+                      (ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4).tangent ↑⊤ fun y => ⟨y, V y⟩) ∧
+                        IsCompact (tsupport V) ∧ tsupport V ⊆ G ∧ ∀ y ∈ O, (mfderiv% f y) (V y) = 1
+@Poincare4D.RegularLevelArcTransversality.exists_arc_level_supported_field : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M] [SigmaCompactSpace M]
+  {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ (a : ℝ),
+      (∀ (x : M), f x = a → mfderiv% f x ≠ 0) →
+        ∀ (γ : ℝ → M),
+          Continuous γ →
+            ∀ {D : Set M},
+              IsOpen D →
+                (∀ t ∈ Set.Icc 0 1, γ t ∈ D) →
+                  f (γ 0) ≠ a →
+                    f (γ 1) ≠ a →
+                      ∃ O,
+                        IsOpen O ∧
+                          (∀ t ∈ Set.Icc 0 1, f (γ t) = a → γ t ∈ O) ∧
+                            ∃ V,
+                              (ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                                  (modelWithCornersSelf ℝ Poincare4D.Euclidean4).tangent ↑⊤ fun y => ⟨y, V y⟩) ∧
+                                IsCompact (tsupport V) ∧
+                                  tsupport V ⊆ D ∧
+                                    γ 0 ∉ tsupport V ∧ γ 1 ∉ tsupport V ∧ ∀ y ∈ O, (mfderiv% f y) (V y) = 1
+@Poincare4D.RegularLevelArcTransversality.exists_uniform_level_flow_localization : ∀ {M : Type}
+  [inst : TopologicalSpace M] (Φ : M → ℝ → M),
+  (Continuous fun p => Φ p.2 p.1) →
+    (∀ (x : M), Φ x 0 = x) →
+      ∀ (f : M → ℝ),
+        Continuous f →
+          ∀ (γ : ℝ → M),
+            Continuous γ →
+              ∀ (a : ℝ) {O : Set M},
+                IsOpen O →
+                  (∀ t ∈ Set.Icc 0 1, f (γ t) = a → γ t ∈ O) →
+                    ∃ δ, 0 < δ ∧ ∀ (s u : ℝ), |s| < δ → |u| < δ → ∀ t ∈ Set.Icc 0 1, f (Φ (γ t) s) = a → Φ (γ t) u ∈ O
+@Poincare4D.RegularLevelArcTransversality.height_add_time_germ : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  (Φ : M → ℝ → M),
+  (Continuous fun p => Φ p.2 p.1) →
+    (∀ (x : M), Φ x 0 = x) →
+      ∀ (f : M → ℝ),
+        ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+          ∀ (V : (x : M) → TangentSpace (modelWithCornersSelf ℝ Poincare4D.Euclidean4) x),
+            (∀ (x : M), IsMIntegralCurve (Φ x) V) →
+              ∀ (γ : ℝ → M),
+                Continuous γ →
+                  ∀ {O : Set M},
+                    IsOpen O →
+                      (∀ x ∈ O, (mfderiv% f x) (V x) = 1) →
+                        ∀ {δ t τ : ℝ},
+                          0 < δ →
+                            |τ| < δ →
+                              (∀ u ∈ Set.Icc (-δ) δ, Φ (γ t) u ∈ O) →
+                                (fun r => f (Φ (γ r) τ)) =ᶠ[nhds t] fun r => f (γ r) + τ
+@Poincare4D.RegularLevelArcTransversality.exists_supported_regular_level_arc_transversality : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M] [SigmaCompactSpace M] {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ (a : ℝ),
+      (∀ (x : M), f x = a → mfderiv% f x ≠ 0) →
+        ∀ (γ : ℝ → M),
+          ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ →
+            (∀ t ∈ Set.Icc 0 1, (mfderiv% γ t) 1 ≠ 0) →
+              Set.InjOn γ (Set.Icc 0 1) →
+                ∀ {D : Set M},
+                  IsOpen D →
+                    (∀ t ∈ Set.Icc 0 1, γ t ∈ D) →
+                      f (γ 0) ≠ a →
+                        f (γ 1) ≠ a →
+                          ∃ F K,
+                            IsCompact K ∧
+                              K ⊆ D ∧
+                                (∀ x ∉ K, F x = x) ∧
+                                  (∀ x ∉ K, F.symm x = x) ∧
+                                    F (γ 0) = γ 0 ∧
+                                      F (γ 1) = γ 1 ∧
+                                        ∀ t ∈ Set.Icc 0 1, f (F (γ t)) = a → deriv (fun s => f (F (γ s))) t ≠ 0
+'Poincare4D.RegularLevelArcTransversality.exists_supported_regular_level_arc_transversality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean:31:4: error: Type mismatch
+  Manifold.RegularLevel.exists_product_coordinates_of_contMDiffOn 𝓘(ℝ, Euclidean4)
+    (of_eq_true
+      (Eq.trans (congrFun' (congrArg Eq (Eq.trans finrank_euclideanSpace (Fintype.card_fin 4))) 4) (eq_self 4)))
+    isOpen_univ (ContMDiff.contMDiffOn hf) (mem_univ x) hr
+has type
+  ∃ (Φ :
+    @PartialDiffeomorph ℝ DenselyNormedField.toNontriviallyNormedField Euclidean4 (PiLp.normedAddCommGroup 2 fun x => ℝ)
+      (PiLp.normedSpace 2 ℝ fun x => ℝ) (ℝ × E3) Prod.normedAddCommGroup Prod.normedSpace Euclidean4
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ModelProd ℝ E3) (instTopologicalSpaceModelProd ℝ E3)
+      𝓘(ℝ, Euclidean4) (𝓘(ℝ, ℝ).prod (𝓡 3)) M inst✝³ inst✝² (ℝ × E3) instTopologicalSpaceProd
+      (prodChartedSpace ℝ ℝ E3 E3) ∞),
+    x ∈ Φ.source ∧ Φ.source ⊆ univ ∧ ∀ y ∈ Φ.source, (↑Φ.toPartialEquiv y).1 = f y
+but is expected to have type
+  ∃ (C :
+    @PartialDiffeomorph ℝ DenselyNormedField.toNontriviallyNormedField Euclidean4 (PiLp.normedAddCommGroup 2 fun x => ℝ)
+      (PiLp.normedSpace 2 ℝ fun x => ℝ) (ℝ × E3) Prod.normedAddCommGroup Prod.normedSpace Euclidean4
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ℝ × E3) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      𝓘(ℝ, Euclidean4) (𝓘(ℝ, ℝ).prod (𝓡 3)) M inst✝³ inst✝² (ℝ × E3) instTopologicalSpaceProd
+      (chartedSpaceSelf (ℝ × E3)) ∞),
+    x ∈ C.source ∧ C.source ⊆ univ ∧ ∀ y ∈ C.source, (↑C.toPartialEquiv y).1 = f y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean:78:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
