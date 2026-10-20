@@ -1585956,6 +1585956,13 @@
         "DS-129-FINITE-NEGATIVE-EXCURSIONS"
       ],
       "no_duplicate_producers": true
+    },
+    {
+      "at": "2026-10-20T15:09:40.741236+00:00",
+      "kind": "development_claimed",
+      "task": "DS-129-FINITE-NEGATIVE-EXCURSIONS",
+      "claim_id": "development-pull-78d7a638a2f345d1b0d6e29cc7340e02",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586880,7 +1586887,7 @@
       "deepseek": 50
     }
   },
-  "updated_at": "2026-10-20T15:08:39.519389+00:00",
+  "updated_at": "2026-10-20T15:09:40.741278+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1611618,7 +1611625,7 @@
         "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS"
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_OUTSIDE_TAIL_NEGATIVE_EXCURSIONS",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1611628,7 +1611635,46 @@
       "brief_file": "coord/dispatch/deepseek-negative-excursions/BRIEF.md",
       "author_prompt_file": "coord/dispatch/deepseek-negative-excursions/PROMPT.txt",
       "prompt_file": "coord/dispatch/deepseek-negative-excursions/PROMPT.txt",
-      "updated_at": "2026-10-20T15:08:39.519373+00:00"
+      "updated_at": "2026-10-20T15:09:40.741231+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+          "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5"
+        }
+      ],
+      "next_step": "Development pull claim development-pull-78d7a638a2f345d1b0d6e29cc7340e02",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-78d7a638a2f345d1b0d6e29cc7340e02",
+          "at": "2026-10-20T15:09:40.741233+00:00"
+        }
+      ]
+    },
+    "development-pull-78d7a638a2f345d1b0d6e29cc7340e02": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-129-FINITE-NEGATIVE-EXCURSIONS"
+      ],
+      "obligation_key": "ds-129-finite-negative-excursions",
+      "allowed_paths": [
+        "research/git_deepseek/DS-129-finite-negative-excursions/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "cf7241c14dc34c6dbdfbe0251edb9a1f",
+      "dependency_pins": [
+        {
+          "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+          "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5"
+        }
+      ],
+      "claimed_at": "2026-10-20T15:09:40.741220+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
