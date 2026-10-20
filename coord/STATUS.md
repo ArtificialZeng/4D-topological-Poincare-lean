@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:38:31.697601+00:00
+Updated: 2026-10-20T17:41:27.684699+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -689,8 +689,8 @@ External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_O
 External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
-External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
-External reservation CX-RETAINED-COLLAR-HALFSPACE: AUTHOR_COMPILED_ALL32_STD3_ACTUAL_ORIGINAL_TWO_SIDED_HALFSPACE — 
+External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-RETAINED-COLLAR-HALFSPACE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation CX-TARGET-WINDOW-LATERAL-FRONTIER: AUTHOR_COMPILED_ALL25_STD3_ACTUAL_FRONTIER_NO_CELL_CERTIFICATE — 
 External reservation development-pull-a3e4a4aeff114be0879194b13acc1098: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/build/ActualEnlargedTailConnectivity-004.log
@@ -701,8 +701,8 @@ hint: "git config advice.addIgnoredFile false"
 
 External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: AUTHOR_COMPILED_HOST_COMMITTED_BOUNDED_STOP_METADATA_RECOVERY — 
 External reservation development-pull-c14486f9145a4637aab8b1599e1e093e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/READY_FOR_COMMIT.json'
-External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_NEXT_ASSEMBLED_MILESTONE — 
-External reservation CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY: AUTHOR_COMPILED_ALL20_STD3_PENDING_NEW_ASSEMBLED_SEMANTIC_REVIEW — 
+External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-136-ACTUAL-RELATIVE-HANDLE-FOOT-CORNER: EXACT_ACTUAL_HALF_RADIUS_ATTACHMENT_CORNER_CONSUMER — 
 External reservation development-pull-6efd7e53af0d42f9911780a9d8c37027: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
