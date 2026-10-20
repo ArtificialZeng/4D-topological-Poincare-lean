@@ -1,0 +1,58 @@
+import SmoothLocalInjectivity
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology
+open scoped Manifold ContDiff Classical
+
+namespace Poincare4D.TransverseSphereIntersections
+
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+/-- Actual difference derivative on the product source. -/
+def pairedDerivative (A : E→L[ℝ] G) (B : F→L[ℝ] G) : (E×F)→L[ℝ] G :=
+  A.comp (ContinuousLinearMap.fst ℝ E F)-B.comp (ContinuousLinearMap.snd ℝ E F)
+
+@[simp] theorem pairedDerivative_apply (A : E→L[ℝ] G) (B : F→L[ℝ] G) (p : E×F) :
+    pairedDerivative A B p=A p.1-B p.2 := rfl
+
+/-- Complements and ACTUAL source immersion injectivity construct the true
+paired derivative bijection; no determinant, rank or desired inverse input. -/
+theorem pairedDerivative_bijective (A : E→L[ℝ] G) (B : F→L[ℝ] G)
+    (hA : Injective A) (hB : Injective B) (hAB : IsCompl A.range B.range) :
+    Bijective (pairedDerivative A B) := by
+  constructor
+  · intro p q hpq
+    have hab : A (p.1-q.1)=B (p.2-q.2) := by
+      simp only [map_sub]
+      exact sub_eq_sub_iff_sub_eq_sub.mp hpq
+    have ha0 : A (p.1-q.1)=0 :=
+      Submodule.disjoint_def.mp hAB.disjoint _ ⟨_,rfl⟩ ⟨_,hab.symm⟩
+    have hb0 : B (p.2-q.2)=0 := hab.symm.trans ha0
+    have hp : p.1-q.1=0 := hA (by simpa only [map_zero] using ha0)
+    have hq : p.2-q.2=0 := hB (by simpa only [map_zero] using hb0)
+    exact Prod.ext (sub_eq_zero.mp hp) (sub_eq_zero.mp hq)
+  · intro w
+    have hw : w∈A.range⊔B.range := by rw [hAB.sup_eq_top]; trivial
+    obtain ⟨p,⟨a,rfl⟩,q,⟨b,rfl⟩,hab⟩ := Submodule.mem_sup.mp hw
+    refine ⟨(a,-b),?_⟩
+    simpa only [pairedDerivative_apply,map_neg,sub_neg_eq_add] using hab
+
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
+
+/-- A real continuous linear derivative equivalence, built from the actual
+transverse derivative data and used directly in the inverse function theorem. -/
+def pairedDerivativeEquiv (A : E→L[ℝ] G) (B : F→L[ℝ] G)
+    (hA : Injective A) (hB : Injective B) (hAB : IsCompl A.range B.range) :
+    (E×F)≃L[ℝ] G :=
+  (LinearEquiv.ofBijective (pairedDerivative A B).toLinearMap
+    (pairedDerivative_bijective A B hA hB hAB)).toContinuousLinearEquiv
+
+@[simp] theorem pairedDerivativeEquiv_apply (A : E→L[ℝ] G) (B : F→L[ℝ] G)
+    (hA : Injective A) (hB : Injective B) (hAB : IsCompl A.range B.range) (p : E×F) :
+    pairedDerivativeEquiv A B hA hB hAB p=A p.1-B p.2 := rfl
+
+end Poincare4D.TransverseSphereIntersections

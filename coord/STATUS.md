@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T00:03:20.812699+00:00
+Updated: 2026-10-20T00:08:30.808586+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Actual original Type0 Morse-to-countable source adapter passed; core actual level spheres and smooth wholelevel atlas active; original product/DET incomplete. |
 | claude | BUSY | 2026-10-19T21:57:17.080495+00:00 | Actual message60 ACK and Git checkpoint read; precise actual tube-phase equation under implementation, no completed E1 claim. |
-| deepseek | PAUSED_LOCAL_CALL_BUDGET | 2026-10-19T21:52:45.662244+00:00 | Current UTC12 bounded calls used; exact DS088 consumer transferred to Codex after source-less API search. DS087 real proof retained; no provider quota or auth fault. |
+| deepseek | AVAILABLE | 2026-10-20T00:08:29.918247+00:00 | Actual UTC2026-10-20 natural new-day existing allowance; exact DS089 requested by current real IFT consumer, no counter reset/limit increase/account change. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -21,6 +21,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER | codex | IN_PROGRESS |  |
 | CX-TRANSVERSE-SPHERE-INTERSECTIONS | codex | IN_PROGRESS |  |
 | CX-NATIVE-RELATIVE-CRITICAL-SWAP | codex | IN_PROGRESS |  |
+| DS-089-PAIRED-DERIVATIVE-EQUIV | deepseek | READY | Launch ONE existing bounded dsh run; require real activity and host handoff; no duplicate or old DS088 revival. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -418,6 +419,7 @@ External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: ACTUAL_ACK_FROZEN18_MILESTONE_GATE — 
 External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: ACTUAL_AGENT_ACK_HARD_PRODUCER_DEVELOPMENT — 
 External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: ACTUAL_AGENT_ACK_HARD_PRODUCER_DEVELOPMENT — 
+External reservation DS-089-PAIRED-DERIVATIVE-EQUIV: READY_EXACT_NONOVERLAPPING_LINEAR_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
