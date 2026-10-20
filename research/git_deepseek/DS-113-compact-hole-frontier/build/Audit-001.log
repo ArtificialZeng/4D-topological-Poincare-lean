@@ -1,0 +1,19 @@
+AUDIT	Poincare4D.CompactHoleFrontier.component_frontier_meets_closed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompactHoleFrontier.component_meets_outer_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompactHoleFrontier.frontier_connectedComponentIn_subset_compl	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	CompactHoleFrontier	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.CompactHoleFrontier.frontier_connectedComponentIn_subset_compl : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [LocallyConnectedSpace X] {U : Set X},
+  IsOpen U → ∀ {x : X}, x ∈ U → frontier (connectedComponentIn U x) ⊆ Uᶜ
+@Poincare4D.CompactHoleFrontier.component_frontier_meets_closed : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] [ConnectedSpace X] {K : Set X},
+  IsClosed K → K.Nonempty → ∀ {x : X}, x ∈ Kᶜ → (frontier (connectedComponentIn Kᶜ x) ∩ K).Nonempty
+@Poincare4D.CompactHoleFrontier.component_meets_outer_frontier : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] [ConnectedSpace X] {K L : Set X},
+  IsClosed K →
+    K.Nonempty →
+      IsClosed L →
+        K ⊆ interior L →
+          ∀ {x : X}, x ∈ Kᶜ → ¬connectedComponentIn Kᶜ x ⊆ L → (connectedComponentIn Kᶜ x ∩ frontier L).Nonempty
