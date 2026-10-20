@@ -1,0 +1,14 @@
+AUDIT	Poincare4D.WhitneyCircleLocalDerivativeHint.affine_mfderiv_apply_one_ne_zero	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WhitneyCircleLocalDerivativeHint.eventuallyEq_mfderiv_apply_one	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WhitneyCircleLocalDerivativeHint.eventuallyEq_mfderiv_apply_one_ne_zero	#[propext, Classical.choice, Quot.sound]
+COUNT	3
+@Poincare4D.WhitneyCircleLocalDerivativeHint.eventuallyEq_mfderiv_apply_one : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] (f₁ f : ℝ → X) (t : ℝ),
+  f₁ =ᶠ[nhds t] f → (mfderiv% f₁ t) 1 = (mfderiv% f t) 1
+@Poincare4D.WhitneyCircleLocalDerivativeHint.eventuallyEq_mfderiv_apply_one_ne_zero : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] (f₁ f : ℝ → X) (t : ℝ),
+  f₁ =ᶠ[nhds t] f → (mfderiv% f t) 1 ≠ 0 → (mfderiv% f₁ t) 1 ≠ 0
+@Poincare4D.WhitneyCircleLocalDerivativeHint.affine_mfderiv_apply_one_ne_zero : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] (A : ℝ → X),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+    (∀ (u : ℝ), (mfderiv% A u) 1 ≠ 0) → ∀ (a b : ℝ), a ≠ 0 → ∀ (t : ℝ), ((mfderiv% fun s => A (a * s + b)) t) 1 ≠ 0
