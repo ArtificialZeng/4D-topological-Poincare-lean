@@ -1,0 +1,167 @@
+{
+  "status": "READY_FOR_COMMIT",
+  "task": "DS-098-actual-regular-whitney-arcs",
+  "module": "ActualRegularWhitneyBoundaryArcs",
+  "namespace": "Poincare4D.ActualRegularWhitneyBoundaryArcs",
+  "theorem": "Poincare4D.ActualRegularWhitneyBoundaryArcs.exists_actual_regular_parallel_whitney_boundary_arcs",
+  "theorem_inputs": "exact original DS094 telescope: {r : \u211d} (O : Opens X) (T : NormalSphereProduct r \u2243\u2098\u27eeNormalProductModel, \ud835\udce1\u2202 4\u27ef O) {iota : Type} [Fintype iota] (f : iota \u2192 CellBoundary 3 \u2192 X) (hf : \u2200 i, ContMDiff \ud835\udcd8(\u211d,E2) (\ud835\udce1\u2202 4) \u221e (f i)) [T2Space X] (hEmb : \u2200 i, IsClosedEmbedding (f i)) (hr : 0 < r) (Cf : \u2200 i, ContinuousNormalFrame (f i)) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5)",
+  "theorem_output": "\u2203 a : NormalBall r, \u2016a.val\u2016 < \u03b5 \u2227\n (\u2200 i u v (h : normalSlice O T a u = f i v),\n   MeetTransverseAt (normalSlice O T a) (f i) u v h) \u2227\n (\u2200 i, {q : CellBoundary 3 \u00d7 CellBoundary 3 |\n   normalSlice O T a q.1 = f i q.2}.Finite) \u2227\n (\u2200 i, (Set.range (normalSlice O T a) \u2229 Set.range (f i)).Finite) \u2227\n (\u2200 i (p q : CellBoundary 3 \u00d7 CellBoundary 3),\n   normalSlice O T a p.1 = f i p.2 \u2192\n   normalSlice O T a q.1 = f i q.2 \u2192 p \u2260 q \u2192\n   \u2203 \u0393 \u0394 : \u211d \u2192 CellBoundary 3,\n     \u0393 0 = p.1 \u2227 \u0393 1 = q.1 \u2227 \u0394 0 = p.2 \u2227 \u0394 1 = q.2 \u2227\n     Function.Injective \u0393 \u2227 Function.Injective \u0394 \u2227\n     ContDiff \u211d \u221e (fun t => (\u0393 t : EuclideanSpace \u211d (Fin 3))) \u2227\n     ContDiff \u211d \u221e (fun t => (\u0394 t : EuclideanSpace \u211d (Fin 3))) \u2227\n     (\u2200 t : \u211d, deriv (fun t => (\u0393 t : EuclideanSpace \u211d (Fin 3))) t \u2260 0) \u2227\n     (\u2200 t : \u211d, deriv (fun t => (\u0394 t : EuclideanSpace \u211d (Fin 3))) t \u2260 0) \u2227\n     (\u2200 s t : unitInterval,\n       normalSlice O T a (\u0393 (s : \u211d)) = f i (\u0394 (t : \u211d)) \u2194\n         ((s = 0 \u2227 t = 0) \u2228 (s = 1 \u2227 t = 1)))",
+  "e3_spelling": "EuclideanSpace \u211d (Fin 3) is spelled out in both ContDiff and deriv clauses.",
+  "source_files": {
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/ActualRegularWhitneyBoundaryArcs.lean": "d8565aaa669a80e6c5a4b8eaa73a3f0b85b225ac291d13dad5bffb6f3520ac6b",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/Audit.lean": "765e3c053457a4715557c343be51153360c6427df9f222d5b155064993e8e24f"
+  },
+  "files": [
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/ActualRegularWhitneyBoundaryArcs.lean",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/Audit.lean",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/environment.json",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build.py",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/RESULT.md",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-002.json",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-002.log",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/Audit-001.json",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/Audit-001.log",
+    "research/git_deepseek/DS-098-actual-regular-whitney-arcs/READY_FOR_COMMIT.json"
+  ],
+  "environment": {
+    "source": "DS-095-actual-whitney-circle/environment.json",
+    "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/environment.json",
+    "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/environment.json",
+    "sha256": "5982f8a4b8f1a3c377c354a6bb56e28fd9b91c550ef976003e8ef9193395489a",
+    "lean": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "objects_bank": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects",
+    "prepended_objects_banks": [
+      {
+        "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects",
+        "role": "new DS098 module bank"
+      },
+      {
+        "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/objects",
+        "role": "already compiled Codex RegularSphereArcs producer bank"
+      }
+    ],
+    "note": "exact official Lean 4.35 DS095 environment with the new DS098 objects bank and then the Codex regular sphere objects bank prepended; every original reference bank retained"
+  },
+  "build": {
+    "receipt_path": "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-002.json",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs",
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/ActualRegularWhitneyBoundaryArcs.lean",
+      "-o",
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects/ActualRegularWhitneyBoundaryArcs.olean"
+    ],
+    "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs",
+    "exit_code": 0,
+    "finished_at": "2026-10-20T05:57:57.118899+00:00",
+    "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-002.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_sha256": {
+      "ActualRegularWhitneyBoundaryArcs.lean": "d8565aaa669a80e6c5a4b8eaa73a3f0b85b225ac291d13dad5bffb6f3520ac6b"
+    },
+    "source_sha256_after": "d8565aaa669a80e6c5a4b8eaa73a3f0b85b225ac291d13dad5bffb6f3520ac6b",
+    "source_stable": true,
+    "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects/ActualRegularWhitneyBoundaryArcs.olean",
+    "olean_sha256": "9565c9e855e2a9233da061e7f7eaeb4e9965f446a794df79bc422e67ffc9ad4d"
+  },
+  "audit": {
+    "receipt_path": "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/Audit-001.json",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs",
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/Audit.lean",
+      "-o",
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects/Audit.olean"
+    ],
+    "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs",
+    "exit_code": 0,
+    "finished_at": "2026-10-20T05:58:12.292909+00:00",
+    "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/Audit-001.log",
+    "log_sha256": "7754b6edea1e16d723e5bb443f51e27830ef5500ce4bcc7c10f9638e9472f7a5",
+    "source_sha256": {
+      "Audit.lean": "765e3c053457a4715557c343be51153360c6427df9f222d5b155064993e8e24f"
+    },
+    "source_sha256_after": "765e3c053457a4715557c343be51153360c6427df9f222d5b155064993e8e24f",
+    "source_stable": true,
+    "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-098-actual-regular-whitney-arcs/objects/Audit.olean",
+    "olean_sha256": "767dfe77f181d5222a18b75a2c4588bd13a99b0024a59742dfb0943162101ce0",
+    "owned_modules": [
+      "ActualRegularWhitneyBoundaryArcs"
+    ],
+    "owned_declarations": 1,
+    "owned_axiom_sets": {
+      "Poincare4D.ActualRegularWhitneyBoundaryArcs.exists_actual_regular_parallel_whitney_boundary_arcs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejected": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy",
+      "sorry/admit"
+    ],
+    "audit_ok": true,
+    "no_sorry": true
+  },
+  "dependency_pins": [
+    {
+      "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+      "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
+    },
+    {
+      "task_id": "CX-REGULAR-SPHERE-ARCS-TAKEOVER",
+      "candidate_sha": "9f7be77ff9b1a74ef46e7488a734234c5141f065"
+    }
+  ],
+  "superseded_local_artifacts": [
+    {
+      "path": "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-001.json",
+      "note": "preserved first-attempt compile receipt; superseded by -002, not part of handoff"
+    },
+    {
+      "path": "research/git_deepseek/DS-098-actual-regular-whitney-arcs/build/ActualRegularWhitneyBoundaryArcs-001.log",
+      "note": "preserved first-attempt compile log; superseded by -002, not part of handoff"
+    }
+  ],
+  "wip_preservation": "Only the declared NEW research/git_deepseek/DS-098-actual-regular-whitney-arcs/ directory was written.  No existing task, Codex source, Claude source, Git index, branch or commit was modified.  All pre-existing untracked WIP was left untouched.",
+  "next_step": "Consume interval restrictions of these actual regular source curves in the later surface-switching corner-rounding / smooth loop construction and Whitney disk production. Corner rounding, nullhomotopy, locally flat/framed disks, Whitney moves, actual orientation signs, cancellation, DET and Poincare remain open.",
+  "dependency_evidence": [
+    {
+      "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+      "commit": "092c064dfbefb211c0269b308c12633e1794730e",
+      "module": "ActualWhitneyBoundaryConsumer",
+      "theorem": "Poincare4D.WhitneyBoundaryArcs.exists_actual_parallel_whitney_boundary_arcs",
+      "role": "exact original theorem telescope, finite F\u03b3/F\u03b4 construction, hp1/hp2 and endpoint-crossing proof; its 197-line source was the read-only template"
+    },
+    {
+      "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+      "commit": "dc97edbe98c82878e4eb90918ad1611ce33effb6",
+      "module": "FiniteTransverseParallelSlices",
+      "theorem": "Poincare4D.NormalTubeParallelTransversality.exists_small_common_finite_transverse_parallel_slice",
+      "role": "actual internal producer of a, transversality and both finiteness conclusions"
+    },
+    {
+      "task_id": "CX-REGULAR-SPHERE-ARCS-TAKEOVER",
+      "commit": "9f7be77ff9b1a74ef46e7488a734234c5141f065",
+      "module": "RegularSphereArcs",
+      "theorem": "Poincare4D.RegularSphereArcsTakeover.exists_regular_smooth_sphere_arc_avoiding_finset",
+      "source_sha256": "bbad527336f7870848f20c9ca9c6494e7f30e725f8909fdadda28530bf7a7107",
+      "olean_sha256": "21523424e07ec9bb501f27fc0133cf634efc0d157514787c1b7cbc52c205d4d5",
+      "objects_bank": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/objects",
+      "role": "already compiled global C\u221e, injective, everywhere-regular finite-avoidance source arcs"
+    },
+    {
+      "task_id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "commit": "fabf5f041ec6699dc71cac6e14ebd89bffafa4df",
+      "role": "environment source only; DS098 is not a DS095 circle claim"
+    }
+  ]
+}
