@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:16:39.835392+00:00
+Updated: 2026-10-20T16:18:57.309288+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,6 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| DS-132-FINITE-RETAINED-FOOT-DISKS | deepseek | READY | Write separate bottom/top theorem and compile in first5toolcalls; no mixed type architecture. |
 | CX-SAME-TUBE-ENDPOINT-SPLICE | codex | IN_PROGRESS |  |
 | CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL | codex | IN_PROGRESS |  |
 
@@ -672,7 +673,7 @@ External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJEC
 External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
 External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
 External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
-External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: EXACT_CONSUMER_QUEUED — 
+External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: ROOT_GUIDED_RETRY_NO_MIXED_END_TYPE_SEPARATE_THEOREMS — 
 External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
 External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: ROOT_AUTHOR_ACTUAL_TWO_END_CALIBRATION_SPLICE — 
 External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: INTERNAL_CODEX_EXACT_WHOLE_NORMAL_BOX_CONSUMER — 
