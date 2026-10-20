@@ -1585522,6 +1585522,13 @@
       "kind": "native_foot_candidate_and_retained_consumer",
       "candidate_sha": "ed9c178c58f59a34f70df3ae0dc42f9d520a8714",
       "task": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE"
+    },
+    {
+      "at": "2026-10-20T13:47:37.873085+00:00",
+      "kind": "development_claimed",
+      "task": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE",
+      "claim_id": "development-pull-b559e3f8dcd24163932c7fa034679ee9",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586446,7 +1586453,7 @@
       "deepseek": 44
     }
   },
-  "updated_at": "2026-10-20T13:45:51.847675+00:00",
+  "updated_at": "2026-10-20T13:47:37.873128+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1609621,7 +1609628,7 @@
         }
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_ACTUAL_NATIVE_RETAINED_FOOT_PREIMAGE",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1609630,8 +1609637,44 @@
       "obligation_key": "actual-retained-tail-and-frontier-preimages-in-compensated-regular-foot",
       "theorem_statement": "Same R,n,p,hp and actualretainedfoot membership: internally producednativecorner D has exact preimage retainedS=sourceeta≥0 andliteralfrontierS=eta0.",
       "consumer": "Actual localregularfoot oldtailcarrier needed for relative(5,4)1handlepair globalattachment.",
-      "next_step": "Compile actualR/sourcecomponent proof, no assumedsaturation or desiredD as finalinput.",
-      "updated_at": "2026-10-20T13:45:51.847616+00:00"
+      "next_step": "Development pull claim development-pull-b559e3f8dcd24163932c7fa034679ee9",
+      "updated_at": "2026-10-20T13:47:37.873080+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-b559e3f8dcd24163932c7fa034679ee9",
+          "at": "2026-10-20T13:47:37.873082+00:00"
+        }
+      ]
+    },
+    "development-pull-b559e3f8dcd24163932c7fa034679ee9": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE"
+      ],
+      "obligation_key": "actual-retained-tail-and-frontier-preimages-in-compensated-regular-foot",
+      "allowed_paths": [
+        "research/git_deepseek/DS-125-actual-retained-foot-preimage/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "43aa7600d8024460b4d7942171d8ad8f",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-REGULAR-FOOT-HALFCORNER",
+          "candidate_sha": "ed9c178c58f59a34f70df3ae0dc42f9d520a8714"
+        },
+        {
+          "task_id": "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY",
+          "candidate_sha": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2"
+        }
+      ],
+      "claimed_at": "2026-10-20T13:47:37.873061+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
