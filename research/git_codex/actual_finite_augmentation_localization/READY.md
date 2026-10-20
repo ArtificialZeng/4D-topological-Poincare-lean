@@ -1,0 +1,3 @@
+# READY — actual finite augmentation localization
+
+CX-ACTUAL-FINITE-AUGMENTATION-LOCALIZATION. Three math sources official Lean4.35.0 primary001 PASS; ONE ALL23 std3/safety PASS. ANY SAME F: true finite other-whole-image closed isolation containing entire selected wholeimage; actual finite Aplus local membership equivalence; SAME-map/inverse target restrictions, original singlebranch/physical formulas preserved; actual bottom/top SAME F corner producers upgraded to TRUE finite Aplus. No changed G/refinement or new desired certificate. No full atlas/rounding/ambient SDR extension/exchange/cancellation/DET/product/original theorem claim. Root owns Git and semantic review. Exact handoff in host-files.txt.
