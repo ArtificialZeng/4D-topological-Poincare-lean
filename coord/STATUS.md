@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:29:43.427668+00:00
+Updated: 2026-10-20T17:29:48.095522+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,7 +39,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| CX-RETAINED-COLLAR-HALFSPACE | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -690,7 +689,7 @@ External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21
 External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
 External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
-External reservation CX-RETAINED-COLLAR-HALFSPACE: EXACT_DISJOINT_ACTUAL_CONSUMER_STARTED — 
+External reservation CX-RETAINED-COLLAR-HALFSPACE: AUTHOR_COMPILED_ALL32_STD3_ACTUAL_ORIGINAL_TWO_SIDED_HALFSPACE — 
 External reservation CX-TARGET-WINDOW-LATERAL-FRONTIER: AUTHOR_COMPILED_ALL25_STD3_ACTUAL_FRONTIER_NO_CELL_CERTIFICATE — 
 External reservation development-pull-a3e4a4aeff114be0879194b13acc1098: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/build/ActualEnlargedTailConnectivity-004.log
