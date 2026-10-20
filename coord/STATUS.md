@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:30:22.613664+00:00
+Updated: 2026-10-20T11:30:36.170204+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T10:55:44.070192+00:00 | Same original index2 surgery SC propagation compiled+bounded semantic PASS; actual tail endpoint2, finite component cover3 and filled hull17 compiled+committed. Controlled filled exhaustion next; no global SC/DET/product claim. |
-| claude | BUSY | 2026-10-20T10:55:44.070207+00:00 | Latest actual proof 1031068d: 52 owned supported disk-move isotopy/chart transport declarations; E2 torus route ee9e05634 is design only, full psi remains missing. |
+| codex | BUSY | 2026-10-20T11:30:35.332805+00:00 | Actual native instant push24 and original closed-tail component bridge7 compiled+committed; controlled filled original exhaustion1 and end cleanup15 compiled. Bounded assembled semantic review running; root next actual compact closed-component deletion. |
+| claude | BUSY | 2026-10-20T11:30:35.332812+00:00 | Native original session actually compiling torus core; replaced heavy simp hang by inverse-uniqueness proof. Opus5.5 highest, input empty/no permission prompt. Latest committed actual proof1031068d; torus WIP not yet counted. |
 | deepseek | AVAILABLE | 2026-10-20T11:25:19.578330+00:00 | DS115 actual3 author+host e1da complete; exact DS116 next consumer READY, no routine review wait. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -38,7 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE | codex | IN_PROGRESS | Assemble actual root InstantTailPush24, DS115 generic topology3, and actual original compact-end cleanup15; compile and milestone semantic review. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -575,9 +574,10 @@ External reservation CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH: AUTHOR_COMPILED_PENDIN
 External reservation DS-115-INSTANT-PUSH-COMPONENT-CLOSURE: READY_EXACT_INSTANT_PUSH_COMPONENT_CLOSURE — 
 External reservation development-pull-ffa0196640984385a72e322866eeaea7: HANDED_OFF — Author compiled e1da8067f40d37c625e021314bf5465fac2ff270
 External reservation CX-ACTUAL-COMPACT-END-CLEANUP: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
-External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: ACTUAL_ORIGINAL_CLOSED_TAIL_CONSUMER_ACTIVE — 
+External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation DS-116-INSTANT-PUSH-CLOPEN-LOCUS: READY_EXACT_CLOPEN_COMPONENT_LOCI — 
 External reservation development-pull-9f17d5ed957f4822952a4805ce027d7a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-116-instant-push-clopen-locus/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
