@@ -1,0 +1,37 @@
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.exists_neat_tube_whole_ambient_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius_map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.exists_charted_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.isClosedEmbedding_tubeDomainInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius_range_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion._simp_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NeatTubeAmbientChart.restrictRadius._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NeatTubeAmbientChart	18
+COUNT	18
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NeatTubeAmbientChart.exists_charted_neat_tube : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ}
+  {S : Set M} (N : Poincare4D.ActualOriginalNeatTube.NeatTube T f a S),
+  ∃ N',
+    N'.correction = N.correction ∧
+      N'.radius ≤ N.radius ∧
+        Set.range N'.map ⊆ Set.range N.map ∧
+          ∃ A,
+            (∀ (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain N'.radius), (↑z.1, ↑z.2) ∈ A.source) ∧
+              ∀ (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain N'.radius),
+                N'.map z = ↑A.toPartialEquiv (↑z.1, ↑z.2)
+'Poincare4D.NeatTubeAmbientChart.exists_neat_tube_whole_ambient_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NeatTubeAmbientChart.exists_charted_neat_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
