@@ -1,0 +1,23 @@
+import ActualBoundaryPsiWindowCols
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+
+variable {s : Bool}
+
+/-- CONTROL 1 (must fail): a column without the extra flow turn would have to run from the floor UP to the ceiling
+over the same page point; but the ceiling is strictly below the floor. -/
+theorem control_no_turn (p : Page s) : floorAt s p < ceilAt s p := by
+  have := ceilAt_lt_floorAt s p
+  linarith
+
+/-- CONTROL 2 (must fail): the floor is the top of the small tube only on the floor's tube shadow `[eL θF, eR θF]`,
+not on the whole tube width `[-ρ, ρ]`. -/
+theorem control_wide_shadow {x : ℝ} (h1 : -rho s ≤ x) (h2 : x ≤ rho s) :
+    floorH s x = Real.sqrt (rho s ^ 2 - x ^ 2) :=
+  floorH_tube s (by linarith [eL_ge s thF, eL_le s thF_mem]) (by linarith [eR_le s thF, eR_ge s thF_mem])
+
+end Poincare4D.ActualBoundaryPsi
