@@ -1,0 +1,7 @@
+# CX-BOUNDARY-COMPATIBLE-NEAT-FAMILY
+
+Exclusive new scope. No Git/index/Engine/frozen/Claude/DS/dependency edits or old rebuilds.
+Generic C:RetainedTubeFamilyB literalS={x|iota x∈retained{a<=g}}, Q:CollaredFiniteNeatTubeFamilyC, actualcontinuousiota/baseline, smoothf/openD. Internally perpiece call root SourceSafeRetainedHalfspaceChart actualproducer; all level/anchor/derivative signs from C.piece_feet/signs, no desiredhalfspace/chartinput. Construct NEWQ' with shrunkcollars, samecorrection, radius<=old andnewrange⊆oldrange; preserve OLDQprotectedregions/oldrangecontainment/disjoint, newWHOLErangesremaininside.
+BoundaryCompatibleFamily stores actual Q', actual Hx:RetainedHalfspaceChart(Q'.collarsx)giota, and same_chart Hx.chart=Q'.chartsx, so SOURCE/GLOBALformula and real halfspace statements belong to SAMEactualfamilychart. Output explicit perpiece oldrange inclusion plus original protectedregions unchanged. No assumption wholechart.target⊂W orpairwisecharttargets.
+Final SAME R ONEj/k BOTHends internally consumes existing actualoriginalcollaredfamily terminal once then genericproducer; EXACT prior finiteendpoint/deepanchor/deepCC/middlephysicalCCseparation inputs retained. ActualambientW andbottom/topbaseline unchanged, correctphysicalP/U. Newwholefeetfrontier from old ANY-NeatTube lemmas, no repeatedsaturation/IFT/halfspaceproof. Root owns individualRwrappers; thisscope truefinitefamilyassembly only.
+Official435+allownedstd3/safety/sourcebindingfreeze; no fullrelativehandle/exchange/pi0injectivity/Whitney/DET/product claim.
