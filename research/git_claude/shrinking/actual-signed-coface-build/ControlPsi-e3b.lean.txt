@@ -1,0 +1,30 @@
+import ActualBoundaryPsiTwistTorus
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open Poincare4D.CoreFramedTubeBridge
+open TorusCore (π Tor torSurf TorIso)
+
+variable (s : Bool) (kW : ℤ)
+
+/-- CONTROL 1 (must fail): the circle-chart twist claimed to be the identity on the twist band rows. -/
+theorem control_twTor_band (e : AddCircle (1 : ℝ) ≃ₜ Circle) (u : AddCircle (1 : ℝ)) {Y : ℝ} (h0 : 0 ≤ Y) (h1 : Y < 1)
+    (hb1 : Ylo s ≤ Y) (hb2 : Y ≤ Yhi s) : twTor s e (u, (Y : AddCircle (1 : ℝ))) = (u, (Y : AddCircle (1 : ℝ))) := by
+  rw [twTor_apply]
+  simp only
+  rw [ahat_coe s h0 h1, ahatR_band s hb1 hb2]
+
+/-- CONTROL 2 (must fail): the concentrated page twist claimed to fix every full-chart point. -/
+theorem control_twistBy_id (x : π '' Kfull) :
+    twistBy s (aTw s) (AfullHomeo s (hRegion s) x) = AfullHomeo s (hRegion s) x := by
+  rw [twistBy_chart]
+
+/-- CONTROL 3 (must fail): the twist on the floor torus claimed to be the identity. -/
+theorem control_twW_id : twW s kW = Homeomorph.refl Tor := by
+  refine Homeomorph.ext fun x => ?_
+  rw [twW_apply]
+
+end Poincare4D.ActualBoundaryPsi
