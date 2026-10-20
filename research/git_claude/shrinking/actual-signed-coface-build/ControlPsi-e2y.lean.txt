@@ -1,0 +1,25 @@
+import ActualBoundaryPsiTwistIso
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Poincare4D.CoreFramedTubeBridge
+open GeneratorCompressionDisk GeneratorAnnulusCut
+open Poincare4D.BoundaryPeriodicLocal
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the profile isotopy claimed to start at the identity instead of `τ`. -/
+theorem control_twIso_zero (p : Page s) : (twIso s).H 0 p = p := by
+  rw [twIso_zero]
+
+/-- CONTROL 2 (must fail): the concentrated twist claimed to be trivial on the inner port circle. -/
+theorem control_aTw : aTw s (-gap) = 0 := by
+  unfold aTw; rw [aW_of_le s (by linarith [rho_lt_sig1 s, rho_pos s, gap_pos])]
+
+/-- CONTROL 3 (must fail): an annulus twist claimed to act trivially on every annulus point. -/
+theorem control_annTw (f : ℝ → ℝ) (a : Annulus) : twistBy s f (annulusPage s a) = annulusPage s a := by
+  rw [twistBy_annulus]
+
+end Poincare4D.ActualBoundaryPsi
