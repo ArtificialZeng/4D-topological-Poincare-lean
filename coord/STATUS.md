@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T15:09:43.501372+00:00
+Updated: 2026-10-20T15:11:03.909959+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,6 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES | codex | IN_PROGRESS |  |
 | CX-REGULAR-LEVEL-ARC-STRAIGHTENING | codex | IN_PROGRESS |  |
+| DS-129-FINITE-NEGATIVE-EXCURSIONS | deepseek | READY | Host handoff blocked; WIP preserved: 'prompt_path' |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
