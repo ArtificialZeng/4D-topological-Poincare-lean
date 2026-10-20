@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T15:16:54.868728+00:00
+Updated: 2026-10-20T15:20:12.856267+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,6 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES | codex | IN_PROGRESS |  |
 | CX-REGULAR-LEVEL-ARC-STRAIGHTENING | codex | IN_PROGRESS |  |
+| DS-129-FINITE-NEGATIVE-EXCURSIONS | deepseek | READY | Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json' |
 | CX-REGULAR-ARC-SUBTUBE | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -657,7 +658,7 @@ External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: AUTHOR_COMPILED_STD3_PE
 External reservation development-pull-7fe256c44005435c921599c3fa290e43: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES: INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED — 
 External reservation CX-REGULAR-LEVEL-ARC-STRAIGHTENING: INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED — 
-External reservation DS-129-FINITE-NEGATIVE-EXCURSIONS: READY_EXACT_OUTSIDE_TAIL_NEGATIVE_EXCURSIONS — 
+External reservation DS-129-FINITE-NEGATIVE-EXCURSIONS: READY_GUIDED_EXISTING_PARITY_AND_EXACT_SORTED_GAP_COVER — 
 External reservation development-pull-78d7a638a2f345d1b0d6e29cc7340e02: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
 External reservation development-pull-90745e68bbfd41f0bb74a2ce172979e5: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json'
 External reservation CX-REGULAR-ARC-SUBTUBE: ROOT_ACTUAL_SAME_TUBE_SUBARC_PROOF — 
