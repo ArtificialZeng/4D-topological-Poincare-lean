@@ -1,0 +1,56 @@
+AUDIT	Poincare4D.ActualOriginalRegularEndArcs.original_top_sigmaCompact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalRegularEndArcs.exists_original_model_regular_arc._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalRegularEndArcs.original_bottom_sigmaCompact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalRegularEndArcs.exists_original_model_regular_arc	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalRegularEndArcs.exists_original_controlled_regular_end_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualOriginalRegularEndArcs	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualOriginalRegularEndArcs.exists_original_controlled_regular_end_arcs : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            (∀ (p q : P),
+                p ≠ q →
+                  (Poincare4D.ProperCobordism.bottom ↑U) p ∈
+                      Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                    (Poincare4D.ProperCobordism.bottom ↑U) q ∈
+                        connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                          ((Poincare4D.ProperCobordism.bottom ↑U) p) →
+                      ∃ γ,
+                        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ ∧
+                          γ 0 = p ∧
+                            γ 1 = q ∧
+                              (∀ t ∈ Set.Icc 0 1,
+                                  (Poincare4D.ProperCobordism.bottom ↑U) (γ t) ∈
+                                    interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))) ∧
+                                Set.InjOn γ (Set.Icc 0 1) ∧ ∀ t ∈ Set.Icc 0 1, (mfderiv% γ t) 1 ≠ 0) ∧
+              ∀ (p q : ↥U),
+                p ≠ q →
+                  (Poincare4D.ProperCobordism.top ↑U) p ∈
+                      Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                    (Poincare4D.ProperCobordism.top ↑U) q ∈
+                        connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                          ((Poincare4D.ProperCobordism.top ↑U) p) →
+                      ∃ γ,
+                        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ ∧
+                          γ 0 = p ∧
+                            γ 1 = q ∧
+                              (∀ t ∈ Set.Icc 0 1,
+                                  (Poincare4D.ProperCobordism.top ↑U) (γ t) ∈
+                                    interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))) ∧
+                                Set.InjOn γ (Set.Icc 0 1) ∧ ∀ t ∈ Set.Icc 0 1, (mfderiv% γ t) 1 ≠ 0
+'Poincare4D.ActualOriginalRegularEndArcs.exists_original_controlled_regular_end_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalRegularEndArcs.original_bottom_sigmaCompact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalRegularEndArcs.original_top_sigmaCompact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
