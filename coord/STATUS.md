@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T00:32:38.695177+00:00
+Updated: 2026-10-20T00:38:36.625232+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -20,7 +20,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
 | CX-NATIVE-RELATIVE-CRITICAL-SWAP | codex | IN_PROGRESS |  |
 | CX-THICK-HIGH-HANDLE-PI1 | codex | IN_PROGRESS |  |
-| DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES | deepseek | CLAIMED | Development pull claim development-pull-d8cf5e639cf244e584bc1b2ab916e05b |
 | CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE | codex | IN_PROGRESS |  |
 | DS-091-NORMAL-PROJECTION-COMPLEMENT | deepseek | READY | ONLY claim after prior DS090 lease releases; no overlapping processes |
 | CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY | codex | IN_PROGRESS |  |
@@ -427,7 +426,7 @@ External reservation CX-HIGH-INDEX-CELL-PI1-PEER: L2_SCOPED_INDEPENDENTLY_REVIEW
 External reservation CX-THICK-HIGH-HANDLE-PI1: ACTUAL_AGENT_ACK_NEW_PROOF_DEVELOPMENT — 
 External reservation DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES: READY_NEW_REAL_BOUNDARY_VALUE_CONSUMER — 
 External reservation CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE: ROOT_ACTUAL_PRECONDITION_DISCHARGE — 
-External reservation development-pull-d8cf5e639cf244e584bc1b2ab916e05b: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-d8cf5e639cf244e584bc1b2ab916e05b: HANDED_OFF — Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878
 External reservation DS-091-NORMAL-PROJECTION-COMPLEMENT: PREQUEUED_EXACT_TUBE_SARD_LINEAR_CONSUMER — 
 External reservation CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY: ACTUAL_AGENT_ACK_GEOMETRIC_PRODUCER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.

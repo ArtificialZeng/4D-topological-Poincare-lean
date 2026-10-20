@@ -1582685,6 +1582685,19 @@
       "kind": "dispatch_actual_normal_tube_sard_with_disjoint_linear_supplier",
       "task": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
       "overlapping_worker_launched": false
+    },
+    {
+      "at": "2026-10-20T00:38:35.506169+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-d8cf5e639cf244e584bc1b2ab916e05b",
+      "reason": "Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878"
+    },
+    {
+      "at": "2026-10-20T00:38:35.506177+00:00",
+      "kind": "author_compiled",
+      "task": "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES",
+      "candidate_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+      "record_sha256": "625411420134ed998ae3e5cd163a54c9dbcb6bd6f23ef8652b50cd044c72403b"
     }
   ],
   "milestones": [
@@ -1583609,7 +1583622,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-20T00:32:37.832557+00:00",
+  "updated_at": "2026-10-20T00:38:35.506209+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1594937,7 +1594950,7 @@
     "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES": {
       "id": "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_NEW_REAL_BOUNDARY_VALUE_CONSUMER",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1594955,8 +1594968,8 @@
       "theorem_statement": "Actual finite native critical values simultaneously distinct and avoid prescribed finite B; true compact original-band interior support/full native Morse data/old physical functions and critical indices retained.",
       "obligation_key": "DS090-real-finite-critical-perturbation-prescribed-forbidden-values",
       "consumer": "root actual native/boundary value avoidance and global LF assembly",
-      "updated_at": "2026-10-20T00:26:55.317659+00:00",
-      "next_step": "Development pull claim development-pull-d8cf5e639cf244e584bc1b2ab916e05b",
+      "updated_at": "2026-10-20T00:38:35.506173+00:00",
+      "next_step": "root actualboundarybadvalue/globalLFconsumer",
       "development_dependency_pins": [
         {
           "task_id": "CX-ACTUAL-FINITE-CRITICAL-VALUE-SEPARATION",
@@ -1594969,8 +1594982,112 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-d8cf5e639cf244e584bc1b2ab916e05b",
           "at": "2026-10-20T00:26:55.317660+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878",
+          "at": "2026-10-20T00:38:35.506166+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T00:38:35.506175+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES": {
+          "0492f2b7bac4db9fb7880ec38f5c851332a15878": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES",
+            "candidate_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+            "base_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+            "sources": {
+              "research/git_deepseek/DS-090-finite-critical-forbidden-values/ActualFiniteForbiddenCriticalValues.lean": "e3b7a2080d73e04871679f2a5e734f329465f18541f19424f8ae6fe760aed3aa",
+              "research/git_deepseek/DS-090-finite-critical-forbidden-values/Audit.lean": "5d267d904c5ad38467f23d1d60b62742e26eff5eec3df9579f54dbad83c11206"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/ActualFiniteForbiddenCriticalValues.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/objects/ActualFiniteForbiddenCriticalValues.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T00:37:26.475542+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/logs/ActualFiniteForbiddenCriticalValues.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "source_sha256": {
+                "ActualFiniteForbiddenCriticalValues.lean": "e3b7a2080d73e04871679f2a5e734f329465f18541f19424f8ae6fe760aed3aa"
+              },
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/objects/ActualFiniteForbiddenCriticalValues.olean",
+              "olean_sha256": "bb1ce6ba4da690d0b27caa82669ade7a9ce81c110230fb6a87497e8c5a31d799"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-FINITE-CRITICAL-VALUE-SEPARATION",
+                "candidate_sha": "61aff2971385b8790bc5bf87e4c159b4ada66e87"
+              }
+            ],
+            "record_sha256": "625411420134ed998ae3e5cd163a54c9dbcb6bd6f23ef8652b50cd044c72403b",
+            "recorded_at": "2026-10-20T00:38:35.506133+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES": "0492f2b7bac4db9fb7880ec38f5c851332a15878"
+      },
+      "candidate_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+      "base_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+      "host_commit": {
+        "candidate_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+        "base_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+        "sources": {
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/ActualFiniteForbiddenCriticalValues.lean": "e3b7a2080d73e04871679f2a5e734f329465f18541f19424f8ae6fe760aed3aa",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/Audit.lean": "5d267d904c5ad38467f23d1d60b62742e26eff5eec3df9579f54dbad83c11206"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/ActualFiniteForbiddenCriticalValues.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/objects/ActualFiniteForbiddenCriticalValues.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T00:37:26.475542+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/logs/ActualFiniteForbiddenCriticalValues.txt",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_sha256": {
+            "ActualFiniteForbiddenCriticalValues.lean": "e3b7a2080d73e04871679f2a5e734f329465f18541f19424f8ae6fe760aed3aa"
+          },
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-090-finite-critical-forbidden-values/objects/ActualFiniteForbiddenCriticalValues.olean",
+          "olean_sha256": "bb1ce6ba4da690d0b27caa82669ade7a9ce81c110230fb6a87497e8c5a31d799"
+        },
+        "next_step": "root actualboundarybadvalue/globalLFconsumer",
+        "manifest_sha256": "4e734e82588456eace5ba70becf02bd3d4cabd8cb5d7e5278cc0c73d0b0da797",
+        "committed_files": [
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/ActualFiniteForbiddenCriticalValues.lean",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/Audit.lean",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/REPORT.md",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/build.py",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/build/ActualFiniteForbiddenCriticalValues.json",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/build/Audit.json",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/build/SUMMARY.json",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/environment.json",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/logs/ActualFiniteForbiddenCriticalValues.txt",
+          "research/git_deepseek/DS-090-finite-critical-forbidden-values/logs/Audit.txt"
+        ]
+      }
     },
     "CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE": {
       "id": "CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE",
@@ -1594995,7 +1595112,7 @@
       "original_theorem_complete": false
     },
     "development-pull-d8cf5e639cf244e584bc1b2ab916e05b": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES"
@@ -1595016,7 +1595133,8 @@
         }
       ],
       "claimed_at": "2026-10-20T00:26:55.317649+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878",
+      "released_at": "2026-10-20T00:38:35.506159+00:00"
     },
     "DS-091-NORMAL-PROJECTION-COMPLEMENT": {
       "id": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
@@ -1595207,6 +1595325,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "a0d344662f0c052d0ff3e7115d59fba3d88bfb61d8644aaccc5250e1ca121ba1",
       "updated_at": "2026-10-20T00:14:04.743168+00:00"
+    },
+    "DS090-real-finite-critical-perturbation-prescribed-forbidden-values": {
+      "task_id": "DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES",
+      "candidate_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "625411420134ed998ae3e5cd163a54c9dbcb6bd6f23ef8652b50cd044c72403b",
+      "updated_at": "2026-10-20T00:38:35.506155+00:00"
     }
   },
   "dispatch_context_policy": {
