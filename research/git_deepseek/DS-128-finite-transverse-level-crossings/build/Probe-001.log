@@ -1,0 +1,24 @@
+ContDiff.differentiable_one.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} (h : ContDiff 𝕜 1 f) :
+  Differentiable 𝕜 f
+HasDerivAt.eventually_ne.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} {c : F} (h : HasDerivAt f f' x) (hf' : f' ≠ 0) :
+  ∀ᶠ (z : 𝕜) in 𝓝[≠] x, f z ≠ c
+CompactIccSpace.isCompact_Icc.{u_1} {α : Type u_1} {inst✝ : TopologicalSpace α} {inst✝¹ : Preorder α}
+  [self : CompactIccSpace α] {a b : α} : IsCompact (Icc a b)
+IsCompact.finite.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (hs' : IsDiscrete s) : s.Finite
+IsCompact.of_isClosed_subset.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t)
+  (h : t ⊆ s) : IsCompact t
+isDiscrete_iff_nhdsNE.{u_2} {Y : Type u_2} [TopologicalSpace Y] {S : Set Y} : IsDiscrete S ↔ ∀ x ∈ S, 𝓝[≠] x ⊓ 𝓟 S = ⊥
+Filter.inf_principal_eq_bot.{u} {α : Type u} {f : Filter α} {s : Set α} : f ⊓ 𝓟 s = ⊥ ↔ sᶜ ∈ f
+Finset.orderEmbOfFin.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : s.card = k) : Fin k ↪o α
+Finset.range_orderEmbOfFin.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : s.card = k) :
+  range ⇑(s.orderEmbOfFin h) = ↑s
+Set.Finite.coe_toFinset.{u} {α : Type u} {s : Set α} (hs : s.Finite) : ↑hs.toFinset = s
+isClosed_Icc.{u} {α : Type u} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α] {a b : α} :
+  IsClosed (Icc a b)
+isClosed_singleton.{u_1} {X : Type u_1} [TopologicalSpace X] [T1Space X] {x : X} : IsClosed {x}
+IsClosed.preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) {t : Set Y} (h : IsClosed t) : IsClosed (f ⁻¹' t)
+DifferentiableAt.hasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} (h : DifferentiableAt 𝕜 f x) : HasDerivAt f (deriv f x) x

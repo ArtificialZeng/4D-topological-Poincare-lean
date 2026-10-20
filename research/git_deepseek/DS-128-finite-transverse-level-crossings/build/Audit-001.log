@@ -1,0 +1,27 @@
+AUDIT	exists_strictMono_ordered_crossings	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	finite_transverse_level_crossings	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	levelCrossingSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	exists_strictMono_ordered_crossings_interior	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FiniteTransverseLevelCrossings	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+finite_transverse_level_crossings : ∀ (phi : ℝ → ℝ),
+  ContDiff ℝ 1 phi →
+    ∀ (a : ℝ), (∀ t ∈ Set.Icc 0 1, phi t = a → deriv phi t ≠ 0) → {t | t ∈ Set.Icc 0 1 ∧ phi t = a}.Finite
+'finite_transverse_level_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_strictMono_ordered_crossings : ∀ (phi : ℝ → ℝ),
+  ContDiff ℝ 1 phi →
+    ∀ (a : ℝ),
+      (∀ t ∈ Set.Icc 0 1, phi t = a → deriv phi t ≠ 0) →
+        ∃ N tau, StrictMono tau ∧ Set.range tau = {t | t ∈ Set.Icc 0 1 ∧ phi t = a}
+'exists_strictMono_ordered_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_strictMono_ordered_crossings_interior : ∀ (phi : ℝ → ℝ),
+  ContDiff ℝ 1 phi →
+    ∀ (a : ℝ),
+      (∀ t ∈ Set.Icc 0 1, phi t = a → deriv phi t ≠ 0) →
+        phi 0 ≠ a →
+          phi 1 ≠ a →
+            ∃ N tau,
+              StrictMono tau ∧ Set.range tau = {t | t ∈ Set.Icc 0 1 ∧ phi t = a} ∧ ∀ (i : Fin N), tau i ∈ Set.Ioo 0 1
+'exists_strictMono_ordered_crossings_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+levelCrossingSet : (ℝ → ℝ) → ℝ → Set ℝ
