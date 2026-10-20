@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T21:09:11.773714+00:00
+Updated: 2026-10-20T21:09:18.115609+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,12 +40,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
-| DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER | deepseek | CLAIMED | Development pull claim development-pull-029dacbb434f41b4927c26870565efcf |
 | CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -770,7 +769,17 @@ External reservation CX-ACTUAL-ACTIVE-SLOT-COORDINATES: AUTHOR_COMPILED_STD3_SCO
 External reservation CX-ACTUAL-FOOT-CORNER-PULLBACK: AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY — 
 External reservation CX-ORIGINAL-FINITE-PI0-AUGMENTATION: AUTHOR_COMPILED_STD3_SCOPED_ACCEPTANCE_PENDING — 
 External reservation DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER: ROOT_EXACT_MATH_ROUTE_AND_CORRECT_COMPACTLY_COHERENT_API — 
-External reservation development-pull-029dacbb434f41b4927c26870565efcf: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-029dacbb434f41b4927c26870565efcf: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/Audit-001.log
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-001.log
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-002.log
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-003.log
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-004.log
+research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-005.log
+hint: Use -f if you really want to add them.
+hint: Turn this message off by running
+hint: "git config advice.addIgnoredFile false"
+
 External reservation CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY: None — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
