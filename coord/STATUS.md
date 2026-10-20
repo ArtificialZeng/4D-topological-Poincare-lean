@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T09:00:01.715477+00:00
+Updated: 2026-10-20T09:02:13.414813+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
 | claude | BUSY | 2026-10-20T08:56:45.100704+00:00 | Current native original session running E2 explicit D-face isotopy; actual Lean4ed265cee/handoff3881b19cc; emptyinput/no projectpermissionprompt; preserved author. |
-| deepseek | AVAILABLE | 2026-10-20T08:53:16.223348+00:00 | DS106 terminal draft checkpoint and isolated Codex takeover; new exact DS107 sphere tangent kernel helper READY; no auth/quota failure. |
+| deepseek | AVAILABLE | 2026-10-20T09:02:12.545822+00:00 | DS107 actual math+allowned5/std3 completed before boundedstop; root metadataonly recovered guardedhost; next actual edge tangency producer. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -526,7 +526,7 @@ External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE: AUTHOR_COMPILED —
 External reservation CX-ACTUAL-CORNER-THICKENING-CHART: AUTHOR_COMPILED — 
 External reservation DS-106-WHOLE-OPEN-CORNER-EMBEDDING: TRANSFERRED_TO_CODEX — 
 External reservation development-pull-58fef48339fa4922a501e69a18af2638: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/READY_FOR_COMMIT.json'
-External reservation DS-107-CORNER-SPHERE-TANGENCY: READY_EXACT_TANGENT_KERNEL_PRODUCER — 
+External reservation DS-107-CORNER-SPHERE-TANGENCY: AUTHOR_COMPILED — 
 External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-107-corner-sphere-tangency/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
