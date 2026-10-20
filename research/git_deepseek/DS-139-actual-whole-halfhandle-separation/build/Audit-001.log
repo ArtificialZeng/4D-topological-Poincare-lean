@@ -1,0 +1,66 @@
+AUDIT	Poincare4D.ActualWholeHalfhandleSeparation.finite_whole_halfhandle_separation.match_1	false	true	#[]
+AUDIT	Poincare4D.ActualWholeHalfhandleSeparation.finite_whole_halfhandle_separation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleSeparation.bottom_images_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleSeparation.bottom_top_images_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleSeparation.top_images_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualWholeHalfhandleSeparation	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualWholeHalfhandleSeparation.finite_whole_halfhandle_separation : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {Ib Jt : Type} [Fintype Ib] [Fintype Jt] {Db : Ib → Set P} {pb qb : Ib → P}
+  (Tb : (i : Ib) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Db i) (pb i) (qb i)) (ab : Ib → ℝ)
+  (Cb :
+    (i : Ib) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tb i) R.bottom_function (ab i)
+        {x |
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | ab i ≤ R.function y}})
+  (Hb :
+    (i : Ib) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Cb i) R.function
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U)),
+  (∀ (i : Ib), deriv (fun t => R.bottom_function ((Tb i).center t)) 0 < 0) →
+    (∀ (i : Ib), 0 < deriv (fun t => R.bottom_function ((Tb i).center t)) 1) →
+      (Pairwise fun i j => Disjoint (Set.range (Cb i).neat.map) (Set.range (Cb j).neat.map)) →
+        ∀ {Dt : Jt → Set ↥U} {pt qt : Jt → ↥U}
+          (Tt : (j : Jt) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Dt j) (pt j) (qt j)) (atop : Jt → ℝ)
+          (Ct :
+            (j : Jt) →
+              Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tt j) R.top_function (atop j)
+                {x |
+                  (Poincare4D.ProperCobordism.top ↑U) x ∈
+                    Poincare4D.RetainedClosedComponents.retained {y | atop j ≤ R.function y}})
+          (Ht :
+            (j : Jt) →
+              Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Ct j) R.function
+                ⇑(Poincare4D.ProperCobordism.top ↑U)),
+          (∀ (j : Jt), deriv (fun t => R.top_function ((Tt j).center t)) 0 < 0) →
+            (∀ (j : Jt), 0 < deriv (fun t => R.top_function ((Tt j).center t)) 1) →
+              (Pairwise fun i j => Disjoint (Set.range (Ct i).neat.map) (Set.range (Ct j).neat.map)) →
+                ∃ Fb Ft,
+                  (∀ (i : Ib) (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain (Fb i).base.radius),
+                      (Fb i).map (z, 0) =
+                        (Poincare4D.ProperCobordism.bottom ↑U)
+                          ((Cb i).neat.map (Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion ⋯ z))) ∧
+                    (∀ (j : Jt) (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain (Ft j).base.radius),
+                        (Ft j).map (z, 0) =
+                          (Poincare4D.ProperCobordism.top ↑U)
+                            ((Ct j).neat.map (Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion ⋯ z))) ∧
+                      (∀ (i : Ib)
+                          (q : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain (Fb i).base.radius),
+                          ↑(↑((Fb i).map q)).2 = (Fb i).parameters.width * ↑q.2) ∧
+                        (∀ (j : Jt)
+                            (q : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain (Ft j).base.radius),
+                            ↑(↑((Ft j).map q)).2 = 1 - (Ft j).parameters.width * ↑q.2) ∧
+                          (∀ (i : Ib), 0 < (Fb i).parameters.width) ∧
+                            (∀ (j : Jt), 0 < (Ft j).parameters.width) ∧
+                              Set.univ.PairwiseDisjoint fun s =>
+                                match s with
+                                | Sum.inl i => Set.range (Fb i).map
+                                | Sum.inr j => Set.range (Ft j).map
+'Poincare4D.ActualWholeHalfhandleSeparation.finite_whole_halfhandle_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
