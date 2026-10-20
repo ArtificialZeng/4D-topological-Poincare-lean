@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:53:21.067277+00:00
+Updated: 2026-10-20T08:56:45.957299+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
-| claude | BUSY | 2026-10-20T07:21:17.146058+00:00 | Existing native E2 author has advancing actual PolarData/window source reads and222.1k thinkingtokens, empty input, no project permission prompt. Hand/numerical340c7 remains separate from last Lean9060e28. |
+| claude | BUSY | 2026-10-20T08:56:45.100704+00:00 | Current native original session running E2 explicit D-face isotopy; actual Lean4ed265cee/handoff3881b19cc; emptyinput/no projectpermissionprompt; preserved author. |
 | deepseek | AVAILABLE | 2026-10-20T08:53:16.223348+00:00 | DS106 terminal draft checkpoint and isolated Codex takeover; new exact DS107 sphere tangent kernel helper READY; no auth/quota failure. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -21,11 +21,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension. |
-| CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS |  |
-| CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS |  |
-| CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS |  |
+| CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Root performs guarded host commit and independent semantic review of this exact SAME-patch continuous normal-quotient-frame candidate. The original theorem remains incomplete. Any prescribed Whitney boundary-framing extension is a separate unresolved statement; this candidate supplies no such extension. |
+| CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
+| CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS | Use actual outgoing full tube in two-tube transverse local geometry; separately prove precise frame-normal-derivative coherence if required. |
+| CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 | DS-107-CORNER-SPHERE-TANGENCY | deepseek | CLAIMED | Development pull claim development-pull-6fb29d81c73b485a8334a2c81c346671 |
+| CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
+| CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -517,15 +519,17 @@ External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: AUTHOR_COMPILED —
 External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
 External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: AUTHOR_COMPILED — 
 External reservation DS-105-MIXED-CORNER-FRAME: AUTHOR_COMPILED — 
-External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: ACTUAL_AUTHOR_ACK_EXACT_LOCAL_FRAME — 
+External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: AUTHOR_COMPILED — 
 External reservation development-pull-c5b59e40c66a457d9b8989bbb96708a7: HANDED_OFF — Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c
-External reservation CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
-External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
-External reservation CX-ACTUAL-CORNER-THICKENING-CHART: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
+External reservation CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CORNER-THICKENING-CHART: AUTHOR_COMPILED — 
 External reservation DS-106-WHOLE-OPEN-CORNER-EMBEDDING: TRANSFERRED_TO_CODEX — 
 External reservation development-pull-58fef48339fa4922a501e69a18af2638: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/READY_FOR_COMMIT.json'
 External reservation DS-107-CORNER-SPHERE-TANGENCY: READY_EXACT_TANGENT_KERNEL_PRODUCER — 
 External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
