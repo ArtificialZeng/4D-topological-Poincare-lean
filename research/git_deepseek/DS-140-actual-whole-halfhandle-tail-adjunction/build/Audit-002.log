@@ -1,0 +1,271 @@
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusT	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.exists_finite_enlarged_closed_tail.match_1	false	true	#[]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_top_preimage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_preimage_range_map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.exists_finite_enlarged_closed_tail	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_preimage_range_map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_preimage_range_map_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold_closed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_range_subset_Aplus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_single_isClosed_and_traces	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_closed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusB.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_preimage_range_map.match_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusT.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_range_subset_Aplus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold_subset_Aplus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_bottom_preimage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusB	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_preimage_range_map_top.match_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.top_single_isClosed_and_traces	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_preimage_range_map_top	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualWholeHalfhandleTailAdjunction	28
+COUNT	28
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_bottom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {D : Set P}
+  {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function a
+      {x |
+        (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (F : Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R C H)
+  (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+  0 < ↑q_1.2 → F.map q_1 ∉ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_top : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {D : Set ↥U}
+  {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function a
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (G : Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R C H)
+  (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain G.base.radius),
+  0 < ↑q_1.2 → G.map q_1 ∉ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_single_isClosed_and_traces : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {D : Set P}
+  {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function a
+      {x |
+        (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (m : ℕ) (F : Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R C H),
+  IsClosed (Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusB R m F) ∧
+    ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusB R m F =
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+          Set.range F.base.map ∧
+      ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusB R m F =
+        ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.top_single_isClosed_and_traces : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {D : Set ↥U}
+  {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function a
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (m : ℕ) (G : Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R C H),
+  IsClosed (Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusT R m G) ∧
+    ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusT R m G =
+        ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+          Set.range G.base.map ∧
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.AplusT R m G =
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_closed : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {Ib Jt : Type} [Fintype Ib] [Fintype Jt] {Db : Ib → Set P} {pb qb : Ib → P} {Dt : Jt → Set ↥U} {pt qt : Jt → ↥U}
+  {ab : Ib → ℝ} {atop : Jt → ℝ} {Tb : (i : Ib) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Db i) (pb i) (qb i)}
+  {Tt : (j : Jt) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Dt j) (pt j) (qt j)}
+  {Cb :
+    (i : Ib) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tb i) R.bottom_function (ab i)
+        {x |
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | ab i ≤ R.function y}}}
+  {Ct :
+    (j : Jt) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tt j) R.top_function (atop j)
+        {x |
+          (Poincare4D.ProperCobordism.top ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | atop j ≤ R.function y}}}
+  {Hb :
+    (i : Ib) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Cb i) R.function
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  {Ht :
+    (j : Jt) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Ct j) R.function
+        ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (m : ℕ) (Fb : (i : Ib) → Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R (Cb i) (Hb i))
+  (Ft : (j : Jt) → Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R (Ct j) (Ht j)),
+  IsClosed (Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft)
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_bottom_preimage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {Ib Jt : Type} {Db : Ib → Set P} {pb qb : Ib → P} {Dt : Jt → Set ↥U} {pt qt : Jt → ↥U} {ab : Ib → ℝ} {atop : Jt → ℝ}
+  {Tb : (i : Ib) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Db i) (pb i) (qb i)}
+  {Tt : (j : Jt) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Dt j) (pt j) (qt j)}
+  {Cb :
+    (i : Ib) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tb i) R.bottom_function (ab i)
+        {x |
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | ab i ≤ R.function y}}}
+  {Ct :
+    (j : Jt) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tt j) R.top_function (atop j)
+        {x |
+          (Poincare4D.ProperCobordism.top ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | atop j ≤ R.function y}}}
+  {Hb :
+    (i : Ib) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Cb i) R.function
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  {Ht :
+    (j : Jt) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Ct j) R.function
+        ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (m : ℕ) (Fb : (i : Ib) → Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R (Cb i) (Hb i))
+  (Ft : (j : Jt) → Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R (Ct j) (Ht j)),
+  ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft =
+    ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+      ⋃ i, Set.range (Fb i).base.map
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_top_preimage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {Ib Jt : Type} {Db : Ib → Set P} {pb qb : Ib → P} {Dt : Jt → Set ↥U} {pt qt : Jt → ↥U} {ab : Ib → ℝ} {atop : Jt → ℝ}
+  {Tb : (i : Ib) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Db i) (pb i) (qb i)}
+  {Tt : (j : Jt) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Dt j) (pt j) (qt j)}
+  {Cb :
+    (i : Ib) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tb i) R.bottom_function (ab i)
+        {x |
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | ab i ≤ R.function y}}}
+  {Ct :
+    (j : Jt) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tt j) R.top_function (atop j)
+        {x |
+          (Poincare4D.ProperCobordism.top ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | atop j ≤ R.function y}}}
+  {Hb :
+    (i : Ib) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Cb i) R.function
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  {Ht :
+    (j : Jt) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Ct j) R.function
+        ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (m : ℕ) (Fb : (i : Ib) → Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R (Cb i) (Hb i))
+  (Ft : (j : Jt) → Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R (Ct j) (Ht j)),
+  ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft =
+    ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+      ⋃ j, Set.range (Ft j).base.map
+@Poincare4D.ActualWholeHalfhandleTailAdjunction.exists_finite_enlarged_closed_tail : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {Ib Jt : Type} [Fintype Ib] [Fintype Jt] {Db : Ib → Set P} {pb qb : Ib → P}
+  (Tb : (i : Ib) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Db i) (pb i) (qb i)) (ab : Ib → ℝ)
+  (Cb :
+    (i : Ib) →
+      Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tb i) R.bottom_function (ab i)
+        {x |
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈
+            Poincare4D.RetainedClosedComponents.retained {y | ab i ≤ R.function y}})
+  (Hb :
+    (i : Ib) →
+      Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Cb i) R.function
+        ⇑(Poincare4D.ProperCobordism.bottom ↑U)),
+  (∀ (i : Ib), deriv (fun t => R.bottom_function ((Tb i).center t)) 0 < 0) →
+    (∀ (i : Ib), 0 < deriv (fun t => R.bottom_function ((Tb i).center t)) 1) →
+      (Pairwise fun i j => Disjoint (Set.range (Cb i).neat.map) (Set.range (Cb j).neat.map)) →
+        ∀ {Dt : Jt → Set ↥U} {pt qt : Jt → ↥U}
+          (Tt : (j : Jt) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube (Dt j) (pt j) (qt j)) (atop : Jt → ℝ)
+          (Ct :
+            (j : Jt) →
+              Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube (Tt j) R.top_function (atop j)
+                {x |
+                  (Poincare4D.ProperCobordism.top ↑U) x ∈
+                    Poincare4D.RetainedClosedComponents.retained {y | atop j ≤ R.function y}})
+          (Ht :
+            (j : Jt) →
+              Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart (Ct j) R.function
+                ⇑(Poincare4D.ProperCobordism.top ↑U)),
+          (∀ (j : Jt), deriv (fun t => R.top_function ((Tt j).center t)) 0 < 0) →
+            (∀ (j : Jt), 0 < deriv (fun t => R.top_function ((Tt j).center t)) 1) →
+              (Pairwise fun i j => Disjoint (Set.range (Ct i).neat.map) (Set.range (Ct j).neat.map)) →
+                ∀ (m : ℕ),
+                  ∃ Fb Ft,
+                    IsClosed (Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft) ∧
+                      ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹'
+                            Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft =
+                          ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹'
+                              Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+                            ⋃ i, Set.range (Fb i).base.map ∧
+                        ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹'
+                              Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft =
+                            ⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹'
+                                Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ∪
+                              ⋃ j, Set.range (Ft j).base.map ∧
+                          Poincare4D.ActualWholeHalfhandleTailAdjunction.Aold R m ⊆
+                              Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft ∧
+                            (∀ (i : Ib),
+                                Set.range (Fb i).map ⊆ Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft) ∧
+                              (∀ (j : Jt),
+                                  Set.range (Ft j).map ⊆
+                                    Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus R m Fb Ft) ∧
+                                Set.univ.PairwiseDisjoint fun s =>
+                                  match s with
+                                  | Sum.inl i => Set.range (Fb i).map
+                                  | Sum.inr j => Set.range (Ft j).map
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.positive_normal_not_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.bottom_single_isClosed_and_traces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.top_single_isClosed_and_traces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_bottom_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_top_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleTailAdjunction.exists_finite_enlarged_closed_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
