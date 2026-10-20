@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T10:24:29.862091+00:00
+Updated: 2026-10-20T10:37:08.917599+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
 | claude | BUSY | 2026-10-20T08:56:45.100704+00:00 | Current native original session running E2 explicit D-face isotopy; actual Lean4ed265cee/handoff3881b19cc; emptyinput/no projectpermissionprompt; preserved author. |
-| deepseek | AVAILABLE | 2026-10-20T10:13:55.324703+00:00 | Actual DS112 terminal confirmed; one concrete namespace/carrier diagnostic correction authorized. |
+| deepseek | AVAILABLE | 2026-10-20T10:37:08.076526+00:00 | DS112 successful; new genuine first end-improvement frontier input precisely specified, no duplicate pi1 wrapper. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -39,6 +39,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-WORKING-LEVEL-SC-CONTRACT | codex | IN_PROGRESS | Produce exact nonvacuous bounded consumer/spec before another DeepSeek call; avoid duplicate local wrappers. |
+| DS-113-COMPACT-HOLE-FRONTIER | deepseek | READY | Actually launch existing bounded queue, one math module and actual audit. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -565,6 +566,7 @@ External reservation development-pull-a25a3045774a426991bcb9b5789811d4: HANDED_O
 External reservation development-pull-38e351a779694e769b9c282a0543e555: HANDED_OFF — Author compiled b3c544612cc3f486a8629e6e433423866903cbcd
 External reservation CX-ACTUAL-NATIVE-SURGERY-PI1: AUTHOR_COMPILED_PENDING_MILESTONE — 
 External reservation CX-ACTUAL-WORKING-LEVEL-SC-CONTRACT: BOUNDED_NEXT_PRODUCER_SPECIFICATION_ACTIVE — 
+External reservation DS-113-COMPACT-HOLE-FRONTIER: READY_EXACT_FRONTIER_INPUT_FOR_FILLED_COMPACT_HULL — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
