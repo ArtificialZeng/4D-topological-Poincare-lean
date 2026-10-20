@@ -1586857,6 +1586857,19 @@
       "at": "2026-10-20T17:33:44.725655+00:00",
       "kind": "boundary_compatible_neat_family_registered",
       "task": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY"
+    },
+    {
+      "at": "2026-10-20T17:33:47.909528+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY",
+      "candidate_sha": "eecb4c7f62186395784a9928c5733fc6d00b9f71",
+      "record_sha256": "417c1c1c1c5530dcb80185c45808351927c763aa4e58691245dfb366d855eee2"
+    },
+    {
+      "at": "2026-10-20T17:33:47.909571+00:00",
+      "kind": "boundary_compatible_neat_family_fixed_candidate",
+      "task": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY",
+      "candidate_sha": "eecb4c7f62186395784a9928c5733fc6d00b9f71"
     }
   ],
   "milestones": [
@@ -1587781,7 +1587794,7 @@
       "deepseek": 62
     }
   },
-  "updated_at": "2026-10-20T17:33:44.725659+00:00",
+  "updated_at": "2026-10-20T17:33:47.909576+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1615422,14 +1615435,71 @@
         "CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "AUTHOR_COMPILED_PENDING_FIXED_SHA",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL20_STD3_PENDING_NEW_ASSEMBLED_SEMANTIC_REVIEW",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-original-boundary-compatible-neat-family",
       "theorem_statement": "# CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY\n\n```lean\ntheorem exists_original_boundary_compatible_neat_family (R : OriginalRealization U) :\n    ∃ j k : ℕ → ℕ, j 0 = 0 ∧ StrictMono j ∧ (∀ m : ℕ, ∃ n : ℕ, m < j n) ∧\n      (∀ n : ℕ, j n < k n ∧ k n < j (n + 1)) ∧ ∀ n : ℕ,\n      (∀ {nPairs : ℕ} (p q : Fin nPairs → P),\n        Injective (FiniteDisjointRegularArcFamily.endpoint p q) →\n        (∀ i, bottom (U : Set P) (p i) ∈ retainedSet R (j (n + 1))) →\n        (∀ i, bottom (U : Set P) (q i) ∈\n          connectedComponentIn (retainedSet R (j (n + 1))) (bottom (U : Set P) (p i))) →\n        (∀ i, q i ∉ connectedComponentIn\n          {z : P | bottom (U : Set P) z ∈ retainedSet R (k n)} (p i)) →\n        ∃ (γ : Fin nPairs → ℝ → P) (V : Fin nPairs → Set P)\n          (T : ∀ i, RegularArcTube\n            {z : P | bottom (U : Set P) z ∈ interior (retainedSet R (j n))} (p i) (q i))\n          (B : TransverseTubeFamily R.bottom_function (R.inputs.level (k n))\n            {z : P | bottom (U : Set P) z ∈ interior (retainedSet R (j n))} p q γ V T)\n          (C : RetainedTubeFamily B {z : P | bottom (U : Set P) z ∈ retainedSet R (k n)})\n          (Q : CollaredFiniteNeatTubeFamily C)\n          (F : BoundaryCompatibleFamily C R.function (bottom (U : Set P))),\n          (∀ x, F.charted.family.regions x = Q.family.regions x) ∧\n          (∀ x,\n            (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧\n            (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧\n            range (F.charted.collars x).neat.map ⊆ range (Q.collars x).neat.map ∧\n            range (F.charted.family.tubes x).map ⊆ range (Q.family.tubes x).map) ∧\n          ∀ (x : Σ i : Fin nPairs, Fin (C.pieces i).count)\n            (v : Metric.closedBall (0 : Fin 3 → ℝ) (F.charted.collars x).neat.radius),\n            bottom (U : Set P) ((F.charted.collars x).neat.map (⟨0, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n)) ∧\n            bottom (U : Set P) ((F.charted.collars x).neat.map (⟨1, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n))) ∧\n      (∀ {nPairs : ℕ} (p q : Fin nPairs → U),\n        Injective (FiniteDisjointRegularArcFamily.endpoint p q) →\n        (∀ i, top (U : Set P) (p i) ∈ retainedSet R (j (n + 1))) →\n        (∀ i, top (U : Set P) (q i) ∈\n          connectedComponentIn (retainedSet R (j (n + 1))) (top (U : Set P) (p i))) →\n        (∀ i, q i ∉ connectedComponentIn\n          {z : U | top (U : Set P) z ∈ retainedSet R (k n)} (p i)) →\n        ∃ (γ : Fin nPairs → ℝ → U) (V : Fin nPairs → Set U)\n          (T : ∀ i, RegularArcTube\n            {z : U | top (U : Set P) z ∈ interior (retainedSet R (j n))} (p i) (q i))\n          (B : TransverseTubeFamily R.top_function (R.inputs.level (k n))\n            {z : U | top (U : Set P) z ∈ interior (retainedSet R (j n))} p q γ V T)\n          (C : RetainedTubeFamily B {z : U | top (U : Set P) z ∈ retainedSet R (k n)})\n          (Q : CollaredFiniteNeatTubeFamily C)\n          (F : BoundaryCompatibleFamily C R.function (top (U : Set P))),\n          (∀ x, F.charted.family.regions x = Q.family.regions x) ∧\n          (∀ x,\n            (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧\n            (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧\n            range (F.charted.collars x).neat.map ⊆ range (Q.collars x).neat.map ∧\n            range (F.charted.family.tubes x).map ⊆ range (Q.family.tubes x).map) ∧\n          ∀ (x : Σ i : Fin nPairs, Fin (C.pieces i).count)\n            (v : Metric.closedBall (0 : Fin 3 → ℝ) (F.charted.collars x).neat.radius),\n            top (U : Set P) ((F.charted.collars x).neat.map (⟨0, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n)) ∧\n            top (U : Set P) ((F.charted.collars x).neat.map (⟨1, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n))) \n```\n\nActual SAME-R/both-end/one-jk finite family, genuine H.chart equals same saved ambientchart as a PartialDiffeomorphism, wholefoot source/D safety and actual retainedhalfspaces. Internal true C.piecefeet/signs supply all roothalfspace inputs; old protectedregions and image-subset preserve whole disjointness. No desiredQ/H/germ premise. Actual relative(5,4)trace, globalpi0, Whitney/DET/product remain absent.\n",
       "consumer": "Actual original finite relative index1 boundary geometry",
-      "updated_at": "2026-10-20T17:33:44.725321+00:00"
+      "updated_at": "2026-10-20T17:33:47.909565+00:00",
+      "development_candidates": {
+        "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY": {
+          "eecb4c7f62186395784a9928c5733fc6d00b9f71": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY",
+            "candidate_sha": "eecb4c7f62186395784a9928c5733fc6d00b9f71",
+            "base_sha": "06586994ca05a3856f3bd497139dbcbd4a200808",
+            "sources": {
+              "research/git_codex/boundary_compatible_neat_family/BoundaryCompatibleNeatFamily.lean": "7eed47df6a7e67212038a4475714a462954b4c975c53446f8f3706a9636d51f6",
+              "research/git_codex/boundary_compatible_neat_family/OriginalBoundaryCompatibleNeatFamily.lean": "df70aa44a7e36d56314515f56053ccf3205840ad0c9766090cbfb7c3a55d91ed",
+              "research/git_codex/boundary_compatible_neat_family/Audit.lean": "18e26616fd0c9f5dbcb059286b7941b03f283a7d542ae4ed2b3d0f736010201a"
+            },
+            "build": {
+              "module": "OriginalBoundaryCompatibleNeatFamily",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family/OriginalBoundaryCompatibleNeatFamily.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family/objects/OriginalBoundaryCompatibleNeatFamily.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family",
+              "exit_code": 0,
+              "started_at": "2026-10-20T17:26:06.183917+00:00",
+              "finished_at": "2026-10-20T17:26:19.292204+00:00",
+              "seconds": 13.108137625000001,
+              "source_sha256": "df70aa44a7e36d56314515f56053ccf3205840ad0c9766090cbfb7c3a55d91ed",
+              "source_sha256_after": "df70aa44a7e36d56314515f56053ccf3205840ad0c9766090cbfb7c3a55d91ed",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family/build/OriginalBoundaryCompatibleNeatFamily-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "ce616a5481694fa3812107db36dd08761e8effc5ab1b8b73a4093f3c5e4e5c0b",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/boundary_compatible_neat_family/objects/OriginalBoundaryCompatibleNeatFamily.olean",
+              "olean_sha256": "f6e73ca9bef04f7dd6808db1cd3949205f759b0965690ed0b0f1dffbbc1db440"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-RETAINED-COLLAR-HALFSPACE",
+                "candidate_sha": "06586994ca05a3856f3bd497139dbcbd4a200808"
+              },
+              {
+                "task_id": "CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY",
+                "candidate_sha": "a53d022535bc7b2a29fe5d278eb6cb0bf64c920f"
+              }
+            ],
+            "record_sha256": "417c1c1c1c5530dcb80185c45808351927c763aa4e58691245dfb366d855eee2",
+            "recorded_at": "2026-10-20T17:33:47.909495+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY": "eecb4c7f62186395784a9928c5733fc6d00b9f71"
+      },
+      "candidate_sha": "eecb4c7f62186395784a9928c5733fc6d00b9f71",
+      "base_sha": "06586994ca05a3856f3bd497139dbcbd4a200808",
+      "next_step": "Independent actual boundary-compatibility milestone review, then literal relative1handle boundary corner and5Dtrace."
     }
   },
   "recovery": {
@@ -1616363,6 +1616433,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "665de5d377e6111d6bbd86d0c7a6fc34b88a1a38884ab24115782f262e6ef270",
       "updated_at": "2026-10-20T17:29:47.160218+00:00"
+    },
+    "cx-original-boundary-compatible-neat-family": {
+      "task_id": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY",
+      "candidate_sha": "eecb4c7f62186395784a9928c5733fc6d00b9f71",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "417c1c1c1c5530dcb80185c45808351927c763aa4e58691245dfb366d855eee2",
+      "updated_at": "2026-10-20T17:33:47.909520+00:00"
     }
   },
   "dispatch_context_policy": {
