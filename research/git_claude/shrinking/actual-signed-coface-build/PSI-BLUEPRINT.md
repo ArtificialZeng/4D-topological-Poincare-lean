@@ -127,3 +127,28 @@ Honest scale: several thousand Lean lines over several checkpoints. No step is "
   - `rL = true` is forced locally (`coorient_true`/`coorient_false`).
   - `rN = s` is tentative. It comes from the ribbon frame at the fold being negatively oriented, together with the cap
     bases `-lq - wtr·conj ζ` and `lq + wtr·ζ` and the `xor s true` conjugation.
+
+## Refinement after E1.2′ (`570d8f9cf`, receipt 51): flat target levels, tilted source levels
+
+- **Exact obstruction to untilted slabs.** On a flat target level `θ ∈ [1/4, 2π - 1/4]` the tube is two horizontal
+  `arcMap` disks:
+  - arc III at `u = vR θ = (θ - π + 3/4)/4`;
+  - arc I at `u = π - vL θ`, with `vL θ = (θ - π - 3/4)/4` (`rL = true`).
+
+  A one-phase source surface (meridians `u`, `π - u`) therefore meets arc III and arc I at target heights `3/2` apart.
+  That exceeds the connector-free `∪`-leg interval `(-15/128, 3/8 - 1/128)`, so one connector always falls in the window.
+- **E1 (big slab, level-preserving).**
+  - Target: `D(8) × {θ}` minus the two arc disks, for `θ ∈ [1/4, 2π - 1/4]`.
+  - Source: the tilted level `slabMap θ` over the kept page, plus the meridian cells `capSlab θ b`. The heights are
+    `ρ sin vR` (right) and `ρ sin vL` (left), and the forced parent phase `θ` far away.
+  - The map is `(q, θ) ↦ slabMap θ (Λ_θ q)`. The only existential part is a planar pants homeomorphism `Λ₀`, with
+    prescribed values on three circles.
+- **E2 (window).** `D(8) × [-1/4, 1/4]`: both hooks, no connectors.
+  - Target: four quadrant cells by `Im q = 0` and `Re q = 0` (hook A and the `∩`-legs lie in the first plane, hook B
+    and the `∪`-legs in the second). Each is an explicit product, since its bites hang off its faces.
+  - Source: the flow window `F × I` with two domes (along `γ` at the bottom and `τ⁻¹γ` at the top). The walls are over
+    parallel copies `γ_x`, `τ⁻¹γ_x'` (transverse once, inside the twist region) and two arcs `a₁`, `a₂`.
+  - Cone extension in each cell. Brown (`exists_side_disks_of_height_collar`) is only the fallback.
+- **Source structure (library flow).** `parentAction` has period `2π` on the page. Its time-`2π` map is a twist
+  supported in the plumbing region (`localAction` weights). The 2π page law is `boundaryAction_page_eq`. So
+  `M ∖ P` is the mapping torus of `τ = flow(2π)` on the page.
