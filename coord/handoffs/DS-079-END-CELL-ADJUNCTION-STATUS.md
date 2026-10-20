@@ -1,33 +1,38 @@
-# DS-079 STATUS — ACK, scope and API probe committed; CP1–CP4 not yet compiled
+# DS-079 STATUS (attempt 2) — CP1 definitions written, blocked on a dependent-index elaboration
 
-**No checkpoint claimed.**  The session's remaining context budget was exhausted at the API-mapping stage.
-This round really invoked Lean (probe below compiled with exit 0 in the root `actual_finite_end_pair_pasting`
-environment) and mapped the exact defs to mirror.
+This round wrote the actual CP1 layer in `EndCellAdjunction.lean`: `EIdx`, `endIndex`, `endCells`,
+`endCellMap`, `endFace`, `endLower` (via `interiorBaseline A ≤ c - A.b/4`), `endInclusion`,
+`endCellMap_lower_iff` (the attaching-face iff), `endAttaching` and `endAdjunction` — and compiled it four
+times with official 4.35.  No theorem is claimed.
 
-## Confirmed names (probe, no errors)
+## Exact remaining compiler error (verbatim, attempt1.log)
 
-* `ActualFiniteEndPairPasting.{interiorBaseline, endCell, endAttachmentSource, endAttachmentTarget,
-  interiorBaseline_on_region, endCell_subset_region}` exist with the expected signatures
-  (`interiorBaseline A : CappedCylinder (U) → ℝ`, `endCell A : EndIndex → Set (CappedCylinder U)`, …);
-* `ActualNativeRegionContainment.EndIndex` is the endpoint index family;
-* the template to mirror is `AllStrataCommonCut.AllStrataAdjunction.lean`:
-  `cells := (i : Index F c) × cellSpace F c i`, `allCellMap q := T.cellMap q.1 q.2`,
-  `face := {q : cells // onFace F c q.1 q.2}`, `attaching q := ⟨T.allCellMap q.val,
-  (T.cellMap_lower_iff _ _).mpr q.property⟩`, `adjunction := AdjunctionSpace …`, and the
-  `unionHomeomorph`/`trace` proofs; `cellSpace`/its instance live in `AllStrataCells.lean`.
+```
+EndCellAdjunction.lean:27:21: error: typeclass instance problem is stuck
+  ChartedSpace Euclidean4 ?m.21
+  (Instances `ChartedSpace` with metavariables are not resolved.)
+```
+at `abbrev endIndex (i : EIdx) : Index F c := Sum.inr i`, cascading into every use of `Index F c` /
+`cellSpace F c (endIndex …)`.  The section variables determine `P` through `U : Opens P`, and root's own
+files use the same header successfully, so the stuck metavariable is an elaboration-order problem in my
+`abbrev` (the `Index` abbrev's implicit `{P}` is not unified from `F` when the ascription is not fully
+applied).
 
-## Exact next step (CP1)
+## Next fix (small, mechanical)
 
-Define `EIdx`, `endCells`, `endCellMap`, `endFace`, `endLower` (via `interiorBaseline A ≤ c - A.b/4`),
-`endInclusion`, then `endAttaching q := ⟨endCellMap A q.val, ?⟩` where the proof is
-`(A.cut.cellMap_lower_iff (.inr q.val.1) q.val.2).mpr` after transporting through `A.cut_eq` and
-`interiorBaseline_on_region`/`endCell_subset_region` — i.e. the exact step that needs the statement of
-`CutFamily.lower` and of `interiorBaseline_on_region` (not yet inspected).  CP1's iff is then proved in both
-directions from the same two lemmas.  CP2 reuses `allCellMap_injective`/`cellMap_embedding` restricted to
-`Sum.inr`; CP3 mirrors `unionHomeomorph` with `adjunctionHomeomorphUnionImage` and the lower closedness from
-`correction_native_smooth`; CP4 composes with root `endCellPastingHomeomorph`.
+Write the index family fully applied, e.g.
+`abbrev endIndex (i : EIdx) : @Index P _ _ U g f₀ f₁ u v N F c := Sum.inr i`
+(or state `endCells` directly as
+`(i : EIdx) × @cellSpace P _ _ U g f₀ f₁ u v N F c (Sum.inr i)`), which fixes `{P}` and the two
+`ChartedSpace`/`TopologicalSpace` instances explicitly; then CP1's iff is the proof already written:
 
-## Status
+```lean
+have hbase : endCellMap q ∈ endLower ↔ g (endCellMap q) ≤ c - A.b/4 :=
+  ⟨(interiorBaseline_on_region A (Sum.inr q.1) _ (endCell_subset_region A _ (⟨q.2, rfl⟩))).symm ▸ id,
+   (interiorBaseline_on_region A (Sum.inr q.1) _ …) ▸ id⟩
+-- then rw [A.cut_eq]; exact A.cut.cellMap_lower_iff (Sum.inr q.1) q.2
+```
+CP2/CP3/CP4 follow the AllStrataAdjunction template as documented in the previous handoff.
 
-ACK + scope + environment (`actual_finite_end_pair_pasting`) committed; probe compiled; no theorem proved;
-original sources untouched; no account/model/permission change; original theorem remains incomplete.
+No original source, Codex file, account/model/permission was touched; the original theorem remains
+incomplete and unclaimed.
