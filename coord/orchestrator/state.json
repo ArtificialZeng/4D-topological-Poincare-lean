@@ -1588643,6 +1588643,20 @@
       "task": "DS-156-ACTUAL-PROTECTED-COLLAR-SUPPORTS",
       "candidate_sha": "d6280b6b052fde9276c8865a5af4536baa77eb62",
       "record_sha256": "c55bfee443a05c3a8a01807852372088274a662739b05befb3bd610349848b90"
+    },
+    {
+      "at": "2026-10-20T23:21:02.502994+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA",
+      "candidate_sha": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a",
+      "record_sha256": "c0aff44db645a37b1a32e3f2337d74762deaf6c7e0c1c45f6bf198266d7e4b60"
+    },
+    {
+      "at": "2026-10-20T23:21:02.566396+00:00",
+      "kind": "root_actual_finite_collar_cover_ready",
+      "task": "DS-157-ACTUAL-FINITE-COLLAR-COVER",
+      "supplier": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a",
+      "previous_ds": "d6280b6b052fde9276c8865a5af4536baa77eb62"
     }
   ],
   "milestones": [
@@ -1589567,7 +1589581,7 @@
       "deepseek": 85
     }
   },
-  "updated_at": "2026-10-20T23:12:25.361873+00:00",
+  "updated_at": "2026-10-20T23:21:02.566402+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1624114,6 +1624128,98 @@
       "claimed_at": "2026-10-20T23:03:54.328692+00:00",
       "reason": "Author compiled d6280b6b052fde9276c8865a5af4536baa77eb62",
       "released_at": "2026-10-20T23:12:25.361825+00:00"
+    },
+    "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA": {
+      "id": "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_frontier_closed_collar_data/"
+      ],
+      "dependencies": [],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "sources": [],
+      "candidate_sha": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a",
+      "reason": "Genuine actual fixed-Q double-marked local closed collar supplier; legacy inherited dependencies explicitly bound in build",
+      "development_candidates": {
+        "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA": {
+          "c10d3399ee2c74fee53f5be4688e983d1b65ee6a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA",
+            "candidate_sha": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a",
+            "base_sha": "1c92651d23a9cc0cc1ad77c88ef06b9d5f6d7ae3",
+            "sources": {
+              "research/git_codex/actual_frontier_closed_collar_data/source/ActualFrontierClosedCollarData.lean": "80373a24cc58a98c51312de2f5d49145d22ce57d80ce931aa4e447100d91f044",
+              "research/git_codex/actual_frontier_closed_collar_data/source/Audit.lean": "7a6222456f8a6f90691f5c34fea6f0d5d5258d99dde58377b87e39287e506150",
+              "research/git_codex/actual_frontier_closed_collar_data/source/MarkedClosedCollarPatch.lean": "1d7169b65bad489173a20691f44d5f19f092fd1e87253781fb9d24d481e17754"
+            },
+            "build": {
+              "module": "ActualFrontierClosedCollarData",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/source/ActualFrontierClosedCollarData.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/objects/ActualFrontierClosedCollarData.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data",
+              "started_at": "2026-10-20T23:14:03.635134+00:00",
+              "finished_at": "2026-10-20T23:14:25.475723+00:00",
+              "exit_code": 0,
+              "source_sha256": "80373a24cc58a98c51312de2f5d49145d22ce57d80ce931aa4e447100d91f044",
+              "source_sha256_after": "80373a24cc58a98c51312de2f5d49145d22ce57d80ce931aa4e447100d91f044",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/build/ActualFrontierClosedCollarData-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_frontier_closed_collar_data/objects/ActualFrontierClosedCollarData.olean",
+              "olean_sha256": "b93ca7601b5e0171d35e4a03f360f7697d84496a1caffc7b8ec7fd0aa017b122",
+              "inherited_commits": [
+                "20b9002591553ce2194ca9e5c3828abaa27226bb",
+                "4c63a8f69c8aa9d06e8d0f6c98900e48a2aea26f",
+                "5f42f977b42612cd9e06ba2177576725d009dc99",
+                "80ee53e3470294eb099e88d9fde520fbcb764a5f"
+              ]
+            },
+            "dependency_pins": [],
+            "record_sha256": "c0aff44db645a37b1a32e3f2337d74762deaf6c7e0c1c45f6bf198266d7e4b60",
+            "recorded_at": "2026-10-20T23:21:02.502978+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA": "c10d3399ee2c74fee53f5be4688e983d1b65ee6a"
+      }
+    },
+    "DS-157-ACTUAL-FINITE-COLLAR-COVER": {
+      "id": "DS-157-ACTUAL-FINITE-COLLAR-COVER",
+      "owner": "deepseek",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-157-actual-finite-collar-cover/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA",
+        "DS-156-ACTUAL-PROTECTED-COLLAR-SUPPORTS"
+      ],
+      "sources": [],
+      "state": "READY",
+      "status": "EXACT_SAME_F_ACTUAL_FINITE_TWO_MARKED_COLLAR_COVER",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "actual-same-F-compact-frontier-finite-closed-collar-cover-with-peaked-cutoffs",
+      "theorem_statement": "# DS-157-ACTUAL-FINITE-COLLAR-COVER\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-157-actual-finite-collar-cover/. Actual author DS156 d6280b6b052fde9276c8865a5af4536baa77eb62 is already committed; do not redo bands, local finiteness or frontiers.\n\nReal new Codex supplier c10d3399ee2c74fee53f5be4688e983d1b65ee6a: import ActualFrontierClosedCollarData, namespace Poincare4D.ActualFrontierClosedCollarData. Read ONLY its source/ActualFrontierClosedCollarData.lean and MarkedClosedCollarPatch.lean, root original actual_strict_physical_tail_exhaustion/source/ActualStrictPhysicalTails.lean, your DS156 source, and ClosedCollarPatch structure from root closed_frontier_one_sided_collar/source/ClosedFrontierOneSidedCollar.lean. No whole project survey.\n\nGoal actual finite patches needed by root finite Connelly push, not another conditional collar theorem. Namespace Poincare4D.ActualFinitePhysicalCollarCover, module ActualFinitePhysicalCollarCover. Same P/U/R context as DS156. For ANY already selected F:CofinalFamily R and n:Nat, set D:=F.stage(n+1), Q:=ActualPhysicalStageRefinement.physicalRefinement D, A:=physicalTail F(n+1), O:=actualBand F n. actualTail D Q = A by rfl/dsimp actualTail physicalTail Aphys physicalFamily; DO NOT choose a fresh Q/F. Source file root actual_physical_stage_refinement/OriginalPhysicalStageRefinement.lean has exact defs. Actual frontier compact from physicalFrontier_isCompact F(n+1), O open and contains this frontier from DS156.\n\nCP1: prove a lemma for each x:frontier A that outputs SAME d:ClosedCollarPatch A (physicalTail_closed F(n+1)) O x, with boundary iff time0 and both physical markings, by applying root exists_actual_closed_physical_collar_patch D Q x O ... and legitimate proof-irrelevance/definitional transport. Mark sets are literal subtype preimages of range(bottom(U:SetP)) and range(top(U:SetP)); no supplied collar/atlas. Keep parameterized hA if it makes proof-irrelevance simpler, but final must not require extra certificate. Root already proved both marks on ONE d, don't choose separate h for each.\n\nCP2: actual compactness => exists m:Nat, centers:Fin m -> frontier A, d:forall i,ClosedCollarPatch A (physicalTail_closed F(n+1)) O (centers i), such that forall b:frontier A,exists i,b in (d i).inner, plus for every i the boundary iff0 and BOTH literal mark laws on SAME d i. Use Classical.choose pointwise actual CP1, IsCompact/univ compactSpace and finite subcover; permit empty frontier (m=0), don't add nonempty frontier. All d already contain compact carrier, open inner, zero, closedEmbedding, controlled whole KxI in O, real open_image. Never assume the cover or desired d.\n\nCP3: reuse compiled import ConnellyPeakedCutoffs (namespace Poincare4D.ConnellyFiniteCoverLowering), actual exists_peaked_cutoffs_of_compact_finite_cover on the SAME d_i.inner; produce l:Fin m -> C(frontier A,R), tsupport(l i) subset(d i).inner, values[0,1], and forall b exists i,l i b=1. Supply CompactSpace(frontier A) internally from actual compactness. These lambdas and the unchanged d family are root Connelly finitePush consumer inputs. No depth recursion, collar gluing, homeomorphism, global collar/rounding/Whitney/DET/product/Poincare completion claim.\n\nAim 1-2 real math modules total; direct final theorem exists_actual_finite_physical_collar_cover F n with all outputs ABOVE, no arbitrary cover/cutoff/CompactSpace premise. Consumer root connelly_finite_push_assembly currently builds global G separately. Mathematical source Connelly PAMS27(1971)180-181 finite-cover collaring proof plus Freedman1982 pp440-441 protected stages. Source and semantics exact.\n\nBuild supplied: python3 research/git_deepseek/DS-157-actual-finite-collar-cover/environment/build.py ActualFinitePhysicalCollarCover. Official435, autoImplicit=false; only own modules, no dependency rebuild. One final ALLowned/std3/safety Audit and key#print. BEGIN REPORT/READY by step28; prioritize actual end-to-end theorem, not many wrappers. Manifest source_files dictionary incl Audit; files list own environment/build.py/environment.json, sources, real final primary/Audit receipts+logs, REPORT.md, READY_FOR_COMMIT.json. Include build field real final main source receipt, not scaffold/Audit-only. Max64 files, no objects/cache/symlinks, no extra permissions/accounts/API/model changes. Root host Git only; do not Git/Engine or othersource edits. No sorry/admit/axiom/unsafe/partial/implementedBy. No weakening to assumed local collar or supplied cover. If a concrete mismatch stops progress, report exact goal without redoing supplied producers.\n",
+      "consumer": "Actual finite Connelly push on same physical tail, same support, both physical markings",
+      "prompt_path": "coord/dispatch/deepseek-actual-finite-collar-cover/PROMPT.txt",
+      "next_step": "Derive actual point patches then compact finite subcover and same-index peaked cutoffs; no supplied local collar/cover",
+      "updated_at": "2026-10-20T23:21:00.861251+00:00"
     }
   },
   "recovery": {
