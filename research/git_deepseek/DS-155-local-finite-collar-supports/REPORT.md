@@ -1,0 +1,7 @@
+# DS155 real local finite collar supports
+
+DeepSeek mathematical author (deepseek-flash/max). Actual final primary008 and unique Audit001 completed before STEP_LIMIT41 in administrative packaging. Official4.35, primary emptylog, ALL15 (13 named and2 generated),12 critical prints, std3/safety. Root wrote ONLY this report and exact handoff manifest after all author processes ended; no mathematical source edits, recompiles, additional calls or counter resets.
+
+Actual band A n = interior(A n) minus A(n+2) is open, outer-contained, avoids deeper A(n+2), contains frontier A(n+1), and has compact closure. True gap-two disjointness gives pairwise disjoint even/odd families. ALL closed band closures and the bands themselves are locally finite using a genuine compact neighborhood and the actual compact escape condition. Index0 frontier is not covered. Generic hypotheses are closedness, strict interior nesting, compact complement closures and everycompact escape on a locally compact Hausdorff X. No collar or local-finite certificate is assumed.
+
+Real consumer: Codex root a300b52edc327dc482ce6c59eba00be10e52129c proves EXACTLY those strict geometric hypotheses for SAME original physicalTail F; DS156 can specialize without new inputs on R. This constructs support neighborhoods, not actual collar/gluing/relative exchange, Whitney/DET, product or original theorem. The original Poincare remains incomplete; semantic acceptance awaits assembled milestone.
