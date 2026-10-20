@@ -1,0 +1,22 @@
+import ActualBoundaryPsiTorusChartSurf
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.TorusCore
+open Complex Poincare4D.BingShrinking.Whitehead
+
+/-- CONTROL 1 (must fail): the hole III circle claimed to sit on the hole I edge `X = 1/4` of the band. -/
+theorem control_holeIII_at_sI (c : Bool) {ζ : ℂ} (hζ : ‖ζ‖ = 2) :
+    floorChart (-1 - ((1 / 64 : ℝ) : ℂ) * bconj c ((starRingEnd ℂ) ζ)) = bandChart c (sI, ζ) := by
+  rw [floorChart_holeIII c hζ, bandChart, bandChart, bandX_sIII, bandX_sI]
+
+/-- CONTROL 2 (must fail): the floor band claimed to touch the floor level at the hook apex `σ = cA`. -/
+theorem control_apex_on_floor (ζ : ℂ) : bandLev (cA, ζ) = thF' := by
+  have h1 : ¬ cA ≤ sW1 := by rw [cA_eq]; unfold sW1; linarith [Real.two_le_pi]
+  have h2 : cA ≤ sW2 := by rw [cA_eq]; unfold sW2; linarith [Real.two_le_pi]
+  unfold bandLev
+  rw [ite_eq_right h1, ite_eq_left h2]
+  unfold thF' θA wtε
+  nlinarith [Real.cos_le_one (φA cA)]
+
+end Poincare4D.ActualBoundaryPsi.TorusCore
