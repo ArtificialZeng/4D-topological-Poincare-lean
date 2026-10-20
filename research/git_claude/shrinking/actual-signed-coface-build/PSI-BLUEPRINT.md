@@ -152,3 +152,14 @@ Honest scale: several thousand Lean lines over several checkpoints. No step is "
 - **Source structure (library flow).** `parentAction` has period `2π` on the page. Its time-`2π` map is a twist
   supported in the plumbing region (`localAction` weights). The 2π page law is `boundaryAction_page_eq`. So
   `M ∖ P` is the mapping torus of `τ = flow(2π)` on the page.
+
+## E1.3b (receipt 53): the big slab map is conditional on one planar pants map
+
+- `slabPoint Λ θ q = lower (slabMap θ (Λ (levelNormal θ q)))` is continuous and injective on the slab domain. It meets
+  the coface edge exactly in `smallSourceCoface (π - vL θ, z)` and `smallSourceCoface (vR θ, z)`, and the parent rim in
+  `smallSourceOuter (q, nr·e^{iθ})`.
+- What remains on the E1 side:
+  - **E1.3c**: construct `Λ : PantsMap s s`, i.e. a continuous injection `refPants → kept page` with the three
+    prescribed boundary parametrizations.
+  - **E1.4**: the slab image and its membership in `radiusBoundary`.
+- The `rN` bit of `Λ` is the orientation-consistency condition on those three parametrizations.
