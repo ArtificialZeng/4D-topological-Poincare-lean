@@ -1,0 +1,3 @@
+# CX-CONNELLY-COLLAR-EXTRACTION
+
+This is an honest conditional consumer. Future finite pushes must actually supply G:X≃ₜMappingCylinder e and the graph law G(e b)=mappingCylinderProduct e(b,1). From these inputs construct literal c(b,t)=G.symm(product e(b,1-t)) on B×Ico0 1, prove zero=e b, IsOpenEmbedding, exact range=G.symm image of the complement of the original-X range, and conditional support/marker laws. Internally prove the positive added cylinder is open; do not infer openness from whole-product closed embedding. No T2, desired global collar, or unproved finite-push certificate is an input. No claim that actual G has yet been constructed.
