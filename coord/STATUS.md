@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:30:40.323723+00:00
+Updated: 2026-10-20T19:31:09.830410+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,14 +39,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS | deepseek | CLAIMED | Development pull claim development-pull-d6ace34c376545f5b5a7c51463e8e1c1 |
 | DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH | deepseek | READY |  |
 | CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL | codex | IN_PROGRESS |  |
 | CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -737,7 +736,7 @@ External reservation DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES: AUTHOR_CO
 External reservation development-pull-65a5594f189a4f769648eeb653145f63: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-SMOOTH-RETAINED-HALFHANDLE-FAMILY: AUTHOR_COMPILED_ALL3_STD3_R_ONLY_ORIGINAL_STAGE_FAMILY — 
 External reservation DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUAL_COMPACT_WHOLE_IMAGES_TO_DISJOINT_NATIVE_TARGETS — 
-External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-142-actual-disjoint-native-halfhandle-targets/READY_FOR_COMMIT.json'
 External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQUEUED_EXACT_GEOMETRIC_FEET_ADJUNCTION_NOT_RUNNING — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
