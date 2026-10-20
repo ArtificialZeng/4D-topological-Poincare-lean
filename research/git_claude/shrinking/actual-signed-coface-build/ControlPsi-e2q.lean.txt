@@ -1,0 +1,25 @@
+import ActualBoundaryPsiLambdaN
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the normalized pants map claimed to send hole `+1` to the RIGHT kept strip edge. -/
+theorem control_holeI_edge (kW : ℤ) (h : HRegion s) {z : Metric.closedBall (0 : ℂ) 2} (hz : ‖(z : ℂ)‖ = 2) :
+    (lamNMap s kW h).toFun (refHoleI s s z) = pageChart s (loopOf z hz, rightEdge s) := by
+  rw [(lamNMap s kW h).holeI z hz]
+
+/-- CONTROL 2 (must fail): the shear profile claimed to vanish at the corner column. -/
+theorem control_G0_corner (kW : ℤ) : G0 s kW 0 = 0 := by
+  rw [G0_corner s kW (by norm_num) (by norm_num)]
+
+/-- CONTROL 3 (must fail): the floor chart at hole `+1` claimed without the forced band shift. -/
+theorem control_holeI_noshift {z : Metric.closedBall (0 : ℂ) 2} (hz : ‖(z : ℂ)‖ = 2) :
+    TorusCore.floorChart (lnInv s (refHoleI s s z)) = ((((1 / 4 : ℝ)) : AddCircle (1 : ℝ)), loopOf z hz) := by
+  rw [floorChart_holeI_floor s hz]
+
+end Poincare4D.ActualBoundaryPsi
