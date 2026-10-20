@@ -1,0 +1,3 @@
+# Same-original critical index-two surgery step
+
+Exclusive new scope `actual_native_surgery_pi1/`. Combine actual DS112's incoming literal complement theorem with frozen actual upper41, host `a38f1236db2fe560540ec8bae55d73653f337970`. Derive entire upper-level and original surgery-adjunction simple connectivity from the SAME original whole incoming `AttachingLevel Dq` hypothesis. Retain `D₀/J/q/hq/rho/F/Phi`; no separate incoming-complement hypothesis. No SC(W) inference, global induction, Whitney/Casson/DET or product claim. One mathematical module plus first all-owned standard3 Audit; pinned official435, no dependency rebuild or edits to old sources/Git/index/state. DS112 author retains its own audit and handoff.

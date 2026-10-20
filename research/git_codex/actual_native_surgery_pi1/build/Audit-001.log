@@ -1,0 +1,72 @@
+AUDIT	Poincare4D.ActualNativeSurgeryPi1.actual_surgeryAdjunction_simplyConnected_of_incomingLevel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeSurgeryPi1.actual_upper_simplyConnected_of_incomingLevel	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualUpperLevelFromIncoming	2
+COUNT	2
+@Poincare4D.ActualNativeSurgeryPi1.actual_upper_simplyConnected_of_incomingLevel : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b ρ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hq : J.interior.k q = 2),
+  0 < ρ →
+    ρ <
+        Poincare4D.ProperMorseHandleAttachment.handleRadius
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) →
+      ∀
+        {F :
+          Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField
+            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq)
+            (Poincare4D.ActualCriticalSafeSlab.safeSlab
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)
+            (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)}
+        (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F)
+        [SimplyConnectedSpace
+            (Poincare4D.ActualMorseLevelSpheres.AttachingLevel
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))],
+        SimplyConnectedSpace
+          (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+            (g ↑q +
+              Poincare4D.ProperMorseHandleAttachment.handleHeight
+                  (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) /
+                2))
+@Poincare4D.ActualNativeSurgeryPi1.actual_surgeryAdjunction_simplyConnected_of_incomingLevel : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b ρ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hq : J.interior.k q = 2) (hρ : 0 < ρ)
+  (hρr :
+    ρ <
+      Poincare4D.ProperMorseHandleAttachment.handleRadius
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))
+  {F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField
+      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq)
+      (Poincare4D.ActualCriticalSafeSlab.safeSlab
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)}
+  (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F)
+  [SimplyConnectedSpace
+      (Poincare4D.ActualMorseLevelSpheres.AttachingLevel
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))],
+  SimplyConnectedSpace (Poincare4D.ActualUpperSurgeryAdjunction.surgeryAdjunction hρ hρr)
+'Poincare4D.ActualNativeSurgeryPi1.actual_upper_simplyConnected_of_incomingLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeSurgeryPi1.actual_surgeryAdjunction_simplyConnected_of_incomingLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
