@@ -1,0 +1,48 @@
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.joinedIn_complement.match_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.isCompact_obstacles	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.joinedIn_complement.match_1_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.joinedIn_complement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.obstacles.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.exists_local_pathConnected_complement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.exists_regular_embedded_arc_avoiding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin._simp_1_3	false	true	#[propext]
+AUDIT	DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.exists_local_pathConnected_complement._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.exists_local_pathConnected_complement._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.FourDimensionalArcAvoidance.obstacles	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin._simp_1_4	false	true	#[propext]
+MODULE	ReferenceBallThinAvoidance	5
+MODULE	FourDimensionalArcAvoidance	10
+COUNT	15
+STD3	#[propext, Classical.choice, Quot.sound]
+'DifferentialGeometry.Topology.IndexOnePartner.isPathConnected_ball_diff_thin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.FourDimensionalArcAvoidance.isCompact_obstacles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.FourDimensionalArcAvoidance.exists_local_pathConnected_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.FourDimensionalArcAvoidance.joinedIn_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.FourDimensionalArcAvoidance.exists_regular_embedded_arc_avoiding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.FourDimensionalArcAvoidance.exists_regular_embedded_arc_avoiding : ∀ {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  (I4 : ModelWithCorners ℝ (Fin 4 → ℝ) H) [IsManifold I4 (↑⊤) M] [T2Space M] [I4.Boundaryless] {m : ℕ}
+  (c : Fin m → ℝ → M),
+  (∀ (i : Fin m), ContMDiff (modelWithCornersSelf ℝ ℝ) I4 (↑⊤) (c i)) →
+    ∀ {D : Set M},
+      IsOpen D →
+        ∀ {p q : M},
+          p ≠ q →
+            p ∈ D \ Poincare4D.FourDimensionalArcAvoidance.obstacles c →
+              q ∈ D \ Poincare4D.FourDimensionalArcAvoidance.obstacles c →
+                JoinedIn D p q →
+                  ∃ γ,
+                    ContMDiff (modelWithCornersSelf ℝ ℝ) I4 (↑⊤) γ ∧
+                      γ 0 = p ∧
+                        γ 1 = q ∧
+                          (∀ t ∈ Set.Icc 0 1, γ t ∈ D \ Poincare4D.FourDimensionalArcAvoidance.obstacles c) ∧
+                            Set.InjOn γ (Set.Icc 0 1) ∧ ∀ t ∈ Set.Icc 0 1, (mfderiv% γ t) 1 ≠ 0
