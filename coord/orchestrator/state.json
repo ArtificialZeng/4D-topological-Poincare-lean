@@ -1583397,6 +1583397,13 @@
         "CX-REGULAR-SPHERE-ARCS-TAKEOVER"
       ],
       "no_overlapping_writer": true
+    },
+    {
+      "at": "2026-10-20T05:56:09.286886+00:00",
+      "kind": "development_claimed",
+      "task": "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+      "claim_id": "development-pull-3a35b4d926ce4665a0cdf5056850274f",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1584321,7 +1584328,7 @@
       "deepseek": 12
     }
   },
-  "updated_at": "2026-10-20T05:55:52.873992+00:00",
+  "updated_at": "2026-10-20T05:56:09.286928+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1598675,7 +1598682,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-098-actual-regular-whitney-arcs/"
@@ -1598693,8 +1598700,54 @@
       "theorem_statement": "Same original O,T,f,hf,hEmb,hr,Cf,hε internally produce one actual small common a with transverse finite meetings; each pair of distinct actual meetings has ΓΔ:ℝ→CellBoundary3, four exact endpoints, global injection/C∞ambient-source/everywhere nonzero derivative and endpoint-only actual ambient crossing on unitInterval. No desired arcs premise.",
       "mathematical_source": "Finite transverse sphere meetings plus source stereographic regular arcs; precise actual-data assembly from existing DS094 and9f7be77, no unpublished Whitney disk input.",
       "consumer": "Regular smooth two-source pieces for the actual Whitney circle before corner rounding. Does not imply disk/framing/move/cancellation.",
-      "next_step": "Actually run one shared queue worker and confirm PID/source activity; do not count packet as execution.",
-      "updated_at": "2026-10-20T05:55:52.871311+00:00"
+      "next_step": "Development pull claim development-pull-3a35b4d926ce4665a0cdf5056850274f",
+      "updated_at": "2026-10-20T05:56:09.286881+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+          "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
+        },
+        {
+          "task_id": "CX-REGULAR-SPHERE-ARCS-TAKEOVER",
+          "candidate_sha": "9f7be77ff9b1a74ef46e7488a734234c5141f065"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-3a35b4d926ce4665a0cdf5056850274f",
+          "at": "2026-10-20T05:56:09.286883+00:00"
+        }
+      ]
+    },
+    "development-pull-3a35b4d926ce4665a0cdf5056850274f": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS"
+      ],
+      "obligation_key": "ds098-actual-original-two-sphere-regular-boundary-pieces",
+      "allowed_paths": [
+        "research/git_deepseek/DS-098-actual-regular-whitney-arcs/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "f55b37a1042140e8abf0fa83628d9d41",
+      "dependency_pins": [
+        {
+          "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+          "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
+        },
+        {
+          "task_id": "CX-REGULAR-SPHERE-ARCS-TAKEOVER",
+          "candidate_sha": "9f7be77ff9b1a74ef46e7488a734234c5141f065"
+        }
+      ],
+      "claimed_at": "2026-10-20T05:56:09.286866+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
