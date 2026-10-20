@@ -1585175,6 +1585175,13 @@
       "kind": "finite_actual_frontier_successor_ready",
       "task_id": "DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE",
       "dependency_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
+    },
+    {
+      "at": "2026-10-20T12:23:18.629119+00:00",
+      "kind": "development_claimed",
+      "task": "DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE",
+      "claim_id": "development-pull-ce4bea4cd3f140979517afbe1a0f36de",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586099,7 +1586106,7 @@
       "deepseek": 38
     }
   },
-  "updated_at": "2026-10-20T12:23:16.446965+00:00",
+  "updated_at": "2026-10-20T12:23:18.629158+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1607654,7 +1607661,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-119-original-retained-frontier-finite/"
       ],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_ACTUAL_FULL_LEVEL_ATLAS_AND_FINITE_RETAINED_FRONTIER",
       "dependencies": [
         "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION"
@@ -1607673,8 +1607680,40 @@
       "obligation_key": "same-R-full-regular-level-LC-compact-retained-finite-components",
       "theorem_statement": "SAME R,n alone: full original level LocallyConnectedSpace; actual retained frontier CompactSpace and LocallyConnectedSpace; Finite its ConnectedComponents.",
       "consumer": "Finite actual frontier components before bounded end-compatible 1-handle exchanges.",
-      "next_step": "Actual finite boundary-component control, no pi0-injectivity/product claim.",
-      "updated_at": "2026-10-20T12:23:16.446475+00:00"
+      "next_step": "Development pull claim development-pull-ce4bea4cd3f140979517afbe1a0f36de",
+      "updated_at": "2026-10-20T12:23:18.629115+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-ce4bea4cd3f140979517afbe1a0f36de",
+          "at": "2026-10-20T12:23:18.629116+00:00"
+        }
+      ]
+    },
+    "development-pull-ce4bea4cd3f140979517afbe1a0f36de": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE"
+      ],
+      "obligation_key": "same-R-full-regular-level-LC-compact-retained-finite-components",
+      "allowed_paths": [
+        "research/git_deepseek/DS-119-original-retained-frontier-finite/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "66a0a30400534e519616731994b37c13",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+          "candidate_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
+        }
+      ],
+      "claimed_at": "2026-10-20T12:23:18.629101+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
