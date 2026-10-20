@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T23:30:40.183417+00:00
+Updated: 2026-10-20T23:31:13.933714+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
-| claude | BUSY | 2026-10-20T22:41:18.999659+00:00 | Actual receipt90 b1f99980a committed generic full s=false torus chain, compiled ALL96/std3; actualSigma/kW/mirror/fullpsi remains. No fresh UI wait assertion in this report. |
-| deepseek | AVAILABLE | 2026-10-20T23:03:05.537162+00:00 | DS155 author math andAudit15 succeeded, root metadata-only hosthandoff da727b18; precise only-R actual156 ready. |
+| codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | Actual all-frontier L2 integrated; real finite Connelly homeomorphism compiled, actual protected global collar in assembly; disjoint target-window Phi geometry under active Codex agent. |
+| claude | BUSY | 2026-10-20T22:41:18.999659+00:00 | Actual receipt94 openBook/orbitTiling and95 slabPhase_cover committed; native UI RUNNING/no approval wait; preserve CP2 source-cover author. |
+| deepseek | AVAILABLE | 2026-10-20T23:03:05.537162+00:00 | DS156 author-compiled d6280b6b0; DS157 actual CP1/CP2 scratch preserved after41-step terminal, one exact CP3 continuation launched with existing accounting. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
