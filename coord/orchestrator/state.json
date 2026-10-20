@@ -1586985,6 +1586985,19 @@
       "candidate": "a4a1d1c98cf6ef97304fbde70250a72c56688db3",
       "scalar_task": "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION",
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T17:53:16.654983+00:00",
+      "kind": "author_compiled",
+      "task": "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION",
+      "candidate_sha": "a8b7cf74aec0c160dea99d488751b5c02dc2742e",
+      "record_sha256": "868ea3c1e884686178a57db7c45613e6ae4ff6121551d81d7cac3a86d86dc202"
+    },
+    {
+      "at": "2026-10-20T17:53:16.655033+00:00",
+      "kind": "scalar_normal_height_candidate_frozen",
+      "candidate": "a8b7cf74aec0c160dea99d488751b5c02dc2742e",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1587909,7 +1587922,7 @@
       "deepseek": 63
     }
   },
-  "updated_at": "2026-10-20T17:52:38.840012+00:00",
+  "updated_at": "2026-10-20T17:53:16.655035+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1615844,8 +1615857,8 @@
         "RegularLevelArcStraightening"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_PRIMARY_COMPILED_AUDIT_FREEZE_IN_PROGRESS",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL15_STD3_ACTUAL_SMOOTH_CALIBRATION",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-relative-normal-height-calibration",
@@ -1615853,7 +1615866,52 @@
       "consumer": "Actual5D height-compensated relative handle trace",
       "prompt_path": "coord/dispatch/relative-normal-height-calibration/BRIEF.md",
       "ack": "exact signature and actual warning-free primary002 compile received from isolated Codex author",
-      "updated_at": "2026-10-20T17:52:38.840003+00:00"
+      "updated_at": "2026-10-20T17:53:16.655026+00:00",
+      "development_candidates": {
+        "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION": {
+          "a8b7cf74aec0c160dea99d488751b5c02dc2742e": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION",
+            "candidate_sha": "a8b7cf74aec0c160dea99d488751b5c02dc2742e",
+            "base_sha": "a4a1d1c98cf6ef97304fbde70250a72c56688db3",
+            "sources": {
+              "research/git_codex/relative_normal_height_calibration/source/Audit.lean": "409d701f922902cb891fb68de799853e6a5db658d69d137d11650e434362b814",
+              "research/git_codex/relative_normal_height_calibration/source/RelativeNormalHeightCalibration.lean": "4567805925132b95b7e55e20151333ae5e2e1f123bf0de550e4685712817e5a3"
+            },
+            "build": {
+              "module": "RelativeNormalHeightCalibration",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/source/RelativeNormalHeightCalibration.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/objects/RelativeNormalHeightCalibration.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration",
+              "started_at": "2026-10-20T17:50:04.099817+00:00",
+              "finished_at": "2026-10-20T17:50:08.716058+00:00",
+              "exit_code": 0,
+              "source_sha256": "4567805925132b95b7e55e20151333ae5e2e1f123bf0de550e4685712817e5a3",
+              "source_sha256_after": "4567805925132b95b7e55e20151333ae5e2e1f123bf0de550e4685712817e5a3",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/build/RelativeNormalHeightCalibration-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_normal_height_calibration/objects/RelativeNormalHeightCalibration.olean",
+              "olean_sha256": "249b04cf158531bccdec94537b9ab1eb5b8be0b1ca7723bbb84a6e86c1099048"
+            },
+            "dependency_pins": [],
+            "record_sha256": "868ea3c1e884686178a57db7c45613e6ae4ff6121551d81d7cac3a86d86dc202",
+            "recorded_at": "2026-10-20T17:53:16.654679+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION": "a8b7cf74aec0c160dea99d488751b5c02dc2742e"
+      },
+      "candidate_sha": "a8b7cf74aec0c160dea99d488751b5c02dc2742e",
+      "base_sha": "a4a1d1c98cf6ef97304fbde70250a72c56688db3"
     }
   },
   "recovery": {
@@ -1616808,6 +1616866,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "92cce2d558ba5495baf2b4bf24013979e698615c18b69f758dcd4bc2ef2342c3",
       "updated_at": "2026-10-20T17:52:38.839926+00:00"
+    },
+    "cx-relative-normal-height-calibration": {
+      "task_id": "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION",
+      "candidate_sha": "a8b7cf74aec0c160dea99d488751b5c02dc2742e",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "868ea3c1e884686178a57db7c45613e6ae4ff6121551d81d7cac3a86d86dc202",
+      "updated_at": "2026-10-20T17:53:16.654972+00:00"
     }
   },
   "dispatch_context_policy": {
