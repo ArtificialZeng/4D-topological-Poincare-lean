@@ -4,10 +4,10 @@ Exclusive DeepSeek scope research/git_deepseek/DS-128-finite-transverse-level-cr
 
 Exact first theorem, no desired finite-set input:
 ```lean
-theorem finite_transverse_level_crossings (phi : Real -> Real)
-  (hphi : ContDiff Real 1 phi) (a : Real)
-  (htrans : forall t in Set.Icc (0:Real) 1, phi t=a -> deriv phi t != 0) :
-  {t:Real | t in Set.Icc (0:Real) 1 /\ phi t=a}.Finite
+theorem finite_transverse_level_crossings (phi : ℝ → ℝ)
+    (hphi : ContDiff ℝ 1 phi) (a : ℝ)
+    (htrans : ∀ t ∈ Set.Icc (0 : ℝ) 1, phi t = a → deriv phi t ≠ 0) :
+    {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ phi t = a}.Finite
 ```
 
 Second mandatory theorem: from same data produce N:Nat and tau:Fin N -> Real with StrictMono tau and Set.range tau exactly that LITERAL crossing set. Empty crossing set must work N=0. With endpoint noncrossing assumptions phi0!=a/phi1!=a also record all enumerated values in Ioo01. No assumed Finite/DiscreteTopology/crossing enumeration as final input. Optional only after metadata: insert endpoints0,1 into ordered breaks and prove nolevel/single-sign on consecutive open gaps from continuity; do not delay the two mandatory exact targets for this.
