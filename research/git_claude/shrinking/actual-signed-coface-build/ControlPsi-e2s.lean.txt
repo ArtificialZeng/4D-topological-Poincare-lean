@@ -1,0 +1,27 @@
+import ActualBoundaryPsiHLowMap
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+open Poincare4D.CoreFramedTubeBridge
+open GeneratorCompressionDisk GeneratorAnnulusCut GeneratorLocalCutBoundary GeneratorLocalCutDisk
+open Poincare4D.BoundaryPeriodicLocal
+
+/-- CONTROL 1 (must fail): the lower bottom side claimed without the negative-sign port shift `π`. -/
+theorem control_hLow_bot {X : ℝ} (h0 : -1 / 4 ≤ X) (h1 : X ≤ 1 / 4) :
+    hLow ⟨X, 1 / 2⟩ = annulusPage true (portSigma true, Circle.exp (kHinv true X)) := by
+  rw [hLow_bot h0 h1]
+
+/-- CONTROL 2 (must fail): the negative-sign Hopf region claimed to take the LEFT strip edge on its side `X = -1/4`. -/
+theorem control_hRegTrue_left {Y : ℝ} (h0 : 0 ≤ Y) (h1 : Y ≤ 1 / 2) :
+    hRegTrue.f ⟨-1 / 4, Y⟩ = pageChart true (((Y : ℝ) : loopCircle), leftEdge true) := by
+  rw [hRegTrue.left h0 h1]
+
+/-- CONTROL 3 (must fail): the lower cell map claimed to send the top side onto the bottom port. -/
+theorem control_cellLow_top {X : ℝ} (h0 : -1 / 4 ≤ X) (h1 : X ≤ 1 / 4) :
+    cellLow (GeneratorOutsideCutQuad.repr ⟨X, eRho⟩) = Pport (2 * X + 1 / 2) := by
+  rw [cellLow_top h0 h1]
+
+end Poincare4D.ActualBoundaryPsi
