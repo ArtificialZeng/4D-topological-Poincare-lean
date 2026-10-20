@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T23:51:59.040835+00:00
+Updated: 2026-10-20T00:03:20.812699+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,10 +18,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
-| CX-ORIGINAL-DISTINCT-MORSE-REALIZATION | codex | IN_PROGRESS |  |
-| CX-HIGH-INDEX-CELL-PI1 | codex | IN_PROGRESS |  |
-| CX-ACTUAL-MORSE-HEIGHT-TRANSLATION | codex | IN_PROGRESS |  |
 | CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER | codex | IN_PROGRESS |  |
+| CX-TRANSVERSE-SPHERE-INTERSECTIONS | codex | IN_PROGRESS |  |
+| CX-NATIVE-RELATIVE-CRITICAL-SWAP | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -413,10 +412,12 @@ External reservation CX-ACTUAL-FRAMED-SPHERE-TRANSPORT: L2_SCOPED_INDEPENDENTLY_
 External reservation CX-ACTUAL-LOCALLY-FINITE-MORSE-PERTURBATION: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-ORIGINAL-SMOOTH-BUFFER-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-SMOOTH-TRANSPORT-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
-External reservation CX-ORIGINAL-DISTINCT-MORSE-REALIZATION: ACTUAL_ACK_BOUNDED_PROOF_DEVELOPMENT — 
-External reservation CX-HIGH-INDEX-CELL-PI1: ACTUAL_ACK_BOUNDED_PROOF_DEVELOPMENT — 
-External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: ACTUAL_ACK_SOURCE_PRODUCER_DEVELOPMENT — 
-External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: ACTUAL_ACK_READONLY_PREPARATION_WAIT_FINAL_FROZEN_TARGETS — 
+External reservation CX-ORIGINAL-DISTINCT-MORSE-REALIZATION: AUTHOR_COMPILED — 
+External reservation CX-HIGH-INDEX-CELL-PI1: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: ACTUAL_ACK_FROZEN18_MILESTONE_GATE — 
+External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: ACTUAL_AGENT_ACK_HARD_PRODUCER_DEVELOPMENT — 
+External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: ACTUAL_AGENT_ACK_HARD_PRODUCER_DEVELOPMENT — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
