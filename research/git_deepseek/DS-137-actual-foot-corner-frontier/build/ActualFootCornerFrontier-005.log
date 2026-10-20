@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/source/ActualFootCornerFrontier.lean:114:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualFootCornerFrontier.frontier_transport`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ M]
+  [T2Space M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ M] [T2Space M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/source/ActualFootCornerFrontier.lean:163:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/source/ActualFootCornerFrontier.lean:200:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+@Poincare4D.ActualFootCornerFrontier.frontier_transport : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ M] [T2Space M]
+  (A :
+    PartialDiffeomorph Poincare4D.ManifoldArcRealization.ArcModel 𝓘(ℝ, Poincare4D.Euclidean4)
+      Poincare4D.ManifoldArcRealization.ArcParameters M ∞)
+  (S : Set M) (S0 U : Set Poincare4D.ManifoldArcRealization.ArcParameters),
+  IsOpen U →
+    U ⊆ A.source →
+      (∀ w ∈ U, ↑A.toPartialEquiv w ∈ S ↔ w ∈ S0) →
+        ∀ {w : Poincare4D.ManifoldArcRealization.ArcParameters},
+          w ∈ U → (↑A.toPartialEquiv w ∈ frontier S ↔ w ∈ frontier S0)
+Poincare4D.ActualFootCornerFrontier.frontier_modelInitial : ∀ (r : ℝ),
+  0 < r →
+    frontier (Poincare4D.ActualFootCornerFrontier.modelInitial r) =
+      Poincare4D.ActualFootCornerFrontier.modelInitialFrontier r
+@frontier_eq_closure_inter_closure : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},
+  frontier s = closure s ∩ closure sᶜ
+@closure_sdiff_interior : ∀ {X : Type u_1} [inst : TopologicalSpace X] (s : Set X), closure s \ interior s = frontier s
+@mem_closure_iff : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x : X} {s : Set X},
+  x ∈ closure s ↔ ∀ (o : Set X), IsOpen o → x ∈ o → (o ∩ s).Nonempty
+@interior_maximal : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s t : Set X}, t ⊆ s → IsOpen t → t ⊆ interior s
+@closure_compl : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X}, closure sᶜ = (interior s)ᶜ
+@closure_prod_eq : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X}
+  {t : Set Y}, closure (s ×ˢ t) = closure s ×ˢ closure t
+@closure_Ioi : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : LinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] (a : α) [NoMaxOrder α], closure (Ioi a) = Ici a
+@closure_Iio : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : LinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] (a : α) [NoMinOrder α], closure (Iio a) = Iic a
+@mem_prod : ∀ {α : Type u_1} {β : Type u_2} {s : Set α} {t : Set β} {p : α × β}, p ∈ s ×ˢ t ↔ p.1 ∈ s ∧ p.2 ∈ t
+@PartialDiffeomorph.toOpenPartialHomeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                {H₁ : Type u_4} →
+                  [inst_5 : TopologicalSpace H₁] →
+                    {H₂ : Type u_5} →
+                      [inst_6 : TopologicalSpace H₂] →
+                        {I : ModelWithCorners 𝕜 E H₁} →
+                          {J : ModelWithCorners 𝕜 F H₂} →
+                            {M : Type u_6} →
+                              [inst_7 : TopologicalSpace M] →
+                                [inst_8 : ChartedSpace H₁ M] →
+                                  {N : Type u_7} →
+                                    [inst_9 : TopologicalSpace N] →
+                                      [inst_10 : ChartedSpace H₂ N] →
+                                        {n : ℕ∞ω} → PartialDiffeomorph I J M N n → OpenPartialHomeomorph M N
+@OpenPartialHomeomorph.isOpen_image_of_subset_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {s : Set X}, IsOpen s → s ⊆ e.source → IsOpen (↑e '' s)
+@OpenPartialHomeomorph.isOpen_inter_preimage : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) {s : Set Y}, IsOpen s → IsOpen (e.source ∩ ↑e ⁻¹' s)
+@PartialDiffeomorph.toFun'_toOpenPartialHomeomorph : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {H₁ : Type u_4} [inst_5 : TopologicalSpace H₁] {H₂ : Type u_5}
+  [inst_6 : TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H₁ M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace H₂ N] {n : ℕ∞ω} (Φ : PartialDiffeomorph I J M N n),
+  ↑Φ.toOpenPartialHomeomorph = ↑Φ.toPartialEquiv

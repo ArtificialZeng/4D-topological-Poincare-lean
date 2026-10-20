@@ -1,0 +1,81 @@
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelInitialFrontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelTerminalFrontier.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_transport	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelInitial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelTerminal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelInitial._simp_1_2	false	true	#[propext]
+AUDIT	_private.ActualFootCornerFrontier.0.Poincare4D.ActualFootCornerFrontier.frontier_congr_of_open	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualFootCornerFrontier.0.Poincare4D.ActualFootCornerFrontier.closure_norm_gt	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelTerminal._simp_1_4	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelInitial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelTerminalFrontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelInitial._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelTerminal.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelTerminal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelTerminal._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelInitial._simp_1_4	false	true	#[propext]
+AUDIT	Poincare4D.ActualFootCornerFrontier.exists_actual_foot_corner_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualFootCornerFrontier.0.Poincare4D.ActualFootCornerFrontier.closure_norm_gt._abel_1_2	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.frontier_modelTerminal._simp_1_2	false	true	#[propext]
+AUDIT	_private.ActualFootCornerFrontier.0.Poincare4D.ActualFootCornerFrontier.closure_norm_gt._abel_1_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelInitial.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualFootCornerFrontier.0.Poincare4D.ActualFootCornerFrontier.frontier_congr_of_open._simp_1_1	true	true	#[propext]
+AUDIT	Poincare4D.ActualFootCornerFrontier.modelInitialFrontier.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualFootCornerFrontier	23
+COUNT	23
+STD3	#[propext, Classical.choice, Quot.sound]
+@frontier_transport : ∀ {M : Type} [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [T2Space M]
+  (A :
+    PartialDiffeomorph Poincare4D.ManifoldArcRealization.ArcModel (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+      Poincare4D.ManifoldArcRealization.ArcParameters M ↑⊤)
+  (S : Set M) (S0 U : Set Poincare4D.ManifoldArcRealization.ArcParameters),
+  IsOpen U →
+    U ⊆ A.source →
+      (∀ w ∈ U, ↑A.toPartialEquiv w ∈ S ↔ w ∈ S0) →
+        ∀ {w : Poincare4D.ManifoldArcRealization.ArcParameters},
+          w ∈ U → (↑A.toPartialEquiv w ∈ frontier S ↔ w ∈ frontier S0)
+frontier_modelInitial : ∀ (r : ℝ), 0 < r → frontier (modelInitial r) = modelInitialFrontier r
+frontier_modelTerminal : ∀ (r : ℝ), 0 < r → frontier (modelTerminal r) = modelTerminalFrontier r
+@exists_actual_foot_corner_frontier : ∀ {M : Type} {X : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_4 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T} {g : X → ℝ} {ι : M → X}
+  {C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {x | ι x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ g y}}}
+  (F : Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C g ι)
+  (x : (i : Fin n) × Fin (C.pieces i).count),
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 / 8 ∧
+        (∀ (t : ℝ) (v : Fin 3 → ℝ),
+            ‖v‖ < (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+              |t| < ε →
+                (t, v) ∈ (F.halfspaces x).chart.source ∧
+                  ↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈ D ∧
+                    (↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈
+                        frontier
+                          (Poincare4D.ActualEnlargedTailConnectivity.enlargedTail
+                            (Poincare4D.ActualRelativeHandleFootCorner.halfFamily F)) ↔
+                      t = 0 ∧ Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x ≤ ‖v‖ ∨
+                        0 ≤ t ∧ ‖v‖ = Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x)) ∧
+          ∀ (t : ℝ) (v : Fin 3 → ℝ),
+            ‖v‖ < (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+              |t - 1| < ε →
+                (t, v) ∈ (F.halfspaces x).chart.source ∧
+                  ↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈ D ∧
+                    (↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈
+                        frontier
+                          (Poincare4D.ActualEnlargedTailConnectivity.enlargedTail
+                            (Poincare4D.ActualRelativeHandleFootCorner.halfFamily F)) ↔
+                      t = 1 ∧ Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x ≤ ‖v‖ ∨
+                        t ≤ 1 ∧ ‖v‖ = Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x)
+'Poincare4D.ActualFootCornerFrontier.frontier_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFootCornerFrontier.frontier_modelInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFootCornerFrontier.frontier_modelTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFootCornerFrontier.exists_actual_foot_corner_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

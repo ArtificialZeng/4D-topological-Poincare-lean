@@ -1,0 +1,47 @@
+@OpenPartialHomeomorph.preimage_frontier : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) (s : Set Y),
+  e.source ∩ ↑e ⁻¹' frontier s = e.source ∩ frontier (↑e ⁻¹' s)
+@OpenPartialHomeomorph.continuousOn : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y), ContinuousOn (↑e) e.source
+@Metric.mem_closure_iff : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {s : Set α} {a : α},
+  a ∈ closure s ↔ ∀ ε > 0, ∃ b ∈ s, dist a b < ε
+@IsClosed.frontier_eq : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},
+  IsClosed s → frontier s = s \ interior s
+@Metric.mem_nhds_iff : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {x : α} {s : Set α},
+  s ∈ nhds x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
+@Poincare4D.ActualRelativeHandleFootCorner.exists_actual_foot_corner : ∀ {M : Type} {X : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_4 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T} {g : X → ℝ} {ι : M → X}
+  {C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {x | ι x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ g y}}}
+  (F : Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C g ι)
+  (x : (i : Fin n) × Fin (C.pieces i).count),
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 / 4 ∧
+        (∀ (t : ℝ) (v : Fin 3 → ℝ),
+            ‖v‖ ≤ (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+              |t| < ε →
+                (↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈
+                    Poincare4D.ActualEnlargedTailConnectivity.enlargedTail
+                      (Poincare4D.ActualRelativeHandleFootCorner.halfFamily F) ↔
+                  t ≤ 0 ∨ ‖v‖ ≤ Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x)) ∧
+          (∀ (t : ℝ) (v : Fin 3 → ℝ),
+              ‖v‖ ≤ (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+                |t - 1| < ε →
+                  (↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈
+                      Poincare4D.ActualEnlargedTailConnectivity.enlargedTail
+                        (Poincare4D.ActualRelativeHandleFootCorner.halfFamily F) ↔
+                    1 ≤ t ∨ ‖v‖ ≤ Poincare4D.ActualRelativeHandleFootCorner.halfRadius F x)) ∧
+            (∀ (t : ℝ) (v : Fin 3 → ℝ),
+                ‖v‖ ≤ (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+                  |t| < ε →
+                    (t, v) ∈ (F.halfspaces x).chart.source ∧ ↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈ D) ∧
+              ∀ (t : ℝ) (v : Fin 3 → ℝ),
+                ‖v‖ ≤ (Poincare4D.ActualRelativeHandleFootCorner.parentTube F x).radius →
+                  |t - 1| < ε →
+                    (t, v) ∈ (F.halfspaces x).chart.source ∧ ↑(F.halfspaces x).chart.toPartialEquiv (t, v) ∈ D
