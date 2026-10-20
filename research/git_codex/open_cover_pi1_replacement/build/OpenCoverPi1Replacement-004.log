@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:84:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:91:4: error: Tactic `apply` failed: could not unify the conclusion of `@Functor.ext`
+  ?F1 = ?F2
+with the goal
+  FundamentalGroupoid.map (interToLeft U V) ⋙ L = FundamentalGroupoid.map (interToRight U V) ⋙ R
+
+Note: The full type of `@Functor.ext` is
+  ∀ {F : Type ?u.82 → Type ?u.81} {F1 F2 : _root_.Functor F} [LawfulFunctor F] [LawfulFunctor F],
+    (∀ (α β : Type ?u.82) (f : α → β) (x : F α), f <$> x = f <$> x) → F1 = F2
+
+X : Type u
+inst✝¹ : TopologicalSpace X
+inst✝ : PathConnectedSpace X
+U V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝¹] V
+hcover : U ∪ V = univ
+hover : IsPathConnected (U ∩ V)
+y : X
+hy : y ∈ U ∩ V
+yU : ↑U := ⟨y, ⋯⟩
+this : Groupoid (Discrete (ZerothHomotopy ↑U)) :=
+  { toCategory := discreteCategory (ZerothHomotopy ↑U), inv := fun {X_1 Y} h => { eq := ⋯ }, inv_comp := ⋯,
+    comp_inv := ⋯ }
+L : FundamentalGroupoid ↑U ⥤ Discrete (ZerothHomotopy ↑U) := pathComponentFunctor ↑U
+R : FundamentalGroupoid ↑V ⥤ Discrete (ZerothHomotopy ↑U) :=
+  (Functor.const (FundamentalGroupoid ↑V)).obj { as := ZerothHomotopy.mk yU }
+⊢ FundamentalGroupoid.map (interToLeft U V) ⋙ L = FundamentalGroupoid.map (interToRight U V) ⋙ R

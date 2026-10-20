@@ -1,0 +1,71 @@
+AUDIT	Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective_of_pathConnected_ambient	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.pushout_left_bijective_of_right_bijective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective_at_overlap	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.pathConnectedSpace_left_of_open_cover	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.simplyConnectedSpace_left_of_open_cover_right_bijective	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.OpenCoverPi1Replacement.0.Poincare4D.OpenCoverPi1Replacement.pathComponentFunctor._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OpenCoverPi1Replacement.openCover_based_left_bijective	#[propext, Classical.choice, Quot.sound]
+MODULE	PushoutPi1Replacement	1
+MODULE	OpenCoverPi1Replacement	12
+COUNT	13
+@Poincare4D.OpenCoverPi1Replacement.pushout_left_bijective_of_right_bijective : ∀ {A G H P : GrpCat} (f : A ⟶ G)
+  (g : A ⟶ H) (j : G ⟶ P) (k : H ⟶ P),
+  CategoryTheory.IsPushout f g j k →
+    Function.Bijective ⇑(CategoryTheory.ConcreteCategory.hom g) →
+      Function.Bijective ⇑(CategoryTheory.ConcreteCategory.hom j)
+@Poincare4D.OpenCoverPi1Replacement.openCover_based_left_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ (x : X) (hx : x ∈ U ∩ V) [PathConnectedSpace ↑U] [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)],
+          Function.Bijective
+              ⇑(CategoryTheory.ConcreteCategory.hom
+                  (DifferentialGeometry.Topology.VanKampen.fundamentalGroupInterToRight U V x hx)) →
+            Function.Bijective
+              ⇑(CategoryTheory.ConcreteCategory.hom
+                  (DifferentialGeometry.Topology.VanKampen.fundamentalGroupLeftToAmbient U x ⋯))
+@Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective_at_overlap : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ (y : ↑(U ∩ V)) [PathConnectedSpace ↑U] [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)],
+          Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.interToRight U V) y) →
+            Function.Bijective
+              ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.subsetToAmbient U) ⟨↑y, ⋯⟩)
+@Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ (y : ↑(U ∩ V)) [PathConnectedSpace ↑U] [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)],
+          Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.interToRight U V) y) →
+            ∀ (x : ↑U),
+              Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.subsetToAmbient U) x)
+@Poincare4D.OpenCoverPi1Replacement.pathConnectedSpace_left_of_open_cover : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (U V : Set X),
+  IsOpen U → IsOpen V → U ∪ V = Set.univ → IsPathConnected (U ∩ V) → PathConnectedSpace ↑U
+@Poincare4D.OpenCoverPi1Replacement.openCover_left_bijective_of_pathConnected_ambient : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [PathConnectedSpace X] (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)] (y : ↑(U ∩ V)),
+          Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.interToRight U V) y) →
+            ∀ (x : ↑U),
+              Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.subsetToAmbient U) x)
+@Poincare4D.OpenCoverPi1Replacement.simplyConnectedSpace_left_of_open_cover_right_bijective : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [SimplyConnectedSpace X] (U V : Set X),
+  IsOpen U →
+    IsOpen V →
+      U ∪ V = Set.univ →
+        ∀ [PathConnectedSpace ↑V] [PathConnectedSpace ↑(U ∩ V)] (y : ↑(U ∩ V)),
+          Function.Bijective ⇑(FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.interToRight U V) y) →
+            SimplyConnectedSpace ↑U

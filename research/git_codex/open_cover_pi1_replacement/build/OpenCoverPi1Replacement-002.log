@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:93:60: error(lean.invalidField): Invalid field `joined_iff`: The environment does not contain `Topology.IsInducing.joined_iff`, so it is not possible to project the field `joined_iff` from an expression
+  IsInducing.subtypeVal
+of type `IsInducing Subtype.val`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:94:4: error: unsolved goals
+case h_map
+X : Type u
+inst✝¹ : TopologicalSpace X
+inst✝ : PathConnectedSpace X
+U V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝¹] V
+hcover : U ∪ V = univ
+hover : IsPathConnected (U ∩ V)
+y : X
+hy : y ∈ U ∩ V
+yU : ↑U := ⋯
+L : FundamentalGroupoid ↑U ⥤ Discrete (ZerothHomotopy ↑U) := ⋯
+R : FundamentalGroupoid ↑V ⥤ Discrete (ZerothHomotopy ↑U) := ⋯
+a b : FundamentalGroupoid ↑(U ∩ V)
+p : a ⟶ b
+⊢ ((FundamentalGroupoid.map (interToLeft U V) ⋙ L).obj a ⟶ (FundamentalGroupoid.map (interToLeft U V) ⋙ L).obj b) =
+    ((FundamentalGroupoid.map (interToRight U V) ⋙ R).obj a ⟶ (FundamentalGroupoid.map (interToRight U V) ⋙ R).obj b)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:96:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Groupoid (Discrete (ZerothHomotopy ↑U))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_cover_pi1_replacement/OpenCoverPi1Replacement.lean:78:64: error: unsolved goals
+X : Type u
+inst✝¹ : TopologicalSpace X
+inst✝ : PathConnectedSpace X
+U V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝¹] V
+hcover : U ∪ V = univ
+hover : IsPathConnected (U ∩ V)
+y : X
+hy : y ∈ U ∩ V
+yU : ↑U := ⟨y, ⋯⟩
+L : FundamentalGroupoid ↑U ⥤ Discrete (ZerothHomotopy ↑U) := pathComponentFunctor ↑U
+R : FundamentalGroupoid ↑V ⥤ Discrete (ZerothHomotopy ↑U) :=
+  (Functor.const (FundamentalGroupoid ↑V)).obj { as := ZerothHomotopy.mk yU }
+hcompat : FundamentalGroupoid.map (interToLeft U V) ⋙ L = FundamentalGroupoid.map (interToRight U V) ⋙ R
+F : sorry := sorry
+⊢ PathConnectedSpace ↑U
