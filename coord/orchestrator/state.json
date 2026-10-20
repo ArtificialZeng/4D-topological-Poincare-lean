@@ -1585067,6 +1585067,23 @@
       "kind": "same_R_retained_tail_assembly_started",
       "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
       "dependencies_fixed": true
+    },
+    {
+      "at": "2026-10-20T12:05:33.348351+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
+      "candidate_sha": "915d346e5443dfd646df468d0b365a7f9a26713a",
+      "record_sha256": "6547bca6c1589729d8be3ded1f3d455d5629e70f3f9cc8d6677e04acedf09fcc"
+    },
+    {
+      "at": "2026-10-20T12:05:33.348405+00:00",
+      "kind": "actual_density_compiled_and_consumed",
+      "source_sha": "915d346e5443dfd646df468d0b365a7f9a26713a",
+      "new_targets": [
+        "CX-RETAINED-INSTANT-PUSH-DENSITY",
+        "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY"
+      ],
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1585991,7 +1586008,7 @@
       "deepseek": 37
     }
   },
-  "updated_at": "2026-10-20T12:02:53.608994+00:00",
+  "updated_at": "2026-10-20T12:05:33.348407+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1607070,8 +1607087,8 @@
     "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY": {
       "id": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "EXPLICIT_TAKEOVER_NO_ACTIVE_DS_WRITER",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL3_STD3_AFTER_EXPLICIT_TAKEOVER",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "allowed_paths": [
@@ -1607092,7 +1607109,57 @@
       "proof_accepted": false,
       "previous_attempt": "DS117, 40-step API inventory, zero written Lean; no auth/quota fault.",
       "next_step": "Actual Lean implementation now; retain inherited DS reasoning provenance.",
-      "updated_at": "2026-10-20T11:55:45.816699+00:00"
+      "updated_at": "2026-10-20T12:05:33.348389+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY": {
+          "915d346e5443dfd646df468d0b365a7f9a26713a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
+            "candidate_sha": "915d346e5443dfd646df468d0b365a7f9a26713a",
+            "base_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d",
+            "sources": {
+              "research/git_codex/actual_strict_sublevel_density_takeover/Audit.lean": "f2c6b18521edd19e04ddbe1c48d031c93aef8509e7422929c1f1e30144cd3056",
+              "research/git_codex/actual_strict_sublevel_density_takeover/ActualStrictSublevelDensity.lean": "52abdde5845314855a838ba2df7fcd10a107c22a9ad838848cd270efbe051cdf"
+            },
+            "build": {
+              "module": "ActualStrictSublevelDensity",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover/ActualStrictSublevelDensity.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover/objects/ActualStrictSublevelDensity.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover",
+              "exit_code": 0,
+              "started_at": "2026-10-20T12:00:12.794904+00:00",
+              "finished_at": "2026-10-20T12:00:19.889599+00:00",
+              "seconds": 7.094529167,
+              "source_sha256": "52abdde5845314855a838ba2df7fcd10a107c22a9ad838848cd270efbe051cdf",
+              "source_sha256_after": "52abdde5845314855a838ba2df7fcd10a107c22a9ad838848cd270efbe051cdf",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover/build/ActualStrictSublevelDensity-006.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "0ec9b276fd04948bf7d2d17192707dd73cf1780db4122e661a513720e820f0b7",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_sublevel_density_takeover/objects/ActualStrictSublevelDensity.olean",
+              "olean_sha256": "3374e48752ed37d20244bce56b5eb1eca635825d43b98f04bef521b9df35cc25"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH",
+                "candidate_sha": "9a4fbf76fd9f54cb2fca9252ce955f1ddb7a70dc"
+              }
+            ],
+            "record_sha256": "6547bca6c1589729d8be3ded1f3d455d5629e70f3f9cc8d6677e04acedf09fcc",
+            "recorded_at": "2026-10-20T12:05:33.348135+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY": "915d346e5443dfd646df468d0b365a7f9a26713a"
+      },
+      "candidate_sha": "915d346e5443dfd646df468d0b365a7f9a26713a"
     },
     "DS-118-RETAINED-COLLAR-COMPONENTS": {
       "id": "DS-118-RETAINED-COLLAR-COMPONENTS",
@@ -1607187,6 +1607254,63 @@
       "consumer": "True regular collar restricted to retained components, compatible end improvement.",
       "next_step": "Collared frontier and exact compact-piece interior formula; no pi0 injectivity or product conclusion.",
       "updated_at": "2026-10-20T12:02:53.608732+00:00"
+    },
+    "CX-RETAINED-INSTANT-PUSH-DENSITY": {
+      "id": "CX-RETAINED-INSTANT-PUSH-DENSITY",
+      "owner": "codex",
+      "state": "IN_PROGRESS",
+      "status": "INTERNAL_AUTHOR_ACTUAL_DENSITY",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/retained_instant_push_density/"
+      ],
+      "dependencies": [
+        "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+          "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25"
+        }
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "Under closed A/open B subset A and continuous instant push in LC X, every pushed retained point remains retained, closure(retained A intersect B)=retained A, and retained A=closure(interior(retained A)); no density input.",
+      "consumer": "Original filled compact piece regular closure/interior formula and collar.",
+      "next_step": "Root actual filled regular tail identity.",
+      "updated_at": "2026-10-20T12:05:33.348397+00:00"
+    },
+    "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY": {
+      "id": "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY",
+      "owner": "codex",
+      "state": "IN_PROGRESS",
+      "status": "ROOT_EXACT_ORIGINAL_COMPACT_PIECE",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_filled_regular_tail_identity/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
+        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
+          "candidate_sha": "915d346e5443dfd646df468d0b365a7f9a26713a"
+        },
+        {
+          "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+          "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+        }
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "For SAME original R,n, filledHull(original stage)=closure(complement of literal retained closed-tail set). Upper-tail point compact closed component iff original point lies in filledHull. Retained tail/interior identity only after producer exists.",
+      "consumer": "Actual compact first end improvement with original regular frontier/collar.",
+      "next_step": "Combine actual retained regular closed density and collar.",
+      "updated_at": "2026-10-20T12:05:33.348403+00:00"
     }
   },
   "recovery": {
