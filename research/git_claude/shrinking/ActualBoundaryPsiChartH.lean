@@ -105,7 +105,7 @@ def kHinv (X : ℝ) : ℝ :=
   if X ≤ 1 / 8 then (Real.pi / 2 + rho s / 2) + (X + 1 / 4) / (3 / 8) * (3 * Real.pi / 2 - rho s / 2)
   else 2 * Real.pi + (X - 1 / 8) / (1 / 8) * (Real.pi / 2 - rho s / 2)
 
-theorem rho_lt_pi : rho s < Real.pi := by
+theorem rho_lt_pi_chart : rho s < Real.pi := by
   have := rho_lt_eighth s; linarith [Real.two_le_pi]
 
 theorem continuous_kHinv : Continuous (kHinv s) := by
@@ -128,7 +128,7 @@ theorem kHinv_mid : kHinv s (1 / 8) = 2 * Real.pi := by
 
 theorem kHinv_strictMonoOn : StrictMonoOn (kHinv s) (Icc (-1 / 4) (1 / 4)) := by
   have hp := Real.pi_pos
-  have hr := rho_lt_pi s
+  have hr := rho_lt_pi_chart s
   have hr0 := rho_pos s
   intro X hX X' hX' hlt
   unfold kHinv
