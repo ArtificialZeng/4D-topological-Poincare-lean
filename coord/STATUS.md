@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:23:43.380620+00:00
+Updated: 2026-10-20T19:26:45.457716+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -729,7 +729,7 @@ External reservation CX-ACTUAL-WHOLE-HALFHANDLE-NATIVE-EXTENSION: AUTHOR_COMPILE
 External reservation development-pull-cbca44a9da334eef8b5ed9fdff316072: HANDED_OFF — Author compiled 1a95abb46535b7a5604708da430dd11998ba79cb
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION: AUTHOR_COMPILED_ALL25_STD3_SHARED_CLOCK_RESTRICTION — 
 External reservation CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE: AUTHOR_COMPILED_ALL44_STD3_SAME_ACTUAL_MAP_NATIVE_AND_RETENTION — 
-External reservation DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES: FINITE_SAME_MAP_NATIVE_RETAINED_PAIR_AND_ACTUAL_CLOSED_ADJUNCTION — 
+External reservation DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES: AUTHOR_COMPILED_ALL33_STD3_METADATA_ONLY_RECOVERY — 
 External reservation development-pull-65a5594f189a4f769648eeb653145f63: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-SMOOTH-RETAINED-HALFHANDLE-FAMILY: AUTHOR_COMPILED_ALL3_STD3_R_ONLY_ORIGINAL_STAGE_FAMILY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
