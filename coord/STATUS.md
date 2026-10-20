@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:07:48.921718+00:00
+Updated: 2026-10-20T08:12:05.827430+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
 | claude | BUSY | 2026-10-20T07:21:17.146058+00:00 | Existing native E2 author has advancing actual PolarData/window source reads and222.1k thinkingtokens, empty input, no project permission prompt. Hand/numerical340c7 remains separate from last Lean9060e28. |
-| deepseek | AVAILABLE | 2026-10-20T08:00:01.048505+00:00 | DS104 actual compile/std3 and guardedhost handoff complete. Source-preserving metadata fix only; next exact consumer under root specification. |
+| deepseek | AVAILABLE | 2026-10-20T08:00:01.048505+00:00 | DS104 full successful authorhandoff d442; exact DS105 independent true consumer ready, no quota/auth/permissions wait. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -24,6 +24,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS | codex | IN_PROGRESS | Actual original tube definition check succeeded; active isolated author source. No framing/product/DET claim. |
 | CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION | codex | IN_PROGRESS | Real chart derivative and actual coordinate velocity proof plus H chainrule and mandatory two-tube consumer. DS104 pure mixed normed derivative kept separate. |
 | CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING | codex | IN_PROGRESS | Actual source frame/smoothness/closedembedding then exact canonicalOPEN E transport and endpointregularity derivation; root genericframe89b14aa reused. |
+| DS-105-MIXED-CORNER-FRAME | deepseek | READY | Actually claim released slot, write source first, exact finite-dimensional normedlinear algebra only. |
+| CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -514,6 +516,8 @@ External reservation CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION: ACTUAL_AUTHOR_ACK �
 External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: AUTHOR_COMPILED — 
 External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
 External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: ACTUAL_AUTHOR_ACK_EXACT_PRODUCER — 
+External reservation DS-105-MIXED-CORNER-FRAME: READY_EXACT_CONSUMER_ACKED_LINEAR_FRAME — 
+External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: ACTUAL_AUTHOR_ACK_EXACT_LOCAL_FRAME — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
