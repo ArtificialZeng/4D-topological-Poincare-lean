@@ -1,0 +1,152 @@
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.same_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.exists_original_boundary_compatible_neat_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.halfspaces	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.charted	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.exists_boundary_compatible_neat_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	BoundaryCompatibleNeatFamily	19
+MODULE	OriginalBoundaryCompatibleNeatFamily	1
+COUNT	20
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.halfspaces : {M : Type} →
+  {X : Type u_1} →
+    [inst : TopologicalSpace M] →
+      [inst_1 : TopologicalSpace X] →
+        [inst_2 : ChartedSpace Poincare4D.Euclidean4 M] →
+          [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] →
+            [inst_4 : T2Space M] →
+              {f : M → ℝ} →
+                {a : ℝ} →
+                  {n : ℕ} →
+                    {D S : Set M} →
+                      {p q : Fin n → M} →
+                        {γ : Fin n → ℝ → M} →
+                          {V : Fin n → Set M} →
+                            {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)} →
+                              {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T} →
+                                {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S} →
+                                  {g : X → ℝ} →
+                                    {ι : M → X} →
+                                      (self : Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C g ι) →
+                                        (x : (i : Fin n) × Fin (C.pieces i).count) →
+                                          Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart
+                                            (self.charted.collars x) g ι
+@Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily.same_chart : ∀ {M : Type} {X : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_4 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S} {g : X → ℝ} {ι : M → X}
+  (self : Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C g ι)
+  (x : (i : Fin n) × Fin (C.pieces i).count), (self.halfspaces x).chart = self.charted.charts x
+@Poincare4D.BoundaryCompatibleNeatFamily.exists_boundary_compatible_neat_family : ∀ {M : Type} {X : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_4 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D : Set M} (g : X → ℝ) (ι : M → X),
+  Continuous ι →
+    (∀ (x : M), g (ι x) = f x) →
+      IsOpen D →
+        ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+          ∀ {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+            {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+            {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+            (C :
+              Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+                {x | ι x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ g y}})
+            (Q : Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C),
+            ∃ F,
+              (∀ (x : (i : Fin n) × Fin (C.pieces i).count), F.charted.family.regions x = Q.family.regions x) ∧
+                ∀ (x : (i : Fin n) × Fin (C.pieces i).count),
+                  (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧
+                    (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧
+                      Set.range (F.charted.collars x).neat.map ⊆ Set.range (Q.collars x).neat.map ∧
+                        Set.range (F.charted.family.tubes x).map ⊆ Set.range (Q.family.tubes x).map
+@Poincare4D.BoundaryCompatibleNeatFamily.exists_original_boundary_compatible_neat_family : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j k,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          (∀ (n : ℕ), j n < k n ∧ k n < j (n + 1)) ∧
+            ∀ (n : ℕ),
+              (∀ {nPairs : ℕ} (p q : Fin nPairs → P),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q F,
+                            (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                F.charted.family.regions x = Q.family.regions x) ∧
+                              (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                  (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧
+                                    (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧
+                                      Set.range (F.charted.collars x).neat.map ⊆ Set.range (Q.collars x).neat.map ∧
+                                        Set.range (F.charted.family.tubes x).map ⊆ Set.range (Q.family.tubes x).map) ∧
+                                ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                  (v : ↑(Metric.closedBall 0 (F.charted.collars x).neat.radius)),
+                                  (Poincare4D.ProperCobordism.bottom ↑U) ((F.charted.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                      frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                    (Poincare4D.ProperCobordism.bottom ↑U)
+                                        ((F.charted.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                      frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))) ∧
+                ∀ {nPairs : ℕ} (p q : Fin nPairs → ↥U),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q F,
+                            (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                F.charted.family.regions x = Q.family.regions x) ∧
+                              (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                  (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧
+                                    (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧
+                                      Set.range (F.charted.collars x).neat.map ⊆ Set.range (Q.collars x).neat.map ∧
+                                        Set.range (F.charted.family.tubes x).map ⊆ Set.range (Q.family.tubes x).map) ∧
+                                ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                  (v : ↑(Metric.closedBall 0 (F.charted.collars x).neat.radius)),
+                                  (Poincare4D.ProperCobordism.top ↑U) ((F.charted.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                      frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                    (Poincare4D.ProperCobordism.top ↑U) ((F.charted.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                      frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))
+'Poincare4D.BoundaryCompatibleNeatFamily.exists_original_boundary_compatible_neat_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
