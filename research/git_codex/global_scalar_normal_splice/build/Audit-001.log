@@ -1,0 +1,52 @@
+AUDIT	Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_monotone_splice	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalScalarNormalSplice.exists_scalar_normal_strictMonoOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_splice	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalScalarNormalSplice.exists_local_scalar_normal_correction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalScalarNormalSplice.scalar_axis_time_derivative_eq_one	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	GlobalScalarNormalSplice	2
+MODULE	GlobalScalarNormalMonotonicity	3
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_splice : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    deriv h 0 ≠ 0 →
+      deriv h 1 ≠ 0 →
+        ∃ k,
+          ContDiff ℝ (↑⊤) k ∧
+            (∀ (t : ℝ), k (t, 0) = t) ∧
+              (∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t) ∧
+                (∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t) ∧
+                  ∃ η,
+                    0 < η ∧
+                      η < 1 / 4 ∧
+                        ∀ (t ν : ℝ),
+                          |ν| ≤ η → (|t| < η → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < η → h (k (t, ν)) + ν = h t)
+@Poincare4D.GlobalScalarNormalSplice.exists_scalar_normal_strictMonoOn : ∀ {k : ℝ × ℝ → ℝ},
+  ContDiff ℝ (↑⊤) k →
+    (∀ (t : ℝ), k (t, 0) = t) →
+      ∃ δ,
+        0 < δ ∧
+          (∀ t ∈ Set.Icc 0 1, ∀ (ν : ℝ), |ν| ≤ δ → 0 < (fderiv ℝ k (t, ν)) (1, 0)) ∧
+            ∀ (ν : ℝ), |ν| ≤ δ → StrictMonoOn (fun t => k (t, ν)) (Set.Icc 0 1)
+@Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_monotone_splice : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    deriv h 0 ≠ 0 →
+      deriv h 1 ≠ 0 →
+        ∃ k,
+          ContDiff ℝ (↑⊤) k ∧
+            (∀ (t : ℝ), k (t, 0) = t) ∧
+              (∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t) ∧
+                (∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t) ∧
+                  ∃ η,
+                    0 < η ∧
+                      η < 1 / 4 ∧
+                        (∀ t ∈ Set.Icc 0 1, ∀ (ν : ℝ), |ν| ≤ η → 0 < (fderiv ℝ k (t, ν)) (1, 0)) ∧
+                          (∀ (ν : ℝ), |ν| ≤ η → StrictMonoOn (fun t => k (t, ν)) (Set.Icc 0 1)) ∧
+                            ∀ (t ν : ℝ),
+                              |ν| ≤ η → (|t| < η → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < η → h (k (t, ν)) + ν = h t)
+'Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_splice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.GlobalScalarNormalSplice.exists_global_scalar_normal_monotone_splice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
