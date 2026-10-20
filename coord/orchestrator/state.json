@@ -1586070,6 +1586070,52 @@
       "at": "2026-10-20T15:26:11.948685+00:00",
       "kind": "actual_same_tube_neat_local_calibration_started",
       "task": "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION"
+    },
+    {
+      "at": "2026-10-20T15:27:50.491200+00:00",
+      "kind": "author_compiled",
+      "task": "CX-REGULAR-LEVEL-ARC-STRAIGHTENING",
+      "candidate_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+      "record_sha256": "f7d4d0a067eebafbd28fdcd6ce6aeea13dd0afff3a4af3890832d2efb366ea54"
+    },
+    {
+      "at": "2026-10-20T15:27:50.622724+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
+      "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+      "record_sha256": "23777845419d92af4cde5479c7b5f48cf835bdcfcedcd3ed1bccd23d9efb6309"
+    },
+    {
+      "at": "2026-10-20T15:27:50.721894+00:00",
+      "kind": "author_compiled",
+      "task": "CX-REGULAR-ARC-SUBTUBE",
+      "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171",
+      "record_sha256": "fa2700d2c40aab8969fbff738616019382aff547a90c2924e3056418e5b4e1c0"
+    },
+    {
+      "at": "2026-10-20T15:27:50.721937+00:00",
+      "kind": "genuine_middle_level_neat_chart_and_same_subtube_committed",
+      "commits": [
+        {
+          "scope": "regular_level_arc_straightening",
+          "task": "CX-REGULAR-LEVEL-ARC-STRAIGHTENING",
+          "base_sha": "82c57732e839087bb1517f948c244eb0921369ff",
+          "candidate_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461"
+        },
+        {
+          "scope": "actual_original_transverse_end_tubes",
+          "task": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
+          "base_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+          "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653"
+        },
+        {
+          "scope": "regular_arc_subtube",
+          "task": "CX-REGULAR-ARC-SUBTUBE",
+          "base_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+          "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171"
+        }
+      ],
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1586994,7 +1587040,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-20T15:26:11.948690+00:00",
+  "updated_at": "2026-10-20T15:27:50.721939+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1611694,8 +1611740,8 @@
         "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-original-transverse-end-tubes",
@@ -1611704,7 +1611750,64 @@
       "brief_file": "coord/dispatch/original-transverse-end-tubes/BRIEF.md",
       "author_prompt_file": null,
       "prompt_file": null,
-      "updated_at": "2026-10-20T15:08:39.519036+00:00"
+      "updated_at": "2026-10-20T15:27:50.622758+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES": {
+          "96b9db0645f64fa6e710f9509df70fa8dd51a653": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
+            "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+            "base_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+            "sources": {
+              "research/git_codex/actual_original_transverse_end_tubes/SameFamilyTransverseTubes.lean": "d7bdc3291371694415bbae4d7420c395f45bf6ef66172ea46c1281f74f0b8b3d",
+              "research/git_codex/actual_original_transverse_end_tubes/Audit.lean": "38a1682f235854f5a67263bb6d77a60b1346d26d24b9450618fad0976e4b68d4",
+              "research/git_codex/actual_original_transverse_end_tubes/SameTubePushforward.lean": "d1825416ad51e41668979e6bda5914f9ffc6228172c0d7ebba869ad72557600a",
+              "research/git_codex/actual_original_transverse_end_tubes/ActualOriginalTransverseEndTubes.lean": "10f525b2c91b67a727afc42647d99b2644b4122fec1c819be8dd6bb162f0a1f1"
+            },
+            "build": {
+              "module": "ActualOriginalTransverseEndTubes",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes/ActualOriginalTransverseEndTubes.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes/objects/ActualOriginalTransverseEndTubes.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes",
+              "exit_code": 0,
+              "started_at": "2026-10-20T15:19:55.273932+00:00",
+              "finished_at": "2026-10-20T15:20:05.905837+00:00",
+              "seconds": 10.631374666,
+              "source_sha256": "10f525b2c91b67a727afc42647d99b2644b4122fec1c819be8dd6bb162f0a1f1",
+              "source_sha256_after": "10f525b2c91b67a727afc42647d99b2644b4122fec1c819be8dd6bb162f0a1f1",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes/build/ActualOriginalTransverseEndTubes-003.log",
+              "log_sha256": "78c5fd052779c5511d35fdf0da034028aa22613ab1030a4dd2eb0adcaccb4d35",
+              "environment": "actual_environment.json",
+              "environment_sha256": "e0131ec6246d986117afd5878431e6b8efc308b82101b881bdb6de1adf22ec8c",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_transverse_end_tubes/objects/ActualOriginalTransverseEndTubes.olean",
+              "olean_sha256": "0931c479b1618229bdc4e51ac9f04d70b85988af67d23d505796d2e55624d539"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+                "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977"
+              },
+              {
+                "task_id": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
+                "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd"
+              }
+            ],
+            "record_sha256": "23777845419d92af4cde5479c7b5f48cf835bdcfcedcd3ed1bccd23d9efb6309",
+            "recorded_at": "2026-10-20T15:27:50.622692+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES": "96b9db0645f64fa6e710f9509df70fa8dd51a653"
+      },
+      "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+      "base_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461"
     },
     "CX-REGULAR-LEVEL-ARC-STRAIGHTENING": {
       "id": "CX-REGULAR-LEVEL-ARC-STRAIGHTENING",
@@ -1611718,8 +1611821,8 @@
         "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-regular-level-arc-straightening",
@@ -1611728,7 +1611831,59 @@
       "brief_file": "coord/dispatch/regular-level-neat-chart/BRIEF.md",
       "author_prompt_file": null,
       "prompt_file": null,
-      "updated_at": "2026-10-20T15:08:39.519362+00:00"
+      "updated_at": "2026-10-20T15:27:50.491249+00:00",
+      "development_candidates": {
+        "CX-REGULAR-LEVEL-ARC-STRAIGHTENING": {
+          "5a8e88279d1e16d6fcf14bce9b87c17aca83b461": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-REGULAR-LEVEL-ARC-STRAIGHTENING",
+            "candidate_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+            "base_sha": "82c57732e839087bb1517f948c244eb0921369ff",
+            "sources": {
+              "research/git_codex/regular_level_arc_straightening/source/LocalHeightGraphShear.lean": "8e3f98f6c57e4fd6a07ff40898b9fe66520a103c47d8cdc92c2ed05e3595b758",
+              "research/git_codex/regular_level_arc_straightening/source/RegularLevelArcStraightening.lean": "790a0e5f3ab63ea3f9e2ef120e57cc792b08457dcd7a1fdd9d1585ad40103a88",
+              "research/git_codex/regular_level_arc_straightening/source/Audit.lean": "8e4d9a8e6fed4bbb5a3cfece6c72a7141cb2abff8bb55f26e31755a135116a12"
+            },
+            "build": {
+              "module": "RegularLevelArcStraightening",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening/source/RegularLevelArcStraightening.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening/objects/RegularLevelArcStraightening.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening",
+              "started_at": "2026-10-20T15:17:29.311256+00:00",
+              "finished_at": "2026-10-20T15:17:38.936467+00:00",
+              "exit_code": 0,
+              "source_sha256": "790a0e5f3ab63ea3f9e2ef120e57cc792b08457dcd7a1fdd9d1585ad40103a88",
+              "source_sha256_after": "790a0e5f3ab63ea3f9e2ef120e57cc792b08457dcd7a1fdd9d1585ad40103a88",
+              "source_stable": true,
+              "seconds": 9.624922417,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening/build/RegularLevelArcStraightening-003.log",
+              "log_sha256": "8a641313d0887a3c0a7cda59ff345f839a8186cd097bf9e42b3eea64bde68f32",
+              "environment": "environment/environment.json",
+              "environment_sha256": "627ea53b4f4a2adc15778fbe1e994843133cd796d65d8172a4aafff6864609a1",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_straightening/objects/RegularLevelArcStraightening.olean",
+              "olean_sha256": "2380853c12f441d11bf2ba6002036b19ee1d67212d9e64d7c0b564d8ca592457"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
+                "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd"
+              }
+            ],
+            "record_sha256": "f7d4d0a067eebafbd28fdcd6ce6aeea13dd0afff3a4af3890832d2efb366ea54",
+            "recorded_at": "2026-10-20T15:27:50.490929+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-REGULAR-LEVEL-ARC-STRAIGHTENING": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461"
+      },
+      "candidate_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+      "base_sha": "82c57732e839087bb1517f948c244eb0921369ff"
     },
     "DS-129-FINITE-NEGATIVE-EXCURSIONS": {
       "id": "DS-129-FINITE-NEGATIVE-EXCURSIONS",
@@ -1611864,14 +1612019,65 @@
         "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "ROOT_ACTUAL_SAME_TUBE_SUBARC_PROOF",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "same-original-normal-tube-affine-subarcs",
       "theorem_statement": "Root CX-REGULAR-ARC-SUBTUBE: Given true RegularArcTube T,D,p,q and0<=l<r<=1, construct true SAME normal-chart/radius subtube for exact gamma(l+(r-l)t), endpoints gamma(l),gamma(r), whole image contained in original tubeRange. Disjoint closed time intervals give genuinely disjoint subtube images through original chart injectivity. Consumer DS129 actual negative excursions and neat-level local charts; no new tube/existence input. Official4.35 and all-owned std3/safety; no original proof/handle claim.\n",
       "consumer": "Actual outside-tail pieces cut by finite transverse crossings, then original neat feet",
-      "updated_at": "2026-10-20T15:12:01.535166+00:00"
+      "updated_at": "2026-10-20T15:27:50.721929+00:00",
+      "development_candidates": {
+        "CX-REGULAR-ARC-SUBTUBE": {
+          "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-REGULAR-ARC-SUBTUBE",
+            "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171",
+            "base_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+            "sources": {
+              "research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean": "b96af6048a97524761d98bc529555394cda49bf36b99b851db9a4f0de59f750f",
+              "research/git_codex/regular_arc_subtube/source/Audit.lean": "50bba3b559bdfd877b7b28fcdb36b6dfd4b733be206b7b8bb8dedb94dfc62a45"
+            },
+            "build": {
+              "module": "RegularArcSubtube",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/objects/RegularArcSubtube.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube",
+              "started_at": "2026-10-20T15:21:05.800062+00:00",
+              "finished_at": "2026-10-20T15:21:37.376113+00:00",
+              "exit_code": 0,
+              "source_sha256": "b96af6048a97524761d98bc529555394cda49bf36b99b851db9a4f0de59f750f",
+              "source_sha256_after": "b96af6048a97524761d98bc529555394cda49bf36b99b851db9a4f0de59f750f",
+              "source_stable": true,
+              "seconds": 31.575476125,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/build/RegularArcSubtube-005.log",
+              "log_sha256": "9e357484552d2a5f6d085a400eb5c7f2507f4e3accf25e9b9a459b76708049be",
+              "environment": "environment/environment.json",
+              "environment_sha256": "0be929285c35f89d4e3ece283fa743ba2083dcd2960fc527727f5487ca6ac4a6",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/objects/RegularArcSubtube.olean",
+              "olean_sha256": "4a70a05f6db9dded849ae6af2191346644c3c480586b9274f75b0b45107a02e0"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+                "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977"
+              }
+            ],
+            "record_sha256": "fa2700d2c40aab8969fbff738616019382aff547a90c2924e3056418e5b4e1c0",
+            "recorded_at": "2026-10-20T15:27:50.721864+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-REGULAR-ARC-SUBTUBE": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171"
+      },
+      "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171",
+      "base_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653"
     },
     "development-pull-8fce05a25f2e44a498307068968bb636": {
       "status": "HANDED_OFF",
@@ -1612683,6 +1612889,27 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "1609eb1497e5d5b90180f4c9e0c59fe69c38b84711b924bd181c895abc28c8a4",
       "updated_at": "2026-10-20T15:02:24.847891+00:00"
+    },
+    "cx-regular-level-arc-straightening": {
+      "task_id": "CX-REGULAR-LEVEL-ARC-STRAIGHTENING",
+      "candidate_sha": "5a8e88279d1e16d6fcf14bce9b87c17aca83b461",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "f7d4d0a067eebafbd28fdcd6ce6aeea13dd0afff3a4af3890832d2efb366ea54",
+      "updated_at": "2026-10-20T15:27:50.491189+00:00"
+    },
+    "cx-actual-original-transverse-end-tubes": {
+      "task_id": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
+      "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "23777845419d92af4cde5479c7b5f48cf835bdcfcedcd3ed1bccd23d9efb6309",
+      "updated_at": "2026-10-20T15:27:50.622713+00:00"
+    },
+    "same-original-normal-tube-affine-subarcs": {
+      "task_id": "CX-REGULAR-ARC-SUBTUBE",
+      "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "fa2700d2c40aab8969fbff738616019382aff547a90c2924e3056418e5b4e1c0",
+      "updated_at": "2026-10-20T15:27:50.721885+00:00"
     }
   },
   "dispatch_context_policy": {

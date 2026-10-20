@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T15:26:12.885223+00:00
+Updated: 2026-10-20T15:27:51.712368+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,9 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES | codex | IN_PROGRESS |  |
-| CX-REGULAR-LEVEL-ARC-STRAIGHTENING | codex | IN_PROGRESS |  |
-| CX-REGULAR-ARC-SUBTUBE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-FORCED-TAIL-EXCURSION | codex | IN_PROGRESS |  |
 | CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION | codex | IN_PROGRESS |  |
 
@@ -657,12 +654,12 @@ External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: AUTHOR_COMPILED_STD3_P
 External reservation DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERY_ONLY — 
 External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
 External reservation development-pull-7fe256c44005435c921599c3fa290e43: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES: INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED — 
-External reservation CX-REGULAR-LEVEL-ARC-STRAIGHTENING: INTERNAL_CODEX_EXACT_CONSUMER_ASSIGNED — 
+External reservation CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
+External reservation CX-REGULAR-LEVEL-ARC-STRAIGHTENING: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
 External reservation DS-129-FINITE-NEGATIVE-EXCURSIONS: READY_GUIDED_EXISTING_PARITY_AND_EXACT_SORTED_GAP_COVER — 
 External reservation development-pull-78d7a638a2f345d1b0d6e29cc7340e02: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
 External reservation development-pull-90745e68bbfd41f0bb74a2ce172979e5: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json'
-External reservation CX-REGULAR-ARC-SUBTUBE: ROOT_ACTUAL_SAME_TUBE_SUBARC_PROOF — 
+External reservation CX-REGULAR-ARC-SUBTUBE: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
 External reservation development-pull-8fce05a25f2e44a498307068968bb636: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-FORCED-TAIL-EXCURSION: INTERNAL_CODEX_ACTUAL_DISTINCT_COMPONENT_EXCURSION_PROOF — 
 External reservation CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION: INTERNAL_CODEX_ACTUAL_SAME_TUBE_LEVEL_CALIBRATION — 
