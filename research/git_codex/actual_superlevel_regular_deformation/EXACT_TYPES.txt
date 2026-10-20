@@ -1,0 +1,50 @@
+@Poincare4D.ActualSuperlevelRegularDeformation.exists_strong_superlevel_retraction_of_actual_product : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ},
+  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (hab : a < b),
+      Poincare4D.NativeRegularSlabProduct.HasNativeRegularSlabProduct U g a b →
+        Nonempty (Poincare4D.ActualNativeStageInclusionPi1.StrongSublevelRetraction (fun x => -g x) (-b) (-a) ⋯)
+@Poincare4D.ActualSuperlevelRegularDeformation.exists_actual_regular_superlevel_retraction : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (hab : a < b),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        f₀ x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈ Set.Icc a b →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        Nonempty (Poincare4D.ActualNativeStageInclusionPi1.StrongSublevelRetraction (fun x => -g x) (-b) (-a) ⋯)
+@Poincare4D.ActualSuperlevelRegularDeformation.actual_regular_superlevel_inclusion_pi1_bijective : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (hab : a < b),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        f₀ x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈ Set.Icc a b →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace (fun y => -g y) (-b)),
+          Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+'Poincare4D.ActualSuperlevelRegularDeformation.exists_strong_superlevel_retraction_of_actual_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSuperlevelRegularDeformation.exists_actual_regular_superlevel_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSuperlevelRegularDeformation.actual_regular_superlevel_inclusion_pi1_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
