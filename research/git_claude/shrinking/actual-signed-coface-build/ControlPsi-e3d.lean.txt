@@ -1,0 +1,25 @@
+import ActualBoundaryPsiIsoTools
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): every degree-one lift claimed strictly increasing. -/
+theorem control_lift_mono (f : ℝ → ℝ) (hf : ∀ x, f (x + 1) = f x + 1) : StrictMono f :=
+  strictMono_of_period hf (a := 0) (fun x _ y _ hxy => by linarith)
+
+/-- CONTROL 2 (must fail): a family of bijections claimed to be an isotopy rel the corner disk without fixing it. -/
+theorem control_ofFam (F : unitInterval → Tor → Tor) (hF : Continuous (fun q : unitInterval × Tor => F q.1 q.2))
+    (hb : ∀ t, Function.Bijective (F t)) {f g : Tor ≃ₜ Tor} (h0 : ∀ x, F 0 x = f x) (h1 : ∀ x, F 1 x = g x) :
+    IsoRel f g :=
+  IsoRel.ofFam F hF hb (fun t x _ => rfl) h0 h1
+
+/-- CONTROL 3 (must fail): every column map claimed to be the identity of the torus. -/
+theorem control_colTor_id (φ g : ℝ → ℝ) (hφ : ∀ x, φ (x + 1) = φ x + 1) (hg : ∀ x, g (x + 1) = g x + (0 : ℤ))
+    (z : ℂ) : colTor φ g (π z) = π z := by
+  rw [colTor_π hφ hg]
+
+end Poincare4D.ActualBoundaryPsi
