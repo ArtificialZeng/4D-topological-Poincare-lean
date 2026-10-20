@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:22:36.169455+00:00
+Updated: 2026-10-20T16:25:31.200920+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,8 +38,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-SAME-TUBE-ENDPOINT-SPLICE | codex | IN_PROGRESS |  |
-| CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL | codex | IN_PROGRESS |  |
+| CX-ACTUAL-ORIGINAL-NEAT-TUBE | codex | IN_PROGRESS |  |
+| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | READY |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -674,9 +674,11 @@ External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: AUTHOR_COMPILED_STD3_SAFETY
 External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
 External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_HOST_COMMITTED_METADATA_ONLY_RECOVERY — 
 External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
-External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: ROOT_AUTHOR_ACTUAL_TWO_END_CALIBRATION_SPLICE — 
-External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: INTERNAL_CODEX_EXACT_WHOLE_NORMAL_BOX_CONSUMER — 
+External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_MILESTONE — 
 External reservation development-pull-e3fbbe8da7ba4d9a97642fba7ee4a3d7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
+External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: EXACT_NONCONFLICTING_CONSUMER — 
+External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: EXACT_NONCONFLICTING_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
