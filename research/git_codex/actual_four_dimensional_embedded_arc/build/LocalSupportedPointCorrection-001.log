@@ -1,0 +1,95 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:81:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NontriviallyNormedField 𝕜✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:80:35: error: unsolved goals
+E : Type u_1
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+inst✝ : Nontrivial E
+p : E
+R : ℝ
+hR : 0 < R
+β : ContDiffBump p := { rIn := R / 2, rOut := R, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+⊢ ¬?m.109 = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:93:52: error: unsolved goals
+E : Type u_1
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+inst✝ : Nontrivial E
+p : E
+R : ℝ
+hR : 0 < R
+β : ContDiffBump p := { rIn := R / 2, rOut := R, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+C : ℝ
+hC : ∀ (x : E), ‖fderiv ℝ (↑β) x‖ ≤ C
+hC0 : 0 ≤ C
+δ : ℝ := min R (1 / 2 / (C + 1))
+hδ : 0 < δ
+hδC : δ * (C + 1) ≤ 1 / 2
+a : E
+ha : dist a p < δ
+η : E → E := fun x => ↑β x • (a - p)
+hη : ContDiff ℝ ∞ η
+x : E
+⊢ ¬?m.407 = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:91:57: error: unsolved goals
+E : Type u_1
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+inst✝ : Nontrivial E
+p : E
+R : ℝ
+hR : 0 < R
+β : ContDiffBump p := ⋯
+C : ℝ
+hC : ∀ (x : E), ‖fderiv ℝ (↑β) x‖ ≤ C
+hC0 : 0 ≤ C
+δ : ℝ := ⋯
+hδ : 0 < δ
+hδC : δ * (C + 1) ≤ 1 / 2
+a : E
+ha : dist a p < δ
+η : E → E := ⋯
+hη : ContDiff ℝ ∞ η
+x : E
+⊢ ℕ∞
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:106:43: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  le_of_not_ge ?m.571
+has type
+  LinearOrder.toPartialOrder.toLE.1 ?m.570 ?m.569
+which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_four_dimensional_embedded_arc/source/LocalSupportedPointCorrection.lean:185:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% (⇑F ∘ γ) t) ?v
+in the target expression
+  (mfderiv% (⇑F ∘ γ) t) 1 ≠ 0
+
+H : Type u_1
+M : Type u_2
+inst✝⁵ : TopologicalSpace H
+inst✝⁴ : TopologicalSpace M
+I4 : ModelWithCorners ℝ E4 H
+inst✝³ : I4.Boundaryless
+inst✝² : ChartedSpace H M
+inst✝¹ : IsManifold I4 ∞ M
+inst✝ : T2Space M
+F : M ≃ₘ⟮I4, I4⟯ M
+γ : ℝ → M
+hγ : ContMDiff 𝓘(ℝ, ℝ) I4 ∞ γ
+t : ℝ
+himm : (mfderiv% γ t) 1 ≠ 0
+⊢ (mfderiv% (⇑F ∘ γ) t) 1 ≠ 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    ℝ
+  but is expected to have type
+    TangentSpace 𝓘(ℝ, ℝ) t
+  in the application
+    (mfderiv% (⇑F ∘ γ) t) 1
