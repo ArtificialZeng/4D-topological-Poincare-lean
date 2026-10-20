@@ -1,0 +1,83 @@
+{
+  "task_id": "CX-ACTUAL-FINITE-REVERSE-SLAB-PI1",
+  "author": "Codex (root)",
+  "candidate_base_commit": "a780cf7377b5373dd959cd8e6430d68e9469c34a",
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679 (stable435/formal/lake-manifest.json, v4.35.0)",
+  "compiler_command": "python3 compile.py RegularSuperlevelConnectivity FiniteReverseSlabInduction ActualReverseCrossingAdapter Audit",
+  "compiled_modules": [
+    {
+      "module": "RegularSuperlevelConnectivity",
+      "file": "RegularSuperlevelConnectivity.lean",
+      "source_sha256": "40b1e59d3f2100a7cbe362b259eff0da8e73eae8fa38eda64f7a6a5cada740f9",
+      "successful_receipts": [
+        {
+          "receipt": "RegularSuperlevelConnectivity-001.json",
+          "exit_code": 0,
+          "seconds": 6.578235,
+          "source_sha256": "40b1e59d3f2100a7cbe362b259eff0da8e73eae8fa38eda64f7a6a5cada740f9",
+          "receipt_source_matches_current": true
+        }
+      ]
+    },
+    {
+      "module": "FiniteReverseSlabInduction",
+      "file": "FiniteReverseSlabInduction.lean",
+      "source_sha256": "09a12f50d0601bfcb66fff4b5351b3d0a3b7bc33bdb3fb9c776a0b76bb0ebaa7",
+      "successful_receipts": [
+        {
+          "receipt": "FiniteReverseSlabInduction-002.json",
+          "exit_code": 0,
+          "seconds": 6.1879733329999995,
+          "source_sha256": "09a12f50d0601bfcb66fff4b5351b3d0a3b7bc33bdb3fb9c776a0b76bb0ebaa7",
+          "receipt_source_matches_current": true
+        }
+      ]
+    },
+    {
+      "module": "ActualReverseCrossingAdapter",
+      "file": "ActualReverseCrossingAdapter.lean",
+      "source_sha256": "6cc386d920e234f707570199033a58d48bacafda0c4d1e207399516d46aa77ed",
+      "successful_receipts": [
+        {
+          "receipt": "ActualReverseCrossingAdapter-003.json",
+          "exit_code": 0,
+          "seconds": 5.385543083,
+          "source_sha256": "6cc386d920e234f707570199033a58d48bacafda0c4d1e207399516d46aa77ed",
+          "receipt_source_matches_current": true
+        }
+      ]
+    },
+    {
+      "module": "Audit",
+      "file": "Audit.lean",
+      "source_sha256": "e4b9922c1bf69c955939cfbfea51ded444d3a150a74f01e90cfd8e8cd3652c31",
+      "successful_receipts": [
+        {
+          "receipt": "Audit-001.json",
+          "exit_code": 0,
+          "seconds": 7.250723167,
+          "source_sha256": "e4b9922c1bf69c955939cfbfea51ded444d3a150a74f01e90cfd8e8cd3652c31",
+          "receipt_source_matches_current": true
+        }
+      ]
+    }
+  ],
+  "axiom_audit": {
+    "command": "Audit.lean; python3 compile.py Audit",
+    "exit_code": 0,
+    "target_declarations": [
+      "Poincare4D.ActualFiniteReverseSlabPi1.local_reverse_crossing_of_actual_data",
+      "Poincare4D.ActualFiniteReverseSlabPi1.finite_reverse_slab_of_actual_data"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "output_file": "build/Audit-001.txt"
+  },
+  "sorry_admit_custom_axiom_unsafe_scan": "PASS (scoped Lean sources)",
+  "status": "AUTHOR_COMPILED_CANDIDATE; proof_accepted=false",
+  "scope": "The actual same-original singleton crossing producer is internally supplied to finite original-critical-slab induction. The original stated outer hypotheses remain. This is not a middle simple-connectivity, Whitney/DET/cancellation, proper-product, recognition, or final Poincare theorem result."
+}

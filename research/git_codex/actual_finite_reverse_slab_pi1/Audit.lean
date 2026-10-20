@@ -1,0 +1,3 @@
+import ActualReverseCrossingAdapter
+#print axioms Poincare4D.ActualFiniteReverseSlabPi1.local_reverse_crossing_of_actual_data
+#print axioms Poincare4D.ActualFiniteReverseSlabPi1.finite_reverse_slab_of_actual_data
