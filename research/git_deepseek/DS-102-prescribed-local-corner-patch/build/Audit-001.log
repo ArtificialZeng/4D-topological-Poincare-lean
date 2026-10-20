@@ -1,0 +1,132 @@
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.mixedCornerCoordinates.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.image_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.image_tubes	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.mixedCornerCoordinates._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.first_sphere_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.curves_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.closedSquare	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.coordinates_target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.continuous_closed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.exists_prescribed_local_corner_patch	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.smooth_open	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.openSquare._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.second_sphere_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.formula	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.closed_embedding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.exists_actual_two_tube_prescribed_corner_patch	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.mixedCornerCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.second_edge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.positive_avoids	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData.first_edge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.closedSquare.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.openSquare	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	PrescribedLocalCornerPatch	27
+MODULE	ActualTwoTubeCornerPatch	1
+COUNT	28
+Poincare4D.PrescribedLocalCornerPatch.closedSquare : ℝ → Set (ℝ × ℝ)
+Poincare4D.PrescribedLocalCornerPatch.openSquare : ℝ → Set (ℝ × ℝ)
+@Poincare4D.PrescribedLocalCornerPatch.mixedCornerCoordinates : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      {r s : ℝ} →
+        (O : TopologicalSpace.Opens X) →
+          (T :
+              Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                (modelWithCornersEuclideanHalfSpace 4)
+                (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤) →
+            (Q : TopologicalSpace.Opens X) →
+              (S :
+                  Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                    (modelWithCornersEuclideanHalfSpace 4)
+                    (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤) →
+                (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) →
+                  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) →
+                    {p : X} →
+                      Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p →
+                        (ℝ → X) →
+                          (ℝ → X) →
+                            ℝ × ℝ →
+                              Poincare4D.ActualSmoothMorseNormalProducts.E2 ×
+                                Poincare4D.ActualSmoothMorseNormalProducts.E2
+@Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      {r s : ℝ} →
+        (O : TopologicalSpace.Opens X) →
+          (T :
+              Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                (modelWithCornersEuclideanHalfSpace 4)
+                (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤) →
+            (Q : TopologicalSpace.Opens X) →
+              (S :
+                  Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                    (modelWithCornersEuclideanHalfSpace 4)
+                    (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤) →
+                (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) →
+                  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) →
+                    {p : X} →
+                      Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p →
+                        (ℝ → X) → (ℝ → X) → ℝ → (ℝ × ℝ → X) → Prop
+@Poincare4D.PrescribedLocalCornerPatch.exists_prescribed_local_corner_patch : ∀ {X : Type} [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (A B : ℝ → X),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+    ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+      Function.Injective A →
+        Function.Injective B →
+          A 0 = p →
+            B 0 = p →
+              (∀ (τ : ℝ), A τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+                (∀ (τ : ℝ), B τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+                  ∃ ε, 0 < ε ∧ ∃ H, Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H
+@Poincare4D.PrescribedLocalCornerPatch.exists_actual_two_tube_prescribed_corner_patch : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+  (h :
+    Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u =
+      Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b v),
+  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b) u v h →
+    ∀ (A B : ℝ → X),
+      ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+          Function.Injective A →
+            Function.Injective B →
+              A 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                B 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                  (∀ (τ : ℝ), A τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+                    (∀ (τ : ℝ), B τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+                      ∃ C ε,
+                        0 < ε ∧ ∃ H, Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H
+'Poincare4D.PrescribedLocalCornerPatch.exists_prescribed_local_corner_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PrescribedLocalCornerPatch.exists_actual_two_tube_prescribed_corner_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
