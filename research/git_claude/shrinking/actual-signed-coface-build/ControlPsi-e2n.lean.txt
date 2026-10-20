@@ -1,0 +1,23 @@
+import ActualBoundaryPsiCellMaps
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.OutsideCells
+
+open Set unitInterval
+
+/-- CONTROL 1 (must fail): the lower corner semicircle claimed paired with the LOWER radius-3 semicircle. -/
+theorem control_pair_semiD (F : E2 ≃ₜ E2) (h : ∀ t ∈ unitInterval, F (lift Target.gIu t) = lift semiU t) :
+    F (lift Target.gIu 1) = lift semiD (1 / 2) := by
+  rw [h 1 one_mem, lift_one, lift_apply semiD ⟨by norm_num, by norm_num⟩]
+  congr 1
+
+/-- CONTROL 2 (must fail): the first half of the lower-right boundary loop claimed to end at `R`. -/
+theorem control_gUpA_end : Target.gUpA 1 = Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr Target.pR := by
+  rw [Target.gUpA_one]
+
+/-- CONTROL 3 (must fail): the lower-right loop claimed to trace the upper-left cell boundary. -/
+theorem control_gUp_image : Target.gUp '' unitInterval = Target.Ld := by
+  rw [Target.image_gUp]
+
+end Poincare4D.ActualBoundaryPsi.OutsideCells
