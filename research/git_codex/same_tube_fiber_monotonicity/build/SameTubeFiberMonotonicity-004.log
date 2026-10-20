@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean:32:38: error: unsolved goals
+case e'_8
+O : Set TubeParameters
+hO : IsOpen O
+s : TubeParameters → ℝ
+hs : ContDiffOn ℝ 1 s O
+haxis : ∀ (t : ℝ), (t, 0) ∈ O → s (t, 0) = t
+t : ℝ
+ht : (t, 0) ∈ O
+hd : DifferentiableAt ℝ s (t, 0)
+⊢ (fun u => s (u, 0)) = s ∘ fun x => (id x, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean:93:42: error: unsolved goals
+case e'_8
+O : Set TubeParameters
+hO : IsOpen O
+haxisO : ∀ t ∈ Icc 0 1, (t, 0) ∈ O
+s : TubeParameters → ℝ
+hs : ContDiffOn ℝ 1 s O
+haxis : ∀ (t : ℝ), (t, 0) ∈ O → s (t, 0) = t
+r : ℝ
+hr : 0 < r
+hbound : ∀ t ∈ Icc 0 1, ∀ (v : NormalModel), ‖v‖ ≤ r → (t, v) ∈ O ∧ 0 < (fderiv ℝ s (t, v)) (1, 0)
+v : NormalModel
+hv : ‖v‖ ≤ r
+t : ℝ
+ht : t ∈ interior (Icc 0 1)
+ht' : t ∈ Icc 0 1
+hd : DifferentiableAt ℝ s (t, v)
+⊢ (fun u => s (u, v)) = s ∘ fun x => (id x, v)

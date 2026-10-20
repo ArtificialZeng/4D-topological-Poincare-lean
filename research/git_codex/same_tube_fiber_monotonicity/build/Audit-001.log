@@ -1,0 +1,47 @@
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.TubeParameters	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.axis_time_derivative_eq_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.exists_same_normal_closed_embedding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.exists_uniform_positive_time_derivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.NormalModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.ClosedCylinder	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.exists_same_normal_closed_embedding._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeFiberMonotonicity.sameNormalGraph	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SameTubeFiberMonotonicity	8
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.SameTubeFiberMonotonicity.axis_time_derivative_eq_one : ∀
+  {O : Set Poincare4D.SameTubeFiberMonotonicity.TubeParameters},
+  IsOpen O →
+    ∀ {s : Poincare4D.SameTubeFiberMonotonicity.TubeParameters → ℝ},
+      ContDiffOn ℝ 1 s O →
+        (∀ (t : ℝ), (t, 0) ∈ O → s (t, 0) = t) → ∀ (t : ℝ), (t, 0) ∈ O → (fderiv ℝ s (t, 0)) (1, 0) = 1
+@Poincare4D.SameTubeFiberMonotonicity.exists_uniform_positive_time_derivative : ∀
+  {O : Set Poincare4D.SameTubeFiberMonotonicity.TubeParameters},
+  IsOpen O →
+    (∀ t ∈ Set.Icc 0 1, (t, 0) ∈ O) →
+      ∀ {s : Poincare4D.SameTubeFiberMonotonicity.TubeParameters → ℝ},
+        ContDiffOn ℝ 1 s O →
+          (∀ (t : ℝ), (t, 0) ∈ O → s (t, 0) = t) →
+            ∃ r,
+              0 < r ∧
+                ∀ t ∈ Set.Icc 0 1,
+                  ∀ (v : Poincare4D.SameTubeFiberMonotonicity.NormalModel),
+                    ‖v‖ ≤ r → (t, v) ∈ O ∧ 0 < (fderiv ℝ s (t, v)) (1, 0)
+@Poincare4D.SameTubeFiberMonotonicity.exists_same_normal_closed_embedding : ∀
+  {O : Set Poincare4D.SameTubeFiberMonotonicity.TubeParameters},
+  IsOpen O →
+    (∀ t ∈ Set.Icc 0 1, (t, 0) ∈ O) →
+      ∀ {s : Poincare4D.SameTubeFiberMonotonicity.TubeParameters → ℝ},
+        ContDiffOn ℝ 1 s O →
+          (∀ (t : ℝ), (t, 0) ∈ O → s (t, 0) = t) →
+            ∃ r,
+              0 < r ∧
+                (∀ t ∈ Set.Icc 0 1,
+                    ∀ (v : Poincare4D.SameTubeFiberMonotonicity.NormalModel),
+                      ‖v‖ ≤ r → (t, v) ∈ O ∧ 0 < (fderiv ℝ s (t, v)) (1, 0)) ∧
+                  (∀ (v : Poincare4D.SameTubeFiberMonotonicity.NormalModel),
+                      ‖v‖ ≤ r → StrictMonoOn (fun t => s (t, v)) (Set.Icc 0 1)) ∧
+                    Topology.IsClosedEmbedding (Poincare4D.SameTubeFiberMonotonicity.sameNormalGraph s r)
+'Poincare4D.SameTubeFiberMonotonicity.exists_same_normal_closed_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
