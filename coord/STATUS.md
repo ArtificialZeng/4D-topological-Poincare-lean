@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:57:36.245685+00:00
+Updated: 2026-10-20T15:02:25.985523+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,9 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES | codex | IN_PROGRESS |  |
-| CX-REGULAR-LEVEL-ARC-TRANSVERSALITY | codex | IN_PROGRESS |  |
-| CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -650,10 +647,10 @@ External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: AUTHOR_COMPILED_ALL3
 External reservation development-pull-9d2f5ccf58f841e399281903fbdb1eb7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
 External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS: AUTHOR_COMPILED_ALL19_STD3 — 
 External reservation development-pull-29330d63318e4be29d32398a9ed5cefe: HANDED_OFF — Host handoff blocked; WIP preserved: No fresh READY_FOR_COMMIT handoff from this run
-External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
-External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
-External reservation DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS: READY_EXACT_FINITE_ORDERED_FIXED_LEVEL_CROSSINGS — 
-External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: INTERNAL_CODEX_ACTUAL_TOP_FOOT_COMPOSITION_TAKEOVER — 
+External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERY_ONLY — 
+External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
 External reservation development-pull-7fe256c44005435c921599c3fa290e43: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

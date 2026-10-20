@@ -1585869,6 +1585869,45 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T15:02:20.871384+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+      "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977",
+      "record_sha256": "585b85a68d2895a9cdef9473ebc70de0a097e544ddecebddcdaa3d02f14484c5"
+    },
+    {
+      "at": "2026-10-20T15:02:21.011830+00:00",
+      "kind": "author_compiled",
+      "task": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
+      "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+      "record_sha256": "a487e6af4bfbff316ea258ee0d893126ae51e76b649b1e1c9aeeb66aefa34d12"
+    },
+    {
+      "at": "2026-10-20T15:02:21.129749+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR",
+      "candidate_sha": "83e4a9230753a7095f2e8b0f40f6cac2014fb364",
+      "record_sha256": "f5da58bfc6a0a9fab03552b6f55ce4ab742e7f604a000e284b26893de9421864"
+    },
+    {
+      "at": "2026-10-20T15:02:24.847900+00:00",
+      "kind": "author_compiled",
+      "task": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+      "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5",
+      "record_sha256": "1609eb1497e5d5b90180f4c9e0c59fe69c38b84711b924bd181c895abc28c8a4"
+    },
+    {
+      "at": "2026-10-20T15:02:24.847941+00:00",
+      "kind": "progress_snapshot_actual_candidates",
+      "codex": [
+        "d74fcc3404ca073798beb82e1f4410a156c84977",
+        "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+        "83e4a9230753a7095f2e8b0f40f6cac2014fb364"
+      ],
+      "deepseek": "855f030f73e74330b239e2e28a1c354d547477f5",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1586793,7 +1586832,7 @@
       "deepseek": 50
     }
   },
-  "updated_at": "2026-10-20T14:57:35.333943+00:00",
+  "updated_at": "2026-10-20T15:02:24.847944+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1611147,14 +1611186,70 @@
         "CX-WHOLE-REGULAR-ARC-TUBE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-original-disjoint-end-tubes",
       "theorem_statement": "Same originalR alone internally produces one cofinal j and finite whole closed normal tubes at both physical ends, preserving SAME actual separated arc family and exact original feet; actual tube images lie in disjoint Vi within original previous openend. No desiredarc/tube/metric/frame input.",
       "consumer": "Finite independent physical-end relative(5,4) handle attachments.",
-      "updated_at": "2026-10-20T14:43:54.276841+00:00"
+      "updated_at": "2026-10-20T15:02:20.871435+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES": {
+          "d74fcc3404ca073798beb82e1f4410a156c84977": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+            "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977",
+            "base_sha": "9bacab2e4ac2c0cdec62fac2047a5118a74ecf8d",
+            "sources": {
+              "research/git_codex/actual_original_disjoint_end_tubes/source/SameArcDisjointTubes.lean": "6835285e3b8cdfe873047ed77170c55c5fae11c30984dc710778a803113be611",
+              "research/git_codex/actual_original_disjoint_end_tubes/source/ActualOriginalDisjointEndTubes.lean": "210d6bea028d0213ae4fd9f650ecb8c71a5530a535f1407c08fd8eaaecdb5d19",
+              "research/git_codex/actual_original_disjoint_end_tubes/source/Audit.lean": "56768c7f2452083e4a97783d0b38116c300977e05d6569485ca4eb1c84d4e1ca"
+            },
+            "build": {
+              "module": "ActualOriginalDisjointEndTubes",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes/source/ActualOriginalDisjointEndTubes.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes/objects/ActualOriginalDisjointEndTubes.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes",
+              "started_at": "2026-10-20T14:44:29.799543+00:00",
+              "finished_at": "2026-10-20T14:44:37.984243+00:00",
+              "exit_code": 0,
+              "source_sha256": "210d6bea028d0213ae4fd9f650ecb8c71a5530a535f1407c08fd8eaaecdb5d19",
+              "source_sha256_after": "210d6bea028d0213ae4fd9f650ecb8c71a5530a535f1407c08fd8eaaecdb5d19",
+              "source_stable": true,
+              "seconds": 8.184591334,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes/build/ActualOriginalDisjointEndTubes-001.log",
+              "log_sha256": "9347280a38eb07232ae9b99e049c2b5f13fe9ee0a2ca3c9f9f74ca3371bb5171",
+              "environment": "environment/environment.json",
+              "environment_sha256": "24cf4d5fe9193c20c6323c1a2ee4afd1f5e0a516a7b85c35bb1bef5b51527886",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_disjoint_end_tubes/objects/ActualOriginalDisjointEndTubes.olean",
+              "olean_sha256": "378b58fd3ace1cb510e3fa648d2828ea8d9bd5f9f63073f0a7d3788df000fbf4"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS",
+                "candidate_sha": "9bacab2e4ac2c0cdec62fac2047a5118a74ecf8d"
+              },
+              {
+                "task_id": "CX-WHOLE-REGULAR-ARC-TUBE",
+                "candidate_sha": "96f63f23c213db6f4e6e9952b6d8cebc22f4e272"
+              }
+            ],
+            "record_sha256": "585b85a68d2895a9cdef9473ebc70de0a097e544ddecebddcdaa3d02f14484c5",
+            "recorded_at": "2026-10-20T15:02:20.870817+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES": "d74fcc3404ca073798beb82e1f4410a156c84977"
+      },
+      "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977",
+      "base_sha": "9bacab2e4ac2c0cdec62fac2047a5118a74ecf8d"
     },
     "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY": {
       "id": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
@@ -1611168,14 +1611263,67 @@
         "CX-WHOLE-REGULAR-ARC-TUBE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-regular-level-arc-transversality",
       "theorem_statement": "Genuine Euclidean4 smooth sigmaCompact manifold, smoothf/regularvaluea, actualregular embeddedγ inopenD and endpointheights!=a: internally produce compact-supported diffeo F inD fixing both originalendpoints such that every originalfixedlevela crossing of f∘F∘γ has nonzero realderivative. No supplied field/flow/transversalitycertificate.",
       "consumer": "Finite transverse crossing decomposition and neat attaching feet for original paper441 index1 tracing.",
-      "updated_at": "2026-10-20T14:43:54.276845+00:00"
+      "updated_at": "2026-10-20T15:02:21.011867+00:00",
+      "development_candidates": {
+        "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY": {
+          "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
+            "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+            "base_sha": "d74fcc3404ca073798beb82e1f4410a156c84977",
+            "sources": {
+              "research/git_codex/regular_level_arc_transversality/CompactFlowLocalization.lean": "dc8fd1270ca979ea2aee4ae4c20896ac38e95c6fa6cb47f2ba47aa44ae05c3b9",
+              "research/git_codex/regular_level_arc_transversality/Audit.lean": "cf4f4966e2fe6898b1eca21651e7742d48af02922d1500258278119848387e62",
+              "research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean": "a4f30a7c5532243ce714bdba4b7dbfb5e042db6824f463665d8ffb0c2c268b0a",
+              "research/git_codex/regular_level_arc_transversality/ScalarRegularValues.lean": "25dcbcc13395f50557a4f7f18ec4a9b5f0627ac86e551a62ae6d2df149b40cba"
+            },
+            "build": {
+              "module": "CompactFlowLocalization",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/CompactFlowLocalization.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/objects/CompactFlowLocalization.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality",
+              "exit_code": 0,
+              "started_at": "2026-10-20T14:53:16.315777+00:00",
+              "finished_at": "2026-10-20T14:53:25.211306+00:00",
+              "seconds": 8.909396875,
+              "source_sha256": "dc8fd1270ca979ea2aee4ae4c20896ac38e95c6fa6cb47f2ba47aa44ae05c3b9",
+              "source_sha256_after": "dc8fd1270ca979ea2aee4ae4c20896ac38e95c6fa6cb47f2ba47aa44ae05c3b9",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/build/CompactFlowLocalization-004.log",
+              "log_sha256": "64fe27240856eb850c607acb5b150ac565b92d8ee85bf8a7fb5356f206ac5fd1",
+              "environment": "environment.json",
+              "environment_sha256": "7ad8e65425f0d4189c27f11e48652d7db993b324849027e54bfa0897490e24e1",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/objects/CompactFlowLocalization.olean",
+              "olean_sha256": "be3b56b51cc844c17ae41a7a88606ec78381f7e9f54e987a493d03530e58f6be"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-WHOLE-REGULAR-ARC-TUBE",
+                "candidate_sha": "96f63f23c213db6f4e6e9952b6d8cebc22f4e272"
+              }
+            ],
+            "record_sha256": "a487e6af4bfbff316ea258ee0d893126ae51e76b649b1e1c9aeeb66aefa34d12",
+            "recorded_at": "2026-10-20T15:02:21.011797+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd"
+      },
+      "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+      "base_sha": "d74fcc3404ca073798beb82e1f4410a156c84977"
     },
     "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS": {
       "id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
@@ -1611188,8 +1611336,8 @@
       ],
       "dependencies": [],
       "sources": [],
-      "state": "BLOCKED",
-      "status": "READY_EXACT_FINITE_ORDERED_FIXED_LEVEL_CROSSINGS",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERY_ONLY",
       "spec_approved": true,
       "proof_accepted": false,
       "prompt_path": "coord/dispatch/deepseek-finite-transverse-level-crossings/PROMPT.txt",
@@ -1611198,7 +1611346,7 @@
       "theorem_statement": ", no desired finite-set input:\n```lean\ntheorem finite_transverse_level_crossings (phi : ℝ → ℝ)\n    (hphi : ContDiff ℝ 1 phi) (a : ℝ)\n    (htrans : ∀ t ∈ Set.Icc (0 : ℝ) 1, phi t = a → deriv phi t ≠ 0) :\n    {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧ phi t = a}.Finite\n```\n\nSecond mandatory theorem: from same data produce N:Nat and tau:Fin N -> Real with StrictMono tau and Set.range tau exactly that LITERAL crossing set. Empty crossing set must work N=0. With endpoint noncrossing assumptions phi0!=a/phi1!=a also record all enumerated values in Ioo01. No assumed Finite/DiscreteTopology/crossing enumeration as final input. ",
       "consumer": "Actual fixed original regular-level transverse arc subdivision for finite relative handle tracing; no transversality producer assumed solved.",
       "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'",
-      "updated_at": "2026-10-20T14:57:35.333929+00:00",
+      "updated_at": "2026-10-20T15:02:24.847932+00:00",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1611214,7 +1611362,53 @@
           "at": "2026-10-20T14:57:35.333934+00:00"
         }
       ],
-      "auto_unblock": false
+      "development_candidates": {
+        "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS": {
+          "855f030f73e74330b239e2e28a1c354d547477f5": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+            "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5",
+            "base_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+            "sources": {
+              "research/git_deepseek/DS-128-finite-transverse-level-crossings/source/Audit.lean": "470077835e5562549cfe541fc7dfd03a1fe2407e4c7e455bef7b7a5fee738bb3",
+              "research/git_deepseek/DS-128-finite-transverse-level-crossings/source/FiniteTransverseLevelCrossings.lean": "6bff393bb0cf70107cdde9d979cee3f4128bf0c172ebb4fdbffcf3210f9445ec",
+              "research/git_deepseek/DS-128-finite-transverse-level-crossings/source/Probe.lean": "b2ac10cd93c53c50a8635b3045ffea756ea57cc00b4835a8088afd5f98346ad1"
+            },
+            "build": {
+              "module": "FiniteTransverseLevelCrossings",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/source/FiniteTransverseLevelCrossings.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/objects/FiniteTransverseLevelCrossings.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings",
+              "started_at": "2026-10-20T14:56:55.689727+00:00",
+              "finished_at": "2026-10-20T14:56:59.560503+00:00",
+              "exit_code": 0,
+              "source_sha256": "6bff393bb0cf70107cdde9d979cee3f4128bf0c172ebb4fdbffcf3210f9445ec",
+              "source_sha256_after": "6bff393bb0cf70107cdde9d979cee3f4128bf0c172ebb4fdbffcf3210f9445ec",
+              "source_stable": true,
+              "seconds": 3.87056275,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/build/FiniteTransverseLevelCrossings-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "f734d164aff2854a8f3a4a7a6cc7cb8f943b7256e3297f2e9a217f15d037cb7c",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/objects/FiniteTransverseLevelCrossings.olean",
+              "olean_sha256": "026b834daeb2165648b4e638b1487ac6152bc1babecd2089cc2776b4b01218df"
+            },
+            "dependency_pins": [],
+            "record_sha256": "1609eb1497e5d5b90180f4c9e0c59fe69c38b84711b924bd181c895abc28c8a4",
+            "recorded_at": "2026-10-20T15:02:24.847876+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS": "855f030f73e74330b239e2e28a1c354d547477f5"
+      },
+      "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5",
+      "base_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f"
     },
     "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR": {
       "id": "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR",
@@ -1611229,15 +1611423,71 @@
         "CX-ACTUAL-REGULAR-FOOT-OPEN-CORNER-CHART"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_ACTUAL_TOP_FOOT_COMPOSITION_TAKEOVER",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "same-original-top-open-foot-chart-SAME-D-repair",
       "theorem_statement": "Original DS127 full actual top foot openchart and sameD compatibility. Preserve copied DS native007 source/provenance; normal/top equivalence only on actual source. No desiredchart/neighborhood added.",
       "consumer": "Original retained-tail neat local feet for relative(5,4)1handle.",
       "mixed_authorship": "DeepSeek actual native top primitive; Codex full foot consumer repair.",
-      "updated_at": "2026-10-20T14:53:14.189748+00:00"
+      "updated_at": "2026-10-20T15:02:21.129784+00:00",
+      "development_candidates": {
+        "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR": {
+          "83e4a9230753a7095f2e8b0f40f6cac2014fb364": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR",
+            "candidate_sha": "83e4a9230753a7095f2e8b0f40f6cac2014fb364",
+            "base_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+            "sources": {
+              "research/git_codex/original_top_open_corner_repair/source/TopOpenCorner.lean": "11f8372148ca27efe9f3d58047cc563425b5de302763d6f9046139dcd7863bcd",
+              "research/git_codex/original_top_open_corner_repair/source/OriginalTopRegularFootOpenCorner.lean": "606963676127381326e971f7c59cae0c19bc1ea47da08ad11501209653dcc1c5",
+              "research/git_codex/original_top_open_corner_repair/source/Audit.lean": "4e646d260c3f3bf6570cdadb9917a413d99c416d4a7a33dfbbe2bcc47bdf1592"
+            },
+            "build": {
+              "module": "OriginalTopRegularFootOpenCorner",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair/source/OriginalTopRegularFootOpenCorner.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair/objects/OriginalTopRegularFootOpenCorner.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair",
+              "started_at": "2026-10-20T14:56:24.486738+00:00",
+              "finished_at": "2026-10-20T14:56:37.146905+00:00",
+              "exit_code": 0,
+              "source_sha256": "606963676127381326e971f7c59cae0c19bc1ea47da08ad11501209653dcc1c5",
+              "source_sha256_after": "606963676127381326e971f7c59cae0c19bc1ea47da08ad11501209653dcc1c5",
+              "source_stable": true,
+              "seconds": 12.659821083,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair/build/OriginalTopRegularFootOpenCorner-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "b0856e6aadf9296b05e39ce5e374490dd4aae1e64dc01bd02d5ea42a39177342",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_top_open_corner_repair/objects/OriginalTopRegularFootOpenCorner.olean",
+              "olean_sha256": "4042f573f4b0fb74bcf7a2c222066bf31ab06683591204073063823aa55bd738"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
+                "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f"
+              },
+              {
+                "task_id": "CX-ACTUAL-REGULAR-FOOT-OPEN-CORNER-CHART",
+                "candidate_sha": "522da9f6d05281b872c1f4738d8f033cb33f36c9"
+              }
+            ],
+            "record_sha256": "f5da58bfc6a0a9fab03552b6f55ce4ab742e7f604a000e284b26893de9421864",
+            "recorded_at": "2026-10-20T15:02:21.129727+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR": "83e4a9230753a7095f2e8b0f40f6cac2014fb364"
+      },
+      "candidate_sha": "83e4a9230753a7095f2e8b0f40f6cac2014fb364",
+      "base_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd"
     },
     "development-pull-7fe256c44005435c921599c3fa290e43": {
       "status": "HANDED_OFF",
@@ -1611974,6 +1612224,34 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "7374733d6903d88bdb98cbcaac65c31efd19ce98ae701329ecb86e9ccd23a0da",
       "updated_at": "2026-10-20T14:43:54.276790+00:00"
+    },
+    "cx-actual-original-disjoint-end-tubes": {
+      "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+      "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "585b85a68d2895a9cdef9473ebc70de0a097e544ddecebddcdaa3d02f14484c5",
+      "updated_at": "2026-10-20T15:02:20.871367+00:00"
+    },
+    "cx-regular-level-arc-transversality": {
+      "task_id": "CX-REGULAR-LEVEL-ARC-TRANSVERSALITY",
+      "candidate_sha": "abef5f367d5216313fd3ccb174e0b9e2fe68b9dd",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "a487e6af4bfbff316ea258ee0d893126ae51e76b649b1e1c9aeeb66aefa34d12",
+      "updated_at": "2026-10-20T15:02:21.011821+00:00"
+    },
+    "same-original-top-open-foot-chart-SAME-D-repair": {
+      "task_id": "CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR",
+      "candidate_sha": "83e4a9230753a7095f2e8b0f40f6cac2014fb364",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "f5da58bfc6a0a9fab03552b6f55ce4ab742e7f604a000e284b26893de9421864",
+      "updated_at": "2026-10-20T15:02:21.129740+00:00"
+    },
+    "finite-ordered-transverse-real-height-crossings": {
+      "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+      "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "1609eb1497e5d5b90180f4c9e0c59fe69c38b84711b924bd181c895abc28c8a4",
+      "updated_at": "2026-10-20T15:02:24.847891+00:00"
     }
   },
   "dispatch_context_policy": {
@@ -1612663,6 +1612941,10 @@
       "availability": "AVAILABLE",
       "last_observed_at": "2026-10-19T19:56:57.833360+00:00",
       "reason": "DS080 CP1-CP3 actually author compiled; host receipt recovered after step budget. Next exact consumer being prepared."
+    },
+    "deepseek-4": {
+      "status": "AVAILABLE",
+      "last_candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5"
     }
   }
 }
