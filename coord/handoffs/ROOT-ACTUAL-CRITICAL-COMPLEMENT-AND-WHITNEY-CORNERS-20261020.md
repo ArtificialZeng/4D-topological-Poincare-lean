@@ -69,3 +69,50 @@ actual successful run and host commit. Do not repeat it.
 
 No account, global permission, provider quota, public remote or historical
 counter changed. All prior WIP, sessions, failures and attribution remain.
+
+
+## Subsequent actual closure and live handoff
+
+* `e2225da72c370f4e23dc57af8d4fa1f51a583d47`: original M/h/p supplies
+  all six selected endpoint regularity functions internally and the canonical
+  complement Diffeomorph (owned4, official435/std3/safety).
+* `16dd8b499e245292e566fe0eae4eaba8bf8c869a`: genuine simultaneous
+  ambient transverse-sphere chart and literal original-band consumer (owned53,
+  official435/std3/safety). Source-semantic peer PASS at
+  `6ee1dc21422045ffe54b9dfe3563cd4e3f4a2a79`; formal acceptance separate.
+  First math log has3 harmless unused-section warnings, no blanket zero-warning claim.
+* `79e72852e1e498dbe5d5ef25e8a98a1ff13ea335`: actual nonempty OPEN
+  rb<radius<outer collar, source/target openness and original-J endpoint
+  flow/local-complement equality on ALL its incoming points (owned20/std3).
+  This is genuine overlap agreement; actual global union gluing is the next
+  active Gpt6.1-sol max task, with actual dependency-read ACK. A previous
+  internal selected-model capacity error before math edits was preserved;
+  no duplicate writer/account/paid fallback or forced retry was used.
+* `d419cac57d0478e26c6c6564920a314646edfc41`: exact derivative cast/affine
+  regularity helper3, source-bound compile/Audit. It resolved DS101's concrete
+  API stall; no unchanged retry or new hypothesized geometric certificate.
+* `26f1cd37eec61c99f541e46dbc0ba12f2b39f5ed`: DeepSeek's SAME actual
+  Whitney arcs produce one embedded circle with exact halves, retained corner
+  independence and true smooth/nonzero-velocity real lift on both OPEN halves.
+  Generic/actual modules and all-owned2 Audit passed before bounded step stop.
+  Root confirmed dead author PIDs and recovered metadata ONLY; no math edits
+  or repeated compilation. Exact source-bound receipts/logs remain committed.
+
+DS102 packet `8bb020cbb` specifies true prescribed local curve germs, not free
+axes or a desired patch input. The actual two-tube consumer must internally
+obtain its actual chart. It retains honest T2, full-tube, transverse-meeting
+and SAME-curve prerequisites; it does NOT infer a second tube from generic
+DS100 Cf or prove global Whitney disk/framing/move.
+
+DS102 was actually claimed and started through the existing queue: runner44781,
+provider44782, session-c1b05b03-049b-41d0-bde5-21d43f1f7e90. Exact packet read
+and advancing tool calls were observed; live state is in the shared monitor.
+First-source/compile flags are recorded literally and are not inferred from
+sending. Healthy capability remains AVAILABLE; exact lease prevents duplicates.
+
+Existing Claude native author is actively reading actual PolarData/window
+geometry (empty input, no project permission prompt); this is source activity,
+not a new Lean proof beyond its already recorded receipt59.
+
+No module weights or completion percentages were changed. Original full
+Whitney disks/DET/cancellation/product/Freedman theorem remain incomplete.
