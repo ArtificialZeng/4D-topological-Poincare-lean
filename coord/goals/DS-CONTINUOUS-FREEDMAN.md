@@ -2,7 +2,7 @@
 
 事实来源为同一共享 `coord/orchestrator/state.json` 中的 `DS-CONTINUOUS-FREEDMAN`，本文只是便于阅读的契约，不是第二套任务数据库。
 
-目标保持 ACTIVE。完成一个引理、子模块或提交待审，不结束长期目标。只有原题完整闭合或主控/用户正式交接才结束；没有下一精确消费者时，监督器向主控请求规格，不让用户传话、不凭空调用模型或虚构任务。
+目标保持 ACTIVE。完成一个引理、子模块或提交待审，不结束长期目标。只有原题完整闭合或主控/用户正式交接才结束；没有下一精确消费者时，监督器向主控请求规格，不让用户传话、不凭空调用模型或虚构任务。下表和紧随其后的早期运行段落是起始快照；以本文件最后日期最新的 continuation 和 `coord/monitoring/deepseek.json` 为当前状态。
 
 | 子任务 | 状态 | 内容/精确提交 |
 |---|---|---|
@@ -17,6 +17,36 @@ DS082 内依次完成底端商、顶端商、原同 A 的双端组合。真实�
 实际运行监督：`tools/dsh_goal_supervisor.py` 每30秒轮询，复用 Engine 任务锁、依赖、host 提交和历史调用记录。DeepSeek 的本地每日/单周期调用次数上限已关闭：配置 `daily_calls=null`，监督器省略 `--max-calls` 和 `--max-seconds`。旧监督进程仍按原运行时参数在第3次调用后退出；需用新进程才会采用新配置。单个 Lean 子进程保留防挂死的运行保护，这不是总调用次数上限。服务商自身的额度、认证和订阅限制不能由本地代码解除。监督器没有活跃进程；当前队列没有可执行的非重叠 DeepSeek 任务，须先由主控给出精确消费者。
 
 若同一个具体缺口三轮仍无实质推进，保存草稿与归属并转 Codex/合适模型；不反复 API 遍历、不用更大含糊目标替代缺失规格。服务商额度、认证或计费故障仍须暂停执行器，不能切换收费 API。模型调用总次数没有本地上限；每个单独证明运行保留防挂死的进程保护，长期目标由精确任务连续推进。
+
+## Actual continuation 2026-10-20 04:05 UTC
+
+DS092 is no longer waiting for its named consumer. DeepSeek's author-compiled
+candidate `dc97edbe98c82878e4eb90918ad1611ce33effb6` proves one arbitrarily
+small normal value regular for every member of a finite family of original
+sphere maps, yielding one common transverse parallel slice and finite actual
+meeting sets. The Codex consumer `CX-ACTUAL-TUBE-PARALLEL-AMBIENT-ISOTOPY`
+uses that same value in an actual compactly supported ambient isotopy of the
+original tube and the same actual regular band; proof commit
+`7478865e6aca70062a1ad0fd0305243d04fddae6`, handoff in the Codex branch.
+The shared task registry records the simultaneous ambient milestone as
+integrated. Neither result proves Whitney disks/moves, DET, handle
+cancellation or the original Poincaré theorem.
+
+The existing DeepSeek Desktop session is idle at turn 666; its only listed
+background job is the finished broad grep. No DeepSeek CLI runner or goal
+supervisor is live. Do not send another DS092 consumer. DeepSeek is available
+for the next exact, non-overlapping consumer after its real downstream
+obligation is specified. Local DeepSeek call-count caps are unset; no provider
+quota, billing, account or API fallback is authorized.
+
+The Codex checkpoint `04fd0d0fb6ee3c6bcc3dac06d41f0015d8d7d503` compiles the
+actual original index-two attaching tube and circle into their literal
+regular-level models. It also proves that the original attaching circle and
+its own belt are on strictly different Morse levels. The task's same-literal-
+level CP2 was therefore a specification mismatch; the correct same-level
+consumer is the already compiled actual band-transported attaching sphere in
+the DS092 ambient-isotopy module. The overall proof remains incomplete, and a
+new DeepSeek task must not duplicate either result.
 
 
 ## Actual continuation 2026-10-20 04:45 UTC+8
