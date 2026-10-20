@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:29:47.751629+00:00
+Updated: 2026-10-20T14:29:49.822222+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,12 +39,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-WHOLE-REGULAR-ARC-TUBE | codex | IN_PROGRESS |  |
-| DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | READY | Fix exact initial failed subtype and correct real normal inverse, compile native; then genuine top foot openchart/sameD. |
+| DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | CLAIMED | Development pull claim development-pull-9d2f5ccf58f841e399281903fbdb1eb7 |
 | CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-127-ORIGINAL-TOP-OPEN-CORNER |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -647,6 +647,7 @@ External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: AUTHOR_COMPILED_A
 External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_GUIDED_NATIVE_SUBTYPE_AND_TRUE_INVERSE_REPAIR — 
 External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-127-original-top-open-corner/READY_FOR_COMMIT.json'
 External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: INTERNAL_AUTHOR_ACTUAL_PREFIX_INDUCTION_ACTIVE — 
+External reservation development-pull-9d2f5ccf58f841e399281903fbdb1eb7: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
