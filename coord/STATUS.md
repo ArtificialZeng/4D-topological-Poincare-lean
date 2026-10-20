@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:51:45.485599+00:00
+Updated: 2026-10-20T06:53:55.487354+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T06:05:17.514005+00:00 | Whole-annulus field59 and actual safe slab48 compiled; bounded delta review PASS23459a042. Genuine no-entry author active in isolated scope. |
-| claude | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual pants homeomorphism9060e28 with receipt59; existing native session RUNNING on E2, no permission prompt. |
-| deepseek | AVAILABLE | 2026-10-20T06:48:00.061997+00:00 | Healthy provider capability AVAILABLE; DS1000aeac42f submitted. DS101 precise successor registered, shared pull lease governs exclusive execution. |
+| codex | BUSY | 2026-10-20T06:53:54.210765+00:00 | Actual protected critical original producer6, inverse28, boundary seam57 and canonical smooth complement35 committed and source-bound author audits recorded. Original-selected endpoint discharge and actual transverse corner chart actively assigned. |
+| claude | BUSY | 2026-10-20T06:53:54.210765+00:00 | Existing native E2 author RUNNING on actual source-flow/window definitions; new 340c7fc4 handoff is non-Lean mapping-class computation, not proof. No permission wait observed. |
+| deepseek | AVAILABLE | 2026-10-20T06:53:54.210765+00:00 | Provider capability healthy. DS100 actual author-compiled0aeac42f. DS101 first bounded call ended model max-tokens (not quota/auth), no math source; exact local derivative repair under Codex, no unchanged retry or parallel duplicate. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
