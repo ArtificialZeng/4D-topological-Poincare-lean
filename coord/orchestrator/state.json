@@ -1585316,6 +1585316,13 @@
       "at": "2026-10-20T12:58:31.925088+00:00",
       "kind": "bounded_successor_registered",
       "task": "DS-121-CLOSED-COMPONENT-FRONTIER"
+    },
+    {
+      "at": "2026-10-20T12:58:39.311185+00:00",
+      "kind": "development_claimed",
+      "task": "DS-121-CLOSED-COMPONENT-FRONTIER",
+      "claim_id": "development-pull-0bfda14e51174cdcab09d285e0750b23",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586240,7 +1586247,7 @@
       "deepseek": 40
     }
   },
-  "updated_at": "2026-10-20T12:58:31.925090+00:00",
+  "updated_at": "2026-10-20T12:58:39.311222+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608375,7 +1608382,7 @@
         }
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_CLOSED_COMPONENT_FRONTIER_CONSUMER",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1608384,8 +1608391,40 @@
       "obligation_key": "closed-proper-set-intrinsic-open-component-meets-frontier",
       "theorem_statement": "Connected ambient X; S closed proper; x:S intrinsic connectedComponent x open -> actual connectedComponentIn S x meets frontier S.",
       "consumer": "Original retained closed-tail finite component producer using DS120 finite actual frontier; root owns instantiation.",
-      "next_step": "Deliver exact source compiled and audited, no handle exchange claim.",
-      "updated_at": "2026-10-20T12:58:31.925076+00:00"
+      "next_step": "Development pull claim development-pull-0bfda14e51174cdcab09d285e0750b23",
+      "updated_at": "2026-10-20T12:58:39.311180+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-0bfda14e51174cdcab09d285e0750b23",
+          "at": "2026-10-20T12:58:39.311182+00:00"
+        }
+      ]
+    },
+    "development-pull-0bfda14e51174cdcab09d285e0750b23": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-121-CLOSED-COMPONENT-FRONTIER"
+      ],
+      "obligation_key": "closed-proper-set-intrinsic-open-component-meets-frontier",
+      "allowed_paths": [
+        "research/git_deepseek/DS-121-closed-component-frontier/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "49f66b586ac14a5dbca9ff13591c41db",
+      "dependency_pins": [
+        {
+          "task_id": "DS-116-INSTANT-PUSH-CLOPEN-LOCUS",
+          "candidate_sha": "11a588e78f447b0aad81685445fb750312c824c3"
+        }
+      ],
+      "claimed_at": "2026-10-20T12:58:39.311169+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
