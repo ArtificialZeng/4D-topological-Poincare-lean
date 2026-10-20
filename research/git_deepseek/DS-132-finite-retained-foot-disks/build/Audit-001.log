@@ -1,0 +1,69 @@
+AUDIT	Poincare4D.ActualRetainedFootDisks.exists_simultaneous_bottom_retained_foot_disks	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootDisks.exists_simultaneous_bottom_retained_foot_disks._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualRetainedFootDisks.exists_simultaneous_top_retained_foot_disks	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootDisks.exists_simultaneous_top_retained_foot_disks._simp_1_1	false	true	#[propext]
+MODULE	FiniteRetainedFootDisks	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualRetainedFootDisks.exists_simultaneous_bottom_retained_foot_disks : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {ι : Type u_1} [Finite ι] {D : Set P} {p q : ι → P}
+  (T : (i : ι) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)) (t : ι → ℝ),
+  (Function.Injective fun i => (T i).center (t i)) →
+    (∀ (i : ι), t i ∈ Set.Icc 0 1) →
+      (∀ (i : ι), R.bottom_function ((T i).center (t i)) = R.inputs.level m) →
+        (∀ (i : ι),
+            (Poincare4D.ProperCobordism.bottom ↑U) ((T i).center (t i)) ∈
+              Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) →
+          (∀ (i : ι), deriv (fun s => R.bottom_function ((T i).center s)) (t i) ≠ 0) →
+            ∀ {A : Set P},
+              IsOpen A →
+                (∀ (i : ι), (T i).center (t i) ∈ A) →
+                  ∃ V,
+                    (∀ (i : ι), IsOpen (V i) ∧ (T i).center (t i) ∈ V i ∧ V i ⊆ A) ∧
+                      (Pairwise fun i j => Disjoint (V i) (V j)) ∧
+                        ∃ B,
+                          (∀ (i : ι) (v : ↑(Poincare4D.ActualRetainedFootDisks.NormalFootBall (B i).radius)),
+                              (Poincare4D.ProperCobordism.bottom ↑U) ((B i).map v) ∈
+                                frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)) ∧
+                            (∀ (i : ι), (B i).map (B i).zero = (T i).center (t i)) ∧
+                              (∀ (i : ι), 0 < (B i).radius ∧ (B i).radius ≤ (T i).radius) ∧
+                                (∀ (i : ι) (v : ↑(Poincare4D.ActualRetainedFootDisks.NormalFootBall (B i).radius)),
+                                    (↑(B i).calibration.toPartialEquiv (t i, ↑v)).2 = ↑v) ∧
+                                  Pairwise fun i j => Disjoint (Set.range (B i).map) (Set.range (B j).map)
+@Poincare4D.ActualRetainedFootDisks.exists_simultaneous_top_retained_foot_disks : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {ι : Type u_1} [Finite ι] {D : Set ↥U} {p q : ι → ↥U}
+  (T : (i : ι) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)) (t : ι → ℝ),
+  (Function.Injective fun i => (T i).center (t i)) →
+    (∀ (i : ι), t i ∈ Set.Icc 0 1) →
+      (∀ (i : ι), R.top_function ((T i).center (t i)) = R.inputs.level m) →
+        (∀ (i : ι),
+            (Poincare4D.ProperCobordism.top ↑U) ((T i).center (t i)) ∈
+              Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) →
+          (∀ (i : ι), deriv (fun s => R.top_function ((T i).center s)) (t i) ≠ 0) →
+            ∀ {A : Set ↥U},
+              IsOpen A →
+                (∀ (i : ι), (T i).center (t i) ∈ A) →
+                  ∃ V,
+                    (∀ (i : ι), IsOpen (V i) ∧ (T i).center (t i) ∈ V i ∧ V i ⊆ A) ∧
+                      (Pairwise fun i j => Disjoint (V i) (V j)) ∧
+                        ∃ B,
+                          (∀ (i : ι) (v : ↑(Poincare4D.ActualRetainedFootDisks.NormalFootBall (B i).radius)),
+                              (Poincare4D.ProperCobordism.top ↑U) ((B i).map v) ∈
+                                frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)) ∧
+                            (∀ (i : ι), (B i).map (B i).zero = (T i).center (t i)) ∧
+                              (∀ (i : ι), 0 < (B i).radius ∧ (B i).radius ≤ (T i).radius) ∧
+                                (∀ (i : ι) (v : ↑(Poincare4D.ActualRetainedFootDisks.NormalFootBall (B i).radius)),
+                                    (↑(B i).calibration.toPartialEquiv (t i, ↑v)).2 = ↑v) ∧
+                                  Pairwise fun i j => Disjoint (Set.range (B i).map) (Set.range (B j).map)
+'Poincare4D.ActualRetainedFootDisks.exists_simultaneous_bottom_retained_foot_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedFootDisks.exists_simultaneous_top_retained_foot_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
