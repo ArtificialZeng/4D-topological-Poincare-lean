@@ -1,0 +1,2 @@
+import SameOriginalReverseStagePi1
+#print axioms Poincare4D.ActualReverseNativeStagePi1.exists_same_original_reverse_native_stage_pi1
