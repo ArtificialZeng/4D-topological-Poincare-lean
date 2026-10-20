@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:52:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.PrescribedCornerNormalFrame.firstCoordinateVelocity_continuousOn`:
+  [T2Space X]
+  [IsManifold (𝓡∂ 4) ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold (𝓡∂ 4) ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:71:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.PrescribedCornerNormalFrame.secondCoordinateVelocity_continuousOn`:
+  [T2Space X]
+  [IsManifold (𝓡∂ 4) ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold (𝓡∂ 4) ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:140:6: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.trans_symm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:143:4: error: Tactic `rfl` failed: The left-hand side
+  ⟨H ↑w,
+    ({ toLinearMap := ↑(mfderiv% ↑C.chart (H ↑w)), invFun := ⇑(mfderiv% ↑C.chart.symm (↑C.chart (H ↑w))), left_inv := ⋯,
+              right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }.trans
+          (NormedSpace.fromTangentSpace (↑C.chart (H ↑w)))).symm
+      (V w)⟩
+is not definitionally equal to the right-hand side
+  ⟨↑C.chart.symm (↑C.chart (H ↑w)),
+    (mfderiv% ↑C.chart.symm (↑C.chart (H ↑w))) ((NormedSpace.fromTangentSpace (↑C.chart (H ↑w))).symm (V w))⟩
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+C : ActualCornerChart O T Q S a b p
+A B : ℝ → X
+ε : ℝ
+H : ℝ × ℝ → X
+hH : PrescribedPatchData O T Q S a b C A B ε H
+V : { z // z ∈ openSquare ε } → E2 × E2
+hV : Continuous V
+hbaseOn : ContinuousOn (fun z => ↑C.chart (H z)) (openSquare ε)
+hbase : Continuous fun z => ↑C.chart (H ↑z)
+sec : { z // z ∈ openSquare ε } → Bundle.TotalSpace (E2 × E2) (TangentSpace 𝓘(ℝ, E2 × E2)) :=
+  fun z => ⟨↑C.chart (H ↑z), (NormedSpace.fromTangentSpace (↑C.chart (H ↑z))).symm (V z)⟩
+hsec : Continuous sec
+z : { z // z ∈ openSquare ε }
+hsrc : H ↑z ∈ C.chart.source
+htgt : ↑C.chart (H ↑z) ∈ C.chart.target
+hs : ContMDiffAt 𝓘(ℝ, E2 × E2) (𝓡∂ 4) ∞ (↑C.chart.symm) (↑C.chart (H ↑z))
+ht : ContinuousAt (tangentMap 𝓘(ℝ, E2 × E2) (𝓡∂ 4) ↑C.chart.symm) (sec z)
+hh : ContinuousAt (tangentMap 𝓘(ℝ, E2 × E2) (𝓡∂ 4) ↑C.chart.symm ∘ sec) z
+w : { z // z ∈ openSquare ε }
+⊢ ⟨H ↑w,
+      ({ toLinearMap := ↑(mfderiv% ↑C.chart (H ↑w)), invFun := ⇑(mfderiv% ↑C.chart.symm (↑C.chart (H ↑w))),
+                left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }.trans
+            (NormedSpace.fromTangentSpace (↑C.chart (H ↑w)))).symm
+        (V w)⟩ =
+    ⟨↑C.chart.symm (↑C.chart (H ↑w)),
+      (mfderiv% ↑C.chart.symm (↑C.chart (H ↑w))) ((NormedSpace.fromTangentSpace (↑C.chart (H ↑w))).symm (V w))⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:140:40: warning: This simp argument is unused:
+  ContinuousLinearEquiv.trans_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inverseChartVector, chartNormedDerivative, ContinuousLinearEquiv.trans_symm,
+    OpenPartialHomeomorph.MDifferentiable.mfderiv, tangentMap, sec, Function.comp_def,
+    C.chart.left_inv (hH.image_source w.val w.property)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:142:25: warning: This simp argument is unused:
+  C.chart.left_inv (hH.image_source w.val w.property)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inverseChartVector, chartNormedDerivative, ContinuousLinearEquiv.trans_symm,
+    ContinuousLinearEquiv.trans_apply, OpenPartialHomeomorph.MDifferentiable.mfderiv, tangentMap, sec,
+    Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

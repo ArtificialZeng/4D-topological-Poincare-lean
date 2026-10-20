@@ -1,0 +1,168 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:53:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.PrescribedCornerNormalFrame.firstCoordinateVelocity_continuousOn`:
+  [T2Space X]
+  [IsManifold (𝓡∂ 4) ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold (𝓡∂ 4) ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:72:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.PrescribedCornerNormalFrame.secondCoordinateVelocity_continuousOn`:
+  [T2Space X]
+  [IsManifold (𝓡∂ 4) ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold (𝓡∂ 4) ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:225:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:227:41: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:227:41: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coordinateNormalVector, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:281:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:283:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:358:62: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+C : ActualCornerChart O T Q S a b p
+A B : ℝ → X
+hA : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ A
+hB : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ B
+hAfirst : ∀ (t : ℝ), A t ∈ range (normalSlice O T a)
+hBsecond : ∀ (t : ℝ), B t ∈ range (normalSlice Q S b)
+hAvel : ∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0
+hBvel : ∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0
+ε : ℝ
+H : ℝ × ℝ → X
+hH : PrescribedPatchData O T Q S a b C A B ε H
+z : { z // z ∈ openSquare ε }
+av : E2 := firstCoordinateVelocity O T Q S a b C A (↑z).1
+bv : E2 := secondCoordinateVelocity O T Q S a b C B (↑z).2
+hav : av ≠ 0
+hbv : bv ≠ 0
+L : ((ℝ × ℝ) × ℝ × ℝ) ≃L[ℝ] MixedCornerFrame.E2 × MixedCornerFrame.E2 := MixedCornerFrame.mixedFrameEquiv av bv hav hbv
+D : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z →L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) := mfderiv% H ↑z
+EC : TangentSpace (𝓡∂ 4) (H ↑z) ≃L[ℝ] E2 × E2 := chartNormedDerivative O T Q S a b C (H ↑z) ⋯
+EZ : (TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z × ℝ × ℝ) ≃L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) :=
+  ((NormedSpace.fromTangentSpace ↑z).prodCongr (ContinuousLinearEquiv.refl ℝ (ℝ × ℝ))).trans (L.trans EC.symm)
+v : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z
+⊢ (((NormedSpace.fromTangentSpace ↑z) v).2 • bv, ((NormedSpace.fromTangentSpace ↑z) v).1 • av) =
+    (((NormedSpace.fromTangentSpace ↑z) v).2 • secondCoordinateVelocity O T Q S a b C B (↑z).2,
+      ((NormedSpace.fromTangentSpace ↑z) v).1 • firstCoordinateVelocity O T Q S a b C A (↑z).1)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:378:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  realPairBasis 0
+in the target expression
+  L (0, realPairBasis ((fun i => i) ⟨0, ⋯⟩)) = coordinateNormalVector O T Q S a b C A B (↑z) ((fun i => i) ⟨0, ⋯⟩)
+
+case «0»
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+C : ActualCornerChart O T Q S a b p
+A B : ℝ → X
+hA : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ A
+hB : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ B
+hAfirst : ∀ (t : ℝ), A t ∈ range (normalSlice O T a)
+hBsecond : ∀ (t : ℝ), B t ∈ range (normalSlice Q S b)
+hAvel : ∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0
+hBvel : ∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0
+ε : ℝ
+H : ℝ × ℝ → X
+hH : PrescribedPatchData O T Q S a b C A B ε H
+z : { z // z ∈ openSquare ε }
+av : E2 := firstCoordinateVelocity O T Q S a b C A (↑z).1
+bv : E2 := secondCoordinateVelocity O T Q S a b C B (↑z).2
+hav : av ≠ 0
+hbv : bv ≠ 0
+L : ((ℝ × ℝ) × ℝ × ℝ) ≃L[ℝ] MixedCornerFrame.E2 × MixedCornerFrame.E2 := MixedCornerFrame.mixedFrameEquiv av bv hav hbv
+D : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z →L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) := mfderiv% H ↑z
+EC : TangentSpace (𝓡∂ 4) (H ↑z) ≃L[ℝ] E2 × E2 := chartNormedDerivative O T Q S a b C (H ↑z) ⋯
+EZ : (TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z × ℝ × ℝ) ≃L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) :=
+  ((NormedSpace.fromTangentSpace ↑z).prodCongr (ContinuousLinearEquiv.refl ℝ (ℝ × ℝ))).trans (L.trans EC.symm)
+hEZ : ∀ (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z), EZ (v, 0) = D v
+bq : Module.Basis (Fin 2) ℝ (TangentSpace (𝓡∂ 4) (H ↑z) ⧸ (↑D).range)
+hbq : ∀ (i : Fin 2), bq i = Submodule.Quotient.mk (↑EZ (0, realPairBasis i))
+⊢ L (0, realPairBasis ((fun i => i) ⟨0, ⋯⟩)) = coordinateNormalVector O T Q S a b C A B (↑z) ((fun i => i) ⟨0, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_corner_normal_frame/ActualPatchNormalFrame.lean:383:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  realPairBasis 1
+in the target expression
+  L (0, realPairBasis ((fun i => i) ⟨1, ⋯⟩)) = coordinateNormalVector O T Q S a b C A B (↑z) ((fun i => i) ⟨1, ⋯⟩)
+
+case «1»
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+C : ActualCornerChart O T Q S a b p
+A B : ℝ → X
+hA : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ A
+hB : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ B
+hAfirst : ∀ (t : ℝ), A t ∈ range (normalSlice O T a)
+hBsecond : ∀ (t : ℝ), B t ∈ range (normalSlice Q S b)
+hAvel : ∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0
+hBvel : ∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0
+ε : ℝ
+H : ℝ × ℝ → X
+hH : PrescribedPatchData O T Q S a b C A B ε H
+z : { z // z ∈ openSquare ε }
+av : E2 := firstCoordinateVelocity O T Q S a b C A (↑z).1
+bv : E2 := secondCoordinateVelocity O T Q S a b C B (↑z).2
+hav : av ≠ 0
+hbv : bv ≠ 0
+L : ((ℝ × ℝ) × ℝ × ℝ) ≃L[ℝ] MixedCornerFrame.E2 × MixedCornerFrame.E2 := MixedCornerFrame.mixedFrameEquiv av bv hav hbv
+D : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z →L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) := mfderiv% H ↑z
+EC : TangentSpace (𝓡∂ 4) (H ↑z) ≃L[ℝ] E2 × E2 := chartNormedDerivative O T Q S a b C (H ↑z) ⋯
+EZ : (TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z × ℝ × ℝ) ≃L[ℝ] TangentSpace (𝓡∂ 4) (H ↑z) :=
+  ((NormedSpace.fromTangentSpace ↑z).prodCongr (ContinuousLinearEquiv.refl ℝ (ℝ × ℝ))).trans (L.trans EC.symm)
+hEZ : ∀ (v : TangentSpace 𝓘(ℝ, ℝ × ℝ) ↑z), EZ (v, 0) = D v
+bq : Module.Basis (Fin 2) ℝ (TangentSpace (𝓡∂ 4) (H ↑z) ⧸ (↑D).range)
+hbq : ∀ (i : Fin 2), bq i = Submodule.Quotient.mk (↑EZ (0, realPairBasis i))
+⊢ L (0, realPairBasis ((fun i => i) ⟨1, ⋯⟩)) = coordinateNormalVector O T Q S a b C A B (↑z) ((fun i => i) ⟨1, ⋯⟩)
