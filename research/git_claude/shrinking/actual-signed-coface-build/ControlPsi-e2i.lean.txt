@@ -1,0 +1,55 @@
+import ActualBoundaryPsiSigmaPage
+import ActualBoundaryPsiTubeSym
+import ActualBoundaryPsiWindowBand
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+open Poincare4D.BingShrinking.Whitehead
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the hole twist increment from floor to ceiling claimed with the opposite chirality. -/
+theorem control_twist_sign : omegaI s (1 / 4) = omegaI s TorusCore.thF' - Δtw s := by
+  unfold omegaI Δtw sigI; rw [AI_thF, AI_thC, connArg_thF, connArg_thC]; unfold TorusCore.thF'; ring
+
+/-- CONTROL 2 (must fail): the window symmetry claimed to keep the level (it reverses it, floor band ↦ ceiling band). -/
+theorem control_sym_level {v : ℝ} (h1 : TorusCore.sI ≤ v) (h2 : v ≤ TorusCore.sIII) (ζ : ℂ) :
+    tubeChart ((((cA + cB - v : ℝ)) : Real.Angle), ζ) =
+      ((tubeChart (((v : ℝ) : Real.Angle), ζ)).1,
+        Complex.I * (tubeChart (((v : ℝ) : Real.Angle), ζ)).2) := by
+  rw [TorusCore.tubeChart_sym h1 h2]
+  simp
+
+/-- CONTROL 3 (must fail): the floor over the band claimed to be the LOWER half of the small tube. -/
+theorem control_floor_lower (z : loopCircle) {u : ℝ} (h1 : vR thF ≤ u) (h2 : u ≤ Real.pi - vL thF) :
+    windowCol s (pageChart s (z, bandStrip s u), 0) =
+      tubeAt s z ((rho s : ℂ) * (Circle.exp (-u) : ℂ)) (norm_rho_circle s (-u)) := by
+  have hR := vR_thF_mem
+  have hL := vL_thF_mem
+  have hu0 : 0 ≤ u := by linarith
+  have hupi : u ≤ Real.pi := by linarith
+  have he1 : eL s thF ≤ ((bandStrip s u : Strip s) : ℝ) := by
+    show -(rho s * Real.cos (vL thF)) ≤ rho s * Real.cos u
+    have : Real.cos (Real.pi - vL thF) ≤ Real.cos u :=
+      Real.cos_le_cos_of_nonneg_of_le_pi hu0 (by linarith) h2
+    rw [show -(rho s * Real.cos (vL thF)) = rho s * Real.cos (Real.pi - vL thF) by rw [Real.cos_pi_sub]; ring]
+    exact mul_le_mul_of_nonneg_left this (rho_pos s).le
+  have he2 : ((bandStrip s u : Strip s) : ℝ) ≤ eR s thF := by
+    show rho s * Real.cos u ≤ rho s * Real.cos (vR thF)
+    exact mul_le_mul_of_nonneg_left (Real.cos_le_cos_of_nonneg_of_le_pi hR.1 hupi h1) (rho_pos s).le
+  rw [windowCol_zero, floorAt_tube s z _ he1 he2, pageChart_val_tubeAt]
+  apply boundaryAction_tubeAt
+  show (rho s : ℂ) * (Circle.exp (-u) : ℂ) =
+    ((rho s * Real.cos u : ℝ) : ℂ) + ((Real.sqrt (rho s ^ 2 - (rho s * Real.cos u) ^ 2) : ℝ) : ℂ) * Complex.I
+  rw [sqrt_rho_cos s (Real.sin_nonneg_of_nonneg_of_le_pi hu0 hupi), circle_exp_eq, Real.cos_neg, Real.sin_neg]
+  push_cast; ring
+
+end Poincare4D.ActualBoundaryPsi
