@@ -1,0 +1,25 @@
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.closed_tail_component_eq_closure	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.original_open_tail_eq_compl._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.original_open_tail_eq_compl._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.exists_original_closed_tail_component_correspondence	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.original_closed_component_compact_iff_hull_endpoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.original_noncompact_closed_tail_meets_both_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailComponentBridge.original_open_tail_eq_compl	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualClosedTailComponents	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualClosedTailComponentBridge.exists_original_closed_tail_component_correspondence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualClosedTailComponentBridge.original_noncompact_closed_tail_meets_both_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualClosedTailComponentBridge.original_noncompact_closed_tail_meets_both_ends : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  R.inputs.level n ≤ R.function x →
+    ¬IsCompact (connectedComponentIn {z | R.inputs.level n ≤ R.function z} x) →
+      (∃ p, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ connectedComponentIn {z | R.inputs.level n ≤ R.function z} x) ∧
+        ∃ q, (Poincare4D.ProperCobordism.top ↑U) q ∈ connectedComponentIn {z | R.inputs.level n ≤ R.function z} x
