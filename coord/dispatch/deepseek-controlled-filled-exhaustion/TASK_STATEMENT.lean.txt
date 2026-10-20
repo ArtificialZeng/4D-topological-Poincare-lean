@@ -1,0 +1,74 @@
+/-
+DS114 requested STATEMENTS ONLY. This text file is not a compiled theorem
+and contains no implementation. Implement in the separately assigned DS114
+scope, using the existing compiled dependencies; do not edit these providers.
+-/
+
+import FilledHullCompact
+import ControlledExhaustion
+import Mathlib.Topology.Compactness.SigmaCompact
+
+noncomputable section
+set_option autoImplicit false
+open Set Topology
+open scoped ContinuousMap
+
+namespace Poincare4D.ControlledFilledExhaustion
+open FilledCompactHull ProperEndExhaustion
+universe u v w
+
+variable {W : Type u} {P : Type v} {Q : Type w}
+  [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q]
+
+-- Optional internal helper to PROVE, not an existing theorem or input.
+-- Weaken the protected compactum; enlarge the excluded starting compactum.
+theorem stepControl_mono
+    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))
+    {K₀ K₁ L₀ L₁ : Set W}
+    (h : StepControl i j H J K₁ L₀)
+    (hK : K₀ ⊆ K₁) (hL : L₀ ⊆ L₁) :
+    StepControl i j H J K₀ L₁
+
+-- Main required producer. Reasonable private recursion structures are allowed.
+-- No desired new-control/component assumption may be added.
+theorem exists_controlled_filled_exhaustion
+    [T2Space W] [LocallyConnectedSpace W] [ConnectedSpace W]
+    [WeaklyLocallyCompactSpace W]
+    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))
+    (E : CompactExhaustion W)
+    (hcontrol : ∀ n : ℕ, StepControl i j H J (E n) (E (n+1))) :
+    ∃ (k : ℕ → ℕ) (E' : CompactExhaustion W),
+      k 0 = 0 ∧
+      StrictMono k ∧
+      (∀ m : ℕ, ∃ n : ℕ, m < k n) ∧
+      (∀ n : ℕ, E' n = filledHull (E (k n))) ∧
+      (∀ n : ℕ, E n ⊆ E' n) ∧
+      (∀ n : ℕ, StepControl i j H J (E' n) (E' (n+1))) ∧
+      ∀ (n : ℕ) (x : W), x ∈ (E' n)ᶜ →
+        connectedComponentIn (E' n)ᶜ x =
+          connectedComponentIn (E (k n))ᶜ x ∧
+        ¬ IsCompact (closure (connectedComponentIn (E' n)ᶜ x))
+
+end Poincare4D.ControlledFilledExhaustion
+
+/-
+Required recursion guide (not implementation):
+  m(t) chosen by E.exists_superset_of_isCompact
+    (isCompact_filledHull (E.isCompact t));
+  j(t) = max t m(t), k(0)=0, k(n+1)=j(k(n))+1.
+  At n, use hcontrol (j(k(n))) and the sandwich
+    filledHull(E(k(n))) ⊆ E(j(k(n)))
+    E(j(k(n))+1) ⊆ filledHull(E(k(n+1))).
+  Prove ALL FIVE variance clauses; old loop homotopies retain their basepoint.
+
+Actual OriginalRealization handoff:
+  E = R.exhaustion,
+  i = bottom (U : Set P), j = top (U : Set P),
+  H = R.bottom_deformation.toHomotopy.toContinuousMap,
+  J = R.top_deformation.toHomotopy.toContinuousMap,
+  hcontrol = R.control.
+Return E' separately. Do NOT assert it equals original Morse sublevels or
+replace R.exhaustion_eq. Surviving OPEN-component identity/noncompact closure
+does NOT yet assert smoothness/collars of the new CLOSED-tail frontier,
+component injectivity, a 1-handle exchange, or middle-level simple connectivity.
+-/
