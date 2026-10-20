@@ -1585332,6 +1585332,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 41
+    },
+    {
+      "at": "2026-10-20T13:01:44.778753+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-0bfda14e51174cdcab09d285e0750b23",
+      "reason": "Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903"
+    },
+    {
+      "at": "2026-10-20T13:01:44.778760+00:00",
+      "kind": "author_compiled",
+      "task": "DS-121-CLOSED-COMPONENT-FRONTIER",
+      "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+      "record_sha256": "93828e8f9317643ab81b7d5b1bab85b704766f3678d91d2e87fea004210dd98e"
     }
   ],
   "milestones": [
@@ -1586256,7 +1586269,7 @@
       "deepseek": 41
     }
   },
-  "updated_at": "2026-10-20T12:58:41.043483+00:00",
+  "updated_at": "2026-10-20T13:01:44.778786+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608391,7 +1608404,7 @@
         }
       ],
       "sources": [],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_CLOSED_COMPONENT_FRONTIER_CONSUMER",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1608400,19 +1608413,130 @@
       "obligation_key": "closed-proper-set-intrinsic-open-component-meets-frontier",
       "theorem_statement": "Connected ambient X; S closed proper; x:S intrinsic connectedComponent x open -> actual connectedComponentIn S x meets frontier S.",
       "consumer": "Original retained closed-tail finite component producer using DS120 finite actual frontier; root owns instantiation.",
-      "next_step": "Development pull claim development-pull-0bfda14e51174cdcab09d285e0750b23",
-      "updated_at": "2026-10-20T12:58:39.311180+00:00",
+      "next_step": "Root consumer instantiates closed_component_meets_frontier with the original closed tail set S, an intrinsic open component connectedComponent x, and the DS119/120 actual-frontier facts; this closes the closed-tail component/frontier carrier lemma only, not a handle exchange, Whitney/DET, proper product, or original Poincare theorem.",
+      "updated_at": "2026-10-20T13:01:44.778757+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-0bfda14e51174cdcab09d285e0750b23",
           "at": "2026-10-20T12:58:39.311182+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903",
+          "at": "2026-10-20T13:01:44.778748+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T13:01:44.778758+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-121-CLOSED-COMPONENT-FRONTIER": {
+          "6d63910acea382b4b0f88154e80a29a96cf3e903": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-121-CLOSED-COMPONENT-FRONTIER",
+            "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+            "base_sha": "da148d661cce751630e5011d5ec9c544eb96259e",
+            "sources": {
+              "research/git_deepseek/DS-121-closed-component-frontier/source/ClosedComponentFrontier.lean": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+              "research/git_deepseek/DS-121-closed-component-frontier/source/Audit.lean": "cd212335fc2d704a5bcedb506a6c56e59f56dcc4fd1d3834bae02964bb354324"
+            },
+            "build": {
+              "module": "ClosedComponentFrontier",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/source/ClosedComponentFrontier.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/objects/ClosedComponentFrontier.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier",
+              "started_at": "2026-10-20T13:00:28.532826+00:00",
+              "finished_at": "2026-10-20T13:00:31.098485+00:00",
+              "exit_code": 0,
+              "source_sha256": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+              "source_sha256_after": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+              "source_stable": true,
+              "seconds": 2.565438459,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "e18a005f81ec05b0f087efda1bb6245037b6fe03ff154d2a49410bfdf7624eb8",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/objects/ClosedComponentFrontier.olean",
+              "olean_sha256": "3a9dcd51703d48b299f7070b3a19c45ed5c9059e3ee9078cddb3072f64f38a93"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-116-INSTANT-PUSH-CLOPEN-LOCUS",
+                "candidate_sha": "11a588e78f447b0aad81685445fb750312c824c3"
+              }
+            ],
+            "record_sha256": "93828e8f9317643ab81b7d5b1bab85b704766f3678d91d2e87fea004210dd98e",
+            "recorded_at": "2026-10-20T13:01:44.778719+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-121-CLOSED-COMPONENT-FRONTIER": "6d63910acea382b4b0f88154e80a29a96cf3e903"
+      },
+      "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+      "base_sha": "da148d661cce751630e5011d5ec9c544eb96259e",
+      "host_commit": {
+        "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+        "base_sha": "da148d661cce751630e5011d5ec9c544eb96259e",
+        "sources": {
+          "research/git_deepseek/DS-121-closed-component-frontier/source/ClosedComponentFrontier.lean": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+          "research/git_deepseek/DS-121-closed-component-frontier/source/Audit.lean": "cd212335fc2d704a5bcedb506a6c56e59f56dcc4fd1d3834bae02964bb354324"
+        },
+        "build": {
+          "module": "ClosedComponentFrontier",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/source/ClosedComponentFrontier.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/objects/ClosedComponentFrontier.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier",
+          "started_at": "2026-10-20T13:00:28.532826+00:00",
+          "finished_at": "2026-10-20T13:00:31.098485+00:00",
+          "exit_code": 0,
+          "source_sha256": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+          "source_sha256_after": "15404119d5ab90223854b492223e98e49d2fc77ff2d34cb7f11d4d72aeab8c07",
+          "source_stable": true,
+          "seconds": 2.565438459,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-002.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment/environment.json",
+          "environment_sha256": "e18a005f81ec05b0f087efda1bb6245037b6fe03ff154d2a49410bfdf7624eb8",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-121-closed-component-frontier/objects/ClosedComponentFrontier.olean",
+          "olean_sha256": "3a9dcd51703d48b299f7070b3a19c45ed5c9059e3ee9078cddb3072f64f38a93"
+        },
+        "next_step": "Root consumer instantiates closed_component_meets_frontier with the original closed tail set S, an intrinsic open component connectedComponent x, and the DS119/120 actual-frontier facts; this closes the closed-tail component/frontier carrier lemma only, not a handle exchange, Whitney/DET, proper product, or original Poincare theorem.",
+        "manifest_sha256": "1eff18d79fbef1fa06b703a823e98ba123bf0f096410b85e30eda773d1a4125a",
+        "committed_files": [
+          "research/git_deepseek/DS-121-closed-component-frontier/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-121-closed-component-frontier/REPORT.md",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/Audit-001.json",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/Audit-001.log",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-001.json",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-001.log",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-002.json",
+          "research/git_deepseek/DS-121-closed-component-frontier/build/ClosedComponentFrontier-002.log",
+          "research/git_deepseek/DS-121-closed-component-frontier/environment/build.py",
+          "research/git_deepseek/DS-121-closed-component-frontier/environment/environment.json",
+          "research/git_deepseek/DS-121-closed-component-frontier/source/Audit.lean",
+          "research/git_deepseek/DS-121-closed-component-frontier/source/ClosedComponentFrontier.lean"
+        ]
+      }
     },
     "development-pull-0bfda14e51174cdcab09d285e0750b23": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-121-CLOSED-COMPONENT-FRONTIER"
@@ -1608433,7 +1608557,8 @@
         }
       ],
       "claimed_at": "2026-10-20T12:58:39.311169+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903",
+      "released_at": "2026-10-20T13:01:44.778740+00:00"
     }
   },
   "recovery": {
@@ -1609017,6 +1609142,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "fced79adf31a0e55d9a3dd7fe1f42a5c8d2afcfd2b55ccfec6115e18a7535481",
       "updated_at": "2026-10-20T12:45:55.317438+00:00"
+    },
+    "closed-proper-set-intrinsic-open-component-meets-frontier": {
+      "task_id": "DS-121-CLOSED-COMPONENT-FRONTIER",
+      "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "93828e8f9317643ab81b7d5b1bab85b704766f3678d91d2e87fea004210dd98e",
+      "updated_at": "2026-10-20T13:01:44.778735+00:00"
     }
   },
   "dispatch_context_policy": {
