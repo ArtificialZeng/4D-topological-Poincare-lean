@@ -1,0 +1,32 @@
+AUDIT	Poincare4D.ActualControlledFilledExhaustion.exists_original_controlled_filled_exhaustion	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualControlledFilledExhaustion	1
+COUNT	1
+@Poincare4D.ActualControlledFilledExhaustion.exists_original_controlled_filled_exhaustion : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ k E',
+    k 0 = 0 ∧
+      StrictMono k ∧
+        (∀ (m : ℕ), ∃ n, m < k n) ∧
+          (∀ (n : ℕ), E' n = Poincare4D.FilledCompactHull.filledHull (R.exhaustion (k n))) ∧
+            (∀ (n : ℕ), R.exhaustion n ⊆ E' n) ∧
+              (∀ (n : ℕ),
+                  Poincare4D.ProperEndExhaustion.StepControl (Poincare4D.ProperCobordism.bottom ↑U)
+                    (Poincare4D.ProperCobordism.top ↑U) R.bottom_deformation.toContinuousMap
+                    R.top_deformation.toContinuousMap (E' n) (E' (n + 1))) ∧
+                (∀ (n : ℕ), (E' n)ᶜ.Nonempty) ∧
+                  ∀ (n : ℕ),
+                    ∀ x ∈ (E' n)ᶜ,
+                      connectedComponentIn (E' n)ᶜ x = connectedComponentIn (R.exhaustion (k n))ᶜ x ∧
+                        ¬IsCompact (closure (connectedComponentIn (E' n)ᶜ x)) ∧
+                          (∃ p, (Poincare4D.ProperCobordism.bottom ↑U) p ∈ connectedComponentIn (E' n)ᶜ x) ∧
+                            (∃ q, (Poincare4D.ProperCobordism.top ↑U) q ∈ connectedComponentIn (E' n)ᶜ x) ∧
+                              ∃ y ∈ connectedComponentIn (E' n)ᶜ x,
+                                y ∉ E' (n + 1) ∧
+                                  (∀ (t : ↑unitInterval),
+                                      R.bottom_deformation (t, y) ∈ connectedComponentIn (E' n)ᶜ x) ∧
+                                    ∀ (t : ↑unitInterval), R.top_deformation (t, y) ∈ connectedComponentIn (E' n)ᶜ x
+'Poincare4D.ActualControlledFilledExhaustion.exists_original_controlled_filled_exhaustion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
