@@ -1,0 +1,42 @@
+import ActualBoundaryPsiSourceCover
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open DifferentialGeometry.Topology
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the source cover claimed without the window columns. -/
+theorem control_noWindow (y : CoreFramedTubeBridge.GeneratorRadiusChange.Filled s (rho_protected s))
+    (hy : y ∈ radiusBoundary s (rho_pos s) (rho_protected s)) :
+    (∃ a : FiniteKinkPorts.OuterTorus 1, y = (smallSourceOuter s a).1) ∨
+    (∃ a : Parameters, y = (smallSourceCoface s a).1) ∨
+    (∃ θ ∈ levelRange, ∃ k ∈ keptPage s, y = lowerS s (slabMap s θ k : GlobalSelfPlumbing.Space s)) := by
+  rcases sourceCover s y hy with h | h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr h)
+  · exact h
+
+/-- CONTROL 2 (must fail): a child cell inside the normal sphere claimed to be a coface point. -/
+theorem control_inner_cell (c : ReferenceCancellation.Disk ×
+    ReferenceCancellation.NormalDisk (rho s)) (hc : ‖(c.2 : ℂ)‖ < rho s) :
+    ∃ a : Parameters, (adjunctionCell (ReferenceCancellation.attachingInclusion (rho s))
+        (SingleKinkCancellation.restrictedTube s (rho_le_periodic s)) c :
+          CoreFramedTubeBridge.GeneratorRadiusChange.Filled s (rho_protected s)) = (smallSourceCoface s a).1 :=
+  cell_eq_coface s c (by linarith)
+
+/-- CONTROL 3 (must fail): the tube-cell identification claimed outside the closed small tube. -/
+theorem control_tube_outside (z : loopCircle) (w : ℂ) (hw : ‖w‖ ≤ rhoTwo s) (hout : rho s < ‖w‖) :
+    lowerS s (tubeAt s z w hw : GlobalSelfPlumbing.Space s) =
+      adjunctionCell (ReferenceCancellation.attachingInclusion (rho s))
+        (SingleKinkCancellation.restrictedTube s (rho_le_periodic s))
+        (ReferenceCancellation.attachingInclusion (rho s) (z, ⟨w, by linarith⟩)) :=
+  lowerS_tubeAt s z w hw (by linarith)
+
+end Poincare4D.ActualBoundaryPsi
