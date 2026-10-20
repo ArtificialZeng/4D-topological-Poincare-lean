@@ -1,0 +1,60 @@
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.exists_positive_scaled_time_avoiding_retained_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualCompactMiddleAvoidance.0.Poincare4D.ActualCompactMiddleAvoidance.exists_scaled_time_avoiding_retained	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.inclusion_t_to_Icc01	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualCompactMiddleAvoidance.0.Poincare4D.ActualCompactMiddleAvoidance.exists_scaled_time_avoiding_retained._simp_1_1	true	true	#[propext]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.map.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.inclusion_t_to_Icc01.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.exists_positive_scaled_time_avoiding_retained_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.continuous_inclusion_t_to_Icc01	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.closedBall_sup3	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.inclusion_t_to_Icc01._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCompactMiddleAvoidance.inclusion_t_to_Icc01._proof_1	false	true	#[propext]
+MODULE	ActualCompactMiddleAvoidance	11
+COUNT	11
+STD3	#[propext, Classical.choice, Quot.sound]
+closedBall_sup3 : (Fin 3 → ℝ) → ℝ → Set (Fin 3 → ℝ)
+@inclusion_t_to_Icc01 : {δ : ℝ} → 0 < δ → δ < 1 / 2 → ↑(Set.Icc δ (1 - δ)) → ↑(Set.Icc 0 1)
+@continuous_inclusion_t_to_Icc01 : ∀ {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1 / 2), Continuous (inclusion_t_to_Icc01 hδ0 hδ1)
+@exists_positive_scaled_time_avoiding_retained_bottom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set P} {p q : P} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q)
+  (N :
+    Poincare4D.ActualOriginalNeatTube.NeatTube T R.bottom_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (C : Poincare4D.ActualCompactEndCollar.BottomCompactCollar R N.map) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1 / 2),
+  ∃ e,
+    0 < ↑e ∧
+      ↑e < 1 ∧
+        ∀ (t : ↑(Set.Icc δ (1 - δ))) (v : ↑(closedBall_sup3 0 N.radius)) (s : ↑unitInterval),
+          C.map ((inclusion_t_to_Icc01 hδ0 hδ1 t, v), Poincare4D.ActualCompactEndCollar.scaledTime e s) ∉
+            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m
+@exists_positive_scaled_time_avoiding_retained_top : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set ↥U} {p q : ↥U} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q)
+  (N :
+    Poincare4D.ActualOriginalNeatTube.NeatTube T R.top_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (C : Poincare4D.ActualCompactEndCollar.TopCompactCollar R N.map) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1 / 2),
+  ∃ e,
+    0 < ↑e ∧
+      ↑e < 1 ∧
+        ∀ (t : ↑(Set.Icc δ (1 - δ))) (v : ↑(closedBall_sup3 0 N.radius)) (s : ↑unitInterval),
+          C.map ((inclusion_t_to_Icc01 hδ0 hδ1 t, v), Poincare4D.ActualCompactEndCollar.scaledTime e s) ∉
+            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m
+'Poincare4D.ActualCompactMiddleAvoidance.closedBall_sup3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCompactMiddleAvoidance.inclusion_t_to_Icc01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactMiddleAvoidance.continuous_inclusion_t_to_Icc01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactMiddleAvoidance.exists_positive_scaled_time_avoiding_retained_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactMiddleAvoidance.exists_positive_scaled_time_avoiding_retained_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
