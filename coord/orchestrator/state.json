@@ -1586852,6 +1586852,11 @@
       "peer_semantic": true,
       "human_expert": false,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T17:33:44.725655+00:00",
+      "kind": "boundary_compatible_neat_family_registered",
+      "task": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY"
     }
   ],
   "milestones": [
@@ -1587776,7 +1587781,7 @@
       "deepseek": 62
     }
   },
-  "updated_at": "2026-10-20T17:30:42.351994+00:00",
+  "updated_at": "2026-10-20T17:33:44.725659+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1615403,6 +1615408,28 @@
       },
       "candidate_sha": "a53d022535bc7b2a29fe5d278eb6cb0bf64c920f",
       "base_sha": "e346b36af0713edf8b8d83fcfb28f4456d70b4e2"
+    },
+    "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY": {
+      "id": "CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/boundary_compatible_neat_family/"
+      ],
+      "dependencies": [
+        "CX-RETAINED-COLLAR-HALFSPACE",
+        "CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY"
+      ],
+      "sources": [],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_COMPILED_PENDING_FIXED_SHA",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-original-boundary-compatible-neat-family",
+      "theorem_statement": "# CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY\n\n```lean\ntheorem exists_original_boundary_compatible_neat_family (R : OriginalRealization U) :\n    ∃ j k : ℕ → ℕ, j 0 = 0 ∧ StrictMono j ∧ (∀ m : ℕ, ∃ n : ℕ, m < j n) ∧\n      (∀ n : ℕ, j n < k n ∧ k n < j (n + 1)) ∧ ∀ n : ℕ,\n      (∀ {nPairs : ℕ} (p q : Fin nPairs → P),\n        Injective (FiniteDisjointRegularArcFamily.endpoint p q) →\n        (∀ i, bottom (U : Set P) (p i) ∈ retainedSet R (j (n + 1))) →\n        (∀ i, bottom (U : Set P) (q i) ∈\n          connectedComponentIn (retainedSet R (j (n + 1))) (bottom (U : Set P) (p i))) →\n        (∀ i, q i ∉ connectedComponentIn\n          {z : P | bottom (U : Set P) z ∈ retainedSet R (k n)} (p i)) →\n        ∃ (γ : Fin nPairs → ℝ → P) (V : Fin nPairs → Set P)\n          (T : ∀ i, RegularArcTube\n            {z : P | bottom (U : Set P) z ∈ interior (retainedSet R (j n))} (p i) (q i))\n          (B : TransverseTubeFamily R.bottom_function (R.inputs.level (k n))\n            {z : P | bottom (U : Set P) z ∈ interior (retainedSet R (j n))} p q γ V T)\n          (C : RetainedTubeFamily B {z : P | bottom (U : Set P) z ∈ retainedSet R (k n)})\n          (Q : CollaredFiniteNeatTubeFamily C)\n          (F : BoundaryCompatibleFamily C R.function (bottom (U : Set P))),\n          (∀ x, F.charted.family.regions x = Q.family.regions x) ∧\n          (∀ x,\n            (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧\n            (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧\n            range (F.charted.collars x).neat.map ⊆ range (Q.collars x).neat.map ∧\n            range (F.charted.family.tubes x).map ⊆ range (Q.family.tubes x).map) ∧\n          ∀ (x : Σ i : Fin nPairs, Fin (C.pieces i).count)\n            (v : Metric.closedBall (0 : Fin 3 → ℝ) (F.charted.collars x).neat.radius),\n            bottom (U : Set P) ((F.charted.collars x).neat.map (⟨0, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n)) ∧\n            bottom (U : Set P) ((F.charted.collars x).neat.map (⟨1, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n))) ∧\n      (∀ {nPairs : ℕ} (p q : Fin nPairs → U),\n        Injective (FiniteDisjointRegularArcFamily.endpoint p q) →\n        (∀ i, top (U : Set P) (p i) ∈ retainedSet R (j (n + 1))) →\n        (∀ i, top (U : Set P) (q i) ∈\n          connectedComponentIn (retainedSet R (j (n + 1))) (top (U : Set P) (p i))) →\n        (∀ i, q i ∉ connectedComponentIn\n          {z : U | top (U : Set P) z ∈ retainedSet R (k n)} (p i)) →\n        ∃ (γ : Fin nPairs → ℝ → U) (V : Fin nPairs → Set U)\n          (T : ∀ i, RegularArcTube\n            {z : U | top (U : Set P) z ∈ interior (retainedSet R (j n))} (p i) (q i))\n          (B : TransverseTubeFamily R.top_function (R.inputs.level (k n))\n            {z : U | top (U : Set P) z ∈ interior (retainedSet R (j n))} p q γ V T)\n          (C : RetainedTubeFamily B {z : U | top (U : Set P) z ∈ retainedSet R (k n)})\n          (Q : CollaredFiniteNeatTubeFamily C)\n          (F : BoundaryCompatibleFamily C R.function (top (U : Set P))),\n          (∀ x, F.charted.family.regions x = Q.family.regions x) ∧\n          (∀ x,\n            (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧\n            (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧\n            range (F.charted.collars x).neat.map ⊆ range (Q.collars x).neat.map ∧\n            range (F.charted.family.tubes x).map ⊆ range (Q.family.tubes x).map) ∧\n          ∀ (x : Σ i : Fin nPairs, Fin (C.pieces i).count)\n            (v : Metric.closedBall (0 : Fin 3 → ℝ) (F.charted.collars x).neat.radius),\n            top (U : Set P) ((F.charted.collars x).neat.map (⟨0, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n)) ∧\n            top (U : Set P) ((F.charted.collars x).neat.map (⟨1, by constructor <;> norm_num⟩, v)) ∈\n              frontier (retainedSet R (k n))) \n```\n\nActual SAME-R/both-end/one-jk finite family, genuine H.chart equals same saved ambientchart as a PartialDiffeomorphism, wholefoot source/D safety and actual retainedhalfspaces. Internal true C.piecefeet/signs supply all roothalfspace inputs; old protectedregions and image-subset preserve whole disjointness. No desiredQ/H/germ premise. Actual relative(5,4)trace, globalpi0, Whitney/DET/product remain absent.\n",
+      "consumer": "Actual original finite relative index1 boundary geometry",
+      "updated_at": "2026-10-20T17:33:44.725321+00:00"
     }
   },
   "recovery": {
