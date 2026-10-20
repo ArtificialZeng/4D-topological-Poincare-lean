@@ -1,0 +1,23 @@
+ControlPsi_e2b.lean:13:20: error: Application type mismatch: The argument
+  hsupp
+has type
+  ∀ (t : ℝ), EqOn (⇑(H t)) id (⇑φ '' ball 0 1)ᶜ
+but is expected to have type
+  ∀ (t : ℝ), EqOn (⇑(H t)) id (⇑φ '' ball 0 (1 / 2))ᶜ
+in the application
+  ⟨h1, hsupp⟩
+ControlPsi_e2b.lean:20:49: error: Tactic `assumption` failed
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+V : Set X
+W : Set Plane
+κ : ↑V ≃ₜ ↑W
+K : Set Plane
+hKW : K ⊆ W
+I : SupportedIsotopy K
+t : ℝ
+x : X
+hx x✝ : x ∈ V
+⊢ ↑(κ ⟨x, x✝⟩) ∉ K
+control exit 1
