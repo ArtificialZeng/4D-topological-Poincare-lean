@@ -1,0 +1,8 @@
+# CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL
+
+Exclusive fresh scope; no Git/index/Engine, frozen source/dependency edits or old rebuilds.
+Given SAME actual RegularArcTube T:D,p,q with D OPEN; closed S⊆{a≤f}; original core outsideS for every t∈Ioo01; smooth f, original f at endpoints a and genuine scalar derivative at0<0<at1. An explicit INTERMEDIATE same-normal global C∞ G with axis fixed and true local endpoint height readout is supplied by root, who separately produces it internally in the final actual consumer.
+Produce r>0 (≤T.radius) and actual H on original ClosedArcTubeDomain r, H(z)=T.chart(G(z.time,z.normal)): wholeGsource in SAME chart.source, wholeimageD, genuine IsClosedEmbedding, all interior-time normal points outsideS, and both WHOLE normal feet originalheighta. No desired radius/wholeimageoutside/embedding/positive-derivative certificates.
+Use actual scalar derivative signs to obtain true one-sided low-height endpoint intervals; create one genuine open axis neighborhood controlling oldsource/D and middleoutside; consume existing same-normal uniform monotonicity theorem80cb to choose cylinder; shrink to localreadout radius; compactness+actual graph/chart injection. No global partial-chart continuity, no duplicate endpoint-splice construction, no full relativehandle/Whitney/DET/product claim.
+
+Final strengthened output retains EVERY previous conclusion and also exposes the actual strictly positive time-direction fderiv of fst∘G at EVERY closed-cylinder parameter, for the genuine future block-IFT/local-flatness consumer. This is extracted from the proved uniform bound, not assumed.
