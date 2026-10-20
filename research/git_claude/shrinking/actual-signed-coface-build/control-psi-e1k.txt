@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPantsBuild.lean:15:94: error: unsolved goals
+s rN : Bool
+z : ↑(closedBall 0 2)
+hz : ‖↑z‖ = 2
+⊢ False
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPantsBuild.lean:25:2: error: unsolved goals
+case pos.false
+LA : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane
+hLA : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane ∨ LA = planarReflection
+w : ℂ
+hw : w.im ≠ 0
+h : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane
+⊢ w = (starRingEnd ℂ) w
+
+case pos.true
+LA : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane
+hLA : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane ∨ LA = planarReflection
+w : ℂ
+hw : w.im ≠ 0
+h : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane
+⊢ w = (starRingEnd ℂ) w
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPantsBuild.lean:28:2: error: unsolved goals
+case neg.false
+LA : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane
+hLA : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane ∨ LA = planarReflection
+w : ℂ
+hw : w.im ≠ 0
+h : ¬LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane
+h' : LA = planarReflection
+⊢ (starRingEnd ℂ) w = w
+
+case neg.true
+LA : Schoenflies.Plane ≃ₗᵢ[ℝ] Schoenflies.Plane
+hLA : LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane ∨ LA = planarReflection
+w : ℂ
+hw : w.im ≠ 0
+h : ¬LA = LinearIsometryEquiv.refl ℝ Schoenflies.Plane
+h' : LA = planarReflection
+⊢ (starRingEnd ℂ) w = w
+exit 1 (both controls must fail semantically)
