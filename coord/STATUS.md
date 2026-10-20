@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:29:48.095522+00:00
+Updated: 2026-10-20T17:30:43.321121+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -665,27 +665,27 @@ External reservation CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION: AUTHOR_COMPILED_ALL7_
 External reservation CX-ACTUAL-ORIGINAL-OUTSIDE-TUBE-PIECES: AUTHOR_COMPILED_RAW_NEGATIVE_LEVEL_ONLY_ALL60_STD3 — 
 External reservation DS-130-AFFINE-EXCURSION-CLOCK: AUTHOR_COMPILED_STD3_HOST_METADATA_RECOVERY_ONLY — 
 External reservation development-pull-9be1ec27404c4f39b95eb6f68cfe6f94: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-130-affine-excursion-clock/.gitignore
-External reservation CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
+External reservation CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation CX-ACTUAL-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
 External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJECTIVITY — 
 External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
-External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
-External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
+External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_HOST_COMMITTED_METADATA_ONLY_RECOVERY — 
 External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
-External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_MILESTONE — 
-External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation development-pull-e3fbbe8da7ba4d9a97642fba7ee4a3d7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
-External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: AUTHOR_COMPILED_ALL37_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
+External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: AUTHOR_COMPILED_HOST_COMMITTED_ADMIN_AUDIT_RECOVERY — 
 External reservation development-pull-4bfd78c4136e41039ed04936693fd7b0: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization'
-External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: AUTHOR_COMPILED_ALL8_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
+External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation development-pull-96c38b74452b4f09b4ae4e507a5a1d21: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
-External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
-External reservation CX-NEAT-TUBE-AMBIENT-CHART: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
+External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-NEAT-TUBE-AMBIENT-CHART: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_AUTHOR_COMPILED_PARENT_PRODUCT_OPEN — 
 External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
-External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21_STD3_PENDING_ASSEMBLED_SEMANTIC_REVIEW — 
+External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
 External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
