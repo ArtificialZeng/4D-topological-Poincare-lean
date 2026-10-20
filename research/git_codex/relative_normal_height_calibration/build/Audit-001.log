@@ -1,0 +1,32 @@
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.normalPartialDiffeomorph._proof_4	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.normalPartialDiffeomorph._proof_3	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_3	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.normalPartialDiffeomorph._proof_2	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_5	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_4	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RelativeNormalHeightCalibration.NormalPlaneModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.normalPartialDiffeomorph._proof_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.normalPartialDiffeomorph	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_6	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RelativeNormalHeightCalibration.exists_relative_normal_height_calibration	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_7	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear._proof_2	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RelativeNormalHeightCalibration.0.Poincare4D.RelativeNormalHeightCalibration.heightNormalShear	true	true	#[propext, Classical.choice, Quot.sound]
+COUNT	15
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.RelativeNormalHeightCalibration.exists_relative_normal_height_calibration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.RelativeNormalHeightCalibration.exists_relative_normal_height_calibration : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ (↑⊤) h →
+    ∀ (c : ℝ),
+      deriv h c ≠ 0 →
+        ∃ Ψ,
+          (c, 0) ∈ Ψ.source ∧
+            (∀ z ∈ Ψ.source,
+                (↑Ψ.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ.toPartialEquiv z).1 + (↑Ψ.toPartialEquiv z).2 = h z.1) ∧
+              ∃ ε,
+                0 < ε ∧
+                  (∀ (t ν : ℝ), |t - c| < ε → |ν| ≤ ε → (t, ν) ∈ Ψ.source) ∧
+                    ∀ (t : ℝ), |t - c| < ε → ↑Ψ.toPartialEquiv (t, 0) = (t, 0)
