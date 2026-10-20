@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:36:05.413951+00:00
+Updated: 2026-10-20T11:46:33.241649+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T11:30:35.332805+00:00 | Actual native instant push24 and original closed-tail component bridge7 compiled+committed; controlled filled original exhaustion1 and end cleanup15 compiled. Bounded assembled semantic review running; root next actual compact closed-component deletion. |
 | claude | BUSY | 2026-10-20T11:30:35.332812+00:00 | Native original session actually compiling torus core; replaced heavy simp hang by inverse-uniqueness proof. Opus5.5 highest, input empty/no permission prompt. Latest committed actual proof1031068d; torus WIP not yet counted. |
-| deepseek | AVAILABLE | 2026-10-20T11:36:04.580953+00:00 | DS116 all5 author-compiled, root administrative recovery only; next native strict-sublevel density being precisely specified. |
+| deepseek | AVAILABLE | 2026-10-20T11:46:32.432953+00:00 | DS116 committed11a588; exact DS117 native strict-sublevel density READY for exclusive queue claim. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -38,6 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| DS-117-ACTUAL-STRICT-SUBLEVEL-DENSITY | deepseek | READY | Same original collared compact-tail deletion, not product or DET. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -578,6 +579,7 @@ External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: AUTHOR_COMPILED_PEN
 External reservation DS-116-INSTANT-PUSH-CLOPEN-LOCUS: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-9f17d5ed957f4822952a4805ce027d7a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-116-instant-push-clopen-locus/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-117-ACTUAL-STRICT-SUBLEVEL-DENSITY: READY_EXACT_NATIVE_DENSITY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
