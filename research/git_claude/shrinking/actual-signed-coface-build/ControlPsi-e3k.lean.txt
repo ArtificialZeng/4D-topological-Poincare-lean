@@ -1,0 +1,28 @@
+import ActualBoundaryPsiSlabTiling
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): every point of a tilted level claimed inside the tube. -/
+theorem control_hidden_all {θ : ℝ} (hθ : θ ∈ levelRange) (x : ℝ) : x ^ 2 + levelHgt s θ x ^ 2 < rho s ^ 2 :=
+  hidden_inside s hθ (by linarith) (by linarith)
+
+/-- CONTROL 2 (must fail): every slab-phase point claimed to be a slab point (no tube alternative). -/
+theorem control_noTube (p : Page s) {φ : ℝ} (h1 : ceilAt s p ≤ φ) (h2 : φ ≤ floorAt s p) :
+    ∃ θ ∈ levelRange, ∃ k ∈ keptPage s,
+      CassonNormalProduct.boundaryAction s (φ, (p : GlobalPlumbingBoundaryDefs.BoundarySpace s)) = slabMap s θ k := by
+  rcases slabPhase_cover s p h1 h2 with h | h
+  · exact h
+  · exact h
+
+/-- CONTROL 3 (must fail): the ceiling level claimed positive near the tube. -/
+theorem control_ceil_pos {x : ℝ} (h : |x| ≤ rhoOne s) : 0 < levelHgt s thC x := by
+  have := levelHgt_thC_neg s h
+  linarith
+
+end Poincare4D.ActualBoundaryPsi
