@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T09:42:11.315438+00:00
+Updated: 2026-10-20T09:47:08.018870+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -28,11 +28,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
 | CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 | CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING | codex | IN_PROGRESS | Same-object local corner pair milestone semantic check in disjoint scope; global Whitney disk and canonical boundary framing remain open. |
-| DS-110-THREE-ANNULUS-PI1 | deepseek | CLAIMED | Development pull claim development-pull-ce8652c1bb3e4372b1698e8060020501 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-110-THREE-ANNULUS-PI1 |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -538,7 +537,7 @@ External reservation DS-109-PUNCTURED-THREE-BALL-PI1: READY_GUIDED_EXACT_COMPILE
 External reservation development-pull-325e0aaa0bbd4d40aa737d83aaaf59ef: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/READY_FOR_COMMIT.json'
 External reservation development-pull-e9a34652781b40e0b5c65b6c5a943d0f: HANDED_OFF — Author compiled b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a
 External reservation DS-110-THREE-ANNULUS-PI1: READY_EXACT_POSITIVE_INNER_RADIUS_GLOBAL_MODEL — 
-External reservation development-pull-ce8652c1bb3e4372b1698e8060020501: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-ce8652c1bb3e4372b1698e8060020501: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-110-three-annulus-pi1/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
