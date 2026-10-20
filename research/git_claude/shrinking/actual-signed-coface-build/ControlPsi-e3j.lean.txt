@@ -1,0 +1,28 @@
+import ActualBoundaryPsiOpenBook
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): every plumbing boundary point claimed to be on a page orbit (no parent region). -/
+theorem control_noParent (x : GlobalPlumbingBoundaryDefs.BoundarySpace s) :
+    ∃ φ : ℝ, ∃ p : Page s, x = CassonNormalProduct.boundaryAction s (φ, (p : GlobalPlumbingBoundaryDefs.BoundarySpace s)) := by
+  rcases openBook s x with h | h
+  · exact h
+  · exact h
+
+/-- CONTROL 2 (must fail): the ceiling height claimed nonnegative. -/
+theorem control_ceil_nonneg (p : Page s) : 0 ≤ ceilAt s p := by
+  have := neg_rho_le_ceilAt s p
+  linarith
+
+/-- CONTROL 3 (must fail): one turn of the flow claimed to fix every page point. -/
+theorem control_pageAt_one (p : Page s) : pageAt s p 1 = p := by
+  apply Subtype.ext; apply Subtype.ext
+  rw [pageAt_val]
+
+end Poincare4D.ActualBoundaryPsi
