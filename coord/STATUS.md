@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:05:34.209686+00:00
+Updated: 2026-10-20T12:06:42.263997+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,14 +38,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-118-RETAINED-COLLAR-COMPONENTS | deepseek | CLAIMED | Development pull claim development-pull-e324741d38f8422facad7fa4b7f2ee79 |
 | CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION | codex | IN_PROGRESS | Collared frontier and exact compact-piece interior formula; no pi0 injectivity or product conclusion. |
 | CX-RETAINED-INSTANT-PUSH-DENSITY | codex | IN_PROGRESS | Root actual filled regular tail identity. |
 | CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY | codex | IN_PROGRESS | Combine actual retained regular closed density and collar. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-118-RETAINED-COLLAR-COMPONENTS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -588,7 +587,7 @@ External reservation CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY: AUTHOR_COMPILED_ALL_
 External reservation CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE — 
 External reservation CX-ACTUAL-STRICT-SUBLEVEL-DENSITY: AUTHOR_COMPILED_ALL3_STD3_AFTER_EXPLICIT_TAKEOVER — 
 External reservation DS-118-RETAINED-COLLAR-COMPONENTS: READY_EXACT_UNIT_INTERVAL_COLLAR_COMPONENT_PATH — 
-External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-118-retained-collar-components/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION: INTERNAL_AUTHOR_SAME_R_ASSEMBLY — 
 External reservation CX-RETAINED-INSTANT-PUSH-DENSITY: INTERNAL_AUTHOR_ACTUAL_DENSITY — 
 External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: ROOT_EXACT_ORIGINAL_COMPACT_PIECE — 
