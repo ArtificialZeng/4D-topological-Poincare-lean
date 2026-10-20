@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T07:48:28.816829+00:00
+Updated: 2026-10-20T07:51:38.360344+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -21,8 +21,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Replacement internal Gpt6.1-sol max context active after prior selected-model capacity error before edits. Exact source branch/consumer pinned79e728/e2225; preserve all WIP, no duplicate writer. |
 | DS-103-PRESCRIBED-CORNER-IMMERSION | deepseek | CLAIMED | Development pull claim development-pull-1686252a4a5f44838f0ff0a6cc3cd85e |
+| CX-OPEN-SUBSET-NORMAL-FRAME-TRANSPORT | codex | IN_PROGRESS | First partial derivative/frame module compiled006; actual open-subtype compiler repair active. Then actual oldmovedbelt canonicalcriticalcrossing consumer, not diskframing. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -500,11 +500,12 @@ External reservation CX-WHITNEY-CIRCLE-LOCAL-DERIVATIVE-HINT: AUTHOR_COMPILED �
 External reservation development-pull-c21190ee36464dcb90e4a1880b897dcb: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-101-piecewise-smooth-whitney-circle/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-RADIAL-OUTER-COLLAR-AGREEMENT: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-TRANSVERSE-SPHERE-CORNER-CHART: AUTHOR_COMPILED — 
-External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT: ACTUAL_SCOPED_AUTHOR_STARTED — 
+External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT: AUTHOR_COMPILED — 
 External reservation DS-102-PRESCRIBED-LOCAL-CORNER-PATCH: AUTHOR_COMPILED — 
 External reservation development-pull-90ba76f212a943dea8fb787c942197db: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-102-prescribed-local-corner-patch/READY_FOR_COMMIT.json'
 External reservation DS-103-PRESCRIBED-CORNER-IMMERSION: READY_EXACT_SUCCESSOR — 
 External reservation development-pull-1686252a4a5f44838f0ff0a6cc3cd85e: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-OPEN-SUBSET-NORMAL-FRAME-TRANSPORT: ROOT_DIRECT_ACTUAL_COMPILER_REPAIR — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
