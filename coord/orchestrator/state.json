@@ -1587887,6 +1587887,29 @@
       "task": "DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY",
       "candidate_sha": "eafe2239e4cee137ebd7d32f31fa4ef84d47d074",
       "record_sha256": "fa70d236a4c29d7a1321ce0beded871d1bc324bfa8d90cfca77e919b2b8ec372"
+    },
+    {
+      "at": "2026-10-20T20:26:04.880497+00:00",
+      "kind": "author_compiled",
+      "task": "CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE",
+      "candidate_sha": "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+      "record_sha256": "e680e47aaf3f8dba0d0afedec603ec568b3d360a1c3ffce99e9ef774f7bfb304"
+    },
+    {
+      "at": "2026-10-20T20:26:05.041638+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES",
+      "candidate_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525",
+      "record_sha256": "d483f49e896ae702a18e2bcf4efc733eb4cb47cd5c04165260302cc30ea318a9"
+    },
+    {
+      "at": "2026-10-20T20:26:05.041768+00:00",
+      "kind": "author_compiled_and_scoped_successors_registered",
+      "candidate_shas": [
+        "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+        "ff9774d11459dd6a4003ab2a2a6480712855a525"
+      ],
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1588811,7 +1588834,7 @@
       "deepseek": 74
     }
   },
-  "updated_at": "2026-10-20T20:18:49.262575+00:00",
+  "updated_at": "2026-10-20T20:26:05.041771+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1619991,15 +1620014,68 @@
       "allowed_paths": [
         "research/git_codex/whole_halfhandle_relative_collapse/"
       ],
-      "dependencies": [],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_OFFICIAL435_MODEL_SOURCE_COMPILING",
+      "dependencies": [
+        "CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR"
+      ],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SCOPED_NOT_ACCEPTED",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-whole-halfhandle-relative-collapse",
-      "theorem_statement": "Reuse actual canonical SquareThreeSideStraightening to build explicit genuine whole model continuous deformation fixing bothfeet and physicalclock0, onto theirunion; after actualgluing descend toAplus fixingAold. No supplieddeformation. Square-only result nevercounts actualAplus conclusion.",
-      "consumer": "True actual relative halfhandle pair homotopy after geometricgluing and before exchange/rounding",
-      "updated_at": "2026-10-20T19:58:38.957830+00:00"
+      "theorem_statement": "# Genuine whole model relative collapse\n\nTwo mathematical modules prove an explicit jointly continuous deformation of the full closed half-handle domain. It fixes both complete feet and the entire physical zero face at every time, preserves every Fin3 normal label, starts at the identity and ends in the union of those three faces. No deformation or inverse is supplied as an assumption. The formula conjugates vertical contraction in the genuine canonical SquareThreeSideStraightening triangle; the physical clock is flipped before the existing straightening, so the correct BOTTOM face is fixed.\n\nOfficial Lean4.35 primary SquareRelativeCollapse-002 and WholeHalfhandleRelativeCollapse-005: exit0, empty logs. One Audit-001 covers all29 owned including private/generated constants, standard-three only, no owned axioms/unsafe/partial/implementedBy. Existing canonical straightening and actual-domain objects are reused without rebuilding their old sources. The failed ProbeContinuousCollapse is preserved as diagnostic WIP, not an accepted mathematical module; its failed receipt is retained.\n\nActual consumer: DS145 eafe2239e4cee137ebd7d32f31fa4ef84d47d074. Instantiate its arbitrary branch homotopies using this actual collapse, then prove on the SAME literal Aplus a relative strong deformation retraction onto Aold union all actual branch physical zero faces. This model alone does not prove that actual conclusion, corner rounding, relative exchange, global pi0, 2/3 cancellation, DET or proper product.\n",
+      "consumer": "Actual original relative halfhandle geometry and same-Aplus relative collapse, not global proper product",
+      "updated_at": "2026-10-20T20:26:04.741852+00:00",
+      "development_candidates": {
+        "CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE": {
+          "9e313c1dc65b4aba5595ea2862f6286c208b3639": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE",
+            "candidate_sha": "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+            "base_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525",
+            "sources": {
+              "research/git_codex/whole_halfhandle_relative_collapse/source/SquareRelativeCollapse.lean": "f927e42d61e07f206203023101478dc97d0de2bd827a33058a1f7e29be1ee983",
+              "research/git_codex/whole_halfhandle_relative_collapse/source/WholeHalfhandleRelativeCollapse.lean": "232ed5a147a2b1d6ec3a6936f4bb23e5b440986345ad6b8057a9088ec7c50ca6",
+              "research/git_codex/whole_halfhandle_relative_collapse/source/Audit.lean": "7dc7ab718e7fc0b4dd1cf08bfa0281dc0929e576a85c1d8435e7ff0f303b08c8"
+            },
+            "build": {
+              "module": "WholeHalfhandleRelativeCollapse",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/WholeHalfhandleRelativeCollapse.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse",
+              "started_at": "2026-10-20T20:12:42.964897+00:00",
+              "finished_at": "2026-10-20T20:12:53.856533+00:00",
+              "exit_code": 0,
+              "source_sha256": "232ed5a147a2b1d6ec3a6936f4bb23e5b440986345ad6b8057a9088ec7c50ca6",
+              "source_sha256_after": "232ed5a147a2b1d6ec3a6936f4bb23e5b440986345ad6b8057a9088ec7c50ca6",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/build/WholeHalfhandleRelativeCollapse-005.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean",
+              "olean_sha256": "cd86885fe283fce998f95585bf3a06a71aa0af9e87edd6f526ca4ac0f9717a0c"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR",
+                "candidate_sha": "2fd49be659f111cec9f9c7930bbd96c91cbee1e5"
+              }
+            ],
+            "record_sha256": "e680e47aaf3f8dba0d0afedec603ec568b3d360a1c3ffce99e9ef774f7bfb304",
+            "recorded_at": "2026-10-20T20:26:04.880472+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE": "9e313c1dc65b4aba5595ea2862f6286c208b3639"
+      },
+      "candidate_sha": "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+      "base_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525"
     },
     "DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY": {
       "id": "DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY",
@@ -1620218,6 +1620294,102 @@
       "claimed_at": "2026-10-20T20:14:29.501338+00:00",
       "reason": "Author compiled eafe2239e4cee137ebd7d32f31fa4ef84d47d074",
       "released_at": "2026-10-20T20:18:49.262529+00:00"
+    },
+    "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES": {
+      "id": "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_native_halfhandle_physical_faces/"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-native-halfhandle-physical-faces",
+      "dependencies": [
+        "CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART"
+      ],
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SCOPED_NOT_ACCEPTED",
+      "updated_at": "2026-10-20T20:26:04.880635+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES": {
+          "ff9774d11459dd6a4003ab2a2a6480712855a525": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES",
+            "candidate_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525",
+            "base_sha": "73163b85e66a0bf01768e1faa97a3bd822069199",
+            "sources": {
+              "research/git_codex/actual_native_halfhandle_physical_faces/PhysicalClockFaces.lean": "4b21c1cadde9748cdea9066a37ab496555cc833bae3c7c109aba550c15ee4595",
+              "research/git_codex/actual_native_halfhandle_physical_faces/WholeExtensionWithPhysicalClock.lean": "6114cf97f2ca538823b09aabd75244da703f00de3efe095a4b380f13fab03ea2",
+              "research/git_codex/actual_native_halfhandle_physical_faces/PhysicalSmoothRetainedHalfhandle.lean": "98233127334284fa4ed17e9dfb6a10de8b8260ee3836d3876d0217004a81380f",
+              "research/git_codex/actual_native_halfhandle_physical_faces/OpenPairPhysicalClock.lean": "11d971e6d15f2d1c9d16fec423fff41600ee0fc2c22114f6b50c7940c3f85fdb",
+              "research/git_codex/actual_native_halfhandle_physical_faces/ActualNativeHalfhandlePhysicalFaces.lean": "f5ac4987e56bfe1c1800be3f58e77cbd993bedb88d829a9ce5a2f8d4c4816c4c",
+              "research/git_codex/actual_native_halfhandle_physical_faces/Audit.lean": "aee3bd893d0d1d8ebedf0d2e6a7161ce9fd654c016a4d8b8aaab9992620bf305"
+            },
+            "build": {
+              "module": "ActualNativeHalfhandlePhysicalFaces",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces/ActualNativeHalfhandlePhysicalFaces.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces/objects/ActualNativeHalfhandlePhysicalFaces.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces",
+              "exit_code": 0,
+              "started_at": "2026-10-20T20:15:33.078387+00:00",
+              "finished_at": "2026-10-20T20:15:45.048446+00:00",
+              "seconds": 11.969816375,
+              "source_sha256": "f5ac4987e56bfe1c1800be3f58e77cbd993bedb88d829a9ce5a2f8d4c4816c4c",
+              "source_sha256_after": "f5ac4987e56bfe1c1800be3f58e77cbd993bedb88d829a9ce5a2f8d4c4816c4c",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces/build/ActualNativeHalfhandlePhysicalFaces-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "2df814fb42aeb97a214537c41da6a31a9159030427e00d211d359db95d3ad48c",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_halfhandle_physical_faces/objects/ActualNativeHalfhandlePhysicalFaces.olean",
+              "olean_sha256": "2712664ba582367d832087b676b23c330062a02d9dbb4d295dfc95b207fbb878"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART",
+                "candidate_sha": "73163b85e66a0bf01768e1faa97a3bd822069199"
+              }
+            ],
+            "record_sha256": "d483f49e896ae702a18e2bcf4efc733eb4cb47cd5c04165260302cc30ea318a9",
+            "recorded_at": "2026-10-20T20:26:05.041620+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES": "ff9774d11459dd6a4003ab2a2a6480712855a525"
+      },
+      "candidate_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525",
+      "base_sha": "73163b85e66a0bf01768e1faa97a3bd822069199",
+      "theorem_statement": "# Actual original-W physical faces\n\nThis author packet closes the literal physical-end coherence gap for the internally constructed original native producer. It does not strengthen the old arbitrary-S statement and does not edit the frozen open pairchart packet.\n\n`exists_original_bottom_physical_foot_pair_charts` and its top analogue take only the original R/C/H data and the original signed scalar derivatives. They produce ONE coherent smooth retained halfhandle S, and then supply both c=0 and c=1 physical open foot charts over that SAME S.\n\nEach `BottomPhysicalFootPairChart` / `TopPhysicalFootPairChart` contains the actual previously proved open retained pairchart. Thus it inherits the entire old closed normal foot and roof in its native-open source, exact old-foot pointwise fixing, the compact old foot image in its open target, true inverse composition with the selected original whole chart, both-direction native/transverse labels and actual retained iff the required time halfspace. Its additional fields prove, on its ENTIRE actual open source, the literal original-W own physical face iff input nativeclock=0, absence of the opposite physical end, original NB/NT membership, exact physical clock, and exact affine Morse height.\n\nThe precise clock coefficient is `kappa = 2 * F-prime.parameters.width = 2 * (F.parameters.width * sigma)` after the selected positive clock shrink. Positivity and kappa<1 follow from the existing proved parameter-width bounds. The bottom raw chart has physical time kappa*s and the top has 1-kappa*s. The scalar lift and physical product preserve native s literally, and the actual native chart is genuinely target-restricted to the original selected NB/NT. The strengthened extension theorem exposes these clock/neighborhood laws using the SAME B/sigma/u/F-prime/Phi choices as the full closed-domain restriction; an opaque unrelated existential extension is never assumed to have them.\n\n`exists_bottom_physical_of_retained` and its top analogue consume any already selected original CP3 retained packet and preserve its base, chosen old collar and scalar retiming under the allowed further inward clock shrink. The final original-data suppliers produce the new coherence record internally, so no desired clock, face, inverse, smoothness or retention certificate is added to the original theorem's hypotheses.\n\nThe open pairchart's actual inverse preserves native s, so its clock formula transfers directly. Literal actual W membership in range(bottom) means physical time zero; membership in range(top) means physical time one, where the actual capped-space condition supplies the genuine U-valued top base. Kappa positive gives the own-face equivalence, and kappa<1 rules out the opposite physical end. No theorem classifying arbitrary native partial diffeomorphisms at the boundary is postulated or rebuilt, and W is not replaced by a model product.\n\nAll five math modules have warning-free official Lean4.35 source receipts. ONE all-owned audit passed for 103 declarations, including generated/internal declarations and every owned module. All transitive axioms lie in `propext`, `Classical.choice`, `Quot.sound`; the audit rejects new owned axioms, unsafe, partial and implementedBy declarations. The two final original-data theorem axiom reports are also standard-three. All build failures are preserved; no unchanged dependency was rebuilt.\n\nA read-only five-module semantic check found no gap in the same-choice construction, original-data supply, full-source physical-face claims, actual neighborhoods, full-foot fixing or genuine U-valued top. This is an author packet, not independent project acceptance. Root owns exact proof-SHA pinning and integration. No Git/index/Engine operation or out-of-scope source edit was performed.\n\nNo clock/physical-face law is claimed for every unrelated arbitrary old S. No global rounding, exchange, DET, product or original Poincare theorem is claimed.\n",
+      "consumer": "Actual original relative halfhandle geometry and same-Aplus relative collapse, not global proper product"
+    },
+    "CX-ACTUAL-FINITE-PHYSICAL-HALFHANDLE-FAMILY": {
+      "id": "CX-ACTUAL-FINITE-PHYSICAL-HALFHANDLE-FAMILY",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_finite_physical_halfhandle_family/"
+      ],
+      "dependencies": [
+        "DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES",
+        "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_ACK_PARAMETER_SHRINK_AND_FIRST_CHECKPOINT",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "actual-finite-physical-halfhandle-family",
+      "theorem_statement": "ANY DS141F internally supplies coherentFprime with actual original R/m/C/H, full image subset each old branch by explicit clock reparametrization, hence actual pairwise separation/closedembedding. Whole physicalfaces no new hypothesis; openfoot consumer needs original signed derivatives supplied by root originalR wrapper, never desiredcertificate.",
+      "consumer": "Finite simultaneous actual physical coherent foot family before relative exchange",
+      "updated_at": "2026-10-20T20:26:05.041760+00:00"
     }
   },
   "recovery": {
@@ -1621389,6 +1621561,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "fa70d236a4c29d7a1321ce0beded871d1bc324bfa8d90cfca77e919b2b8ec372",
       "updated_at": "2026-10-20T20:18:49.262525+00:00"
+    },
+    "cx-whole-halfhandle-relative-collapse": {
+      "task_id": "CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE",
+      "candidate_sha": "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "e680e47aaf3f8dba0d0afedec603ec568b3d360a1c3ffce99e9ef774f7bfb304",
+      "updated_at": "2026-10-20T20:26:04.880492+00:00"
+    },
+    "cx-actual-native-halfhandle-physical-faces": {
+      "task_id": "CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES",
+      "candidate_sha": "ff9774d11459dd6a4003ab2a2a6480712855a525",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "d483f49e896ae702a18e2bcf4efc733eb4cb47cd5c04165260302cc30ea318a9",
+      "updated_at": "2026-10-20T20:26:05.041633+00:00"
     }
   },
   "dispatch_context_policy": {
