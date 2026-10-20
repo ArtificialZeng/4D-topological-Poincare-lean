@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-154-thinned-physical-kernels/source/ThinnedPhysicalKernels.lean:92:4: error: Type mismatch: After simplification, term
+  hpush
+ has type
+  @Eq (ConnectedComponents ↑(physicalTail F (f n + 1)))
+    (ConnectedComponents.mk
+      ({ toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ } ((endToTail F (bottom ↑U) (f (n + 1))) x)))
+    (ConnectedComponents.mk
+      ({ toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ } ((endToTail F (bottom ↑U) (f (n + 1))) y)))
+but is expected to have type
+  @Eq (ConnectedComponents ↑(physicalTail F (f n + 1)))
+    (ConnectedComponents.mk ((endToTail F (bottom ↑U) (f n + 1)) ⟨↑x, ⋯⟩))
+    (ConnectedComponents.mk ((endToTail F (bottom ↑U) (f n + 1)) ⟨↑y, ⋯⟩))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-154-thinned-physical-kernels/source/ThinnedPhysicalKernels.lean:120:4: error: Type mismatch: After simplification, term
+  hpush
+ has type
+  @Eq (ConnectedComponents ↑(physicalTail F (f n + 1)))
+    (ConnectedComponents.mk
+      ({ toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ } ((endToTail F (top ↑U) (f (n + 1))) x)))
+    (ConnectedComponents.mk
+      ({ toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ } ((endToTail F (top ↑U) (f (n + 1))) y)))
+but is expected to have type
+  @Eq (ConnectedComponents ↑(physicalTail F (f n + 1)))
+    (ConnectedComponents.mk ((endToTail F (top ↑U) (f n + 1)) ⟨↑x, ⋯⟩))
+    (ConnectedComponents.mk ((endToTail F (top ↑U) (f n + 1)) ⟨↑y, ⋯⟩))
