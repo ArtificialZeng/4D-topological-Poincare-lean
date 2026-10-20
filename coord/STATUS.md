@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:58:39.964649+00:00
+Updated: 2026-10-20T20:02:15.386882+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -744,7 +744,7 @@ External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: AUTHOR_COMPIL
 External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: AUTHOR_COMPILED_ALL22_STD3_MIXED_DEEPSEEK_CODEX_REPAIR — 
 External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: ACTUAL_AGENT_ACK_PRECISE_OPEN_PAIR_SOURCE — 
 External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: AUTHOR_COMPILED_SCOPED_STD3 — 
-External reservation DS-144-ACTUAL-TWO-FOOT-GLUING-HOMEOMORPH: EXACT_GEOMETRIC_TWO_FOOT_RELATION_AND_QUOTIENT_READY — 
+External reservation DS-144-ACTUAL-TWO-FOOT-GLUING-HOMEOMORPH: AUTHOR_COMPILED_ALL18_STD3_FULL_TWO_FOOT_GLUING — 
 External reservation development-pull-da3b167e4e0f4dd3beed23c202fb918a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS: AUTHOR_COMPILED_SCOPED_STD3 — 
 External reservation CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE: ACTUAL_OFFICIAL435_MODEL_SOURCE_COMPILING — 
