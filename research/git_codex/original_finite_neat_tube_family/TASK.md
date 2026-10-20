@@ -1,0 +1,6 @@
+# CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY
+
+Exclusive fresh scope. No Git/index/Engine/frozen-source/dependency changes or old rebuild.
+From actual RetainedTubeFamily C on SAME transverse original parent family B, use existing FiniteCompactNeighborhoods on ENTIRE compact old subTube ranges, pairwise disjoint by C.disjoint, inside OPEN D. Internally choose disjoint open Vx, retype region of SAME chart/radius/axis/center tube into Vx, invoke genuine exists_neat_tube, then forget region to original T, preserving exact G/map. Prove WHOLE corrected normal box ranges disjoint using their actual protected Vx containment, never claiming subset oldclosedrange.
+Final SAME originalR terminal must internally invoke5b7 once for ONEj/k both original physical ends and select gamma/V/T/B/C, then actual finitefamily. All true original finitefeet/deepCC/middlephysicalCCseparation hypotheses retained. Wholefoot frontier follows from C genuine retainedfeet and c985 ANY-NeatTube frontier lemmas. No desired family/region/map/radius certificate input. Retain C exact positivecounts/fulloutsidecoverage and original map identification.
+No localflatness/globalambientchart/fullrelativehandle/exchange/pi0injectivity/Whitney/DET/product claim; those root scopes stay disjoint. Official435+allownedstd3/safety, exactsuccessbinding and promptfreeze.
