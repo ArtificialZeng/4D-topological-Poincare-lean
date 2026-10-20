@@ -1,0 +1,54 @@
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_inclusion_bijective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.intersection_pathConnected	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_simplyConnected	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.tube_pathConnected	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.intersection_inclusion_bijective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_pathConnected	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeExteriorPi1.intersection_square	#[propext, Classical.choice, Quot.sound]
+MODULE	ClosedTubeExteriorPi1	7
+COUNT	7
+'Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_inclusion_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_simplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ClosedTubeExteriorPi1.intersection_square : ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : T2Space X]
+  {s r : ℝ} (hsr : s < r) (O : TopologicalSpace.Opens X)
+  (T : Poincare4D.CodimThreeCircleComplement.Ball3 r × Circle ≃ₜ ↥O),
+  (DifferentialGeometry.Topology.VanKampen.interToRight
+          ↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T) ↑O).comp
+      { toFun := ⇑(Poincare4D.ClosedTubeComplementCoordinates.annulusTubeHomeomorph hsr O T), continuous_toFun := ⋯ } =
+    { toFun := ⇑T, continuous_toFun := ⋯ }.comp (Poincare4D.ThreeAnnulusPi1.tubeInclusion s r)
+@Poincare4D.ClosedTubeExteriorPi1.intersection_inclusion_bijective : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] {s r : ℝ},
+  0 ≤ s →
+    ∀ (hsr : s < r) (O : TopologicalSpace.Opens X) (T : Poincare4D.CodimThreeCircleComplement.Ball3 r × Circle ≃ₜ ↥O)
+      (y : ↑(↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T) ∩ ↑O)),
+      Function.Bijective
+        ⇑(FundamentalGroup.map
+            (DifferentialGeometry.Topology.VanKampen.interToRight
+              ↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T) ↑O)
+            y)
+@Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_pathConnected : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] {s r : ℝ},
+  0 ≤ s →
+    ∀ (hsr : s < r) (O : TopologicalSpace.Opens X) (T : Poincare4D.CodimThreeCircleComplement.Ball3 r × Circle ≃ₜ ↥O)
+      [PathConnectedSpace X],
+      PathConnectedSpace ↥(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T)
+@Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_inclusion_bijective : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] {s r : ℝ},
+  0 ≤ s →
+    ∀ (hsr : s < r) (O : TopologicalSpace.Opens X) (T : Poincare4D.CodimThreeCircleComplement.Ball3 r × Circle ≃ₜ ↥O)
+      [PathConnectedSpace X] (x : ↥(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T)),
+      Function.Bijective
+        ⇑(FundamentalGroup.map
+            (DifferentialGeometry.Topology.VanKampen.subsetToAmbient
+              ↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T))
+            x)
+@Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_simplyConnected : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] {s r : ℝ},
+  0 ≤ s →
+    ∀ (hsr : s < r) (O : TopologicalSpace.Opens X) (T : Poincare4D.CodimThreeCircleComplement.Ball3 r × Circle ≃ₜ ↥O)
+      [SimplyConnectedSpace X],
+      SimplyConnectedSpace ↥(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior hsr O T)
