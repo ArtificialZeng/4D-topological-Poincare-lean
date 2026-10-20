@@ -1,0 +1,1 @@
+Import CofinalFiniteAugmentation; namespace Poincare4D.ActualCofinalFiniteAugmentation. ALL62std3 author candidate. Stable tail/lower_subset/eventually_disjoint_compact and final one-step kernel APIs. Full per-level pi0iso/exchange remains unproved.
