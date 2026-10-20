@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T23:21:12.246029+00:00
+Updated: 2026-10-20T23:28:57.107475+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,11 +40,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
-| DS-157-ACTUAL-FINITE-COLLAR-COVER | deepseek | CLAIMED | Development pull claim development-pull-5bda2e94c933495890ddbc68f640698c |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-157-ACTUAL-FINITE-COLLAR-COVER |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -805,7 +804,7 @@ External reservation DS-156-ACTUAL-PROTECTED-COLLAR-SUPPORTS: EXACT_ONLY_ORIGINA
 External reservation development-pull-de2cfb8d5f6e4d2ea9febb4c2821bb8b: HANDED_OFF — Author compiled d6280b6b052fde9276c8865a5af4536baa77eb62
 External reservation CX-ACTUAL-FRONTIER-CLOSED-COLLAR-DATA: AUTHOR_COMPILED — Genuine actual fixed-Q double-marked local closed collar supplier; legacy inherited dependencies explicitly bound in build
 External reservation DS-157-ACTUAL-FINITE-COLLAR-COVER: EXACT_SAME_F_ACTUAL_FINITE_TWO_MARKED_COLLAR_COVER — 
-External reservation development-pull-5bda2e94c933495890ddbc68f640698c: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-5bda2e94c933495890ddbc68f640698c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-157-actual-finite-collar-cover/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
