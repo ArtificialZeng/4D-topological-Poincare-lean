@@ -1,0 +1,21 @@
+import ActualBoundaryPsiOrient
+
+noncomputable section
+set_option autoImplicit false
+open Set Metric Topology Filter Schoenflies
+open DifferentialGeometry.Topology DifferentialGeometry.LocalDegree
+namespace Poincare4D.PlanarOrient
+
+/-- CONTROL 1 (must fail): the normal reflection claimed orientation PRESERVING, same proof shape. -/
+theorem control_refl_preserving :
+    embeddingOrientationParity isOpen_ball (continuous_refl₀.continuousOn.mono ball_subset_closedBall)
+      (injective_refl₀.injOn) ⟨0, mem_ball_self one_pos⟩ = 0 := by
+  rw [parity_refl₀]
+
+/-- CONTROL 2 (must fail): the polar straightening claimed to read the angle with the opposite sign. -/
+theorem control_polar_sign (r : ℝ) (L : Plane ≃ₗᵢ[ℝ] Plane) (φ₀ μ : ℝ) (hr : 0 < r) (hμ : μ ≠ 0)
+    (hL : ∀ v, L (L v) = v) (s h : ℝ) (hs : |μ * s| < Real.pi) (hh : -1 < h) (hs0 : s ≠ 0) :
+    polar r L φ₀ μ ((r * (1 + h)) • L (circlePath φ₀ μ s)) = mk (-s) h := by
+  rw [polar_round r L φ₀ μ hr hμ hL s h hs hh]
+
+end Poincare4D.PlanarOrient
