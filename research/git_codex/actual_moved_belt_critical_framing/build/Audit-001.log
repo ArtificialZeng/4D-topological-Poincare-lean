@@ -1,0 +1,416 @@
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_2	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_7	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_8	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_closedEmbedding	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_1	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_1	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_smooth	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.upper_native_regular_of_only	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_3	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_7	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_2	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.exists_actual_moved_belt_critical_framing	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.framed_sphere_image_between_opens	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalSmoothSphereTubes.indexTwoChart.congr_simp	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.exists_original_moved_belt_critical_framing	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.canonicalMovedBeltFraming_of_avoidance	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_3	#[propext]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming._proof_8	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame._proof_4	#[propext, Classical.choice, Quot.sound]
+MODULE	MovedBeltSourceFrame	12
+MODULE	ActualMovedBeltCriticalFraming	13
+MODULE	OriginalMovedBeltCriticalFraming	1
+COUNT	26
+@Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b c₂ cQ : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hq : cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R)
+  (a' : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂)),
+  have x :=
+    Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+      (cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq) hq;
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+    (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')
+'Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_closedEmbedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b c₂ cQ : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hq : cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R)
+  (a' : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂)),
+  Topology.IsClosedEmbedding (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')
+'Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_closedEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} →
+                {a b c₂ cQ : ℝ} →
+                  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} →
+                    (D₂ :
+                        DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                          Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂
+                          Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                      (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b) →
+                        (Dq :
+                            DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                              Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ
+                              Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                          (hq : cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b) →
+                            (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) →
+                              (a' :
+                                  Poincare4D.ActualSmoothMorseNormalProducts.NormalBall
+                                    (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂)) →
+                                let x :=
+                                  Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+                                    (cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq) hq;
+                                have x_1 := ⋯;
+                                Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame
+                                  (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')
+'Poincare4D.ActualMovedBeltCriticalFraming.movedBeltAtNext_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.framed_sphere_image_between_opens : ∀ {X Y : Type}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : ChartedSpace (EuclideanHalfSpace 4) Y] [inst_4 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  [inst_5 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) Y] [T2Space Y] (O : TopologicalSpace.Opens X)
+  (V : TopologicalSpace.Opens Y)
+  (E : Diffeomorph (modelWithCornersEuclideanHalfSpace 4) (modelWithCornersEuclideanHalfSpace 4) ↥O ↥V ↑⊤)
+  (e : DifferentialGeometry.Topology.CellBoundary 3 → X),
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) e →
+    Function.Injective e →
+      ∀ (hsource : ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), e u ∈ O)
+        (C : Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame e),
+        have e' := fun u => ↑(E ⟨e u, ⋯⟩);
+        ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+            (modelWithCornersEuclideanHalfSpace 4) (↑⊤) e' ∧
+          Topology.IsClosedEmbedding e' ∧ Nonempty (Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame e')
+'Poincare4D.ActualMovedBeltCriticalFraming.framed_sphere_image_between_opens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} →
+                  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} →
+                    {a b c₂ cQ : ℝ} →
+                      {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} →
+                        Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁ →
+                          (D₂ :
+                              DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                                Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂
+                                Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                            c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b →
+                              (Dq :
+                                  DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                                    Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ
+                                    Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                                cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b →
+                                  Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R →
+                                    Poincare4D.ActualSmoothMorseNormalProducts.NormalBall
+                                        (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂) →
+                                      {ρ : ℝ} →
+                                        0 < ρ →
+                                          ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+                                            {F :
+                                                Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField Dq
+                                                  (Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ)
+                                                  (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus Dq ρ)} →
+                                              Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F →
+                                                (∀
+                                                    (w :
+                                                      Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+                                                        (cQ +
+                                                          Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2)),
+                                                    Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint
+                                                        ↑w →
+                                                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                                          Poincare4D.NativeComparisonTransport.nativeModel g ↑w) →
+                                                  (∀ (x : P),
+                                                      g ((Poincare4D.ProperCobordism.bottom ↑U) x) =
+                                                          cQ +
+                                                            Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2 →
+                                                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                                            (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                                                            (fun z => g ((Poincare4D.ProperCobordism.bottom ↑U) z)) x) →
+                                                    (∀ (x : ↥U),
+                                                        g ((Poincare4D.ProperCobordism.top ↑U) x) =
+                                                            cQ +
+                                                              Poincare4D.ProperMorseHandleAttachment.handleHeight Dq /
+                                                                2 →
+                                                          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                                              (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                                                              (fun z => g ((Poincare4D.ProperCobordism.top ↑U) z)) x) →
+                                                      Prop
+'Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.canonicalMovedBeltFraming_of_avoidance : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b c₂ cQ : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hQ : cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R)
+  (a' : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂))
+  {ρ : ℝ} (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq)
+  {F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField Dq (Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus Dq ρ)}
+  (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F)
+  (upI :
+    ∀
+      (w :
+        Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+          (cQ + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2)),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (upB :
+    ∀ (x : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) x) = cQ + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2 →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun z => g ((Poincare4D.ProperCobordism.bottom ↑U) z)) x)
+  (upT :
+    ∀ (x : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) x) = cQ + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2 →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun z => g ((Poincare4D.ProperCobordism.top ↑U) z)) x),
+  (∀ (u : DifferentialGeometry.Topology.CellBoundary 3),
+      ↑(Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hQ B a' u) ∉
+        Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+          (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ)) →
+    Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming D₀ D₂ h₂ Dq hQ B a' hρ hρr Φ upI upB upT
+'Poincare4D.ActualMovedBeltCriticalFraming.canonicalMovedBeltFraming_of_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.upper_native_regular_of_only : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  [T2Space P] {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {a₀ b₀ : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a₀ b₀ N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a₀ b₀ ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hkq : J.interior.k q = 2),
+  (∀
+      x ∈
+        Poincare4D.ActualCriticalSafeSlab.criticalSlab
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x →
+        x = ↑q) →
+    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x =
+          g ↑q +
+            Poincare4D.ProperMorseHandleAttachment.handleHeight
+                (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq) /
+              2 →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x
+'Poincare4D.ActualMovedBeltCriticalFraming.upper_native_regular_of_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.exists_actual_moved_belt_critical_framing : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b c₂ : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) {a₀ b₀ : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a₀ b₀ N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a₀ b₀ ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hkq : J.interior.k q = 2)
+  (hQ :
+    g ↑q -
+        Poincare4D.ProperMorseHandleAttachment.handleHeight
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq) ∈
+      Set.Icc a b),
+  (∀
+      x ∈
+        Poincare4D.ActualCriticalSafeSlab.criticalSlab
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x →
+        x = ↑q) →
+    (∀ (x : P),
+        f₀ x ∈
+            Set.Icc
+              (g ↑q -
+                Poincare4D.ProperMorseHandleAttachment.handleHeight
+                  (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq))
+              (g ↑q +
+                Poincare4D.ProperMorseHandleAttachment.handleHeight
+                    (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq) /
+                  2) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈
+              Set.Icc
+                (g ↑q -
+                  Poincare4D.ProperMorseHandleAttachment.handleHeight
+                    (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq))
+                (g ↑q +
+                  Poincare4D.ProperMorseHandleAttachment.handleHeight
+                      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq) /
+                    2) →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        ∀ {ε : ℝ},
+          0 < ε →
+            let Dq := Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hkq;
+            ∃ a',
+              ‖↑a'‖ < ε ∧
+                ‖↑a'‖ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ / 4 ∧
+                  ∃ ρ,
+                    ∃ (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq),
+                      ∃ F Φ,
+                        ∃ (upI :
+                          ∀
+                            (w :
+                              Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g
+                                (g ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2)),
+                            Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+                              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                  Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+                          (upB :
+                          ∀ (x : P),
+                            g ((Poincare4D.ProperCobordism.bottom ↑U) x) =
+                                g ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2 →
+                              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                  (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                                  (fun z => g ((Poincare4D.ProperCobordism.bottom ↑U) z)) x)
+                          (upT :
+                          ∀ (x : ↥U),
+                            g ((Poincare4D.ProperCobordism.top ↑U) x) =
+                                g ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2 →
+                              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                  (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                                  (fun z => g ((Poincare4D.ProperCobordism.top ↑U) z)) x),
+                          Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming D₀ D₂ h₂ Dq hQ B a' hρ hρr
+                            Φ upI upB upT
+'Poincare4D.ActualMovedBeltCriticalFraming.exists_actual_moved_belt_critical_framing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualMovedBeltCriticalFraming.exists_original_moved_belt_critical_framing : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ cs,
+    have this := cs;
+    ∃ (hs : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hs;
+      ∃ U Rsep,
+        Set.InjOn Rsep.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                Rsep.function x} ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                  Rsep.function x →
+                (∀ (y : ↑{p}ᶜ),
+                    Rsep.bottom_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.bottom_function y) ∧
+                  ∀ (y : ↥U),
+                    Rsep.top_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.top_function y) ∧
+            let Rgood := Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization Rsep;
+            Poincare4D.OriginalSmoothBufferTransport.HasOriginalStageFrames Rgood ∧
+              (∀ (n : ℕ),
+                  Nonempty
+                    (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U Rgood.function ⋯
+                      (Rgood.inputs.level n) (Rgood.inputs.buffer n) ⋯)) ∧
+                ∀ (n : ℕ)
+                  (q :
+                    ↑{x |
+                        Rgood.function x ∈ Set.Icc (Rgood.inputs.buffer n) (Rgood.inputs.level (n + 1)) ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel Rgood.function x})
+                  (hkq : (Rgood.inputs.family n).interior.k q = 2) {l r c₂ : ℝ}
+                  (band : Poincare4D.RegularLevelSmoothTransport.RegularBand U Rgood.function l r)
+                  (D₂ :
+                    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂
+                      Poincare4D.ProperMorseHandleCharts.fiveModel Rgood.function)
+                  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc l r)
+                  (hQ :
+                    Rgood.function ↑q -
+                        Poincare4D.ProperMorseHandleAttachment.handleHeight
+                          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((Rgood.inputs.family n).interior.D q)
+                            hkq) ∈
+                      Set.Icc l r)
+                  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U Rgood.function ⋯ l r band)
+                  {ε : ℝ},
+                  0 < ε →
+                    let Dq :=
+                      Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((Rgood.inputs.family n).interior.D q) hkq;
+                    let upper := Rgood.function ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2;
+                    ∃ a',
+                      ‖↑a'‖ < ε ∧
+                        ‖↑a'‖ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ / 4 ∧
+                          ∃ ρ,
+                            ∃ (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq) (up :
+                              Poincare4D.CountableMorseSupplier.RegularAt upper),
+                              ∃ F Φ,
+                                Poincare4D.ActualMovedBeltCriticalFraming.CanonicalMovedBeltFraming Rgood.data D₂ h₂ Dq
+                                  hQ B a' hρ hρr Φ ⋯ ⋯ ⋯
+'Poincare4D.ActualMovedBeltCriticalFraming.exists_original_moved_belt_critical_framing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
