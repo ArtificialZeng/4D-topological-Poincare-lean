@@ -19,7 +19,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Local call-count ceilings removed. Preserve accepted DeepSeek results; no live worker until root supplies an exact non-overlapping consumer (current DS-086 preflight is stale/duplicate; DS-088 belongs to Codex). No blind retry of the recorded resource-lock error. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
-| CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1 | codex | IN_PROGRESS |  |
+| CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1 | codex | SUBMITTED | `0fe73926` compiled on Lean 4.35.0; std3 axioms only; next consumer is finite reverse-slab adapter; full theorem incomplete. |
 | CX-ACTUAL-FINITE-REVERSE-SLAB-PI1 | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 
