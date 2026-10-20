@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T07:20:23.561669+00:00
+Updated: 2026-10-20T07:21:18.411446+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T06:53:54.210765+00:00 | Actual protected critical original producer6, inverse28, boundary seam57 and canonical smooth complement35 committed and source-bound author audits recorded. Original-selected endpoint discharge and actual transverse corner chart actively assigned. |
-| claude | BUSY | 2026-10-20T06:53:54.210765+00:00 | Existing native E2 author RUNNING on actual source-flow/window definitions; new 340c7fc4 handoff is non-Lean mapping-class computation, not proof. No permission wait observed. |
-| deepseek | AVAILABLE | 2026-10-20T07:20:18.813583+00:00 | Healthy capability; DS101 actual two-module author proof committed26f1cd37. Exact next DS102 local prescribed corner patch READY, shared lease handles exclusive execution. |
+| codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
+| claude | BUSY | 2026-10-20T07:21:17.146058+00:00 | Existing native E2 author has advancing actual PolarData/window source reads and222.1k thinkingtokens, empty input, no project permission prompt. Hand/numerical340c7 remains separate from last Lean9060e28. |
+| deepseek | AVAILABLE | 2026-10-20T07:21:17.146058+00:00 | DS102 actual shared queue claim and live provider/runner verified after DS101 compiled2 and hostcommitted26f1cd37. Capability stays AVAILABLE; runtime exclusivity belongs exact lease. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
