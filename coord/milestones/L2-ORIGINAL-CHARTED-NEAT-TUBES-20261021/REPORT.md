@@ -1,0 +1,7 @@
+# L2 accepted: original finite charted retained-neat tubes
+
+Independent nonauthor semantic review e346b36af0713edf8b8d83fcfb28f4456d70b4e2 passed the exact new finite geometry; inherited middle-level review is preserved byte-for-byte here. A fresh integration-side official Lean4.35 Gate passed17owned modules/213declarations, standard-three transitive axioms and owned unsafe/partial/implementedBy rejection. It prints the complete SAME-R/both-end terminal. This is a new gate compilation using recorded frozen author objects, not a rebuild of17mathematical modules or reference libraries. Mathematical source blobs were integrated by ordinary exact cherry-picks and checked identical. Author histories and WIP retained.
+
+Accepted conclusion: actual complete retained-complement intervals, including positive deleted islands, support a SAME-R/one-interleaved-jk/both-end finite whole charted-neat tube family with disjoint whole images and entire feet on actual frontier. No supplied desired chart/inverse/family input is hidden.
+
+Residuals remain original endpoint selection/globalpi0 injection, actual relative(5,4)handle trace/cancellation, Whitney/DET and global proper product. Newer collared-germ and actual boundary-halfspace candidates are beyond this gate and receive their own assembled review. Human-expert semantic confirmation is false; original Poincare completion and submission are false. Counts measure audit coverage only.
