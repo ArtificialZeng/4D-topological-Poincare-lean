@@ -1585400,6 +1585400,18 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 43
+    },
+    {
+      "at": "2026-10-20T13:22:08.275542+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-a447dce7d4964c4ebdba844e6ceb6276",
+      "reason": "Host handoff blocked; WIP preserved: Missing successful build record"
+    },
+    {
+      "at": "2026-10-20T13:22:08.275545+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-123-FINITE-FIBRE-FOREST",
+      "reason": "Host handoff blocked; WIP preserved: Missing successful build record"
     }
   ],
   "milestones": [
@@ -1586324,7 +1586336,7 @@
       "deepseek": 43
     }
   },
-  "updated_at": "2026-10-20T13:18:51.159798+00:00",
+  "updated_at": "2026-10-20T13:22:08.275547+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608809,7 +1608821,7 @@
         }
       ],
       "sources": [],
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY_PRECISE_FINITE_FIBRE_STAR_FOREST",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1608818,19 +1608830,26 @@
       "obligation_key": "finite-q-fibre-star-forest-for-end-component-mergers",
       "theorem_statement": "Finite ι, q:ι→κ: actual idempotent fibre representative r and explicit finite star edges E whose EqvGen is exactly q-fibre equality.",
       "consumer": "Finite component-merger selection for actual physical-end1handle exchange; root retains embedding/tube/physical-endfinite obligations.",
-      "next_step": "Development pull claim development-pull-a447dce7d4964c4ebdba844e6ceb6276",
-      "updated_at": "2026-10-20T13:18:49.468827+00:00",
+      "next_step": "Host handoff blocked; WIP preserved: Missing successful build record",
+      "updated_at": "2026-10-20T13:22:08.275533+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-a447dce7d4964c4ebdba844e6ceb6276",
           "at": "2026-10-20T13:18:49.468828+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: Missing successful build record",
+          "at": "2026-10-20T13:22:08.275536+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-a447dce7d4964c4ebdba844e6ceb6276": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-123-FINITE-FIBRE-FOREST"
@@ -1608851,7 +1608870,8 @@
         }
       ],
       "claimed_at": "2026-10-20T13:18:49.468817+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: Missing successful build record",
+      "released_at": "2026-10-20T13:22:08.275510+00:00"
     }
   },
   "recovery": {
