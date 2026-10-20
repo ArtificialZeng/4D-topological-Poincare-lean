@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:27:27.991092+00:00
+Updated: 2026-10-20T16:30:25.070602+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,6 +39,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-ORIGINAL-NEAT-TUBE | codex | IN_PROGRESS |  |
+| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | READY | Write and compile the single normalBallScale definition before planning product or marking statements. |
 | CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -678,7 +679,7 @@ External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: AUTHOR_COMPILED_STD3_SAFETY_P
 External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_MILESTONE — 
 External reservation development-pull-e3fbbe8da7ba4d9a97642fba7ee4a3d7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
 External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: EXACT_NONCONFLICTING_CONSUMER — 
-External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: EXACT_NONCONFLICTING_CONSUMER — 
+External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: ROOT_GUIDED_RETRY_INCREMENTAL_NORMALBALL_BEFORE_PRODUCT — 
 External reservation development-pull-4bfd78c4136e41039ed04936693fd7b0: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization'
 External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: INTERNAL_CODEX_ACTUAL_WHOLE_INVERSE_CONSTRUCTION — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
