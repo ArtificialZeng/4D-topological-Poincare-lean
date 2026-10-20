@@ -1,0 +1,20 @@
+--- exact_extraction/ReferenceEmbeddedSlices.lean
++++ source/ReferenceEmbeddedSlices.lean
+@@ -377,7 +377,7 @@
+   have hFs : ContDiffOn ℝ ∞ F φ.target := by
+     refine (contDiffOn_id.sub contDiffOn_const).add ?_
+     exact ((hgs.sub contDiffOn_const).sub
+-      (((contDiff_apply ℝ ℝ i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
++      (((contDiff_apply ℝ (fun _ : Fin n => ℝ) i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
+   have hFi₀ : ∀ z, F z i₀ = g z - g z₀ := by
+     intro z
+     simp [hF, he₀]
+@@ -1294,7 +1294,7 @@
+         have e1 : ContDiffAt ℝ ∞
+             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) => ψ.symm (h q.1.1 q.1.2)) q₀ :=
+           hg0'.comp q₀ contDiffAt_fst
+-        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ ℝ i₀
++        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ (fun _ : Fin n => ℝ) i₀
+         have e3 : ContDiff ℝ ∞
+             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) =>
+               (β q.1 * lam q.2) •
