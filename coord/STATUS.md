@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:11:36.568862+00:00
+Updated: 2026-10-20T19:11:38.906713+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,11 +39,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES | deepseek | READY |  |
+| DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES | deepseek | CLAIMED | Development pull claim development-pull-65a5594f189a4f769648eeb653145f63 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -731,6 +731,7 @@ External reservation development-pull-cbca44a9da334eef8b5ed9fdff316072: HANDED_O
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION: AUTHOR_COMPILED_ALL25_STD3_SHARED_CLOCK_RESTRICTION — 
 External reservation CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE: AUTHOR_COMPILED_ALL44_STD3_SAME_ACTUAL_MAP_NATIVE_AND_RETENTION — 
 External reservation DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES: FINITE_SAME_MAP_NATIVE_RETAINED_PAIR_AND_ACTUAL_CLOSED_ADJUNCTION — 
+External reservation development-pull-65a5594f189a4f769648eeb653145f63: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
