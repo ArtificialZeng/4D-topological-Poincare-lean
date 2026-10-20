@@ -1,0 +1,7 @@
+# CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY
+
+Exclusive new scope. No Git/index/Engine/frozen/Claude/DS/dependency edits or old rebuilds.
+Fresh compatible collared family, NOT arbitrary old bareF plus assumedgerm. From actual RetainedTubeFamilyC, internally protect ENTIRE old compact subTube ranges by existing finitecompactneighborhoods. Retype SAME oldchart/radius to W; exists_collared_neat_tube there; exists_charted_collared_neat_tube there, giving radius<width and whole source/global sameGformula. Forget region preserving correction/width/readout; actual newimages remain in disjointW.
+CollaredFiniteNeatTubeFamilyC stores actual FiniteNeatTubeFamilyC, collars for each dependent parent/piece, same_neat equality, radius<width, actual ambient charts, WHOLE closedsource coverage and GLOBAL chart=Told.chart∘SAMEcollarcorrection.
+Final exists_original_collared_finite_neat_tube_familyR internally consumes5b7 ONEj/k BOTHends and EXACT old original finitep/q/deepanchors/deepCC/middlephysicalCCseparation assumptions; outputs gamma/V/T/B/C plus compatible wholechartedcollaredfamily and actual wholefeetfrontier via c985 reusablelemmas. No desiredfamily/collars/charts/germs inputs. Keep actualoriginalnormal/axis/positivefderiv and exactCcoverage. Root alone links actualretained halfspaces; no duplicateIFT/arc/transversality/saturation.
+Official435/sourcebinding/ALLownedstd3/safety/READY afteractualpass. No full relativehandle/exchange/pi0injection/Whitney/DET/product claim.
