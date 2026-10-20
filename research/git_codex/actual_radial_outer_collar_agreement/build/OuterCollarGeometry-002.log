@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_outer_collar_agreement/OuterCollarGeometry.lean:65:4: error: linarith failed to find a contradiction
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+x : AttachingLevel Dq
+y : MorseModel 5
+hy : y ∈ {y | barrierRadius Dq ρ < morseNorm 5 y ∧ morseNorm 5 y < outerShellRadius Dq ρ}
+hyx : ↑Dq.χ y = ↑x
+hr : outerShellRadius Dq ρ < Dq.R
+hs : y ∈ Dq.χ.source
+hi : ↑Dq.χ.symm ↑x = y
+hf :
+  c - handleHeight Dq =
+    c + 1 / 2 * (‖CellAttachment.posPart two_le_five y‖ ^ 2 - ‖CellAttachment.negPart two_le_five y‖ ^ 2)
+hn : morseNorm 5 y ^ 2 = ‖CellAttachment.negPart two_le_five y‖ ^ 2 + ‖CellAttachment.posPart two_le_five y‖ ^ 2
+ho :
+  2 * handleHeight Dq < innerShellRadius Dq ρ ^ 2 ∧
+    innerShellRadius Dq ρ < barrierRadius Dq ρ ∧
+      barrierRadius Dq ρ < outerShellRadius Dq ρ ∧ outerShellRadius Dq ρ < chartComplementRadius Dq
+a✝ : morseNorm 5 y ^ 2 ≤ barrierRadius Dq ρ ^ 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_outer_collar_agreement/OuterCollarGeometry.lean:67:4: error: linarith failed to find a contradiction
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+x : AttachingLevel Dq
+y : MorseModel 5
+hy : y ∈ {y | barrierRadius Dq ρ < morseNorm 5 y ∧ morseNorm 5 y < outerShellRadius Dq ρ}
+hyx : ↑Dq.χ y = ↑x
+hr : outerShellRadius Dq ρ < Dq.R
+hs : y ∈ Dq.χ.source
+hi : ↑Dq.χ.symm ↑x = y
+hf :
+  c - handleHeight Dq =
+    c + 1 / 2 * (‖CellAttachment.posPart two_le_five y‖ ^ 2 - ‖CellAttachment.negPart two_le_five y‖ ^ 2)
+hn : morseNorm 5 y ^ 2 = ‖CellAttachment.negPart two_le_five y‖ ^ 2 + ‖CellAttachment.posPart two_le_five y‖ ^ 2
+ho :
+  2 * handleHeight Dq < innerShellRadius Dq ρ ^ 2 ∧
+    innerShellRadius Dq ρ < barrierRadius Dq ρ ∧
+      barrierRadius Dq ρ < outerShellRadius Dq ρ ∧ outerShellRadius Dq ρ < chartComplementRadius Dq
+hlow : barrierRadius Dq ρ ^ 2 < morseNorm 5 y ^ 2
+a✝ : chartComplementRadius Dq ^ 2 ≤ morseNorm 5 y ^ 2
+⊢ False
+failed

@@ -1,0 +1,5 @@
+# Genuine exterior radial matching collar
+
+Exclusive new Codex scope. Use original Dq/g/rho/T, actual safeSlab (criticalSlab minus OPEN rb ball) and matchingAnnulus (closed inner/outer annulus intersect slab). Prove explicit physical split/chart tracks stay in A intersect K whenever initial rb <= radius <= outer. Native closed-Icc uniqueness identifies actual complete flow with that explicit track. No desired trajectory agreement, extra radial match or below-rb neighborhood input.
+
+Define the actual ambient image of rb < radius < outerShellRadius, prove IsOpen and incoming/outgoing relative traces. For every incoming collar point prove membership in the SAME original local complement region with cutoff rho/2 and give actual original JointFamily endpoint equality at time (c+h/2)-(c-h)=3h/2. Prove coordinate nonvacuity if feasible; otherwise report the exact missing witness. At most three mathematical modules plus all-owned Audit. No old-source, Git/index, worker/UI or architecture edits. No full gluing/cancellation/DET claim.

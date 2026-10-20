@@ -1,0 +1,261 @@
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar_norm_bounds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.isOpen_outgoingOuterCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.incomingOuterCollar_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.physicalChartTrack_mem_matching_safe	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outgoingOuterCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.incomingOuterCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outerCollarIncoming_mem_complement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.physicalModelTrack_norm_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.localComplement_mem_outerMatchingCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.isOpen_outerMatchingCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.isOpen_incomingOuterCollar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.joint_endpoint_eq_local_complement_on_outer_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.joint_flow_eq_local_track_on_outer_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.flow_eq_physicalChartTrack_outer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.isMIntegralCurveOn_physicalChartTrack_outer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.actualField_radial_on_physicalChartTrack_outer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRadialOuterCollarAgreement.outgoingOuterCollar_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OuterCollarGeometry	11
+MODULE	OuterCollarTrackAgreement	5
+MODULE	OriginalOuterCollarConsumer	4
+COUNT	20
+@Poincare4D.ActualRadialOuterCollarAgreement.isOpen_outerMatchingCollar : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      IsOpen (Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ)
+@Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar_norm_bounds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ x ∈ Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ,
+        Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ <
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm x) ∧
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm x) <
+            Poincare4D.ActualCriticalSafeSlab.outerShellRadius Dq ρ
+@Poincare4D.ActualRadialOuterCollarAgreement.outerCollarIncoming_mem_complement : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ (x : Poincare4D.ActualMorseLevelSpheres.AttachingLevel Dq),
+        ↑x ∈ Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ →
+          x ∈ Poincare4D.ActualCriticalSurgeryComplement.incomingActualRegion Dq (ρ / 2)
+@Poincare4D.ActualRadialOuterCollarAgreement.isOpen_incomingOuterCollar : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      IsOpen (Poincare4D.ActualRadialOuterCollarAgreement.incomingOuterCollar Dq ρ)
+@Poincare4D.ActualRadialOuterCollarAgreement.isOpen_outgoingOuterCollar : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      IsOpen (Poincare4D.ActualRadialOuterCollarAgreement.outgoingOuterCollar Dq ρ)
+@Poincare4D.ActualRadialOuterCollarAgreement.incomingOuterCollar_nonempty : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      (Poincare4D.ActualRadialOuterCollarAgreement.incomingOuterCollar Dq ρ).Nonempty
+@Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar_nonempty : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      (Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ).Nonempty
+@Poincare4D.ActualRadialOuterCollarAgreement.outgoingOuterCollar_nonempty : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      (Poincare4D.ActualRadialOuterCollarAgreement.outgoingOuterCollar Dq ρ).Nonempty
+@Poincare4D.ActualRadialOuterCollarAgreement.physicalChartTrack_mem_matching_safe : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ (η : ℝ) (x : ↑(Poincare4D.ActualCriticalSurgeryComplement.incomingActualRegion Dq η)),
+        Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ≤
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) →
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) ≤
+              Poincare4D.ActualCriticalSafeSlab.outerShellRadius Dq ρ →
+            ∀ {t : ℝ},
+              t ∈ Set.Icc 0 (3 * Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2) →
+                Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack Dq η x t ∈
+                  Poincare4D.ActualCriticalSafeSlab.matchingAnnulus Dq ρ ∩
+                    Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ
+@Poincare4D.ActualRadialOuterCollarAgreement.actualField_radial_on_physicalChartTrack_outer : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g}
+  {F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField Dq (Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus Dq ρ)},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ (η : ℝ) (x : ↑(Poincare4D.ActualCriticalSurgeryComplement.incomingActualRegion Dq η)),
+        Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ≤
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) →
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) ≤
+              Poincare4D.ActualCriticalSafeSlab.outerShellRadius Dq ρ →
+            ∀ {t : ℝ},
+              t ∈ Set.Icc 0 (3 * Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2) →
+                F.V (Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack Dq η x t) =
+                  Poincare4D.ActualCriticalShellField.chartRadialField Dq
+                    (Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack Dq η x t)
+@Poincare4D.ActualRadialOuterCollarAgreement.flow_eq_physicalChartTrack_outer : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g}
+  {F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField Dq (Poincare4D.ActualCriticalSafeSlab.safeSlab Dq ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus Dq ρ)}
+  (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F),
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      (∀ z ∈ Poincare4D.ActualCriticalShellField.actualShell Dq,
+          Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint z) →
+        ∀ (η : ℝ) (x : ↑(Poincare4D.ActualCriticalSurgeryComplement.incomingActualRegion Dq η)),
+          Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ≤
+              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) →
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑Dq.χ.symm ↑↑x) ≤
+                Poincare4D.ActualCriticalSafeSlab.outerShellRadius Dq ρ →
+              ∀ {t : ℝ},
+                t ∈ Set.Icc 0 (3 * Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2) →
+                  Φ.flow (↑↑x) t = Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack Dq η x t
+@Poincare4D.ActualRadialOuterCollarAgreement.localComplement_mem_outerMatchingCollar : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c ρ η : ℝ}
+  {Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq →
+      ∀ (x : ↑(Poincare4D.ActualCriticalSurgeryComplement.incomingActualRegion Dq η)),
+        ↑↑x ∈ Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ →
+          ↑↑((Poincare4D.ActualCriticalSurgeryComplement.actualMorseComplementHomeomorph Dq η) x) ∈
+            Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar Dq ρ
+@Poincare4D.ActualRadialOuterCollarAgreement.joint_flow_eq_local_track_on_outer_collar : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{z |
+        g z ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g z})
+  (hq : J.interior.k q = 2) {ρ : ℝ} (hρ : 0 < ρ)
+  (hρr :
+    ρ <
+      Poincare4D.ProperMorseHandleAttachment.handleRadius
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))
+  (F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField
+      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq)
+      (Poincare4D.ActualCriticalSafeSlab.safeSlab
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ))
+  (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F)
+  (x :
+    Poincare4D.ActualMorseLevelSpheres.AttachingLevel
+      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))
+  (hx :
+    ↑x ∈
+      Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)
+  {t : ℝ},
+  t ∈
+      Set.Icc 0
+        (3 *
+            Poincare4D.ProperMorseHandleAttachment.handleHeight
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) /
+          2) →
+    Φ.flow (↑x) t =
+      Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) (ρ / 2) ⟨x, ⋯⟩ t
+@Poincare4D.ActualRadialOuterCollarAgreement.joint_endpoint_eq_local_complement_on_outer_collar : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{z |
+        g z ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g z})
+  (hq : J.interior.k q = 2) {ρ : ℝ} (hρ : 0 < ρ)
+  (hρr :
+    ρ <
+      Poincare4D.ProperMorseHandleAttachment.handleRadius
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))
+  (F :
+    Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorField
+      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq)
+      (Poincare4D.ActualCriticalSafeSlab.safeSlab
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ)
+      (Poincare4D.ActualCriticalSafeSlab.matchingAnnulus
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ))
+  (Φ : Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow F)
+  (x :
+    Poincare4D.ActualMorseLevelSpheres.AttachingLevel
+      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))
+  (hx :
+    ↑x ∈
+      Poincare4D.ActualRadialOuterCollarAgreement.outerMatchingCollar
+        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ),
+  Φ.flow (↑x)
+      (g ↑q +
+          Poincare4D.ProperMorseHandleAttachment.handleHeight
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) /
+            2 -
+        (g ↑q -
+          Poincare4D.ProperMorseHandleAttachment.handleHeight
+            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq))) =
+    ↑↑((Poincare4D.ActualCriticalSurgeryComplement.actualMorseComplementHomeomorph
+            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) (ρ / 2))
+          ⟨x, ⋯⟩)
+'Poincare4D.ActualRadialOuterCollarAgreement.joint_endpoint_eq_local_complement_on_outer_collar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
