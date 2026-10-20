@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:33:58.902170+00:00
+Updated: 2026-10-20T06:48:00.910801+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T06:05:17.514005+00:00 | Whole-annulus field59 and actual safe slab48 compiled; bounded delta review PASS23459a042. Genuine no-entry author active in isolated scope. |
 | claude | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual pants homeomorphism9060e28 with receipt59; existing native session RUNNING on E2, no permission prompt. |
-| deepseek | AVAILABLE | 2026-10-20T06:27:37.572143+00:00 | Provider capability healthy; no live previous DS099 process/claim. Runtime activity is tracked by the exact pull lease/monitor, not by this capability gate. Root BUSY observation incorrectly blocked DS100 claim and is corrected. |
+| deepseek | AVAILABLE | 2026-10-20T06:48:00.061997+00:00 | Healthy provider capability AVAILABLE; DS1000aeac42f submitted. DS101 precise successor registered, shared pull lease governs exclusive execution. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,13 +17,14 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Claude receipt59 real original pants homeomorphism, author compiled18 std3; no routine repeated build. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS099 ambient regularity actually submitted9fb95bdf; exact DS100 endpoint tangent independence READY, no repeat review wait. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS100 author compiled0aeac42f; DS101 exact same-object piecewise smooth circle ready for immediate shared queue claim, no review wait. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
 | CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER | codex | IN_PROGRESS | Exclusive actual source implementation and necessary official435 author build; no overlap or ordinary review wait. |
 | CX-ACTUAL-CRITICAL-COMPLEMENT-INVERSE | codex | IN_PROGRESS | Exclusive actual source implementation and necessary official435 author build; no overlap or ordinary review wait. |
 | CX-ACTUAL-RADIAL-BOUNDARY-TRACK-AGREEMENT | codex | IN_PROGRESS | Exclusive actual source implementation and necessary official435 author build; no overlap or ordinary review wait. |
+| DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE | deepseek | READY | Compile generic half-lift smoothness/regularity and unchanged original SAME-object consumer, all-owned audit and source-bound host handoff. Framed immersed/embedded disk and move remain unproved. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -493,6 +494,7 @@ External reservation CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER: ACTUAL_SOURCE_AU
 External reservation CX-ACTUAL-CRITICAL-COMPLEMENT-INVERSE: ACTUAL_SOURCE_AUTHOR_ACTIVE — 
 External reservation CX-ACTUAL-RADIAL-BOUNDARY-TRACK-AGREEMENT: ACTUAL_SOURCE_AUTHOR_ACTIVE — 
 External reservation development-pull-06c5678accd04ec6816a3d78bd8bb2c5: HANDED_OFF — Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27
+External reservation DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE: READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
