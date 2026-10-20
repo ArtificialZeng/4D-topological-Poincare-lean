@@ -1,0 +1,25 @@
+import ActualBoundaryPsiTargetCells
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.OutsideCells.Target
+
+open Set Metric
+
+/-- CONTROL 1 (must fail): the two closed target cells claimed to meet in the straight cut only. -/
+theorem control_cells_meet_K1 :
+    closure (Schoenflies.inside Lu) ∩ closure (Schoenflies.inside Ld) = eK1 := by
+  rw [target_cells.2]
+
+/-- CONTROL 2 (must fail): the straight cut claimed to reach the lower semicircle at the LEFT corner point. -/
+theorem control_K1_left : ∀ w ∈ hK1, w ∈ hIu → w = pL := by
+  intro w h1 h2
+  rw [m_K1_Iu w h1 h2]
+
+/-- CONTROL 3 (must fail): the two cells claimed to fill the whole closed rectangle, corner disk included. -/
+theorem control_cells_full_rect :
+    Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr '' closedRect =
+      closure (Schoenflies.inside Lu) ∪ closure (Schoenflies.inside Ld) := by
+  rw [← target_cells.1]
+
+end Poincare4D.ActualBoundaryPsi.OutsideCells.Target
