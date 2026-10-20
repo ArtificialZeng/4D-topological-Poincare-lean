@@ -1,0 +1,42 @@
+import ActualBoundaryPsiPantsModel
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open Poincare4D.CoreFramedTubeBridge GeneratorOutsideFilledBand
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the ribbon claimed above height `1/4`, same proof. -/
+theorem control_ribbon_im (t : unitInterval) {u : ℝ} (hu : |u| ≤ rho s) (hu0 : u ≠ 0) :
+    1 / 4 < (BoundaryPeriodicOutside.gamma t u).im := by
+  rw [BoundaryPeriodicOutside.gamma_im]
+  unfold BoundaryPeriodicOutside.gammaY BoundaryPeriodicOutside.hump
+  have hρ := rho_lt_eighth s
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  have hh0 : 0 ≤ (t : ℝ) * (1 - t) := mul_nonneg ht0 (by linarith)
+  have hh1 : (t : ℝ) * (1 - t) ≤ 1 / 4 := by nlinarith [sq_nonneg ((t : ℝ) - 1 / 2)]
+  have hu' : |u| < 1 / 8 := lt_of_le_of_lt hu hρ
+  have hcos : 1 - (u / 2) ^ 2 / 2 ≤ Real.cos (u / 2) := Real.one_sub_sq_div_two_le_cos
+  norm_num [GlobalSelfPlumbing.portRadius]
+  nlinarith
+
+/-- CONTROL 2 (must fail): a target centred at a PORT (`|c| = 1`) claimed to avoid `N`, same proof shape. -/
+theorem control_port_target {z : ℂ} (hz : z ∈ filledBand (rho_le_ribbon s)) {c : ℝ} (hc : |c| = 1) :
+    6 / 256 < ‖z - c‖ := by
+  rcases hz with ⟨q, rfl⟩ | ⟨q, rfl⟩
+  · sorry
+  · change 6 / 256 < ‖(GlobalSelfPlumbing.center q.1 + GlobalSelfPlumbing.portRadius • (q.2 : ℂ)) - c‖
+    have hcen : ‖GlobalSelfPlumbing.center q.1 - (c : ℂ)‖ ≥ 5 / 8 := by
+      have h1 : |(GlobalSelfPlumbing.center q.1 - (c : ℂ)).re| ≤ ‖GlobalSelfPlumbing.center q.1 - (c : ℂ)‖ :=
+        Complex.abs_re_le_norm _
+      have h2 : |(GlobalSelfPlumbing.center q.1 - (c : ℂ)).re| ≥ 5 / 8 := by
+        rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.1 hc with hc' | hc' <;>
+          cases q.1 <;> simp [GlobalSelfPlumbing.center, hc'] <;> norm_num [abs_of_pos, abs_of_neg]
+      linarith
+    sorry
+
+end Poincare4D.ActualBoundaryPsi
