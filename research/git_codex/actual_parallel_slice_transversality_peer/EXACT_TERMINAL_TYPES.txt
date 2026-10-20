@@ -1,0 +1,190 @@
+Poincare4D.NormalTubeParallelTransversality.exists_small_regular_normal_value._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactNormalReadingCore	Poincare4D.NormalTubeParallelTransversality.normalReadingCore_compact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactNormalReadingCore	Poincare4D.NormalTubeParallelTransversality.normalClosedProduct_compact._simp_1_3	false	true	#[propext]
+AUDIT	ParallelSliceNormalFrame	Poincare4D.NormalTubeParallelTransversality.SliceNormalQuotient._proof_1	false	true	#[propext]
+AUDIT	ParallelSliceNormalFrame	Poincare4D.NormalTubeParallelTransversality.sliceNormalQuotientEquiv._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	TubeNormalReading	Poincare4D.NormalTubeParallelTransversality.normalLift	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ParallelSliceNormalFrame	Poincare4D.NormalTubeParallelTransversality.sliceNormalQuotientEquiv._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmallNormalRegularValues	Poincare4D.NormalTubeParallelTransversality.exists_small_regular_normal_value	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ParallelSliceDifferentials	Poincare4D.NormalTubeParallelTransversality.normalSlice_derivative_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ParallelSliceDifferentials	Poincare4D.NormalTubeParallelTransversality.wholeTubeDerivativeAt_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TubeNormalReading	Poincare4D.NormalTubeParallelTransversality.wholeTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TubeMeetingChainRule	Poincare4D.NormalTubeParallelTransversality.restrictedSourceEquiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ParallelSliceNormalFrame	Poincare4D.NormalTubeParallelTransversality.sliceNormalBasis_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ParallelSliceNormalFrame	Poincare4D.NormalTubeParallelTransversality.sliceNormalBasis	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NormalCoordinateChainRule	Poincare4D.NormalTubeParallelTransversality.coordinateTubeDerivativeAt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NormalCoordinateChainRule	Poincare4D.NormalTubeParallelTransversality.representedNormalDerivative._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NormalCoordinateChainRule	Poincare4D.NormalTubeParallelTransversality.representedNormalDerivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NormalCoordinateChainRule	Poincare4D.NormalTubeParallelTransversality.product_chart_sphere_factor	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TubeMeetingChainRule	Poincare4D.NormalTubeParallelTransversality.restrictedSourceEquiv._proof_1	false	true	#[propext]
+COUNT_OWNED	88
+COUNT_EXTERNAL_DS091	1
+@Poincare4D.NormalTubeParallelTransversality.exists_small_regular_normal_value : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [T2Space X] {r : ℝ},
+  0 < r →
+    ∀ (O : TopologicalSpace.Opens X)
+      (T :
+        Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+          (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+      (f : DifferentialGeometry.Topology.CellBoundary 3 → X)
+      (hf :
+        ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+          (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f)
+      {ε : ℝ},
+      0 < ε →
+        ∃ a,
+          ‖↑a‖ < ε ∧
+            ∀ (v : ↥(Poincare4D.NormalTubeParallelTransversality.normalDomain O f hf)),
+              Poincare4D.NormalTubeParallelTransversality.normalReading O T f hf v = ↑a →
+                Function.Surjective ⇑(mfderiv% (Poincare4D.NormalTubeParallelTransversality.normalReading O T f hf) v)
+@Poincare4D.NormalTubeParallelTransversality.parallelSliceFrame : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] →
+        {r : ℝ} →
+          (O : TopologicalSpace.Opens X) →
+            (T :
+                Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                  (modelWithCornersEuclideanHalfSpace 4)
+                  (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤) →
+              (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) →
+                Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame
+                  (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+@Poincare4D.NormalTubeParallelTransversality.tube_meeting_chain_rule : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (f : DifferentialGeometry.Topology.CellBoundary 3 → X)
+  (hf :
+    ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) (u : DifferentialGeometry.Topology.CellBoundary 3)
+  (v : ↥(Poincare4D.NormalTubeParallelTransversality.normalDomain O f hf))
+  (h : Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u = f ↑v)
+  (hw : Poincare4D.NormalTubeParallelTransversality.normalCoordinates O T f hf v = (a, u)),
+  ↑(Poincare4D.NormalTubeParallelTransversality.wholeTubeDerivativeAt O T (a, u)) ∘SL
+      ↑(Poincare4D.TransverseSphereIntersections.equalTangentFiber
+            Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel hw) ∘SL
+        mfderiv% (Poincare4D.NormalTubeParallelTransversality.normalCoordinates O T f hf) v =
+    (↑(Poincare4D.TransverseSphereIntersections.equalTangentFiber (modelWithCornersEuclideanHalfSpace 4) ⋯) ∘SL
+        mfderiv% f ↑v) ∘SL
+      ↑(Poincare4D.ActualMorseSphereNormalFraming.openInclusionDerivative
+          (Poincare4D.NormalTubeParallelTransversality.normalDomain O f hf) v)
+@Poincare4D.NormalTubeParallelTransversality.exists_small_transverse_parallel_slice : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (f : DifferentialGeometry.Topology.CellBoundary 3 → X),
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f →
+    ∀ [T2Space X],
+      0 < r →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ a,
+              ‖↑a‖ < ε ∧
+                ∀ (u v : DifferentialGeometry.Topology.CellBoundary 3)
+                  (h : Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u = f v),
+                  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+                    (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) f u v h
+@Poincare4D.NormalTubeParallelTransversality.exists_small_finite_transverse_parallel_slice : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (f : DifferentialGeometry.Topology.CellBoundary 3 → X),
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+      (modelWithCornersEuclideanHalfSpace 4) (↑⊤) f →
+    ∀ [T2Space X],
+      0 < r →
+        ∀ (Cf : Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame f) {ε : ℝ},
+          0 < ε →
+            ∃ a,
+              ‖↑a‖ < ε ∧
+                (∀ (u v : DifferentialGeometry.Topology.CellBoundary 3)
+                    (h : Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u = f v),
+                    Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+                      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) f u v h) ∧
+                  {q | Poincare4D.NormalTubeParallelTransversality.normalSlice O T a q.1 = f q.2}.Finite ∧
+                    (Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) ∩ Set.range f).Finite
+@Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere_apply : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} {c₂ : ℝ}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t ∈ Set.Icc a b)
+  (a' : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂))
+  (u : DifferentialGeometry.Topology.CellBoundary 3),
+  Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht a' u =
+    (B.maps (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2) h₂ t ht)
+      (Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂ (a', u))
+@Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere_zero : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} {c₂ : ℝ}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t ∈ Set.Icc a b),
+  Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht ⟨0, ⋯⟩ =
+    Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht
+@Poincare4D.NormalTubeParallelTransversality.exists_actual_band_transverse_belt_slice : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} {c₂ c₃ : ℝ}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (D₃ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+      Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₃ : c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃ ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t ∈ Set.Icc a b)
+  {ε : ℝ},
+  0 < ε →
+    let x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg t ht;
+    have x_1 := ⋯;
+    ∃ a',
+      ‖↑a'‖ < ε ∧
+        (∀ (u v : DifferentialGeometry.Topology.CellBoundary 3)
+            (h :
+              Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht a' u =
+                Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht v),
+            Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+              (Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht a')
+              (Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht) u v h) ∧
+          {q |
+                Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht a' q.1 =
+                  Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht q.2}.Finite ∧
+            (Set.range (Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B t ht a') ∩
+                Set.range (Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht)).Finite
+'Poincare4D.NormalTubeParallelTransversality.exists_small_regular_normal_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NormalTubeParallelTransversality.parallelSliceFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NormalTubeParallelTransversality.exists_small_transverse_parallel_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NormalTubeParallelTransversality.exists_small_finite_transverse_parallel_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NormalTubeParallelTransversality.exists_actual_band_transverse_belt_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

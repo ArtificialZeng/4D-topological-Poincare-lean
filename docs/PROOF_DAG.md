@@ -199,6 +199,33 @@ Original Poincare, common middle/working group, Whitney disks/moves, DET,
 2/3 cancellation and proper product remain unproved. No smooth-Poincare
 research branch or agent is opened; existing TOP proof remains the sole goal.
 
+## Accepted actual Sard parallel sphere; next genuine geometry
+
+Exact11 fresh nonauthor milestone b7a6327c/c213b650 is accepted: Codex10/88-owned
+plus externalDS0911-owned, actual official435 zero/std3/safety. A real normal
+reading on the actual compact core selects ONE arbitrarily small value, giving
+a genuinely NEW parallel whole sphere transverse to the unchanged original
+attaching sphere and true finite parameter/POINT intersections. Same-D2/D3/B
+consumer internally supplies real tube and original frame. The old zero sphere
+is NOT asserted transverse and no ambient isotopy is inferred from this alone.
+
+Actual successors are disjoint: Codex same-tube compact normal-plane-flow and
+smooth ambient gluing; externalDS092 one shared normal value against a FINITE
+original family (finite null bad-value union, not separate existence witnesses).
+Another Codex path addresses the real natural lower-to-UPPER pi1 inclusion,
+accounting for all physical cells/deep-lower comparison rather than pretending
+the single-cell union was already the whole stage. Rgood2 and same-function
+singleton3/all56 are author-compiled frozen candidates6e5dcb92/36633488, not yet
+independently accepted. Singleton flows may choose new local charts, not yet
+identified with R.inputs.family; no common compatible family flow is claimed.
+
+Native true near-boundary-zero cutoff CP5 is frozen4605ecf7/5a9c3a7f. A real
+large monotone swap producer first compiled; original adjacent-scale assembly
+and global relative ordering remain. Claude Desktop observed actively proving
+E1/E2 at Opus5.5 highest, input empty, no permission wait; latest actual source
+level-slice compilation reported. Nothing claims full marked-boundary psi,
+Whitney/DET/cancellation/product/originalPoincare or changes percentages.
+
 ### Proper-route guard
 
 Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up
