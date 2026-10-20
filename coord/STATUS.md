@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:09:05.402264+00:00
+Updated: 2026-10-20T17:10:42.751118+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,6 +39,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
+| DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY | deepseek | READY | Compile prepared exact binder source first, then genuine outgoing-axis coverage / same original endpoints JoinedIn / closed enlarged tail. |
 | CX-COLLARED-NEAT-TUBE-PRODUCER | codex | IN_PROGRESS |  |
 | CX-RETAINED-COLLAR-HALFSPACE | codex | IN_PROGRESS |  |
 | CX-TARGET-WINDOW-LATERAL-FRONTIER | codex | IN_PROGRESS |  |
@@ -689,7 +690,7 @@ External reservation CX-NEAT-TUBE-AMBIENT-CHART: AUTHOR_COMPILED_STD3_SAFETY_PEN
 External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_AUTHOR_COMPILED_PARENT_PRODUCT_OPEN — 
 External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21_STD3_PENDING_ASSEMBLED_SEMANTIC_REVIEW — 
-External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: EXACT_REAL_SELECTED_PAIR_CONNECTIVITY_CONSUMER — 
+External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: ROOT_CORRECTED_POSTPUSH_AXIS_SPEC_MINIMAL_SOURCE_SCAFFOLD — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
 External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: EXACT_DISJOINT_ACTUAL_CONSUMER_STARTED — 
 External reservation CX-RETAINED-COLLAR-HALFSPACE: EXACT_DISJOINT_ACTUAL_CONSUMER_STARTED — 
