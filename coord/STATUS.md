@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T13:09:06.863497+00:00
+Updated: 2026-10-20T13:18:40.871956+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T12:43:21.308012+00:00 | Exact compact piece/retained collar L2 source-integrated and fresh13 Kernel/axiom pass; next author actually implementing even-stage ALL FIVE controls for original CLOSED tails. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T13:06:06.149650+00:00 | DS121 actually compiled/committed; next exact finite component consumer. |
+| deepseek | AVAILABLE | 2026-10-20T13:18:40.030556+00:00 | DS122 done; exact finite-merger forest successor. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -38,6 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| DS-123-FINITE-FIBRE-FOREST | deepseek | READY | Primary finiteforest first; optionalcardinality only aftersuccess. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -622,6 +623,7 @@ External reservation DS-121-CLOSED-COMPONENT-FRONTIER: READY_EXACT_CLOSED_COMPON
 External reservation development-pull-0bfda14e51174cdcab09d285e0750b23: HANDED_OFF — Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903
 External reservation DS-122-FINITE-CLOSED-COMPONENTS: READY_PRECISE_QUOTIENT_FRONTIER_FINITE_CONSUMER — 
 External reservation development-pull-0cf2c389b3904bd98f3faa3193f0b45c: HANDED_OFF — Author compiled 3708cafa779817994ad48dd208084b24aa569052
+External reservation DS-123-FINITE-FIBRE-FOREST: READY_PRECISE_FINITE_FIBRE_STAR_FOREST — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
