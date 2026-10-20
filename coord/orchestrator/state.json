@@ -1584695,6 +1584695,20 @@
       "task": "DS-112-NATIVE-LITERAL-COMPLEMENT-PI1",
       "candidate_sha": "b3c544612cc3f486a8629e6e433423866903cbcd",
       "record_sha256": "b2fb6292bdff8171b70067214638560dbfdf2b9f93233ba7ad37f4d6e726c8da"
+    },
+    {
+      "at": "2026-10-20T10:24:28.997001+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-NATIVE-SURGERY-PI1",
+      "candidate_sha": "816c0a6af627118729fac6f386795c5227317edb",
+      "record_sha256": "b306994b141e1a97fd497e6278194e444c09395a60b32241c9732eddec54bf2a"
+    },
+    {
+      "at": "2026-10-20T10:24:28.997037+00:00",
+      "kind": "actual_index_two_wholelevel_sc_step_compiled",
+      "task": "CX-ACTUAL-NATIVE-SURGERY-PI1",
+      "candidate_sha": "816c0a6af627118729fac6f386795c5227317edb",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1585619,7 +1585633,7 @@
       "deepseek": 31
     }
   },
-  "updated_at": "2026-10-20T10:15:47.355193+00:00",
+  "updated_at": "2026-10-20T10:24:28.997039+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605198,6 +1605212,95 @@
       "claimed_at": "2026-10-20T10:13:57.511803+00:00",
       "reason": "Author compiled b3c544612cc3f486a8629e6e433423866903cbcd",
       "released_at": "2026-10-20T10:15:47.355136+00:00"
+    },
+    "CX-ACTUAL-NATIVE-SURGERY-PI1": {
+      "id": "CX-ACTUAL-NATIVE-SURGERY-PI1",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_native_surgery_pi1/"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "AUTHOR_COMPILED_PENDING_MILESTONE",
+      "dependencies": [
+        "DS-112-NATIVE-LITERAL-COMPLEMENT-PI1",
+        "CX-ACTUAL-UPPER-LEVEL-PI1"
+      ],
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-actual-index2-critical-surgery-sc-wholelevels",
+      "theorem_statement": "Same original D0/J/q/rho/F/Phi, SC entire actual incoming AttachingLevel -> SC entire upper FullLevel(c+h/2) and actual surgeryAdjunction; incomingLiteralSC is internally derived, not an input.",
+      "development_candidates": {
+        "CX-ACTUAL-NATIVE-SURGERY-PI1": {
+          "816c0a6af627118729fac6f386795c5227317edb": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-NATIVE-SURGERY-PI1",
+            "candidate_sha": "816c0a6af627118729fac6f386795c5227317edb",
+            "base_sha": "a38f1236db2fe560540ec8bae55d73653f337970",
+            "sources": {
+              "research/git_codex/actual_native_surgery_pi1/ActualUpperLevelFromIncoming.lean": "d5130448b0bc98e14e6b45eeb0961f3b91868c7d0cdc5e759dc21b2e2033d56b",
+              "research/git_codex/actual_native_surgery_pi1/Audit.lean": "cf5b4cf9c42102018a5362e576339ace591f5591e3642007311d70c71902a8c8"
+            },
+            "build": {
+              "module": "ActualUpperLevelFromIncoming",
+              "finished_at": "2026-10-20T10:16:37.354398+00:00",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1/ActualUpperLevelFromIncoming.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1/objects/ActualUpperLevelFromIncoming.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1",
+              "exit_code": 0,
+              "source_sha256": "d5130448b0bc98e14e6b45eeb0961f3b91868c7d0cdc5e759dc21b2e2033d56b",
+              "source_sha256_after": "d5130448b0bc98e14e6b45eeb0961f3b91868c7d0cdc5e759dc21b2e2033d56b",
+              "source_stable": true,
+              "seconds": 7.365867041,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1/build/ActualUpperLevelFromIncoming-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "ae7ef494258efd8592b4831477bcb076106a3451559fe7d03c3408ef656a528e"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-112-NATIVE-LITERAL-COMPLEMENT-PI1",
+                "candidate_sha": "b3c544612cc3f486a8629e6e433423866903cbcd"
+              },
+              {
+                "task_id": "CX-ACTUAL-UPPER-LEVEL-PI1",
+                "candidate_sha": "a38f1236db2fe560540ec8bae55d73653f337970"
+              }
+            ],
+            "record_sha256": "b306994b141e1a97fd497e6278194e444c09395a60b32241c9732eddec54bf2a",
+            "recorded_at": "2026-10-20T10:24:28.995836+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-NATIVE-SURGERY-PI1": "816c0a6af627118729fac6f386795c5227317edb"
+      },
+      "all_owned_count": 2,
+      "next_step": "One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution."
+    },
+    "CX-ACTUAL-WORKING-LEVEL-SC-CONTRACT": {
+      "id": "CX-ACTUAL-WORKING-LEVEL-SC-CONTRACT",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_working_level_sc_contract/"
+      ],
+      "state": "IN_PROGRESS",
+      "status": "BOUNDED_NEXT_PRODUCER_SPECIFICATION_ACTIVE",
+      "dependencies": [],
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "Identify and if possible instantiate genuine original finite index2-handle sequence or actual BlockConfig producer supplying SC workingmiddle; compact native MorseStrip and actual physical boundary accounted for.",
+      "next_step": "Produce exact nonvacuous bounded consumer/spec before another DeepSeek call; avoid duplicate local wrappers."
     }
   },
   "recovery": {
@@ -1605683,6 +1605786,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "b2fb6292bdff8171b70067214638560dbfdf2b9f93233ba7ad37f4d6e726c8da",
       "updated_at": "2026-10-20T10:15:47.355131+00:00"
+    },
+    "cx-actual-index2-critical-surgery-sc-wholelevels": {
+      "task_id": "CX-ACTUAL-NATIVE-SURGERY-PI1",
+      "candidate_sha": "816c0a6af627118729fac6f386795c5227317edb",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "b306994b141e1a97fd497e6278194e444c09395a60b32241c9732eddec54bf2a",
+      "updated_at": "2026-10-20T10:24:28.996996+00:00"
     }
   },
   "dispatch_context_policy": {
