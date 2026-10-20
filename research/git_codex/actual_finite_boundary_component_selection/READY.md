@@ -1,0 +1,1 @@
+CHECKPOINT ONLY: actual SAME-R BOTH physical retained traces locally path connected, literal physical frontiers finite, actual physical connected components finite; original component equality -> actual JoinedIn. FOUR math sources official4.35 empty final logs; ONE ALL50 std3/safety PASS. NO endpoint selection/forest/global pi0/exchange claim. Root commit.
