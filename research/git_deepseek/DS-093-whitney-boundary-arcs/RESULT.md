@@ -1,0 +1,7 @@
+# DS093 author result and root host recovery
+
+DeepSeek proved the unchanged `Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset` theorem, using the compiled Codex stereographic/complex-path helper f3659bb4af398413e2f8069a374fea04ccf7b2a2. Exact mathematical source was author-compiled by official Lean 4.35.0 in build/WhitneyBoundaryArcs-003.json, exit0, with three style warnings. The second bounded run then reached its tool-step limit before producing metadata; this was not an authentication/quota or mathematical error.
+
+After confirming no writer remained live, Codex root preserved the author's theorem and probe bytes, matched their success hashes, and added only Audit.lean and host handoff metadata. Audit official435 exit0: all four module-owned declarations, including generated helpers, use only standard three axioms and pass strict owned-axiom/unsafe/partial/implementedBy checks. Probe has zero persistent owned declarations. No unchanged mathematical module was recompiled for recovery.
+
+The theorem constructs an injective whole path on the actual S2 source avoiding any supplied finite forbidden set and both endpoints outside that set. It is an elementary Whitney-circle source-arc input. It proves no Whitney disk, sign pairing, framing, Whitney move, critical crossing, cancellation, DET, proper product or Poincare theorem. Semantic milestone acceptance remains separate. Registered DS094 is the exact next consumer, with no routine-review wait.

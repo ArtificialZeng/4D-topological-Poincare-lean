@@ -1,0 +1,13 @@
+AUDIT	Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset._simp_1_4	#[propext]
+AUDIT	Metric.sphere.eq_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset._simp_1_3	#[propext]
+MODULE	WhitneyBoundaryArcs	4
+MODULE	Probe	0
+COUNT	4
+Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset : ∀
+  (F : Finset (DifferentialGeometry.Topology.CellBoundary 3)) (x y : DifferentialGeometry.Topology.CellBoundary 3),
+  x ≠ y → x ∉ F → y ∉ F → ∃ γ, Function.Injective ⇑γ ∧ ∀ (t : ↑unitInterval), γ t ∉ ↑F
+'Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
