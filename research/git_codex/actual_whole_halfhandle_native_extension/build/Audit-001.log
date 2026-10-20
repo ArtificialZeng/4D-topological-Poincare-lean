@@ -1,0 +1,77 @@
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.exists_small_shrink_scale	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart_whole_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.extension_after_shrink	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.wholeAmbientParameters	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart_restriction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart_whole_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.extension_after_shrink	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.exists_original_bottom_whole_native_extension	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Top.nativeChart_restriction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.nativeChart._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.exists_original_top_whole_native_extension	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeNativeRawCompatibility	14
+MODULE	ActualWholeHalfhandleNativeExtension	6
+COUNT	20
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.extension_after_shrink : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {D : Set P}
+  {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function a
+      {x |
+        (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (F : Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R C H),
+  ∃ σ,
+    ∃ (hσ : 0 < σ) (hσ1 : σ < 1),
+      ∃ Φ,
+        (∀ (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+            Poincare4D.ActualWholeHalfhandleNativeExtension.wholeAmbientParameters q_1 ∈ Φ.source) ∧
+          ∀ (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+            ↑Φ.toPartialEquiv (Poincare4D.ActualWholeHalfhandleNativeExtension.wholeAmbientParameters q_1) =
+              (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkBottom F σ hσ hσ1).map q_1
+@Poincare4D.ActualWholeHalfhandleNativeExtension.Top.extension_after_shrink : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {D : Set ↥U}
+  {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function a
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (F : Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R C H),
+  ∃ σ,
+    ∃ (hσ : 0 < σ) (hσ1 : σ < 1),
+      ∃ Φ,
+        (∀ (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+            Poincare4D.ActualWholeHalfhandleNativeExtension.wholeAmbientParameters q_1 ∈ Φ.source) ∧
+          ∀ (q_1 : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+            ↑Φ.toPartialEquiv (Poincare4D.ActualWholeHalfhandleNativeExtension.wholeAmbientParameters q_1) =
+              (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkTop F σ hσ hσ1).map q_1
+'Poincare4D.ActualWholeHalfhandleNativeExtension.Bottom.extension_after_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleNativeExtension.Top.extension_after_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleNativeExtension.exists_original_bottom_whole_native_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleNativeExtension.exists_original_top_whole_native_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
