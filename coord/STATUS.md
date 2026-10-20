@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:27:44.768847+00:00
+Updated: 2026-10-20T12:31:11.797477+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T11:52:14.570293+00:00 | Two disjoint internal authors actually proving retained closed-component topology and same-R compact changed-region bound; root actual original assembly next. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T12:23:16.446957+00:00 | DS118 committed173dae26f; exact actual original finite-frontier producer DS119 ready with fixed/tested environment. |
+| deepseek | AVAILABLE | 2026-10-20T12:31:10.809608+00:00 | DS119 actual FOUR original-frontier proofs compiled/audited. Source under source/; root recovered metadata only, no model retry or source edits. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -613,7 +613,7 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
 External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
-External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: READY_ACTUAL_FULL_LEVEL_ATLAS_AND_FINITE_RETAINED_FRONTIER — 
+External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
