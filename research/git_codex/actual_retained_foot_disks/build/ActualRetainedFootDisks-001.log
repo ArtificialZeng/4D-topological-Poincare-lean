@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_foot_disks/ActualRetainedFootDisks.lean:29:4: error(lean.unknownIdentifier): Unknown identifier `isPreconnected_closedBall.preconnectedSpace`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_foot_disks/ActualRetainedFootDisks.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_foot_disks/ActualRetainedFootDisks.lean:41:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f (calibratedFootMap T B.calibration t₀ B.radius ?v)
+in the target expression
+  a ≤ f (B.map v)
+
+M : Type
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace Euclidean4 M
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝¹ : T2Space M
+D : Set M
+p q : M
+T : RegularArcTube D p q
+f : M → ℝ
+a t₀ : ℝ
+V : Set M
+B : CalibratedFootDisk T f a t₀ V
+X : Type
+inst✝ : TopologicalSpace X
+e : C(M, X)
+g : X → ℝ
+hheight : ∀ (x : M), g (e x) = f x
+hanchor : e (T.center t₀) ∈ RetainedClosedComponents.retained {x | a ≤ g x}
+this : PreconnectedSpace ↑(NormalFootBall B.radius) := sorry
+hc : Continuous[_, inst✝] (⇑e ∘ B.map)
+hpc : IsPreconnected (⇑e ∘ B.map '' univ)
+hmem : e (T.center t₀) ∈ ⇑e ∘ B.map '' univ
+v : ↑(NormalFootBall B.radius)
+left✝ : v ∈ univ
+⊢ a ≤ f (B.map v)
