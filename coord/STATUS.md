@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:59:51.903154+00:00
+Updated: 2026-10-20T17:01:06.124044+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,7 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS |  |
+| CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY | deepseek | CLAIMED | Development pull claim development-pull-03c864ddf1c34ba3baab5d44652bf99c |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -684,7 +684,7 @@ External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: AUTHOR_COMPILED_
 External reservation development-pull-96c38b74452b4f09b4ae4e507a5a1d21: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
 External reservation CX-NEAT-TUBE-AMBIENT-CHART: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_GATE — 
-External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: APPROVED_ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_PHI_REMAINS_OPEN — 
+External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_AUTHOR_COMPILED_PARENT_PRODUCT_OPEN — 
 External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_ALL21_STD3_PENDING_ASSEMBLED_SEMANTIC_REVIEW — 
 External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: EXACT_REAL_SELECTED_PAIR_CONNECTIVITY_CONSUMER — 
