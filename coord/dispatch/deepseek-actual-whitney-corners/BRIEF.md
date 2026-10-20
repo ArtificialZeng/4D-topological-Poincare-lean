@@ -1,3 +1,9 @@
+# ACTUAL DS100 dispatch — original Whitney corner tangent independence
+
+Root activates this exact successor after DS099 genuinely compiled and host committed **9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da**. Helper `RegularAmbientArcComposition-002`, actual consumer `ActualAmbientRegularWhitneyBoundaryArcs-002`, all-owned `Audit-001` all exit0, all2owned standard3+safety. No waiting for ordinary repeat review. Earlier PLANNED document preserved in Git; planning cautions below are historical and prerequisite is now actually fulfilled by this binding.
+
+Actual DS099 module `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/ActualAmbientRegularWhitneyBoundaryArcs.lean`, terminal `Poincare4D.ActualAmbientRegularWhitneyBoundaryArcs.exists_actual_ambient_regular_parallel_whitney_boundary_arcs`. Actual environment `.../DS-099-actual-ambient-regular-whitney-arcs/environment.json` and objects bank `.../DS-099-actual-ambient-regular-whitney-arcs/objects` (expand to above absolute prefix). Prepend new owned bank then this actual DS099 bank to that environment, retain inheritedbanks. Root recovered only metadata/report after author STEP_LIMIT; no mathematical edits/rebuild.
+
 # DS100 — PLANNED actual Whitney-boundary corner independence
 
 Status: **PLANNED UNTIL ROOT BINDS THE EXACT SOURCE-BOUND DS099 SHA**.
