@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:30:25.070602+00:00
+Updated: 2026-10-20T16:30:28.059426+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,12 +39,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-ORIGINAL-NEAT-TUBE | codex | IN_PROGRESS |  |
-| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | READY | Write and compile the single normalBallScale definition before planning product or marking statements. |
+| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | CLAIMED | Development pull claim development-pull-96c38b74452b4f09b4ae4e507a5a1d21 |
 | CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-133-MARKED-CLOSED-TUBE-NORMALIZATION |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -682,6 +682,7 @@ External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: EXACT_NONCONFLICTING_CONSUMER
 External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: ROOT_GUIDED_RETRY_INCREMENTAL_NORMALBALL_BEFORE_PRODUCT — 
 External reservation development-pull-4bfd78c4136e41039ed04936693fd7b0: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization'
 External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: INTERNAL_CODEX_ACTUAL_WHOLE_INVERSE_CONSTRUCTION — 
+External reservation development-pull-96c38b74452b4f09b4ae4e507a5a1d21: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
