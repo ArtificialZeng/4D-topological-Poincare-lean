@@ -1,0 +1,22 @@
+import ActualBoundaryPsiTorusCore
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.TorusCore
+open Complex
+
+/-- CONTROL 1 (must fail): the three shears are a rotation by `-φ` near the lattice, not by `+φ`. -/
+theorem control_wrong_sign {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ < 1 / 2) {φ : ℝ} (hφ0 : 0 ≤ Real.sin φ)
+    (hφ1 : Real.sin φ ≤ 1) (hc : 0 ≤ Real.cos φ) (m n : ℤ) {v : ℂ} (hv : ‖v‖ ≤ δ / 4) :
+    paeth δ φ ((m : ℂ) + n * I + v) =
+      (n : ℂ) - m * I + v * ((Real.cos φ : ℂ) + (Real.sin φ : ℂ) * I) := by
+  rw [paeth_near hδ hδ2 hφ0 hφ1 hc m n hv]
+
+/-- CONTROL 2 (must fail): the braid isotopy is the identity only on the corner disk of radius `ε`, not on the whole
+spiral disk of radius `R`. -/
+theorem control_spiral_disk {δ ε R : ℝ} (hδ : 0 < δ) (hδ2 : δ < 1 / 2) (hεR : ε < R) (hR : R < 1 / 8)
+    (hεδ : ε ≤ δ / 4) (t : ℝ) (m n : ℤ) {v : ℂ} (hv : ‖v‖ ≤ R) :
+    (braidIso hδ hδ2 hεR hR).H t ((m : ℂ) + n * I + v) = (n : ℂ) - m * I + v :=
+  braidIso_near hδ hδ2 hεR hR hεδ t m n hv
+
+end Poincare4D.ActualBoundaryPsi.TorusCore

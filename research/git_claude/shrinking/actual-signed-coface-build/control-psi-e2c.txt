@@ -1,0 +1,21 @@
+ControlPsi_e2c.lean:12:73: error: unsolved goals
+δ : ℝ
+hδ : 0 < δ
+hδ2 : δ < 1 / 2
+φ : ℝ
+hφ0 : 0 ≤ Real.sin φ
+hφ1 : Real.sin φ ≤ 1
+hc : 0 ≤ Real.cos φ
+m n : ℤ
+v : ℂ
+hv : ‖v‖ ≤ δ / 4
+⊢ ↑n - ↑m * I + v * (↑(Real.cos φ) - ↑(Real.sin φ) * I) = ↑n - ↑m * I + v * (↑(Real.cos φ) + ↑(Real.sin φ) * I)
+ControlPsi_e2c.lean:20:40: error: Application type mismatch: The argument
+  hv
+has type
+  ‖v‖ ≤ R
+but is expected to have type
+  ‖v‖ ≤ ε
+in the application
+  braidIso_near hδ hδ2 hεR hR hεδ t m n hv
+control exit 1
