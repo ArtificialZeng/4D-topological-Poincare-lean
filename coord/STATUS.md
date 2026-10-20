@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:46:46.924868+00:00
+Updated: 2026-10-20T11:49:04.305183+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T11:30:35.332805+00:00 | Actual native instant push24 and original closed-tail component bridge7 compiled+committed; controlled filled original exhaustion1 and end cleanup15 compiled. Bounded assembled semantic review running; root next actual compact closed-component deletion. |
-| claude | BUSY | 2026-10-20T11:30:35.332812+00:00 | Native original session actually compiling torus core; replaced heavy simp hang by inverse-uniqueness proof. Opus5.5 highest, input empty/no permission prompt. Latest committed actual proof1031068d; torus WIP not yet counted. |
-| deepseek | AVAILABLE | 2026-10-20T11:46:32.432953+00:00 | DS116 committed11a588; exact DS117 native strict-sublevel density READY for exclusive queue claim. |
+| claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
+| deepseek | AVAILABLE | 2026-10-20T11:49:03.499753+00:00 | DS114/115/116 actually compiled and host committed; DS117 exclusively claimed with live runner78001/provider78002 and actual tools. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
