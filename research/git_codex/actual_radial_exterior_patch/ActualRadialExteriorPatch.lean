@@ -51,10 +51,13 @@ structure ActualRadialExteriorField
   radial : ∀x∈A∩K, V x = chartRadialField Dq x
   radius_rate : ∀x∈A∩K,
     (mfderiv nativeModel 𝓘(ℝ,ℝ) (actualRadiusSq Dq) x (V x) : ℝ) = 0
+  parallel : ∀x∈A, ∃s:ℝ, V x=s • chartRadialField Dq x
+  radius_rate_shell : ∀x∈A,
+    (mfderiv nativeModel 𝓘(ℝ,ℝ) (actualRadiusSq Dq) x (V x) : ℝ) = 0
 
 /-- Actual original local fields + the actual original q chart produce a
 compact native field, tangent to both physical ends, with dg=1 on K and exact
-radial matching on A∩K. The true entire-window end regularity is explicit;
+radial matching on A∩K, parallelism and zero radius rate on WHOLE A. The true entire-window end regularity is explicit;
 no entire native regular band THROUGH q is assumed. -/
 theorem exists_original_radial_exterior_field
     (D : OriginalMorseData U g f₀ f₁)
@@ -105,7 +108,7 @@ theorem exists_original_radial_exterior_field
       exact he
     exact False.elim (Set.disjoint_left.mp nativeModel.disjoint_interior_boundary
       (hinterior x hx) hbound)
-  obtain ⟨Z,hZ,hZc,hr,hbounds,he,hmatch⟩ :=
+  obtain ⟨Z,hZ,hZc,hr,hbounds,he,hmatch,hparallel⟩ :=
     glue_compact_fields_with_prescribed_local_field nativeModel rate Unit height B K hK hlocal
       (actualShell Dq) A (isOpen_actualShell Dq) hA hAO R hRrate hRsm hRheight
   let V : (x:W) → TangentSpace nativeModel x := fun x => -Z x
@@ -114,6 +117,15 @@ theorem exists_original_radial_exterior_field
     change -Z x = chartRadialField Dq x
     rw [hmatch x hx]
     exact neg_neg _
+  have hparallelV : ∀x∈A, ∃s:ℝ, V x=s • chartRadialField Dq x := by
+    intro x hx
+    have hp := hparallel x hx
+    change Z x + rate x (Z x) • (-chartRadialField Dq x)=0 at hp
+    have hz : Z x=rate x (Z x) • chartRadialField Dq x := by
+      simpa only [smul_neg,neg_neg] using eq_neg_of_add_eq_zero_left hp
+    refine ⟨-rate x (Z x),?_⟩
+    change -Z x=(-rate x (Z x)) • chartRadialField Dq x
+    exact (congrArg Neg.neg hz).trans (neg_smul (rate x (Z x)) (chartRadialField Dq x)).symm
   refine ⟨{ V := V
             smooth := hZ.neg_section
             compact := ?_
@@ -121,7 +133,9 @@ theorem exists_original_radial_exterior_field
             bounds := ?_
             tangent_ends := ?_
             radial := hradial
-            radius_rate := ?_ }⟩
+            radius_rate := ?_
+            parallel := hparallelV
+            radius_rate_shell := ?_ }⟩
   · have hs : Function.support V = Function.support Z := by
       ext x
       change (-Z x ≠ 0) ↔ Z x ≠ 0
@@ -143,6 +157,9 @@ theorem exists_original_radial_exterior_field
   · intro x hx
     rw [hradial x hx]
     exact original_dRadiusSq_actualRadialField Dq (hAO hx.1)
+  · intro x hx
+    obtain ⟨s,hs⟩ := hparallelV x hx
+    rw [hs,map_smul,original_dRadiusSq_actualRadialField Dq (hAO hx),smul_zero]
 
 section OriginalJointFamily
 open ProperJointHandles OriginalSmoothSphereTubes

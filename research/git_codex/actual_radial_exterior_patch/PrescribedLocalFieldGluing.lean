@@ -7,7 +7,8 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 Task signature: preserve the original compact-field gluing inputs, and add
 an actual smooth local rate-minus-one field `R` on an open set `O` containing
-a closed set `A`.  The output agrees with `R` on `A ∩ K`.
+a closed set `A`. The output satisfies the homogeneous parallel constraint
+on WHOLE `A`, and agrees with `R` on `A ∩ K`.
 
 The additional homogeneous constraints are all continuous dual evaluations
 of `v + rate(v) • R`.  On `K`, where the glued rate is minus one, these force
@@ -47,7 +48,8 @@ theorem glue_compact_fields_with_prescribed_local_field
       (∀ x ∈ K, rate x (V x) = -1) ∧
       (∀ x, -1 ≤ rate x (V x) ∧ rate x (V x) ≤ 0) ∧
       (∀ i x, x ∈ B i → height i x (V x) = 0) ∧
-      ∀ x ∈ A ∩ K, V x = R x := by
+      (∀ x ∈ A ∩ K, V x = R x) ∧
+      ∀ x ∈ A, V x + rate x (V x) • R x = 0 := by
   let J := Sum ι (StrongDual ℝ E)
   let height' : J → (x : M) → TangentSpace I x →L[ℝ] ℝ := fun j x =>
     match j with
@@ -81,15 +83,20 @@ theorem glue_compact_fields_with_prescribed_local_field
   obtain ⟨V, hVsm, hVcompact, hVrate, hVbounds, hVheight⟩ :=
     NativeComparisonTransport.glue_compact_fields_with_constraints
       I rate J height' B' K hcompact hlocal'
-  refine ⟨V, hVsm, hVcompact, hVrate, hVbounds, ?_, ?_⟩
+  have hparallel : ∀x∈A, V x + rate x (V x) • R x = 0 := by
+    intro x hx
+    apply SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ)
+    intro φ
+    have h := hVheight (Sum.inr φ) x hx
+    change φ (((ContinuousLinearMap.id ℝ (TangentSpace I x)) +
+      (rate x).smulRight (R x)) (V x)) = 0 at h
+    simpa only [add_apply,ContinuousLinearMap.id_apply,
+      ContinuousLinearMap.smulRight_apply] using h
+  refine ⟨V, hVsm, hVcompact, hVrate, hVbounds, ?_, ?_, hparallel⟩
   · intro i x hx
     exact hVheight (Sum.inl i) x hx
   · intro x hx
     apply sub_eq_zero.mp
-    apply SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ)
-    intro φ
-    have h := hVheight (Sum.inr φ) x hx.1
-    change φ (((ContinuousLinearMap.id ℝ (TangentSpace I x)) + (rate x).smulRight (R x)) (V x)) = 0 at h
-    simpa [hVrate x hx.2, sub_eq_add_neg] using h
+    simpa only [hVrate x hx.2,neg_one_smul,sub_eq_add_neg] using hparallel x hx.1
 
 end Poincare4D.ActualRadialExteriorPatch

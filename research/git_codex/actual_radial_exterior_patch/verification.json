@@ -1,24 +1,24 @@
 {
-  "status": "AUTHOR_COMPILED_ACTUAL_FIELD_COMPLETE_FLOW_AND_HEIGHT_BOUNDS",
+  "status": "AUTHOR_COMPILED_WHOLE_A_PARALLEL_AND_RADIUS_RATE_PLUS_COMPLETE_FLOW",
   "lean_version": "4.35.0",
   "mathematical_modules": 4,
-  "owned_declarations": 57,
+  "owned_declarations": 59,
   "owned_modules": {
     "PrescribedLocalFieldGluing": 2,
     "NativeOriginalLocalFields": 1,
-    "ActualRadialExteriorPatch": 25,
+    "ActualRadialExteriorPatch": 27,
     "ActualRadialExteriorFlow": 29
   },
   "builds": {
     "PrescribedLocalFieldGluing": {
       "source": "PrescribedLocalFieldGluing.lean",
-      "source_sha256": "b6fa36e732a4939d832320dc751b955e5f2ac2c26442a874026887f3c6dc0186",
-      "receipt": "gluing-build/PrescribedLocalFieldGluing-002.json",
-      "log": "gluing-build/PrescribedLocalFieldGluing-002.log",
+      "source_sha256": "8cec94ca15b05955928cbe43d00cd6299db1fb3bee0681cf8881a137968764e0",
+      "receipt": "build/PrescribedLocalFieldGluing-002.json",
+      "log": "build/PrescribedLocalFieldGluing-002.log",
       "exit_code": 0,
       "zero_warnings": true,
       "current_source_matches_receipt": true,
-      "seconds": 5.100164791
+      "seconds": 4.361398958
     },
     "NativeOriginalLocalFields": {
       "source": "NativeOriginalLocalFields.lean",
@@ -32,36 +32,36 @@
     },
     "ActualRadialExteriorPatch": {
       "source": "ActualRadialExteriorPatch.lean",
-      "source_sha256": "f28f4daa4131f80c86714913a5fef0415c1005ac7054c266f3ddb61945863e47",
-      "receipt": "build/ActualRadialExteriorPatch-005.json",
-      "log": "build/ActualRadialExteriorPatch-005.log",
+      "source_sha256": "a2cca3226255d6073201016db732d709056aa5c9e66619bccf19f0105bd74ad3",
+      "receipt": "build/ActualRadialExteriorPatch-007.json",
+      "log": "build/ActualRadialExteriorPatch-007.log",
       "exit_code": 0,
       "zero_warnings": true,
       "current_source_matches_receipt": true,
-      "seconds": 9.1124005
+      "seconds": 7.342212209
     },
     "ActualRadialExteriorFlow": {
       "source": "ActualRadialExteriorFlow.lean",
       "source_sha256": "3512bbd13e8bda0e836235014a35a924918aacb79f98b4094d49c3a79b506ab0",
-      "receipt": "build/ActualRadialExteriorFlow-004.json",
-      "log": "build/ActualRadialExteriorFlow-004.log",
+      "receipt": "build/ActualRadialExteriorFlow-005.json",
+      "log": "build/ActualRadialExteriorFlow-005.log",
       "exit_code": 0,
       "zero_warnings": true,
       "current_source_matches_receipt": true,
-      "seconds": 7.203985042
+      "seconds": 6.383503041000001
     },
     "Audit": {
       "source": "Audit.lean",
       "source_sha256": "9621d32c0e5ebfafad28491345cbe414c1c111e6fed60e28b18ec31400f5ddf2",
-      "receipt": "build/Audit-002.json",
-      "log": "build/Audit-002.log",
+      "receipt": "build/Audit-003.json",
+      "log": "build/Audit-003.log",
       "exit_code": 0,
       "zero_warnings": true,
       "current_source_matches_receipt": true,
-      "seconds": 8.176893667
+      "seconds": 6.639343457999999
     }
   },
-  "all_owned_audit": "build/Audit-002.log",
+  "all_owned_audit": "build/Audit-003.log",
   "allowed_transitive_axioms": [
     "propext",
     "Classical.choice",
@@ -80,13 +80,28 @@
   "height_terminal": "Poincare4D.ActualRadialExteriorPatch.ActualRadialExteriorFlow.height_mem_crossing_slab",
   "semantic_review": {
     "path": "../actual_radial_exterior_patch_peer/REVIEW.md",
-    "status": "PASS field/baseflow at reviewed hashes; four later height lemmas await bounded delta review."
+    "status": "Baseline field/baseflow PASS at reviewed hashes; later height lemmas and additive whole-A extraction await independent delta review."
   },
   "residual": [
-    "Actual safe K/A geometric construction is active separately.",
-    "Excluded-ball no-entry is not implied by height containment.",
-    "Exact whole-belt cross-critical transport/attachment compatibility remains open.",
+    "Concrete safe K/A and whole incoming moved-belt inclusion are compiled in eed04f22cb474376e8e5546f90542dde4d3a2698; true singleton or distinct-value/gap/window and whole-window end regularity remain explicit.",
+    "Whole-A zero radius rate does not itself prove excluded-ball no-entry.",
+    "Protected trajectory, exact whole-belt cross-critical transport and original attachment compatibility remain open.",
     "Working-level group/Whitney/framing/DET/cancellation/product/original theorem remain open."
   ],
-  "unchanged_reference_recompiled": false
+  "unchanged_reference_recompiled": false,
+  "whole_A_outputs": [
+    "ActualRadialExteriorField.parallel",
+    "ActualRadialExteriorField.radius_rate_shell"
+  ],
+  "preserved_outputs": [
+    "exact radial equality on A intersection K",
+    "radius rate zero on A intersection K",
+    "all original assumptions",
+    "same original field complete-flow and height bounds"
+  ],
+  "necessary_direct_dependent_rebuilds": [
+    "ActualRadialExteriorFlow",
+    "../../parallel_codex/actual_critical_safe_slab_20261020 (all five unchanged math sources and Audit)"
+  ],
+  "safe_geometry_checkpoint": "eed04f22cb474376e8e5546f90542dde4d3a2698"
 }
