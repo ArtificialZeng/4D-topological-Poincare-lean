@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:07:54.576839+00:00
+Updated: 2026-10-20T12:09:34.436741+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,14 +38,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-118-RETAINED-COLLAR-COMPONENTS | deepseek | CLAIMED | Development pull claim development-pull-6fa83aa47cc7483b86580f95296e4ede |
 | CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION | codex | IN_PROGRESS | Collared frontier and exact compact-piece interior formula; no pi0 injectivity or product conclusion. |
 | CX-RETAINED-INSTANT-PUSH-DENSITY | codex | IN_PROGRESS | Root actual filled regular tail identity. |
 | CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY | codex | IN_PROGRESS | Combine actual retained regular closed density and collar. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-118-RETAINED-COLLAR-COMPONENTS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -592,7 +591,30 @@ External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: HANDED_O
 External reservation CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION: INTERNAL_AUTHOR_SAME_R_ASSEMBLY — 
 External reservation CX-RETAINED-INSTANT-PUSH-DENSITY: INTERNAL_AUTHOR_ACTUAL_DENSITY — 
 External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: ROOT_EXACT_ORIGINAL_COMPACT_PIECE — 
-External reservation development-pull-6fa83aa47cc7483b86580f95296e4ede: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-6fa83aa47cc7483b86580f95296e4ede: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
+research/git_deepseek/DS-118-retained-collar-components/build/Audit-001.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-001.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-002.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-003.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-004.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-005.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-006.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-007.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-008.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-009.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-010.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-011.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-012.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-013.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-002.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-003.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-004.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-005.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-006.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-007.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
+research/git_deepseek/DS
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
