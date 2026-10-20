@@ -1586445,6 +1586445,12 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 57
+    },
+    {
+      "at": "2026-10-20T16:27:22.278246+00:00",
+      "kind": "whole_spliced_tube_inverse_started",
+      "task_id": "CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH",
+      "source_producer": "6d4c8393c2750322ed433fa0399a581d11532c22"
     }
   ],
   "milestones": [
@@ -1587369,7 +1587375,7 @@
       "deepseek": 57
     }
   },
-  "updated_at": "2026-10-20T16:25:35.764372+00:00",
+  "updated_at": "2026-10-20T16:27:22.278279+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1613838,6 +1613844,43 @@
       "dependency_pins": [],
       "claimed_at": "2026-10-20T16:25:33.514537+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH": {
+      "id": "CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/whole_spliced_tube_partial_diffeomorph/"
+      ],
+      "dependencies": [
+        "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION",
+        "CX-SAME-TUBE-ENDPOINT-SPLICE",
+        "CX-SAME-TUBE-FIBER-MONOTONICITY"
+      ],
+      "sources": [],
+      "state": "IN_PROGRESS",
+      "status": "INTERNAL_CODEX_ACTUAL_WHOLE_INVERSE_CONSTRUCTION",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-whole-spliced-tube-partial-diffeomorph",
+      "theorem_statement": "# CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH\n\nExclusive codex/research/git_codex/whole_spliced_tube_partial_diffeomorph/. Root Git/Engine. Genuine next consumer converts actual GLOBAL spliced normal-coordinate map into ONE ambient PartialDiffeomorph around the WHOLE compact cylinder, not unrelated independent point charts.\n\nData G:ArcParameters->ArcParameters, ContDiff R infinityG, normal(Gz).2=z.2 forALLz, axisG(t,0)=(t,0) forALLreal t; arbitrary OPEN O containing actual fullIcc01 axis. Prove internally ∃positive r and C:PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters infinity with C.source subsetO, EVERYclosed(t,v) withtinIcc01,normv<=r inC.source, and forallz,Cz=Gz (totalforwardmap equal, inverse/source constructed). No desiredC/globalinverse/globalinjectivity/uniformpositivity certpremise. Root real endpointsplice6d4 supplies G, existing whole-neat control supplies actual safeO; this becomes actual ambient whole chart forrelativehandle thickening.\n\nMathematical route: actual axis germ gives timepartial=1. Need a slightly expanded open time interval(-eps,1+eps) and thin normalball where Gsource safeO and partialtime>0. Use compact-axis cthickening forO; derivativepositivity on larger fixedtimeaxis[-1,2] exists fromglobalaxis+globalC1. Strict monotonicity on resulting openinterval yields true G injectivity on openproductU. Local invertibility ofblockmap(fstGz,z.2) at EVERYx inU follows exact proved exists_local_height_normal_coordinates (HeightNormalBlockInverse from2b9d41...): its first derivative !=0 suppliesactualCLE, trueIFT; localC mapsagreeG bynormal. Combine localinverses+globalInjOnU intoONE PartialDiffeomorph withsourceU,targetGimageU. Use existing Mathlib/reference constructors for injective local diffeos/open maps if present (bounded directlyrelevantAPIsearch, notwholeprojectcensus). If nohelper, actual PartialEquiv.ofInjOn + localinverse smoothness/openimage proof. Preserve genuinejointinverse, no assumedinverse-continuity/smoothness.\n\nStep1 can prove localpartialdiff at eachactualpositivepoint as separateclosedlemma; but finalrequestedwholechart mustremainexplicitlyOPEN ifnotfinished. Do not downgrade targettoonlypointcharts and callcomplete. Existing genericuniformmonotonicity80cbac43 is forIcc01 only; can useitsproofmethod onexpandedcompactaxis, or a genuine affineconjugation, notchangeit. Norm iscurrentFin3 supnorm; no counterfeitInnerProductSpace. ConvertArcModelnormedviafrozenexplicitnormedcoordinatehelper correctly. MinimalMathlib OpenPartialHomeomorph/PartialDiffeomorph and LocalInverse APIs. Official435 primary+ALLownedstd3/safety, READY onlytrueoutcome. Do not claim original theorem, full topologicalhandleexchange orWhitney/DET.\n",
+      "consumer": "Whole ambient chart for actual original retained neat handle tube",
+      "updated_at": "2026-10-20T16:27:22.263798+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION",
+          "candidate_sha": "2b9d41bbef53f5ebb8c9dab7568680384abd4272"
+        },
+        {
+          "task_id": "CX-SAME-TUBE-ENDPOINT-SPLICE",
+          "candidate_sha": "6d4c8393c2750322ed433fa0399a581d11532c22"
+        },
+        {
+          "task_id": "CX-SAME-TUBE-FIBER-MONOTONICITY",
+          "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2"
+        }
+      ]
     }
   },
   "recovery": {
