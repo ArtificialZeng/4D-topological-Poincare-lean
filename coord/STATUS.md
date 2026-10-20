@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T21:58:21.875016+00:00
+Updated: 2026-10-20T21:59:51.214126+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
 | claude | BUSY | 2026-10-20T19:38:16.125984+00:00 | 本轮直接读取原生UI：正在回复、运行中命令、Stop按钮、空输入、Opus5.5最高，周用量55%，无许可等待；已继续band/A。 |
-| deepseek | AVAILABLE | 2026-10-20T21:45:53.960295+00:00 | Last DS150 writer and compiler explicitly terminal after concrete invalid type-hint diagnosis. Eligible for a fresh nonduplicate exact consumer once producer is compiled; no auth/quota fault. |
+| deepseek | AVAILABLE | 2026-10-20T21:59:50.267426+00:00 | Previous exact writer terminal. Fresh nonoverlapping DS151 after actual repaired CP1 compile; queue eligibility is separate from occupancy. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -40,6 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
+| DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE | deepseek | READY | Canonical collapse/core on SAME D; actual full compact/proper output; originalR-only same j/k and D supplier. No CP1 reselection or old invalid helpers. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -783,6 +784,7 @@ External reservation CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY: AUTHOR_COMPIL
 External reservation DS-150-ORIGINAL-FINITE-PROPER-COLLAPSE: EXACT_COORDINATOR_API_HINT_AND_HELPER_FIELD_DEFECT_ROOT_ISOLATED_REPAIR — 
 External reservation development-pull-7f6083f2e2564a35a67ba2259d4bc76b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-150-original-finite-proper-collapse/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-STAGE-FAMILY-BINDING-REPAIR: AUTHOR_COMPILED_SAME_D_SAME_G_ALL29_CP1_BOUNDED_PASS — 
+External reservation DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE: EXACT_COMPILED_CP1_PIN_IMPORT_PREFLIGHT_PASSED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
