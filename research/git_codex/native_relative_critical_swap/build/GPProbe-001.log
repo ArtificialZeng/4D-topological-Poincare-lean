@@ -1,0 +1,189 @@
+@GradientLikeStrip.twisted.{u_1,
+    u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace.{u_1} H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace.{u_2} M] →
+          [inst_2 : ChartedSpace.{u_1, u_2} H M] →
+            {I : ModelWithCorners.{0, 0, u_1} ℝ (Fin n → ℝ) H} →
+              [inst_3 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] →
+                {f : M → ℝ} →
+                  {a b : ℝ} →
+                    {crit : Finset.{u_2} M} →
+                      {D : GradientLikeStrip.{u_1, u_2} I f a b crit} →
+                        {p : M} →
+                          {hp : Membership.mem.{u_2, u_2} crit p} →
+                            {η ρ : ℝ} →
+                              {z :
+                                  EuclideanSpace.{0, 0} ℝ
+                                    (Fin (MorseNormalChart.k.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)))} →
+                                [T2Space.{u_2} M] →
+                                  ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0})
+                                      f →
+                                    LT.lt.{0} 0 η →
+                                      LT.lt.{0} 0 ρ →
+                                        LT.lt.{0}
+                                            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+                                              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2))
+                                                η))
+                                            (HPow.hPow.{0, 0, 0}
+                                              (MorseNormalChart.R.{u_1, u_2}
+                                                (GradientLikeStrip.chart.{u_1, u_2} D p hp))
+                                              2) →
+                                          LE.le.{0} η (HPow.hPow.{0, 0, 0} (GradientLikeStrip.rm.{u_1, u_2} D p hp) 2) →
+                                            LT.lt.{0}
+                                                (HMul.hMul.{0, 0, 0} 4
+                                                  (HPow.hPow.{0, 0, 0}
+                                                    (MorseNormalChart.r₀.{u_1, u_2}
+                                                      (GradientLikeStrip.chart.{u_1, u_2} D p hp))
+                                                    2))
+                                                η →
+                                              GradientLikeStrip.{u_1, u_2} I f a b crit
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/GPProbe.lean:5:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.GradientLikeStrip.twistedV_eq_of_notMem`
+@GradientLikeStrip.disjoint_spheres_twisted.{u_1,
+    u_2} : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace.{u_1} H] {M : Type u_2} [inst_1 : TopologicalSpace.{u_2} M]
+  [inst_2 : ChartedSpace.{u_1, u_2} H M] {I : ModelWithCorners.{0, 0, u_1} ℝ (Fin n → ℝ) H}
+  [inst_3 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] {f : M → ℝ} {a b : ℝ} {crit : Finset.{u_2} M}
+  [inst_4 : T2Space.{u_2} M] [inst_5 : ModelWithCorners.Boundaryless.{0, 0, u_1} I]
+  {D : GradientLikeStrip.{u_1, u_2} I f a b crit} {p : M} {hp : Membership.mem.{u_2, u_2} crit p} {η ρ : ℝ}
+  {z : EuclideanSpace.{0, 0} ℝ (Fin (MorseNormalChart.k.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)))}
+  (hf : ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f) (hη : LT.lt.{0} 0 η)
+  (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (GradientLikeStrip.rm.{u_1, u_2} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0} (MorseNormalChart.r₀.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2))
+      η)
+  {q : M} (hq : Membership.mem.{u_2, u_2} crit q) {ε c : ℝ},
+  LT.lt.{0} 0 ε →
+    LE.le.{0} ε (HDiv.hDiv.{0, 0, 0} η 2) →
+      LE.le.{0} (HPow.hPow.{0, 0, 0} (MorseNormalChart.r₀.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2)
+          (HMul.hMul.{0, 0, 0} 8 ε) →
+        LE.le.{0} (norm.{0} z) ρ →
+          LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε))
+              (HPow.hPow.{0, 0, 0} (GradientLikeStrip.rm.{u_1, u_2} D p hp) 2) →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+                (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D q hq)) 2) →
+              LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (f p) η) c →
+                LT.lt.{0} c (HSub.hSub.{0, 0, 0} (f q) ε) →
+                  (∀ (y : M),
+                      Membership.mem.{0, 0} (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} (f p) η) (HSub.hSub.{0, 0, 0} (f q) ε))
+                          (f y) →
+                        ∀ (p' : M) (hp' : Membership.mem.{u_2, u_2} crit p'),
+                          y ∉ GradientLikeStrip.smallBall.{u_1, u_2} D p' hp') →
+                    z ∉
+                        Set.image.{0, 0} (GradientLikeStrip.sardMap.{u_1, u_2} D p hq ε c η hp)
+                          (GradientLikeStrip.sardDom.{u_1, u_2} D p hq ε c η hp) →
+                      Disjoint.{u_2}
+                        (GradientLikeStrip.rightSphere.{u_1, u_2}
+                          (GradientLikeStrip.twisted.{u_1, u_2} hf hη hρ hsupp hηrm hr₀η) p hp ε c)
+                        (GradientLikeStrip.leftSphere.{u_1, u_2}
+                          (GradientLikeStrip.twisted.{u_1, u_2} hf hη hρ hsupp hηrm hr₀η) q hq ε c)
+@GradientLikeStrip.leftSphere_twisted.{u_1,
+    u_2} : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace.{u_1} H] {M : Type u_2} [inst_1 : TopologicalSpace.{u_2} M]
+  [inst_2 : ChartedSpace.{u_1, u_2} H M] {I : ModelWithCorners.{0, 0, u_1} ℝ (Fin n → ℝ) H}
+  [inst_3 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] {f : M → ℝ} {a b : ℝ} {crit : Finset.{u_2} M}
+  {D : GradientLikeStrip.{u_1, u_2} I f a b crit} {p : M} {hp : Membership.mem.{u_2, u_2} crit p} {η ρ : ℝ}
+  {z : EuclideanSpace.{0, 0} ℝ (Fin (MorseNormalChart.k.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)))}
+  [inst_4 : T2Space.{u_2} M] [inst_5 : ModelWithCorners.Boundaryless.{0, 0, u_1} I]
+  (hf : ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f) (hη : LT.lt.{0} 0 η)
+  (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (GradientLikeStrip.rm.{u_1, u_2} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0} (MorseNormalChart.r₀.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2))
+      η)
+  {q : M} (hq : Membership.mem.{u_2, u_2} crit q) {ε c : ℝ},
+  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+      (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D q hq)) 2) →
+    LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (f p) η) c →
+      LE.le.{0} c (HSub.hSub.{0, 0, 0} (f q) ε) →
+        Eq.{u_2 + 1}
+          (GradientLikeStrip.leftSphere.{u_1, u_2} (GradientLikeStrip.twisted.{u_1, u_2} hf hη hρ hsupp hηrm hr₀η) q hq
+            ε c)
+          (GradientLikeStrip.leftSphere.{u_1, u_2} D q hq ε c)
+@GradientLikeStrip.shrink₂.{u_1,
+    u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace.{u_1} H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace.{u_2} M] →
+          [inst_2 : ChartedSpace.{u_1, u_2} H M] →
+            {I : ModelWithCorners.{0, 0, u_1} ℝ (Fin n → ℝ) H} →
+              [inst_3 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] →
+                {f : M → ℝ} →
+                  {a b : ℝ} →
+                    {crit : Finset.{u_2} M} →
+                      [T2Space.{u_2} M] →
+                        {D : GradientLikeStrip.{u_1, u_2} I f a b crit} →
+                          ContMDiff.{0, 0, u_1, u_2, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+                            {p q : M} →
+                              (hp : Membership.mem.{u_2, u_2} crit p) →
+                                (hq : Membership.mem.{u_2, u_2} crit q) →
+                                  Ne.{u_2 + 1} q p →
+                                    {r₁ r₂ : ℝ} →
+                                      LT.lt.{0} 0 r₁ →
+                                        LE.le.{0} r₁
+                                            (MorseNormalChart.r₀.{u_1, u_2}
+                                              (GradientLikeStrip.chart.{u_1, u_2} D p hp)) →
+                                          LT.lt.{0} 0 r₂ →
+                                            LE.le.{0} r₂
+                                                (MorseNormalChart.r₀.{u_1, u_2}
+                                                  (GradientLikeStrip.chart.{u_1, u_2} D q hq)) →
+                                              GradientLikeStrip.{u_1, u_2} I f a b crit
+@GradientLikeStrip.twistedV_eq_of_level_ge.{u_1,
+    u_2} : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace.{u_1} H] {M : Type u_2} [inst_1 : TopologicalSpace.{u_2} M]
+  [inst_2 : ChartedSpace.{u_1, u_2} H M] {I : ModelWithCorners.{0, 0, u_1} ℝ (Fin n → ℝ) H}
+  [inst_3 : IsManifold.{0, 0, u_1, u_2} I (↑Top.top.{0}) M] {f : M → ℝ} {a b : ℝ} {crit : Finset.{u_2} M}
+  {D : GradientLikeStrip.{u_1, u_2} I f a b crit} {p : M} {hp : Membership.mem.{u_2, u_2} crit p} {η ρ : ℝ}
+  {z : EuclideanSpace.{0, 0} ℝ (Fin (MorseNormalChart.k.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)))},
+  LT.lt.{0} 0 η →
+    LT.lt.{0} 0 ρ →
+      LT.lt.{0}
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+            (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+          (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{u_1, u_2} (GradientLikeStrip.chart.{u_1, u_2} D p hp)) 2) →
+        ∀ {x : M},
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (f p) η) (f x) →
+            Eq.{1} (GradientLikeStrip.twistedV.{u_1, u_2} p hp η ρ z x) (GradientLikeStrip.V.{u_1, u_2} D x)
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_sard_z : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hq : Membership.mem.{0, 0} crit q} {ε c η : ℝ}
+  {hp : Membership.mem.{0, 0} crit p},
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    LT.lt.{0} 0 ε →
+      LT.lt.{0} 0 η →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+            (HPow.hPow.{0, 0, 0} (MorseNormalChart.R.{0, 0} (GradientLikeStrip.chart.{0, 0} D q hq)) 2) →
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c →
+            LE.le.{0} c (HSub.hSub.{0, 0, 0} (g q) ε) →
+              (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                  Membership.mem.{0, 0} (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) (HSub.hSub.{0, 0, 0} (g q) ε))
+                      (g y) →
+                    ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)) (hp' : Membership.mem.{0, 0} crit p'),
+                      y ∉ GradientLikeStrip.smallBall.{0, 0} D p' hp') →
+                LT.lt.{0} (MorseNormalChart.k.{0, 0} (GradientLikeStrip.chart.{0, 0} D q hq))
+                    (MorseNormalChart.k.{0, 0} (GradientLikeStrip.chart.{0, 0} D p hp)) →
+                  ∀ {ρ : ℝ},
+                    LT.lt.{0} 0 ρ →
+                      ∃ z,
+                        LT.lt.{0} (norm.{0} z) ρ ∧
+                          z ∉ Set.image.{0, 0} (F.sardMap p hq ε c η hp) (F.sardDom p hq ε c η hp)
