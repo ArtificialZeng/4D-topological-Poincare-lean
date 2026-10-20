@@ -560,3 +560,14 @@ Root `5359cc33` now derives original-puncture compatible smoothing for the origi
 ## Original-data Morse realization update
 
 - Original Type0 homotopy-sphere inputs now internally produce the SAME actual puncture/W and complete literal countable Morse realization: `exists_original_countable_morse_decomposition` (proof4fbe6baf, peer2f48cb52; scoped L3,54owned). No S/D/A/desired tower input remains at this Type0 endpoint. This does not prove cancellation, Whitney/DET or proper product; Typeu is not claimed.
+
+
+## 2026-10-21 actual retained boundary-compatible tube milestones
+
+Accepted scoped L2 f01b1c62e191e48640b10fdc629c8221a89afcb3: actual full retained complement (including positive deleted islands) -> SAME original strict middle-level j/k andbothphysicalends -> finite disjoint whole charted neat tubes, actualwholefrontierfeet.17newmathmodules/213-owned freshGate; independent semantic reviewe346b36af0713edf8b8d83fcfb28f4456d70b4e2.
+
+Accepted scoped L2 203325d46b7815bc823004cb024f1bd1b4d1dd78: genuine SAME-G height germs -> original derivative-based TWO-sided halfspaces via actual ambientW component saturation -> wholeclosedfoot source/D-safe chart -> SAME-R finite boundary-compatible family in exactly saved PartialDiffeomorphs.9newmathmodules/104-owned freshGate, independent reviewf67836baaf1336fe5e7706c2b02170ca8557e456. Old17/new9math and reference libraries were not rebuilt. Humanexpert semantic confirmation remains false; no original theorem completion inferred.
+
+Current real consumers: DeepSeek DS134f0c5d6734daf191609e1ca63397f9c8331c08eb1 proves actual OUTGOING parent arc coverage and selected originalp/q connectivity in enlargedTail; DS13538174db0f75bd09ac4427072b9e08320ff600277 proves actual newtail interior/lateralfrontier. DS136 now constructs a strictly smaller radius internally and derives literal endpoint union-corner equations. Codex CX-ACTUAL-COMPACT-END-COLLAR builds wholecompact5Dnativecollars from actual R and sourcecreditedCappedHalfHandles maps, then needs actualjoint smoothness and5Dendpoint calibration. Current D-safe extendedfootcollars are not yet protected-region-safe/disjoint outside the closed tube; do not assume that in relativehandletracing.
+
+Still OPEN: actual relative(5,4)handle tracing/exchange, globalpi0 injection/next-stagecontrols, geometric2/3cancellation, arbitraryCasson/design/Edwards, framedWhitney/DET, globalproperproduct and finalPoincare compilation/submission. Original endpoint selection premises of the finite-R producers remain explicit. Claude independently continues source-chart/source-isotopy/psi assembly; Codex target-window checkpoints7f7d3bbdee3158d04395f69eb2ee0f3a22716692 and59ba6a8608d848355bcf971a3c9d1f10a6ad5ce4 prove actualJ/markings/lateralfrontier, not the parentproduct. Sixrawcarriers are not established diskfaces; no3ball certificate may be assumed.
