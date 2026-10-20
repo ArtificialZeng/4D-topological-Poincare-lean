@@ -1583454,6 +1583454,18 @@
       "claude": "receipt59 source proof and actual E2 runtime",
       "codex": "whole-annulus field delta and no-entry consumer",
       "original_complete": false
+    },
+    {
+      "at": "2026-10-20T06:02:51.507333+00:00",
+      "kind": "root_activated_source_bound_successor",
+      "task": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+      "pins": [
+        {
+          "task_id": "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+          "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
+        }
+      ],
+      "no_duplicate_writer": true
     }
   ],
   "milestones": [
@@ -1584378,7 +1584390,7 @@
       "deepseek": 13
     }
   },
-  "updated_at": "2026-10-20T06:01:28.036522+00:00",
+  "updated_at": "2026-10-20T06:02:51.507336+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1592941,7 +1592953,8 @@
       },
       "execution_mode": "explicit bounded one-task cycle over existing queue",
       "child_tasks": [
-        "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS"
+        "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+        "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS"
       ]
     },
     "development-pull-e3cf8455ee2d4fd28980a91b9f1c8f1b": {
@@ -1599012,8 +1599025,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "WAITING_ACTUAL_DS098_HANDOFF",
+      "state": "READY",
+      "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/"
       ],
@@ -1599028,8 +1599041,22 @@
       "obligation_key": "ds099-same-actual-two-sphere-ambient-regular-pieces",
       "theorem_statement": "sphere_curve_comp_regular: actual smooth immersion e of canonical S2 and globally smooth source Γ with nonzero ambient derivative imply smooth e∘Γ and nonzero mfderiv at1. Consumer retains DS098 SAME actual aΓΔ and appends ambient regularity using normalSlice derivative injectivity and original Cf.",
       "consumer": "Actual regular immersed Whitney boundary pieces before corner rounding, not locally flat disk or Whitney move.",
-      "next_step": "Wait only until actual DS098 source-bound host handoff releases existing slot; then validate exact dependency and activate. No duplicate worker.",
-      "auto_unblock": false
+      "next_step": "Actual same-source ambient regularity proof, no ordinary repeat review wait.",
+      "updated_at": "2026-10-20T06:02:51.507080+00:00",
+      "history": [
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Actual DS098 main+all-owned audit source-bound host candidate exists; previous worker is terminal and claim released.",
+          "at": "2026-10-20T06:02:51.507326+00:00"
+        }
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+          "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
+        }
+      ]
     }
   },
   "recovery": {

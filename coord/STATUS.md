@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:01:28.908570+00:00
+Updated: 2026-10-20T06:02:52.307694+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -22,6 +22,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
 | CX-ACTUAL-CRITICAL-BARRIER-FLOW | codex | IN_PROGRESS | Actual internal Codex author receives exact global annulus invariance obligation. No duplicate source writer; source/compile activity to be tracked next check. |
+| DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS | deepseek | READY | Actual same-source ambient regularity proof, no ordinary repeat review wait. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -484,7 +485,7 @@ External reservation CL-ACTUAL-BOUNDARY-PSI-PANTS-SURJ: AUTHOR_COMPILED —
 External reservation DS-098-ACTUAL-REGULAR-WHITNEY-ARCS: READY — 
 External reservation development-pull-3a35b4d926ce4665a0cdf5056850274f: HANDED_OFF — Author compiled e8b72364728975fb283682380ed02adf53416e19
 External reservation CX-ACTUAL-CRITICAL-BARRIER-FLOW: BOUNDED_SUBAGENT_DISPATCHED — 
-External reservation DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS: WAITING_ACTUAL_DS098_HANDOFF — 
+External reservation DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS: READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
