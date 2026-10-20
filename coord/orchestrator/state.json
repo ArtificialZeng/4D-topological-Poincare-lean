@@ -1584349,6 +1584349,19 @@
       "kind": "correct_observed_ds108_runtime_pid",
       "runner_pid": 58553,
       "provider_pid": 58554
+    },
+    {
+      "at": "2026-10-20T09:13:29.192315+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-f1f6c328264b4df29773a28a78562214",
+      "reason": "Author compiled f968ced90417f9bc0990ce68239ab4dee3bf6e16"
+    },
+    {
+      "at": "2026-10-20T09:13:29.192322+00:00",
+      "kind": "author_compiled",
+      "task": "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY",
+      "candidate_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+      "record_sha256": "d317c39081315f8b71311fc1883e6073085e6eb8087da47c54cd009e87cf629e"
     }
   ],
   "milestones": [
@@ -1585273,7 +1585286,7 @@
       "deepseek": 25
     }
   },
-  "updated_at": "2026-10-20T09:07:14.160927+00:00",
+  "updated_at": "2026-10-20T09:13:29.192349+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1603257,7 +1603270,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/"
       ],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_ORIGINAL_EDGE_VECTOR_TANGENCY",
       "dependencies": [
         "DS-107-CORNER-SPHERE-TANGENCY",
@@ -1603271,8 +1603284,8 @@
       "obligation_key": "ds108-same-H-frame-two-original-edge-sphere-tangency",
       "theorem_statement": "For actual z2=0, actualNormalVector1 is actual FIRST sphere derivative of some original tangent vector at an actual equality-identified parameter; forz1=0 vector0 same SECOND. Actual original two-tube producer invokes54 ONCE retains SAME CepsHhH/F/literalvectors and appends both universal statements.",
       "consumer": "Real relative-edge data for actual corner Whitney geometry. Canonical boundary-framing extension/global disk remain open.",
-      "next_step": "Development pull claim development-pull-f1f6c328264b4df29773a28a78562214",
-      "updated_at": "2026-10-20T09:05:22.477756+00:00",
+      "next_step": "Downstream combines the SAME C/eps/H/hH/F witnesses with the two universal original-sphere edge tangency statements.",
+      "updated_at": "2026-10-20T09:13:29.192319+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-107-CORNER-SPHERE-TANGENCY",
@@ -1603289,11 +1603302,130 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-f1f6c328264b4df29773a28a78562214",
           "at": "2026-10-20T09:05:22.477758+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+          "at": "2026-10-20T09:13:29.192308+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T09:13:29.192320+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY": {
+          "f968ced90417f9bc0990ce68239ab4dee3bf6e16": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY",
+            "candidate_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+            "base_sha": "009726bd61f3fae0892c92f33f7296963e7957c4",
+            "sources": {
+              "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/EdgeNormalTangency.lean": "449366fe704a0e71b7aee6773c2158cd796cb7191e99fe9080da00652685ccdc",
+              "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/TwoTubeEdgeTangentFrame.lean": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+              "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/Audit.lean": "1b4c74927e923b9fbf4870cc21430224f976cb85dd8e02dbd99b8c33b85295f7"
+            },
+            "build": {
+              "module": "TwoTubeEdgeTangentFrame",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/TwoTubeEdgeTangentFrame.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/objects/TwoTubeEdgeTangentFrame.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency",
+              "started_at": "2026-10-20T09:11:23.044844+00:00",
+              "finished_at": "2026-10-20T09:11:28.986439+00:00",
+              "exit_code": 0,
+              "source_sha256": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+              "source_sha256_after": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+              "source_stable": true,
+              "seconds": 5.9413251670000005,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/TwoTubeEdgeTangentFrame-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "2923b2b254c79c0c9e34a3d71d7354b6c3e3df6c3594ce011961782e209a0287",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/objects/TwoTubeEdgeTangentFrame.olean",
+              "olean_sha256": "281ffa66dfafa544d8242d99355ff7de4e35e7aa09f80f6d9852cf0f930b5cae"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-107-CORNER-SPHERE-TANGENCY",
+                "candidate_sha": "009726bd61f3fae0892c92f33f7296963e7957c4"
+              },
+              {
+                "task_id": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME",
+                "candidate_sha": "099bbc555aac7ccc148081bc5997326eaa5080ec"
+              }
+            ],
+            "record_sha256": "d317c39081315f8b71311fc1883e6073085e6eb8087da47c54cd009e87cf629e",
+            "recorded_at": "2026-10-20T09:13:29.192281+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY": "f968ced90417f9bc0990ce68239ab4dee3bf6e16"
+      },
+      "candidate_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+      "base_sha": "009726bd61f3fae0892c92f33f7296963e7957c4",
+      "host_commit": {
+        "candidate_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+        "base_sha": "009726bd61f3fae0892c92f33f7296963e7957c4",
+        "sources": {
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/EdgeNormalTangency.lean": "449366fe704a0e71b7aee6773c2158cd796cb7191e99fe9080da00652685ccdc",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/TwoTubeEdgeTangentFrame.lean": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/Audit.lean": "1b4c74927e923b9fbf4870cc21430224f976cb85dd8e02dbd99b8c33b85295f7"
+        },
+        "build": {
+          "module": "TwoTubeEdgeTangentFrame",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/TwoTubeEdgeTangentFrame.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/objects/TwoTubeEdgeTangentFrame.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency",
+          "started_at": "2026-10-20T09:11:23.044844+00:00",
+          "finished_at": "2026-10-20T09:11:28.986439+00:00",
+          "exit_code": 0,
+          "source_sha256": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+          "source_sha256_after": "a6d88ff78524b187f9013e69d8317300e1fb9febc4f66a4ed92dbb50a60e6e1a",
+          "source_stable": true,
+          "seconds": 5.9413251670000005,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/TwoTubeEdgeTangentFrame-001.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment.json",
+          "environment_sha256": "2923b2b254c79c0c9e34a3d71d7354b6c3e3df6c3594ce011961782e209a0287",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-108-prescribed-edge-normal-tangency/objects/TwoTubeEdgeTangentFrame.olean",
+          "olean_sha256": "281ffa66dfafa544d8242d99355ff7de4e35e7aa09f80f6d9852cf0f930b5cae"
+        },
+        "next_step": "Downstream combines the SAME C/eps/H/hH/F witnesses with the two universal original-sphere edge tangency statements.",
+        "manifest_sha256": "8ff294712ea760b35a7fd22156e0b29789a18feb14051b4bdb3ff1187913ecc2",
+        "committed_files": [
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/Audit.lean",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/EdgeNormalTangency.lean",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/REPORT.md",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/TwoTubeEdgeTangentFrame.lean",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build.py",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/Audit-001.json",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/Audit-001.log",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/EdgeNormalTangency-004.json",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/EdgeNormalTangency-004.log",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/TwoTubeEdgeTangentFrame-001.json",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/build/TwoTubeEdgeTangentFrame-001.log",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/environment.json",
+          "research/git_deepseek/DS-108-prescribed-edge-normal-tangency/verification.json"
+        ]
+      }
     },
     "development-pull-f1f6c328264b4df29773a28a78562214": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY"
@@ -1603318,7 +1603450,8 @@
         }
       ],
       "claimed_at": "2026-10-20T09:05:22.477737+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+      "released_at": "2026-10-20T09:13:29.192302+00:00"
     }
   },
   "recovery": {
@@ -1603706,6 +1603839,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "3588e4285b3f9668e3a18db4c879756dbb15f7bd60e23c7268bf926586f752cf",
       "updated_at": "2026-10-20T09:02:12.545775+00:00"
+    },
+    "ds108-same-H-frame-two-original-edge-sphere-tangency": {
+      "task_id": "DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY",
+      "candidate_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "d317c39081315f8b71311fc1883e6073085e6eb8087da47c54cd009e87cf629e",
+      "updated_at": "2026-10-20T09:13:29.192297+00:00"
     }
   },
   "dispatch_context_policy": {
