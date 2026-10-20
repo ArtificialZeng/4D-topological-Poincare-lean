@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:04:27.736871+00:00
+Updated: 2026-10-20T08:07:48.921718+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
 | claude | BUSY | 2026-10-20T07:21:17.146058+00:00 | Existing native E2 author has advancing actual PolarData/window source reads and222.1k thinkingtokens, empty input, no project permission prompt. Hand/numerical340c7 remains separate from last Lean9060e28. |
-| deepseek | AVAILABLE | 2026-10-20T08:00:01.048505+00:00 | Two original DS103 contexts preserved and transferred to isolated Codex; released DeepSeek slot now exact DS104 independent mixed-derivative producer, no billing/authfault. |
+| deepseek | AVAILABLE | 2026-10-20T08:00:01.048505+00:00 | DS104 actual compile/std3 and guardedhost handoff complete. Source-preserving metadata fix only; next exact consumer under root specification. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -511,7 +511,7 @@ External reservation development-pull-5cc6ead6d174467b956b7819bb5a89b7: HANDED_O
 External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-PEER: NONAUTHOR_SOURCE_SEMANTIC_PASS — 
 External reservation CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS: ACTUAL_DEFINITION_CHECK_AND_SOURCE_AUTHOR — 
 External reservation CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION: ACTUAL_AUTHOR_ACK — 
-External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: READY_PRECISE_NORMED_DERIVATIVE_COMPONENT — 
+External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: AUTHOR_COMPILED — 
 External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
 External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: ACTUAL_AUTHOR_ACK_EXACT_PRODUCER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.

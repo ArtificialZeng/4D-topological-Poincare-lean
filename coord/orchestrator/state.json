@@ -1576663,7 +1576663,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "Two original DS103 contexts preserved and transferred to isolated Codex; released DeepSeek slot now exact DS104 independent mixed-derivative producer, no billing/authfault.",
+      "reason": "DS104 actual compile/std3 and guardedhost handoff complete. Source-preserving metadata fix only; next exact consumer under root specification.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1584021,6 +1584021,21 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-104-MIXED-COORDINATE-DERIVATIVE",
       "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound"
+    },
+    {
+      "at": "2026-10-20T08:07:48.105884+00:00",
+      "kind": "author_compiled",
+      "task": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+      "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+      "record_sha256": "d781c80997a8e5658cd39b7fea79e6b61127a0b740657a2ffe4ce8653e047018"
+    },
+    {
+      "at": "2026-10-20T08:07:48.105927+00:00",
+      "kind": "root_DS104_actual_handoff_after_metadata_only_falsepositive",
+      "task": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+      "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+      "root_math_edits": false,
+      "audit_log_preserved": true
     }
   ],
   "milestones": [
@@ -1584945,7 +1584960,7 @@
       "deepseek": 21
     }
   },
-  "updated_at": "2026-10-20T08:04:26.724196+00:00",
+  "updated_at": "2026-10-20T08:07:48.105930+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1601536,8 +1601551,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "READY_PRECISE_NORMED_DERIVATIVE_COMPONENT",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "allowed_paths": [
         "research/git_deepseek/DS-104-mixed-coordinate-derivative/"
       ],
@@ -1601552,8 +1601567,8 @@
       "obligation_key": "ds104-mixed-coordinate-actual-fderiv-injectivity",
       "theorem_statement": "Exact generic mixed_fderiv_injective: actual DifferentiableAt alpha/beta on real line with actual fderiv at1 nonzero gives injective fderiv of (s,t)↦(beta t,alpha s) at z; no extra derivative certificate. One math module, exact packet.",
       "consumer": "CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION actual chart-coordinate derivative and H chainrule. Not an actual manifold-velocity producer or full DS103 completion.",
-      "next_step": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound",
-      "updated_at": "2026-10-20T08:04:26.724182+00:00",
+      "next_step": "Actual mathematical compile and allowned1 Audit pass; metadata-only hostprimary receipt recovery, guardedhost commit complete.",
+      "updated_at": "2026-10-20T08:07:48.105919+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-102-PRESCRIBED-LOCAL-CORNER-PATCH",
@@ -1601572,9 +1601587,138 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound",
           "at": "2026-10-20T08:04:26.724185+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Actual mathematical compile and allowned1 Audit pass; metadata-only hostprimary receipt recovery, guardedhost commit complete.",
+          "at": "2026-10-20T08:07:48.105920+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-104-MIXED-COORDINATE-DERIVATIVE": {
+          "d4420df43580279a2a9910f42484578c8958cb29": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+            "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+            "base_sha": "a98630c680cedf4c74a9319d71eaecb57d4a2f1d",
+            "sources": {
+              "research/git_deepseek/DS-104-mixed-coordinate-derivative/MixedCoordinateDerivative.lean": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+              "research/git_deepseek/DS-104-mixed-coordinate-derivative/Audit.lean": "3ec580310e01c0b1179bb3ffc840c14bc61ccf4f03d929b1ee8b28cab4d1243a"
+            },
+            "build": {
+              "module": "MixedCoordinateDerivative",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/MixedCoordinateDerivative.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/objects/MixedCoordinateDerivative.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T08:02:41.689618+00:00",
+              "source_sha256": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+              "source_sha256_after": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+              "source_stable": true,
+              "seconds": 3.5356403750000003,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "88660748cfac3be594b38bf2b23587bd9c681ecf0b8357adfa06fafda4b8fe47",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/objects/MixedCoordinateDerivative.olean",
+              "olean_sha256": "7f6e295f870a7ede64efaf32181379c4aa4b8563f36b706e94d165d32561532b",
+              "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.json",
+              "receipt_sha256": "64ffdb1f6654bc091a522495cc74a03ada3735fe261870818d9a77f455ec12aa",
+              "verified": {
+                "exit_zero": true,
+                "source_stable": true,
+                "current_source_matches_receipt": true,
+                "log_hash_matches_file": true,
+                "environment_hash_matches_file": true,
+                "cwd_matches_scope": true,
+                "compiler_matches_environment": true,
+                "olean_hash_matches_file": true
+              }
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-102-PRESCRIBED-LOCAL-CORNER-PATCH",
+                "candidate_sha": "a98630c680cedf4c74a9319d71eaecb57d4a2f1d"
+              }
+            ],
+            "record_sha256": "d781c80997a8e5658cd39b7fea79e6b61127a0b740657a2ffe4ce8653e047018",
+            "recorded_at": "2026-10-20T08:07:48.105707+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-104-MIXED-COORDINATE-DERIVATIVE": "d4420df43580279a2a9910f42484578c8958cb29"
+      },
+      "host_commit": {
+        "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+        "base_sha": "a98630c680cedf4c74a9319d71eaecb57d4a2f1d",
+        "sources": {
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/MixedCoordinateDerivative.lean": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/Audit.lean": "3ec580310e01c0b1179bb3ffc840c14bc61ccf4f03d929b1ee8b28cab4d1243a"
+        },
+        "build": {
+          "module": "MixedCoordinateDerivative",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/MixedCoordinateDerivative.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/objects/MixedCoordinateDerivative.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T08:02:41.689618+00:00",
+          "source_sha256": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+          "source_sha256_after": "12875efcd5cb65fde3f1bf8059b5b713f9442fbbeb2d2c72f4b34efef4477438",
+          "source_stable": true,
+          "seconds": 3.5356403750000003,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment.json",
+          "environment_sha256": "88660748cfac3be594b38bf2b23587bd9c681ecf0b8357adfa06fafda4b8fe47",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/objects/MixedCoordinateDerivative.olean",
+          "olean_sha256": "7f6e295f870a7ede64efaf32181379c4aa4b8563f36b706e94d165d32561532b",
+          "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.json",
+          "receipt_sha256": "64ffdb1f6654bc091a522495cc74a03ada3735fe261870818d9a77f455ec12aa",
+          "verified": {
+            "exit_zero": true,
+            "source_stable": true,
+            "current_source_matches_receipt": true,
+            "log_hash_matches_file": true,
+            "environment_hash_matches_file": true,
+            "cwd_matches_scope": true,
+            "compiler_matches_environment": true,
+            "olean_hash_matches_file": true
+          }
+        },
+        "next_step": "Root guarded host commit of exactly the listed files, then consumer use by Codex DS103 in its separate scope.",
+        "manifest_sha256": "9c8f470e562f234e6d4aa695a3170c6e308a3996877edde39407949c5a53f968",
+        "committed_files": [
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/Audit.lean",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/MixedCoordinateDerivative.lean",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/READY_FOR_COMMIT.author.json",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/REPORT.md",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/build.py",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/build/Audit-001.json",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/build/Audit-001.log",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.json",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/build/MixedCoordinateDerivative-001.log",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/environment.json",
+          "research/git_deepseek/DS-104-mixed-coordinate-derivative/verification.json"
+        ]
+      },
+      "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+      "base_sha": "a98630c680cedf4c74a9319d71eaecb57d4a2f1d",
+      "owned_declarations": 1,
+      "root_metadata_recovery_only": true
     },
     "development-pull-5ac890d223b0455787860478c8a49f44": {
       "status": "HANDED_OFF",
@@ -1601985,6 +1602129,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "32552929f639576f1bf4544971bf1b40111b764e7cc54f7cf6cd538fbe6eebbf",
       "updated_at": "2026-10-20T07:51:37.409805+00:00"
+    },
+    "ds104-mixed-coordinate-actual-fderiv-injectivity": {
+      "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+      "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "d781c80997a8e5658cd39b7fea79e6b61127a0b740657a2ffe4ce8653e047018",
+      "updated_at": "2026-10-20T08:07:48.105880+00:00"
     }
   },
   "dispatch_context_policy": {
