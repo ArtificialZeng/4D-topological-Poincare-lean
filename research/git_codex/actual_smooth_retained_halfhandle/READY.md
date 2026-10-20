@@ -1,0 +1,1 @@
+Author compiled ALL44 std3/safety. Import ActualSmoothRetainedHalfhandle. Both original bottom/top producers return the SAME actual whole map with native infinity extension and exact retained preimage. Review pending; original theorem incomplete.

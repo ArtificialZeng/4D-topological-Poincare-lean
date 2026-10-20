@@ -1,0 +1,11 @@
+# One actual whole halfhandle: native smoothness and exact retained intersection
+
+Task CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE; root Codex author. This is a genuine composition of two independently developed actual geometry inputs, not a conditional statement assuming the desired final halfhandle.
+
+Only the original SAME R, regular stage m, actual original C/H and signed original axis derivatives are the original-data inputs. Both bottom and genuinely U-valued top producers internally construct one actual calibrated whole map and a native C-infinity ambient partial diffeomorphism into the SAME inherited W atlas. The chart source contains every closed-domain point at halfClock, including roof, side and both complete feet. Its pointwise restriction is exactly that same calibrated map, whose preimage of the actual original retainedSet R m is exactly the two attaching feet t=0 or t=1.
+
+The proof first constructs a true retained packet B, then applies the native extension to B.calibrated itself. Only the positive normal clock is further restricted. B.retained_iff_after_shrink preserves the exact intersection. The of_retained producer explicitly preserves old base and scalar, with HEq for the dependent collar type. It never identifies independently selected collars or substitutes another existential map. All previous closed-embedding/old-zero-face/native-time/source and original-label laws are accessible on the actual calibrated output.
+
+Official Lean4.35 primary002 passed warning-free. Audit001 checks all44 owned declarations (including generated ones) with only propext/Classical.choice/Quot.sound and rejects owned axioms, unsafe, partial and implementedBy. Full exact theorem types and #print axioms are printed. The failed primary001 elaboration receipt is preserved; its warnings were not accepted as a proof. No dependency rebuild was run. Independent semantic review is active, not yet accepted.
+
+This closes the individual whole smooth retained relative-halfhandle geometric producer. It does not construct a rounded boundary for the enlarged tail, perform the actual exchange, establish global pi0 control, prove 2/3 cancellation/DET, identify arbitrary Casson handles or supply W's global proper product. Original Poincare remains incomplete. Original-R finite family instantiation and actual finite adjunction are the next consumers.
