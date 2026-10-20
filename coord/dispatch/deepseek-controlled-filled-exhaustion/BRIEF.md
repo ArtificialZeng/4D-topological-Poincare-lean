@@ -2,6 +2,10 @@
 
 This is a bounded proof assignment, not an implementation or build. The exact requested Lean type is in `TASK_STATEMENT.lean.txt`. Produce a new compact exhaustion from the supplied original exhaustion and its proved five-clause control. Do not assume control of the new exhaustion, compactness of a desired hull, or a component certificate.
 
+## Exact provider source (no location search needed)
+
+`/Users/zeng/Lean4D-worktrees/codex/research/parallel_codex/proper_end_exhaustion/ControlledExhaustion.lean` is the source of `StepControl`. It is NOT a DS113-owned file. The root hull source directory is `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/filled_compact_hull/`. Use `compact_environment.json` from that root directory (including helper/DS113 objects) then append missing endpoint environment paths as specified in PROMPT.txt.
+
 ## Imports and verified APIs
 
 Use `import FilledHullCompact`, `import ControlledExhaustion`, and `import Mathlib.Topology.Compactness.SigmaCompact`. Namespaces are `Poincare4D.FilledCompactHull` and `Poincare4D.ProperEndExhaustion`.
