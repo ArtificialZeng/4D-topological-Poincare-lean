@@ -1,0 +1,70 @@
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.added_tubes_subset_D	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.isClosed_enlargedTail	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.joinedIn_enlargedTail_endpoints	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.original_parent_axis_subset_enlargedTail	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.enlargedTail._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.enlargedTail._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailConnectivity.enlargedTail	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualEnlargedTailConnectivity	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+@enlargedTail : {M : Type} →
+  [inst : TopologicalSpace M] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] →
+        [inst_3 : T2Space M] →
+          {f : M → ℝ} →
+            {a : ℝ} →
+              {n : ℕ} →
+                {D S : Set M} →
+                  {p q : Fin n → M} →
+                    {γ : Fin n → ℝ → M} →
+                      {V : Fin n → Set M} →
+                        {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)} →
+                          {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T} →
+                            {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S} →
+                              Poincare4D.OriginalFiniteNeatTubeFamily.FiniteNeatTubeFamily C → Set M
+@original_parent_axis_subset_enlargedTail : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (F : Poincare4D.OriginalFiniteNeatTubeFamily.FiniteNeatTubeFamily C) (i : Fin n),
+  ((B.push i).outgoing ⋯).center '' Set.Icc 0 1 ⊆ enlargedTail F
+@joinedIn_enlargedTail_endpoints : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (F : Poincare4D.OriginalFiniteNeatTubeFamily.FiniteNeatTubeFamily C) (i : Fin n),
+  JoinedIn (enlargedTail F) (p i) (q i)
+@added_tubes_subset_D : ∀ {M : Type} [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (F : Poincare4D.OriginalFiniteNeatTubeFamily.FiniteNeatTubeFamily C), ⋃ x, Set.range (F.tubes x).map ⊆ D
+@isClosed_enlargedTail : ∀ {M : Type} [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (F : Poincare4D.OriginalFiniteNeatTubeFamily.FiniteNeatTubeFamily C), IsClosed S → IsClosed (enlargedTail F)
+'Poincare4D.ActualEnlargedTailConnectivity.original_parent_axis_subset_enlargedTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualEnlargedTailConnectivity.joinedIn_enlargedTail_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualEnlargedTailConnectivity.added_tubes_subset_D' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualEnlargedTailConnectivity.isClosed_enlargedTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
