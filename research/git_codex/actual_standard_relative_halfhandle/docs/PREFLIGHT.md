@@ -1,0 +1,11 @@
+# CX-ACTUAL-STANDARD-RELATIVE-HALFHANDLE
+
+Existing `DifferentialGeometry.Topology.Handle.Defs` defines `StandardHandle k l = ClosedCell k × ClosedCell l`, with Euclidean closed cells. Our exact standard relative index1 (5,4) model keeps the permitted axial I and takes the genuine upper closed unit ball in EuclideanSpace ℝ (Fin4), defined by norm≤1 and coordinate0≥0. Its full physical face is norm≤1 with coordinate0=0, not a core or sphere. The target is an explicit ball/half-space model, not an assumed model certificate.
+
+The actual whole source is exactly `(I × closedBall (0 : Fin3 → ℝ) r) × I`. Its first I is the original axis, and its last I is the original inward normal clock. We pack clock as coordinate0 and the three normal coordinates divided by r as the other coordinates. This is the upper unit sup cube; inverse multiplies the original three coordinates by r. A global radial norm-change through `EuclideanSpace.equiv` sends that cube to the actual Euclidean half-ball; a positive scalar preserves physical plane0.
+
+Narrow API check: Mathlib `Analysis.Normed.Module.Ball.Homeomorph` supplies OPEN-ball homeomorphisms; `RadialEquiv` supplies punctured polar coordinates; `Analysis.Convex.GaugeRescale` supplies a more general convex-gauge homeomorphism, but no directly specialized coordinatewise closed norm-change pair with the required formulas was found. The small explicit generic `radialHomeomorph` proves the exact norm identity, both genuine inverses, continuity away from0 and continuity AT0 using that identity. No roof-height square-root compression is used.
+
+The source model homeomorphism is specialized to SAME actual DS141 F/G on bottom and top by precomposing the original calibrated map with its TRUE inverse. Actual closed embeddings, retained iff two whole feet, physical-end iff full equatorial disk and original base formulas are inherited/proved internally. No new G, radius, map, framing or desired pair certificate is assumed. Top inward0 is literal physical top, not literal W clock0.
+
+Only TOP standard relative-source normalization is claimed. Smoothness, framing, corner rounding, smooth exchange, cancellation, globalpi0, DET/product and original theorem are outside this checkpoint.

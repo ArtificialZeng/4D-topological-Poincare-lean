@@ -1,0 +1,3 @@
+# READY — actual standard TOP relative halfhandle
+
+CX-ACTUAL-STANDARD-RELATIVE-HALFHANDLE. Five math modules official Lean4.35.0 author compiled; ONE ALL100 std3/safety PASS. Explicit global radial norm-change with true inverse and0-continuity; original r normal prism↔Euclidean closed upperD4; whole physical/feet/intersections preserved; SAME actual G normalized by the true inverse, actual closed-embedding/retained/physical/base laws proved. No smooth/framing/rounding/exchange/cancellation/DET/product/original-theorem claim. Root owns Git and independent milestone review. Exact allowlist in host-files.txt.
