@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:21:34.600504+00:00
+Updated: 2026-10-20T14:22:15.545325+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,7 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS | codex | IN_PROGRESS |  |
 | CX-WHOLE-REGULAR-ARC-TUBE | codex | IN_PROGRESS |  |
 | CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE | codex | IN_PROGRESS |  |
 | DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | CLAIMED | Development pull claim development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae |
@@ -642,7 +641,7 @@ External reservation CX-ACTUAL-CONTROLLED-OPEN-END-PATHS: AUTHOR_COMPILED_ALL4_S
 External reservation CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC: AUTHOR_COMPILED_ALL54_STD3_PENDING_ASSEMBLED_MILESTONE — 
 External reservation DS-126-ORIGINAL-TOP-REGULAR-FOOT: READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN — 
 External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_OFF — Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f
-External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: ROOT_ACTUAL_SOURCE_MODEL_TRANSPORT_COMPILED_SOFT_INSTANCE_AUDIT_RUNNING — 
+External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: AUTHOR_COMPILED_ALL5_STD3_PENDING_ASSEMBLED_ARC_MILESTONE — 
 External reservation CX-WHOLE-REGULAR-ARC-TUBE: INTERNAL_AUTHOR_NORMAL_FRAME_AND_ACTUAL_METRIC_SOURCE_ACTIVE — 
 External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: INTERNAL_AUTHOR_REFERENCE_BALL_THIN_COMPILED_MAIN_PROOF_ACTIVE — 
 External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_EXACT_GENUINE_TOP_OPENCHART_SAME_D_COMPATIBILITY — 

@@ -1585664,6 +1585664,13 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 47
+    },
+    {
+      "at": "2026-10-20T14:22:14.652717+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS",
+      "candidate_sha": "4ab2489da6e2699f2f8df858d2f046bde172b716",
+      "record_sha256": "ca85e8f10ef84c0ac795823f510f57e6e33ffcc779d894727acf62fabd46f628"
     }
   ],
   "milestones": [
@@ -1586588,7 +1586595,7 @@
       "deepseek": 47
     }
   },
-  "updated_at": "2026-10-20T14:21:33.781940+00:00",
+  "updated_at": "2026-10-20T14:22:14.652772+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1610377,14 +1610384,70 @@
         "CX-ACTUAL-CONTROLLED-OPEN-END-PATHS"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
+      "state": "SUBMITTED",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-original-regular-end-arcs",
       "theorem_statement": "Same originalR alone supplies cofinal bottomP/topU regular embedded arcs with exact endpoints, originalEuclidean4 smoothness/nonzero mfderiv and range inside previous OPEN end; originalsigmaCompact supplied from originalexhaustion/retractions.",
       "consumer": "Actual regular attaching arcs/tubes in both original physical ends.",
-      "status": "ROOT_ACTUAL_SOURCE_MODEL_TRANSPORT_COMPILED_SOFT_INSTANCE_AUDIT_RUNNING",
-      "updated_at": "2026-10-20T14:17:46.526490+00:00"
+      "status": "AUTHOR_COMPILED_ALL5_STD3_PENDING_ASSEMBLED_ARC_MILESTONE",
+      "updated_at": "2026-10-20T14:22:14.652768+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS": {
+          "4ab2489da6e2699f2f8df858d2f046bde172b716": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS",
+            "candidate_sha": "4ab2489da6e2699f2f8df858d2f046bde172b716",
+            "base_sha": "f70d8fb2b1c5c3dee56e2c7bf22359be17c528e3",
+            "sources": {
+              "research/git_codex/actual_original_regular_end_arcs/source/Audit.lean": "dc8664381f7061c546d91fd2878bd3888162242303c967a1b69df33a99063c3a",
+              "research/git_codex/actual_original_regular_end_arcs/source/ActualOriginalRegularEndArcs.lean": "6b484efe56f50141f2346ab97604003e33c9ba993293a4bdf5031667c0774cd6"
+            },
+            "build": {
+              "module": "ActualOriginalRegularEndArcs",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs/source/ActualOriginalRegularEndArcs.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs/objects/ActualOriginalRegularEndArcs.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs",
+              "started_at": "2026-10-20T14:17:06.218273+00:00",
+              "finished_at": "2026-10-20T14:17:15.472003+00:00",
+              "exit_code": 0,
+              "source_sha256": "6b484efe56f50141f2346ab97604003e33c9ba993293a4bdf5031667c0774cd6",
+              "source_sha256_after": "6b484efe56f50141f2346ab97604003e33c9ba993293a4bdf5031667c0774cd6",
+              "source_stable": true,
+              "seconds": 9.253452416,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs/build/ActualOriginalRegularEndArcs-003.log",
+              "log_sha256": "dac9e91d928c009d705d809c5f39ecedbdfa508db49a83d12a005d6b6fed9412",
+              "environment": "environment/environment.json",
+              "environment_sha256": "bd098ae61c7fabf54498b44d24fb6b25e01815fb0ad7e91dff2724ecee3b7135",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_regular_end_arcs/objects/ActualOriginalRegularEndArcs.olean",
+              "olean_sha256": "dbe0b743ccfd5b2a3aa7957fcffc91ef45ee09e93a5c82495bc04f396e4d5d1a"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC",
+                "candidate_sha": "f70d8fb2b1c5c3dee56e2c7bf22359be17c528e3"
+              },
+              {
+                "task_id": "CX-ACTUAL-CONTROLLED-OPEN-END-PATHS",
+                "candidate_sha": "c4de597b24879567113273c518bdf233d72d1bc0"
+              }
+            ],
+            "record_sha256": "ca85e8f10ef84c0ac795823f510f57e6e33ffcc779d894727acf62fabd46f628",
+            "recorded_at": "2026-10-20T14:22:14.652290+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS": "4ab2489da6e2699f2f8df858d2f046bde172b716"
+      },
+      "candidate_sha": "4ab2489da6e2699f2f8df858d2f046bde172b716",
+      "base_sha": "f70d8fb2b1c5c3dee56e2c7bf22359be17c528e3",
+      "next_step": "Independent final SAME-model consumer review; then actual uniform tubes and finite separated families."
     },
     "CX-WHOLE-REGULAR-ARC-TUBE": {
       "id": "CX-WHOLE-REGULAR-ARC-TUBE",
@@ -1611180,6 +1611243,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "9365c9c0f493ac7fc2469ca06f3d75ee4c9399266902809d6634c7ec7f2bcf6c",
       "updated_at": "2026-10-20T14:13:08.099217+00:00"
+    },
+    "cx-actual-original-regular-end-arcs": {
+      "task_id": "CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS",
+      "candidate_sha": "4ab2489da6e2699f2f8df858d2f046bde172b716",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "ca85e8f10ef84c0ac795823f510f57e6e33ffcc779d894727acf62fabd46f628",
+      "updated_at": "2026-10-20T14:22:14.652702+00:00"
     }
   },
   "dispatch_context_policy": {
