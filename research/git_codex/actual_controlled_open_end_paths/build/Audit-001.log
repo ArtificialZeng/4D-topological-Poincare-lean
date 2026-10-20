@@ -1,0 +1,49 @@
+AUDIT	Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths._proof_1_2	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths._proof_1_3	false	true	#[propext, Quot.sound]
+MODULE	ActualControlledOpenEndPaths	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            IsOpen
+                {z |
+                  (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                    interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))} ∧
+              IsOpen
+                  {z |
+                    (Poincare4D.ProperCobordism.top ↑U) z ∈
+                      interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))} ∧
+                (∀ (p q : P),
+                    (Poincare4D.ProperCobordism.bottom ↑U) p ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                      (Poincare4D.ProperCobordism.bottom ↑U) q ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.bottom ↑U) p) →
+                        JoinedIn
+                          {z |
+                            (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                              interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                          p q) ∧
+                  ∀ (p q : ↥U),
+                    (Poincare4D.ProperCobordism.top ↑U) p ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                      (Poincare4D.ProperCobordism.top ↑U) q ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.top ↑U) p) →
+                        JoinedIn
+                          {z |
+                            (Poincare4D.ProperCobordism.top ↑U) z ∈
+                              interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                          p q
+'Poincare4D.ActualControlledOpenEndPaths.exists_original_controlled_open_end_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
