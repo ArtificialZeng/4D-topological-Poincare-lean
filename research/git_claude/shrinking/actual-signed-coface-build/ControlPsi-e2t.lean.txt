@@ -1,0 +1,26 @@
+import ActualBoundaryPsiFullChart
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric
+open TorusCore (π Tor)
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the full chart on the band column claimed to be the stretched kept chart. -/
+theorem control_band (h : HRegion s) {w : ℂ} (hw : w ∈ Bstrip) :
+    AfullHomeo s h ⟨π w, w, Or.inr hw, rfl⟩ = pageStr s thF (gK s h w) := by
+  rw [AfullHomeo_band s h hw]
+
+/-- CONTROL 2 (must fail): the torus region of the full chart claimed to miss the corner disk at `0`. -/
+theorem control_region : π '' Kfull = (π '' ball 0 (1 / 40))ᶜ := by
+  rw [image_Kfull_eq]
+
+/-- CONTROL 3 (must fail): the floor relation claimed without the floor normalization `levelNormal θF⁻¹`. -/
+theorem control_lamN (kW : ℤ) (h : HRegion s) {q : ℂ} (hq : q ∈ refPants) :
+    (Achart s kW h (pageStr s thF (lamN s kW h q)) : Tor) = TorusCore.floorChart q := by
+  rw [Achart_lamN s kW h hq]
+
+end Poincare4D.ActualBoundaryPsi
