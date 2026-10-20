@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_moved_belt_tube_frame_coherence/NormalDirectionChainRule.lean:35:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ContinuousLinearMap.id ?m.224 ?m.231 ∘SL ?f
+in the target expression
+  ContinuousLinearMap.id ℝ E2 = ContinuousLinearMap.id ℝ E2 ∘SL mfderiv% j w.1
+
+r δ : ℝ
+hδr : δ ≤ r
+w : NormalSphereProduct δ
+j : NormalBall δ → NormalBall r := fun x => ⟨↑x, ⋯⟩
+hj : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ j
+hc : ContinuousLinearMap.id ℝ E2 = ContinuousLinearMap.id ℝ E2 ∘SL mfderiv% j w.1
+⊢ mfderiv% (smallNormalInclusion hδr) w = ContinuousLinearMap.id ℝ (E2 × E2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ E2
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, E2) w.1) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) w.1)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) w.1).toAddCommMonoid (TangentSpace 𝓘(ℝ, E2) ↑w.1)
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) ↑w.1) (instAddCommGroupTangentSpace 𝓘(ℝ, E2) ↑w.1).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, E2) w.1) (instModuleTangentSpace 𝓘(ℝ, E2) ↑w.1)
+  in the application
+    Eq (ContinuousLinearMap.id ℝ E2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_moved_belt_tube_frame_coherence/NormalDirectionChainRule.lean:86:4: error: Application type mismatch: The argument
+  ContMDiffAt.mdifferentiableAt (ContMDiffWithinAt.contMDiffAt (hF (e u) (hs u)) (IsOpen.mem_nhds F.open_source (hs u)))
+    (of_eq_true
+      (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+has type
+  MDiffAt ↑F (e u)
+but is expected to have type
+  MDiffAt ?m.360 (f (zeroNormal hr u))
+in the application
+  mfderiv_comp (zeroNormal hr u)
+    (ContMDiffAt.mdifferentiableAt
+      (ContMDiffWithinAt.contMDiffAt (hF (e u) (hs u)) (IsOpen.mem_nhds F.open_source (hs u)))
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_moved_belt_tube_frame_coherence/NormalDirectionChainRule.lean:100:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ∘SL ContinuousLinearMap.id ?m.221 ?m.226
+in the target expression
+  mfderiv% (f ∘ smallNormalInclusion hδr) (zeroNormal hδ u) =
+    mfderiv% f (smallNormalInclusion hδr (zeroNormal hδ u)) ∘SL ContinuousLinearMap.id ℝ (E2 × E2)
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r δ : ℝ
+hr : 0 < r
+hδ : 0 < δ
+hδr : δ ≤ r
+f : NormalSphereProduct r → X
+hf : ContMDiff NormalProductModel (𝓡∂ 4) ∞ f
+e : CellBoundary 3 → X
+C : ContinuousNormalFrame e
+hC : NormalDerivativeCoherence hr f e C
+u : CellBoundary 3
+i : Fin 2
+hc :
+  mfderiv% (f ∘ smallNormalInclusion hδr) (zeroNormal hδ u) =
+    mfderiv% f (smallNormalInclusion hδr (zeroNormal hδ u)) ∘SL ContinuousLinearMap.id ℝ (E2 × E2)
+⊢ C.vector u i = (mfderiv% (f ∘ smallNormalInclusion hδr) (zeroNormal hδ u)) ((EuclideanSpace.basisFun (Fin 2) ℝ) i, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ (E2 × E2)
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (E2 × E2) instTopologicalSpaceProd
+      Prod.instAddCommMonoid (E2 × E2) instTopologicalSpaceProd Prod.instAddCommMonoid Prod.instModule Prod.instModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace NormalProductModel (zeroNormal hδ u))
+      (instTopologicalSpaceTangentSpace NormalProductModel (zeroNormal hδ u))
+      (instAddCommGroupTangentSpace NormalProductModel (zeroNormal hδ u)).toAddCommMonoid
+      (TangentSpace NormalProductModel (smallNormalInclusion hδr (zeroNormal hδ u)))
+      (instTopologicalSpaceTangentSpace NormalProductModel (smallNormalInclusion hδr (zeroNormal hδ u)))
+      (instAddCommGroupTangentSpace NormalProductModel (smallNormalInclusion hδr (zeroNormal hδ u))).toAddCommMonoid
+      (instModuleTangentSpace NormalProductModel (zeroNormal hδ u))
+      (instModuleTangentSpace NormalProductModel (smallNormalInclusion hδr (zeroNormal hδ u)))
+  in the application
+    mfderiv% f (smallNormalInclusion hδr (zeroNormal hδ u)) ∘SL ContinuousLinearMap.id ℝ (E2 × E2)

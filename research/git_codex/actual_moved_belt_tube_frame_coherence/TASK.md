@@ -1,0 +1,7 @@
+# SAME actual tube and concrete frame: normal derivative coherence
+
+Exclusive new scope, at most3 math modules. No old sources, synced files, Git/index/state, or unchanged reference rebuilds. Prove the two actual normal derivative vectors of SAME delta/Tout from frozen51 equal the concrete outgoing transportFrameBetweenOpens frame from frozen26. Source normal directions use the canonical EuclideanSpace.basisFun (Fin 2) ℝ, first factor only. Use actual mfderiv chain rules, actual derivative of literal smallNormalInclusion, true smooth partial inclusion inverses and original actualBeltNormalVector_eq_derivative. No carrier-cast replacement for derivative calculus.
+
+Frozen26 only asserts Nonempty(CNF e), so no equality about an arbitrary witness follows. Pin the exact concrete frame used by its proof, retaining source framing and all original choices. Consume frozen51 once; SAME realization/refinement, a',rho,F,Phi,E,hsource,delta,Tout remain. Output actual coherent frame and hence quotient basis. Original M/h/p consumer retains honest earlier-belt/prior-band configuration and derives all selected slab isolation/end data through existing producer. No global Whitney framing extension/DET/cancellation/product claim.
+
+Acceptance: official4.35 changed-source compile; all-owned standard3 Audit incl generated/private; exact source-stable/log/environment/UTC receipts and freeze. First target header sent to root before implementation.
