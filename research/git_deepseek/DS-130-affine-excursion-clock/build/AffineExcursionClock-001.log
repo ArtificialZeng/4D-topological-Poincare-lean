@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:48:52: error: Application type mismatch: The argument
+  hlr
+has type
+  l < r
+but is expected to have type
+  r < l
+in the application
+  ne_of_lt hlr
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:56:52: error: Application type mismatch: The argument
+  hlr
+has type
+  l < r
+but is expected to have type
+  r < l
+in the application
+  ne_of_lt hlr
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:80:36: error: linarith failed to find a contradiction
+l r : ℝ
+hlr : l < r
+hδ : 0 < r - l
+s : ℝ
+hls : l ≤ s
+hsr : s ≤ r
+a✝ : r - l ≤ ?m.202
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:122:4: error: Type mismatch: After simplification, term
+  ContDiff.add contDiff_const hmul
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup NormedField.toNormedSpace ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace 1 fun x => l + (r - l) * x
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup NormedField.toNormedSpace ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace 1 (excursionClock l r)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:123:2: error: Type mismatch: After simplification, term
+  ContDiff.comp hphi hclock
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup NormedField.toNormedSpace ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace 1 fun x => phi (excursionClock l r x)
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup NormedField.toNormedSpace ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace 1 (excursionReparam phi l r)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:141:4: error: Type mismatch
+  HasDerivAt.comp ?m.211 ?m.219
+has type
+  HasDerivAt ?m.215 ?m.217 ?m.211 → HasDerivAt (?m.216 ∘ ?m.215) (?m.218 * ?m.217) ?m.211
+but is expected to have type
+  HasDerivAt (phi ∘ fun u => l + (r - l) * u) (deriv phi (l + (r - l) * t) * (r - l)) t
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/source/AffineExcursionClock.lean:141:4: error: Application type mismatch: The argument
+  hφ
+has type
+  HasDerivAt phi (deriv phi (l + (r - l) * t)) (l + (r - l) * t)
+but is expected to have type
+  HasDerivAt ?m.216 ?m.218 (?m.215 ?m.211)
+in the application
+  HasDerivAt.comp ?m.211 hφ
