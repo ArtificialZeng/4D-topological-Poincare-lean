@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/UniformNativeFootBox.lean:32:69: error: Application type mismatch: The argument
+  hfoot v
+has type
+  ((c, ↑v), 0) ∈ G.source
+but is expected to have type
+  ?m.195 ∈ (fun q => ((q.1, ↑v), q.2)) ⁻¹' G.source
+in the application
+  IsOpen.mem_nhds
+    (IsOpen.preimage
+      (Continuous.prodMk (Continuous.prodMk (Continuous.fst continuous_id') continuous_const)
+        (Continuous.snd continuous_id'))
+      G.open_source)
+    (hfoot v)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/UniformNativeFootBox.lean:39:2: error: Tactic `apply` failed: could not unify the type of `hball ?m.347 v (mem_univ v)`
+  ((?m.346.1, ↑v), ?m.346.2) ∈ G.source
+with the goal
+  ((t, ↑v), s) ∈ G.source
+
+W : Type
+inst✝¹ : TopologicalSpace W
+inst✝ : ChartedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) W
+G : PartialDiffeomorph arcEndModel endModel ArcEndParameters W ∞
+c r : ℝ
+hfoot : ∀ (v : ↑(Metric.closedBall 0 r)), ((c, ↑v), 0) ∈ G.source
+hev : ∀ᶠ (q : ℝ × ↑unitInterval) in 𝓝 (c, 0), ∀ v ∈ univ, ((q.1, ↑v), q.2) ∈ G.source
+d : ℝ
+hd : d > 0
+hball : Metric.ball (c, 0) d ⊆ {x | (fun q => ∀ v ∈ univ, ((q.1, ↑v), q.2) ∈ G.source) x}
+ε : ℝ := min (d / 2) (1 / 4)
+hε : 0 < ε
+hεd : ε < d
+t : ℝ
+v : ↑(Metric.closedBall 0 r)
+s : ↑unitInterval
+ht : |t - c| ≤ ε
+hs : ↑s ≤ ε
+⊢ ((t, ↑v), s) ∈ G.source
