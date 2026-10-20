@@ -147,7 +147,8 @@ def receipt_path(task):
 def host_commit(worktree, branch, base_sha, task, manifest_path):
     """Validate and commit exact paths after worker exit; caller holds Engine.lock.
 
-    Uses normal add/commit only, with hooks disabled and exact literal paths.
+    Uses add/commit with exact validated literal paths. Explicit manifest logs
+    may override broad ignore rules; no directory-wide staging is performed.
     A failed post-stage check leaves staged files/WIP for inspection, never reset.
     """
     worktree = Path(worktree).resolve(strict=True)
@@ -191,7 +192,10 @@ def host_commit(worktree, branch, base_sha, task, manifest_path):
         if _read_file(worktree, path, scopes) != data:
             raise ValueError('Manifest file changed before staging: ' + path)
     _position(worktree, branch, base_sha)
-    git(worktree, 'add', '--', *files)
+    # Compile logs are mandatory, hash-bound evidence and commonly match a
+    # repository-wide *.log ignore. Only these already validated exact files
+    # may override ignore rules; scope, size, index and blob checks still apply.
+    git(worktree, 'add', '-f', '--', *files)
     staged = {p.decode() for p in git(worktree, 'diff', '--cached', '--name-only', '-z').split(b'\x00') if p}
     if not staged or not staged.issubset(files):
         raise ValueError('No scoped changes or concurrent foreign staging; staged WIP retained')

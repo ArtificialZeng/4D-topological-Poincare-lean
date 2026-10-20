@@ -106,6 +106,19 @@ class QueueTests(unittest.TestCase):
         self.assert_uncommitted()
         self.assertEqual(git(self.worktree, 'diff', '--cached', '--name-only'), 'README.md')
 
+    def test_explicit_bound_log_can_override_ignore_without_staging_other_logs(self):
+        receipt = self.handoff()
+        (self.worktree / '.gitignore').write_text('*.log\n')
+        unrelated = self.worktree / 'unrelated.log'
+        unrelated.write_text('Preserve unrelated ignored WIP\n')
+        result = self.commit()
+        committed = set(git(self.worktree, 'diff', '--name-only', self.base, 'HEAD').splitlines())
+        self.assertEqual(committed, set(receipt['files']))
+        self.assertEqual(git(self.worktree, 'show', result['candidate_sha'] + ':' + self.log), '')
+        self.assertEqual(unrelated.read_text(), 'Preserve unrelated ignored WIP\n')
+        self.assertNotIn('.gitignore', committed)
+        self.assertNotIn('unrelated.log', committed)
+
     def test_source_hash_and_failed_build_are_rejected(self):
         receipt = self.handoff()
         receipt['source_files'][self.source] = 'f' * 64
