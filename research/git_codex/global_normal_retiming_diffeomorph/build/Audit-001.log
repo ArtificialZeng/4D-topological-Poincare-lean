@@ -1,0 +1,50 @@
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.exists_positive_injective_open_rectangle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.planePartialDiffeomorphOfNormed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.planePartialDiffeomorphOfNormed._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.exists_joint_plane_partial_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.Plane	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.planePartialDiffeomorphOfNormed._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.openRetimingRectangle._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.exists_global_normal_retiming_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.planePartialDiffeomorphOfNormed._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.openRetimingRectangle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.PlaneModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.exists_local_normal_retiming_coordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalRetiming	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.plane_linear_expansion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.openRetimingRectangle_isOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.planePartialDiffeomorphOfNormed._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.GlobalNormalRetimingDiffeomorph.normalBlockEquiv._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	GlobalNormalRetimingControl	7
+MODULE	GlobalNormalRetimingDiffeomorph	16
+COUNT	23
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.GlobalNormalRetimingDiffeomorph.exists_positive_injective_open_rectangle : ∀
+  (k : Poincare4D.GlobalNormalRetimingDiffeomorph.Plane → ℝ),
+  ContDiff ℝ (↑⊤) k →
+    (∀ (t : ℝ), k (t, 0) = t) →
+      ∃ δ,
+        0 < δ ∧
+          (∀ t ∈ Set.Icc (-1) 2, ∀ (ν : ℝ), |ν| ≤ δ → 0 < (fderiv ℝ k (t, ν)) (1, 0)) ∧
+            (∀ (ν : ℝ), |ν| ≤ δ → StrictMonoOn (fun t => k (t, ν)) (Set.Icc (-1) 2)) ∧
+              Set.InjOn (Poincare4D.GlobalNormalRetimingDiffeomorph.normalRetiming k)
+                (Poincare4D.GlobalNormalRetimingDiffeomorph.openRetimingRectangle δ)
+Poincare4D.GlobalNormalRetimingDiffeomorph.exists_global_normal_retiming_diffeomorph : ∀
+  (k : Poincare4D.GlobalNormalRetimingDiffeomorph.Plane → ℝ),
+  ContDiff ℝ (↑⊤) k →
+    (∀ (t : ℝ), k (t, 0) = t) →
+      ∃ δ,
+        0 < δ ∧
+          ∃ P,
+            P.source = Set.Ioo (-1) 2 ×ˢ Set.Ioo (-δ) δ ∧
+              P.target = (fun z => (k z, z.2)) '' Set.Ioo (-1) 2 ×ˢ Set.Ioo (-δ) δ ∧
+                ∀ (z : Poincare4D.GlobalNormalRetimingDiffeomorph.Plane), ↑P.toPartialEquiv z = (k z, z.2)
+'Poincare4D.GlobalNormalRetimingDiffeomorph.exists_global_normal_retiming_diffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
