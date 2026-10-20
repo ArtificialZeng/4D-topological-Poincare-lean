@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/source/RelativeHalfHandleHeightShear.lean:49:2: error: Type mismatch: After simplification, term
+  h5
+ has type
+  @Continuous Q ((ℝ × E3) × ↑(Ici 0)) instTopologicalSpaceProd instTopologicalSpaceProd fun q =>
+    ((q.1.1 - ↑q.2, q.1.2), q.2)
+but is expected to have type
+  @Continuous Q Q instTopologicalSpaceProd instTopologicalSpaceProd shearFun
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/source/RelativeHalfHandleHeightShear.lean:59:2: error: Type mismatch: After simplification, term
+  h5
+ has type
+  @Continuous Q ((ℝ × E3) × ↑(Ici 0)) instTopologicalSpaceProd instTopologicalSpaceProd fun q =>
+    ((q.1.1 + ↑q.2, q.1.2), q.2)
+but is expected to have type
+  @Continuous Q Q instTopologicalSpaceProd instTopologicalSpaceProd shearInvFun
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/source/RelativeHalfHandleHeightShear.lean:179:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  totalHeight (shear ?q)
+in the target expression
+  q ∈ ⇑shear ⁻¹' {q | 0 ≤ totalHeight q} ↔ q ∈ {q | 0 ≤ q.1.1}
+
+q : Q
+⊢ q ∈ ⇑shear ⁻¹' {q | 0 ≤ totalHeight q} ↔ q ∈ {q | 0 ≤ q.1.1}
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/source/RelativeHalfHandleHeightShear.lean:253:2: error: Type mismatch: After simplification, term
+  h5
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace
+    ((ℝ × E3) × ℝ) Prod.normedAddCommGroup Prod.normedSpace ⊤ fun q => ((q.1.1 - q.2, q.1.2), q.2)
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    Prod.normedAddCommGroup Prod.normedSpace ⊤ ambientShear
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/source/RelativeHalfHandleHeightShear.lean:262:2: error: Type mismatch: After simplification, term
+  h5
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace
+    ((ℝ × E3) × ℝ) Prod.normedAddCommGroup Prod.normedSpace ⊤ fun q => ((q.1.1 + q.2, q.1.2), q.2)
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    Prod.normedAddCommGroup Prod.normedSpace ⊤ ambientShearInv
