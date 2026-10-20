@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:38:17.034647+00:00
+Updated: 2026-10-20T19:42:05.988529+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,13 +39,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH | deepseek | CLAIMED | Development pull claim development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222 |
 | CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
 | CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -740,7 +739,7 @@ External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: HANDED_O
 External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQUEUED_EXACT_GEOMETRIC_FEET_ADJUNCTION_NOT_RUNNING — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: AUTHOR_COMPILED_ALL10_STD3_PROTECTED_INTERIOR — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
-External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-143-actual-finite-halfhandle-adjunction-homeomorph/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUALLY_DELEGATED_CODEX_ISOLATED_DS142_TAKEOVER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
