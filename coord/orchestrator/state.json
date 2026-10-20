@@ -1587154,6 +1587154,14 @@
       "kind": "native_collar_candidate_and_actual_retention_lift_started",
       "candidate": "515ff7ab43dccfd6d541541050f75feb2a9fb2dd",
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T18:15:38.986260+00:00",
+      "kind": "ds137_changed_bounded_guidance",
+      "task": "DS-137-ACTUAL-FOOT-CORNER-FRONTIER",
+      "previous": "STEP_LIMIT with APIsearch only, no mathproof",
+      "preserve_usage": true,
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1588078,7 +1588086,7 @@
       "deepseek": 64
     }
   },
-  "updated_at": "2026-10-20T18:14:19.572562+00:00",
+  "updated_at": "2026-10-20T18:15:38.986266+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1616296,22 +1616304,22 @@
         "DS-136-ACTUAL-RELATIVE-HANDLE-FOOT-CORNER"
       ],
       "sources": [],
-      "state": "BLOCKED",
-      "status": "EXACT_BOTH_FOOT_ACTUAL_FRONTIER_CORNER_CONSUMER",
+      "state": "READY",
+      "status": "GUIDED_SECOND_ATTEMPT_EXACT_NATIVE_API_AND_EARLY_COMPILE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "ds-137-actual-foot-corner-frontier",
       "theorem_statement": "# DS-137-ACTUAL-FOOT-CORNER-FRONTIER\n\nExclusive /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/.\nGenuine consumer: actual local FRONTIER where the two relative handle boundary faces meet. DS135 only treated strict interior-time lateral face, DS136 only membership. Do not repeat these producers.\n\nFixed DS13668f5077106581ad028ec460d314ded903f291c57, DS13538174db0f75bd09ac4427072b9e08320ff600277, originalF eecb4c7f62186395784a9928c5733fc6d00b9f71 acceptedL2 203325d46. Source imports/variablebinders scaffold and tested environment exist. Inspect only DS136 source theorem exists_actual_foot_corner, its types and minimally needed chart/metric frontier API; no wholeprojectread. First scaffoldactualcompile within3calls, then actual proof.\n\nExact target using SAME genericF:BoundaryCompatibleFamily C g iota from DS136, C:S LITERALLY actualretained-preimage (binders preserved in scaffold). For any finite x, parentR=(parentTube F x).radius>0, r=halfRadius F x=R/2, A=(F.halfspaces x).chart, Snew=ActualEnlargedTailConnectivity.enlargedTail (halfFamily F), derive internally exists epsilon>0<=1/8 so for ALL t,v with normv<R:\n initial |t|<epsilon implies actual source safety AND\n   (A(t,v) in frontier Snew IFF (t=0 AND r<=normv) OR (0<=t AND normv=r));\n terminal |t-1|<epsilon implies actual source safety AND\n   (A(t,v) in frontier Snew IFF (t=1 AND r<=normv) OR (t<=1 AND normv=r)).\nThis includes the genuine joint seam t=0/1,normv=r, as well as the retained flat face outside the new tube. No supplied frontier/cell/rounding/desired corner certificate, no extra unknown chart disjointness. Restrict to STRICT normv<R to ensure open collar room. epsilon fromDS136 selectedwidth/2, not a new assumption. Do NOT replace actual frontier with formal model frontier without proving local chart transport.\n\nRoute: DS136 supplies actual exact membership on |t|<e,normv<=R and both source/D safety. On open box |t|<e,normv<R, true partialhomeomorphism A transports local boundary of model {t<=0 OR normv<=r}; terminal {1<=t OR normv<=r}. Model interior={t<0 OR normv<r} (initial) and complement={0<t AND r<normv}; genuine boundary iff displayed two faces. r>0 enables radial outward perturbation v ->(1+delta)*v at normv=r; at t=0 also move t positive. Use true norm, existing model Fin3->R SUPnorm, not an invented round Euclidean sphere. Could prove model boundary via closed union and closure of open complement or explicit arbitrarily-close points; ensure chart injectivity/source for transported perturbations. No need globalsSclosed since localmodelclosed. ReuseDS135 direct helper if signature fits. If impossible/stale contract report precise type defect rather than adding hypotheses.\n\nConsumer: actual relative1handle boundary corner/rounding and root actual5Dtrace, not full product/cancellation/DET. Author candidate may be used immediately; no day-to-day reviewwait. After genuine primary success, reserve steps for ONE all-owned/transitive std3/safetyAudit, exactREADY hostmanifest andnext_step, rather than optional broadprobes. READY_FOR_COMMIT.json task_id,files LIST allfullrelativepaths(inclREADY),source_files DICT scopedleanhashes,build FULLsuccessfulprimary,audit,next_step NONEMPTY. No Gitwrites yourself; host commits after writerPIDs exit. Exclude objects/cache/.gitignore. Existing provider, auth, max40steps/1200s/80koutput and cumulativeaccounting unchanged; no paid/account/securityfallback. No edits outside ownscope, no oldprimaryrecompile. Model math author DeepSeek even when root hosts commit.\n",
       "consumer": "Actual relative1handle corner boundary/rounding before actual5Dtrace",
       "prompt_path": "coord/dispatch/deepseek-actual-foot-corner-frontier/PROMPT.txt",
-      "updated_at": "2026-10-20T18:11:29.874641+00:00",
+      "updated_at": "2026-10-20T18:15:38.985763+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-136-ACTUAL-RELATIVE-HANDLE-FOOT-CORNER",
           "candidate_sha": "68f5077106581ad028ec460d314ded903f291c57"
         }
       ],
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/READY_FOR_COMMIT.json'",
+      "next_step": "Prove actual corner frontier; root actualcompiled exactProbe and supplied direct currentAPI paths, no wrongrepo search",
       "history": [
         {
           "from": "READY",
@@ -1616326,7 +1616334,15 @@
           "at": "2026-10-20T18:11:29.874646+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "root_guidance": [
+        {
+          "at": "2026-10-20T18:15:38.986206+00:00",
+          "attempt": 2,
+          "path": "coord/dispatch/deepseek-actual-foot-corner-frontier/GUIDANCE-2.md",
+          "changed": "Exact Mathlib locations and actual compiled signatures; mandatory firstcompile, no repeated broad read"
+        }
+      ]
     },
     "development-pull-e702b88e358f4df9adad37e3a7602727": {
       "status": "HANDED_OFF",

@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T18:14:20.620812+00:00
+Updated: 2026-10-20T18:15:40.515470+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,6 +39,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
+| DS-137-ACTUAL-FOOT-CORNER-FRONTIER | deepseek | READY | Prove actual corner frontier; root actualcompiled exactProbe and supplied direct currentAPI paths, no wrongrepo search |
 | CX-COMPENSATED-RETAINED-SIDE | codex | IN_PROGRESS |  |
 | CX-NORMAL-PRESERVING-NATIVE-LIFT | codex | IN_PROGRESS |  |
 
@@ -710,7 +711,7 @@ External reservation CX-ACTUAL-COMPACT-END-COLLAR: AUTHOR_COMPILED_ALL75_STD3_NA
 External reservation CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION: AUTHOR_COMPILED_ALL15_STD3_ACTUAL_SMOOTH_CALIBRATION — 
 External reservation CX-NATIVE-SMOOTH-END-COLLAR: AUTHOR_COMPILED_NATIVE_INFINITY_CHARTS_ALL126_STD3 — 
 External reservation CX-ACTUAL-HEIGHT-COMPENSATED-FOOT: AUTHOR_COMPILED_ORIGINAL_BOTHEND_ACTUAL_HEIGHT_COMPACT_CLOSED_EMBEDDING — 
-External reservation DS-137-ACTUAL-FOOT-CORNER-FRONTIER: EXACT_BOTH_FOOT_ACTUAL_FRONTIER_CORNER_CONSUMER — 
+External reservation DS-137-ACTUAL-FOOT-CORNER-FRONTIER: GUIDED_SECOND_ATTEMPT_EXACT_NATIVE_API_AND_EARLY_COMPILE — 
 External reservation development-pull-e702b88e358f4df9adad37e3a7602727: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/READY_FOR_COMMIT.json'
 External reservation CX-COMPENSATED-RETAINED-SIDE: ACTUAL_SCOPED_MATHEMATICAL_PRODUCER — 
 External reservation CX-NORMAL-PRESERVING-NATIVE-LIFT: ACTUAL_SCOPED_MATHEMATICAL_PRODUCER — 
