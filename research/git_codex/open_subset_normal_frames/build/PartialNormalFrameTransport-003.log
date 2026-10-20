@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:22:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.OpenSubsetNormalFrames.partialDifferentiable`:
+  [IsManifold (𝓡∂ 4) ∞ X]
+  [IsManifold (𝓡∂ 4) ∞ Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold (𝓡∂ 4) ∞ X] [IsManifold (𝓡∂ 4) ∞ Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:46:0: error: cannot omit referenced section variable `inst✝¹`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:64:27: error: Function expected at
+  L
+but this term has type
+  ?m.402
+
+Note: Expected a function because this term is being applied to the argument
+  z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:67:28: error: Function expected at
+  L
+but this term has type
+  ?m.469
+
+Note: Expected a function because this term is being applied to the argument
+  z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:96:16: error: Application type mismatch: The argument
+  hc
+has type
+  ContinuousAt (fun v => ⟨e v, C.vector v i⟩) u
+but is expected to have type
+  ContinuousAt (Bundle.TotalSpace.mk (e u)) (C.vector u i)
+in the application
+  ContinuousAt.comp ht hc
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:120:9: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:116:26: error: unsolved goals
+X Y : Type
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : TopologicalSpace Y
+inst✝³ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) Y
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : IsManifold (𝓡∂ 4) ∞ Y
+F : OpenPartialHomeomorph X Y
+hF : ContMDiffOn (𝓡∂ 4) (𝓡∂ 4) ∞ (↑F) F.source
+hG : ContMDiffOn (𝓡∂ 4) (𝓡∂ 4) ∞ (↑F.symm) F.target
+e : CellBoundary 3 → X
+he : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ e
+hsource : ∀ (u : CellBoundary 3), e u ∈ F.source
+C : ContinuousNormalFrame e
+u : CellBoundary 3
+v w : TangentSpace 𝓘(ℝ, E2) u
+hvw : (mfderiv% (↑F ∘ e) u) v = (mfderiv% (↑F ∘ e) u) w
+⊢ (partialDerivative F hF hG (e u) ⋯) ((mfderiv% e u) v) = (partialDerivative F hF hG (e u) ⋯) ((mfderiv% e u) w)

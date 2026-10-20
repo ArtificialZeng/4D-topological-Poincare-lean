@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:57:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.OpenSubsetNormalFrames.partialSphere_range`:
+  [IsManifold (𝓡∂ 4) ∞ X]
+  [IsManifold (𝓡∂ 4) ∞ Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold (𝓡∂ 4) ∞ X] [IsManifold (𝓡∂ 4) ∞ Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/open_subset_normal_frames/PartialNormalFrameTransport.lean:97:8: error: Application type mismatch: The argument
+  ht
+has type
+  ContinuousAt (tangentMap (𝓡∂ 4) (𝓡∂ 4) ↑F) ⟨e u, C.vector u i⟩
+but is expected to have type
+  ContinuousAt (fun v => ⟨e v, C.vector v i⟩) (?m.496 ?m.497)
+in the application
+  ContinuousAt.comp ht
