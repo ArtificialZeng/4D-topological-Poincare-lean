@@ -1,0 +1,67 @@
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.closedTubeSet_eq_closedAttachingTubeImage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedTubeComplementCoordinates.closedNormalInclusion.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph._proof_2	false	true	#[]
+AUDIT	Poincare4D.NativeClosedTubeImage.closedTubeExterior_eq_incomingTubeComplement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph._proof_4	false	true	#[propext]
+AUDIT	Poincare4D.NativeClosedTubeImage.closedTubeSet_eq_closedAttachingTubeImage._simp_1_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeClosedTubeImage.closedTubeExterior_eq_incomingTubeComplement_of_lt	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeClosedTubeImage	12
+COUNT	12
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeClosedTubeImage.closedTubeSet_eq_closedAttachingTubeImage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {s : ℝ} (hsr : s < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq),
+  Poincare4D.ClosedTubeComplementCoordinates.closedTubeSet hsr
+      (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen Dq)
+      (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph Dq) =
+    Poincare4D.ActualLiteralCriticalTubeComplements.closedAttachingTubeImage Dq s
+@Poincare4D.NativeClosedTubeImage.closedTubeExterior_eq_incomingTubeComplement : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ} (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq),
+  ↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior ⋯
+        (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen Dq)
+        (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph Dq)) =
+    Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq
+@Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : T2Space P] →
+      [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {c : ℝ} →
+              (Dq :
+                  DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                    Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c
+                    Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                {ρ : ℝ} →
+                  (hρ : 0 < ρ) →
+                    (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq) →
+                      ↑↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior ⋯
+                              (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen Dq)
+                              (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph Dq)) ≃ₜ
+                        ↑(Poincare4D.ActualLiteralCriticalTubeComplements.incomingTubeComplement Dq)
+@Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph_apply : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {c : ℝ}
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  {ρ : ℝ} (hρ : 0 < ρ) (hρr : ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq)
+  (x :
+    ↑↑(Poincare4D.ClosedTubeComplementCoordinates.closedTubeExterior ⋯
+          (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen Dq)
+          (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph Dq))),
+  ↑((Poincare4D.NativeClosedTubeImage.exteriorIncomingHomeomorph Dq hρ hρr) x) = ↑x
