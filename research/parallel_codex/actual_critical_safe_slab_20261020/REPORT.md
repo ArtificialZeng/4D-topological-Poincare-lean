@@ -91,3 +91,5 @@ Thus `actualField_radial_on_barrier` and `actualField_radius_rate_on_barrier` ex
 The parent owns the actual complete native flow and ODE no-entry/protected crossing work. This scope has not proved that a trajectory stays out of the ball, that a whole belt reaches the outgoing level, or that a crossing agrees with the full original handle attachment. Whole-window end regularity and either true point singleton isolation or the explicit same-function distinct-value/gap/window route remain real premises.
 
 No original chart, g, energy, normal coordinates or physical end was replaced. No Whitney/DET/cancellation/product/Poincare conclusion is claimed.
+
+Dependency-interface refresh: the global field now additionally supplies parallelism and original radius-rate zero on WHOLE A. All five safe-slab math sources remain byte-for-byte unchanged from the frozen checkpoint; their necessary dependency rebuild and Audit-002 pass48/48, official435 exit0, zero warnings. The new dependency hash and refreshed receipts are in verification.json. No no-entry claim is added.
