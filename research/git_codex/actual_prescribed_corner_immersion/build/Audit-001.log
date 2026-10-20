@@ -1,0 +1,78 @@
+AUDIT	Poincare4D.PrescribedCornerImmersion.second_curve_coordinate_velocity_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.exists_actual_two_tube_immersed_prescribed_corner_patch	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.first_curve_coordinate_velocity_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.patch_mfderiv_injective_of_mixed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.chart_curve_velocity_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.prescribed_patch_mfderiv_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.chart_curve_differentiableAt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.actual_chart_mdifferentiable	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.actual_chart_mfderiv_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedCornerImmersion.normed_mfderiv_injective_of_fderiv_injective	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	PrescribedCornerImmersion	9
+MODULE	ActualTwoTubeCornerImmersion	1
+COUNT	10
+@Poincare4D.PrescribedCornerImmersion.prescribed_patch_mfderiv_injective : ∀ {X : Type} [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (A B : ℝ → X),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+    ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+      (∀ (τ : ℝ), A τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+        (∀ (τ : ℝ), B τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+          (∀ (τ : ℝ), (mfderiv% A τ) 1 ≠ 0) →
+            (∀ (τ : ℝ), (mfderiv% B τ) 1 ≠ 0) →
+              ∀ {ε : ℝ},
+                0 < ε →
+                  ∀ (H : ℝ × ℝ → X),
+                    Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H →
+                      ∀ z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε, Function.Injective ⇑(mfderiv% H z)
+@Poincare4D.PrescribedCornerImmersion.exists_actual_two_tube_immersed_prescribed_corner_patch : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+  (h :
+    Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u =
+      Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b v),
+  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b) u v h →
+    ∀ (A B : ℝ → X),
+      ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+          Function.Injective A →
+            Function.Injective B →
+              A 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                B 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                  (∀ (τ : ℝ), A τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+                    (∀ (τ : ℝ), B τ ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+                      (∀ (τ : ℝ), (mfderiv% A τ) 1 ≠ 0) →
+                        (∀ (τ : ℝ), (mfderiv% B τ) 1 ≠ 0) →
+                          ∃ C ε,
+                            0 < ε ∧
+                              ∃ H,
+                                Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H ∧
+                                  ∀ z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε,
+                                    Function.Injective ⇑(mfderiv% H z)
+'Poincare4D.PrescribedCornerImmersion.prescribed_patch_mfderiv_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PrescribedCornerImmersion.exists_actual_two_tube_immersed_prescribed_corner_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
