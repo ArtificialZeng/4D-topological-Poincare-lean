@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T20:26:05.928019+00:00
+Updated: 2026-10-20T20:27:34.931316+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
 | claude | BUSY | 2026-10-20T19:38:16.125984+00:00 | 本轮直接读取原生UI：正在回复、运行中命令、Stop按钮、空输入、Opus5.5最高，周用量55%，无许可等待；已继续band/A。 |
-| deepseek | AVAILABLE | 2026-10-20T19:50:37.735973+00:00 | DS143 terminal and actual PIDs dead. DS144 exact CP2 READY, candidate2fd49be6 registered. Existing task/slot lease is concurrency authority; observational BUSY flag must not block next claim. |
+| deepseek | AVAILABLE | 2026-10-20T19:50:37.735973+00:00 | Authenticated eligible; DS145 confirmed terminal and PIDs dead; actual occupancy enforced by slot/task leases, not observational BUSY. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -40,6 +40,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FINITE-PHYSICAL-HALFHANDLE-FAMILY | codex | IN_PROGRESS |  |
+| DS-146-ACTUAL-ENLARGED-TAIL-RELATIVE-COLLAPSE | deepseek | READY | Actual specific collapse strongly retracts same Aplus onto oldtail union its physical boundary; only then attach actual relativeexchange consumer. |
+| CX-ACTUAL-FINITE-BOUNDARY-COMPONENT-SELECTION | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -747,11 +749,13 @@ External reservation DS-144-ACTUAL-TWO-FOOT-GLUING-HOMEOMORPH: AUTHOR_COMPILED_A
 External reservation development-pull-da3b167e4e0f4dd3beed23c202fb918a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS: AUTHOR_COMPILED_SCOPED_STD3 — 
 External reservation CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE: AUTHOR_COMPILED_STD3_SCOPED_NOT_ACCEPTED — 
-External reservation DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY: CONCRETE_SOURCE_ENCODING_REPAIR_ATTEMPT2 — 
+External reservation DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY: AUTHOR_COMPILED_ALL44_STD3_CONCRETE_CONSUMER_READY — 
 External reservation development-pull-f30f88e96fe94b86ba7237d57b8ac45b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/READY_FOR_COMMIT.json'
 External reservation development-pull-6e67b739d51d43b58027b41599ec2eb0: HANDED_OFF — Author compiled eafe2239e4cee137ebd7d32f31fa4ef84d47d074
 External reservation CX-ACTUAL-NATIVE-HALFHANDLE-PHYSICAL-FACES: AUTHOR_COMPILED_STD3_SCOPED_NOT_ACCEPTED — 
 External reservation CX-ACTUAL-FINITE-PHYSICAL-HALFHANDLE-FAMILY: AUTHOR_ACK_PARAMETER_SHRINK_AND_FIRST_CHECKPOINT — 
+External reservation DS-146-ACTUAL-ENLARGED-TAIL-RELATIVE-COLLAPSE: ROOT_SCAFFOLD_COMPILED_ACTUAL_CORE_RETRACTION_READY — 
+External reservation CX-ACTUAL-FINITE-BOUNDARY-COMPONENT-SELECTION: ACTUAL_REGULAR_PHYSICAL_TAIL_TOPOLOGY_CP_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
