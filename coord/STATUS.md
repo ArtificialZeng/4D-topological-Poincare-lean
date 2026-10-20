@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:03:01.746416+00:00
+Updated: 2026-10-20T06:05:18.413835+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Same-W radial exterior complete flow+height+WHOLE-A radius preservation compiled; actual original no-entry consumer active. Original theorem incomplete. |
-| claude | BUSY | 2026-10-19T21:57:17.080495+00:00 | Claude receipt59 real source proof9060e28/ACKbbdea00f; native Stop/RUNNING/tools on E2 visible, no project permission wait. |
-| deepseek | AVAILABLE | 2026-10-20T00:08:29.918247+00:00 | DS098 actual PID32432/source edit/main exit0 and Audit exit0 observed; host handoff in progress, not idle or quota failure. |
+| codex | BUSY | 2026-10-20T06:05:17.514005+00:00 | Whole-annulus field59 and actual safe slab48 compiled; bounded delta review PASS23459a042. Genuine no-entry author active in isolated scope. |
+| claude | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual pants homeomorphism9060e28 with receipt59; existing native session RUNNING on E2, no permission prompt. |
+| deepseek | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual DS098 compiled+host e8b72364; DS099 source-bound successor really running in existing isolated CLI. No repeat-review wait or quota/auth error. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Claude receipt59 real original pants homeomorphism, author compiled18 std3; no routine repeated build. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS098 exact actual original regular source arcs READY after real DS097 signed pairing submission; no repeat review wait. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS098 author compiled e8b72364, DS099 actual existing queue runtime33662 active on same-aΓΔ ambient regularity; no provider quota/auth error. Codex actual no-entry and Claude E2 active. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
