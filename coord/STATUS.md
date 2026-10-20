@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:55:44.618574+00:00
+Updated: 2026-10-20T19:58:39.964649+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,7 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART | codex | IN_PROGRESS |  |
-| CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY | codex | IN_PROGRESS |  |
+| CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -743,9 +743,11 @@ External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: HANDED_O
 External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: AUTHOR_COMPILED_ALL51_STD3_TRUE_DISJOINT_PROTECTED_NATIVE_TARGETS — 
 External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: AUTHOR_COMPILED_ALL22_STD3_MIXED_DEEPSEEK_CODEX_REPAIR — 
 External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: ACTUAL_AGENT_ACK_PRECISE_OPEN_PAIR_SOURCE — 
-External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: ACTUAL_OFFICIAL435_ROOT_SOURCE_COMPILING — 
+External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: AUTHOR_COMPILED_SCOPED_STD3 — 
 External reservation DS-144-ACTUAL-TWO-FOOT-GLUING-HOMEOMORPH: EXACT_GEOMETRIC_TWO_FOOT_RELATION_AND_QUOTIENT_READY — 
 External reservation development-pull-da3b167e4e0f4dd3beed23c202fb918a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS: AUTHOR_COMPILED_SCOPED_STD3 — 
+External reservation CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE: ACTUAL_OFFICIAL435_MODEL_SOURCE_COMPILING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
