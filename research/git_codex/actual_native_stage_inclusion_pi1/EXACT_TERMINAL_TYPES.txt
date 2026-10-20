@@ -1,0 +1,130 @@
+@Poincare4D.ActualNativeStageInclusionPi1.exists_actual_regular_sublevel_retraction : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (hab : a < b),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        f₀ x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈ Set.Icc a b →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        Nonempty (Poincare4D.ActualNativeStageInclusionPi1.StrongSublevelRetraction g a b ⋯)
+@Poincare4D.ActualNativeStageInclusionPi1.actual_regular_sublevel_inclusion_pi1_bijective : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (hab : a < b),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        f₀ x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈ Set.Icc a b →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace g a),
+          Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+@Poincare4D.ActualNativeStageInclusionPi1.original_all_cell_union_eq_native : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc u v →
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x →
+          x = ↑↑p) →
+    (∀ (x : P),
+        f₀ x ∈ Set.Icc u v →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          f₁ x ∈ Set.Icc u v →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                x) →
+        T.lowerSet ∪ Set.range T.allCellMap = Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion T p
+@Poincare4D.ActualNativeStageInclusionPi1.stage_inclusion_pi1_of_actual_deep_comparison : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η) (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  3 ≤ F.interior.k ↑p →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Icc (c - A.b) (c - A.cut.δ) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+      (∀ (x : P),
+          f₀ x ∈ Set.Icc (c - A.b) (c - A.cut.δ) →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀
+                x) →
+        (∀ (x : ↥U),
+            f₁ x ∈ Set.Icc (c - A.b) (c - A.cut.δ) →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                  x) →
+          ∀
+            (e :
+              ↑(Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion A.cut p) ≃ₜ
+                DifferentialGeometry.Topology.Morse.SublevelSpace g (c + A.b / 4)),
+            (∀ (z : ↑(Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion A.cut p)), g ↑z ≤ c - A.b → ↑(e z) = ↑z) →
+              ∀ [PathConnectedSpace ↑A.cut.lowerSet] (x : ↑A.cut.lowerSet),
+                Function.Bijective
+                  ⇑(FundamentalGroup.map (Poincare4D.ActualNativeStageInclusionPi1.actualStageInclusion A) x)
+@Poincare4D.ActualNativeStageInclusionPi1.exists_actual_native_stage_inclusion_pi1 : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N)
+  (p :
+    ↑{x |
+        g x ∈ Set.Icc u v ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x}),
+  g ↑p ∈ Set.Ioo u v →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Icc u v →
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x →
+            x = ↑p) →
+      (∀ (x : P),
+          f₀ x ∈ Set.Icc u v →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀
+                x) →
+        (∀ (x : ↥U),
+            f₁ x ∈ Set.Icc u v →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                  x) →
+          3 ≤ F.interior.k p →
+            ∀ (η : ℝ),
+              0 < η →
+                ∃ ρ,
+                  0 < ρ ∧
+                    ρ ≤ η ∧
+                      ∃ A,
+                        PathConnectedSpace ↑A.cut.lowerSet →
+                          ∀ (x : ↑A.cut.lowerSet),
+                            Function.Bijective
+                              ⇑(FundamentalGroup.map (Poincare4D.ActualNativeStageInclusionPi1.actualStageInclusion A)
+                                  x)
+'Poincare4D.ActualNativeStageInclusionPi1.exists_actual_regular_sublevel_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeStageInclusionPi1.actual_regular_sublevel_inclusion_pi1_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeStageInclusionPi1.original_all_cell_union_eq_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeStageInclusionPi1.stage_inclusion_pi1_of_actual_deep_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeStageInclusionPi1.exists_actual_native_stage_inclusion_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
