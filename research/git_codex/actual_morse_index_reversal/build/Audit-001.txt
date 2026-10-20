@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_index_reversal/Audit.lean:28:5: error(lean.unknownIdentifier): Unknown identifier `ownCount!`
+@Poincare4D.ActualMorseIndexReversal.morseIndex_neg_add_finrank : ∀ {E : Type u_1} {H : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  [inst_4 : TopologicalSpace X] [inst_5 : ChartedSpace H X] {I : ModelWithCorners ℝ E H} {f : X → ℝ} {p : X},
+  DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I f p →
+    DifferentialGeometry.Topology.morseIndex I (fun x => -f x) p + DifferentialGeometry.Topology.morseIndex I f p =
+      Module.finrank ℝ E
+@Poincare4D.ActualMorseIndexReversal.actual_native_index_neg_add : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g q →
+    DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel (fun x => -g x) q +
+        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g q =
+      5
+@Poincare4D.ActualMorseIndexReversal.actual_native_index_reversal : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g q →
+    DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+        (fun x => -g x) q ∧
+      DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt
+          Poincare4D.NativeComparisonTransport.nativeModel (fun x => -g x) q ∧
+        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel (fun x => -g x) q =
+            5 - DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g q ∧
+          (DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g q ≤ 2 →
+            3 ≤
+              DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel (fun x => -g x)
+                q)
+'Poincare4D.ActualMorseIndexReversal.morseIndex_neg_add_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualMorseIndexReversal.actual_native_index_neg_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualMorseIndexReversal.actual_native_index_reversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
