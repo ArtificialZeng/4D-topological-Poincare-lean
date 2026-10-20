@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlSlabBoundary.lean:20:2: error: linarith failed to find a contradiction
+case h1
+s : Bool
+t : ↑I
+w : ↑(CutGeneratorLift.NormalDisk s)
+hw : ‖↑w‖ = rho s / 2
+this : 0 < rho s
+a✝ : ‖↑w‖ < rho s
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlSlabBoundary.lean:28:17: error: linarith failed to find a contradiction
+s : Bool
+t : ↑I
+w : ↑(CutGeneratorLift.NormalDisk s)
+hw1 : ‖↑w‖ ≤ rho s
+hp : ∀ (w' : ↑(CutGeneratorLift.NormalDisk s)), ‖↑w'‖ < rho s / 2 → w' ≠ w
+hne : ¬‖↑w‖ = rho s
+hlt : ‖↑w‖ < rho s
+a✝ : rho s / 2 ≤ ‖↑w‖
+⊢ False
+failed
+exit 1 (both controls must fail semantically)

@@ -1,0 +1,30 @@
+import ActualBoundaryPsiSlabBoundary
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.CoreFramedTubeBridge
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): a tube point at HALF the attaching radius claimed on the filled boundary. -/
+theorem control_half_tube (t : I) (w : CutGeneratorLift.NormalDisk s) (hw : ‖(w : ℂ)‖ = rho s / 2) :
+    lowerPoint s (rho_le_periodic s) (CutParentBall.ballTube s (t, w)) ∈
+      filledBoundary s (rho_pos s) (rho_le_periodic s) := by
+  rw [lowerPoint_ballTube_mem_iff s (rho_pos s) (rho_le_periodic s) t w (by rw [hw]; linarith [rho_pos s])]
+  have := rho_pos s
+  linarith
+
+/-- CONTROL 2 (must fail): only points off the HALF tube excluded, same proof step for the sub-tube case. -/
+theorem control_weak_tube (t : I) (w : CutGeneratorLift.NormalDisk s) (hw1 : ‖(w : ℂ)‖ ≤ rho s)
+    (hp : ∀ w' : CutGeneratorLift.NormalDisk s, ‖(w' : ℂ)‖ < rho s / 2 → w' ≠ w) :
+    ‖(w : ℂ)‖ = rho s := by
+  by_contra hne
+  have hlt : ‖(w : ℂ)‖ < rho s := lt_of_le_of_ne hw1 hne
+  exact hp w (by linarith) rfl
+
+end Poincare4D.ActualBoundaryPsi
