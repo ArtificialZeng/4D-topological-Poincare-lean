@@ -1,0 +1,45 @@
+AUDIT	Poincare4D.ActualForcedTailExcursion.continuous_curve_mem_retained_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualForcedTailExcursion.exists_bottom_negative_excursion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualForcedTailExcursion.exists_top_negative_excursion	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualForcedTailExcursion.continuous_curve_mem_retained_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualForcedTailExcursion.exists_bottom_negative_excursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualForcedTailExcursion.exists_top_negative_excursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualForcedTailExcursion.exists_bottom_negative_excursion : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (p q : P) (γ : ℝ → P),
+  Continuous γ →
+    γ 0 = p →
+      γ 1 = q →
+        (Poincare4D.ProperCobordism.bottom ↑U) p ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+          (Poincare4D.ProperCobordism.bottom ↑U) q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+            q ∉
+                connectedComponentIn
+                  {z |
+                    (Poincare4D.ProperCobordism.bottom ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}
+                  p →
+              ∃ t ∈ Set.Ioo 0 1, R.bottom_function (γ t) < R.inputs.level m
+@Poincare4D.ActualForcedTailExcursion.exists_top_negative_excursion : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (p q : ↥U) (γ : ℝ → ↥U),
+  Continuous γ →
+    γ 0 = p →
+      γ 1 = q →
+        (Poincare4D.ProperCobordism.top ↑U) p ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+          (Poincare4D.ProperCobordism.top ↑U) q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+            q ∉
+                connectedComponentIn
+                  {z | (Poincare4D.ProperCobordism.top ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}
+                  p →
+              ∃ t ∈ Set.Ioo 0 1, R.top_function (γ t) < R.inputs.level m
