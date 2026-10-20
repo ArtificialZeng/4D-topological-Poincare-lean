@@ -1585191,6 +1585191,30 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 39
+    },
+    {
+      "at": "2026-10-20T12:25:22.286084+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY",
+      "candidate_sha": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2",
+      "record_sha256": "1d100ca089c97fd5353fff8068460ed37bc8994d1d1a5651195f67274e4c4ed2"
+    },
+    {
+      "at": "2026-10-20T12:25:22.375106+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-RETAINED-REGULAR-COLLAR",
+      "candidate_sha": "6db39a118271b3804878d43fb1252e976a53705c",
+      "record_sha256": "74e9d5dd30c32539ff6cc4139f5972501a495e2099c95773b811e63e386338b0"
+    },
+    {
+      "at": "2026-10-20T12:25:22.375137+00:00",
+      "kind": "actual_compact_piece_and_retained_collar_compiled",
+      "commits": [
+        "6b4f449d87d18d303cc5ee73858bdd59eb0751b2",
+        "6db39a118271b3804878d43fb1252e976a53705c"
+      ],
+      "peer_review": "running /root/closed_tail_milestone_peer",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1586115,7 +1586139,7 @@
       "deepseek": 39
     }
   },
-  "updated_at": "2026-10-20T12:23:20.432887+00:00",
+  "updated_at": "2026-10-20T12:25:22.375139+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1607577,8 +1607601,8 @@
     "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY": {
       "id": "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY",
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "ROOT_EXACT_ORIGINAL_COMPACT_PIECE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "allowed_paths": [
@@ -1607586,7 +1607610,9 @@
       ],
       "dependencies": [
         "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
-        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION"
+        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+        "CX-RETAINED-INSTANT-PUSH-DENSITY",
+        "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION"
       ],
       "development_dependency_pins": [
         {
@@ -1607596,6 +1607622,14 @@
         {
           "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
           "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+        },
+        {
+          "task_id": "CX-RETAINED-INSTANT-PUSH-DENSITY",
+          "candidate_sha": "7fea0b0585ee6482c365eb8c30cdfe560d9b367e"
+        },
+        {
+          "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+          "candidate_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
         }
       ],
       "spec_approved": true,
@@ -1607603,7 +1607637,69 @@
       "theorem_statement": "For SAME original R,n, filledHull(original stage)=closure(complement of literal retained closed-tail set). Upper-tail point compact closed component iff original point lies in filledHull. Retained tail/interior identity only after producer exists.",
       "consumer": "Actual compact first end improvement with original regular frontier/collar.",
       "next_step": "Combine actual retained regular closed density and collar.",
-      "updated_at": "2026-10-20T12:05:33.348403+00:00"
+      "updated_at": "2026-10-20T12:25:22.286120+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY": {
+          "6b4f449d87d18d303cc5ee73858bdd59eb0751b2": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY",
+            "candidate_sha": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2",
+            "base_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65",
+            "sources": {
+              "research/git_codex/actual_filled_regular_tail_identity/Audit.lean": "b0ac91477bad0cb84a4f2c41f965dc68f24386b14ef8ed4ccd3a2fca469cd4ef",
+              "research/git_codex/actual_filled_regular_tail_identity/ActualFilledRegularTailIdentity.lean": "41b341fb91fab257c6cc4fe6a5f076f355780719ebf8fed723704b18e013e0e1"
+            },
+            "build": {
+              "module": "ActualFilledRegularTailIdentity",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity/ActualFilledRegularTailIdentity.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity/objects/ActualFilledRegularTailIdentity.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity",
+              "exit_code": 0,
+              "started_at": "2026-10-20T12:11:41.277250+00:00",
+              "finished_at": "2026-10-20T12:11:48.221912+00:00",
+              "seconds": 6.944386375,
+              "source_sha256": "41b341fb91fab257c6cc4fe6a5f076f355780719ebf8fed723704b18e013e0e1",
+              "source_sha256_after": "41b341fb91fab257c6cc4fe6a5f076f355780719ebf8fed723704b18e013e0e1",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity/build/ActualFilledRegularTailIdentity-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "275a2fc2e5fce340ed6ec5a70a6a8f66cdacc69cc515ffbffa8090a93f656b4f",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_filled_regular_tail_identity/objects/ActualFilledRegularTailIdentity.olean",
+              "olean_sha256": "bd54c369b484224fdd155c25b39c3d195b8c9a5223d418df4d5c44790bfa3d31"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
+                "candidate_sha": "915d346e5443dfd646df468d0b365a7f9a26713a"
+              },
+              {
+                "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+                "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+              },
+              {
+                "task_id": "CX-RETAINED-INSTANT-PUSH-DENSITY",
+                "candidate_sha": "7fea0b0585ee6482c365eb8c30cdfe560d9b367e"
+              },
+              {
+                "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+                "candidate_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
+              }
+            ],
+            "record_sha256": "1d100ca089c97fd5353fff8068460ed37bc8994d1d1a5651195f67274e4c4ed2",
+            "recorded_at": "2026-10-20T12:25:22.285677+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2"
+      },
+      "candidate_sha": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2"
     },
     "development-pull-6fa83aa47cc7483b86580f95296e4ede": {
       "status": "HANDED_OFF",
@@ -1607652,14 +1607748,68 @@
           "candidate_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
         }
       ],
-      "state": "IN_PROGRESS",
-      "status": "ROOT_ORIGINAL_PRODUCT_COLLAR_RESTRICTION",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW",
       "spec_approved": true,
       "proof_accepted": false,
       "theorem_statement": "From SAME original R,n alone produce actual retained-level times [level,buffer] homeomorphic to retained part of SAME original slab; original height, face point and both physical-end laws.",
       "consumer": "Collared compact-component-deleted original Morse tail.",
       "next_step": "Assemble actual compact piece, exact frontier and collar, then pi0-injective handle exchanges remain.",
-      "updated_at": "2026-10-20T12:15:12.573094+00:00"
+      "updated_at": "2026-10-20T12:25:22.375131+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-RETAINED-REGULAR-COLLAR": {
+          "6db39a118271b3804878d43fb1252e976a53705c": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-RETAINED-REGULAR-COLLAR",
+            "candidate_sha": "6db39a118271b3804878d43fb1252e976a53705c",
+            "base_sha": "6b4f449d87d18d303cc5ee73858bdd59eb0751b2",
+            "sources": {
+              "research/git_codex/actual_retained_regular_collar/Audit.lean": "8c47b0373cb31552908b3e378a4290767ccff9bf94e37822cda757a4b507700c",
+              "research/git_codex/actual_retained_regular_collar/ActualRetainedRegularCollar.lean": "bc381aff551a1206cdae73985efcb566d342be97f20d58901fa7b2d8af866540"
+            },
+            "build": {
+              "module": "ActualRetainedRegularCollar",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar/ActualRetainedRegularCollar.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar/objects/ActualRetainedRegularCollar.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar",
+              "exit_code": 0,
+              "started_at": "2026-10-20T12:16:57.801044+00:00",
+              "finished_at": "2026-10-20T12:17:04.856658+00:00",
+              "seconds": 7.0554254169999995,
+              "source_sha256": "bc381aff551a1206cdae73985efcb566d342be97f20d58901fa7b2d8af866540",
+              "source_sha256_after": "bc381aff551a1206cdae73985efcb566d342be97f20d58901fa7b2d8af866540",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar/build/ActualRetainedRegularCollar-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "aa71ee5ee4157f4bb6df0b7e30bb72a9646ff22a616461505dc5897d3f9cfec4",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_regular_collar/objects/ActualRetainedRegularCollar.olean",
+              "olean_sha256": "17a3254e4b7a2122b495a04734528c08d79f922a509a88ff5fca8f0171b94774"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-118-RETAINED-COLLAR-COMPONENTS",
+                "candidate_sha": "173dae26f8f564119beaef89c2f00ef76fe52563"
+              },
+              {
+                "task_id": "CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION",
+                "candidate_sha": "7f97e868c30d6ea7959996b8291dc49e6c43ce65"
+              }
+            ],
+            "record_sha256": "74e9d5dd30c32539ff6cc4139f5972501a495e2099c95773b811e63e386338b0",
+            "recorded_at": "2026-10-20T12:25:22.375088+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-RETAINED-REGULAR-COLLAR": "6db39a118271b3804878d43fb1252e976a53705c"
+      },
+      "candidate_sha": "6db39a118271b3804878d43fb1252e976a53705c"
     },
     "DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE": {
       "id": "DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE",

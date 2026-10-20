@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:23:21.258099+00:00
+Updated: 2026-10-20T12:25:23.231079+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,8 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY | codex | IN_PROGRESS | Combine actual retained regular closed density and collar. |
-| CX-ACTUAL-RETAINED-REGULAR-COLLAR | codex | IN_PROGRESS | Assemble actual compact piece, exact frontier and collar, then pi0-injective handle exchanges remain. |
 | DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE | deepseek | CLAIMED | Development pull claim development-pull-ce4bea4cd3f140979517afbe1a0f36de |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -590,7 +588,7 @@ External reservation DS-118-RETAINED-COLLAR-COMPONENTS: AUTHOR_COMPILED_STD3_PEN
 External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-118-retained-collar-components/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
 External reservation CX-RETAINED-INSTANT-PUSH-DENSITY: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
-External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: ROOT_EXACT_ORIGINAL_COMPACT_PIECE — 
+External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
 External reservation development-pull-6fa83aa47cc7483b86580f95296e4ede: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-118-retained-collar-components/build/Audit-001.log
 research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-001.log
@@ -615,7 +613,7 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-007.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
-External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: ROOT_ORIGINAL_PRODUCT_COLLAR_RESTRICTION — 
+External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
 External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: READY_ACTUAL_FULL_LEVEL_ATLAS_AND_FINITE_RETAINED_FRONTIER — 
 External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
