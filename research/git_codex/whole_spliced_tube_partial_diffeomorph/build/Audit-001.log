@@ -1,0 +1,54 @@
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.injOn_of_positive_time_derivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_safe_positive_open_cylinder	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_whole_spliced_tube_partial_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_local_spliced_coordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_safe_positive_open_cylinder._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.openCylinder	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_joint_partial_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeSplicedTubePartialDiffeomorph.openCylinder_isOpen	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeSplicedTubeControl	6
+MODULE	WholeSplicedTubePartialDiffeomorph	2
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_safe_positive_open_cylinder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.WholeSplicedTubePartialDiffeomorph.injOn_of_positive_time_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_local_spliced_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_joint_partial_diffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_whole_spliced_tube_partial_diffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_whole_spliced_tube_partial_diffeomorph : ∀
+  (G : Poincare4D.ManifoldArcRealization.ArcParameters → Poincare4D.ManifoldArcRealization.ArcParameters),
+  ContDiff ℝ (↑⊤) G →
+    (∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), (G z).2 = z.2) →
+      (∀ (t : ℝ), G (t, 0) = (t, 0)) →
+        ∀ (O : Set Poincare4D.ManifoldArcRealization.ArcParameters),
+          IsOpen O →
+            (∀ t ∈ Set.Icc 0 1, (t, 0) ∈ O) →
+              ∃ r,
+                0 < r ∧
+                  ∃ C,
+                    C.source ⊆ O ∧
+                      (∀ t ∈ Set.Icc 0 1, ∀ (v : Fin 3 → ℝ), ‖v‖ ≤ r → (t, v) ∈ C.source) ∧
+                        ∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), ↑C.toPartialEquiv z = G z
+@Poincare4D.WholeSplicedTubePartialDiffeomorph.exists_joint_partial_diffeomorph : ∀
+  {G : Poincare4D.ManifoldArcRealization.ArcParameters → Poincare4D.ManifoldArcRealization.ArcParameters},
+  ContDiff ℝ (↑⊤) G →
+    ∀ {S : Set Poincare4D.ManifoldArcRealization.ArcParameters},
+      IsOpen S →
+        Set.InjOn G S →
+          (∀ x ∈ S,
+              ∃ C,
+                x ∈ C.source ∧
+                  C.source ⊆ S ∧ ∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), ↑C.toPartialEquiv z = G z) →
+            ∃ C,
+              C.source = S ∧
+                C.target = G '' S ∧ ∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), ↑C.toPartialEquiv z = G z
