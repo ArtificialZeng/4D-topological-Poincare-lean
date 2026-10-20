@@ -1,0 +1,71 @@
+AUDIT	Poincare4D.NormalPreservingNativeLift.scaled_forward	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.inverse_normal_on_target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_symm_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.liftedInverse	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.scaledCoords_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.nativeModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.nativeModel._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NormalPreservingNativeLift.scaledCoords	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.scaledCoords_continuous	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.liftedForward_smoothOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.planeModel	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.liftedForward	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.liftedInverse_smoothOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.scaled_inverse	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NormalPreservingNativeLift	24
+COUNT	24
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift : (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤) →
+  (∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) →
+    (w : ℝ) →
+      0 < w →
+        PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.nativeModel
+          Poincare4D.NormalPreservingNativeLift.nativeModel (ℝ × ↑unitInterval) (ℝ × ↑unitInterval) ↑⊤
+Poincare4D.NormalPreservingNativeLift.inverse_normal_on_target : ∀
+  (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤),
+  (∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) → ∀ z ∈ P.target, (↑P.symm.toPartialEquiv z).2 = z.2
+Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_source : ∀
+  (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤)
+  (hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) (w : ℝ) (hw : 0 < w),
+  (Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift P hP w hw).source =
+    Poincare4D.NormalPreservingNativeLift.scaledCoords w ⁻¹' P.source
+Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_target : ∀
+  (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤)
+  (hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) (w : ℝ) (hw : 0 < w),
+  (Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift P hP w hw).target =
+    Poincare4D.NormalPreservingNativeLift.scaledCoords w ⁻¹' P.target
+Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_apply : ∀
+  (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤)
+  (hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) (w : ℝ) (hw : 0 < w) (q : ℝ × ↑unitInterval),
+  ↑(Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift P hP w hw).toPartialEquiv q =
+    ((↑P.toPartialEquiv (q.1, w * ↑q.2)).1, q.2)
+Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift_symm_apply : ∀
+  (P :
+    PartialDiffeomorph Poincare4D.NormalPreservingNativeLift.planeModel Poincare4D.NormalPreservingNativeLift.planeModel
+      (ℝ × ℝ) (ℝ × ℝ) ↑⊤)
+  (hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2) (w : ℝ) (hw : 0 < w) (q : ℝ × ↑unitInterval),
+  ↑(Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift P hP w hw).symm.toPartialEquiv q =
+    ((↑P.symm.toPartialEquiv (q.1, w * ↑q.2)).1, q.2)
+'Poincare4D.NormalPreservingNativeLift.normalPreservingNativeLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
