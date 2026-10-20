@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:35:52.930330+00:00
+Updated: 2026-10-20T19:38:17.034647+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
-| claude | BUSY | 2026-10-20T14:17:46.526793+00:00 | Actual supported native UI shows real E2.6b page/band source and compiler activity, Stop button, empty input, no permission wait; latest author commit5944d0a0c. No message/permission/model change. |
-| deepseek | AVAILABLE | 2026-10-20T14:53:14.189871+00:00 | DS127 native chart progress preserved; after3 bounded attempts full foot composition transferred to Codex. Independent exact finite ordered crossing consumer DS128 ready. Old writer PIDs absent; no limits/counters reset. |
+| codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | 主控及两条独立证明线：ambient足盘两侧germ/native导数；接管有限紧像的互不交开环境图。protectedtail刚冻结提交。 |
+| claude | BUSY | 2026-10-20T19:38:16.125984+00:00 | 本轮直接读取原生UI：正在回复、运行中命令、Stop按钮、空输入、Opus5.5最高，周用量55%，无许可等待；已继续band/A。 |
+| deepseek | BUSY | 2026-10-20T19:38:16.125987+00:00 | DS142 STEP_LIMIT41，仅导入骨架，无新证明；原WIP保留。独立DS143已真实启动，runtime RUNNING/PIDs49760/49761，正在读取精确接口，尚无完成证明。 |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -41,6 +41,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH | deepseek | CLAIMED | Development pull claim development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222 |
 | CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
+| CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -740,6 +741,7 @@ External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQ
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: AUTHOR_COMPILED_ALL10_STD3_PROTECTED_INTERIOR — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
 External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUALLY_DELEGATED_CODEX_ISOLATED_DS142_TAKEOVER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
