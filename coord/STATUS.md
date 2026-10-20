@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T09:59:52.555761+00:00
+Updated: 2026-10-20T10:00:42.217293+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -33,7 +33,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-ORIGINAL-UPPER-SURGERY1 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
 | CX-OPEN-COVER-PI1-REPLACEMENT13 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
 | CX-ACTUAL-INDEX-TWO-CIRCLE-TUBE14 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
-| DS-111-NATIVE-CLOSED-TUBE-IMAGE | deepseek | CLAIMED | Development pull claim development-pull-dacbaf2c67c64ff89538aec1d3ad322b |
 | CX-ACTUAL-ATTACHING-CIRCLE-PI1 | codex | IN_PROGRESS | Positive actual closedtube annular exterior, originalimage equality and upper-level group induction. |
 | CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37 | codex | IN_PROGRESS | Parent commits/reviews this exact frozen geometry candidate and combines its literal overlap inclusion with separately owned DS110 annulus fundamental-group input and the original positive closed-tube identification. Root owns the final original-data endpoint; no dependency rebuild or original-theorem completion is asserted. |
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Finish genuine named original consumer; no unrelated wrappers or current-source duplicate writer. |
@@ -41,7 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-111-NATIVE-CLOSED-TUBE-IMAGE |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -554,7 +553,7 @@ External reservation CX-ACTUAL-ORIGINAL-UPPER-SURGERY1: AUTHOR_COMPILED_PENDING_
 External reservation CX-OPEN-COVER-PI1-REPLACEMENT13: AUTHOR_COMPILED_PENDING_MILESTONE — 
 External reservation CX-ACTUAL-INDEX-TWO-CIRCLE-TUBE14: AUTHOR_COMPILED_PENDING_MILESTONE — 
 External reservation DS-111-NATIVE-CLOSED-TUBE-IMAGE: READY_EXACT_SAME_ORIGINAL_CLOSED_TUBE_IMAGE — 
-External reservation development-pull-dacbaf2c67c64ff89538aec1d3ad322b: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-dacbaf2c67c64ff89538aec1d3ad322b: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
 External reservation CX-ACTUAL-ATTACHING-CIRCLE-PI1: AUTHOR_COMPILED_PENDING_GLOBAL_ACCEPTANCE — 
 External reservation CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37: AUTHOR_COMPILED_PENDING_GLOBAL_ACCEPTANCE — 
 External reservation CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
