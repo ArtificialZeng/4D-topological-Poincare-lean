@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T00:26:57.836398+00:00
+Updated: 2026-10-20T00:32:38.695177+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -18,11 +18,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
-| CX-TRANSVERSE-SPHERE-INTERSECTIONS | codex | IN_PROGRESS |  |
 | CX-NATIVE-RELATIVE-CRITICAL-SWAP | codex | IN_PROGRESS |  |
 | CX-THICK-HIGH-HANDLE-PI1 | codex | IN_PROGRESS |  |
 | DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES | deepseek | CLAIMED | Development pull claim development-pull-d8cf5e639cf244e584bc1b2ab916e05b |
 | CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE | codex | IN_PROGRESS |  |
+| DS-091-NORMAL-PROJECTION-COMPLEMENT | deepseek | READY | ONLY claim after prior DS090 lease releases; no overlapping processes |
+| CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -418,7 +419,7 @@ External reservation CX-ORIGINAL-DISTINCT-MORSE-REALIZATION: L2_SCOPED_INDEPENDE
 External reservation CX-HIGH-INDEX-CELL-PI1: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
-External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: ACTUAL_AGENT_ACK_HARD_PRODUCER_DEVELOPMENT — 
+External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: AUTHOR_FROZEN_REAL_FINITE_MEETINGS_AND_ORIGINAL_SPHERE_CONSUMER — 
 External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: AUTHOR_COMPILED_CP1_ACTUAL_NATIVE_GRADIENTLIKE_SMOOTH_COMPLETE_FLOW_CP2_ACTIVE — 
 External reservation DS-089-PAIRED-DERIVATIVE-EQUIV: AUTHOR_COMPILED_ACTUALLY_CONSUMED_BY_CODEX_IFT_PENDING_MILESTONE — 
 External reservation development-pull-74499ea4025d4b298ae622d88ef7a8e4: HANDED_OFF — Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56
@@ -427,6 +428,8 @@ External reservation CX-THICK-HIGH-HANDLE-PI1: ACTUAL_AGENT_ACK_NEW_PROOF_DEVELO
 External reservation DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES: READY_NEW_REAL_BOUNDARY_VALUE_CONSUMER — 
 External reservation CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE: ROOT_ACTUAL_PRECONDITION_DISCHARGE — 
 External reservation development-pull-d8cf5e639cf244e584bc1b2ab916e05b: AWAITING_HANDOFF — Explicit development pull claim
+External reservation DS-091-NORMAL-PROJECTION-COMPLEMENT: PREQUEUED_EXACT_TUBE_SARD_LINEAR_CONSUMER — 
+External reservation CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY: ACTUAL_AGENT_ACK_GEOMETRIC_PRODUCER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
