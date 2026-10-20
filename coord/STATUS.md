@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:35:22.092226+00:00
+Updated: 2026-10-20T19:35:52.930330+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,7 +40,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH | deepseek | CLAIMED | Development pull claim development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222 |
-| CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL | codex | IN_PROGRESS |  |
 | CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -738,7 +737,7 @@ External reservation CX-ORIGINAL-SMOOTH-RETAINED-HALFHANDLE-FAMILY: AUTHOR_COMPI
 External reservation DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUAL_COMPACT_WHOLE_IMAGES_TO_DISJOINT_NATIVE_TARGETS — 
 External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-142-actual-disjoint-native-halfhandle-targets/READY_FOR_COMMIT.json'
 External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQUEUED_EXACT_GEOMETRIC_FEET_ADJUNCTION_NOT_RUNNING — 
-External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: AUTHOR_COMPILED_ALL10_STD3_PROTECTED_INTERIOR — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
 External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
