@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T09:05:21.028387+00:00
+Updated: 2026-10-20T09:05:23.354944+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -28,11 +28,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
 | CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 | CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING | codex | IN_PROGRESS | Same-object local corner pair milestone semantic check in disjoint scope; global Whitney disk and canonical boundary framing remain open. |
-| DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY | deepseek | READY | Actually run exact shared queue once; no routine review wait or repeatedkernel proof. |
+| DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY | deepseek | CLAIMED | Development pull claim development-pull-f1f6c328264b4df29773a28a78562214 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -533,6 +533,7 @@ External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED 
 External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING: AUTHOR_COMPILED — 
 External reservation DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY: READY_EXACT_ORIGINAL_EDGE_VECTOR_TANGENCY — 
+External reservation development-pull-f1f6c328264b4df29773a28a78562214: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
