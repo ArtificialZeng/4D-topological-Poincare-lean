@@ -1,0 +1,1 @@
+Import WholeHalfhandleRelativeCollapse. The actual constructor is collapse; laws continuous_collapse, collapse_start, collapse_fixed, collapse_normal, collapse_finish. Exact accepted source list is source-manifest.json. DS145 consumer is not implemented in this packet. Root owns Git registration and scoped milestone acceptance.

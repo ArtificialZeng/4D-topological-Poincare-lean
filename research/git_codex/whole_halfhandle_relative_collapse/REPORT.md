@@ -1,0 +1,7 @@
+# Genuine whole model relative collapse
+
+Two mathematical modules prove an explicit jointly continuous deformation of the full closed half-handle domain. It fixes both complete feet and the entire physical zero face at every time, preserves every Fin3 normal label, starts at the identity and ends in the union of those three faces. No deformation or inverse is supplied as an assumption. The formula conjugates vertical contraction in the genuine canonical SquareThreeSideStraightening triangle; the physical clock is flipped before the existing straightening, so the correct BOTTOM face is fixed.
+
+Official Lean4.35 primary SquareRelativeCollapse-002 and WholeHalfhandleRelativeCollapse-005: exit0, empty logs. One Audit-001 covers all29 owned including private/generated constants, standard-three only, no owned axioms/unsafe/partial/implementedBy. Existing canonical straightening and actual-domain objects are reused without rebuilding their old sources. The failed ProbeContinuousCollapse is preserved as diagnostic WIP, not an accepted mathematical module; its failed receipt is retained.
+
+Actual consumer: DS145 eafe2239e4cee137ebd7d32f31fa4ef84d47d074. Instantiate its arbitrary branch homotopies using this actual collapse, then prove on the SAME literal Aplus a relative strong deformation retraction onto Aold union all actual branch physical zero faces. This model alone does not prove that actual conclusion, corner rounding, relative exchange, global pi0, 2/3 cancellation, DET or proper product.
