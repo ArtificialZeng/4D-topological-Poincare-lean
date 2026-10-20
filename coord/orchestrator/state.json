@@ -1585350,6 +1585350,13 @@
       "at": "2026-10-20T13:06:06.149671+00:00",
       "kind": "precise_successor_registered",
       "task": "DS-122-FINITE-CLOSED-COMPONENTS"
+    },
+    {
+      "at": "2026-10-20T13:06:17.621120+00:00",
+      "kind": "development_claimed",
+      "task": "DS-122-FINITE-CLOSED-COMPONENTS",
+      "claim_id": "development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586274,7 +1586281,7 @@
       "deepseek": 41
     }
   },
-  "updated_at": "2026-10-20T13:06:06.149677+00:00",
+  "updated_at": "2026-10-20T13:06:17.621154+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608584,7 +1608591,7 @@
         }
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_PRECISE_QUOTIENT_FRONTIER_FINITE_CONSUMER",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1608593,8 +1608600,40 @@
       "obligation_key": "closed-proper-locally-component-open-finite-frontier-implies-finite-components",
       "theorem_statement": "Connected X; closed proper S with intrinsically open components and Finite ConnectedComponents(frontier S) ->Finite ConnectedComponents S, by actual induced boundary inclusion quotient and DS121 surjection.",
       "consumer": "Original retained closed-tail finite component producer; root owns actual instantiation.",
-      "next_step": "Real quotient/surjection/Finite proof, no desired witness input.",
-      "updated_at": "2026-10-20T13:06:06.149268+00:00"
+      "next_step": "Development pull claim development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
+      "updated_at": "2026-10-20T13:06:17.621116+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
+          "at": "2026-10-20T13:06:17.621117+00:00"
+        }
+      ]
+    },
+    "development-pull-0cf2c389b3904bd98f3faa3193f0b45c": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-122-FINITE-CLOSED-COMPONENTS"
+      ],
+      "obligation_key": "closed-proper-locally-component-open-finite-frontier-implies-finite-components",
+      "allowed_paths": [
+        "research/git_deepseek/DS-122-finite-closed-components/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "d7a98ceb8614489b870842688eefdc17",
+      "dependency_pins": [
+        {
+          "task_id": "DS-121-CLOSED-COMPONENT-FRONTIER",
+          "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903"
+        }
+      ],
+      "claimed_at": "2026-10-20T13:06:17.621106+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
