@@ -3,10 +3,13 @@ research/git_deepseek/DS-095-actual-whitney-circle/ of
 /Users/zeng/Lean4D-worktrees/deepseek-4, branch agent/deepseek-4.
 
 Read ONLY DS-095-BRIEF.md beside this prompt, the compiled DS094 theorem and
-the named BasedCircle/Path API source. DS094 is genuinely author-compiled and
+the named InjectiveLoop/BasedCircle/Path API source. DS094 is genuinely author-compiled and
 host-committed at092c064dfbefb211c0269b308c12633e1794730e; consume it without
 reproving its arcs or finite intersections. The existing pathToCircle quotient
-API supplies continuity; do NOT reconstruct quotient circle infrastructure.
+API supplies continuity AND pathToCircle_trans_injective supplies quotient
+injectivity. Import DifferentialGeometry.Topology.LoopSpace.InjectiveLoop;
+apply it to γ and δ.symm. Do NOT reconstruct quotient circle infrastructure
+or duplicate its already proved injectivity case split.
 
 Prove the precise generic two-arc embedded-circle lemma and the actual DS094
 same-original-map consumer in the brief. Write the Lean file immediately and

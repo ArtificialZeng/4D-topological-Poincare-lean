@@ -34,7 +34,7 @@ boundary certificate. Do not introduce a desired embedding as an assumption.
 Use the ALREADY EXISTING quotient-loop implementation:
 
 * Minimal import:
-  `DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle`
+  `DifferentialGeometry.Topology.LoopSpace.InjectiveLoop` (already compiled; it imports BasedCircle)
 * Namespace `DifferentialGeometry.Topology`:
   `pathToCircle (p : Path x x) : C(loopCircle,X)`;
   `pathToCircle_coe p (s : unitInterval)` evaluates it exactly on the original
@@ -45,10 +45,21 @@ Use the ALREADY EXISTING quotient-loop implementation:
 * Construct `e := pathToCircle (γ.trans δ.symm)`; do not reimplement AddCircle
   quotient continuity. Mathlib `Topology/Path.lean` has `Path.trans_apply`,
   `Path.trans_range`, `Path.symm_apply`, and the exact endpoint laws.
-* Every original representative s∈[0,1] belongs to the first or second half.
-  Rescale to `2*s` or `2*(1-s)`. Given the two exact half formulas, the paths'
-  injectivity and hcross identify all coincident circle points. The seam 0=1
-  is the existing period-one quotient identity, not equality of real numbers.
+* REUSE the already proved core injection theorem, do not repeat its case split:
+  ```lean
+  pathToCircle_trans_injective
+    (hp : Function.Injective p) (hq : Function.Injective q)
+    (hpq : Set.range p ∩ Set.range q ⊆ {a,b}) :
+    Function.Injective (pathToCircle (p.trans q))
+  ```
+  Apply p:=γ and q:=δ.symm. Injectivity of δ.symm follows from hδ and
+  unitInterval.symm; hcross gives the range-intersection subset of endpoints.
+  Source is exactly `DifferentialGeometry/Topology/LoopSpace/InjectiveLoop.lean`.
+* Only the exact firstHalf/secondHalf formulas and union-range wrapper remain.
+  Use Path.trans_apply and pathToCircle_coe. The seam0=1 uses the existing
+  period-one quotient identity, not equality of real numbers. For union-range,
+  pathToCircle_coe plus unitInterval_to_loopCircle_surjective and
+  Path.trans_range suffice. Do not reproduce the existing injectivity proof.
 * Continuous+injective from compact loopCircle to Hausdorff X supplies the
   closed embedding. Do not assume local flatness from a topological embedding.
 
@@ -74,7 +85,7 @@ finite list, desired arcs, desired circle, or sign pairing is a new original
 input. Keep actual γ,δ source domains in the final existential if useful.
 
 Minimal reading is this packet, the DS094 theorem source and the named
-BasedCircle/Path APIs. Search only a named `.lean` file for a concrete compiler
+InjectiveLoop/BasedCircle/Path APIs. Search only a named `.lean` file for a concrete compiler
 error; no repository census, old proof reimplementation or unchanged library
 rebuild. Reuse the DS094 environment, prepending this new objects bank. Write
 main source early and compile; do not spend the call exploring other routes.
