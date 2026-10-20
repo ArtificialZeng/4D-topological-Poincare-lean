@@ -1585366,6 +1585366,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 42
+    },
+    {
+      "at": "2026-10-20T13:09:06.026341+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
+      "reason": "Author compiled 3708cafa779817994ad48dd208084b24aa569052"
+    },
+    {
+      "at": "2026-10-20T13:09:06.026348+00:00",
+      "kind": "author_compiled",
+      "task": "DS-122-FINITE-CLOSED-COMPONENTS",
+      "candidate_sha": "3708cafa779817994ad48dd208084b24aa569052",
+      "record_sha256": "859f70c9a9646694ab5d224752301346a6551d764d95e7640d334c8c840413a8"
     }
   ],
   "milestones": [
@@ -1586290,7 +1586303,7 @@
       "deepseek": 42
     }
   },
-  "updated_at": "2026-10-20T13:06:19.311148+00:00",
+  "updated_at": "2026-10-20T13:09:06.026373+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1608600,7 +1608613,7 @@
         }
       ],
       "sources": [],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_PRECISE_QUOTIENT_FRONTIER_FINITE_CONSUMER",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1608609,19 +1608622,130 @@
       "obligation_key": "closed-proper-locally-component-open-finite-frontier-implies-finite-components",
       "theorem_statement": "Connected X; closed proper S with intrinsically open components and Finite ConnectedComponents(frontier S) ->Finite ConnectedComponents S, by actual induced boundary inclusion quotient and DS121 surjection.",
       "consumer": "Original retained closed-tail finite component producer; root owns actual instantiation.",
-      "next_step": "Development pull claim development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
-      "updated_at": "2026-10-20T13:06:17.621116+00:00",
+      "next_step": "Root consumer instantiates finite_connectedComponents with the original closed tail set S, its intrinsic open components, and the DS119/120 actual-frontier finiteness facts; this closes only the finite intrinsic component count of the retained closed tail, not a handle exchange, Whitney/DET step, proper product, or original Poincare theorem.",
+      "updated_at": "2026-10-20T13:09:06.026345+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-0cf2c389b3904bd98f3faa3193f0b45c",
           "at": "2026-10-20T13:06:17.621117+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 3708cafa779817994ad48dd208084b24aa569052",
+          "at": "2026-10-20T13:09:06.026337+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T13:09:06.026347+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-122-FINITE-CLOSED-COMPONENTS": {
+          "3708cafa779817994ad48dd208084b24aa569052": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-122-FINITE-CLOSED-COMPONENTS",
+            "candidate_sha": "3708cafa779817994ad48dd208084b24aa569052",
+            "base_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+            "sources": {
+              "research/git_deepseek/DS-122-finite-closed-components/source/Audit.lean": "bda0e25c33e1d428fc45e44d5bf2542e507e20c4ae4ed28f00a5ba598d4c322b",
+              "research/git_deepseek/DS-122-finite-closed-components/source/FiniteClosedComponents.lean": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295"
+            },
+            "build": {
+              "module": "FiniteClosedComponents",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/source/FiniteClosedComponents.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/objects/FiniteClosedComponents.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components",
+              "started_at": "2026-10-20T13:08:15.760409+00:00",
+              "finished_at": "2026-10-20T13:08:18.154375+00:00",
+              "exit_code": 0,
+              "source_sha256": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295",
+              "source_sha256_after": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295",
+              "source_stable": true,
+              "seconds": 2.393772791,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-002.log",
+              "log_sha256": "2bf8653ba5f8f1f63e977d818ab73531d3ffe350e5fa97a862f5237ee74ce436",
+              "environment": "environment/environment.json",
+              "environment_sha256": "e8541cad562365c07ff60b3b331881300981b7cf1451335e487a42301610ce5e",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/objects/FiniteClosedComponents.olean",
+              "olean_sha256": "8f1d605e8328344b6d609ce6d959adb51d52de303fe5af0851910d07d48fdce0"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-121-CLOSED-COMPONENT-FRONTIER",
+                "candidate_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903"
+              }
+            ],
+            "record_sha256": "859f70c9a9646694ab5d224752301346a6551d764d95e7640d334c8c840413a8",
+            "recorded_at": "2026-10-20T13:09:06.026303+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-122-FINITE-CLOSED-COMPONENTS": "3708cafa779817994ad48dd208084b24aa569052"
+      },
+      "candidate_sha": "3708cafa779817994ad48dd208084b24aa569052",
+      "base_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+      "host_commit": {
+        "candidate_sha": "3708cafa779817994ad48dd208084b24aa569052",
+        "base_sha": "6d63910acea382b4b0f88154e80a29a96cf3e903",
+        "sources": {
+          "research/git_deepseek/DS-122-finite-closed-components/source/Audit.lean": "bda0e25c33e1d428fc45e44d5bf2542e507e20c4ae4ed28f00a5ba598d4c322b",
+          "research/git_deepseek/DS-122-finite-closed-components/source/FiniteClosedComponents.lean": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295"
+        },
+        "build": {
+          "module": "FiniteClosedComponents",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/source/FiniteClosedComponents.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/objects/FiniteClosedComponents.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components",
+          "started_at": "2026-10-20T13:08:15.760409+00:00",
+          "finished_at": "2026-10-20T13:08:18.154375+00:00",
+          "exit_code": 0,
+          "source_sha256": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295",
+          "source_sha256_after": "18515243cdd13dae21475b715f8fe365f9e7af6cda6dce3a53e65ee55cdd2295",
+          "source_stable": true,
+          "seconds": 2.393772791,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-002.log",
+          "log_sha256": "2bf8653ba5f8f1f63e977d818ab73531d3ffe350e5fa97a862f5237ee74ce436",
+          "environment": "environment/environment.json",
+          "environment_sha256": "e8541cad562365c07ff60b3b331881300981b7cf1451335e487a42301610ce5e",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-122-finite-closed-components/objects/FiniteClosedComponents.olean",
+          "olean_sha256": "8f1d605e8328344b6d609ce6d959adb51d52de303fe5af0851910d07d48fdce0"
+        },
+        "next_step": "Root consumer instantiates finite_connectedComponents with the original closed tail set S, its intrinsic open components, and the DS119/120 actual-frontier finiteness facts; this closes only the finite intrinsic component count of the retained closed tail, not a handle exchange, Whitney/DET step, proper product, or original Poincare theorem.",
+        "manifest_sha256": "a15c5c3db3cb8115643a0edf94acdac56781871a090359a56b057952946702ca",
+        "committed_files": [
+          "research/git_deepseek/DS-122-finite-closed-components/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-122-finite-closed-components/REPORT.md",
+          "research/git_deepseek/DS-122-finite-closed-components/build/Audit-001.json",
+          "research/git_deepseek/DS-122-finite-closed-components/build/Audit-001.log",
+          "research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-001.json",
+          "research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-001.log",
+          "research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-002.json",
+          "research/git_deepseek/DS-122-finite-closed-components/build/FiniteClosedComponents-002.log",
+          "research/git_deepseek/DS-122-finite-closed-components/environment/build.py",
+          "research/git_deepseek/DS-122-finite-closed-components/environment/environment.json",
+          "research/git_deepseek/DS-122-finite-closed-components/source/Audit.lean",
+          "research/git_deepseek/DS-122-finite-closed-components/source/FiniteClosedComponents.lean"
+        ]
+      }
     },
     "development-pull-0cf2c389b3904bd98f3faa3193f0b45c": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-122-FINITE-CLOSED-COMPONENTS"
@@ -1608642,7 +1608766,8 @@
         }
       ],
       "claimed_at": "2026-10-20T13:06:17.621106+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 3708cafa779817994ad48dd208084b24aa569052",
+      "released_at": "2026-10-20T13:09:06.026330+00:00"
     }
   },
   "recovery": {
@@ -1609233,6 +1609358,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "93828e8f9317643ab81b7d5b1bab85b704766f3678d91d2e87fea004210dd98e",
       "updated_at": "2026-10-20T13:01:44.778735+00:00"
+    },
+    "closed-proper-locally-component-open-finite-frontier-implies-finite-components": {
+      "task_id": "DS-122-FINITE-CLOSED-COMPONENTS",
+      "candidate_sha": "3708cafa779817994ad48dd208084b24aa569052",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "859f70c9a9646694ab5d224752301346a6551d764d95e7640d334c8c840413a8",
+      "updated_at": "2026-10-20T13:09:06.026326+00:00"
     }
   },
   "dispatch_context_policy": {
