@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:61:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑S.smooth.chart.toPartialEquiv (wholeAmbientParameters ?q)
+in the target expression
+  wholeAmbientParameters q ∈ ↑S.smooth.chart.toOpenPartialHomeomorph.symm.symm ⁻¹' (retainedSet R m)ᶜ
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+m : ℕ
+D : Set P
+p q✝ : P
+T : RegularArcTube D p q✝
+C : CollaredNeatTube T R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+H : RetainedHalfspaceChart C R.function ⇑(bottom ↑U)
+S : BottomPhysicalSmoothRetainedHalfhandle R m C H
+q : WholeHalfHandleDomain S.smooth.calibrated.base.radius
+ht : 0 < ↑q.1.1 ∧ ↑q.1.1 < 1
+⊢ wholeAmbientParameters q ∈ ↑S.smooth.chart.toOpenPartialHomeomorph.symm.symm ⁻¹' (retainedSet R m)ᶜ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    C
+  has type
+    @CollaredNeatTube P inst✝³ inst✝² D p q✝ T R.bottom_function (R.inputs.level m)
+      {x | (bottom ↑U) x ∈ retainedSet R m}
+  but is expected to have type
+    @CollaredNeatTube P inst✝³ inst✝² D p q✝ T R.bottom_function (R.inputs.level m)
+      {x | (bottom ↑U) x ∈ RetainedClosedComponents.retained {y | R.inputs.level m ≤ R.function y}}
+  in the application
+    @WholeHalfHandleBase.radius P inst✝³ inst✝² D p q✝ T R.bottom_function (R.inputs.level m)
+      {x | (bottom ↑U) x ∈ RetainedClosedComponents.retained {y | R.inputs.level m ≤ R.function y}} C
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:129:4: error: Application type mismatch: The argument
+  S.smooth.calibrated.base.radius_pos
+has type
+  0 < S.smooth.calibrated.base.radius
+of sort `Prop` but is expected to have type
+  BottomPhysicalSmoothRetainedHalfhandle R m C H
+of sort `Type` in the application
+  exists_free_zero_corner_chart S.smooth.calibrated.base.radius_pos
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:128:9: error: Tactic `rcases` failed: `x✝ : ?m.1018` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:205:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑S.smooth.chart.toPartialEquiv (wholeAmbientParameters ?q)
+in the target expression
+  wholeAmbientParameters q ∈ ↑S.smooth.chart.toOpenPartialHomeomorph.symm.symm ⁻¹' (retainedSet R m)ᶜ
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+m : ℕ
+D : Set ↥U
+p q✝ : ↥U
+T : RegularArcTube D p q✝
+C : CollaredNeatTube T R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+H : RetainedHalfspaceChart C R.function ⇑(top ↑U)
+S : TopPhysicalSmoothRetainedHalfhandle R m C H
+q : WholeHalfHandleDomain S.smooth.calibrated.base.radius
+ht : 0 < ↑q.1.1 ∧ ↑q.1.1 < 1
+⊢ wholeAmbientParameters q ∈ ↑S.smooth.chart.toOpenPartialHomeomorph.symm.symm ⁻¹' (retainedSet R m)ᶜ
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    C
+  has type
+    @CollaredNeatTube (↥U) instTopologicalSpaceSubtype U.instChartedSpace D p q✝ T R.top_function (R.inputs.level m)
+      {x | (top ↑U) x ∈ retainedSet R m}
+  but is expected to have type
+    @CollaredNeatTube (↥U) instTopologicalSpaceSubtype U.instChartedSpace D p q✝ T R.top_function (R.inputs.level m)
+      {x | (top ↑U) x ∈ RetainedClosedComponents.retained {y | R.inputs.level m ≤ R.function y}}
+  in the application
+    @WholeHalfHandleBase.radius (↥U) instTopologicalSpaceSubtype U.instChartedSpace D p q✝ T R.top_function
+      (R.inputs.level m) {x | (top ↑U) x ∈ RetainedClosedComponents.retained {y | R.inputs.level m ≤ R.function y}} C
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:273:4: error: Application type mismatch: The argument
+  S.smooth.calibrated.base.radius_pos
+has type
+  0 < S.smooth.calibrated.base.radius
+of sort `Prop` but is expected to have type
+  TopPhysicalSmoothRetainedHalfhandle R m C H
+of sort `Type` in the application
+  exists_free_zero_corner_chart S.smooth.calibrated.base.radius_pos
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_free_face_charts/ActualFreeFaceCharts.lean:272:9: error: Tactic `rcases` failed: `x✝ : ?m.1020` is not an inductive datatype
