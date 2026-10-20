@@ -1586242,6 +1586242,19 @@
       "commit": "1c31061bbd09f21e5906f53a163bacd92198ec6c",
       "retained_complement_equality_claimed": false,
       "retained_feet_claimed": false
+    },
+    {
+      "at": "2026-10-20T15:53:44.915776+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
+      "reason": "Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36"
+    },
+    {
+      "at": "2026-10-20T15:53:44.915783+00:00",
+      "kind": "author_compiled",
+      "task": "DS-131-EXCURSION-FEET-INJECTIVE",
+      "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+      "record_sha256": "565ec590753e0da11088988ee8392965a9d52d577c8b74db079e488eb87a6385"
     }
   ],
   "milestones": [
@@ -1587166,7 +1587179,7 @@
       "deepseek": 54
     }
   },
-  "updated_at": "2026-10-20T15:51:38.392093+00:00",
+  "updated_at": "2026-10-20T15:53:44.915819+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1612695,14 +1612708,14 @@
         "DS-130-AFFINE-EXCURSION-CLOCK"
       ],
       "sources": [],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_NEW_FEET_INJECTIVITY",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "ds-131-excursion-feet-injective",
       "theorem_statement": "# DS-131-EXCURSION-FEET-INJECTIVE\n\nOwner DeepSeek; only deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/. DS130 a8893bcb7222f607748adf2374595e4eda0d4582 author003/Audit001 ALL22 completed; root only removed forbidden.gitignore from host manifest. No reprove affine calculus or DS129 decomposition.\n\nNew real consumer: finitely many negative excursion intervals cut from SAME original disjoint core arcs have NEW endpoint feet. Unlike the original p/q feet, their total injectivity is not an input; prove it from intervals and original arcs. Needed to choose pairwise disjoint actual retained normal3disks using existing finite compact-neighborhood theorem.\n\nGeneric exact data: arbitrary type M; N:Nat; gamma:Fin N->R->M; each gamma_i InjOn Icc01; distinct parents have Disjoint (gamma_i image Icc01)(gamma_j image Icc01). For each parent i, n_i:Nat and l_i,r_i:Fin(n_i)->R with0<=l_i(u)<r_i(u)<=1 and forall u<v, r_i(u)<l_i(v). Define FootIndex=(Sigma i:Fin N,Fin(n_i)) x Bool. Define foot(i,u,b):=gamma_i(if b then r_i(u) else l_i(u)). PROVE Injective foot. No desired global foot injectivity/disjoint-neighborhood assumption, topology or gamma global injectivity. Empty parents/counts valid.\n\nRecommended proof checkpoint1 scalar endpointTime:(Fin n x Bool)->R injective from strict interval separation and within-interval l<r (cases index equal and Bool; otherwise order implies all endpoints strictly ordered). checkpoint2 full dependent-Sigma global foot injectivity: if parent unequal, actual range disjoint contradiction with real Icc bounds; if parent equal, use original gamma InjOn then checkpoint1 and dependent index ext. Avoid proving again original finite disjoint arc producer.\n\nUse direct Mathlib basics/Fin/Sigma; source plus official435 compile and ALL-owned std3/safety. IMMEDIATELY complete READY_FOR_COMMIT.json exactrepo paths/source_files/full primary successful build/next_step, without optional extra probes. IMPORTANT HOST MANIFEST: EXCLUDE .gitignore, objects/, caches and directories; allowed small .lean/.md/.json/.log/.py/.txt files ONLY, and INCLUDE READY itself. Never ask for broader permissions to make a manifest filename pass. No other source edits, no whole-project grep/rebuild, no false final theorem claim.\n",
       "consumer": "Genuine disjoint normal3D attaching feet for original retained-tail subarcs",
-      "updated_at": "2026-10-20T15:49:03.143850+00:00",
+      "updated_at": "2026-10-20T15:53:44.915780+00:00",
       "prompt_path": "coord/dispatch/deepseek-excursion-feet-injective/PROMPT.txt",
       "development_dependency_pins": [
         {
@@ -1612710,18 +1612723,126 @@
           "candidate_sha": "a8893bcb7222f607748adf2374595e4eda0d4582"
         }
       ],
-      "next_step": "Development pull claim development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
+      "next_step": "Codex finite compact-neighbourhood consumer instantiates foot_injective on the SAME original disjoint core arcs and the finitely many negative excursion intervals, then chooses pairwise disjoint actual retained normal3disks from the now-proved distinct feet; no original theorem completion claimed.",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
           "at": "2026-10-20T15:49:03.143853+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+          "at": "2026-10-20T15:53:44.915772+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T15:53:44.915781+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-131-EXCURSION-FEET-INJECTIVE": {
+          "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-131-EXCURSION-FEET-INJECTIVE",
+            "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+            "base_sha": "a8893bcb7222f607748adf2374595e4eda0d4582",
+            "sources": {
+              "research/git_deepseek/DS-131-excursion-feet-injective/source/ExcursionFeetInjective.lean": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+              "research/git_deepseek/DS-131-excursion-feet-injective/source/Audit.lean": "47d4d0f2f83e93576bf5a5de0ec49dcb00af6a89492a13fdb1a97cd64a71a311"
+            },
+            "build": {
+              "module": "ExcursionFeetInjective",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/source/ExcursionFeetInjective.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/objects/ExcursionFeetInjective.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective",
+              "started_at": "2026-10-20T15:52:53.133060+00:00",
+              "finished_at": "2026-10-20T15:52:57.573366+00:00",
+              "exit_code": 0,
+              "source_sha256": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+              "source_sha256_after": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+              "source_stable": true,
+              "seconds": 4.439647834,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/build/ExcursionFeetInjective-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "47f891c1d015799041e31d99fb8daed8ef7de6ea5d15e1251f50bd2c98d273ac",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/objects/ExcursionFeetInjective.olean",
+              "olean_sha256": "7dcca397c8508e91808da69a605dc7827d9174d062006287b7be0cefc3e4fec1"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-130-AFFINE-EXCURSION-CLOCK",
+                "candidate_sha": "a8893bcb7222f607748adf2374595e4eda0d4582"
+              }
+            ],
+            "record_sha256": "565ec590753e0da11088988ee8392965a9d52d577c8b74db079e488eb87a6385",
+            "recorded_at": "2026-10-20T15:53:44.915734+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-131-EXCURSION-FEET-INJECTIVE": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36"
+      },
+      "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+      "base_sha": "a8893bcb7222f607748adf2374595e4eda0d4582",
+      "host_commit": {
+        "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+        "base_sha": "a8893bcb7222f607748adf2374595e4eda0d4582",
+        "sources": {
+          "research/git_deepseek/DS-131-excursion-feet-injective/source/ExcursionFeetInjective.lean": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+          "research/git_deepseek/DS-131-excursion-feet-injective/source/Audit.lean": "47d4d0f2f83e93576bf5a5de0ec49dcb00af6a89492a13fdb1a97cd64a71a311"
+        },
+        "build": {
+          "module": "ExcursionFeetInjective",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/source/ExcursionFeetInjective.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/objects/ExcursionFeetInjective.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective",
+          "started_at": "2026-10-20T15:52:53.133060+00:00",
+          "finished_at": "2026-10-20T15:52:57.573366+00:00",
+          "exit_code": 0,
+          "source_sha256": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+          "source_sha256_after": "ac25da7aae8c7a26ad42cfa463be7c9b85c9dba2e2b870dc21b8d3b7b049903b",
+          "source_stable": true,
+          "seconds": 4.439647834,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/build/ExcursionFeetInjective-001.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment/environment.json",
+          "environment_sha256": "47f891c1d015799041e31d99fb8daed8ef7de6ea5d15e1251f50bd2c98d273ac",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/objects/ExcursionFeetInjective.olean",
+          "olean_sha256": "7dcca397c8508e91808da69a605dc7827d9174d062006287b7be0cefc3e4fec1"
+        },
+        "next_step": "Codex finite compact-neighbourhood consumer instantiates foot_injective on the SAME original disjoint core arcs and the finitely many negative excursion intervals, then chooses pairwise disjoint actual retained normal3disks from the now-proved distinct feet; no original theorem completion claimed.",
+        "manifest_sha256": "4ae8c6287b73c8fa1a90bcedd1c30c56c1c3978d15fce64a6b96ab8fa788564b",
+        "committed_files": [
+          "research/git_deepseek/DS-131-excursion-feet-injective/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-131-excursion-feet-injective/build/Audit-001.json",
+          "research/git_deepseek/DS-131-excursion-feet-injective/build/Audit-001.log",
+          "research/git_deepseek/DS-131-excursion-feet-injective/build/ExcursionFeetInjective-001.json",
+          "research/git_deepseek/DS-131-excursion-feet-injective/build/ExcursionFeetInjective-001.log",
+          "research/git_deepseek/DS-131-excursion-feet-injective/environment/build.py",
+          "research/git_deepseek/DS-131-excursion-feet-injective/environment/environment.json",
+          "research/git_deepseek/DS-131-excursion-feet-injective/source/Audit.lean",
+          "research/git_deepseek/DS-131-excursion-feet-injective/source/ExcursionFeetInjective.lean"
+        ]
+      }
     },
     "development-pull-a50ebd386dfc45a6bffaba463fae8f1f": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-131-EXCURSION-FEET-INJECTIVE"
@@ -1612742,7 +1612863,8 @@
         }
       ],
       "claimed_at": "2026-10-20T15:49:03.143832+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+      "released_at": "2026-10-20T15:53:44.915761+00:00"
     }
   },
   "recovery": {
@@ -1613543,6 +1613665,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "a1b6bf9fdc3ff8d455360390defa19dd82eb986c6b8bb3a464003cf33d218a07",
       "updated_at": "2026-10-20T15:51:38.391977+00:00"
+    },
+    "ds-131-excursion-feet-injective": {
+      "task_id": "DS-131-EXCURSION-FEET-INJECTIVE",
+      "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "565ec590753e0da11088988ee8392965a9d52d577c8b74db079e488eb87a6385",
+      "updated_at": "2026-10-20T15:53:44.915754+00:00"
     }
   },
   "dispatch_context_policy": {
