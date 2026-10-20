@@ -1,0 +1,22 @@
+import ActualBoundaryPsiMoveIsotopy
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology Schoenflies
+
+/-- CONTROL 1 (must fail): the Alexander isotopy is supported in the given straightened disk, not in a smaller one. -/
+theorem control_support_shrinks (φ e : Plane ≃ₜ Plane) (he : EqOn e id (φ '' ball (0 : Plane) 1)ᶜ) :
+    ∃ H : ℝ → Plane ≃ₜ Plane, H 0 = Homeomorph.refl Plane ∧ H 1 = e ∧
+      ∀ t, EqOn (H t) id (φ '' ball (0 : Plane) (1 / 2))ᶜ := by
+  obtain ⟨H, -, -, h0, h1, hsupp⟩ := exists_isotopy_supported_image_ball φ e he
+  exact ⟨H, h0, h1, hsupp⟩
+
+/-- CONTROL 2 (must fail): the chart transport is the identity only off the chart preimage of the support, not on
+the whole chart domain. -/
+theorem control_chart_identity {X : Type*} [TopologicalSpace X] {V : Set X} {W : Set Plane} (κ : V ≃ₜ W)
+    {K : Set Plane} (hKW : K ⊆ W) (I : SupportedIsotopy K) (t : ℝ) {x : X} (hx : x ∈ V) :
+    chartMove κ hKW I t x = x := by
+  exact chartMove_eq_self κ hKW I t (fun _ => by assumption)
+
+end Poincare4D.ActualBoundaryPsi
