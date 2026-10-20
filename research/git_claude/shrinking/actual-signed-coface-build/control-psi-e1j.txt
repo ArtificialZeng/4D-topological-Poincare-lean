@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPantsModel.lean:25:2: error: linarith failed to find a contradiction
+s : Bool
+t : ↑I
+u : ℝ
+hu : |u| ≤ rho s
+hu0 : u ≠ 0
+hρ : rho s < 1 / 8
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+hh0 : 0 ≤ ↑t * (1 - ↑t)
+hh1 : ↑t * (1 - ↑t) ≤ 1 / 4
+hu' : |u| < 1 / 8
+hcos : 1 - (u / 2) ^ 2 / 2 ≤ Real.cos (u / 2)
+a✝ : (1 / 4 + 3 / 4 * (↑t * (1 - ↑t))) * Real.cos (u / 2) - 4 * u * (↑t * (1 - ↑t)) ^ 2 ≤ 1 / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPantsModel.lean:36:74: error: unsolved goals
+case inl.false
+s : Bool
+c : ℝ
+hc : |c| = 1
+q : HoleFeet
+h1 : |(GlobalSelfPlumbing.center q.1 - ↑c).re| ≤ ‖GlobalSelfPlumbing.center q.1 - ↑c‖
+hc' : c = 1
+⊢ False
+
+case inr.true
+s : Bool
+c : ℝ
+hc : |c| = 1
+q : HoleFeet
+h1 : |(GlobalSelfPlumbing.center q.1 - ↑c).re| ≤ ‖GlobalSelfPlumbing.center q.1 - ↑c‖
+hc' : c = -1
+⊢ False
+exit 1 (both controls must fail semantically)
