@@ -1,0 +1,59 @@
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_componentIn_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualPhysicalComponentInfinite.0.Poincare4D.ActualPhysicalRetainedComponentInfinite.component_contains_open	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_connectedComponent_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_componentIn_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_component_contains_open	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualPhysicalComponentInfinite.0.Poincare4D.ActualPhysicalRetainedComponentInfinite.exists_strict_point_in_open	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_connectedComponent_infinite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_component_contains_open	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualPhysicalComponentInfinite	10
+COUNT	10
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_component_contains_open : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (x : ↑(⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)),
+  ∃ O,
+    IsOpen O ∧
+      O.Nonempty ∧
+        O ⊆
+          connectedComponentIn
+            (⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ↑x
+'Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_component_contains_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_component_contains_open : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (x : ↑(⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)),
+  ∃ O,
+    IsOpen O ∧
+      O.Nonempty ∧
+        O ⊆
+          connectedComponentIn
+            (⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ↑x
+'Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_component_contains_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_connectedComponent_infinite : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (x : ↑(⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)),
+  (connectedComponent x).Infinite
+'Poincare4D.ActualPhysicalRetainedComponentInfinite.original_bottom_connectedComponent_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_connectedComponent_infinite : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (x : ↑(⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)),
+  (connectedComponent x).Infinite
+'Poincare4D.ActualPhysicalRetainedComponentInfinite.original_top_connectedComponent_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

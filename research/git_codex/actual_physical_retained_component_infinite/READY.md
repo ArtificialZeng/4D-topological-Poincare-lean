@@ -1,0 +1,1 @@
+BOTH ends actual SAME-R physical retained components internally contain a nonempty ambient open set and infinitely many actual intrinsic/ambient points. One math module official4.35 empty log; ONE ALL10 std3/safety PASS. No endpoint/forest/globalpi0/exchange claim. Root pins predecessor candidate SHA and commits.
