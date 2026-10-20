@@ -1,0 +1,61 @@
+@exists_original_regular_foot_halfcorner : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (R : OriginalRealization U) (n : ℕ)
+  (p : P), R.bottom_function p = R.inputs.level n → Nonempty (OriginalFootHalfcornerData R n p)
+@OriginalFootHalfcornerData : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] → {U : Opens P} → OriginalRealization U → ℕ → P → Type
+@OriginalFootHalfcornerData.map : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] →
+          {U : Opens P} →
+            {R : OriginalRealization U} →
+              {n : ℕ} →
+                {p : P} →
+                  (self : OriginalFootHalfcornerData R n p) →
+                    FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval → ↑(CappedCylinder ↑U)
+@OriginalFootHalfcornerData.height : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : P} (self : OriginalFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  R.function (self.map q) = R.inputs.level n + ↑q.1.1
+@OriginalFootHalfcornerData.center : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : P} (self : OriginalFootHalfcornerData R n p),
+  self.map (footCornerOrigin (↑self.chart.toPartialEquiv p).2 self.radius ⋯, 0) = (bottom ↑U) p
+@original_retained_frontier_eq_level_inter : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : T2Space P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ),
+  frontier (retainedSet R n) = retainedSet R n ∩ {x | R.function x = R.inputs.level n}
+@retainedSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} → OriginalRealization U → ℕ → Set ↑(CappedCylinder ↑U)
+@component_subset_retained : ∀ {X : Type u_1} [inst : TopologicalSpace X] {A : Set X} {x : X},
+  x ∈ retained A → connectedComponentIn A x ⊆ retained A
+@IsPreconnected.subset_connectedComponentIn : ∀ {α : Type u_1} [inst : TopologicalSpace α] {s : Set α} {x : α}
+  {F : Set α}, IsPreconnected s → x ∈ s → s ⊆ F → s ⊆ connectedComponentIn F x
+@isPreconnected_range : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : TopologicalSpace β]
+  [PreconnectedSpace α] {f : α → β}, Continuous f → IsPreconnected (range f)
+@pathConnectedSpace_iff_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X], PathConnectedSpace X ↔ IsPathConnected univ
+@Convex.isPathConnected : ∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : Module ℝ E] [inst_2 : TopologicalSpace E]
+  [ContinuousAdd E] [ContinuousSMul ℝ E] {s : Set E}, Convex ℝ s → s.Nonempty → IsPathConnected s
+@convex_Icc : ∀ {𝕜 : Type u_1} {β : Type u_2} [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜] [inst_2 : AddCommMonoid β]
+  [inst_3 : PartialOrder β] [IsOrderedAddMonoid β] [inst_5 : Module 𝕜 β] [PosSMulMono 𝕜 β] (r s : β), Convex 𝕜 (Icc r s)
+@convex_closedBall : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (a : E) (r : ℝ),
+  Convex ℝ (Metric.closedBall a r)
+@Metric.mem_closedBall_self : ∀ {α : Type u_1} [inst : PseudoMetricSpace α] {x : α} {ε : ℝ},
+  0 ≤ ε → x ∈ Metric.closedBall x ε
+@IsPathConnected.prod : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set X} {t : Set Y}, IsPathConnected s → IsPathConnected t → IsPathConnected (s ×ˢ t)
+@univ_prod_univ : ∀ {α : Type u_1} {β : Type u_2}, univ ×ˢ univ = univ
+@IsPathConnected.image : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {F : Set X}, IsPathConnected F → ∀ {f : X → Y}, Continuous f → IsPathConnected (f '' F)
+@isPathConnected_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X] [PathConnectedSpace X], IsPathConnected univ
+@IsPathConnected.prod : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set X} {t : Set Y}, IsPathConnected s → IsPathConnected t → IsPathConnected (s ×ˢ t)

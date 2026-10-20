@@ -1,0 +1,133 @@
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.UpperFootSource	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootMap.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootMap_mem_stage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootMap_mem_retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.continuous_upperFootMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootOrigin._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.continuous_upperFootInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootInclusion._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootMap_origin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.exists_actual_retained_foot_preimage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.isPathConnected_upperFootSource	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootInclusion_origin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootOrigin._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedFootPreimage.upperFootOrigin	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualRetainedFootPreimage	16
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualRetainedFootPreimage.exists_actual_retained_foot_preimage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P),
+  R.bottom_function p = R.inputs.level n →
+    (Poincare4D.ProperCobordism.bottom ↑U) p ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n →
+      ∃ D,
+        (∀
+            (q :
+              Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑D.chart.toPartialEquiv p).2 D.radius ×
+                ↑unitInterval),
+            D.map q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n ↔ 0 ≤ ↑q.1.1) ∧
+          ∀
+            (q :
+              Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑D.chart.toPartialEquiv p).2 D.radius ×
+                ↑unitInterval),
+            D.map q ∈ frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n) ↔ ↑q.1.1 = 0
+'Poincare4D.ActualRetainedFootPreimage.exists_actual_retained_foot_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRetainedFootPreimage.UpperFootSource : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n : ℕ) → (p : P) → Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p → Type
+@Poincare4D.ActualRetainedFootPreimage.upperFootInclusion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n : ℕ) →
+                (p : P) →
+                  (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p) →
+                    Poincare4D.ActualRetainedFootPreimage.UpperFootSource R n p D →
+                      Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑D.chart.toPartialEquiv p).2 D.radius ×
+                        ↑unitInterval
+@Poincare4D.ActualRetainedFootPreimage.continuous_upperFootInclusion : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  Continuous (Poincare4D.ActualRetainedFootPreimage.upperFootInclusion R n p D)
+@Poincare4D.ActualRetainedFootPreimage.upperFootOrigin : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n : ℕ) →
+                (p : P) →
+                  (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p) →
+                    Poincare4D.ActualRetainedFootPreimage.UpperFootSource R n p D
+@Poincare4D.ActualRetainedFootPreimage.upperFootInclusion_origin : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  Poincare4D.ActualRetainedFootPreimage.upperFootInclusion R n p D
+      (Poincare4D.ActualRetainedFootPreimage.upperFootOrigin R n p D) =
+    (Poincare4D.ActualRegularFootHalfcorner.footCornerOrigin (↑D.chart.toPartialEquiv p).2 D.radius ⋯, 0)
+@Poincare4D.ActualRetainedFootPreimage.upperFootMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n : ℕ) →
+                (p : P) →
+                  (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p) →
+                    Poincare4D.ActualRetainedFootPreimage.UpperFootSource R n p D →
+                      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+@Poincare4D.ActualRetainedFootPreimage.continuous_upperFootMap : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  Continuous (Poincare4D.ActualRetainedFootPreimage.upperFootMap R n p D)
+@Poincare4D.ActualRetainedFootPreimage.upperFootMap_origin : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  Poincare4D.ActualRetainedFootPreimage.upperFootMap R n p D
+      (Poincare4D.ActualRetainedFootPreimage.upperFootOrigin R n p D) =
+    (Poincare4D.ProperCobordism.bottom ↑U) p
+@Poincare4D.ActualRetainedFootPreimage.isPathConnected_upperFootSource : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p), IsPathConnected Set.univ
+@Poincare4D.ActualRetainedFootPreimage.upperFootMap_mem_stage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+  (q : Poincare4D.ActualRetainedFootPreimage.UpperFootSource R n p D),
+  R.inputs.level n ≤ R.function (Poincare4D.ActualRetainedFootPreimage.upperFootMap R n p D q)
+@Poincare4D.ActualRetainedFootPreimage.upperFootMap_mem_retained : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P) (D : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  (Poincare4D.ProperCobordism.bottom ↑U) p ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n →
+    ∀ (q : Poincare4D.ActualRetainedFootPreimage.UpperFootSource R n p D),
+      Poincare4D.ActualRetainedFootPreimage.upperFootMap R n p D q ∈
+        Poincare4D.ActualClosedTailCompactRegion.retainedSet R n
