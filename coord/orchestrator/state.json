@@ -1584781,6 +1584781,13 @@
       "kind": "root_ready_exact_controlled_filled_exhaustion",
       "task_id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
       "dependency_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
+    },
+    {
+      "at": "2026-10-20T10:59:23.154974+00:00",
+      "kind": "development_claimed",
+      "task": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "claim_id": "development-pull-9a44b57144a945dc99466cf3b17a829a",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1585705,7 +1585712,7 @@
       "deepseek": 32
     }
   },
-  "updated_at": "2026-10-20T10:59:10.198291+00:00",
+  "updated_at": "2026-10-20T10:59:23.155008+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605739,7 +1605746,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-114-controlled-filled-exhaustion/"
       ],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_CONTROLLED_FILLED_EXHAUSTION",
       "dependencies": [
         "CX-FILLED-COMPACT-HULL"
@@ -1605752,8 +1605759,46 @@
       "obligation_key": "controlled-cofinal-filled-compact-exhaustion-all-five-stepcontrol",
       "theorem_statement": "/-\nDS114 requested STATEMENTS ONLY. This text file is not a compiled theorem\nand contains no implementation. Implement in the separately assigned DS114\nscope, using the existing compiled dependencies; do not edit these providers.\n-/\n\nimport FilledHullCompact\nimport ControlledExhaustion\nimport Mathlib.Topology.Compactness.SigmaCompact\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Topology\nopen scoped ContinuousMap\n\nnamespace Poincare4D.ControlledFilledExhaustion\nopen FilledCompactHull ProperEndExhaustion\nuniverse u v w\n\nvariable {W : Type u} {P : Type v} {Q : Type w}\n  [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q]\n\n-- Optional internal helper to PROVE, not an existing theorem or input.\n-- Weaken the protected compactum; enlarge the excluded starting compactum.\ntheorem stepControl_mono\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    {K₀ K₁ L₀ L₁ : Set W}\n    (h : StepControl i j H J K₁ L₀)\n    (hK : K₀ ⊆ K₁) (hL : L₀ ⊆ L₁) :\n    StepControl i j H J K₀ L₁\n\n-- Main required producer. Reasonable private recursion structures are allowed.\n-- No desired new-control/component assumption may be added.\ntheorem exists_controlled_filled_exhaustion\n    [T2Space W] [LocallyConnectedSpace W] [ConnectedSpace W]\n    [WeaklyLocallyCompactSpace W]\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    (E : CompactExhaustion W)\n    (hcontrol : ∀ n : ℕ, StepControl i j H J (E n) (E (n+1))) :\n    ∃ (k : ℕ → ℕ) (E' : CompactExhaustion W),\n      k 0 = 0 ∧\n      StrictMono k ∧\n      (∀ m : ℕ, ∃ n : ℕ, m < k n) ∧\n      (∀ n : ℕ, E' n = filledHull (E (k n))) ∧\n      (∀ n : ℕ, E n ⊆ E' n) ∧\n      (∀ n : ℕ, StepControl i j H J (E' n) (E' (n+1))) ∧\n      ∀ (n : ℕ) (x : W), x ∈ (E' n)ᶜ →\n        connectedComponentIn (E' n)ᶜ x =\n          connectedComponentIn (E (k n))ᶜ x ∧\n        ¬ IsCompact (closure (connectedComponentIn (E' n)ᶜ x))\n\nend Poincare4D.ControlledFilledExhaustion\n\n/-\nRequired recursion guide (not implementation):\n  m(t) chosen by E.exists_superset_of_isCompact\n    (isCompact_filledHull (E.isCompact t));\n  j(t) = max t m(t), k(0)=0, k(n+1)=j(k(n))+1.\n  At n, use hcontrol (j(k(n))) and the sandwich\n    filledHull(E(k(n))) ⊆ E(j(k(n)))\n    E(j(k(n))+1) ⊆ filledHull(E(k(n+1))).\n  Prove ALL FIVE variance clauses; old loop homotopies retain their basepoint.\n\nActual OriginalRealization handoff:\n  E = R.exhaustion,\n  i = bottom (U : Set P), j = top (U : Set P),\n  H = R.bottom_deformation.toHomotopy.toContinuousMap,\n  J = R.top_deformation.toHomotopy.toContinuousMap,\n  hcontrol = R.control.\nReturn E' separately. Do NOT assert it equals original Morse sublevels or\nreplace R.exhaustion_eq. Surviving OPEN-component identity/noncompact closure\ndoes NOT yet assert smoothness/collars of the new CLOSED-tail frontier,\ncomponent injectivity, a 1-handle exchange, or middle-level simple connectivity.\n-/\n",
       "consumer": "Freedman1982 p440 compact-component cleanup retaining SAME two whole homotopies and ambient/both-end loop control; subsequent same original W two-end cleanup, no closed-Morse-tail collar or handle exchange asserted.",
-      "next_step": "Compile real cofinal filled exhaustion then deliver exact host manifest; actual-R consumer is separate.",
-      "updated_at": "2026-10-20T10:59:10.196166+00:00"
+      "next_step": "Development pull claim development-pull-9a44b57144a945dc99466cf3b17a829a",
+      "updated_at": "2026-10-20T10:59:23.154970+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-FILLED-COMPACT-HULL",
+          "candidate_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-9a44b57144a945dc99466cf3b17a829a",
+          "at": "2026-10-20T10:59:23.154971+00:00"
+        }
+      ]
+    },
+    "development-pull-9a44b57144a945dc99466cf3b17a829a": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-114-CONTROLLED-FILLED-EXHAUSTION"
+      ],
+      "obligation_key": "controlled-cofinal-filled-compact-exhaustion-all-five-stepcontrol",
+      "allowed_paths": [
+        "research/git_deepseek/DS-114-controlled-filled-exhaustion/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "4004e8f55dca4d11bfc09f8cf9ac15a2",
+      "dependency_pins": [
+        {
+          "task_id": "CX-FILLED-COMPACT-HULL",
+          "candidate_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
+        }
+      ],
+      "claimed_at": "2026-10-20T10:59:23.154960+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
