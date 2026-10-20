@@ -1,0 +1,3 @@
+# CX-LOCAL-CUT-FRONTIER-COLLAR-SLICES
+
+Inputs: arbitrary topological Y,W, an actual OpenPartialHomeomorph from real normal × Y to W, and membership on its actual source equivalent to normal ≤ 0. Internally prove interior < 0, closure ≤ 0 and frontier = 0, using the two-sided real direction. Then construct the explicit local zero-slice homeomorphism to target ∩ actual frontier, with forward φ(0,z) and inverse the Y component of φ.symm. The source and relative frontier target are open; a given (0,p) in source supplies a nonempty slice. No geometric regularity, desired frontier equation, global collar, or global product is assumed or concluded.
