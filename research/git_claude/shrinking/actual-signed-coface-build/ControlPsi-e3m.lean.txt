@@ -1,0 +1,27 @@
+import ActualBoundaryPsiLamOnto
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π)
+open DifferentialGeometry.Topology
+
+variable (s : Bool) (kW : ℤ)
+
+/-- CONTROL 1 (must fail): `Λ_n` claimed onto the whole page, not just the kept page. -/
+theorem control_onto_all (h : HRegion s) (k : Page s) : ∃ q ∈ refPants, lamN s kW h q = k :=
+  lamN_onto s kW h (fun y hy => le_refl _)
+
+/-- CONTROL 2 (must fail): a stretched kept point claimed distinct from the band edge point. -/
+theorem control_band_edge {k : Page s} (hk : k ∈ keptPage s) (z : loopCircle) :
+    pageStr s thF k ≠ bandPiece s (⟨1 / 4, by norm_num, by norm_num⟩, z) :=
+  pageStr_kept_ne_band s hk (by norm_num) (by norm_num) z
+
+/-- CONTROL 3 (must fail): the shear claimed to carry the corner centre into the floor-chart image. -/
+theorem control_W_corner : Wsh s kW (π OutsideCells.Target.c0) ∈ TorusCore.floorChart '' TorusCore.floorPage :=
+  W_kept_mem s kW (Or.inl ⟨by norm_num [OutsideCells.Target.c0], by norm_num [OutsideCells.Target.c0],
+    by norm_num [OutsideCells.Target.c0], by norm_num [OutsideCells.Target.c0]⟩)
+
+end Poincare4D.ActualBoundaryPsi
