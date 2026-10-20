@@ -1,0 +1,48 @@
+# DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE
+
+Write ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-151-original-actual-proper-collapse/. This is the next real original-data consumer, not a retry of DS150. The old draft8ab380f1388f9104d63bfb08c606af01d8bee9e5 remains preserved and is not a proof. Codex corrected the root-supplied tube-domain/helper-namespace defect; the exact SAME-D/SAME-G producer is now actually compiled and committed ef57382fbd8e9bd0ef919b198bc3060203b3b339. Do NOT reimplement its family.
+
+Direct compiled pins:
+- ef57382fbd8e9bd0ef919b198bc3060203b3b339: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_stage_family_binding_repair/source/OriginalStageFamilyBinding.lean, objects/OriginalStageFamilyBinding.olean; primary002, Audit001 ALL29. Namespace Poincare4D.OriginalFiniteProperCollapse. stageFamily D is literally the saved D bottom/top G; stageFamily_Aplus and stageFamily_enlarged_eq are rfl. BottomIndex D/topTubes D are helpers, NOT D.BottomIndex or D.topTubes.
+- 4a6ba1b61d458150e486e9efcd90eb1e8d6b8635: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean, actual ANY-family proper terminal ALL16; all dependencies compiled. Namespace Poincare4D.ActualCompactProperHalfhandleHomotopy.
+- The original finite supplier73359acd001275bec065b26c0073bda0890d6855 is already imported through CP1. Its namespace Poincare4D.OriginalFinitePi0Augmentation contains FiniteStageGeometry, FiniteStageControl and exists_original_finite_pi0_augmentation.
+
+Read ONLY those small sources if necessary. No #check/#print huge dependent types, global rg, old DS150 source introspection or dependency rebuild. Root import-only scaffold OriginalActualProperCollapse-001 genuinely passes but is NOT a mathematical result.
+
+Use your own module OriginalActualProperCollapse.lean and namespace Poincare4D.OriginalActualProperCollapse. Copy legitimate P/ChartedSpace/IsManifold/T2 and U/R context from CP1. Open scoped Manifold ContDiff unitInterval. Open relevant namespaces explicitly rather than relying on record field notation outside its namespace.
+
+CHECKPOINT1 — canonical actual collapse on SAME original D:
+For D : FiniteStageGeometry R low mid deep hmd, define
+  collapse D : C(I × D.Aplus, D.Aplus) := ActualHalfhandleAdjunction.actualCollapse (OriginalFiniteProperCollapse.stageFamily D)
+The carrier equality is DEFINITIONAL; no witness equality axiom or independently selected family. Define literal core
+  core D : Set D.Aplus := {y | y.val ∈ retainedSet R mid ∨ y.val ∈ range (bottom (U:Set P)) ∨ y.val ∈ range (top (U:Set P))}.
+Prove canonical collapse/core identities (rfl/change), then the complete terminal below. Aold R mid from DS146 is the same retainedSet, so its RelativeCore unfolds to this core. Do not strengthen or weaken the core.
+
+Define ActualFiniteProperCollapse D as the following EXPLICIT output proposition, with the already defined canonical collapse, not an arbitrary input map:
+  ∃ K : Set D.Aplus, IsCompact K ∧
+    (∀ (u:I) (y:D.Aplus), y∉K → collapse D (u,y)=y) ∧
+    (∀ u:I, MapsTo (fun y:D.Aplus => collapse D (u,y)) K K) ∧
+    IsProperMap (collapse D) ∧
+    (∀ C:Set D.Aplus, IsCompact C → IsCompact ((collapse D) ⁻¹' C)) ∧
+    (∀ u:I, IsProperMap (fun y:D.Aplus => collapse D (u,y))) ∧
+    (∀ (u:I) (y:D.Aplus), y∈core D → collapse D (u,y)=y) ∧
+    (∀ y:D.Aplus, collapse D (0,y)=y) ∧
+    (∀ y:D.Aplus, collapse D (1,y)∈core D).
+Prove actual_finite_proper_collapse D : ActualFiniteProperCollapse D by directly specializing exists_actual_compact_proper_relative_collapse (stageFamily D), with change/definitional unfolding if needed. This internally produces actual K/properness; do NOT supply them as new assumptions or reprove DS149.
+First compile this actual checkpoint before extending the final supplier.
+
+CHECKPOINT2 — eliminate all selected geometry inputs, only original R:
+Prove exists_original_finite_proper_collapse R with EXACT original supplier signature:
+  ∃ j k : ℕ → ℕ, j 0 = 0 ∧ StrictMono j ∧ (∀ m:ℕ, ∃ n:ℕ, m<j n) ∧
+    ∃ hjk : ∀ n:ℕ, j n<k n ∧ k n<j(n+1),
+    ∀ n:ℕ, ∃ D:FiniteStageGeometry R (j n) (k n) (j(n+1)) (hjk n).2.le,
+      FiniteStageControl R D ∧ ActualFiniteProperCollapse D.
+Proof: destruct exists_original_finite_pi0_augmentation R ONCE, retain same j,k,hjk,D and its hD, append actual_finite_proper_collapse D. No new halfhandle selections.
+
+Meaning/source: Freedman1982 printed pp440–441, finite relative (5,4) index-one preparations. This supplies actual original-data uniform proper collapse, NOT relative handle exchange, ambient W extension by identity, rounding, levelwise/global pi0 isomorphism, Whitney/DET, cancellation, proper product or original Poincare theorem. Keep these exclusions explicit.
+
+Actual official435 build:
+python3 research/git_deepseek/DS-151-original-actual-proper-collapse/environment/build.py OriginalActualProperCollapse
+Own objects and exact successful CP1 precede inherited banks; invalid DS150 bank was removed. No model/account/API/security/budget changes. No Git/Engine/other source writes. No sorry/admit/axiom/unsafe/partial/implementedBy. Reuse a small all-owned Audit pattern from compiled CP1, switch owned-module name to OriginalActualProperCollapse; ONE final all-owned standard-three-axiom/safety audit and critical #print axioms, not repeated per-line gates.
+
+Reserve six tools for final handoff. READY_FOR_COMMIT.json must contain files LIST (include READY itself, source, environment/build.py,json, successful receipts+logs, report; exclude objects/cache/.gitignore), source_files DICT for all own Lean files incl Audit, build as full final-success primary receipt with absolute log path/hash/command/cwd/exit0/finished_at, next_step nonempty. Record full dependency SHAs and actual own theorem names. Root host commits exact files and releases your slot; no routine review wait. Credit DeepSeek actual original-D proper consumer, Codex corrected CP1 and original geometry, prior actual proper tools jointly. If a genuine definitional mismatch remains, report the exact short compiler diagnostic and preserve WIP; do not spend40 calls re-reading all geometry.
