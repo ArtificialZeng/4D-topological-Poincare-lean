@@ -1,0 +1,92 @@
+AUDIT	Poincare4D.ActualOriginalUpperSurgery.exists_original_selected_upper_surgery	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalSelectedUpperSurgery	1
+COUNT	1
+@Poincare4D.ActualOriginalUpperSurgery.exists_original_selected_upper_surgery : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4)
+  (p : M),
+  ∃ cs,
+    have this := cs;
+    ∃ (hs : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hs;
+      ∃ U Rsep,
+        Set.InjOn Rsep.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                Rsep.function x} ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                  Rsep.function x →
+                (∀ (y : ↑{p}ᶜ),
+                    Rsep.bottom_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.bottom_function y) ∧
+                  ∀ (y : ↥U),
+                    Rsep.top_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.top_function y) ∧
+            let R := Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization Rsep;
+            Poincare4D.OriginalSmoothBufferTransport.HasOriginalStageFrames R ∧
+              (∀ (n : ℕ),
+                  Nonempty
+                    (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                      (R.inputs.buffer n) ⋯)) ∧
+                ∀ (n : ℕ)
+                  (q :
+                    ↑{x |
+                        R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel R.function x})
+                  (hq : (R.inputs.family n).interior.k q = 2) {ρ : ℝ} (hρ : 0 < ρ)
+                  (hρr :
+                    ρ <
+                      Poincare4D.ProperMorseHandleAttachment.handleRadius
+                        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq)),
+                  let Dq := Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq;
+                  have ell := R.function ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq;
+                  let upper := R.function ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2;
+                  Poincare4D.CountableMorseSupplier.RegularAt ell ∧
+                    Poincare4D.CountableMorseSupplier.RegularAt upper ∧
+                      ∃ F Φ E,
+                        (∀ (x : ↑(Poincare4D.ActualCriticalClosedTubeSeam.incomingSeamComplement Dq)),
+                            E (Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x) =
+                              ↑((Poincare4D.ActualCriticalClosedTubeSeam.closedSeamHomeomorph R.data (R.inputs.family n)
+                                    q hq hρ hρr Φ)
+                                  x)) ∧
+                          (∀ (b : Poincare4D.ActualUpperSurgeryAdjunction.ClosedBeltBlock Dq),
+                              E (Poincare4D.ActualUpperSurgeryAdjunction.beltBlockCopy hρ hρr b) =
+                                Poincare4D.ActualUpperSurgeryAdjunction.closedBeltBlockMap hρ hρr b) ∧
+                            ((Set.range fun x => E (Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x)) ∪
+                                  Set.range fun b =>
+                                    E (Poincare4D.ActualUpperSurgeryAdjunction.beltBlockCopy hρ hρr b)) =
+                                Set.univ ∧
+                              (∀ (x : ↑(Poincare4D.ActualCriticalClosedTubeSeam.incomingSeamComplement Dq))
+                                  (b : Poincare4D.ActualUpperSurgeryAdjunction.ClosedBeltBlock Dq),
+                                  E (Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x) =
+                                      E (Poincare4D.ActualUpperSurgeryAdjunction.beltBlockCopy hρ hρr b) ↔
+                                    ∃ w,
+                                      x = Poincare4D.ActualUpperSurgeryAdjunction.attachingBoundaryMap hρ hρr w ∧
+                                        b = Poincare4D.ActualUpperSurgeryAdjunction.beltBoundaryInclusion Dq w) ∧
+                                T2Space (Poincare4D.ActualUpperSurgeryAdjunction.surgeryAdjunction hρ hρr) ∧
+                                  (∀ (z : Poincare4D.ActualUpperSurgeryAdjunction.surgeryAdjunction hρ hρr),
+                                      (↑(E z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                          ∃ x,
+                                            ↑↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                              z = Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x) ∧
+                                        (↑(E z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                          ∃ x,
+                                            ↑↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ∧
+                                              z = Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x)) ∧
+                                    ∀ (y : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U R.function upper),
+                                      ((∃ x,
+                                            ↑↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                              E.symm y =
+                                                Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x) ↔
+                                          ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                        ((∃ x,
+                                            ↑↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ∧
+                                              E.symm y =
+                                                Poincare4D.ActualUpperSurgeryAdjunction.incomingCopy hρ hρr x) ↔
+                                          ↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.ActualOriginalUpperSurgery.exists_original_selected_upper_surgery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
