@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:25:23.231079+00:00
+Updated: 2026-10-20T12:27:44.768847+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,11 +38,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE | deepseek | CLAIMED | Development pull claim development-pull-ce4bea4cd3f140979517afbe1a0f36de |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -615,7 +614,7 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
 External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
 External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: READY_ACTUAL_FULL_LEVEL_ATLAS_AND_FINITE_RETAINED_FRONTIER — 
-External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
