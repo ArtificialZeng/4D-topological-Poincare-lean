@@ -1,0 +1,19 @@
+import ActualBoundaryPsiTorusDescent
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.TorusCore
+open Complex
+
+/-- CONTROL 1 (must fail): the covering map of the torus is not injective. -/
+theorem control_pi_injective {z w : ℂ} (h : π z = π w) : z = w := by
+  obtain ⟨m, n, hmn⟩ := π_eq_π_iff.mp h
+  rw [hmn]
+
+/-- CONTROL 2 (must fail): the torus braid isotopy fixes the corner disk of radius `ε`, not the spiral disk `R`. -/
+theorem control_fix_spiral_disk {δ ε R : ℝ} (hδ : 0 < δ) (hδ2 : δ < 1 / 2) (hεR : ε < R) (hR : R < 1 / 8)
+    (hεδ : ε ≤ δ / 4) (t : ℝ) {v : ℂ} (hv : ‖v‖ ≤ R) :
+    (braidTor hδ hδ2 hεR hR).H t (π v) = π v :=
+  braidTor_fix_corner hδ hδ2 hεR hR hεδ t hv
+
+end Poincare4D.ActualBoundaryPsi.TorusCore
