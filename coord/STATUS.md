@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:03:21.531177+00:00
+Updated: 2026-10-20T11:05:33.365535+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T10:55:44.070192+00:00 | Same original index2 surgery SC propagation compiled+bounded semantic PASS; actual tail endpoint2, finite component cover3 and filled hull17 compiled+committed. Controlled filled exhaustion next; no global SC/DET/product claim. |
 | claude | BUSY | 2026-10-20T10:55:44.070207+00:00 | Latest actual proof 1031068d: 52 owned supported disk-move isotopy/chart transport declarations; E2 torus route ee9e05634 is design only, full psi remains missing. |
-| deepseek | AVAILABLE | 2026-10-20T10:59:10.198279+00:00 | DS113 completed; DS114 exact successor ready for existing isolated queue slot. |
+| deepseek | AVAILABLE | 2026-10-20T11:05:32.502642+00:00 | DS114 mathematical source and all2 audit author-passed; root recovered administrative handoff only after step stop, no repeat model call. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -568,7 +568,7 @@ External reservation DS-113-COMPACT-HOLE-FRONTIER: READY_EXACT_FRONTIER_INPUT_FO
 External reservation development-pull-dea5f6cfe6864de99581e66c9fb28642: HANDED_OFF — Author compiled 3e99b30c128fecae59bce36bd378467473958514
 External reservation CX-COMPACT-COMPONENT-FRONTIER-COVER: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation CX-FILLED-COMPACT-HULL: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
-External reservation DS-114-CONTROLLED-FILLED-EXHAUSTION: READY_EXACT_CONTROLLED_FILLED_EXHAUSTION — 
+External reservation DS-114-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-9a44b57144a945dc99466cf3b17a829a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

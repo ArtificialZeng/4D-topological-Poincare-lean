@@ -1576663,7 +1576663,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "DS113 completed; DS114 exact successor ready for existing isolated queue slot.",
+      "reason": "DS114 mathematical source and all2 audit author-passed; root recovered administrative handoff only after step stop, no repeat model call.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1576671,7 +1576671,7 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-20T10:59:10.198279+00:00",
+      "checked_at": "2026-10-20T11:05:32.502642+00:00",
       "ui_state": "AUTHOR_COMPILED_NEXT_SPEC",
       "project_permission_wait": false,
       "next_step": "DS114 all-five-control filled exhaustion.",
@@ -1584809,6 +1584809,21 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T11:05:32.502608+00:00",
+      "kind": "author_compiled",
+      "task": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "candidate_sha": "17148c808ad4bbd5ff5943eeaacac1065d0bd690",
+      "record_sha256": "f1aa5ca039c2e117ce957d914e38028f12c342dcd7f7fb167b60467bcff10f09"
+    },
+    {
+      "at": "2026-10-20T11:05:32.502648+00:00",
+      "kind": "root_recovered_ds114_author_compiled_metadata_only",
+      "task_id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "candidate_sha": "17148c808ad4bbd5ff5943eeaacac1065d0bd690",
+      "mathematical_source_changed": false,
+      "extra_model_calls": 0
     }
   ],
   "milestones": [
@@ -1585733,7 +1585748,7 @@
       "deepseek": 33
     }
   },
-  "updated_at": "2026-10-20T11:03:20.487694+00:00",
+  "updated_at": "2026-10-20T11:05:32.502650+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605767,8 +1605782,8 @@
       "allowed_paths": [
         "research/git_deepseek/DS-114-controlled-filled-exhaustion/"
       ],
-      "state": "BLOCKED",
-      "status": "READY_EXACT_CONTROLLED_FILLED_EXHAUSTION",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ROOT_METADATA_RECOVERED",
       "dependencies": [
         "CX-FILLED-COMPACT-HULL"
       ],
@@ -1605780,8 +1605795,8 @@
       "obligation_key": "controlled-cofinal-filled-compact-exhaustion-all-five-stepcontrol",
       "theorem_statement": "/-\nDS114 requested STATEMENTS ONLY. This text file is not a compiled theorem\nand contains no implementation. Implement in the separately assigned DS114\nscope, using the existing compiled dependencies; do not edit these providers.\n-/\n\nimport FilledHullCompact\nimport ControlledExhaustion\nimport Mathlib.Topology.Compactness.SigmaCompact\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Topology\nopen scoped ContinuousMap\n\nnamespace Poincare4D.ControlledFilledExhaustion\nopen FilledCompactHull ProperEndExhaustion\nuniverse u v w\n\nvariable {W : Type u} {P : Type v} {Q : Type w}\n  [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q]\n\n-- Optional internal helper to PROVE, not an existing theorem or input.\n-- Weaken the protected compactum; enlarge the excluded starting compactum.\ntheorem stepControl_mono\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    {K₀ K₁ L₀ L₁ : Set W}\n    (h : StepControl i j H J K₁ L₀)\n    (hK : K₀ ⊆ K₁) (hL : L₀ ⊆ L₁) :\n    StepControl i j H J K₀ L₁\n\n-- Main required producer. Reasonable private recursion structures are allowed.\n-- No desired new-control/component assumption may be added.\ntheorem exists_controlled_filled_exhaustion\n    [T2Space W] [LocallyConnectedSpace W] [ConnectedSpace W]\n    [WeaklyLocallyCompactSpace W]\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    (E : CompactExhaustion W)\n    (hcontrol : ∀ n : ℕ, StepControl i j H J (E n) (E (n+1))) :\n    ∃ (k : ℕ → ℕ) (E' : CompactExhaustion W),\n      k 0 = 0 ∧\n      StrictMono k ∧\n      (∀ m : ℕ, ∃ n : ℕ, m < k n) ∧\n      (∀ n : ℕ, E' n = filledHull (E (k n))) ∧\n      (∀ n : ℕ, E n ⊆ E' n) ∧\n      (∀ n : ℕ, StepControl i j H J (E' n) (E' (n+1))) ∧\n      ∀ (n : ℕ) (x : W), x ∈ (E' n)ᶜ →\n        connectedComponentIn (E' n)ᶜ x =\n          connectedComponentIn (E (k n))ᶜ x ∧\n        ¬ IsCompact (closure (connectedComponentIn (E' n)ᶜ x))\n\nend Poincare4D.ControlledFilledExhaustion\n\n/-\nRequired recursion guide (not implementation):\n  m(t) chosen by E.exists_superset_of_isCompact\n    (isCompact_filledHull (E.isCompact t));\n  j(t) = max t m(t), k(0)=0, k(n+1)=j(k(n))+1.\n  At n, use hcontrol (j(k(n))) and the sandwich\n    filledHull(E(k(n))) ⊆ E(j(k(n)))\n    E(j(k(n))+1) ⊆ filledHull(E(k(n+1))).\n  Prove ALL FIVE variance clauses; old loop homotopies retain their basepoint.\n\nActual OriginalRealization handoff:\n  E = R.exhaustion,\n  i = bottom (U : Set P), j = top (U : Set P),\n  H = R.bottom_deformation.toHomotopy.toContinuousMap,\n  J = R.top_deformation.toHomotopy.toContinuousMap,\n  hcontrol = R.control.\nReturn E' separately. Do NOT assert it equals original Morse sublevels or\nreplace R.exhaustion_eq. Surviving OPEN-component identity/noncompact closure\ndoes NOT yet assert smoothness/collars of the new CLOSED-tail frontier,\ncomponent injectivity, a 1-handle exchange, or middle-level simple connectivity.\n-/\n",
       "consumer": "Freedman1982 p440 compact-component cleanup retaining SAME two whole homotopies and ambient/both-end loop control; subsequent same original W two-end cleanup, no closed-Morse-tail collar or handle exchange asserted.",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json'",
-      "updated_at": "2026-10-20T11:03:20.487675+00:00",
+      "next_step": "Specialize retained all-five-control filled exhaustion to SAME original W, combine actual component-end trajectories, then construct collared actual compact stages and relative handle exchanges.",
+      "updated_at": "2026-10-20T11:05:29.751108+00:00",
       "development_dependency_pins": [
         {
           "task_id": "CX-FILLED-COMPACT-HULL",
@@ -1605802,7 +1605817,110 @@
           "at": "2026-10-20T11:03:20.487681+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-114-CONTROLLED-FILLED-EXHAUSTION": {
+          "17148c808ad4bbd5ff5943eeaacac1065d0bd690": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+            "candidate_sha": "17148c808ad4bbd5ff5943eeaacac1065d0bd690",
+            "base_sha": "3e99b30c128fecae59bce36bd378467473958514",
+            "sources": {
+              "research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+              "research/git_deepseek/DS-114-controlled-filled-exhaustion/Audit.lean": "fa1549d900def76e7a7fc1a12e3ed2e45f0eb6f6ed9c874877cf5534c2b790cd"
+            },
+            "build": {
+              "module": "ControlledFilledExhaustion",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/objects/ControlledFilledExhaustion.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion",
+              "started_at": "2026-10-20T11:02:57.427808+00:00",
+              "finished_at": "2026-10-20T11:03:01.521035+00:00",
+              "exit_code": 0,
+              "source_sha256": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+              "source_sha256_after": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+              "source_stable": true,
+              "seconds": 4.093007999999999,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-005.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "45c211260074f60c10f513e4de6d5be967a87aee191d3954472beb66f89ff1af",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/objects/ControlledFilledExhaustion.olean",
+              "olean_sha256": "159618a17eebd835c2fcea1225e771509975f519980ccd00c1c65994aa169a80"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-FILLED-COMPACT-HULL",
+                "candidate_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
+              }
+            ],
+            "record_sha256": "f1aa5ca039c2e117ce957d914e38028f12c342dcd7f7fb167b60467bcff10f09",
+            "recorded_at": "2026-10-20T11:05:32.502591+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-114-CONTROLLED-FILLED-EXHAUSTION": "17148c808ad4bbd5ff5943eeaacac1065d0bd690"
+      },
+      "host_commit": {
+        "candidate_sha": "17148c808ad4bbd5ff5943eeaacac1065d0bd690",
+        "base_sha": "3e99b30c128fecae59bce36bd378467473958514",
+        "sources": {
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/Audit.lean": "fa1549d900def76e7a7fc1a12e3ed2e45f0eb6f6ed9c874877cf5534c2b790cd"
+        },
+        "build": {
+          "module": "ControlledFilledExhaustion",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/objects/ControlledFilledExhaustion.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion",
+          "started_at": "2026-10-20T11:02:57.427808+00:00",
+          "finished_at": "2026-10-20T11:03:01.521035+00:00",
+          "exit_code": 0,
+          "source_sha256": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+          "source_sha256_after": "9ea6a9b8edc22ad983429b47ecd108d16a2485e6980dacdeeb522c396a866f4a",
+          "source_stable": true,
+          "seconds": 4.093007999999999,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-005.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment.json",
+          "environment_sha256": "45c211260074f60c10f513e4de6d5be967a87aee191d3954472beb66f89ff1af",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/objects/ControlledFilledExhaustion.olean",
+          "olean_sha256": "159618a17eebd835c2fcea1225e771509975f519980ccd00c1c65994aa169a80"
+        },
+        "next_step": "Specialize retained all-five-control filled exhaustion to SAME original W, combine actual component-end trajectories, then construct collared actual compact stages and relative handle exchanges.",
+        "manifest_sha256": "1fa65d26d7f03a36bea628d63eeea8319ce2436b7c4ba7d439855271e92b1c0d",
+        "committed_files": [
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/Audit.lean",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/REPORT.md",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build.py",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/Audit-001.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/Audit-001.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-001.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-001.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-002.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-002.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-003.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-003.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-004.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-004.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-005.json",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/build/ControlledFilledExhaustion-005.log",
+          "research/git_deepseek/DS-114-controlled-filled-exhaustion/environment.json"
+        ]
+      }
     },
     "development-pull-9a44b57144a945dc99466cf3b17a829a": {
       "status": "HANDED_OFF",
@@ -1606341,6 +1606459,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "ed09ce261cb72e48dedaefadb7ff286c3b2410b22d2e4d681ac734f515702d99",
       "updated_at": "2026-10-20T10:55:44.070147+00:00"
+    },
+    "controlled-cofinal-filled-compact-exhaustion-all-five-stepcontrol": {
+      "task_id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "candidate_sha": "17148c808ad4bbd5ff5943eeaacac1065d0bd690",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "f1aa5ca039c2e117ce957d914e38028f12c342dcd7f7fb167b60467bcff10f09",
+      "updated_at": "2026-10-20T11:05:32.502604+00:00"
     }
   },
   "dispatch_context_policy": {
