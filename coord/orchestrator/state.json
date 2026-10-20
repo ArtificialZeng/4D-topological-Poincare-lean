@@ -1586116,6 +1586116,29 @@
         }
       ],
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T15:32:26.868932+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FORCED-TAIL-EXCURSION",
+      "candidate_sha": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd",
+      "record_sha256": "2022e2df09417e4ec6c3a0c55ff797c0fcb0a441a3c6dddf82467437d586a19e"
+    },
+    {
+      "at": "2026-10-20T15:32:30.250944+00:00",
+      "kind": "author_compiled",
+      "task": "DS-129-FINITE-NEGATIVE-EXCURSIONS",
+      "candidate_sha": "658559ade3460f84d5e095abc2a15905c1a29d7f",
+      "record_sha256": "2a8f0208b394b5179a3881926f8a7a838f868229ae573d4daaaf485a9bb7ec92"
+    },
+    {
+      "at": "2026-10-20T15:32:30.250978+00:00",
+      "kind": "actual_forced_excursion_and_full_negative_decomposition_committed",
+      "codex": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd",
+      "deepseek": "658559ade3460f84d5e095abc2a15905c1a29d7f",
+      "root_changed_DS_math": false,
+      "deepseek_all_owned": 70,
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1587040,7 +1587063,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-20T15:27:50.721939+00:00",
+  "updated_at": "2026-10-20T15:32:30.250982+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1611897,8 +1611920,8 @@
         "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS"
       ],
       "sources": [],
-      "state": "BLOCKED",
-      "status": "READY_GUIDED_EXISTING_PARITY_AND_EXACT_SORTED_GAP_COVER",
+      "state": "SUBMITTED",
+      "status": "DEEPSEEK_SOURCE_ROOT_FINAL_COMPILE_ALL70_STD3_RECOVERY",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "ds-129-finite-negative-excursions",
@@ -1611907,7 +1611930,7 @@
       "brief_file": "coord/dispatch/deepseek-negative-excursions/BRIEF.md",
       "author_prompt_file": "coord/dispatch/deepseek-negative-excursions/PROMPT.txt",
       "prompt_file": "coord/dispatch/deepseek-negative-excursions/PROMPT.txt",
-      "updated_at": "2026-10-20T15:24:34.511997+00:00",
+      "updated_at": "2026-10-20T15:32:30.250973+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
@@ -1611955,7 +1611978,58 @@
       ],
       "prompt_path": "coord/dispatch/deepseek-negative-excursions/GUIDANCE-1.txt",
       "guidance_rounds": 1,
-      "auto_unblock": false
+      "development_candidates": {
+        "DS-129-FINITE-NEGATIVE-EXCURSIONS": {
+          "658559ade3460f84d5e095abc2a15905c1a29d7f": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-129-FINITE-NEGATIVE-EXCURSIONS",
+            "candidate_sha": "658559ade3460f84d5e095abc2a15905c1a29d7f",
+            "base_sha": "855f030f73e74330b239e2e28a1c354d547477f5",
+            "sources": {
+              "research/git_deepseek/DS-129-finite-negative-excursions/source/Audit.lean": "5d9c1b7968e2d7e746e02e782e909373c4a6d6276ff4469a02dc8d2d48523a56",
+              "research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean": "a2748cf92e5ab24857d43405ebf1119a1ce4fe8ff5e0ffcd0ddf3e1d34674bbd",
+              "research/git_deepseek/DS-129-finite-negative-excursions/source/Probe.lean": "7652075e10949f12180906839041344e2c3fa8a140ead6eac0f17da5fcb5b356"
+            },
+            "build": {
+              "module": "FiniteNegativeExcursions",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/objects/FiniteNegativeExcursions.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions",
+              "started_at": "2026-10-20T15:29:42.209699+00:00",
+              "finished_at": "2026-10-20T15:29:49.417751+00:00",
+              "exit_code": 0,
+              "source_sha256": "a2748cf92e5ab24857d43405ebf1119a1ce4fe8ff5e0ffcd0ddf3e1d34674bbd",
+              "source_sha256_after": "a2748cf92e5ab24857d43405ebf1119a1ce4fe8ff5e0ffcd0ddf3e1d34674bbd",
+              "source_stable": true,
+              "seconds": 7.20775775,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/build/FiniteNegativeExcursions-007.log",
+              "log_sha256": "bc831ecb82b757d93e205ed73bd2c60a0368ed06ad467004d7dbf4a71a81726f",
+              "environment": "environment/environment.json",
+              "environment_sha256": "31142809774b8d371701de1668db84fdf437f0ad5aa0b867e414507d18450e13",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/objects/FiniteNegativeExcursions.olean",
+              "olean_sha256": "96ded84dd187f33dc2f750841b529e2f25da23a5594580ee59f486a09c55e692"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+                "candidate_sha": "855f030f73e74330b239e2e28a1c354d547477f5"
+              }
+            ],
+            "record_sha256": "2a8f0208b394b5179a3881926f8a7a838f868229ae573d4daaaf485a9bb7ec92",
+            "recorded_at": "2026-10-20T15:32:30.250922+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-129-FINITE-NEGATIVE-EXCURSIONS": "658559ade3460f84d5e095abc2a15905c1a29d7f"
+      },
+      "candidate_sha": "658559ade3460f84d5e095abc2a15905c1a29d7f",
+      "base_sha": "855f030f73e74330b239e2e28a1c354d547477f5"
     },
     "development-pull-78d7a638a2f345d1b0d6e29cc7340e02": {
       "status": "HANDED_OFF",
@@ -1612116,14 +1612190,65 @@
         "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_ACTUAL_DISTINCT_COMPONENT_EXCURSION_PROOF",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL3_STD3_PENDING_ASSEMBLED_ACCEPTANCE",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "same-original-forced-negative-excursion-from-distinct-physical-components",
       "theorem_statement": "# CX-ACTUAL-FORCED-TAIL-EXCURSION\n\nOwner Codex; only codex/research/git_codex/actual_forced_tail_excursion/. Root handles Git/index/Engine. No old source edits or dependency rebuild.\n\nExact missing consumer: an arbitrary same-original path connecting distinct physical components of the same actual retained middle tail MUST contain a parameter below the SAME original level. Mid-level transverse tube production by itself does not force a crossing; do not assume the desired negative point.\n\nPrecise both-end result: SAME OriginalRealization R, m, original p/q on P (or U), smooth or continuous gamma:R->P (or U), gamma0=p/gamma1=q, actual physical p/q in retainedSet R m, and q NOT in connectedComponentIn {z | original bottom/top z in retainedSet R m} p. Prove exists t in Ioo(0)(1), R.bottom_function(gamma t)<R.inputs.level m (top_function on U analog). Prefer only Continuous gamma; no simply-connected-level, disk, framed, complement goodness or supplier assumptions.\n\nNeeded internal bridge: if actual gamma on Icc has f(gamma t)>=same level and its first point lies in original retainedSet, its ambient W path lies entirely in that retainedSet: true raw closed-tail connectedComponentIn containing retained p is noncompact; saturation of the actual noncompact-component locus proves this. Use original_retained_eq_* literal facts and existing noncompact-locus saturation where available, then connected image of Icc forces q in the same physical retained component, contradiction. Do not swap retainedSet with raw superlevel without this argument. Endpoints nonnegative exclude t=0/1.\n\nRead minimal actual_closed_tail_compact_region, actual_filled_regular_tail_identity, retained_closed_components and actual_regular_tail_instant_push source modules as exact imports require. Existing fresh accepted14-tube env available. Original higher-to-middle antitone and strict level facts just proved in actual_original_transverse_end_tubes are not necessary to generic m assertion; its final originalR consumer will supply p/q membership.\n\nOfficial4.35 author compile/ALL-owned std3/safety, exact source/env/log/object bindings and full READY. No claim all arbitrary p/q force negative points: explicit distinct physical component premise is mathematically necessary. Source: Freedman1982 p441 component injection via physical-end arcs. Parent actual cofinal/both-end data must remain unchanged when later consumed.\n",
       "consumer": "Actual finite middle-tail negative excursions, not a vacuous transverse assertion",
-      "updated_at": "2026-10-20T15:24:06.891001+00:00"
+      "updated_at": "2026-10-20T15:32:26.868962+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-FORCED-TAIL-EXCURSION": {
+          "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FORCED-TAIL-EXCURSION",
+            "candidate_sha": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd",
+            "base_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171",
+            "sources": {
+              "research/git_codex/actual_forced_tail_excursion/source/ActualForcedTailExcursion.lean": "af3665009791df6d022e7d0dd87aadb34ab2bc27008990385b487089bf4e7c47",
+              "research/git_codex/actual_forced_tail_excursion/source/Audit.lean": "1b0f71253afd21a4577cd03605a5d53a36c57b2382e38ebf9e557577498b0b50"
+            },
+            "build": {
+              "module": "ActualForcedTailExcursion",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/source/ActualForcedTailExcursion.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/objects/ActualForcedTailExcursion.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion",
+              "started_at": "2026-10-20T15:26:49.860792+00:00",
+              "finished_at": "2026-10-20T15:27:18.384703+00:00",
+              "exit_code": 0,
+              "source_sha256": "af3665009791df6d022e7d0dd87aadb34ab2bc27008990385b487089bf4e7c47",
+              "source_sha256_after": "af3665009791df6d022e7d0dd87aadb34ab2bc27008990385b487089bf4e7c47",
+              "source_stable": true,
+              "seconds": 28.523953875,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/build/ActualForcedTailExcursion-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/environment/environment.json",
+              "environment_sha256": "aa1576c947e665a3f10b49265500f4622e7bc3dc169f9cee77ea2dfb7d6abe7b",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_forced_tail_excursion/objects/ActualForcedTailExcursion.olean",
+              "olean_sha256": "a18872de00cbb23f81c16eaf165d343d6e18d026d5193bbe914dd60428cc8037"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES",
+                "candidate_sha": "d74fcc3404ca073798beb82e1f4410a156c84977"
+              }
+            ],
+            "record_sha256": "2022e2df09417e4ec6c3a0c55ff797c0fcb0a441a3c6dddf82467437d586a19e",
+            "recorded_at": "2026-10-20T15:32:26.868665+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FORCED-TAIL-EXCURSION": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd"
+      },
+      "candidate_sha": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd",
+      "base_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171"
     },
     "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION": {
       "id": "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION",
@@ -1612910,6 +1613035,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "fa2700d2c40aab8969fbff738616019382aff547a90c2924e3056418e5b4e1c0",
       "updated_at": "2026-10-20T15:27:50.721885+00:00"
+    },
+    "same-original-forced-negative-excursion-from-distinct-physical-components": {
+      "task_id": "CX-ACTUAL-FORCED-TAIL-EXCURSION",
+      "candidate_sha": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "2022e2df09417e4ec6c3a0c55ff797c0fcb0a441a3c6dddf82467437d586a19e",
+      "updated_at": "2026-10-20T15:32:26.868926+00:00"
+    },
+    "ds-129-finite-negative-excursions": {
+      "task_id": "DS-129-FINITE-NEGATIVE-EXCURSIONS",
+      "candidate_sha": "658559ade3460f84d5e095abc2a15905c1a29d7f",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "2a8f0208b394b5179a3881926f8a7a838f868229ae573d4daaaf485a9bb7ec92",
+      "updated_at": "2026-10-20T15:32:30.250939+00:00"
     }
   },
   "dispatch_context_policy": {
