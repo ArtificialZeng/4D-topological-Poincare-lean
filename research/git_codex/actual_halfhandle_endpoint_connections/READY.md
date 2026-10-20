@@ -1,0 +1,1 @@
+Author-compiled actual SAME original endpoint Paths/JoinedIn for BOTH physical ends. Two math modules warning-free official4.35; ALL27-owned std3/safety PASS. Root commit only; no global pi0/exchange/DET/product claim.

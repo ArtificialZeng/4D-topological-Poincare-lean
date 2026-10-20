@@ -1,0 +1,132 @@
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parentPath._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.piece_core_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.original_endpoints_joined	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.Anew._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parentPath._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.Anew._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parentPath	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parentPath_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parent_core_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.original_endpoints_joined	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parentPath._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.parent_core_covered	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parent_core_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.parentPath._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Bottom.Anew	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualHalfhandleEndpointConnections.Top.piece_core_mem	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	RetainedPieceCoreCover	1
+MODULE	ActualHalfhandleEndpointConnections	26
+COUNT	27
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualHalfhandleEndpointConnections.parent_core_covered : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [inst_2 : T2Space M] {f : M → ℝ} {a : ℝ} {S V D : Set M} {p q : M}
+  {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  (C : Poincare4D.ActualRetainedTubePieces.RetainedTubePieces f a S V T) {t : ℝ},
+  t ∈ Set.Icc 0 1 → T.center t ∈ S ∪ ⋃ i, (C.piece i).center '' Set.Icc 0 1
+'Poincare4D.ActualHalfhandleEndpointConnections.parent_core_covered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parent_core_mem : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m N : ℕ}
+  {D : Set P} {p q : Fin N → P} {γ : Fin N → ℝ → P} {V : Fin N → Set P}
+  {T : (i : Fin N) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B :
+    Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily R.bottom_function (R.inputs.level m) D p q γ V T}
+  (C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {z | (Poincare4D.ProperCobordism.bottom ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (F :
+    Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  (G :
+    (x : (i : Fin N) × Fin (C.pieces i).count) →
+      Poincare4D.ActualSmoothRetainedHalfhandle.BottomSmoothRetainedHalfhandle R m (F.charted.collars x)
+        (F.halfspaces x))
+  (i : Fin N),
+  ∀ t ∈ Set.Icc 0 1,
+    (Poincare4D.ProperCobordism.bottom ↑U) (((B.push i).outgoing ⋯).center t) ∈
+      Poincare4D.ActualHalfhandleEndpointConnections.Bottom.Anew C F G
+'Poincare4D.ActualHalfhandleEndpointConnections.Bottom.parent_core_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualHalfhandleEndpointConnections.Bottom.original_endpoints_joined : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m N : ℕ}
+  {D : Set P} {p q : Fin N → P} {γ : Fin N → ℝ → P} {V : Fin N → Set P}
+  {T : (i : Fin N) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B :
+    Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily R.bottom_function (R.inputs.level m) D p q γ V T}
+  (C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {z | (Poincare4D.ProperCobordism.bottom ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (F :
+    Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  (G :
+    (x : (i : Fin N) × Fin (C.pieces i).count) →
+      Poincare4D.ActualSmoothRetainedHalfhandle.BottomSmoothRetainedHalfhandle R m (F.charted.collars x)
+        (F.halfspaces x))
+  (i : Fin N),
+  JoinedIn
+    (⇑(Poincare4D.ProperCobordism.bottom ↑U) ⁻¹' Poincare4D.ActualHalfhandleEndpointConnections.Bottom.Anew C F G) (p i)
+    (q i)
+'Poincare4D.ActualHalfhandleEndpointConnections.Bottom.original_endpoints_joined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualHalfhandleEndpointConnections.Top.parent_core_mem : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m N : ℕ}
+  {D : Set ↥U} {p q : Fin N → ↥U} {γ : Fin N → ℝ → ↥U} {V : Fin N → Set ↥U}
+  {T : (i : Fin N) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily R.top_function (R.inputs.level m) D p q γ V T}
+  (C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {z | (Poincare4D.ProperCobordism.top ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (F :
+    Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C R.function ⇑(Poincare4D.ProperCobordism.top ↑U))
+  (G :
+    (x : (i : Fin N) × Fin (C.pieces i).count) →
+      Poincare4D.ActualSmoothRetainedHalfhandle.TopSmoothRetainedHalfhandle R m (F.charted.collars x) (F.halfspaces x))
+  (i : Fin N),
+  ∀ t ∈ Set.Icc 0 1,
+    (Poincare4D.ProperCobordism.top ↑U) (((B.push i).outgoing ⋯).center t) ∈
+      Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew C F G
+'Poincare4D.ActualHalfhandleEndpointConnections.Top.parent_core_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualHalfhandleEndpointConnections.Top.original_endpoints_joined : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m N : ℕ}
+  {D : Set ↥U} {p q : Fin N → ↥U} {γ : Fin N → ℝ → ↥U} {V : Fin N → Set ↥U}
+  {T : (i : Fin N) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily R.top_function (R.inputs.level m) D p q γ V T}
+  (C :
+    Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B
+      {z | (Poincare4D.ProperCobordism.top ↑U) z ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m})
+  (F :
+    Poincare4D.BoundaryCompatibleNeatFamily.BoundaryCompatibleFamily C R.function ⇑(Poincare4D.ProperCobordism.top ↑U))
+  (G :
+    (x : (i : Fin N) × Fin (C.pieces i).count) →
+      Poincare4D.ActualSmoothRetainedHalfhandle.TopSmoothRetainedHalfhandle R m (F.charted.collars x) (F.halfspaces x))
+  (i : Fin N),
+  JoinedIn (⇑(Poincare4D.ProperCobordism.top ↑U) ⁻¹' Poincare4D.ActualHalfhandleEndpointConnections.Top.Anew C F G)
+    (p i) (q i)
+'Poincare4D.ActualHalfhandleEndpointConnections.Top.original_endpoints_joined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
