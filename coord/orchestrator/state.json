@@ -1582967,6 +1582967,13 @@
       "task": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
       "owner": "deepseek",
       "dependency_blocked_by": "DS-093-WHITNEY-BOUNDARY-ARCS"
+    },
+    {
+      "at": "2026-10-20T04:18:28.971286+00:00",
+      "kind": "development_claimed",
+      "task": "DS-093-WHITNEY-BOUNDARY-ARCS",
+      "claim_id": "development-pull-67a98ecd491d4c1da9c57964715597c9",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1583891,7 +1583898,7 @@
       "deepseek": 4
     }
   },
-  "updated_at": "2026-10-20T04:16:23.711744+00:00",
+  "updated_at": "2026-10-20T04:18:28.971324+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1596626,12 +1596633,19 @@
       "sources": [],
       "proof_accepted": false,
       "spec_approved": true,
-      "history": [],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-67a98ecd491d4c1da9c57964715597c9",
+          "at": "2026-10-20T04:18:28.971283+00:00"
+        }
+      ],
       "development_candidates": {},
       "development_heads": {},
-      "updated_at": "2026-10-20T04:16:23.131170+00:00",
+      "updated_at": "2026-10-20T04:18:28.971281+00:00",
       "id": "DS-093-WHITNEY-BOUNDARY-ARCS",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-093-whitney-boundary-arcs/"
@@ -1596645,7 +1596659,13 @@
       "theorem_statement": "Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset : for F : Finset (CellBoundary 3), distinct x y outside F, there exists an injective Path x y whose entire image avoids F.",
       "mathematical_source": "Elementary topology of S^2: the complement of a finite set admits an embedded arc between any two remaining points; this is the source-arc step in constructing Whitney-circle boundaries from finite transverse intersections.",
       "consumer": "DS-094 uses this exact source arc on each of the actual original S2 maps to turn DS-092 finite transverse intersection pairs into embedded two-arc Whitney boundaries.",
-      "next_step": "Compile the exact embedded path theorem and all-owned axiom/safety audit; preserve the exact interface for DS-094."
+      "next_step": "Development pull claim development-pull-67a98ecd491d4c1da9c57964715597c9",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+          "candidate_sha": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
+        }
+      ]
     },
     "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER": {
       "owner": "deepseek",
@@ -1596677,6 +1596697,30 @@
       "mathematical_source": "Whitney-circle boundary construction for two embedded surfaces with a finite transverse intersection set: join the two selected intersection preimages by arcs in each S2, avoiding all other preimages. Uses the actual finite transversality producer DS-092 and the exact embedded-arc lemma DS-093.",
       "consumer": "Next Whitney-disk producer: a selected oppositely signed pair receives an actual embedded two-arc boundary in the same 4D intermediate level; sign pairing, disk filling, framing extension and Whitney moves remain separate.",
       "next_step": "Wait only for the exact DS-093 candidate SHA; then consume DS-093 and DS-092 without routine review."
+    },
+    "development-pull-67a98ecd491d4c1da9c57964715597c9": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-093-WHITNEY-BOUNDARY-ARCS"
+      ],
+      "obligation_key": "DS093-embedded-arc-avoiding-finite-set-on-actual-sphere",
+      "allowed_paths": [
+        "research/git_deepseek/DS-093-whitney-boundary-arcs/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "3edf6f8306b64044b799b56f45af0057",
+      "dependency_pins": [
+        {
+          "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+          "candidate_sha": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
+        }
+      ],
+      "claimed_at": "2026-10-20T04:18:28.971267+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {

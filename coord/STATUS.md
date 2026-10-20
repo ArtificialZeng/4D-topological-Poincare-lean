@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T04:17:47.665412+00:00
+Updated: 2026-10-20T04:18:29.770775+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -20,11 +20,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS-093 embedded source arc is READY; DS-094 actual same-original Whitney-boundary consumer is pre-registered and dependency-blocked until DS-093 author compilation. No live DeepSeek writer existed at registration. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
-| DS-093-WHITNEY-BOUNDARY-ARCS | deepseek | READY | Compile the exact embedded path theorem and all-owned axiom/safety audit; preserve the exact interface for DS-094. |
+| DS-093-WHITNEY-BOUNDARY-ARCS | deepseek | CLAIMED | Development pull claim development-pull-67a98ecd491d4c1da9c57964715597c9 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-093-WHITNEY-BOUNDARY-ARCS |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -459,6 +459,7 @@ External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDAT
 External reservation CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
 External reservation DS-093-WHITNEY-BOUNDARY-ARCS: READY — 
 External reservation DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER: WAITING_FOR_DS093 — 
+External reservation development-pull-67a98ecd491d4c1da9c57964715597c9: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
