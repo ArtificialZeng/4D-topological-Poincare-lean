@@ -1,0 +1,5 @@
+# Actual ambient regular Whitney pieces — DS099
+
+DeepSeek authored and actually compiled RegularAmbientArcComposition and ActualAmbientRegularWhitneyBoundaryArcs plus all-owned Audit with official4.35 before STEP_LIMIT. Root recovered only administrative manifest/report after confirming both processes stopped. No math source edit or repeat build. Helper converts actual ambient regular sourceS2 curves through SAME canonical atlas and an immersion to genuine ambient nonzero mfderiv at1. Actual consumer retains SAME DS098 actual normal a/Gamma/Delta, original finite meetings, endpoints, injection, source regularity and closed-interval crossing law, and adds ambient C-infinity/nonzero tangent for both actual sphere maps. Original Cf provides derivative injectivity; no immersion premise added beyond original data.
+
+Original disk, framing, local flatness, corner smoothing, moves, cancellation, DET and Poincare remain incomplete. Next exact consumer: actual endpoint velocity independence from existing MeetTransverseAt, not another sphere/disk extension wrapper.
