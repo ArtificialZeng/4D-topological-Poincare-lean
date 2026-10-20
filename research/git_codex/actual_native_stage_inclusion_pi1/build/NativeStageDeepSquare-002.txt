@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/NativeStageDeepSquare.lean:95:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => FundamentalGroup.map _a y = (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
+Error: Application type mismatch: The argument
+  (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
+has type
+  FundamentalGroup (SublevelSpace g (c - A.b)) y →* FundamentalGroup (SublevelSpace g (c + A.b / 4)) (j (i y))
+but is expected to have type
+  FundamentalGroup (SublevelSpace g (c - A.b)) y →* FundamentalGroup (SublevelSpace g (c + A.b / 4)) (_a y)
+in the application
+  FundamentalGroup.map _a y = (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝¹ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+D : OriginalMorseData U g f₀ f₁
+A : JointRoundings F c η
+p : InteriorAt c
+hk : 3 ≤ F.interior.k ↑p
+hreg : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt nativeModel g x
+hBreg : ∀ (x : P), f₀ x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+hTreg : ∀ (x : ↥U), f₁ x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+e : ↑(nativeCellUnion A.cut p) ≃ₜ SublevelSpace g (c + A.b / 4)
+hefix : ∀ (z : ↑(nativeCellUnion A.cut p)), g ↑z ≤ c - A.b → ↑(e z) = ↑z
+inst✝ : PathConnectedSpace ↑A.cut.lowerSet
+x : ↑A.cut.lowerSet
+hdl : c - A.b < c - A.cut.δ
+S : StrongSublevelRetraction g (c - A.b) (c - A.cut.δ) ⋯
+j : C(↑A.cut.lowerSet, SublevelSpace g (c + A.b / 4)) := actualStageInclusion A
+i : C(SublevelSpace g (c - A.b), ↑A.cut.lowerSet) := sublevelInclusion ⋯
+k : C(SublevelSpace g (c - A.b), SublevelSpace g (c + A.b / 4)) := sublevelInclusion ⋯
+h : C(↑A.cut.lowerSet, ↑(nativeCellUnion A.cut p)) := nativeUnionLower A.cut p
+eC : C(↑(nativeCellUnion A.cut p), SublevelSpace g (c + A.b / 4)) := e.toHomotopyEquiv.toFun
+y : SublevelSpace g (c - A.b) := S.retract x
+hiy : Bijective ⇑(FundamentalGroup.map i y)
+hhy : Bijective ⇑(FundamentalGroup.map h (i y))
+hey : Bijective ⇑(FundamentalGroup.map eC (h (i y)))
+hkfactor : k = (eC.comp h).comp i
+hky : Bijective ⇑(FundamentalGroup.map k y)
+hkj : k = j.comp i
+⊢ FundamentalGroup.map k y = (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
+  has type
+    @MonoidHom (FundamentalGroup (SublevelSpace g (c - A.b)) y)
+      (FundamentalGroup (SublevelSpace g (c + A.b / 4)) (j (i y))) CategoryTheory.End.monoid.toMulOneClass.toMulOne
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  but is expected to have type
+    @MonoidHom (FundamentalGroup (SublevelSpace g (c - A.b)) y) (FundamentalGroup (SublevelSpace g (c + A.b / 4)) (k y))
+      CategoryTheory.End.monoid.toMulOneClass.toMulOne CategoryTheory.End.monoid.toMulOneClass.toMulOne
+  in the application
+    FundamentalGroup.map k y = (FundamentalGroup.map j (i y)).comp (FundamentalGroup.map i y)
