@@ -1,0 +1,48 @@
+import ActualFrontierClosedCollarData
+import ActualProtectedCollarSupports
+import ConnellyPeakedCutoffs
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.ActualFinitePhysicalCollarCover
+
+open ProperCobordism OriginalCountableMorseDecomposition ActualFinitePhysicalHalfhandleFamily
+  ActualPhysicalStageRefinement ClosedFrontierOneSidedCollar
+  Poincare4D.ActualFrontierClosedCollarData
+  Poincare4D.ActualProtectedCollarSupports
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {R : OriginalRealization U} (F : CofinalFamily R) (n : ℕ)
+
+example : actualTail (F.stage (n+1)) (physicalRefinement (F.stage (n+1))) = physicalTail F (n+1) := rfl
+
+example (x : frontier (physicalTail F (n+1))) :
+    (x : CappedCylinder (U:Set P)) ∈ actualBand F n := by
+  exact physicalFrontier_next_subset_actualBand F n x.property
+
+#check exists_actual_closed_physical_collar_patch
+#check ActualFrontierClosedCollarData.actualTail
+#check ActualProtectedCollarSupports.actualBand
+#check ActualFrontierClosedCollarData.bottomMark
+#check ActualFrontierClosedCollarData.topMark
+#check ClosedCollarPatch
+#check Poincare4D.ConnellyFiniteCoverLowering.exists_peaked_cutoffs_of_compact_finite_cover
+#check isCompact_iff_compactSpace
+#check IsCompact.isCompact_univ
+#check isCompact_univ
+#check isCompact_iff_compactSpace.mp
+#check Set.Finite.elim_finite_subcover
+#check IsCompact.elim_finite_subcover
+#check Fintype.equivFin
+#check Fintype.card
+#check Finset.coe_sort_coe
+#check Set.Finite.toFinset
+#check Set.finite_univ_iff
+
+end Poincare4D.ActualFinitePhysicalCollarCover

@@ -1,0 +1,59 @@
+AUDIT	Poincare4D.ActualFinitePhysicalCollarCover.exists_finite_physical_collar_cover	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFinitePhysicalCollarCover.exists_actual_finite_physical_collar_cover	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFinitePhysicalCollarCover.exists_physical_closed_collar_patch._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.ActualFrontierClosedCollarData.boundaryInclusion.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFrontierClosedCollarData.topMark.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFrontierClosedCollarData.bottomMark.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFinitePhysicalCollarCover.exists_physical_closed_collar_patch	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFrontierClosedCollarData.frontierInclusion.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualFinitePhysicalCollarCover	8
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFinitePhysicalCollarCover.exists_physical_closed_collar_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFinitePhysicalCollarCover.exists_finite_physical_collar_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFinitePhysicalCollarCover.exists_actual_finite_physical_collar_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualFinitePhysicalCollarCover.exists_actual_finite_physical_collar_cover : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  ∃ m centers d,
+    (∀ (b : ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)))), ∃ i, b ∈ (d i).inner) ∧
+      (∀ (i : Fin m) (z : ↑(d i).carrier × ↑(Set.Icc 0 1)),
+          (d i).collar z ∈ Set.range (Poincare4D.ClosedFrontierOneSidedCollar.frontierInA ⋯) ↔ ↑z.2 = 0) ∧
+        (∀ (i : Fin m) (z : ↑(d i).carrier × ↑(Set.Icc 0 1)),
+            ↑((d i).collar z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+              ↑↑z.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+          (∀ (i : Fin m) (z : ↑(d i).carrier × ↑(Set.Icc 0 1)),
+              ↑((d i).collar z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                ↑↑z.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+            ∃ l,
+              (∀ (i : Fin m), tsupport ⇑(l i) ⊆ (d i).inner) ∧
+                (∀ (i : Fin m) (b : ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)))),
+                    (l i) b ∈ Set.Icc 0 1) ∧
+                  ∀ (b : ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)))),
+                    ∃ i, (l i) b = 1 :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U} {R} F n =>
+  Exists.casesOn (Poincare4D.ActualFinitePhysicalCollarCover.exists_finite_physical_collar_cover F n) fun m h =>
+    Exists.casesOn h fun centers h =>
+      Exists.casesOn h fun d h =>
+        And.casesOn h fun hcover right =>
+          And.casesOn right fun hbd right =>
+            And.casesOn right fun hbot htop =>
+              Exists.casesOn
+                (Poincare4D.ConnellyFiniteCoverLowering.exists_peaked_cutoffs_of_compact_finite_cover
+                  (fun i => (d i).inner) (fun i => (d i).inner_open) hcover)
+                fun l h =>
+                And.casesOn h fun hs right =>
+                  And.casesOn right fun hr right =>
+                    And.casesOn right fun hp _hn =>
+                      Exists.intro m
+                        (Exists.intro centers
+                          (Exists.intro d ⟨hcover, ⟨hbd, ⟨hbot, ⟨htop, Exists.intro l ⟨hs, ⟨hr, hp⟩⟩⟩⟩⟩⟩))

@@ -1,0 +1,52 @@
+import ActualFrontierClosedCollarData
+import ActualProtectedCollarSupports
+import ConnellyPeakedCutoffs
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.ActualFinitePhysicalCollarCover
+
+open ProperCobordism OriginalCountableMorseDecomposition ActualFinitePhysicalHalfhandleFamily
+  ActualPhysicalStageRefinement ActualCofinalFiniteAugmentation ActualCofinalPhysicalHalfhandles
+  Poincare4D.ActualFrontierClosedCollarData
+  Poincare4D.ActualProtectedCollarSupports
+  Poincare4D.ActualStrictPhysicalTails
+  Poincare4D.ClosedFrontierOneSidedCollar
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {R : OriginalRealization U} (F : CofinalFamily R) (n : ℕ)
+
+/-- CP1 -/
+theorem exists_physical_closed_collar_patch (x : frontier (physicalTail F (n+1))) :
+    ∃ d : ClosedCollarPatch (physicalTail F (n+1)) (physicalTail_closed F (n+1))
+        (actualBand F n) x,
+      (∀ z, d.collar z ∈ range (frontierInA (physicalTail_closed F (n+1))) ↔ (z.2:ℝ)=0) ∧
+      (∀ z, (d.collar z : CappedCylinder (U:Set P)) ∈ range (bottom (U:Set P)) ↔
+             (z.1 : CappedCylinder (U:Set P)) ∈ range (bottom (U:Set P))) ∧
+      (∀ z, (d.collar z : CappedCylinder (U:Set P)) ∈ range (top (U:Set P)) ↔
+             (z.1 : CappedCylinder (U:Set P)) ∈ range (top (U:Set P))) := by
+  classical
+  let D := F.stage (n+1)
+  let Q := physicalRefinement D
+  have hO : IsOpen (actualBand F n) := actualBand_isOpen F n
+  have hxO : (x : CappedCylinder (U:Set P)) ∈ actualBand F n :=
+    physicalFrontier_next_subset_actualBand F n x.property
+  obtain ⟨d, hd, hb, ht⟩ := exists_actual_closed_physical_collar_patch D Q x
+    (actualBand F n) hO hxO
+  refine ⟨d, hd, ?_, ?_⟩
+  · intro z
+    have h := hb z
+    simp only [bottomMark, Set.mem_preimage, boundaryInclusion, frontierInclusion_coe] at h
+    convert h using 2 <;> rfl
+  · intro z
+    have h := ht z
+    simp only [topMark, Set.mem_preimage, boundaryInclusion, frontierInclusion_coe] at h
+    convert h using 2 <;> rfl
+
+end Poincare4D.ActualFinitePhysicalCollarCover
