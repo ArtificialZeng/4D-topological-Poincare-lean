@@ -1,0 +1,23 @@
+AUDIT	Poincare4D.CompactComponentFrontierCover.exists_finset_component_cover	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompactComponentFrontierCover.exists_finset_component_cover._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompactComponentFrontierCover.exists_finset_component_representatives	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	3
+@Poincare4D.CompactComponentFrontierCover.exists_finset_component_cover : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {U C : Set X},
+  IsOpen U → IsCompact C → C ⊆ U → ∃ s, (∀ x ∈ s, x ∈ C) ∧ C ⊆ ⋃ x ∈ s, connectedComponentIn U x
+@Poincare4D.CompactComponentFrontierCover.exists_finset_component_representatives : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [LocallyConnectedSpace X] {U C : Set X},
+  IsOpen U →
+    IsCompact C →
+      C ⊆ U →
+        ∃ s,
+          (∀ x ∈ s, x ∈ C) ∧
+            C ⊆ ⋃ x ∈ s, connectedComponentIn U x ∧
+              ∀ (y : X),
+                (connectedComponentIn U y ∩ C).Nonempty → ∃ x ∈ s, connectedComponentIn U y = connectedComponentIn U x
+'Poincare4D.CompactComponentFrontierCover.exists_finset_component_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CompactComponentFrontierCover.exists_finset_component_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
