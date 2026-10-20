@@ -1,0 +1,3 @@
+# CX-ACTUAL-ACTIVE-SLOT-COORDINATES
+
+Exclusive new scope. Construct an explicit signed affine homeomorphism from the four real physical slots (three original normal coordinates and real native clock) to active constraint values and unchanged inactive slots. Actual specialization internally uses ActiveFoot.active_slot_injective from positive radius. The entire native ArcEndParameters is not identified with real four-space. No union/min-max straightener duplication, old-source/Git/Engine changes, smooth rounding, isotopy or exchange claim. Compile helper first, then exact actual specialization; one owned std3/safety audit and frozen manifest.
