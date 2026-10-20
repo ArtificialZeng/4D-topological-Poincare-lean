@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_smooth_end_collar/ActualNativeSmoothEndCollar.lean:167:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(↑C.chart.toPartialEquiv q)).1
+in the target expression
+  (fun z => R.bottom_function (↑z).1 + ↑(↑z).2) (↑C.chart.toPartialEquiv q) =
+    R.bottom_function q.1 + 2 * C.collar.width * ↑q.2
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝¹ : T2Space P
+U : Opens P
+K : Type u_1
+inst✝ : TopologicalSpace K
+R : OriginalRealization U
+h : K → P
+C : BottomNativeSmoothCollar R h
+q : P × ↑unitInterval
+hq : q ∈ C.chart.source
+⊢ (fun z => R.bottom_function (↑z).1 + ↑(↑z).2) (↑C.chart.toPartialEquiv q) =
+    R.bottom_function q.1 + 2 * C.collar.width * ↑q.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_smooth_end_collar/ActualNativeSmoothEndCollar.lean:174:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(↑C.chart.toPartialEquiv q)).1
+in the target expression
+  (fun z => if hp : (↑z).1 ∈ U then R.top_function ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) (↑C.chart.toPartialEquiv q) =
+    R.top_function q.1 + 2 * C.collar.width * ↑q.2
+
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝¹ : T2Space P
+U : Opens P
+K : Type u_1
+inst✝ : TopologicalSpace K
+R : OriginalRealization U
+h : K → ↥U
+C : TopNativeSmoothCollar R h
+q : ↥U × ↑unitInterval
+hq : q ∈ C.chart.source
+⊢ (fun z => if hp : (↑z).1 ∈ U then R.top_function ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) (↑C.chart.toPartialEquiv q) =
+    R.top_function q.1 + 2 * C.collar.width * ↑q.2
