@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:49:45.024761+00:00
+Updated: 2026-10-20T14:53:15.071722+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
 | claude | BUSY | 2026-10-20T14:17:46.526793+00:00 | Actual supported native UI shows real E2.6b page/band source and compiler activity, Stop button, empty input, no permission wait; latest author commit5944d0a0c. No message/permission/model change. |
-| deepseek | AVAILABLE | 2026-10-20T14:41:28.391553+00:00 | DS127 native007 real mathematical checkpoint compiled; exact full regularfoot composition guidance2 ready. No counters reset or overlapping writer. |
+| deepseek | AVAILABLE | 2026-10-20T14:53:14.189871+00:00 | DS127 native chart progress preserved; after3 bounded attempts full foot composition transferred to Codex. Independent exact finite ordered crossing consumer DS128 ready. Old writer PIDs absent; no limits/counters reset. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -41,6 +41,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES | codex | IN_PROGRESS |  |
 | CX-REGULAR-LEVEL-ARC-TRANSVERSALITY | codex | IN_PROGRESS |  |
 | DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS | deepseek | READY | Actual one-variable proof, sorted exact crossing enumeration, official435/all-owned audit/Git handoff. |
+| CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -644,7 +645,7 @@ External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_O
 External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
 External reservation CX-WHOLE-REGULAR-ARC-TUBE: AUTHOR_COMPILED_ALL57_STD3_REFERENCE_COMPATIBILITY_EXPLICIT — 
 External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: AUTHOR_COMPILED_ALL15_STD3 — 
-External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_GUIDANCE2_NATIVE_COMPILED_ACTUAL_TOP_FOOT_COMPOSITION — 
+External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: TRANSFERRED_FULL_FOOT_COMPOSITION_TO_CODEX_AFTER_THREE_BOUNDED_RUNS — 
 External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-127-original-top-open-corner/READY_FOR_COMMIT.json'
 External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: AUTHOR_COMPILED_ALL32_STD3 — 
 External reservation development-pull-9d2f5ccf58f841e399281903fbdb1eb7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
@@ -653,6 +654,7 @@ External reservation development-pull-29330d63318e4be29d32398a9ed5cefe: HANDED_O
 External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
 External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
 External reservation DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS: READY_EXACT_FINITE_ORDERED_FIXED_LEVEL_CROSSINGS — 
+External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: INTERNAL_CODEX_ACTUAL_TOP_FOOT_COMPOSITION_TAKEOVER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
