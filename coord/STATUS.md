@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:18:04.541093+00:00
+Updated: 2026-10-20T08:22:08.859931+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -21,10 +21,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS | codex | IN_PROGRESS | Actual original tube definition check succeeded; active isolated author source. No framing/product/DET claim. |
-| CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION | codex | IN_PROGRESS | Real chart derivative and actual coordinate velocity proof plus H chainrule and mandatory two-tube consumer. DS104 pure mixed normed derivative kept separate. |
-| CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING | codex | IN_PROGRESS | Actual source frame/smoothness/closedembedding then exact canonicalOPEN E transport and endpointregularity derivation; root genericframe89b14aa reused. |
 | CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension. |
+| CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS |  |
+| CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS |  |
+| CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -363,7 +363,7 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_PANTS_SURJ_COMPILED_E2_ACTIVE — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_E21_WINDOW_COLUMNS_AUTHOR_AUDIT_ACTIVE — 
 External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
@@ -510,14 +510,17 @@ External reservation development-pull-1686252a4a5f44838f0ff0a6cc3cd85e: HANDED_O
 External reservation CX-OPEN-SUBSET-NORMAL-FRAME-TRANSPORT: AUTHOR_COMPILED — 
 External reservation development-pull-5cc6ead6d174467b956b7819bb5a89b7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-103-prescribed-corner-immersion'
 External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-PEER: NONAUTHOR_SOURCE_SEMANTIC_PASS — 
-External reservation CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS: ACTUAL_DEFINITION_CHECK_AND_SOURCE_AUTHOR — 
-External reservation CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION: ACTUAL_AUTHOR_ACK — 
+External reservation CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION: AUTHOR_COMPILED — 
 External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: AUTHOR_COMPILED — 
 External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
-External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: ACTUAL_AUTHOR_ACK_EXACT_PRODUCER — 
+External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: AUTHOR_COMPILED — 
 External reservation DS-105-MIXED-CORNER-FRAME: READY_EXACT_CONSUMER_ACKED_LINEAR_FRAME — 
 External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: ACTUAL_AUTHOR_ACK_EXACT_LOCAL_FRAME — 
 External reservation development-pull-c5b59e40c66a457d9b8989bbb96708a7: HANDED_OFF — Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c
+External reservation CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
+External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
+External reservation CX-ACTUAL-CORNER-THICKENING-CHART: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
