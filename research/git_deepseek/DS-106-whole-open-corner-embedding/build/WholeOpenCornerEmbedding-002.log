@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:48:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:138:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @IsEmbedding (↑(J ×ˢ J)) (E2 × E2) instTopologicalSpaceSubtype instTopologicalSpaceProd fun x =>
+    ((↑C.chart (B ↑((Homeomorph.Set.prod J J) x).2)).1, (↑C.chart (A ↑((Homeomorph.Set.prod J J) x).1)).2)
+but is expected to have type
+  @IsEmbedding (↑(J ×ˢ J)) (E2 × E2) instTopologicalSpaceSubtype instTopologicalSpaceProd fun z =>
+    ((↑C.chart (B (↑z).2)).1, (↑C.chart (A (↑z).1)).2)

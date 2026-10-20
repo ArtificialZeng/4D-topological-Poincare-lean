@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:48:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:106:6: error: aesop: internal error during proof reconstruction: goal 123 was not normalised.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:121:6: error: aesop: internal error during proof reconstruction: goal 123 was not normalised.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:138:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @IsEmbedding (↑(J ×ˢ J)) (E2 × E2) instTopologicalSpaceSubtype instTopologicalSpaceProd fun x =>
+    ((↑C.chart (B ↑({ toEquiv := Equiv.subtypeProdEquivProd, continuous_toFun := ⋯, continuous_invFun := ⋯ } x).2)).1,
+      (↑C.chart (A ↑({ toEquiv := Equiv.subtypeProdEquivProd, continuous_toFun := ⋯, continuous_invFun := ⋯ } x).1)).2)
+but is expected to have type
+  @IsEmbedding (↑(J ×ˢ J)) (E2 × E2) instTopologicalSpaceSubtype instTopologicalSpaceProd fun z =>
+    ((↑C.chart (B (↑z).2)).1, (↑C.chart (A (↑z).1)).2)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/WholeOpenCornerEmbedding.lean:169:2: error: Type mismatch: After simplification, term
+  hHfinal
+ has type
+  @IsEmbedding (↑(Ioo (-2 * ε) (2 * ε) ×ˢ Ioo (-2 * ε) (2 * ε))) X instTopologicalSpaceSubtype inst✝³ fun z => H ↑z
+but is expected to have type
+  @IsEmbedding { z // z ∈ Ioo (-2 * ε) (2 * ε) ×ˢ Ioo (-2 * ε) (2 * ε) } X instTopologicalSpaceSubtype inst✝³ fun z =>
+    H ↑z
