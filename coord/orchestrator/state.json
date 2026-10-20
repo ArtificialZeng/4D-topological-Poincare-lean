@@ -1587407,6 +1587407,23 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 68
+    },
+    {
+      "at": "2026-10-20T19:00:49.076813+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION",
+      "candidate_sha": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+      "record_sha256": "b6f3799f9a52168c528662f86ab3a8c6d717630a5352ba28c294474cc14ef879"
+    },
+    {
+      "at": "2026-10-20T19:00:49.076847+00:00",
+      "kind": "common_clock_restriction_handoff",
+      "candidate_sha": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+      "all_owned": 25,
+      "consumers": [
+        "actual_retained_CP3",
+        "actual_native_smooth_extension"
+      ]
     }
   ],
   "milestones": [
@@ -1588331,7 +1588348,7 @@
       "deepseek": 68
     }
   },
-  "updated_at": "2026-10-20T19:00:16.091675+00:00",
+  "updated_at": "2026-10-20T19:00:49.076849+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1617571,7 +1617588,8 @@
       "dependencies": [
         "CX-ACTUAL-WHOLE-CALIBRATED-HALFHANDLE",
         "DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE",
-        "CX-COMPENSATED-RETAINED-SIDE"
+        "CX-COMPENSATED-RETAINED-SIDE",
+        "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION"
       ],
       "sources": [],
       "state": "IN_PROGRESS",
@@ -1617822,7 +1617840,8 @@
         "CX-ACTUAL-WHOLE-CALIBRATED-HALFHANDLE",
         "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
         "CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART",
-        "CX-NATIVE-SMOOTH-END-COLLAR"
+        "CX-NATIVE-SMOOTH-END-COLLAR",
+        "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION"
       ],
       "sources": [],
       "state": "IN_PROGRESS",
@@ -1617861,6 +1617880,89 @@
       ],
       "claimed_at": "2026-10-20T19:00:14.410212+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION": {
+      "id": "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_whole_halfhandle_native_extension/WholeHalfhandleClockRestriction.lean",
+        "research/git_codex/actual_whole_halfhandle_native_extension/ClockAudit.lean"
+      ],
+      "sources": [],
+      "obligation_key": "cx-actual-whole-halfhandle-clock-restriction",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "dependencies": [
+        "CX-ACTUAL-WHOLE-CALIBRATED-HALFHANDLE",
+        "CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART",
+        "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH"
+      ],
+      "theorem_statement": "For any actual whole halfhandle packet Q and internally/explicit positive scale lambda<=1, construct actual original clock restriction and SAME-F bottom/top packets; all scalar/base/labels/collar/control retained; pointwise map equals old F at scaled original normal. No desired embedding certificate.",
+      "consumer": "Shared clock restriction for actual retained CP3 and native smooth extension; only this frozen file is shared",
+      "updated_at": "2026-10-20T19:00:48.980729+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION": {
+          "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION",
+            "candidate_sha": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+            "base_sha": "8d3dd0d5bd5f95e97f64bfa4349b0bd269f36f30",
+            "sources": {
+              "research/git_codex/actual_whole_halfhandle_native_extension/WholeHalfhandleClockRestriction.lean": "2a41a75183997029697a50d0f1c130664f8cfba7692d9eea95162062c25b9734",
+              "research/git_codex/actual_whole_halfhandle_native_extension/ClockAudit.lean": "b6dd21c8577cc3783aa11d8705980ac262b0b69752f93d8ecaf2c174c79d6775"
+            },
+            "build": {
+              "module": "WholeHalfhandleClockRestriction",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/WholeHalfhandleClockRestriction.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/objects/WholeHalfhandleClockRestriction.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension",
+              "exit_code": 0,
+              "started_at": "2026-10-20T18:56:39.753189+00:00",
+              "finished_at": "2026-10-20T18:56:50.838315+00:00",
+              "seconds": 11.084782041,
+              "source_sha256": "2a41a75183997029697a50d0f1c130664f8cfba7692d9eea95162062c25b9734",
+              "source_sha256_after": "2a41a75183997029697a50d0f1c130664f8cfba7692d9eea95162062c25b9734",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/build/WholeHalfhandleClockRestriction-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "1d496761396631b9845cb6d643d945b1ba836c559007fa57ae1c159043169e9c",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/objects/WholeHalfhandleClockRestriction.olean",
+              "olean_sha256": "bb6af8eae211985118fb55d4aefd9272d70a218bb5258cb4cd121bf6f3d2b3af"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-WHOLE-CALIBRATED-HALFHANDLE",
+                "candidate_sha": "49d2e40615969f2a4ab8315c9ee5105b34e88cfb"
+              },
+              {
+                "task_id": "CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART",
+                "candidate_sha": "8d3dd0d5bd5f95e97f64bfa4349b0bd269f36f30"
+              },
+              {
+                "task_id": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+                "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7"
+              }
+            ],
+            "record_sha256": "b6f3799f9a52168c528662f86ab3a8c6d717630a5352ba28c294474cc14ef879",
+            "recorded_at": "2026-10-20T19:00:49.076793+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b"
+      },
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL25_STD3_SHARED_CLOCK_RESTRICTION",
+      "candidate_sha": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+      "base_sha": "8d3dd0d5bd5f95e97f64bfa4349b0bd269f36f30"
     }
   },
   "recovery": {
@@ -1618920,6 +1619022,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "c2f0f881c80894badc10c5822f252b2f042a518de58a21f840509c1cd4481343",
       "updated_at": "2026-10-20T19:00:07.300466+00:00"
+    },
+    "cx-actual-whole-halfhandle-clock-restriction": {
+      "task_id": "CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION",
+      "candidate_sha": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "b6f3799f9a52168c528662f86ab3a8c6d717630a5352ba28c294474cc14ef879",
+      "updated_at": "2026-10-20T19:00:49.076808+00:00"
     }
   },
   "dispatch_context_policy": {
