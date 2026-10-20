@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:16:18.072201+00:00
+Updated: 2026-10-20T16:16:39.835392+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,13 +38,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-132-FINITE-RETAINED-FOOT-DISKS | deepseek | CLAIMED | Development pull claim development-pull-6c6d7e58dc6e44bb9a427288c6141a9b |
 | CX-SAME-TUBE-ENDPOINT-SPLICE | codex | IN_PROGRESS |  |
 | CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-132-FINITE-RETAINED-FOOT-DISKS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -674,7 +673,7 @@ External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_O
 External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
 External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW — 
 External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: EXACT_CONSUMER_QUEUED — 
-External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
 External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: ROOT_AUTHOR_ACTUAL_TWO_END_CALIBRATION_SPLICE — 
 External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: INTERNAL_CODEX_EXACT_WHOLE_NORMAL_BOX_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
