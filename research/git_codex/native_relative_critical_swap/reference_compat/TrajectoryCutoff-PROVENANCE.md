@@ -1,0 +1,3 @@
+# TrajectoryCutoff unchanged reference reuse
+
+The canonical reference `DifferentialGeometry/Topology/Morse/Strip/TrajectoryCutoff.lean` was compiled unchanged with official Lean4.35 into this scope's dependency_objects. Exact source path/hash/command/EXIT0 record is `build/ReferenceTrajectoryCutoff-001.json`; source is not edited or copied. Its pure Euclidean tube/compactness and scalar ODE calculations are reused. The original flow-dependent/Boundaryless-only cutoff is not instantiated on W. New native flow-specific arguments and the strengthened physical-boundary condition are proved in six new CP5 modules. Reference math is not counted as new Codex declarations.

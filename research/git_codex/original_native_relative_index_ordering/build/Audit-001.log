@@ -1,0 +1,243 @@
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.slabInversions._proof_1	#[propext]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.exists_original_native_ordering_of_inversion_count._simp_1_2	#[propext]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.exists_adjacent_native_inversion	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.critical_five_iff_native	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.slabInversions_ssubset_of_native_swap	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.slabInversions	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeSlabInversions.0.Poincare4D.NativeRelativeIndexOrdering.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.exists_original_native_relative_index_ordering	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.exists_original_native_ordering_of_inversion_count._simp_1_1	#[propext]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.native_selfIndexing_of_slabInversions_empty	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.exists_original_native_ordering_of_inversion_count	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeIndexOrdering.slabInversions_finite	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeSlabInversions	8
+MODULE	OriginalNativeRelativeIndexOrdering	4
+COUNT	12
+@Poincare4D.NativeRelativeIndexOrdering.slabInversions : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        (↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ) →
+          ℝ →
+            ℝ →
+              Set.{0}
+                (Prod.{0, 0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)
+                  ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U))
+'Poincare4D.NativeRelativeIndexOrdering.slabInversions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.slabInversions_finite : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Set.Finite.{0} (Poincare4D.NativeRelativeIndexOrdering.slabInversions g a b)
+'Poincare4D.NativeRelativeIndexOrdering.slabInversions_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.exists_adjacent_native_inversion : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {a b : ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Set.Nonempty.{0} (Poincare4D.NativeRelativeIndexOrdering.slabInversions g a b) →
+    ∃ p q,
+      Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g p) ∧
+        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g q) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              Poincare4D.NativeComparisonTransport.nativeModel g p ∧
+            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                Poincare4D.NativeComparisonTransport.nativeModel g q ∧
+              LT.lt.{0} (g p) (g q) ∧
+                LT.lt.{0}
+                    (DifferentialGeometry.Topology.morseIndex.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                      g q)
+                    (DifferentialGeometry.Topology.morseIndex.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                      g p) ∧
+                  ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          Poincare4D.NativeComparisonTransport.nativeModel g x →
+                        g x ∉ Set.Ioo.{0} (g p) (g q)
+'Poincare4D.NativeRelativeIndexOrdering.exists_adjacent_native_inversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.slabInversions_ssubset_of_native_swap : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g g' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {a b : ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₁ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g' f₀ f₁),
+  Set.InjOn.{0, 0} g
+      (Set.ofPred.{0} fun x =>
+        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)},
+      Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g p) →
+        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g q) →
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              Poincare4D.NativeComparisonTransport.nativeModel g p →
+            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                Poincare4D.NativeComparisonTransport.nativeModel g q →
+              LT.lt.{0} (g p) (g q) →
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          Poincare4D.NativeComparisonTransport.nativeModel g x →
+                        g x ∉ Set.Ioo.{0} (g p) (g q)) →
+                  LT.lt.{0}
+                      (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel g q)
+                      (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel g p) →
+                    DifferentialGeometry.Topology.ModifiedWithin.{0} g a b g' →
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g x) →
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x →
+                              Eq.{1}
+                                (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                                (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x)) →
+                          Eq.{1} (g' p) (g p) →
+                            LT.lt.{0} (g' q) (g p) →
+                              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                      Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                    Ne.{1} x q → Eq.{1} (g' x) (g x)) →
+                                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) →
+                                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                          Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                        LT.lt.{0} (g' q) (g x) → LE.le.{0} (g p) (g x)) →
+                                  Poincare4D.NativeRelativeIndexOrdering.slabInversions g' a b ⊂
+                                    Poincare4D.NativeRelativeIndexOrdering.slabInversions g a b
+'Poincare4D.NativeRelativeIndexOrdering.slabInversions_ssubset_of_native_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.native_selfIndexing_of_slabInversions_empty : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {a b : ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Set.InjOn.{0, 0} g
+      (Set.ofPred.{0} fun x =>
+        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    Eq.{1} (Poincare4D.NativeRelativeIndexOrdering.slabInversions g a b) EmptyCollection.emptyCollection.{0} →
+      DifferentialGeometry.Topology.isSelfIndexing.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g a b
+'Poincare4D.NativeRelativeIndexOrdering.native_selfIndexing_of_slabInversions_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.exists_original_native_ordering_of_inversion_count : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ},
+  (∀ (x : P),
+      Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₀ x) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+    (∀ (x : ↥U),
+        Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₁ x) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+      ∀ (N : ℕ) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ)
+        (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+        Set.InjOn.{0, 0} g
+            (Set.ofPred.{0} fun x =>
+              Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) ∧
+                DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  Poincare4D.NativeComparisonTransport.nativeModel g x) →
+          Eq.{1} (Set.ncard.{0} (Poincare4D.NativeRelativeIndexOrdering.slabInversions g a b)) N →
+            ∃ g' D' K,
+              IsCompact.{0} K ∧
+                K ⊆ Set.preimage.{0, 0} g (Set.Ioo.{0} a b) ∧
+                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                      Membership.mem.{0, 0} K x →
+                        ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                          x) ∧
+                    Set.EqOn.{0, 0} g' g (compl.{0} K) ∧
+                      DifferentialGeometry.Topology.ModifiedWithin.{0} g a b g' ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                Eq.{1}
+                                  (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                                  (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g x)) ∧
+                            DifferentialGeometry.Topology.isSelfIndexing.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g' a b ∧
+                              Set.InjOn.{0, 0} g'
+                                  (Set.ofPred.{0} fun x =>
+                                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g' x) ∧
+                                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                        Poincare4D.NativeComparisonTransport.nativeModel g' x) ∧
+                                Eq.{1} D'.neighborhood D₀.neighborhood ∧
+                                  Eq.{1} D'.bottom_neighborhood (sdiff.{0} D₀.bottom_neighborhood K) ∧
+                                    Eq.{1} D'.top_neighborhood (sdiff.{0} D₀.top_neighborhood K)
+'Poincare4D.NativeRelativeIndexOrdering.exists_original_native_ordering_of_inversion_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeIndexOrdering.exists_original_native_relative_index_ordering : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  Set.InjOn.{0, 0} g
+      (Set.ofPred.{0} fun x =>
+        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g x) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₀ x) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₁ x) →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+        ∃ g' D' K,
+          IsCompact.{0} K ∧
+            K ⊆ Set.preimage.{0, 0} g (Set.Ioo.{0} a b) ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                  Membership.mem.{0, 0} K x →
+                    ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel x) ∧
+                Set.EqOn.{0, 0} g' g (compl.{0} K) ∧
+                  DifferentialGeometry.Topology.ModifiedWithin.{0} g a b g' ∧
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g x →
+                            Eq.{1}
+                              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x)) ∧
+                        DifferentialGeometry.Topology.isSelfIndexing.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g' a b ∧
+                          Set.InjOn.{0, 0} g'
+                              (Set.ofPred.{0} fun x =>
+                                Membership.mem.{0, 0} (Set.Ioo.{0} a b) (g' x) ∧
+                                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g' x) ∧
+                            Eq.{1} D'.neighborhood D₀.neighborhood ∧
+                              Eq.{1} D'.bottom_neighborhood (sdiff.{0} D₀.bottom_neighborhood K) ∧
+                                Eq.{1} D'.top_neighborhood (sdiff.{0} D₀.top_neighborhood K)
+'Poincare4D.NativeRelativeIndexOrdering.exists_original_native_relative_index_ordering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

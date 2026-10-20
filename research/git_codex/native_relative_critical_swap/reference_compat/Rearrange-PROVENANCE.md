@@ -1,0 +1,3 @@
+# Rearrange unchanged reference reuse
+
+The reference Morse/Rearrangement/Rearrange.lean was compiled unchanged under official4.35, recorded with exact source path/hash/command/EXIT0 in build/ReferenceRearrange-001.json. Only its Boundaryless-free pointwise rearrangement/smoothness/derivative and ModifiedWithin helpers are reused on native W. Its Boundaryless-dependent main rearrange and Swap theorem are NOT instantiated. The native CP6 proof instead consumes actual MonotoneShift local translation near the upper critical value and previously proved native LocalShiftShape/originalMorseDataOfLocalShift. No source replacement, no fake Boundaryless instance, no new reference-math credit.

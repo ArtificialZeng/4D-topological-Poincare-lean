@@ -1,5 +1,40 @@
 # Actual project state — Git migration 2026-10-18
 
+## Latest accepted native finite relative index-ordering chain
+
+Actual new30 mathematical sources/all208-owned have ONE independent scoped
+milestone: review2bef1a77/handoff5d22909f, author swap844c25e7 and finite ordering
+1b32baed. Source30 actually compiled once in official435 (150.313s), final
+all208-owned kernel/standard3/safety Audit59.764s, zero warnings. CP1/reference
+objects reused; original28 were not rebuilt for the appended true sorting2.
+The source author is internal Codex progress_claude, NOT external Claude.
+
+The original native adjacent swap now internally produces all charts, true
+complete end-preserving flows, Sard/GP/separated trajectories, a genuinely
+trajectory-invariant cutoff LOCALLY ZERO near the ENTIRE physical boundary,
+and a LARGE monotone height change. Full new OriginalMorseData retains SAME
+physical functions, actual critical positions/indices and compact interior
+support. Finite actual inversion ncard strictly decreases and supplies index
+ORDERING on the same entire physical-boundary-REGULAR CLOSED height window.
+The reference name isSelfIndexing does NOT mean numerical g(p)=index(p).
+
+This explicit window hypothesis remains. No arbitrary countable/global ordering
+across physical critical values, index0/1/4/5 removal, working-middle SC, dual
+spheres, Whitney/DET/cancellation/product or originalPoincare is claimed.
+Next actual ordered slab cut uses finite extrema and true original FullLevel
+geometry, without assuming every handle sphere has a regular band to that cut.
+
+ExternalDS092 dc97edbe gives actual finite-family shared normal value, all3-owned
+435zero/std3, and Codex ambient-isotopy module is genuinely consuming it. Root
+only repaired host receipt metadata/ignored-log staging, not mathematical source.
+Actual ambient same-X smooth glue and originalJointFamily physical-end fixation
+are author compiling. The actual natural LOW->UPPER stage inclusion pi1 core
+has first compiled, not just the old lowerUnionCell result; final freeze underway.
+Claude Desktop at last direct check is actively compiling exact target arc
+normalization/E1/E2, Opus5.5highest/weekly46%, emptyinput/no permissionwait.
+Original full theorem remains incomplete and unsubmitted; no percentages revised.
+
+
 The unconditional four-dimensional **topological** Poincaré theorem is NOT proved and has NOT been submitted. The baseline is preservation of research, not acceptance of every experiment. No percentage derived from file counts is used.
 
 ## Latest bounded acceptance — 2026-10-20
