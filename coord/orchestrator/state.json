@@ -1583561,6 +1583561,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 15
+    },
+    {
+      "at": "2026-10-20T06:33:58.065196+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-06c5678accd04ec6816a3d78bd8bb2c5",
+      "reason": "Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27"
+    },
+    {
+      "at": "2026-10-20T06:33:58.065202+00:00",
+      "kind": "author_compiled",
+      "task": "DS-100-ACTUAL-WHITNEY-CORNERS",
+      "candidate_sha": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+      "record_sha256": "59529a850df8d1bb3aff862ae9bcecc64b7fd5a6f72bc5362dddb1ca4974863f"
     }
   ],
   "milestones": [
@@ -1584485,7 +1584498,7 @@
       "deepseek": 15
     }
   },
-  "updated_at": "2026-10-20T06:28:17.291260+00:00",
+  "updated_at": "2026-10-20T06:33:58.065227+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1599387,7 +1599400,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-100-actual-whitney-corners/"
@@ -1599403,8 +1599416,8 @@
       "obligation_key": "ds100-actual-whitney-endpoint-tangent-independence",
       "theorem_statement": "Actual MeetTransverseAt complementary derivative ranges and two nonzero actual curve velocities imply LinearIndependent R pair after exact equalTangentFiber transport. Mandatory consumer retains DS099 SAME aGammaDelta original data and all conclusions, appends both endpoint corner independence; no desired corner certificate input.",
       "consumer": "Actual nonsingular corner data for Whitney boundary collars, not framed/embedded disk or Whitney move.",
-      "next_step": "Development pull claim development-pull-06c5678accd04ec6816a3d78bd8bb2c5",
-      "updated_at": "2026-10-20T06:28:15.602658+00:00",
+      "next_step": "Host submission and independent acceptance of exact DS100 corner independence; remaining boundary-collar/Whitney-disk/smoothing/local-flatness/move/cancellation/DET/Poincare obligations are out of scope.",
+      "updated_at": "2026-10-20T06:33:58.065200+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
@@ -1599417,8 +1599430,117 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-06c5678accd04ec6816a3d78bd8bb2c5",
           "at": "2026-10-20T06:28:15.602660+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+          "at": "2026-10-20T06:33:58.065194+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T06:33:58.065201+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-100-ACTUAL-WHITNEY-CORNERS": {
+          "0aeac42f52ff9d4f1b7afef4dd26403afd558f27": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-100-ACTUAL-WHITNEY-CORNERS",
+            "candidate_sha": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+            "base_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+            "sources": {
+              "research/git_deepseek/DS-100-actual-whitney-corners/TransverseCurveVelocities.lean": "1e99f14a026e53affbf8f0679dcc740aed72da698cf5e6f77af8d8e6c4c0178f",
+              "research/git_deepseek/DS-100-actual-whitney-corners/ActualWhitneyCorners.lean": "2e988b90315b6c1a7b47f7ea0d9cc833a90ba4948cebf52118577ad1f37f4fb4",
+              "research/git_deepseek/DS-100-actual-whitney-corners/Audit.lean": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/Audit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/objects/Audit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T06:32:35.163320+00:00",
+              "source_sha256": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694",
+              "source_sha256_after": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/build/Audit-001.log",
+              "log_sha256": "fe864a9ddd74f5b03dfdeb445522e6510940797c4ba749264e61ef31decf540c",
+              "environment": "environment.json",
+              "environment_sha256": "637ff40c5fd1854ddcc668b091127a2db8cdf4073920012809ebdde450150007",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/objects/Audit.olean",
+              "olean_sha256": "60afb79458aafd6b63f430e5244d67c228214a39ac5041d8b9c1a697cd92a757"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+                "candidate_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da"
+              }
+            ],
+            "record_sha256": "59529a850df8d1bb3aff862ae9bcecc64b7fd5a6f72bc5362dddb1ca4974863f",
+            "recorded_at": "2026-10-20T06:33:58.065172+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-100-ACTUAL-WHITNEY-CORNERS": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27"
+      },
+      "candidate_sha": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+      "base_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+      "host_commit": {
+        "candidate_sha": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+        "base_sha": "9fb95bdff3f43ad4f09b92e1cfcbc266b066e0da",
+        "sources": {
+          "research/git_deepseek/DS-100-actual-whitney-corners/TransverseCurveVelocities.lean": "1e99f14a026e53affbf8f0679dcc740aed72da698cf5e6f77af8d8e6c4c0178f",
+          "research/git_deepseek/DS-100-actual-whitney-corners/ActualWhitneyCorners.lean": "2e988b90315b6c1a7b47f7ea0d9cc833a90ba4948cebf52118577ad1f37f4fb4",
+          "research/git_deepseek/DS-100-actual-whitney-corners/Audit.lean": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/Audit.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/objects/Audit.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T06:32:35.163320+00:00",
+          "source_sha256": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694",
+          "source_sha256_after": "f72495b56a293fcd16bba7e6ea0a353fe93be932953f92085d1eaeded7dca694",
+          "source_stable": true,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/build/Audit-001.log",
+          "log_sha256": "fe864a9ddd74f5b03dfdeb445522e6510940797c4ba749264e61ef31decf540c",
+          "environment": "environment.json",
+          "environment_sha256": "637ff40c5fd1854ddcc668b091127a2db8cdf4073920012809ebdde450150007",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-100-actual-whitney-corners/objects/Audit.olean",
+          "olean_sha256": "60afb79458aafd6b63f430e5244d67c228214a39ac5041d8b9c1a697cd92a757"
+        },
+        "next_step": "Host submission and independent acceptance of exact DS100 corner independence; remaining boundary-collar/Whitney-disk/smoothing/local-flatness/move/cancellation/DET/Poincare obligations are out of scope.",
+        "manifest_sha256": "c9744da7e57317ffb4115af8a2a5c119f4b8eaca5bea9f22de92b856554331ba",
+        "committed_files": [
+          "research/git_deepseek/DS-100-actual-whitney-corners/ActualWhitneyCorners.lean",
+          "research/git_deepseek/DS-100-actual-whitney-corners/Audit.lean",
+          "research/git_deepseek/DS-100-actual-whitney-corners/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-100-actual-whitney-corners/REPORT.md",
+          "research/git_deepseek/DS-100-actual-whitney-corners/TransverseCurveVelocities.lean",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build.py",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/ActualWhitneyCorners-001.json",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/ActualWhitneyCorners-001.log",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/Audit-001.json",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/Audit-001.log",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/TransverseCurveVelocities-004.json",
+          "research/git_deepseek/DS-100-actual-whitney-corners/build/TransverseCurveVelocities-004.log",
+          "research/git_deepseek/DS-100-actual-whitney-corners/environment.json",
+          "research/git_deepseek/DS-100-actual-whitney-corners/verification.json"
+        ]
+      }
     },
     "CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER": {
       "id": "CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER",
@@ -1599486,7 +1599608,7 @@
       "updated_at": "2026-10-20T06:25:28.329159+00:00"
     },
     "development-pull-06c5678accd04ec6816a3d78bd8bb2c5": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-100-ACTUAL-WHITNEY-CORNERS"
@@ -1599507,7 +1599629,8 @@
         }
       ],
       "claimed_at": "2026-10-20T06:28:15.602647+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+      "released_at": "2026-10-20T06:33:58.065189+00:00"
     }
   },
   "recovery": {
@@ -1599790,6 +1599913,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "bff0ce223fa7454ef22ac146c6ac0b7002ee371fde50aee0169da20cde619229",
       "updated_at": "2026-10-20T06:25:28.329105+00:00"
+    },
+    "ds100-actual-whitney-endpoint-tangent-independence": {
+      "task_id": "DS-100-ACTUAL-WHITNEY-CORNERS",
+      "candidate_sha": "0aeac42f52ff9d4f1b7afef4dd26403afd558f27",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "59529a850df8d1bb3aff862ae9bcecc64b7fd5a6f72bc5362dddb1ca4974863f",
+      "updated_at": "2026-10-20T06:33:58.065186+00:00"
     }
   },
   "dispatch_context_policy": {
