@@ -1,0 +1,113 @@
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTube_zero_section	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen._proof_1	false	true	#[]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph_ambient	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.indexTwo_attaching_circle_full_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.zeroSection_eq_attachingSphere	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.circleSet_eq_attachingSphere_range	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualIndexTwoCircleTube	14
+COUNT	14
+Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph : Circle ≃ₜ
+  DifferentialGeometry.Topology.CellBoundary 2
+Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph_apply : ∀ (z : Circle),
+  ↑(Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph z) = Complex.orthonormalBasisOneI.repr ↑z
+@Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen : {H : Type u_1} →
+  {X : Type u_2} →
+    [inst : TopologicalSpace H] →
+      [inst_1 : TopologicalSpace X] →
+        [inst_2 : ChartedSpace H X] →
+          {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} →
+            {f : X → ℝ} →
+              {c : ℝ} →
+                (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f) →
+                  TopologicalSpace.Opens (Poincare4D.ActualMorseLevelSpheres.AttachingLevel D)
+@Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph : {H : Type u_1} →
+  {X : Type u_2} →
+    [inst : TopologicalSpace H] →
+      [inst_1 : TopologicalSpace X] →
+        [inst_2 : ChartedSpace H X] →
+          {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} →
+            {f : X → ℝ} →
+              {c : ℝ} →
+                (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f) →
+                  Poincare4D.CodimThreeCircleComplement.Ball3 (Poincare4D.ProperMorseHandleAttachment.handleRadius D) ×
+                      Circle ≃ₜ
+                    ↥(Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D)
+@Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph_apply : ∀ {H : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f)
+  (w : Poincare4D.CodimThreeCircleComplement.Ball3 (Poincare4D.ProperMorseHandleAttachment.handleRadius D) × Circle),
+  ↑((Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) w) =
+    Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D
+      (w.1, Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph w.2)
+@Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph_ambient : ∀ {H : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f)
+  (w : Poincare4D.CodimThreeCircleComplement.Ball3 (Poincare4D.ProperMorseHandleAttachment.handleRadius D) × Circle),
+  ↑↑((Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) w) =
+    ↑D.χ
+      (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint ⋯
+        (Poincare4D.ActualMorseLevelSpheres.attachingNormalScale D) (↑w.1)
+        (Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph w.2))
+@Poincare4D.ActualIndexTwoCircleTube.attachingCircleTube_zero_section : ∀ {H : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f) (z : Circle),
+  ↑((Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D)
+        (Poincare4D.CodimThreeCircleComplement.normalZero ⋯, z)) =
+    Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D
+      (Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph z)
+@Poincare4D.ActualIndexTwoCircleTube.zeroSection_eq_attachingSphere : ∀ {H : Type u_1} {X : Type}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f) (z : Circle),
+  Poincare4D.CodimThreeCircleComplement.zeroSection ⋯ (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D)
+      (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) z =
+    Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D
+      (Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph z)
+@Poincare4D.ActualIndexTwoCircleTube.circleSet_eq_attachingSphere_range : ∀ {H : Type u_1} {X : Type}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f),
+  Poincare4D.CodimThreeCircleComplement.circleSet ⋯ (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D)
+      (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) =
+    Set.range (Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D)
+@Poincare4D.ActualIndexTwoCircleTube.indexTwo_attaching_circle_full_tube : ∀ {H : Type u_1} {X : Type}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 5) H} {f : X → ℝ} {c : ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2 ⋯ c I f),
+  0 < Poincare4D.ProperMorseHandleAttachment.handleRadius D ∧
+    ↑(Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D) =
+        Poincare4D.ActualMorseLevelSpheres.attachingTubeSet D ∧
+      (∀
+          (w :
+            Poincare4D.CodimThreeCircleComplement.Ball3 (Poincare4D.ProperMorseHandleAttachment.handleRadius D) ×
+              Circle),
+          ↑((Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) w) =
+            Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D
+              (w.1, Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph w.2)) ∧
+        (∀ (z : Circle),
+            Poincare4D.CodimThreeCircleComplement.zeroSection ⋯
+                (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D)
+                (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) z =
+              Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D
+                (Poincare4D.ActualIndexTwoCircleTube.circleCellBoundaryHomeomorph z)) ∧
+          Poincare4D.CodimThreeCircleComplement.circleSet ⋯
+              (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeOpen D)
+              (Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph D) =
+            Set.range (Poincare4D.ActualMorseLevelSpheres.attachingSphereAt D)
+'Poincare4D.ActualIndexTwoCircleTube.attachingCircleTubeHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIndexTwoCircleTube.indexTwo_attaching_circle_full_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
