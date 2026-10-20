@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_halfhandle_interior/source/FiniteStrictHalfhandleInterior.lean:52:34: error: Application type mismatch: The argument
+  bottom_range_subset_Aplus R m ?m.762 ?m.763 i
+has type
+  @range (↑(CappedCylinder ↑U)) (WholeHalfHandleDomain (BottomWholeCalibratedHalfhandle.base (?m.762 i)).radius)
+      (BottomWholeCalibratedHalfhandle.map (?m.762 i)) ⊆
+    Aplus R m ?m.762 ?m.763
+but is expected to have type
+  @range (↑(CappedCylinder ↑U)) (WholeHalfHandleDomain (F.Sb i).calibrated.base.radius) (F.Sb i).calibrated.map ⊆
+    Aplus R m (fun i => (F.Sb i).calibrated) fun j => (F.St j).calibrated
+in the application
+  union_subset F.old_subset (bottom_range_subset_Aplus R m ?m.762 ?m.763 i)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_halfhandle_interior/source/FiniteStrictHalfhandleInterior.lean:68:34: error: Application type mismatch: The argument
+  top_range_subset_Aplus R m ?m.762 ?m.763 j
+has type
+  @range (↑(CappedCylinder ↑U)) (WholeHalfHandleDomain (TopWholeCalibratedHalfhandle.base (?m.763 j)).radius)
+      (TopWholeCalibratedHalfhandle.map (?m.763 j)) ⊆
+    Aplus R m ?m.762 ?m.763
+but is expected to have type
+  @range (↑(CappedCylinder ↑U)) (WholeHalfHandleDomain (F.St j).calibrated.base.radius) (F.St j).calibrated.map ⊆
+    Aplus R m (fun i => (F.Sb i).calibrated) fun j => (F.St j).calibrated
+in the application
+  union_subset F.old_subset (top_range_subset_Aplus R m ?m.762 ?m.763 j)
