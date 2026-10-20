@@ -1587272,6 +1587272,36 @@
       "task": "DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE",
       "candidate_sha": "291aee418e3708e6b60916f1d11115a22b1fa8ce",
       "record_sha256": "421c7325d67a0ff890ee401652a22a31992b7e12bd147dd0089950662e5701b9"
+    },
+    {
+      "at": "2026-10-20T18:46:08.219931+00:00",
+      "kind": "author_compiled",
+      "task": "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL",
+      "candidate_sha": "6452be832cbf96b316930daa38559fdde262c115",
+      "record_sha256": "f4ac6b413217713229a1a11cd036cc226c92408f41364b22e2c4e2deecb8d4ab"
+    },
+    {
+      "at": "2026-10-20T18:46:08.219975+00:00",
+      "kind": "scoped_frozen_proof_handoff",
+      "task": "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL",
+      "candidate_sha": "6452be832cbf96b316930daa38559fdde262c115",
+      "all_owned": 6,
+      "proof_accepted": false
+    },
+    {
+      "at": "2026-10-20T18:46:08.321055+00:00",
+      "kind": "author_compiled",
+      "task": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+      "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7",
+      "record_sha256": "7bc42686897942a6ba8b33d77858f8af7300aa7632fb7d8edb905999a755cb67"
+    },
+    {
+      "at": "2026-10-20T18:46:08.321095+00:00",
+      "kind": "scoped_frozen_proof_handoff",
+      "task": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+      "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7",
+      "all_owned": 23,
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1588196,7 +1588226,7 @@
       "deepseek": 66
     }
   },
-  "updated_at": "2026-10-20T18:34:01.243263+00:00",
+  "updated_at": "2026-10-20T18:46:08.321100+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1617133,17 +1617163,148 @@
         "research/git_codex/global_scalar_normal_interval_control/"
       ],
       "dependencies": [
-        "CX-GLOBAL-SCALAR-NORMAL-SPLICE"
+        "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+        "CX-RETAINED-COLLAR-HALFSPACE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_WHOLE_HALF_HANDLE_OLD_TUBE_RANGE_CONTROL",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-global-scalar-normal-interval-control",
-      "theorem_statement": "Input original scalarh∞ signedderivative0<0/derivative1>0; use SAMEnewglobalsplice k, choose smaller inwardwidth internally; allIcc01 timek staysIcc01 and strictlyinsidefornu>0, actualclosedembedding squarekeepingnu/oldaxis, no desiredrangecertificate.",
-      "consumer": "WHOLE originalR actual protected halfhandle with endpointcompensation and middleavoidance",
-      "updated_at": "2026-10-20T18:30:51.062082+00:00"
+      "theorem_statement": "Internally chosen inward width for the same smooth scalar k, true whole-interval range and closed square self embedding; no desired range certificate.",
+      "consumer": "Whole same-original-W relative(5,4)handle and actual exchange",
+      "updated_at": "2026-10-20T18:46:08.105537+00:00",
+      "development_candidates": {
+        "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL": {
+          "6452be832cbf96b316930daa38559fdde262c115": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL",
+            "candidate_sha": "6452be832cbf96b316930daa38559fdde262c115",
+            "base_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+            "sources": {
+              "research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean": "6736683a2f3dded815b3a561f946cbd743636b3553fc04f28ef5e9dd945cbc3a",
+              "research/git_codex/global_scalar_normal_interval_control/Audit.lean": "33741881493d7f3e3ad8d89084ad8bfabf0adcd6cca16a8f9d4108d6a2bd113f"
+            },
+            "build": {
+              "module": "GlobalScalarNormalIntervalControl",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/objects/GlobalScalarNormalIntervalControl.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control",
+              "exit_code": 0,
+              "started_at": "2026-10-20T18:33:15.640536+00:00",
+              "finished_at": "2026-10-20T18:33:24.325002+00:00",
+              "seconds": 8.684317458999999,
+              "source_sha256": "6736683a2f3dded815b3a561f946cbd743636b3553fc04f28ef5e9dd945cbc3a",
+              "source_sha256_after": "6736683a2f3dded815b3a561f946cbd743636b3553fc04f28ef5e9dd945cbc3a",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/build/GlobalScalarNormalIntervalControl-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "a92c5cb846332df2661550f8af985ff7c663b8b97e52151438639a3a6e282cab",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/objects/GlobalScalarNormalIntervalControl.olean",
+              "olean_sha256": "6b1aa78d5bb3b873a0af12daedbf2f1afcd0f296e8b3f712d2ea2581edabf83a"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+                "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08"
+              },
+              {
+                "task_id": "CX-RETAINED-COLLAR-HALFSPACE",
+                "candidate_sha": "06586994ca05a3856f3bd497139dbcbd4a200808"
+              }
+            ],
+            "record_sha256": "f4ac6b413217713229a1a11cd036cc226c92408f41364b22e2c4e2deecb8d4ab",
+            "recorded_at": "2026-10-20T18:46:08.219906+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL": "6452be832cbf96b316930daa38559fdde262c115"
+      },
+      "candidate_sha": "6452be832cbf96b316930daa38559fdde262c115",
+      "base_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+      "audit_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/build/Audit-001.json"
+    },
+    "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH": {
+      "id": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/global_normal_retiming_diffeomorph/"
+      ],
+      "obligation_key": "cx-global-normal-retiming-diffeomorph",
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "dependencies": [
+        "CX-GLOBAL-SCALAR-NORMAL-SPLICE"
+      ],
+      "theorem_statement": "For only smooth k and whole zero-axis identity, internally produce positive delta and genuine plane partial diffeomorphism with exact open rectangle source, image target and total forward map (k(t,nu),nu).",
+      "consumer": "Whole same-original-W relative(5,4)handle and actual exchange",
+      "updated_at": "2026-10-20T18:46:08.220170+00:00",
+      "development_candidates": {
+        "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH": {
+          "c5d2d19cc5dad38113918d40feb03f816c28cca7": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+            "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7",
+            "base_sha": "6452be832cbf96b316930daa38559fdde262c115",
+            "sources": {
+              "research/git_codex/global_normal_retiming_diffeomorph/GlobalNormalRetimingControl.lean": "0d1eb091a980f980eae4a151872487e75a8162e207e5ab0b4a76496c2af4bc4b",
+              "research/git_codex/global_normal_retiming_diffeomorph/GlobalNormalRetimingDiffeomorph.lean": "37e460517c4f552a95121865e5a1693f886a31fe9515f09704ef221358a50a81",
+              "research/git_codex/global_normal_retiming_diffeomorph/Audit.lean": "59155ab5e2c5d9979e1bf948f257330557f3f5a560935b19760022955768918e"
+            },
+            "build": {
+              "module": "GlobalNormalRetimingDiffeomorph",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph/GlobalNormalRetimingDiffeomorph.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph/objects/GlobalNormalRetimingDiffeomorph.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph",
+              "exit_code": 0,
+              "started_at": "2026-10-20T18:40:18.745080+00:00",
+              "finished_at": "2026-10-20T18:40:27.464663+00:00",
+              "seconds": 8.719364874999998,
+              "source_sha256": "37e460517c4f552a95121865e5a1693f886a31fe9515f09704ef221358a50a81",
+              "source_sha256_after": "37e460517c4f552a95121865e5a1693f886a31fe9515f09704ef221358a50a81",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph/build/GlobalNormalRetimingDiffeomorph-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "928df70b11f07d9406d7a45acfaeee7bf37cff99cab394bb67032536a2302a1a",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph/objects/GlobalNormalRetimingDiffeomorph.olean",
+              "olean_sha256": "543b703dd3bde31525b5c32e847c25c734d673f6d5dbccecedf1ec69c000473f"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+                "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08"
+              }
+            ],
+            "record_sha256": "7bc42686897942a6ba8b33d77858f8af7300aa7632fb7d8edb905999a755cb67",
+            "recorded_at": "2026-10-20T18:46:08.321037+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH": "c5d2d19cc5dad38113918d40feb03f816c28cca7"
+      },
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED",
+      "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7",
+      "base_sha": "6452be832cbf96b316930daa38559fdde262c115",
+      "audit_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_normal_retiming_diffeomorph/build/Audit-001.json"
     }
   },
   "recovery": {
@@ -1618168,6 +1618329,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "421c7325d67a0ff890ee401652a22a31992b7e12bd147dd0089950662e5701b9",
       "updated_at": "2026-10-20T18:34:01.243205+00:00"
+    },
+    "cx-global-scalar-normal-interval-control": {
+      "task_id": "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL",
+      "candidate_sha": "6452be832cbf96b316930daa38559fdde262c115",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "f4ac6b413217713229a1a11cd036cc226c92408f41364b22e2c4e2deecb8d4ab",
+      "updated_at": "2026-10-20T18:46:08.219927+00:00"
+    },
+    "cx-global-normal-retiming-diffeomorph": {
+      "task_id": "CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH",
+      "candidate_sha": "c5d2d19cc5dad38113918d40feb03f816c28cca7",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "7bc42686897942a6ba8b33d77858f8af7300aa7632fb7d8edb905999a755cb67",
+      "updated_at": "2026-10-20T18:46:08.321053+00:00"
     }
   },
   "dispatch_context_policy": {

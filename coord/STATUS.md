@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T18:34:02.195013+00:00
+Updated: 2026-10-20T18:46:09.224226+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,7 +40,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART | codex | IN_PROGRESS |  |
-| CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -720,7 +719,8 @@ External reservation CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART: EXACT_WHOLE_RELATI
 External reservation CX-GLOBAL-SCALAR-NORMAL-SPLICE: AUTHOR_COMPILED_ALL5_STD3_GLOBAL_SAME_K_STRICT_FIBERS — 
 External reservation DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE: ACTUAL_ORIGINAL_R_POSITIVE_ISLAND_SAFE_COMPACT_MIDDLE_CONSUMER — 
 External reservation development-pull-d89521d3c9cd4597b995624c20fcf84d: HANDED_OFF — Author compiled 291aee418e3708e6b60916f1d11115a22b1fa8ce
-External reservation CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL: ACTUAL_WHOLE_HALF_HANDLE_OLD_TUBE_RANGE_CONTROL — 
+External reservation CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL: AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH: AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
