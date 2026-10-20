@@ -1,0 +1,10 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_same_tube_level_calibration/source/LocalSameTubeLevelCalibration.lean:49:7: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt t₀ (DifferentiableAt.hasFDerivAt hdF)
+    (HasDerivAt.prodMk (hasDerivAt_id t₀) (hasDerivAt_const t₀ 0))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => F (id x, 0))
+    ((fderiv ℝ F x) (1, 0)) t₀
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => F (t, 0)) ((fderiv ℝ F x) (1, 0)) t₀
