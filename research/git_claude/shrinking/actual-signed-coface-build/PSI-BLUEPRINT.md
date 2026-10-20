@@ -220,3 +220,57 @@ ribbon edge is literal and `∂CapA` coincides with the edge.
 - The hole values hold by the twists.
 - Continuity and injectivity follow by composition.
 - Membership in the kept page holds because the points avoid the open caps and the open outer annulus.
+
+## E2 restated after E1 (receipts 51–58): two genus-2 handlebodies with fully prescribed boundary maps
+
+### The coface
+
+The coface is `D²_z × S¹_u`: the handle's core disks, one per meridian angle `u`.
+- The boundary circle `‖z‖ = 2` runs along the LOOP `γ`; loop angle `z/2`, through `loopOf`.
+- In the target, `{u} × D²_z` is the round hole of radius `1/32`, so ∂(hole) is the loop direction.
+
+### The window coface ranges
+
+- Hook A, the `∩` range: `u ∈ [0.910, 2.606]`. Both ends lie in the FLOOR level `θ = 2π - 1/4`: arc III ends at
+  `vR(2π-1/4) = 0.910`, and arc I starts at `π - vL(2π-1/4) = 2.606`.
+- Hook B, the `∪` range: `u ∈ [4.052, 5.748]`. Both ends lie in the CEILING level `θ = 1/4`.
+- **Target.** `W_t = D(8) × [-1/4, 1/4]` minus the hooks. Hook A is `D²_z × [0.910, 2.606]`, rising from the floor's
+  two holes; hook B hangs from the ceiling.
+- **Source.** `W_s` is the flow column between the slab levels `θ = 2π - 1/4` (floor) and `θ = 1/4 + 2π` (ceiling,
+  through the monodromy `τ = flow(2π)`).
+  - Near the band the column is LONG: heights from `0.79ρ` up through `π` to `2π - 0.51ρ`. Far from the band it is
+    short: `[2π - 1/4, 2π + 1/4]`.
+  - Its bottom is the kept page at the floor level, plus the tube-top annulus `loop × [0.910, 2.606]`. This is the
+    band pushed up by the flow, i.e. the attaching annulus of the coface's `∩` part.
+  - Its top is the kept page at the ceiling level plus the tube-bottom annulus, both read through `τ`.
+  - So `W_s ≅ F × I`, where `F` is the full page (a punctured torus).
+
+### Boundaries
+
+Both boundaries are `floor ∪ (annulus A) ∪ ceiling ∪ (annulus B) ∪ outer annulus`.
+- `χ = -1 - 1 + 0 = -2`, so genus 2.
+- The boundary map is FULLY prescribed:
+  - floor and ceiling: `slabPoint` at `θ = 2π - 1/4` and `1/4`, the SAME `Λ` through `levelNormal`;
+  - annuli: `smallSourceCoface`;
+  - outer annulus: `smallSourceOuter`.
+
+### Extension criterion
+
+The map extends to a homeomorphism `W_t → W_s` iff it carries a meridian system to a meridian system. Equivalently,
+both are products over `F` with bottom-to-top transports `μ_t` and `τ`, and the extension exists iff
+`[levelNormal_{1/4} ∘ levelNormal_{2π-1/4}⁻¹ ∘ μ_t] = [Λ⁻¹ τ Λ]` in `MCG(F, ∂F)`. The class `[Λ⁻¹ τ Λ]` does not depend
+on `Λ`, because on the pants part `Λ` is fixed by its boundary values, up to `MCG(pants, ∂) = Z³`, which is central.
+This is the precise consistency check. If it fails, the prescribed framing or gauge is inconsistent, and the honest
+outcome is a precise mathematical-error report, not a weaker target.
+
+### Implementation route
+
+1. **Source product chart of `W_s`.** Full-page coordinates are `Λ` on the kept page, and the explicit band
+   `pageChart (z, x)`, `|x| < ρ`. The flow time is normalized between the two slab levels, using the explicit
+   `pageHgt`/`pageStr`.
+2. **Target straightening of `W_t` to `F × I`.** Use explicit level-wise maps away from the hook tips. At the two tips
+   (one maximum, one minimum of the height on the hook cores), use the meridian disks `D_A ⊂ {Im q = 0}` and
+   `D_B ⊂ {Re q = 0}` and the cell and cone route.
+3. **Compute `μ_t` and `τ`** (the library local twist on the page), and check the class equation.
+4. **Isotopy and extension.** With the classes equal, an isotopy rel boundary gives the level-wise window map.
+   Alternatively: cut along the meridian disks into 3-balls, fill each by a cone, and paste.
