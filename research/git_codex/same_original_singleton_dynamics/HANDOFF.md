@@ -1,0 +1,13 @@
+# CX-SAME-ORIGINAL-SINGLETON-DYNAMICS handoff
+
+- Actual proof commit: `36633488926f778667d2b5b861690410cb52e8b8`.
+- Author internal Codex progress_deepseek (not external DeepSeek). Exclusive three-source successor of boundary-separated-original6e5dcb92/999313ef.
+- Actual official Lean4.35.0 final source compilation EXIT0/zero warnings17.815480209 seconds. Combined Audit EXIT0/zero warnings6.954054875 seconds, all56-owned/private/generated declarations, standard three axioms/safety PASS. Final source hashes/exact types/true receipts in verification/build; older libraries not recompiled.
+- `SameCriticalWindow R q a b` is genuine OUTPUT with actual critical proof and positive surrounding window, contained in original chosen band, globally physical-regular whole closed window, three-stratum regular endpoints and only native critical point=q. NO new function/data field.
+- `exists_same_original_singleton_dynamics` uses real actual gradient producer on SAME R.function/R.data; proves its genuine strip critical finset LITERALLY {q}, then produces actual interior chart/physical-end tangent field/complete whole-time smooth flow/time0/additive law/both end and tsupport iff/fixedoff/index identity. No new shift/function and no ODE reconstruction.
+- `exists_original_boundary_separated_singleton_dynamics h p` supplies every intermediate injectivity/physical-regularity premise internally from original Type0 homotopy-sphere data; retains SAME Rgood stage frames/regular-buffer transports and produces dynamics for EVERY actual native critical q in ANY chosen original band containing its value. No desired window/flow/certification input in final terminal.
+- IMPORTANT LIMITS: gradient supplier's newly produced real chart is NOT proved equal to the previously selected R.inputs.family chart. The individual q-flows are NOT proved to form one uniform/compatible global family. Original stage frames and each singleton flow are parallel data on same Rgood/function/W, not automatically matching charts.
+- No relative index ordering/common2/3 piece/group/Whitney/DET/cancellation/proper product/Poincare. Human-expert full-Freedman semantic certification NOT_PERFORMED; percentages unchanged.
+- Record-layout syntax failure and dependent missing-object failure preserved as exact old snapshots and actual receipts; corrected final byte hashes audited. No other author/session/worker/source/permission/remote modifications.
+
+Next true consumer may identify the returned gradient chart with selected actual family data, or work explicitly with these new real singleton charts and supply the required actual relative crossing/rearrangement. It must retain same g and may not silently equate independently chosen charts or flows.
