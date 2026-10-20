@@ -1,0 +1,207 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:39:43: error: Application type mismatch: The argument
+  he
+has type
+  squareRetiming hbound z = squareRetiming hbound w
+but is expected to have type
+  z = w
+in the application
+  congrArg Prod.snd he
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:108:56: error: linarith failed to find a contradiction
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 < 0
+hd₁ : 0 < deriv h 1
+k : ℝ × ℝ → ℝ
+hk : ContDiff ℝ ∞ k
+haxis : ∀ (t : ℝ), k (t, 0) = t
+hmiddle : ∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+ε : ℝ
+hε : 0 < ε
+hεsmall : ε < 1 / 4
+hpositive : ∀ t ∈ Icc 0 1, ∀ (ν : ℝ), |ν| ≤ ε → 0 < (fderiv ℝ k (t, ν)) (1, 0)
+hmono : ∀ (ν : ℝ), |ν| ≤ ε → StrictMonoOn (fun t => k (t, ν)) (Icc 0 1)
+hlocal : ∀ (t ν : ℝ), |ν| ≤ ε → (|t| < ε → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < ε → h (k (t, ν)) + ν = h t)
+d₀ d₁ : ℝ
+hd₀pos : 0 < d₀
+hd₁pos : 0 < d₁
+hanti₀ : StrictAntiOn h (Ioo (-d₀) d₀)
+hmono₁ : StrictMonoOn h (Ioo (1 - d₁) (1 + d₁))
+hc₀ : 0 ∈ Ioo (-d₀) d₀
+hc₁ : 1 ∈ Ioo (1 - d₁) (1 + d₁)
+hk₀ : Continuous fun ν => k (0, ν)
+hk₁ : Continuous fun ν => k (1, ν)
+hn₀ : (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀ ∈ 𝓝 0
+hn₁ : (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁) ∈ 𝓝 0
+r₀ : ℝ
+hr₀ : r₀ > 0
+hball₀ : Metric.ball 0 r₀ ⊆ (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀
+r₁ : ℝ
+hr₁ : r₁ > 0
+hball₁ : Metric.ball 0 r₁ ⊆ (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁)
+η : ℝ := min ε (min (r₀ / 2) (r₁ / 2))
+hη : 0 < η
+hηε : η ≤ ε
+hη₀ : η < r₀
+hη₁ : η < r₁
+hnear₀ : ∀ (ν : ℝ), |ν| ≤ η → k (0, ν) ∈ Ioo (-d₀) d₀
+hnear₁ : ∀ (ν : ℝ), |ν| ≤ η → k (1, ν) ∈ Ioo (1 - d₁) (1 + d₁)
+hheight₀ : ∀ (ν : ℝ), |ν| ≤ η → h (k (0, ν)) + ν = h 0
+hheight₁ : ∀ (ν : ℝ), |ν| ≤ η → h (k (1, ν)) + ν = h 1
+ν : ℝ
+hν : ν ∈ Icc 0 η
+habs : |ν| ≤ η
+a✝ : h 0 < h (k (0, ν))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:111:56: error: linarith failed to find a contradiction
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 < 0
+hd₁ : 0 < deriv h 1
+k : ℝ × ℝ → ℝ
+hk : ContDiff ℝ ∞ k
+haxis : ∀ (t : ℝ), k (t, 0) = t
+hmiddle : ∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+ε : ℝ
+hε : 0 < ε
+hεsmall : ε < 1 / 4
+hpositive : ∀ t ∈ Icc 0 1, ∀ (ν : ℝ), |ν| ≤ ε → 0 < (fderiv ℝ k (t, ν)) (1, 0)
+hmono : ∀ (ν : ℝ), |ν| ≤ ε → StrictMonoOn (fun t => k (t, ν)) (Icc 0 1)
+hlocal : ∀ (t ν : ℝ), |ν| ≤ ε → (|t| < ε → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < ε → h (k (t, ν)) + ν = h t)
+d₀ d₁ : ℝ
+hd₀pos : 0 < d₀
+hd₁pos : 0 < d₁
+hanti₀ : StrictAntiOn h (Ioo (-d₀) d₀)
+hmono₁ : StrictMonoOn h (Ioo (1 - d₁) (1 + d₁))
+hc₀ : 0 ∈ Ioo (-d₀) d₀
+hc₁ : 1 ∈ Ioo (1 - d₁) (1 + d₁)
+hk₀ : Continuous fun ν => k (0, ν)
+hk₁ : Continuous fun ν => k (1, ν)
+hn₀ : (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀ ∈ 𝓝 0
+hn₁ : (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁) ∈ 𝓝 0
+r₀ : ℝ
+hr₀ : r₀ > 0
+hball₀ : Metric.ball 0 r₀ ⊆ (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀
+r₁ : ℝ
+hr₁ : r₁ > 0
+hball₁ : Metric.ball 0 r₁ ⊆ (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁)
+η : ℝ := min ε (min (r₀ / 2) (r₁ / 2))
+hη : 0 < η
+hηε : η ≤ ε
+hη₀ : η < r₀
+hη₁ : η < r₁
+hnear₀ : ∀ (ν : ℝ), |ν| ≤ η → k (0, ν) ∈ Ioo (-d₀) d₀
+hnear₁ : ∀ (ν : ℝ), |ν| ≤ η → k (1, ν) ∈ Ioo (1 - d₁) (1 + d₁)
+hheight₀ : ∀ (ν : ℝ), |ν| ≤ η → h (k (0, ν)) + ν = h 0
+hheight₁ : ∀ (ν : ℝ), |ν| ≤ η → h (k (1, ν)) + ν = h 1
+hend₀ : ∀ ν ∈ Icc 0 η, 0 ≤ k (0, ν)
+ν : ℝ
+hν : ν ∈ Icc 0 η
+habs : |ν| ≤ η
+a✝ : h 1 < h (k (1, ν))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:114:56: error: linarith failed to find a contradiction
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 < 0
+hd₁ : 0 < deriv h 1
+k : ℝ × ℝ → ℝ
+hk : ContDiff ℝ ∞ k
+haxis : ∀ (t : ℝ), k (t, 0) = t
+hmiddle : ∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+ε : ℝ
+hε : 0 < ε
+hεsmall : ε < 1 / 4
+hpositive : ∀ t ∈ Icc 0 1, ∀ (ν : ℝ), |ν| ≤ ε → 0 < (fderiv ℝ k (t, ν)) (1, 0)
+hmono : ∀ (ν : ℝ), |ν| ≤ ε → StrictMonoOn (fun t => k (t, ν)) (Icc 0 1)
+hlocal : ∀ (t ν : ℝ), |ν| ≤ ε → (|t| < ε → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < ε → h (k (t, ν)) + ν = h t)
+d₀ d₁ : ℝ
+hd₀pos : 0 < d₀
+hd₁pos : 0 < d₁
+hanti₀ : StrictAntiOn h (Ioo (-d₀) d₀)
+hmono₁ : StrictMonoOn h (Ioo (1 - d₁) (1 + d₁))
+hc₀ : 0 ∈ Ioo (-d₀) d₀
+hc₁ : 1 ∈ Ioo (1 - d₁) (1 + d₁)
+hk₀ : Continuous fun ν => k (0, ν)
+hk₁ : Continuous fun ν => k (1, ν)
+hn₀ : (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀ ∈ 𝓝 0
+hn₁ : (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁) ∈ 𝓝 0
+r₀ : ℝ
+hr₀ : r₀ > 0
+hball₀ : Metric.ball 0 r₀ ⊆ (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀
+r₁ : ℝ
+hr₁ : r₁ > 0
+hball₁ : Metric.ball 0 r₁ ⊆ (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁)
+η : ℝ := min ε (min (r₀ / 2) (r₁ / 2))
+hη : 0 < η
+hηε : η ≤ ε
+hη₀ : η < r₀
+hη₁ : η < r₁
+hnear₀ : ∀ (ν : ℝ), |ν| ≤ η → k (0, ν) ∈ Ioo (-d₀) d₀
+hnear₁ : ∀ (ν : ℝ), |ν| ≤ η → k (1, ν) ∈ Ioo (1 - d₁) (1 + d₁)
+hheight₀ : ∀ (ν : ℝ), |ν| ≤ η → h (k (0, ν)) + ν = h 0
+hheight₁ : ∀ (ν : ℝ), |ν| ≤ η → h (k (1, ν)) + ν = h 1
+hend₀ : ∀ ν ∈ Icc 0 η, 0 ≤ k (0, ν)
+hend₁ : ∀ ν ∈ Icc 0 η, k (1, ν) ≤ 1
+ν : ℝ
+hν : ν ∈ Ioc 0 η
+habs : |ν| ≤ η
+a✝ : h 0 ≤ h (k (0, ν))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:117:56: error: linarith failed to find a contradiction
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 < 0
+hd₁ : 0 < deriv h 1
+k : ℝ × ℝ → ℝ
+hk : ContDiff ℝ ∞ k
+haxis : ∀ (t : ℝ), k (t, 0) = t
+hmiddle : ∀ (t ν : ℝ), 1 / 4 ≤ t → t ≤ 3 / 4 → k (t, ν) = t
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+ε : ℝ
+hε : 0 < ε
+hεsmall : ε < 1 / 4
+hpositive : ∀ t ∈ Icc 0 1, ∀ (ν : ℝ), |ν| ≤ ε → 0 < (fderiv ℝ k (t, ν)) (1, 0)
+hmono : ∀ (ν : ℝ), |ν| ≤ ε → StrictMonoOn (fun t => k (t, ν)) (Icc 0 1)
+hlocal : ∀ (t ν : ℝ), |ν| ≤ ε → (|t| < ε → h (k (t, ν)) + ν = h t) ∧ (|t - 1| < ε → h (k (t, ν)) + ν = h t)
+d₀ d₁ : ℝ
+hd₀pos : 0 < d₀
+hd₁pos : 0 < d₁
+hanti₀ : StrictAntiOn h (Ioo (-d₀) d₀)
+hmono₁ : StrictMonoOn h (Ioo (1 - d₁) (1 + d₁))
+hc₀ : 0 ∈ Ioo (-d₀) d₀
+hc₁ : 1 ∈ Ioo (1 - d₁) (1 + d₁)
+hk₀ : Continuous fun ν => k (0, ν)
+hk₁ : Continuous fun ν => k (1, ν)
+hn₀ : (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀ ∈ 𝓝 0
+hn₁ : (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁) ∈ 𝓝 0
+r₀ : ℝ
+hr₀ : r₀ > 0
+hball₀ : Metric.ball 0 r₀ ⊆ (fun ν => k (0, ν)) ⁻¹' Ioo (-d₀) d₀
+r₁ : ℝ
+hr₁ : r₁ > 0
+hball₁ : Metric.ball 0 r₁ ⊆ (fun ν => k (1, ν)) ⁻¹' Ioo (1 - d₁) (1 + d₁)
+η : ℝ := min ε (min (r₀ / 2) (r₁ / 2))
+hη : 0 < η
+hηε : η ≤ ε
+hη₀ : η < r₀
+hη₁ : η < r₁
+hnear₀ : ∀ (ν : ℝ), |ν| ≤ η → k (0, ν) ∈ Ioo (-d₀) d₀
+hnear₁ : ∀ (ν : ℝ), |ν| ≤ η → k (1, ν) ∈ Ioo (1 - d₁) (1 + d₁)
+hheight₀ : ∀ (ν : ℝ), |ν| ≤ η → h (k (0, ν)) + ν = h 0
+hheight₁ : ∀ (ν : ℝ), |ν| ≤ η → h (k (1, ν)) + ν = h 1
+hend₀ : ∀ ν ∈ Icc 0 η, 0 ≤ k (0, ν)
+hend₁ : ∀ ν ∈ Icc 0 η, k (1, ν) ≤ 1
+hend₀strict : ∀ ν ∈ Ioc 0 η, 0 < k (0, ν)
+ν : ℝ
+hν : ν ∈ Ioc 0 η
+habs : |ν| ≤ η
+a✝ : h 1 ≤ h (k (1, ν))
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_interval_control/GlobalScalarNormalIntervalControl.lean:120:14: error: invalid 'by' tactic, expected type has not been provided
