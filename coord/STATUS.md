@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:47:49.885370+00:00
+Updated: 2026-10-20T19:49:45.862233+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,7 +39,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR | codex | IN_PROGRESS |  |
 | CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART | codex | IN_PROGRESS |  |
 | CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY | codex | IN_PROGRESS |  |
 
@@ -742,7 +741,7 @@ External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: AUTHOR_COMPILED_
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: AUTHOR_COMPILED_ALL20_STD3_EXACT_TWO_SIDED_FEET — 
 External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-143-actual-finite-halfhandle-adjunction-homeomorph/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: AUTHOR_COMPILED_ALL51_STD3_TRUE_DISJOINT_PROTECTED_NATIVE_TARGETS — 
-External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: ACTUAL_OFFICIAL435_COMPILER_RUNNING — 
+External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: AUTHOR_COMPILED_ALL22_STD3_MIXED_DEEPSEEK_CODEX_REPAIR — 
 External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: ACTUAL_AGENT_ACK_PRECISE_OPEN_PAIR_SOURCE — 
 External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: ACTUAL_OFFICIAL435_ROOT_SOURCE_COMPILING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
