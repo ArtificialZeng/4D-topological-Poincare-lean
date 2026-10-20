@@ -1,0 +1,38 @@
+import ActualBoundaryPsiStripH
+import ActualBoundaryPsiOutsideArcs
+import ActualBoundaryPsiOutsideCells
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Poincare4D.BoundaryPeriodicLocal
+
+/-- CONTROL 1 (must fail): the strip claimed to cross the Hopf annulus at the meridian angle `π/2 - x/2`. -/
+theorem control_strip_angle (t : unitInterval) {x : ℝ} (hx : false = true → x / 2 ≤ sigA false t) :
+    baseHomeomorph false (longitudinal false t, x) = (sigA false t, Real.pi / 2 - x / 2) := by
+  rw [longitudinal_eq]
+  change (-(leftParameter false + (t : ℝ) * (rightParameter false - leftParameter false)),
+    Real.pi / 2 + x / 2) = _
+  unfold sigA leftParameter rightParameter
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  refine Prod.ext ?_ ?_ <;> dsimp only <;> ring
+
+namespace OutsideCells
+
+/-- CONTROL 2 (must fail): the two arcs of port `+1` claimed to meet at `3/4` (they meet at `5/4`). -/
+theorem control_port_meet {r : ℝ} (hr0 : 0 < r) (hrpi : r < Real.pi) {t u : unitInterval}
+    (h : aUR r t = aDR r u) : aUR r t = 3 / 4 := by
+  rw [meet_aUR_aDR hr0 hrpi h]
+  norm_num
+
+/-- CONTROL 3 (must fail): the library outside kept region claimed to be the upper cell alone. -/
+theorem control_one_cell {r : ℝ} (hr0 : 0 < r) (hrpi : r < Real.pi)
+    (hstrip : r ≤ Poincare4D.CoreFramedTubeBridge.GeneratorOutsideRibbon.radius) :
+    Poincare4D.CoreFramedTubeBridge.GeneratorOutsideCutQuad.repr ''
+        (Metric.closedBall (0 : ℂ) 3 \ interior (Poincare4D.CoreFramedTubeBridge.GeneratorOutsideFilledBand.filledBand hstrip)) =
+      closure (Schoenflies.inside (Lup hr0 hstrip)) := by
+  rw [outside_region_eq hr0 hrpi hstrip]
+
+end OutsideCells
+end Poincare4D.ActualBoundaryPsi
