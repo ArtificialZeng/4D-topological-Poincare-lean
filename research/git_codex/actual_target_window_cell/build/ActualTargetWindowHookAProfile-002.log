@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowHookAProfile.lean:134:4: error: unsolved goals
+case snd.a.true
+x : ℝ × ℂ
+hx : hookAProfile x
+hR0 : 0 ≤ √(x.2.re ^ 2 + (128 * (x.1 - (2 * Real.pi + θA))) ^ 2)
+hR : 31 / 32 ≤ hookARadius x
+hrad : (31 / 32) ^ 2 ≤ (128 * (x.1 - (2 * Real.pi + θA))) ^ 2 + x.2.re ^ 2
+ρ φ : ℝ
+hρ : 31 / 32 ≤ ρ
+hρsq : ρ ^ 2 = (128 * (x.1 - (2 * Real.pi + θA))) ^ 2 + x.2.re ^ 2
+hφ1 : -(Real.pi / 2) ≤ φ
+hφ2 : φ ≤ Real.pi / 2
+hcos : ρ * Real.cos φ = 128 * (x.1 - (2 * Real.pi + θA))
+hsin : ρ * Real.sin φ = x.2.re
+hρR : ρ = hookARadius x
+hσ1 : sW1 ≤ cA - φ / κH
+hσ2 : cA - φ / κH ≤ sW2
+hφ : φA (cA - φ / κH) = φ
+ζ : ℂ := ↑(64 * (ρ - 1)) + ↑(64 * sgn true * x.2.im) * I
+hζre : ζ.re = 64 * (ρ - 1)
+hζim : ζ.im = 64 * sgn true * x.2.im
+hn : ‖ζ‖ < 2
+⊢ -(-(64 * x.2.im) / 64) = x.2.im
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowHookAProfile.lean:166:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Circle.exp (2 * Real.pi)
+in the target expression
+  Circle.exp θA * Circle.exp (wtε * ((1 / 4 + wtr * ζ.re) * Real.cos (φA σ))) =
+    Circle.exp (2 * Real.pi + (θA + wtε * ((1 / 4 + wtr * ζ.re) * Real.cos (φA σ))))
+
+s : Bool
+σ : ℝ
+hσ1 : sW1 ≤ σ
+hσ2 : σ ≤ sW2
+ζ : ℂ
+hζ : ‖ζ‖ < 2
+a : Parameters := tubeBoundaryParam (↑σ) ζ ⋯
+hq : ↑(target s true false (tubeBoundaryParam (↑σ) ζ ⋯)).1 = 4 * bconj (s ^^ true) (↑tubeChart (↑σ, ζ)).2
+hn :
+  ↑(target s true false (tubeBoundaryParam (↑σ) ζ ⋯)).2 =
+    GlobalSelfPlumbing.normalRadius • ↑(↑tubeChart (↑σ, ζ)).1.toCircle
+ht :
+  ↑tubeChart (↑σ, ζ) =
+    (↑θA + ↑(wtε * ((1 / 4 + wtr * ζ.re) * Real.cos (φA σ))),
+      ↑((1 / 4 + wtr * ζ.re) * Real.sin (φA σ)) + ↑(wtr * ζ.im) * I)
+⊢ Circle.exp θA * Circle.exp (wtε * ((1 / 4 + wtr * ζ.re) * Real.cos (φA σ))) =
+    Circle.exp (2 * Real.pi + (θA + wtε * ((1 / 4 + wtr * ζ.re) * Real.cos (φA σ))))
