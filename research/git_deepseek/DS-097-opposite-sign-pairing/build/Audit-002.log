@@ -1,0 +1,11 @@
+AUDIT	Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing._proof_1_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing._proof_1_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing._proof_1_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OppositeSignPairing	5
+COUNT	5
+@Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing : ∀ {I : Type u_1} [inst : Fintype I] (sign : I → ℤ),
+  (∀ (i : I), sign i = 1 ∨ sign i = -1) →
+    ∑ i, sign i = 0 → ∃ σ, Function.Involutive ⇑σ ∧ (∀ (i : I), σ i ≠ i) ∧ ∀ (i : I), sign (σ i) = -sign i
+'Poincare4D.OppositeSignPairing.exists_opposite_sign_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
