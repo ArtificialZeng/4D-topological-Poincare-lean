@@ -1583466,6 +1583466,13 @@
         }
       ],
       "no_duplicate_writer": true
+    },
+    {
+      "at": "2026-10-20T06:02:59.136260+00:00",
+      "kind": "development_claimed",
+      "task": "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS",
+      "claim_id": "development-pull-76cc5557aad94d31b1c5b71c35281a28",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1584390,7 +1584397,7 @@
       "deepseek": 13
     }
   },
-  "updated_at": "2026-10-20T06:02:51.507336+00:00",
+  "updated_at": "2026-10-20T06:02:59.136306+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1599025,7 +1599032,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/"
@@ -1599041,14 +1599048,20 @@
       "obligation_key": "ds099-same-actual-two-sphere-ambient-regular-pieces",
       "theorem_statement": "sphere_curve_comp_regular: actual smooth immersion e of canonical S2 and globally smooth source Γ with nonzero ambient derivative imply smooth e∘Γ and nonzero mfderiv at1. Consumer retains DS098 SAME actual aΓΔ and appends ambient regularity using normalSlice derivative injectivity and original Cf.",
       "consumer": "Actual regular immersed Whitney boundary pieces before corner rounding, not locally flat disk or Whitney move.",
-      "next_step": "Actual same-source ambient regularity proof, no ordinary repeat review wait.",
-      "updated_at": "2026-10-20T06:02:51.507080+00:00",
+      "next_step": "Development pull claim development-pull-76cc5557aad94d31b1c5b71c35281a28",
+      "updated_at": "2026-10-20T06:02:59.136255+00:00",
       "history": [
         {
           "from": "BLOCKED",
           "to": "READY",
           "reason": "Actual DS098 main+all-owned audit source-bound host candidate exists; previous worker is terminal and claim released.",
           "at": "2026-10-20T06:02:51.507326+00:00"
+        },
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-76cc5557aad94d31b1c5b71c35281a28",
+          "at": "2026-10-20T06:02:59.136257+00:00"
         }
       ],
       "development_dependency_pins": [
@@ -1599057,6 +1599070,30 @@
           "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
         }
       ]
+    },
+    "development-pull-76cc5557aad94d31b1c5b71c35281a28": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS"
+      ],
+      "obligation_key": "ds099-same-actual-two-sphere-ambient-regular-pieces",
+      "allowed_paths": [
+        "research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "4610f8ebe444432ea6849a69962af17d",
+      "dependency_pins": [
+        {
+          "task_id": "DS-098-ACTUAL-REGULAR-WHITNEY-ARCS",
+          "candidate_sha": "e8b72364728975fb283682380ed02adf53416e19"
+        }
+      ],
+      "claimed_at": "2026-10-20T06:02:59.136239+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
