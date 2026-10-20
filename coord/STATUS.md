@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T10:55:44.928120+00:00
+Updated: 2026-10-20T10:59:11.036594+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T10:55:44.070192+00:00 | Same original index2 surgery SC propagation compiled+bounded semantic PASS; actual tail endpoint2, finite component cover3 and filled hull17 compiled+committed. Controlled filled exhaustion next; no global SC/DET/product claim. |
 | claude | BUSY | 2026-10-20T10:55:44.070207+00:00 | Latest actual proof 1031068d: 52 owned supported disk-move isotopy/chart transport declarations; E2 torus route ee9e05634 is design only, full psi remains missing. |
-| deepseek | AVAILABLE | 2026-10-20T10:55:44.070200+00:00 | DS113 author-compiled and host-committed 3e99b30c; controlled filled exhaustion successor specification being finalized without duplicate writer. |
+| deepseek | AVAILABLE | 2026-10-20T10:59:10.198279+00:00 | DS113 completed; DS114 exact successor ready for existing isolated queue slot. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -38,6 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| DS-114-CONTROLLED-FILLED-EXHAUSTION | deepseek | READY | Compile real cofinal filled exhaustion then deliver exact host manifest; actual-R consumer is separate. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -568,6 +569,7 @@ External reservation DS-113-COMPACT-HOLE-FRONTIER: READY_EXACT_FRONTIER_INPUT_FO
 External reservation development-pull-dea5f6cfe6864de99581e66c9fb28642: HANDED_OFF — Author compiled 3e99b30c128fecae59bce36bd378467473958514
 External reservation CX-COMPACT-COMPONENT-FRONTIER-COVER: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation CX-FILLED-COMPACT-HULL: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-114-CONTROLLED-FILLED-EXHAUSTION: READY_EXACT_CONTROLLED_FILLED_EXHAUSTION — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

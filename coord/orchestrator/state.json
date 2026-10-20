@@ -1576663,7 +1576663,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "DS113 author-compiled and host-committed 3e99b30c; controlled filled exhaustion successor specification being finalized without duplicate writer.",
+      "reason": "DS113 completed; DS114 exact successor ready for existing isolated queue slot.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1576671,10 +1576671,10 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-20T10:55:44.070200+00:00",
+      "checked_at": "2026-10-20T10:59:10.198279+00:00",
       "ui_state": "AUTHOR_COMPILED_NEXT_SPEC",
       "project_permission_wait": false,
-      "next_step": "DS114: exact cofinal filled compact exhaustion preserving all five original StepControl clauses.",
+      "next_step": "DS114 all-five-control filled exhaustion.",
       "availability": "AVAILABLE",
       "last_observed_at": "2026-10-20T06:01:28.036511+00:00"
     }
@@ -1584775,6 +1584775,12 @@
       ],
       "native_surgery_semantic_review": "6f6e24b64efc72655ac3f73699ce960edd50bf95",
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-20T10:59:10.198284+00:00",
+      "kind": "root_ready_exact_controlled_filled_exhaustion",
+      "task_id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "dependency_sha": "95004bd03a2a985a3f1cc837b17e899145c94c8d"
     }
   ],
   "milestones": [
@@ -1585699,7 +1585705,7 @@
       "deepseek": 32
     }
   },
-  "updated_at": "2026-10-20T10:55:44.070214+00:00",
+  "updated_at": "2026-10-20T10:59:10.198291+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605723,6 +1605729,31 @@
       },
       "state": "SUBMITTED",
       "status": "AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE"
+    },
+    "DS-114-CONTROLLED-FILLED-EXHAUSTION": {
+      "id": "DS-114-CONTROLLED-FILLED-EXHAUSTION",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-114-controlled-filled-exhaustion/"
+      ],
+      "state": "READY",
+      "status": "READY_EXACT_CONTROLLED_FILLED_EXHAUSTION",
+      "dependencies": [
+        "CX-FILLED-COMPACT-HULL"
+      ],
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "prompt_path": "coord/dispatch/deepseek-controlled-filled-exhaustion/PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-controlled-filled-exhaustion/BRIEF.md",
+      "obligation_key": "controlled-cofinal-filled-compact-exhaustion-all-five-stepcontrol",
+      "theorem_statement": "/-\nDS114 requested STATEMENTS ONLY. This text file is not a compiled theorem\nand contains no implementation. Implement in the separately assigned DS114\nscope, using the existing compiled dependencies; do not edit these providers.\n-/\n\nimport FilledHullCompact\nimport ControlledExhaustion\nimport Mathlib.Topology.Compactness.SigmaCompact\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Topology\nopen scoped ContinuousMap\n\nnamespace Poincare4D.ControlledFilledExhaustion\nopen FilledCompactHull ProperEndExhaustion\nuniverse u v w\n\nvariable {W : Type u} {P : Type v} {Q : Type w}\n  [TopologicalSpace W] [TopologicalSpace P] [TopologicalSpace Q]\n\n-- Optional internal helper to PROVE, not an existing theorem or input.\n-- Weaken the protected compactum; enlarge the excluded starting compactum.\ntheorem stepControl_mono\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    {K₀ K₁ L₀ L₁ : Set W}\n    (h : StepControl i j H J K₁ L₀)\n    (hK : K₀ ⊆ K₁) (hL : L₀ ⊆ L₁) :\n    StepControl i j H J K₀ L₁\n\n-- Main required producer. Reasonable private recursion structures are allowed.\n-- No desired new-control/component assumption may be added.\ntheorem exists_controlled_filled_exhaustion\n    [T2Space W] [LocallyConnectedSpace W] [ConnectedSpace W]\n    [WeaklyLocallyCompactSpace W]\n    (i : C(P,W)) (j : C(Q,W)) (H J : C(unitInterval × W,W))\n    (E : CompactExhaustion W)\n    (hcontrol : ∀ n : ℕ, StepControl i j H J (E n) (E (n+1))) :\n    ∃ (k : ℕ → ℕ) (E' : CompactExhaustion W),\n      k 0 = 0 ∧\n      StrictMono k ∧\n      (∀ m : ℕ, ∃ n : ℕ, m < k n) ∧\n      (∀ n : ℕ, E' n = filledHull (E (k n))) ∧\n      (∀ n : ℕ, E n ⊆ E' n) ∧\n      (∀ n : ℕ, StepControl i j H J (E' n) (E' (n+1))) ∧\n      ∀ (n : ℕ) (x : W), x ∈ (E' n)ᶜ →\n        connectedComponentIn (E' n)ᶜ x =\n          connectedComponentIn (E (k n))ᶜ x ∧\n        ¬ IsCompact (closure (connectedComponentIn (E' n)ᶜ x))\n\nend Poincare4D.ControlledFilledExhaustion\n\n/-\nRequired recursion guide (not implementation):\n  m(t) chosen by E.exists_superset_of_isCompact\n    (isCompact_filledHull (E.isCompact t));\n  j(t) = max t m(t), k(0)=0, k(n+1)=j(k(n))+1.\n  At n, use hcontrol (j(k(n))) and the sandwich\n    filledHull(E(k(n))) ⊆ E(j(k(n)))\n    E(j(k(n))+1) ⊆ filledHull(E(k(n+1))).\n  Prove ALL FIVE variance clauses; old loop homotopies retain their basepoint.\n\nActual OriginalRealization handoff:\n  E = R.exhaustion,\n  i = bottom (U : Set P), j = top (U : Set P),\n  H = R.bottom_deformation.toHomotopy.toContinuousMap,\n  J = R.top_deformation.toHomotopy.toContinuousMap,\n  hcontrol = R.control.\nReturn E' separately. Do NOT assert it equals original Morse sublevels or\nreplace R.exhaustion_eq. Surviving OPEN-component identity/noncompact closure\ndoes NOT yet assert smoothness/collars of the new CLOSED-tail frontier,\ncomponent injectivity, a 1-handle exchange, or middle-level simple connectivity.\n-/\n",
+      "consumer": "Freedman1982 p440 compact-component cleanup retaining SAME two whole homotopies and ambient/both-end loop control; subsequent same original W two-end cleanup, no closed-Morse-tail collar or handle exchange asserted.",
+      "next_step": "Compile real cofinal filled exhaustion then deliver exact host manifest; actual-R consumer is separate.",
+      "updated_at": "2026-10-20T10:59:10.196166+00:00"
     }
   },
   "recovery": {
