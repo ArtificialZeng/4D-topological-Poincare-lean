@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T19:43:07.264417+00:00
+Updated: 2026-10-20T19:47:49.885370+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,9 +39,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
-| CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS | codex | IN_PROGRESS |  |
 | CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR | codex | IN_PROGRESS |  |
+| CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART | codex | IN_PROGRESS |  |
+| CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -739,10 +739,12 @@ External reservation DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUAL_CO
 External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-142-actual-disjoint-native-halfhandle-targets/READY_FOR_COMMIT.json'
 External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQUEUED_EXACT_GEOMETRIC_FEET_ADJUNCTION_NOT_RUNNING — 
 External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: AUTHOR_COMPILED_ALL10_STD3_PROTECTED_INTERIOR — 
-External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: AUTHOR_COMPILED_ALL20_STD3_EXACT_TWO_SIDED_FEET — 
 External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-143-actual-finite-halfhandle-adjunction-homeomorph/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUALLY_DELEGATED_CODEX_ISOLATED_DS142_TAKEOVER — 
+External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: AUTHOR_COMPILED_ALL51_STD3_TRUE_DISJOINT_PROTECTED_NATIVE_TARGETS — 
 External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: ACTUAL_OFFICIAL435_COMPILER_RUNNING — 
+External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: ACTUAL_AGENT_ACK_PRECISE_OPEN_PAIR_SOURCE — 
+External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: ACTUAL_OFFICIAL435_ROOT_SOURCE_COMPILING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
