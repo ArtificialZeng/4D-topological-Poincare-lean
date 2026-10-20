@@ -1,3 +1,13 @@
+## 最新限定L2：2026-10-21 实际整根光滑保留半柄
+
+原题仍未证明、未提交，百分比不因本条自动改变。`ActualSmoothRetainedHalfhandle.exists_original_bottom/top_smooth_retained_halfhandle` 从同一原R、原正则stage m、真实C/H及原端点导数符号，内部构造同一个完整半柄map、覆盖全闭域的原生光滑部分微分同胚，并证明实际retainedSet的原像恰为两只完整附着足盘。两次normal缩小保持原base/collar/scalar/Fin3标签。原上游piece_derivative_signs已供给这些符号；完整R-alone j/k家族consumer正在接线，未加新hd假设。
+
+- 作者终端 `9af54fc78cba59e5dd43809fdce9374e4f26967b`，独立语义复核 `c8a8ae909ab050beb4b5fe2c816acfda2abe7d8f`。
+- 限定组合门禁 `coord/milestones/L2-ACTUAL-WHOLE-SMOOTH-RETAINED-HALFHANDLE-20261021/SCOPED_L2.json`：44模块1005owned声明标准三公理；终端源fresh编译，依赖复用作者冻结对象，未声称44源或全库重新编译；20个源码/审查提交按-x映射并入integration，历史均保留。
+- DeepSeek DS139 `e3c6b5348f78898e34f01d2eeedfd690ccf53f69`：原closed物理整管分离推出实际whole五维像分离，含跨物理端。
+- DeepSeek DS140 `1a95abb46535b7a5604708da430dd11998ba79cb`：字面finiteAplus闭性及两个实际物理迹，非任意无限闭并。
+- 未闭合：同时有限光滑保留家族的最终供应接线、完整face/corner rounding、真正relative handle exchange/globalpi0、2/3消去、Whitney/DET、任意Casson标准性及同W proper product。全域source包含roof/lateral/corners不等于已经处理这些faces的rounding。L2机器语义复核也不等于人类专家确认。
+
 # 原题证明主线与实际依赖边界
 
 ## Latest actual finite high-slab geometry acceptance
