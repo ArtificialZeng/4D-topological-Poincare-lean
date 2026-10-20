@@ -163,3 +163,60 @@ Honest scale: several thousand Lean lines over several checkpoints. No step is "
     prescribed boundary parametrizations.
   - **E1.4**: the slab image and its membership in `radiusBoundary`.
 - The `rN` bit of `Λ` is the orientation-consistency condition on those three parametrizations.
+
+## E1.3c design: constructing `Λ : PantsMap s rN` with library planar topology only
+
+All tools below are existing library theorems. Only the bookkeeping is new.
+
+### 1. Planar model
+
+`Φ := GeneratorWholeCompressionDisk.diskPlane` at radius `ρ`. It is the library's homeomorphism of the capped
+compression onto `D(4)`. Hypotheses: `ρ < π`, `ρ < protected radius`, `ρ ≤ ribbon radius`.
+
+- `Φ` is literal on the outside kept piece: the base coordinate, `keptPlane`. So the page outer circle is `|z| = 3`
+  pointwise.
+- The outer annulus goes to `3 ≤ |z| ≤ 4`.
+- The central piece (local kept part and both caps) goes onto `N` = port disks ∪ ribbon strip, through an existential
+  Schoenflies map.
+- `CapA := Φ(cap false)` is attached at the left edge `x = -ρ`, the upper (outer) ribbon edge `u = -ρ`.
+- `CapB := Φ(cap true)` is attached at the right edge, the inner edge `u = +ρ`.
+- Both are closed Jordan domains inside `N`. The kept page is `K_Φ = D(3) - (CapA° ∪ CapB°)`.
+
+### 2. Straightening
+
+The round targets are `B_A = closedBall(3/8, 3/256)` and `B_B = closedBall(-3/8, 3/256)`, i.e. `(3/8)·` the reference
+holes. Both lie outside `N`.
+
+`G := twist_B ∘ e_B ∘ twist_A ∘ e_A`, built as follows.
+
+- `e_A := Homeomorph.exists_image_closed_region_eqOn_compl`, applied in `U = ball(0,3) - CapB`. It sends `CapA` to
+  `B_A`, and is the identity off `U`.
+- `twist_A` is supported in a round collar of `B_A`. It comes from `exists_homeomorph_cylinder_of_same_orientation`
+  plus a cone extension, and makes `G ∘ Φ ∘ leftEdge = (3/8)·refHoleI`.
+- `e_B` and `twist_B` are built the same way, with `U = ball(0,3) - (collar of B_A)`.
+- `G` is compactly supported and fixes `|z| = 3` pointwise.
+
+### 3. Orientation, which is the rN bit
+
+Each twist needs the induced circle map to be increasing. This is decided locally at the arch top `t = 1/2`, where the
+ribbon edge is literal and `∂CapA` coincides with the edge.
+
+- Charts: `κ(x,h) = γ(1/2 + x, -ρ - h)` is the ribbon map. Its Jacobian at `t = 1/2` is
+  `2(3/2 - (9/4)pr·sin(u/2))·((7/8)pr·sin(u/2) + 1/4) > 0`. On the round side, use the polar chart of `B_A`.
+- Library theorems used:
+  - `LocalDegree.embeddingOrientationParity_eq_of_boundary_trace`;
+  - `euclideanLocalDegree_sub_eq_one_of_eqOn_compl_isCompact` (`G` has degree 1);
+  - parity composition.
+- Together they give the monotone direction of the trace `t ↦ arg(G(γ(t, -ρ)))`.
+- For hole III the edge chart `γ(1/2 + x, ρ + h)` has the opposite parity, and `refHoleIII` carries one extra conj. So
+  ONE `rN`, chosen classically, makes both twists possible. Whether it equals `s` is not needed, because the gauge bits
+  are existential.
+
+### 4. The pants map
+
+`Λ q := Φ⁻¹(G⁻¹((3/8)·q))`, read back as a kept page point through `compressionMap` and the lower closed embedding.
+
+- The outer values hold because `G` fixes `|z| = 3` and `Φ` is literal there.
+- The hole values hold by the twists.
+- Continuity and injectivity follow by composition.
+- Membership in the kept page holds because the points avoid the open caps and the open outer annulus.
