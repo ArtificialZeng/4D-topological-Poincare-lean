@@ -1,0 +1,13 @@
+# Actual original regular-tail instant push
+
+Codex proves `exists_actual_regular_tail_push` from the original smooth native height, compact sublevels, unchanged literal end restrictions and genuine three-stratum regular band [a,b]. It internally constructs the actual smooth compactly supported end-tangent field, its complete jointly continuous native flow, and the variable-time map H(s,x)=flow x (s*min(0,g(x)-b)). The scalar rate/confinement theorem handles negative times and proves the height, rather than assuming confinement of the desired trajectory.
+
+Output InstantTailPush is a continuous I×{g>=a}->{g>=a} with H0=id, all positive times in {g>a}, identity for g>=b, and actual iff preservation of EACH physical end. Exact height is g(H(s,x))=g(x)-s*min(0,g(x)-b). This is an instant deformation and NOT a homeomorphism between a closed tail and its open interior.
+
+`original_regular_tail_push R n` discharges every band/smooth/sublevel premise using the SAME original realization R at [R.inputs.level n,R.inputs.buffer n]. No flow, collar, component equality, postulated regular interval, new Morse function or boundaryless instance remains as an extra input. R and its original exhaustion equation are unchanged.
+
+Final two math modules compile official4.35 empty logs; all24 owned declarations including structure-generated names pass the standard3 and unsafe/partial/implementedBy gate. See the frozen source-bound final receipts. Actual initial diagnostics and a failed API lookup are retained separately; API-lookup.lean.txt is a diagnostic, not accepted proof source. The first original-environment import failed because an old namespace bank preceded the current native R bank; final original_environment.json places current actual-R banks first and reuses old dependencies without rebuilding them.
+
+Classical source correspondence: Freedman1982 p440 begins with CLOSED regular Morse tails, whereas compact-hull cleanup initially used OPEN complements. This actual geometric producer supplies the missing instant push for an explicit component/closure comparison. DeepSeek DS115 separately proves that generic topology consumer, and is not duplicated here. No component correspondence is claimed before that consumer is assembled. This is not component injectivity, handle exchange, relative2/3 presentation, Whitney/DET, cancellation or a proper product.
+
+Next: combine with DS115 to identify closed original tail components with the closures of their actual open-tail components, including compactness equivalence; use the already-proved filled hull to implement first end improvement. Independent semantic review occurs on the assembled geometric+topology milestone.

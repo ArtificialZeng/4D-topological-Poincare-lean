@@ -1,0 +1,10 @@
+import ActualProtectedRegularTransport
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+open Poincare4D
+open ProperCobordism NativeComparisonTransport NativeFlow NativeBoundaryFlow NativeRegularSlabProduct
+#check @native_slab_product_of_complete_family
+#check @flow_lower_to_upper
+#check @flow_upper_to_lower
+#check @exists_capped_complete_solution_family
+#check @ActualNativeRegularSlabProducts.exists_actual_native_regular_slab_field

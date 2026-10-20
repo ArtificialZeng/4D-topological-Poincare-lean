@@ -1,0 +1,45 @@
+@native_slab_product_of_complete_family : ∀ {P : Type u_1} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] (U : TopologicalSpace.Opens P) (g : ↑(CappedCylinder ↑U) → ℝ),
+  ContMDiff ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) (modelWithCornersSelf ℝ ℝ)
+      (↑⊤) g →
+    ∀
+      (V :
+        (z : ↑(CappedCylinder ↑U)) →
+          TangentSpace ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) z)
+      {a b : ℝ},
+      a < b →
+        IsCompact (tsupport V) →
+          (∀ (z : ↑(CappedCylinder ↑U)),
+              g z ∈ Set.Icc a b → (NormedSpace.fromTangentSpace (g z)) ((mfderiv% g z) (V z)) = -1) →
+            (∀ (z : ↑(CappedCylinder ↑U)),
+                -1 ≤ (NormedSpace.fromTangentSpace (g z)) ((mfderiv% g z) (V z)) ∧
+                  (NormedSpace.fromTangentSpace (g z)) ((mfderiv% g z) (V z)) ≤ 0) →
+              HasNativeCompleteSolutionFamily U V → NativeSlabProductRealization U g V a b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/API.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `flow_lower_to_upper`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_tail_instant_push/API.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `flow_upper_to_lower`
+@exists_capped_complete_solution_family : ∀ {P : Type u_1} [inst : TopologicalSpace P] [T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P)
+  (V :
+    (z : ↑(CappedCylinder ↑U)) →
+      TangentSpace ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) z),
+  (ContMDiff ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      ((modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).tangent ↑⊤ fun z => ⟨z, V z⟩) →
+    TangentToEnds U V → IsCompact (tsupport V) → HasNativeCompleteSolutionFamily U V
+@ActualNativeRegularSlabProducts.exists_actual_native_regular_slab_field : ∀ {P : Type} [inst : TopologicalSpace P]
+  [T2Space P] [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ),
+  ContMDiff nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+      (∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+        (∀ (x : ↥U), g ((top ↑U) x) = f₁ x) →
+          ∀ (a b : ℝ),
+            (∀ (x : ↑(CappedCylinder ↑U)),
+                g x ∈ Set.Icc a b → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x) →
+              (∀ (x : P),
+                  f₀ x ∈ Set.Icc a b →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x) →
+                (∀ (x : ↥U),
+                    f₁ x ∈ Set.Icc a b →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x) →
+                  RegularSlabFields.HasNativeRegularSlabField U g a b

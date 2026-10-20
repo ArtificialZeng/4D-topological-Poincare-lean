@@ -1,0 +1,60 @@
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.height	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.positive	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.fixed_above	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.deformation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.original_regular_tail_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.exists_actual_regular_tail_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRegularTailPush.InstantTailPush.rec	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualRegularTailPush	23
+MODULE	OriginalRegularTailPush	1
+COUNT	24
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRegularTailPush.exists_actual_regular_tail_push' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRegularTailPush.exists_actual_regular_tail_push : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [T2Space P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ),
+  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+      (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+        (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+          ∀ (a b : ℝ),
+            a < b →
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g x ∈ Set.Icc a b →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) →
+                (∀ (x : P),
+                    f₀ x ∈ Set.Icc a b →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x) →
+                  (∀ (x : ↥U),
+                      f₁ x ∈ Set.Icc a b →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x) →
+                    Nonempty (Poincare4D.ActualRegularTailPush.InstantTailPush U g a b)
+'Poincare4D.ActualRegularTailPush.original_regular_tail_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualRegularTailPush.original_regular_tail_push : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Nonempty (Poincare4D.ActualRegularTailPush.InstantTailPush U R.function (R.inputs.level n) (R.inputs.buffer n))
