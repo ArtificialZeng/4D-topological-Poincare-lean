@@ -1584420,6 +1584420,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 27
+    },
+    {
+      "at": "2026-10-20T09:34:40.247717+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-e9a34652781b40e0b5c65b6c5a943d0f",
+      "reason": "Author compiled b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a"
+    },
+    {
+      "at": "2026-10-20T09:34:40.247726+00:00",
+      "kind": "author_compiled",
+      "task": "DS-109-PUNCTURED-THREE-BALL-PI1",
+      "candidate_sha": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+      "record_sha256": "f0a9c8bb355f920a14e7a4c2af85c4d775863ae633b1c69e6b4783b234893005"
     }
   ],
   "milestones": [
@@ -1585344,7 +1585357,7 @@
       "deepseek": 27
     }
   },
-  "updated_at": "2026-10-20T09:32:15.353879+00:00",
+  "updated_at": "2026-10-20T09:34:40.247751+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1603520,7 +1603533,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-109-punctured-three-ball-pi1/"
       ],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_GUIDED_EXACT_COMPILER_REPAIR",
       "dependencies": [],
       "sources": [],
@@ -1603531,8 +1603544,8 @@
       "obligation_key": "ds109-actual-punctured3ball-times-circle-inclusion-pi1",
       "theorem_statement": "For all r>0, SC(PB3r), literal C(PB3r×Circle,B3r×Circle) inclusion induces bijective FG map at EVERY basepoint; no desiredgroupinput.",
       "consumer": "Root actual index2 attachingcircle complement GLOBAL pi1 control, combined with real VanKampen replacement and SAME canonical85seam.",
-      "next_step": "Development pull claim development-pull-e9a34652781b40e0b5c65b6c5a943d0f",
-      "updated_at": "2026-10-20T09:32:13.616651+00:00",
+      "next_step": "Root host consumes the literal PB r x Circle -> B r x Circle map and tubeInclusion_fundamentalGroup_map_bijective; host commits after write exit.",
+      "updated_at": "2026-10-20T09:34:40.247723+00:00",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1603558,10 +1603571,120 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-e9a34652781b40e0b5c65b6c5a943d0f",
           "at": "2026-10-20T09:32:13.616652+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+          "at": "2026-10-20T09:34:40.247710+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T09:34:40.247724+00:00"
         }
       ],
-      "auto_unblock": false,
-      "guided_attempts": 2
+      "guided_attempts": 2,
+      "development_candidates": {
+        "DS-109-PUNCTURED-THREE-BALL-PI1": {
+          "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-109-PUNCTURED-THREE-BALL-PI1",
+            "candidate_sha": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+            "base_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+            "sources": {
+              "research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+              "research/git_deepseek/DS-109-punctured-three-ball-pi1/Audit.lean": "390da64b4a615482f5234a767a3e39a085774362ba8412276eacfae2f540747c"
+            },
+            "build": {
+              "module": "PuncturedThreeBallPi1",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/objects/PuncturedThreeBallPi1.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1",
+              "started_at": "2026-10-20T09:33:24.159030+00:00",
+              "finished_at": "2026-10-20T09:33:27.627970+00:00",
+              "exit_code": 0,
+              "source_sha256": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+              "source_sha256_after": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+              "source_stable": true,
+              "seconds": 3.468729833,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-004.log",
+              "log_sha256": "d7f1ba26e8a83f5b58a40765ba1db988bfd32d71d702c7e99c19e616806a4fed",
+              "environment": "environment.json",
+              "environment_sha256": "d569ed53af1cf29f90aebd5c61d4d3557b987d06a6a8d9114851d313c5bcbc52",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/objects/PuncturedThreeBallPi1.olean",
+              "olean_sha256": "7886791e3c8e4f2e47750181beeb5ac9e217e860ca066c9117616bdf01be2bd8"
+            },
+            "dependency_pins": [],
+            "record_sha256": "f0a9c8bb355f920a14e7a4c2af85c4d775863ae633b1c69e6b4783b234893005",
+            "recorded_at": "2026-10-20T09:34:40.247681+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-109-PUNCTURED-THREE-BALL-PI1": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a"
+      },
+      "candidate_sha": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+      "base_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+      "host_commit": {
+        "candidate_sha": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+        "base_sha": "f968ced90417f9bc0990ce68239ab4dee3bf6e16",
+        "sources": {
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/Audit.lean": "390da64b4a615482f5234a767a3e39a085774362ba8412276eacfae2f540747c"
+        },
+        "build": {
+          "module": "PuncturedThreeBallPi1",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/objects/PuncturedThreeBallPi1.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1",
+          "started_at": "2026-10-20T09:33:24.159030+00:00",
+          "finished_at": "2026-10-20T09:33:27.627970+00:00",
+          "exit_code": 0,
+          "source_sha256": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+          "source_sha256_after": "3dc1ef911b158a80f3345024cbdb0c34ea5a1402e69394c27e791dfb69037b8a",
+          "source_stable": true,
+          "seconds": 3.468729833,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-004.log",
+          "log_sha256": "d7f1ba26e8a83f5b58a40765ba1db988bfd32d71d702c7e99c19e616806a4fed",
+          "environment": "environment.json",
+          "environment_sha256": "d569ed53af1cf29f90aebd5c61d4d3557b987d06a6a8d9114851d313c5bcbc52",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/objects/PuncturedThreeBallPi1.olean",
+          "olean_sha256": "7886791e3c8e4f2e47750181beeb5ac9e217e860ca066c9117616bdf01be2bd8"
+        },
+        "next_step": "Root host consumes the literal PB r x Circle -> B r x Circle map and tubeInclusion_fundamentalGroup_map_bijective; host commits after write exit.",
+        "manifest_sha256": "43425d63a032b152ed1cf5ae0786ecb60750f3fd796bba4616eac73fb10453c2",
+        "committed_files": [
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/Audit.lean",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/PuncturedThreeBallPi1.lean",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/REPORT.md",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build.py",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/Audit-001.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/Audit-001.log",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-001.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-001.log",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-002.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-002.log",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-003.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-003.log",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-004.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/build/PuncturedThreeBallPi1-004.log",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/environment.json",
+          "research/git_deepseek/DS-109-punctured-three-ball-pi1/verification.json"
+        ]
+      }
     },
     "development-pull-325e0aaa0bbd4d40aa737d83aaaf59ef": {
       "status": "HANDED_OFF",
@@ -1603584,7 +1603707,7 @@
       "released_at": "2026-10-20T09:28:57.149109+00:00"
     },
     "development-pull-e9a34652781b40e0b5c65b6c5a943d0f": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-109-PUNCTURED-THREE-BALL-PI1"
@@ -1603600,7 +1603723,8 @@
       "lease_token": "d31f3961f74949b9a36b2c8712956a45",
       "dependency_pins": [],
       "claimed_at": "2026-10-20T09:32:13.616643+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+      "released_at": "2026-10-20T09:34:40.247701+00:00"
     }
   },
   "recovery": {
@@ -1603995,6 +1604119,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "d317c39081315f8b71311fc1883e6073085e6eb8087da47c54cd009e87cf629e",
       "updated_at": "2026-10-20T09:13:29.192297+00:00"
+    },
+    "ds109-actual-punctured3ball-times-circle-inclusion-pi1": {
+      "task_id": "DS-109-PUNCTURED-THREE-BALL-PI1",
+      "candidate_sha": "b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "f0a9c8bb355f920a14e7a4c2af85c4d775863ae633b1c69e6b4783b234893005",
+      "updated_at": "2026-10-20T09:34:40.247695+00:00"
     }
   },
   "dispatch_context_policy": {
