@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-136-actual-relative-handle-foot-corner/source/Probe.lean:27:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsClosedEmbedding.injective`
+Topology.IsEmbedding.injective.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [tX : TopologicalSpace X]
+  [tY : TopologicalSpace Y] {f : X → Y} (self : IsEmbedding f) : Injective f
+Poincare4D.NeatTubeAmbientChart.tubeDomainInclusion {r R : ℝ} (hrR : r ≤ R) (z : ClosedArcTubeDomain r) :
+  ClosedArcTubeDomain R
+Poincare4D.NeatTubeAmbientChart.restrictRadius_map {M : Type} [TopologicalSpace M] [ChartedSpace Euclidean4 M]
+  {D : Set M} {p q : M} {T : RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M} (N : NeatTube T f a S) (r : ℝ)
+  (hr : 0 < r) (hrN : r ≤ N.radius) (z : ClosedArcTubeDomain r) :
+  (restrictRadius N r hr hrN).map z = N.map (tubeDomainInclusion hrN z)
+F.charted.family.disjoint : Pairwise fun x y =>
+  Disjoint (range (F.charted.family.tubes x).map) (range (F.charted.family.tubes y).map)
+F.charted.same_neat : ∀ (x : (i : Fin n) × Fin (C.pieces i).count),
+  (F.charted.collars x).neat = F.charted.family.tubes x
+F.same_chart : ∀ (x : (i : Fin n) × Fin (C.pieces i).count), (F.halfspaces x).chart = F.charted.charts x
+F.halfspaces : (x : (i : Fin n) × Fin (C.pieces i).count) → RetainedHalfspaceChart (F.charted.collars x) g ι
+Set.disjoint_left.{u} {α : Type u} {s t : Set α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+Pairwise.{u_1} {α : Type u_1} (r : α → α → Prop) : Prop
+Set.mem_iUnion.{u, v} {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α} : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i
+Poincare4D.ActualOriginalNeatTube.NeatTube.map {M : Type} [TopologicalSpace M] [ChartedSpace Euclidean4 M] {D : Set M}
+  {p q : M} {T : RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M} (N : NeatTube T f a S) :
+  ClosedArcTubeDomain N.radius → M
+Poincare4D.ActualOriginalNeatTube.NeatTube.embedding {M : Type} [TopologicalSpace M] [ChartedSpace Euclidean4 M]
+  {D : Set M} {p q : M} {T : RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M} (self : NeatTube T f a S) :
+  IsClosedEmbedding (WholeNeatTubeCompactControl.controlledTubeMap T self.correction self.radius)
