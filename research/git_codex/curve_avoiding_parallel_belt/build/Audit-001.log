@@ -1,0 +1,263 @@
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalLift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReading_not_surjective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.exists_small_common_curve_regular_normal_value	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalDomain._proof_1	#[propext]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.exists_small_common_curve_regular_normal_value._simp_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReading_smooth	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalLift._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore_image	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.exists_small_curve_avoiding_parallel_belt	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalLift_smooth	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.exists_actual_joint_curve_avoiding_belt	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalDomain._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.exists_actual_ambient_curve_avoiding_belt	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReading_not_surjective._proof_1_1	#[propext, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalDomain	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CurveAvoidingParallelBelt.curveNormalReading	#[propext, Classical.choice, Quot.sound]
+MODULE	CurveNormalReading	11
+MODULE	CurveAvoidingParallelBelt	6
+MODULE	ActualJointCurveAvoidingBelt	1
+COUNT	18
+@Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore_compact : ∀ {X Y : Type} [inst : TopologicalSpace.{0} X]
+  [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X] [inst_2 : TopologicalSpace.{0} Y]
+  [inst_3 : ChartedSpace.{0, 0} ℝ Y] {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  (f : Y → X)
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+      (↑Top.top.{0}) f)
+  [T2Space.{0} X] [CompactSpace.{0} Y] {δ : ℝ},
+  LT.lt.{0} δ r → IsCompact.{0} (Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore O T f hf δ)
+'Poincare4D.CurveAvoidingParallelBelt.curveNormalReadingCore_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CurveAvoidingParallelBelt.curveNormalReading_not_surjective : ∀ {X Y : Type} [inst : TopologicalSpace.{0} X]
+  [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X] [inst_2 : TopologicalSpace.{0} Y]
+  [inst_3 : ChartedSpace.{0, 0} ℝ Y] {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  (f : Y → X)
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+      (↑Top.top.{0}) f)
+  (v : ↥(Poincare4D.CurveAvoidingParallelBelt.curveNormalDomain O f hf)),
+  ¬Function.Surjective.{1, 1} ⇑(mfderiv% (Poincare4D.CurveAvoidingParallelBelt.curveNormalReading O T f hf) v)
+'Poincare4D.CurveAvoidingParallelBelt.curveNormalReading_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CurveAvoidingParallelBelt.exists_small_common_curve_regular_normal_value : ∀ {X Y : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [inst_2 : TopologicalSpace.{0} Y] [inst_3 : ChartedSpace.{0, 0} ℝ Y] {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  [T2Space.{0} X] [CompactSpace.{0} Y] [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) Y]
+  {ι : Type} [Fintype.{0} ι],
+  LT.lt.{0} 0 r →
+    ∀ (F : ι → Y → X)
+      (hF :
+        ∀ (j : ι),
+          ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+            (↑Top.top.{0}) (F j))
+      {ε : ℝ},
+      LT.lt.{0} 0 ε →
+        ∃ a,
+          LT.lt.{0} (norm.{0} ↑a) ε ∧
+            ∀ (j : ι) (v : ↥(Poincare4D.CurveAvoidingParallelBelt.curveNormalDomain O (F j) ⋯)),
+              Eq.{1} (Poincare4D.CurveAvoidingParallelBelt.curveNormalReading O T (F j) ⋯ v) ↑a →
+                Function.Surjective.{1, 1}
+                  ⇑(mfderiv% (Poincare4D.CurveAvoidingParallelBelt.curveNormalReading O T (F j) ⋯) v)
+'Poincare4D.CurveAvoidingParallelBelt.exists_small_common_curve_regular_normal_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CurveAvoidingParallelBelt.exists_small_curve_avoiding_parallel_belt : ∀ {X Y : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [inst_2 : TopologicalSpace.{0} Y] [inst_3 : ChartedSpace.{0, 0} ℝ Y] {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  [T2Space.{0} X] [CompactSpace.{0} Y] [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) Y]
+  {ι : Type} [Fintype.{0} ι],
+  LT.lt.{0} 0 r →
+    ∀ (F : ι → Y → X),
+      (∀ (j : ι),
+          ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+            (↑Top.top.{0}) (F j)) →
+        ∀ {ε : ℝ},
+          LT.lt.{0} 0 ε →
+            ∃ a,
+              LT.lt.{0} (norm.{0} ↑a) ε ∧
+                LT.lt.{0} (norm.{0} ↑a) (HDiv.hDiv.{0, 0, 0} r 4) ∧
+                  ∀ (j : ι),
+                    Disjoint.{0} (Set.range.{0, 1} (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a))
+                      (Set.range.{0, 1} (F j))
+'Poincare4D.CurveAvoidingParallelBelt.exists_small_curve_avoiding_parallel_belt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CurveAvoidingParallelBelt.exists_actual_ambient_curve_avoiding_belt : ∀ {X Y : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [inst_2 : TopologicalSpace.{0} Y] [inst_3 : ChartedSpace.{0, 0} ℝ Y] {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  [inst_4 : T2Space.{0} X] [CompactSpace.{0} Y]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) Y] {ι : Type} [Fintype.{0} ι]
+  (hr : LT.lt.{0} 0 r) (F : ι → Y → X),
+  (∀ (j : ι),
+      ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+        (↑Top.top.{0}) (F j)) →
+    ∀ {ε : ℝ},
+      LT.lt.{0} 0 ε →
+        ∃ a,
+          LT.lt.{0} (norm.{0} ↑a) ε ∧
+            LT.lt.{0} (norm.{0} ↑a) (HDiv.hDiv.{0, 0, 0} r 4) ∧
+              (∀ (u : DifferentialGeometry.Topology.CellBoundary 3),
+                  Eq.{1}
+                    ((Poincare4D.ActualTubeParallelAmbientIsotopy.actualTubeAmbientDiffeomorph O T hr (↑a) 1)
+                      (Poincare4D.ActualMorseSphereNormalFraming.tubeZeroSphere.{0, 0, 0} hr O T u))
+                    (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u)) ∧
+                (∀ (j : ι),
+                    Disjoint.{0}
+                      (Set.range.{0, 1} fun u =>
+                        (Poincare4D.ActualTubeParallelAmbientIsotopy.actualTubeAmbientDiffeomorph O T hr (↑a) 1)
+                          (Poincare4D.ActualMorseSphereNormalFraming.tubeZeroSphere.{0, 0, 0} hr O T u))
+                      (Set.range.{0, 1} (F j))) ∧
+                  IsCompact.{0} (Poincare4D.ActualTubeParallelAmbientIsotopy.tubeCore O T) ∧
+                    (∀ (τ : ℝ),
+                        ∀ x ∉ Poincare4D.ActualTubeParallelAmbientIsotopy.tubeCore O T,
+                          Eq.{1}
+                            ((Poincare4D.ActualTubeParallelAmbientIsotopy.actualTubeAmbientDiffeomorph O T hr (↑a) τ) x)
+                            x) ∧
+                      ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                        (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4)
+                          (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                        (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun z =>
+                        (Poincare4D.ActualTubeParallelAmbientIsotopy.actualTubeAmbientDiffeomorph O T hr (↑a) z.2) z.1
+'Poincare4D.CurveAvoidingParallelBelt.exists_actual_ambient_curve_avoiding_belt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CurveAvoidingParallelBelt.exists_actual_joint_curve_avoiding_belt : ∀ {P Y : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] [inst_4 : TopologicalSpace.{0} Y] [inst_5 : ChartedSpace.{0, 0} ℝ Y]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) Y] [CompactSpace.{0} Y]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ}
+  {hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g}
+  {a b : ℝ} {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {l u : ℝ}
+  {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {ι : Type} [Fintype.{0} ι]
+  (F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ l u N)
+  (p :
+    ↑(Set.ofPred.{0} fun x =>
+        Membership.mem.{0, 0} (Set.Icc.{0} l u) (g x) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x))
+  (hindex :
+    Eq.{1}
+      (Poincare4D.ProperJointHandles.InteriorFamily.k.{0} (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+      2)
+  (hs :
+    Membership.mem.{0, 0} (Set.Icc.{0} a b)
+      (HAdd.hAdd.{0, 0, 0} (g ↑p)
+        (HDiv.hDiv.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0}
+            (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0}
+              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                  (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                hindex))
+            2)
+          2)))
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ)
+  (ht : Membership.mem.{0, 0} (Set.Icc.{0} a b) t) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg t ht;
+    ∀ (f : ι → Y → Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g t),
+      (∀ (j : ι),
+          ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4)
+            (↑Top.top.{0}) (f j)) →
+        ∃ a',
+          LT.lt.{0} (norm.{0} ↑a') ε ∧
+            LT.lt.{0} (norm.{0} ↑a')
+                (HDiv.hDiv.{0, 0, 0}
+                  (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0}
+                    (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                      (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                        (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                      hindex))
+                  4) ∧
+              (∀ (v : DifferentialGeometry.Topology.CellBoundary 3),
+                  Eq.{1}
+                    ((Poincare4D.ActualTubeParallelAmbientIsotopy.actualBandAmbientBeltDiffeomorph
+                        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                          (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                            (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                          hindex)
+                        hs B t ht a' 1)
+                      (Poincare4D.FramedSphereTransport.bandBeltSphere
+                        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                          (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                            (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                          hindex)
+                        hs B t ht v))
+                    (Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere
+                      (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                        (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                          (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                        hindex)
+                      hs B t ht a' v)) ∧
+                (∀ (j : ι),
+                    Disjoint.{0}
+                      (Set.range.{0, 1} fun v =>
+                        (Poincare4D.ActualTubeParallelAmbientIsotopy.actualBandAmbientBeltDiffeomorph
+                            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                              (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                                (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                              hindex)
+                            hs B t ht a' 1)
+                          (Poincare4D.FramedSphereTransport.bandBeltSphere
+                            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                              (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                                (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                              hindex)
+                            hs B t ht v))
+                      (Set.range.{0, 1} (f j))) ∧
+                  (∀ (τ : ℝ) (x : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g t),
+                      Membership.mem.{0, 0}
+                          (Union.union.{0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)))
+                          ↑x →
+                        Eq.{1}
+                          ((Poincare4D.ActualTubeParallelAmbientIsotopy.actualBandAmbientBeltDiffeomorph
+                              (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                                (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                                  (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                                hindex)
+                              hs B t ht a' τ)
+                            x)
+                          x) ∧
+                    ContMDiff.{0, 0, 0, 0, 0, 0, 0}
+                      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4)
+                        (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                      (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun z =>
+                      (Poincare4D.ActualTubeParallelAmbientIsotopy.actualBandAmbientBeltDiffeomorph
+                          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                            (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                              (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p)
+                            hindex)
+                          hs B t ht a' z.2)
+                        z.1
+'Poincare4D.CurveAvoidingParallelBelt.exists_actual_joint_curve_avoiding_belt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

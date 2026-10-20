@@ -1,0 +1,9 @@
+# CX-CURVE-AVOIDING-PARALLEL-BELT
+
+Owner: Codex, exclusive new scope. Actual consumer: before transporting an original index2 belt S2 past a subsequent index2 critical point, first avoid the real attaching S1 in the SAME regular4D level. This task only proves the exact same-level geometric input, not transport across the critical level.
+
+Exact generic target: X charted on EH4/T2, old r>0/O/T:NormalSphereProduct r diffeo O; Y a compact real1D smooth manifold (model ℝ); finite j original smooth f_j:Y→X; ε>0. Internally produce ONE a:NormalBall r with norm a<ε and norm a<r/4, whose whole actual normalSlice sphere range is Disjoint from EVERY original f_j range. No curve normalFrame/rank/Sard-null/desired avoidance or desiredambient input. Source T2/second-countability, when present in applications, are harmless; the compact-core Sard proof does not actually require those extra source axioms, so the theorem will retain the minimal true inputs rather than an unused hypothesis.
+
+Construct actual open curve preimage and original normal reading, prove actual compact normal core from compactY and original compact tube product. Each true ℝ→E2 tangent derivative fails surjectivity by finrank1<2. Reuse actual already compiled manifold Sard and finite-null-union selection to obtain one common normal value; regularity then means no preimage, yielding genuine whole-range disjointness. Consume existing SAME-tube compact ambient family/whole-zero endpoint; do not redo ODE. Where the actual JointFamily/native-interior/band data match, retain both physical ends pointwise through the existing real end-protection theorem.
+
+No original common-level curve/family supplier, crossing-critical transport, framing extension, Whitney/DET/cancellation/product/Poincare conclusion. Actual official4.35 new-source compilation, all-owned std3+safety, exact source pins and proof/handoff required.
