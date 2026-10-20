@@ -1585616,6 +1585616,19 @@
       "task": "CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC",
       "candidate_sha": "f70d8fb2b1c5c3dee56e2c7bf22359be17c528e3",
       "record_sha256": "a909e2985f8f9f0239e33d9f49f65ea6f12530a6a5e2f52f89ac001b9a13b791"
+    },
+    {
+      "at": "2026-10-20T14:13:08.099231+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-3cb06598039b43e5813072608f6869d3",
+      "reason": "Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f"
+    },
+    {
+      "at": "2026-10-20T14:13:08.099236+00:00",
+      "kind": "author_compiled",
+      "task": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
+      "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+      "record_sha256": "9365c9c0f493ac7fc2469ca06f3d75ee4c9399266902809d6634c7ec7f2bcf6c"
     }
   ],
   "milestones": [
@@ -1586540,7 +1586553,7 @@
       "deepseek": 46
     }
   },
-  "updated_at": "2026-10-20T14:12:20.841698+00:00",
+  "updated_at": "2026-10-20T14:13:08.099275+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1610123,7 +1610136,7 @@
         "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE"
       ],
       "sources": [],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1610132,8 +1610145,8 @@
       "obligation_key": "same-original-top-physical-end-compensated-regular-foot",
       "theorem_statement": "with the ambient assumptions from ed9c178c5, `R : OriginalRealization U`, `n : Nat`, `p : U`, `hp : R.top_function p = R.inputs.level n`, prove `exists_original_top_regular_foot_halfcorner`. Internally construct chi : FootCoordinates U, positive delta, e : unitInterval with 0<e<1 and e<=delta, wide target box inclusion, and Psi : FootCornerBox (chi p).2 delta × unitInterval -> CappedCylinder U which is a CLOSED EMBEDDING, entirely in ORIGINAL R.data.top_neighborhood, with exact base chi.symm(a+eta-e*t/2,z).val, original nativeTime=1-e*t/2, original height g(Psi)=a+eta, top membership iff t=0, bottom avoidance, exact zero face=top(chi.symm(a+eta,z)), prescribed origin=top p. Chi itself must be produced from R.data.top_smooth and R.inputs.top_regular using existing genuine RegularLevel coordinates, not provided as input. A record with these exact fields is acceptable; no weakened terminal.",
       "consumer": "Actual opposite-end attaching-foot geometry for finite relative(5,4) handle exchanges.",
-      "next_step": "Development pull claim development-pull-3cb06598039b43e5813072608f6869d3",
-      "updated_at": "2026-10-20T14:05:25.502596+00:00",
+      "next_step": "Use the same top D with the actual open-corner compatibility and the opposite physical-end D to assemble the relative(5,4) index1 pair exchange at the second physical end; global exchange/DET remain separate.",
+      "updated_at": "2026-10-20T14:13:08.099234+00:00",
       "development_dependency_pins": [
         {
           "task_id": "CX-ACTUAL-REGULAR-FOOT-HALFCORNER",
@@ -1610150,11 +1610163,145 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-3cb06598039b43e5813072608f6869d3",
           "at": "2026-10-20T14:05:25.502598+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+          "at": "2026-10-20T14:13:08.099228+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T14:13:08.099235+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-126-ORIGINAL-TOP-REGULAR-FOOT": {
+          "0b34175fd7a0851bf58d58eca34f2aad98da1b6f": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
+            "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+            "base_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd",
+            "sources": {
+              "research/git_deepseek/DS-126-original-top-regular-foot/source/ActualTopRegularFootHalfcorner.lean": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+              "research/git_deepseek/DS-126-original-top-regular-foot/source/Audit.lean": "6298017c6e33af29d81932f4b8bf744616e4a935fa123a5312d5b58ade98f0b8",
+              "research/git_deepseek/DS-126-original-top-regular-foot/source/Probe.lean": "dc9bc7ae83b2bc7cfa513dee0449efb85db736c100a5acf0bb32a9f6e37aa1ce"
+            },
+            "build": {
+              "module": "ActualTopRegularFootHalfcorner",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/source/ActualTopRegularFootHalfcorner.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/objects/ActualTopRegularFootHalfcorner.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot",
+              "started_at": "2026-10-20T14:12:02.549637+00:00",
+              "finished_at": "2026-10-20T14:12:10.849011+00:00",
+              "exit_code": 0,
+              "source_sha256": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+              "source_sha256_after": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+              "source_stable": true,
+              "seconds": 8.298896417,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment/environment.json",
+              "environment_sha256": "f78462d5c87375cd1a99c2f1b59861ddae55fa2bb22d6160ee710cb4e9e1bbda",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/objects/ActualTopRegularFootHalfcorner.olean",
+              "olean_sha256": "5641d8de49a9976f3f41ce08c24dbbc61bb034422f44209323f4e50ce4f2b4cc"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-REGULAR-FOOT-HALFCORNER",
+                "candidate_sha": "ed9c178c58f59a34f70df3ae0dc42f9d520a8714"
+              },
+              {
+                "task_id": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE",
+                "candidate_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd"
+              }
+            ],
+            "record_sha256": "9365c9c0f493ac7fc2469ca06f3d75ee4c9399266902809d6634c7ec7f2bcf6c",
+            "recorded_at": "2026-10-20T14:13:08.099202+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-126-ORIGINAL-TOP-REGULAR-FOOT": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f"
+      },
+      "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+      "base_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd",
+      "host_commit": {
+        "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+        "base_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd",
+        "sources": {
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/ActualTopRegularFootHalfcorner.lean": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/Audit.lean": "6298017c6e33af29d81932f4b8bf744616e4a935fa123a5312d5b58ade98f0b8",
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/Probe.lean": "dc9bc7ae83b2bc7cfa513dee0449efb85db736c100a5acf0bb32a9f6e37aa1ce"
+        },
+        "build": {
+          "module": "ActualTopRegularFootHalfcorner",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/source/ActualTopRegularFootHalfcorner.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/objects/ActualTopRegularFootHalfcorner.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot",
+          "started_at": "2026-10-20T14:12:02.549637+00:00",
+          "finished_at": "2026-10-20T14:12:10.849011+00:00",
+          "exit_code": 0,
+          "source_sha256": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+          "source_sha256_after": "c39c1eeeb537ba18e586b567a307186fb7061ff983c1e9328c875a127085e354",
+          "source_stable": true,
+          "seconds": 8.298896417,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-004.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment/environment.json",
+          "environment_sha256": "f78462d5c87375cd1a99c2f1b59861ddae55fa2bb22d6160ee710cb4e9e1bbda",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-126-original-top-regular-foot/objects/ActualTopRegularFootHalfcorner.olean",
+          "olean_sha256": "5641d8de49a9976f3f41ce08c24dbbc61bb034422f44209323f4e50ce4f2b4cc"
+        },
+        "next_step": "Use the same top D with the actual open-corner compatibility and the opposite physical-end D to assemble the relative(5,4) index1 pair exchange at the second physical end; global exchange/DET remain separate.",
+        "manifest_sha256": "be205e3f94c0982142870ddeaa55bfcaa16af8484ba716c7e473d4ad947b7fc4",
+        "committed_files": [
+          "research/git_deepseek/DS-126-original-top-regular-foot/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/REPORT.md",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-001.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-001.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-002.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-002.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-003.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-003.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-004.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/ActualTopRegularFootHalfcorner-004.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-001.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-001.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-002.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-002.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-003.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Audit-003.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-001.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-001.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-002.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-002.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-003.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-003.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-004.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/build/Probe-004.log",
+          "research/git_deepseek/DS-126-original-top-regular-foot/environment/build.py",
+          "research/git_deepseek/DS-126-original-top-regular-foot/environment/environment.json",
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/ActualTopRegularFootHalfcorner.lean",
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/Audit.lean",
+          "research/git_deepseek/DS-126-original-top-regular-foot/source/Probe.lean"
+        ]
+      }
     },
     "development-pull-3cb06598039b43e5813072608f6869d3": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-126-ORIGINAL-TOP-REGULAR-FOOT"
@@ -1610179,7 +1610326,8 @@
         }
       ],
       "claimed_at": "2026-10-20T14:05:25.502565+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+      "released_at": "2026-10-20T14:13:08.099222+00:00"
     }
   },
   "recovery": {
@@ -1610854,6 +1611002,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "a909e2985f8f9f0239e33d9f49f65ea6f12530a6a5e2f52f89ac001b9a13b791",
       "updated_at": "2026-10-20T14:12:20.841655+00:00"
+    },
+    "same-original-top-physical-end-compensated-regular-foot": {
+      "task_id": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
+      "candidate_sha": "0b34175fd7a0851bf58d58eca34f2aad98da1b6f",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "9365c9c0f493ac7fc2469ca06f3d75ee4c9399266902809d6634c7ec7f2bcf6c",
+      "updated_at": "2026-10-20T14:13:08.099217+00:00"
     }
   },
   "dispatch_context_policy": {
