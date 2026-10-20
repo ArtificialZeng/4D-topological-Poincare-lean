@@ -1588831,6 +1588831,19 @@
       "task": "DS-159-ACTUAL-FINITE-OPPOSITE-COLLAR-COVER",
       "state": "BLOCKED_UNTIL_REAL_PRODUCER",
       "previous": "37fe72be98cd40166f1d7b5ac13d12215e740aab"
+    },
+    {
+      "at": "2026-10-20T23:59:14.287619+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-OPPOSITE-CLOSED-COLLAR-DATA",
+      "candidate_sha": "e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+      "record_sha256": "d4a06dbedf1ba1390d1dc644bd722a723b4588d65d4f136687f9acb980c610b2"
+    },
+    {
+      "at": "2026-10-20T23:59:14.288907+00:00",
+      "kind": "actual_opposite_pointwise_compiled_unblocks_ds159",
+      "producer": "e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+      "task": "DS-159-ACTUAL-FINITE-OPPOSITE-COLLAR-COVER"
     }
   ],
   "milestones": [
@@ -1589755,7 +1589768,7 @@
       "deepseek": 88
     }
   },
-  "updated_at": "2026-10-20T23:57:10.389051+00:00",
+  "updated_at": "2026-10-20T23:59:14.288912+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1624940,11 +1624953,69 @@
       ],
       "dependencies": [],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_POINTWISE_PRODUCER_AUTHOR_ACTIVE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "spec_approved": true,
       "proof_accepted": false,
-      "next_step": "Actual generic marked closedpatch applied to already compiled same-F opposite pair atlas; no desired collar premise."
+      "next_step": "Actual same-F opposite marked pointpatch first officialcompile/Audit passed; candidate immediately usable",
+      "development_candidates": {
+        "CX-ACTUAL-OPPOSITE-CLOSED-COLLAR-DATA": {
+          "e01a9d8c444193ff75de489b43da6e4cf94f7bb8": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-OPPOSITE-CLOSED-COLLAR-DATA",
+            "candidate_sha": "e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+            "base_sha": "be8526eb4cfcf6e7b163dad562530419a6c54d9d",
+            "sources": {
+              "research/git_codex/actual_opposite_closed_collar_data/source/Audit.lean": "a581895d968c42324ebe0c87316559fb12bab7bdccf6c0338b170560384b9b40",
+              "research/git_codex/actual_opposite_closed_collar_data/source/ActualOppositeClosedCollarData.lean": "a4a4547cb3ea8b19284e206a38ed81c1ab0f9cd324b45a52f9c4465602dbbec7"
+            },
+            "build": {
+              "module": "ActualOppositeClosedCollarData",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/source/ActualOppositeClosedCollarData.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/objects/ActualOppositeClosedCollarData.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data",
+              "started_at": "2026-10-20T23:56:25.648769+00:00",
+              "finished_at": "2026-10-20T23:56:40.238228+00:00",
+              "exit_code": 0,
+              "source_sha256": "a4a4547cb3ea8b19284e206a38ed81c1ab0f9cd324b45a52f9c4465602dbbec7",
+              "source_sha256_after": "a4a4547cb3ea8b19284e206a38ed81c1ab0f9cd324b45a52f9c4465602dbbec7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/build/ActualOppositeClosedCollarData-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/objects/ActualOppositeClosedCollarData.olean",
+              "olean_sha256": "0c03a95b8a0152421041cecb1da51c79388b60001a0a756b36cb87c6e3d3ede2",
+              "inherited_commits": [
+                "14bac81d5518cf2e422963953462e3430fe56a81",
+                "37fe72be98cd40166f1d7b5ac13d12215e740aab",
+                "c10d3399ee2c74fee53f5be4688e983d1b65ee6a"
+              ]
+            },
+            "dependency_pins": [],
+            "record_sha256": "d4a06dbedf1ba1390d1dc644bd722a723b4588d65d4f136687f9acb980c610b2",
+            "recorded_at": "2026-10-20T23:59:14.287304+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-OPPOSITE-CLOSED-COLLAR-DATA": "e01a9d8c444193ff75de489b43da6e4cf94f7bb8"
+      },
+      "candidate_sha": "e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+      "updated_at": "2026-10-20T23:59:14.287698+00:00",
+      "history": [
+        {
+          "from": "IN_PROGRESS",
+          "to": "SUBMITTED",
+          "reason": "Actual same-F opposite marked pointpatch first officialcompile/Audit passed; candidate immediately usable",
+          "at": "2026-10-20T23:59:14.287706+00:00"
+        }
+      ]
     },
     "DS-159-ACTUAL-FINITE-OPPOSITE-COLLAR-COVER": {
       "id": "DS-159-ACTUAL-FINITE-OPPOSITE-COLLAR-COVER",
@@ -1624960,16 +1625031,24 @@
         "DS-158-ACTUAL-OPPOSITE-PHYSICAL-FRONTIER"
       ],
       "sources": [],
-      "state": "BLOCKED",
-      "status": "WAITING_ACTUAL_POINTWISE_OUTSIDE_COLLAR_COMPILE",
+      "state": "READY",
+      "status": "PREDECESSOR_AUTHOR_COMPILED_EXACT_OUTSIDE_FINITE_COVER_READY",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "same-opposite-C-actual-finite-two-marked-collar-cover-and-same-index-peaked-cutoffs",
       "theorem_statement": "# DS-159-ACTUAL-FINITE-OPPOSITE-COLLAR-COVER\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-159-actual-finite-opposite-collar-cover/. Same branch agent/deepseek-4; no overlap. DS158 real math is submitted37fe72be98cd40166f1d7b5ac13d12215e740aab, main003/std3 finalAudit002; no math redo. Root accepted actual INSIDE globalcollar in integrationb7f65f24f. Goal is genuine OUTSIDE finite inputs to the SAME original protected ambient bicollar, not a repeat of DS157 inside.\n\nNEW Codex supplied pointwise outside closedcollar: module ActualOppositeClosedCollarData in /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_opposite_closed_collar_data/source/, namespace Poincare4D.ActualOppositeClosedCollarData, theorem exists_actual_closed_opposite_physical_collar_patch F n x. Root waits for actual author compiled candidate BEFORE making this task READY. Its only inputs original F,n and x:frontier C where C:=ActualOppositePhysicalFrontier.oppositePhysicalTail F n. It actually supplies d:ClosedCollarPatch C (oppositePhysicalTail_isClosed F n)(actualBand F n)x with time0 actualfrontier, WHOLEcompact patch controlled in SAME original band, and BOTHambient literalend laws on SAME d. Read that SINGLE source for exact namespace/type; no chart geometry/atlas reconstructions. This pointwise producer already proves original allfrontier charts, negative normal sign flip, arbitrary marked closedpatch, same physicalclock. Do not read or duplicate those dependencies.\n\nSame existing P/U/R/F/n context as DS158, including local capped charted/manifold instances. Read own DS157 source CP2/CP3 as already-proved compact-choice TEMPLATE, then adapt only the ACTUAL outside base C. Namespace Poincare4D.ActualFiniteOppositePhysicalCollarCover, module ActualFiniteOppositePhysicalCollarCover.\n\nPrecise new terminal exists_actual_finite_opposite_physical_collar_cover F n:\nlet C:=oppositePhysicalTail F n;\nexists m:Nat,centers:Fin m -> frontier C,d:forall i,ClosedCollarPatch C(oppositePhysicalTail_isClosed F n)(actualBand F n)(centers i),\n (forall b:frontier C,exists i,b in(d i).inner) and\n (forall i z,(d i).collar z in range(frontierInA(oppositePhysicalTail_isClosed F n)) iff(z.2:R)=0) and\n (forall i z,((d i).collar z:W) in range(bottom(U:SetP)) iff(z.1:W) in range(bottom(U:SetP))) and\n (forall i z,((d i).collar z:W) in range(top(U:SetP)) iff(z.1:W) in range(top(U:SetP))) and\n exists l:Fin m -> C(frontier C,R), (forall i,tsupport(l i) subset(d i).inner) and(forall i b,l i b in Icc0 1) and(forall b,exists i,l i b=1).\n\nONLY real work is compact finite subcover and SAME-index peaked cutoffs, reusing exact DS157 CP2/CP3 logic. Compact frontier is internally supplied: oppositePhysicalTail_frontier F n rewrites to original physicalFrontier_isCompact F(n+1), OR closedfrontier subset C and C compact from DS158. letI CompactSpace(frontier C) from actual compactness. Every point's one d comes from the NEW real pointwise supplier, choose ONCE, restrict SAME family to Fin m by Fintype.equivFin. Empty frontier allowed (m0), no new nonempty premise. Then import ConnellyPeakedCutoffs and call existing exists_peaked_cutoffs_of_compact_finite_cover on SAME d_i.inner. Do not produce a global G or outside collar, do not open Connelly assembly. Root parent owns actualoutsideG/terminal ambient gluing. No new F/Q/exhaustion/desired collar/cover/CompactSpace hypotheses.\n\nStart own REAL source immediately; supplied objects are ready by dispatch. No /tmp preflight, no --version or broad ls/env surveys, no independent hash census. Build python3 environment/build.py ActualFiniteOppositePhysicalCollarCover from own scope. 1math+1Audit; prioritize final exacttheorem over helper proliferation. Begin REPORT/READY by step20. ONE FINAL allowned/std3/safety Audit and key#print AFTER final math source compile, NOT before last source modification (DS158 required a necessary audit binding repair). Actualmain successful receipt/log and finalAuditreceipt/log bound; only listed Lean sources incl Audit in source_files; failed scratch snapshots TEXT .lean.txt, no unlisted Lean probes. Exactfiles incl env/helper/source/REPORT/READY, noobjects/caches. Root hostGit. No Git/Engine/UI/other source writes, no deps rebuild, no model/account/API/security/budget changes, no sorry/admit/axiom/unsafe/partial/implementedBy. Standard3 only. Mathematical authorDeepSeek, real geometricpoint supplierCodex. Original Poincare remains incomplete; actual outside collar/ambientbicollar still separate consumers.\n",
       "consumer": "Actual outside globalConnelly collar and actual ambientbicollar on same original F/n",
       "prompt_path": "coord/dispatch/deepseek-actual-finite-opposite-collar-cover/PROMPT.txt",
-      "next_step": "Only actual pointwiseproducer authorcompile unblocks precise finitecover task; no duplicate inside DS157 or genericConnelly",
-      "updated_at": "2026-10-20T23:57:08.716956+00:00"
+      "next_step": "Actual pointwise producer compiled and frozen e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+      "updated_at": "2026-10-20T23:59:14.287717+00:00",
+      "history": [
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Actual pointwise producer compiled and frozen e01a9d8c444193ff75de489b43da6e4cf94f7bb8",
+          "at": "2026-10-20T23:59:14.287719+00:00"
+        }
+      ]
     }
   },
   "recovery": {
