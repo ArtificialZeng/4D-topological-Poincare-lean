@@ -1586317,6 +1586317,29 @@
       "at": "2026-10-20T16:10:20.795019+00:00",
       "kind": "root_endpoint_splice_started",
       "task_id": "CX-SAME-TUBE-ENDPOINT-SPLICE"
+    },
+    {
+      "at": "2026-10-20T16:16:16.923445+00:00",
+      "kind": "author_compiled",
+      "task": "CX-SAME-TUBE-FIBER-MONOTONICITY",
+      "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+      "record_sha256": "4961888ff1d718ea05c9ce6d3d54c568c00412f5289182e0e6bd2b112c3f6a86"
+    },
+    {
+      "at": "2026-10-20T16:16:17.046492+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-RETAINED-TUBE-PIECES",
+      "candidate_sha": "5b7c76766cc4422a7ac49d070b44575d740d8b89",
+      "record_sha256": "939ee997352bf68ea326fcc3b258214584b5b533385871f1014e90d8d122c7ea"
+    },
+    {
+      "at": "2026-10-20T16:16:17.047971+00:00",
+      "kind": "same_original_neat_successors_registered",
+      "task_id": "CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL",
+      "actual_parent_candidates": [
+        "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+        "5b7c76766cc4422a7ac49d070b44575d740d8b89"
+      ]
     }
   ],
   "milestones": [
@@ -1587241,7 +1587264,7 @@
       "deepseek": 55
     }
   },
-  "updated_at": "2026-10-20T16:10:20.795032+00:00",
+  "updated_at": "2026-10-20T16:16:17.047976+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1613062,14 +1613085,14 @@
         "DS-131-EXCURSION-FEET-INJECTIVE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_ASSIGNED",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-retained-tube-pieces",
       "theorem_statement": "# CX-ACTUAL-RETAINED-TUBE-PIECES\n\nProve the ACTUAL full-retained-complement analogue of exists_original_negative_level_tube_pieces, rather than redoing its raw negative-level conclusion. Source consumer Freedman1982 printed441, physical end arcs for relative index1 pairs. Use same ONE original R,j/k,both ends and SAME pushed parent tubes from96b9db0645f64fa6e710f9509df70fa8dd51a653. Inputs original finite p/q feet with total injectivity, deep retained anchoring/same deep CC, and distinct middle PHYSICAL retained components. Output internally finite POSITIVE ordered full outside-retained intervals per parent, actual same-radius/same-normal deterministic affine subtubes with parent/pairwise-disjoint whole images, exact full retained-complement coverage, feet literally in SAME original middle retained set and f=original level, original scalar deriv signs, and all normalized core points in open(0,1) outside retained. DS130 derive normalized end derivative signs. If inexpensive consume DS131 for all new feet global injectivity, but do not duplicate its scalar proof.\n\nMinimal reads: codex actual_original_outside_tube_pieces/{NegativeTubePieces,ActualOriginalOutsideTubePieces}.lean (1c31061... raw-only baseline, NOT actual complement); actual_retained_complement_intervals/source/{ActualRetainedComplementIntervals,RetainedSignScalar}.lean frozen3f3f0afac5affb0d5a7beaf6c76a1213296a3d21; regular_arc_subtube, ActualForcedTailExcursion, actual_original_transverse_end_tubes; DS130/131 from deepseek-4. You authored full complement; use it directly to derive interval data, not smooth-mask recreation. Generic helper structures may take exact interval data, final original-R theorem must internally derive it. Center-outside statement is not WHOLE tube outside: explicitly preserve this boundary. No chart/radius reselection. No global neat tube/foot disks claim. Author-compile frozen candidate +READY promptly.\n",
       "consumer": "Original same-W physical retained-tail relative index1 tracing",
-      "updated_at": "2026-10-20T16:06:29.657077+00:00",
+      "updated_at": "2026-10-20T16:16:17.046536+00:00",
       "development_dependency_pins": [
         {
           "task_id": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
@@ -1613095,7 +1613118,79 @@
           "task_id": "DS-131-EXCURSION-FEET-INJECTIVE",
           "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36"
         }
-      ]
+      ],
+      "development_candidates": {
+        "CX-ACTUAL-RETAINED-TUBE-PIECES": {
+          "5b7c76766cc4422a7ac49d070b44575d740d8b89": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-RETAINED-TUBE-PIECES",
+            "candidate_sha": "5b7c76766cc4422a7ac49d070b44575d740d8b89",
+            "base_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+            "sources": {
+              "research/git_codex/actual_retained_tube_pieces/source/ActualRetainedTubePieces.lean": "4c9e18c735a18cac320319e125735b2f1bc1d7a71a17e6a1539a24bb21e9a03e",
+              "research/git_codex/actual_retained_tube_pieces/source/Audit.lean": "ac721546c6436f75dd2c4607d886d485b4061ab508545265ca8dc2fa8bdd4d05",
+              "research/git_codex/actual_retained_tube_pieces/source/RetainedTubePieces.lean": "4a15e95e43e1a9ba388c90dccde70a73fe9463437e243879bd708deadea9cbf0"
+            },
+            "build": {
+              "module": "ActualRetainedTubePieces",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/source/ActualRetainedTubePieces.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/objects/ActualRetainedTubePieces.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces",
+              "started_at": "2026-10-20T16:11:53.315441+00:00",
+              "finished_at": "2026-10-20T16:12:04.600730+00:00",
+              "exit_code": 0,
+              "source_sha256": "4c9e18c735a18cac320319e125735b2f1bc1d7a71a17e6a1539a24bb21e9a03e",
+              "source_sha256_after": "4c9e18c735a18cac320319e125735b2f1bc1d7a71a17e6a1539a24bb21e9a03e",
+              "source_stable": true,
+              "seconds": 11.285402542,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/build/ActualRetainedTubePieces-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/environment/environment.json",
+              "environment_sha256": "a63f8f01f0c1c1b209f24637adff8979f5543b3e3ff1349788e54fc08111af82",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_retained_tube_pieces/objects/ActualRetainedTubePieces.olean",
+              "olean_sha256": "e5faf82547d2c181b2e48d7d8f2c67adff94c2befec3b05453f4afba2d4df4db"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES",
+                "candidate_sha": "96b9db0645f64fa6e710f9509df70fa8dd51a653"
+              },
+              {
+                "task_id": "CX-REGULAR-ARC-SUBTUBE",
+                "candidate_sha": "346829ef8a84b9d2cc4d26fbcabdb54bcbb4d171"
+              },
+              {
+                "task_id": "CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS",
+                "candidate_sha": "3f3f0afac5affb0d5a7beaf6c76a1213296a3d21"
+              },
+              {
+                "task_id": "CX-ACTUAL-FORCED-TAIL-EXCURSION",
+                "candidate_sha": "cb5e705c38e30cd5ff5ca21988eba6a833dde9dd"
+              },
+              {
+                "task_id": "DS-130-AFFINE-EXCURSION-CLOCK",
+                "candidate_sha": "a8893bcb7222f607748adf2374595e4eda0d4582"
+              },
+              {
+                "task_id": "DS-131-EXCURSION-FEET-INJECTIVE",
+                "candidate_sha": "3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36"
+              }
+            ],
+            "record_sha256": "939ee997352bf68ea326fcc3b258214584b5b533385871f1014e90d8d122c7ea",
+            "recorded_at": "2026-10-20T16:16:17.046466+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-RETAINED-TUBE-PIECES": "5b7c76766cc4422a7ac49d070b44575d740d8b89"
+      },
+      "candidate_sha": "5b7c76766cc4422a7ac49d070b44575d740d8b89",
+      "base_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2"
     },
     "CX-SAME-TUBE-FIBER-MONOTONICITY": {
       "id": "CX-SAME-TUBE-FIBER-MONOTONICITY",
@@ -1613107,15 +1613202,61 @@
       ],
       "dependencies": [],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_CODEX_ASSIGNED",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SAFETY_PENDING_ASSEMBLED_REVIEW",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-same-tube-fiber-monotonicity",
       "theorem_statement": "# CX-SAME-TUBE-FIBER-MONOTONICITY\n\nA genuine coordinate lemma for endpoint-correction splicing, not a new normal-tube constructor. Let E=Fin3->R with its existing sup norm; O open in R x E containing EVERY(t,0),t in Icc01; s:R x E->R is C-infinity ON O; for EVERY t with(t,0)inO, s(t,0)=t. PROVE internally there exists positive r such that Icc01 x closedBall0r subset O, partial time derivative fderiv R s(t,v)(1,0)>0 on that whole closed cylinder, and for each v in closedBall0r the map t->s(t,v) is StrictMonoOn Icc01. Deduce actual IsClosedEmbedding of the map from Icc01 x closedBall0r given (t,v)->(s(t,v),v). No derivative-positivity/uniform tube radius/injectivity certificate input. Do not strengthen global smoothness or global-axis assumptions: intended map is obtained by splicing two LOCAL same-normal calibrations with identity in middle. Openness and actual axis germ supply derivative=1 at all axis points; continuous derivative and compactness supply uniform positivity/r; real mean-value supplies strict monotonicity; compactness supplies closed embedding. Same chartedSpaceSelf product pitfalls avoided since this lemma is normed calculus only.\n\nConsumer: actual whole closed tube with two calibrated level feet, no arbitrary desired partial-diffeomorphism premise. If proving this with s merely C1 easier, use ContDiffOn R1 (true weaker hypothesis, desired conclusion unchanged). Existing import Mathlib real mean value/compactness, no reference port/rebuild. Write one concise math module+Audit.\n",
       "consumer": "Original same-W physical retained-tail relative index1 tracing",
-      "updated_at": "2026-10-20T16:06:29.669310+00:00",
-      "development_dependency_pins": []
+      "updated_at": "2026-10-20T16:16:16.923478+00:00",
+      "development_dependency_pins": [],
+      "development_candidates": {
+        "CX-SAME-TUBE-FIBER-MONOTONICITY": {
+          "80cbac43acbfd03665f9c991fe23a486b918c9e2": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-SAME-TUBE-FIBER-MONOTONICITY",
+            "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+            "base_sha": "632b3b49de70051daaa97cde80f5e59f23026ea9",
+            "sources": {
+              "research/git_codex/same_tube_fiber_monotonicity/Audit.lean": "4ac6a0cb6bfd5c0aa6fff89956045be29e08b077fffaecb1d00036317af6402c",
+              "research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean": "35df8bad08781db39e87c9957316ac99fe38692480ca6907b8da4abb1dd78484"
+            },
+            "build": {
+              "module": "SameTubeFiberMonotonicity",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/objects/SameTubeFiberMonotonicity.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity",
+              "exit_code": 0,
+              "started_at": "2026-10-20T16:11:17.286382+00:00",
+              "finished_at": "2026-10-20T16:11:22.753927+00:00",
+              "seconds": 5.467313542,
+              "source_sha256": "35df8bad08781db39e87c9957316ac99fe38692480ca6907b8da4abb1dd78484",
+              "source_sha256_after": "35df8bad08781db39e87c9957316ac99fe38692480ca6907b8da4abb1dd78484",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/build/SameTubeFiberMonotonicity-005.log",
+              "log_sha256": "4a05338a8919d38e4d7a8f4b8611a70f8b8d89e08bfceba162c55550af0d3fef",
+              "environment": "environment.json",
+              "environment_sha256": "176d347a6ed804122b6a527ae944a79b504fc19132f9422102f0c98b66a4daba",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/objects/SameTubeFiberMonotonicity.olean",
+              "olean_sha256": "ed172307d63e30913fe607087fff9e30700d3f0ebe7ffe41132b26b68fceabce"
+            },
+            "dependency_pins": [],
+            "record_sha256": "4961888ff1d718ea05c9ce6d3d54c568c00412f5289182e0e6bd2b112c3f6a86",
+            "recorded_at": "2026-10-20T16:16:16.923182+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-SAME-TUBE-FIBER-MONOTONICITY": "80cbac43acbfd03665f9c991fe23a486b918c9e2"
+      },
+      "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+      "base_sha": "632b3b49de70051daaa97cde80f5e59f23026ea9"
     },
     "DS-132-FINITE-RETAINED-FOOT-DISKS": {
       "id": "DS-132-FINITE-RETAINED-FOOT-DISKS",
@@ -1613211,6 +1613352,33 @@
         {
           "task_id": "CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION",
           "candidate_sha": "2b9d41bbef53f5ebb8c9dab7568680384abd4272"
+        }
+      ]
+    },
+    "CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL": {
+      "id": "CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/whole_neat_tube_compact_control/"
+      ],
+      "dependencies": [
+        "CX-SAME-TUBE-FIBER-MONOTONICITY"
+      ],
+      "sources": [],
+      "state": "IN_PROGRESS",
+      "status": "INTERNAL_CODEX_EXACT_WHOLE_NORMAL_BOX_CONSUMER",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-whole-neat-tube-compact-control",
+      "theorem_statement": "# CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL\n\nCodex sole writer codex/research/git_codex/whole_neat_tube_compact_control/. Root handles Git/index/Engine. Actual consumer of same_normal_closed_embedding80cbac43acbfd03665f9c991fe23a486b918c9e2. Root separately constructs true endpoint splice from actual T/f, do not duplicate it.\n\nPROVE real uniform whole-normal-box control, not only core-outside. Given same actual RegularArcTube T:D,p,q on boundaryless original4model M; D is OPEN. Closed S:SetM, smooth f:M->R, a:R; S subset{x|a<=f x}. Axis gamma=T.center, gamma(t)notinS for everyt inIoo01; originalf gamma0=originalf gamma1=a; actual scalar derivative at0negative/at1positive. Given actual globallysmooth G:ArcParameters->ArcParameters with SAME normal labels and G(t,0)=(t,0), plus genuinely local endpoint height readout: some eta>0, ∀t,v, normv<=eta, near0or1 withineta implies G(t,v)inT.chart.source AND f(T.chart(G(t,v)))=f(T.center t). This G/readout is an EXPLICIT INTERMEDIATE helper parameter, produced internally by root endpoint-splice theorem in its final actual-R consumer; do not relabel helper as unconditional final original theorem.\n\nOutput internally r>0 and literal H_r:ClosedArcTubeDomain r->M:=T.chart(G(t,v)), such that ALLclosedparameters Gz in SAME oldchart.source and H_r z in D; genuine IsClosedEmbedding H_r from proved sameNormalGraph strictmonotonicity+oldchartinjection+compactness; for EVERY 0<t<1 and EVERY closednormalv, H_r(t,v)notinS; and EVERY footnormalv actual f(H_r(0,v))=f(H_r(1,v))=a. Keep exact G/map/normal labels/axis; r<=T.radius if useful. No desired radius/wholeimageoutside/embedding/positive derivative cert as premises.\n\nProof route: derivative signs and endpointlevel genuinely yield f gamma(t)<a on small one-sided intervals; use true local heightreadout there, S subsetraw then outside. For compact middle originalaxis subset open S-complement, and wholeaxis maps underG to oldsource/D. Construct ONE open O in ArcParameters containing wholeIcc axis, requiring Gz oldsource, HzinD and (time nearends OR Hz outsideS). ContinuousOn H on oldsource-preimage gives actual openconditions (isOpen_inter_preimage). Apply your same_normal_closed_embedding to scalar s=fst o G ON O (globalC∞ restrictC1); its uniform radius supplies full cylinder source+G injective. A separate direct compact-axis cthickening radius can also be consumed but do not reprove your existing uniform lemma. Middle-condition can use O00 intersect(((time<eta or1-eta<time) x normalUniv) union H^-1(Scompl)), which is open relativeO00; do not require global continuity of total partialchart away its source. Normal ball supnorm, not falselyroundEuclidean.\n\nMinimum context your monotonicitysource, root endpoint-splice output in same_tube_endpoint_splice/EndpointCalibrationSplice.lean (source underactive rootwriter READ ONLY), actual T from regular_embedded_arc_tube/ActualRegularArcTube.lean; Mathlib calculus endpoint derivative/compactness. Do not edit rootsource or repeat localcalibration. Official435 primary+ALLownedstd3/safety, conciseREADY afteractualpass. No product/relativehandle/Whitney/DET claim.\n",
+      "consumer": "Original retained same-R neat whole tube and physical relative index1 tracing",
+      "updated_at": "2026-10-20T16:16:17.047540+00:00",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-SAME-TUBE-FIBER-MONOTONICITY",
+          "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2"
         }
       ]
     }
@@ -1614034,6 +1614202,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "ac389cb15033c09209544c8d6187259b127ea8ca2507655b7aea65a431e79d67",
       "updated_at": "2026-10-20T16:01:48.319402+00:00"
+    },
+    "cx-same-tube-fiber-monotonicity": {
+      "task_id": "CX-SAME-TUBE-FIBER-MONOTONICITY",
+      "candidate_sha": "80cbac43acbfd03665f9c991fe23a486b918c9e2",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "4961888ff1d718ea05c9ce6d3d54c568c00412f5289182e0e6bd2b112c3f6a86",
+      "updated_at": "2026-10-20T16:16:16.923435+00:00"
+    },
+    "cx-actual-retained-tube-pieces": {
+      "task_id": "CX-ACTUAL-RETAINED-TUBE-PIECES",
+      "candidate_sha": "5b7c76766cc4422a7ac49d070b44575d740d8b89",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "939ee997352bf68ea326fcc3b258214584b5b533385871f1014e90d8d122c7ea",
+      "updated_at": "2026-10-20T16:16:17.046486+00:00"
     }
   },
   "dispatch_context_policy": {
