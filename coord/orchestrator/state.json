@@ -1582995,6 +1582995,26 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-093-WHITNEY-BOUNDARY-ARCS",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T04:34:42.064574+00:00",
+      "kind": "author_compiled",
+      "task": "CX-WHITNEY-ARC-API-HINTS",
+      "candidate_sha": "f3659bb4af398413e2f8069a374fea04ccf7b2a2",
+      "record_sha256": "0566218bf6b5b89d5cef1d7dd8c6195066e7a0455b330e732283a0242621be68"
+    },
+    {
+      "at": "2026-10-20T04:34:42.064617+00:00",
+      "kind": "root_guided_changed_route",
+      "task": "DS-093-WHITNEY-BOUNDARY-ARCS",
+      "helper_commit": "f3659bb4af398413e2f8069a374fea04ccf7b2a2",
+      "guidance_commit": "c5b2646c7",
+      "provider_fault": false
+    },
+    {
+      "at": "2026-10-20T04:34:42.064622+00:00",
+      "kind": "root_started_actual_band_extension",
+      "task": "CX-ACTUAL-BAND-AMBIENT-EXTENSION"
     }
   ],
   "milestones": [
@@ -1583919,7 +1583939,7 @@
       "deepseek": 5
     }
   },
-  "updated_at": "2026-10-20T04:23:10.043127+00:00",
+  "updated_at": "2026-10-20T04:34:42.064624+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1592365,7 +1592385,7 @@
         "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER"
       ],
       "completion_condition": "Continue precise child modules toward the full topological theorem. A local theorem, review queue or child completion does not end this engineering goal. Final theorem closure or explicit root/human formal handoff is required. If all child contracts are exhausted, request a new precise consumer from root internally, do not claim theorem completion or make empty model calls.",
-      "next_step": "DS-093 embedded source arc is READY; DS-094 actual same-original Whitney-boundary consumer is pre-registered and dependency-blocked until DS-093 author compilation. No live DeepSeek writer existed at registration.",
+      "next_step": "DS093 guided001 READY with actual compiled helper f3659bb4a; launch once in deepseek-4, then registered DS094 after host handoff. No original theorem completion.",
       "updated_at": "2026-10-20T04:16:23.132316+00:00",
       "packet": "coord/dispatch/deepseek-original-boundary-adjunction/BRIEF.md",
       "supervisor_runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
@@ -1596666,34 +1596686,55 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'",
           "at": "2026-10-20T04:23:10.043115+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Guided continuation001: actual compiled finite-complex arc and sphere infinitude f3659bb4a replace failed polygonal/API searches; exact target unchanged.",
+          "at": "2026-10-20T04:34:42.064611+00:00"
         }
       ],
       "development_candidates": {},
       "development_heads": {},
-      "updated_at": "2026-10-20T04:23:10.043110+00:00",
+      "updated_at": "2026-10-20T04:34:42.064609+00:00",
       "id": "DS-093-WHITNEY-BOUNDARY-ARCS",
-      "state": "BLOCKED",
+      "state": "READY",
       "status": "READY",
       "allowed_paths": [
         "research/git_deepseek/DS-093-whitney-boundary-arcs/"
       ],
       "dependencies": [
-        "DS-092-FINITE-PARALLEL-TRANSVERSALITY"
+        "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+        "CX-WHITNEY-ARC-API-HINTS"
       ],
-      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-093-PROMPT.txt",
+      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-093-REPAIR001-PROMPT.txt",
       "packet": "coord/dispatch/deepseek-whitney-boundary-arcs/BRIEF.md",
       "obligation_key": "DS093-embedded-arc-avoiding-finite-set-on-actual-sphere",
       "theorem_statement": "Poincare4D.WhitneyBoundaryArcs.exists_injective_path_avoiding_finset : for F : Finset (CellBoundary 3), distinct x y outside F, there exists an injective Path x y whose entire image avoids F.",
       "mathematical_source": "Elementary topology of S^2: the complement of a finite set admits an embedded arc between any two remaining points; this is the source-arc step in constructing Whitney-circle boundaries from finite transverse intersections.",
       "consumer": "DS-094 uses this exact source arc on each of the actual original S2 maps to turn DS-092 finite transverse intersection pairs into embedded two-arc Whitney boundaries.",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'",
+      "next_step": "Guided continuation001: actual compiled finite-complex arc and sphere infinitude f3659bb4a replace failed polygonal/API searches; exact target unchanged.",
       "development_dependency_pins": [
         {
           "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
           "candidate_sha": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": true,
+      "guidance_path": "coord/dispatch/deepseek-whitney-boundary-arcs/GUIDANCE-001.md",
+      "bounded_attempts": [
+        {
+          "runtime": "DS-093-WHITNEY-BOUNDARY-ARCS-96232f4c55ea4000b1b9e698f81591ee",
+          "outcome": "STEP_LIMIT",
+          "steps": 41,
+          "seconds": 277.7,
+          "mathematical_lean_source_written": false,
+          "provider_auth_quota_error": false,
+          "unchanged_retry": false,
+          "next_change": "Compiled complete planar finite-avoidance and sphere-infinitude helper f3659bb4a; stereographic transport only."
+        }
+      ],
+      "guided_attempts": 1
     },
     "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER": {
       "owner": "deepseek",
@@ -1596750,6 +1596791,86 @@
       "claimed_at": "2026-10-20T04:18:28.971267+00:00",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'",
       "released_at": "2026-10-20T04:23:10.043093+00:00"
+    },
+    "CX-WHITNEY-ARC-API-HINTS": {
+      "id": "CX-WHITNEY-ARC-API-HINTS",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
+      "spec_approved": true,
+      "dependencies": [],
+      "allowed_paths": [
+        "research/git_codex/whitney_arc_api_hints/"
+      ],
+      "sources": [],
+      "obligation_key": "finite-complex-parabolic-arc-and-sphere-infinitude-api",
+      "theorem_statement": "WhitneyArcHints.exists_injective_path_avoiding_finite and infinite_unitSphere3; minimal reuse of original FiniteObstacleExitArc, with exact projected finite-set consumer DS093.",
+      "consumer": "DS-093-WHITNEY-BOUNDARY-ARCS",
+      "proof_accepted": false,
+      "history": [],
+      "development_candidates": {
+        "CX-WHITNEY-ARC-API-HINTS": {
+          "f3659bb4af398413e2f8069a374fea04ccf7b2a2": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-WHITNEY-ARC-API-HINTS",
+            "candidate_sha": "f3659bb4af398413e2f8069a374fea04ccf7b2a2",
+            "base_sha": "04fd0d0fb6ee3c6bcc3dac06d41f0015d8d7d503",
+            "sources": {
+              "research/git_codex/whitney_arc_api_hints/ComplexFiniteArc.lean": "499989a11c46fcd9470ef2333e941775e6650c832caa310f6f81c0f0442c7f32",
+              "research/git_codex/whitney_arc_api_hints/Audit.lean": "4539e8e102c15b31b1daf21d4b88ff59a3aa47347150b14020ce8b6aead541fc"
+            },
+            "build": {
+              "module": "Audit",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/Audit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/objects/Audit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints",
+              "finished_at": "2026-10-20T04:30:59.394807+00:00",
+              "exit_code": 0,
+              "seconds": 3.014442917,
+              "source_sha256": "4539e8e102c15b31b1daf21d4b88ff59a3aa47347150b14020ce8b6aead541fc",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/Audit.compile.log",
+              "log_sha256": "74163e2875f472c94faaa5f2710e5cb7a51cb450c2997e76d2734ecd84c99df0"
+            },
+            "dependency_pins": [],
+            "record_sha256": "0566218bf6b5b89d5cef1d7dd8c6195066e7a0455b330e732283a0242621be68",
+            "recorded_at": "2026-10-20T04:34:42.064160+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-WHITNEY-ARC-API-HINTS": "f3659bb4af398413e2f8069a374fea04ccf7b2a2"
+      }
+    },
+    "CX-ACTUAL-BAND-AMBIENT-EXTENSION": {
+      "id": "CX-ACTUAL-BAND-AMBIENT-EXTENSION",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "IN_PROGRESS",
+      "status": "ROOT_ACTIVE",
+      "dependencies": [],
+      "dependency_commits": [
+        "7478865e6aca70062a1ad0fd0305243d04fddae6",
+        "2223bed1e7ec0ad0f6666571ae0c88d6c7c6f09d"
+      ],
+      "spec_approved": true,
+      "allowed_paths": [
+        "research/git_codex/actual_band_ambient_extension/"
+      ],
+      "sources": [],
+      "proof_accepted": false,
+      "packet": "research/git_codex/actual_band_ambient_extension/TASK.md",
+      "obligation_key": "same-original-W-compact-band-extension-of-actual-belt-isotopy",
+      "theorem_statement": "From original regular-band flow and the genuine actual level tube isotopy at t∈(a,b), produce SAME-W compactly band-supported ambient homeomorphism preserving g, extending whole level time-one map and fixing both physical ends when original JointFamily supplies tube-interior geometry.",
+      "consumer": "Actual same-original handle-attachment invariance and later Whitney/cancellation assembly; not itself a Whitney move."
     }
   },
   "recovery": {
@@ -1596920,6 +1597041,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "30f1517003a72ed693edb6b089ff8cbdb14944884ca060b75254208320cde453",
       "updated_at": "2026-10-20T01:16:15.855618+00:00"
+    },
+    "finite-complex-parabolic-arc-and-sphere-infinitude-api": {
+      "task_id": "CX-WHITNEY-ARC-API-HINTS",
+      "candidate_sha": "f3659bb4af398413e2f8069a374fea04ccf7b2a2",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "0566218bf6b5b89d5cef1d7dd8c6195066e7a0455b330e732283a0242621be68",
+      "updated_at": "2026-10-20T04:34:42.064567+00:00"
     }
   },
   "dispatch_context_policy": {
