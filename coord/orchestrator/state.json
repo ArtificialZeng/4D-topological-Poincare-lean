@@ -1583316,6 +1583316,21 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-097-OPPOSITE-SIGN-PAIRING",
       "reason": "Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-097-opposite-sign-pairing/.gitignore"
+    },
+    {
+      "at": "2026-10-20T05:50:57.304178+00:00",
+      "kind": "author_compiled",
+      "task": "DS-097-OPPOSITE-SIGN-PAIRING",
+      "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+      "record_sha256": "c0bd41eafd3f680196790cf548950f42e4fb76f486d7ff4334a6098ba08e043c"
+    },
+    {
+      "at": "2026-10-20T05:50:57.304218+00:00",
+      "kind": "root_dsh_compiled_handoff_recovered",
+      "task": "DS-097-OPPOSITE-SIGN-PAIRING",
+      "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+      "no_math_edits": true,
+      "no_repeat_build": true
     }
   ],
   "milestones": [
@@ -1584240,7 +1584255,7 @@
       "deepseek": 12
     }
   },
-  "updated_at": "2026-10-20T05:46:03.806754+00:00",
+  "updated_at": "2026-10-20T05:50:57.304220+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1598012,8 +1598027,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "READY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED",
       "allowed_paths": [
         "research/git_deepseek/DS-097-opposite-sign-pairing/"
       ],
@@ -1598027,8 +1598042,8 @@
       "theorem_statement": "For finite I and sign:I→ℤ taking only±1, signed sum0 implies ∃σ:I≃I involutive, fixedpointfree, sign(σi)=-signi. No supplied pairing or equalcard premise.",
       "mathematical_source": "Finite algebra of signed zero-dimensional intersection set: equal positive/negative cardinalities yield a bijective pairing.",
       "consumer": "Algebraic-sign pairing input to actual Whitney boundary circles, once real oriented intersection signs and algebraic zero are proved; those geometric suppliers remain unproved.",
-      "next_step": "Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-097-opposite-sign-pairing/.gitignore",
-      "updated_at": "2026-10-20T05:46:03.806744+00:00",
+      "next_step": "Actual finite opposite-sign involution proved and author compiled; metadata-only host recovery, no repeated Lean compilation.",
+      "updated_at": "2026-10-20T05:50:57.304210+00:00",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1598042,9 +1598057,109 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-097-opposite-sign-pairing/.gitignore",
           "at": "2026-10-20T05:46:03.806746+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Actual finite opposite-sign involution proved and author compiled; metadata-only host recovery, no repeated Lean compilation.",
+          "at": "2026-10-20T05:50:57.304213+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-097-OPPOSITE-SIGN-PAIRING": {
+          "5b38e52b852f67a8653716ac98d76df46375c07a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-097-OPPOSITE-SIGN-PAIRING",
+            "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+            "base_sha": "fabf5f041ec6699dc71cac6e14ebd89bffafa4df",
+            "sources": {
+              "research/git_deepseek/DS-097-opposite-sign-pairing/OppositeSignPairing.lean": "ccb7dd9f9d728e8157eac4db0e358e8ca905f2d979f95ff57b2e2c72c8706485",
+              "research/git_deepseek/DS-097-opposite-sign-pairing/Audit.lean": "48aa57e2b754c25193c4e6892db984c0f63cd1464c02190b5fa86d54d7edcaf7"
+            },
+            "build": {
+              "receipt_path": "research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.json",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/OppositeSignPairing.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/objects/OppositeSignPairing.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T05:45:17.772984+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "source_sha256": {
+                "OppositeSignPairing.lean": "ccb7dd9f9d728e8157eac4db0e358e8ca905f2d979f95ff57b2e2c72c8706485"
+              },
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/objects/OppositeSignPairing.olean",
+              "olean_sha256": "985340b2d614da4c5e24e6de5b3a86b012af0adeb40ec688edab5e795a65d325"
+            },
+            "dependency_pins": [],
+            "record_sha256": "c0bd41eafd3f680196790cf548950f42e4fb76f486d7ff4334a6098ba08e043c",
+            "recorded_at": "2026-10-20T05:50:57.303913+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-097-OPPOSITE-SIGN-PAIRING": "5b38e52b852f67a8653716ac98d76df46375c07a"
+      },
+      "host_commit": {
+        "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+        "base_sha": "fabf5f041ec6699dc71cac6e14ebd89bffafa4df",
+        "sources": {
+          "research/git_deepseek/DS-097-opposite-sign-pairing/OppositeSignPairing.lean": "ccb7dd9f9d728e8157eac4db0e358e8ca905f2d979f95ff57b2e2c72c8706485",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/Audit.lean": "48aa57e2b754c25193c4e6892db984c0f63cd1464c02190b5fa86d54d7edcaf7"
+        },
+        "build": {
+          "receipt_path": "research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.json",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/OppositeSignPairing.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/objects/OppositeSignPairing.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T05:45:17.772984+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_sha256": {
+            "OppositeSignPairing.lean": "ccb7dd9f9d728e8157eac4db0e358e8ca905f2d979f95ff57b2e2c72c8706485"
+          },
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-097-opposite-sign-pairing/objects/OppositeSignPairing.olean",
+          "olean_sha256": "985340b2d614da4c5e24e6de5b3a86b012af0adeb40ec688edab5e795a65d325"
+        },
+        "next_step": "Finite opposite-sign pairing complete. A geometric orientation/zero-intersection producer must supply the sign map, hsign and hzero; this packet alone supplies no geometric intersection-zero result, dual spheres, Whitney disks or moves, DET, or Poincare.",
+        "manifest_sha256": "66448fc3d0d6fd202a653c21f4ef9e7b33819809408a7dc03f5d1f88a0cbb09a",
+        "committed_files": [
+          "research/git_deepseek/DS-097-opposite-sign-pairing/Audit.lean",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/OppositeSignPairing.lean",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/RESULT.md",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/build.py",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/build/Audit-002.json",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/build/Audit-002.log",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.json",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/build/OppositeSignPairing-004.log",
+          "research/git_deepseek/DS-097-opposite-sign-pairing/environment.json"
+        ]
+      },
+      "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+      "base_sha": "fabf5f041ec6699dc71cac6e14ebd89bffafa4df",
+      "bounded_attempts": [
+        {
+          "outcome": "STEP_LIMIT",
+          "steps": 41,
+          "seconds": 269.71,
+          "proof_and_audit_completed_before_stop": true,
+          "provider_auth_quota_error": false,
+          "root_recovery": "manifest metadata only, omitted unsupported .gitignore path; preserved source/receipts; guarded host commit"
+        }
+      ]
     },
     "development-pull-9fe72d2f37df4a37ab1f501d0f983cc5": {
       "status": "HANDED_OFF",
@@ -1598284,6 +1598399,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "448508b16469ac119540750424ad5d34c0e3f504f16ae9d3bd4377bca1780839",
       "updated_at": "2026-10-20T05:18:18.403487+00:00"
+    },
+    "DS097-finite-algebraic-zero-opposite-sign-pairing": {
+      "task_id": "DS-097-OPPOSITE-SIGN-PAIRING",
+      "candidate_sha": "5b38e52b852f67a8653716ac98d76df46375c07a",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "c0bd41eafd3f680196790cf548950f42e4fb76f486d7ff4334a6098ba08e043c",
+      "updated_at": "2026-10-20T05:50:57.304171+00:00"
     }
   },
   "dispatch_context_policy": {
