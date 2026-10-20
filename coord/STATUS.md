@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T05:16:34.014389+00:00
+Updated: 2026-10-20T05:18:19.263355+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS095 exact successor READY: consume DS094 and existing reference quotient-loop injection; no new sphere-arc or injection proof duplication. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS095 actual embedded boundary circle compiled+committed. Root prepares next genuine geometry consumer; no implicit working-level pi1/disk/framing. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -467,7 +467,7 @@ External reservation development-pull-e6a83fa0d1b44fd384a5e6539a72be5b: HANDED_O
 External reservation development-pull-b194d974a54643478fc8ed029eacc961: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-094-actual-whitney-boundary-consumer/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-NEXT-ATTACHING-TUBE-CLEARANCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT: LOCAL_MILESTONE_AUTHOR_COMPILED_GLOBAL_CROSSING_IN_PROGRESS — 
-External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: READY — 
+External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: AUTHOR_COMPILED — 
 External reservation development-pull-9125395e2ac24afc90519260065bbae7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CRITICAL-SHELL-FIELD: SUBAGENT_ACTIVE — 
 External reservation development-pull-5342632202c7413bbc7ebbec9d581f20: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
