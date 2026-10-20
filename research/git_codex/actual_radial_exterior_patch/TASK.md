@@ -1,0 +1,5 @@
+# Actual radial/exterior matching field
+
+Root Codex, collaborators on two exclusive helper files. Scope actual_radial_exterior_patch only; no old source edits. Source dependencies: actual radial shell1a1887e58, actual ball/barrierc45113f97, original local fields and existing native constrained partition. The exact desired theorem is exists_joint_radial_exterior_field in ActualRadialExteriorPatch.lean: original D0, SAME joint q, compact safe K with true g-range/native regularity plus whole-window end regularity, closed A contained in actual q shell -> produced smooth compact native field dg1 onK, bounds[0,1], both-end tangency and EXACT actual radial matching/original-radius derivative0 onA∩K. The matching field is not an input.
+
+Next obligations are to instantiate A and K from actual singleton critical slab plus the proven ball/belt barrier, then prove protected complete trajectories, exact local crossing and global inverse. This module does not assume regularity through q on the whole slab and does not claim the whole crossing merely from a generic local chart. No Whitney/DET/cancellation/product/original theorem closure.
