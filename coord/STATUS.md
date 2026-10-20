@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:15:13.356435+00:00
+Updated: 2026-10-20T12:23:17.256986+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T11:52:14.570293+00:00 | Two disjoint internal authors actually proving retained closed-component topology and same-R compact changed-region bound; root actual original assembly next. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T12:13:57.435572+00:00 | DS118 author succeeded after one exact subtype-continuity guidance; all12 owned std3. Host ignored-log staging repaired administratively; no live writer. |
+| deepseek | AVAILABLE | 2026-10-20T12:23:16.446957+00:00 | DS118 committed173dae26f; exact actual original finite-frontier producer DS119 ready with fixed/tested environment. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -40,6 +40,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY | codex | IN_PROGRESS | Combine actual retained regular closed density and collar. |
 | CX-ACTUAL-RETAINED-REGULAR-COLLAR | codex | IN_PROGRESS | Assemble actual compact piece, exact frontier and collar, then pi0-injective handle exchanges remain. |
+| DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE | deepseek | READY | Actual finite boundary-component control, no pi0-injectivity/product claim. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -615,6 +616,7 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
 External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: ROOT_ORIGINAL_PRODUCT_COLLAR_RESTRICTION — 
+External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: READY_ACTUAL_FULL_LEVEL_ATLAS_AND_FINITE_RETAINED_FRONTIER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
