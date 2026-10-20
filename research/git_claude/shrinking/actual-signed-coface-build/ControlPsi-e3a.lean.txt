@@ -1,0 +1,32 @@
+import ActualBoundaryPsiIsoLift
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open Poincare4D.CoreFramedTubeBridge
+open TorusCore (π Tor torSurf TorIso)
+
+variable (s : Bool) (kW : ℤ) (h : HRegion s)
+
+/-- CONTROL 1 (must fail): a corner circle point claimed to go to a chart point of the page under `A⁻¹`. -/
+theorem control_corner_chart {x : Tor} (hx : x ∈ torSurf) (hc : x ∈ closedCorner) :
+    (Achart s kW h).symm ⟨x, hx⟩ ∈ range (pageChart s) := by
+  have := (Achart_symm_corner s kW h hx hc).2
+  exact this
+
+/-- CONTROL 2 (must fail): the stretch at time one claimed to be the identity of the torus. -/
+theorem control_str_id : extS ((strSurf s kW h).H 1) (strSurf_fix s kW h 1) = Homeomorph.refl Tor := by
+  apply extS_refl_of
+  intro x
+  show (Achart s kW h) ((strIso s).H 1 ((Achart s kW h).symm x)) = x
+  rw [strIso_one]
+
+/-- CONTROL 3 (must fail): the profile isotopy claimed to be constant (`τ = τ_a` on the model surface). -/
+theorem control_tw_const (x : torSurf) : (twSurf s kW h).H 0 x = (twSurf s kW h).H 1 x := by
+  show (Achart s kW h) ((twIso s).H 0 ((Achart s kW h).symm x)) =
+    (Achart s kW h) ((twIso s).H 1 ((Achart s kW h).symm x))
+  rw [twIso_zero, twIso_one]
+
+end Poincare4D.ActualBoundaryPsi
