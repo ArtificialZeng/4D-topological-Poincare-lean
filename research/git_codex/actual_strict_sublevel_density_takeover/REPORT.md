@@ -1,0 +1,9 @@
+# Same native regular strict-sublevel density
+
+The native theorem internally constructs the original compact smooth end-tangent field and actual complete integral curves. At any point with g(x)=a, the derivative at time zero of g along the actual curve is -1. Its positive-time values are eventually strictly below a and converge to x. This occurs inside the SAME original capped cylinder, including physical ends. No claim that a downward curve stays in [a,b] after starting at its lower edge is used. In particular, no global rate -1 assumption or boundaryless replacement is introduced.
+
+The original-R theorem supplies all hypotheses internally using its true regular band [level n,buffer n], native/bottom/top regularity, compact sublevels and two physical baselines. It proves literal {g<=level n}=closure{g<level n}; R.function and R.exhaustion are unchanged. This is not a compact-component collar, handle exchange, DET or product theorem.
+
+Official Lean4.35.0 source-bound math006 passes with empty log. First Audit001 checks ALL3 owned declarations (two public, one private scalar helper), including transitive axioms and unsafe/partial/implementedBy/owned-axiom rejection; only propext,Classical.choice,Quot.sound. Existing dependencies were imported, not rebuilt.
+
+Provenance: DS117 exact packet and API guide were prepared by Codex. The bounded DeepSeek attempt did not write Lean source before its step boundary; its mathematical reasoning and all runtime records remain preserved in the shared runtime. Codex implemented the actual proof in this new disjoint scope after both old PIDs were confirmed gone. This is not a DeepSeek completed theorem or an authentication/quota failure. No identical retry, account switch, limit reset or WIP deletion occurred. Earlier diagnostics are retained and are not claimed as passes. Independent assembled semantic acceptance remains pending.
