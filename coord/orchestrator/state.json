@@ -1583179,6 +1583179,13 @@
       "repair": 1,
       "previous_worker_terminal": true,
       "ordinary_permission_or_provider_fault": false
+    },
+    {
+      "at": "2026-10-20T05:14:46.259215+00:00",
+      "kind": "development_claimed",
+      "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "claim_id": "development-pull-5342632202c7413bbc7ebbec9d581f20",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1584103,7 +1584110,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-20T05:14:43.858453+00:00",
+  "updated_at": "2026-10-20T05:14:46.259265+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1597461,7 +1597468,7 @@
     "DS-095-ACTUAL-WHITNEY-CIRCLE": {
       "id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY",
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1597481,8 +1597488,8 @@
       "theorem_statement": "exists_embedded_circle_of_two_arcs: from two injective Paths x y with endpoint-only crossing, produce e:C(loopCircle,X), IsClosedEmbedding e, exact firstHalf/secondHalf evaluations, range e=range γ∪range δ. exists_actual_parallel_whitney_boundary_circles: invoke DS094 internally from its unchanged original manifold/tube/family data, retain the single small normal value/transversality/finiteness, return actual source arcs and their embedded circle with the exact original normalSlice/f_i half equations.",
       "mathematical_source": "Elementary quotient-circle boundary construction for an actual two-surface Whitney circle, reusing the published reference-library pathToCircle_trans_injective theorem in DifferentialGeometry.Topology.LoopSpace.InjectiveLoop; no local flatness/disk/framing claim.",
       "consumer": "The actual boundary map required by a subsequent correctly specified Whitney disk/nullhomotopy producer in the same four-dimensional working level. It does not supply a filling, framing or move.",
-      "next_step": "Repair one dependent subtype rewrite, compile/audit then immediately create exact host manifest.",
-      "updated_at": "2026-10-20T05:14:43.856591+00:00",
+      "next_step": "Development pull claim development-pull-5342632202c7413bbc7ebbec9d581f20",
+      "updated_at": "2026-10-20T05:14:46.259211+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
@@ -1597507,6 +1597514,12 @@
           "to": "READY",
           "reason": "Repair one dependent subtype rewrite, compile/audit then immediately create exact host manifest.",
           "at": "2026-10-20T05:14:43.858443+00:00"
+        },
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-5342632202c7413bbc7ebbec9d581f20",
+          "at": "2026-10-20T05:14:46.259213+00:00"
         }
       ],
       "bounded_attempts": [
@@ -1597570,6 +1597583,30 @@
       "next_step": "Active internal Codex author constructing original chart supplier; no desired shell field or complete protected crossing input is assumed.",
       "working_group": "UNPROVED actual full-level group; no DET in this local calculation.",
       "updated_at": "2026-10-20T05:08:24.176942+00:00"
+    },
+    "development-pull-5342632202c7413bbc7ebbec9d581f20": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-095-ACTUAL-WHITNEY-CIRCLE"
+      ],
+      "obligation_key": "DS095-actual-original-two-arcs-embedded-quotient-circle",
+      "allowed_paths": [
+        "research/git_deepseek/DS-095-actual-whitney-circle/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "08fbc4611f634abdbf5edf9bde91b301",
+      "dependency_pins": [
+        {
+          "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+          "candidate_sha": "092c064dfbefb211c0269b308c12633e1794730e"
+        }
+      ],
+      "claimed_at": "2026-10-20T05:14:46.259200+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
