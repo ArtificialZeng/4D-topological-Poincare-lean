@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T01:40:01.742647+00:00
+Updated: 2026-10-20T01:52:14.520184+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -19,8 +19,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
 | CX-SIMULTANEOUS-FINITE-AMBIENT-TRANSVERSALITY | codex | IN_PROGRESS |  |
-| CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1 | codex | IN_PROGRESS |  |
 | CX-ACTUAL-FINITE-HIGH-SLAB-PI1 | codex | IN_PROGRESS |  |
+| CX-ACTUAL-MORSE-INDEX-REVERSAL | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -442,8 +442,9 @@ External reservation CX-ORIGINAL-NATIVE-RELATIVE-INDEX-ORDERING: L2_SCOPED_INDEP
 External reservation CX-ACTUAL-ORDERED-SLAB-CUT: AUTHOR_COMPILED_EXACT_GEOMETRIC_CONSUMER — 
 External reservation CX-SIMULTANEOUS-FINITE-AMBIENT-TRANSVERSALITY: ACTUAL_AGENT_ACK_CONTROLLED_RADIUS_PRODUCT_IMPLEMENTATION — 
 External reservation CX-ORIGINAL-SLAB-ORDERED-REALIZATION: AUTHOR_COMPILED_NEW_COUNTABLE_SOURCE_AND_SAME_FULL_PHYSICAL_FUNCTIONS — 
-External reservation CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1: ACTUAL_AGENT_ACK_TRUE_CHART_PRODUCER_INDEX_WITNESS_FOUND — 
-External reservation CX-ACTUAL-FINITE-HIGH-SLAB-PI1: ACTUAL_AGENT_ACK_TRUE_SINGLETON_PATH_CONNECTEDNESS_AND_FINITE_GEOMETRIC_CROSSINGS — 
+External reservation CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1: AUTHOR_COMPILED_ORIGINAL_M_INTRINSIC_INDEX_TO_LITERAL_SUBLEVEL_PI1 — 
+External reservation CX-ACTUAL-FINITE-HIGH-SLAB-PI1: ACTUAL_5_MATH_AND_ALL12_OWNED_AUTHOR_COMPILED_FREEZE_NEXT_INDEX_WINDOW — 
+External reservation CX-ACTUAL-MORSE-INDEX-REVERSAL: ACTUAL_ACK_REFERENCE_NEGDUAL_FOUND_ARBITRARY_MODEL_DIMENSION_BRIDGE_STARTED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
