@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T13:36:46.837173+00:00
+Updated: 2026-10-20T13:39:05.043129+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -615,22 +615,22 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
 External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
-External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERED — 
+External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
-External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: AUTHOR_COMPILED_STD3_ROOT_METADATA_RECOVERED — 
+External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation development-pull-11660b64d02b4a2e8746467e6cadc32b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-120-actual-frontier-transport/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION: AUTHOR_COMPILED_ALL6_STD3_PENDING_MILESTONE — 
-External reservation DS-121-CLOSED-COMPONENT-FRONTIER: READY_EXACT_CLOSED_COMPONENT_FRONTIER_CONSUMER — 
+External reservation CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation DS-121-CLOSED-COMPONENT-FRONTIER: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation development-pull-0bfda14e51174cdcab09d285e0750b23: HANDED_OFF — Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903
-External reservation DS-122-FINITE-CLOSED-COMPONENTS: READY_PRECISE_QUOTIENT_FRONTIER_FINITE_CONSUMER — 
+External reservation DS-122-FINITE-CLOSED-COMPONENTS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation development-pull-0cf2c389b3904bd98f3faa3193f0b45c: HANDED_OFF — Author compiled 3708cafa779817994ad48dd208084b24aa569052
 External reservation DS-123-FINITE-FIBRE-FOREST: AUTHOR_COMPILED_STD3_ROOT_RECEIPT_SCHEMA_RECOVERED — 
 External reservation development-pull-a447dce7d4964c4ebdba844e6ceb6276: HANDED_OFF — Host handoff blocked; WIP preserved: Missing successful build record
 External reservation DS-124-RELATIVE-HALFHANDLE-HEIGHT-SHEAR: READY_LOCAL_REGULAR_FOOT_SHEAR_GEOMETRY — 
 External reservation development-pull-182d19fe5e144c20a9d70609e1a2af33: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-RETAINED-COMPONENT-PATHS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
-External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
-External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: AUTHOR_COMPILED_STD3_BOUNDED_PEER_PASS_FRESH_INTEGRATION_RUNNING — 
+External reservation CX-ACTUAL-RETAINED-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation CX-ACTUAL-REGULAR-FOOT-HALFCORNER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
 External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
