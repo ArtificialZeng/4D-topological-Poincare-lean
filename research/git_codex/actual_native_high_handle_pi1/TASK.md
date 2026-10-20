@@ -1,0 +1,9 @@
+# CX-ACTUAL-NATIVE-HIGH-HANDLE-PI1-CONSUMER
+
+Owner internalCodex progress_deepseek, not externalDeepSeek. Exclusive actual_native_high_handle_pi1. Root approved actualdata consumer; sourceothers read-only, no Cindex until grant.
+
+Inputs original JointFamily F and CutFamily T, actual InteriorAt p, original Continuousg/T2, trueactual index>=3, and explicit real PathConnectedSpace T.lowerSet. Construct internally phi on full Handle.AttachingRegion actualk (5-actualk) using T.cellMap(.inl p) and its proved cellMap_lower_iff, not a desiredhomeo. Use actual cellMap_embedding/complete onFace normcore=1 to produce originalHandle.AdjunctionSpace phi homeomorph T.lowerSet union range originalcellmap. Its wholelower points must be exactoriginalinclusion. Prove bijectivity of FundamentalGroup.map of literal original T.lowerSet->this actualunion, no desiredgroup/SC/homeomorphism inputs. Keep same original cell/map/parameters, explicittruecasts only.
+
+Dependencies arbitrary-thick-handle proof148e41cd66e9399f5acd726ef641486396f4ca62/handoffae371799a5219bfc9dd9295386ee441d43555d7d, original AllStrataCells/AllStrataAdjunction and Handle.Attachment.Basic. No genericcell reproof or corner-rounding requirement for this actualinterior cell: it alreadyis literal StandardHandle.
+
+Boundaries: this is ONE nativecellunion, not the fullthree-stratum stage. Samevalue boundarycells cannot be silently omitted. NativecriticalvaluesInjective does not ruleout physicalendcritical coincidences. PathConnectedlower remains explicit and cannotbe derivedfromWSC withoutrealgeometry. Original uppercomparison maps do notfix ALL ofT.lowerSet, only deepercut; no naturalinclusion pi1 towholeupper withoutactualhomotopy/deepregulartransport comparison. No ordering/commonmiddle/duals/Whitney/DET/cancellation/properproduct/Poincare claim. Official435/currentownedstd3; no architecture/percent change.

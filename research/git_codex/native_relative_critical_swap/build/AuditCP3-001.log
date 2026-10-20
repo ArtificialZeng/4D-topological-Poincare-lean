@@ -1,0 +1,675 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.hasDerivAt_symm_flow_of_pullback	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeTwistedSpheres.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.twisted_ascent	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.rightSphere_twisted_subset	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.rightSphere._proof_1	#[propext]
+AUDIT	_private.NativeTwistedSphereDisjoint.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.twisted_ascent_end	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualNativeDisjointTwist.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeTwistedAscent.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.continuous_flow_curve	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.rightSphere	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.disjoint_spheres_twisted	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.relative_flow_eq_of_agree_neg	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeFlowChartCalculus.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_Icc_flow_mem_open	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.leftSphere_twisted	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.exists_native_disjoint_twisted_gradient	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.hasDerivAt_symm_flow_twisted	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeFlowChartCalculus	5
+MODULE	NativeTwistedAscent	4
+MODULE	NativeTwistedSpheres	6
+MODULE	NativeTwistedSphereDisjoint	2
+MODULE	ActualNativeDisjointTwist	2
+COUNT	19
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.hasDerivAt_symm_flow_of_pullback : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  (d : DifferentialGeometry.Topology.MorseNormalChart.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g p)
+  {Y : (Fin 5 → ℝ) → Fin 5 → ℝ} {x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {s : ℝ},
+  Membership.mem.{0, 0}
+      (Set.image.{0, 0} (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0} d))
+        (Metric.ball.{0} 0 (DifferentialGeometry.Topology.MorseNormalChart.R'.{0, 0} d)))
+      (F.flow s x) →
+    Eq.{1}
+        ((mfderiv% ↑(OpenPartialHomeomorph.symm.{0, 0} (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0} d))
+            (F.flow s x))
+          (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D (F.flow s x)))
+        (Y
+          (↑(OpenPartialHomeomorph.symm.{0, 0} (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0} d))
+            (F.flow s x))) →
+      HasDerivAt.{0, 0}
+        (fun u =>
+          ↑(OpenPartialHomeomorph.symm.{0, 0} (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0} d)) (F.flow u x))
+        (Y
+          (↑(OpenPartialHomeomorph.symm.{0, 0} (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0} d))
+            (F.flow s x)))
+        s
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.hasDerivAt_symm_flow_of_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.relative_flow_eq_of_agree_neg : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ}
+  {a b : ℝ} {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D₁ D₂ :
+    DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F₁ : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D₁)
+  (F₂ : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D₂)
+  {O : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)},
+  IsOpen.{0} O →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        Membership.mem.{0, 0} O x →
+          Eq.{1} (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D₁ x)
+            (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D₂ x)) →
+      ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {T : ℝ},
+        LE.le.{0} 0 T →
+          (∀ (s : ℝ), Membership.mem.{0, 0} (Set.Ico.{0} (Neg.neg.{0} T) 0) s → Membership.mem.{0, 0} O (F₁.flow s x)) →
+            ∀ (s : ℝ), Membership.mem.{0, 0} (Set.Icc.{0} (Neg.neg.{0} T) 0) s → Eq.{1} (F₂.flow s x) (F₁.flow s x)
+'Poincare4D.NativeRelativeCriticalSwap.relative_flow_eq_of_agree_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.hasDerivAt_symm_flow_twisted : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η))
+  {x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {s : ℝ},
+  Membership.mem.{0, 0}
+      (Set.image.{0, 0}
+        (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+        (Set.ofPred.{0} fun y =>
+          LT.lt.{0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y)
+            (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp)))
+      (Ft.flow s x) →
+    HasDerivAt.{0, 0}
+      (fun s =>
+        ↑(OpenPartialHomeomorph.symm.{0, 0}
+              (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+          (Ft.flow s x))
+      (HAdd.hAdd.{0, 0, 0}
+        (DifferentialGeometry.Topology.ModelField.modelField
+          (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          (↑(OpenPartialHomeomorph.symm.{0, 0}
+                (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+            (Ft.flow s x)))
+        (DifferentialGeometry.Topology.ModelField.twist ⋯ (g p) η ρ z
+          (↑(OpenPartialHomeomorph.symm.{0, 0}
+                (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+            (Ft.flow s x))))
+      s
+'Poincare4D.NativeRelativeCriticalSwap.hasDerivAt_symm_flow_twisted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.twisted_ascent : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η))
+  {ε₀ : ℝ},
+  LT.lt.{0} 0 ε₀ →
+    LE.le.{0} ε₀ (HDiv.hDiv.{0, 0, 0} η 2) →
+      LE.le.{0}
+          (HPow.hPow.{0, 0, 0}
+            (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+            2)
+          (HMul.hMul.{0, 0, 0} 8 ε₀) →
+        LE.le.{0} (norm.{0} z) ρ →
+          LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε₀))
+              (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2) →
+            ∀ {y₀ : Fin 5 → ℝ},
+              Eq.{1} (DifferentialGeometry.Topology.ModelField.scaledNegativePart ⋯ y₀) 0 →
+                Eq.{1} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p) y₀)
+                    (HAdd.hAdd.{0, 0, 0} (g p) ε₀) →
+                  ∀ (s : ℝ),
+                    Membership.mem.{0, 0} (Set.Icc.{0} (Neg.neg.{0} (HSub.hSub.{0, 0, 0} η ε₀)) 0) s →
+                      Membership.mem.{0, 0}
+                          (Set.image.{0, 0}
+                            (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                            (Set.ofPred.{0} fun y =>
+                              LE.le.{0}
+                                (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y)
+                                  2)
+                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+                                  (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε₀))))
+                          (Ft.flow s
+                            (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                              y₀)) ∧
+                        Eq.{1}
+                            (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p)
+                              (↑(OpenPartialHomeomorph.symm.{0, 0}
+                                    (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                      (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                                (Ft.flow s
+                                  (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                        (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                    y₀))))
+                            (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (g p) ε₀) s) ∧
+                          Eq.{1}
+                            (DifferentialGeometry.Topology.ModelField.scaledNegativePart ⋯
+                              (↑(OpenPartialHomeomorph.symm.{0, 0}
+                                    (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                      (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                                (Ft.flow s
+                                  (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                        (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                    y₀))))
+                            (HSMul.hSMul.{0, 0, 0}
+                              (DifferentialGeometry.Topology.ModelField.levelCutoff (g p) η
+                                (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p)
+                                  (↑(OpenPartialHomeomorph.symm.{0, 0}
+                                        (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                                    (Ft.flow s
+                                      (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                        y₀)))))
+                              z)
+'Poincare4D.NativeRelativeCriticalSwap.twisted_ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.twisted_ascent_end : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η))
+  {ε₀ : ℝ},
+  LT.lt.{0} 0 ε₀ →
+    LE.le.{0} ε₀ (HDiv.hDiv.{0, 0, 0} η 2) →
+      LE.le.{0}
+          (HPow.hPow.{0, 0, 0}
+            (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+            2)
+          (HMul.hMul.{0, 0, 0} 8 ε₀) →
+        LE.le.{0} (norm.{0} z) ρ →
+          LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε₀))
+              (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2) →
+            ∀ {y₀ : Fin 5 → ℝ},
+              Eq.{1} (DifferentialGeometry.Topology.ModelField.scaledNegativePart ⋯ y₀) 0 →
+                Eq.{1} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p) y₀)
+                    (HAdd.hAdd.{0, 0, 0} (g p) ε₀) →
+                  Membership.mem.{0, 0}
+                      (Set.image.{0, 0}
+                        (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                        (Set.ofPred.{0} fun y =>
+                          LE.le.{0}
+                            (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y) 2)
+                            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+                              (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε₀))))
+                      (Ft.flow (Neg.neg.{0} (HSub.hSub.{0, 0, 0} η ε₀))
+                        (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                          y₀)) ∧
+                    Eq.{1}
+                        (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p)
+                          (↑(OpenPartialHomeomorph.symm.{0, 0}
+                                (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                            (Ft.flow (Neg.neg.{0} (HSub.hSub.{0, 0, 0} η ε₀))
+                              (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                    (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                y₀))))
+                        (HAdd.hAdd.{0, 0, 0} (g p) η) ∧
+                      Eq.{1}
+                        (DifferentialGeometry.Topology.ModelField.scaledNegativePart ⋯
+                          (↑(OpenPartialHomeomorph.symm.{0, 0}
+                                (DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                            (Ft.flow (Neg.neg.{0} (HSub.hSub.{0, 0, 0} η ε₀))
+                              (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                    (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                y₀))))
+                        z
+'Poincare4D.NativeRelativeCriticalSwap.twisted_ascent_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] →
+        {U : TopologicalSpace.Opens.{0} P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel
+                      g a b crit} →
+                  Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D →
+                    (q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)) →
+                      Membership.mem.{0, 0} crit q → ℝ → ℝ → Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.rightSphere : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] →
+        {U : TopologicalSpace.Opens.{0} P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel
+                      g a b crit} →
+                  Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D →
+                    (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)) →
+                      Membership.mem.{0, 0} crit p → ℝ → ℝ → Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.rightSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.leftSphere_twisted : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} (hq : Membership.mem.{0, 0} crit q) {ε c : ℝ},
+  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D q hq))
+        2) →
+    LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c →
+      LE.le.{0} c (HSub.hSub.{0, 0, 0} (g q) ε) →
+        ∀
+          (Ft :
+            Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+              (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η)),
+          Eq.{1} (Ft.leftSphere q hq ε c) (F.leftSphere q hq ε c)
+'Poincare4D.NativeRelativeCriticalSwap.leftSphere_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.rightSphere_twisted_subset : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  {ε c : ℝ},
+  LT.lt.{0} 0 ε →
+    LE.le.{0} ε (HDiv.hDiv.{0, 0, 0} η 2) →
+      LE.le.{0}
+          (HPow.hPow.{0, 0, 0}
+            (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+            2)
+          (HMul.hMul.{0, 0, 0} 8 ε) →
+        LE.le.{0} (norm.{0} z) ρ →
+          LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε))
+              (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2) →
+            LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c →
+              LE.le.{0} c b →
+                (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    Membership.mem.{0, 0} (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c) (g y) →
+                      ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U))
+                        (hp' : Membership.mem.{0, 0} crit p'),
+                        y ∉ DifferentialGeometry.Topology.GradientLikeStrip.smallBall.{0, 0} D p' hp') →
+                  ∀
+                    (Ft :
+                      Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+                        (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η)),
+                    Ft.rightSphere p hp ε c ⊆
+                      Set.image.{0, 0} (F.flow (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (g p) η) c))
+                        (Set.image.{0, 0}
+                          (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+                          (Set.ofPred.{0} fun y =>
+                            LE.le.{0}
+                                (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y)
+                                  2)
+                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+                                  (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε)) ∧
+                              Eq.{1} (DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g p) y)
+                                  (HAdd.hAdd.{0, 0, 0} (g p) η) ∧
+                                Eq.{1} (DifferentialGeometry.Topology.ModelField.scaledNegativePart ⋯ y) z))
+'Poincare4D.NativeRelativeCriticalSwap.rightSphere_twisted_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.disjoint_spheres_twisted : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} {hp : Membership.mem.{0, 0} crit p} {η ρ : ℝ}
+  {z :
+    EuclideanSpace.{0, 0} ℝ
+      (Fin
+        (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))}
+  (hf :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g)
+  (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ)
+  (hsupp :
+    LT.lt.{0}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+      (HPow.hPow.{0, 0, 0}
+        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+        2))
+  (hηrm : LE.le.{0} η (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+  (hr₀η :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} 4
+        (HPow.hPow.{0, 0, 0}
+          (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+            (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+          2))
+      η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hf hη hρ hsupp hηrm hr₀η))
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} (hq : Membership.mem.{0, 0} crit q) {ε c : ℝ},
+  LT.lt.{0} 0 ε →
+    LE.le.{0} ε (HDiv.hDiv.{0, 0, 0} η 2) →
+      LE.le.{0}
+          (HPow.hPow.{0, 0, 0}
+            (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+              (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+            2)
+          (HMul.hMul.{0, 0, 0} 8 ε) →
+        LE.le.{0} (norm.{0} z) ρ →
+          LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε))
+              (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2) →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+                (HPow.hPow.{0, 0, 0}
+                  (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+                    (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D q hq))
+                  2) →
+              LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c →
+                LT.lt.{0} c (HSub.hSub.{0, 0, 0} (g q) ε) →
+                  (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                      Membership.mem.{0, 0} (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) (HSub.hSub.{0, 0, 0} (g q) ε))
+                          (g y) →
+                        ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U))
+                          (hp' : Membership.mem.{0, 0} crit p'),
+                          y ∉ DifferentialGeometry.Topology.GradientLikeStrip.smallBall.{0, 0} D p' hp') →
+                    z ∉ Set.image.{0, 0} (F.sardMap p hq ε c η hp) (F.sardDom p hq ε c η hp) →
+                      Disjoint.{0} (Ft.rightSphere p hp ε c) (Ft.leftSphere q hq ε c)
+'Poincare4D.NativeRelativeCriticalSwap.disjoint_spheres_twisted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.exists_native_disjoint_twisted_gradient : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip.{0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  (hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g),
+  Poincare4D.NativeFlow.TangentToEnds.{0} U
+      (Poincare4D.NativeRelativeCriticalSwap.toNativeField
+        (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D)) →
+    (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)) (hp : Membership.mem.{0, 0} crit p)
+        (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        Membership.mem.{0, 0}
+            (Set.image.{0, 0}
+              (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)))
+              (Metric.ball.{0} 0
+                (DifferentialGeometry.Topology.MorseNormalChart.R'.{0, 0}
+                  (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))))
+            x →
+          ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel x) →
+      ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} (hp : Membership.mem.{0, 0} crit p)
+        (hq : Membership.mem.{0, 0} crit q) {ε c η ρ : ℝ},
+        LT.lt.{0} 0 ε →
+          ∀ (hη : LT.lt.{0} 0 η) (hρ : LT.lt.{0} 0 ρ),
+            LE.le.{0} ε (HDiv.hDiv.{0, 0, 0} η 2) →
+              LE.le.{0}
+                  (HPow.hPow.{0, 0, 0}
+                    (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+                      (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                    2)
+                  (HMul.hMul.{0, 0, 0} 8 ε) →
+                LT.lt.{0}
+                    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ρ 2) ε))
+                    (HPow.hPow.{0, 0, 0} (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2) →
+                  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 ε)
+                      (HPow.hPow.{0, 0, 0}
+                        (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+                          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D q hq))
+                        2) →
+                    LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) c →
+                      LT.lt.{0} c (HSub.hSub.{0, 0, 0} (g q) ε) →
+                        (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            Membership.mem.{0, 0}
+                                (Set.Icc.{0} (HAdd.hAdd.{0, 0, 0} (g p) η) (HSub.hSub.{0, 0, 0} (g q) ε)) (g y) →
+                              ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U))
+                                (hp' : Membership.mem.{0, 0} crit p'),
+                                y ∉ DifferentialGeometry.Topology.GradientLikeStrip.smallBall.{0, 0} D p' hp') →
+                          LT.lt.{0}
+                              (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+                                (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D q hq))
+                              (DifferentialGeometry.Topology.MorseNormalChart.k.{0, 0}
+                                (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp)) →
+                            ∀
+                              (hsupp :
+                                LT.lt.{0}
+                                  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 η)
+                                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 18 (HPow.hPow.{0, 0, 0} ρ 2)) η))
+                                  (HPow.hPow.{0, 0, 0}
+                                    (DifferentialGeometry.Topology.MorseNormalChart.R.{0, 0}
+                                      (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                    2))
+                              (hηrm :
+                                LE.le.{0} η
+                                  (HPow.hPow.{0, 0, 0}
+                                    (DifferentialGeometry.Topology.GradientLikeStrip.rm.{0, 0} D p hp) 2))
+                              (hr₀η :
+                                LT.lt.{0}
+                                  (HMul.hMul.{0, 0, 0} 4
+                                    (HPow.hPow.{0, 0, 0}
+                                      (DifferentialGeometry.Topology.MorseNormalChart.r₀.{0, 0}
+                                        (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p hp))
+                                      2))
+                                  η),
+                              ∃ z D' F',
+                                LT.lt.{0} (norm.{0} z) ρ ∧
+                                  z ∉ Set.image.{0, 0} (F.sardMap p hq ε c η hp) (F.sardDom p hq ε c η hp) ∧
+                                    Eq.{1} D'
+                                        (DifferentialGeometry.Topology.GradientLikeStrip.twisted.{0, 0} hg hη hρ hsupp
+                                          hηrm hr₀η) ∧
+                                      Eq.{1} (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D')
+                                          (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D) ∧
+                                        (∀
+                                            x ∉
+                                              Set.image.{0, 0}
+                                                (↑(DifferentialGeometry.Topology.MorseNormalChart.χ.{0, 0}
+                                                    (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p
+                                                      hp)))
+                                                (Metric.ball.{0} 0
+                                                  (DifferentialGeometry.Topology.MorseNormalChart.R'.{0, 0}
+                                                    (DifferentialGeometry.Topology.GradientLikeStrip.chart.{0, 0} D p
+                                                      hp))),
+                                            Eq.{1} (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D' x)
+                                              (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D x)) ∧
+                                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                              Eq.{1}
+                                                (DifferentialGeometry.Topology.dfV.{0, 0}
+                                                  Poincare4D.ProperMorseHandleCharts.fiveModel g
+                                                  (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D') x)
+                                                (DifferentialGeometry.Topology.dfV.{0, 0}
+                                                  Poincare4D.ProperMorseHandleCharts.fiveModel g
+                                                  (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D) x)) ∧
+                                            Poincare4D.NativeFlow.TangentToEnds.{0} U
+                                                (Poincare4D.NativeRelativeCriticalSwap.toNativeField
+                                                  (DifferentialGeometry.Topology.GradientLikeStrip.V.{0, 0} D')) ∧
+                                              Disjoint.{0} (F'.rightSphere p hp ε c) (F'.leftSphere q hq ε c)
+'Poincare4D.NativeRelativeCriticalSwap.exists_native_disjoint_twisted_gradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

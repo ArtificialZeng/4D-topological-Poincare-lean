@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_high_native_stage_pi1/ActualSameOriginalHighStage.lean:63:2: error: Type mismatch: After simplification, term
+  hstage
+ has type
+  PathConnectedSpace ↑{z | R.function z ≤ R.function q - A.cut.δ} →
+    ∀ (x : ↑{z | R.function z ≤ R.function q - A.cut.δ}),
+      @Bijective (FundamentalGroup (↑{z | R.function z ≤ R.function q - A.cut.δ}) x)
+        (FundamentalGroup { x // x ∈ sublevel R.function (R.function q + A.b / 4) }
+          ((ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x))
+        ⇑(FundamentalGroup.map (ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+but is expected to have type
+  PathConnectedSpace { x // x ∈ sublevel R.function (R.function q - A.cut.δ) } →
+    ∀ (x : { x // x ∈ sublevel R.function (R.function q - A.cut.δ) }),
+      @Bijective (FundamentalGroup { x // x ∈ sublevel R.function (R.function q - A.cut.δ) } x)
+        (FundamentalGroup { x // x ∈ sublevel R.function (R.function q + A.b / 4) }
+          ((ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x))
+        ⇑(FundamentalGroup.map (ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)

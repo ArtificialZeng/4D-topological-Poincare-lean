@@ -1,26 +1,49 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-19T16:23:09.688696+00:00
+Updated: 2026-10-20T17:30:43.321121+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-19T16:04:57.214621+00:00 | Actual original-cut model→s0 homeomorph23583b59 done; compact positive cone consumer, actual finite support patch and one major semantic check active. Source-reuse lookup completed. |
-| claude | BUSY | 2026-10-19T15:47:37.483040+00:00 | Actual coface CP0/CP1 e33e1bf1 compiled; framed signed ambient comparison CP2 next, no review wait. |
-| deepseek | AVAILABLE | 2026-10-19T16:04:57.214621+00:00 | DS0723f298545 actual original F/same-cut assembly compiled; DS073 exact bounded-collar producer contract being frozen by HC author. |
+| codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
+| claude | BUSY | 2026-10-20T14:17:46.526793+00:00 | Actual supported native UI shows real E2.6b page/band source and compiler activity, Stop button, empty input, no permission wait; latest author commit5944d0a0c. No message/permission/model change. |
+| deepseek | AVAILABLE | 2026-10-20T14:53:14.189871+00:00 | DS127 native chart progress preserved; after3 bounded attempts full foot composition transferred to Codex. Independent exact finite ordered crossing consumer DS128 ready. Old writer PIDs absent; no limits/counters reset. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
 | External task | Engineer | State | Observation / next step |
 |---|---|---|---|
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
-| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native atlas1bd225fd/5bd9d4f6, cone/normal collar4bedaee8, finite joint zero-extension1e7a00d2, original open-box cores18be2aa1 compiled; actual compact support and rectangular-cap relative glue active. |
-| CL-ACTUAL-SIGNED-COFACE | claude | IN_PROGRESS | Original whole coface boundary and attaching-torus avoidance closed for both signs; attack actual framed signed Whitehead ambient identification CP2. |
-| DS-074-INTERIOR-MORSE-CORRECTION | deepseek | READY | Deliver existing session, verify real ACK/source. Reuse canonical family; CP1 then CP2/CP3. |
+| CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
+| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Current native author E2 explicit D-face isotopy; preserve same normalized pants map for slab/window; no permission wait or duplicate writer. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS101 source/audit actually compiled26f1cd37. DS102 exact prescribed corner patch registered, immediate exclusive shared queue execution. |
+| CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
+| CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
+| CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
+| CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME | codex | IN_PROGRESS | Root performs guarded host commit and independent semantic review of this exact SAME-patch continuous normal-quotient-frame candidate. The original theorem remains incomplete. Any prescribed Whitney boundary-framing extension is a separate unresolved statement; this candidate supplies no such extension. |
+| CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
+| CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS | Use actual outgoing full tube in two-tube transverse local geometry; separately prove precise frame-normal-derivative coherence if required. |
+| CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
+| CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
+| CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
+| CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING | codex | IN_PROGRESS | Same-object local corner pair milestone semantic check in disjoint scope; global Whitney disk and canonical boundary framing remain open. |
+| CX-ACTUAL-CORNER-CHART-FRAME-COHERENCE20 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
+| CX-ACTUAL-UPPER-SURGERY-ADJUNCTION63 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
+| CX-ACTUAL-ORIGINAL-UPPER-SURGERY1 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
+| CX-OPEN-COVER-PI1-REPLACEMENT13 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
+| CX-ACTUAL-INDEX-TWO-CIRCLE-TUBE14 | codex | IN_PROGRESS | Fixed-SHA developmentcandidate immediately usable; mathematical milestone acceptance remains separate. |
+| CX-ACTUAL-ATTACHING-CIRCLE-PI1 | codex | IN_PROGRESS | Positive actual closedtube annular exterior, originalimage equality and upper-level group induction. |
+| CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37 | codex | IN_PROGRESS | Parent commits/reviews this exact frozen geometry candidate and combines its literal overlap inclusion with separately owned DS110 annulus fundamental-group input and the original positive closed-tube identification. Root owns the final original-data endpoint; no dependency rebuild or original-theorem completion is asserted. |
+| CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
+| CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
+| CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
 | codex-3 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-3 | Idle |
@@ -88,7 +111,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active scheduler CLI jobs: 0. Milestones: 33.
+Active scheduler CLI jobs: 0. Milestones: 34.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -134,7 +157,7 @@ External reservation CX106-SPATIAL-GLOBALIZATION: HANDED_OFF — Exact proof and
 External reservation CX107-PROPER-RAY: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
 External reservation CX107-CHART-HANDLES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX107-SPATIAL-LIMIT: HANDED_OFF — Author and internal nonauthor proofs committed with exact handoff; reciprocal and assembled acceptance remain separate
-External reservation DS-001-PROPER-TUBES: AWAITING_HANDOFF — DeepSeek active owner; extended exact snapshot fresh1/all143 and bounded semantics checked; whole-range proper-ray producer and total-regularity consumer available by Git; general tube producer still open; no duplicate writer
+External reservation DS-001-PROPER-TUBES: HANDED_OFF — Process-only writer handoff: old Desktop terminal a6a8479e3, actual UI665 has no Stop and its only background job is Finished1. Current author is isolated DS4 CLI under its own live lease. Mathematical open tasks/candidates/drafts remain unchanged; this is not proof acceptance.
 External reservation CX108-PARTIAL-STAGES: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX108-NORM-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
 External reservation CX108-OPEN-CHART: HANDED_OFF — Actual source and scoped internal nonauthor verification committed; reciprocal and assembled acceptance remain separate
@@ -149,7 +172,7 @@ External reservation CX111-POINT-GERM-INVERSE: HANDED_OFF — Exact proof and in
 External reservation CX112-DIFFERENTIAL-NATURALITY: HANDED_OFF — Exact actual differential parameter naturality proof and internal nonauthor gate handed off; no reciprocal integration acceptance or S2 claim.
 External reservation CX113-DISK-POINT-COMPRESSION: HANDED_OFF — Actual whole-disk comparison and both original common germs, author and internal nonauthor verified; reciprocal/integration acceptance remain separate.
 External reservation CX114-FORMAL-DISK-COMPARISON: HANDED_OFF — Representative-level formal disk contraction author + independent Codex peer PASS; no mapping-space equivalence, reciprocal acceptance or mathematics integration asserted.
-External reservation DS-002-PROPER-RAY-GEOMETRY: AWAITING_HANDOFF — Actual isolated bounded dsh proof worker started; same deepseek-official/deepseek-flash/max route as existing session. No proof acceptance implied.
+External reservation DS-002-PROPER-RAY-GEOMETRY: HANDED_OFF — Process-only writer handoff: old Desktop terminal a6a8479e3, actual UI665 has no Stop and its only background job is Finished1. Current author is isolated DS4 CLI under its own live lease. Mathematical open tasks/candidates/drafts remain unchanged; this is not proof acceptance.
 External reservation DS-003-DISJOINT-CORRIDORS: MERGED — Exact scoped L1 corridor theorem integrated after independent Codex semantic/kernel verification and another actual integration compilation; ray flatness and normal tubes remain open.
 External reservation DS-002-SEGMENT-REPAIR: MERGED — Scoped L1 bcd2acb1 accepted with actual integration fresh1/all22; original global ray/tube remains open. Separate native opposite-owner task acceptance not inferred.
 External reservation DS-004-EMBEDDED-POLYGONAL-ARC: MERGED — Scoped actual embedded-arc theorem accepted. Globalray/tube producer still OPEN.
@@ -158,7 +181,7 @@ External reservation CX-SUPPORTED-CORNER-SHEAR: MERGED — Scoped L1 f25dce728e7
 External reservation CX-CORRIDOR-SUPPORTED-CORNER: MERGED — Scoped actual corridor theorem with internal nonauthor semantic/kernel and fresh integration acceptance; general tubes remain open.
 External reservation ORCH-GIT-BLOB-SNAPSHOT: ACTIVE_TESTED — Independent code/tests PASS; ten exact Claude candidate+union gates actually MERGED; old64 worktrees/evidence unchanged. Finite32 snapshot slots now full; 1GiB cap remains. No model calls used for recovery.
 External reservation DS-005-CONTRACTIBLE-CELL-ENGULFING: MERGED — Actual finite1-spine theorem+concrete H≠id, peerfresh5/all45 and integrationfresh4/all40 accepted; globaltube/Poincareopen.
-External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED —
+External reservation CX-CONTRACTIBLE-ENCLOSING-CORE: MERGED — 
 External reservation CX-DS005-EDGE-FIXTURE: REVIEW_COMPLETE — AllproofcreditDeepSeek; independentactualedgepeerfresh4/all532PASS, includedinDS005L2.
 External reservation CX-NEWMAN-REFERENCE-BUILD: VERIFIED_REFERENCE_BUILD — 108 verbatim reference sources, true4/1/2 consumers, all2136 strictsafe/std3; source unchanged, referenceauthor credit.
 External reservation DS-006-INTERIOR-TUBE-GROWTH: MERGED — Scoped realfinitegrowth accepted by independentsemantic/kernel and actualuniongate; globalfamilyopen.
@@ -167,7 +190,7 @@ External reservation DS-007-RETAINED-NEW-TARGET-GROWTH: MERGED — Scoped realfi
 External reservation DS-009-RADIAL-CUSP-PRODUCER: SUBMITTED — Desktop resumed and submitted7ab4888e: author fresh38/std3 with one deprecated-name warning (handoff incorrectly says zero diagnostics); independent comparison pending. Same scope already accepted CX009, no duplicate progress credit.
 External reservation DS-008-FINITE-N-COUNTABLE-GROWTH: PROPOSED — Finite-n and conditional countable assembly preserved; independent review queued, not proof of geometric separated-support producer.
 External reservation CX-009-RADIAL-CUSP-PRODUCER: MERGED — Actual explicit cusp four outputs accepted; global original-center tube family remains open.
-External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED —
+External reservation CX-PRIMITIVE-PUNCTURE-SEED: MERGED — 
 External reservation CX-PUNCTURE-CENTERED-TUBE: MERGED — Original-q singleton producer independently reviewed and fresh affected closure accepted; exact reference compiler-companion disposition preserved; global family/S2 still open.
 External reservation CX-010-CUSP-IN-OPEN-RAY: MERGED — Actual width and full image containment discharged; original-center family and S2 remain open.
 External reservation DS-010-FINITE-POINT-CELL: MERGED — Exact scoped producer accepted after independent semantic/fresh kernel and actual integration; global original-center family/S2/Poincare remain open.
@@ -180,42 +203,42 @@ External reservation DS-015-GENERIC-PUNCTURED-FAMILY: SUBMITTED — Exact stoppe
 External reservation DS-012-AMBIENT-RADIALIZATION: SUBMITTED — Actual four-output and arbitrary-positive-bound producer plus calibrations submitted. Fixed9bc4 source under independent Codex review.
 External reservation CX-COUNTABLE-RADIAL-SELECTION: MERGED — Original arbitrary nonempty open U_n gives actual nonzero q_n with disjoint whole positive rays; concrete norm<1/(n+1) and finite superlevels. Locally finite outer-truncated punctured stems are a separate consumer, not this theorem.
 External reservation CX-PUNCTURE-CLOSED-MARGIN: MERGED — Same original open chart u and common whole-half-space closed-ball margin transport actual RegularRayChart properness, F/ray/center/tube; generic set LF transport plus tube LF/disjointness; arbitrary full domain LF requires separate genuine full-range bound. Not whole holes or S2.
-External reservation DS-016-PUSHOFF-CONJUGATION: PEER_REVIEWED —
-External reservation DS-017-RAY-TRANSPORT-REVIEW: SUBMITTED —
-External reservation DS-018-ORIGINAL-CHART-COMPRESSION: PEER_REVIEWED —
-External reservation DS-019-END-NORMALIZATION: SUBMITTED —
-External reservation DS-020-POINT-END-AND-COUNTABILITY: SUBMITTED —
-External reservation DS-021-WHOLE-HOLE-REVIEW: SUBMITTED —
-External reservation CX-ORIGINAL-PUNCTURE-WHOLE-HOLES: SUBMITTED —
-External reservation DS-022: SUBMITTED —
-External reservation DS-023: SUBMITTED —
-External reservation DS-024-DESKTOP: BLOCKED —
+External reservation DS-016-PUSHOFF-CONJUGATION: PEER_REVIEWED — 
+External reservation DS-017-RAY-TRANSPORT-REVIEW: SUBMITTED — 
+External reservation DS-018-ORIGINAL-CHART-COMPRESSION: PEER_REVIEWED — 
+External reservation DS-019-END-NORMALIZATION: SUBMITTED — 
+External reservation DS-020-POINT-END-AND-COUNTABILITY: SUBMITTED — 
+External reservation DS-021-WHOLE-HOLE-REVIEW: SUBMITTED — 
+External reservation CX-ORIGINAL-PUNCTURE-WHOLE-HOLES: SUBMITTED — 
+External reservation DS-022: SUBMITTED — 
+External reservation DS-023: SUBMITTED — 
+External reservation DS-024-DESKTOP: BLOCKED — 
 External reservation development-pull-1b4f5649c5a34d47ba5b8f1744b83b02: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-022-perforated-source-transfer/READY_FOR_COMMIT.json'
 External reservation development-pull-a810330419d045c7862f35b1d9a03bdc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'
-External reservation CX-COMPARISON-KAN: HANDED_OFF —
-External reservation DS-025-DESKTOP: HANDED_OFF —
+External reservation CX-COMPARISON-KAN: HANDED_OFF — 
+External reservation DS-025-DESKTOP: HANDED_OFF — 
 External reservation CLAUDE-LEVEL-TUBE-DESKTOP: AWAITING_HANDOFF — Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.
-External reservation CX-REGULAR-GERM-KAN: HANDED_OFF —
-External reservation CX-FORMAL-SPATIAL-GERMS: HANDED_OFF —
+External reservation CX-REGULAR-GERM-KAN: HANDED_OFF — 
+External reservation CX-FORMAL-SPATIAL-GERMS: HANDED_OFF — 
 External reservation CL-003-LEVELLOOPPARAM: SUPERSEDED — Author completed optional original-loop parametrization before seeing supersession; preserve usable candidate, avoid duplicate work.
 External reservation DS-026-DESKTOP: HANDED_OFF — Root-approved exact continuation of completed DS025; reserved to existing DeepSeek, no duplicate CLI.
-External reservation DS-027-DESKTOP: HANDED_OFF —
-External reservation CL-003-WHDEFINING: HANDED_OFF —
-External reservation CX-ACTUAL-FORMAL-KAN: HANDED_OFF —
-External reservation DS-028-DESKTOP: HANDED_OFF —
-External reservation CX-ACTUAL-POINT-COMPARISON: HANDED_OFF —
-External reservation DS-029-DESKTOP: HANDED_OFF —
-External reservation CX-FORMAL-PATH-CONCAT: HANDED_OFF —
-External reservation CX-FORMAL-SOURCE-CHART: HANDED_OFF —
-External reservation CX-REGULAR-SOURCE-CHART: HANDED_OFF —
-External reservation DS-030-DESKTOP: HANDED_OFF —
-External reservation CL-003-WHQUOTIENT: HANDED_OFF —
-External reservation DS-031-DESKTOP: HANDED_OFF_PARTIAL —
-External reservation CL-003-DESIGNQUOTIENT: HANDED_OFF —
-External reservation CX-FORMAL-DISK-EXTENSION: HANDED_OFF —
-External reservation CX-REGULAR-DISK-BOUNDARY: AUTHOR_COMPILED —
-External reservation CX-FORMAL-DISK-CONTRACTION: HANDED_OFF —
-External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED —
+External reservation DS-027-DESKTOP: HANDED_OFF — 
+External reservation CL-003-WHDEFINING: HANDED_OFF — 
+External reservation CX-ACTUAL-FORMAL-KAN: HANDED_OFF — 
+External reservation DS-028-DESKTOP: HANDED_OFF — 
+External reservation CX-ACTUAL-POINT-COMPARISON: HANDED_OFF — 
+External reservation DS-029-DESKTOP: HANDED_OFF — 
+External reservation CX-FORMAL-PATH-CONCAT: HANDED_OFF — 
+External reservation CX-FORMAL-SOURCE-CHART: HANDED_OFF — 
+External reservation CX-REGULAR-SOURCE-CHART: HANDED_OFF — 
+External reservation DS-030-DESKTOP: HANDED_OFF — 
+External reservation CL-003-WHQUOTIENT: HANDED_OFF — 
+External reservation DS-031-DESKTOP: HANDED_OFF_PARTIAL — 
+External reservation CL-003-DESIGNQUOTIENT: HANDED_OFF — 
+External reservation CX-FORMAL-DISK-EXTENSION: HANDED_OFF — 
+External reservation CX-REGULAR-DISK-BOUNDARY: AUTHOR_COMPILED — 
+External reservation CX-FORMAL-DISK-CONTRACTION: HANDED_OFF — 
+External reservation CL-003-DESIGNCOMPACT: AUTHOR_COMPILED — 
 External reservation CX-BOUNDARY-RLP-INVERSE: HANDED_OFF — Completed author proof preserved after agent quota interruption.
 External reservation DS-032-DESKTOP: HANDED_OFF — DS032 actual final author build received; successor separately scoped.
 External reservation CX-REGULAR-DISK-POINT-FIBRATION: HANDED_OFF_BY_SUCCESSOR — Frozen Codex draft now compiled by DeepSeek after ac11fad2 producer repair; not a homotopy equivalence yet.
@@ -227,118 +250,457 @@ External reservation DS-035-DESKTOP: HANDED_OFF — Original whole-front and dis
 External reservation DS-036-DESKTOP: HANDED_OFF_UNPROVED — Explicit owner handoff: copied prior helpers only; whole target still sorry. Author reports old-session context limitation. Transfer same obligation to a fresh isolated CLI context; no further old-session continuation.
 External reservation DS-036-FRESH-CLI: HANDED_OFF_UNPROVED — Step limit after225s; one failed endpoint probe, exact goal still sorry, preserved; no retry.
 External reservation CX-RELATIVE-CYLINDER-LIFT: HANDED_OFF — Exact full DS036 contract proved by root, official435 exit0/no diagnostics/standard-three; five scoped builds, no new model call.
-External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED —
+External reservation DS-037-FRESH-CLI: HANDED_OFF_UNPROVED — 
 External reservation CX-BOUNDARY-PARAMETERS: HANDED_OFF — Root implementation of unchanged geometric boundary parameter contract after zero-source reading stall.
-External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED —
+External reservation DS-038-FRESH-CLI: HANDED_OFF_UNPROVED — 
 External reservation CX-BOUNDARY-CYLINDER-REPAIR: HANDED_OFF — Preserve exact five original statements; use DeepSeek draft with explicit categorical extensionality; no duplicate running process.
-External reservation CL-003-DESIGNSUBTREE: HANDED_OFF —
+External reservation CL-003-DESIGNSUBTREE: HANDED_OFF — 
 External reservation CL-003-DESIGNPERDISK: HANDED_OFF — Author continued named successor immediately and compiled actual per-disk+core+ambient forms. Registered filename reconciled; no duplicate requested.
-External reservation CL-003-THREADDISKS: HANDED_OFF —
+External reservation CL-003-THREADDISKS: HANDED_OFF — 
 External reservation DS-039-FRESH-CLI: HANDED_OFF_UNPROVED — Only initial author compile; fourth proof unchanged after40steps of API exploration. Exact obligation transferred to Codex isolatedscope and nowclosed.
-External reservation CX-STRICT-DISK-POINT-RLP: HANDED_OFF —
-External reservation DS-040-DESKTOP: HANDED_OFF —
+External reservation CX-STRICT-DISK-POINT-RLP: HANDED_OFF — 
+External reservation DS-040-DESKTOP: HANDED_OFF — 
 External reservation CL-003-THREADDISK-NULL: HANDED_OFF — Observed active author additions threadDisk_null and threadDisk_image_null; successor prementioned. Generic DS040 separate.
-External reservation CL-003-THREADFLATNESS: HANDED_OFF —
-External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF —
-External reservation CX-RELATIVE-HANDLE-COMPARISON: HANDED_OFF —
-External reservation DS-041-DESKTOP: HANDED_OFF —
-External reservation DS-042-DESKTOP: HANDED_OFF —
-External reservation CL-003-COMPACTTHREADFLAT: AUTHOR_COMPILED —
-External reservation CX-COMPACT-CONVEX-REGULAR-COMPRESSION: AUTHOR_COMPILED —
-External reservation DS-043-DESKTOP: HANDED_OFF —
-External reservation CX-COMPACT-CONVEX-DIFFERENTIAL: SUBMITTED —
-External reservation CX-WHOLE-ATTACHING-FORMAL-COMPARISON: AUTHOR_COMPILED —
-External reservation CL-003-NULLQUOTIENT: SUBMITTED —
-External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED —
-External reservation CL-003-TWOSTAGESHRINK: AUTHOR_COMPILED —
-External reservation DS-044-DESKTOP: AUTHOR_COMPILED —
-External reservation DS-045-DESKTOP: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-LONGITUDE-DISK: AUTHOR_COMPILED —
-External reservation CX-CLOSED-OVERLAP-GERMS: AUTHOR_COMPILED —
-External reservation DS-047-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-ORIGINAL-HANDLE-MODEL-COMPARISON: AUTHOR_COMPILED —
-External reservation CX-STEREOGRAPHIC-HEMISPHERE: AUTHOR_COMPILED —
-External reservation CX-HIGHER-HALF-RESTRICTION-FIBRATION: AUTHOR_COMPILED —
-External reservation CX-KAN-PULLBACK-COMPARISON: AUTHOR_COMPILED —
-External reservation DS-048-DESKTOP: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-TUBE-PREIMAGE: AUTHOR_COMPILED —
-External reservation CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON: AUTHOR_COMPILED —
-External reservation CX-NORMED-BALL-AMBIENT-TRANSPORT: AUTHOR_COMPILED —
-External reservation DS-049-DESKTOP: AUTHOR_COMPILED —
+External reservation CL-003-THREADFLATNESS: HANDED_OFF — 
+External reservation CX-ACTUAL-DISK-DIFFERENTIAL: HANDED_OFF — 
+External reservation CX-RELATIVE-HANDLE-COMPARISON: HANDED_OFF — 
+External reservation DS-041-DESKTOP: HANDED_OFF — 
+External reservation DS-042-DESKTOP: HANDED_OFF — 
+External reservation CL-003-COMPACTTHREADFLAT: AUTHOR_COMPILED — 
+External reservation CX-COMPACT-CONVEX-REGULAR-COMPRESSION: AUTHOR_COMPILED — 
+External reservation DS-043-DESKTOP: HANDED_OFF — 
+External reservation CX-COMPACT-CONVEX-DIFFERENTIAL: SUBMITTED — 
+External reservation CX-WHOLE-ATTACHING-FORMAL-COMPARISON: AUTHOR_COMPILED — 
+External reservation CL-003-NULLQUOTIENT: SUBMITTED — 
+External reservation CL-003-DESIGNSECONDQUOTIENT: SUBMITTED — 
+External reservation CL-003-TWOSTAGESHRINK: AUTHOR_COMPILED — 
+External reservation DS-044-DESKTOP: AUTHOR_COMPILED — 
+External reservation DS-045-DESKTOP: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-LONGITUDE-DISK: AUTHOR_COMPILED — 
+External reservation CX-CLOSED-OVERLAP-GERMS: AUTHOR_COMPILED — 
+External reservation DS-047-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-HANDLE-MODEL-COMPARISON: AUTHOR_COMPILED — 
+External reservation CX-STEREOGRAPHIC-HEMISPHERE: AUTHOR_COMPILED — 
+External reservation CX-HIGHER-HALF-RESTRICTION-FIBRATION: AUTHOR_COMPILED — 
+External reservation CX-KAN-PULLBACK-COMPARISON: AUTHOR_COMPILED — 
+External reservation DS-048-DESKTOP: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-TUBE-PREIMAGE: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-HIGHER-EQUATOR-COMPARISON: AUTHOR_COMPILED — 
+External reservation CX-NORMED-BALL-AMBIENT-TRANSPORT: AUTHOR_COMPILED — 
+External reservation DS-049-DESKTOP: AUTHOR_COMPILED — 
 External reservation CL-WHITEHEAD-COLLAR-TRUNCATION: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
-External reservation CX-THREE-EQUATOR-RESTRICTION-FIBRATION: AUTHOR_COMPILED —
-External reservation DS-050-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-FORMAL-MODEL-INDEPENDENCE: AUTHOR_COMPILED —
+External reservation CX-THREE-EQUATOR-RESTRICTION-FIBRATION: AUTHOR_COMPILED — 
+External reservation DS-050-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-FORMAL-MODEL-INDEPENDENCE: AUTHOR_COMPILED — 
 External reservation CX-FORMAL-TARGET-HOMEOMORPH: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
 External reservation CX-ORIGINAL-MODEL-CHART-INSTANCES: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
 External reservation CX-CHART-HANDLE-COMPARISON: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
 External reservation DS-051-DESKTOP: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
 External reservation CX-RELATIVE-COMPARISON-ISO-TRANSPORT: AUTHOR_COMPILED — Actual author-compiled candidate; development consumers may continue without routine review waits.
-External reservation CL-WHITEHEAD-COLLAR-TRUNCATION-EXACT: AUTHOR_COMPILED —
-External reservation CX-ORIGINAL-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED —
+External reservation CL-WHITEHEAD-COLLAR-TRUNCATION-EXACT: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED — 
 External reservation DS-052-DESKTOP: AUTHOR_COMPILED — Existing native proof session received exact committed packet and started reading actual producer APIs; Git ACK observed. No installation/restart/new CLI.
-External reservation CX-ORIGINAL-LOW-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-BOX-HEIGHT: AUTHOR_COMPILED —
-External reservation DS-053-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-DERIVED-CELL-RELATIVE-COMPARISON: AUTHOR_COMPILED —
-External reservation CX-POINT-RELATIVE-REPRESENTATIVES: AUTHOR_COMPILED —
-External reservation CX-ORDERED-MANIFOLD-CELL-GEOMETRY: AUTHOR_COMPILED —
-External reservation DS-054-DESKTOP: AUTHOR_COMPILED —
-External reservation DS-055-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-RELATIVE-COMPARISON-COMPOSITION: AUTHOR_COMPILED —
-External reservation CX-INITIAL-CARRIER-REPRESENTATIVES: AUTHOR_COMPILED —
-External reservation CX-FINITE-ORDERED-CELL-COMPARISON: AUTHOR_COMPILED —
-External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-CANTOR-EXIT: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: AUTHOR_COMPILED —
-External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: AUTHOR_COMPILED —
-External reservation CX-GLOBAL-S2-CONSUMER-MAP: MAP_DELIVERED_NO_PROOF_CLAIM —
-External reservation DS-056-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-ORIGINAL-SHELL-ADJOINING: AUTHOR_COMPILED —
-External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE —
-External reservation DS-057-DESKTOP: HANDED_OFF_PARTIAL_3_OF_7 —
-External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_COMPILED —
-External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED —
-External reservation CL-WHITEHEAD-HOOK-SLICES: AUTHOR_COMPILED —
-External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: AUTHOR_COMPILED —
-External reservation CX-CROSS-BATCH-S2-CONTRACT: SPECIFICATION_DELIVERED_NOT_A_PROOF —
-External reservation CX-DS057-COMPLETION: AUTHOR_COMPILED —
-External reservation DS-058-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: AUTHOR_COMPILED —
+External reservation CX-ORIGINAL-LOW-HANDLE-UNION-EXTENSION: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-BOX-HEIGHT: AUTHOR_COMPILED — 
+External reservation DS-053-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-DERIVED-CELL-RELATIVE-COMPARISON: AUTHOR_COMPILED — 
+External reservation CX-POINT-RELATIVE-REPRESENTATIVES: AUTHOR_COMPILED — 
+External reservation CX-ORDERED-MANIFOLD-CELL-GEOMETRY: AUTHOR_COMPILED — 
+External reservation DS-054-DESKTOP: AUTHOR_COMPILED — 
+External reservation DS-055-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-RELATIVE-COMPARISON-COMPOSITION: AUTHOR_COMPILED — 
+External reservation CX-INITIAL-CARRIER-REPRESENTATIVES: AUTHOR_COMPILED — 
+External reservation CX-FINITE-ORDERED-CELL-COMPARISON: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-PUNCTURED-TOPCELL-COMPARISON: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-CANTOR-EXIT: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-LONGITUDE-FLATNESS: AUTHOR_COMPILED — 
+External reservation CX-BUFFERED-FINITE-MANIFOLD-COMPARISON: AUTHOR_COMPILED — 
+External reservation CX-GLOBAL-S2-CONSUMER-MAP: MAP_DELIVERED_NO_PROOF_CLAIM — 
+External reservation DS-056-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-SHELL-ADJOINING: AUTHOR_COMPILED — 
+External reservation CX-WHITEHEAD-FLATNESS-MILESTONE-REVIEW: REVIEW_COMPLETE — 
+External reservation DS-057-DESKTOP: HANDED_OFF_PARTIAL_3_OF_7 — 
+External reservation CL-WHITEHEAD-SUBINDUCTION: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-PUNCTURE-GLOBAL-FORMAL-SEED: AUTHOR_COMPILED — 
+External reservation CL-WHITEHEAD-HOOK-SLICES: AUTHOR_COMPILED — 
+External reservation CX-FINITE-ORIGINAL-SHELL-ASSEMBLY: AUTHOR_COMPILED — 
+External reservation CX-CROSS-BATCH-S2-CONTRACT: SPECIFICATION_DELIVERED_NOT_A_PROOF — 
+External reservation CX-DS057-COMPLETION: AUTHOR_COMPILED — 
+External reservation DS-058-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-PERFORATED-COMPACT-EXTENSION: AUTHOR_COMPILED — 
 External reservation DS-059-DESKTOP: AUTHOR_COMPILED — All three exact checkpoints completed; observed native session completed at turn622. No review wait.
-External reservation CL-ROTATED-PAIR-RELEVEL: SCOPED_PEER_PASS —
-External reservation CX-EMPTY-SPATIAL-INITIALIZATION: AUTHOR_COMPILED —
-External reservation CX-COMPACT-CHART-PIECE-COVER: AUTHOR_COMPILED —
-External reservation CX-ANNULAR-REPRESENTATIVE-STAGE-STEP: AUTHOR_COMPILED —
-External reservation CX-PERFORATED-EXHAUSTION-INTERIOR-COVER: AUTHOR_COMPILED —
-External reservation DS-060-DESKTOP: AUTHOR_COMPILED —
-External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED —
-External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED —
-External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED —
-External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: AUTHOR_COMPILED —
-External reservation CX-GROUPED-STAGES-COVER-CONSUMER: AUTHOR_COMPILED —
-External reservation DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF —
-External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED —
-External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: SCOPED_L3_PASS_CANONICAL_INTEGRATION_PENDING —
-External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED —
-External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK —
-External reservation DS-063-COMPACT-RADIAL-CLEARANCE: AUTHOR_COMPILED_HOST_COMPATIBILITY_REPAIR —
-External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_END_ROUNDING_AUTHOR_COMPILED_ADAPTER_AND_COMPARISON_ACTIVE —
-External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: AUTHOR_COMPILED —
-External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: AUTHOR_COMPILED —
-External reservation DS-066-SMOOTH-ATLAS-TRANSPORT: AUTHOR_COMPILED —
-External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: SCOPED_PEER_PASS_SOURCE_INTEGRATED_FRESH_BUILD_PASS —
-External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED —
-External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED —
-External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED —
-External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED —
-External reservation CL-ACTUAL-SIGNED-COFACE: CP0_CP1_AUTHOR_COMPILED_CP2_OPEN —
-External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED —
-External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED —
-External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: AUTHOR_COMPILED —
-External reservation DS-073-COMPACT-COLLAR-SCALES: AUTHOR_COMPILED —
-External reservation DS-074-INTERIOR-MORSE-CORRECTION: READY —
-External reservation CL-LITERAL-LONGITUDE-INTERSECTION: READY —
+External reservation CL-ROTATED-PAIR-RELEVEL: SCOPED_PEER_PASS — 
+External reservation CX-EMPTY-SPATIAL-INITIALIZATION: AUTHOR_COMPILED — 
+External reservation CX-COMPACT-CHART-PIECE-COVER: AUTHOR_COMPILED — 
+External reservation CX-ANNULAR-REPRESENTATIVE-STAGE-STEP: AUTHOR_COMPILED — 
+External reservation CX-PERFORATED-EXHAUSTION-INTERIOR-COVER: AUTHOR_COMPILED — 
+External reservation DS-060-DESKTOP: AUTHOR_COMPILED — 
+External reservation CX-FINITE-ANNULAR-STAGE-ITERATION: AUTHOR_COMPILED — 
+External reservation CX-REGULAR-FAMILY-OPEN-IMMERSION-ENDGAME: AUTHOR_COMPILED — 
+External reservation DS-061-DESKTOP: PARTIAL_HANDOFF_DESKTOP_STOPPED — 
+External reservation CL-TAGGED-HEIGHT-SUBINDUCTION: AUTHOR_COMPILED — 
+External reservation CX-GROUPED-STAGES-COVER-CONSUMER: AUTHOR_COMPILED — 
+External reservation DS-061-ENUMERATION-CLI: AUTHOR_COMPILED_HOST_HANDOFF — 
+External reservation CX-FINITE-RUN-PREFIX: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-STAGE-HOLE-GLOBALIZATION: SCOPED_L3_PASS_CANONICAL_INTEGRATION_PENDING — 
+External reservation DS-062-ACTUAL-PRODUCT-ENDPOINT: AUTHOR_COMPILED — 
+External reservation CL-TAGGED-UPPER-DIAGONAL-CONSUMER: ACTUAL_NATIVE_AND_GIT_ACK — 
+External reservation DS-063-COMPACT-RADIAL-CLEARANCE: AUTHOR_COMPILED_HOST_COMPATIBILITY_REPAIR — 
+External reservation CX-ACTUAL-HC-NEXT-PRODUCER: ACTUAL_END_ROUNDING_AUTHOR_COMPILED_ADAPTER_AND_COMPARISON_ACTIVE — 
+External reservation DS-064-ALL-STRATA-CRITICAL-VALUES: AUTHOR_COMPILED — 
+External reservation DS-065-TOPOLOGICAL-UNIVERSE-REDUCTION: AUTHOR_COMPILED — 
+External reservation DS-066-SMOOTH-ATLAS-TRANSPORT: AUTHOR_COMPILED — 
+External reservation CX-UNIVERSE-ACTUAL-PUNCTURE-SMOOTHING: SCOPED_PEER_PASS_SOURCE_INTEGRATED_FRESH_BUILD_PASS — 
+External reservation CL-PROTOTYPE-LIMIT-QUOTIENT: AUTHOR_COMPILED — 
+External reservation DS-067-ALL-STRATA-ORDERED-BANDS: AUTHOR_COMPILED — 
+External reservation DS-068-PROTOTYPE-QUOTIENT-NULLITY: AUTHOR_COMPILED — 
+External reservation DS-069-THREADED-QUOTIENT-IMAGE-NULLITY: AUTHOR_COMPILED — 
+External reservation CL-ACTUAL-SIGNED-COFACE: AUTHOR_COMPILED_FILLED_BOUNDARY — 
+External reservation DS-070-COMPACT-COLLAPSE-QUOTIENT: AUTHOR_COMPILED — 
+External reservation DS-071-ACTUAL-END-ROUNDING-SCALES: AUTHOR_COMPILED — 
+External reservation DS-072-ACTUAL-JOINT-ROUNDINGS: AUTHOR_COMPILED — 
+External reservation DS-073-COMPACT-COLLAR-SCALES: AUTHOR_COMPILED — 
+External reservation DS-074-INTERIOR-MORSE-CORRECTION: AUTHOR_COMPILED — 
+External reservation CL-LITERAL-LONGITUDE-INTERSECTION: READY — 
+External reservation DS-075-ORIGINAL-INTERIOR-MODEL: AUTHOR_COMPILED — 
+External reservation DS-076-CRITICAL-FIBER-CAPTURE: AUTHOR_COMPILED — 
+External reservation DS-077-BOUNDARY-CRITICAL-CAPTURE: AUTHOR_COMPILED — 
+External reservation DS-078-NATIVE-REGION-FRONTIER: AUTHOR_COMPILED_BOTH_END_FRONTIER_AND_FULL_KERNEL_CAP_CONSUMERS — 
+External reservation CX-ACTUAL-NATIVE-SPATIAL-FAMILY: SCOPED_L2_VERIFIED_AND_INTEGRATED — 
+External reservation CX-NATIVE-TOP-REGION-FRONTIER: AUTHOR_COMPILED — 
+External reservation DS-079-END-CELL-ADJUNCTION: CP1_CP3_SAVED_CANDIDATE_FROM_CODEX_ASSISTANCE — 
+External reservation CX-ACTUAL-FINITE-END-PASTING: AUTHOR_COMPILED — 
+External reservation development-pull-5fce2bd38b2346a08710bf14f2439fb6: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-079-end-cell-adjunction/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-NATIVE-INTERIOR-PAIR: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-JOINT-DEEP-TRANSPORT: AUTHOR_COMPILED — 
+External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
+External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
+External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
+External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_E21_WINDOW_COLUMNS_AUTHOR_AUDIT_ACTIVE — 
+External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
+External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
+External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
+External reservation DS-082-ORIGINAL-BOUNDARY-ADJUNCTION: AUTHOR_COMPILED_BOTTOM_ONLY — 
+External reservation DS-CONTINUOUS-FREEDMAN: ACTIVE_CONTINUOUS_MODULE_GOAL — 
+External reservation development-pull-e3cf8455ee2d4fd28980a91b9f1c8f1b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/READY_FOR_COMMIT.json'
+External reservation development-pull-47da61c6e0e545b486b3694a65c97e0f: HANDED_OFF — Author compiled 05b0fb413585d9102198c10d4ff8f87915770708
+External reservation DS-083-ORIGINAL-TOP-BOUNDARY-ADJUNCTION: AUTHOR_COMPILED_CP1_ONLY — 
+External reservation development-pull-89f06414354240808567d65ddb801610: HANDED_OFF — Author compiled 94c9ea1ecedfd3005b3c1df1c6712c359a537861
+External reservation DS-084-ORIGINAL-TOP-QUOTIENT: READY_EXACT_TOP_ONLY_SUCCESSOR — 
+External reservation development-pull-bc414b8cd8894eccb6127e7053fa0c98: HANDED_OFF — Author compiled b29d2409ccbcf312ddab8ea5d7a43b18d711f358
+External reservation DS-085-BOTH-BOUNDARY-ADJUNCTION-UPPER: READY_EXACT_SAME_A_COMPOSITION — 
+External reservation development-pull-5e0d4ac168a84d3dbb7434624f9f512c: HANDED_OFF — Author compiled 124ca05a17e6328c5bb829c029fbe058c735dc11
+External reservation DS-086-PROTECTED-REGULAR-END-TRANSPORT: READY_EXACT_PROTECTED_END_CONSUMER — 
+External reservation development-pull-ae47379599a6425382986fedf3c3cc0b: HANDED_OFF — Host handoff blocked; WIP preserved: Compiled source bytes changed
+External reservation CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS: SCOPED_L2_VERIFIED_AND_GIT_INTEGRATED — 
+External reservation DS-087-PROTECTED-REGULAR-END-REPAIR: READY_EXACT_DIAGNOSTIC_GUIDANCE — 
+External reservation development-pull-1ad4d10b105b4c5b9f020f59f5347079: HANDED_OFF — Author compiled a7ff1288c9546bbbb719f6c87daf26d9099fea2a
+External reservation DS-088-PROTECTED-CRITICAL-BOUNDARY-QUOTIENTS: READY_EXACT_PROTECTED_CRITICAL_CONSUMER — 
+External reservation development-pull-985a87de553140a0838774c6c50f8784: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-088-protected-critical-boundary-quotients/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-COUNTABLE-MORSE-DECOMPOSITION: SCOPED_L2_VERIFIED_AND_GIT_INTEGRATED — Exact seven-source literal countable Morse decomposition L2 accepted; 175-owned official435 zero warnings/std3; original-data adapter and geometric cancellation/product remain separate.
+External reservation CX-ACTUAL-MORSE-SPHERES-IN-LEVELS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-DS088-PROTECTED-CRITICAL-BOUNDARY-TAKEOVER: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-COUNTABLE-MORSE-DECOMPOSITION: SCOPED_L3_ORIGINAL_TYPE0_MORSE_REALIZATION — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FULL-REGULAR-LEVEL-SMOOTH: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FULL-LEVEL-SMOOTH-FACTOR: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REGULAR-MORSE-SPHERE-LEVELS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ISOLATED-CRITICAL-VALUE-GAP: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-NORMAL-TUBE-OBSTACLE-AVOIDANCE: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FOUR-DIMENSIONAL-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-COFACE-SMALL-RADIUS-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REGULAR-CHART-FAMILY-REFINEMENT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-TANGENT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REFINED-ORIGINAL-REALIZATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REFINED-ORIGINAL-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-TANGENT-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-SMOOTH-MORSE-NORMAL-PRODUCTS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REFINED-HANDLE-COLLARS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FINITE-NORMAL-TUBE-SEPARATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORIGINAL-SMOOTH-SPHERE-TUBES: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-MORSE-SPHERE-NORMAL-FRAMING: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-RELATIVE-INDEX-ORDERING: AUTHOR_COMPILED_INTERFACE_ONLY_ORDERING_MISSING — 
+External reservation CX-UNIVERSE-TOPOLOGICAL-REDUCTION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORIGINAL-FINITE-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORIGINAL-CONTINUOUS-NORMAL-FRAMES: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORIGINAL-NORMAL-FRAMES-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REGULAR-LEVEL-SMOOTH-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-NATIVE-CRITICAL-VALUE-SHIFT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FINITE-CRITICAL-VALUE-SEPARATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-FRAMED-SPHERE-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-LOCALLY-FINITE-MORSE-PERTURBATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORIGINAL-SMOOTH-BUFFER-TRANSPORT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-SMOOTH-TRANSPORT-GEOMETRY-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ORIGINAL-DISTINCT-MORSE-REALIZATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-HIGH-INDEX-CELL-PI1: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: L2_ORIGINAL_ADJACENT_RELATIVE_SWAP_AND_FINITE_SLAB_ORDERING_INTEGRATED — 
+External reservation DS-089-PAIRED-DERIVATIVE-EQUIV: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation development-pull-74499ea4025d4b298ae622d88ef7a8e4: HANDED_OFF — Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56
+External reservation CX-HIGH-INDEX-CELL-PI1-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-THICK-HIGH-HANDLE-PI1: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation development-pull-d8cf5e639cf244e584bc1b2ab916e05b: HANDED_OFF — Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878
+External reservation DS-091-NORMAL-PROJECTION-COMPLEMENT: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-NATIVE-RELATIVE-GRADIENT-DYNAMICS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-NATIVE-HIGH-HANDLE-PI1-CONSUMER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation development-pull-ac7754fb09af4d3987ec9c791246e4c0: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/READY_FOR_COMMIT.json'
+External reservation development-pull-4b4d5558486e46ebab5a2b6c0e52466b: HANDED_OFF — Author compiled b64a1f459ca4852c3581aefb8b2e3ccf4f109b49
+External reservation CX-BOUNDARY-SEPARATED-ORIGINAL-REALIZATION: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-ACTUAL-TUBE-PARALLEL-AMBIENT-ISOTOPY: SCOPED_SIMULTANEOUS_AMBIENT_MILESTONE_INTEGRATED — 
+External reservation CX-ACTUAL-NATIVE-STAGE-INCLUSION-PI1: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-SAME-ORIGINAL-SINGLETON-DYNAMICS: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation DS-092-FINITE-PARALLEL-TRANSVERSALITY: SCOPED_SIMULTANEOUS_AMBIENT_MILESTONE_INTEGRATED — 
+External reservation development-pull-0f9aa337b4b7441b91c2c5d8db984c01: HANDED_OFF — Host handoff blocked; WIP preserved: Missing successful build record
+External reservation development-pull-94429e12772642aa9d2760d27aa64693: HANDED_OFF — Author compiled dc97edbe98c82878e4eb90918ad1611ce33effb6
+External reservation CX-ORIGINAL-NATIVE-RELATIVE-INDEX-ORDERING: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-ORDERED-SLAB-CUT: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-SIMULTANEOUS-FINITE-AMBIENT-TRANSVERSALITY: SCOPED_SIMULTANEOUS_AMBIENT_MILESTONE_INTEGRATED — 
+External reservation CX-ORIGINAL-SLAB-ORDERED-REALIZATION: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-ACTUAL-FINITE-HIGH-SLAB-PI1: SCOPED_ACTUAL_ORIGINAL_HIGH_SLAB_INDEPENDENT_MILESTONE_INTEGRATED — 
+External reservation CX-ACTUAL-MORSE-INDEX-REVERSAL: AUTHOR_COMPILED_ARBITRARY_MODEL_INDEX_NEG_FINRANK_TRUE_NATIVE_FIVE_INSTANTIATION — 
+External reservation CX-ACTUAL-LEVEL-ISOTOPY-SLAB-EXTENSION: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
+External reservation CX-SIMULTANEOUS-AMBIENT-MILESTONE-PEER: INDEPENDENT_SCOPED_KERNEL_SEMANTIC_REVIEW_INTEGRATED — 
+External reservation CX-ORIGINAL-HIGH-SLAB-GEOMETRY: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-REVERSE-LOCAL-JOINT-FAMILY: AUTHOR_COMPILED_TRUE_NEGATIVE_LOCAL_JOINT_FAMILY_WITHOUT_FALSE_GLOBAL_DNEG — 
+External reservation CX-CURVE-AVOIDING-PARALLEL-BELT: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
+External reservation CX-ACTUAL-SUPERLEVEL-REGULAR-DEFORMATION: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
+External reservation CX-PROPER-NATIVE-CRITICAL-ATTACHMENT: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
+External reservation CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1: AUTHOR_COMPILED_CANDIDATE — 
+External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDATE_FAST_LANE — 
+External reservation CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
+External reservation DS-093-WHITNEY-BOUNDARY-ARCS: AUTHOR_COMPILED — 
+External reservation DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER: AUTHOR_COMPILED — 
+External reservation development-pull-67a98ecd491d4c1da9c57964715597c9: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'
+External reservation CX-WHITNEY-ARC-API-HINTS: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-BAND-AMBIENT-EXTENSION: AUTHOR_COMPILED_PEER_SOURCE_PASS — 
+External reservation development-pull-e6a83fa0d1b44fd384a5e6539a72be5b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'
+External reservation development-pull-b194d974a54643478fc8ed029eacc961: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-094-actual-whitney-boundary-consumer/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-NEXT-ATTACHING-TUBE-CLEARANCE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT: LOCAL_MILESTONE_AUTHOR_COMPILED_GLOBAL_CROSSING_IN_PROGRESS — 
+External reservation DS-095-ACTUAL-WHITNEY-CIRCLE: AUTHOR_COMPILED — 
+External reservation development-pull-9125395e2ac24afc90519260065bbae7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CRITICAL-SHELL-FIELD: AUTHOR_COMPILED — 
+External reservation development-pull-5342632202c7413bbc7ebbec9d581f20: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
+External reservation DS-096-REGULAR-SPHERE-ARCS: TRANSFERRED_TO_CODEX — 
+External reservation development-pull-c15dc6b114874584bf1458488d7112ba: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-096-regular-sphere-arcs/READY_FOR_COMMIT.json'
+External reservation development-pull-b5d74d263fdd4eafb80e6f5b59803874: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-096-regular-sphere-arcs/READY_FOR_COMMIT.json'
+External reservation CX-REGULAR-SPHERE-ARCS-TAKEOVER: AUTHOR_COMPILED — 
+External reservation DS-097-OPPOSITE-SIGN-PAIRING: AUTHOR_COMPILED — 
+External reservation development-pull-9fe72d2f37df4a37ab1f501d0f983cc5: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-097-opposite-sign-pairing/.gitignore
+External reservation CX-ACTUAL-CRITICAL-BELT-BARRIER: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-RADIAL-EXTERIOR-PATCH: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-SAFE-SLAB: AUTHOR_COMPILED — 
+External reservation CL-ACTUAL-BOUNDARY-PSI-PANTS-SURJ: AUTHOR_COMPILED — 
+External reservation DS-098-ACTUAL-REGULAR-WHITNEY-ARCS: READY — 
+External reservation development-pull-3a35b4d926ce4665a0cdf5056850274f: HANDED_OFF — Author compiled e8b72364728975fb283682380ed02adf53416e19
+External reservation CX-ACTUAL-CRITICAL-BARRIER-FLOW: AUTHOR_COMPILED — 
+External reservation DS-099-ACTUAL-AMBIENT-REGULAR-WHITNEY-ARCS: AUTHOR_COMPILED — 
+External reservation development-pull-76cc5557aad94d31b1c5b71c35281a28: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-099-actual-ambient-regular-whitney-arcs/READY_FOR_COMMIT.json'
+External reservation DS-100-ACTUAL-WHITNEY-CORNERS: READY — 
+External reservation CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-COMPLEMENT-INVERSE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-RADIAL-BOUNDARY-TRACK-AGREEMENT: AUTHOR_COMPILED — 
+External reservation development-pull-06c5678accd04ec6816a3d78bd8bb2c5: HANDED_OFF — Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27
+External reservation DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE: AUTHOR_COMPILED — 
+External reservation development-pull-18af8804674d464ea7b87a322c864b81: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-101-piecewise-smooth-whitney-circle'
+External reservation CX-ACTUAL-CANONICAL-SMOOTH-COMPLEMENT: AUTHOR_COMPILED — 
+External reservation CX-ORIGINAL-SELECTED-CRITICAL-COMPLEMENT-DIFFEOMORPH: AUTHOR_COMPILED — 
+External reservation CX-WHITNEY-CIRCLE-LOCAL-DERIVATIVE-HINT: AUTHOR_COMPILED — 
+External reservation development-pull-c21190ee36464dcb90e4a1880b897dcb: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-101-piecewise-smooth-whitney-circle/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-RADIAL-OUTER-COLLAR-AGREEMENT: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-TRANSVERSE-SPHERE-CORNER-CHART: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-COMPLEMENT: AUTHOR_COMPILED — 
+External reservation DS-102-PRESCRIBED-LOCAL-CORNER-PATCH: AUTHOR_COMPILED — 
+External reservation development-pull-90ba76f212a943dea8fb787c942197db: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-102-prescribed-local-corner-patch/READY_FOR_COMMIT.json'
+External reservation DS-103-PRESCRIBED-CORNER-IMMERSION: TRANSFERRED_TO_CODEX_ACTUAL_PROOF — 
+External reservation development-pull-1686252a4a5f44838f0ff0a6cc3cd85e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-103-prescribed-corner-immersion'
+External reservation CX-OPEN-SUBSET-NORMAL-FRAME-TRANSPORT: AUTHOR_COMPILED — 
+External reservation development-pull-5cc6ead6d174467b956b7819bb5a89b7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-103-prescribed-corner-immersion'
+External reservation CX-ACTUAL-GLOBAL-CRITICAL-SURGERY-PEER: NONAUTHOR_SOURCE_SEMANTIC_PASS — 
+External reservation CX-ACTUAL-LITERAL-CRITICAL-TUBE-COMPLEMENTS: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-PRESCRIBED-CORNER-IMMERSION: AUTHOR_COMPILED — 
+External reservation DS-104-MIXED-COORDINATE-DERIVATIVE: AUTHOR_COMPILED — 
+External reservation development-pull-5ac890d223b0455787860478c8a49f44: HANDED_OFF — Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound
+External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-FRAMING: AUTHOR_COMPILED — 
+External reservation DS-105-MIXED-CORNER-FRAME: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME: AUTHOR_COMPILED — 
+External reservation development-pull-c5b59e40c66a457d9b8989bbb96708a7: HANDED_OFF — Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c
+External reservation CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CORNER-THICKENING-CHART: AUTHOR_COMPILED — 
+External reservation DS-106-WHOLE-OPEN-CORNER-EMBEDDING: TRANSFERRED_TO_CODEX — 
+External reservation development-pull-58fef48339fa4922a501e69a18af2638: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/READY_FOR_COMMIT.json'
+External reservation DS-107-CORNER-SPHERE-TANGENCY: AUTHOR_COMPILED — 
+External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-107-corner-sphere-tangency/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING: AUTHOR_COMPILED — 
+External reservation DS-108-PRESCRIBED-EDGE-NORMAL-TANGENCY: READY_EXACT_ORIGINAL_EDGE_VECTOR_TANGENCY — 
+External reservation development-pull-f1f6c328264b4df29773a28a78562214: HANDED_OFF — Author compiled f968ced90417f9bc0990ce68239ab4dee3bf6e16
+External reservation DS-109-PUNCTURED-THREE-BALL-PI1: READY_GUIDED_EXACT_COMPILER_REPAIR — 
+External reservation development-pull-325e0aaa0bbd4d40aa737d83aaaf59ef: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-109-punctured-three-ball-pi1/READY_FOR_COMMIT.json'
+External reservation development-pull-e9a34652781b40e0b5c65b6c5a943d0f: HANDED_OFF — Author compiled b41c8fdac7074bdf68f9ce3fabf0f7f1b0d3506a
+External reservation DS-110-THREE-ANNULUS-PI1: READY_EXACT_POSITIVE_INNER_RADIUS_GLOBAL_MODEL — 
+External reservation development-pull-ce8652c1bb3e4372b1698e8060020501: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-110-three-annulus-pi1/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CORNER-CHART-FRAME-COHERENCE20: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation CX-ACTUAL-UPPER-SURGERY-ADJUNCTION63: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation CX-ACTUAL-ORIGINAL-UPPER-SURGERY1: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation CX-OPEN-COVER-PI1-REPLACEMENT13: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation CX-ACTUAL-INDEX-TWO-CIRCLE-TUBE14: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation DS-111-NATIVE-CLOSED-TUBE-IMAGE: READY_EXACT_SAME_ORIGINAL_CLOSED_TUBE_IMAGE — 
+External reservation development-pull-dacbaf2c67c64ff89538aec1d3ad322b: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
+External reservation CX-ACTUAL-ATTACHING-CIRCLE-PI1: AUTHOR_COMPILED_PENDING_GLOBAL_ACCEPTANCE — 
+External reservation CX-ACTUAL-CLOSED-TUBE-COMPLEMENT-COORDINATES37: AUTHOR_COMPILED_PENDING_GLOBAL_ACCEPTANCE — 
+External reservation CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
+External reservation CX-ACTUAL-UPPER-LEVEL-PI1: ACTUAL_SOURCE_AND_COMPILER_ACTIVE — 
+External reservation DS-112-NATIVE-LITERAL-COMPLEMENT-PI1: READY_EXACT_TWO_DIAGNOSTIC_REPAIR — 
+External reservation development-pull-a25a3045774a426991bcb9b5789811d4: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-112-native-literal-complement-pi1/READY_FOR_COMMIT.json'
+External reservation development-pull-38e351a779694e769b9c282a0543e555: HANDED_OFF — Author compiled b3c544612cc3f486a8629e6e433423866903cbcd
+External reservation CX-ACTUAL-NATIVE-SURGERY-PI1: AUTHOR_COMPILED_PENDING_MILESTONE — 
+External reservation CX-ACTUAL-WORKING-LEVEL-SC-CONTRACT: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-113-COMPACT-HOLE-FRONTIER: READY_EXACT_FRONTIER_INPUT_FOR_FILLED_COMPACT_HULL — 
+External reservation development-pull-dea5f6cfe6864de99581e66c9fb28642: HANDED_OFF — Author compiled 3e99b30c128fecae59bce36bd378467473958514
+External reservation CX-COMPACT-COMPONENT-FRONTIER-COVER: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-FILLED-COMPACT-HULL: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-114-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
+External reservation development-pull-9a44b57144a945dc99466cf3b17a829a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-115-INSTANT-PUSH-COMPONENT-CLOSURE: READY_EXACT_INSTANT_PUSH_COMPONENT_CLOSURE — 
+External reservation development-pull-ffa0196640984385a72e322866eeaea7: HANDED_OFF — Author compiled e1da8067f40d37c625e021314bf5465fac2ff270
+External reservation CX-ACTUAL-COMPACT-END-CLEANUP: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-116-INSTANT-PUSH-CLOPEN-LOCUS: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
+External reservation development-pull-9f17d5ed957f4822952a4805ce027d7a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-116-instant-push-clopen-locus/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
+External reservation DS-117-ACTUAL-STRICT-SUBLEVEL-DENSITY: TRANSFERRED_TO_CODEX_AFTER_BOUNDED_API_INVENTORY — 
+External reservation development-pull-bc16d27d14334747a45cf2c060c18b8a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-117-strict-sublevel-density'
+External reservation CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-ACTUAL-STRICT-SUBLEVEL-DENSITY: AUTHOR_COMPILED_ALL3_STD3_AFTER_EXPLICIT_TAKEOVER — 
+External reservation DS-118-RETAINED-COLLAR-COMPONENTS: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
+External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-118-retained-collar-components/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
+External reservation CX-RETAINED-INSTANT-PUSH-DENSITY: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
+External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
+External reservation development-pull-6fa83aa47cc7483b86580f95296e4ede: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
+research/git_deepseek/DS-118-retained-collar-components/build/Audit-001.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-001.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-002.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-003.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-004.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-005.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-006.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-007.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-008.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-009.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-010.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-011.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-012.log
+research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-013.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-002.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-003.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-004.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-005.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-006.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-007.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
+research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
+research/git_deepseek/DS
+External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
+External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
+External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation development-pull-11660b64d02b4a2e8746467e6cadc32b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-120-actual-frontier-transport/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation DS-121-CLOSED-COMPONENT-FRONTIER: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation development-pull-0bfda14e51174cdcab09d285e0750b23: HANDED_OFF — Author compiled 6d63910acea382b4b0f88154e80a29a96cf3e903
+External reservation DS-122-FINITE-CLOSED-COMPONENTS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation development-pull-0cf2c389b3904bd98f3faa3193f0b45c: HANDED_OFF — Author compiled 3708cafa779817994ad48dd208084b24aa569052
+External reservation DS-123-FINITE-FIBRE-FOREST: AUTHOR_COMPILED_STD3_ROOT_RECEIPT_SCHEMA_RECOVERED — 
+External reservation development-pull-a447dce7d4964c4ebdba844e6ceb6276: HANDED_OFF — Host handoff blocked; WIP preserved: Missing successful build record
+External reservation DS-124-RELATIVE-HALFHANDLE-HEIGHT-SHEAR: AUTHOR_COMPILED_ALL61_STD3_ROOT_METADATA_RECOVERED — 
+External reservation development-pull-182d19fe5e144c20a9d70609e1a2af33: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-124-relative-halfhandle-height-shear/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-RETAINED-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
+External reservation CX-ACTUAL-REGULAR-FOOT-HALFCORNER: AUTHOR_COMPILED_ALL61_STD3_PENDING_GEOMETRIC_ASSEMBLY_MILESTONE — 
+External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
+External reservation DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE: AUTHOR_COMPILED_ALL16_STD3_ROOT_METADATA_RECOVERED — 
+External reservation development-pull-b559e3f8dcd24163932c7fa034679ee9: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-125-actual-retained-foot-preimage/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-REGULAR-FOOT-OPEN-CORNER-CHART: AUTHOR_COMPILED_ALL67_STD3 — 
+External reservation CX-ACTUAL-CONTROLLED-OPEN-END-PATHS: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
+External reservation CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
+External reservation DS-126-ORIGINAL-TOP-REGULAR-FOOT: READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN — 
+External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_OFF — Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f
+External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: SCOPED_L2_SOURCE_INTEGRATED_INDEPENDENT_REVIEW_FRESH127_KERNEL_PASS — 
+External reservation CX-WHOLE-REGULAR-ARC-TUBE: ACCEPTED_SCOPED_L2_FRESH14_ALL126 — 
+External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: ACCEPTED_SCOPED_L2_FRESH14_ALL126 — 
+External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: TRANSFERRED_FULL_FOOT_COMPOSITION_TO_CODEX_AFTER_THREE_BOUNDED_RUNS — 
+External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-127-original-top-open-corner/READY_FOR_COMMIT.json'
+External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: ACCEPTED_SCOPED_L2_FRESH14_ALL126 — 
+External reservation development-pull-9d2f5ccf58f841e399281903fbdb1eb7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
+External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS: ACCEPTED_SCOPED_L2_FRESH14_ALL126 — 
+External reservation development-pull-29330d63318e4be29d32398a9ed5cefe: HANDED_OFF — Host handoff blocked; WIP preserved: No fresh READY_FOR_COMMIT handoff from this run
+External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES: ACCEPTED_SCOPED_L2_FRESH14_ALL126 — 
+External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERY_ONLY — 
+External reservation CX-ORIGINAL-TOP-OPEN-CORNER-REPAIR: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation development-pull-7fe256c44005435c921599c3fa290e43: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-128-finite-transverse-level-crossings/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
+External reservation CX-REGULAR-LEVEL-ARC-STRAIGHTENING: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
+External reservation DS-129-FINITE-NEGATIVE-EXCURSIONS: DEEPSEEK_SOURCE_ROOT_FINAL_COMPILE_ALL70_STD3_RECOVERY — 
+External reservation development-pull-78d7a638a2f345d1b0d6e29cc7340e02: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
+External reservation development-pull-90745e68bbfd41f0bb74a2ce172979e5: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json'
+External reservation CX-REGULAR-ARC-SUBTUBE: AUTHOR_COMPILED_PENDING_ASSEMBLED_SEMANTIC_ACCEPTANCE — 
+External reservation development-pull-8fce05a25f2e44a498307068968bb636: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-FORCED-TAIL-EXCURSION: AUTHOR_COMPILED_ALL3_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation CX-LOCAL-SAME-TUBE-LEVEL-CALIBRATION: AUTHOR_COMPILED_ALL7_STD3_PENDING_ASSEMBLED_ACCEPTANCE — 
+External reservation CX-ACTUAL-ORIGINAL-OUTSIDE-TUBE-PIECES: AUTHOR_COMPILED_RAW_NEGATIVE_LEVEL_ONLY_ALL60_STD3 — 
+External reservation DS-130-AFFINE-EXCURSION-CLOCK: AUTHOR_COMPILED_STD3_HOST_METADATA_RECOVERY_ONLY — 
+External reservation development-pull-9be1ec27404c4f39b95eb6f68cfe6f94: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-130-affine-excursion-clock/.gitignore
+External reservation CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-ACTUAL-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
+External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJECTIVITY — 
+External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
+External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_HOST_COMMITTED_METADATA_ONLY_RECOVERY — 
+External reservation development-pull-6c6d7e58dc6e44bb9a427288c6141a9b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-132-finite-retained-foot-disks'
+External reservation CX-SAME-TUBE-ENDPOINT-SPLICE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-WHOLE-NEAT-TUBE-COMPACT-CONTROL: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation development-pull-e3fbbe8da7ba4d9a97642fba7ee4a3d7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
+External reservation CX-ACTUAL-ORIGINAL-NEAT-TUBE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation DS-133-MARKED-CLOSED-TUBE-NORMALIZATION: AUTHOR_COMPILED_HOST_COMMITTED_ADMIN_AUDIT_RECOVERY — 
+External reservation development-pull-4bfd78c4136e41039ed04936693fd7b0: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization'
+External reservation CX-WHOLE-SPLICED-TUBE-PARTIAL-DIFFEOMORPH: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation development-pull-96c38b74452b4f09b4ae4e507a5a1d21: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
+External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-NEAT-TUBE-AMBIENT-CHART: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: ACTUAL_REALIZATION_AND_ENDPOINT_CHECKPOINT_AUTHOR_COMPILED_PARENT_PRODUCT_OPEN — 
+External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json'
+External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
+External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
+External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
+External reservation CX-RETAINED-COLLAR-HALFSPACE: AUTHOR_COMPILED_ALL32_STD3_ACTUAL_ORIGINAL_TWO_SIDED_HALFSPACE — 
+External reservation CX-TARGET-WINDOW-LATERAL-FRONTIER: AUTHOR_COMPILED_ALL25_STD3_ACTUAL_FRONTIER_NO_CELL_CERTIFICATE — 
+External reservation development-pull-a3e4a4aeff114be0879194b13acc1098: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
+research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/build/ActualEnlargedTailConnectivity-004.log
+research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/build/Audit-001.log
+hint: Use -f if you really want to add them.
+hint: Turn this message off by running
+hint: "git config advice.addIgnoredFile false"
+
+External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: EXACT_ACTUAL_NEW_TAIL_INTERIOR_AND_LATERAL_FRONTIER — 
+External reservation development-pull-c14486f9145a4637aab8b1599e1e093e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/READY_FOR_COMMIT.json'
+External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_NEXT_ASSEMBLED_MILESTONE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

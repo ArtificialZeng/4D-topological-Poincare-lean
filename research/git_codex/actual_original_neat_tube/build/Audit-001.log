@@ -1,0 +1,152 @@
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.radius_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.original_top_neat_tube_feet_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.radius_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.normal_labels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.feet_level	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.time_derivative_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.embedding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.map_axis	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.interior_outside	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.image_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.axis	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.original_bottom_neat_tube_feet_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.closed_ball_level_mem_retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.exists_original_top_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.correction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.exists_original_bottom_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.exists_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.radius	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.middle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalNeatTube.NeatTube._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NeatTubeData	32
+MODULE	ActualOriginalNeatTube	5
+COUNT	37
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualOriginalNeatTube.exists_neat_tube : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q),
+  IsOpen D →
+    ∀ {S : Set M},
+      IsClosed S →
+        ∀ {f : M → ℝ},
+          ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+            ∀ (a : ℝ),
+              S ⊆ {x | a ≤ f x} →
+                (∀ t ∈ Set.Ioo 0 1, T.center t ∉ S) →
+                  f (T.center 0) = a →
+                    f (T.center 1) = a →
+                      deriv (fun t => f (T.center t)) 0 < 0 →
+                        0 < deriv (fun t => f (T.center t)) 1 →
+                          Nonempty (Poincare4D.ActualOriginalNeatTube.NeatTube T f a S)
+@Poincare4D.ActualOriginalNeatTube.NeatTube.normal_labels : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] {D : Set M} {p q : M}
+  {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M}
+  (self : Poincare4D.ActualOriginalNeatTube.NeatTube T f a S) (z : Poincare4D.ManifoldArcRealization.ArcParameters),
+  (self.correction z).2 = z.2
+@Poincare4D.ActualOriginalNeatTube.NeatTube.time_derivative_pos : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] {D : Set M} {p q : M}
+  {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M}
+  (self : Poincare4D.ActualOriginalNeatTube.NeatTube T f a S)
+  (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain self.radius),
+  0 < (fderiv ℝ (fun u => (self.correction u).1) (↑z.1, ↑z.2)) (1, 0)
+@Poincare4D.ActualOriginalNeatTube.NeatTube.map_axis : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ}
+  {S : Set M} (N : Poincare4D.ActualOriginalNeatTube.NeatTube T f a S) (t : ↑(Set.Icc 0 1)),
+  N.map (t, ⟨0, ⋯⟩) = T.center ↑t
+@Poincare4D.ActualOriginalNeatTube.original_bottom_neat_tube_feet_frontier : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set P} {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  (N :
+    Poincare4D.ActualOriginalNeatTube.NeatTube T R.bottom_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}),
+  (Poincare4D.ProperCobordism.bottom ↑U) (T.center 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+    (Poincare4D.ProperCobordism.bottom ↑U) (T.center 1) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+      ∀ (v : ↑(Metric.closedBall 0 N.radius)),
+        (Poincare4D.ProperCobordism.bottom ↑U) (N.map (⟨0, ⋯⟩, v)) ∈
+            frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ∧
+          (Poincare4D.ProperCobordism.bottom ↑U) (N.map (⟨1, ⋯⟩, v)) ∈
+            frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)
+@Poincare4D.ActualOriginalNeatTube.original_top_neat_tube_feet_frontier : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set ↥U} {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  (N :
+    Poincare4D.ActualOriginalNeatTube.NeatTube T R.top_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}),
+  (Poincare4D.ProperCobordism.top ↑U) (T.center 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+    (Poincare4D.ProperCobordism.top ↑U) (T.center 1) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+      ∀ (v : ↑(Metric.closedBall 0 N.radius)),
+        (Poincare4D.ProperCobordism.top ↑U) (N.map (⟨0, ⋯⟩, v)) ∈
+            frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ∧
+          (Poincare4D.ProperCobordism.top ↑U) (N.map (⟨1, ⋯⟩, v)) ∈
+            frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)
+@Poincare4D.ActualOriginalNeatTube.exists_original_bottom_neat_tube : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set P} {p q : P} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q),
+  IsOpen D →
+    R.bottom_function (T.center 0) = R.inputs.level m →
+      R.bottom_function (T.center 1) = R.inputs.level m →
+        (Poincare4D.ProperCobordism.bottom ↑U) (T.center 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+          (Poincare4D.ProperCobordism.bottom ↑U) (T.center 1) ∈
+              Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+            (∀ t ∈ Set.Ioo 0 1,
+                (Poincare4D.ProperCobordism.bottom ↑U) (T.center t) ∉
+                  Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) →
+              deriv (fun t => R.bottom_function (T.center t)) 0 < 0 →
+                0 < deriv (fun t => R.bottom_function (T.center t)) 1 →
+                  ∃ N,
+                    ∀ (v : ↑(Metric.closedBall 0 N.radius)),
+                      (Poincare4D.ProperCobordism.bottom ↑U) (N.map (⟨0, ⋯⟩, v)) ∈
+                          frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ∧
+                        (Poincare4D.ProperCobordism.bottom ↑U) (N.map (⟨1, ⋯⟩, v)) ∈
+                          frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)
+@Poincare4D.ActualOriginalNeatTube.exists_original_top_neat_tube : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  {D : Set ↥U} {p q : ↥U} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q),
+  IsOpen D →
+    R.top_function (T.center 0) = R.inputs.level m →
+      R.top_function (T.center 1) = R.inputs.level m →
+        (Poincare4D.ProperCobordism.top ↑U) (T.center 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+          (Poincare4D.ProperCobordism.top ↑U) (T.center 1) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+            (∀ t ∈ Set.Ioo 0 1,
+                (Poincare4D.ProperCobordism.top ↑U) (T.center t) ∉
+                  Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) →
+              deriv (fun t => R.top_function (T.center t)) 0 < 0 →
+                0 < deriv (fun t => R.top_function (T.center t)) 1 →
+                  ∃ N,
+                    ∀ (v : ↑(Metric.closedBall 0 N.radius)),
+                      (Poincare4D.ProperCobordism.top ↑U) (N.map (⟨0, ⋯⟩, v)) ∈
+                          frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m) ∧
+                        (Poincare4D.ProperCobordism.top ↑U) (N.map (⟨1, ⋯⟩, v)) ∈
+                          frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R m)
+'Poincare4D.ActualOriginalNeatTube.exists_original_bottom_neat_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalNeatTube.exists_original_top_neat_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

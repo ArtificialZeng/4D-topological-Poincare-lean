@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/instant_push_path_components/source/ActualRetainedComponentPaths.lean:22:58: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/instant_push_path_components/source/ActualRetainedComponentPaths.lean:47:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  connectedComponentIn (Real.le✝ (R.inputs.level n)) (R.function x)
+in the target expression
+  IsPathConnected (connectedComponentIn {z | R.inputs.level n ≤ R.function z} x)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : T2Space P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+R : OriginalRealization U
+n : ℕ
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ retainedSet R n
+this✝ : LocallyPathConnectedSpace ↑(CappedCylinder ↑U) := actual_locallyPathConnectedSpace
+A : Set ↑(CappedCylinder ↑U) := {z | R.inputs.level n ≤ R.function z}
+B : Set ↑(CappedCylinder ↑U) := {z | R.inputs.level n < R.function z}
+hB : IsOpen[instTopologicalSpaceSubtype] B
+this : LocallyPathConnectedSpace ↑B := IsOpen.locallyPathConnectedSpace hB
+hBA : B ⊆ A
+D : InstantTailPush U R.function (R.inputs.level n) (R.inputs.buffer n)
+⊢ IsPathConnected (connectedComponentIn {z | R.inputs.level n ≤ R.function z} x)

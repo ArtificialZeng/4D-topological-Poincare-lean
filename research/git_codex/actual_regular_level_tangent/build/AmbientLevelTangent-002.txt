@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_tangent/AmbientLevelTangent.lean:72:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% fun y => localRetraction I A Bd D x ↑y) x
+in the target expression
+  ↑(tangentSpaceCast (𝓡∂ 4) (localRetraction I A Bd D x ↑x) x) ∘SL
+      mfderiv% (localRetraction I A Bd D x ∘ Subtype.val) x =
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)
+
+E H M : Type
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+A Bd : M → Prop
+D : (x : { x // A x }) → AmbientSmoothLevelChart I A Bd x
+x : { x // A x }
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) { x // A x } := ambientSmoothLevelChartedSpace I A Bd D
+x✝ : IsManifold (𝓡∂ 4) ∞ { x // A x } := ambientSmoothLevel_isManifold I A Bd D
+hinc : MDiffAt Subtype.val x
+hret : MDiffAt[(D x).domain] (localRetraction I A Bd D x) ↑x
+hdom : Subtype.val ⁻¹' (D x).domain ∈ 𝓝 x
+hc :
+  mfderiv% (localRetraction I A Bd D x ∘ Subtype.val) x =
+    mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x ∘SL mfderiv% Subtype.val x
+L : TangentSpace I ↑x →L[ℝ] TangentSpace (𝓡∂ 4) x :=
+  ↑(tangentSpaceCast (𝓡∂ 4) (localRetraction I A Bd D x ↑x) x) ∘SL mfderiv[(D x).domain] (localRetraction I A Bd D x) ↑x
+hh :
+  (mfderiv% fun y => localRetraction I A Bd D x ↑y) x =
+    ↑(tangentSpaceCast (𝓡∂ 4) (id x) (localRetraction I A Bd D x ↑x)) ∘SL mfderiv% id x
+⊢ ↑(tangentSpaceCast (𝓡∂ 4) (localRetraction I A Bd D x ↑x) x) ∘SL
+      mfderiv% (localRetraction I A Bd D x ∘ Subtype.val) x =
+    ContinuousLinearMap.id ℝ (TangentSpace (𝓡∂ 4) x)

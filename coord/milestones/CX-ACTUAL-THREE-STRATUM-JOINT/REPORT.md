@@ -1,0 +1,7 @@
+# Actual original-W three-stratum correction — scoped L2
+
+Proof5f67fa59, integration6e2b9990; peer2ad59137, integration7e19e678. The three NEW mathematical sources compiled from the integration worktree; inherited source/object banks were reused. Final Audit checked all27 owned declarations and standard3 transitive axioms, with no new axiom/unsafe/partial/implementedBy. All four final builds exit0 with zero warnings. This is not a whole canonical rebuild.
+
+The actual interior/bottom/top corrections, their original compact kernels, pairwise disjointness, native joint smoothness, final-time identity, support and compact joint sublevels are produced. The producer constructs A using DS072, not an assumed correction/support family. Its remaining original inputs are the actual JointFamily, positive requested size, native-smooth baseline and compact baseline sublevels. Multiple same-value critical points and empty strata are retained.
+
+Codex produced the final simultaneous consumer and actual end geometry; DeepSeek DS072/074 supplied actual roundings and interior correction/support. Related prior contribution of the nonauthor reviewer is disclosed. No human semantic certification is claimed. On/off-support regularity, native boundary restrictions, full whole-upper comparison, cancellation, proper product and Poincare remain separate obligations. This milestone changes no project completion percentages.

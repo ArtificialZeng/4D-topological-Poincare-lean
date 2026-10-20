@@ -1,0 +1,101 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_boundary_value_avoidance/ActualIsolatedNativeShift.lean:34:13: error(lean.unknownIdentifier): Unknown identifier `ActualNativeCriticalValueShift.ModifiedWithin`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_boundary_value_avoidance/ActualIsolatedNativeShift.lean:84:33: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_boundary_value_avoidance/ActualIsolatedNativeShift.lean:90:15: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+p : ↑(CappedCylinder ↑U)
+hpcrit : IsCriticalPointAt nativeModel g p
+a b : ℝ
+hp : g p ∈ Ioo a b
+hfinite : (badValues U g f₀ f₁ ∩ Icc a b).Finite
+g' : ↑(CappedCylinder ↑U) → ℝ
+D' : OriginalMorseData U g' f₀ f₁
+K : Set ↑(CappedCylinder ↑U)
+hK : IsCompact K
+hband : K ⊆ g ⁻¹' Ioo a b
+hInt : ∀ x ∈ K, nativeModel.IsInteriorPoint x
+heq : EqOn g' g Kᶜ
+hm : ModifiedWithin g a b g'
+hcrit : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g' x ↔ IsCriticalPointAt nativeModel g x
+hindex :
+  ∀ (x : ↑(CappedCylinder ↑U)),
+    IsCriticalPointAt nativeModel g x → morseIndex nativeModel g' x = morseIndex nativeModel g x
+hothers : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g x → x ≠ p → g' x = g x
+havoid : g' p ∉ badValues U g f₀ f₁ ∩ Icc a b
+hN : D'.neighborhood = D₀.neighborhood
+hBN : D'.bottom_neighborhood = D₀.bottom_neighborhood \ K
+hTN : D'.top_neighborhood = D₀.top_neighborhood \ K
+c : ℝ := g' p
+hc : c ∈ Ioo a b
+hcreg : RegularAt c
+honly : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g' x → g' x = c → x = p
+hmoved : c ≠ g p
+δ : ℝ
+hδ : 0 < δ
+_hδone : δ ≤ 1
+hgap : ∀ (t : ℝ), |t - c| < δ → t ≠ c → RegularAt t
+r : ℝ := min δ (min (c - a) (b - c)) / 2
+hr : 0 < r
+hrδ : r < δ
+h : min δ (min (c - a) (b - c)) ≤ c - a
+a✝ : c - a ≤ min δ (min (c - a) (b - c)) / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_boundary_value_avoidance/ActualIsolatedNativeShift.lean:93:15: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+p : ↑(CappedCylinder ↑U)
+hpcrit : IsCriticalPointAt nativeModel g p
+a b : ℝ
+hp : g p ∈ Ioo a b
+hfinite : (badValues U g f₀ f₁ ∩ Icc a b).Finite
+g' : ↑(CappedCylinder ↑U) → ℝ
+D' : OriginalMorseData U g' f₀ f₁
+K : Set ↑(CappedCylinder ↑U)
+hK : IsCompact K
+hband : K ⊆ g ⁻¹' Ioo a b
+hInt : ∀ x ∈ K, nativeModel.IsInteriorPoint x
+heq : EqOn g' g Kᶜ
+hm : ModifiedWithin g a b g'
+hcrit : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g' x ↔ IsCriticalPointAt nativeModel g x
+hindex :
+  ∀ (x : ↑(CappedCylinder ↑U)),
+    IsCriticalPointAt nativeModel g x → morseIndex nativeModel g' x = morseIndex nativeModel g x
+hothers : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g x → x ≠ p → g' x = g x
+havoid : g' p ∉ badValues U g f₀ f₁ ∩ Icc a b
+hN : D'.neighborhood = D₀.neighborhood
+hBN : D'.bottom_neighborhood = D₀.bottom_neighborhood \ K
+hTN : D'.top_neighborhood = D₀.top_neighborhood \ K
+c : ℝ := g' p
+hc : c ∈ Ioo a b
+hcreg : RegularAt c
+honly : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g' x → g' x = c → x = p
+hmoved : c ≠ g p
+δ : ℝ
+hδ : 0 < δ
+_hδone : δ ≤ 1
+hgap : ∀ (t : ℝ), |t - c| < δ → t ≠ c → RegularAt t
+r : ℝ := min δ (min (c - a) (b - c)) / 2
+hr : 0 < r
+hrδ : r < δ
+hra : r < c - a
+h : min δ (min (c - a) (b - c)) ≤ b - c
+a✝ : b - c ≤ min δ (min (c - a) (b - c)) / 2
+⊢ False
+failed

@@ -1,0 +1,51 @@
+AUDIT	Poincare4D.ActualNativeRegularSlabProducts.exists_actual_native_regular_slab_field	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegularSlabProducts.exists_actual_native_regular_slab_field._simp_1_1	#[propext]
+AUDIT	Poincare4D.ActualNativeRegularSlabProducts.has_actual_native_regular_slab_product	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegularSlabProducts.has_all_actual_native_regular_slab_products	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeRegularSlabProducts.exists_actual_regular_transport	#[propext, Classical.choice, Quot.sound]
+COUNT	5
+@Poincare4D.ActualNativeRegularSlabProducts.has_all_actual_native_regular_slab_products : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [T2Space.{0} P] [inst_2 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ) (f₀ : P → ℝ)
+  (f₁ : ↥U → ℝ),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    (∀ (c : ℝ), IsCompact.{0} (Set.ofPred.{0} fun x => LE.le.{0} (g x) c)) →
+      (∀ (x : P), Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) →
+        (∀ (x : ↥U), Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) →
+          Poincare4D.NativeRegularSlabProduct.HasAllNativeRegularSlabProducts.{0} U g f₀ f₁
+@Poincare4D.ActualNativeRegularSlabProducts.has_actual_native_regular_slab_product : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [T2Space.{0} P] [inst_2 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_3 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  (U : TopologicalSpace.Opens.{0} P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ) (f₀ : P → ℝ)
+  (f₁ : ↥U → ℝ),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    (∀ (c : ℝ), IsCompact.{0} (Set.ofPred.{0} fun x => LE.le.{0} (g x) c)) →
+      (∀ (x : P), Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) →
+        (∀ (x : ↥U), Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) →
+          ∀ (a b : ℝ),
+            LT.lt.{0} a b →
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                  Membership.mem.{0, 0} (Set.Icc.{0} a b) (g x) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) →
+                (∀ (x : P),
+                    Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₀ x) →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+                  (∀ (x : ↥U),
+                      Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₁ x) →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+                    Poincare4D.NativeRegularSlabProduct.HasNativeRegularSlabProduct.{0} U g a b
+'Poincare4D.ActualNativeRegularSlabProducts.exists_actual_native_regular_slab_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRegularSlabProducts.has_all_actual_native_regular_slab_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRegularSlabProducts.exists_actual_regular_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

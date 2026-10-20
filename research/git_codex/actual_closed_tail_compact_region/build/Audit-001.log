@@ -1,0 +1,59 @@
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.isCompact_closure_retained_compl	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.original_push_mem_complement_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.retained_compl_subset_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.retainedSet_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.closure_retained_compl_subset_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.instantPush_mem_open_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.retainedSet	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualClosedTailCompactRegion	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualClosedTailCompactRegion.retained_compl_subset_filledHull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualClosedTailCompactRegion.isCompact_closure_retained_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualClosedTailCompactRegion.retainedSet_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualClosedTailCompactRegion.instantPush_mem_open_component : ∀ {P : Type} [inst : TopologicalSpace P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  (D : Poincare4D.ActualRegularTailPush.InstantTailPush U g a b) (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+  (hx : a < g x) (s : ↑unitInterval), ↑(D.deformation (s, ⟨x, ⋯⟩)) ∈ connectedComponentIn {z | a < g z} x
+@Poincare4D.ActualClosedTailCompactRegion.original_push_mem_complement_component : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (D : Poincare4D.ActualRegularTailPush.InstantTailPush U R.function (R.inputs.level n) (R.inputs.buffer n))
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hx : R.inputs.level n < R.function x) (s : ↑unitInterval),
+  ↑(D.deformation (s, ⟨x, ⋯⟩)) ∈ connectedComponentIn (R.exhaustion n)ᶜ x
+@Poincare4D.ActualClosedTailCompactRegion.retainedSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U →
+              ℕ → Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+@Poincare4D.ActualClosedTailCompactRegion.retained_compl_subset_filledHull : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)ᶜ ⊆ Poincare4D.FilledCompactHull.filledHull (R.exhaustion n)
+@Poincare4D.ActualClosedTailCompactRegion.closure_retained_compl_subset_filledHull : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  closure (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)ᶜ ⊆
+    Poincare4D.FilledCompactHull.filledHull (R.exhaustion n)
+@Poincare4D.ActualClosedTailCompactRegion.isCompact_closure_retained_compl : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  IsCompact (closure (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)ᶜ)
+@Poincare4D.ActualClosedTailCompactRegion.retainedSet_nonempty : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n).Nonempty

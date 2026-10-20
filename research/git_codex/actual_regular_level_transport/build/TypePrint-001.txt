@@ -1,0 +1,78 @@
+theorem Poincare4D.RegularLevelTransport.exists_actual_regular_level_transport : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ}
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  (f₀ : P → ℝ) (f₁ : ↥U → ℝ),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    (∀ (c : ℝ), IsCompact.{0} (Set.ofPred.{0} fun x => LE.le.{0} (g x) c)) →
+      (∀ (x : P), Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) →
+        (∀ (x : ↥U), Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) →
+          ∀ (hlt : LT.lt.{0} a b),
+            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                Membership.mem.{0, 0} (Set.Icc.{0} a b) (g x) →
+                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                      Poincare4D.NativeComparisonTransport.nativeModel g x) →
+              (∀ (x : P),
+                  Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₀ x) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+                (∀ (x : ↥U),
+                    Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₁ x) →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+                  ∃ D,
+                    (∀ (s : ℝ) (hs : Membership.mem.{0, 0} (Set.Icc.{0} a b) s) (t : ℝ)
+                        (ht : Membership.mem.{0, 0} (Set.Icc.{0} a b) t)
+                        (x : Poincare4D.RegularCollarAttachment.level g s),
+                        (Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                              ↑((Poincare4D.RegularLevelTransport.between D.product s hs t ht) x) ↔
+                            Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U)) ↑x) ∧
+                          (Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                              ↑((Poincare4D.RegularLevelTransport.between D.product s hs t ht) x) ↔
+                            Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)) ↑x)) ∧
+                      (∀ (r : ℝ) (hr : Membership.mem.{0, 0} (Set.Icc.{0} a b) r) (s : ℝ)
+                          (hs : Membership.mem.{0, 0} (Set.Icc.{0} a b) s) (t : ℝ)
+                          (ht : Membership.mem.{0, 0} (Set.Icc.{0} a b) t)
+                          (x : Poincare4D.RegularCollarAttachment.level g r),
+                          Eq.{1}
+                            ((Poincare4D.RegularLevelTransport.between D.product s hs t ht)
+                              ((Poincare4D.RegularLevelTransport.between D.product r hr s hs) x))
+                            ((Poincare4D.RegularLevelTransport.between D.product r hr t ht) x)) ∧
+                        (∀ (s : ℝ) (hs : Membership.mem.{0, 0} (Set.Icc.{0} a b) s),
+                            Continuous.{0, 0} (Poincare4D.RegularLevelTransport.sweep D.product s hs)) ∧
+                          (∀ (s : ℝ) (hs : Membership.mem.{0, 0} (Set.Icc.{0} a b) s)
+                              (q :
+                                Prod.{0, 0} (Poincare4D.RegularCollarAttachment.level g s)
+                                  (Poincare4D.RegularCollarAttachment.times a b)),
+                              Eq.{1} (g (Poincare4D.RegularLevelTransport.sweep D.product s hs q)) ↑q.2) ∧
+                            ∀ (s : ℝ) (hs : Membership.mem.{0, 0} (Set.Icc.{0} a b) s)
+                              (q :
+                                Prod.{0, 0} (Poincare4D.RegularCollarAttachment.level g s)
+                                  (Poincare4D.RegularCollarAttachment.times a b)),
+                              (Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                    (Poincare4D.RegularLevelTransport.sweep D.product s hs q) ↔
+                                  Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                    ↑q.1) ∧
+                                (Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                    (Poincare4D.RegularLevelTransport.sweep D.product s hs q) ↔
+                                  Membership.mem.{0, 0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                    ↑q.1) :=
+fun {P} [TopologicalSpace.{0} P] {U} {g} {a b} [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+    [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P] f₀
+    f₁ hg hsub hbottom htop hlt hreg hBreg hTreg =>
+  Nonempty.casesOn.{1}
+    (Poincare4D.RegularCollarAttachment.exists_actual_regular_collar_attachment U g a b f₀ f₁ hg hsub hbottom htop hlt
+      hreg hBreg hTreg)
+    fun D =>
+    Exists.intro.{1} D
+      ⟨Poincare4D.RegularLevelTransport.between_ends D,
+        ⟨Poincare4D.RegularLevelTransport.between_comp D.product,
+          ⟨Poincare4D.RegularLevelTransport.continuous_sweep D.product,
+            ⟨Poincare4D.RegularLevelTransport.sweep_level D.product, Poincare4D.RegularLevelTransport.sweep_ends D⟩⟩⟩⟩
+'Poincare4D.RegularLevelTransport.exists_actual_regular_level_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularLevelTransport.between_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.RegularLevelTransport.sweep_ends' depends on axioms: [propext, Classical.choice, Quot.sound]

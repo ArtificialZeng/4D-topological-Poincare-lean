@@ -1,0 +1,30 @@
+theorem Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    let this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ)
+          (q :
+            ↑{x |
+                R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    R.function x}),
+          Poincare4D.CountableMorseSupplier.RegularAt
+              (R.function ↑q +
+                Poincare4D.ProperMorseHandleAttachment.handleRadius ((R.inputs.family n).interior.D q) ^ 2 / 2) ∧
+            Poincare4D.CountableMorseSupplier.RegularAt
+              (R.function ↑q -
+                Poincare4D.ProperMorseHandleAttachment.handleHeight ((R.inputs.family n).interior.D q)) :=
+⋯
+'Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization_actual_levels_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RegularMorseSphereLevels.exists_original_refined_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

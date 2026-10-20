@@ -1,0 +1,11 @@
+import OriginalSmoothBufferTransport
+open Poincare4D.OriginalSmoothBufferTransport
+#check slabLevel_regular
+#check critical_in_unique_slab
+#check closed_slabs_locallyFinite
+#check slab_upper_bound
+#check originalBufferTransport
+#check exists_original_realization_with_smooth_buffer_transports
+#print axioms critical_in_unique_slab
+#print axioms originalBufferTransport
+#print axioms exists_original_realization_with_smooth_buffer_transports

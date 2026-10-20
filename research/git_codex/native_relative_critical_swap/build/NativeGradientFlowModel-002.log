@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowModel.lean:49:8: warning: `ext` did not consume the patterns `r`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowModel.lean:50:11: error(lean.unknownIdentifier): Unknown identifier `r`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowModel.lean:50:51: error(lean.unknownIdentifier): Unknown identifier `r`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowModel.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% ⇑(modelChange U) (γ t) ∘SL ContinuousLinearMap.smulRight 1 (toNativeField V (γ t))
+in the target expression
+  HasMFDerivAt% (⇑(modelChange U) ∘ γ) t
+    (mfderiv% ⇑(modelChange U) (γ t) ∘SL ContinuousLinearMap.smulRight 1 (toNativeField V (γ t)))
+
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+V : (x : ↑(CappedCylinder ↑U)) → TangentSpace fiveModel x
+γ : ℝ → ↑(CappedCylinder ↑U)
+hγ : IsMIntegralCurve γ (toNativeField V)
+t : ℝ
+hd : MDiffAt ⇑(modelChange U) (γ t)
+h :
+  HasMFDerivAt% (⇑(modelChange U) ∘ γ) t
+    (mfderiv% ⇑(modelChange U) (γ t) ∘SL ContinuousLinearMap.smulRight 1 (toNativeField V (γ t)))
+heq :
+  mfderiv% ⇑(modelChange U) (γ t) ∘SL ContinuousLinearMap.smulRight 1 (toNativeField V (γ t)) =
+    ContinuousLinearMap.smulRight 1 (V (γ t))
+⊢ HasMFDerivAt% γ t (ContinuousLinearMap.smulRight 1 (V (γ t)))

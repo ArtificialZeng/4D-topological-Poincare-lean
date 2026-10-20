@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_endpoint_splice/EndpointCalibrationSplice.lean:25:29: error(lean.unknownIdentifier): Unknown identifier `not_mem_tsupport_iff_eventuallyEq.mp`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_endpoint_splice/EndpointCalibrationSplice.lean:63:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ContMDiffOn _a _a ∞ (↑Ψ.toPartialEquiv) Ψ.source
+Error: Application type mismatch: The argument
+  Ψ
+has type
+  PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+but is expected to have type
+  PartialDiffeomorph _a _a ArcParameters ArcParameters ∞
+in the application
+  Ψ.toPartialEquiv
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+c : ℝ
+Ψ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+ε r : ℝ
+hε : 0 < ε
+hr : 0 < r
+hrect : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - c| < ε → ‖v‖ ≤ r → (t, v) ∈ Ψ.source
+haxis : ∀ (t : ℝ), |t - c| < ε → ↑Ψ.toPartialEquiv (t, 0) = (t, 0)
+d : ℝ := min (ε / 2) (min (r / 2) (1 / 8))
+hd : 0 < d
+hdε : d < ε
+hdr : d ≤ r
+hdc : d ≤ 1 / 8
+B : ContDiffBump (c, 0) := { rIn := d / 2, rOut := d, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+hsrc : tsupport ↑B ⊆ Ψ.source
+hm : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Fin 3 → ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Fin 3 → ℝ)) ∞ (↑Ψ.toPartialEquiv) Ψ.source
+⊢ ContDiffOn ℝ ∞ (↑Ψ.toPartialEquiv) Ψ.source

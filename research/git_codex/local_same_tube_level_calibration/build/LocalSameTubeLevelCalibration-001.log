@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_same_tube_level_calibration/source/LocalSameTubeLevelCalibration.lean:38:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ContMDiffOn _a 𝓘(ℝ, ℝ) ∞ (f ∘ ↑T.chart.toPartialEquiv) T.chart.source
+Error: Application type mismatch: The argument
+  T.chart
+has type
+  PartialDiffeomorph ArcModel 𝓘(ℝ, Euclidean4) ArcParameters M ∞
+but is expected to have type
+  PartialDiffeomorph _a 𝓘(ℝ, Euclidean4) ArcParameters M ∞
+in the application
+  T.chart.toPartialEquiv
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+D : Set M
+p q : M
+T : RegularArcTube D p q
+f : M → ℝ
+hf : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f
+t₀ : ℝ
+ht₀ : t₀ ∈ Icc 0 1
+htrans : deriv (fun t => f (T.center t)) t₀ ≠ 0
+x : ArcParameters := (t₀, 0)
+F : ArcParameters → ℝ := fun z => f (↑T.chart.toPartialEquiv z)
+h : ℝ → ℝ := fun t => f (T.center t)
+hx : x ∈ T.chart.source
+hm : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Fin 3 → ℝ)) 𝓘(ℝ, ℝ) ∞ (f ∘ ↑T.chart.toPartialEquiv) T.chart.source
+⊢ ContDiffOn ℝ ∞ F T.chart.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_same_tube_level_calibration/source/LocalSameTubeLevelCalibration.lean:46:4: error: Type mismatch
+  HasFDerivAt.comp_hasDerivAt t₀ ?m.490 (HasDerivAt.prodMk (hasDerivAt_id t₀) (hasDerivAt_const t₀ 0))
+has type
+  HasDerivAt (?m.488 ∘ fun x => (id x, 0)) (?m.489 (1, 0)) t₀
+but is expected to have type
+  HasDerivAt (fun t => F (t, 0)) ((fderiv ℝ F x) (1, 0)) t₀
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_same_tube_level_calibration/source/LocalSameTubeLevelCalibration.lean:84:37: error: Application type mismatch: The argument
+  hread
+has type
+  (F (↑Ψ.toPartialEquiv z), (↑Ψ.toPartialEquiv z).2) = (h z.1, z.2)
+but is expected to have type
+  ↑Ψ.toPartialEquiv z = z
+in the application
+  congrArg Prod.snd hread

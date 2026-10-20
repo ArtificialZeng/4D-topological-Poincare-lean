@@ -1,0 +1,9 @@
+# CX-ACTUAL-ORIGINAL-TRANSVERSE-END-TUBES
+
+Exclusive ownscope, no Git/index/Engine/other source edits or old dependency rebuilds. Consume d74fcc3404ca073798beb82e1f4410a156c84977 SAME finite original disjoint tubes, abef5f367d5216313fd3ccb174e0b9e2fe68b9dd actual supported fixed-level transversality, original Euclidean4 arcs/sigma compactness4ab2489. Optional DS128855f030 only after terminal.
+
+Produce F_i compactly supported inside SAME separated V_i fixing original p_i/q_i. Push forward SAME supplied actual T_i: original radius/closed3box domain preserved, chart=T_i.chart.trans F_i.toPartialDiffeomorph, center=F_i∘T_i.center, literal map=F_i∘oldmap. Prove smooth regular closed embedding, whole image remains V_i from two-sided outside support, pairwise disjointness. Do not reselect gamma/tube/radius.
+
+ONE j/k for both ends from SAME R: use skipped cofinal j(n)=j0(2n) and k(n)=j0(2n+1), with jn<kn<j(n+1); target the actual INTERMEDIATE level(k n), while tubes remain inside open jn-tail. The already compiled previous-level specialization is retained but is not counted as an outside-tail cutting consumer. Internally call original disjoint tube producer once, derive fixed-level regularity from R.inputs.bottom_regular/top_regular and endpoint height inequalities from retainedSet at strictly later j(n+1) and strict original levels. No desired regular-value/endpoint-inequality/field/flow/perturbation/tube terminal inputs. Finite feet and true next ambient-component conditions remain original geometric data.
+
+First CP generic tube pushforward; second SAME-family perturbation; R-only both-end terminal. Official435 changed-only plus ALLowned std3/safety; freeze exact source/environment/log/object receipts. Neat feet/relative handle/exchange/pi0 injection/Whitney/DET/product remain unproved.

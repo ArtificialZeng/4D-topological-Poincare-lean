@@ -1,0 +1,154 @@
+def Poincare4D.OriginalSmoothSphereTubes.indexTwoChart : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+          {c : ℝ} →
+            {k : ℕ} →
+              {hk : LE.le.{0} k 5} →
+                DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+                    Poincare4D.ProperMorseHandleCharts.fiveModel g →
+                  Eq.{1} k 2 →
+                    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2
+                      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c
+                      Poincare4D.ProperMorseHandleCharts.fiveModel g :=
+fun {P} [TopologicalSpace.{0} P] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U} {g} {c} {k} {hk} D h =>
+  Eq.ndrec.{1, 1} (motive := fun {k} =>
+    {hk : LE.le.{0} k 5} →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+          Poincare4D.ProperMorseHandleCharts.fiveModel g →
+        DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2
+          Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (fun {hk} D => D) ⋯ D
+def Poincare4D.OriginalSmoothSphereTubes.HasSmoothBeltTube : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+          {c : ℝ} →
+            DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2
+                Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel
+                g →
+              Prop :=
+fun {P} [TopologicalSpace.{0} P] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U} {g} {c} D =>
+  ∃ cs,
+    have x := cs;
+    IsManifold.{0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0})
+        (Poincare4D.ActualMorseLevelSpheres.BeltLevel.{0, 0} D) ∧
+      (ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+          (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun w =>
+          Poincare4D.ActualMorseLevelSpheres.beltTubeMap.{0, 0} D w) ∧
+        (ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+            (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun v =>
+            Poincare4D.ActualMorseLevelSpheres.beltSphereAt.{0, 0} D v) ∧
+          Topology.IsOpenEmbedding.{0, 0} (Poincare4D.ActualMorseLevelSpheres.beltTubeMap.{0, 0} D) ∧
+            Topology.IsClosedEmbedding.{0, 0} (Poincare4D.ActualMorseLevelSpheres.beltSphereAt.{0, 0} D) ∧
+              ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4)
+                Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (↑Top.top.{0})
+                (Poincare4D.ActualSmoothMorseNormalProducts.beltTubeInverseOnOpen U g D)
+def Poincare4D.OriginalSmoothSphereTubes.HasSmoothAttachingTube : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+          {c : ℝ} →
+            DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 3
+                Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel
+                g →
+              Prop :=
+fun {P} [TopologicalSpace.{0} P] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U} {g} {c} D =>
+  ∃ cs,
+    have x := cs;
+    IsManifold.{0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0})
+        (Poincare4D.ActualMorseLevelSpheres.AttachingLevel.{0, 0} D) ∧
+      (ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+          (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun w =>
+          Poincare4D.ActualMorseLevelSpheres.attachingTubeMap.{0, 0} D w) ∧
+        (ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+            (modelWithCornersEuclideanHalfSpace 4) ↑Top.top.{0} fun v =>
+            Poincare4D.ActualMorseLevelSpheres.attachingSphereAt.{0, 0} D v) ∧
+          Topology.IsOpenEmbedding.{0, 0} (Poincare4D.ActualMorseLevelSpheres.attachingTubeMap.{0, 0} D) ∧
+            Topology.IsClosedEmbedding.{0, 0} (Poincare4D.ActualMorseLevelSpheres.attachingSphereAt.{0, 0} D) ∧
+              ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4)
+                Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (↑Top.top.{0})
+                (Poincare4D.ActualSmoothMorseNormalProducts.attachingTubeInverseOnOpen U g D)
+def Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+          {c : ℝ} →
+            {k : ℕ} →
+              {hk : LE.le.{0} k 5} →
+                DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+                    Poincare4D.ProperMorseHandleCharts.fiveModel g →
+                  Prop :=
+fun {P} [TopologicalSpace.{0} P] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U} {g} {c} {k} {hk} D =>
+  (∀ (h : Eq.{1} k 2),
+      Poincare4D.OriginalSmoothSphereTubes.HasSmoothBeltTube (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart D h)) ∧
+    ∀ (h : Eq.{1} k 3),
+      Poincare4D.OriginalSmoothSphereTubes.HasSmoothAttachingTube
+        (Poincare4D.OriginalSmoothSphereTubes.indexThreeChart D h)
+def Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] →
+        [inst_3 : T2Space.{0} P] →
+          {U : TopologicalSpace.Opens.{0} P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → ℕ → Prop :=
+fun {P} [TopologicalSpace.{0} P] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+    [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P] {U}
+    R n =>
+  have F := R.inputs.family n;
+  ∃ epsilon,
+    (∀ (i : Poincare4D.FiniteNormalTubeSeparation.TubeIndex.{0}),
+        LT.lt.{0} 0 (epsilon i) ∧ LE.le.{0} (epsilon i) (Poincare4D.FiniteNormalTubeSeparation.tubeRadius.{0} F i)) ∧
+      (Pairwise.{0} fun i j =>
+          Disjoint.{0} (Poincare4D.FiniteNormalTubeSeparation.restrictedCarrier.{0} F i (epsilon i))
+            (Poincare4D.FiniteNormalTubeSeparation.restrictedCarrier.{0} F j (epsilon j))) ∧
+        (∀ (i : Poincare4D.FiniteNormalTubeSeparation.TubeIndex.{0}),
+            Disjoint.{0} (Poincare4D.FiniteNormalTubeSeparation.restrictedCarrier.{0} F i (epsilon i))
+              (Poincare4D.ProperJointHandles.endRegion.{0} U (Poincare4D.ProperJointHandles.JointFamily.bottom.{0} F)
+                (Poincare4D.ProperJointHandles.JointFamily.top.{0} F))) ∧
+          ∀ (i : Poincare4D.FiniteNormalTubeSeparation.TubeIndex.{0})
+            (s : Poincare4D.FiniteNormalTubeSeparation.TubeSphere.{0} F i),
+            Membership.mem.{0, 0} (Poincare4D.FiniteNormalTubeSeparation.restrictedCarrier.{0} F i (epsilon i))
+              (Poincare4D.FiniteNormalTubeSeparation.originalZero.{0} F i s)
+@Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_finite_smooth_geometry : ∀ {M : Type}
+  [inst : TopologicalSpace.{0} M] [inst_1 : T2Space.{0} M] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{0, 0} M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc :
+      IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0}
+        ↑(compl.{0} (singleton.{0, 0} p))),
+      have this_1 := hc;
+      ∃ U R,
+        ∀ (n : ℕ),
+          Poincare4D.OriginalSmoothSphereTubes.HasActualStageSeparation R n ∧
+            ∀
+              (q :
+                ↑(Set.ofPred.{0} fun x =>
+                    Membership.mem.{0, 0} (Set.Icc.{0} (R.inputs.buffer n) (R.inputs.level (HAdd.hAdd.{0, 0, 0} n 1)))
+                        (R.function x) ∧
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x)),
+              Poincare4D.OriginalSmoothSphereTubes.HasActualSmoothSphereTubes
+                  (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                    (Poincare4D.ProperJointHandles.JointFamily.interior.{0} (R.inputs.family n)) q) ∧
+                Nonempty.{1}
+                  (Poincare4D.RefinedHandleCollars.ActualHandleCollars
+                    (Poincare4D.ProperJointHandles.InteriorFamily.D.{0}
+                      (Poincare4D.ProperJointHandles.JointFamily.interior.{0} (R.inputs.family n)) q))
+'Poincare4D.OriginalSmoothSphereTubes.actual_smooth_sphere_tubes_of_regular' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Poincare4D.OriginalSmoothSphereTubes.refined_original_actual_smooth_tubes' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Poincare4D.OriginalSmoothSphereTubes.actual_stage_separation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Poincare4D.OriginalSmoothSphereTubes.exists_original_realization_with_finite_smooth_geometry' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

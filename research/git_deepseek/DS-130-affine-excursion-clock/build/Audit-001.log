@@ -1,0 +1,66 @@
+AUDIT	excursionClock_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	deriv_excursionReparam_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam_negative_excursion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	deriv_excursionReparam_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	deriv_excursionReparam_zero_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	deriv_excursionReparam_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_inv_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	deriv_excursionReparam_one_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam_eq_comp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_image_Ioo	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_image_Icc	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	contDiff_excursionReparam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_apply_inv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionReparam_lt_of_mem_Ioo	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	excursionClock_eq	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	AffineExcursionClock	22
+COUNT	22
+STD3	#[propext, Classical.choice, Quot.sound]
+excursionClock : ℝ → ℝ → ℝ → ℝ
+excursionClock_zero : ∀ (l r : ℝ), excursionClock l r 0 = l
+excursionClock_one : ∀ (l r : ℝ), excursionClock l r 1 = r
+@excursionClock_inv_apply : ∀ {l r : ℝ}, l < r → ∀ (s : ℝ), excursionClock l r ((s - l) / (r - l)) = s
+@excursionClock_apply_inv : ∀ {l r : ℝ}, l < r → ∀ (t : ℝ), (excursionClock l r t - l) / (r - l) = t
+@excursionClock_image_Icc : ∀ {l r : ℝ}, l < r → excursionClock l r '' Set.Icc 0 1 = Set.Icc l r
+@excursionClock_image_Ioo : ∀ {l r : ℝ}, l < r → excursionClock l r '' Set.Ioo 0 1 = Set.Ioo l r
+excursionReparam : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ
+excursionReparam_zero : ∀ (phi : ℝ → ℝ) (l r : ℝ), excursionReparam phi l r 0 = phi l
+excursionReparam_one : ∀ (phi : ℝ → ℝ) (l r : ℝ), excursionReparam phi l r 1 = phi r
+@contDiff_excursionReparam : ∀ {phi : ℝ → ℝ}, ContDiff ℝ 1 phi → ∀ (l r : ℝ), ContDiff ℝ 1 (excursionReparam phi l r)
+@deriv_excursionReparam_eq : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi → ∀ (l r t : ℝ), deriv (excursionReparam phi l r) t = (r - l) * deriv phi (l + (r - l) * t)
+@deriv_excursionReparam_zero : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi → ∀ (l r : ℝ), deriv (excursionReparam phi l r) 0 = (r - l) * deriv phi l
+@deriv_excursionReparam_one : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi → ∀ (l r : ℝ), deriv (excursionReparam phi l r) 1 = (r - l) * deriv phi r
+@excursionReparam_lt_of_mem_Ioo : ∀ {phi : ℝ → ℝ} {a l r : ℝ},
+  l < r → (∀ s ∈ Set.Ioo l r, phi s < a) → ∀ {t : ℝ}, t ∈ Set.Ioo 0 1 → excursionReparam phi l r t < a
+@deriv_excursionReparam_zero_neg : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi → ∀ {l r : ℝ}, l < r → deriv phi l < 0 → deriv (excursionReparam phi l r) 0 < 0
+@deriv_excursionReparam_one_pos : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi → ∀ {l r : ℝ}, l < r → 0 < deriv phi r → 0 < deriv (excursionReparam phi l r) 1
+@excursionReparam_negative_excursion : ∀ {phi : ℝ → ℝ},
+  ContDiff ℝ 1 phi →
+    ∀ {a l r : ℝ},
+      l < r →
+        phi l = a →
+          phi r = a →
+            (∀ s ∈ Set.Ioo l r, phi s < a) →
+              deriv phi l < 0 →
+                0 < deriv phi r →
+                  ContDiff ℝ 1 (excursionReparam phi l r) ∧
+                    excursionReparam phi l r 0 = a ∧
+                      excursionReparam phi l r 1 = a ∧
+                        (∀ t ∈ Set.Ioo 0 1, excursionReparam phi l r t < a) ∧
+                          deriv (excursionReparam phi l r) 0 < 0 ∧ 0 < deriv (excursionReparam phi l r) 1
+'deriv_excursionReparam_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'excursionReparam_negative_excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'excursionClock_image_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'excursionClock_image_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]

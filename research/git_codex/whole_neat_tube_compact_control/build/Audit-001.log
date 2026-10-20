@@ -1,0 +1,80 @@
+AUDIT	Poincare4D.WholeNeatTubeCompactControl.exists_whole_neat_tube_control._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeNeatTubeCompactControl.exists_endpoint_below_width	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeNeatTubeCompactControl.exists_whole_neat_tube_control	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeNeatTubeCompactControl	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.WholeNeatTubeCompactControl.exists_endpoint_below_width : ∀ {h : ℝ → ℝ},
+  ContDiff ℝ 1 h →
+    ∀ (a : ℝ),
+      h 0 = a →
+        h 1 = a →
+          deriv h 0 < 0 → 0 < deriv h 1 → ∃ δ, 0 < δ ∧ (∀ t ∈ Set.Ioo 0 δ, h t < a) ∧ ∀ t ∈ Set.Ioo (1 - δ) 1, h t < a
+@Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap : {M : Type} →
+  [inst : TopologicalSpace M] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] →
+      {D : Set M} →
+        {p q : M} →
+          Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q →
+            (Poincare4D.ManifoldArcRealization.ArcParameters → Poincare4D.ManifoldArcRealization.ArcParameters) →
+              (r : ℝ) → Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain r → M
+@Poincare4D.WholeNeatTubeCompactControl.exists_whole_neat_tube_control : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q),
+  IsOpen D →
+    ∀ {S : Set M},
+      IsClosed S →
+        ∀ {f : M → ℝ},
+          ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+            ∀ (a : ℝ),
+              S ⊆ {x | a ≤ f x} →
+                (∀ t ∈ Set.Ioo 0 1, T.center t ∉ S) →
+                  f (T.center 0) = a →
+                    f (T.center 1) = a →
+                      deriv (fun t => f (T.center t)) 0 < 0 →
+                        0 < deriv (fun t => f (T.center t)) 1 →
+                          ∀
+                            (G :
+                              Poincare4D.ManifoldArcRealization.ArcParameters →
+                                Poincare4D.ManifoldArcRealization.ArcParameters),
+                            ContDiff ℝ (↑⊤) G →
+                              (∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), (G z).2 = z.2) →
+                                (∀ (t : ℝ), G (t, 0) = (t, 0)) →
+                                  ∀ (η : ℝ),
+                                    0 < η →
+                                      (∀ (t : ℝ) (v : Fin 3 → ℝ),
+                                          ‖v‖ ≤ η →
+                                            (|t| < η →
+                                                G (t, v) ∈ T.chart.source ∧
+                                                  f (↑T.chart.toPartialEquiv (G (t, v))) = f (T.center t)) ∧
+                                              (|t - 1| < η →
+                                                G (t, v) ∈ T.chart.source ∧
+                                                  f (↑T.chart.toPartialEquiv (G (t, v))) = f (T.center t))) →
+                                        ∃ r,
+                                          0 < r ∧
+                                            r ≤ T.radius ∧
+                                              (∀ (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain r),
+                                                  G (↑z.1, ↑z.2) ∈ T.chart.source ∧
+                                                    Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap T G r z ∈
+                                                      D) ∧
+                                                Topology.IsClosedEmbedding
+                                                    (Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap T G r) ∧
+                                                  (∀ (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain r),
+                                                      0 < ↑z.1 →
+                                                        ↑z.1 < 1 →
+                                                          Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap T G r
+                                                              z ∉
+                                                            S) ∧
+                                                    ∀ (v : ↑(Metric.closedBall 0 r)),
+                                                      f
+                                                            (Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap T
+                                                              G r (⟨0, ⋯⟩, v)) =
+                                                          a ∧
+                                                        f
+                                                            (Poincare4D.WholeNeatTubeCompactControl.controlledTubeMap T
+                                                              G r (⟨1, ⋯⟩, v)) =
+                                                          a
+'Poincare4D.WholeNeatTubeCompactControl.exists_whole_neat_tube_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

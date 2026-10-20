@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/ActualSingletonStageCells.lean:26:13: error(lean.unknownIdentifier): Unknown identifier `BottomAt`
+
+Note: It is not possible to treat `BottomAt` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/ActualSingletonStageCells.lean:36:13: error(lean.unknownIdentifier): Unknown identifier `TopAt`
+
+Note: It is not possible to treat `TopAt` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/ActualSingletonStageCells.lean:51:41: error: Invalid argument name `U` for function `bottomAt_isEmpty_of_regular_band`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `P`: U̵P̲
+  • `f₀`: U̵f̲₀̲
+  • `u`: U̵u̲
+  • `v`: U̵v̲
+  • `c`: U̵c̲
+  • `hc`: U̵h̲c̲
+  • `hBreg`: U̵h̲B̲r̲e̲g̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/ActualSingletonStageCells.lean:49:34: error: unsolved goals
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+p : InteriorAt c
+honly : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc u v → IsCriticalPointAt nativeModel g x → x = ↑↑p
+hBreg : ∀ (x : P), f₀ x ∈ Icc u v → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+hTreg : ∀ (x : ↥U), f₁ x ∈ Icc u v → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+i : Index F c
+hc : c ∈ Icc u v
+⊢ i = Sum.inl p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/ActualSingletonStageCells.lean:63:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeStageInclusionPi1.original_all_cell_union_eq_native`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

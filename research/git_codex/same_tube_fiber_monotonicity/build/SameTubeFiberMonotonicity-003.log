@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean:33:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt t (DifferentiableAt.hasFDerivAt hd)
+    (HasDerivAt.prodMk (hasDerivAt_id t) (hasDerivAt_const t 0))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    NormedField.toNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => s (id x, 0))
+    ((fderiv ℝ s (t, 0)) (1, 0)) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun u => s (u, 0)) ((fderiv ℝ s (t, 0)) (1, 0)) t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_tube_fiber_monotonicity/SameTubeFiberMonotonicity.lean:94:8: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt t (DifferentiableAt.hasFDerivAt hd)
+    (HasDerivAt.prodMk (hasDerivAt_id t) (hasDerivAt_const t v))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    NormedField.toNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => s (id x, v))
+    ((fderiv ℝ s (t, v)) (1, 0)) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun u => s (u, v)) ((fderiv ℝ s (t, v)) (1, 0)) t

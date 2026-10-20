@@ -1,0 +1,13 @@
+# Handoff: CX-ACTUAL-NATIVE-HIGH-HANDLE-PI1-CONSUMER
+
+Author proof commit `a7e275be75f340bb7582e9c21de5150e8fe2eb90`. Author internalCodex progress_deepseek, NOT externalDeepSeek. Independent semanticreview NOT_YET_PERFORMED. New1 actual mathematical source+Audit officialLean4.35.0 EXIT0/zero warnings/all22 owned(private/generated included)standard3/no ownedaxioms/unsafe/partial/implementedBy. Source6.655502875s, Audit4.652203583s. Sourcehashes/exacttypes/truebuildrecords and failedsourceattempts preserved. No olddependencies rebuilt.
+
+Import ActualNativeHighHandleUnion; namespace Poincare4D.ActualNativeHighHandlePi1. objects=C/research/git_codex/actual_native_high_handle_pi1/objects, C=/Users/zeng/Lean4D-worktrees/codex.
+
+Actual same-T native fullclosedcell is LITERALLY StandardHandle actualk(5-actualk). nativeAttaching internally uses T.cellMap(.inl p) on the entire real attachingregion and actual cellMap_lower_iff. No desiredphi/homeo/SC/group input. Originalclosedembedding+fullfacecriterion produce actualHandle.AdjunctionSpace homeomorph to literal T.lowerSet union range(T.cellMap(.inl p)); entireoriginallower and cell pointvalues proved. NativeUnionLower is the actualgeometricinclusion x->sameambientx.
+
+Main nativeUnionLower_pi1_bijective T p hg hk x proves Bijective(FundamentalGroup.map(nativeUnionLower T p)x), with truePathConnectedSpace T.lowerSet explicit and3<=actualk. It consumes real arbitrary-thick theorem148e41cd66e9399f5acd726ef641486396f4ca62 (handoffae371799a5219bfc9dd9295386ee441d43555d7d), actualproducedhomeo/wholeloweridentity and truebasedcomposition. nativeUnionLowerPi1Equiv_toMonoidHom is rfl for that exactmap. Originalcut dependency sourcecommit/hash pinning inverification.
+
+Boundaries: ONE nativecellunion, not wholeallthree-stratumstage; samevaluephysicalendcells cannotbedropped; PC lower notderivedfromWSC. Existingactualuppercomparison fixes only deepercut c-A.b, notwholeT.lowerSet=c-A.b/4; naturalwholeupperinclusion pi1 stillneeds genuinehomotopy or deeperregular-gap/deepfix comparison. No indexordering/commonmiddle/workinggroup absentactualdecomposition, duals/Whitney/DET/cancel/product/Poincare. Humanexpert fullFreedmansemanticcertification NOT_PERFORMED; noarchitecture/percentage change.
+
+Next majoracceptance may review this genuineoriginal-data consumer togetherwith the7 arbitrarythick geometric sources ONCE, excluding oldhighcell/reference rebuilds. The true next consumer is a complete actualhighhandle stage/sequence including any physical-end cells and its actualnaturalmap identification, not anothergenericcellwrapper. No externalqueue/session/permissions/account orremote change.

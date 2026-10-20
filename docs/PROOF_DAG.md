@@ -1,8 +1,305 @@
 # 原题证明主线与实际依赖边界
 
+## Latest actual finite high-slab geometry acceptance
+
+Independent scoped milestone `CX-ORIGINAL-HIGH-SLAB-GEOMETRY`: review
+25a26332/handoff6ba3e8ea. Actual official4.35 fresh25 mathematical sources,
+all133-owned final standard3/safety gate PASS, zero warnings. Nonauthor root
+read all25 actual proof bodies. Old accepted ODE/handle/smoothing libraries
+were reused, not rebuilt. Target source authors are internal Codex agents,
+not external Claude/DeepSeek.
+
+OriginalM/h/p now internally supply SAME rebuiltRgood with index-aware actual
+native handle charts. Real high crossings compose by genuine finite critical
+cardinality induction into the literal original lower->upper sublevel FG.map
+bijection at EVERY original lower basepoint and target path connectedness.
+Actual sorted-slab new function genuinely rebuilds A/Q/control/countable source
+and colimit, SAME physical functions, canonical compact EH4 fulllevel/cut.
+
+True lowerPC, high native indices and full closed physical-regular window,
+regular endpoints and a>=-3 for normalized source rebuilding remain explicit.
+No working-middle SC, only2/3, algebraic/geometric duals, Whitney/DET, proper
+product or original Poincare completion follows. Human expert original semantic
+confirmation has NOT been performed. Current successors: true level isotopy
+extension to actual sublevel/attaching data, legitimate local negative-index
+bridge, and independent simultaneous ambient21-source milestone review.
+
+
+## Latest accepted native finite relative index-ordering chain
+
+Actual new30 mathematical sources/all208-owned have ONE independent scoped
+milestone: review2bef1a77/handoff5d22909f, author swap844c25e7 and finite ordering
+1b32baed. Source30 actually compiled once in official435 (150.313s), final
+all208-owned kernel/standard3/safety Audit59.764s, zero warnings. CP1/reference
+objects reused; original28 were not rebuilt for the appended true sorting2.
+The source author is internal Codex progress_claude, NOT external Claude.
+
+The original native adjacent swap now internally produces all charts, true
+complete end-preserving flows, Sard/GP/separated trajectories, a genuinely
+trajectory-invariant cutoff LOCALLY ZERO near the ENTIRE physical boundary,
+and a LARGE monotone height change. Full new OriginalMorseData retains SAME
+physical functions, actual critical positions/indices and compact interior
+support. Finite actual inversion ncard strictly decreases and supplies index
+ORDERING on the same entire physical-boundary-REGULAR CLOSED height window.
+The reference name isSelfIndexing does NOT mean numerical g(p)=index(p).
+
+This explicit window hypothesis remains. No arbitrary countable/global ordering
+across physical critical values, index0/1/4/5 removal, working-middle SC, dual
+spheres, Whitney/DET/cancellation/product or originalPoincare is claimed.
+Next actual ordered slab cut uses finite extrema and true original FullLevel
+geometry, without assuming every handle sphere has a regular band to that cut.
+
+ExternalDS092 dc97edbe gives actual finite-family shared normal value, all3-owned
+435zero/std3, and Codex ambient-isotopy module is genuinely consuming it. Root
+only repaired host receipt metadata/ignored-log staging, not mathematical source.
+Actual ambient same-X smooth glue and originalJointFamily physical-end fixation
+are author compiling. The actual natural LOW->UPPER stage inclusion pi1 core
+has first compiled, not just the old lowerUnionCell result; final freeze underway.
+Claude Desktop at last direct check is actively compiling exact target arc
+normalization/E1/E2, Opus5.5highest/weekly46%, emptyinput/no permissionwait.
+Original full theorem remains incomplete and unsubmitted; no percentages revised.
+
+
+## 当前增量入口：2026-10-20（优先于下方2026-10-18历史状态）
+
+下面保留旧快照，不能把其中的 OPEN 当成当前派单依据。原题依旧未完成；原题所需的**同一原宇宙 puncture 光滑化实例**现已闭合：`ActualPunctureSmoothing.exists_actual_puncture_smoothing`，源 `research/git_codex/universe_actual_puncture_smoothing/UniverseActualPunctureSmoothing.lean`，集成 `ad585e0e`，独审 `57f7bf4c`；限定收据 `coord/milestones/CX-UNIVERSE-PUNCTURE-SMOOTHING/SCOPED_L3.json`。旧通用 OpenImmersionInput 或全参数 h-principle 的条目不能据此全部宣布完成，也不能据旧条目重新派同一实际S实例。
+
+现行原题外层 consumer 是 `ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product`（同目录 `ActualProductEndpointUniverse.lean`）。它已内部供给实际 puncture 光滑化，仍明确需要同一实际 W 的 bare proper product。该输入尚未消除；后续目标继续是原拓扑同胚，未改成任何光滑猜想。
+
+| 当前节点 | 精确已证/正在做范围 | 仍缺 |
+|---|---|---|
+| 单临界值全部原胞腔的相对附着 | `e6efa5b27`，独审 `f6e8161ee`，集成限定L2 `746631405`，129 owned | 不包括无限迭代/几何消去 |
+| 任意有限原三层临界附着 | `2a07cc979`，实际regular supplier `202f637e5`，独审 `9dfb756f7`；16新相关数学源在integration fresh编译，255 owned标准公理 | 原F的有限结论不自动给出proper无限分解 |
+| 任意指定保护层的有限附着 | `a378ebaa5` 与实际同场protected transport `b00416460`；独审 `bf2ff7387`，限定L2 `CX-ACTUAL-BUFFERED-FINITE-ATTACHMENTS` 已集成 | 任意指定d已真实保护；不能替代无限proper极限证明 |
+| 真实完整正规领口附着 | `530cc30a4`，完整Level×Icc沿整face商；全部旧lower逐点固定且正逆/两端迹已证；与buffered组合经305-owned限定L2集成 | 已被下列真实countable源消费者复用；领口或colimit实现均不等于几何消去或proper product |
+| 实际buffered有限源增长 | `c8fee80c2`，字面领口及cell lower-copy递归transition，H∘j在全部旧点等原realization；闭嵌入、正逆、累计原两端迹及真final新点；独审 `bf2ff7387`，15源305-owned，L2已集成 | 字面countable tower/colimit已由下行限定L2接通；该源实现不等于Whitney/取消/HC proper product |
+| 实际字面可数源及商拓扑 | CP1 `6f0f61394`、CP2 `a5e76dc3a`；System/Step由真实源和字面transition先独立定义，Sigma商实际同胚同一W；全旧点、两端累计迹、闭stage inclusion已证；独审 `adcceeb52`、7源175-owned，限定L2 `CX-ACTUAL-COUNTABLE-MORSE-DECOMPOSITION` 已集成 | 在同一原Morse数据下给出实际源实现；不是柄几何消去、proper product或原题 |
+| 原Morse数据到完整可数附着的供应接线 | `506cc7c50` 内部从同一原g/f0/f1三层局部有限critical values选整个闭正规buffer（`e91c86507`），生成同N的全部原JointFamily；原cofinal levels及H/J五控制完整保留；终端不再外输MorseInputs/desired maps | 原M/S/globalMorse解包adapter仍属native独占active后继，本L2未包含其验证；Whitney/DET、2/3取消及同W proper product仍未闭合 |
+| 原始四维底/顶边界附着商 | DeepSeek `05b0fb413`、`94c9ea1ec`、`b29d2409c` 作者编译 | DS085在同一个实际A上的双端上子水平装配 |
+| 实际内部正则层四维图册 | Codex `17c3f9838`，作者编译66 owned，保原native W及实际非空例 | FullLevel在物理端部的半空间图册正在做；工作群/几何对偶/Whitney disk不由此自动推出 |
+| 有限Casson实际边界标记 | Claude `c55108cc5`整个边界分类；`ab09cbe7e`显式ψ强制部分/接缝 | E1外部延拓、实际gauge与完整ψ仍在构造 |
+| 真正深层闭合 | 既有相对Thm9.1继续有效 | design/gaps、Edwards α收缩、任意Casson标准性、通用Whitney/DET、实际2/3消去、同一W的proper product均未闭合 |
+
+作者编译候选可立即用于后继开发；表中作者结果没有被改成全工程或人类语义验收。实际引用以完整提交、源码、Handoff和收据为准。最新分工与运行状态见 `coord/monitoring/deepseek.json` 和共享Engine；旧PID/旧任务编号不是永久指令。外部评审继续只为拓扑形式化服务，光滑猜想资源规则见 `GOAL_AND_RULES.md`。
+
 快照：2026-10-18；源码导入库存提取于 2026-10-18T03:09:24.024242+00:00。这是现有工程的依赖说明，不是新的数学证明或编译验收。**完整原题 Lean 形式化尚未完成。**
 
 本文件保留旧 [critical-path registry](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/critical-path.json) 的历史意义，以实际源码陈述与精确 receipt 校正当前状态。它不改写旧 registry、证明、冻结清单或验收证据。语义 DAG 只刻画主线及关键深叶；完整 canonical **源码直接导入**邻接另见 [canonical-imports.json](/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/coord/audit/canonical-imports.json)。两种图的含义不同。
+
+## Accepted incremental geometry assembly (2026-10-20)
+
+Integration `94103b89a7be3d80fd6c646d53511fc11bd01dfb` incorporates two
+independently machine-reviewed bounded L2 milestones. These entries supersede
+older frontier statements below; they do not change a completion percentage.
+
+| Actual dependency | Verified scope | Still required |
+|---|---|---|
+| Original Type0 M/h/p to refined countable realization | `ca994664`, peer `3f9e6cd8`: true refined closed-handle families feed returned R.inputs and NEW literal source; same original W/g/ends/levels/control; each actual sphere energy globally three-stratum regular | This supplies local regular levels, not a common cancellation level or actual product |
+| Full actual 4D regular level, including both physical ends | prior23-source scopedL2 `b9979d321`; actual smooth atlas, ambient inclusion and actual-map factor; actual sphere tubes and same-band level transport | No false Boundaryless W; level fundamental group remains an obligation |
+| Actual level tangent | `e4f8183c`, peer `8bfa8c23`: d(inclusion) injective, range=ker(dg) on same real atlas including physical ends | This does not give sphere normal framing or Whitney disks |
+| Actual obstacles and entire marked boundary radius change | `3d241d22` and `61d69555`, included19-source peer: original finite closed handles/endboxes supply protected products; full original coface and corrected OUTER parent parameters retained under true whole-boundary radius change | Expanded tubes need simultaneous separation; final boundary psi/gauge/Whitehead recognition still in development |
+
+Author-compiled successors, usable immediately but not independently accepted:
+`0ff78c52` binds collars to the SAME actual chart used by refined R (52-owned);
+`5c48557a` supplies canonical literal S2 atlas and both original tube/sphere
+maps C-infinity into their globally regular full4D level (33-owned, actual
+regularity explicit). Root is connecting these to the original M/h/p terminal.
+Finite simultaneous tube separation and genuine normal tangent quotient
+framing are disjoint active Codex tasks. External Claude committed `8bf3bc421`
+(18-owned, receipt49), consumed the radius transport, and is building the
+original source slab; its full psi is not yet proved.
+
+### New original-input finite geometry and universe bridge: accepted20
+
+Integration `5cd80475b99cba34b08b7b1ea4b92894ac3bbfc6`, review `2ecb3f71`
+/handoff `7335232d`: exactly20 new math sources, fresh official435 zero
+warnings/all186-owned standard3. Semantic16 by nonauthor progress_deepseek,
+separation4 by nonauthor rootc3995086; no self-review hidden. No old19/23/
+tangent library rebuild. Same-D collars and real tube inverse smoothness,
+finite mixed target separation, original M/h/p one-R consumer2ec0582f are
+now accepted for this bounded scope. Universe bridge df656aa7 is truly
+Typeu, adds no original compact/Small premise, and leaves whole Type0 solve
+EXPLICIT and UNPROVIDED. That solves a universe interface, not Poincare.
+
+New author-only native framing ddca62de (10 sources/96-owned) and original
+M/h/p frame consumer266ea225 (1 source/29-owned) prove actual continuous
+TangentBundle representatives and a basis in the literal normal tangent
+quotient, sharing ONE full-level atlas with the original smooth maps. They
+are undergoing ONE fresh11-source independent milestone review, not included
+in the accepted20. No quotient normal bundle/C-infinity frame/Whitney disk
+boundary-framing extension is claimed. Source-level relative-ordering helper
+54490c3c (10-owned) does not prove ordering. Actual native small critical-
+value shifts and real C-infinity regular-level flow transports are active
+proof tasks; do not use them as supplied primitives yet.
+
+External Claude's source slab formulas/seams now have actual receipt50/
+commit707acd301 (35-owned official435zero/std3). The assembled slab and final
+marked psi remain unproved; author is active, not waiting on permission.
+
+### Accepted literal normal frames and actual new producers
+
+The11-source native+original frame milestone is independently accepted with
+actual125-owned official435 fresh/std3 gate: review14fcf795/handoff06d0d1f7.
+It supplies continuous real tangent representatives and bases of the literal
+normal tangent quotient on one original atlas. It does NOT supply a Whitney
+disk or extend its prescribed boundary framing. Earlier author-only framing
+status is superseded for exactly those11 sources.
+
+New frozen author producers are true same-band smooth regular-level transport
+2223bed1 (89-owned) and native critical-value small shift370100b0 (31-owned).
+Finite critical-value separation and globally locally-finite perturbation
+assembly consume the latter; actual sphere normal-frame transport consumes
+the former. These are not index ordering, a common cancellation working-piece
+or a way to transport through critical values. Accepted scope remains local
+geometry; corrected DET and actual handle cancellation/product are missing.
+
+### Accepted original globally distinct native Morse realization
+
+The exact18-source/all113-owned chain is now independently accepted: review
+5d37c8a5/handoff6ca34741, semantic15 nonauthor peer +3 nonauthor root. Original
+M/h/p internally produce NEW height-normalized global Morse data, globally
+distinct NATIVE critical values and ALL NEW Morse inputs/families/buffered
+countable literal source/realization on SAME actual W. Actual topological end
+controls are retained; numerical end functions are lawfully translated. Oldg
+inputs are not relabelled as belonging to newg. New families are then refined
+for stage sphere/frame/collar/separation and smooth regular-buffer geometry.
+
+Still missing: index ordering/1-4 elimination, actual controlled working
+pieces and2/3 common-level sphere geometry, transverse/intersection data,
+geometricduals/Whitney/DET/cancellation/proper product. Generic high-cell
+pi1 ddd4ad29 is an author candidate, not construction of such a middle.
+Native relative critical swap and actual transverse-sphere intersection
+lemmas are the two active nonoverlapping Codex hard tasks. External Claude
+continues marked boundary psi; actual UI ACKed the exact Brown locator, no
+permission wait. External DeepSeek DS089 is actually running in its own
+deepseek-4 via existing bounded CLI after NATURAL UTC new-day allowance;
+its exact linear IFT block was handed off by the Codex author, not duplicated.
+No completion percentage or original theorem success is claimed.
+
+## Accepted actual high-cell pi1 and active geometric consumers
+
+The five-source generic high-index cell milestone is independently accepted
+(review5668726e/handoff16f62636;81 new-owned,194 reused reference). It proves
+the ORIGINAL lower-induced pi1 map and literal finite cell composites, with
+actual sphere/shell simpleconnectivity and a genuine3then4 resident. It does
+not identify the original W with such a construction or provide its middle.
+The successor now proves arbitrary FULL thickhandle attachment phi(u,y),
+not the existing coreProjection-only comparison. ActualW realization remains
+separate. CP1 native gradientlike/fullsmoothcompleteflow7math71owned is author
+compiledbb3bbbfac; relativeGP/largecriticalswap is unproved. ExternalDeepSeek
+DS0897fb2b826 is authorcompiled and ACTUALLY imported by the Codex localIFT
+consumer; combined finite-transverse-intersection milestone is developing.
+Claude continues actual marked boundary source-slab code/compile, no current
+permission wait. No original theorem completion or percentage revision.
+
+## Accepted native dynamics and actual finite transverse sphere intersections
+
+Two bounded independent milestones now accepted: seven original native
+gradientlike/dynamics sources(all71-owned, review4eaba582/handoff26ea9d24),
+and ten actual paired-derivative/IFT/finite-meetings sources(all47-owned:
+34Codex+13externalDeepSeek; reviewe3715369/handoff1ace9c4d). The latter uses
+DeepSeek7fb2b826, actual same-point derivatives and sourceIFT, true compact
+parameter and POINT intersections, and same-band ORIGINAL belt/attaching
+maps. Actual transverse position remains an explicit UNSUPPLIED hypothesis.
+Whole target W/level is never falsely Boundaryless.
+
+Rootd65a8e79 author2/all42-owned now actually modifies an original selected
+native critical value off ALL old three-stratum values and constructs a true
+entire boundary-regular closed window with only that native critical point;
+it internally supplies actual singleton gradient dynamics without an input
+boundary-window certificate. Author only, peer acceptance pending. This does
+not permit swaps across boundarycritical values. CP2 nativeSard/twist6/73 is
+author-compileda4f1c362; actual twisted-sphere disjointness remains in progress.
+
+Arbitrary FULL thick-handle pi1 is now author-compiled148e41cd (7/221), not
+just coreProjection. Its active actual-native-cell-union consumer must build
+the true attaching map/homeomorphism and retain actuallower points. A union
+of one native cell is NOT the whole three-stratum stage, and the existing
+stage realization only fixes the DEEP oldlower, so the natural full upper
+inclusion still needs its real comparison. Never infer middleSC from WSC.
+
+Claude real570d8f9cf/e55369586 receipt51 gives tiltedsource slab, true seams,
+injectivity and tubeavoidance(163-owned author). Fulllevelmap/window/psi/gauge
+remain missing; actual Desktop is active with no permission wait. Codex is
+constructing genuine parallel normal-tube slices via Sard; DeepSeekDS091's
+precise disjoint linear block is prequeued behind actualDS090 finite
+forbidden-value work. No proof of originalPoincare/product/Whitney/DET or
+completion percentage change follows.
+
+## Accepted actual thick-handle inclusion and native boundary-value avoidance
+
+Two new scoped independent milestones are integrated: eight actual thick-handle
+and SAME original native lower-union-cell sources (243 owned, review d45d2561 / 
+handoff84c9ad22); four real forbidden-value/closed-window/native-dynamics sources
+(50 owned: 43 rootCodex +7 externalDeepSeekDS090, reviewb286dc6d/handofff911120d).
+The first retains the genuine transverse attaching coordinate and actual original
+inclusion pi1. It is NOT the whole three-stratum stage or a common-middle group.
+The second supplies actual boundary-regular singleton windows and a global new
+proper Morse function off all old three-stratum bad values. Its local NEW
+native center remains critical for NEWg and regular for OLDg/physical functions.
+No old reference library was rebuilt and no completion percentage was revised.
+
+Actual stronger NEW boundary-separated original realization is now author-compiled
+in boundary_separated_original_realization (two new sources; same W, true new
+countable A/Q/colimit, both physical functions shifted by same genuine constant).
+The next consumer must use SAME new Rgood/g for singleton windows/dynamics,
+not call the old shift supplier and discard the preserved separation.
+
+Native swap CP2/CP3/CP4 are frozen author candidates, not the full swap proof.
+The next actual cutoff includes the entire closed physical boundary in its zero
+set and proves local zero there, needed to retain literal end-neighborhood germs.
+True large rearrangement remains to be proved. Actual normal-tube Sard produces
+a genuinely NEW parallel transverse whole S2 slice with actual finite intersections;
+it does not assert the old belt sphere was already transverse or supply an ambient
+isotopy. Both authors have actual Lean activity. ExternalDS091 unchanged source
+b64a1f459 was locally recovered after the tool-step limit and really consumed by
+this Sard chain; credit remains externalDeepSeek, not root administrative build.
+
+Original Poincare, common middle/working group, Whitney disks/moves, DET,
+2/3 cancellation and proper product remain unproved. No smooth-Poincare
+research branch or agent is opened; existing TOP proof remains the sole goal.
+
+## Accepted actual Sard parallel sphere; next genuine geometry
+
+Exact11 fresh nonauthor milestone b7a6327c/c213b650 is accepted: Codex10/88-owned
+plus externalDS0911-owned, actual official435 zero/std3/safety. A real normal
+reading on the actual compact core selects ONE arbitrarily small value, giving
+a genuinely NEW parallel whole sphere transverse to the unchanged original
+attaching sphere and true finite parameter/POINT intersections. Same-D2/D3/B
+consumer internally supplies real tube and original frame. The old zero sphere
+is NOT asserted transverse and no ambient isotopy is inferred from this alone.
+
+Actual successors are disjoint: Codex same-tube compact normal-plane-flow and
+smooth ambient gluing; externalDS092 one shared normal value against a FINITE
+original family (finite null bad-value union, not separate existence witnesses).
+Another Codex path addresses the real natural lower-to-UPPER pi1 inclusion,
+accounting for all physical cells/deep-lower comparison rather than pretending
+the single-cell union was already the whole stage. Rgood2 and same-function
+singleton3/all56 are author-compiled frozen candidates6e5dcb92/36633488, not yet
+independently accepted. Singleton flows may choose new local charts, not yet
+identified with R.inputs.family; no common compatible family flow is claimed.
+
+Native true near-boundary-zero cutoff CP5 is frozen4605ecf7/5a9c3a7f. A real
+large monotone swap producer first compiled; original adjacent-scale assembly
+and global relative ordering remain. Claude Desktop observed actively proving
+E1/E2 at Opus5.5 highest, input empty, no permission wait; latest actual source
+level-slice compilation reported. Nothing claims full marked-boundary psi,
+Whitney/DET/cancellation/product/originalPoincare or changes percentages.
+
+### Proper-route guard
+
+Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up
+AFTER replacing1/4-handles and ordering2/3-handles. Printed p440 explicitly
+warns that global-middle-level locally finite intersection arguments had not
+been generalized there; pp445-447 instead construct controlled compact pieces
+and slabs. Our countable Morse realization alone supplies neither the local
+2/3 normalization nor the proper controlled-piece construction. Do not treat
+one global middle level as an already available premise or silently replace
+Freedman's proper argument by such an unproved shortcut. The finite smooth
+sphere/tube work supplies local geometry for actual finite working pieces.
+Likewise the reference `Morse.Rearrangement.exists_selfIndexing` requires a
+Boundaryless model; it cannot directly be instantiated with the actual
+half-space native W model without a genuine relative-boundary adapter.
 
 ## 1. 冻结目标与状态用语
 
@@ -259,3 +556,7 @@ The final endpoint consumer `DS062ActualProductEndpoint.poincare_of_actual_bare_
 ## 2026-10-19 original-universe smoothing and actual end-cut candidates
 
 Root `5359cc33` now derives original-puncture compatible smoothing for the original `M : Type u` with no residual smoothing or universe-smallness premise, consuming Type0 source `cad0599b`, DeepSeek `a96ec8f9` and `4a2c59f5`. Both that theorem and the unchanged-bare-product conditional endpoint actually compile on official4.35 with only standard three axioms; this extension is author-compiled, not newly peer-accepted or canonical-integrated. Codex `f4ec49bc` separately proves `CommonEndCutCheckpoint` for all original same-value bottom/top half-cells with one shared delta. The next actual HC obligation must also align same-value interior cells and compare simultaneous attachments to the entire original upper, preserving new end traces. No proper-product/DET/Poincare completion claim follows. DeepSeek DS067 supplies the non-duplicate all-three-strata ordered band schedule; Claude continues literal prototype continuum/quotient injectivity after outer induction.
+
+## Original-data Morse realization update
+
+- Original Type0 homotopy-sphere inputs now internally produce the SAME actual puncture/W and complete literal countable Morse realization: `exists_original_countable_morse_decomposition` (proof4fbe6baf, peer2f48cb52; scoped L3,54owned). No S/D/A/desired tower input remains at this Type0 endpoint. This does not prove cancellation, Whitney/DET or proper product; Typeu is not claimed.

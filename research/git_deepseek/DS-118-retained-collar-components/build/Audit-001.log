@@ -1,0 +1,30 @@
+AUDIT	Poincare4D.RetainedCollarComponents.A	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedCollarComponents.product_collar_mem_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.gamma_one	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.mem_times_of_unitInterval	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.gamma_zero	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.continuous_gamma	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedCollarComponents.retained_product_collar_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.gamma_mem	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.gamma.eq_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.RetainedCollarComponents.0.Poincare4D.RetainedCollarComponents.gamma	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegularCollarAttachment.face.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedCollarComponents.A.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	RetainedCollarComponents	12
+COUNT	12
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.RetainedCollarComponents.product_collar_mem_component : ∀ {X : Type} [inst : TopologicalSpace X] {g : X → ℝ}
+  {a b : ℝ} {hab : a ≤ b} (C : Poincare4D.RegularCollarAttachment.ProductCollar g a b hab)
+  (q : Poincare4D.RegularCollarAttachment.level g a × Poincare4D.RegularCollarAttachment.times a b),
+  ↑(C.homeo q) ∈ connectedComponentIn (Poincare4D.RetainedCollarComponents.A g a) ↑q.1
+@Poincare4D.RetainedCollarComponents.retained_product_collar_iff : ∀ {X : Type} [inst : TopologicalSpace X] {g : X → ℝ}
+  {a b : ℝ} {hab : a ≤ b} (C : Poincare4D.RegularCollarAttachment.ProductCollar g a b hab)
+  (q : Poincare4D.RegularCollarAttachment.level g a × Poincare4D.RegularCollarAttachment.times a b),
+  ↑(C.homeo q) ∈ Poincare4D.RetainedClosedComponents.retained (Poincare4D.RetainedCollarComponents.A g a) ↔
+    ↑q.1 ∈ Poincare4D.RetainedClosedComponents.retained (Poincare4D.RetainedCollarComponents.A g a)
+'Poincare4D.RetainedCollarComponents.product_collar_mem_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RetainedCollarComponents.retained_product_collar_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

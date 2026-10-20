@@ -358,9 +358,21 @@ class Engine:
         rows += ['', '| CLI execution slot | Engineer | Worktree | Active task |',
                  '|---|---|---|---|']
         for a in self.cfg.get('agents',{}):
-            for slot,c in worker_slots(self.cfg,a).items():
+            slots=worker_slots(self.cfg,a)
+            slots.update({ident:c for ident,c in self.cfg.get('pull_workers',{}).items()
+                          if c.get('owner')==a})
+            for slot,c in slots.items():
+                # Pull-only engineers (currently DeepSeek) have no primary
+                # executable/worktree entry under cfg.agents; their isolated
+                # paths live in cfg.pull_workers instead.
+                if not isinstance(c.get('worktree'),str) or not c.get('worktree'):
+                    continue
                 active=[j['task'] for j in self.state['jobs'].values()
                         if j.get('worker_slot',j.get('agent'))==slot]
+                active.extend(task for lease in self.state.get('external_reservations',{}).values()
+                              if lease.get('pull_claim') and lease.get('status')=='AWAITING_HANDOFF'
+                              and lease.get('worker_slot')==slot
+                              for task in lease.get('task_ids',[]))
                 rows.append(f"| {slot} | {a} | {c['worktree']} | {', '.join(active) or 'Idle'} |")
         rows += ['', '| Task | Owner | State | Next step |','|---|---|---|---|']
         for t in self.state['tasks'].values(): rows.append(f"| {t['id']} | {t['owner']} | {t['state']} | {t.get('next_step','').replace('|','/')} |")
@@ -470,6 +482,10 @@ class Engine:
     def quota_ok(self,a):
         day=now()[:10]
         cap=self.cfg.get('agents',{}).get(a,{}).get('daily_calls',self.cfg['daily_calls_per_worker'])
+        # Explicit null disables the orchestrator's local call-count ceiling
+        # for this worker. Provider authentication, subscription quotas, and
+        # billing policy remain outside this local scheduler setting.
+        if cap is None: return True
         return self.state['daily_calls'].get(day,{}).get(a,0)<cap
     def _retained_worker_handoff(self,a,head,base,tree,path):
         from .validation import _blob, _git, _tree_entry, _in_scope, _scopes

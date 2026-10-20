@@ -109,5 +109,10 @@ class SchedulerTests(unittest.TestCase):
         from proof_orchestrator.core import now
         self.e.state['daily_calls'][now()[:10]]={'codex':12}
         self.assertFalse(self.e.quota_ok('codex'));self.assertTrue(self.e.quota_ok('claude'))
+    def test_explicit_unlimited_local_worker_call_count(self):
+        from proof_orchestrator.core import now
+        self.e.cfg['agents']={'deepseek':{'daily_calls':None}}
+        self.e.state['daily_calls'][now()[:10]]={'deepseek':10**9}
+        self.assertTrue(self.e.quota_ok('deepseek'))
 
 if __name__=='__main__': unittest.main()

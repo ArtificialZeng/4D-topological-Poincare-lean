@@ -1,0 +1,13 @@
+AUDIT	Poincare4D.FiniteClosedComponents.finite_connectedComponents	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FiniteClosedComponents	1
+COUNT	1
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.FiniteClosedComponents.finite_connectedComponents : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [ConnectedSpace X] {S : Set X},
+  IsClosed S →
+    S ≠ Set.univ →
+      (∀ (x : ↑S), IsOpen (connectedComponent x)) →
+        ∀ [Finite (ConnectedComponents ↑(frontier S))], Finite (ConnectedComponents ↑S)
+'Poincare4D.FiniteClosedComponents.finite_connectedComponents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

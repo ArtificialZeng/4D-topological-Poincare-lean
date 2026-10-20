@@ -1,0 +1,6 @@
+import OriginalDistinctFramedRealization
+open Poincare4D.OriginalSmoothBufferTransport
+#check exists_actual_distinct_original_realization
+#check exists_original_distinct_framed_realization
+#print axioms exists_actual_distinct_original_realization
+#print axioms exists_original_distinct_framed_realization

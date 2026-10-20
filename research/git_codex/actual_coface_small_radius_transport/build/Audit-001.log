@@ -1,0 +1,128 @@
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceCoface_val	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceOuter	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceOuter	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceOuter_val	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.original_sourceCoface_eq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceOuter._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceOuter	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.original_sourceOuter_eq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_2	#[propext]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_boundary_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualRadius_protected	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallCoface_normal_re_abs_lt_ribbon	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedOuter	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface._proof_1	#[propext]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceCoface	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedCoface	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceCoface	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_val	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCofaceSmallRadiusTransport.normalizedOuter	#[propext, Classical.choice, Quot.sound]
+MODULE	NormalizedCofaceRadiusChange	6
+MODULE	ActualCofaceRadiusTransport	7
+MODULE	SmallFilledBoundaryTransport	13
+MODULE	SmallBoundaryParameters	9
+COUNT	35
+Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedCoface : ∀ (s : Bool) {δ : ℝ}
+  (hδ : LT.lt.{0} 0 δ) (hδR : LT.lt.{0} δ (Poincare4D.ExplicitProtectedTube.radius s))
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  Eq.{1}
+    ((Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.smallFilledHomeomorph s hδ hδR)
+      (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface s hδ hδR a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface s ⋯ ⋯ a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedCoface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedOuter : ∀ (s : Bool) {δ : ℝ}
+  (hδ : LT.lt.{0} 0 δ) (hδR : LT.lt.{0} δ (Poincare4D.ExplicitProtectedTube.radius s))
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+  Eq.{1}
+    ((Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.smallFilledHomeomorph s hδ hδR)
+      (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedOuter s hδR a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedOuter s ⋯ a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_normalizedOuter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph : (s : Bool) →
+  Homeomorph.{0, 0} (Poincare4D.ActualBoundaryPsi.RFs s)
+    (Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.Filled s ⋯)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceCoface : ∀ (s : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  Eq.{1}
+    ((Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph s)
+      ↑(Poincare4D.ActualBoundaryPsi.sourceCoface s a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedCoface s ⋯ ⋯ a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceCoface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceOuter : ∀ (s : Bool)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+  Eq.{1}
+    ((Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph s)
+      ↑(Poincare4D.ActualBoundaryPsi.sourceOuter s a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.normalizedOuter s ⋯ a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallFilledHomeomorph_sourceOuter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_boundary_iff : ∀ (s : Bool) {δ : ℝ}
+  (hδ : LT.lt.{0} 0 δ) (hδR : LT.lt.{0} δ (Poincare4D.ExplicitProtectedTube.radius s))
+  (x : Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.Filled s hδR),
+  Membership.mem.{0, 0} (Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary s ⋯ ⋯)
+      ((Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.smallFilledHomeomorph s hδ hδR) x) ↔
+    Membership.mem.{0, 0} (Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary s hδ hδR) x
+'Poincare4D.ActualCofaceSmallRadiusTransport.smallFilledHomeomorph_boundary_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph : (s : Bool) →
+  Homeomorph.{0, 0} ↑(Poincare4D.ActualFilledCutBallBoundary.actualBoundary s)
+    ↑(Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary s ⋯ ⋯)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceCoface : ∀ (s : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  Eq.{1}
+    ((Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph s)
+      (Poincare4D.ActualBoundaryPsi.sourceCoface s a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface s a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceCoface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceOuter : ∀ (s : Bool)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+  Eq.{1}
+    ((Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph s)
+      (Poincare4D.ActualBoundaryPsi.sourceOuter s a))
+    (Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceOuter s a)
+'Poincare4D.ActualCofaceSmallRadiusTransport.actualSmallBoundaryHomeomorph_sourceOuter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCofaceSmallRadiusTransport.smallCoface_normal_re_abs_lt_ribbon : ∀ (s : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  LT.lt.{0}
+    (abs.{0}
+      (HSMul.hSMul.{0, 0, 0}
+          (Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.smallRadius (Poincare4D.ActualBoundaryPsi.rad s))
+          ↑a.1.toCircle).re)
+    Poincare4D.CoreFramedTubeBridge.GeneratorOutsideRibbon.radius
+'Poincare4D.ActualCofaceSmallRadiusTransport.smallCoface_normal_re_abs_lt_ribbon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

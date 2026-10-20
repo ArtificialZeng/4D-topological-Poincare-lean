@@ -1,0 +1,66 @@
+AUDIT	Poincare4D.RetainedClosedComponents.isOpen_retained_inter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.retained_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.component_subset_retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.component_after_retaining	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.retained.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.isClopen_preimage_retained	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.frontier_retained_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.isClopen_retained_preimage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RetainedClosedComponents.isClosed_retained	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	RetainedClosedComponents	10
+COUNT	10
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.RetainedClosedComponents.component_after_retaining : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {A : Set X} {x : X},
+  x ∈ Poincare4D.RetainedClosedComponents.retained A →
+    connectedComponentIn (Poincare4D.RetainedClosedComponents.retained A) x = connectedComponentIn A x
+@Poincare4D.RetainedClosedComponents.isClopen_preimage_retained : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              IsClopen (Subtype.val ⁻¹' Poincare4D.RetainedClosedComponents.retained A)
+@Poincare4D.RetainedClosedComponents.isClosed_retained : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              IsClosed (Poincare4D.RetainedClosedComponents.retained A)
+@Poincare4D.RetainedClosedComponents.isOpen_retained_inter : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              IsOpen (Poincare4D.RetainedClosedComponents.retained A ∩ B)
+@Poincare4D.RetainedClosedComponents.frontier_retained_subset : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              frontier (Poincare4D.RetainedClosedComponents.retained A) ⊆ A \ B
+@Poincare4D.RetainedClosedComponents.isClopen_retained_preimage : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              ∀ {Y : Type u_2} [inst_2 : TopologicalSpace Y] (f : C(Y, ↑A)),
+                IsClopen {y | ↑(f y) ∈ Poincare4D.RetainedClosedComponents.retained A}
+'Poincare4D.RetainedClosedComponents.frontier_retained_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

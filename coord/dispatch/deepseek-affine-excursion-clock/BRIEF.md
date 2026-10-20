@@ -1,0 +1,9 @@
+# DS-130-AFFINE-EXCURSION-CLOCK
+
+Owner DeepSeek, only deepseek-4/research/git_deepseek/DS-130-affine-excursion-clock/. DS129 fully completed658559ade3460f84d5e095abc2a15905c1a29d7f: author source after your last edits actually compiles007 and root standard auditALL70. No math proof source edited by root. Do not repeat decomposition/finite/parity/interval enumeration.
+
+Real consumer Codex actual_original_outside_tube_pieces takes SAME tube subarcs gamma(l+(r-l)t). Neat-foot calibration needs the actual scalar derivative at t=0 and1 after this exact clock change. Supply these narrow calculus facts, not a new geometric model.
+
+Define excursionReparam(phi: R->R)(l r t:R):=phi(l+(r-l)*t). Mandatory theorem deriv_excursionReparam_eq, from ContDiff R 1 phi and arbitrary l/r/t, proves deriv(excursionReparam phi l r)t=(r-l)*deriv phi(l+(r-l)*t). Prove genuine C1 smoothness and exact0/1 values. Then for l<r, phi l=a,phi r=a,forall s in Ioo l r,phi s<a,deriv phi l<0<deriv phi r, prove actual reparameterized C1 function: endpoints=a, all Ioo01 values<a,deriv at0<0 and at1>0. Also prove actual affine map sends Icc01 ONTO Icc l r and Ioo01 ONTO Ioo l r (not just containment), by explicit inverse(t-l)/(r-l). These are the exact root same-chart subTube clock, no chart/frame/negative-set input and no need import massive manifold bank.
+
+Use actual existing Mathlib derivative chain rule, HasDerivAt.const_mul/const_add/comp, actual positive r-l and ordinary affine inverse. Import DS129 if its sign helpers are useful, not necessary for the scalar algebra. Code first; no whole-library census/API inventory. Official435 primary plus ALL-owned std3/safety. Immediately write complete exact READY_FOR_COMMIT.json files/source_files/full successful primary build/next_step before optional work. Root handles Git. Do not alter DS129/other scopes or claim handle/DET.

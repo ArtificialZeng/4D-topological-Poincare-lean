@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean:30:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  prodChartedSpace ?m.234 ?m.234 ?m.235 ?m.235
+in the target expression
+  ∃ C, x ∈ C.source ∧ C.source ⊆ univ ∧ ∀ y ∈ C.source, (↑C.toPartialEquiv y).1 = f y
+
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+f : M → ℝ
+hf : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f
+x : M
+hr : mfderiv% f x ≠ 0
+⊢ ∃ C, x ∈ C.source ∧ C.source ⊆ univ ∧ ∀ y ∈ C.source, (↑C.toPartialEquiv y).1 = f y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean:61:23: error: unsolved goals
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+f : M → ℝ
+hf : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ f
+x : M
+hr : mfderiv% f x ≠ 0
+C : PartialDiffeomorph 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ × E3) M (ℝ × E3) ∞
+hx : x ∈ C.source
+_hsub : C.source ⊆ univ
+hcoord : ∀ y ∈ C.source, (↑C.toPartialEquiv y).1 = f y
+J : ModelWithCorners ℝ (ℝ × E3) (ℝ × E3) := 𝓘(ℝ, ℝ × E3)
+p : ℝ × E3 →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ E3
+B : (z : ℝ × E3) → TangentSpace J z := fun x => (1, 0)
+V : (x : M) → TangentSpace 𝓘(ℝ, Euclidean4) x := VectorField.mpullback 𝓘(ℝ, Euclidean4) J (↑C.toPartialEquiv) B
+hB : ContMDiff J J.tangent ∞ fun z => ⟨z, B z⟩
+y : M
+hy : y ∈ C.source
+heq : f ∘ ↑C.symm.toPartialEquiv =ᶠ[𝓝 (↑C.toPartialEquiv y)] fun z => p z
+hD : p = mfderiv% f y ∘SL mfderiv% ↑C.symm.toPartialEquiv (↑C.toPartialEquiv y)
+hp : mfderiv% (f ∘ ↑C.symm.toPartialEquiv) (↑C.toPartialEquiv y) = p
+hv :
+  p (B (↑C.toPartialEquiv y)) =
+    (mfderiv% f y ∘SL mfderiv% ↑C.symm.toPartialEquiv (↑C.toPartialEquiv y)) (B (↑C.toPartialEquiv y))
+⊢ (ContinuousLinearMap.fst ℝ ℝ E3) (1, 0) = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_level_arc_transversality/SupportedRegularField.lean:78:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

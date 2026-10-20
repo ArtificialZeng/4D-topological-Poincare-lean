@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:35:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:41:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:35:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:41:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:55:2: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add l (HasDerivAt.const_mul (r - l) (hasDerivAt_id t))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => l + (r - l) * id x) (r - l) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (affineTime l r) (r - l) t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:61:2: error: Type mismatch: After simplification, term
+  congrArg (fun L => L 1) (HasFDerivAt.fderiv (HasDerivAt.hasFDerivAt (hasDerivAt_affineTime l r t)))
+ has type
+  @Eq ℝ (deriv (affineTime l r) t) (r - l)
+but is expected to have type
+  @Eq (TangentSpace 𝓘(ℝ, ℝ) (affineTime l r t))
+    ((↑(NormedSpace.fromTangentSpace (affineTime l r t)).symm ∘SL
+        fderiv ℝ (affineTime l r) t ∘SL ↑(NormedSpace.fromTangentSpace t))
+      1)
+    (r - l)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:89:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SigmaCompactSpace M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_arc_subtube/source/RegularArcSubtube.lean:95:29: error: Application type mismatch: The argument
+  ContMDiff.mdifferentiableAt T.smooth
+has type
+  ∞ ≠ 0 → MDiffAt T.center ?m.440
+but is expected to have type
+  MDiffAt ?m.412 (?m.410 ?m.411)
+in the application
+  mfderiv_comp_apply ?m.411 (ContMDiff.mdifferentiableAt T.smooth)

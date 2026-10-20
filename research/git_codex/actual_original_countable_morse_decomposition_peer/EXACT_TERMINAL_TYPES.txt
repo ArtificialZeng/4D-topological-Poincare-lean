@@ -1,0 +1,21 @@
+@Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition : ∀ {M : Type}
+  [inst : TopologicalSpace.{0} M] [inst_1 : T2Space.{0} M] [ChartedSpace.{0, 0} Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv.{0, 0} M ↑Poincare4D.Sphere4) (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc :
+      IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) ↑Top.top.{0}
+        ↑(compl.{0} (singleton.{0, 0} p))),
+      have this_1 := hc;
+      ∃ U, Nonempty.{1} (Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+@Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] → [T2Space P] → TopologicalSpace.Opens P → Type
+@[reducible] def Poincare4D.Euclidean4 : Type :=
+EuclideanSpace ℝ (Fin 4)
+@[reducible] def Poincare4D.Sphere4 : Set (EuclideanSpace ℝ (Fin 5)) :=
+Metric.sphere 0 1
+'Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

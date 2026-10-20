@@ -1,0 +1,16 @@
+import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+#synth SeminormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ)
+#synth NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ)
+#synth PseudoMetricSpace (E →L[ℝ] E →L[ℝ] ℝ)
+#check @ContinuousOn.norm
+example (A : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ) {S : Set (ℝ × E)} (hA : ContinuousOn A S) : ContinuousOn (fun p => ‖A p‖) S := by
+  exact hA.norm
+example (A : ℝ × E → E →L[ℝ] E →L[ℝ] ℝ) {S : Set (ℝ × E)} (hA : ContinuousOn A S) (hc : IsCompact S) : Bornology.IsBounded (A '' S) := by
+  exact (hc.image_of_continuousOn hA).isBounded

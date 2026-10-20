@@ -1,0 +1,165 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:92:4: error: Application type mismatch: The argument
+  fun hp =>
+    Eq.trans
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.add_congr
+          (Mathlib.Tactic.Ring.Common.atom_pf (f₁ ⟨(↑z).1, hp⟩) rfl
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1 =
+                      f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.atom_pf d rfl
+            (Eq.mpr (id (congrArg (fun _a => d ^ Nat.rawCast 1 * Nat.rawCast 1 = d ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+              (Eq.refl (d ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add (d ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑(↑z).2) rfl
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => ↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑(↑z).2 ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑(↑z).2) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_gt (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (d ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))))
+      (congr (congrArg HAdd.hAdd Mathlib.Tactic.RingNF.nat_rawCast_1)
+        (congr
+          (congrArg HAdd.hAdd
+            (congr
+              (congrArg HMul.hMul
+                (congrArg (HPow.hPow (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩))
+                  Mathlib.Tactic.RingNF.nat_rawCast_1))
+              Mathlib.Tactic.RingNF.nat_rawCast_1))
+          (Eq.trans
+            (Mathlib.Tactic.RingNF.add_assoc_rev (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+              (d ^ Nat.rawCast 1 * Nat.rawCast 1) 0)
+            (Eq.trans
+              (congrFun'
+                (congrArg HAdd.hAdd
+                  (congr
+                    (congrArg HAdd.hAdd
+                      (Eq.trans
+                        (Eq.trans
+                          (congr
+                            (congrArg HMul.hMul
+                              (Eq.trans (congrArg (HPow.hPow ↑(↑z).2) Mathlib.Tactic.RingNF.nat_rawCast_1)
+                                (pow_one ↑(↑z).2)))
+                            (Eq.trans Mathlib.Tactic.RingNF.int_rawCast_neg
+                              (congrArg Neg.neg Mathlib.Tactic.RingNF.nat_rawCast_1)))
+                          (Mathlib.Tactic.RingNF.mul_neg (↑(↑z).2) 1))
+                        (congrArg Neg.neg (mul_one ↑(↑z).2))))
+                    (Eq.trans
+                      (congr
+                        (congrArg HMul.hMul
+                          (Eq.trans (congrArg (HPow.hPow d) Mathlib.Tactic.RingNF.nat_rawCast_1) (pow_one d)))
+                        Mathlib.Tactic.RingNF.nat_rawCast_1)
+                      (mul_one d))))
+                0)
+              (add_zero (-↑(↑z).2 + d))))))
+has type
+  ∀ (hp : (↑z).1 ∈ U), f₁ ⟨(↑z).1, hp⟩ + d + (1 - ↑(↑z).2) = 1 + (f₁ ⟨(↑z).1, ⋯⟩ ^ 1 * 1 + (-↑(↑z).2 + d))
+but is expected to have type
+  ∀ (x : ?α), ?f x = ?g x
+in the application
+  funext fun hp =>
+    Eq.trans
+      (Mathlib.Tactic.Ring.Common.add_congr
+        (Mathlib.Tactic.Ring.Common.add_congr
+          (Mathlib.Tactic.Ring.Common.atom_pf (f₁ ⟨(↑z).1, hp⟩) rfl
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1 =
+                      f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.atom_pf d rfl
+            (Eq.mpr (id (congrArg (fun _a => d ^ Nat.rawCast 1 * Nat.rawCast 1 = d ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+              (Eq.refl (d ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_zero_add (d ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+        (Mathlib.Tactic.Ring.Common.sub_congr
+          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Tactic.Ring.Common.atom_pf (↑(↑z).2) rfl
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => ↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1 = ↑(↑z).2 ^ Nat.rawCast 1 * _a)
+                  (Eq.symm rfl)))
+              (Eq.refl (↑(↑z).2 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+          (Mathlib.Tactic.Ring.Common.sub_pf
+            (Mathlib.Tactic.Ring.Common.neg_add
+              (Mathlib.Tactic.Ring.Common.neg_mul (↑(↑z).2) (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                  (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Eq.refl (Int.negOfNat 1)))))
+              Mathlib.Tactic.Ring.Common.neg_zero)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+          (Mathlib.Tactic.Ring.Common.add_pf_add_lt
+            (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩ ^ Nat.rawCast 1 * Nat.rawCast 1)
+            (Mathlib.Tactic.Ring.Common.add_pf_add_gt (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (d ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))))
+      (congr (congrArg HAdd.hAdd Mathlib.Tactic.RingNF.nat_rawCast_1)
+        (congr
+          (congrArg HAdd.hAdd
+            (congr
+              (congrArg HMul.hMul
+                (congrArg (HPow.hPow (f₁ ⟨(↑z).1, Eq.mpr_prop (Eq.refl ((↑z).1 ∈ U)) _fvar.12801⟩))
+                  Mathlib.Tactic.RingNF.nat_rawCast_1))
+              Mathlib.Tactic.RingNF.nat_rawCast_1))
+          (Eq.trans
+            (Mathlib.Tactic.RingNF.add_assoc_rev (↑(↑z).2 ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+              (d ^ Nat.rawCast 1 * Nat.rawCast 1) 0)
+            (Eq.trans
+              (congrFun'
+                (congrArg HAdd.hAdd
+                  (congr
+                    (congrArg HAdd.hAdd
+                      (Eq.trans
+                        (Eq.trans
+                          (congr
+                            (congrArg HMul.hMul
+                              (Eq.trans (congrArg (HPow.hPow ↑(↑z).2) Mathlib.Tactic.RingNF.nat_rawCast_1)
+                                (pow_one ↑(↑z).2)))
+                            (Eq.trans Mathlib.Tactic.RingNF.int_rawCast_neg
+                              (congrArg Neg.neg Mathlib.Tactic.RingNF.nat_rawCast_1)))
+                          (Mathlib.Tactic.RingNF.mul_neg (↑(↑z).2) 1))
+                        (congrArg Neg.neg (mul_one ↑(↑z).2))))
+                    (Eq.trans
+                      (congr
+                        (congrArg HMul.hMul
+                          (Eq.trans (congrArg (HPow.hPow d) Mathlib.Tactic.RingNF.nat_rawCast_1) (pow_one d)))
+                        Mathlib.Tactic.RingNF.nat_rawCast_1)
+                      (mul_one d))))
+                0)
+              (add_zero (-↑(↑z).2 + d))))))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_height_translation/ActualMorseHeightTranslation.lean:90:15: warning: This simp argument is unused:
+  dite_eq_left hz.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

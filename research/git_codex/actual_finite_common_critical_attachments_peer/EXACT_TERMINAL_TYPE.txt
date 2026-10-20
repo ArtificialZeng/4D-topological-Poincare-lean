@@ -1,0 +1,31 @@
+@Poincare4D.FiniteCommonCriticalAttachments.exists_actual_finite_common_critical_attachments : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    u < v →
+      ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+        (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+          (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+            (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+              ∃ D,
+                D.n = (Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F).card ∧
+                  Set.range D.values = ↑(Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) ∧
+                    StrictMono D.values ∧
+                      ∃ H,
+                        H = D.homeomorph ∧
+                          (∀ (z : D.model),
+                              (↑(H z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔ z ∈ D.bottomTrace) ∧
+                                (↑(H z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔ z ∈ D.topTrace)) ∧
+                            (Nonempty D.model ↔ Nonempty (DifferentialGeometry.Topology.Morse.SublevelSpace g v)) ∧
+                              ((Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F).Nonempty →
+                                  Nonempty D.model) ∧
+                                ((Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F).card = 0 →
+                                    D.model = DifferentialGeometry.Topology.Morse.SublevelSpace g u) ∧
+                                  ∃ d < u,
+                                    (∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace g u),
+                                        g ↑x ≤ d → ↑(H (D.originalLower x)) = ↑x) ∧
+                                      ∀ (y : DifferentialGeometry.Topology.Morse.SublevelSpace g v),
+                                        g ↑y ≤ d → ∃ (hx : g ↑y ≤ u), H.symm y = D.originalLower ⟨↑y, hx⟩

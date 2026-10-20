@@ -1,0 +1,11 @@
+# DS-131-EXCURSION-FEET-INJECTIVE
+
+Owner DeepSeek; only deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/. DS130 a8893bcb7222f607748adf2374595e4eda0d4582 author003/Audit001 ALL22 completed; root only removed forbidden.gitignore from host manifest. No reprove affine calculus or DS129 decomposition.
+
+New real consumer: finitely many negative excursion intervals cut from SAME original disjoint core arcs have NEW endpoint feet. Unlike the original p/q feet, their total injectivity is not an input; prove it from intervals and original arcs. Needed to choose pairwise disjoint actual retained normal3disks using existing finite compact-neighborhood theorem.
+
+Generic exact data: arbitrary type M; N:Nat; gamma:Fin N->R->M; each gamma_i InjOn Icc01; distinct parents have Disjoint (gamma_i image Icc01)(gamma_j image Icc01). For each parent i, n_i:Nat and l_i,r_i:Fin(n_i)->R with0<=l_i(u)<r_i(u)<=1 and forall u<v, r_i(u)<l_i(v). Define FootIndex=(Sigma i:Fin N,Fin(n_i)) x Bool. Define foot(i,u,b):=gamma_i(if b then r_i(u) else l_i(u)). PROVE Injective foot. No desired global foot injectivity/disjoint-neighborhood assumption, topology or gamma global injectivity. Empty parents/counts valid.
+
+Recommended proof checkpoint1 scalar endpointTime:(Fin n x Bool)->R injective from strict interval separation and within-interval l<r (cases index equal and Bool; otherwise order implies all endpoints strictly ordered). checkpoint2 full dependent-Sigma global foot injectivity: if parent unequal, actual range disjoint contradiction with real Icc bounds; if parent equal, use original gamma InjOn then checkpoint1 and dependent index ext. Avoid proving again original finite disjoint arc producer.
+
+Use direct Mathlib basics/Fin/Sigma; source plus official435 compile and ALL-owned std3/safety. IMMEDIATELY complete READY_FOR_COMMIT.json exactrepo paths/source_files/full primary successful build/next_step, without optional extra probes. IMPORTANT HOST MANIFEST: EXCLUDE .gitignore, objects/, caches and directories; allowed small .lean/.md/.json/.log/.py/.txt files ONLY, and INCLUDE READY itself. Never ask for broader permissions to make a manifest filename pass. No other source edits, no whole-project grep/rebuild, no false final theorem claim.

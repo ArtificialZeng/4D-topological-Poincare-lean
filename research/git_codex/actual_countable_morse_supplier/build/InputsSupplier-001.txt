@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_countable_morse_supplier/InputsSupplier.lean:45:17: error(lean.unknownIdentifier): Unknown identifier `finite_criticalPoints_inter_of_isCompact`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_countable_morse_supplier/InputsSupplier.lean:52:17: error(lean.unknownIdentifier): Unknown identifier `finite_criticalPoints_inter_of_isCompact`
+def Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → {u v : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} =>
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x = u → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) g x) ∧
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g x = v →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓘(ℝ, Poincare4D.Euclidean4).prod (𝓡∂ 1)) g x) ∧
+      (∀ (x : P), f₀ x = u → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₀ x) ∧
+        (∀ (x : P),
+            f₀ x = v → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₀ x) ∧
+          (∀ (x : ↥U),
+              f₁ x = u → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₁ x) ∧
+            ∀ (x : ↥U),
+              f₁ x = v → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₁ x

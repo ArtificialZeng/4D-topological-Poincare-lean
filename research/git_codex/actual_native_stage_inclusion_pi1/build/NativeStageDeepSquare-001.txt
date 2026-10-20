@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/NativeStageDeepSquare.lean:24:4: error: unknown free variable `_fvar.3124`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/NativeStageDeepSquare.lean:63:37: error(lean.unknownIdentifier): Unknown identifier `actualStageInclusion`
+
+Note: It is not possible to treat `actualStageInclusion` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/NativeStageDeepSquare.lean:66:9: error(lean.unknownIdentifier): Unknown identifier `actualStageInclusion`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_stage_inclusion_pi1/NativeStageDeepSquare.lean:63:67: error: unsolved goals
+P : Type
+inst✝⁴ : TopologicalSpace P
+inst✝³ : ChartedSpace Euclidean4 P
+inst✝² : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝¹ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c η : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+D : OriginalMorseData U g f₀ f₁
+A : JointRoundings F c η
+p : InteriorAt c
+hk : 3 ≤ F.interior.k ↑p
+hreg : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt nativeModel g x
+hBreg : ∀ (x : P), f₀ x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+hTreg : ∀ (x : ↥U), f₁ x ∈ Icc (c - A.b) (c - A.cut.δ) → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+e : ↑(nativeCellUnion A.cut p) ≃ₜ SublevelSpace g (c + A.b / 4)
+hefix : ∀ (z : ↑(nativeCellUnion A.cut p)), g ↑z ≤ c - A.b → ↑(e z) = ↑z
+inst✝ : PathConnectedSpace ↑A.cut.lowerSet
+x : ↑A.cut.lowerSet
+hdl : c - A.b < c - A.cut.δ
+S : StrongSublevelRetraction g (c - A.b) (c - A.cut.δ) ⋯
+⊢ Bijective ⇑(FundamentalGroup.map sorry x)

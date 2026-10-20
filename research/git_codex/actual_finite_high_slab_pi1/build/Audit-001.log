@@ -1,0 +1,316 @@
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.exists_actual_native_stage_connected_inclusion_pi1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.actual_regular_connected_inclusion_pi1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.sublevel_inclusion_pi1_trans	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_of_critical_count	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_pi1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.actual_ordered_upper_slab_pi1._proof_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.criticalSlab_finite	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.exists_same_original_connected_high_crossing	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.criticalSlab	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.actual_ordered_upper_slab_pi1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.criticalSlab._proof_1	#[propext]
+AUDIT	Poincare4D.ActualFiniteHighSlabPi1.upper_pathConnected_of_strong_retraction	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualSingletonStageConnectivity	1
+MODULE	RegularStageConnectivity	3
+MODULE	SameOriginalHighCrossing	1
+MODULE	FiniteHighSlabInduction	4
+MODULE	ActualFiniteHighSlabPi1	3
+COUNT	12
+@Poincare4D.ActualFiniteHighSlabPi1.exists_actual_native_stage_connected_inclusion_pi1 : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N)
+  (p :
+    ↑(Set.ofPred.{0} fun x =>
+        Membership.mem.{0, 0} (Set.Icc.{0} u v) (g x) ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x)),
+  Membership.mem.{0, 0} (Set.Ioo.{0} u v) (g ↑p) →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        Membership.mem.{0, 0} (Set.Icc.{0} u v) (g x) →
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              Poincare4D.NativeComparisonTransport.nativeModel g x →
+            Eq.{1} x ↑p) →
+      (∀ (x : P),
+          Membership.mem.{0, 0} (Set.Icc.{0} u v) (f₀ x) →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+        (∀ (x : ↥U),
+            Membership.mem.{0, 0} (Set.Icc.{0} u v) (f₁ x) →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+          LE.le.{0} 3
+              (Poincare4D.ProperJointHandles.InteriorFamily.k.{0}
+                (Poincare4D.ProperJointHandles.JointFamily.interior.{0} F) p) →
+            ∀ (η : ℝ),
+              LT.lt.{0} 0 η →
+                ∃ ρ,
+                  LT.lt.{0} 0 ρ ∧
+                    LE.le.{0} ρ η ∧
+                      ∃ A,
+                        PathConnectedSpace.{0} ↑A.cut.lowerSet →
+                          PathConnectedSpace.{0}
+                              (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g
+                                (HAdd.hAdd.{0, 0, 0} (g ↑p) (HDiv.hDiv.{0, 0, 0} A.b 4))) ∧
+                            ∀ (x : ↑A.cut.lowerSet),
+                              Function.Bijective.{1, 1}
+                                ⇑(FundamentalGroup.map.{0, 0}
+                                    (Poincare4D.ActualNativeStageInclusionPi1.actualStageInclusion A) x)
+'Poincare4D.ActualFiniteHighSlabPi1.exists_actual_native_stage_connected_inclusion_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.upper_pathConnected_of_strong_retraction : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b : ℝ} {hab : LE.le.{0} a b}
+  (S : Poincare4D.ActualNativeStageInclusionPi1.StrongSublevelRetraction g a b hab)
+  [PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g a)],
+  PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g b)
+'Poincare4D.ActualFiniteHighSlabPi1.upper_pathConnected_of_strong_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.actual_regular_connected_inclusion_pi1 : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {a b : ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (hab : LT.lt.{0} a b),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+      Membership.mem.{0, 0} (Set.Icc.{0} a b) (g x) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+            Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    (∀ (x : P),
+        Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₀ x) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+              (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₀ x) →
+      (∀ (x : ↥U),
+          Membership.mem.{0, 0} (Set.Icc.{0} a b) (f₁ x) →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) f₁ x) →
+        ∀ [PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g a)],
+          PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g b) ∧
+            ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g a),
+              Function.Bijective.{1, 1}
+                ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+'Poincare4D.ActualFiniteHighSlabPi1.actual_regular_connected_inclusion_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.sublevel_inclusion_pi1_trans : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {a b c : ℝ}
+  (hab : LE.le.{0} a b) (hbc : LE.le.{0} b c),
+  (∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g a),
+      Function.Bijective.{1, 1}
+        ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion hab) x)) →
+    (∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g b),
+        Function.Bijective.{1, 1}
+          ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion hbc) x)) →
+      ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} g a),
+        Function.Bijective.{1, 1}
+          ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+'Poincare4D.ActualFiniteHighSlabPi1.sublevel_inclusion_pi1_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.exists_same_original_connected_high_crossing : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P} {a b : ℝ}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Set.InjOn.{0, 0} R.function
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          R.function x) →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x →
+          (∀ (y : P),
+              Eq.{1} (R.bottom_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+            ∀ (y : ↥U),
+              Eq.{1} (R.top_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function y) →
+      ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+            R.function q →
+          LE.le.{0} 3
+              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                R.function q) →
+            Membership.mem.{0, 0} (Set.Ioo.{0} a b) (R.function q) →
+              ∃ ℓ r,
+                ∃ (hℓr : LT.lt.{0} ℓ r),
+                  LT.lt.{0} a ℓ ∧
+                    LT.lt.{0} ℓ (R.function q) ∧
+                      LT.lt.{0} (R.function q) r ∧
+                        LT.lt.{0} r b ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                              Membership.mem.{0, 0} (Set.Icc.{0} ℓ r) (R.function x) →
+                                DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                                  Eq.{1} x q) ∧
+                            Poincare4D.CountableMorseSupplier.RegularAt ℓ ∧
+                              Poincare4D.CountableMorseSupplier.RegularAt r ∧
+                                (PathConnectedSpace.{0}
+                                    (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function ℓ) →
+                                  PathConnectedSpace.{0}
+                                      (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function r) ∧
+                                    ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function ℓ),
+                                      Function.Bijective.{1, 1}
+                                        ⇑(FundamentalGroup.map.{0, 0}
+                                            (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x))
+'Poincare4D.ActualFiniteHighSlabPi1.exists_same_original_connected_high_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.criticalSlab_finite : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (a b : ℝ),
+  Set.Finite.{0} (Poincare4D.ActualFiniteHighSlabPi1.criticalSlab R a b)
+'Poincare4D.ActualFiniteHighSlabPi1.criticalSlab_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_of_critical_count : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Set.InjOn.{0, 0} R.function
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          R.function x) →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x →
+          (∀ (y : P),
+              Eq.{1} (R.bottom_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+            ∀ (y : ↥U),
+              Eq.{1} (R.top_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function y) →
+      ∀ (N : ℕ) (a b : ℝ),
+        Eq.{1} (Set.ncard.{0} (Poincare4D.ActualFiniteHighSlabPi1.criticalSlab R a b)) N →
+          ∀ (hab : LT.lt.{0} a b),
+            Poincare4D.CountableMorseSupplier.RegularAt a →
+              Poincare4D.CountableMorseSupplier.RegularAt b →
+                (∀ (x : P),
+                    Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.bottom_function x) →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function x) →
+                  (∀ (x : ↥U),
+                      Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.top_function x) →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function x) →
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                        Membership.mem.{0, 0} (Set.Ioo.{0} a b) (R.function x) →
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                            LE.le.{0} 3
+                              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel R.function x)) →
+                      PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function a) →
+                        PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function b) ∧
+                          ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function a),
+                            Function.Bijective.{1, 1}
+                              ⇑(FundamentalGroup.map.{0, 0}
+                                  (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x)
+'Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_of_critical_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_pi1 : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P} {a b : ℝ}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Set.InjOn.{0, 0} R.function
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          R.function x) →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x →
+          (∀ (y : P),
+              Eq.{1} (R.bottom_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+            ∀ (y : ↥U),
+              Eq.{1} (R.top_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function y) →
+      ∀ (hab : LT.lt.{0} a b),
+        Poincare4D.CountableMorseSupplier.RegularAt a →
+          Poincare4D.CountableMorseSupplier.RegularAt b →
+            (∀ (x : P),
+                Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.bottom_function x) →
+                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                      (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function x) →
+              (∀ (x : ↥U),
+                  Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.top_function x) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function x) →
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (R.function x) →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                        LE.le.{0} 3
+                          (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel R.function x)) →
+                  PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function a) →
+                    PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function b) ∧
+                      ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function a),
+                        Function.Bijective.{1, 1}
+                          ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯)
+                              x)
+'Poincare4D.ActualFiniteHighSlabPi1.actual_finite_high_slab_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualFiniteHighSlabPi1.actual_ordered_upper_slab_pi1 : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P} {a b t : ℝ}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Set.InjOn.{0, 0} R.function
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          R.function x) →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x →
+          (∀ (y : P),
+              Eq.{1} (R.bottom_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+            ∀ (y : ↥U),
+              Eq.{1} (R.top_function y) (R.function x) →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function y) →
+      ∀ (ht : Membership.mem.{0, 0} (Set.Ioo.{0} a b) t),
+        Poincare4D.CountableMorseSupplier.RegularAt t →
+          Poincare4D.CountableMorseSupplier.RegularAt b →
+            (∀ (x : P),
+                Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.bottom_function x) →
+                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                      (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.bottom_function x) →
+              (∀ (x : ↥U),
+                  Membership.mem.{0, 0} (Set.Icc.{0} a b) (R.top_function x) →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) R.top_function x) →
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                    Membership.mem.{0, 0} (Set.Ioo.{0} a b) (R.function x) →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                          Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                        LE.le.{0}
+                            (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel R.function x)
+                            2 →
+                          LT.lt.{0} (R.function x) t) →
+                  PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function t) →
+                    PathConnectedSpace.{0} (DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function b) ∧
+                      ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace.{0} R.function t),
+                        Function.Bijective.{1, 1}
+                          ⇑(FundamentalGroup.map.{0, 0} (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯)
+                              x)
+'Poincare4D.ActualFiniteHighSlabPi1.actual_ordered_upper_slab_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

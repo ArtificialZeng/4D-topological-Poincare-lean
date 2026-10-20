@@ -1,0 +1,11 @@
+AUDIT	Poincare4D.ClosedComponentFrontier.closed_component_meets_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ClosedComponentFrontier	1
+COUNT	1
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ClosedComponentFrontier.closed_component_meets_frontier : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [ConnectedSpace X] {S : Set X},
+  IsClosed S →
+    S ≠ Set.univ → ∀ {x : ↑S}, IsOpen (connectedComponent x) → (connectedComponentIn S ↑x ∩ frontier S).Nonempty
+'Poincare4D.ClosedComponentFrontier.closed_component_meets_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

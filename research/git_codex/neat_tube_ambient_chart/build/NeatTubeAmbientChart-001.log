@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/neat_tube_ambient_chart/NeatTubeAmbientChart.lean:35:28: error: Application type mismatch: The argument
+  h
+has type
+  tubeDomainInclusion hrR z = tubeDomainInclusion hrR w
+but is expected to have type
+  z = w
+in the application
+  congrArg Prod.fst h
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/neat_tube_ambient_chart/NeatTubeAmbientChart.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NeatTubeAmbientChart.restrictRadius_map`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ M]
+  [T2Space M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ M] [T2Space M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/neat_tube_ambient_chart/NeatTubeAmbientChart.lean:66:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NeatTubeAmbientChart.restrictRadius_range_subset`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ M]
+  [T2Space M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ M] [T2Space M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/neat_tube_ambient_chart/NeatTubeAmbientChart.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑C.toPartialEquiv ?z
+in the target expression
+  (↑z.1, ↑z.2) ∈ ↑C.toOpenPartialHomeomorph.symm.symm ⁻¹' T.chart.toOpenPartialHomeomorph.source
+
+case refine_1
+M : Type
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace Euclidean4 M
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ M
+inst✝ : T2Space M
+D : Set M
+p q : M
+T : RegularArcTube D p q
+f : M → ℝ
+a : ℝ
+S : Set M
+N : NeatTube T f a S
+O : Set ArcParameters := N.correction ⁻¹' T.chart.source
+hO : IsOpen O
+haxisO : ∀ t ∈ Icc 0 1, (t, 0) ∈ O
+rC : ℝ
+hrC : 0 < rC
+C : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+hCO : C.source ⊆ O
+hCbox : ∀ t ∈ Icc 0 1, ∀ (v : Fin 3 → ℝ), ‖v‖ ≤ rC → (t, v) ∈ C.source
+hCeq : ∀ (z : ArcParameters), ↑C.toPartialEquiv z = N.correction z
+r : ℝ := min N.radius rC
+hr : 0 < r
+A : PartialDiffeomorph ArcModel 𝓘(ℝ, Euclidean4) ArcParameters M ∞ := C.trans T.chart
+z : ClosedArcTubeDomain r
+hv : ‖↑z.2‖ ≤ rC
+hzC : (↑z.1, ↑z.2) ∈ C.source
+⊢ (↑z.1, ↑z.2) ∈ ↑C.toOpenPartialHomeomorph.symm.symm ⁻¹' T.chart.toOpenPartialHomeomorph.source

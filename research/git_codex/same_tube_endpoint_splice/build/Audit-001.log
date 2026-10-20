@@ -1,0 +1,33 @@
+AUDIT	Poincare4D.SameTubeEndpointSplice.exists_same_tube_endpoint_splice	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeEndpointSplice.exists_local_endpoint_correction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.SameTubeEndpointSplice.contDiff_supported_mul	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	EndpointCalibrationSplice	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.SameTubeEndpointSplice.exists_same_tube_endpoint_splice : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q) {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    deriv (fun t => f (T.center t)) 0 ≠ 0 →
+      deriv (fun t => f (T.center t)) 1 ≠ 0 →
+        ∃ G,
+          ContDiff ℝ (↑⊤) G ∧
+            (∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters), (G z).2 = z.2) ∧
+              (∀ (t : ℝ), G (t, 0) = (t, 0)) ∧
+                (∀ t ∈ Set.Icc (1 / 3) (2 / 3), ∀ (v : Fin 3 → ℝ), G (t, v) = (t, v)) ∧
+                  ∃ η,
+                    0 < η ∧
+                      η < 1 / 4 ∧
+                        ∀ (t : ℝ) (v : Fin 3 → ℝ),
+                          ‖v‖ ≤ η →
+                            (|t| < η →
+                                G (t, v) ∈ T.chart.source ∧ f (↑T.chart.toPartialEquiv (G (t, v))) = f (T.center t)) ∧
+                              (|t - 1| < η →
+                                G (t, v) ∈ T.chart.source ∧ f (↑T.chart.toPartialEquiv (G (t, v))) = f (T.center t))
+'Poincare4D.SameTubeEndpointSplice.contDiff_supported_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.SameTubeEndpointSplice.exists_local_endpoint_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.SameTubeEndpointSplice.exists_same_tube_endpoint_splice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

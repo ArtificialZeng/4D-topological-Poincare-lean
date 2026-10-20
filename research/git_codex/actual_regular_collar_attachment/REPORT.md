@@ -1,0 +1,15 @@
+# Actual regular product-collar source attachment
+
+The original finite Morse carrier convention deliberately leaves the carrier unchanged on a regular gap. That finite convention cannot be silently promoted to a genuinely growing countable source. This module supplies the actual source collar that was missing from such an iteration.
+
+The source collar is the ENTIRE product `{x // g x=a} × {t // t in Icc a b}`, with its literal complete face `(q,a)`. This face attaches to the original whole lower sublevel `g≤a` by the same original point q. The source is the original generic `AdjunctionSpace face attaching`, not a new name for W or its curved slab.
+
+`exists_actual_regular_collar_attachment` internally consumes the actual original-data full slab supplier202f and its completed native flow. The produced slab homeomorphism maps `(q,a)` to q because the actual flow time is zero; its level coordinate is exactly t; both original ends are preserved by the actual product relative to q. No desired product/collar/flow, chosen full-level atlas, or boundaryless W is an input. Original assumptions are smooth g on native W, compact original sublevels, original bottom/top baseline identities, a<b, genuine three-stratum regularity on [a,b] and genuine P smooth/T2 structure.
+
+The accepted generic closed-adjunction union theorem gives the source homeomorphism onto the ENTIRE original upper sublevel `g≤b`. The whole old lower copy is fixed at EVERY point; its inverse returns the literal original lower copy. Every full product-collar point has the actual slab-product point value, hence exact energy t. The seam is the original adjunction relation. Each original end trace is separately defined as the lower-copy image of that original end UNION the cell-copy image of product points whose original level point q belongs to that end. The traces are not defined as preimages of the desired whole-source realization.
+
+For any original level resident q, the upper source point `(q,b)` has energy b and lies outside the entire old lower-copy image; a nonempty regular band genuinely enlarges the source. `real_identity_collar_adds_source_point` additionally provides a concrete zero-critical real identity model with derivative1 everywhere and a literal new interval-source point outside the original lower image. It is a nonvacuity example, not a substitute for the native theorem.
+
+Consumer: use an actual regular buffer collar `[r_n,s_n]` before a378 protected finite attachment on `[s_n,r_(n+1)]` with protected d=r_n. The resulting literal collar/cell lower-copy transition can preserve the previous realization at every old point. That finite buffered assembly, an actual countable compatible tower, colimit topology/homeomorphism, cancellation, Whitney moves, DET, smoothing and Poincare remain separate obligations. No such conclusion is claimed here.
+
+Official435 source compilation/all-owned audit records and exact source hashes are retained in verification.json/build. This is author verification, not independent peer acceptance.

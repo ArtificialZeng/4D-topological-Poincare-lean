@@ -1,0 +1,9 @@
+# Actual retained original regular product collar
+
+From SAME original R,n ALONE, originalCollar reuses the actual native collar of the original countable attachment producer. It does not assume a desired product or recreate the whole field/flow machine. DeepSeek DS118 supplies actual preservation of original closed-tail components under that geometric product, hence retention iff retained footpoint.
+
+The theorem constructs a genuine homeomorphism from the retained ORIGINAL regular level times the ORIGINAL interval [level n,buffer n] onto exactly the retained part of the SAME original slab. It proves actual height value, literal pointwise lower-face identity, and separate iff preservation of BOTH original physical ends. It does not substitute an arbitrary model homeomorphism, add a component-saturation certificate, change R.function, or weaken the marked target carrier.
+
+Final official4.35 math002 has empty log. First Audit001 checks ALL5 owned declarations (two public plus three generated originalCollar proof constants), permitting only standard3 and rejecting owned axioms, unsafe/partial/implementedBy. DS118 author math had one unused-section-variable warning in a private helper, which does not affect Kernel validity; it is not falsely advertised as empty. No dependency rebuild. DS118173dae26f was guided once on the missing output-subtype continuity composition; root only recovered exact ignored compiler-log staging after host failure, not its Lean source.
+
+This result is an actual closed-interval product on the retained slab. Together with the separate exact retained-frontier identity it supplies the regular boundary product needed for compact-component cleanup. No global h-cobordism product, smooth handle exchange, pi0 injection, cancellation, DET or original Poincare claim is made. Bounded assembled semantic review is still pending; no human-expert acceptance is claimed.

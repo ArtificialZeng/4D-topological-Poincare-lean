@@ -1,0 +1,144 @@
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv_toMonoidHom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeAttaching	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeCell_lower_meet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.continuous_nativeAttaching	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_cell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower_pi1_bijective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeAttaching._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower_point	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualNativeHighHandleUnion	Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+COUNT	22
+@Poincare4D.ActualNativeHighHandlePi1.nativeAttaching : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                        DifferentialGeometry.Topology.Handle.AttachingRegion (F.interior.k ↑p) (5 - F.interior.k ↑p) →
+                          ↑T.lowerSet
+@Poincare4D.ActualNativeHighHandlePi1.continuous_nativeAttaching : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  Continuous (Poincare4D.ActualNativeHighHandlePi1.nativeAttaching T p)
+@Poincare4D.ActualNativeHighHandlePi1.nativeCell_lower_meet : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  Disjoint
+    (T.cellMap (Sum.inl p) ''
+      (Set.univ \ DifferentialGeometry.Topology.Handle.attachingRegion (F.interior.k ↑p) (5 - F.interior.k ↑p)))
+    T.lowerSet
+@Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [T2Space P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c ε : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                          Continuous g →
+                            DifferentialGeometry.Topology.Handle.AdjunctionSpace (F.interior.k ↑p) (5 - F.interior.k ↑p)
+                                (Poincare4D.ActualNativeHighHandlePi1.nativeAttaching T p) ≃ₜ
+                              ↑(Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion T p)
+@Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_lower : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hg : Continuous g) (x : ↑T.lowerSet),
+  (Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph T p hg)
+      (DifferentialGeometry.Topology.Handle.lower (Poincare4D.ActualNativeHighHandlePi1.nativeAttaching T p) x) =
+    (Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower T p) x
+@Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_cell : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hg : Continuous g)
+  (d : DifferentialGeometry.Topology.Handle.StandardHandle (F.interior.k ↑p) (5 - F.interior.k ↑p)),
+  ↑((Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph T p hg)
+        (DifferentialGeometry.Topology.Handle.cell (Poincare4D.ActualNativeHighHandlePi1.nativeAttaching T p) d)) =
+    T.cellMap (Sum.inl p) d
+@Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                        C(↑T.lowerSet, ↑(Poincare4D.ActualNativeHighHandlePi1.nativeCellUnion T p))
+@Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower_point : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (x : ↑T.lowerSet),
+  ↑((Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower T p) x) = ↑x
+@Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower_pi1_bijective : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+  Continuous g →
+    3 ≤ F.interior.k ↑p →
+      ∀ [PathConnectedSpace ↑T.lowerSet] (x : ↑T.lowerSet),
+        Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower T p) x)
+@Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv_toMonoidHom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hg : Continuous g) (hk : 3 ≤ F.interior.k ↑p)
+  [inst_3 : PathConnectedSpace ↑T.lowerSet] (x : ↑T.lowerSet),
+  (Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv T p hg hk x).toMonoidHom =
+    FundamentalGroup.map (Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower T p) x
+'Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeHighHandlePi1.nativeHandleUnionHomeomorph_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeHighHandlePi1.nativeUnionLower_pi1_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeHighHandlePi1.nativeUnionLowerPi1Equiv_toMonoidHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

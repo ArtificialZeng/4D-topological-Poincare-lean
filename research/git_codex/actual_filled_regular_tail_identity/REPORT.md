@@ -1,0 +1,7 @@
+# Exact original filled compact piece and retained frontier
+
+For the SAME original R,n, the actual compact filledHull of R.exhaustion n equals closure of the complement of the literal retained closed tail. Its interior equals precisely the deleted open region; the retained closed tail is the complement of this interior. Both the filled compactum and retained tail are regular closed. The actual frontier is exactly retainedSet intersect the ORIGINAL regular level, not merely contained in that level.
+
+The lower-side density comes from the newly proved actual end-tangent downward integral curve, not a boundaryless submersion shortcut. The upper-side retained density comes from its genuine instant-push paths and saturation by original components. Both constructions preserve the same g, original R.exhaustion_eq, all native physical boundaries, and original level values. No target density, collar, component relation or modified-exhaustion premise is hidden.
+
+The source contains eight actual theorems. Final official4.35 math004 has empty log; first all-owned Audit001 checks ALL8 against standard3, owned-axiom and unsafe/partial/implementedBy rejection. Dependencies imported without rebuild. Earlier diagnostics, including a missing DS116 object-prefix repair, are preserved and not counted as successes. No pi0 injectivity, handle exchange, relative2/3 presentation, Whitney/DET or proper product is established. Independent assembled review remains pending.

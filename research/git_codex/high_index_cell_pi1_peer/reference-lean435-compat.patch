@@ -1,0 +1,12 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/VanKampen/CellAttachmentFundamentalGroup.lean
++++ dependency_sources/DifferentialGeometry/Topology/VanKampen/CellAttachmentFundamentalGroup.lean
+@@ -27,7 +27,8 @@
+   let F := FundamentalGroupoid.map f
+   let α := (CategoryTheory.Groupoid.isoEquivHom
+     (FundamentalGroupoid.mk x) (FundamentalGroupoid.mk x₀)).symm ⟦p⟧
+-  change (F.mapIso α).conj (F.map g) = F.map (α.conj g)
++  change (F.mapIso α).conj (F.mapEnd _ g) = F.mapEnd _ (α.conj g)
++  apply CategoryTheory.End.ext
+   exact (F.map_conj α g).symm
+ 
+ 

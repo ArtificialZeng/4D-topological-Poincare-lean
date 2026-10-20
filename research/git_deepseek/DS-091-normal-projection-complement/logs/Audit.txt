@@ -1,0 +1,14 @@
+AUDIT	Poincare4D.NormalTubeParallelTransversality.surjective_fst_comp_iff_isCompl_inr_range	#[propext, Classical.choice, Quot.sound]
+MODULE	NormalProjectionComplement	1
+COUNT	1
+@Poincare4D.NormalTubeParallelTransversality.surjective_fst_comp_iff_isCompl_inr_range.{u_1,
+    u_2} : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F] [FiniteDimensional.{0, u_1} ℝ E]
+  (B : ContinuousLinearMap.{0, 0, u_1, max u_2 u_1} (RingHom.id.{0} ℝ) E (Prod.{u_1, u_2} E F)),
+  Function.Surjective.{u_1 + 1, u_1 + 1}
+      ⇑(ContinuousLinearMap.comp.{0, 0, 0, u_1, max u_1 u_2, u_1} (ContinuousLinearMap.fst.{0, u_1, u_2} ℝ E F) B) ↔
+    IsCompl.{max u_1 u_2} (LinearMap.range.{0, 0, u_2, max u_1 u_2} ↑(ContinuousLinearMap.inr.{0, u_1, u_2} ℝ E F))
+      (LinearMap.range.{0, 0, u_1, max u_1 u_2} ↑B)
+'Poincare4D.NormalTubeParallelTransversality.surjective_fst_comp_iff_isCompl_inr_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

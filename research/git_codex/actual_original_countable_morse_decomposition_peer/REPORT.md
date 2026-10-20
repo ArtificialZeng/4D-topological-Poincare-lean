@@ -1,0 +1,37 @@
+# Bounded independent review: original Type-0 homotopy sphere to countable Morse source
+
+**PASS at the exact stated scope.** Reviewed proof `4fbe6baf3938b9d782a642d03d8639a4c3747237`, handoff `424a70aaf64f214ad36c46d55ff6923c0a2c3ea2`. This new one-source adapter and its 54-owned transitive-axiom gate passed one fresh official Lean 4.35.0 build, zero warnings. A fresh import-only check also imported all 28 identity shims together. Existing 175/305/255 gates and old libraries were not rebuilt.
+
+Author: Codex `/root/native_spatial_field_peer`. Reviewer: Codex `/root/progress_deepseek`, not external DeepSeek and not the new terminal's author. The reviewer previously authored the elementary real buffer helper, some older local-field/regularity modules and the bounded countable-decomposition review; that upstream participation is disclosed. It is not represented as independent authorship review of those old sources. No human expert has confirmed every Freedman semantic correspondence through this machine review.
+
+## Exact theorem and universe boundary
+
+`Poincare4D.OriginalCountableMorseDecomposition.exists_original_countable_morse_decomposition` takes only `{M : Type}`, its original topology, `T2Space M`, original Euclidean-4 topological charts, `h : M ≃ₕ Sphere4` and `p : M`. A fresh universe-explicit type print confirms all M parameters are Type 0. `Euclidean4` is exactly `EuclideanSpace ℝ (Fin 4)` and `Sphere4` is exactly the unit sphere in `EuclideanSpace ℝ (Fin 5)`; these definitions were printed in the successful audit. The current result does not silently claim an arbitrary-Type-u terminal. The actual exact elaborated type is in EXACT_TERMINAL_TYPES.txt.
+
+The output existentially produces a smooth atlas `c` on the SAME original puncture `({p}ᶜ : Set M)`, an actual smoothness instance `hc` for that atlas, one original cap `U` on that puncture, and an `OriginalRealization U`. No S, D, A, Morse function, selected regular sequence, desired family/map/flow, homotopy-control certificate, recognition or product appears as an extra input.
+
+## Interface findings
+
+| Interface | Finding | Source-level reason |
+|---|---|---|
+| Original topological hypotheses → actual compatible smoothing | PASS by the already accepted dependency | The new proof invokes `ActualPunctureSmoothing.exists_actual_puncture_smoothing h p` internally. Its exact `c/hc` become local instances on the original puncture topology, rather than replacing M or changing its topology. This inherits the accepted actual-smoothing result at integration `ad585e0ebfcc588804b8f341f80c020fa28e6519`; that old proof is not rerun here. |
+| Actual smoothing → same capped W and original global Morse data | PASS by explicit existing producer instantiation | `exists_actual_global_morse_cobordism h p c hc` is called once. The resulting single `U`, actual `CappedCylinder (U : Set P)`, proper end maps, deformations, K, original Morse functions and neighborhood data are destructured and reused. No separately selected target W is substituted. |
+| Actual global Morse fields → OriginalMorseData | PASS | `D` is built field by field from the same returned `g/f₀/f₁`, including smooth/proper/compact-sublevel/nondegenerate/finite data and the actual physical boundary product neighborhoods. Physical bottom/top equalities are derived by `congrFun hg₀/hg₁`; they are not newly assumed. |
+| Original proper controls → actual regular levels/families and countable quotient | PASS by the accepted actual countable supplier | The new source calls `exists_actual_countable_decomposition_from_original_morse_data D hbottom htop` with the SAME returned proper deformations R/S and K/hK. It consumes the already L2-accepted pipeline at integration `487e5ddfc318b653f67707bcf86ba22931ec875e`; no D/A/desired-map input remains in the original-hypothesis terminal. |
+| Preserved actual cap, original ends and point values | PASS | `OriginalRealization` records actual cap nonemptiness, cap Euclidean chart and embedded disk, contractibility/SC/SCI of the same W, both proper retractions and proper relative deformations, original and refined controls, same-g baselines/sublevels, exact every-stage physical formula, both independent source end traces and closed stage inclusions. Each is the corresponding returned witness, not a renamed desired theorem. |
+| Import-only compatibility identities | PASS within recorded exact source identities | Every one of 28 frozen shim files is exactly one import of its named canonical module. Independently checked canonical hashes and ALL listed existing legacy non-import bodies match. Actual canonical objects resolve to the accepted canonical library. The unrelated Lashof `BoundaryHomotopy` basename was deliberately not aliased. |
+| Cancellation, Whitney/DET, proper product, original Poincare | MISSING here | The output's realization has domain the constructed literal Morse source quotient and codomain W. It does not identify W with puncture×interval, produce framed Whitney moves or geometric 2/3 cancellation, prove DET, or supply the outer bare proper-product input. These are distinct remaining mathematical obligations. |
+
+## Compatibility evidence and limits
+
+The original compatibility batch JSON contains 24 individual compile records, not 28. This is not falsely promoted to 28 individual receipts: the author separately recorded a successful exact import-only `CompatibilityAudit-001` whose source imports ALL 28, and this reviewer freshly compiled the same all-28 import-only source successfully. All 28 shim source hashes/body identities were checked independently. No mathematical statement is defined in the shims and they are not counted as 28 new mathematical achievements.
+
+The new terminal's original author object prefix was excluded for fresh compilation; the accepted countable 175-owned peer object bank was explicitly preferred to author countable modules. Existing canonical/legacy dependency objects and import-only shim objects were reused, rather than rebuilding or modifying the dependency libraries. This bounded review checks the new assembly's exact hypotheses, witness wiring, source identities and full transitive axioms; it does not purport to re-establish the semantics of every previously accepted library proof.
+
+## Verification and next boundary
+
+manifest.json binds the new mathematical source and copied compatibility evidence to exact author Git blobs. IMPORT_IDENTITY_REVIEW.json records the 28 individual source comparisons and active canonical module targets. verification.json binds actual fresh source/import/Audit receipts and all 54 owned declarations, including private/generated declarations, with only propext/Classical.choice/Quot.sound and no owned axioms, unsafe, partial or implementedBy.
+
+The original topological Type-0 data now internally supply the original-Morse-data preconditions of the preceding bounded L2 theorem. Further progress needs actual controlled geometric handle calculus/cancellation and its four-dimensional inputs, not another mere repackaging of this realization. No completion percentage, architecture, author source, external worker, public remote or account was changed by this review.
+
+The exact original-Type-0 countable-source terminal has no remaining S/D/A or desired-map input and can support a scoped formal L3 for that stated theorem. Formal kernel/transitive-axiom and machine semantic PASS remain separate from human-expert confirmation of the original literature; this is not an L3 resolution of Poincare.

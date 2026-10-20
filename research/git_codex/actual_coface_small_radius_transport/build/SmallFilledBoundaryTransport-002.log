@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_coface_small_radius_transport/SmallFilledBoundaryTransport.lean:37:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Homeomorph.symm ?h) (?h ?x)
+in the target expression
+  Cρ ((smallFilledHomeomorph s hδ hδR) (Cδ.symm (Cδ x))) = Cρ ((smallFilledHomeomorph s hδ hδR) x)
+
+s : Bool
+δ : ℝ
+hδ : 0 < δ
+hδR : δ < ExplicitProtectedTube.radius s
+x : Filled s hδR
+Cδ : SingleKinkCancellation.RestrictedFilled s ⋯ ≃ₜ
+  ↑ReferenceCancellation.LargeDisk × ↑(ReferenceCancellation.NormalDisk δ) :=
+  SingleKinkCancellation.cancellation s hδ ⋯
+Cρ : SingleKinkCancellation.RestrictedFilled s ⋯ ≃ₜ
+  ↑ReferenceCancellation.LargeDisk × ↑(ReferenceCancellation.NormalDisk (smallRadius δ)) :=
+  SingleKinkCancellation.cancellation s ⋯ ⋯
+H : Bidisk 2 δ ≃ₜ Bidisk 2 (smallRadius δ) := Cδ.symm.trans ((smallFilledHomeomorph s hδ hδR).trans Cρ)
+h : H (Cδ x) ∈ bidiskBoundary 2 (smallRadius δ) ↔ Cδ x ∈ bidiskBoundary 2 δ
+⊢ Cρ ((smallFilledHomeomorph s hδ hδR) (Cδ.symm (Cδ x))) = Cρ ((smallFilledHomeomorph s hδ hδR) x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x
+  has type
+    Filled s hδR
+  but is expected to have type
+    SingleKinkCancellation.RestrictedFilled s ⋯
+  in the application
+    Cδ x

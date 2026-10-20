@@ -1,0 +1,61 @@
+isPreconnected_Ioo.{u} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {a b : α} : IsPreconnected (Ioo a b)
+IsPreconnected.intermediate_value.{u, v} {X : Type u} {α : Type v} [TopologicalSpace X] [LinearOrder α]
+  [TopologicalSpace α] [OrderClosedTopology α] {s : Set X} (hs : IsPreconnected s) {a b : X} (ha : a ∈ s) (hb : b ∈ s)
+  {f : X → α} (hf : ContinuousOn f s) : Icc (f a) (f b) ⊆ f '' s
+HasDerivAt.tendsto_slope.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} : HasDerivAt f f' x → Tendsto (slope f x) (𝓝[≠] x) (𝓝 f')
+nhdsLT_le_nhdsNE.{u_1} {α : Type u_1} [TopologicalSpace α] [Preorder α] (a : α) : 𝓝[<] a ≤ 𝓝[≠] a
+nhdsGT_le_nhdsNE.{u_1} {α : Type u_1} [TopologicalSpace α] [Preorder α] (a : α) : 𝓝[>] a ≤ 𝓝[≠] a
+Ioo_mem_nhdsLT.{u} {α : Type u} [TopologicalSpace α] [LinearOrder α] [ClosedIicTopology α] {a b : α} (H : a < b) :
+  Ioo a b ∈ 𝓝[<] b
+Ioo_mem_nhdsGT.{u} {α : Type u} [TopologicalSpace α] [LinearOrder α] [ClosedIciTopology α] {a b : α} (H : b < a) :
+  Ioo b a ∈ 𝓝[>] b
+slope_def_field.{u_1} {k : Type u_1} [Field k] (f : k → k) (a b : k) : slope f a b = (f b - f a) / (b - a)
+le_of_tendsto.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [ClosedIicTopology α] {f : β → α}
+  {a b : α} {x : Filter β} [hx : x.NeBot] (lim : Tendsto f x (𝓝 a)) (h : ∀ᶠ (c : β) in x, f c ≤ b) : a ≤ b
+ge_of_tendsto.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [ClosedIciTopology α] {f : β → α}
+  {a b : α} {x : Filter β} [hx : x.NeBot] (colim : Tendsto f x (𝓝 a)) (h : ∀ᶠ (c : β) in x, b ≤ f c) : b ≤ a
+ContinuousAt.eventually_lt.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  {f g : β → α} [TopologicalSpace β] {x₀ : β} (hf : ContinuousAt f x₀) (hg : ContinuousAt g x₀) (hfg : f x₀ < g x₀) :
+  ∀ᶠ (x : β) in 𝓝 x₀, f x < g x
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
+Finset.min'_mem.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : s.min' H ∈ s
+Finset.min'_le.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) (x : α) (H2 : x ∈ s) : s.min' ⋯ ≤ x
+StrictMono.lt_iff_lt.{u, v} {α : Type u} {β : Type v} [LinearOrder α] [Preorder β] {f : α → β} (hf : StrictMono f)
+  {a b : α} : f a < f b ↔ a < b
+Fin.zero_le {n : ℕ} [NeZero n] (a : Fin n) : 0 ≤ a
+lt_of_le_of_ne.{u_1} {α : Type u_1} [PartialOrder α] {a b : α} : a ≤ b → a ≠ b → a < b
+even_iff_exists_two_mul.{u_2} {α : Type u_2} [Semiring α] {a : α} : Even a ↔ ∃ b, a = 2 * b
+Odd.{u_2} {α : Type u_2} [Semiring α] (a : α) : Prop
+Even.{u_2} {α : Type u_2} [Add α] (a : α) : Prop
+Set.mem_range.{u, u_1} {α : Type u} {ι : Sort u_1} {f : ι → α} {x : α} : x ∈ range f ↔ ∃ y, f y = x
+levelCrossingSet (phi : ℝ → ℝ) (a : ℝ) : Set ℝ
+exists_strictMono_ordered_crossings_interior (phi : ℝ → ℝ) (hphi : ContDiff ℝ 1 phi) (a : ℝ)
+  (htrans : ∀ t ∈ Icc 0 1, phi t = a → deriv phi t ≠ 0) (h0 : phi 0 ≠ a) (h1 : phi 1 ≠ a) :
+  ∃ N tau, StrictMono tau ∧ range tau = {t | t ∈ Icc 0 1 ∧ phi t = a} ∧ ∀ (i : Fin N), tau i ∈ Ioo 0 1
+ContDiff.differentiable_one.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} (h : ContDiff 𝕜 1 f) :
+  Differentiable 𝕜 f
+DifferentiableAt.hasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} (h : DifferentiableAt 𝕜 f x) : HasDerivAt f (deriv f x) x
+div_neg_of_pos_of_neg.{u_1} {α : Type u_1} [Field α] [PartialOrder α] [PosMulReflectLT α] [IsStrictOrderedRing α]
+  {a b : α} (ha : 0 < a) (hb : b < 0) : a / b < 0
+div_neg_of_neg_of_pos.{u_1} {α : Type u_1} [Field α] [PartialOrder α] [PosMulReflectLT α] [IsStrictOrderedRing α]
+  {a b : α} (ha : a < 0) (hb : 0 < b) : a / b < 0
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/Probe.lean:38:7: error(lean.unknownIdentifier): Unknown identifier `div_pos_of_pos_of_pos`
+div_pos_of_neg_of_neg.{u_1} {α : Type u_1} [Field α] [PartialOrder α] [PosMulReflectLT α] [IsStrictOrderedRing α]
+  {a b : α} (ha : a < 0) (hb : b < 0) : 0 < a / b
+lt_of_le_of_ne.{u_1} {α : Type u_1} [PartialOrder α] {a b : α} : a ≤ b → a ≠ b → a < b
+Nat.even_or_odd (n : ℕ) : Even n ∨ Odd n
+Nat.not_even_iff_odd {n : ℕ} : ¬Even n ↔ Odd n
+even_iff_exists_two_mul.{u_2} {α : Type u_2} [Semiring α] {a : α} : Even a ↔ ∃ b, a = 2 * b
+Nat.sub_lt {n m : ℕ} : 0 < n → 0 < m → n - m < n
+Nat.sub_one_lt {n : ℕ} : n ≠ 0 → n - 1 < n
+tsub_lt_self.{u_1} {α : Type u_1} [AddCommMonoid α] [LinearOrder α] [CanonicallyOrderedAdd α] [Sub α] [OrderedSub α]
+  {a b : α} [AddLeftReflectLE α] : 0 < a → 0 < b → a - b < a
+Nat.sub_lt_left_of_lt_add {n k m : ℕ} (H : n ≤ k) (h : k < n + m) : k - n < m
+Nat.lt_of_lt_of_le {n m k : ℕ} : n < m → m ≤ k → n < k
+not_lt_of_ge.{u_1} {α : Type u_1} [Preorder α] {a b : α} (hab : a ≤ b) : ¬b < a
+Fin.is_lt {n : ℕ} (a : Fin n) : ↑a < n
+Fin.val_fin_lt {n : ℕ} {a b : Fin n} : ↑a < ↑b ↔ a < b
