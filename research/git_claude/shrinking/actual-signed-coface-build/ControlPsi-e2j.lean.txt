@@ -1,0 +1,24 @@
+import ActualBoundaryPsiSourceTau
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Poincare4D.CoreFramedTubeBridge GeneratorCompressionDisk Poincare4D.BoundaryPeriodicLocal
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the time-`2π` action claimed to twist the Hopf annulus the OTHER way. -/
+theorem control_twist_direction (p : Annulus) :
+    CassonNormalProduct.physicalAction s (2 * Real.pi) (annulusPhysical s p) =
+      annulusPhysical s (p.1, Circle.exp (-hopfTwist s p.1) * p.2) := by
+  rw [physicalAction_annulusPhysical]
+  unfold annulusTwist
+  congr 2
+
+/-- CONTROL 2 (must fail): the twist claimed trivial on the core circle `σ = 0` (it is a half `ε`-turn there). -/
+theorem control_core_trivial : Circle.exp (hopfTwist s 0) = 1 := by
+  unfold hopfTwist weight
+  norm_num
+
+end Poincare4D.ActualBoundaryPsi
