@@ -1,0 +1,56 @@
+import ActualBoundaryPsiPantsSurj
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.CoreFramedTubeBridge
+open GeneratorCompression
+
+variable {s : Bool}
+
+/-- CONTROL 1 (must fail): the kept-page hypothesis weakened to the HALF strip `ρ/2 ≤ |x|`; the same proof step
+cannot exclude the open `ρ`-tube. -/
+theorem control_half_strip {p : Page s}
+    (hp : ∀ y : loopCircle × Strip s, pageChart s y = p → rho s / 2 ≤ |(y.2 : ℝ)|) :
+    (p : GlobalPlumbingBoundaryDefs.BoundarySpace s) ∉ range (openTube s (rho_protected s)) := by
+  rintro ⟨y, hy⟩
+  have hw : ‖(y.2 : ℂ)‖ < rho s := mem_ball_zero_iff.1 y.2.2
+  have hwr : ‖(y.2 : ℂ)‖ ≤ rhoTwo s := by unfold rhoTwo; linarith [rho_pos s]
+  have hwP : (y.2 : ℂ) ∈ closedBall (0 : ℂ) (ExplicitPeriodicTube.radius s) := by
+    rw [mem_closedBall_zero_iff]; exact hwr.trans (rhoTwo_le_periodic s)
+  have htube : (ExplicitPeriodicTube.tube s (y.1, ⟨(y.2 : ℂ), hwP⟩) : GlobalPlumbingBoundaryDefs.BoundarySpace s) =
+      (p : GlobalPlumbingBoundaryDefs.BoundarySpace s) := by
+    rw [← hy]; rfl
+  have him : (y.2 : ℂ).im = 0 := by
+    apply (tube_mem_surfaceSet_iff_two s y.1 ⟨(y.2 : ℂ), hwP⟩ hwr).1
+    change ((ExplicitPeriodicTube.tube s (y.1, ⟨(y.2 : ℂ), hwP⟩) : GlobalPlumbingBoundaryDefs.BoundarySpace s) :
+      GlobalSelfPlumbing.Space s) ∈ _
+    rw [htube]; exact p.2
+  have hre : |(y.2 : ℂ).re| < rho s := (Complex.abs_re_le_norm _).trans_lt hw
+  let x : Strip s := ⟨(y.2 : ℂ).re, by constructor <;> (unfold rhoTwo; linarith [abs_lt.1 hre, rho_pos s])⟩
+  have hw' : ((x : ℝ) : ℂ) = (y.2 : ℂ) := Complex.ext (by simp [x]) (by simp [x, him])
+  have hx : pageChart s (y.1, x) = p := by
+    apply Subtype.ext
+    rw [pageChart_val, ← htube]
+    congr 2
+    exact Subtype.ext hw'
+  have h1 := hp (y.1, x) hx
+  change rho s / 2 ≤ |(y.2 : ℂ).re| at h1
+  linarith
+
+/-- CONTROL 2 (must fail): a hole of radius `1/16` (twice the reference hole) is NOT forced out by the open
+straightened disk of radius `3/256`. -/
+theorem control_big_hole (q : ℂ) (hhole : ¬ ‖(3 / 8 : ℝ) • q - ((3 / 8 : ℝ) : ℂ)‖ < tgtR) : 1 / 16 ≤ ‖q - 1‖ := by
+  by_contra h
+  rw [not_le] at h
+  apply hhole
+  have h1 : (3 / 8 : ℝ) • q - ((3 / 8 : ℝ) : ℂ) = (3 / 8 : ℝ) • (q - 1) := by
+    rw [smul_sub, Complex.real_smul, Complex.real_smul]; push_cast; ring
+  rw [h1, norm_smul, Real.norm_of_nonneg (by norm_num)]
+  norm_num [tgtR]
+  linarith
+
+end Poincare4D.ActualBoundaryPsi

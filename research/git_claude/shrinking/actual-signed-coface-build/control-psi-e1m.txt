@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPsiE1m.lean:42:2: error: linarith failed to find a contradiction
+s : Bool
+p : Page s
+hp : ∀ (y : loopCircle × ↑(Strip s)), pageChart s y = p → rho s / 2 ≤ |↑y.2|
+y : loopCircle × ↑(ball 0 (rho s))
+hy : openTube s ⋯ y = ↑p
+hw : ‖↑y.2‖ < rho s
+hwr : ‖↑y.2‖ ≤ rhoTwo s
+hwP : ↑y.2 ∈ closedBall 0 (ExplicitPeriodicTube.radius s)
+htube : (ExplicitPeriodicTube.tube s) (y.1, ⟨↑y.2, hwP⟩) = ↑p
+him : (↑y.2).im = 0
+hre : |(↑y.2).re| < rho s
+x : ↑(Strip s) := ⟨(↑y.2).re, ⋯⟩
+hw' : ↑↑x = ↑y.2
+hx : pageChart s (y.1, x) = p
+h1 : rho s / 2 ≤ |(↑y.2).re|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/actual-signed-coface-build/scratch/ControlPsiE1m.lean:54:2: error: linarith failed to find a contradiction
+q : ℂ
+hhole : ¬‖(3 / 8) • q - ↑(3 / 8)‖ < tgtR
+h : ‖q - 1‖ < 1 / 16
+h1 : (3 / 8) • q - ↑(3 / 8) = (3 / 8) • (q - 1)
+a✝ : 3 / 256 ≤ 3 / 8 * ‖q - 1‖
+⊢ False
+failed
