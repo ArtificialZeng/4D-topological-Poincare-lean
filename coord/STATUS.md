@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:03:41.037581+00:00
+Updated: 2026-10-20T14:05:24.038052+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
-| deepseek | AVAILABLE | 2026-10-20T14:02:09.390433+00:00 | DS125 actual same-R retained foot preimages author compiled ALL16 and host committed; exact opposite-end foot contract being prepared. |
+| deepseek | AVAILABLE | 2026-10-20T14:05:23.219682+00:00 | DS125 complete and committed; exact real opposite-end geometry DS126 READY. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -39,6 +39,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC | codex | IN_PROGRESS |  |
+| DS-126-ORIGINAL-TOP-REGULAR-FOOT | deepseek | READY | Actual source, official435 compile, all-owned axiom audit, guarded host Git handoff. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -637,6 +638,7 @@ External reservation development-pull-b559e3f8dcd24163932c7fa034679ee9: HANDED_O
 External reservation CX-ACTUAL-REGULAR-FOOT-OPEN-CORNER-CHART: AUTHOR_COMPILED_ALL67_STD3 — 
 External reservation CX-ACTUAL-CONTROLLED-OPEN-END-PATHS: AUTHOR_COMPILED_ALL4_STD3 — 
 External reservation CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC: INTERNAL_AUTHOR_ACTUAL_REFERENCE_SMOOTHING_COMPILED_ENDPOINT_ARC_IN_PROGRESS — 
+External reservation DS-126-ORIGINAL-TOP-REGULAR-FOOT: READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
