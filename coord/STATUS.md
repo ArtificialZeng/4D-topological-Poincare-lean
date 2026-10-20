@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:01:49.532400+00:00
+Updated: 2026-10-20T16:06:30.553141+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,6 +38,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| CX-ACTUAL-RETAINED-TUBE-PIECES | codex | IN_PROGRESS |  |
+| CX-SAME-TUBE-FIBER-MONOTONICITY | codex | IN_PROGRESS |  |
+| DS-132-FINITE-RETAINED-FOOT-DISKS | deepseek | READY |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -668,6 +671,9 @@ External reservation CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS: AUTHOR_COMPILED_ST
 External reservation CX-ACTUAL-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
 External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJECTIVITY — 
 External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
+External reservation CX-ACTUAL-RETAINED-TUBE-PIECES: INTERNAL_CODEX_ASSIGNED — 
+External reservation CX-SAME-TUBE-FIBER-MONOTONICITY: INTERNAL_CODEX_ASSIGNED — 
+External reservation DS-132-FINITE-RETAINED-FOOT-DISKS: EXACT_CONSUMER_QUEUED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
