@@ -1576663,7 +1576663,7 @@
     },
     "deepseek": {
       "status": "AVAILABLE",
-      "reason": "DS114 mathematical source and all2 audit author-passed; root recovered administrative handoff only after step stop, no repeat model call.",
+      "reason": "DS114 source+Audit compiled and recovered host17148; DS115 exact topology consumer ready.",
       "model": "DeepSeek-V4.1-Flash",
       "reasoning": "Max",
       "transport": "existing bounded dsh headless CLI in isolated deepseek-4",
@@ -1576671,10 +1576671,10 @@
         "89de061d15a29c0306d0efa4b30b8ebf93ac76d1",
         "3ecd4fa074b556f3ba172cda7f6c9e1338bee4b6"
       ],
-      "checked_at": "2026-10-20T11:05:32.502642+00:00",
+      "checked_at": "2026-10-20T11:16:09.574935+00:00",
       "ui_state": "AUTHOR_COMPILED_NEXT_SPEC",
       "project_permission_wait": false,
-      "next_step": "DS114 all-five-control filled exhaustion.",
+      "next_step": "DS115 instant-push component closure.",
       "availability": "AVAILABLE",
       "last_observed_at": "2026-10-20T06:01:28.036511+00:00"
     }
@@ -1584829,6 +1584829,12 @@
       "at": "2026-10-20T11:09:58.210843+00:00",
       "kind": "root_started_actual_regular_tail_push",
       "task_id": "CX-ACTUAL-REGULAR-TAIL-INSTANT-PUSH"
+    },
+    {
+      "at": "2026-10-20T11:16:09.574941+00:00",
+      "kind": "root_ready_exact_ds115",
+      "task_id": "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE",
+      "ds114_candidate": "17148c808ad4bbd5ff5943eeaacac1065d0bd690"
     }
   ],
   "milestones": [
@@ -1585753,7 +1585759,7 @@
       "deepseek": 33
     }
   },
-  "updated_at": "2026-10-20T11:09:58.210847+00:00",
+  "updated_at": "2026-10-20T11:16:09.574943+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605971,6 +1605977,29 @@
       "consumer": "Closed original Morse-tail versus open-complement component correspondence via actual instant push. Not a homeomorphism closedTail->openTail, not handle exchange or product.",
       "next_step": "Actual field from existing regular supplier; use underlying complete flow joint continuity and exact negative-time slab height to build H(s,x)=flow x (s*min0(gx-b)).",
       "updated_at": "2026-10-20T11:09:58.210261+00:00"
+    },
+    "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE": {
+      "id": "DS-115-INSTANT-PUSH-COMPONENT-CLOSURE",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-115-instant-push-components/"
+      ],
+      "state": "READY",
+      "status": "READY_EXACT_INSTANT_PUSH_COMPONENT_CLOSURE",
+      "dependencies": [],
+      "sources": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "prompt_path": "coord/dispatch/deepseek-instant-push-components/PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-instant-push-components/BRIEF.md",
+      "obligation_key": "instant-positive-push-closed-component-equals-open-component-closure",
+      "theorem_statement": "/- DS115 exact dispatch statements ONLY. These Prop definitions encode the\nrequested theorem types; they are not proofs and must not become assumptions\nin the implementation. DS115 must prove the two corresponding theorems. -/\nimport Mathlib.Topology.Connected.Basic\nimport Mathlib.Topology.UnitInterval\nimport Mathlib.Topology.Order.DenselyOrdered\nimport Mathlib.Topology.ContinuousMap.Basic\n\nopen Set\nopen scoped ContinuousMap\nuniverse u\n\nnamespace Poincare4D.InstantPushComponents\n\n/-- Required theorem name: component_eq_closure_of_instant_push.\nUse the exact inputs below; no component equivalence is an input. -/\ndef ComponentClosureContract : Prop :=\n  ∀ {X : Type u} [TopologicalSpace X] (A B : Set X),\n    IsClosed A → B⊆A →\n    ∀ (H : C(unitInterval × A,A)),\n      (∀z : A,H (0,z)=z) →\n      (∀s : unitInterval,0<(s : ℝ) → ∀z : A,(H (s,z) : X)∈B) →\n      ∀(x : X) (hx : x∈A),\n        connectedComponentIn A x =\n          closure (connectedComponentIn B (H (1,⟨x,hx⟩) : X))\n\n/-- Required theorem name: isCompact_component_iff_closure_component_of_instant_push.\nSame actual inputs. Derive this from the proved equality; no desired compactness\ncertificate, component equality, or equivalence may be added as an input. -/\ndef ComponentCompactnessContract : Prop :=\n  ∀ {X : Type u} [TopologicalSpace X] (A B : Set X),\n    IsClosed A → B⊆A →\n    ∀ (H : C(unitInterval × A,A)),\n      (∀z : A,H (0,z)=z) →\n      (∀s : unitInterval,0<(s : ℝ) → ∀z : A,(H (s,z) : X)∈B) →\n      ∀(x : X) (hx : x∈A),\n        IsCompact (connectedComponentIn A x) ↔\n          IsCompact (closure (connectedComponentIn B (H (1,⟨x,hx⟩) : X)))\n\nend Poincare4D.InstantPushComponents\n",
+      "consumer": "Actual original regular closed Morse tails versus open complement components. Root supplies genuine instant push from same actual complete field; theorem must derive component equality, not assume it.",
+      "next_step": "Actual mathematical and first all-owned Audit compilation, complete guarded handoff; root actual-R closed-tail consumer.",
+      "updated_at": "2026-10-20T11:16:09.574707+00:00"
     }
   },
   "recovery": {
