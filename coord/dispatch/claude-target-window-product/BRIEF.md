@@ -1,0 +1,9 @@
+# CX-CLAUDE-TARGET-WINDOW-PRODUCT — bounded exact consumer specification
+
+Root reserves Claude's explicitly parallelizable target-window product in305ef5d0b while Claude independently continues SOURCEchartA. New Codex read-only ofClaude frozen sources; exclusive codex/research/git_codex/claude_target_window_product/. NEVER editCLAUDEworktree or sendUI. Do not reprove/sourcechartA,sourceisotopies,monodromy. This is initially SPECIFICATION_IN_PROGRESS, notproofaccepted/readyclosednode.
+
+Goal actual target-window product Phi:torSurf x I homeomorphicliteralW_target, withfloorPhi(-,0)=Theta^-1, ceilingPhi(-,1)=R Theta^-1rho, and actualouterboundarylinearint. References Claude handoff305ef5d0b, E2-TORUS-ROUTE.mdstep6, compiledtargetreceipts64-67. New task is important3D geometryneededbyboundarypsi.
+
+FIRST deliver exactLean theorem signature using ACTUAL EXISTING targetsubtypes/maps, or defineexactliteralsetifnotyetdefined and stateitsrelationtothecurrent E2 consumer. Source/target/markings mustbeexplicit; do not assumeproduct/desiredPhi/desiredcellfillings. Determinewhich actualalreadycompiledfacemaps areinputdata vsmissingproducer. Root reviews precisecontractbeforeunboundedproofdevelopment; no weakening. A smalltypecheckfilecontainingdefinitions/contract asProp ispermitted butisnotproof. After ACKroot willauthorizeconcreteconsumerproof.
+
+ReadminimumClaude actual-signed-coface-build/{E2-TORUS-ROUTE.md,E2-SOURCE-CHART-DESIGN.md}, ActualBoundaryPsiTorusChart*.lean (receipt65 targetchart), ActualBoundaryPsiTubeSym.lean/WindowBand.lean (receipts66-67); followonlydirecttargetdefinitionsneeded. Noallrepocensus, historicalauditloopor modelcalls. If unreadoriginalbodyambiguity persists, giveexactminimalquestionrootwillresolvenothuman. Write CONTRACT.md withliteralLeanstatementandprovenance, boundedfewminutes, rootGit.
