@@ -1,0 +1,461 @@
+{
+  "task_id": "CX-ACTUAL-RELATIVE-EXCHANGE-NEXT-SPEC",
+  "status": "SPECIFICATION_ONLY_NO_NEW_MATHEMATICAL_RESULT",
+  "write_scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_exchange_next_spec",
+  "proposed_next_consumer": "ALL-frontier local-flat physical pair atlas for the SAME chosen coherent Q and its literal NEW Aphys",
+  "verdict": "CURRENT_COMPILED_CHAIN_DOES_NOT_YET_SUPPLY_RELATIVE_EXCHANGE_OR_A_GLOBAL_RELATIVE_BICOLLAR",
+  "original_source": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/sources/freedman1982.txt",
+    "read_lines": [
+      3465,
+      3507
+    ],
+    "printed_pages": [
+      440,
+      441
+    ],
+    "requirements": [
+      "Second improvement: both physical-end pi0 maps are isomorphisms at every level.",
+      "Actual exchanges are index1 handle pairs of dimensions(5,4), traced back and forth along actual arcs.",
+      "Surjectivity additionally uses the end-space map and deletion of compact W-components; it is not supplied by local handle charts."
+    ]
+  },
+  "superseded_candidate": {
+    "statement": "Uniform relative bicollar for opaque D.Aplus",
+    "status": "NOT_RECOMMENDED_AS_NEXT_TASK",
+    "reasons": [
+      "Physical membership must be on the coherent NEW Aphys of the SAME selected Q, not silently on opaque old D.G charts.",
+      "Local point charts do not automatically glue to a uniform product collar. No arbitrary locally-flat-frontier-to-relative-bicollar producer was found in the bounded Handle/direct Collar reading.",
+      "Handle.Collar.bicollar is a two-parameter inward collar in the STANDARD handle, not Brown collaring of this actual frontier.",
+      "Collar.Thickening requires IsBicollared(frontier N), regularity, connectedness and compactness as inputs; assuming that here would be circular and connectedness need not hold."
+    ]
+  },
+  "proposed_lean_signature": "theorem exists_actual_physical_frontier_pair_atlas\n    (D : FiniteStageGeometry R low mid deep hmd)\n    (Q : FinitePhysicalRetainedFamily (stageFamily D)) :\n    let A : Set (CappedCylinder (U : Set P)) :=\n      Aplus R mid (fun i => (Q.family.Sb i).calibrated)\n        (fun j => (Q.family.St j).calibrated)\n    let B : Set (CappedCylinder (U : Set P)) := range (bottom (U : Set P))\n    let T : Set (CappedCylinder (U : Set P)) := range (top (U : Set P))\n    (∀ x ∈ frontier A, x ∉ B → x ∉ T →\n      ∃ φ : OpenPartialHomeomorph (ℝ × (Fin 4 → ℝ))\n          (CappedCylinder (U : Set P)),\n        x ∈ φ.target ∧\n          ∀ y ∈ φ.source, (φ y ∈ A ↔ y.1 ≤ 0) ∧\n            φ y ∉ B ∧ φ y ∉ T) ∧\n    (∀ x ∈ frontier A, x ∈ B →\n      ∃ φ : OpenPartialHomeomorph ((ℝ × (Fin 3 → ℝ)) × Set.Ici (0 : ℝ))\n          (CappedCylinder (U : Set P)),\n        x ∈ φ.target ∧\n          ∀ y ∈ φ.source, (φ y ∈ A ↔ y.1.1 ≤ 0) ∧\n            (φ y ∈ B ↔ (y.2 : ℝ) = 0) ∧ φ y ∉ T) ∧\n    (∀ x ∈ frontier A, x ∈ T →\n      ∃ φ : OpenPartialHomeomorph ((ℝ × (Fin 3 → ℝ)) × Set.Ici (0 : ℝ))\n          (CappedCylinder (U : Set P)),\n        x ∈ φ.target ∧\n          ∀ y ∈ φ.source, (φ y ∈ A ↔ y.1.1 ≤ 0) ∧\n            (φ y ∈ T ↔ (y.2 : ℝ) = 0) ∧ φ y ∉ B)",
+  "signature_status": "Lean-level signature proposal under the existing stageFamily ambient context; no source theorem/axiom was added or compiled.",
+  "input_discipline": [
+    "D is the existing original finite stage; Q is ANY already selected internally supplied finite coherent physical refinement of stageFamily D.",
+    "Use Q.family throughout; do not invoke physicalRefinement D again when Q was given.",
+    "When Q=physicalRefinement D, the displayed A is definitionally Aphys D. In general it is only that SAME-Q literal Aplus; no equality with D.Aplus is asserted.",
+    "No desired atlas, local-flatness, collar, rounding, extension, exchange, injectivity or LPC certificate is an input.",
+    "All membership equivalences hold on ENTIRE genuine open sources, including normal/roof exterior margins; physical-zero domains are actual half-line models, not I≃R."
+  ],
+  "complete_frontier_cover": [
+    {
+      "id": "outside-all-saved-whole-images",
+      "case": "x is outside the finite union of the coherent Q whole images",
+      "required_work": "Use finite closedness to shrink to an actual W neighborhood avoiding ALL whole images. On that neighborhood Aphys equals the ORIGINAL retained tail. Use exists_actual_retention_neighborhood, then the original regular-level data to construct the ordinary interior or physical-boundary relative submersion chart. Cover EVERY old frontier point, not only old points near selected feet.",
+      "existing": "Q.family.isClosed/old_subset, compact saved whole images; ActualRetainedNeighborhood.exists_actual_retention_neighborhood.",
+      "status": "Explicit old-frontier atlas consumer still required; no desired boundary chart hypothesis."
+    },
+    {
+      "id": "strict-whole-interior",
+      "case": "x=Q member.map q, 0<t<1, normal norm<r and native clock<1/2 (including native clock0)",
+      "required_work": "Use bottom/topFreeWholeNeighborhood to put an OPEN W neighborhood inside the whole image, hence inside Aphys. Thus such x cannot be a frontier point; do not leave it as an uncovered case.",
+      "existing": "FinitePhysicalLocalCharts.bottomFreeWholeNeighborhood/topFreeWholeNeighborhood.",
+      "status": "Existing single-branch API; consume as an exclusion, not a new result."
+    },
+    {
+      "id": "strict-inactive-full-foot",
+      "case": "x=Q member.map q, t=0 or1, normal norm<r and native clock<1/2",
+      "required_work": "Build a strict inactive neighborhood in the SAME selected foot chart. The old retained halfspace and inward whole-box halfspace cover that full open neighborhood, at both foot orientations and at physical clock0. Such x is interior to Aphys. Closed-foot coverage alone is insufficient for this exclusion.",
+      "existing": "Same-Q bottom/topWholeFoot_spec plus wholeBox and retained_iff; underlying OpenFootPairChart has real open normal/roof margin.",
+      "status": "Concrete missing coverage lemma, not assumed by the atlas statement."
+    },
+    {
+      "id": "free-normal-and-roof-strata",
+      "case": "0<t<1 and at least one actual normal side is active or native clock=1/2",
+      "required_work": "Use all six normal side cases, all their intersections, the full roof, and physical-zero corners. Promote the SAME branch image formula to the FULL finite Aphys by the other-image closed-isolation result owned by another writer. Reindex finite active/inactive coordinates into the fixed R5 / R4×halfline models, retaining the physical clock.",
+      "existing": "bottom/topFreeInteriorCharts, bottom/topFreeZeroCharts; actual ActiveFoot signed-slot producer and finite concave straightening.",
+      "status": "Other-image isolation already assigned elsewhere; do not duplicate it or claim current branch-only formulas are full Aphys formulas."
+    },
+    {
+      "id": "attaching-foot-side-and-roof-strata",
+      "case": "t=0 or1 and some normal side is active or native clock=1/2",
+      "required_work": "Use the SAME selected Q foot charts and foot physical-corner charts, then FULL finite-union isolation. Positive-clock points have genuine R5 charts; zero-clock points require actual literal physical two-face charts, not just a parameter=0 formula.",
+      "existing": "bottom/topWholeFoot_physical_corner; PhysicalFootCornerAdapter.exists_physical_corner_charts and ActualCornerChartConsumer.",
+      "status": "Existing single old-union-whole corner APIs; finite Aphys promotion pending from the existing owner."
+    }
+  ],
+  "reuse_compiled_APIs": [
+    {
+      "module": "OriginalFinitePi0Augmentation",
+      "pin": "73359acd001275bec065b26c0073bda0890d6855",
+      "role": "Actual same-D finite geometry, paths and all-deep-point finite control; no repeat proof or audit."
+    },
+    {
+      "module": "CofinalFiniteAugmentation",
+      "pin": "3214e2d80c643d21007d32e5aa6c230424e705c5",
+      "role": "Nested literal tails, compact escape and one-step kernels only. Root owns the new coherent-physical cofinal specialization."
+    },
+    {
+      "modules": [
+        "ActualCompactHalfhandleSupport",
+        "ActualProperHalfhandleHomotopy"
+      ],
+      "author_pin": "4a6ba1b61d458150e486e9efcd90eb1e8d6b8635",
+      "scoped_acceptance": "e9b6d440b1eee61060c376dbbc18d90d3349c5c1",
+      "role": "Actual compact support and proper SDR on the enlarged subspace. No ambient W isotopy. Root supplied ALL195 scoped acceptance identity; aliases under integration milestone source are not new geometry."
+    },
+    {
+      "module": "ActualFinitePhysicalHalfhandleFamily",
+      "namespace": "Poincare4D.ActualFinitePhysicalHalfhandleFamily",
+      "role": "FinitePhysicalRetainedFamily Q is internally supplied from any selected DS141 family; Q.family uses the SAME coherent refined members. Its Aplus is a NEW subset of the old one, with exact same physical traces. No new Q chosen inside the proposed atlas."
+    },
+    {
+      "module": "OriginalStageFamilyBinding",
+      "source_sha256": "1a787170253b323fb050c677ce1a709c820e78f969b9b3303154198d81f5b8e8",
+      "role": "Exact same-D/same-G DS141 binding; four rfl identities. Existing primary002/ALL29 packet, not a new proof here."
+    },
+    {
+      "modules": [
+        "OriginalStageDerivativeSigns",
+        "FinitePhysicalLocalCharts",
+        "FiniteSelectedFootPhysicalCorners",
+        "OriginalPhysicalStageRefinement"
+      ],
+      "namespace": "Poincare4D.ActualPhysicalStageRefinement",
+      "role": "Actual physicalRefinement D, physicalFamily D, Aphys D and same-Q foot/free chart interfaces. API-only reading; source packet currently reports ALL66. Aphys(D) equals the proposed A only when Q=physicalRefinement D. Never identify Aphys(D) with D.Aplus."
+    },
+    {
+      "module": "ActualRetainedNeighborhood",
+      "namespace": "Poincare4D.ActualOpenHalfhandleFootPairChart",
+      "theorem": "exists_actual_retention_neighborhood",
+      "packet_pin": "73163b85e66a0bf01768e1faa97a3bd822069199",
+      "role": "Actual open neighborhood of all original retained points, with retained iff raw superlevel on that neighborhood; required for untouched old frontier."
+    },
+    {
+      "modules": [
+        "ActualFootCornerPullback",
+        "PhysicalFootCornerAdapter"
+      ],
+      "role": "Existing topological halfspace / physical two-face charts around full-foot edges and roof. PhysicalFootCornerAdapter requires the already proved coherent physical record, not an opaque arbitrary S clock law. Generic ordinary S gives weaker parameter statements."
+    },
+    {
+      "modules": [
+        "ActualHalfhandleSourceMarks",
+        "ActualHalfhandleMarkedPair",
+        "ActualHalfhandlePhysicalTracePair"
+      ],
+      "packet_pin": "9d4bb18046237e70f5a98bc731b697d35b952f56",
+      "role": "Independent actual markings of the SAME 5D gluing quotient and exact original physical trace pair; not an ambient exchange."
+    },
+    {
+      "modules": [
+        "ActualPhysicalBaseComparison",
+        "ActualPhysicalBaseQuotient",
+        "ActualPhysicalBasePairSquare"
+      ],
+      "pin": "91191e15f867e7485aa6d036a18404fd7bc00aa2",
+      "role": "ALL104 independent actual 4D two-feet quotients with bottom/top_ambient_square into the SAME 5D quotient. Preserve these pair diagrams in later tracing."
+    },
+    {
+      "module": "ActualStandardCalibratedHalfhandle",
+      "pin": "2a19854d5d12db23a7cb67ad43647ac027cbffa5",
+      "role": "ALL100 TOP standardization of the SAME actual calibrated map via the true inverse; exact entire flat physical disk/full feet. No smooth-standard or open ambient extension claim."
+    },
+    {
+      "module": "FiniteClosedRegionPairPasting",
+      "role": "Reusable finite seam-fixed pair-homeomorphism assembly ONLY AFTER actual local pair homeomorphisms and seam identity are proved. Its h/hfix inputs cannot be recast as a desired exchange certificate."
+    },
+    {
+      "module": "ActualCofinalPhysicalHalfhandles",
+      "pin": "1cb323e4af1420e0460fa9f961f2d49fe3cee43b",
+      "role": "Root-reported new same-Q physical cofinal/proper/kernel consumer, independent semantic review pending. Do not duplicate its nesting/proper/kernel task in the atlas writer.",
+      "source_read_for_this_spec": false
+    }
+  ],
+  "active_work_not_duplicated": [
+    "Finite other-image closed isolation/promotion of branch local formulas to the full finite Aphys, owned by the current compact-native target author.",
+    "Root cofinal coherent Aphys nesting/compactness/proper/covariant component/kernel consumer.",
+    "Existing standard TOP source normalization, physical base quotient, selected foot corner and free-face charts."
+  ],
+  "specific_first_new_obligations": [
+    "Construct ORIGINAL retained frontier interior/physical-boundary submersion charts using the actual retention neighborhood and original regular-level data; include every old frontier point away from all whole images.",
+    "Prove the strict-inactive full-foot neighborhood is interior to Aphys, at both axial ends and at physical zero, instead of only stating closed-foot membership.",
+    "Combine all frontier cases and reindex the existing parameter-dependent active/inactive models to R×R4 or R×R3×Ici0; preserve exact literal physical labels.",
+    "Consume the active other-image isolation result rather than assuming branch-local adjoiningUnion equals the full finite Aphys."
+  ],
+  "future_unproved_obligations": [
+    "A relative global collar/bicollar or a concrete seam-compatible tracing neighborhood; a pointwise atlas alone is not a uniform collar.",
+    "If smooth handle tracing is chosen, a genuine compatible C∞ prism rounding/ambient extension proved from the original native charts. TOP standard normalization cannot be used as a smooth embedding.",
+    "Actual back-and-forth (5,4) index1 handle trace/exchange with same-W attachment diagrams and support/seam laws.",
+    "A global compatible construction proving each physical pi0 map is injective and surjective, not merely one-step kernel annihilation."
+  ],
+  "counterexample_risks": [
+    {
+      "invalid_inference": "Physical-end-preserving ambient homeomorphism sends Aold to the connected-base Aplus",
+      "reason": "Restriction would homeomorphically identify their physical traces and preserve connected-component counts. A real base1-handle can connect two previously distinct physical trace components, so this cannot be a general exchange specification."
+    },
+    {
+      "invalid_inference": "Proper SDR on Aplus extends to W by identity",
+      "reason": "A free boundary can move. Already on [-1,1], H(t,x)=(1-t)x fixes0 but identity extension outside the interval is discontinuous at1 for t>0."
+    },
+    {
+      "invalid_inference": "One-step pro-kernel death implies levelwise pi0 injectivity",
+      "reason": "Constant maps from a two-point set to a singleton with constant physical bonding maps satisfy kernel death without levelwise injectivity."
+    },
+    {
+      "invalid_inference": "Closed TOP standardization supplies C∞ normalized embedding",
+      "reason": "normChange4 is direction-dependent radial scaling. In two tangential coordinate directions it is identity on each axis but scales their equal-coordinate sum by1/sqrt2; its derivative at0 cannot be linear. Existing smooth-embedding extension theorems cannot be applied to this TOP map without a new proof."
+    }
+  ],
+  "bounded_search": {
+    "source_directories": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle",
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Collar"
+    ],
+    "actual_scope_discovery": "Directory-name-only filtering for actual_*exchange* / *_pair_* plus directly named standard/physical/corner dependencies, followed by rg --files in only those scopes.",
+    "no_Handle_exchange_keyword_API_found": true,
+    "general_relative_frontier_collaring_producer_found": false,
+    "conditional_collar_consumers_found": [
+      "Handle.bicollar",
+      "Collar.IsBicollared.exists_thickening_fixed_on_closed",
+      "Collar.exists_attachment_homeomorph",
+      "Collar.exists_pos_negative_half_collar_subset_compl",
+      "Collar.exists_homeomorph_superlevel_of_collar"
+    ],
+    "negative_claim_limit": "Absence statement is restricted to these bounded directories and inspected signatures; no whole-library census was run."
+  },
+  "read_scope": [
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/sources/freedman1982.txt",
+      "read": [
+        [
+          3465,
+          3507
+        ]
+      ],
+      "role": "provided original text: printed pp440–441 second improvement",
+      "sha256": "c193ad29becf7f8e5b9976b27db82086e5653db5fd7cf5ac55f31d8f0de875cf"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/Defs.lean",
+      "read": "declaration signatures",
+      "role": "standard handle/attaching/belt/corner objects",
+      "sha256": "9f2463631979e87855c4aa3bc7a3a9d1aeca90c59fe4a9c621099f08de33a2b5"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/Pair.lean",
+      "read": "declaration signatures",
+      "role": "standard projections and homotopies; no exchange theorem",
+      "sha256": "3ddce8874e2b26b096d5b11fb15c9e4714e86d5e325e6996501a5d8666403b98"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/Collar.lean",
+      "read": [
+        [
+          375,
+          382
+        ],
+        [
+          473,
+          477
+        ],
+        [
+          613,
+          625
+        ]
+      ],
+      "role": "standard-model bicollar type, not a frontier-collaring producer",
+      "sha256": "5f809cda7d38dc61a44cdd09b0e2d3f858e28e1db4cd05b7735a41907ed87b8c"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/Isotopy.lean",
+      "read": [
+        [
+          93,
+          106
+        ]
+      ],
+      "role": "ambient dilation isotopy requires a smooth embedding",
+      "sha256": "f7ca4730ed73e16efeec9ffb1118c93edbf45585569f96a154cb26467c5f94c1"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/Extension.lean",
+      "read": [
+        [
+          14,
+          20
+        ]
+      ],
+      "role": "closed-cell derivative extension requires an immersion",
+      "sha256": "e3dc4d08303b8075a2d13433e72ceb82ee8495c2956ee50b4b375bbe63083713"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/HalfBallAmbientRounding.lean",
+      "read": [
+        [
+          51,
+          68
+        ]
+      ],
+      "role": "explicit model ambient rounding requires specific half-ball data",
+      "sha256": "8e45d9d40fd69b02c41190cd2f7d775e412f023777aa6a6407cdf4715a17bc8f"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Handle/HalfBallAbsorption.lean",
+      "read": "relevant theorem signatures",
+      "role": "explicit chart/roof/rounding hypotheses, not an actual-Aphys producer",
+      "sha256": "76ff56ad4addf6462669b88297bcff098a287513f5b826f6ef1ea18bbf72b673"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Collar/Thickening.lean",
+      "read": [
+        [
+          150,
+          175
+        ]
+      ],
+      "role": "conditional IsBicollared thickening consumer",
+      "sha256": "a267d968bbcf853ff0c80708d85d7160e12d1eaa529952899650d40d7fa3623c"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Collar/Attachment.lean",
+      "read": [
+        [
+          9,
+          26
+        ]
+      ],
+      "role": "attachment homeomorphism consumes embedding collar and open image",
+      "sha256": "3ce2d3cf00228dde1fdc9923d23255b205e7cec61856ef911f71a6e6600bc3a7"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Collar/Complement.lean",
+      "read": [
+        [
+          13,
+          27
+        ]
+      ],
+      "role": "negative half-collar control consumes existing matched collar data",
+      "sha256": "467a06e2c41583d5f8d4867895dff79a86e69b6486c5c8f088ca74e5de8eddff"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Collar/Superlevel.lean",
+      "read": [
+        [
+          34,
+          47
+        ]
+      ],
+      "role": "superlevel homeomorphism consumes collar",
+      "sha256": "20f9a36ebf570e535d4d38b85ba27ffaeb8d4d94bc25cecb4438928fc8e490f2"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/ActualRetainedNeighborhood.lean",
+      "read": "full",
+      "role": "actual retention neighborhood producer",
+      "sha256": "89029b37cded2eaa2381dfa4ae082b66fc6e1eb750a4215873aff72fc1bd00fe"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_open_halfhandle_foot_pair_chart/OpenFootPairChartData.lean",
+      "read": "full",
+      "role": "actual open foot chart record and labels",
+      "sha256": "4b63eabec497853f4aa94ded046f8079b6de28d2c686229d3d6cc04b4aa8caf2"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_pullback/ActualCornerChartConsumer.lean",
+      "read": "full",
+      "role": "single old-union-whole local halfspace/corner consumer",
+      "sha256": "fc646cc91c39ece13ee9b16a121666811669339952d15dcec0b7ff580813c7c5"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_pullback/ActualFootCornerPullback.lean",
+      "read": "full",
+      "role": "selected smooth-member full-foot local consumer",
+      "sha256": "0a4398dfe26b36d7cb01a4d93e75c78aaf31db3de86b2be328276c2fa8c41b1c"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_foot_corner_pullback/PhysicalFootCornerAdapter.lean",
+      "read": [
+        [
+          29,
+          76
+        ],
+        [
+          80,
+          127
+        ]
+      ],
+      "role": "coherent physical literal-end adapter",
+      "sha256": "7c178753f321f2c727b9de89550157a654442184498cc34605ed477eabd96f12"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_stage_refinement/FinitePhysicalLocalCharts.lean",
+      "read": [
+        [
+          137,
+          239
+        ]
+      ],
+      "role": "same Q free cases and strict whole neighborhood",
+      "sha256": "83c6912950a3c1ef351dbbb555f1f57c4de85c24c359b769e244dcfc105e56b3"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_stage_refinement/OriginalPhysicalStageRefinement.lean",
+      "read": [
+        [
+          19,
+          70
+        ]
+      ],
+      "role": "same-Q physicalRefinement/physicalFamily/Aphys distinction; other declarations inventory only",
+      "sha256": "1003c5ffbef99005e17d3c12a635a9c5695a49fc028e4e5664b054bde84000ac"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_physical_base_adjunction/source/ActualPhysicalBasePairSquare.lean",
+      "read": [
+        [
+          202,
+          218
+        ]
+      ],
+      "role": "literal W pair squares",
+      "sha256": "322e1e9d8a4dd74121f71a4f1625aa21bd22b3cded0521ac92bbd39c9441033a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_standard_relative_halfhandle/source/ActualStandardRelativeHalfhandle.lean",
+      "read": "declaration signatures",
+      "role": "closed TOP relative source normalization",
+      "sha256": "e7f6738f21b0f9e6003827272a48d98e4ba17fab946258dc68e5392d72fd1ecf"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_standard_relative_halfhandle/source/ActualStandardCalibratedHalfhandle.lean",
+      "read": [
+        [
+          39,
+          131
+        ]
+      ],
+      "role": "same actual maps and exact closed-domain marks",
+      "sha256": "33b8b4cbae6c714020562a577c6bc9a3d342f2feb6a42c17c4f5f82077eb0cbe"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/finite_closed_region_pair_pasting/FiniteClosedRegionPairPasting.lean",
+      "read": [
+        [
+          167,
+          178
+        ]
+      ],
+      "role": "conditional finite pair assembly",
+      "sha256": "b8fa0858b2976609dd2832e84e8b4c7c3a21c4d214fac63848795de6c3b89933"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_all_strata_pair_pasting/AllPasting.lean",
+      "read": "full",
+      "role": "separate Morse-context consumer, not directly actual-Aphys exchange",
+      "sha256": "b2a8397c7907565dd37758719b8524c87b9a73797cfc1507da037e5ad8886e5b"
+    }
+  ],
+  "no_mathematical_source_modified": true,
+  "no_compilation": true,
+  "no_new_audit": true,
+  "no_other_model_called": true,
+  "no_Git_or_Engine": true,
+  "original_theorem_complete": false,
+  "relative_exchange_proved": false,
+  "global_bicollar_proved": false,
+  "source_atlas_proved_by_this_packet": false
+}
