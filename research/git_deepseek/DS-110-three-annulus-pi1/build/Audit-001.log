@@ -1,0 +1,31 @@
+AUDIT	Poincare4D.ThreeAnnulusPi1.tubeInclusion._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.A	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.tubeInclusion_fundamentalGroup_map_bijective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.inc_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.simplyConnectedSpace_A	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.tubeInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.A_zero_eq_PB	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ThreeAnnulusPi1.tubeInclusion_apply	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ThreeAnnulusPi1	13
+COUNT	13
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ThreeAnnulusPi1.A : ℝ → ℝ → Type
+Poincare4D.ThreeAnnulusPi1.inc : (s r : ℝ) → C(Poincare4D.ThreeAnnulusPi1.A s r, Poincare4D.PuncturedThreeBallPi1.B r)
+Poincare4D.ThreeAnnulusPi1.tubeInclusion : (s r : ℝ) →
+  C(Poincare4D.ThreeAnnulusPi1.A s r × Circle, Poincare4D.PuncturedThreeBallPi1.B r × Circle)
+Poincare4D.ThreeAnnulusPi1.simplyConnectedSpace_A : ∀ (s r : ℝ),
+  0 ≤ s → s < r → SimplyConnectedSpace (Poincare4D.ThreeAnnulusPi1.A s r)
+Poincare4D.ThreeAnnulusPi1.A_zero_eq_PB : ∀ (r : ℝ),
+  Poincare4D.ThreeAnnulusPi1.A 0 r = Poincare4D.PuncturedThreeBallPi1.PB r
+Poincare4D.ThreeAnnulusPi1.inc_zero : ∀ (r : ℝ) (x : Poincare4D.ThreeAnnulusPi1.A 0 r),
+  (Poincare4D.ThreeAnnulusPi1.inc 0 r) x = (Poincare4D.PuncturedThreeBallPi1.inc r) x
+Poincare4D.ThreeAnnulusPi1.tubeInclusion_fundamentalGroup_map_bijective : ∀ (s r : ℝ),
+  0 ≤ s →
+    s < r →
+      ∀ (x : Poincare4D.ThreeAnnulusPi1.A s r × Circle),
+        Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ThreeAnnulusPi1.tubeInclusion s r) x)
