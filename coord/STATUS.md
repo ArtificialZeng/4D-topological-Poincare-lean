@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T22:16:54.765923+00:00
+Updated: 2026-10-20T22:22:55.357866+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -785,7 +785,7 @@ External reservation development-pull-7f6083f2e2564a35a67ba2259d4bc76b: HANDED_O
 External reservation CX-ORIGINAL-STAGE-FAMILY-BINDING-REPAIR: AUTHOR_COMPILED_SAME_D_SAME_G_ALL29_CP1_BOUNDED_PASS — 
 External reservation DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE: EXACT_COMPILED_CP1_PIN_IMPORT_PREFLIGHT_PASSED — 
 External reservation development-pull-e5a5e86790984153b432652272c99cd1: HANDED_OFF — Author compiled db5005ca46662ef7cad9db4f902c4f2b1e70f197
-External reservation DS-152-COFINAL-COMPACT-CUTS: EXACT_GENERIC_TOPOLOGY_PRODUCER_FOR_ACTUAL_PHYSICAL_COMPACT_CUTS_IMPORT_PREFLIGHT_PASSED — 
+External reservation DS-152-COFINAL-COMPACT-CUTS: AUTHOR_COMPILED_ALL_CHECKPOINTS_HOST_METADATA_AFTER_STEP_LIMIT — 
 External reservation development-pull-91db515f1cc849759eff780f916a75c3: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-152-cofinal-compact-cuts/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
