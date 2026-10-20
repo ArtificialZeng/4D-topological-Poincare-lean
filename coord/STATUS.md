@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:55:46.630903+00:00
+Updated: 2026-10-20T12:00:51.696132+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,8 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY | codex | IN_PROGRESS | Assemble actual retained original tail with compact changed region and clopen original regular frontier. No full collar/handle exchange/DET/product claim. |
-| CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION | codex | IN_PROGRESS | Assemble actual retained original tail with compact changed region and clopen original regular frontier. No full collar/handle exchange/DET/product claim. |
 | CX-ACTUAL-STRICT-SUBLEVEL-DENSITY | codex | IN_PROGRESS | Actual Lean implementation now; retain inherited DS reasoning provenance. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -583,8 +581,8 @@ External reservation development-pull-9f17d5ed957f4822952a4805ce027d7a: HANDED_O
 External reservation CX-ACTUAL-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation DS-117-ACTUAL-STRICT-SUBLEVEL-DENSITY: TRANSFERRED_TO_CODEX_AFTER_BOUNDED_API_INVENTORY — 
 External reservation development-pull-bc16d27d14334747a45cf2c060c18b8a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-117-strict-sublevel-density'
-External reservation CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY: INTERNAL_AUTHOR_STARTED_EXACT_SCOPE — 
-External reservation CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION: INTERNAL_AUTHOR_STARTED_EXACT_SCOPE — 
+External reservation CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE — 
+External reservation CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE — 
 External reservation CX-ACTUAL-STRICT-SUBLEVEL-DENSITY: EXPLICIT_TAKEOVER_NO_ACTIVE_DS_WRITER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

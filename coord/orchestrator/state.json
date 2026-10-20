@@ -1585015,6 +1585015,29 @@
       "source_files_written": 0,
       "authorization_fault": false,
       "live_old_writer": false
+    },
+    {
+      "at": "2026-10-20T12:00:50.738755+00:00",
+      "kind": "author_compiled",
+      "task": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+      "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25",
+      "record_sha256": "839069e3aaad39cca1dbc35636812d2442d61fd9f234c594da60bd357d90d995"
+    },
+    {
+      "at": "2026-10-20T12:00:50.819061+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+      "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d",
+      "record_sha256": "a659cc2d649ddae27ad508ed46693c96c8832ef3bd5d77b1e108a61d7d89976b"
+    },
+    {
+      "at": "2026-10-20T12:00:50.819088+00:00",
+      "kind": "two_actual_compact_tail_suppliers_compiled",
+      "commits": [
+        "6bf06bcf6e57cfea185d0d7005aaa5576903ca25",
+        "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+      ],
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1585939,7 +1585962,7 @@
       "deepseek": 36
     }
   },
-  "updated_at": "2026-10-20T11:55:45.816709+00:00",
+  "updated_at": "2026-10-20T12:00:50.819091+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1606866,8 +1606889,8 @@
     "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY": {
       "id": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_AUTHOR_STARTED_EXACT_SCOPE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "allowed_paths": [
@@ -1606886,14 +1606909,64 @@
       "consumer": "Actual SAME-W closed-tail compact-component deletion and regular frontier, Freedman1982 printed p440.",
       "spec_approved": true,
       "proof_accepted": false,
-      "updated_at": "2026-10-20T11:52:14.569617+00:00",
-      "next_step": "Assemble actual retained original tail with compact changed region and clopen original regular frontier. No full collar/handle exchange/DET/product claim."
+      "updated_at": "2026-10-20T12:00:50.738784+00:00",
+      "next_step": "Root same original compact-component deletion/collar assembly; no daily repeated review.",
+      "development_candidates": {
+        "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY": {
+          "6bf06bcf6e57cfea185d0d7005aaa5576903ca25": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY",
+            "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25",
+            "base_sha": "4e35a48577b18aa421dc765fd14f17f6de7d4f90",
+            "sources": {
+              "research/git_codex/retained_closed_components/Audit.lean": "9300d05599a635c2658284797cf3aa214e79e1b3b0a6a2fc300b1eb44590d44f",
+              "research/git_codex/retained_closed_components/RetainedClosedComponents.lean": "cb9937563b25e453da48c7e1fbef48a3685820c83b22ac9936459d4426aaf565"
+            },
+            "build": {
+              "module": "RetainedClosedComponents",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components/RetainedClosedComponents.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components/objects/RetainedClosedComponents.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components",
+              "started_at": "2026-10-20T11:56:12.273722+00:00",
+              "finished_at": "2026-10-20T11:56:15.339642+00:00",
+              "exit_code": 0,
+              "source_sha256": "cb9937563b25e453da48c7e1fbef48a3685820c83b22ac9936459d4426aaf565",
+              "source_sha256_after": "cb9937563b25e453da48c7e1fbef48a3685820c83b22ac9936459d4426aaf565",
+              "source_stable": true,
+              "seconds": 3.065656458,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components/build/RetainedClosedComponents-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "9774632b4444145a6d33e7bc0d2fa47f69cef6bfc4ea00c15772714bb11aff43",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_closed_components/objects/RetainedClosedComponents.olean",
+              "olean_sha256": "6bb352ccb0de30064b149b170559b6d91f7c4c3163dd314c84204cd82f234d9e"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-116-INSTANT-PUSH-CLOPEN-LOCUS",
+                "candidate_sha": "11a588e78f447b0aad81685445fb750312c824c3"
+              }
+            ],
+            "record_sha256": "839069e3aaad39cca1dbc35636812d2442d61fd9f234c594da60bd357d90d995",
+            "recorded_at": "2026-10-20T12:00:50.738573+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-RETAINED-CLOSED-COMPONENT-TOPOLOGY": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25"
+      },
+      "candidate_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25"
     },
     "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION": {
       "id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
       "owner": "codex",
-      "state": "IN_PROGRESS",
-      "status": "INTERNAL_AUTHOR_STARTED_EXACT_SCOPE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_MILESTONE",
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "allowed_paths": [
@@ -1606912,8 +1606985,58 @@
       "consumer": "Actual SAME-W closed-tail compact-component deletion and regular frontier, Freedman1982 printed p440.",
       "spec_approved": true,
       "proof_accepted": false,
-      "updated_at": "2026-10-20T11:52:14.570288+00:00",
-      "next_step": "Assemble actual retained original tail with compact changed region and clopen original regular frontier. No full collar/handle exchange/DET/product claim."
+      "updated_at": "2026-10-20T12:00:50.819086+00:00",
+      "next_step": "Root same original compact-component deletion/collar assembly; no daily repeated review.",
+      "development_candidates": {
+        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION": {
+          "3834efcc9e1f38f5681c37df26199da4db2e0e9d": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION",
+            "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d",
+            "base_sha": "6bf06bcf6e57cfea185d0d7005aaa5576903ca25",
+            "sources": {
+              "research/git_codex/actual_closed_tail_compact_region/ActualClosedTailCompactRegion.lean": "cbecbd9fe7b007aec7f7ab3e284f019fc8cd9e653ae198bb12f5f15de95a6916",
+              "research/git_codex/actual_closed_tail_compact_region/Audit.lean": "b7e4c33b0fce11b32ce536d8855b0f44d8c72dfbc31bc3bfa10631be211945d1"
+            },
+            "build": {
+              "module": "ActualClosedTailCompactRegion",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region/ActualClosedTailCompactRegion.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region/objects/ActualClosedTailCompactRegion.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region",
+              "exit_code": 0,
+              "started_at": "2026-10-20T11:53:35.830203+00:00",
+              "finished_at": "2026-10-20T11:53:46.500270+00:00",
+              "seconds": 10.669443417,
+              "source_sha256": "cbecbd9fe7b007aec7f7ab3e284f019fc8cd9e653ae198bb12f5f15de95a6916",
+              "source_sha256_after": "cbecbd9fe7b007aec7f7ab3e284f019fc8cd9e653ae198bb12f5f15de95a6916",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region/build/ActualClosedTailCompactRegion-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "1f25bd74fd98e541c0aa12e9d8345d5dfd6b86b4917f715efdcde647fbe5d637",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tail_compact_region/objects/ActualClosedTailCompactRegion.olean",
+              "olean_sha256": "ad80f7d0b8afae4d9fa911a03dc14c19e567f4c5e233907ca1892486d6f14966"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE",
+                "candidate_sha": "97b16b5165e6c632ff6f64b6e3b0a6cf32e02e54"
+              }
+            ],
+            "record_sha256": "a659cc2d649ddae27ad508ed46693c96c8832ef3bd5d77b1e108a61d7d89976b",
+            "recorded_at": "2026-10-20T12:00:50.819038+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-CLOSED-TAIL-COMPACT-REGION": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
+      },
+      "candidate_sha": "3834efcc9e1f38f5681c37df26199da4db2e0e9d"
     },
     "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY": {
       "id": "CX-ACTUAL-STRICT-SUBLEVEL-DENSITY",
