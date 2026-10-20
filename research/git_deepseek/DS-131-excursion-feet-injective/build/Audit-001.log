@@ -1,0 +1,33 @@
+AUDIT	endpointTime_lt_of_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	FootIndex	false	false	#[]
+AUDIT	endpointTime.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	endpointTime	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	foot.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	foot_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	endpointTime_injective	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ExcursionFeetInjective	8
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+@endpointTime : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Fin n × Bool → ℝ
+@endpointTime_lt_of_lt : ∀ {n : ℕ} {l r : Fin n → ℝ},
+  (∀ (u : Fin n), l u < r u) →
+    (∀ (u v : Fin n), u < v → r u < l v) →
+      ∀ {u v : Fin n}, u < v → ∀ (b c : Bool), (if b = true then r u else l u) < if c = true then r v else l v
+@endpointTime_injective : ∀ {n : ℕ} {l r : Fin n → ℝ},
+  (∀ (u : Fin n), l u < r u) → (∀ (u v : Fin n), u < v → r u < l v) → Function.Injective (endpointTime l r)
+FootIndex : (N : ℕ) → (Fin N → ℕ) → Type
+@foot : {M : Type u_1} →
+  {N : ℕ} →
+    (Fin N → ℝ → M) →
+      (n : Fin N → ℕ) → ((i : Fin N) → Fin (n i) → ℝ) → ((i : Fin N) → Fin (n i) → ℝ) → FootIndex N n → M
+@foot_injective : ∀ {M : Type u_1} {N : ℕ} (gamma : Fin N → ℝ → M) (n : Fin N → ℕ) (l r : (i : Fin N) → Fin (n i) → ℝ),
+  (∀ (i : Fin N) (u : Fin (n i)), l i u < r i u) →
+    (∀ (i : Fin N) (u v : Fin (n i)), u < v → r i u < l i v) →
+      (∀ (i : Fin N) (u : Fin (n i)), 0 ≤ l i u) →
+        (∀ (i : Fin N) (u : Fin (n i)), r i u ≤ 1) →
+          (∀ (i : Fin N), Set.InjOn (gamma i) (Set.Icc 0 1)) →
+            (∀ (i j : Fin N), i ≠ j → Disjoint (gamma i '' Set.Icc 0 1) (gamma j '' Set.Icc 0 1)) →
+              Function.Injective (foot gamma n l r)
+'endpointTime_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'foot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
