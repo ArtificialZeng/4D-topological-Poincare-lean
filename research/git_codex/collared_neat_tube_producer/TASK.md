@@ -1,0 +1,6 @@
+# CX-COLLARED-NEAT-TUBE-PRODUCER
+
+Exclusive new scope. No Git/index/Engine/frozen-source/Claude/DS/dependency edits or old rebuilds. Exact root-approved interface: CollaredNeatTube contains N:NeatTube T f a S and width>0,<1/4 with actual original height/source readout for SAME N.correction on BOTH |t|<width and |t-1|<width for ALL normal vectors norm<=width.
+exists_collared_neat_tube has EXACT old exists_neat_tube input telescope only. Internally choose6d4 SAME G and eta ONCE, call d89 wholecontrol ONCE to construct N with that SAME G, save actual hread. It is NOT a false operation adding a desired germ to arbitrary chosen bare N. All prior wholebox/normal/axis/middle/positivefderiv fields retained.
+Root also approved charted consumer: use existing77a wholeambientchart on produced C.neat, restrict radius by min(rA,width/2) using old genuine restriction, preserve correction/width/readout, produce radius<width, oldrange inclusion, WHOLEclosedtube A.source coverage and GLOBAL A z=T.chart(C'.neat.correction z). No repeated IFT or retained-halfspace recognition, which root owns.
+Official435 ownsource/allownedstd3/safety/sourcebinding and READY after actualpass. No arbitrary N+germ finalhypothesis, globalinverse/localflatness/frontierhalfspace/fullhandle/Whitney/DET/product claim.
