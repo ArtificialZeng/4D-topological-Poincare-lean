@@ -1,0 +1,31 @@
+AUDIT	Poincare4D.FilledCompactHull.filledHull_constant_on_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.component_after_filling	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull_mono	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull_eq_union_compact_component_closures	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.mem_compl_filledHull_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull_idempotent	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.isCompact_filledHull_of_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.isCompact_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.component_subset_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.isCompact_filledHull_empty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.subset_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.component_subset_compl_filledHull	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.component_after_filling_noncompact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.filledHull_isClosed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FilledCompactHull.compact_filledHull_cleanup	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FilledHullDefs	12
+MODULE	FilledHullCompact	5
+COUNT	17
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.FilledCompactHull.isCompact_filledHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.FilledCompactHull.compact_filledHull_cleanup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.FilledCompactHull.compact_filledHull_cleanup : ∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X]
+  [LocallyConnectedSpace X] [ConnectedSpace X] [WeaklyLocallyCompactSpace X] {K : Set X},
+  IsCompact K →
+    IsCompact (Poincare4D.FilledCompactHull.filledHull K) ∧
+      K ⊆ Poincare4D.FilledCompactHull.filledHull K ∧
+        ∀ x ∈ (Poincare4D.FilledCompactHull.filledHull K)ᶜ,
+          connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x = connectedComponentIn Kᶜ x ∧
+            ¬IsCompact (closure (connectedComponentIn (Poincare4D.FilledCompactHull.filledHull K)ᶜ x))
