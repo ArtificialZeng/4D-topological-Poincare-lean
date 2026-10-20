@@ -1,0 +1,57 @@
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.mono	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.velocity	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_2	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.arcImage.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_regular_arc_avoiding_finite	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.injOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.as_conjunction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs.match_1_4	false	true	#[]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.arcImage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_7	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.endpoint_true	false	false	#[]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_3	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_regular_arc_avoiding_finite._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_8	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.endpoint_false	false	false	#[]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_6	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.curveObstacles	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.endpoint	false	false	#[]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.curveObstacles.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs._proof_1_9	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.stays	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteDisjointRegularArcFamily.RegularArcIn.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FiniteObstacleAvoidance	20
+MODULE	FiniteDisjointRegularArcFamily	12
+COUNT	32
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.FiniteDisjointRegularArcFamily.exists_regular_arc_avoiding_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.FiniteDisjointRegularArcFamily.exists_finite_disjoint_regular_arcs : ∀ {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  (I4 : ModelWithCorners ℝ (Fin 4 → ℝ) H) [IsManifold I4 (↑⊤) M] [T2Space M] [I4.Boundaryless] {N : ℕ} (p q : Fin N → M)
+  {D : Set M},
+  IsOpen D →
+    Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+      (∀ (i : Fin N), JoinedIn D (p i) (q i)) →
+        ∃ γ,
+          (∀ (i : Fin N),
+              ContMDiff (modelWithCornersSelf ℝ ℝ) I4 (↑⊤) (γ i) ∧
+                γ i 0 = p i ∧
+                  γ i 1 = q i ∧
+                    (∀ t ∈ Set.Icc 0 1, γ i t ∈ D) ∧
+                      Set.InjOn (γ i) (Set.Icc 0 1) ∧ ∀ t ∈ Set.Icc 0 1, (mfderiv% (γ i) t) 1 ≠ 0) ∧
+            ∀ (i j : Fin N), i ≠ j → Disjoint (γ i '' Set.Icc 0 1) (γ j '' Set.Icc 0 1)
