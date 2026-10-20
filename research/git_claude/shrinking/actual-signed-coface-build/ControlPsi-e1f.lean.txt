@@ -1,0 +1,24 @@
+import ActualBoundaryPsiTargetNormal
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the arc I longitude claimed to be `vL θ` (not `π - vL θ`), same proof. -/
+theorem control_neg_arcI (θ : ℝ) : -(((vL θ : ℝ)) : Real.Angle) = ((sigI θ : ℝ) : Real.Angle) := by
+  rw [← Real.Angle.coe_neg, show -(vL θ) = sigI θ - 2 * Real.pi by unfold vL sigI; ring,
+    Real.Angle.coe_sub, Real.Angle.coe_two_pi, sub_zero]
+
+/-- CONTROL 2 (must fail): the twist angle with the opposite sign, same final cancellation step. -/
+theorem control_twist_sign (ω α φ : ℝ) (hω : ω = epsS s * (φ - α)) : ω + epsS s * (-α + φ) = 0 := by
+  rw [hω]; ring
+
+end Poincare4D.ActualBoundaryPsi
