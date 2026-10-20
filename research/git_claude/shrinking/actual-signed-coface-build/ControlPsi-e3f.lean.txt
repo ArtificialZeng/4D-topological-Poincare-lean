@@ -1,0 +1,26 @@
+import ActualBoundaryPsiChainB
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): the circle map at the start of the chart interpolation claimed to be the identity. -/
+theorem control_ψ0_id {D : TwData} (C : TwChart D) (x : AddCircle (1 : ℝ)) : ψt C 0 x = x := by
+  unfold ψt circMap
+  simp
+
+/-- CONTROL 2 (must fail): the circle-chart twist claimed to be the identity. -/
+theorem control_twTorA_id (e : AddCircle (1 : ℝ) ≃ₜ Circle) (a : AddCircle (1 : ℝ) → Circle) (ha : Continuous a)
+    (p : Tor) : twTorA e a ha p = p := by
+  show (e.symm (a p.2 * e p.1), p.2) = p
+
+/-- CONTROL 3 (must fail): the conjugated twist claimed to be the bare horizontal twist. -/
+theorem control_cvH_bare (G g : ℝ → ℝ) (hGc : Continuous G) (hgc : Continuous g)
+    (hG : ∀ x, G (x + 1) = G x + ((1 : ℤ) : ℝ)) (hg : ∀ y, g (y + 1) = g y + 1) (z : ℂ) :
+    cvH G g hGc hgc hG hg (π z) = π (TorusCore.hShear g z) := by
+  rw [cvH_π]
+
+end Poincare4D.ActualBoundaryPsi
