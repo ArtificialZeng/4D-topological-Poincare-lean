@@ -1,0 +1,44 @@
+@Poincare4D.WhitneyBoundaryArcs.exists_actual_parallel_whitney_boundary_arcs : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [inst_2 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X]
+  {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  {iota : Type} [Fintype iota] (f : iota → DifferentialGeometry.Topology.CellBoundary 3 → X),
+  (∀ (i : iota),
+      ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+        (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (f i)) →
+    ∀ [T2Space X],
+      (∀ (i : iota), Topology.IsClosedEmbedding (f i)) →
+        0 < r →
+          ∀ (Cf : (i : iota) → Poincare4D.OriginalSmoothSphereTubes.ContinuousNormalFrame (f i)) {ε : ℝ},
+            0 < ε →
+              ∃ a,
+                ‖↑a‖ < ε ∧
+                  (∀ (i : iota) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+                      (h : Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u = f i v),
+                      Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+                        (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) (f i) u v h) ∧
+                    (∀ (i : iota),
+                        {q | Poincare4D.NormalTubeParallelTransversality.normalSlice O T a q.1 = f i q.2}.Finite) ∧
+                      (∀ (i : iota),
+                          (Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a) ∩
+                              Set.range (f i)).Finite) ∧
+                        ∀ (i : iota)
+                          (p q :
+                            DifferentialGeometry.Topology.CellBoundary 3 ×
+                              DifferentialGeometry.Topology.CellBoundary 3),
+                          Poincare4D.NormalTubeParallelTransversality.normalSlice O T a p.1 = f i p.2 →
+                            Poincare4D.NormalTubeParallelTransversality.normalSlice O T a q.1 = f i q.2 →
+                              p ≠ q →
+                                ∃ γ,
+                                  Function.Injective ⇑γ ∧
+                                    ∃ δ,
+                                      Function.Injective ⇑δ ∧
+                                        ∀ (s t : ↑unitInterval),
+                                          Poincare4D.NormalTubeParallelTransversality.normalSlice O T a (γ s) =
+                                              f i (δ t) ↔
+                                            s = 0 ∧ t = 0 ∨ s = 1 ∧ t = 1
+'Poincare4D.WhitneyBoundaryArcs.exists_actual_parallel_whitney_boundary_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
