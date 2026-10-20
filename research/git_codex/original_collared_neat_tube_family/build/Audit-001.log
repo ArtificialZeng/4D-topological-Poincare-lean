@@ -1,0 +1,161 @@
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.exists_collared_finite_neat_tube_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.collars	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.whole_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.charts	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.global_formula	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.same_neat	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.radius_width	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.exists_original_collared_finite_neat_tube_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.family	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	CollaredFiniteNeatTubeFamily	28
+MODULE	OriginalCollaredNeatTubeFamily	1
+COUNT	29
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.OriginalCollaredNeatTubeFamily.forgetRegionCollared : {M : Type} →
+  [inst : TopologicalSpace M] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] →
+        [inst_3 : T2Space M] →
+          {D W : Set M} →
+            {p q : M} →
+              {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} →
+                {f : M → ℝ} →
+                  {a : ℝ} →
+                    {S : Set M} →
+                      (hTW : Poincare4D.ActualOriginalDisjointEndTubes.tubeRange T ⊆ W) →
+                        W ⊆ D →
+                          Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube
+                              (Poincare4D.OriginalFiniteNeatTubeFamily.retypeRegion T W hTW) f a S →
+                            Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S
+@Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.same_neat : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (self : Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C)
+  (x : (i : Fin n) × Fin (C.pieces i).count), (self.collars x).neat = self.family.tubes x
+@Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.radius_width : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (self : Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C)
+  (x : (i : Fin n) × Fin (C.pieces i).count), (self.collars x).neat.radius < (self.collars x).width
+@Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.whole_source : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (self : Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C)
+  (x : (i : Fin n) × Fin (C.pieces i).count)
+  (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain (self.collars x).neat.radius),
+  (↑z.1, ↑z.2) ∈ (self.charts x).source
+@Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily.global_formula : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (self : Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C)
+  (x : (i : Fin n) × Fin (C.pieces i).count) (z : Poincare4D.ManifoldArcRealization.ArcParameters),
+  ↑(self.charts x).toPartialEquiv z =
+    ↑((C.pieces x.fst).piece x.snd).chart.toPartialEquiv ((self.collars x).neat.correction z)
+@Poincare4D.OriginalCollaredNeatTubeFamily.exists_collared_finite_neat_tube_family : ∀ {M : Type}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ},
+  ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ {a : ℝ} {n : ℕ} {D S : Set M},
+      IsOpen D →
+        IsClosed S →
+          S ⊆ {x | a ≤ f x} →
+            ∀ {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+              {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+              {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+              (C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S),
+              Nonempty (Poincare4D.OriginalCollaredNeatTubeFamily.CollaredFiniteNeatTubeFamily C)
+@Poincare4D.OriginalCollaredNeatTubeFamily.exists_original_collared_finite_neat_tube_family : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j k,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          (∀ (n : ℕ), j n < k n ∧ k n < j (n + 1)) ∧
+            ∀ (n : ℕ),
+              (∀ {nPairs : ℕ} (p q : Fin nPairs → P),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q,
+                            ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                              (v : ↑(Metric.closedBall 0 (Q.collars x).neat.radius)),
+                              (Poincare4D.ProperCobordism.bottom ↑U) ((Q.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                  frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                (Poincare4D.ProperCobordism.bottom ↑U) ((Q.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                  frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))) ∧
+                ∀ {nPairs : ℕ} (p q : Fin nPairs → ↥U),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q,
+                            ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                              (v : ↑(Metric.closedBall 0 (Q.collars x).neat.radius)),
+                              (Poincare4D.ProperCobordism.top ↑U) ((Q.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                  frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                (Poincare4D.ProperCobordism.top ↑U) ((Q.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                  frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))
+'Poincare4D.OriginalCollaredNeatTubeFamily.exists_original_collared_finite_neat_tube_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
