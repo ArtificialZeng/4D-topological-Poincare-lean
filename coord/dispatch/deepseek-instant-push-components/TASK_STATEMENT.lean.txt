@@ -1,0 +1,40 @@
+/- DS115 exact dispatch statements ONLY. These Prop definitions encode the
+requested theorem types; they are not proofs and must not become assumptions
+in the implementation. DS115 must prove the two corresponding theorems. -/
+import Mathlib.Topology.Connected.Basic
+import Mathlib.Topology.UnitInterval
+import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Topology.ContinuousMap.Basic
+
+open Set
+open scoped ContinuousMap
+universe u
+
+namespace Poincare4D.InstantPushComponents
+
+/-- Required theorem name: component_eq_closure_of_instant_push.
+Use the exact inputs below; no component equivalence is an input. -/
+def ComponentClosureContract : Prop :=
+  ∀ {X : Type u} [TopologicalSpace X] (A B : Set X),
+    IsClosed A → B⊆A →
+    ∀ (H : C(unitInterval × A,A)),
+      (∀z : A,H (0,z)=z) →
+      (∀s : unitInterval,0<(s : ℝ) → ∀z : A,(H (s,z) : X)∈B) →
+      ∀(x : X) (hx : x∈A),
+        connectedComponentIn A x =
+          closure (connectedComponentIn B (H (1,⟨x,hx⟩) : X))
+
+/-- Required theorem name: isCompact_component_iff_closure_component_of_instant_push.
+Same actual inputs. Derive this from the proved equality; no desired compactness
+certificate, component equality, or equivalence may be added as an input. -/
+def ComponentCompactnessContract : Prop :=
+  ∀ {X : Type u} [TopologicalSpace X] (A B : Set X),
+    IsClosed A → B⊆A →
+    ∀ (H : C(unitInterval × A,A)),
+      (∀z : A,H (0,z)=z) →
+      (∀s : unitInterval,0<(s : ℝ) → ∀z : A,(H (s,z) : X)∈B) →
+      ∀(x : X) (hx : x∈A),
+        IsCompact (connectedComponentIn A x) ↔
+          IsCompact (closure (connectedComponentIn B (H (1,⟨x,hx⟩) : X)))
+
+end Poincare4D.InstantPushComponents
