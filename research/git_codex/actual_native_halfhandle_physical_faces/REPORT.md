@@ -1,0 +1,19 @@
+# Actual original-W physical faces
+
+This author packet closes the literal physical-end coherence gap for the internally constructed original native producer. It does not strengthen the old arbitrary-S statement and does not edit the frozen open pairchart packet.
+
+`exists_original_bottom_physical_foot_pair_charts` and its top analogue take only the original R/C/H data and the original signed scalar derivatives. They produce ONE coherent smooth retained halfhandle S, and then supply both c=0 and c=1 physical open foot charts over that SAME S.
+
+Each `BottomPhysicalFootPairChart` / `TopPhysicalFootPairChart` contains the actual previously proved open retained pairchart. Thus it inherits the entire old closed normal foot and roof in its native-open source, exact old-foot pointwise fixing, the compact old foot image in its open target, true inverse composition with the selected original whole chart, both-direction native/transverse labels and actual retained iff the required time halfspace. Its additional fields prove, on its ENTIRE actual open source, the literal original-W own physical face iff input nativeclock=0, absence of the opposite physical end, original NB/NT membership, exact physical clock, and exact affine Morse height.
+
+The precise clock coefficient is `kappa = 2 * F-prime.parameters.width = 2 * (F.parameters.width * sigma)` after the selected positive clock shrink. Positivity and kappa<1 follow from the existing proved parameter-width bounds. The bottom raw chart has physical time kappa*s and the top has 1-kappa*s. The scalar lift and physical product preserve native s literally, and the actual native chart is genuinely target-restricted to the original selected NB/NT. The strengthened extension theorem exposes these clock/neighborhood laws using the SAME B/sigma/u/F-prime/Phi choices as the full closed-domain restriction; an opaque unrelated existential extension is never assumed to have them.
+
+`exists_bottom_physical_of_retained` and its top analogue consume any already selected original CP3 retained packet and preserve its base, chosen old collar and scalar retiming under the allowed further inward clock shrink. The final original-data suppliers produce the new coherence record internally, so no desired clock, face, inverse, smoothness or retention certificate is added to the original theorem's hypotheses.
+
+The open pairchart's actual inverse preserves native s, so its clock formula transfers directly. Literal actual W membership in range(bottom) means physical time zero; membership in range(top) means physical time one, where the actual capped-space condition supplies the genuine U-valued top base. Kappa positive gives the own-face equivalence, and kappa<1 rules out the opposite physical end. No theorem classifying arbitrary native partial diffeomorphisms at the boundary is postulated or rebuilt, and W is not replaced by a model product.
+
+All five math modules have warning-free official Lean4.35 source receipts. ONE all-owned audit passed for 103 declarations, including generated/internal declarations and every owned module. All transitive axioms lie in `propext`, `Classical.choice`, `Quot.sound`; the audit rejects new owned axioms, unsafe, partial and implementedBy declarations. The two final original-data theorem axiom reports are also standard-three. All build failures are preserved; no unchanged dependency was rebuilt.
+
+A read-only five-module semantic check found no gap in the same-choice construction, original-data supply, full-source physical-face claims, actual neighborhoods, full-foot fixing or genuine U-valued top. This is an author packet, not independent project acceptance. Root owns exact proof-SHA pinning and integration. No Git/index/Engine operation or out-of-scope source edit was performed.
+
+No clock/physical-face law is claimed for every unrelated arbitrary old S. No global rounding, exchange, DET, product or original Poincare theorem is claimed.
