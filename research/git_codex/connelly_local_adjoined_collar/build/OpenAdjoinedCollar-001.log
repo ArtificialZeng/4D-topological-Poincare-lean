@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/OpenAdjoinedCollar.lean:45:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑e ⁻¹' V
+in the target expression
+  e q.1 ∈ V
+
+B : Type u_1
+X : Type u_2
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace X
+e : C(B, X)
+he : IsEmbedding ⇑e
+U : Set B
+V : Set X
+hU : IsOpen[inst✝¹] U
+hV : IsOpen[inst✝] V
+hcompat : ⇑e ⁻¹' V = U
+S : Set (MappingCylinder e) := ⇑(mappingCylinderProduct e) '' U ×ˢ univ ∪ ⇑(mappingCylinderOriginal e) '' V
+hp : ⇑(mappingCylinderProduct e) ⁻¹' S = U ×ˢ univ
+x : X
+q : B × ↑(Icc 0 1)
+hq : q ∈ U ×ˢ univ
+hqx : (mappingCylinderProduct e) q = (mappingCylinderOriginal e) x
+hc : e q.1 = x
+⊢ e q.1 ∈ V

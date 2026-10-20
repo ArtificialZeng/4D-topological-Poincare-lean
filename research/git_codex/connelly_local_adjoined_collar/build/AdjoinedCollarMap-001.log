@@ -1,0 +1,124 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:58:2: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:69:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:84:49: error: unsolved goals
+B : Type u_1
+X : Type u_2
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace X
+K : Set B
+e : C(B, X)
+h : C(↑K × ↑unitInterval, X)
+hzero : ∀ (b : ↑K), h (b, 0) = e ↑b
+hn :
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceQuot] fun q =>
+    (mappingCylinderProduct e) (↑q.1, negativeClock q.2)
+hp :
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceQuot] fun q =>
+    (mappingCylinderOriginal e) (h (q.1, positiveClock q.2))
+q : ↑K × ↑SignedInterval
+hq : (Subtype.val ∘ Prod.snd) q = 0
+⊢ 0 ≤ ↑q.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:85:49: error: unsolved goals
+B : Type u_1
+X : Type u_2
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace X
+K : Set B
+e : C(B, X)
+h : C(↑K × ↑unitInterval, X)
+hzero : ∀ (b : ↑K), h (b, 0) = e ↑b
+hn :
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceQuot] fun q =>
+    (mappingCylinderProduct e) (↑q.1, negativeClock q.2)
+hp :
+  Continuous[instTopologicalSpaceProd, instTopologicalSpaceQuot] fun q =>
+    (mappingCylinderOriginal e) (h (q.1, positiveClock q.2))
+q : ↑K × ↑SignedInterval
+hq : (Subtype.val ∘ Prod.snd) q = 0
+hn0 : negativeClock q.2 = 0
+⊢ ↑q.2 ≤ 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:84:85: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:85:82: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:97:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.109 = ?m.109
+with the goal
+  (↑(negativePoint q).1, negativeClock (negativePoint q).2) = (↑q.1, q.2)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.109.2 = ?m.109.2 → ?m.109 = ?m.109
+
+case e_6
+B : Type u_1
+X : Type u_2
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace X
+K : Set B
+e : C(B, X)
+h : C(↑K × ↑unitInterval, X)
+q : ↑K × ↑unitInterval
+⊢ (↑(negativePoint q).1, negativeClock (negativePoint q).2) = (↑q.1, q.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:108:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.142 = ?m.142
+with the goal
+  ((positivePoint q).1, positiveClock (positivePoint q).2) = q
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.142.2 = ?m.142.2 → ?m.142 = ?m.142
+
+case e_6.e_6
+B : Type u_1
+X : Type u_2
+inst✝¹ : TopologicalSpace B
+inst✝ : TopologicalSpace X
+K : Set B
+e : C(B, X)
+h : C(↑K × ↑unitInterval, X)
+hzero : ∀ (b : ↑K), h (b, 0) = e ↑b
+q : ↑K × ↑unitInterval
+⊢ ((positivePoint q).1, positiveClock (positivePoint q).2) = q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:114:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.22 = ?m.22
+with the goal
+  negativePoint (q.1, negativeClock q.2) = q
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.22.2 = ?m.22.2 → ?m.22 = ?m.22
+
+B : Type u_1
+inst✝ : TopologicalSpace B
+K : Set B
+q : ↑K × ↑SignedInterval
+hq : ↑q.2 ≤ 0
+⊢ negativePoint (q.1, negativeClock q.2) = q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/connelly_local_adjoined_collar/source/AdjoinedCollarMap.lean:122:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.22 = ?m.22
+with the goal
+  positivePoint (q.1, positiveClock q.2) = q
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.22.2 = ?m.22.2 → ?m.22 = ?m.22
+
+B : Type u_1
+inst✝ : TopologicalSpace B
+K : Set B
+q : ↑K × ↑SignedInterval
+hq : 0 ≤ ↑q.2
+⊢ positivePoint (q.1, positiveClock q.2) = q
