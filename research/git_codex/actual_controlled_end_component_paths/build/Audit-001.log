@@ -1,0 +1,40 @@
+AUDIT	Poincare4D.ActualControlledEndComponentPaths.original_controlled_bottom_joinedIn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualControlledEndComponentPaths.original_controlled_top_joinedIn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualControlledEndComponentPaths.exists_original_controlled_end_component_paths	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualControlledEndComponentPaths	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualControlledEndComponentPaths.exists_original_controlled_end_component_paths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualControlledEndComponentPaths.exists_original_controlled_end_component_paths : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            (∀ (p q : P),
+                (Poincare4D.ProperCobordism.bottom ↑U) p ∈
+                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                  (Poincare4D.ProperCobordism.bottom ↑U) q ∈
+                      connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                        ((Poincare4D.ProperCobordism.bottom ↑U) p) →
+                    JoinedIn
+                      {z |
+                        (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n)}
+                      p q) ∧
+              ∀ (p q : ↥U),
+                (Poincare4D.ProperCobordism.top ↑U) p ∈
+                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)) →
+                  (Poincare4D.ProperCobordism.top ↑U) q ∈
+                      connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                        ((Poincare4D.ProperCobordism.top ↑U) p) →
+                    JoinedIn
+                      {z |
+                        (Poincare4D.ProperCobordism.top ↑U) z ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n)}
+                      p q
