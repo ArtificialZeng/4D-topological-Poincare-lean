@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T11:30:36.170204+00:00
+Updated: 2026-10-20T11:36:05.413951+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T11:30:35.332805+00:00 | Actual native instant push24 and original closed-tail component bridge7 compiled+committed; controlled filled original exhaustion1 and end cleanup15 compiled. Bounded assembled semantic review running; root next actual compact closed-component deletion. |
 | claude | BUSY | 2026-10-20T11:30:35.332812+00:00 | Native original session actually compiling torus core; replaced heavy simp hang by inverse-uniqueness proof. Opus5.5 highest, input empty/no permission prompt. Latest committed actual proof1031068d; torus WIP not yet counted. |
-| deepseek | AVAILABLE | 2026-10-20T11:25:19.578330+00:00 | DS115 actual3 author+host e1da complete; exact DS116 next consumer READY, no routine review wait. |
+| deepseek | AVAILABLE | 2026-10-20T11:36:04.580953+00:00 | DS116 all5 author-compiled, root administrative recovery only; next native strict-sublevel density being precisely specified. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -575,7 +575,7 @@ External reservation DS-115-INSTANT-PUSH-COMPONENT-CLOSURE: READY_EXACT_INSTANT_
 External reservation development-pull-ffa0196640984385a72e322866eeaea7: HANDED_OFF — Author compiled e1da8067f40d37c625e021314bf5465fac2ff270
 External reservation CX-ACTUAL-COMPACT-END-CLEANUP: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 External reservation CX-ACTUAL-CLOSED-TAIL-COMPONENT-BRIDGE: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
-External reservation DS-116-INSTANT-PUSH-CLOPEN-LOCUS: READY_EXACT_CLOPEN_COMPONENT_LOCI — 
+External reservation DS-116-INSTANT-PUSH-CLOPEN-LOCUS: AUTHOR_COMPILED_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-9f17d5ed957f4822952a4805ce027d7a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-116-instant-push-clopen-locus/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CONTROLLED-FILLED-EXHAUSTION: AUTHOR_COMPILED_PENDING_ASSEMBLED_MILESTONE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
