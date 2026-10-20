@@ -1,0 +1,51 @@
+@Poincare4D.TransverseSphereIntersections.pairedDerivative : {E : Type u_1} →
+  {F : Type u_2} →
+    {G : Type u_3} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : NormedSpace ℝ E] →
+          [inst_2 : NormedAddCommGroup F] →
+            [inst_3 : NormedSpace ℝ F] →
+              [inst_4 : NormedAddCommGroup G] → [inst_5 : NormedSpace ℝ G] → (E →L[ℝ] G) → (F →L[ℝ] G) → E × F →L[ℝ] G
+@Poincare4D.TransverseSphereIntersections.pairedDerivative_bijective : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] (A : E →L[ℝ] G) (B : F →L[ℝ] G),
+  Function.Injective ⇑A →
+    Function.Injective ⇑B →
+      IsCompl (↑A).range (↑B).range →
+        Function.Bijective ⇑(Poincare4D.TransverseSphereIntersections.pairedDerivative A B)
+@Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv : {E : Type u_1} →
+  {F : Type u_2} →
+    {G : Type u_3} →
+      [inst : NormedAddCommGroup E] →
+        [inst_1 : NormedSpace ℝ E] →
+          [inst_2 : NormedAddCommGroup F] →
+            [inst_3 : NormedSpace ℝ F] →
+              [inst_4 : NormedAddCommGroup G] →
+                [inst_5 : NormedSpace ℝ G] →
+                  [FiniteDimensional ℝ E] →
+                    [FiniteDimensional ℝ F] →
+                      [FiniteDimensional ℝ G] →
+                        (A : E →L[ℝ] G) →
+                          (B : F →L[ℝ] G) →
+                            Function.Injective ⇑A →
+                              Function.Injective ⇑B → IsCompl (↑A).range (↑B).range → (E × F) ≃L[ℝ] G
+@Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv_apply : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] [inst_6 : FiniteDimensional ℝ E]
+  [inst_7 : FiniteDimensional ℝ F] [inst_8 : FiniteDimensional ℝ G] (A : E →L[ℝ] G) (B : F →L[ℝ] G)
+  (hA : Function.Injective ⇑A) (hB : Function.Injective ⇑B) (hAB : IsCompl (↑A).range (↑B).range) (p : E × F),
+  (Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv A B hA hB hAB) p = A p.1 - B p.2
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_4	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_3	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivative	false	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_2	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_1	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv_apply	false	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivative_bijective	false	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivative_apply	false	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_5	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv._proof_6	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivativeEquiv	false	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivative._proof_2	true	false	[propext, Classical.choice, Quot.sound]
+DECL	PairedDerivativeEquiv	Poincare4D.TransverseSphereIntersections.pairedDerivative._proof_1	true	false	[propext, Classical.choice, Quot.sound]
+AUDIT_OK	owned_declarations=13	allowed=[propext, Classical.choice, Quot.sound]

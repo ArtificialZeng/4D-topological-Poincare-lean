@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T00:38:36.625232+00:00
+Updated: 2026-10-20T00:38:41.980469+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -19,10 +19,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
 | CX-NATIVE-RELATIVE-CRITICAL-SWAP | codex | IN_PROGRESS |  |
-| CX-THICK-HIGH-HANDLE-PI1 | codex | IN_PROGRESS |  |
-| CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE | codex | IN_PROGRESS |  |
 | DS-091-NORMAL-PROJECTION-COMPLEMENT | deepseek | READY | ONLY claim after prior DS090 lease releases; no overlapping processes |
 | CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY | codex | IN_PROGRESS |  |
+| CX-ACTUAL-NATIVE-HIGH-HANDLE-PI1-CONSUMER | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -359,7 +358,7 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_NEW_SOURCE_SLAB_SEAMS_COMMITTED_NATIVE_NEXT_PIECE_RUNNING — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_TILTED_SOURCE_SLAB_COMMITTED_LEVEL_MAP_E13_RUNNING — 
 External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
@@ -418,17 +417,19 @@ External reservation CX-ORIGINAL-DISTINCT-MORSE-REALIZATION: L2_SCOPED_INDEPENDE
 External reservation CX-HIGH-INDEX-CELL-PI1: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-MORSE-HEIGHT-TRANSLATION: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation CX-ACTUAL-GLOBAL-DISTINCT-MORSE-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
-External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: AUTHOR_FROZEN_REAL_FINITE_MEETINGS_AND_ORIGINAL_SPHERE_CONSUMER — 
-External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: AUTHOR_COMPILED_CP1_ACTUAL_NATIVE_GRADIENTLIKE_SMOOTH_COMPLETE_FLOW_CP2_ACTIVE — 
-External reservation DS-089-PAIRED-DERIVATIVE-EQUIV: AUTHOR_COMPILED_ACTUALLY_CONSUMED_BY_CODEX_IFT_PENDING_MILESTONE — 
+External reservation CX-TRANSVERSE-SPHERE-INTERSECTIONS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-NATIVE-RELATIVE-CRITICAL-SWAP: CP1_INDEPENDENTLY_ACCEPTED_CP2_SARD_TWIST_AUTHOR_COMPILED_DISJOINTNESS_ACTIVE — 
+External reservation DS-089-PAIRED-DERIVATIVE-EQUIV: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
 External reservation development-pull-74499ea4025d4b298ae622d88ef7a8e4: HANDED_OFF — Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56
 External reservation CX-HIGH-INDEX-CELL-PI1-PEER: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
-External reservation CX-THICK-HIGH-HANDLE-PI1: ACTUAL_AGENT_ACK_NEW_PROOF_DEVELOPMENT — 
+External reservation CX-THICK-HIGH-HANDLE-PI1: AUTHOR_COMPILED_ACTUAL_ARBITRARY_PHI_HANDLE_PI1 — 
 External reservation DS-090-FINITE-CRITICAL-FORBIDDEN-VALUES: READY_NEW_REAL_BOUNDARY_VALUE_CONSUMER — 
-External reservation CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE: ROOT_ACTUAL_PRECONDITION_DISCHARGE — 
+External reservation CX-ACTUAL-NATIVE-BOUNDARY-VALUE-AVOIDANCE: AUTHOR_COMPILED_TRUE_BOUNDARY_WINDOW_AND_SINGLETON_NATIVE_DYNAMICS — 
 External reservation development-pull-d8cf5e639cf244e584bc1b2ab916e05b: HANDED_OFF — Author compiled 0492f2b7bac4db9fb7880ec38f5c851332a15878
 External reservation DS-091-NORMAL-PROJECTION-COMPLEMENT: PREQUEUED_EXACT_TUBE_SARD_LINEAR_CONSUMER — 
 External reservation CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY: ACTUAL_AGENT_ACK_GEOMETRIC_PRODUCER — 
+External reservation CX-NATIVE-RELATIVE-GRADIENT-DYNAMICS: L2_SCOPED_INDEPENDENTLY_REVIEWED_AND_INTEGRATED — 
+External reservation CX-ACTUAL-NATIVE-HIGH-HANDLE-PI1-CONSUMER: ACTUAL_AGENT_ACK_ORIGINAL_NATIVE_CELL_UNION_PRODUCER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

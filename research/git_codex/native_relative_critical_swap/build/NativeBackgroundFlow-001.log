@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeBackgroundFlow.lean:45:19: error(lean.unknownIdentifier): Unknown identifier `hasDerivAt_df_comp_integralCurve`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeBackgroundFlow.lean:40:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+K : Set ↑(CappedCylinder ↑U)
+F : NativeRegularBackground U g K
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+Φ : ↑(CappedCylinder ↑U) → ℝ → ↑(CappedCylinder ↑U)
+hzero : ∀ (x : ↑(CappedCylinder ↑U)), Φ x 0 = x
+hcurve : ∀ (x : ↑(CappedCylinder ↑U)), IsMIntegralCurve (Φ x) F.V
+hadd : ∀ (x : ↑(CappedCylinder ↑U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t
+hcont : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => Φ q.2 q.1
+hends :
+  ∀ (x : ↑(CappedCylinder ↑U)) (t : ℝ),
+    (Φ x t ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+      (Φ x t ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U)) ∧ (Φ x t ∈ tsupport F.V ↔ x ∈ tsupport F.V)
+hfix : ∀ x ∉ tsupport F.V, ∀ (t : ℝ), Φ x t = x
+x : ↑(CappedCylinder ↑U)
+⊢ Antitone fun t => g (Φ x t)

@@ -1,0 +1,13 @@
+# CX-NATIVE-RELATIVE-CRITICAL-SWAP — actual CP1 handoff
+
+- Proof commit: `bb3bbbfac392f32aabcfef9e6622dc47235b5e3f`.
+- Contributor: Codex (all seven new mathematical modules; not external Claude).
+- State: CP1 AUTHOR_COMPILED / SUBMITTED. Full task CP2 GP/trajectory cutoff/large swap remains IN_PROGRESS.
+- Official Lean4.35: seven exact mathematical sources and Audit succeed with zero warnings. All 71 owned declarations are standard-three only; no owned axioms/unsafe/partial/implementedBy. Exact byte hashes, successful receipts and module counts: verification.json. Historical failed attempts are kept but are not acceptance evidence.
+- Actual entry: module `ActualNativeGradientDynamics`, namespace `Poincare4D.NativeRelativeCriticalSwap`.
+- Terminal `exists_original_smooth_native_gradient_dynamics D0 hab ha hb hB hT` constructs actual band finite crit set, reference full `GradientLikeStrip fiveModel g a b crit`, original chart interiors, native end tangency, actual all-time integral curves/flow law/joint C∞/exact physical-end and support invariance/support-exterior fixing. All charts, fields and flows are outputs from complete original D0 and explicit actual boundary-regular window. No native Boundaryless or desired data is a premise.
+- `original_native_five_index_eq D0 x hc` identifies actual five-coordinate and native critical indices. Model fields and complete flow use the same physical W, reindexed only by a genuine continuous-linear model-change diffeomorphism.
+- Compatibility: untouched reference CriticalFinite/GradientLike compiled into own isolated cache; a local ModelField source copy fixes exactly two indexed-codomain arguments of contDiff_apply for Lean4.35. Original reference source is unchanged. These reference sources are not credited as new mathematics; see exact patch/provenance.
+- Next exact consumer: refactor/instantiate the reference interior general-position and trajectory-cutoff arguments with this REAL output native smooth complete flow, rather than old Boundaryless-only `GradientLikeStrip.flow`. Keep all physical ends and field tangency; perturbations occur in proved original interior charts. Only then construct genuine large monotone critical-value rearrangement and rebuild original data. Do not substitute arbitrarily small local shifts for a swap.
+- No claim of full relative swap, global index ordering, Whitney/DET, geometric cancellation/proper product or original Poincare.
+- Only ownscope staged, no public push. C shared index released empty after this handoff commit. Ordinary development need not wait for routine repeat peer review.
