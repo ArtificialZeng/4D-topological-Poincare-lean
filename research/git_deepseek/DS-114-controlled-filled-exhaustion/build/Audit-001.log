@@ -1,0 +1,26 @@
+AUDIT	Poincare4D.ControlledFilledExhaustion.exists_controlled_filled_exhaustion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ControlledFilledExhaustion.stepControl_mono	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ControlledFilledExhaustion	2
+COUNT	2
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ControlledFilledExhaustion.stepControl_mono : ∀ {W : Type u_1} {P : Type u_2} {Q : Type u_3}
+  [inst : TopologicalSpace W] [inst_1 : TopologicalSpace P] [inst_2 : TopologicalSpace Q] (i : C(P, W)) (j : C(Q, W))
+  (H J : C(↑unitInterval × W, W)) {K₀ K₁ L₀ L₁ : Set W},
+  Poincare4D.ProperEndExhaustion.StepControl i j H J K₁ L₀ →
+    K₀ ⊆ K₁ → L₀ ⊆ L₁ → Poincare4D.ProperEndExhaustion.StepControl i j H J K₀ L₁
+@Poincare4D.ControlledFilledExhaustion.exists_controlled_filled_exhaustion : ∀ {W : Type u_1} {P : Type u_2}
+  {Q : Type u_3} [inst : TopologicalSpace W] [inst_1 : TopologicalSpace P] [inst_2 : TopologicalSpace Q] [T2Space W]
+  [LocallyConnectedSpace W] [ConnectedSpace W] [WeaklyLocallyCompactSpace W] (i : C(P, W)) (j : C(Q, W))
+  (H J : C(↑unitInterval × W, W)) (E : CompactExhaustion W),
+  (∀ (n : ℕ), Poincare4D.ProperEndExhaustion.StepControl i j H J (E n) (E (n + 1))) →
+    ∃ k E',
+      k 0 = 0 ∧
+        StrictMono k ∧
+          (∀ (m : ℕ), ∃ n, m < k n) ∧
+            (∀ (n : ℕ), E' n = Poincare4D.FilledCompactHull.filledHull (E (k n))) ∧
+              (∀ (n : ℕ), E n ⊆ E' n) ∧
+                (∀ (n : ℕ), Poincare4D.ProperEndExhaustion.StepControl i j H J (E' n) (E' (n + 1))) ∧
+                  ∀ (n : ℕ),
+                    ∀ x ∈ (E' n)ᶜ,
+                      connectedComponentIn (E' n)ᶜ x = connectedComponentIn (E (k n))ᶜ x ∧
+                        ¬IsCompact (closure (connectedComponentIn (E' n)ᶜ x))

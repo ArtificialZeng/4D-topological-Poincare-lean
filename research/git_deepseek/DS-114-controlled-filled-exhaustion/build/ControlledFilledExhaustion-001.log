@@ -1,0 +1,97 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:36:22: error: Application type mismatch: The argument
+  hL
+has type
+  L₀ ⊆ L₁
+but is expected to have type
+  x ∈ L₀ → ?m.50
+in the application
+  mt hL
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:38:24: error: Application type mismatch: The argument
+  hL
+has type
+  L₀ ⊆ L₁
+but is expected to have type
+  x ∈ L₀ → ?m.66
+in the application
+  mt hL
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:40:47: error: Application type mismatch: The argument
+  hL
+has type
+  L₀ ⊆ L₁
+but is expected to have type
+  γ t ∈ L₀ → ?m.83
+in the application
+  mt hL
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:41:26: error: Application type mismatch: The argument
+  hK
+has type
+  K₀ ⊆ K₁
+but is expected to have type
+  F t ∈ K₀ → ?m.99
+in the application
+  mt hK
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:43:49: error: Application type mismatch: The argument
+  hL
+has type
+  L₀ ⊆ L₁
+but is expected to have type
+  i (γ t) ∈ L₀ → ?m.117
+in the application
+  mt hL
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:44:26: error: Application type mismatch: The argument
+  hK
+has type
+  K₀ ⊆ K₁
+but is expected to have type
+  i (F t) ∈ K₀ → ?m.133
+in the application
+  mt hK
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:46:49: error: Application type mismatch: The argument
+  hL
+has type
+  L₀ ⊆ L₁
+but is expected to have type
+  j (γ t) ∈ L₀ → ?m.151
+in the application
+  mt hL
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:47:26: error: Application type mismatch: The argument
+  hK
+has type
+  K₀ ⊆ K₁
+but is expected to have type
+  j (F t) ∈ K₀ → ?m.167
+in the application
+  mt hK
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:127:6: error: Type mismatch: After simplification, term
+  subset_filledHull (E (k (n + 1)))
+ has type
+  @LE.le (Set W) instLE (E (k (n + 1))) (filledHull (E (k (n + 1))))
+but is expected to have type
+  @LE.le (Set W) instLE (E (k (n + 1)))
+    ({ toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } (n + 1))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:131:6: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∉ { toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n
+but is expected to have type
+  x ∉ filledHull (E (k n))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:133:6: error: Type mismatch: After simplification, term
+  component_after_filling hx'
+ has type
+  @Eq (Set W) (connectedComponentIn (filledHull (E (k n)))ᶜ x) (connectedComponentIn (E (k n))ᶜ x)
+but is expected to have type
+  @Eq (Set W)
+    (connectedComponentIn
+      ({ toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n)ᶜ x)
+    (connectedComponentIn (E (k n))ᶜ x)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:134:6: error: Type mismatch: After simplification, term
+  component_after_filling_noncompact hx'
+ has type
+  Not (IsCompact (closure[inst✝⁶] (connectedComponentIn (filledHull (E (k n)))ᶜ x)))
+but is expected to have type
+  Not
+    (IsCompact
+      (closure[inst✝⁶]
+        (connectedComponentIn
+          ({ toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n)ᶜ
+          x)))

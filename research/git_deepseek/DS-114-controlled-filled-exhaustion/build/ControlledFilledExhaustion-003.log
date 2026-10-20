@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:133:6: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∉ { toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n
+but is expected to have type
+  x ∉ filledHull (E (k n))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:135:6: error: Type mismatch: After simplification, term
+  component_after_filling hx'
+ has type
+  @Eq (Set W) (connectedComponentIn (filledHull (E (k n)))ᶜ x) (connectedComponentIn (E (k n))ᶜ x)
+but is expected to have type
+  @Eq (Set W)
+    (connectedComponentIn
+      ({ toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n)ᶜ x)
+    (connectedComponentIn (E (k n))ᶜ x)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-114-controlled-filled-exhaustion/ControlledFilledExhaustion.lean:136:6: error: Type mismatch: After simplification, term
+  component_after_filling_noncompact hx'
+ has type
+  Not (IsCompact (closure[inst✝⁶] (connectedComponentIn (filledHull (E (k n)))ᶜ x)))
+but is expected to have type
+  Not
+    (IsCompact
+      (closure[inst✝⁶]
+        (connectedComponentIn
+          ({ toFun := fun n => filledHull (E (k n)), isCompact' := ⋯, subset_interior_succ' := ⋯, iUnion_eq' := ⋯ } n)ᶜ
+          x)))
