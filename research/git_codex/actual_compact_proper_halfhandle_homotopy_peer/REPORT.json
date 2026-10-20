@@ -1,0 +1,544 @@
+{
+  "task_id": "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY-PEER",
+  "status": "INDEPENDENT_SEMANTIC_PASS_FROZEN",
+  "proof_commit": "4a6ba1b61d458150e486e9efcd90eb1e8d6b8635",
+  "direct_generic_commit": "5463465fea6addef87d061893969e04ff39eddcc",
+  "DS146_commit": "36b69518ebf44922b58845dc15a75c6a0783e5e3",
+  "source_integrated_DS146_alias": "530d1655ee56dee1e1fe0009adeffba9825b7ea9",
+  "commit_provenance": "Fixed full SHAs supplied by root and packet metadata. Reviewer ran no Git operation; current source bytes are bound here, and root owns Git-tree integration binding.",
+  "reviewer": "/root/whole_scalar_normal_splice",
+  "reviewer_authored_reviewed_primary_sources": false,
+  "verdict": "PASS",
+  "missing_required_obligations": [],
+  "mathematical_defects": [],
+  "specified_input": "ANY existing DS141 FiniteSmoothRetainedFamily F in the original ambient manifold/T2 and finite-index context. This packet is not an R-only construction of that F.",
+  "obligations": [
+    {
+      "id": "same-actual-F-space-and-map",
+      "status": "PASS",
+      "finding": "The only selected geometric input is ANY existing DS141 F. Enlarged F is the same literal DS140 Aplus subtype and H is exactly the existing DS146 actualCollapse F : C(I×Enlarged F,Enlarged F). No replacement space or deformation is selected.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:41-47",
+        "ActualProperHalfhandleHomotopy:41-59",
+        "ActualGluedHalfhandleHomotopy:44-45",
+        "ActualEnlargedTailRelativeCollapse:74-82"
+      ]
+    },
+    {
+      "id": "all-whole-branch-support",
+      "status": "PASS",
+      "finding": "K is the finite union over EVERY Sum Ib Jt branch of range(gluedBranchPoint F s) on the complete actual closed whole parameter domain, including all normal labels and the full clock/roof. It is a compact bound for the moving support; no minimal-support equality is claimed.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:43-66",
+        "ActualGluedHalfhandleHomotopy:75-90",
+        "WholeHalfHandleParameters:15-16"
+      ]
+    },
+    {
+      "id": "compact-K-without-compact-old-tail",
+      "status": "PASS",
+      "finding": "Each full-domain branch is continuous into the actual Aplus subtype via its actual closed embedding; compact whole domains and finite branch index produce compact K. Neither Aold nor Aplus is assumed compact.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:50-59",
+        "WholeHalfHandleParameters:15-16"
+      ]
+    },
+    {
+      "id": "outside-K-fixing-all-time",
+      "status": "PASS",
+      "finding": "Actual gluing-homeomorphism surjectivity supplies old-or-whole representatives. Outside all whole ranges the whole case is impossible, so the existing actual old-tail fixing equation yields H(u,y)=y for EVERY u.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:71-82",
+        "ActualEnlargedTailRelativeCollapse:100-107"
+      ]
+    },
+    {
+      "id": "K-invariance-all-time",
+      "status": "PASS",
+      "finding": "The actual all-time branch equation keeps each represented point in the SAME actual branch by applying the typed whole-domain model collapse; hence K maps into K for every time.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:87-94",
+        "ActualEnlargedTailRelativeCollapse:122-136"
+      ]
+    },
+    {
+      "id": "uniform-preimage-bound",
+      "status": "PASS",
+      "finding": "For every set C, even before assuming compactness, H^-1(C) is contained in univ_I×(K∪C). Outside K, preimage membership rewrites to y∈C using the actual all-time fixing law.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:114-122"
+      ]
+    },
+    {
+      "id": "generic-topology-proof",
+      "status": "PASS",
+      "finding": "The directly read DS149 helper proves compactness of the FULL H:T×X→X preimage as a closed subset of compact univ_T×(K∪C). T is compact, X is Hausdorff; the compact-preimage theorem needs no compact-coherence premise. No actual support or compact-preimage certificate is assumed.",
+      "evidence": [
+        "CompactlySupportedHomotopyProper:supported_homotopy_isCompact_preimage"
+      ]
+    },
+    {
+      "id": "actual-topology-internally-supplied",
+      "status": "PASS",
+      "finding": "Literal capped W is locally compact via its actual open model and charted finite-dimensional P. The existing F.isClosed gives local compactness of Enlarged F. CompactlyCoherentSpace follows through the existing locally compact instance; Hausdorffness is inherited. None is an additional terminal hypothesis.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:99-109",
+        "OriginalCompactEndControl:15-30",
+        "CompactlyCoherentSpace:88-90"
+      ]
+    },
+    {
+      "id": "joint-properness",
+      "status": "PASS",
+      "finding": "actualCollapse_isProperMap proves Mathlib IsProperMap of the ENTIRE jointly continuous I×Enlarged F→Enlarged F map, using the exact Hausdorff/CompactlyCoherent target criterion. It is not inferred merely from proper time slices.",
+      "evidence": [
+        "ActualProperHalfhandleHomotopy:46-59",
+        "Mathlib/Topology/Maps/Proper/CompactlyGenerated.lean:22-35"
+      ]
+    },
+    {
+      "id": "fixed-time-properness",
+      "status": "PASS",
+      "finding": "Every actual fixed-time map Enlarged F→Enlarged F is also proper with the same K. The generic proof directly uses the compact bound K∪C and does not need compactness of the time type for this separate result.",
+      "evidence": [
+        "ActualProperHalfhandleHomotopy:63-69",
+        "CompactlySupportedHomotopyProper:supported_homotopy_fixedTime_isProperMap"
+      ]
+    },
+    {
+      "id": "faithful-relative-core",
+      "status": "PASS",
+      "finding": "RelativeCore is exactly old retained tail or either literal physical-end range, intersected with actual Aplus through its subtype. The same DS146 H fixes that core for every time, starts at identity and lands there at time one; it is not the whole ambient W or all of its boundary.",
+      "evidence": [
+        "ActualEnlargedTailRelativeCollapse:163-174",
+        "ActualProperHalfhandleHomotopy:75-97"
+      ]
+    },
+    {
+      "id": "no-hidden-new-certificate",
+      "status": "PASS",
+      "finding": "The actual specialization internally supplies K, compactness, fixing, invariance and target coherence, and reuses the same existing jointly continuous H. Generic hK/hfix/coherence premises are genuinely discharged; no compact Aold, desired properness, support, inverse or new deformation certificate enters the final actual interface.",
+      "evidence": [
+        "ActualCompactHalfhandleSupport:46-122",
+        "ActualProperHalfhandleHomotopy:46-97"
+      ]
+    },
+    {
+      "id": "existing-kernel-records",
+      "status": "PASS",
+      "finding": "Current source-before/after, log and object hashes match actual support003/proper001/Audit001 and generic005/Audit001 receipts. Actual audit16=12+4 (3 internal), generic audit3; standard-three/safety pass with ten/three additional printed axiom reports. No new build/audit was run.",
+      "evidence": [
+        "actual/build/ActualCompactHalfhandleSupport-003.json",
+        "actual/build/ActualProperHalfhandleHomotopy-001.json",
+        "actual/build/Audit-001.json",
+        "DS149/build/CompactlySupportedHomotopyProper-005.json",
+        "DS149/build/Audit-001.json"
+      ]
+    }
+  ],
+  "read_scope": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualCompactHalfhandleSupport.lean",
+      "read": "full",
+      "role": "fixed actual primary",
+      "sha256": "53b47d62db81fbfb359f4272001618f4c3cf79cf58064bfad59acf6f0e9aa84e",
+      "total_lines": 125
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean",
+      "read": "full",
+      "role": "fixed actual primary",
+      "sha256": "ef0fb066261ab37f3f8d08eae75f717b7782b4518b2e63904d6c8c6d1e9d3196",
+      "total_lines": 92
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/Audit.lean",
+      "read": "full",
+      "role": "existing actual all-owned audit",
+      "sha256": "1c412885e6e15d9f1ed09dc1a33f3e69bd13d354122924d1c3f5184098264f32",
+      "total_lines": 55
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/CompactlySupportedHomotopyProper.lean",
+      "read": "full",
+      "role": "fixed direct generic topology proof",
+      "sha256": "867fe7fae48362fc10e31050b704e2efe88cd67e9719afa73e4d92f7fbdf4ddb",
+      "total_lines": 67
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/Audit.lean",
+      "read": "full",
+      "role": "existing generic all-owned audit",
+      "sha256": "467a776739aca85db16281c40f1f5d7cc18de05ab207c985f26eb3ce1efe0a2a",
+      "total_lines": 38
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/ActualEnlargedTailRelativeCollapse.lean",
+      "read": [
+        [
+          53,
+          148
+        ],
+        [
+          158,
+          177
+        ]
+      ],
+      "role": "same actual joint map, whole-branch/old formula and exact core; prior independent full DS146 review reused",
+      "sha256": "c3630081112bfedb05be727795814381f51bd1f1d63cabc8391781a0e1ba3fa2",
+      "total_lines": 349
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean",
+      "read": [
+        [
+          42,
+          48
+        ],
+        [
+          69,
+          92
+        ]
+      ],
+      "role": "literal Aplus subtype and actual glued branch definition",
+      "sha256": "cb2bb6378593f7b1f516c85bbcb051bc940d5a501461bbe4ad114233371ccfed",
+      "total_lines": 299
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components/OriginalCompactEndControl.lean",
+      "read": [
+        [
+          4,
+          62
+        ]
+      ],
+      "role": "exact internally supplied native-W local compactness and surrounding assumptions",
+      "sha256": "bd62f00732e9d89e8d00638c588a5bad4c966ca499fdb67b1cd05fbf348b4667",
+      "total_lines": 142
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_improved_compact_end_components/ActualFilledEndComponents.lean",
+      "read": [
+        [
+          1,
+          58
+        ]
+      ],
+      "role": "referenced-name resolution; calls original native-W topology producer",
+      "sha256": "8548ac917a1a8dfdba5c095dc15ccabb91a079823ec76a2016077885fae43eb0",
+      "total_lines": 122
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_calibrated_halfhandle/source/WholeHalfHandleParameters.lean",
+      "read": [
+        [
+          1,
+          70
+        ]
+      ],
+      "role": "complete closed whole parameter domain definition",
+      "sha256": "f9d9d67f6d32a32ce479ceb71bfb83d24326dd8f5b59b462c63112a15e1b439e",
+      "total_lines": 186
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/packages/mathlib/Mathlib/Topology/Maps/Proper/CompactlyGenerated.lean",
+      "read": [
+        [
+          1,
+          46
+        ]
+      ],
+      "role": "exact Mathlib joint proper-map compact-preimage criterion and target classes",
+      "sha256": "28c04088c7caf4953862add27bc44e5e626309e9e8342d9820affd225d754400",
+      "total_lines": 47
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/packages/mathlib/Mathlib/Topology/Compactness/CompactlyCoherentSpace.lean",
+      "read": [
+        [
+          47,
+          96
+        ]
+      ],
+      "role": "compact coherence class and locally compact instance",
+      "sha256": "307fca897f3ebd7b1c6f87db9fc818f395ae743b93f26260b3939efdab9f6126",
+      "total_lines": 261
+    }
+  ],
+  "metadata_read_scope": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/REPORT.md",
+      "sha256": "57de106d6a2a04cbbf577f8750f4b3646eecae43aaa2421f1ae1eead5fa1e12b",
+      "read": "full / parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/READY_FOR_COMMIT.json",
+      "sha256": "cd845e19444a1f9798b6ac5d3e0aeb57997510113d9c95c79f913e61c4dfa016",
+      "read": "full / parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source-manifest.json",
+      "sha256": "debfb563a858fd456ce8c669e1a51cb0f7e4cfa528f515bfdb5cd653e81f8552",
+      "read": "full / parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/environment/environment.json",
+      "sha256": "b73ab95321a66ccd9ed804b83ff609e041c42137b1c61584d18a25d8deba1cce",
+      "read": "full / parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/REPORT.md",
+      "sha256": "d64a18591417ddf15b082d87f6fc50f53fb320c11c5284924bde7eba347d2f3b",
+      "read": "full / parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/READY_FOR_COMMIT.json",
+      "sha256": "068026ee11d0e03dcfc3a17acbf293528780cbff73e7a67968b169452eff827f",
+      "read": "full / parsed complete JSON"
+    }
+  ],
+  "reused_independent_DS146_review": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_collapse_peer/REPORT.md",
+    "source_hash_unchanged": "c3630081112bfedb05be727795814381f51bd1f1d63cabc8391781a0e1ba3fa2",
+    "scope": "Previous complete semantic review reused for DS146 relative SDR; necessary current old/branch/core formulas read in this task."
+  },
+  "verified_success_receipts": [
+    {
+      "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy",
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/ActualCompactHalfhandleSupport-003.json",
+      "receipt_sha256": "2c74aa848235fe21d4cbe93ca3ab3708d2e035f40fdf01058f563cef290ac4d5",
+      "module": "ActualCompactHalfhandleSupport",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualCompactHalfhandleSupport.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/ActualCompactHalfhandleSupport.olean"
+      ],
+      "exit_code": 0,
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualCompactHalfhandleSupport.lean",
+      "source_sha256": "53b47d62db81fbfb359f4272001618f4c3cf79cf58064bfad59acf6f0e9aa84e",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/ActualCompactHalfhandleSupport-003.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/ActualCompactHalfhandleSupport.olean",
+      "object_sha256": "a7c8f0906a0dbb4940ee140ec142ec917ef4ae3d46b85be6e9b2f7b45648a736",
+      "object_matches": true,
+      "warning_headers": [],
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/environment/environment.json",
+      "environment_historical_hash_bound": false
+    },
+    {
+      "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy",
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/ActualProperHalfhandleHomotopy-001.json",
+      "receipt_sha256": "39c1cc7d828ffc9571b2e99c84a34e3eec9b51668c00ed0eb60c34ecd9d126ee",
+      "module": "ActualProperHalfhandleHomotopy",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/ActualProperHalfhandleHomotopy.olean"
+      ],
+      "exit_code": 0,
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean",
+      "source_sha256": "ef0fb066261ab37f3f8d08eae75f717b7782b4518b2e63904d6c8c6d1e9d3196",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/ActualProperHalfhandleHomotopy-001.log",
+      "log_sha256": "35e827ed2a7a946fbac6487f772c58dd6848fa16d4649e9262a3a4b67d2302f6",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/ActualProperHalfhandleHomotopy.olean",
+      "object_sha256": "718c9e15a844240bb43d2b7fc9f8664e5e54a52777f294332eed9e0416f0e935",
+      "object_matches": true,
+      "warning_headers": [
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean:88:10: warning: Variable name `y` is not explicitly referenced."
+      ],
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/environment/environment.json",
+      "environment_historical_hash_bound": false
+    },
+    {
+      "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy",
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/Audit-001.json",
+      "receipt_sha256": "f82f867df1d74dbec23c8750c435c92d42c0a70d45add4a4819eebf7b58803ff",
+      "module": "Audit",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/Audit.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/Audit.olean"
+      ],
+      "exit_code": 0,
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/Audit.lean",
+      "source_sha256": "1c412885e6e15d9f1ed09dc1a33f3e69bd13d354122924d1c3f5184098264f32",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/Audit-001.log",
+      "log_sha256": "b61f737f52359778adcd71bdf7317b82c5b1a8fd3ed68e1e0d836e6e45cacda5",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/objects/Audit.olean",
+      "object_sha256": "b798a539d2eb4a721b685335f42a12c8e88a7eaafef15dff8931955757dee078",
+      "object_matches": true,
+      "warning_headers": [],
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/environment/environment.json",
+      "environment_historical_hash_bound": false
+    },
+    {
+      "scope": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper",
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-005.json",
+      "receipt_sha256": "e040282bc1fe78d64087d46843574fb0e13c560ab943f2a9e66313f9730e7618",
+      "module": "CompactlySupportedHomotopyProper",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/CompactlySupportedHomotopyProper.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/objects/CompactlySupportedHomotopyProper.olean"
+      ],
+      "exit_code": 0,
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/CompactlySupportedHomotopyProper.lean",
+      "source_sha256": "867fe7fae48362fc10e31050b704e2efe88cd67e9719afa73e4d92f7fbdf4ddb",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-005.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/objects/CompactlySupportedHomotopyProper.olean",
+      "object_sha256": "a7d93f400d036058a44e0815815c3cacadafb858c9166ad6757f3cee3ba772f4",
+      "object_matches": true,
+      "warning_headers": [],
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/environment/environment.json",
+      "environment_historical_hash_bound": false
+    },
+    {
+      "scope": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper",
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/Audit-001.json",
+      "receipt_sha256": "9ad11bfe897993a768c8e073be1efea8b5400ec76dc1d5b9d6e51fa497bf3e95",
+      "module": "Audit",
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/Audit.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/objects/Audit.olean"
+      ],
+      "exit_code": 0,
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/source/Audit.lean",
+      "source_sha256": "467a776739aca85db16281c40f1f5d7cc18de05ab207c985f26eb3ce1efe0a2a",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/Audit-001.log",
+      "log_sha256": "e44e2ed7a65ca133891659725d3044f75e0ad7fbc820a181f341e127c9185c0b",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/objects/Audit.olean",
+      "object_sha256": "58d300066754b08e0aa834d1b34cc7bd59a86c766f88d0e0b71516b43bd8ce70",
+      "object_matches": true,
+      "warning_headers": [],
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/environment/environment.json",
+      "environment_historical_hash_bound": false
+    }
+  ],
+  "actual_all_owned_audit": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/build/Audit-001.log",
+    "rows": 16,
+    "private": 0,
+    "internal": 3,
+    "modules": [
+      {
+        "module": "ActualCompactHalfhandleSupport",
+        "owned": 12
+      },
+      {
+        "module": "ActualProperHalfhandleHomotopy",
+        "owned": 4
+      }
+    ],
+    "count": "COUNT\t16",
+    "std3": "STD3\t#[propext, Classical.choice, Quot.sound]",
+    "nonstd_rows": 0
+  },
+  "generic_all_owned_audit": {
+    "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/Audit-001.log",
+    "rows": 3,
+    "private": 0,
+    "internal": 0,
+    "modules": [
+      {
+        "module": "CompactlySupportedHomotopyProper",
+        "owned": 3
+      }
+    ],
+    "count": "COUNT\t3",
+    "std3": "STD3\t#[propext, Classical.choice, Quot.sound]",
+    "nonstd_rows": 0
+  },
+  "additional_print_axioms": {
+    "actual": 10,
+    "generic": 3
+  },
+  "audits_are_separate_existing_records": true,
+  "no_new_combined_19_gate_claimed": true,
+  "quality_findings": [
+    {
+      "severity": "nonblocking",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean",
+      "line": 88,
+      "column": 10,
+      "diagnostic": "Variable name y is not explicitly referenced",
+      "warning_headers": 1,
+      "semantic_defect": false,
+      "note": "Retained in actual primary001; do not call the complete packet warning-free."
+    }
+  ],
+  "environment_binding": "Existing receipts name environment files but do not hash historical environment bytes; current actual environment puts own objects then fixed DS149/DS146 objects first. No stronger historical environment reconstruction is claimed.",
+  "validation_limits": {
+    "reviewer_lean_invocations": 0,
+    "dependency_rebuilds": 0,
+    "new_kernel_audit": false,
+    "whole_project_build": false,
+    "whole_library_hashing": false,
+    "git_index_engine_ui_operations": false,
+    "author_source_edits": false
+  },
+  "next_gaps": [
+    {
+      "id": "same-D-same-G-to-DS141-F",
+      "status": "MISSING_OUTSIDE_THIS_CONTRACT",
+      "detail": "DS150 must construct the required existing-family-format F from the already selected finite augmentation D while keeping its saved G maps and identifying the literal Aplus. The current ANY-F properness theorem must be transported only after that same-data identification; it is not already an R-only/D supplier."
+    },
+    {
+      "id": "relative-handle-exchange-and-global-control",
+      "status": "MISSING_OUTSIDE_THIS_CONTRACT",
+      "detail": "Genuine relative corner/neighborhood/handle-exchange geometry and cofinal/global pi0 control are not consequences of properness alone."
+    }
+  ],
+  "not_claimed": [
+    "new R-only family supplier",
+    "proper product of W",
+    "rounded smooth boundary",
+    "full relative handle exchange",
+    "global pi0",
+    "cancellation",
+    "DET",
+    "product",
+    "original Poincare completion"
+  ],
+  "write_scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy_peer",
+  "host_files": [
+    "REPORT.md",
+    "REPORT.json"
+  ]
+}
