@@ -1587240,6 +1587240,25 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 66
+    },
+    {
+      "at": "2026-10-20T18:30:50.948551+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-COMPENSATED-RETAINED-FOOT",
+      "candidate_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8",
+      "record_sha256": "dc2c800013a9d9674799a55c94667bd176e55a01d025e9d145ab26f3b8d55706"
+    },
+    {
+      "at": "2026-10-20T18:30:51.062033+00:00",
+      "kind": "author_compiled",
+      "task": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+      "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+      "record_sha256": "91128913703613d8e13641ebb0db5f5e50590c1537a7a1630a2652a76a830411"
+    },
+    {
+      "at": "2026-10-20T18:30:51.062088+00:00",
+      "kind": "actual_retained_fourfeet_and_global_splice_candidates_frozen",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1588164,7 +1588183,7 @@
       "deepseek": 66
     }
   },
-  "updated_at": "2026-10-20T18:27:57.234115+00:00",
+  "updated_at": "2026-10-20T18:30:51.062090+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1616755,14 +1616774,71 @@
         "CX-COMPENSATED-RETAINED-SIDE"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_ORIGINAL_R_FOUR_FOOT_RETENTION_PRODUCER",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL84_STD3_TRUE_ORIGINAL_FOUR_FOOT_RETENTION",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-compensated-retained-foot",
       "theorem_statement": "Same original R actual C/H and signed endpoint derivatives -> internally selected compact compensated foot restriction; derive h(c)=a and retained anchor from physical wholefoot data; actual retained iff original t<=0 /1<=t for bothphysicalends and full inwardbox. No desired E/monotone/retentioncertificate.",
       "consumer": "Actual retained5D relative(5,4)foottrace",
-      "updated_at": "2026-10-20T18:17:01.395267+00:00"
+      "updated_at": "2026-10-20T18:30:50.948647+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-COMPENSATED-RETAINED-FOOT": {
+          "2a9398915e29b4ba5d10524e2c41e7f750e78ca8": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-COMPENSATED-RETAINED-FOOT",
+            "candidate_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8",
+            "base_sha": "29c4eb4be536025f7cc7b3a2d97bcb502fdc0d33",
+            "sources": {
+              "research/git_codex/actual_compensated_retained_foot/source/OriginalFootEndpointGeometry.lean": "5510e916631c140b1cb14acbee2f166c238b55daf0b8c7c71032caf410c6ba23",
+              "research/git_codex/actual_compensated_retained_foot/source/InwardFootBoxRestriction.lean": "ab256510470df7cb80a1ffe9dd68b133db1e5307c556c92a87a86c4b5181d75b",
+              "research/git_codex/actual_compensated_retained_foot/source/Audit.lean": "bfb8af1c3b2aed8db2f0a92cbbed7e62ef2f3d12361c18a09b5ba6e1ddfcca03",
+              "research/git_codex/actual_compensated_retained_foot/source/ActualCompensatedRetainedFoot.lean": "c8e1547ec074b256582fb8289ad220c27051ff3ed4a81ad87a01fffacc9606f7",
+              "research/git_codex/actual_compensated_retained_foot/source/ActualCompensatedRetainedFootLaws.lean": "28dbe43e85c3304ad9f577216bde459c46763a31d08b29b5a4da546fb785c02a"
+            },
+            "build": {
+              "module": "ActualCompensatedRetainedFoot",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/source/ActualCompensatedRetainedFoot.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/objects/ActualCompensatedRetainedFoot.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot",
+              "started_at": "2026-10-20T18:23:42.756812+00:00",
+              "finished_at": "2026-10-20T18:23:51.906898+00:00",
+              "exit_code": 0,
+              "source_sha256": "c8e1547ec074b256582fb8289ad220c27051ff3ed4a81ad87a01fffacc9606f7",
+              "source_sha256_after": "c8e1547ec074b256582fb8289ad220c27051ff3ed4a81ad87a01fffacc9606f7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/build/ActualCompensatedRetainedFoot-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compensated_retained_foot/objects/ActualCompensatedRetainedFoot.olean",
+              "olean_sha256": "d19c3af0ad9b5885e65c6e45bfc42791eca25439f62ecdc9e80a145f467e91c5"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-HEIGHT-COMPENSATED-FOOT",
+                "candidate_sha": "a2585546b0775e61412d962c8b347303bc271b16"
+              },
+              {
+                "task_id": "CX-COMPENSATED-RETAINED-SIDE",
+                "candidate_sha": "29bbc20e4c63b0b4e12d303b4bf6d0f8bec34669"
+              }
+            ],
+            "record_sha256": "dc2c800013a9d9674799a55c94667bd176e55a01d025e9d145ab26f3b8d55706",
+            "recorded_at": "2026-10-20T18:30:50.947633+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-COMPENSATED-RETAINED-FOOT": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8"
+      },
+      "candidate_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8",
+      "base_sha": "29c4eb4be536025f7cc7b3a2d97bcb502fdc0d33"
     },
     "CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART": {
       "id": "CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART",
@@ -1616799,14 +1616875,66 @@
         "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION"
       ],
       "sources": [],
-      "state": "IN_PROGRESS",
-      "status": "EXACT_WHOLE_RELATIVE_HANDLE_CRITICAL_CONSUMER",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL5_STD3_GLOBAL_SAME_K_STRICT_FIBERS",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-global-scalar-normal-splice",
       "theorem_statement": "Actual task source/contract in scope. Native5D calibration composition preserves originalnormal and oldboundary; globalsplice internally constructs smooth endpoint corrections with identitymiddle/zero-normal axis and laterfiberinjectivity. No desiredcalibration/trace certificate.",
       "consumer": "Whole originalR relative(5,4)halfhandle, then trueexchange/globalpi0",
-      "updated_at": "2026-10-20T18:22:19.964315+00:00"
+      "updated_at": "2026-10-20T18:30:51.062069+00:00",
+      "development_candidates": {
+        "CX-GLOBAL-SCALAR-NORMAL-SPLICE": {
+          "33655d3cd9c4d9b974b15637e2bdf55114bdda08": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+            "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+            "base_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8",
+            "sources": {
+              "research/git_codex/global_scalar_normal_splice/Audit.lean": "1da74506b9c9f5928b566f0915906c6ce759aa7ff1a5dec1df6a33b75db561ce",
+              "research/git_codex/global_scalar_normal_splice/GlobalScalarNormalSplice.lean": "740bb858e48d5f1233d9efff80085e33c87967724ab681b11c5fa857ef62dd25",
+              "research/git_codex/global_scalar_normal_splice/GlobalScalarNormalMonotonicity.lean": "9c77e97ca5eec1ea5afe4698f653ff36ec4a7c292bd8edb2658519ebf8688228"
+            },
+            "build": {
+              "module": "GlobalScalarNormalMonotonicity",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/GlobalScalarNormalMonotonicity.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/objects/GlobalScalarNormalMonotonicity.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice",
+              "exit_code": 0,
+              "started_at": "2026-10-20T18:27:35.675938+00:00",
+              "finished_at": "2026-10-20T18:27:45.915457+00:00",
+              "seconds": 10.239363375,
+              "source_sha256": "9c77e97ca5eec1ea5afe4698f653ff36ec4a7c292bd8edb2658519ebf8688228",
+              "source_sha256_after": "9c77e97ca5eec1ea5afe4698f653ff36ec4a7c292bd8edb2658519ebf8688228",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/build/GlobalScalarNormalMonotonicity-003.log",
+              "log_sha256": "43e4be2498eb7f7912b98f7e50ae5b7dc4c6ee34a52becbd0d4cc207b1c86bed",
+              "environment": "environment.json",
+              "environment_sha256": "6962381ee73bb6292a7cbbd05b891288dd48c01d9ae39522ad32766a265016ad",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/objects/GlobalScalarNormalMonotonicity.olean",
+              "olean_sha256": "1d94f3ce118a875ea6b8f27bcae974c28f1d23835cd0c079a8aedb30f0426b08"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION",
+                "candidate_sha": "a8b7cf74aec0c160dea99d488751b5c02dc2742e"
+              }
+            ],
+            "record_sha256": "91128913703613d8e13641ebb0db5f5e50590c1537a7a1630a2652a76a830411",
+            "recorded_at": "2026-10-20T18:30:51.062012+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-GLOBAL-SCALAR-NORMAL-SPLICE": "33655d3cd9c4d9b974b15637e2bdf55114bdda08"
+      },
+      "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+      "base_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8"
     },
     "DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE": {
       "id": "DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE",
@@ -1616868,6 +1616996,27 @@
       ],
       "claimed_at": "2026-10-20T18:27:55.088644+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL": {
+      "id": "CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/global_scalar_normal_interval_control/"
+      ],
+      "dependencies": [
+        "CX-GLOBAL-SCALAR-NORMAL-SPLICE"
+      ],
+      "sources": [],
+      "state": "IN_PROGRESS",
+      "status": "ACTUAL_WHOLE_HALF_HANDLE_OLD_TUBE_RANGE_CONTROL",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "obligation_key": "cx-global-scalar-normal-interval-control",
+      "theorem_statement": "Input original scalarh∞ signedderivative0<0/derivative1>0; use SAMEnewglobalsplice k, choose smaller inwardwidth internally; allIcc01 timek staysIcc01 and strictlyinsidefornu>0, actualclosedembedding squarekeepingnu/oldaxis, no desiredrangecertificate.",
+      "consumer": "WHOLE originalR actual protected halfhandle with endpointcompensation and middleavoidance",
+      "updated_at": "2026-10-20T18:30:51.062082+00:00"
     }
   },
   "recovery": {
@@ -1617871,6 +1618020,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "e1903aff81cac35069b2fcf8f505254c6e14fb8c627a1b687b4f7fd1fbcf7af2",
       "updated_at": "2026-10-20T18:22:19.964269+00:00"
+    },
+    "cx-actual-compensated-retained-foot": {
+      "task_id": "CX-ACTUAL-COMPENSATED-RETAINED-FOOT",
+      "candidate_sha": "2a9398915e29b4ba5d10524e2c41e7f750e78ca8",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "dc2c800013a9d9674799a55c94667bd176e55a01d025e9d145ab26f3b8d55706",
+      "updated_at": "2026-10-20T18:30:50.948534+00:00"
+    },
+    "cx-global-scalar-normal-splice": {
+      "task_id": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+      "candidate_sha": "33655d3cd9c4d9b974b15637e2bdf55114bdda08",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "91128913703613d8e13641ebb0db5f5e50590c1537a7a1630a2652a76a830411",
+      "updated_at": "2026-10-20T18:30:51.062029+00:00"
     }
   },
   "dispatch_context_policy": {
