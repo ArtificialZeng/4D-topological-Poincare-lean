@@ -1583058,6 +1583058,13 @@
       "candidate_sha": "ad1971b05f0b531097135f49f9d43a1b72a9210d",
       "mathematical_source_changed": false,
       "provider_fault": false
+    },
+    {
+      "at": "2026-10-20T04:44:54.635244+00:00",
+      "kind": "development_claimed",
+      "task": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
+      "claim_id": "development-pull-b194d974a54643478fc8ed029eacc961",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1583982,7 +1583989,7 @@
       "deepseek": 6
     }
   },
-  "updated_at": "2026-10-20T04:44:36.494027+00:00",
+  "updated_at": "2026-10-20T04:44:54.635291+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1596853,12 +1596860,25 @@
       "sources": [],
       "proof_accepted": false,
       "spec_approved": true,
-      "history": [],
+      "history": [
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Exact development prerequisites available",
+          "at": "2026-10-20T04:44:54.635238+00:00"
+        },
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-b194d974a54643478fc8ed029eacc961",
+          "at": "2026-10-20T04:44:54.635241+00:00"
+        }
+      ],
       "development_candidates": {},
       "development_heads": {},
-      "updated_at": "2026-10-20T04:16:23.131170+00:00",
+      "updated_at": "2026-10-20T04:44:54.635240+00:00",
       "id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
-      "state": "BLOCKED",
+      "state": "CLAIMED",
       "status": "WAITING_FOR_DS093",
       "auto_unblock": true,
       "allowed_paths": [
@@ -1596874,7 +1596894,17 @@
       "theorem_statement": "Poincare4D.WhitneyBoundaryArcs.exists_actual_parallel_whitney_boundary_arcs : from original finite family data, one DS-092 common small normal value and actual embeddings, return for every pair of distinct actual intersection parameters two injective source paths whose actual ambient images meet exactly at the corresponding two endpoints.",
       "mathematical_source": "Whitney-circle boundary construction for two embedded surfaces with a finite transverse intersection set: join the two selected intersection preimages by arcs in each S2, avoiding all other preimages. Uses the actual finite transversality producer DS-092 and the exact embedded-arc lemma DS-093.",
       "consumer": "Next Whitney-disk producer: a selected oppositely signed pair receives an actual embedded two-arc boundary in the same 4D intermediate level; sign pairing, disk filling, framing extension and Whitney moves remain separate.",
-      "next_step": "Wait only for the exact DS-093 candidate SHA; then consume DS-093 and DS-092 without routine review."
+      "next_step": "Development pull claim development-pull-b194d974a54643478fc8ed029eacc961",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+          "candidate_sha": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
+        },
+        {
+          "task_id": "DS-093-WHITNEY-BOUNDARY-ARCS",
+          "candidate_sha": "ad1971b05f0b531097135f49f9d43a1b72a9210d"
+        }
+      ]
     },
     "development-pull-67a98ecd491d4c1da9c57964715597c9": {
       "status": "HANDED_OFF",
@@ -1597009,6 +1597039,34 @@
       "claimed_at": "2026-10-20T04:35:01.099609+00:00",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'",
       "released_at": "2026-10-20T04:39:23.556802+00:00"
+    },
+    "development-pull-b194d974a54643478fc8ed029eacc961": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER"
+      ],
+      "obligation_key": "DS094-actual-parallel-sphere-pair-whitney-boundary-consumer",
+      "allowed_paths": [
+        "research/git_deepseek/DS-094-actual-whitney-boundary-consumer/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "92aa62822122401d983db6e5c32c5bb1",
+      "dependency_pins": [
+        {
+          "task_id": "DS-092-FINITE-PARALLEL-TRANSVERSALITY",
+          "candidate_sha": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
+        },
+        {
+          "task_id": "DS-093-WHITNEY-BOUNDARY-ARCS",
+          "candidate_sha": "ad1971b05f0b531097135f49f9d43a1b72a9210d"
+        }
+      ],
+      "claimed_at": "2026-10-20T04:44:54.635220+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
