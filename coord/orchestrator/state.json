@@ -1584730,6 +1584730,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 32
+    },
+    {
+      "at": "2026-10-20T10:41:15.914793+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-dea5f6cfe6864de99581e66c9fb28642",
+      "reason": "Author compiled 3e99b30c128fecae59bce36bd378467473958514"
+    },
+    {
+      "at": "2026-10-20T10:41:15.914799+00:00",
+      "kind": "author_compiled",
+      "task": "DS-113-COMPACT-HOLE-FRONTIER",
+      "candidate_sha": "3e99b30c128fecae59bce36bd378467473958514",
+      "record_sha256": "a515f8c30b112351525d6b88da4674b1f89deff2cee6717b5b23a4d934409479"
     }
   ],
   "milestones": [
@@ -1585654,7 +1585667,7 @@
       "deepseek": 32
     }
   },
-  "updated_at": "2026-10-20T10:37:11.801284+00:00",
+  "updated_at": "2026-10-20T10:41:15.914834+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1605332,7 +1605345,7 @@
       "allowed_paths": [
         "research/git_deepseek/DS-113-compact-hole-frontier/"
       ],
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_FRONTIER_INPUT_FOR_FILLED_COMPACT_HULL",
       "dependencies": [],
       "sources": [],
@@ -1605343,8 +1605356,8 @@
       "obligation_key": "ds113-complement-component-frontier-crossing-closed-outer-neighborhood",
       "theorem_statement": "In connected locallyconnected X, a component of closed nonempty K complement has frontier meeting K; if K lies in interior closedL and component exitsL, the component itself meets frontier L.",
       "consumer": "Filled compact hull theorem: absorb all relativelycompact complementary components for first Freedman proper-end cleanup. Actual closedMorse-tail collar bridge remains separate.",
-      "next_step": "Development pull claim development-pull-dea5f6cfe6864de99581e66c9fb28642",
-      "updated_at": "2026-10-20T10:37:10.162346+00:00",
+      "next_step": "Deliver the three frontier lemmas (items 1 and 2, and item 3 in the same connected context) to the root compact-hull/finite-component covering proof for the first Freedman1982 p440-441 end improvement. The regular-collar bridge identifying closed Morse tails with open complements remains explicit future work; root performs the scoped host commit.",
+      "updated_at": "2026-10-20T10:41:15.914796+00:00",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1605352,11 +1605365,119 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-dea5f6cfe6864de99581e66c9fb28642",
           "at": "2026-10-20T10:37:10.162348+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 3e99b30c128fecae59bce36bd378467473958514",
+          "at": "2026-10-20T10:41:15.914789+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T10:41:15.914797+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-113-COMPACT-HOLE-FRONTIER": {
+          "3e99b30c128fecae59bce36bd378467473958514": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-113-COMPACT-HOLE-FRONTIER",
+            "candidate_sha": "3e99b30c128fecae59bce36bd378467473958514",
+            "base_sha": "b3c544612cc3f486a8629e6e433423866903cbcd",
+            "sources": {
+              "research/git_deepseek/DS-113-compact-hole-frontier/CompactHoleFrontier.lean": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+              "research/git_deepseek/DS-113-compact-hole-frontier/Audit.lean": "f828b56c546643118596e3f8d1e99419c2c40ee99d8d5e42eab04a11997ebfd9"
+            },
+            "build": {
+              "module": "CompactHoleFrontier",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/CompactHoleFrontier.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/objects/CompactHoleFrontier.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier",
+              "started_at": "2026-10-20T10:39:18.177046+00:00",
+              "finished_at": "2026-10-20T10:39:20.476480+00:00",
+              "exit_code": 0,
+              "source_sha256": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+              "source_sha256_after": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+              "source_stable": true,
+              "seconds": 2.2991792500000003,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-003.log",
+              "log_sha256": "6a35a76ff2075f7cfd83120e2faf047168d13c8c7ffa2380964bd578ad1329af",
+              "environment": "environment.json",
+              "environment_sha256": "2600368dce29ebd28294a183b2842ff0887fcefc891027e4fdfe633d9c5e2eb7",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/objects/CompactHoleFrontier.olean",
+              "olean_sha256": "b24273357801877fe74fae5e40887254555d38501dd4966eeb135bb39cc7e5d8"
+            },
+            "dependency_pins": [],
+            "record_sha256": "a515f8c30b112351525d6b88da4674b1f89deff2cee6717b5b23a4d934409479",
+            "recorded_at": "2026-10-20T10:41:15.914766+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-113-COMPACT-HOLE-FRONTIER": "3e99b30c128fecae59bce36bd378467473958514"
+      },
+      "candidate_sha": "3e99b30c128fecae59bce36bd378467473958514",
+      "base_sha": "b3c544612cc3f486a8629e6e433423866903cbcd",
+      "host_commit": {
+        "candidate_sha": "3e99b30c128fecae59bce36bd378467473958514",
+        "base_sha": "b3c544612cc3f486a8629e6e433423866903cbcd",
+        "sources": {
+          "research/git_deepseek/DS-113-compact-hole-frontier/CompactHoleFrontier.lean": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+          "research/git_deepseek/DS-113-compact-hole-frontier/Audit.lean": "f828b56c546643118596e3f8d1e99419c2c40ee99d8d5e42eab04a11997ebfd9"
+        },
+        "build": {
+          "module": "CompactHoleFrontier",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/CompactHoleFrontier.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/objects/CompactHoleFrontier.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier",
+          "started_at": "2026-10-20T10:39:18.177046+00:00",
+          "finished_at": "2026-10-20T10:39:20.476480+00:00",
+          "exit_code": 0,
+          "source_sha256": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+          "source_sha256_after": "b7a80f9e384fe79b574204070e3922447c52d3fce7057deb934dbaf99c24b38e",
+          "source_stable": true,
+          "seconds": 2.2991792500000003,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-003.log",
+          "log_sha256": "6a35a76ff2075f7cfd83120e2faf047168d13c8c7ffa2380964bd578ad1329af",
+          "environment": "environment.json",
+          "environment_sha256": "2600368dce29ebd28294a183b2842ff0887fcefc891027e4fdfe633d9c5e2eb7",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-113-compact-hole-frontier/objects/CompactHoleFrontier.olean",
+          "olean_sha256": "b24273357801877fe74fae5e40887254555d38501dd4966eeb135bb39cc7e5d8"
+        },
+        "next_step": "Deliver the three frontier lemmas (items 1 and 2, and item 3 in the same connected context) to the root compact-hull/finite-component covering proof for the first Freedman1982 p440-441 end improvement. The regular-collar bridge identifying closed Morse tails with open complements remains explicit future work; root performs the scoped host commit.",
+        "manifest_sha256": "a974c47e0da683d25293177ab3ab1d078e53e462985e3c7cef8deebcc144c0d3",
+        "committed_files": [
+          "research/git_deepseek/DS-113-compact-hole-frontier/Audit.lean",
+          "research/git_deepseek/DS-113-compact-hole-frontier/CompactHoleFrontier.lean",
+          "research/git_deepseek/DS-113-compact-hole-frontier/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-113-compact-hole-frontier/REPORT.md",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build.py",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/Audit-001.json",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/Audit-001.log",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-001.json",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-001.log",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-002.json",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-002.log",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-003.json",
+          "research/git_deepseek/DS-113-compact-hole-frontier/build/CompactHoleFrontier-003.log",
+          "research/git_deepseek/DS-113-compact-hole-frontier/environment.json"
+        ]
+      }
     },
     "development-pull-dea5f6cfe6864de99581e66c9fb28642": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-113-COMPACT-HOLE-FRONTIER"
@@ -1605372,7 +1605493,8 @@
       "lease_token": "306e6ce92a3b4005852e0281a74474dc",
       "dependency_pins": [],
       "claimed_at": "2026-10-20T10:37:10.162334+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 3e99b30c128fecae59bce36bd378467473958514",
+      "released_at": "2026-10-20T10:41:15.914781+00:00"
     }
   },
   "recovery": {
@@ -1605865,6 +1605987,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "b306994b141e1a97fd497e6278194e444c09395a60b32241c9732eddec54bf2a",
       "updated_at": "2026-10-20T10:24:28.996996+00:00"
+    },
+    "ds113-complement-component-frontier-crossing-closed-outer-neighborhood": {
+      "task_id": "DS-113-COMPACT-HOLE-FRONTIER",
+      "candidate_sha": "3e99b30c128fecae59bce36bd378467473958514",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "a515f8c30b112351525d6b88da4674b1f89deff2cee6717b5b23a4d934409479",
+      "updated_at": "2026-10-20T10:41:15.914777+00:00"
     }
   },
   "dispatch_context_policy": {
