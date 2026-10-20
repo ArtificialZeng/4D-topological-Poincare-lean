@@ -1,0 +1,144 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:75:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualHalfhandleAdjunction.gluedBranchPoint_mem`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:110:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:106:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualHalfhandleAdjunction.continuous_gluedOld`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:121:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:146:8: error: Application type mismatch: The argument
+  Homeomorph.sigmaProdDistrib
+has type
+  ((i : ?m.287) × ?m.288 i) × ?m.285 ≃ₜ (i : ?m.287) × ?m.288 i × ?m.285
+but is expected to have type
+  ((s : Ib ⊕ Jt) × WholeHalfHandleDomain (handleRadius F s)) × ↑I ≃ₜ
+    (s : Ib ⊕ Jt) × ↑I × WholeHalfHandleDomain (handleRadius F s)
+in the application
+  (Homeomorph.prodComm (↑I) ((s : Ib ⊕ Jt) × WholeHalfHandleDomain (handleRadius F s))).trans
+    Homeomorph.sigmaProdDistrib
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:149:22: error: Application type mismatch: The argument
+  (u, Sum.inl a)
+has type
+  ↑I × (↑(Aold R m) ⊕ ?m.205)
+but is expected to have type
+  FiniteSmoothRetainedFamily ?m.186 ?m.189 ?m.193 ?m.194 ?m.195 ?m.199 ?m.200 ?m.201
+in the application
+  gluedDistribution (u, Sum.inl a)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:148:2: error: Cannot add `simp` attribute to `gluedDistribution_inl`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:149:57: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+m : ℕ
+u : ↑I
+a : ↑(Aold R m)
+⊢ sorry ()
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:150:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:150:8: warning: This simp argument is unused:
+  gluedDistribution
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Homeomorph.prodSumDistrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:150:27: warning: This simp argument is unused:
+  Homeomorph.prodSumDistrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gluedDistribution]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:154:22: error: Application type mismatch: The argument
+  (u, Sum.inr p)
+has type
+  ↑I × (?m.220 ⊕ (s : Ib ⊕ Jt) × WholeHalfHandleDomain (handleRadius F s))
+but is expected to have type
+  FiniteSmoothRetainedFamily ?m.202 ?m.205 ?m.209 ?m.210 ?m.211 ?m.215 ?m.216 ?m.217
+in the application
+  gluedDistribution (u, Sum.inr p)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:154:47: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:152:2: error: Cannot add `simp` attribute to `gluedDistribution_inr`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:154:66: error: unsolved goals
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝² : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+inst✝¹ : Fintype Ib
+inst✝ : Fintype Jt
+m : ℕ
+Db : Ib → Set P
+pb qb : Ib → P
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Cb : (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht
+u : ↑I
+s : Ib ⊕ Jt
+z : WholeHalfHandleDomain (handleRadius F s)
+⊢ sorry ()
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:156:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:156:8: warning: This simp argument is unused:
+  gluedDistribution
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Homeomorph.prodSumDistrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:156:27: warning: This simp argument is unused:
+  Homeomorph.prodSumDistrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gluedDistribution]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:161:50: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualHalfhandleAdjunction.gluedDistribution.continuous`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean:160:35: error: unsolved goals
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝² : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+inst✝¹ : Fintype Ib
+inst✝ : Fintype Jt
+m : ℕ
+Db : Ib → Set P
+pb qb : Ib → P
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Cb : (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht
+H : ActualBranchHomotopies F
+⊢ Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] (gluedOnSum F H)

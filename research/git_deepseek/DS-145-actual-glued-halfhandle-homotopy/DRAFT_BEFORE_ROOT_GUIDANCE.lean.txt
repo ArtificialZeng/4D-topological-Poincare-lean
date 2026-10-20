@@ -1,0 +1,169 @@
+import ActualTwoFootGluing
+import Mathlib.Topology.CompactOpen
+import Mathlib.Topology.Homeomorph.Lemmas
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4000000
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff unitInterval
+
+namespace Poincare4D.ActualHalfhandleAdjunction
+open ProperCobordism OriginalCountableMorseDecomposition ActualCompactEndCollar
+  ManifoldArcRealization RegularEmbeddedArcTube ActualOriginalNeatTube
+  CollaredNeatTubeProducer SourceSafeRetainedHalfspaceChart RetainedClosedComponents
+  ActualWholeCalibratedHalfhandle ActualSmoothRetainedHalfhandle
+  ActualClosedTailCompactRegion ActualWholeHalfhandleTailAdjunction
+  ActualWholeHalfhandleSeparation ActualWholeHalfhandleNativeExtension
+  ActualFiniteSmoothRetainedHalfhandles
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {R : OriginalRealization U}
+
+variable {Ib Jt : Type} [Fintype Ib] [Fintype Jt]
+variable {m : ℕ}
+variable {Db : Ib → Set P} {pb qb : Ib → P}
+variable {Tb : ∀ i, RegularArcTube (Db i) (pb i) (qb i)}
+variable {Cb : ∀ i, CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m)
+  {x | bottom (U:Set P) x ∈ retainedSet R m}}
+variable {Hb : ∀ i, RetainedHalfspaceChart (Cb i) R.function (bottom (U:Set P))}
+variable {Dt : Jt → Set U} {pt qt : Jt → U}
+variable {Tt : ∀ j, RegularArcTube (Dt j) (pt j) (qt j)}
+variable {Ct : ∀ j, CollaredNeatTube (Tt j) R.top_function (R.inputs.level m)
+  {x | top (U:Set P) x ∈ retainedSet R m}}
+variable {Ht : ∀ j, RetainedHalfspaceChart (Ct j) R.function (top (U:Set P))}
+
+variable (F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht)
+
+
+/-- The literal original enlarged subset, parameterized by the actual F. -/
+abbrev Enlarged : Type :=
+  ↑(Aplus R m (fun i => (F.Sb i).calibrated) (fun j => (F.St j).calibrated))
+
+
+/-! ## The actual glued relative homotopy
+
+The construction below is on the literal total space of the geometric gluing:
+the old tail is fixed pointwise and each whole branch is moved by its own
+arbitrary actual branch homotopy.  The sole hypothesis on a branch homotopy is
+that it fixes the two geometric feet at every time. -/
+
+/-- The exact input interface of the relative gluing: one arbitrary actual
+continuous homotopy of every whole half-handle domain, with the sole law that
+both geometric feet are fixed at every time.  No inverse, quotient
+factorization, kernel certificate or final continuous homotopy is supplied. -/
+structure ActualBranchHomotopies
+    (F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht) where
+  H : ∀ s : Sum Ib Jt,
+    C(I × WholeHalfHandleDomain (handleRadius F s),
+      WholeHalfHandleDomain (handleRadius F s))
+  foot_fixing : ∀ (s : Sum Ib Jt) (u : I)
+    (z : WholeHalfHandleDomain (handleRadius F s)),
+    ((z.1.1 : ℝ) = 0 ∨ (z.1.1 : ℝ) = 1) → H s (u, z) = z
+
+/-- The actual old-tail point, as the corresponding literal point of the
+enlarged tail. -/
+def gluedOldPoint (a : Aold R m) : Enlarged F :=
+  ⟨a.val, Aold_subset_Aplus R m (fun i => (F.Sb i).calibrated)
+    (fun j => (F.St j).calibrated) a.2⟩
+
+/-- Every actual whole branch value lies in the literal enlarged tail. -/
+theorem gluedBranchPoint_mem (s : Sum Ib Jt)
+    (z : WholeHalfHandleDomain (handleRadius F s)) :
+    totalHandleMap F ⟨s, z⟩ ∈ Aplus R m (fun i => (F.Sb i).calibrated)
+      (fun j => (F.St j).calibrated) := by
+  cases s with
+  | inl i =>
+      exact bottom_range_subset_Aplus R m (fun i => (F.Sb i).calibrated)
+        (fun j => (F.St j).calibrated) i ⟨z, rfl⟩
+  | inr j =>
+      exact top_range_subset_Aplus R m (fun i => (F.Sb i).calibrated)
+        (fun j => (F.St j).calibrated) j ⟨z, rfl⟩
+
+/-- The actual whole branch point in the literal enlarged tail. -/
+def gluedBranchPoint (s : Sum Ib Jt)
+    (z : WholeHalfHandleDomain (handleRadius F s)) : Enlarged F :=
+  ⟨totalHandleMap F ⟨s, z⟩, gluedBranchPoint_mem F s z⟩
+
+/-- The raw jointly defined map on the actual total space: the old tail is
+fixed and every whole branch is moved by the actual branch homotopy. -/
+def gluedOnSum (H : ActualBranchHomotopies F) :
+    I × TotalSpace F → Enlarged F
+  | (_, Sum.inl a) => gluedOldPoint F a
+  | (u, Sum.inr ⟨s, z⟩) => gluedBranchPoint F s ((H.H s) (u, z))
+
+/-! ### Joint continuity of the raw map
+
+This is proved on the whole product, not merely at each fixed time.  The
+product of the actual sum decomposition is distributed into the corresponding
+sum of products, and both summands are proved continuous jointly. -/
+
+/-- The old-tail summand is jointly continuous. -/
+theorem continuous_gluedOld :
+    Continuous (fun p : I × Aold R m => gluedOldPoint F p.2) := by
+  apply Continuous.subtype_mk
+  · exact continuous_subtype_val.comp continuous_snd
+  · intro p
+    exact Aold_subset_Aplus R m (fun i => (F.Sb i).calibrated)
+      (fun j => (F.St j).calibrated) p.2.2
+
+/-- One actual whole branch is jointly continuous in time and its whole
+half-handle parameter. -/
+theorem continuous_gluedBranch (H : ActualBranchHomotopies F) (s : Sum Ib Jt) :
+    Continuous (fun p : I × WholeHalfHandleDomain (handleRadius F s) =>
+      gluedBranchPoint F s ((H.H s) p)) := by
+  apply Continuous.subtype_mk
+  · exact (handleClosedEmbedding F s).continuous.comp (H.H s).continuous
+  · intro p
+    exact gluedBranchPoint_mem F s ((H.H s) p)
+
+/-- The sum of the two continuous summands on the distributed domain. -/
+theorem continuous_gluedOnSum_elim (H : ActualBranchHomotopies F) :
+    Continuous (Sum.elim
+      (fun p : I × Aold R m => gluedOldPoint F p.2)
+      (fun p : Σ s : Sum Ib Jt,
+          I × WholeHalfHandleDomain (handleRadius F s) =>
+        gluedBranchPoint F p.1 ((H.H p.1) p.2))) := by
+  apply Continuous.sumElim
+  · exact continuous_gluedOld F
+  · apply continuous_sigma
+    intro s
+    exact continuous_gluedBranch F H s
+
+/-- The actual product-to-sum distribution used to prove joint continuity. -/
+def gluedDistribution :
+    I × (Aold R m ⊕ (Σ s : Sum Ib Jt, WholeHalfHandleDomain (handleRadius F s))) ≃ₜ
+      (I × Aold R m) ⊕ (Σ s : Sum Ib Jt,
+        I × WholeHalfHandleDomain (handleRadius F s)) :=
+  (Homeomorph.prodSumDistrib).trans
+    (Homeomorph.sumCongr (Homeomorph.refl _)
+      ((Homeomorph.prodComm I (Σ s : Sum Ib Jt,
+          WholeHalfHandleDomain (handleRadius F s))).trans
+        Homeomorph.sigmaProdDistrib))
+
+@[simp] theorem gluedDistribution_inl (u : I) (a : Aold R m) :
+    gluedDistribution (u, Sum.inl a) = Sum.inl (u, a) := by
+  simp [gluedDistribution, Homeomorph.prodSumDistrib]
+
+@[simp] theorem gluedDistribution_inr (u : I)
+    (p : Σ s : Sum Ib Jt, WholeHalfHandleDomain (handleRadius F s)) :
+    gluedDistribution (u, Sum.inr p) = Sum.inr ⟨p.1, (u, p.2)⟩ := by
+  rcases p with ⟨s, z⟩
+  simp [gluedDistribution, Homeomorph.prodSumDistrib]
+
+/-- The raw map on the actual total space is continuous JOINTLY. -/
+theorem continuous_gluedOnSum (H : ActualBranchHomotopies F) :
+    Continuous (gluedOnSum F H) := by
+  have h := (continuous_gluedOnSum_elim F H).comp gluedDistribution.continuous
+  refine h.congr ?_
+  rintro ⟨u, x⟩
+  cases x with
+  | inl a => rfl
+  | inr p =>
+      rcases p with ⟨s, z⟩
+      rfl
+end Poincare4D.ActualHalfhandleAdjunction
