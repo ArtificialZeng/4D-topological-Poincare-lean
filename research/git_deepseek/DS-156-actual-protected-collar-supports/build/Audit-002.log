@@ -1,0 +1,98 @@
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand_compact_closure	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.distant_actualBands_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.even_actualBands_pairwise_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand_subset_outer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand_isOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.physicalFrontier_next_subset_actualBand	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.locallyFinite_actualBand_closures	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.odd_actualBands_pairwise_disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.actualBand_avoids_deep	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.exists_original_protected_collar_supports	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualProtectedCollarSupports.locallyFinite_actualBands	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualProtectedCollarSupports	13
+COUNT	13
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand_subset_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand_avoids_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.physicalFrontier_next_subset_actualBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.actualBand_compact_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.distant_actualBands_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.even_actualBands_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.odd_actualBands_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.locallyFinite_actualBand_closures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.locallyFinite_actualBands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedCollarSupports.exists_original_protected_collar_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualProtectedCollarSupports.exists_original_protected_collar_supports : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ F E,
+    (∀ (n : ℕ), E n = closure (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F n)ᶜ) ∧
+      (∀ (n : ℕ),
+          Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1) ⊆
+            interior (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F n)) ∧
+        (∀ (n : ℕ),
+            IsCompact (frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) ∧
+              IsOpen (Poincare4D.ActualProtectedCollarSupports.actualBand F n) ∧
+                frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) ⊆
+                    Poincare4D.ActualProtectedCollarSupports.actualBand F n ∧
+                  IsCompact (closure (Poincare4D.ActualProtectedCollarSupports.actualBand F n)) ∧
+                    Poincare4D.ActualProtectedCollarSupports.actualBand F n ⊆
+                        Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F n ∧
+                      Disjoint (Poincare4D.ActualProtectedCollarSupports.actualBand F n)
+                        (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 2))) ∧
+          (LocallyFinite fun n => closure (Poincare4D.ActualProtectedCollarSupports.actualBand F n)) ∧
+            (∀ (m n : ℕ),
+                m + 2 ≤ n →
+                  Disjoint (Poincare4D.ActualProtectedCollarSupports.actualBand F m)
+                    (Poincare4D.ActualProtectedCollarSupports.actualBand F n)) ∧
+              ∀ (n : ℕ),
+                Poincare4D.ActualCofinalPhysicalHalfhandles.OneStepKernelControl F
+                    (Poincare4D.ProperCobordism.bottom ↑U) n ∧
+                  Poincare4D.ActualCofinalPhysicalHalfhandles.OneStepKernelControl F (Poincare4D.ProperCobordism.top ↑U)
+                      n ∧
+                    Poincare4D.ActualCofinalPhysicalHalfhandles.CompactProperCollapseControl F n :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U} R =>
+  Nonempty.casesOn (Poincare4D.ActualCofinalFiniteAugmentation.exists_cofinal_family R) fun F =>
+    Exists.intro F
+      (Exists.intro (Poincare4D.ActualStrictPhysicalTails.exactCompactExhaustion F)
+        ⟨Poincare4D.ActualStrictPhysicalTails.exactCompactExhaustion_apply F,
+          ⟨Poincare4D.ActualStrictPhysicalTails.physicalTail_next_subset_interior F,
+            ⟨fun n =>
+              ⟨Poincare4D.ActualStrictPhysicalTails.physicalFrontier_isCompact F (n + 1),
+                ⟨Poincare4D.ActualProtectedCollarSupports.actualBand_isOpen F n,
+                  ⟨Poincare4D.ActualProtectedCollarSupports.physicalFrontier_next_subset_actualBand F n,
+                    ⟨Poincare4D.ActualProtectedCollarSupports.actualBand_compact_closure F n,
+                      ⟨Poincare4D.ActualProtectedCollarSupports.actualBand_subset_outer F n,
+                        Poincare4D.ActualProtectedCollarSupports.actualBand_avoids_deep F n⟩⟩⟩⟩⟩,
+              ⟨Poincare4D.ActualProtectedCollarSupports.locallyFinite_actualBand_closures F,
+                ⟨fun m n hmn => Poincare4D.ActualProtectedCollarSupports.distant_actualBands_disjoint F hmn, fun n =>
+                  ⟨Poincare4D.ActualCofinalPhysicalHalfhandles.bottom_one_step_kernel F n,
+                    ⟨Poincare4D.ActualCofinalPhysicalHalfhandles.top_one_step_kernel F n,
+                      Poincare4D.ActualCofinalPhysicalHalfhandles.physical_compact_proper_collapse F n⟩⟩⟩⟩⟩⟩⟩)
