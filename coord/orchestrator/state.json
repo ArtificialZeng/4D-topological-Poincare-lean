@@ -1586212,6 +1586212,13 @@
         "DS-131-EXCURSION-FEET-INJECTIVE"
       ],
       "generic_mask_duplicate_not_launched": true
+    },
+    {
+      "at": "2026-10-20T15:49:03.143856+00:00",
+      "kind": "development_claimed",
+      "task": "DS-131-EXCURSION-FEET-INJECTIVE",
+      "claim_id": "development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1587136,7 +1587143,7 @@
       "deepseek": 53
     }
   },
-  "updated_at": "2026-10-20T15:49:00.286530+00:00",
+  "updated_at": "2026-10-20T15:49:03.143904+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1612597,15 +1612604,54 @@
         "DS-130-AFFINE-EXCURSION-CLOCK"
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_NEW_FEET_INJECTIVITY",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "ds-131-excursion-feet-injective",
       "theorem_statement": "# DS-131-EXCURSION-FEET-INJECTIVE\n\nOwner DeepSeek; only deepseek-4/research/git_deepseek/DS-131-excursion-feet-injective/. DS130 a8893bcb7222f607748adf2374595e4eda0d4582 author003/Audit001 ALL22 completed; root only removed forbidden.gitignore from host manifest. No reprove affine calculus or DS129 decomposition.\n\nNew real consumer: finitely many negative excursion intervals cut from SAME original disjoint core arcs have NEW endpoint feet. Unlike the original p/q feet, their total injectivity is not an input; prove it from intervals and original arcs. Needed to choose pairwise disjoint actual retained normal3disks using existing finite compact-neighborhood theorem.\n\nGeneric exact data: arbitrary type M; N:Nat; gamma:Fin N->R->M; each gamma_i InjOn Icc01; distinct parents have Disjoint (gamma_i image Icc01)(gamma_j image Icc01). For each parent i, n_i:Nat and l_i,r_i:Fin(n_i)->R with0<=l_i(u)<r_i(u)<=1 and forall u<v, r_i(u)<l_i(v). Define FootIndex=(Sigma i:Fin N,Fin(n_i)) x Bool. Define foot(i,u,b):=gamma_i(if b then r_i(u) else l_i(u)). PROVE Injective foot. No desired global foot injectivity/disjoint-neighborhood assumption, topology or gamma global injectivity. Empty parents/counts valid.\n\nRecommended proof checkpoint1 scalar endpointTime:(Fin n x Bool)->R injective from strict interval separation and within-interval l<r (cases index equal and Bool; otherwise order implies all endpoints strictly ordered). checkpoint2 full dependent-Sigma global foot injectivity: if parent unequal, actual range disjoint contradiction with real Icc bounds; if parent equal, use original gamma InjOn then checkpoint1 and dependent index ext. Avoid proving again original finite disjoint arc producer.\n\nUse direct Mathlib basics/Fin/Sigma; source plus official435 compile and ALL-owned std3/safety. IMMEDIATELY complete READY_FOR_COMMIT.json exactrepo paths/source_files/full primary successful build/next_step, without optional extra probes. IMPORTANT HOST MANIFEST: EXCLUDE .gitignore, objects/, caches and directories; allowed small .lean/.md/.json/.log/.py/.txt files ONLY, and INCLUDE READY itself. Never ask for broader permissions to make a manifest filename pass. No other source edits, no whole-project grep/rebuild, no false final theorem claim.\n",
       "consumer": "Genuine disjoint normal3D attaching feet for original retained-tail subarcs",
-      "updated_at": "2026-10-20T15:49:00.286515+00:00",
-      "prompt_path": "coord/dispatch/deepseek-excursion-feet-injective/PROMPT.txt"
+      "updated_at": "2026-10-20T15:49:03.143850+00:00",
+      "prompt_path": "coord/dispatch/deepseek-excursion-feet-injective/PROMPT.txt",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-130-AFFINE-EXCURSION-CLOCK",
+          "candidate_sha": "a8893bcb7222f607748adf2374595e4eda0d4582"
+        }
+      ],
+      "next_step": "Development pull claim development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-a50ebd386dfc45a6bffaba463fae8f1f",
+          "at": "2026-10-20T15:49:03.143853+00:00"
+        }
+      ]
+    },
+    "development-pull-a50ebd386dfc45a6bffaba463fae8f1f": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-131-EXCURSION-FEET-INJECTIVE"
+      ],
+      "obligation_key": "ds-131-excursion-feet-injective",
+      "allowed_paths": [
+        "research/git_deepseek/DS-131-excursion-feet-injective/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "95531aee43544735be6214a24d030790",
+      "dependency_pins": [
+        {
+          "task_id": "DS-130-AFFINE-EXCURSION-CLOCK",
+          "candidate_sha": "a8893bcb7222f607748adf2374595e4eda0d4582"
+        }
+      ],
+      "claimed_at": "2026-10-20T15:49:03.143832+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
