@@ -1,0 +1,27 @@
+import ActualBoundaryPsiMonoIso
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): the monodromy claimed to BE the identity, not just isotopic to it. -/
+theorem control_mono_id :
+    extS (mono false (kW0 false) (hRegion false)) (mono_fix false (kW0 false) (hRegion false)) = Homeomorph.refl Tor := by
+  apply extS_refl_of
+  intro x
+  rw [mono_eq]
+
+/-- CONTROL 2 (must fail): the isotopy claimed for the wrong shear turns `kW = 0`. -/
+theorem control_wrong_kW :
+    IsoRel (Homeomorph.refl Tor) (extS (mono false 0 (hRegion false)) (mono_fix false 0 (hRegion false))) :=
+  isoRel_mono false
+
+/-- CONTROL 3 (must fail): the monodromy claimed to decompose without the stretch factor. -/
+theorem control_no_stretch :
+    mono false 1 (hRegion false) = (sigRho false).trans ((twSurf false 1 (hRegion false)).H 0).symm := by
+  rw [mono_eq]
+
+end Poincare4D.ActualBoundaryPsi
