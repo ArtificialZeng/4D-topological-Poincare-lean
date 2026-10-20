@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:02:13.063107+00:00
+Updated: 2026-10-20T14:03:41.037581+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T12:43:21.308012+00:00 | Exact compact piece/retained collar L2 source-integrated and fresh13 Kernel/axiom pass; next author actually implementing even-stage ALL FIVE controls for original CLOSED tails. |
+| codex | BUSY | 2026-10-20T14:03:40.146963+00:00 | Scoped L2 finite controlled tails integrated; actual open-foot charts, original open-end paths and relative embedded4D loop candidates compiled. Actual precise embedded arc author running. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
 | deepseek | AVAILABLE | 2026-10-20T14:02:09.390433+00:00 | DS125 actual same-R retained foot preimages author compiled ALL16 and host committed; exact opposite-end foot contract being prepared. |
 
@@ -38,7 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER | codex | IN_PROGRESS | Produce actualsource/compile; missing uncompiledreference dependency may be built once inownscope, no full library rebuild. |
+| CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -631,10 +631,12 @@ External reservation CX-ACTUAL-RETAINED-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGR
 External reservation CX-ACTUAL-RETAINED-TAIL-FINITE-COMPONENTS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation CX-ACTUAL-CONTROLLED-END-COMPONENT-PATHS: SCOPED_L2_SOURCE_INTEGRATED_FRESH43_KERNEL_AND_INDEPENDENT_PEER_PASS — 
 External reservation CX-ACTUAL-REGULAR-FOOT-HALFCORNER: AUTHOR_COMPILED_ALL61_STD3_PENDING_GEOMETRIC_ASSEMBLY_MILESTONE — 
-External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: INTERNAL_AGENT_ACTUAL_SOURCE_OR_PREPARATION_ACTIVE — 
+External reservation CX-FOUR-DIMENSIONAL-EMBEDDED-LOOP-SUPPLIER: AUTHOR_COMPILED_ALL64_STD3_REFERENCE_PROVENANCE_EXPLICIT — 
 External reservation DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE: AUTHOR_COMPILED_ALL16_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-b559e3f8dcd24163932c7fa034679ee9: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-125-actual-retained-foot-preimage/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-REGULAR-FOOT-OPEN-CORNER-CHART: AUTHOR_COMPILED_ALL67_STD3 — 
+External reservation CX-ACTUAL-CONTROLLED-OPEN-END-PATHS: AUTHOR_COMPILED_ALL4_STD3 — 
+External reservation CX-ACTUAL-FOUR-DIMENSIONAL-EMBEDDED-ARC: INTERNAL_AUTHOR_ACTUAL_REFERENCE_SMOOTHING_COMPILED_ENDPOINT_ARC_IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
