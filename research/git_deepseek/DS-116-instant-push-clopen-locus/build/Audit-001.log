@@ -1,0 +1,42 @@
+AUDIT	Poincare4D.InstantPushClopenLocus.component_eq_preimage_endpoint_component	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushClopenLocus.isClopen_component_of_instant_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.InstantPushClopenLocus.0.Poincare4D.InstantPushClopenLocus.ambient_component_eq_of_mem_B_component	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.InstantPushClopenLocus.isClopen_compact_component_locus_of_instant_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.InstantPushClopenLocus.0.Poincare4D.InstantPushClopenLocus.ambient_component_eq_of_mem_connectedComponent	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	InstantPushClopenLocus	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.InstantPushClopenLocus.component_eq_preimage_endpoint_component : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] {A B : Set X},
+  IsClosed A →
+    B ⊆ A →
+      ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+        (∀ (z : ↑A), H (0, z) = z) →
+          (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+            ∀ (x : ↑A), connectedComponent x = (fun z => ↑(H (1, z))) ⁻¹' connectedComponentIn B ↑(H (1, x))
+@Poincare4D.InstantPushClopenLocus.isClopen_component_of_instant_push : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) → ∀ (x : ↑A), IsClopen (connectedComponent x)
+@Poincare4D.InstantPushClopenLocus.isClopen_compact_component_locus_of_instant_push : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [LocallyConnectedSpace X] {A B : Set X},
+  IsClosed A →
+    IsOpen B →
+      B ⊆ A →
+        ∀ (H : C(↑unitInterval × ↑A, ↑A)),
+          (∀ (z : ↑A), H (0, z) = z) →
+            (∀ (s : ↑unitInterval), 0 < ↑s → ∀ (z : ↑A), ↑(H (s, z)) ∈ B) →
+              IsClopen {z | IsCompact (connectedComponentIn A ↑z)}
+'Poincare4D.InstantPushClopenLocus.component_eq_preimage_endpoint_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.InstantPushClopenLocus.isClopen_component_of_instant_push' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.InstantPushClopenLocus.isClopen_compact_component_locus_of_instant_push' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
