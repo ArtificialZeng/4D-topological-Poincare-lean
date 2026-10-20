@@ -1,0 +1,78 @@
+AUDIT	Poincare4D.ActualOriginalDisjointEndTubes.tubeRange	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndTubes.exists_original_controlled_disjoint_end_tubes	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndTubes.exists_disjoint_tubes_for_same_arc_family	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SameArcDisjointTubes	2
+MODULE	ActualOriginalDisjointEndTubes	1
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualOriginalDisjointEndTubes.exists_disjoint_tubes_for_same_arc_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalDisjointEndTubes.exists_original_controlled_disjoint_end_tubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalDisjointEndTubes.exists_original_controlled_disjoint_end_tubes : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            (∀ {N : ℕ} (p q : Fin N → P),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                      ∃ γ V T,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                            {z |
+                              (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                            p q γ ∧
+                          (∀ (i : Fin N),
+                              IsOpen (V i) ∧
+                                γ i '' Set.Icc 0 1 ⊆ V i ∧
+                                  V i ⊆
+                                    {z |
+                                      (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                        interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}) ∧
+                            (Pairwise fun i j => Disjoint (V i) (V j)) ∧
+                              (∀ (i : Fin N), (T i).center = γ i) ∧
+                                (∀ (i : Fin N), Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T i) ⊆ V i) ∧
+                                  Pairwise fun i j_1 =>
+                                    Disjoint (Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T i))
+                                      (Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T j_1))) ∧
+              ∀ {N : ℕ} (p q : Fin N → ↥U),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                      ∃ γ V T,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                            {z |
+                              (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                            p q γ ∧
+                          (∀ (i : Fin N),
+                              IsOpen (V i) ∧
+                                γ i '' Set.Icc 0 1 ⊆ V i ∧
+                                  V i ⊆
+                                    {z |
+                                      (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                        interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}) ∧
+                            (Pairwise fun i j => Disjoint (V i) (V j)) ∧
+                              (∀ (i : Fin N), (T i).center = γ i) ∧
+                                (∀ (i : Fin N), Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T i) ⊆ V i) ∧
+                                  Pairwise fun i j_1 =>
+                                    Disjoint (Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T i))
+                                      (Poincare4D.ActualOriginalDisjointEndTubes.tubeRange (T j_1))
