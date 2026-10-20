@@ -1584060,6 +1584060,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 22
+    },
+    {
+      "at": "2026-10-20T08:18:03.684423+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-c5b59e40c66a457d9b8989bbb96708a7",
+      "reason": "Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c"
+    },
+    {
+      "at": "2026-10-20T08:18:03.684430+00:00",
+      "kind": "author_compiled",
+      "task": "DS-105-MIXED-CORNER-FRAME",
+      "candidate_sha": "3e28724d4e345a25b35dae98701c265aeb51ce3c",
+      "record_sha256": "3168109ab8ab7dcaf608b134db05e21da5fc73656c8b39759a3a1158ed4ecc6a"
     }
   ],
   "milestones": [
@@ -1584984,7 +1584997,7 @@
       "deepseek": 22
     }
   },
-  "updated_at": "2026-10-20T08:12:08.766823+00:00",
+  "updated_at": "2026-10-20T08:18:03.684463+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1601794,7 +1601807,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_CONSUMER_ACKED_LINEAR_FRAME",
       "allowed_paths": [
         "research/git_deepseek/DS-105-mixed-corner-frame/"
@@ -1601810,8 +1601823,8 @@
       "obligation_key": "ds105-actual-mixed-tangent-normal-full-linear-frame",
       "theorem_statement": "Exact packet quarterTurn:E2→L E2 with both coordinate formulas, nonzeroa,b produce actual CL equivalence L:((R×R)×(R×R))≃L(E2×E2) evaluating L((s,t),(u,v))=(t•b+u•Jb,s•a+v•Ja). No desired equivalence/basis asinput.",
       "consumer": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME actual normalquotient basis of SAME H patch, author has ACKed exact helper formula. Not global Whitney framing.",
-      "next_step": "Development pull claim development-pull-c5b59e40c66a457d9b8989bbb96708a7",
-      "updated_at": "2026-10-20T08:12:07.110432+00:00",
+      "next_step": "Root guarded host commit of exactly the listed files.",
+      "updated_at": "2026-10-20T08:18:03.684427+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
@@ -1601824,8 +1601837,140 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-c5b59e40c66a457d9b8989bbb96708a7",
           "at": "2026-10-20T08:12:07.110434+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c",
+          "at": "2026-10-20T08:18:03.684420+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T08:18:03.684428+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-105-MIXED-CORNER-FRAME": {
+          "3e28724d4e345a25b35dae98701c265aeb51ce3c": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-105-MIXED-CORNER-FRAME",
+            "candidate_sha": "3e28724d4e345a25b35dae98701c265aeb51ce3c",
+            "base_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+            "sources": {
+              "research/git_deepseek/DS-105-mixed-corner-frame/MixedCornerFrame.lean": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+              "research/git_deepseek/DS-105-mixed-corner-frame/Audit.lean": "9b33b69e09b9cc4e0577a501d6e191e198e08bdbf3494a2a843fa044147cae11"
+            },
+            "build": {
+              "module": "MixedCornerFrame",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/MixedCornerFrame.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/objects/MixedCornerFrame.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T08:16:04.315481+00:00",
+              "source_sha256": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+              "source_sha256_after": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+              "source_stable": true,
+              "seconds": 3.241867333,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "0771a3da4bf0ea6cef8bb440e5201c4d67ca25c23a363d8f88559d5e8111af88",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/objects/MixedCornerFrame.olean",
+              "olean_sha256": "c133098f0c2ec7297c17bdc40032090a33b765caee993db54b32ca69f840276a",
+              "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.json",
+              "receipt_sha256": "a87d180d03b1d76f187cdd5469e90f8b9f46da193ea13347285f5aec66cd69e2",
+              "verified": {
+                "exit_zero": true,
+                "source_stable": true,
+                "current_source_matches_receipt": true,
+                "log_hash_matches_file": true,
+                "environment_hash_matches_file": true,
+                "cwd_matches_scope": true,
+                "compiler_matches_environment": true,
+                "olean_hash_matches_file": true
+              }
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-104-MIXED-COORDINATE-DERIVATIVE",
+                "candidate_sha": "d4420df43580279a2a9910f42484578c8958cb29"
+              }
+            ],
+            "record_sha256": "3168109ab8ab7dcaf608b134db05e21da5fc73656c8b39759a3a1158ed4ecc6a",
+            "recorded_at": "2026-10-20T08:18:03.684395+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-105-MIXED-CORNER-FRAME": "3e28724d4e345a25b35dae98701c265aeb51ce3c"
+      },
+      "candidate_sha": "3e28724d4e345a25b35dae98701c265aeb51ce3c",
+      "base_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+      "host_commit": {
+        "candidate_sha": "3e28724d4e345a25b35dae98701c265aeb51ce3c",
+        "base_sha": "d4420df43580279a2a9910f42484578c8958cb29",
+        "sources": {
+          "research/git_deepseek/DS-105-mixed-corner-frame/MixedCornerFrame.lean": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+          "research/git_deepseek/DS-105-mixed-corner-frame/Audit.lean": "9b33b69e09b9cc4e0577a501d6e191e198e08bdbf3494a2a843fa044147cae11"
+        },
+        "build": {
+          "module": "MixedCornerFrame",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/MixedCornerFrame.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/objects/MixedCornerFrame.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T08:16:04.315481+00:00",
+          "source_sha256": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+          "source_sha256_after": "047395e0348ffb00e30ee12af2dcec444812096452eb53608184703117cd1885",
+          "source_stable": true,
+          "seconds": 3.241867333,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "environment.json",
+          "environment_sha256": "0771a3da4bf0ea6cef8bb440e5201c4d67ca25c23a363d8f88559d5e8111af88",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/objects/MixedCornerFrame.olean",
+          "olean_sha256": "c133098f0c2ec7297c17bdc40032090a33b765caee993db54b32ca69f840276a",
+          "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.json",
+          "receipt_sha256": "a87d180d03b1d76f187cdd5469e90f8b9f46da193ea13347285f5aec66cd69e2",
+          "verified": {
+            "exit_zero": true,
+            "source_stable": true,
+            "current_source_matches_receipt": true,
+            "log_hash_matches_file": true,
+            "environment_hash_matches_file": true,
+            "cwd_matches_scope": true,
+            "compiler_matches_environment": true,
+            "olean_hash_matches_file": true
+          }
+        },
+        "next_step": "Root guarded host commit of exactly the listed files.",
+        "manifest_sha256": "3d98ccc7e76e275f1eecbe3b29b59f641838bf3e123f1043d39f6f83becec563",
+        "committed_files": [
+          "research/git_deepseek/DS-105-mixed-corner-frame/Audit.lean",
+          "research/git_deepseek/DS-105-mixed-corner-frame/MixedCornerFrame.lean",
+          "research/git_deepseek/DS-105-mixed-corner-frame/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-105-mixed-corner-frame/REPORT.md",
+          "research/git_deepseek/DS-105-mixed-corner-frame/build.py",
+          "research/git_deepseek/DS-105-mixed-corner-frame/build/Audit-001.json",
+          "research/git_deepseek/DS-105-mixed-corner-frame/build/Audit-001.log",
+          "research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.json",
+          "research/git_deepseek/DS-105-mixed-corner-frame/build/MixedCornerFrame-007.log",
+          "research/git_deepseek/DS-105-mixed-corner-frame/environment.json",
+          "research/git_deepseek/DS-105-mixed-corner-frame/verification.json"
+        ]
+      }
     },
     "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME": {
       "id": "CX-ACTUAL-PRESCRIBED-CORNER-NORMAL-FRAME",
@@ -1601846,7 +1601991,7 @@
       "next_step": "Actual coordinateC∞ and explicit tangentbundle continuity first; consume DS105 actual mixedframe oncecompiled. Not global Whitneyboundaryframing extension."
     },
     "development-pull-c5b59e40c66a457d9b8989bbb96708a7": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-105-MIXED-CORNER-FRAME"
@@ -1601867,7 +1602012,8 @@
         }
       ],
       "claimed_at": "2026-10-20T08:12:07.110417+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 3e28724d4e345a25b35dae98701c265aeb51ce3c",
+      "released_at": "2026-10-20T08:18:03.684413+00:00"
     }
   },
   "recovery": {
@@ -1602241,6 +1602387,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "d781c80997a8e5658cd39b7fea79e6b61127a0b740657a2ffe4ce8653e047018",
       "updated_at": "2026-10-20T08:07:48.105880+00:00"
+    },
+    "ds105-actual-mixed-tangent-normal-full-linear-frame": {
+      "task_id": "DS-105-MIXED-CORNER-FRAME",
+      "candidate_sha": "3e28724d4e345a25b35dae98701c265aeb51ce3c",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "3168109ab8ab7dcaf608b134db05e21da5fc73656c8b39759a3a1158ed4ecc6a",
+      "updated_at": "2026-10-20T08:18:03.684409+00:00"
     }
   },
   "dispatch_context_policy": {
