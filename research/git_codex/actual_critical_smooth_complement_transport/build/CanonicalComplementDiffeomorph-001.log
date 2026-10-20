@@ -1,0 +1,322 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:75:13: error: don't know how to synthesize implicit argument `f`
+  @ContMDiff.comp ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+    (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4) (↥(levelComplementOpen Dq hρ hρr (c - handleHeight Dq)))
+    instTopologicalSpaceSubtype (ℝ × Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1)))
+    (instTopologicalSpaceModelProd ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1))) (𝓘(ℝ, ℝ).prod nativeModel)
+    (ℝ × ↑(CappedCylinder ↑U)) instTopologicalSpaceProd (Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1)) nativeModel (↑(CappedCylinder ↑U))
+    instTopologicalSpaceSubtype (levelComplementOpen Dq hρ hρr (c - handleHeight Dq)).instChartedSpace
+    (prodChartedSpace ℝ ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(CappedCylinder ↑U))
+    (CappedBoundary.cappedChartedSpace U) (fun x => (?m.817, ↑↑x)) ∞ (fun z => Φ.flow z.2 z.1) Φ.smooth
+    (ContMDiff.prodMk contMDiff_const hincl)
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ↥(levelComplementOpen Dq hρ hρr (c - handleHeight Dq)) → ℝ × ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:75:28: error: don't know how to synthesize implicit argument `f`
+  @ContMDiff.prodMk ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+    (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4) (↥(levelComplementOpen Dq hρ hρr (c - handleHeight Dq)))
+    instTopologicalSpaceSubtype (levelComplementOpen Dq hρ hρr (c - handleHeight Dq)).instChartedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd Euclidean4 (EuclideanHalfSpace 1)) (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1))
+    nativeModel (↑(CappedCylinder ↑U)) instTopologicalSpaceSubtype (CappedBoundary.cappedChartedSpace U) ∞
+    (fun x => ?m.817) (fun x => ↑↑x) contMDiff_const hincl
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ↥(levelComplementOpen Dq hρ hρr (c - handleHeight Dq)) → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:75:44: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:75:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:65:77: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) :=
+  actualFullLevelSmoothChartedSpace U g ⋯ (c - handleHeight Dq) loI loB loT
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) :=
+  actualFullLevelSmoothChartedSpace U g ⋯ (c + handleHeight Dq / 2) upI upB upT
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ContMDiff (𝓡∂ 4) nativeModel ∞ (Subtype.val ∘ Subtype.val ∘ ⇑(canonicalComplementHomeomorph hρ hρr Φ D₀))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:95:13: error: don't know how to synthesize implicit argument `f`
+  @ContMDiff.comp ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+    (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4) (↥(levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)))
+    instTopologicalSpaceSubtype (ℝ × Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1)))
+    (instTopologicalSpaceModelProd ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1))) (𝓘(ℝ, ℝ).prod nativeModel)
+    (ℝ × ↑(CappedCylinder ↑U)) instTopologicalSpaceProd (Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1))
+    (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1)) nativeModel (↑(CappedCylinder ↑U))
+    instTopologicalSpaceSubtype (levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)).instChartedSpace
+    (prodChartedSpace ℝ ℝ (ModelProd Euclidean4 (EuclideanHalfSpace 1)) ↑(CappedCylinder ↑U))
+    (CappedBoundary.cappedChartedSpace U) (fun x => (?m.827, ↑↑x)) ∞ (fun z => Φ.flow z.2 z.1) Φ.smooth
+    (ContMDiff.prodMk contMDiff_const hincl)
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ↥(levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)) → ℝ × ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:95:28: error: don't know how to synthesize implicit argument `f`
+  @ContMDiff.prodMk ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+    (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4) (↥(levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)))
+    instTopologicalSpaceSubtype (levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)).instChartedSpace ℝ
+    Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) (Euclidean4 × EuclideanSpace ℝ (Fin 1)) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd Euclidean4 (EuclideanHalfSpace 1)) (instTopologicalSpaceModelProd Euclidean4 (EuclideanHalfSpace 1))
+    nativeModel (↑(CappedCylinder ↑U)) instTopologicalSpaceSubtype (CappedBoundary.cappedChartedSpace U) ∞
+    (fun x => ?m.827) (fun x => ↑↑x) contMDiff_const hincl
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ↥(levelComplementOpen Dq hρ hρr (c + handleHeight Dq / 2)) → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:95:44: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) := ⋯
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:95:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_critical_smooth_complement_transport/CanonicalComplementDiffeomorph.lean:85:82: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c ρ : ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+hρ : 0 < ρ
+hρr : ρ < handleRadius Dq
+F : ActualRadialExteriorField Dq (safeSlab Dq ρ) (matchingAnnulus Dq ρ)
+Φ : ActualRadialExteriorFlow F
+D₀ : OriginalMorseData U g f₀ f₁
+loI : ∀ (w : FullLevel U g (c - handleHeight Dq)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+loB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+loT : ∀ (p : ↥U), g ((top ↑U) p) = c - handleHeight Dq → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+upI :
+  ∀ (w : FullLevel U g (c + handleHeight Dq / 2)), nativeModel.IsInteriorPoint ↑w → ¬IsCriticalPointAt nativeModel g ↑w
+upB :
+  ∀ (p : P),
+    g ((bottom ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((bottom ↑U) z)) p
+upT :
+  ∀ (p : ↥U), g ((top ↑U) p) = c + handleHeight Dq / 2 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun z => g ((top ↑U) z)) p
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c - handleHeight Dq)) :=
+  actualFullLevelSmoothChartedSpace U g ⋯ (c - handleHeight Dq) loI loB loT
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + handleHeight Dq / 2)) :=
+  actualFullLevelSmoothChartedSpace U g ⋯ (c + handleHeight Dq / 2) upI upB upT
+hincl : ContMDiff (𝓡∂ 4) nativeModel ∞ fun x => ↑↑x
+⊢ ContMDiff (𝓡∂ 4) nativeModel ∞ (Subtype.val ∘ Subtype.val ∘ ⇑(canonicalComplementHomeomorph hρ hρr Φ D₀).symm)
