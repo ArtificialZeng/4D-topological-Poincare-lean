@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:59:53.665445+00:00
+Updated: 2026-10-20T09:00:01.715477+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -16,7 +16,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Claude receipt59 real original pants homeomorphism, author compiled18 std3; no routine repeated build. |
+| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Current native author E2 explicit D-face isotopy; preserve same normalized pants map for slab/window; no permission wait or duplicate writer. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS101 source/audit actually compiled26f1cd37. DS102 exact prescribed corner patch registered, immediate exclusive shared queue execution. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
@@ -27,6 +27,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 | CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
 | CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
+| CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING | codex | IN_PROGRESS | Same-object local corner pair milestone semantic check in disjoint scope; global Whitney disk and canonical boundary framing remain open. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -529,6 +530,7 @@ External reservation DS-107-CORNER-SPHERE-TANGENCY: READY_EXACT_TANGENT_KERNEL_P
 External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-107-corner-sphere-tangency/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
+External reservation CX-ACTUAL-WHOLE-OPEN-CORNER-EMBEDDING: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
