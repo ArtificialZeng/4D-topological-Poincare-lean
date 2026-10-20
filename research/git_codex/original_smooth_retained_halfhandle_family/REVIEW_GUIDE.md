@@ -1,0 +1,8 @@
+# Bounded review
+
+1. Compare the FULL statement of source/OriginalSmoothRetainedHalfhandleFamily.lean with frozen OriginalBoundaryCompatibleNeatFamily.lean. Every original j/k condition, both endpoint-hypothesis blocks, witnesses and old refinement/frontier conclusions must remain. Only actual G, whole-image Pairwise and native base-region conclusions are appended.
+2. Inspect source/OriginalPieceSmoothRetainedHalfhandle.lean: signs must come from actual C.pieces.piece_derivative_signs and original R.data.end_smooth, then invoke the root original-data smooth-retained producer on exact F.charted.collars/F.halfspaces. No sign or desired-map input is added.
+3. In the main proof, verify the original supplier is consumed ONCE and its same j/k are returned unchanged; each actual G is chosen from step2; actual G.calibrated is passed DIRECTLY to DS139 bottom/top_images_disjoint. No independent CP1-only map selection.
+4. Check the region bound is ONLY calibrated.base_point∈old Q.family.regions, using originalrange→same_neat→family.ranges→hregions. Positive-normal W points are not asserted to lie in a physical protected set or an unproduced ambient extension.
+5. Check G is the root COMPLETE SmoothRetainedHalfhandle record, carrying native infinity chart, whole source/restriction, exact actual retention and underlying closed embedding. A height-only foot statement does not suffice.
+6. Direct dependency SHA/source/object/receipt bindings are in SOURCE_BINDINGS.json. One ALL-owned audit is source/Audit.lean and build/Audit-001.log, all3 declarations std3/safety. No whole-project survey is required; no DS141 generic assembly is implemented in these two math files.

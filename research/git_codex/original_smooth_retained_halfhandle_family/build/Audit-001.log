@@ -1,0 +1,100 @@
+AUDIT	OriginalPieceSmoothRetainedHalfhandle	Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_top_piece_smooth_retained_halfhandle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalSmoothRetainedHalfhandleFamily	Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_original_smooth_retained_halfhandle_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalPieceSmoothRetainedHalfhandle	Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_bottom_piece_smooth_retained_halfhandle	false	false	#[propext, Classical.choice, Quot.sound]
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_original_smooth_retained_halfhandle_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_original_smooth_retained_halfhandle_family : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j k,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          (∀ (n : ℕ), j n < k n ∧ k n < j (n + 1)) ∧
+            ∀ (n : ℕ),
+              (∀ {nPairs : ℕ} (p q : Fin nPairs → P),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q F G,
+                            (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                F.charted.family.regions x = Q.family.regions x) ∧
+                              (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                  (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧
+                                    (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧
+                                      Set.range (F.charted.collars x).neat.map ⊆ Set.range (Q.collars x).neat.map ∧
+                                        Set.range (F.charted.family.tubes x).map ⊆ Set.range (Q.family.tubes x).map) ∧
+                                (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                    (v : ↑(Metric.closedBall 0 (F.charted.collars x).neat.radius)),
+                                    (Poincare4D.ProperCobordism.bottom ↑U)
+                                          ((F.charted.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                        frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                      (Poincare4D.ProperCobordism.bottom ↑U)
+                                          ((F.charted.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                        frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))) ∧
+                                  (Pairwise fun x y =>
+                                      Disjoint (Set.range (G x).calibrated.map) (Set.range (G y).calibrated.map)) ∧
+                                    ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                      (z :
+                                        Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain
+                                          (G x).calibrated.base.radius),
+                                      (G x).calibrated.base_point z ∈ Q.family.regions x) ∧
+                ∀ {nPairs : ℕ} (p q : Fin nPairs → ↥U),
+                  Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                    (∀ (i : Fin nPairs),
+                        (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                          Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                      (∀ (i : Fin nPairs),
+                          (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                            connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                              ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                        (∀ (i : Fin nPairs),
+                            q i ∉
+                              connectedComponentIn
+                                {z |
+                                  (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                    Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)}
+                                (p i)) →
+                          ∃ γ V T B C Q F G,
+                            (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                F.charted.family.regions x = Q.family.regions x) ∧
+                              (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count),
+                                  (F.charted.collars x).neat.correction = (Q.collars x).neat.correction ∧
+                                    (F.charted.collars x).neat.radius ≤ (Q.collars x).neat.radius ∧
+                                      Set.range (F.charted.collars x).neat.map ⊆ Set.range (Q.collars x).neat.map ∧
+                                        Set.range (F.charted.family.tubes x).map ⊆ Set.range (Q.family.tubes x).map) ∧
+                                (∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                    (v : ↑(Metric.closedBall 0 (F.charted.collars x).neat.radius)),
+                                    (Poincare4D.ProperCobordism.top ↑U) ((F.charted.collars x).neat.map (⟨0, ⋯⟩, v)) ∈
+                                        frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n)) ∧
+                                      (Poincare4D.ProperCobordism.top ↑U) ((F.charted.collars x).neat.map (⟨1, ⋯⟩, v)) ∈
+                                        frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (k n))) ∧
+                                  (Pairwise fun x y =>
+                                      Disjoint (Set.range (G x).calibrated.map) (Set.range (G y).calibrated.map)) ∧
+                                    ∀ (x : (i : Fin nPairs) × Fin (C.pieces i).count)
+                                      (z :
+                                        Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain
+                                          (G x).calibrated.base.radius),
+                                      (G x).calibrated.base_point z ∈ Q.family.regions x
+'Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_bottom_piece_smooth_retained_halfhandle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalSmoothRetainedHalfhandleFamily.exists_top_piece_smooth_retained_halfhandle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
