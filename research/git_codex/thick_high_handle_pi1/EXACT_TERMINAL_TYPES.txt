@@ -1,0 +1,99 @@
+@Poincare4D.ThickHighHandlePi1.lowerContinuousMap : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (k l : ℕ) →
+      (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X) →
+        C(X, Poincare4D.ThickHighHandlePi1.H.Space k l φ)
+@Poincare4D.ThickHighHandlePi1.innerHomeomorphBallProduct : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (k l : ℕ) →
+      (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X) →
+        ↑(Poincare4D.ThickHighHandlePi1.inner k l φ) ≃ₜ
+          ↑(Metric.ball 0 (2 / 3)) × DifferentialGeometry.Topology.ClosedCell l
+@Poincare4D.ThickHighHandlePi1.overlapHomeomorphShellProduct : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (k l : ℕ) →
+      (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X) →
+        ↑(Poincare4D.ThickHighHandlePi1.outer k l φ ∩ Poincare4D.ThickHighHandlePi1.inner k l φ) ≃ₜ
+          (DifferentialGeometry.Topology.CellBoundary k × ↑DifferentialGeometry.Topology.CellAttachment.shellInterval) ×
+            DifferentialGeometry.Topology.ClosedCell l
+@Poincare4D.ThickHighHandlePi1.simplyConnected_overlap : ∀ {X : Type u_1} [inst : TopologicalSpace X] (k l : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X),
+      SimplyConnectedSpace ↑(Poincare4D.ThickHighHandlePi1.outer k l φ ∩ Poincare4D.ThickHighHandlePi1.inner k l φ)
+@Poincare4D.ThickHighHandlePi1.outerHomotopyEquiv : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (k l : ℕ) →
+      (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X) →
+        Continuous φ → ContinuousMap.HomotopyEquiv X ↑(Poincare4D.ThickHighHandlePi1.outer k l φ)
+@Poincare4D.ThickHighHandlePi1.highHandleLower_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (k l : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X),
+      Continuous φ →
+        ∀ (x : X), Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ThickHighHandlePi1.lowerContinuousMap k l φ) x)
+@Poincare4D.ThickHighHandlePi1.highHandleLowerEquiv_toMonoidHom : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : PathConnectedSpace X] (k l : ℕ) (hk : 3 ≤ k)
+  (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X) (hφ : Continuous φ) (x : X),
+  (Poincare4D.ThickHighHandlePi1.highHandleLowerEquiv k l hk φ hφ x).toMonoidHom =
+    FundamentalGroup.map (Poincare4D.ThickHighHandlePi1.lowerContinuousMap k l φ) x
+@Poincare4D.ThickHighHandlePi1.pathConnected_handleAdjunction : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (k l : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X),
+      Continuous φ → PathConnectedSpace (Poincare4D.ThickHighHandlePi1.H.Space k l φ)
+@Poincare4D.ThickHighHandlePi1.highHandle_simplyConnected_iff : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (k l : ℕ),
+  3 ≤ k →
+    ∀ (φ : DifferentialGeometry.Topology.Handle.AttachingRegion k l → X),
+      Continuous φ → (SimplyConnectedSpace X ↔ SimplyConnectedSpace (Poincare4D.ThickHighHandlePi1.H.Space k l φ))
+@Poincare4D.ThickHighHandlePi1.threeTwoHandleLower_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (φ : DifferentialGeometry.Topology.Handle.AttachingRegion 3 2 → X),
+  Continuous φ →
+    ∀ (x : X), Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ThickHighHandlePi1.lowerContinuousMap 3 2 φ) x)
+@Poincare4D.ThickHighHandlePi1.fourOneHandleLower_bijective : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [PathConnectedSpace X] (φ : DifferentialGeometry.Topology.Handle.AttachingRegion 4 1 → X),
+  Continuous φ →
+    ∀ (x : X), Function.Bijective ⇑(FundamentalGroup.map (Poincare4D.ThickHighHandlePi1.lowerContinuousMap 4 1 φ) x)
+@Poincare4D.ThickHighHandlePi1.HighHandleSequence.map_bijective : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [PathConnectedSpace X]
+  (S : Poincare4D.ThickHighHandlePi1.HighHandleSequence X Y i) (x : X), Function.Bijective ⇑(FundamentalGroup.map i x)
+@Poincare4D.ThickHighHandlePi1.HighHandleSequence.pi1Equiv_toMonoidHom : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [inst_2 : PathConnectedSpace X]
+  (S : Poincare4D.ThickHighHandlePi1.HighHandleSequence X Y i) (x : X),
+  (S.pi1Equiv x).toMonoidHom = FundamentalGroup.map i x
+@Poincare4D.ThickHighHandlePi1.HighHandleSequence.simplyConnected_iff : ∀ {X Y : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {i : C(X, Y)} [PathConnectedSpace X]
+  (S : Poincare4D.ThickHighHandlePi1.HighHandleSequence X Y i), SimplyConnectedSpace X ↔ SimplyConnectedSpace Y
+Poincare4D.ThickHighHandlePi1.fiberSensitive_different_same_core : ∃ a b,
+  a.1 = b.1 ∧
+    Poincare4D.ThickHighHandlePi1.fiberSensitiveAttaching a ≠ Poincare4D.ThickHighHandlePi1.fiberSensitiveAttaching b
+Poincare4D.ThickHighHandlePi1.fiberSensitive_lower_pi1_bijective : Function.Bijective
+  ⇑(FundamentalGroup.map
+      (Poincare4D.ThickHighHandlePi1.lowerContinuousMap 3 2 Poincare4D.ThickHighHandlePi1.fiberSensitiveAttaching) 0)
+Poincare4D.ThickHighHandlePi1.pointThreeFourSequence : Poincare4D.ThickHighHandlePi1.HighHandleSequence PUnit.{u_1 + 1}
+  Poincare4D.ThickHighHandlePi1.PointThreeFourSpace Poincare4D.ThickHighHandlePi1.pointThreeFourLower
+Poincare4D.ThickHighHandlePi1.threeHandle_center_not_in_lower : Poincare4D.ThickHighHandlePi1.interiorMap 3 2
+    Poincare4D.ThickHighHandlePi1.pointThreeAttaching (⟨0, ⋯⟩, DifferentialGeometry.Topology.closedCellCenter 2) ∉
+  Set.range (DifferentialGeometry.Topology.Handle.lower Poincare4D.ThickHighHandlePi1.pointThreeAttaching)
+'Poincare4D.ThickHighHandlePi1.highHandleLower_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ThickHighHandlePi1.highHandle_simplyConnected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.HighHandleSequence.map_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.HighHandleSequence.simplyConnected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.fiberSensitive_different_same_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.fiberSensitive_lower_pi1_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.pointThreeFour_simplyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ThickHighHandlePi1.threeHandle_center_not_in_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

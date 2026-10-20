@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_high_handle_pi1/ActualNativeHighHandleUnion.lean:98:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun ⋯
+in the target expression
+  Bijective ⇑(FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun ⋯)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+p : InteriorAt c
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+hk : 3 ≤ F.interior.k ↑p
+inst✝ : PathConnectedSpace ↑T.lowerSet
+x : ↑T.lowerSet
+e : Handle.AdjunctionSpace (F.interior.k ↑p) (5 - F.interior.k ↑p) (nativeAttaching T p) ≃ₜ ↑(nativeCellUnion T p) :=
+  nativeHandleUnionHomeomorph T p hg
+φ : Handle.AttachingRegion (F.interior.k ↑p) (5 - F.interior.k ↑p) → ↑T.lowerSet := nativeAttaching T p
+hfirst :
+  Bijective ⇑(FundamentalGroup.map (ThickHighHandlePi1.lowerContinuousMap (F.interior.k ↑p) (5 - F.interior.k ↑p) φ) x)
+h : Bijective ⇑(FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun ⋯)
+heq :
+  FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun ⋯ = FundamentalGroup.map e.toHomotopyEquiv.toFun (Handle.lower φ x)
+⊢ Bijective ⇑(FundamentalGroup.map e.toHomotopyEquiv.toFun (Handle.lower φ x))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_high_handle_pi1/ActualNativeHighHandleUnion.lean:103:4: error: Type mismatch
+  congrArg Subtype.val (Eq.symm (nativeHandleUnionHomeomorph_lower T p hg y))
+has type
+  ↑((nativeUnionLower T p) y) = ↑((nativeHandleUnionHomeomorph T p hg) (Handle.lower (nativeAttaching T p) y))
+but is expected to have type
+  (↑↑((nativeUnionLower T p) y)).1 =
+    (↑↑((e.toHomotopyEquiv.toFun.comp (ThickHighHandlePi1.lowerContinuousMap (F.interior.k ↑p) (5 - F.interior.k ↑p) φ))
+            y)).1
