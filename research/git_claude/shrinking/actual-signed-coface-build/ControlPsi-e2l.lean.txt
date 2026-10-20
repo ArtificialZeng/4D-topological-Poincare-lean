@@ -1,0 +1,28 @@
+import ActualBoundaryPsiForcedBand
+import ActualBoundaryPsiChartH
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the kept meridian chart claimed to send the cut abscissa `1/8` to the angle `π`. -/
+theorem control_kHinv_mid : kHinv s (1 / 8) = Real.pi := by
+  unfold kHinv; rw [ite_eq_left le_rfl]; ring
+
+/-- CONTROL 2 (must fail): the band abscissa chart claimed reversed (left band edge at `eR`). -/
+theorem control_xOfX_reversed : xOfX s (1 / 4) = eR s thF := by
+  rw [xOfX_left]
+  unfold eL eR
+  ring
+
+/-- CONTROL 3 (must fail): the forced band height claimed without the loop angle. -/
+theorem control_band_height {z : Metric.closedBall (0 : ℂ) 2} (hz : ‖(z : ℂ)‖ = 2) (u : ℝ) :
+    TorusCore.bandChart (xor s true) (bandPar s z u) =
+      (((TorusCore.bandX (2 * Real.pi - u) : ℝ) : AddCircle (1 : ℝ)), ((nuC s * u / Real.pi : ℝ) : AddCircle (1 : ℝ))) := by
+  rw [bandChart_bandPar s hz u]
+  congr 1
+  simp
+
+end Poincare4D.ActualBoundaryPsi
