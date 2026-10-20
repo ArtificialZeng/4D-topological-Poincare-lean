@@ -1583195,6 +1583195,18 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 9
+    },
+    {
+      "at": "2026-10-20T05:16:33.176795+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-5342632202c7413bbc7ebbec9d581f20",
+      "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound"
+    },
+    {
+      "at": "2026-10-20T05:16:33.176797+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound"
     }
   ],
   "milestones": [
@@ -1584119,7 +1584131,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-20T05:14:47.890529+00:00",
+  "updated_at": "2026-10-20T05:16:33.176799+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1597477,7 +1597489,7 @@
     "DS-095-ACTUAL-WHITNEY-CIRCLE": {
       "id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY",
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1597497,8 +1597509,8 @@
       "theorem_statement": "exists_embedded_circle_of_two_arcs: from two injective Paths x y with endpoint-only crossing, produce e:C(loopCircle,X), IsClosedEmbedding e, exact firstHalf/secondHalf evaluations, range e=range γ∪range δ. exists_actual_parallel_whitney_boundary_circles: invoke DS094 internally from its unchanged original manifold/tube/family data, retain the single small normal value/transversality/finiteness, return actual source arcs and their embedded circle with the exact original normalSlice/f_i half equations.",
       "mathematical_source": "Elementary quotient-circle boundary construction for an actual two-surface Whitney circle, reusing the published reference-library pathToCircle_trans_injective theorem in DifferentialGeometry.Topology.LoopSpace.InjectiveLoop; no local flatness/disk/framing claim.",
       "consumer": "The actual boundary map required by a subsequent correctly specified Whitney disk/nullhomotopy producer in the same four-dimensional working level. It does not supply a filling, framing or move.",
-      "next_step": "Development pull claim development-pull-5342632202c7413bbc7ebbec9d581f20",
-      "updated_at": "2026-10-20T05:14:46.259211+00:00",
+      "next_step": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound",
+      "updated_at": "2026-10-20T05:16:33.176787+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
@@ -1597529,6 +1597541,12 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-5342632202c7413bbc7ebbec9d581f20",
           "at": "2026-10-20T05:14:46.259213+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound",
+          "at": "2026-10-20T05:16:33.176790+00:00"
         }
       ],
       "bounded_attempts": [
@@ -1597544,7 +1597562,8 @@
           "next_change": "Exact scalar target before linarith, preserving all original theorem statements."
         }
       ],
-      "guided_attempts": 1
+      "guided_attempts": 1,
+      "auto_unblock": false
     },
     "development-pull-9125395e2ac24afc90519260065bbae7": {
       "status": "HANDED_OFF",
@@ -1597594,7 +1597613,7 @@
       "updated_at": "2026-10-20T05:08:24.176942+00:00"
     },
     "development-pull-5342632202c7413bbc7ebbec9d581f20": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-095-ACTUAL-WHITNEY-CIRCLE"
@@ -1597615,7 +1597634,8 @@
         }
       ],
       "claimed_at": "2026-10-20T05:14:46.259200+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: Build failed, contains sorry, or its committed log is unbound",
+      "released_at": "2026-10-20T05:16:33.176769+00:00"
     }
   },
   "recovery": {
