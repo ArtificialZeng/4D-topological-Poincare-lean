@@ -1,0 +1,194 @@
+AUDIT	Poincare4D.WholeOpenCornerEmbedding.exists_whole_image_patch_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeOpenCornerEmbedding.exists_actual_framed_whole_image_corner_charts	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeOpenCornerEmbedding.prescribed_patch_isEmbedding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.PrescribedLocalCornerPatch.openSquare.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeOpenCornerEmbedding.exists_prescribed_patch_whole_image_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.WholeOpenCornerEmbedding.exists_actual_two_tube_embedded_immersed_corner_patch	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeOpenCornerEmbedding	2
+MODULE	ActualTwoTubeOpenCornerEmbedding	1
+MODULE	WholeImageCornerStraightening	3
+COUNT	6
+@Poincare4D.WholeOpenCornerEmbedding.prescribed_patch_isEmbedding : ∀ {X : Type} [inst : TopologicalSpace X] [T2Space X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ}
+  (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (A B : ℝ → X),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+    ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+      Function.Injective A →
+        Function.Injective B →
+          (∀ (t : ℝ), A t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+            (∀ (t : ℝ), B t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+              ∀ {ε : ℝ},
+                0 < ε →
+                  ∀ (H : ℝ × ℝ → X),
+                    Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H →
+                      Topology.IsEmbedding fun z => H ↑z
+@Poincare4D.WholeOpenCornerEmbedding.exists_actual_two_tube_embedded_immersed_corner_patch : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+  (h :
+    Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u =
+      Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b v),
+  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b) u v h →
+    ∀ (A B : ℝ → X),
+      ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+          Function.Injective A →
+            Function.Injective B →
+              A 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                B 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                  (∀ (t : ℝ), A t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+                    (∀ (t : ℝ), B t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+                      (∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0) →
+                        (∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0) →
+                          ∃ C ε,
+                            0 < ε ∧
+                              ∃ H,
+                                Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H ∧
+                                  (∀ z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε,
+                                      Function.Injective ⇑(mfderiv% H z)) ∧
+                                    Topology.IsEmbedding fun z => H ↑z
+'Poincare4D.WholeOpenCornerEmbedding.prescribed_patch_isEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.WholeOpenCornerEmbedding.exists_actual_two_tube_embedded_immersed_corner_patch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.WholeOpenCornerEmbedding.exists_whole_image_patch_chart : ∀ {X : Type} [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (H : ℝ × ℝ → X) (W : Set (ℝ × ℝ))
+  (z : ℝ × ℝ),
+  Poincare4D.CornerThickeningChart.HasActualPatchGermChart O T Q S a b C H W z →
+    (Topology.IsEmbedding fun y => H ↑y) →
+      ∃ Ψ,
+        H z ∈ Ψ.source ∧
+          ↑Ψ (H z) = (z, 0) ∧
+            ContMDiffOn (modelWithCornersEuclideanHalfSpace 4)
+                (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4) (↑⊤) (↑Ψ) Ψ.source ∧
+              ContMDiffOn (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4)
+                  (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑Ψ.symm) Ψ.target ∧
+                ∀ x ∈ Ψ.source, (↑Ψ x).2 = 0 ↔ x ∈ Set.range fun y => H ↑y
+@Poincare4D.WholeOpenCornerEmbedding.exists_prescribed_patch_whole_image_chart : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (A B : ℝ → X),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+    ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+      Function.Injective A →
+        Function.Injective B →
+          (∀ (t : ℝ), A t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+            (∀ (t : ℝ), B t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+              (∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0) →
+                (∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0) →
+                  ∀ {ε : ℝ},
+                    0 < ε →
+                      ∀ (H : ℝ × ℝ → X),
+                        Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H →
+                          ∀ {z : ℝ × ℝ},
+                            z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε →
+                              ∃ Ψ,
+                                H z ∈ Ψ.source ∧
+                                  ↑Ψ (H z) = (z, 0) ∧
+                                    ContMDiffOn (modelWithCornersEuclideanHalfSpace 4)
+                                        (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4) (↑⊤) (↑Ψ)
+                                        Ψ.source ∧
+                                      ContMDiffOn (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4)
+                                          (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑Ψ.symm) Ψ.target ∧
+                                        ∀ x ∈ Ψ.source, (↑Ψ x).2 = 0 ↔ x ∈ Set.range fun y => H ↑y
+@Poincare4D.WholeOpenCornerEmbedding.exists_actual_framed_whole_image_corner_charts : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+  (h :
+    Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u =
+      Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b v),
+  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b) u v h →
+    ∀ (A B : ℝ → X),
+      ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A →
+        ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B →
+          Function.Injective A →
+            Function.Injective B →
+              A 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                B 0 = Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u →
+                  (∀ (t : ℝ), A t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)) →
+                    (∀ (t : ℝ), B t ∈ Set.range (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b)) →
+                      (∀ (t : ℝ), (mfderiv% A t) 1 ≠ 0) →
+                        (∀ (t : ℝ), (mfderiv% B t) 1 ≠ 0) →
+                          ∃ C ε,
+                            0 < ε ∧
+                              ∃ H,
+                                ∃ (hH :
+                                  Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H),
+                                  ∃ F,
+                                    (∀ (z : { z // z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε })
+                                        (i : Fin 2),
+                                        F.vector z i =
+                                          Poincare4D.PrescribedCornerNormalFrame.actualNormalVector O T Q S a b C A B H
+                                            hH z i) ∧
+                                      (∀ z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε,
+                                          Poincare4D.CornerThickeningChart.HasActualPatchGermChart O T Q S a b C H
+                                            (Poincare4D.PrescribedLocalCornerPatch.openSquare ε) z) ∧
+                                        (Topology.IsEmbedding fun y => H ↑y) ∧
+                                          ∀ z ∈ Poincare4D.PrescribedLocalCornerPatch.openSquare ε,
+                                            ∃ Ψ,
+                                              H z ∈ Ψ.source ∧
+                                                ↑Ψ (H z) = (z, 0) ∧
+                                                  ContMDiffOn (modelWithCornersEuclideanHalfSpace 4)
+                                                      (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4) (↑⊤)
+                                                      (↑Ψ) Ψ.source ∧
+                                                    ContMDiffOn
+                                                        (modelWithCornersSelf ℝ Poincare4D.CornerThickeningChart.D4)
+                                                        (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (↑Ψ.symm) Ψ.target ∧
+                                                      ∀ x ∈ Ψ.source, (↑Ψ x).2 = 0 ↔ x ∈ Set.range fun y => H ↑y
+'Poincare4D.WholeOpenCornerEmbedding.exists_actual_framed_whole_image_corner_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
