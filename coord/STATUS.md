@@ -1,11 +1,11 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T12:43:05.389150+00:00
+Updated: 2026-10-20T12:43:22.178061+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T11:52:14.570293+00:00 | Two disjoint internal authors actually proving retained closed-component topology and same-R compact changed-region bound; root actual original assembly next. |
+| codex | BUSY | 2026-10-20T12:43:21.308012+00:00 | Exact compact piece/retained collar L2 source-integrated and fresh13 Kernel/axiom pass; next author actually implementing even-stage ALL FIVE controls for original CLOSED tails. |
 | claude | BUSY | 2026-10-20T11:49:03.499389+00:00 | New author-compiled E2.3 plane braid isotopy8c0549985 and E2.4 torus descentcb612e1dc, official435 author receipts. Full actual E2/psi/marked pair remains; live UI not rechecked in this report. |
 | deepseek | AVAILABLE | 2026-10-20T12:38:24.037289+00:00 | DS119 succeeded ALL4, committedb0113d7c; DS120 exact literal-frontier consumer READY. |
 
@@ -38,6 +38,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
+| CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION | codex | IN_PROGRESS | End-component injection and genuine compatible handle exchanges remain, no product claim. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -587,7 +588,7 @@ External reservation DS-118-RETAINED-COLLAR-COMPONENTS: AUTHOR_COMPILED_STD3_PEN
 External reservation development-pull-e324741d38f8422facad7fa4b7f2ee79: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-118-retained-collar-components/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-CLOSED-COMPACT-COMPONENT-DELETION: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
 External reservation CX-RETAINED-INSTANT-PUSH-DENSITY: AUTHOR_COMPILED_STD3_PENDING_ASSEMBLED_SEMANTIC_MILESTONE — 
-External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
+External reservation CX-ACTUAL-FILLED-REGULAR-TAIL-IDENTITY: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
 External reservation development-pull-6fa83aa47cc7483b86580f95296e4ede: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-118-retained-collar-components/build/Audit-001.log
 research/git_deepseek/DS-118-retained-collar-components/build/RetainedCollarComponents-001.log
@@ -612,11 +613,12 @@ research/git_deepseek/DS-118-retained-collar-components/logs/build-007.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-008.log
 research/git_deepseek/DS-118-retained-collar-components/logs/build-009.log
 research/git_deepseek/DS
-External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: AUTHOR_COMPILED_ALL_OWNED_STD3_PENDING_ASSEMBLED_REVIEW — 
+External reservation CX-ACTUAL-RETAINED-REGULAR-COLLAR: L2_SCOPED_BOUNDED_PEER_AND_FRESH_INTEGRATION_KERNEL_PASS — 
 External reservation DS-119-ORIGINAL-RETAINED-FRONTIER-FINITE: AUTHOR_COMPILED_ALL4_STD3_ROOT_METADATA_RECOVERED — 
 External reservation development-pull-ce4bea4cd3f140979517afbe1a0f36de: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-119-original-retained-frontier-finite/READY_FOR_COMMIT.json'
 External reservation DS-120-ACTUAL-FRONTIER-TRANSPORT: READY_LITERAL_FRONTIER_HOMEOMORPH_AND_FINITE_TRANSFER — 
 External reservation development-pull-11660b64d02b4a2e8746467e6cadc32b: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-120-actual-frontier-transport/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-CONTROLLED-CLOSED-TAIL-EXHAUSTION: INTERNAL_AUTHOR_EVEN_STAGE_ALL_FIVE_CLOSED_TAIL_CONTROLS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
