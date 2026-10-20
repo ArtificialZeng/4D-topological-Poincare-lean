@@ -1,0 +1,127 @@
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.exists_actual_opposite_physical_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.physicalTail_inter_oppositePhysicalTail	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.physicalTail_regularClosed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_isClosed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.physicalTail_union_oppositePhysicalTail	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_eq_exactCompactExhaustion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualGlobalProtectedCollar.protectedBoundaryInclusion.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.exists_actual_opposite_physical_frontier._simp_1_2	false	true	#[propext]
+AUDIT	_private.ActualOppositePhysicalFrontier.0.Poincare4D.ActualOppositePhysicalFrontier.regularClosed_and_opposite_frontier	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualOppositePhysicalFrontier.0.Poincare4D.ActualOppositePhysicalFrontier.regularClosed_and_opposite_frontier._simp_1_2	true	true	#[propext]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.physicalTail_inter_oppositePhysicalTail._simp_1_2	false	true	#[propext]
+AUDIT	_private.ActualOppositePhysicalFrontier.0.Poincare4D.ActualOppositePhysicalFrontier.collarZeroTime_bridge	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_isCompact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualOppositePhysicalFrontier	16
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualOppositePhysicalFrontier.physicalTail_regularClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_eq_exactCompactExhaustion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOppositePhysicalFrontier.physicalTail_union_oppositePhysicalTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOppositePhysicalFrontier.physicalTail_inter_oppositePhysicalTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualOppositePhysicalFrontier.exists_actual_opposite_physical_frontier : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  ∃ c,
+    Topology.IsOpenEmbedding ⇑c ∧
+      (∀ (b : ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)))),
+          ↑(c (b, Poincare4D.CollaredSideRegularClosed.zeroTime)) = ↑b) ∧
+        (∀
+            (q :
+              ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) ×
+                ↑Poincare4D.CollaredSideRegularClosed.CollarTime),
+            ↑(c q) ∈ frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) ↔ ↑q.2 = 0) ∧
+          (∀
+              (q :
+                ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) ×
+                  ↑Poincare4D.CollaredSideRegularClosed.CollarTime),
+              ↑(c q) ∈ Poincare4D.ActualProtectedCollarSupports.actualBand F n) ∧
+            (∀
+                (q :
+                  ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) ×
+                    ↑Poincare4D.CollaredSideRegularClosed.CollarTime),
+                ↑(c q) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                  ↑q.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+              (∀
+                  (q :
+                    ↑(frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) ×
+                      ↑Poincare4D.CollaredSideRegularClosed.CollarTime),
+                  ↑(c q) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                    ↑q.1 ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                closure (interior (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1))) =
+                    Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1) ∧
+                  frontier (Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n) =
+                      frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) ∧
+                    Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n =
+                        (Poincare4D.ActualStrictPhysicalTails.exactCompactExhaustion F) (n + 1) ∧
+                      IsClosed (Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n) ∧
+                        IsCompact (Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n) ∧
+                          Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1) ∪
+                                Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n =
+                              Set.univ ∧
+                            Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1) ∩
+                                Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail F n =
+                              frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U} {R} F n =>
+  Exists.casesOn (Poincare4D.ActualGlobalProtectedCollar.exists_actual_global_protected_collar F n) fun c h =>
+    And.casesOn h fun hc right =>
+      And.casesOn right fun hzero right =>
+        And.casesOn right fun hboundary right =>
+          And.casesOn right fun hcontrol right =>
+            And.casesOn right fun hbot htop =>
+              have hzero' := fun b =>
+                have h := congrArg Subtype.val (hzero b);
+                Eq.mp
+                  (congrArg
+                    (fun _a =>
+                      ↑(c (b, _a)) = ↑((Poincare4D.ActualGlobalProtectedCollar.protectedBoundaryInclusion F n) b))
+                    (Eq.symm Poincare4D.ActualOppositePhysicalFrontier.collarZeroTime_bridge✝))
+                  h;
+              have hboundary' := fun q =>
+                have h := hboundary q;
+                id
+                  (fun h =>
+                    Eq.mp
+                      (congrFun'
+                        (congrArg Iff
+                          Poincare4D.ActualOppositePhysicalFrontier.exists_actual_opposite_physical_frontier._simp_1_2)
+                        (↑q.2 = 0))
+                      (Eq.mp
+                        (congrArg (fun _a => c q ∈ _a ↔ ↑q.2 = 0)
+                          (Poincare4D.ActualFrontierClosedCollarData.frontierInclusion_range
+                            (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail_closed F (n + 1))))
+                        h))
+                  h;
+              Exists.intro c
+                ⟨hc,
+                  ⟨hzero',
+                    ⟨hboundary',
+                      ⟨fun q => hcontrol (Exists.intro q rfl),
+                        ⟨hbot,
+                          ⟨htop,
+                            ⟨Poincare4D.ActualOppositePhysicalFrontier.physicalTail_regularClosed F n,
+                              ⟨Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_frontier F n,
+                                ⟨Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_eq_exactCompactExhaustion
+                                    F n,
+                                  ⟨Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_isClosed F n,
+                                    ⟨Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_isCompact F n,
+                                      ⟨Poincare4D.ActualOppositePhysicalFrontier.physicalTail_union_oppositePhysicalTail
+                                          F n,
+                                        Poincare4D.ActualOppositePhysicalFrontier.physicalTail_inter_oppositePhysicalTail
+                                          F n⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
