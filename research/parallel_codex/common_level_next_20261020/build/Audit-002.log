@@ -1,0 +1,108 @@
+AUDIT	Poincare4D.ActualCommonLevelNext.exists_small_circle_avoiding_normal_slice	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.movedBeltAtNext._proof_3	#[propext]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReadingCore	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.exists_small_circle_avoiding_normal_slice._simp_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalLift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReadingCore_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReadingCore_image	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.movedBeltAtNext	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalDomain._proof_1	#[propext]
+AUDIT	Poincare4D.ActualCommonLevelNext.exists_actual_next_attaching_tube_clearance	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.movedBeltAtNext._proof_1	#[propext]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReading	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReading_not_surjective._proof_1_1	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalDomain	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.movedBeltAtNext._proof_2	#[propext]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalLift._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReading_not_surjective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalDomain._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.circleNormalReading_smooth	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualCircleNormalValue	14
+MODULE	ActualNextAttachingTubeClearance	5
+COUNT	19
+@Poincare4D.ActualCommonLevelNext.exists_small_circle_avoiding_normal_slice : ∀ {X Y : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [inst_2 : TopologicalSpace.{0} Y] [inst_3 : ChartedSpace.{0, 0} Poincare4D.ActualIndexTwoAttachingTubeClearance.E1 Y]
+  {r : ℝ} (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  (f : Y → X),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.ActualIndexTwoAttachingTubeClearance.E1)
+      (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0}) f →
+    ∀ [T2Space.{0} X] [CompactSpace.{0} Y]
+      [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.ActualIndexTwoAttachingTubeClearance.E1)
+          (↑Top.top.{0}) Y],
+      LT.lt.{0} 0 r →
+        ∀ {ε : ℝ},
+          LT.lt.{0} 0 ε →
+            ∃ a,
+              LT.lt.{0} (norm.{0} ↑a) ε ∧
+                LT.lt.{0} (norm.{0} ↑a) (HDiv.hDiv.{0, 0, 0} r 4) ∧
+                  Disjoint.{0} (Set.range.{0, 1} (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a))
+                    (Set.range.{0, 1} f)
+'Poincare4D.ActualCommonLevelNext.exists_small_circle_avoiding_normal_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCommonLevelNext.exists_actual_next_attaching_tube_clearance : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ}
+  {hg :
+    ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g}
+  {a b c₂ cQ : ℝ} {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ :
+    Membership.mem.{0, 0} (Set.Icc.{0} a b)
+      (HAdd.hAdd.{0, 0, 0} c₂
+        (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0} D₂) 2)
+          2)))
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hq :
+    Membership.mem.{0, 0} (Set.Icc.{0} a b)
+      (HSub.hSub.{0, 0, 0} cQ (Poincare4D.ProperMorseHandleAttachment.handleHeight.{0, 0} Dq)))
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    have x :=
+      Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+        (HSub.hSub.{0, 0, 0} cQ (Poincare4D.ProperMorseHandleAttachment.handleHeight.{0, 0} Dq)) hq;
+    ∃ a',
+      LT.lt.{0} (norm.{0} ↑a') ε ∧
+        LT.lt.{0} (norm.{0} ↑a')
+            (HDiv.hDiv.{0, 0, 0} (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0} D₂) 4) ∧
+          (∀ (u : DifferentialGeometry.Topology.CellBoundary 3),
+              Eq.{1} (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a' u)
+                (Poincare4D.NormalTubeParallelTransversality.actualBandParallelBeltSphere D₂ h₂ B
+                  (HSub.hSub.{0, 0, 0} cQ (Poincare4D.ProperMorseHandleAttachment.handleHeight.{0, 0} Dq)) hq a' u)) ∧
+            IsCompact.{0} (Set.range.{0, 1} (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')) ∧
+              Disjoint.{0} (Set.range.{0, 1} (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a'))
+                  (Set.range.{0, 1} (Poincare4D.ActualMorseLevelSpheres.attachingSphereAt.{0, 0} Dq)) ∧
+                ∃ ρ,
+                  ∃ (hρ : LT.lt.{0} 0 ρ) (hρr :
+                    LE.le.{0} ρ (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0} Dq)),
+                    LT.lt.{0} ρ (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0} Dq) ∧
+                      IsOpen.{0} (Poincare4D.ActualNormalTubeObstacleAvoidance.AttachingRestrictedTarget.{0, 0} Dq ρ) ∧
+                        (∀ (v : DifferentialGeometry.Topology.CellBoundary 2),
+                            Eq.{1}
+                              (↑((Poincare4D.ActualNormalTubeObstacleAvoidance.attachingRestrictedProduct.{0, 0} Dq hρr)
+                                  (Prod.mk.{0, 0} (Subtype.mk.{1} 0 ⋯) v)))
+                              (Poincare4D.ActualMorseLevelSpheres.attachingSphereAt.{0, 0} Dq v)) ∧
+                          (∀ (w : Poincare4D.ActualMorseLevelSpheres.AttachingTubeDomain.{0, 0} Dq),
+                              LE.le.{0} (norm.{0} ↑w.1) ρ →
+                                Poincare4D.ActualMorseLevelSpheres.attachingTubeMap.{0, 0} Dq w ∉
+                                  Set.range.{0, 1}
+                                    (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')) ∧
+                            ∀
+                              (z :
+                                ↑(Poincare4D.ActualNormalTubeObstacleAvoidance.AttachingRestrictedTarget.{0, 0} Dq ρ)),
+                              ↑z ∉ Set.range.{0, 1} (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')
+'Poincare4D.ActualCommonLevelNext.exists_actual_next_attaching_tube_clearance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
