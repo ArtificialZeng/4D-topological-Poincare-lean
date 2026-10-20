@@ -1,0 +1,24 @@
+import ActualBoundaryPsiSigmaCol
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the vertical shift of `Σ'` claimed to have no net turn. -/
+theorem control_gS_period (X : ℝ) : gS s (X + 1) = gS s X := by
+  rw [gS_add_one]
+
+/-- CONTROL 2 (must fail): `Σ'_tor` claimed to be the column map alone, without the corner spiral. -/
+theorem control_no_spiral (y : torSurf) : (sigmaTor s y : Tor) = VS s y := by
+  rw [sigmaTor_col]
+
+/-- CONTROL 3 (must fail): the corner spiral claimed to be trivial on the ring. -/
+theorem control_ring_trivial {w : ℂ} (h1 : 1 / 40 ≤ ‖w‖) (h2 : ‖w‖ ≤ 1 / 10) : kapT s (π w) = π w := by
+  rw [kapT_ring s h1 h2]
+
+end Poincare4D.ActualBoundaryPsi
