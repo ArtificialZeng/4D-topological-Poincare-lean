@@ -1,0 +1,3 @@
+# CX-ACTUAL-COFINAL-PHYSICAL-HALFHANDLES
+
+Root owns this isolated scope. Consume the original cofinal family3214e2d80c643d21007d32e5aa6c230424e705c5 and the active actual_physical_stage_refinement final frozen candidate, keeping its exact SAME Q per original D. Prove genuine nested physical Aphys tails on SAME W, compact-complement/cofinal escape, exact two trace identities and one-step kernel control, plus actual canonical compact proper collapse of each NEW physical family. Never identify Aphys with old Aplus or transfer old homotopy by an unsupported ambient extension. Actual relative exchange and original theorem remain open. No other author's scope is modified.
