@@ -1,0 +1,41 @@
+import ActualFrontierClosedCollarData
+import ActualProtectedCollarSupports
+import ConnellyPeakedCutoffs
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace Poincare4D.ActualFinitePhysicalCollarCover
+
+open ProperCobordism OriginalCountableMorseDecomposition ActualFinitePhysicalHalfhandleFamily
+  ActualPhysicalStageRefinement ActualCofinalFiniteAugmentation ActualCofinalPhysicalHalfhandles
+  Poincare4D.ActualFrontierClosedCollarData
+  Poincare4D.ActualProtectedCollarSupports
+  Poincare4D.ActualStrictPhysicalTails
+  Poincare4D.ClosedFrontierOneSidedCollar
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {R : OriginalRealization U} (F : CofinalFamily R) (n : ℕ)
+
+example : actualTail (F.stage (n+1)) (physicalRefinement (F.stage (n+1))) = physicalTail F (n+1) := rfl
+
+example : actualTail (F.stage (n+1)) (physicalRefinement (F.stage (n+1))) = physicalTail F (n+1) := by
+  rw [actualTail, physicalTail, Aphys]
+  rfl
+
+example (x : frontier (physicalTail F (n+1))) : (x : CappedCylinder (U:Set P)) ∈ actualBand F n :=
+  physicalFrontier_next_subset_actualBand F n x.property
+
+example : IsClosed (physicalTail F (n+1)) := physicalTail_closed F (n+1)
+
+example : CompactSpace (frontier (physicalTail F (n+1))) :=
+  isCompact_iff_compactSpace.mp (physicalFrontier_isCompact F (n+1))
+
+example : T2Space (frontier (physicalTail F (n+1))) := inferInstance
+
+end Poincare4D.ActualFinitePhysicalCollarCover
