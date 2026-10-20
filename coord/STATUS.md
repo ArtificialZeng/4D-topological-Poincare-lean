@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:22:15.545325+00:00
+Updated: 2026-10-20T14:25:30.928474+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,8 +39,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-WHOLE-REGULAR-ARC-TUBE | codex | IN_PROGRESS |  |
-| CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE | codex | IN_PROGRESS |  |
 | DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | CLAIMED | Development pull claim development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae |
+| CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -643,9 +643,10 @@ External reservation DS-126-ORIGINAL-TOP-REGULAR-FOOT: READY_EXACT_ORIGINAL_TOP_
 External reservation development-pull-3cb06598039b43e5813072608f6869d3: HANDED_OFF — Author compiled 0b34175fd7a0851bf58d58eca34f2aad98da1b6f
 External reservation CX-ACTUAL-ORIGINAL-REGULAR-END-ARCS: AUTHOR_COMPILED_ALL5_STD3_PENDING_ASSEMBLED_ARC_MILESTONE — 
 External reservation CX-WHOLE-REGULAR-ARC-TUBE: INTERNAL_AUTHOR_NORMAL_FRAME_AND_ACTUAL_METRIC_SOURCE_ACTIVE — 
-External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: INTERNAL_AUTHOR_REFERENCE_BALL_THIN_COMPILED_MAIN_PROOF_ACTIVE — 
+External reservation CX-FOUR-DIMENSIONAL-FINITE-ARC-AVOIDANCE: AUTHOR_COMPILED_ALL15_STD3 — 
 External reservation DS-127-ORIGINAL-TOP-OPEN-CORNER: READY_EXACT_GENUINE_TOP_OPENCHART_SAME_D_COMPATIBILITY — 
 External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: INTERNAL_AUTHOR_ACTUAL_PREFIX_INDUCTION_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
