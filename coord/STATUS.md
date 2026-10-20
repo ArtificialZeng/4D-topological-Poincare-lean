@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T14:43:55.161242+00:00
+Updated: 2026-10-20T14:46:51.634692+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,13 +38,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-127-ORIGINAL-TOP-OPEN-CORNER | deepseek | CLAIMED | Development pull claim development-pull-29330d63318e4be29d32398a9ed5cefe |
 | CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES | codex | IN_PROGRESS |  |
 | CX-REGULAR-LEVEL-ARC-TRANSVERSALITY | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-127-ORIGINAL-TOP-OPEN-CORNER |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -649,7 +648,7 @@ External reservation development-pull-aeec0ec9c13a4e0f9e26ec83446f03ae: HANDED_O
 External reservation CX-FINITE-DISJOINT-REGULAR-ARC-FAMILY: AUTHOR_COMPILED_ALL32_STD3 — 
 External reservation development-pull-9d2f5ccf58f841e399281903fbdb1eb7: HANDED_OFF — Host handoff blocked; WIP preserved: Invalid exact file/source manifest or next_step
 External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-ARCS: AUTHOR_COMPILED_ALL19_STD3 — 
-External reservation development-pull-29330d63318e4be29d32398a9ed5cefe: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-29330d63318e4be29d32398a9ed5cefe: HANDED_OFF — Host handoff blocked; WIP preserved: No fresh READY_FOR_COMMIT handoff from this run
 External reservation CX-ACTUAL-ORIGINAL-DISJOINT-END-TUBES: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
 External reservation CX-REGULAR-LEVEL-ARC-TRANSVERSALITY: INTERNAL_AUTHOR_ACTUAL_SOURCE_OR_COMPILER_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
