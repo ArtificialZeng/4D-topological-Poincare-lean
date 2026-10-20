@@ -1,0 +1,11 @@
+# CX-BOUNDARY-SEPARATED-ORIGINAL-REALIZATION handoff
+
+- Actual proof commit: `6e5dcb92a5bec6011c64bbf8ff08eca256809f21`.
+- Author internal Codex progress_deepseek, NOT external DeepSeek; original DS090 geometry retained via actual root769ca546 dependency.
+- Two actual official Lean4.35.0 mathematical sources EXIT0/zero warnings, 12.922004208 seconds. Actual all-owned/private/generated Audit EXIT0/zero warnings, 7.560003208 seconds, both declarations standard three axioms and safety checks. See verification/exacttypes/build.
+- `Poincare4D.BoundarySeparatedOriginalRealization.exists_actual_boundary_separated_original_realization R` internally consumes real global boundary avoidance ONCE, translates native/BOTH physical functions by SAME actual d=-2-slabLevel R 0, rebuilds complete NEW data, and calls actual countable supplier on that NEW data to produce ALL NEW inputs/families/colimit/point/ends/closed stages. No borrowed old R.inputs/source.
+- Outputs same actual W, native global critical-value injectivity, BOTH physical functions regular at EVERY NEW native critical value, original critical locations/indices, actual simultaneous physical numerical translation, same topological ends/original exhaustion.
+- Original Type0 `exists_original_boundary_separated_framed_realization h p` internally obtains puncture smoothing/U/R, builds that NEW Rgood, truly refines NEW source/families, and supplies same-new-Rgood stage frames and smooth regular-buffer dynamics. No extra D/function/regularity/flow/frame/source premise.
+- Numerical physical functions are NOT unchanged; both are legitimately translated together. Critical_add_const_iff is applied on literal physical P/U sources, and same-d cancellation transports true badValues avoidance. NEW native centers are never declared regular for their own function.
+- Missing: relative index ordering/common controlled2/3 piece/group, Whitney/DET/cancellation/product/Poincare. Human-expert full Freedman semantic certification NOT_PERFORMED. No percentage changes.
+- Next already parent-authorized true consumer: same_original_singleton_dynamics, currently actual compiled same-function window/strip; keep SAME Rgood.function instead of using IsolatedNativeShift which changes it. No ODE reconstruction.
