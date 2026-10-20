@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:73:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  totalHandleMap F ⟨t, w⟩
+in the target expression
+  totalHandleMap F ⟨s, z⟩ ∈ handleRange F t
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+m : ℕ
+Db : Ib → Set P
+pb qb : Ib → P
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Cb : (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht
+s : Ib ⊕ Jt
+z : WholeHalfHandleDomain (handleRadius F s)
+t : Ib ⊕ Jt
+w : WholeHalfHandleDomain (handleRadius F t)
+h : totalHandleMap F ⟨s, z⟩ = totalHandleMap F ⟨t, w⟩
+hst : ¬s = t
+hz : totalHandleMap F ⟨s, z⟩ ∈ handleRange F s
+⊢ totalHandleMap F ⟨s, z⟩ ∈ handleRange F t
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:121:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  totalMap F (Sum.inr ⟨s, z⟩)
+in the target expression
+  totalHandleMap F ⟨s, z⟩ ∈ Aold R m
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+m : ℕ
+Db : Ib → Set P
+pb qb : Ib → P
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Cb : (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht
+a : ↑(Aold R m)
+s : Ib ⊕ Jt
+z : WholeHalfHandleDomain (handleRadius F s)
+h : totalMap F (Sum.inl a) = totalMap F (Sum.inr ⟨s, z⟩)
+⊢ totalHandleMap F ⟨s, z⟩ ∈ Aold R m
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:124:55: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:125:10: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:131:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  totalMap F (Sum.inr ⟨s, z⟩)
+in the target expression
+  totalHandleMap F ⟨s, z⟩ ∈ Aold R m
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+m : ℕ
+Db : Ib → Set P
+pb qb : Ib → P
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Cb : (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (R.inputs.level m) {x | (bottom ↑U) x ∈ retainedSet R m}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (R.inputs.level m) {x | (top ↑U) x ∈ retainedSet R m}
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+F : FiniteSmoothRetainedFamily R m Tb Cb Hb Tt Ct Ht
+s : Ib ⊕ Jt
+z : WholeHalfHandleDomain (handleRadius F s)
+a : ↑(Aold R m)
+h : totalMap F (Sum.inr ⟨s, z⟩) = totalMap F (Sum.inl a)
+⊢ totalHandleMap F ⟨s, z⟩ ∈ Aold R m
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:134:56: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:135:52: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean:136:12: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
