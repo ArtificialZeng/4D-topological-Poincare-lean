@@ -1,0 +1,78 @@
+{
+  "task_id": "CX-ACTUAL-OPPOSITE-PHYSICAL-PAIR-ATLAS",
+  "status": "author_verified_candidate",
+  "independent_review": "NOT_PERFORMED_FOR_NEW_AUTHOR_PACKET",
+  "terminal": "Poincare4D.ActualOppositePhysicalPairAtlas.exists_actual_opposite_physical_pair_atlas",
+  "explicit_inputs": [
+    "F : CofinalFamily R",
+    "n : \u2115"
+  ],
+  "actual_side": "oppositePhysicalTail F n = closure ((physicalTail F (n+1))\u1d9c)",
+  "same_models_and_physical_clock": true,
+  "new_F_Q_exhaustion_chosen": false,
+  "sources": [
+    {
+      "path": "source/OppositePairChart.lean",
+      "sha256": "385a189f560e5a33f4d72489694dc18a57976199efc9094e95beaa2427b9bf08"
+    },
+    {
+      "path": "source/ActualOppositePhysicalPairAtlas.lean",
+      "sha256": "fa5a3c936615868ef0b22f11f3dc74cfe8d7e066b19c8343ffb359e2bfad0e44"
+    },
+    {
+      "path": "source/Audit.lean",
+      "sha256": "e5c80745c230ad6d0669e23707f7202709f396244863e15646e00d3b808834e5"
+    }
+  ],
+  "validation": {
+    "lean": "official Lean 4.35.0",
+    "primary_receipts": [
+      "OppositePairChart-001",
+      "ActualOppositePhysicalPairAtlas-001"
+    ],
+    "primary_empty_logs": true,
+    "audit_receipt": "Audit-001",
+    "all_owned": 14,
+    "named": 10,
+    "generated": 4,
+    "module_counts": {
+      "OppositePairChart": 13,
+      "ActualOppositePhysicalPairAtlas": 1
+    },
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "safety": "PASS",
+    "explicit_axiom_queries": 6,
+    "dependency_rebuild": false,
+    "repeated_audit": false
+  },
+  "dependencies": [
+    {
+      "name": "actual full physical frontier atlas",
+      "commit": "80ee53e3470294eb099e88d9fde520fbcb764a5f"
+    },
+    {
+      "name": "DS158 actual opposite frontier",
+      "commit": "37fe72be98cd40166f1d7b5ac13d12215e740aab",
+      "module": "ActualOppositePhysicalFrontier",
+      "lemma": "Poincare4D.ActualOppositePhysicalFrontier.oppositePhysicalTail_frontier"
+    }
+  ],
+  "freeze_observed_environment_sha256": "60e001233ababe8b409c9dd2086bc990644702052d8d3faf60a40d7a3a379ff6",
+  "environment_at_build_start_recorded": false,
+  "nonclaims": [
+    "outside collar",
+    "ambient bicollar",
+    "ambient extension",
+    "smooth rounding",
+    "relative exchange",
+    "Whitney/DET",
+    "proper product",
+    "original Freedman/Poincare theorem"
+  ],
+  "write_scope_only": true,
+  "git_engine_ui_used": false
+}
