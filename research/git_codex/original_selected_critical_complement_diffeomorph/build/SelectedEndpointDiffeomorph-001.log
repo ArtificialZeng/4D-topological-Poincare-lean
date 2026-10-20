@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_selected_critical_complement_diffeomorph/SelectedEndpointDiffeomorph.lean:45:7: error(lean.unknownIdentifier): Unknown identifier `handleHeight_eq_radius_sq`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_selected_critical_complement_diffeomorph/SelectedEndpointDiffeomorph.lean:39:72: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+a b : ℝ
+N : Set ↑(CappedCylinder ↑U)
+D₀ : OriginalMorseData U g f₀ f₁
+J : JointFamily U g f₀ f₁ a b N
+q : ↑{x | g x ∈ Icc a b ∧ IsCriticalPointAt nativeModel g x}
+hq : J.interior.k q = 2
+S : RegularSphereChart (J.interior.D q) := selectedSphereChart D₀ J q
+Dq : MorseChart 5 2 two_le_five (g ↑q) fiveModel g := indexTwoChart ((refinedJointFamily D₀ J).interior.D q) hq
+hl : RegularAt (g ↑q - handleHeight S.chart)
+hu : RegularAt (g ↑q + handleRadius S.chart ^ 2 / 2)
+hh : handleHeight Dq = handleHeight S.chart
+⊢ let Dq := indexTwoChart ((refinedJointFamily D₀ J).interior.D q) hq;
+  RegularAt (g ↑q - handleHeight Dq) ∧ RegularAt (g ↑q + handleHeight Dq / 2)

@@ -1,0 +1,23 @@
+# Original selected canonical critical-complement diffeomorphism
+
+Author-compiled checkpoint in two new mathematical modules. The all-owned audit checks four declarations, including the simplifier-generated `indexTwoChart.congr_simp`, with only `propext`, `Classical.choice` and `Quot.sound`; no owned axiom, unsafe/partial declaration or implementedBy is present. This records formal build evidence, not independent semantic acceptance.
+
+`selected_indexTwo_endpoint_regularities` derives the native, bottom and top regularity functions at each of the two literal energies `c-h` and `c+h/2`. It uses exactly `S := selectedSphereChart D₀ J q`. The chosen chart in `refinedJointFamily D₀ J` is definitionally `S.chart`; `indexTwoChart_handleHeight` preserves its height. The lower result is `regularSphereChart_lower_regular S`. The upper result is `regularSphereChart_upper_regular S`, rewritten from `c+radius²/2` with `handleHeight_eq_radius_sq S.chart`. No endpoint regularity is an input.
+
+`exists_refined_selected_canonical_complement_diffeomorph` consumes the original same-family separation assumptions needed by the existing field supplier and the valid geometric radius. It invokes `exists_refined_joint_safe_slab_field_and_flow D₀ J`, with `J` the original family; it does not refine an already refined chart. The endpoint regularity proofs are existential outputs. They install exactly `actualFullLevelSmoothChartedSpace` at the two endpoint levels. The produced diffeomorphism is the existing `canonicalComplementDiffeomorph hρ hρr Φ D₀ loI loB loT upI upB upT`, on the OPEN complements of the SAME closed rb chart ball in those canonical full levels.
+
+`exists_original_selected_critical_complement_diffeomorph` takes only the original topological charted, T2 four-manifold data `M`, `h : M ≃ₕ Sphere4` and `p : M`. It reconstructs `R₀`, obtains the actual boundary-separated `Rsep`, and exposes this `Rsep` as an output. Its selected realization is explicitly `R := refinedOriginalRealization Rsep`. At stage `n`, the field/flow and endpoint regularity consumer uses `Rsep.data` and `Rsep.inputs.family n`; that chart is precisely the chart of `R.inputs.family n`. Native critical-value injectivity and physical separation are obtained internally and retained as outputs. Existing stage frames, collars and smooth buffer transports are also retained. No representation of an opaque existential `Rgood` is inferred.
+
+For every actual stage index-two point `q` and every valid clearance radius, the theorem outputs lower/upper `RegularAt`, the actual field `F`, complete flow `Φ`, and a canonical smooth complement diffeomorphism `E`. With `ell=c-h`, `upper=c+h/2` and `T=upper-ell`, its exact ambient formulas are `((E x).val.val) = Φ.flow x.val.val T` and `((E.symm y).val.val) = Φ.flow y.val.val (-T)`. Both the forward and inverse preserve membership in each ORIGINAL physical end set by iff. The geometric radius is still quantified over valid positive radii; this result does not itself choose a separate whole-belt clearance radius.
+
+The original endpoint has no endpoint regularity, gap/window/singleton, desired field/flow/transport, or regular band through the critical point as input. No alternative pullback atlas or equality of old and smaller handle images is used. Critical attachment/local gluing, corner rounding, cancellation, Whitney/Casson/DET and the final Poincare theorem remain outside this checkpoint.
+
+The canonical dependency is root-recorded commit `eef31876c8204c39204d396caccd78f85bd39253`. The same selected dynamics dependency is root-recorded `1c27f9dd7` (peer `b4d1`); the genuine inverse dependency is `5c25a7650665dcf9d8843dd4e5e979a74ca405d4`. Their sources and existing object banks were read/reused without rebuilding or editing them.
+
+Final command, executed in this scope:
+
+```text
+python3 compile.py SelectedEndpointDiffeomorph OriginalSelectedComplementDiffeomorph Audit
+```
+
+The executable reports official Lean 4.35.0 (commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, Release). Final successful receipts are `build/SelectedEndpointDiffeomorph-004.json`, `build/OriginalSelectedComplementDiffeomorph-002.json`, and `build/Audit-001.json`. Both math logs are empty. The audit reports module counts 3+1=4 and prints the complete elaborated signatures and headline axiom dependencies. Earlier failed attempts are preserved, and earlier successful receipts using inherited environment metadata are superseded by these final receipts. `READY_FOR_COMMIT.json` binds the frozen source, environment, commands, logs and receipts by SHA-256. No Git/index, old source, original worker or UI mutation was performed.

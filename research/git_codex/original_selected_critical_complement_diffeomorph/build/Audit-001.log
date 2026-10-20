@@ -1,0 +1,161 @@
+AUDIT	Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.exists_refined_selected_canonical_complement_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalSmoothSphereTubes.indexTwoChart.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.selected_indexTwo_endpoint_regularities	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.exists_original_selected_critical_complement_diffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SelectedEndpointDiffeomorph	3
+MODULE	OriginalSelectedComplementDiffeomorph	1
+COUNT	4
+@Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.selected_indexTwo_endpoint_regularities : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {a b : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hq : J.interior.k q = 2),
+  have Dq :=
+    Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+      ((Poincare4D.RegularChartFamilyRefinement.refinedJointFamily D₀ J).interior.D q) hq;
+  Poincare4D.CountableMorseSupplier.RegularAt (g ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq) ∧
+    Poincare4D.CountableMorseSupplier.RegularAt (g ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2)
+@Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.exists_refined_selected_canonical_complement_diffeomorph : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {a b : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N),
+  Set.InjOn g
+      {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x} →
+    ∀
+      (q :
+        ↑{x |
+            g x ∈ Set.Icc a b ∧
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g
+                x})
+      (hq : J.interior.k q = 2),
+      ((∀ (y : P),
+            f₀ y = g ↑q →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀
+                  y) ∧
+          ∀ (y : ↥U),
+            f₁ y = g ↑q →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁
+                  y) →
+        ∀ {ρ : ℝ} (hρ : 0 < ρ)
+          (hρr :
+            ρ <
+              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+                  ((Poincare4D.RegularChartFamilyRefinement.refinedJointFamily D₀ J).interior.D q) hq)),
+          let Dq :=
+            Poincare4D.OriginalSmoothSphereTubes.indexTwoChart
+              ((Poincare4D.RegularChartFamilyRefinement.refinedJointFamily D₀ J).interior.D q) hq;
+          have ell := g ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq;
+          have upper := g ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2;
+          ∃ (lo : Poincare4D.CountableMorseSupplier.RegularAt ell) (up :
+            Poincare4D.CountableMorseSupplier.RegularAt upper),
+            have x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g ⋯ ell ⋯ ⋯ ⋯;
+            have x_1 := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g ⋯ upper ⋯ ⋯ ⋯;
+            ∃ F Φ E,
+              (∀ (x_2 : ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr ell)),
+                  ↑↑(E x_2) = Φ.flow (↑↑x_2) (upper - ell)) ∧
+                (∀ (y : ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr upper)),
+                    ↑↑(E.symm y) = Φ.flow (↑↑y) (-(upper - ell))) ∧
+                  (∀ (x_2 : ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr ell)),
+                      (↑↑(E x_2) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                          ↑↑x_2 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                        (↑↑(E x_2) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                          ↑↑x_2 ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                    ∀ (y : ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr upper)),
+                      (↑↑(E.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                          ↑↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                        (↑↑(E.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                          ↑↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+@Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.exists_original_selected_critical_complement_diffeomorph : ∀
+  {M : Type} [inst : TopologicalSpace M] [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M]
+  (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M),
+  ∃ cs,
+    have this := cs;
+    ∃ (hs : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hs;
+      ∃ U Rsep,
+        Set.InjOn Rsep.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                Rsep.function x} ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                  Rsep.function x →
+                (∀ (y : ↑{p}ᶜ),
+                    Rsep.bottom_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.bottom_function y) ∧
+                  ∀ (y : ↥U),
+                    Rsep.top_function y = Rsep.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) Rsep.top_function y) ∧
+            have R := Poincare4D.RegularMorseSphereLevels.refinedOriginalRealization Rsep;
+            Poincare4D.OriginalSmoothBufferTransport.HasOriginalStageFrames R ∧
+              (∀ (n : ℕ),
+                  Nonempty
+                    (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                      (R.inputs.buffer n) ⋯)) ∧
+                ∀ (n : ℕ)
+                  (q :
+                    ↑{x |
+                        R.function x ∈ Set.Icc (R.inputs.buffer n) (R.inputs.level (n + 1)) ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel R.function x})
+                  (hq : (R.inputs.family n).interior.k q = 2) {ρ : ℝ} (hρ : 0 < ρ)
+                  (hρr :
+                    ρ <
+                      Poincare4D.ProperMorseHandleAttachment.handleRadius
+                        (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq)),
+                  let Dq := Poincare4D.OriginalSmoothSphereTubes.indexTwoChart ((R.inputs.family n).interior.D q) hq;
+                  have ell := R.function ↑q - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq;
+                  have upper := R.function ↑q + Poincare4D.ProperMorseHandleAttachment.handleHeight Dq / 2;
+                  ∃ (lo : Poincare4D.CountableMorseSupplier.RegularAt ell) (up :
+                    Poincare4D.CountableMorseSupplier.RegularAt upper),
+                    have x :=
+                      Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U R.function ⋯ ell ⋯ ⋯
+                        ⋯;
+                    have x_1 :=
+                      Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U R.function ⋯ upper ⋯
+                        ⋯ ⋯;
+                    ∃ F Φ E,
+                      (∀
+                          (x_2 :
+                            ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr ell)),
+                          ↑↑(E x_2) = Φ.flow (↑↑x_2) (upper - ell)) ∧
+                        (∀
+                            (y :
+                              ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr
+                                  upper)),
+                            ↑↑(E.symm y) = Φ.flow (↑↑y) (-(upper - ell))) ∧
+                          (∀
+                              (x_2 :
+                                ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr
+                                    ell)),
+                              (↑↑(E x_2) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                  ↑↑x_2 ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                (↑↑(E x_2) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                  ↑↑x_2 ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                            ∀
+                              (y :
+                                ↥(Poincare4D.ActualCriticalSmoothComplementTransport.levelComplementOpen Dq hρ hρr
+                                    upper)),
+                              (↑↑(E.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                  ↑↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                (↑↑(E.symm y) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                  ↑↑y ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.selected_indexTwo_endpoint_regularities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalSelectedCriticalComplementDiffeomorph.exists_original_selected_critical_complement_diffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
