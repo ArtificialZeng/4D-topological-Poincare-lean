@@ -1,0 +1,47 @@
+Poincare4D.OriginalSmoothBufferTransport.exists_actual_distinct_original_realization {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  ∃ R',
+    Set.InjOn R'.function
+        {x |
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+            R'.function x} ∧
+      R'.bottom_retraction = R.bottom_retraction ∧
+        R'.top_retraction = R.top_retraction ∧
+          R'.original_exhaustion = R.original_exhaustion ∧
+            (R'.bottom_function = fun x => R.bottom_function x + (-2 - slabLevel R 0)) ∧
+              (R'.top_function = fun x => R.top_function x + (-2 - slabLevel R 0)) ∧
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R'.function x ↔
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x) ∧
+                  ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R.function x →
+                      DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel
+                          R'.function x =
+                        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel
+                          R.function x
+Poincare4D.OriginalSmoothBufferTransport.exists_original_distinct_framed_realization {M : Type} [TopologicalSpace M]
+  [T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4) (p : M) :
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        Set.InjOn R.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                R.function x} ∧
+          HasOriginalStageFrames R ∧
+            ∀ (n : ℕ),
+              Nonempty
+                (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                  (R.inputs.buffer n) ⋯)
+'Poincare4D.OriginalSmoothBufferTransport.exists_actual_distinct_original_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalSmoothBufferTransport.exists_original_distinct_framed_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

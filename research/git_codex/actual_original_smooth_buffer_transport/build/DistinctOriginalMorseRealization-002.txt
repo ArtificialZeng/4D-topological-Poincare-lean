@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_smooth_buffer_transport/DistinctOriginalMorseRealization.lean:49:4: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+g : ↑(CappedCylinder ↑U) → ℝ
+D : OriginalMorseData U g R.bottom_function R.top_function
+_K : ℕ → Set ↑(CappedCylinder ↑U)
+_hK : ∀ (n : ℕ), IsCompact (_K n)
+_hband : ∀ (n : ℕ), _K n ⊆ R.function ⁻¹' Ioo (slabLevel R n) (slabLevel R (n + 1))
+_hKi : ∀ (n : ℕ), ∀ x ∈ _K n, nativeModel.IsInteriorPoint x
+_hLF : LocallyFinite _K
+_hClosed : IsClosed[instTopologicalSpaceSubtype] (⋃ n, _K n)
+_hEq : EqOn g R.function (⋃ n, _K n)ᶜ
+hCrit : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g x ↔ IsCriticalPointAt nativeModel R.function x
+hIndex :
+  ∀ (x : ↑(CappedCylinder ↑U)),
+    IsCriticalPointAt nativeModel R.function x → morseIndex nativeModel g x = morseIndex nativeModel R.function x
+hInj : InjOn g {x | IsCriticalPointAt nativeModel g x}
+_hMaps :
+  ∀ (n : ℕ),
+    MapsTo g (R.function ⁻¹' Ioo (slabLevel R n) (slabLevel R (n + 1))) (Ioo (slabLevel R n) (slabLevel R (n + 1)))
+hLower : ∀ (x : ↑(CappedCylinder ↑U)), slabLevel R 0 < g x
+_hBottom : ∀ (x : P), g ((bottom ↑U) x) = R.bottom_function x
+_hTop : ∀ (x : ↥U), g ((top ↑U) x) = R.top_function x
+_hN : D.neighborhood = R.data.neighborhood
+_hBN : D.bottom_neighborhood = R.data.bottom_neighborhood \ ⋃ n, _K n
+_hTN : D.top_neighborhood = R.data.top_neighborhood \ ⋃ n, _K n
+d : ℝ := -2 - slabLevel R 0
+G : ↑(CappedCylinder ↑U) → ℝ := fun x => g x + d
+f₀ : P → ℝ := fun x => R.bottom_function x + d
+f₁ : ↥U → ℝ := fun x => R.top_function x + d
+D' : OriginalMorseData U G f₀ f₁ := originalMorseDataAddConst D d
+x : ↑(CappedCylinder ↑U)
+h : slabLevel R 0 < g x
+a✝ : g x + (-2 - min (-4) (R.inputs.level 0 - 1)) ≤ -3
+⊢ False
+failed
