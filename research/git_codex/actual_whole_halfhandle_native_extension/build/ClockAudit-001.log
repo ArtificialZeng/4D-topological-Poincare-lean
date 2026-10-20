@@ -1,0 +1,63 @@
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_12	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock_time	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_11	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters_scalar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock_closedEmbedding	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_3	false	true	#[propext]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters_width	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkTop_map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock_first	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_13	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_10	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters_map	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkTop	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkBottom_map	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeHalfhandleClockRestriction	25
+COUNT	25
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkParameters : {h : ℝ → ℝ} →
+  {w d r : ℝ} →
+    Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleParameters h w d r →
+      (σ : ℝ) → 0 < σ → σ < 1 → Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleParameters h w d r
+@Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkBottom_map : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {D : Set P}
+  {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function a
+      {x |
+        (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (F : Poincare4D.ActualWholeCalibratedHalfhandle.BottomWholeCalibratedHalfhandle R C H) (σ : ℝ) (hσ : 0 < σ)
+  (hσ1 : σ < 1) (z : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+  (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkBottom F σ hσ hσ1).map z =
+    F.map (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock σ hσ hσ1 z)
+@Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkTop_map : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {D : Set ↥U}
+  {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {a : ℝ}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function a
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.RetainedClosedComponents.retained {y | a ≤ R.function y}}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (F : Poincare4D.ActualWholeCalibratedHalfhandle.TopWholeCalibratedHalfhandle R C H) (σ : ℝ) (hσ : 0 < σ) (hσ1 : σ < 1)
+  (z : Poincare4D.ActualWholeCalibratedHalfhandle.WholeHalfHandleDomain F.base.radius),
+  (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkTop F σ hσ hσ1).map z =
+    F.map (Poincare4D.ActualWholeHalfhandleNativeExtension.shrinkClock σ hσ hσ1 z)
