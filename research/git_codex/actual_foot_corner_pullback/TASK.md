@@ -1,0 +1,3 @@
+# CX-ACTUAL-FOOT-CORNER-STRAIGHTENING: actual chart pullback
+
+This exclusive scope consumes the frozen whole-image foot chart, actual seven-constraint local union shape, independent signed slots and ONE finite concave straightening. Construct the true native-interior and native-boundary charts, compose them with the SAME actual B, and give exact whole-source actual Aplus membership. At nativeclock0 preserve the original boundary as a second independent topological face. Literal W-face identification is an adapter for the existing coherent physical record. No frozen source edits, dependency rebuild, Git or Engine operation is authorized.
