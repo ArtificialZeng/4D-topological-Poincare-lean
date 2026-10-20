@@ -1,0 +1,40 @@
+AUDIT	Poincare4D.ActualEnlargedTailFrontier.actual_tube_inner_mem_interior._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.ActualEnlargedTailFrontier.actual_tube_lateral_mem_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualEnlargedTailFrontier.actual_tube_inner_mem_interior	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualEnlargedTailFrontier	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+@actual_tube_inner_mem_interior : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (Q : Poincare4D.OriginalChartedNeatTubeFamily.ChartedFiniteNeatTubeFamily C)
+  (x : (i : Fin n) × Fin (C.pieces i).count) (t : ℝ) (v : Fin 3 → ℝ),
+  0 < t →
+    t < 1 →
+      ‖v‖ < (Q.family.tubes x).radius →
+        ↑(Q.charts x).toPartialEquiv (t, v) ∈ interior (Poincare4D.ActualEnlargedTailConnectivity.enlargedTail Q.family)
+@actual_tube_lateral_mem_frontier : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M] [inst_3 : T2Space M] {f : M → ℝ} {a : ℝ}
+  {n : ℕ} {D S : Set M} {p q : Fin n → M} {γ : Fin n → ℝ → M} {V : Fin n → Set M}
+  {T : (i : Fin n) → Poincare4D.RegularEmbeddedArcTube.RegularArcTube D (p i) (q i)}
+  {B : Poincare4D.ActualOriginalTransverseEndTubes.TransverseTubeFamily f a D p q γ V T}
+  {C : Poincare4D.ActualRetainedTubePieces.RetainedTubeFamily B S}
+  (Q : Poincare4D.OriginalChartedNeatTubeFamily.ChartedFiniteNeatTubeFamily C),
+  IsClosed S →
+    ∀ (x : (i : Fin n) × Fin (C.pieces i).count) (t : ℝ) (v : Fin 3 → ℝ),
+      0 < t →
+        t < 1 →
+          ‖v‖ = (Q.family.tubes x).radius →
+            ↑(Q.charts x).toPartialEquiv (t, v) ∈
+              frontier (Poincare4D.ActualEnlargedTailConnectivity.enlargedTail Q.family)
+'Poincare4D.ActualEnlargedTailFrontier.actual_tube_inner_mem_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualEnlargedTailFrontier.actual_tube_lateral_mem_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

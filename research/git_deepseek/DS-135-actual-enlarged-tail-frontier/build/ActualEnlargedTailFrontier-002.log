@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/source/ActualEnlargedTailFrontier.lean:69:33: error: Application type mismatch: The argument
+  Eq.symm hmap
+has type
+  ↑A.toPartialEquiv w = N.map z
+but is expected to have type
+  (Q.family.tubes x).map z = ↑A.toPartialEquiv w
+in the application
+  Exists.intro z (Eq.symm hmap)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/source/ActualEnlargedTailFrontier.lean:77:38: error: Application type mismatch: The argument
+  IsOpen.mem_nhds hImageOpen hmem'
+has type
+  ↑A.toOpenPartialHomeomorph '' U ∈ 𝓝 (↑(Q.charts x).toPartialEquiv (t, v))
+but is expected to have type
+  enlargedTail Q.family ∈ 𝓝 (↑(Q.charts x).toPartialEquiv (t, v))
+in the application
+  mem_interior_iff_mem_nhds.mpr (IsOpen.mem_nhds hImageOpen hmem')
