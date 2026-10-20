@@ -1,0 +1,22 @@
+import ActualBoundaryPsiPageHomeo
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the inverse return map claimed to be the return map. -/
+theorem control_tauInv (p : Page s) : (pageTauHomeo s).symm p = pageTau s p := by
+  show pageTauInv s p = pageTau s p
+  rfl
+
+/-- CONTROL 2 (must fail): the stretch isotopy claimed to end at the identity. -/
+theorem control_strIso_one (p : Page s) : (strIso s).H 1 p = p := by
+  rw [strIso_one]
+
+/-- CONTROL 3 (must fail): the level path claimed to end at the floor level. -/
+theorem control_strLev : strLev 1 = thF := by
+  rw [strLev_one]
+
+end Poincare4D.ActualBoundaryPsi
