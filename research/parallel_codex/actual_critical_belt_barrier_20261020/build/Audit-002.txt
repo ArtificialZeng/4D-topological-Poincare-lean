@@ -1,0 +1,116 @@
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius_lt_chart_radii	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_disjoint_bottom	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_native_interior	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall_eq_inverse	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius_pos	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_disjoint_ends	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrier_carrier_subset_smooth_image	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrier_model_subset_smoothBall	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.chartComplementRadius_eq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius._proof_1	#[propext]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.modelClosedBall_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius_sq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.exists_actual_next_belt_barrier._simp_1_1	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_disjoint_top	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.attachingSphere_range_subset_barrierCarrier	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall_avoids_cleared_set	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.radius_lt_chartComplementRadius	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.modelClosedBall	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall_subset_target	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrier_carrier_nonempty	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.incoming_closedChartBall_in_closed_attachingTube	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCommonLevelNext.movedBeltAtNext.congr_simp	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.barrierRadius_bounds	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.exists_actual_next_belt_barrier	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualCriticalBeltBarrier.closedChartBall_closed	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalChartBallBarrier	17
+MODULE	ActualNextBeltBarrier	3
+MODULE	BarrierSmoothSourceBounds	4
+MODULE	JointChartBallInterior	4
+COUNT	28
+@Poincare4D.ActualCriticalBeltBarrier.incoming_closedChartBall_in_closed_attachingTube : ∀ {n k : ℕ} {hk : k ≤ n}
+  {c : ℝ} {H : Type u_1} {X : Type u_2} [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X]
+  [inst_2 : ChartedSpace H X] {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} {f : X → ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f) {ρ s : ℝ},
+  0 < ρ →
+    ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius D →
+      s ^ 2 ≤ 2 * Poincare4D.ProperMorseHandleAttachment.handleHeight D + 2 * ρ ^ 2 →
+        ∀ (x : Poincare4D.ActualMorseLevelSpheres.AttachingLevel D),
+          ↑x ∈ Poincare4D.ActualCriticalBeltBarrier.closedChartBall D s →
+            ∃ w, ‖↑w.1‖ ≤ ρ ∧ Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D w = x
+'Poincare4D.ActualCriticalBeltBarrier.incoming_closedChartBall_in_closed_attachingTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCriticalBeltBarrier.exists_actual_next_belt_barrier : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {a b c₂ cQ : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b}
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Set.Icc a b)
+  (Dq :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five cQ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (hq : cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq ∈ Set.Icc a b)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) {ε : ℝ},
+  0 < ε →
+    have x :=
+      Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+        (cQ - Poincare4D.ProperMorseHandleAttachment.handleHeight Dq) hq;
+    ∃ a',
+      ‖↑a'‖ < ε ∧
+        ‖↑a'‖ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ / 4 ∧
+          IsCompact (Set.range (Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a')) ∧
+            ∃ ρ,
+              0 < ρ ∧
+                ρ < Poincare4D.ProperMorseHandleAttachment.handleRadius Dq ∧
+                  0 < Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ∧
+                    2 * Poincare4D.ProperMorseHandleAttachment.handleHeight Dq <
+                        Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ^ 2 ∧
+                      Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ ^ 2 <
+                          2 * Poincare4D.ProperMorseHandleAttachment.handleHeight Dq + 2 * ρ ^ 2 ∧
+                        Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ < Dq.R ∧
+                          Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ < Dq.smoothRadius ∧
+                            IsCompact
+                                (Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+                                  (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ)) ∧
+                              IsClosed
+                                  (Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+                                    (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ)) ∧
+                                Disjoint
+                                  (Set.range fun u =>
+                                    ↑(Poincare4D.ActualCommonLevelNext.movedBeltAtNext D₂ h₂ Dq hq B a' u))
+                                  (Poincare4D.ActualCriticalBeltBarrier.closedChartBall Dq
+                                    (Poincare4D.ActualCriticalBeltBarrier.barrierRadius Dq ρ))
+'Poincare4D.ActualCriticalBeltBarrier.exists_actual_next_belt_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_disjoint_ends : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (J : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ a b N)
+  (q :
+    ↑{x |
+        g x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x})
+  (hq : J.interior.k q = 2) {ρ : ℝ},
+  0 < ρ →
+    ρ <
+        Poincare4D.ProperMorseHandleAttachment.handleRadius
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) →
+      Disjoint
+        (Poincare4D.ActualCriticalBeltBarrier.closedChartBall
+          (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq)
+          (Poincare4D.ActualCriticalBeltBarrier.barrierRadius
+            (Poincare4D.OriginalSmoothSphereTubes.indexTwoChart (J.interior.D q) hq) ρ))
+        (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.ActualCriticalBeltBarrier.joint_closedChartBall_disjoint_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

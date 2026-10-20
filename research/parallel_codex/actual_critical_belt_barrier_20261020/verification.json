@@ -1,0 +1,129 @@
+{
+  "status": "COMPILED_CURRENT_SOURCES_ALL_OWNED_STD3_SAFETY",
+  "lean_version": "4.35.0",
+  "environment": "environment.json",
+  "mathematical_modules": 4,
+  "owned_modules": {
+    "OriginalChartBallBarrier": 17,
+    "ActualNextBeltBarrier": 3,
+    "BarrierSmoothSourceBounds": 4,
+    "JointChartBallInterior": 4
+  },
+  "owned_declarations": 28,
+  "builds": {
+    "OriginalChartBallBarrier": {
+      "source": "OriginalChartBallBarrier.lean",
+      "source_sha256": "5b0adf277bd72c1c6353d8e63d2c70e24e4f59e28ce4382b517af8a28c84e91d",
+      "receipt": "build/OriginalChartBallBarrier-002.json",
+      "log": "build/OriginalChartBallBarrier-002.txt",
+      "exit_code": 0,
+      "seconds": 7.369519417,
+      "current_source_matches_receipt": true,
+      "zero_warning": true,
+      "object": "objects/OriginalChartBallBarrier.olean"
+    },
+    "ActualNextBeltBarrier": {
+      "source": "ActualNextBeltBarrier.lean",
+      "source_sha256": "e57f2829a79d8d8ebe04182e35b68e5fa432d1b497ec5164d9effef7e2d08e28",
+      "receipt": "build/ActualNextBeltBarrier-002.json",
+      "log": "build/ActualNextBeltBarrier-002.txt",
+      "exit_code": 0,
+      "seconds": 6.6235409579999995,
+      "current_source_matches_receipt": true,
+      "zero_warning": true,
+      "object": "objects/ActualNextBeltBarrier.olean"
+    },
+    "BarrierSmoothSourceBounds": {
+      "source": "BarrierSmoothSourceBounds.lean",
+      "source_sha256": "f845ba9e44aa7e6c639e58613db68dff8b899204afdefa3884f6820a823cc70c",
+      "receipt": "build/BarrierSmoothSourceBounds-003.json",
+      "log": "build/BarrierSmoothSourceBounds-003.txt",
+      "exit_code": 0,
+      "seconds": 6.61682725,
+      "current_source_matches_receipt": true,
+      "zero_warning": true,
+      "object": "objects/BarrierSmoothSourceBounds.olean"
+    },
+    "JointChartBallInterior": {
+      "source": "JointChartBallInterior.lean",
+      "source_sha256": "d634c2216105d79458404383d49e937c5cb03b70a27b11f5785926a34b0f6cde",
+      "receipt": "build/JointChartBallInterior-001.json",
+      "log": "build/JointChartBallInterior-001.log",
+      "exit_code": 0,
+      "seconds": 6.659690458,
+      "current_source_matches_receipt": true,
+      "zero_warning": true,
+      "object": "objects/JointChartBallInterior.olean"
+    },
+    "Audit": {
+      "source": "Audit.lean",
+      "source_sha256": "42644f92ff219d5a4ec3fe29b973ae689f61ac8af39c50eb109b0e14e16a4816",
+      "receipt": "build/Audit-002.json",
+      "log": "build/Audit-002.txt",
+      "exit_code": 0,
+      "seconds": 7.893357625000001,
+      "current_source_matches_receipt": true,
+      "zero_warning": true,
+      "object": "objects/Audit.olean"
+    }
+  },
+  "pins": {
+    "original_local_complement": "90dd70f66",
+    "actual_same_level_attaching_tube_clearance": "e109a6dae"
+  },
+  "namespace": "Poincare4D.ActualCriticalBeltBarrier",
+  "main_geometric_theorem": "incoming_closedChartBall_in_closed_attachingTube",
+  "actual_whole_belt_consumer": "exists_actual_next_belt_barrier",
+  "joint_geometry": [
+    "joint_closedChartBall_native_interior",
+    "joint_closedChartBall_disjoint_ends"
+  ],
+  "audit": {
+    "receipt": "build/Audit-002.json",
+    "log": "build/Audit-002.txt",
+    "all_owned_declarations": 28,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejected": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ]
+  },
+  "radius": {
+    "definition": "sqrt (2 * handleHeight D + rho^2)",
+    "inputs": [
+      "0 < rho",
+      "rho < handleRadius D"
+    ],
+    "proved": [
+      "2h < s^2 < 2h+2rho^2",
+      "s < chartComplementRadius D",
+      "s < D.R",
+      "s < D.smoothRadius"
+    ]
+  },
+  "geometry": {
+    "carrier": "D.chi image of {y | morseNorm n y <= s}",
+    "inclusion_scope": "Carrier intersected with the SAME original incoming level c-h; the full ambient ball is not asserted to lie in a lower-dimensional tube",
+    "normal_cutoff": "All original attaching-tube normal vectors satisfy norm <= rho",
+    "factorization": "Produced using the literal original attachingTubeInverse and its proved right inverse; not supplied as a hypothesis",
+    "whole_belt": "Ambient range of every actual movedBeltAtNext point is disjoint from the full ambient closed chart-ball carrier"
+  },
+  "residual_inputs": [
+    "The actual clearance consumer retains the existing smooth original manifold/function, two original charts, three-stratum RegularBand, exact energy memberships, SmoothTransportFamily B and positive epsilon",
+    "Joint native-interior and physical-end conclusions apply when Dq is the index-two reindexing of the supplied original JointFamily chart"
+  ],
+  "not_claimed": [
+    "A global radial-shell/exterior vector field or flow",
+    "Transport across a critical level",
+    "Whitney disks/moves or cancellation",
+    "A replacement chart or equal-energy model"
+  ],
+  "reference_libraries_rebuilt": false,
+  "git_or_index_modified": false
+}
