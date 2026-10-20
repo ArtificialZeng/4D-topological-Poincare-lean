@@ -1588210,6 +1588210,27 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-20",
       "daily_calls": 78
+    },
+    {
+      "at": "2026-10-20T21:09:10.672587+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ORIGINAL-FINITE-PI0-AUGMENTATION",
+      "candidate_sha": "73359acd001275bec065b26c0073bda0890d6855",
+      "record_sha256": "5246375724db7153535f045f24a23f445dbe15868117a7e15dfcd4aa8b5ed31a"
+    },
+    {
+      "at": "2026-10-20T21:09:10.827892+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-ACTIVE-SLOT-COORDINATES",
+      "candidate_sha": "863428b0eab3100828aaa2afd180910ae8e0df22",
+      "record_sha256": "a3cded2ee9bf0a24ec6f114c6889418bcb54171d8469e18093534ea42c46ef2d"
+    },
+    {
+      "at": "2026-10-20T21:09:10.827947+00:00",
+      "kind": "progress_report_exact_candidates",
+      "codex_finite_augmentation": "73359acd001275bec065b26c0073bda0890d6855",
+      "codex_actual_signed_coordinates": "863428b0eab3100828aaa2afd180910ae8e0df22",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1589134,7 +1589155,7 @@
       "deepseek": 78
     }
   },
-  "updated_at": "2026-10-20T21:07:21.932011+00:00",
+  "updated_at": "2026-10-20T21:09:10.827950+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1621545,14 +1621566,68 @@
       "dependencies": [
         "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING"
       ],
-      "state": "IN_PROGRESS",
-      "status": "AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SCOPED_ACCEPTANCE_PENDING",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-actual-active-slot-coordinates",
       "theorem_statement": "Faithful active signed-affine coordinates with actual native4slot injection, inverse and inactive identity; not duplicate union/minmax, preserveclock whenroofinactive.",
       "consumer": "Actual original properhandle exchange path",
-      "updated_at": "2026-10-20T20:59:39.369382+00:00"
+      "updated_at": "2026-10-20T21:09:10.827923+00:00",
+      "development_candidates": {
+        "CX-ACTUAL-ACTIVE-SLOT-COORDINATES": {
+          "863428b0eab3100828aaa2afd180910ae8e0df22": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-ACTIVE-SLOT-COORDINATES",
+            "candidate_sha": "863428b0eab3100828aaa2afd180910ae8e0df22",
+            "base_sha": "73359acd001275bec065b26c0073bda0890d6855",
+            "sources": {
+              "research/git_codex/actual_active_slot_coordinates/SignedSlotCoordinates.lean": "bd530f2ccbc922f3d4422046fd4ddfe50cabf1b13cf0562df92cb2656ddff92f",
+              "research/git_codex/actual_active_slot_coordinates/ActualActiveSlotCoordinates.lean": "dec87086da00430d8b34ed57dc4dd7139a486ecf97235e8ce4725edb16842d76",
+              "research/git_codex/actual_active_slot_coordinates/Audit.lean": "d78efd544b40e1a98d03931ce77778623403822ad2f33175d400cb805dbd07b7"
+            },
+            "build": {
+              "module": "ActualActiveSlotCoordinates",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates/ActualActiveSlotCoordinates.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates/objects/ActualActiveSlotCoordinates.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates",
+              "exit_code": 0,
+              "started_at": "2026-10-20T21:01:22.619251+00:00",
+              "finished_at": "2026-10-20T21:01:33.133175+00:00",
+              "seconds": 10.503958,
+              "source_sha256": "dec87086da00430d8b34ed57dc4dd7139a486ecf97235e8ce4725edb16842d76",
+              "source_sha256_after": "dec87086da00430d8b34ed57dc4dd7139a486ecf97235e8ce4725edb16842d76",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates/build/ActualActiveSlotCoordinates-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "environment.json",
+              "environment_sha256": "920ae04d55f1eaf154d8f1f5c8196d29bb4ddd22f963b2f6ba57f64bd6387c96",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_active_slot_coordinates/objects/ActualActiveSlotCoordinates.olean",
+              "olean_sha256": "5051cf43be5b35534986a1d963ff944666b5888c76e8a04088cb5ad2c156f3b4"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-FOOT-CORNER-STRAIGHTENING",
+                "candidate_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03"
+              }
+            ],
+            "record_sha256": "a3cded2ee9bf0a24ec6f114c6889418bcb54171d8469e18093534ea42c46ef2d",
+            "recorded_at": "2026-10-20T21:09:10.827860+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-ACTIVE-SLOT-COORDINATES": "863428b0eab3100828aaa2afd180910ae8e0df22"
+      },
+      "candidate_sha": "863428b0eab3100828aaa2afd180910ae8e0df22",
+      "base_sha": "73359acd001275bec065b26c0073bda0890d6855",
+      "all_owned_checked": 78,
+      "next_step": "Use exact frozen candidate immediately for scoped downstream development; substantive milestone semantic review remains separate."
     },
     "CX-ACTUAL-FOOT-CORNER-PULLBACK": {
       "id": "CX-ACTUAL-FOOT-CORNER-PULLBACK",
@@ -1621588,14 +1621663,80 @@
         "CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY",
         "CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS"
       ],
-      "state": "IN_PROGRESS",
-      "status": "AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STD3_SCOPED_ACCEPTANCE_PENDING",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "cx-original-finite-pi0-augmentation",
       "theorem_statement": "OriginalR supplies samej/k/all originalgeom witnesses, samefiniteDS140Aplus anduniform both-end deepWCC=>physicalAplusJoinedIn without p/q ordesiredjoin finalinputs. Notrounded/exchange/globalpi0/product.",
       "consumer": "Actual original properhandle exchange path",
-      "updated_at": "2026-10-20T20:59:39.369390+00:00"
+      "updated_at": "2026-10-20T21:09:10.672625+00:00",
+      "development_candidates": {
+        "CX-ORIGINAL-FINITE-PI0-AUGMENTATION": {
+          "73359acd001275bec065b26c0073bda0890d6855": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ORIGINAL-FINITE-PI0-AUGMENTATION",
+            "candidate_sha": "73359acd001275bec065b26c0073bda0890d6855",
+            "base_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+            "sources": {
+              "research/git_codex/original_finite_pi0_augmentation/source/Audit.lean": "cc8ce957c09b79099f53d237dc40dce7c9057261da6650e2b473bdc451a562b0",
+              "research/git_codex/original_finite_pi0_augmentation/source/OriginalFinitePi0Augmentation.lean": "25d461115ce1a36be8e34082c508bc82bc1c9ccadfde3571d70a88624f3ebdc5",
+              "research/git_codex/original_finite_pi0_augmentation/source/OriginalFiniteStageGeometry.lean": "2e67a281c43d4b47c6a947aea2d06cd2171954533d7d651eb85e93ccfd10f144",
+              "research/git_codex/original_finite_pi0_augmentation/source/OriginalForestEndpoints.lean": "e0c950f0ec8155001a31202e24107208b23db4c1869e9ba91c0e1d51087ba9a9"
+            },
+            "build": {
+              "module": "OriginalFinitePi0Augmentation",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/source/OriginalFinitePi0Augmentation.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/objects/OriginalFinitePi0Augmentation.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation",
+              "started_at": "2026-10-20T20:57:07.150849+00:00",
+              "finished_at": "2026-10-20T20:57:18.337495+00:00",
+              "exit_code": 0,
+              "source_sha256": "25d461115ce1a36be8e34082c508bc82bc1c9ccadfde3571d70a88624f3ebdc5",
+              "source_sha256_after": "25d461115ce1a36be8e34082c508bc82bc1c9ccadfde3571d70a88624f3ebdc5",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/build/OriginalFinitePi0Augmentation-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_finite_pi0_augmentation/objects/OriginalFinitePi0Augmentation.olean",
+              "olean_sha256": "54fc7c3c39cffce9f77a02ebc50dfc4b91e7d1a5021058c93463d5175d0df8ce"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY",
+                "candidate_sha": "0ac3f3b9691bdc94baa3f5ab13b61e0741d3ee1a"
+              },
+              {
+                "task_id": "DS-147-ACTUAL-FINITE-COMPONENT-ENDPOINTS",
+                "candidate_sha": "7de5561b3236392ec0dd1cc0aaa7cb08cb7fce8e"
+              },
+              {
+                "task_id": "CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY",
+                "candidate_sha": "323c70b0025f98ddc6e3fa97d5df766dc1b3f188"
+              },
+              {
+                "task_id": "CX-ACTUAL-HALFHANDLE-ENDPOINT-CONNECTIONS",
+                "candidate_sha": "39b78899c4c74377e201e532441ae02177db7f20"
+              }
+            ],
+            "record_sha256": "5246375724db7153535f045f24a23f445dbe15868117a7e15dfcd4aa8b5ed31a",
+            "recorded_at": "2026-10-20T21:09:10.672289+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ORIGINAL-FINITE-PI0-AUGMENTATION": "73359acd001275bec065b26c0073bda0890d6855"
+      },
+      "candidate_sha": "73359acd001275bec065b26c0073bda0890d6855",
+      "base_sha": "0a93e60b4ac5a46bc8d30c022df3746884311d03",
+      "all_owned_checked": 133,
+      "next_step": "Use exact frozen candidate immediately for scoped downstream development; substantive milestone semantic review remains separate."
     },
     "DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER": {
       "id": "DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER",
@@ -1621647,6 +1621788,24 @@
       "dependency_pins": [],
       "claimed_at": "2026-10-20T21:07:20.068715+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY": {
+      "id": "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/actual_compact_proper_halfhandle_homotopy/"
+      ],
+      "dependencies": [
+        "DS-146-ACTUAL-ENLARGED-TAIL-RELATIVE-COLLAPSE"
+      ],
+      "state": "IN_PROGRESS",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "ANY same actual finite family F: internally construct compact whole-image K, outside-K fixing, K-invariance and actual Aplus local compactness; specialize DS149 for uniform proper collapse, without Aold compactness input.",
+      "consumer": "Controlled relative actual halfhandle exchange on same W",
+      "updated_at": "2026-10-20T21:09:10.827936+00:00"
     }
   },
   "recovery": {
@@ -1622895,6 +1623054,20 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "143f5e22f1a75ce8b77a84bbbdf50ccff0d364cc6c5866b357661c11b45f2f83",
       "updated_at": "2026-10-20T20:59:39.369339+00:00"
+    },
+    "cx-original-finite-pi0-augmentation": {
+      "task_id": "CX-ORIGINAL-FINITE-PI0-AUGMENTATION",
+      "candidate_sha": "73359acd001275bec065b26c0073bda0890d6855",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "5246375724db7153535f045f24a23f445dbe15868117a7e15dfcd4aa8b5ed31a",
+      "updated_at": "2026-10-20T21:09:10.672578+00:00"
+    },
+    "cx-actual-active-slot-coordinates": {
+      "task_id": "CX-ACTUAL-ACTIVE-SLOT-COORDINATES",
+      "candidate_sha": "863428b0eab3100828aaa2afd180910ae8e0df22",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "a3cded2ee9bf0a24ec6f114c6889418bcb54171d8469e18093534ea42c46ef2d",
+      "updated_at": "2026-10-20T21:09:10.827884+00:00"
     }
   },
   "dispatch_context_policy": {
