@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_strict_halfhandle_interior/source/StrictFootInterior.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑B.chart.symm (↑B.chart.toPartialEquiv z)
+in the target expression
+  ‖(↑B.chart.symm.toPartialEquiv (↑B.chart.toPartialEquiv z)).1.2‖ < r ∧
+    ↑(↑B.chart.symm.toPartialEquiv (↑B.chart.toPartialEquiv z)).2 < 1 / 2
+
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+H : Type u_2
+inst✝² : TopologicalSpace H
+J : ModelWithCorners ℝ E H
+X : Type u_3
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+old : PartialDiffeomorph arcEndModel J ArcEndParameters X ∞
+A K : Set X
+r c : ℝ
+B : OpenFootPairChart old A r c
+hwhole : ∀ z ∈ B.chart.source, ↑B.chart.toPartialEquiv z ∈ K ↔ wholeBox r c z
+z : ArcEndParameters
+hz : z ∈ B.chart.source
+hn : ‖z.1.2‖ < r
+hs : ↑z.2 < 1 / 2
+V : Set ArcEndParameters := {w | ‖w.1.2‖ < r ∧ ↑w.2 < 1 / 2}
+hV : IsOpen V
+N : Set X := B.chart.target ∩ ↑B.chart.symm.toPartialEquiv ⁻¹' V
+hN : IsOpen[inst✝¹] N
+⊢ ‖(↑B.chart.symm.toPartialEquiv (↑B.chart.toPartialEquiv z)).1.2‖ < r ∧
+    ↑(↑B.chart.symm.toPartialEquiv (↑B.chart.toPartialEquiv z)).2 < 1 / 2
