@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:39:15.848118+00:00
+Updated: 2026-10-20T16:39:18.191768+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,13 +38,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | READY | Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/READY_FOR_COMMIT.json' |
+| DS-133-MARKED-CLOSED-TUBE-NORMALIZATION | deepseek | CLAIMED | Development pull claim development-pull-43e9e7458c7c49f998faf792f1a4090c |
 | CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY | codex | IN_PROGRESS |  |
 | CX-NEAT-TUBE-AMBIENT-CHART | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-133-MARKED-CLOSED-TUBE-NORMALIZATION |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -686,6 +686,7 @@ External reservation development-pull-96c38b74452b4f09b4ae4e507a5a1d21: HANDED_O
 External reservation CX-ORIGINAL-FINITE-NEAT-TUBE-FAMILY: INTERNAL_CODEX_REAL_FINITE_WHOLE_TUBE_PRODUCER — 
 External reservation CX-NEAT-TUBE-AMBIENT-CHART: ROOT_AUTHOR — 
 External reservation CX-CLAUDE-TARGET-WINDOW-PRODUCT: EXACT_TARGET_CONTRACT_EXTRACTION_NO_PROOF_CLAIM — 
+External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
