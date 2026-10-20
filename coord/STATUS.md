@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T20:48:08.387411+00:00
+Updated: 2026-10-20T20:52:46.129072+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -756,7 +756,7 @@ External reservation CX-ACTUAL-FINITE-BOUNDARY-COMPONENT-SELECTION: AUTHOR_COMPI
 External reservation development-pull-1474e0c6624d40769b932a46e9975eb5: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/READY_FOR_COMMIT.json'
 External reservation CX-ORIGINAL-PROTECTED-OPEN-FOOT-PAIR-FAMILY: AUTHOR_COMPILED_STD3_PEER_SCOPED_PASS — 
 External reservation CX-ACTUAL-PHYSICAL-RETAINED-COMPONENT-INFINITE: AUTHOR_COMPILED_STD3_SCOPED — 
-External reservation DS-147-ACTUAL-FINITE-COMPONENT-ENDPOINTS: ROOT_ACTUAL_SCAFFOLD_PASS_DISTINCT_INCIDENCE_SELECTOR — 
+External reservation DS-147-ACTUAL-FINITE-COMPONENT-ENDPOINTS: AUTHOR_MATH_COMPILED_ROOT_FIRST_AUDIT_ALL19_STD3 — 
 External reservation development-pull-b16923670fc346028cda572d7794edb7: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-147-actual-finite-component-endpoints/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
