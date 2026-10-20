@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T22:41:20.031609+00:00
+Updated: 2026-10-20T22:43:28.303422+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,11 +40,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
-| DS-154-THINNED-PHYSICAL-KERNELS | deepseek | CLAIMED | Development pull claim development-pull-cbe2181952554313b7d96d4e7ea6d917 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-154-THINNED-PHYSICAL-KERNELS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -797,7 +796,7 @@ External reservation CX-ACTUAL-COFINAL-PHYSICAL-HALFHANDLES: AUTHOR_COMPILED —
 External reservation DS-153-ACTUAL-PHYSICAL-COMPACT-CUTS: EXACT_ACTUAL_ORIGINAL_PHYSICAL_CUT_CONSUMER_PREFLIGHT_PASSED — 
 External reservation development-pull-29782fbadd22479da4e34fe9d4a4c17a: HANDED_OFF — Author compiled a45b075241dd5180dddf67109c5d1751bf4dc478
 External reservation DS-154-THINNED-PHYSICAL-KERNELS: EXACT_THINNED_COMPONENT_KERNEL_CONSUMER — 
-External reservation development-pull-cbe2181952554313b7d96d4e7ea6d917: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-cbe2181952554313b7d96d4e7ea6d917: HANDED_OFF — Author compiled 0ff7c955f25197233dc897292543dd9139d8e453
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
