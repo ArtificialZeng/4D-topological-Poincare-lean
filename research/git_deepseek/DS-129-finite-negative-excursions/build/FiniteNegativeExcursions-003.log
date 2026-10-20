@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:73:55: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:101:24: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => gapPoint tau _a
+Error: Application type mismatch: The argument
+  tau
+has type
+  Fin M → ℝ
+but is expected to have type
+  Fin _a → ℝ
+in the application
+  gapPoint tau
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+M : ℕ
+tau : Fin M → ℝ
+hmono : StrictMono tau
+hI : ∀ (i : Fin M), tau i ∈ Ioo 0 1
+hk : M ≤ M
+hk0 : M > 0
+hkM : ¬M < M
+hM1 : M - 1 < M
+| gapPoint tau M
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:286:24: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => gapPoint tau _a
+Error: Application type mismatch: The argument
+  tau
+has type
+  Fin M → ℝ
+but is expected to have type
+  Fin _a → ℝ
+in the application
+  gapPoint tau
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+phi : ℝ → ℝ
+a : ℝ
+M : ℕ
+tau : Fin M → ℝ
+hmono : StrictMono tau
+hrange : range tau = levelCrossingSet phi a
+hI : ∀ (i : Fin M), tau i ∈ Ioo 0 1
+j : Fin M
+hphia : phi (tau j) = a
+htIcc : tau j ∈ Icc 0 1
+hk : M ≤ M
+ht : tau j ∈ Ioo (gapPoint tau M) (gapPoint tau (M + 1))
+hk0 : M > 0
+hkM : ¬M < M
+hM1 : M - 1 < M
+| gapPoint tau M

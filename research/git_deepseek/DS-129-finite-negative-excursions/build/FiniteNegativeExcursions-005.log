@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:78:55: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:321:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {t | t ∈ Icc 0 1 ∧ phi t = a}
+in the target expression
+  tau i ∈ levelCrossingSet phi a
+
+phi : ℝ → ℝ
+hphi : ContDiff ℝ 1 phi
+a : ℝ
+htrans : ∀ t ∈ Icc 0 1, phi t = a → deriv phi t ≠ 0
+h0 : a < phi 0
+h1 : a < phi 1
+h0ne : phi 0 ≠ a
+h1ne : phi 1 ≠ a
+M : ℕ
+tau : Fin M → ℝ
+hmono : StrictMono tau
+hrange : range tau = {t | t ∈ Icc 0 1 ∧ phi t = a}
+hI : ∀ (i : Fin M), tau i ∈ Ioo 0 1
+c : ℕ → ℝ := gapPoint tau
+hc_eq : ∀ (k : ℕ), c k = gapPoint tau k
+i : Fin M
+⊢ tau i ∈ levelCrossingSet phi a
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:355:63: error: Application type mismatch: The argument
+  hz1
+has type
+  z1 ∈ Ioo (c M) 1
+but is expected to have type
+  z1 ∈ Ioo (c M) (c (M + 1))
+in the application
+  level_sign_constant_of_pos (ContDiff.continuous hphi) hlrM hnoM hz1
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-129-finite-negative-excursions/source/FiniteNegativeExcursions.lean:310:80: error: unsolved goals
+phi : ℝ → ℝ
+hphi : ContDiff ℝ 1 phi
+a : ℝ
+htrans : ∀ t ∈ Icc 0 1, phi t = a → deriv phi t ≠ 0
+h0 : a < phi 0
+h1 : a < phi 1
+h0ne : phi 0 ≠ a
+h1ne : phi 1 ≠ a
+M : ℕ
+tau : Fin M → ℝ
+hmono : StrictMono tau
+hrange : range tau = {t | t ∈ Icc 0 1 ∧ phi t = a}
+hI : ∀ (i : Fin M), tau i ∈ Ioo 0 1
+c : ℕ → ℝ := gapPoint tau
+hc_eq : ∀ (k : ℕ), c k = gapPoint tau k
+htauS : ∀ (i : Fin M), phi (tau i) = a
+htauTrans : ∀ (i : Fin M), deriv phi (tau i) ≠ 0
+hderivAt : ∀ (x : ℝ), HasDerivAt phi (deriv phi x) x
+hgap0 : ∀ t ∈ Ioo (c 0) (c 1), a < phi t
+hgapM : ∀ t ∈ Ioo (c M) (c (M + 1)), a < phi t
+hgap_parity :
+  ∀ k ≤ M, (Even k → ∀ t ∈ Ioo (c k) (c (k + 1)), a < phi t) ∧ (Odd k → ∀ t ∈ Ioo (c k) (c (k + 1)), phi t < a)
+⊢ ∃ N l r,
+    (∀ (i : Fin N),
+        0 < l i ∧ l i < r i ∧ r i < 1 ∧ phi (l i) = a ∧ phi (r i) = a ∧ deriv phi (l i) < 0 ∧ 0 < deriv phi (r i)) ∧
+      (∀ (i j : Fin N), i < j → r i < l j) ∧ {t | t ∈ Icc 0 1 ∧ phi t < a} = ⋃ i, Ioo (l i) (r i)
