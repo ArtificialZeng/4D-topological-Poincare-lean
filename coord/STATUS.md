@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:59:16.261127+00:00
+Updated: 2026-10-20T06:59:28.842855+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -21,12 +21,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
-| DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE | deepseek | READY | One exact changed continuation: actual compiled local derivative/affine helper d419cac57 and absolute packet path; no unchanged retry or duplicate writer |
+| DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE | deepseek | CLAIMED | Development pull claim development-pull-c21190ee36464dcb90e4a1880b897dcb |
 | CX-ORIGINAL-SELECTED-CRITICAL-COMPLEMENT-DIFFEOMORPH | codex | IN_PROGRESS | Author consumes existing exact root6 and canonical35; proves actual selected endpoint supplier, compiles only new modules and all-owned Audit. Full attachment/DET/product remain open. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -497,6 +497,7 @@ External reservation development-pull-18af8804674d464ea7b87a322c864b81: HANDED_O
 External reservation CX-ACTUAL-CANONICAL-SMOOTH-COMPLEMENT: AUTHOR_COMPILED — 
 External reservation CX-ORIGINAL-SELECTED-CRITICAL-COMPLEMENT-DIFFEOMORPH: ACTUAL_SOURCE_AUTHOR_ACTIVE — 
 External reservation CX-WHITNEY-CIRCLE-LOCAL-DERIVATIVE-HINT: AUTHOR_COMPILED — 
+External reservation development-pull-c21190ee36464dcb90e4a1880b897dcb: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
