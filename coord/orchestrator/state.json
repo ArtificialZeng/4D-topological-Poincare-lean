@@ -1588328,6 +1588328,13 @@
       "task": "DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE",
       "cp1": "ef57382fbd8e9bd0ef919b198bc3060203b3b339",
       "import_preflight": "OriginalActualProperCollapse-001"
+    },
+    {
+      "at": "2026-10-20T21:59:57.461080+00:00",
+      "kind": "development_claimed",
+      "task": "DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE",
+      "claim_id": "development-pull-e5a5e86790984153b432652272c99cd1",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1589252,7 +1589259,7 @@
       "deepseek": 79
     }
   },
-  "updated_at": "2026-10-20T21:59:50.294788+00:00",
+  "updated_at": "2026-10-20T21:59:57.461134+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1622199,7 +1622206,7 @@
         "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY"
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_COMPILED_CP1_PIN_IMPORT_PREFLIGHT_PASSED",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1622207,8 +1622214,54 @@
       "theorem_statement": "# DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE\n\nWrite ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-151-original-actual-proper-collapse/. This is the next real original-data consumer, not a retry of DS150. The old draft8ab380f1388f9104d63bfb08c606af01d8bee9e5 remains preserved and is not a proof. Codex corrected the root-supplied tube-domain/helper-namespace defect; the exact SAME-D/SAME-G producer is now actually compiled and committed ef57382fbd8e9bd0ef919b198bc3060203b3b339. Do NOT reimplement its family.\n\nDirect compiled pins:\n- ef57382fbd8e9bd0ef919b198bc3060203b3b339: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_stage_family_binding_repair/source/OriginalStageFamilyBinding.lean, objects/OriginalStageFamilyBinding.olean; primary002, Audit001 ALL29. Namespace Poincare4D.OriginalFiniteProperCollapse. stageFamily D is literally the saved D bottom/top G; stageFamily_Aplus and stageFamily_enlarged_eq are rfl. BottomIndex D/topTubes D are helpers, NOT D.BottomIndex or D.topTubes.\n- 4a6ba1b61d458150e486e9efcd90eb1e8d6b8635: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_proper_halfhandle_homotopy/source/ActualProperHalfhandleHomotopy.lean, actual ANY-family proper terminal ALL16; all dependencies compiled. Namespace Poincare4D.ActualCompactProperHalfhandleHomotopy.\n- The original finite supplier73359acd001275bec065b26c0073bda0890d6855 is already imported through CP1. Its namespace Poincare4D.OriginalFinitePi0Augmentation contains FiniteStageGeometry, FiniteStageControl and exists_original_finite_pi0_augmentation.\n\nRead ONLY those small sources if necessary. No #check/#print huge dependent types, global rg, old DS150 source introspection or dependency rebuild. Root import-only scaffold OriginalActualProperCollapse-001 genuinely passes but is NOT a mathematical result.\n\nUse your own module OriginalActualProperCollapse.lean and namespace Poincare4D.OriginalActualProperCollapse. Copy legitimate P/ChartedSpace/IsManifold/T2 and U/R context from CP1. Open scoped Manifold ContDiff unitInterval. Open relevant namespaces explicitly rather than relying on record field notation outside its namespace.\n\nCHECKPOINT1 — canonical actual collapse on SAME original D:\nFor D : FiniteStageGeometry R low mid deep hmd, define\n  collapse D : C(I × D.Aplus, D.Aplus) := ActualHalfhandleAdjunction.actualCollapse (OriginalFiniteProperCollapse.stageFamily D)\nThe carrier equality is DEFINITIONAL; no witness equality axiom or independently selected family. Define literal core\n  core D : Set D.Aplus := {y | y.val ∈ retainedSet R mid ∨ y.val ∈ range (bottom (U:Set P)) ∨ y.val ∈ range (top (U:Set P))}.\nProve canonical collapse/core identities (rfl/change), then the complete terminal below. Aold R mid from DS146 is the same retainedSet, so its RelativeCore unfolds to this core. Do not strengthen or weaken the core.\n\nDefine ActualFiniteProperCollapse D as the following EXPLICIT output proposition, with the already defined canonical collapse, not an arbitrary input map:\n  ∃ K : Set D.Aplus, IsCompact K ∧\n    (∀ (u:I) (y:D.Aplus), y∉K → collapse D (u,y)=y) ∧\n    (∀ u:I, MapsTo (fun y:D.Aplus => collapse D (u,y)) K K) ∧\n    IsProperMap (collapse D) ∧\n    (∀ C:Set D.Aplus, IsCompact C → IsCompact ((collapse D) ⁻¹' C)) ∧\n    (∀ u:I, IsProperMap (fun y:D.Aplus => collapse D (u,y))) ∧\n    (∀ (u:I) (y:D.Aplus), y∈core D → collapse D (u,y)=y) ∧\n    (∀ y:D.Aplus, collapse D (0,y)=y) ∧\n    (∀ y:D.Aplus, collapse D (1,y)∈core D).\nProve actual_finite_proper_collapse D : ActualFiniteProperCollapse D by directly specializing exists_actual_compact_proper_relative_collapse (stageFamily D), with change/definitional unfolding if needed. This internally produces actual K/properness; do NOT supply them as new assumptions or reprove DS149.\nFirst compile this actual checkpoint before extending the final supplier.\n\nCHECKPOINT2 — eliminate all selected geometry inputs, only original R:\nProve exists_original_finite_proper_collapse R with EXACT original supplier signature:\n  ∃ j k : ℕ → ℕ, j 0 = 0 ∧ StrictMono j ∧ (∀ m:ℕ, ∃ n:ℕ, m<j n) ∧\n    ∃ hjk : ∀ n:ℕ, j n<k n ∧ k n<j(n+1),\n    ∀ n:ℕ, ∃ D:FiniteStageGeometry R (j n) (k n) (j(n+1)) (hjk n).2.le,\n      FiniteStageControl R D ∧ ActualFiniteProperCollapse D.\nProof: destruct exists_original_finite_pi0_augmentation R ONCE, retain same j,k,hjk,D and its hD, append actual_finite_proper_collapse D. No new halfhandle selections.\n\nMeaning/source: Freedman1982 printed pp440–441, finite relative (5,4) index-one preparations. This supplies actual original-data uniform proper collapse, NOT relative handle exchange, ambient W extension by identity, rounding, levelwise/global pi0 isomorphism, Whitney/DET, cancellation, proper product or original Poincare theorem. Keep these exclusions explicit.\n\nActual official435 build:\npython3 research/git_deepseek/DS-151-original-actual-proper-collapse/environment/build.py OriginalActualProperCollapse\nOwn objects and exact successful CP1 precede inherited banks; invalid DS150 bank was removed. No model/account/API/security/budget changes. No Git/Engine/other source writes. No sorry/admit/axiom/unsafe/partial/implementedBy. Reuse a small all-owned Audit pattern from compiled CP1, switch owned-module name to OriginalActualProperCollapse; ONE final all-owned standard-three-axiom/safety audit and critical #print axioms, not repeated per-line gates.\n\nReserve six tools for final handoff. READY_FOR_COMMIT.json must contain files LIST (include READY itself, source, environment/build.py,json, successful receipts+logs, report; exclude objects/cache/.gitignore), source_files DICT for all own Lean files incl Audit, build as full final-success primary receipt with absolute log path/hash/command/cwd/exit0/finished_at, next_step nonempty. Record full dependency SHAs and actual own theorem names. Root host commits exact files and releases your slot; no routine review wait. Credit DeepSeek actual original-D proper consumer, Codex corrected CP1 and original geometry, prior actual proper tools jointly. If a genuine definitional mismatch remains, report the exact short compiler diagnostic and preserve WIP; do not spend40 calls re-reading all geometry.\n",
       "consumer": "Original R-only same D canonical actual proper relative collapse with finite relation control; physical/cofinal successors",
       "prompt_path": "coord/dispatch/deepseek-original-actual-proper-collapse/PROMPT.txt",
-      "updated_at": "2026-10-20T21:59:48.987400+00:00",
-      "next_step": "Canonical collapse/core on SAME D; actual full compact/proper output; originalR-only same j/k and D supplier. No CP1 reselection or old invalid helpers."
+      "updated_at": "2026-10-20T21:59:57.461075+00:00",
+      "next_step": "Development pull claim development-pull-e5a5e86790984153b432652272c99cd1",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-ORIGINAL-STAGE-FAMILY-BINDING-REPAIR",
+          "candidate_sha": "ef57382fbd8e9bd0ef919b198bc3060203b3b339"
+        },
+        {
+          "task_id": "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY",
+          "candidate_sha": "4a6ba1b61d458150e486e9efcd90eb1e8d6b8635"
+        }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-e5a5e86790984153b432652272c99cd1",
+          "at": "2026-10-20T21:59:57.461077+00:00"
+        }
+      ]
+    },
+    "development-pull-e5a5e86790984153b432652272c99cd1": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-151-ORIGINAL-ACTUAL-PROPER-COLLAPSE"
+      ],
+      "obligation_key": "ds151-original-same-D-canonical-compact-proper-relative-collapse",
+      "allowed_paths": [
+        "research/git_deepseek/DS-151-original-actual-proper-collapse/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "3e5a0f272cf54f8e8ad98c2ed586bab0",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ORIGINAL-STAGE-FAMILY-BINDING-REPAIR",
+          "candidate_sha": "ef57382fbd8e9bd0ef919b198bc3060203b3b339"
+        },
+        {
+          "task_id": "CX-ACTUAL-COMPACT-PROPER-HALFHANDLE-HOMOTOPY",
+          "candidate_sha": "4a6ba1b61d458150e486e9efcd90eb1e8d6b8635"
+        }
+      ],
+      "claimed_at": "2026-10-20T21:59:57.461054+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
