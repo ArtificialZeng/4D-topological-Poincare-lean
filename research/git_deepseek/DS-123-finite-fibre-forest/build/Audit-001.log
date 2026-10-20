@@ -1,0 +1,36 @@
+AUDIT	Poincare4D.FiniteFibreForest.starRoot	false	false	#[Classical.choice]
+AUDIT	Poincare4D.FiniteFibreForest.starEdges.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.starRoot._proof_1	false	true	#[]
+AUDIT	Poincare4D.FiniteFibreForest.sectionOfRange_spec	false	false	#[Classical.choice]
+AUDIT	Poincare4D.FiniteFibreForest.sectionOfRange	false	false	#[Classical.choice]
+AUDIT	Poincare4D.FiniteFibreForest.mem_starEdges	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.eqvGen_starEdges_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.starRoot_spec	false	false	#[Classical.choice]
+AUDIT	Poincare4D.FiniteFibreForest.sectionOfRange._proof_1	false	true	#[]
+AUDIT	Poincare4D.FiniteFibreForest.starEdges_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.exists_finite_fibre_star_forest	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.starRoot_idem	false	false	#[Classical.choice]
+AUDIT	Poincare4D.FiniteFibreForest.starEdges	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteFibreForest.starRoot_eq_of_eq	false	false	#[Classical.choice]
+MODULE	FiniteFibreForest	14
+COUNT	14
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.FiniteFibreForest.exists_finite_fibre_star_forest : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] (q : ι → κ),
+  ∃ r E,
+    (∀ (i : ι), q (r i) = q i) ∧
+      (∀ (i j : ι), q i = q j → r i = r j) ∧
+        (∀ (i : ι), r (r i) = r i) ∧
+          (∀ (i j : ι), (i, j) ∈ E ↔ ∃ k, k ≠ r k ∧ i = r k ∧ j = k) ∧
+            (∀ e ∈ E, e.1 ≠ e.2 ∧ q e.1 = q e.2) ∧ ∀ (i j : ι), q i = q j ↔ Relation.EqvGen (fun a b => (a, b) ∈ E) i j
+@Poincare4D.FiniteFibreForest.starRoot : {ι : Type u_1} → {κ : Type u_2} → (ι → κ) → ι → ι
+@Poincare4D.FiniteFibreForest.starEdges : {ι : Type u_1} → {κ : Type u_2} → [Fintype ι] → (ι → κ) → Finset (ι × ι)
+@Poincare4D.FiniteFibreForest.mem_starEdges : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] {q : ι → κ} {i j : ι},
+  (i, j) ∈ Poincare4D.FiniteFibreForest.starEdges q ↔
+    ∃ k, k ≠ Poincare4D.FiniteFibreForest.starRoot q k ∧ i = Poincare4D.FiniteFibreForest.starRoot q k ∧ j = k
+@Poincare4D.FiniteFibreForest.starEdges_spec : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] {q : ι → κ}
+  {e : ι × ι}, e ∈ Poincare4D.FiniteFibreForest.starEdges q → e.1 ≠ e.2 ∧ q e.1 = q e.2
+@Poincare4D.FiniteFibreForest.eqvGen_starEdges_iff : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] (q : ι → κ)
+  (i j : ι), q i = q j ↔ Relation.EqvGen (fun a b => (a, b) ∈ Poincare4D.FiniteFibreForest.starEdges q) i j
+'Poincare4D.FiniteFibreForest.exists_finite_fibre_star_forest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

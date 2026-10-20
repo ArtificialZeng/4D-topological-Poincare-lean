@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-123-finite-fibre-forest/source/FiniteFibreForest.lean:18:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.FiniteFibreForest.sectionOfRange_spec`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-123-finite-fibre-forest/source/FiniteFibreForest.lean:31:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.FiniteFibreForest.starRoot_eq_of_eq`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-123-finite-fibre-forest/source/FiniteFibreForest.lean:74:45: error(lean.unknownIdentifier): Unknown identifier `k`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-123-finite-fibre-forest/source/FiniteFibreForest.lean:87:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-123-finite-fibre-forest/source/FiniteFibreForest.lean:96:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  starRoot q j
+in the target expression
+  Relation.EqvGen R (starRoot q i) j
+
+ι : Type u_1
+κ : Type u_2
+inst✝ : Fintype ι
+q : ι → κ
+i j : ι
+R : ι → ι → Prop := fun a b => (a, b) ∈ starEdges q
+hstep : ∀ (i : ι), Relation.EqvGen R i (starRoot q i)
+h : q i = q j
+hroot : starRoot q i = starRoot q j
+hi : Relation.EqvGen R i (starRoot q i)
+hj : Relation.EqvGen R j (starRoot q j)
+⊢ Relation.EqvGen R (starRoot q i) j
+'Poincare4D.FiniteFibreForest.exists_finite_fibre_star_forest' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
