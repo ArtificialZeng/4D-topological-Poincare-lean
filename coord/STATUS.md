@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T04:39:24.377028+00:00
+Updated: 2026-10-20T04:44:37.347760+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS093 guided001 READY with actual compiled helper f3659bb4a; launch once in deepseek-4, then registered DS094 after host handoff. No original theorem completion. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS093 author-compiled and host-committed; immediately claim DS094 exact same-original two-sphere boundary consumer. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-BAND-AMBIENT-EXTENSION | codex | IN_PROGRESS |  |
@@ -457,7 +457,7 @@ External reservation CX-PROPER-NATIVE-CRITICAL-ATTACHMENT: ACTUAL_AGENT_ACK_BOUN
 External reservation CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1: AUTHOR_COMPILED_CANDIDATE — 
 External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDATE_FAST_LANE — 
 External reservation CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
-External reservation DS-093-WHITNEY-BOUNDARY-ARCS: READY — 
+External reservation DS-093-WHITNEY-BOUNDARY-ARCS: AUTHOR_COMPILED — 
 External reservation DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER: WAITING_FOR_DS093 — 
 External reservation development-pull-67a98ecd491d4c1da9c57964715597c9: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-093-whitney-boundary-arcs/READY_FOR_COMMIT.json'
 External reservation CX-WHITNEY-ARC-API-HINTS: AUTHOR_COMPILED — 
