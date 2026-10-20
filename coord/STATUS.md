@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T05:11:18.622593+00:00
+Updated: 2026-10-20T05:14:44.662592+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -21,6 +21,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
+| DS-095-ACTUAL-WHITNEY-CIRCLE | deepseek | READY | Repair one dependent subtype rewrite, compile/audit then immediately create exact host manifest. |
 | CX-ACTUAL-CRITICAL-SHELL-FIELD | codex | IN_PROGRESS | Active internal Codex author constructing original chart supplier; no desired shell field or complete protected crossing input is assumed. |
 
 | CLI execution slot | Engineer | Worktree | Active task |

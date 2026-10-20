@@ -1583171,6 +1583171,14 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T05:14:43.858449+00:00",
+      "kind": "guided repair activated",
+      "task": "DS-095-ACTUAL-WHITNEY-CIRCLE",
+      "repair": 1,
+      "previous_worker_terminal": true,
+      "ordinary_permission_or_provider_fault": false
     }
   ],
   "milestones": [
@@ -1584095,7 +1584103,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-20T05:11:17.799124+00:00",
+  "updated_at": "2026-10-20T05:14:43.858453+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1597453,7 +1597461,7 @@
     "DS-095-ACTUAL-WHITNEY-CIRCLE": {
       "id": "DS-095-ACTUAL-WHITNEY-CIRCLE",
       "owner": "deepseek",
-      "state": "BLOCKED",
+      "state": "READY",
       "status": "READY",
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1597467,14 +1597475,14 @@
       "dependencies": [
         "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER"
       ],
-      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-095-PROMPT.txt",
+      "prompt_path": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-095-REPAIR001-PROMPT.txt",
       "packet": "coord/dispatch/deepseek-whitney-boundary-arcs/DS-095-BRIEF.md",
       "obligation_key": "DS095-actual-original-two-arcs-embedded-quotient-circle",
       "theorem_statement": "exists_embedded_circle_of_two_arcs: from two injective Paths x y with endpoint-only crossing, produce e:C(loopCircle,X), IsClosedEmbedding e, exact firstHalf/secondHalf evaluations, range e=range γ∪range δ. exists_actual_parallel_whitney_boundary_circles: invoke DS094 internally from its unchanged original manifold/tube/family data, retain the single small normal value/transversality/finiteness, return actual source arcs and their embedded circle with the exact original normalSlice/f_i half equations.",
       "mathematical_source": "Elementary quotient-circle boundary construction for an actual two-surface Whitney circle, reusing the published reference-library pathToCircle_trans_injective theorem in DifferentialGeometry.Topology.LoopSpace.InjectiveLoop; no local flatness/disk/framing claim.",
       "consumer": "The actual boundary map required by a subsequent correctly specified Whitney disk/nullhomotopy producer in the same four-dimensional working level. It does not supply a filling, framing or move.",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'",
-      "updated_at": "2026-10-20T05:11:17.799109+00:00",
+      "next_step": "Repair one dependent subtype rewrite, compile/audit then immediately create exact host manifest.",
+      "updated_at": "2026-10-20T05:14:43.856591+00:00",
       "development_dependency_pins": [
         {
           "task_id": "DS-094-ACTUAL-WHITNEY-BOUNDARY-CONSUMER",
@@ -1597493,9 +1597501,28 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-095-actual-whitney-circle/READY_FOR_COMMIT.json'",
           "at": "2026-10-20T05:11:17.799114+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Repair one dependent subtype rewrite, compile/audit then immediately create exact host manifest.",
+          "at": "2026-10-20T05:14:43.858443+00:00"
         }
       ],
-      "auto_unblock": false
+      "bounded_attempts": [
+        {
+          "runtime": "DS-095-ACTUAL-WHITNEY-CIRCLE-e39b6cd6d4354c7388eb6947b0a81175",
+          "outcome": "STEP_LIMIT",
+          "steps": 41,
+          "seconds": 386.34,
+          "source_created": true,
+          "actual_compile_errors_remaining": 1,
+          "root_dispatch_defect": "Prompt lacked absolute brief pointer; now fixed. First attempted administrative READY did not persist because Engine.event was missing; no model was launched or duplicated.",
+          "provider_auth_quota_error": false,
+          "next_change": "Exact scalar target before linarith, preserving all original theorem statements."
+        }
+      ],
+      "guided_attempts": 1
     },
     "development-pull-9125395e2ac24afc90519260065bbae7": {
       "status": "HANDED_OFF",
