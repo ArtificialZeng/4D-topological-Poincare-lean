@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T16:01:46.320308+00:00
+Updated: 2026-10-20T16:01:49.532400+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -38,7 +38,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-CLOSED-TUBE-EXTERIOR-PI1 | codex | IN_PROGRESS | Use with DS111 unchanged-original closedtube image to derive incomingLiteral SC from actual incominglevel SC; actualupper theorem is separately inprogress. |
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
-| CX-ACTUAL-RETAINED-FOOT-DISKS | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -666,7 +665,7 @@ External reservation CX-ACTUAL-ORIGINAL-OUTSIDE-TUBE-PIECES: AUTHOR_COMPILED_RAW
 External reservation DS-130-AFFINE-EXCURSION-CLOCK: AUTHOR_COMPILED_STD3_HOST_METADATA_RECOVERY_ONLY — 
 External reservation development-pull-9be1ec27404c4f39b95eb6f68cfe6f94: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-130-affine-excursion-clock/.gitignore
 External reservation CX-ACTUAL-RETAINED-COMPLEMENT-INTERVALS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
-External reservation CX-ACTUAL-RETAINED-FOOT-DISKS: INTERNAL_CODEX_ACTUAL_RETAINED_FRONTIER_DISKS — 
+External reservation CX-ACTUAL-RETAINED-FOOT-DISKS: AUTHOR_COMPILED_STD3_SAFETY_NOT_YET_MILESTONE_ACCEPTED — 
 External reservation DS-131-EXCURSION-FEET-INJECTIVE: READY_EXACT_NEW_FEET_INJECTIVITY — 
 External reservation development-pull-a50ebd386dfc45a6bffaba463fae8f1f: HANDED_OFF — Author compiled 3f8ca1e2697ada5a3023cc5016e2a42a7e24bc36
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
