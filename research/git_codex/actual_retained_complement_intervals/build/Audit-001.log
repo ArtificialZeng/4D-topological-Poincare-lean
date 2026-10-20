@@ -1,0 +1,90 @@
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.finite_retained_complement_intervals	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.exists_top_retained_complement_intervals	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.original_deleted_raw_tail_isClosed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.exists_bottom_retained_complement_intervals	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.original_curve_retained_parameter_data	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedComplementIntervals.exists_retained_sign_scalar	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	RetainedSignScalar	2
+MODULE	OriginalRetainedParameterLoci	2
+MODULE	ActualRetainedComplementIntervals	2
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.exists_retained_sign_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.finite_retained_complement_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.original_deleted_raw_tail_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.original_curve_retained_parameter_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.exists_bottom_retained_complement_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedComplementIntervals.exists_top_retained_complement_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualRetainedComplementIntervals.exists_bottom_retained_complement_intervals : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (γ : ℝ → P),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ →
+    (Poincare4D.ProperCobordism.bottom ↑U) (γ 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+      (Poincare4D.ProperCobordism.bottom ↑U) (γ 1) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+        R.inputs.level m < R.bottom_function (γ 0) →
+          R.inputs.level m < R.bottom_function (γ 1) →
+            (∀ t ∈ Set.Icc 0 1,
+                R.bottom_function (γ t) = R.inputs.level m → deriv (fun s => R.bottom_function (γ s)) t ≠ 0) →
+              ∃ N l r,
+                (∀ (i : Fin N),
+                    0 < l i ∧
+                      l i < r i ∧
+                        r i < 1 ∧
+                          (Poincare4D.ProperCobordism.bottom ↑U) (γ (l i)) ∈
+                              Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ∧
+                            (Poincare4D.ProperCobordism.bottom ↑U) (γ (r i)) ∈
+                                Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ∧
+                              R.bottom_function (γ (l i)) = R.inputs.level m ∧
+                                R.bottom_function (γ (r i)) = R.inputs.level m ∧
+                                  deriv (fun s => R.bottom_function (γ s)) (l i) < 0 ∧
+                                    0 < deriv (fun s => R.bottom_function (γ s)) (r i)) ∧
+                  (∀ (i j : Fin N), i < j → r i < l j) ∧
+                    {t |
+                        t ∈ Set.Icc 0 1 ∧
+                          (Poincare4D.ProperCobordism.bottom ↑U) (γ t) ∉
+                            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m} =
+                      ⋃ i, Set.Ioo (l i) (r i)
+@Poincare4D.ActualRetainedComplementIntervals.exists_top_retained_complement_intervals : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (m : ℕ)
+  (γ : ℝ → ↥U),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) γ →
+    (Poincare4D.ProperCobordism.top ↑U) (γ 0) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+      (Poincare4D.ProperCobordism.top ↑U) (γ 1) ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m →
+        R.inputs.level m < R.top_function (γ 0) →
+          R.inputs.level m < R.top_function (γ 1) →
+            (∀ t ∈ Set.Icc 0 1, R.top_function (γ t) = R.inputs.level m → deriv (fun s => R.top_function (γ s)) t ≠ 0) →
+              ∃ N l r,
+                (∀ (i : Fin N),
+                    0 < l i ∧
+                      l i < r i ∧
+                        r i < 1 ∧
+                          (Poincare4D.ProperCobordism.top ↑U) (γ (l i)) ∈
+                              Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ∧
+                            (Poincare4D.ProperCobordism.top ↑U) (γ (r i)) ∈
+                                Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ∧
+                              R.top_function (γ (l i)) = R.inputs.level m ∧
+                                R.top_function (γ (r i)) = R.inputs.level m ∧
+                                  deriv (fun s => R.top_function (γ s)) (l i) < 0 ∧
+                                    0 < deriv (fun s => R.top_function (γ s)) (r i)) ∧
+                  (∀ (i j : Fin N), i < j → r i < l j) ∧
+                    {t |
+                        t ∈ Set.Icc 0 1 ∧
+                          (Poincare4D.ProperCobordism.top ↑U) (γ t) ∉
+                            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m} =
+                      ⋃ i, Set.Ioo (l i) (r i)
