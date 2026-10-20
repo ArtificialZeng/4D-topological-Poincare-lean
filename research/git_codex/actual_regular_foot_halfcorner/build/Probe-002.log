@@ -1,0 +1,53 @@
+@Poincare4D.ActualRegularFootHalfcorner.exists_original_regular_foot_halfcorner : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (p : P),
+  R.bottom_function p = R.inputs.level n →
+    Nonempty (Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.embedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  Topology.IsClosedEmbedding self.map
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.height : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+  (q :
+    Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  R.function (self.map q) = R.inputs.level n + ↑q.1.1
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.bottom_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+  (q :
+    Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  self.map q ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔ q.2 = 0
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.avoids_top : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+  (q :
+    Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  self.map q ∉ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.zero : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p)
+  (q : Poincare4D.ActualRegularFootHalfcorner.FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius),
+  self.map (q, 0) =
+    (Poincare4D.ProperCobordism.bottom ↑U)
+      (↑(PartialDiffeomorph.symm self.chart).toPartialEquiv (R.inputs.level n + ↑q.1, ↑q.2))
+@Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.center : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n : ℕ}
+  {p : P} (self : Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData R n p),
+  self.map (Poincare4D.ActualRegularFootHalfcorner.footCornerOrigin (↑self.chart.toPartialEquiv p).2 self.radius ⋯, 0) =
+    (Poincare4D.ProperCobordism.bottom ↑U) p

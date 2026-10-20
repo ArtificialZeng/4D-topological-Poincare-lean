@@ -1,0 +1,44 @@
+Poincare4D.ProperMorseSlabCrossing.exists_bottom_half_handle.{u_1, u_2} {P : Type u_1} {K : Type u_2}
+  [TopologicalSpace P] [TopologicalSpace K] (U : Opens P) [CompactSpace K] [T2Space P] (h : K → P) (hh : Continuous h)
+  (hi : Function.Injective h) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (hg : Continuous g) (f₀ : P → ℝ)
+  (N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hN : IsOpen N)
+  (hBN : range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ⊆ N) (hform : EqOn g (fun z => f₀ (↑z).1 + ↑(↑z).2) N) (a b : ℝ)
+  (hband : ∀ (q : K), a < f₀ (h q) ∧ f₀ (h q) < b) :
+  ∃ e,
+    0 < ↑e ∧
+      ↑e < 1 ∧
+        IsClosedEmbedding (Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e) ∧
+          (∀ (q : K × ↑unitInterval),
+              Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e q ∈ N ∧
+                a < g (Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e q) ∧
+                  g (Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e q) < b) ∧
+            (∀ (q : K × ↑unitInterval),
+                g (Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e q) = f₀ (h q.1) + ↑e * ↑q.2 / 2) ∧
+              ∀ (q : K),
+                Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e (q, 0) =
+                  (Poincare4D.ProperCobordism.bottom ↑U) (h q)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.continuousOn`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.injOn`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.left_inv`
+Prod.dist_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [PseudoMetricSpace α] [PseudoMetricSpace β] {x y : α × β} :
+  dist x y = max (dist x.1 y.1) (dist x.2 y.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `dist_prod_def`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `Metric.isCompact_closedBall`
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_foot_halfcorner/Probe.lean:14:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.comp_continuousOn`
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : IsClosedEmbedding f
+Poincare4D.ProperMorseSlabCrossing.bottomHalf.{u_1, u_2} {P : Type u_1} {K : Type u_2} [TopologicalSpace P]
+  (U : Opens P) (h : K → P) (e : ↑unitInterval) (q : K × ↑unitInterval) :
+  ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+Poincare4D.ProperMorseSlabCrossing.isClosedEmbedding_bottomHalf.{u_1, u_2} {P : Type u_1} {K : Type u_2}
+  [TopologicalSpace P] [TopologicalSpace K] (U : Opens P) [CompactSpace K] [T2Space P] (h : K → P) (hh : Continuous h)
+  (hi : Function.Injective h) (e : ↑unitInterval) (he : 0 < ↑e) :
+  IsClosedEmbedding (Poincare4D.ProperMorseSlabCrossing.bottomHalf U h e)
+Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization.data {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  (self : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  Poincare4D.CountableMorseSupplier.OriginalMorseData U self.function self.bottom_function self.top_function

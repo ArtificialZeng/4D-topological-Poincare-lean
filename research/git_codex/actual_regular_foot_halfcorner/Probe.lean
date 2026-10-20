@@ -1,0 +1,9 @@
+import ActualRegularFootHalfcorner
+
+#check @Poincare4D.ActualRegularFootHalfcorner.exists_original_regular_foot_halfcorner
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.embedding
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.height
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.bottom_iff
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.avoids_top
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.zero
+#check @Poincare4D.ActualRegularFootHalfcorner.OriginalFootHalfcornerData.center
