@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:225:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualWholeHalfhandleTailAdjunction.Aplus_bottom_preimage`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:240:67: error: unsolved goals
+P : Type
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : ChartedSpace Euclidean4 P
+inst✝³ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝² : T2Space P
+U : Opens P
+R : OriginalRealization U
+Ib Jt : Type
+inst✝¹ : Fintype Ib
+inst✝ : Fintype Jt
+Db : Ib → Set P
+pb qb : Ib → P
+Dt : Jt → Set ↥U
+pt qt : Jt → ↥U
+ab : Ib → ℝ
+atop : Jt → ℝ
+Tb : (i : Ib) → RegularArcTube (Db i) (pb i) (qb i)
+Tt : (j : Jt) → RegularArcTube (Dt j) (pt j) (qt j)
+Cb :
+  (i : Ib) → CollaredNeatTube (Tb i) R.bottom_function (ab i) {x | (bottom ↑U) x ∈ retained {y | ab i ≤ R.function y}}
+Ct : (j : Jt) → CollaredNeatTube (Tt j) R.top_function (atop j) {x | (top ↑U) x ∈ retained {y | atop j ≤ R.function y}}
+Hb : (i : Ib) → RetainedHalfspaceChart (Cb i) R.function ⇑(bottom ↑U)
+Ht : (j : Jt) → RetainedHalfspaceChart (Ct j) R.function ⇑(top ↑U)
+m : ℕ
+Fb : (i : Ib) → BottomWholeCalibratedHalfhandle R (Cb i) (Hb i)
+Ft : (j : Jt) → TopWholeCalibratedHalfhandle R (Ct j) (Ht j)
+⊢ (⇑(top ↑U) ⁻¹' Aold R m ∪ ⋃ i, ⇑(top ↑U) ⁻¹' range (Fb i).map) ∪ ⋃ i, ⇑(top ↑U) ⁻¹' range (Ft i).map =
+    ⇑(top ↑U) ⁻¹' Aold R m ∪ ⋃ j, range (Ft j).base.map
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:243:8: warning: This simp argument is unused:
+  top_preimage_range_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [top_preimage_range_map_top]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:243:32: warning: This simp argument is unused:
+  top_preimage_range_map_top
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [top_preimage_range_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:245:1: error: unexpected token '('; expected command
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:325:34: error(lean.unknownIdentifier): Unknown identifier `Aold_subset_Aplus`

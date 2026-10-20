@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean:75:6: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.223 = ?m.223
+with the goal
+  q = (q.1, 0)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.223.2 = ?m.223.2 → ?m.223 = ?m.223
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+D : Set P
+p q✝ : P
+T : RegularArcTube D p q✝
+a : ℝ
+C : CollaredNeatTube T R.bottom_function a {x | (bottom ↑U) x ∈ retained {y | a ≤ R.function y}}
+H : RetainedHalfspaceChart C R.function ⇑(bottom ↑U)
+F : BottomWholeCalibratedHalfhandle R C H
+x : P
+q : WholeHalfHandleDomain F.base.radius
+hq : F.map q = (bottom ↑U) x
+hmem : F.map q ∈ range ⇑(bottom ↑U)
+hq2 : ↑q.2 = 0
+⊢ q = (q.1, 0)
