@@ -1,0 +1,25 @@
+import ActualBoundaryPsiWindowParam
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set
+open TorusCore (π Tor torSurf)
+
+/-- CONTROL 1 (must fail): every torus homeomorphism claimed to preserve the model surface. -/
+theorem control_preserve (f : Tor ≃ₜ Tor) (x : Tor) : x ∈ torSurf ↔ f x ∈ torSurf :=
+  torSurf_iff_of_fix (fun x _ => rfl) x
+
+/-- CONTROL 2 (must fail): the restriction claimed to be the identity. -/
+theorem control_restrict_id (f : Tor ≃ₜ Tor) (hf : ∀ x ∈ closedCorner, f x = x) (m : torSurf) :
+    (restrictSurf f hf m : Tor) = m := by
+  rw [restrictSurf_apply]
+
+/-- CONTROL 3 (must fail): the window parametrization claimed to start at the ceiling chart. -/
+theorem control_swap (s : Bool) : ∃ Ξ : (Page s × unitInterval) ≃ₜ (torSurf × unitInterval),
+    ∀ p, Ξ (p, 0) = ((G1 s (kW0 s) (hRegion s)).symm p, 0) := by
+  obtain ⟨Ξ, -, h0, -, -⟩ := exists_window_param s
+  exact ⟨Ξ, h0⟩
+
+end Poincare4D.ActualBoundaryPsi
