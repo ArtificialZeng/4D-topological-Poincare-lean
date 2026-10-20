@@ -1,0 +1,899 @@
+{
+  "task_id": "CX-ACTUAL-RELATIVE-COLLAPSE-PEER",
+  "reviewer": "/root/whole_scalar_normal_splice",
+  "review_date": "2026-10-21",
+  "status": "SEMANTIC_PASS_FROZEN_REPORT",
+  "author_of_reviewed_primary_sources": false,
+  "verdict": "PASS",
+  "missing_required_obligations": [],
+  "mathematical_defects": [],
+  "specified_input": "ANY chosen DS141 FiniteSmoothRetainedFamily F in the original R/m/tube/collar/height-chart context, with its existing manifold/T2 and finite-index assumptions. The review does not establish production of F from R alone.",
+  "source_commit_references": [
+    {
+      "scope": "DS141",
+      "reference": "5359433919850d59f0e1eef67b80ee61066c96a2",
+      "provenance": "parent supplied prefix; full reference in root repair dependency metadata"
+    },
+    {
+      "scope": "isolated mixed DeepSeek/Codex DS143 CP1 repair",
+      "reference": "2fd49be6",
+      "provenance": "parent supplied abbreviated source commit; root owns full Git binding"
+    },
+    {
+      "scope": "DS144",
+      "reference": "d6e33909",
+      "provenance": "parent supplied abbreviated source commit; root owns full Git binding"
+    },
+    {
+      "scope": "DS145",
+      "reference": "eafe2239",
+      "provenance": "parent supplied abbreviated source commit; root owns full Git binding"
+    },
+    {
+      "scope": "root two-module model",
+      "reference": "9e313c1dc65b4aba5595ea2862f6286c208b3639",
+      "provenance": "parent supplied full source commit"
+    },
+    {
+      "scope": "DS146",
+      "reference": "36b69518ebf44922b58845dc15a75c6a0783e5e3",
+      "provenance": "parent supplied full source commit"
+    }
+  ],
+  "commit_verification": "No Git operation was run by this reviewer. Current source hashes are verified and frozen here; root will bind them to source commits.",
+  "obligations": [
+    {
+      "id": "actual-space",
+      "status": "PASS",
+      "claim": "Enlarged F is the literal DS140 Aplus subtype in the same CappedCylinder W; no model substitute.",
+      "evidence": [
+        "ActualGluedHalfhandleHomotopy:44",
+        "ActualHalfhandleAdjunctionMap:range_totalMap",
+        "ActualWholeHalfhandleTailAdjunction:Aplus"
+      ]
+    },
+    {
+      "id": "geometric-relation",
+      "status": "PASS",
+      "claim": "DS144 glueRel is defined geometrically from actual old-tail/full-foot identifications before proving its equivalence closure equals the kernel.",
+      "evidence": [
+        "ActualTwoFootGluing:45",
+        "ActualTwoFootGluing:112"
+      ]
+    },
+    {
+      "id": "actual-quotient-homeomorphism",
+      "status": "PASS",
+      "claim": "Closed and continuous actual comparison map, exact range and proved kernel equivalence yield the actual quotient homeomorphism.",
+      "evidence": [
+        "ActualHalfhandleAdjunctionMap:isClosedMap_totalMap",
+        "ActualHalfhandleAdjunctionMap:range_totalMap",
+        "ActualTwoFootGluing:174"
+      ]
+    },
+    {
+      "id": "bottom-flip",
+      "status": "PASS",
+      "claim": "The canonical straightener is precomposed with (t,s)↦(t,1−s), so the fixed model sides are t=0, t=1, s=0, rather than the roof s=1.",
+      "evidence": [
+        "SquareRelativeCollapse:12",
+        "SquareRelativeCollapse:26",
+        "SquareRelativeCollapse:66"
+      ]
+    },
+    {
+      "id": "whole-domain",
+      "status": "PASS",
+      "claim": "Collapse is defined on the entire original I×closedBall×I domain, preserving every transverse normal label and including both full feet and the roof.",
+      "evidence": [
+        "WholeHalfHandleParameters:WholeHalfHandleDomain",
+        "WholeHalfhandleRelativeCollapse:50",
+        "WholeHalfhandleRelativeCollapse:66"
+      ]
+    },
+    {
+      "id": "full-feet-and-physical-zero-fixed",
+      "status": "PASS",
+      "claim": "Both complete feet t=0/1 and the physical zero-clock face s=0 are fixed at every homotopy time; actual bottom/top range laws identify that zero face with the literal physical end.",
+      "evidence": [
+        "WholeHalfhandleRelativeCollapse:69",
+        "ActualWholeCalibratedHalfhandle:mem_bottom_iff / mem_top_iff / not_top / not_bottom",
+        "ActualEnlargedTailRelativeCollapse:180",
+        "ActualEnlargedTailRelativeCollapse:192",
+        "ActualEnlargedTailRelativeCollapse:203"
+      ]
+    },
+    {
+      "id": "all-time-and-branch-formulas",
+      "status": "PASS",
+      "claim": "For every time, old-tail points are unchanged and every actual handle branch is the same original branch map applied to model collapse; no selected-time-only formula.",
+      "evidence": [
+        "ActualEnlargedTailRelativeCollapse:100",
+        "ActualEnlargedTailRelativeCollapse:122",
+        "ActualEnlargedTailRelativeCollapse:141",
+        "ActualEnlargedTailRelativeCollapse:152"
+      ]
+    },
+    {
+      "id": "joint-continuity",
+      "status": "PASS",
+      "claim": "DS145 proves joint continuity on I×TotalSpace, descends using IsQuotientMap.continuous_lift_prod_right with locally compact I, then transports through the actual gluing homeomorphism.",
+      "evidence": [
+        "ActualGluedHalfhandleHomotopy:154",
+        "ActualGluedHalfhandleHomotopy:206",
+        "ActualGluedHalfhandleHomotopy:221",
+        "Mathlib/Topology/CompactOpen.lean:567-616"
+      ]
+    },
+    {
+      "id": "exact-relative-core",
+      "status": "PASS",
+      "claim": "RelativeCore is exactly the old retained tail or either literal physical end, intersected with actual Aplus through its ambient subtype; it is not all ambient W or the frontier of Aplus.",
+      "evidence": [
+        "ActualEnlargedTailRelativeCollapse:163",
+        "ActualEnlargedTailRelativeCollapse:169"
+      ]
+    },
+    {
+      "id": "strong-relative-fixing",
+      "status": "PASS",
+      "claim": "Every point of RelativeCore is fixed for every time, by genuine quotient representation and exact old-tail/physical-face classification.",
+      "evidence": [
+        "ActualEnlargedTailRelativeCollapse:219"
+      ]
+    },
+    {
+      "id": "time-one-retraction",
+      "status": "PASS",
+      "claim": "H0=id, H1 lands in RelativeCore, r=H1 is an actual continuous map into the core and restricts to identity there; together with all-time core fixing this supplies the strong deformation retraction data.",
+      "evidence": [
+        "ActualEnlargedTailRelativeCollapse:87",
+        "ActualEnlargedTailRelativeCollapse:286",
+        "ActualEnlargedTailRelativeCollapse:310",
+        "ActualEnlargedTailRelativeCollapse:324",
+        "ActualEnlargedTailRelativeCollapse:330",
+        "ActualEnlargedTailRelativeCollapse:337"
+      ]
+    },
+    {
+      "id": "no-hidden-certificate-or-cycle",
+      "status": "PASS",
+      "claim": "The final construction takes the specified original context and ANY chosen DS141 finite family, internally supplies branch homotopies from the explicit root model and does not take a desired collapse, kernel equivalence, joint-continuity or retraction witness. Direct reviewed imports form an acyclic chain.",
+      "evidence": [
+        "ActualGluedHalfhandleHomotopy:59",
+        "ActualEnlargedTailRelativeCollapse:53",
+        "ActualEnlargedTailRelativeCollapse:76"
+      ]
+    },
+    {
+      "id": "author-gate-binding",
+      "status": "PASS",
+      "claim": "DS146 primary005 and Audit002 receipts match current source/log/object bytes. Author audit covers 28 module-owned declarations including four internal/generated declarations; standard-three axioms and safety checks pass.",
+      "evidence": [
+        "DS146/build/ActualEnlargedTailRelativeCollapse-005.json",
+        "DS146/build/Audit-002.json",
+        "DS146/source/Audit.lean"
+      ]
+    },
+    {
+      "id": "combined-gate-binding",
+      "status": "PASS",
+      "claim": "Fresh terminal001 and combined Audit001 receipts match current source/log/object bytes. Audit covers 174 declarations in seven mathematical modules plus two acceptance aliases, total 176; aliases add no mathematics.",
+      "evidence": [
+        "L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/ActualRelativeCollapseTerminal-001.json",
+        "L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/Audit-001.json"
+      ]
+    }
+  ],
+  "semantic_read_scope": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/SquareRelativeCollapse.lean",
+      "read": "full",
+      "role": "primary semantic source",
+      "module": "SquareRelativeCollapse",
+      "sha256": "f927e42d61e07f206203023101478dc97d0de2bd827a33058a1f7e29be1ee983",
+      "total_lines": 125
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/WholeHalfhandleRelativeCollapse.lean",
+      "read": "full",
+      "role": "primary semantic source",
+      "module": "WholeHalfhandleRelativeCollapse",
+      "sha256": "232ed5a147a2b1d6ec3a6936f4bb23e5b440986345ad6b8057a9088ec7c50ca6",
+      "total_lines": 78
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean",
+      "read": "full",
+      "role": "primary semantic source",
+      "module": "ActualTwoFootGluing",
+      "sha256": "015bcc6ae3aeda303d035944a804d8419bc1bee45661da444699dffeb99d4625",
+      "total_lines": 213
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean",
+      "read": "full",
+      "role": "primary semantic source",
+      "module": "ActualGluedHalfhandleHomotopy",
+      "sha256": "cb2bb6378593f7b1f516c85bbcb051bc940d5a501461bbe4ad114233371ccfed",
+      "total_lines": 299
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/ActualEnlargedTailRelativeCollapse.lean",
+      "read": "full",
+      "role": "primary semantic source",
+      "module": "ActualEnlargedTailRelativeCollapse",
+      "sha256": "c3630081112bfedb05be727795814381f51bd1f1d63cabc8391781a0e1ba3fa2",
+      "total_lines": 349
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean",
+      "read": "full",
+      "role": "exact resolved adjunction source",
+      "module": "ActualHalfhandleAdjunctionMap",
+      "sha256": "dd50a563b18adf8f0ab5fe8622a2cdf1275f40f28c14e11e41cb2203fc725e25",
+      "total_lines": 186
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-143-actual-finite-halfhandle-adjunction-homeomorph/source/ActualHalfhandleAdjunctionMap.lean",
+      "read": "full",
+      "role": "preserved DS143 author reference; not resolved object",
+      "sha256": "b5c979684740fa518171afb01ace3b956d5ae0304cc301673fa3c82230226a1a",
+      "total_lines": 177
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/source/ActualFiniteSmoothRetainedHalfhandles.lean",
+      "read": [
+        [
+          25,
+          125
+        ]
+      ],
+      "role": "specified finite-family record/input boundary",
+      "sha256": "677e273bd30606c33d80724fdddc1afa183ae0402675ed1e4116427e8e7265f3",
+      "total_lines": 216
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-140-actual-whole-halfhandle-tail-adjunction/source/ActualWholeHalfhandleTailAdjunction.lean",
+      "read": [
+        [
+          1,
+          70
+        ],
+        [
+          226,
+          236
+        ]
+      ],
+      "role": "literal Aold/Aplus definitions and closedness",
+      "sha256": "957576b7c840eb7729e4bc6c7a6171cd246a004c6e3e058b142df30c4eeac4e4",
+      "total_lines": 362
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_calibrated_halfhandle/source/WholeHalfHandleParameters.lean",
+      "read": [
+        [
+          1,
+          100
+        ]
+      ],
+      "role": "actual entire closed-domain definition",
+      "sha256": "f9d9d67f6d32a32ce479ceb71bfb83d24326dd8f5b59b462c63112a15e1b439e",
+      "total_lines": 186
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_embedded_arc_tube/WholeRegularArcTube.lean",
+      "read": [
+        [
+          89,
+          89
+        ]
+      ],
+      "role": "ClosedArcTubeDomain definition only",
+      "sha256": "59321baa25b210593684406099ee84f1e4fbc85f0d89d5db8c1932f0dc477526",
+      "total_lines": 132
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_calibrated_halfhandle/source/ActualWholeCalibratedHalfhandle.lean",
+      "read": [
+        [
+          1,
+          232
+        ]
+      ],
+      "role": "actual map physical-clock and closed embedding laws",
+      "sha256": "423c682df26f1a4a1b67106fd832c4282a86f3db63537ae2928d417c826ec518",
+      "total_lines": 256
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/SquareThreeSideStraightening.lean",
+      "read": "full",
+      "role": "genuine canonical square straightener",
+      "sha256": "d7d513714ddbb886afb3ed097ba3949f734a59d44dbe0d12cde53a54edabd86e",
+      "total_lines": 168
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/Audit.lean",
+      "read": "full",
+      "role": "model audit implementation",
+      "sha256": "7dc7ab718e7fc0b4dd1cf08bfa0281dc0929e576a85c1d8435e7ff0f303b08c8",
+      "total_lines": 40
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/Audit.lean",
+      "read": "full",
+      "role": "author all-owned audit implementation",
+      "sha256": "f3d14cdc61c7d0d37961a7e4f7d1a60119584fbbd0eb9cc44a794969f2240b28",
+      "total_lines": 44
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/ActualRelativeCollapseTerminal.lean",
+      "read": "full",
+      "role": "fresh acceptance aliases only",
+      "sha256": "e63190a0f6dcf59c8f5a1ff462893eb3b6802322b1fa49030fadf0c38e3f6e47",
+      "total_lines": 14
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/Audit.lean",
+      "read": "full",
+      "role": "fresh combined all-owned audit implementation",
+      "sha256": "770effdabbff7854ec3f9df9e93a6ccee78655e8674e43832c2863f1f56725c4",
+      "total_lines": 36
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/packages/mathlib/Mathlib/Topology/CompactOpen.lean",
+      "read": [
+        [
+          567,
+          616
+        ]
+      ],
+      "role": "joint quotient descent with locally compact time",
+      "sha256": "9b88002a010a8a867a1acacac5a493cf40b5523abf6e6d55fb0913c9a64e1736",
+      "total_lines": 608
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/packages/mathlib/Mathlib/Topology/Maps/Strict/Basic.lean",
+      "read": [
+        [
+          41,
+          160
+        ]
+      ],
+      "role": "closed/continuous strict map and quotient kernel homeomorphism",
+      "sha256": "819fedf5bbd665329b4ef271a2b00b0825f64f8abacc18a83b3bc41a2446ab54",
+      "total_lines": 190
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/packages/mathlib/Mathlib/Topology/Homeomorph/Quotient.lean",
+      "read": [
+        [
+          1,
+          120
+        ]
+      ],
+      "role": "equivalent relation quotient homeomorphism",
+      "sha256": "e53b928d2103b31022b942ac0efcfce5824d24aa614f0ed7e50d9d0f98f6a002",
+      "total_lines": 65
+    }
+  ],
+  "evidence_metadata_read_scope": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source-manifest.json",
+      "sha256": "10d06b84212d755b6461fde4581ad9440f4ee4bde96f458c7a7b662f68141f9e",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/environment/environment.json",
+      "sha256": "5dee7721921eab9d20a156297fa3e21e2695ba76337d6e01d1b831f9822646c4",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/TASK.md",
+      "sha256": "a7e64fd1b38a4f3df7d6010f63cf2d9ac20f18db944ff4dc41531f35b4c66705",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/REPORT.md",
+      "sha256": "ab7cb7df199b558e80074a18c8990b34dcea2c4a84b0e0af47aba6821a096d43",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/READY_FOR_COMMIT.json",
+      "sha256": "90768f4881169379e0a2822149e42e793ccb69a3ee7c97565dea89027d52788f",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/READY_FOR_COMMIT.json",
+      "sha256": "0546db15fc39571b1defeabd6617567b0243afa7213168a69ea3a9a97f6cb177",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/READY_FOR_COMMIT.json",
+      "sha256": "0ec3204f04a95c78cc68b8d471df6b12225a94990d13585be4f6b84e6bf6611c",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/READY_FOR_COMMIT.json",
+      "sha256": "7982b8be88674d5ed08ff22305fe2ada11657105ee5304e24caa5fc58ab11e44",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/READY_FOR_COMMIT.json",
+      "sha256": "1ec4bf455b3fa39d7b68ed0f74d8c01565629915538036b2fe88645d3f6caedd",
+      "read": "full or parsed complete JSON"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/environment/environment.json",
+      "sha256": "52d26bfead01ff4e69f4b66d66d176e63820374e44371cd98aeff48a4c29b3b8",
+      "read": "full or parsed complete JSON"
+    }
+  ],
+  "verified_receipts": [
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/Audit-001.json",
+      "receipt_sha256": "289fc92f15e14afc13f5b0d6b62602c8e8b18e1b52046877799cfa270ee97e69",
+      "module": "Audit",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source",
+        "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/Audit.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/objects/Audit.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/Audit.lean",
+      "source_sha256": "770effdabbff7854ec3f9df9e93a6ccee78655e8674e43832c2863f1f56725c4",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/Audit-001.log",
+      "log_sha256": "350dfcac9630a230f70c5b5cb7ff14430efb6119f1cf2844d26f79863e82844c",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/objects/Audit.olean",
+      "object_sha256": "251db81bc4480a8271b2d9d9b68973268041476917c64b8a8350a255ad5e3dc8",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/build/WholeHalfhandleRelativeCollapse-005.json",
+      "receipt_sha256": "6b694e5789c7e85e729ef9743fcc924e0c4492c337870e7746bb59bde6958ec8",
+      "module": "WholeHalfhandleRelativeCollapse",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/WholeHalfhandleRelativeCollapse.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/WholeHalfhandleRelativeCollapse.lean",
+      "source_sha256": "232ed5a147a2b1d6ec3a6936f4bb23e5b440986345ad6b8057a9088ec7c50ca6",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/build/WholeHalfhandleRelativeCollapse-005.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean",
+      "object_sha256": "cd86885fe283fce998f95585bf3a06a71aa0af9e87edd6f526ca4ac0f9717a0c",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/ActualRelativeCollapseTerminal-001.json",
+      "receipt_sha256": "87e6c30748a996b475dc97bb7b2c34fe5b046e46d086a41ecd3181b108dc7deb",
+      "module": "ActualRelativeCollapseTerminal",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source",
+        "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/ActualRelativeCollapseTerminal.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/objects/ActualRelativeCollapseTerminal.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/source/ActualRelativeCollapseTerminal.lean",
+      "source_sha256": "e63190a0f6dcf59c8f5a1ff462893eb3b6802322b1fa49030fadf0c38e3f6e47",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/ActualRelativeCollapseTerminal-001.log",
+      "log_sha256": "ccee205bd51970fb434a2d81ca0ad926ba95312a09b61c16753bd363c290820a",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/objects/ActualRelativeCollapseTerminal.olean",
+      "object_sha256": "6c6e92b2ea11dc9ed0878df5843a3b9e8f5a3066a79c78966c2ad35c40032f0e",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/build/SquareRelativeCollapse-002.json",
+      "receipt_sha256": "0036c4c81c00070cb47f6dc88b87d267f2f1dfafbbd41ddde6f5a1acbbf481c5",
+      "module": "SquareRelativeCollapse",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/SquareRelativeCollapse.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/SquareRelativeCollapse.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/source/SquareRelativeCollapse.lean",
+      "source_sha256": "f927e42d61e07f206203023101478dc97d0de2bd827a33058a1f7e29be1ee983",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/build/SquareRelativeCollapse-002.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/SquareRelativeCollapse.olean",
+      "object_sha256": "237f818a79bae66cf4ff57de5daab1bfdecddd16f8dcc824f0b31ca57bb88f9f",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/build/ActualTwoFootGluing-007.json",
+      "receipt_sha256": "f3688d3e26d40b5c6c648e29d5e6a91231ece7ca307d46e62fd3d8dade60c2e0",
+      "module": "ActualTwoFootGluing",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/objects/ActualTwoFootGluing.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/source/ActualTwoFootGluing.lean",
+      "source_sha256": "015bcc6ae3aeda303d035944a804d8419bc1bee45661da444699dffeb99d4625",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/build/ActualTwoFootGluing-007.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/objects/ActualTwoFootGluing.olean",
+      "object_sha256": "ac0f7c53a9dea34122211ed517fef3e20afcccb241eae0979798976bf551a432",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/build/Audit-002.json",
+      "receipt_sha256": "bf9b64a9f8d20536007aab13846d182483a0389cb05330725a823191528b1f06",
+      "module": "Audit",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/Audit.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/Audit.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/Audit.lean",
+      "source_sha256": "f3d14cdc61c7d0d37961a7e4f7d1a60119584fbbd0eb9cc44a794969f2240b28",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/build/Audit-002.log",
+      "log_sha256": "8a6421f43b7dcefb76ab628cdd48717db560e25b4c5076140488140044bf9d13",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/Audit.olean",
+      "object_sha256": "4babc64cb910837a27fcfdd1fae5d2d27205cb38974be12fd85d6a0407adc7cd",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/build/ActualHalfhandleAdjunctionMap-005.json",
+      "receipt_sha256": "02c0d4416af055e40b81559e009d160e0ae445abc7257380a4d751f1bd859e51",
+      "module": "ActualHalfhandleAdjunctionMap",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/objects/ActualHalfhandleAdjunctionMap.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean",
+      "source_sha256": "dd50a563b18adf8f0ab5fe8622a2cdf1275f40f28c14e11e41cb2203fc725e25",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/build/ActualHalfhandleAdjunctionMap-005.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/objects/ActualHalfhandleAdjunctionMap.olean",
+      "object_sha256": "96cb82fb288a12f7c2e84afe0765269c6d8e849c19629f6d7466cf1463fe97b4",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/build/ActualEnlargedTailRelativeCollapse-005.json",
+      "receipt_sha256": "48e798a70311c50718e2ec5f7569ca63ce5a74dc3f30417172e845e2eee5e1cd",
+      "module": "ActualEnlargedTailRelativeCollapse",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/ActualEnlargedTailRelativeCollapse.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/ActualEnlargedTailRelativeCollapse.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/source/ActualEnlargedTailRelativeCollapse.lean",
+      "source_sha256": "c3630081112bfedb05be727795814381f51bd1f1d63cabc8391781a0e1ba3fa2",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/build/ActualEnlargedTailRelativeCollapse-005.log",
+      "log_sha256": "e349506296106c107cf9246d93f45a4ba82cefb72123aec18f2c119ca83d1a12",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/ActualEnlargedTailRelativeCollapse.olean",
+      "object_sha256": "189ba7c0180d51e34c72286ed6c7727a3ab8feee4e1170e0e2379b290b2e584f",
+      "object_matches": true,
+      "warning_count": 6,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 6
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/build/ActualFiniteSmoothRetainedHalfhandles-003.json",
+      "receipt_sha256": "7e4e706fd68965c86c555d75b33a8b7f7a06eff6a2b27fd77a116190840186ed",
+      "module": "ActualFiniteSmoothRetainedHalfhandles",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/source/ActualFiniteSmoothRetainedHalfhandles.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/objects/ActualFiniteSmoothRetainedHalfhandles.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/source/ActualFiniteSmoothRetainedHalfhandles.lean",
+      "source_sha256": "677e273bd30606c33d80724fdddc1afa183ae0402675ed1e4116427e8e7265f3",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/build/ActualFiniteSmoothRetainedHalfhandles-003.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/objects/ActualFiniteSmoothRetainedHalfhandles.olean",
+      "object_sha256": "246a09910e60f0f809cf1790cd454ebbda85897cf8a9a99e6d62b71af85ddbb8",
+      "object_matches": true,
+      "warning_count": 0,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 0
+    },
+    {
+      "receipt_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/build/ActualGluedHalfhandleHomotopy-005.json",
+      "receipt_sha256": "a3254bd28beb0cc12d3a9f7135e074a6984f4932b1898ce0acb2ee06d596e01f",
+      "module": "ActualGluedHalfhandleHomotopy",
+      "exit_code": 0,
+      "command": [
+        "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=8000000",
+        "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean",
+        "-o",
+        "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/objects/ActualGluedHalfhandleHomotopy.olean"
+      ],
+      "source_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/source/ActualGluedHalfhandleHomotopy.lean",
+      "source_sha256": "cb2bb6378593f7b1f516c85bbcb051bc940d5a501461bbe4ad114233371ccfed",
+      "source_before_matches": true,
+      "source_after_matches": true,
+      "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/build/ActualGluedHalfhandleHomotopy-005.log",
+      "log_sha256": "ca4024ed2c8e9901284e6f07d08967dbe75b0a3177d3c22ff708d2d2b183f8fd",
+      "log_matches": true,
+      "object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/objects/ActualGluedHalfhandleHomotopy.olean",
+      "object_sha256": "e35a3dea28d3a23b71341bdfc8c9abff83be3ecd659720d0502797e44d0ddebb",
+      "object_matches": true,
+      "warning_count": 6,
+      "error_count": 0,
+      "environment_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/environment/environment.json",
+      "environment_historical_hash_bound": false,
+      "warning_substring_count": 8
+    }
+  ],
+  "combined_current_environment_resolution": [
+    {
+      "module": "SquareRelativeCollapse",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/SquareRelativeCollapse.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/SquareRelativeCollapse.olean",
+      "sha256": "237f818a79bae66cf4ff57de5daab1bfdecddd16f8dcc824f0b31ca57bb88f9f"
+    },
+    {
+      "module": "WholeHalfhandleRelativeCollapse",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whole_halfhandle_relative_collapse/objects/WholeHalfhandleRelativeCollapse.olean",
+      "sha256": "cd86885fe283fce998f95585bf3a06a71aa0af9e87edd6f526ca4ac0f9717a0c"
+    },
+    {
+      "module": "ActualTwoFootGluing",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/objects/ActualTwoFootGluing.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/objects/ActualTwoFootGluing.olean",
+      "sha256": "ac0f7c53a9dea34122211ed517fef3e20afcccb241eae0979798976bf551a432"
+    },
+    {
+      "module": "ActualGluedHalfhandleHomotopy",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/objects/ActualGluedHalfhandleHomotopy.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-145-actual-glued-halfhandle-homotopy/objects/ActualGluedHalfhandleHomotopy.olean",
+      "sha256": "e35a3dea28d3a23b71341bdfc8c9abff83be3ecd659720d0502797e44d0ddebb"
+    },
+    {
+      "module": "ActualEnlargedTailRelativeCollapse",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/ActualEnlargedTailRelativeCollapse.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/objects/ActualEnlargedTailRelativeCollapse.olean",
+      "sha256": "189ba7c0180d51e34c72286ed6c7727a3ab8feee4e1170e0e2379b290b2e584f"
+    },
+    {
+      "module": "ActualHalfhandleAdjunctionMap",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/objects/ActualHalfhandleAdjunctionMap.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/objects/ActualHalfhandleAdjunctionMap.olean",
+      "sha256": "96cb82fb288a12f7c2e84afe0765269c6d8e849c19629f6d7466cf1463fe97b4"
+    },
+    {
+      "module": "ActualFiniteSmoothRetainedHalfhandles",
+      "first_object_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/objects/ActualFiniteSmoothRetainedHalfhandles.olean",
+      "realpath": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/objects/ActualFiniteSmoothRetainedHalfhandles.olean",
+      "sha256": "246a09910e60f0f809cf1790cd454ebbda85897cf8a9a99e6d62b71af85ddbb8"
+    }
+  ],
+  "author_ds146_audit": {
+    "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-146-actual-enlarged-tail-relative-collapse/build/Audit-002.log",
+    "rows": 28,
+    "private": 0,
+    "internal": 4,
+    "modules": [
+      {
+        "module": "ActualEnlargedTailRelativeCollapse",
+        "owned": 28
+      }
+    ],
+    "count": "COUNT\t28",
+    "std3": "STD3\t#[propext, Classical.choice, Quot.sound]",
+    "nonstd_rows": 0
+  },
+  "combined_audit": {
+    "path": "/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-RELATIVE-HALFHANDLE-COLLAPSE-20261021/build/Audit-001.log",
+    "rows": 176,
+    "private": 6,
+    "internal": 33,
+    "modules": [
+      {
+        "module": "ActualFiniteSmoothRetainedHalfhandles",
+        "owned": 33
+      },
+      {
+        "module": "ActualHalfhandleAdjunctionMap",
+        "owned": 22
+      },
+      {
+        "module": "ActualTwoFootGluing",
+        "owned": 18
+      },
+      {
+        "module": "ActualGluedHalfhandleHomotopy",
+        "owned": 44
+      },
+      {
+        "module": "SquareRelativeCollapse",
+        "owned": 14
+      },
+      {
+        "module": "WholeHalfhandleRelativeCollapse",
+        "owned": 15
+      },
+      {
+        "module": "ActualEnlargedTailRelativeCollapse",
+        "owned": 28
+      },
+      {
+        "module": "ActualRelativeCollapseTerminal",
+        "owned": 2
+      }
+    ],
+    "count": "COUNT\t176",
+    "std3": "STD3\t#[propext, Classical.choice, Quot.sound]",
+    "nonstd_rows": 0,
+    "mathematical_modules": 7,
+    "mathematical_owned": 174,
+    "acceptance_aliases": 2,
+    "aliases_are_new_mathematics": false
+  },
+  "quality_findings": [
+    {
+      "severity": "nonblocking",
+      "scope": "DS146 primary005",
+      "warning_headers": 6,
+      "warning_substrings": 6,
+      "kind": "unused Fintype section variables",
+      "lines": [
+        68,
+        152,
+        169,
+        180,
+        192,
+        203
+      ],
+      "semantic_defect": false
+    },
+    {
+      "severity": "nonblocking",
+      "scope": "DS145 primary005",
+      "warning_headers": 6,
+      "warning_substrings": 8,
+      "kind": "4 unused section-variable diagnostics and 2 unused binder diagnostics; 2 additional warning substrings occur in Hint text",
+      "lines": [
+        75,
+        106,
+        143,
+        147,
+        197
+      ],
+      "semantic_defect": false
+    }
+  ],
+  "validation_limits": {
+    "reviewer_lean_invocations": 0,
+    "dependency_rebuilds": 0,
+    "full_project_build": false,
+    "git_or_index_mutations": false,
+    "author_source_edits": false,
+    "new_kernel_audit_run_by_reviewer": false,
+    "historical_environment_hash_bound_by_receipts": false,
+    "current_environment_resolution_checked": true,
+    "receipt_binary": "pinned official Lean 4.35.0 path; existing successful receipts reused"
+  },
+  "not_claimed": [
+    "rounding",
+    "relative exchange",
+    "global pi0",
+    "DET",
+    "product",
+    "unconditional original Freedman/Poincare theorem",
+    "whole chain warning-free",
+    "review of finite physical halfhandle packet"
+  ],
+  "write_scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_collapse_peer",
+  "host_files": [
+    "REPORT.md",
+    "REPORT.json"
+  ]
+}
