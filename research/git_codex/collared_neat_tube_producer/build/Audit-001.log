@@ -1,0 +1,85 @@
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.restrictRadius	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.neat	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.width_small	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.exists_collared_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.width	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.readout	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.width_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.exists_charted_collared_neat_tube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.mk	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	CollaredNeatTubeProducer	23
+COUNT	23
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.readout : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] {D : Set M} {p q : M}
+  {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ} {S : Set M}
+  (self : Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S) (t : ℝ) (v : Fin 3 → ℝ),
+  ‖v‖ ≤ self.width →
+    (|t| < self.width →
+        self.neat.correction (t, v) ∈ T.chart.source ∧
+          f (↑T.chart.toPartialEquiv (self.neat.correction (t, v))) = f (T.center t)) ∧
+      (|t - 1| < self.width →
+        self.neat.correction (t, v) ∈ T.chart.source ∧
+          f (↑T.chart.toPartialEquiv (self.neat.correction (t, v))) = f (T.center t))
+@Poincare4D.CollaredNeatTubeProducer.exists_collared_neat_tube : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} (T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q),
+  IsOpen D →
+    ∀ {S : Set M},
+      IsClosed S →
+        ∀ {f : M → ℝ},
+          ContMDiff (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+            ∀ (a : ℝ),
+              S ⊆ {x | a ≤ f x} →
+                (∀ t ∈ Set.Ioo 0 1, T.center t ∉ S) →
+                  f (T.center 0) = a →
+                    f (T.center 1) = a →
+                      deriv (fun t => f (T.center t)) 0 < 0 →
+                        0 < deriv (fun t => f (T.center t)) 1 →
+                          Nonempty (Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S)
+@Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube.restrictRadius : {M : Type} →
+  [inst : TopologicalSpace M] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] →
+      {D : Set M} →
+        {p q : M} →
+          {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} →
+            {f : M → ℝ} →
+              {a : ℝ} →
+                {S : Set M} →
+                  (C : Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S) →
+                    (r : ℝ) → 0 < r → r ≤ C.neat.radius → Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S
+@Poincare4D.CollaredNeatTubeProducer.exists_charted_collared_neat_tube : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 M] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) M]
+  [T2Space M] {D : Set M} {p q : M} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q} {f : M → ℝ} {a : ℝ}
+  {S : Set M} (C : Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T f a S),
+  ∃ C',
+    C'.neat.correction = C.neat.correction ∧
+      C'.width = C.width ∧
+        C'.neat.radius ≤ C.neat.radius ∧
+          C'.neat.radius < C'.width ∧
+            Set.range C'.neat.map ⊆ Set.range C.neat.map ∧
+              ∃ A,
+                (∀ (z : Poincare4D.RegularEmbeddedArcTube.ClosedArcTubeDomain C'.neat.radius),
+                    (↑z.1, ↑z.2) ∈ A.source) ∧
+                  ∀ (z : Poincare4D.ManifoldArcRealization.ArcParameters),
+                    ↑A.toPartialEquiv z = ↑T.chart.toPartialEquiv (C'.neat.correction z)
+'Poincare4D.CollaredNeatTubeProducer.exists_collared_neat_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CollaredNeatTubeProducer.exists_charted_collared_neat_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

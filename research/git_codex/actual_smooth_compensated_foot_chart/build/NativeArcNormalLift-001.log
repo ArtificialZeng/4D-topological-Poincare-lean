@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/NativeArcNormalLift.lean:59:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.symm (↑Q.toPartialEquiv (π z))
+in the target expression
+  (↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv (π z))).1 = z.1.1
+
+case refine_3.fst.fst
+P : PartialDiffeomorph planeModel planeModel (ℝ × ℝ) (ℝ × ℝ) ∞
+hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2
+w : ℝ
+hw : 0 < w
+Q : PartialDiffeomorph nativeModel nativeModel (ℝ × ↑unitInterval) (ℝ × ↑unitInterval) ∞ :=
+  normalPreservingNativeLift P hP w hw
+hQ : ∀ (z : ℝ × ↑unitInterval), (↑Q.toPartialEquiv z).2 = z.2
+hiQ : ∀ (z : ℝ × ↑unitInterval), (↑Q.symm.toPartialEquiv z).2 = z.2
+π : ArcEndParameters → ℝ × ↑unitInterval := fun z => (z.1.1, z.2)
+hπ : ContMDiff arcEndModel nativeModel ∞ π
+z : ArcEndParameters
+hz : z ∈ π ⁻¹' Q.source
+heq : ((↑Q.toPartialEquiv (π z)).1, z.2) = ↑Q.toPartialEquiv (π z)
+hid : ↑Q.symm (↑Q.toPartialEquiv (π z)) = π z
+⊢ (↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv (π z))).1 = z.1.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/NativeArcNormalLift.lean:68:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.toPartialEquiv (↑Q.symm (π z))
+in the target expression
+  (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (π z))).1 = z.1.1
+
+case refine_4.fst.fst
+P : PartialDiffeomorph planeModel planeModel (ℝ × ℝ) (ℝ × ℝ) ∞
+hP : ∀ z ∈ P.source, (↑P.toPartialEquiv z).2 = z.2
+w : ℝ
+hw : 0 < w
+Q : PartialDiffeomorph nativeModel nativeModel (ℝ × ↑unitInterval) (ℝ × ↑unitInterval) ∞ :=
+  normalPreservingNativeLift P hP w hw
+hQ : ∀ (z : ℝ × ↑unitInterval), (↑Q.toPartialEquiv z).2 = z.2
+hiQ : ∀ (z : ℝ × ↑unitInterval), (↑Q.symm.toPartialEquiv z).2 = z.2
+π : ArcEndParameters → ℝ × ↑unitInterval := fun z => (z.1.1, z.2)
+hπ : ContMDiff arcEndModel nativeModel ∞ π
+z : ArcEndParameters
+hz : z ∈ π ⁻¹' Q.target
+heq : ((↑Q.symm.toPartialEquiv (π z)).1, z.2) = ↑Q.symm.toPartialEquiv (π z)
+hid : ↑Q.toPartialEquiv (↑Q.symm (π z)) = π z
+⊢ (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (π z))).1 = z.1.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/NativeArcNormalLift.lean:72:13: error(lean.invalidField): Invalid field `fst`: The environment does not contain `Function.fst`, so it is not possible to project the field `fst` from an expression
+  h
+of type
+  ∀ x ∈ π ⁻¹' Q.source, ContMDiffWithinAt arcEndModel nativeModel ∞ (↑Q.toPartialEquiv ∘ π) (π ⁻¹' Q.source) x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_compensated_foot_chart/NativeArcNormalLift.lean:74:13: error(lean.invalidField): Invalid field `fst`: The environment does not contain `Function.fst`, so it is not possible to project the field `fst` from an expression
+  h
+of type
+  ∀ x ∈ π ⁻¹' Q.symm.source,
+    ContMDiffWithinAt arcEndModel nativeModel ∞ (↑Q.symm.toPartialEquiv ∘ π) (π ⁻¹' Q.symm.source) x

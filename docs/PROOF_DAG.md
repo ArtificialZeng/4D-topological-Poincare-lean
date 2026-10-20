@@ -1,3 +1,13 @@
+## 最新限定L2：2026-10-21 实际整根光滑保留半柄
+
+原题仍未证明、未提交，百分比不因本条自动改变。`ActualSmoothRetainedHalfhandle.exists_original_bottom/top_smooth_retained_halfhandle` 从同一原R、原正则stage m、真实C/H及原端点导数符号，内部构造同一个完整半柄map、覆盖全闭域的原生光滑部分微分同胚，并证明实际retainedSet的原像恰为两只完整附着足盘。两次normal缩小保持原base/collar/scalar/Fin3标签。原上游piece_derivative_signs已供给这些符号；完整R-alone j/k家族consumer正在接线，未加新hd假设。
+
+- 作者终端 `9af54fc78cba59e5dd43809fdce9374e4f26967b`，独立语义复核 `c8a8ae909ab050beb4b5fe2c816acfda2abe7d8f`。
+- 限定组合门禁 `coord/milestones/L2-ACTUAL-WHOLE-SMOOTH-RETAINED-HALFHANDLE-20261021/SCOPED_L2.json`：44模块1005owned声明标准三公理；终端源fresh编译，依赖复用作者冻结对象，未声称44源或全库重新编译；20个源码/审查提交按-x映射并入integration，历史均保留。
+- DeepSeek DS139 `e3c6b5348f78898e34f01d2eeedfd690ccf53f69`：原closed物理整管分离推出实际whole五维像分离，含跨物理端。
+- DeepSeek DS140 `1a95abb46535b7a5604708da430dd11998ba79cb`：字面finiteAplus闭性及两个实际物理迹，非任意无限闭并。
+- 未闭合：同时有限光滑保留家族的最终供应接线、完整face/corner rounding、真正relative handle exchange/globalpi0、2/3消去、Whitney/DET、任意Casson标准性及同W proper product。全域source包含roof/lateral/corners不等于已经处理这些faces的rounding。L2机器语义复核也不等于人类专家确认。
+
 # 原题证明主线与实际依赖边界
 
 ## Latest actual finite high-slab geometry acceptance
@@ -560,3 +570,14 @@ Root `5359cc33` now derives original-puncture compatible smoothing for the origi
 ## Original-data Morse realization update
 
 - Original Type0 homotopy-sphere inputs now internally produce the SAME actual puncture/W and complete literal countable Morse realization: `exists_original_countable_morse_decomposition` (proof4fbe6baf, peer2f48cb52; scoped L3,54owned). No S/D/A/desired tower input remains at this Type0 endpoint. This does not prove cancellation, Whitney/DET or proper product; Typeu is not claimed.
+
+
+## 2026-10-21 actual retained boundary-compatible tube milestones
+
+Accepted scoped L2 f01b1c62e191e48640b10fdc629c8221a89afcb3: actual full retained complement (including positive deleted islands) -> SAME original strict middle-level j/k andbothphysicalends -> finite disjoint whole charted neat tubes, actualwholefrontierfeet.17newmathmodules/213-owned freshGate; independent semantic reviewe346b36af0713edf8b8d83fcfb28f4456d70b4e2.
+
+Accepted scoped L2 203325d46b7815bc823004cb024f1bd1b4d1dd78: genuine SAME-G height germs -> original derivative-based TWO-sided halfspaces via actual ambientW component saturation -> wholeclosedfoot source/D-safe chart -> SAME-R finite boundary-compatible family in exactly saved PartialDiffeomorphs.9newmathmodules/104-owned freshGate, independent reviewf67836baaf1336fe5e7706c2b02170ca8557e456. Old17/new9math and reference libraries were not rebuilt. Humanexpert semantic confirmation remains false; no original theorem completion inferred.
+
+Current real consumers: DeepSeek DS134f0c5d6734daf191609e1ca63397f9c8331c08eb1 proves actual OUTGOING parent arc coverage and selected originalp/q connectivity in enlargedTail; DS13538174db0f75bd09ac4427072b9e08320ff600277 proves actual newtail interior/lateralfrontier. DS136 now constructs a strictly smaller radius internally and derives literal endpoint union-corner equations. Codex CX-ACTUAL-COMPACT-END-COLLAR builds wholecompact5Dnativecollars from actual R and sourcecreditedCappedHalfHandles maps, then needs actualjoint smoothness and5Dendpoint calibration. Current D-safe extendedfootcollars are not yet protected-region-safe/disjoint outside the closed tube; do not assume that in relativehandletracing.
+
+Still OPEN: actual relative(5,4)handle tracing/exchange, globalpi0 injection/next-stagecontrols, geometric2/3cancellation, arbitraryCasson/design/Edwards, framedWhitney/DET, globalproperproduct and finalPoincare compilation/submission. Original endpoint selection premises of the finite-R producers remain explicit. Claude independently continues source-chart/source-isotopy/psi assembly; Codex target-window checkpoints7f7d3bbdee3158d04395f69eb2ee0f3a22716692 and59ba6a8608d848355bcf971a3c9d1f10a6ad5ce4 prove actualJ/markings/lateralfrontier, not the parentproduct. Sixrawcarriers are not established diskfaces; no3ball certificate may be assumed.

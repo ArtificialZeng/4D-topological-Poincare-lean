@@ -1,0 +1,39 @@
+AUDIT	_private.CompensatedRetainedSide.0.Poincare4D.CompensatedRetainedSide.subboxInclusion	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.inwardFootAnchor._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompensatedRetainedSide.0.Poincare4D.CompensatedRetainedSide.continuous_subboxInclusion	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.inwardFootAnchor._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.inwardFootAnchor	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.inwardFootAnchor._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompensatedRetainedSide.0.Poincare4D.CompensatedRetainedSide.InwardSubbox	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompensatedRetainedSide.0.Poincare4D.CompensatedRetainedSide.subboxInclusion._proof_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.retained_iff_time_le_on_inward_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CompensatedRetainedSide.retained_iff_time_ge_on_inward_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.CompensatedRetainedSide.0.Poincare4D.CompensatedRetainedSide.retained_on_subbox	true	true	#[propext, Classical.choice, Quot.sound]
+COUNT	11
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.CompensatedRetainedSide.retained_iff_time_le_on_inward_foot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CompensatedRetainedSide.retained_iff_time_ge_on_inward_foot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.CompensatedRetainedSide.retained_iff_time_le_on_inward_foot : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {c ε r : ℝ} (hε : 0 < ε) (hr : 0 ≤ r) (E : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r → X),
+  Continuous E →
+    ∀ (g : X → ℝ) (h : ℝ → ℝ),
+      (∀ (q : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r), g (E q) = h ↑q.1.1) →
+        StrictAntiOn h (Set.Icc (c - ε) (c + ε)) →
+          E (Poincare4D.CompensatedRetainedSide.inwardFootAnchor c ε r ⋯ hr) ∈
+              Poincare4D.RetainedClosedComponents.retained {x | h c ≤ g x} →
+            ∀ (q : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r),
+              E q ∈ Poincare4D.RetainedClosedComponents.retained {x | h c ≤ g x} ↔ ↑q.1.1 ≤ c
+@Poincare4D.CompensatedRetainedSide.retained_iff_time_ge_on_inward_foot : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {c ε r : ℝ} (hε : 0 < ε) (hr : 0 ≤ r) (E : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r → X),
+  Continuous E →
+    ∀ (g : X → ℝ) (h : ℝ → ℝ),
+      (∀ (q : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r), g (E q) = h ↑q.1.1) →
+        StrictMonoOn h (Set.Icc (c - ε) (c + ε)) →
+          E (Poincare4D.CompensatedRetainedSide.inwardFootAnchor c ε r ⋯ hr) ∈
+              Poincare4D.RetainedClosedComponents.retained {x | h c ≤ g x} →
+            ∀ (q : Poincare4D.ActualHeightCompensatedFoot.InwardFootBox c ε r),
+              E q ∈ Poincare4D.RetainedClosedComponents.retained {x | h c ≤ g x} ↔ c ≤ ↑q.1.1

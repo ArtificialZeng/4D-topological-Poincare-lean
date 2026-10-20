@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/WholeNativeRawCompatibility.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(↑(↑(bottomRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+          (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2))).2
+in the target expression
+  ↑(↑(↑(nativeChart F u).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).2 =
+    ↑(↑(F.map q)).2
+
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+D : Set P
+p q✝ : P
+T : RegularArcTube D p q✝
+a : ℝ
+C : CollaredNeatTube T R.bottom_function a {x | (bottom ↑U) x ∈ retained {y | a ≤ R.function y}}
+H : RetainedHalfspaceChart C R.function ⇑(bottom ↑U)
+F : BottomWholeCalibratedHalfhandle R C H
+u : ↥U
+q : WholeHalfHandleDomain F.base.radius
+hc :
+  (↑(↑(bottomRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).1 =
+      (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2).1 ∧
+    ↑(↑(↑(bottomRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+              (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+                halfClock q.2))).2 =
+      2 * F.parameters.width *
+        ↑(↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2).2
+⊢ ↑(↑(↑(nativeChart F u).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).2 =
+    ↑(↑(F.map q)).2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_halfhandle_native_extension/WholeNativeRawCompatibility.lean:100:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(↑(↑(topRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+          (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2))).2
+in the target expression
+  ↑(↑(↑(nativeChart F u).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).2 =
+    ↑(↑(F.map q)).2
+
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+D : Set ↥U
+p q✝ : ↥U
+T : RegularArcTube D p q✝
+a : ℝ
+C : CollaredNeatTube T R.top_function a {x | (top ↑U) x ∈ retained {y | a ≤ R.function y}}
+H : RetainedHalfspaceChart C R.function ⇑(top ↑U)
+F : TopWholeCalibratedHalfhandle R C H
+u : ↥U
+q : WholeHalfHandleDomain F.base.radius
+hc :
+  (↑(↑(topRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).1 =
+      ↑(↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2).1 ∧
+    ↑(↑(↑(topRawChart U u (2 * F.parameters.width) ⋯ ⋯).toPartialEquiv
+              (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+                halfClock q.2))).2 =
+      1 -
+        2 * F.parameters.width *
+          ↑(↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2), halfClock q.2).2
+⊢ ↑(↑(↑(nativeChart F u).toPartialEquiv
+            (↑H.chart.toPartialEquiv (F.parameters.scalar (↑q.1.1, F.parameters.width * ↑q.2), ↑q.1.2),
+              halfClock q.2))).2 =
+    ↑(↑(F.map q)).2

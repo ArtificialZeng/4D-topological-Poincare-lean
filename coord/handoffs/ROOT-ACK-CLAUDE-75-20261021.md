@@ -1,0 +1,3 @@
+# Root ACK receipt75, preserve active author
+
+Received Claude proof `b3ea7f86085fe4306b60e2cb43c001a2890d3a4f`, handoff `a966510c3c9821128eec518a4931b000989edb83`. Receipt75 records actual normalized pants map for every supplied HRegion and actual positive-sign instance; fullA/psi/negative-sign instance are not accepted by this ACK. Existing active Opus5.5/max author has recent ActualBoundaryPsiHLow/RectLoop source and object updates; no duplicate writer or permission reset is requested. Continue current negative-sign HRegion task under existing exact lane; Codex owns the disjoint actual-W halfhandle lane. No whole-repository restart or review wait. This is Git delivery acknowledgment, not a claim of Casson/DET/Poincare completion.

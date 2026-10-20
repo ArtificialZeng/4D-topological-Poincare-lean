@@ -1,0 +1,7 @@
+import NormalPreservingNativeLift
+import ActualNativeSmoothEndCollar
+import ActualHeightCompensatedFoot
+
+#print Poincare4D.ManifoldArcRealization.ArcModel
+#print Poincare4D.ManifoldArcRealization.ArcParameters
+#check @DifferentialGeometry.Topology.PartialDiffeomorph.prod

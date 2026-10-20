@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_collar_halfspace/RetainedCollarHalfspace.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (H (t, v))
+in the target expression
+  H (t, v) ∈ {x | h c ≤ g x}
+
+case mp
+X : Type u_1
+inst✝ : TopologicalSpace X
+H : ℝ × (Fin 3 → ℝ) → X
+g : X → ℝ
+h : ℝ → ℝ
+c η : ℝ
+hη : 0 < η
+hH : ContinuousOn H {z | |z.1 - c| < η ∧ ‖z.2‖ < η}
+hread : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - c| < η → ‖v‖ < η → g (H (t, v)) = h t
+hmono : StrictMonoOn h (Ioo (c - η) (c + η))
+ha : H (c, 0) ∈ retained {x | h c ≤ g x}
+δ : ℝ := η / 2
+hδ : 0 < δ
+hδη : δ < η
+t : ℝ
+v : Fin 3 → ℝ
+ht : |t - c| < δ
+hv : ‖v‖ ≤ δ
+htη : |t - c| < η
+hvη : ‖v‖ < η
+hcI : c ∈ Ioo (c - η) (c + η)
+htI : t ∈ Ioo (c - η) (c + η)
+hm : H (t, v) ∈ retained {x | h c ≤ g x}
+hn : ¬c ≤ t
+htlt : t < c
+hh : h t < h c
+hraw : H (t, v) ∈ {x | h c ≤ g x}
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/retained_collar_halfspace/RetainedCollarHalfspace.lean:118:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (H (t, v))
+in the target expression
+  H (t, v) ∈ {x | h c ≤ g x}
+
+case mp
+X : Type u_1
+inst✝ : TopologicalSpace X
+H : ℝ × (Fin 3 → ℝ) → X
+g : X → ℝ
+h : ℝ → ℝ
+c η : ℝ
+hη : 0 < η
+hH : ContinuousOn H {z | |z.1 - c| < η ∧ ‖z.2‖ < η}
+hread : ∀ (t : ℝ) (v : Fin 3 → ℝ), |t - c| < η → ‖v‖ < η → g (H (t, v)) = h t
+hanti : StrictAntiOn h (Ioo (c - η) (c + η))
+ha : H (c, 0) ∈ retained {x | h c ≤ g x}
+δ : ℝ := η / 2
+hδ : 0 < δ
+hδη : δ < η
+t : ℝ
+v : Fin 3 → ℝ
+ht : |t - c| < δ
+hv : ‖v‖ ≤ δ
+htη : |t - c| < η
+hvη : ‖v‖ < η
+hcI : c ∈ Ioo (c - η) (c + η)
+htI : t ∈ Ioo (c - η) (c + η)
+hm : H (t, v) ∈ retained {x | h c ≤ g x}
+hn : ¬t ≤ c
+hclt : c < t
+hh : h t < h c
+hraw : H (t, v) ∈ {x | h c ≤ g x}
+⊢ False

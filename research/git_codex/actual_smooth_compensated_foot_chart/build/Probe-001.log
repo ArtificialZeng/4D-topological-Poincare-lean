@@ -1,0 +1,45 @@
+@[reducible] def Poincare4D.ManifoldArcRealization.ArcModel : ModelWithCorners ℝ (ℝ × (Fin 3 → ℝ))
+  (ModelProd ℝ (Fin 3 → ℝ)) :=
+(modelWithCornersSelf ℝ ℝ).prod (modelWithCornersSelf ℝ (Fin 3 → ℝ))
+@[reducible] def Poincare4D.ManifoldArcRealization.ArcParameters : Type :=
+ℝ × (Fin 3 → ℝ)
+@DifferentialGeometry.Topology.PartialDiffeomorph.prod : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            {M : Type u_3} →
+              [inst_3 : TopologicalSpace M] →
+                [inst_4 : ChartedSpace H M] →
+                  {F : Type u_4} →
+                    [inst_5 : NormedAddCommGroup F] →
+                      [inst_6 : NormedSpace ℝ F] →
+                        {G : Type u_5} →
+                          [inst_7 : TopologicalSpace G] →
+                            {J : ModelWithCorners ℝ F G} →
+                              {N : Type u_6} →
+                                [inst_8 : TopologicalSpace N] →
+                                  [inst_9 : ChartedSpace G N] →
+                                    {E' : Type u_7} →
+                                      [inst_10 : NormedAddCommGroup E'] →
+                                        [inst_11 : NormedSpace ℝ E'] →
+                                          {H' : Type u_8} →
+                                            [inst_12 : TopologicalSpace H'] →
+                                              {I' : ModelWithCorners ℝ E' H'} →
+                                                {M' : Type u_9} →
+                                                  [inst_13 : TopologicalSpace M'] →
+                                                    [inst_14 : ChartedSpace H' M'] →
+                                                      {F' : Type u_10} →
+                                                        [inst_15 : NormedAddCommGroup F'] →
+                                                          [inst_16 : NormedSpace ℝ F'] →
+                                                            {G' : Type u_11} →
+                                                              [inst_17 : TopologicalSpace G'] →
+                                                                {J' : ModelWithCorners ℝ F' G'} →
+                                                                  {N' : Type u_12} →
+                                                                    [inst_18 : TopologicalSpace N'] →
+                                                                      [inst_19 : ChartedSpace G' N'] →
+                                                                        PartialDiffeomorph I J M N ↑⊤ →
+                                                                          PartialDiffeomorph I' J' M' N' ↑⊤ →
+                                                                            PartialDiffeomorph (I.prod I') (J.prod J')
+                                                                              (M × M') (N × N') ↑⊤

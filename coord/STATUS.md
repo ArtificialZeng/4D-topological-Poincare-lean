@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T17:30:43.321121+00:00
+Updated: 2026-10-20T19:31:09.830410+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,6 +39,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
+| DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH | deepseek | READY |  |
+| CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL | codex | IN_PROGRESS |  |
+| CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -688,8 +691,8 @@ External reservation development-pull-43e9e7458c7c49f998faf792f1a4090c: HANDED_O
 External reservation CX-ORIGINAL-CHARTED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation DS-134-ACTUAL-ENLARGED-TAIL-CONNECTIVITY: AUTHOR_COMPILED_HOST_COMMITTED_POSTPUSH_SPEC_CORRECTED — 
 External reservation development-pull-03c864ddf1c34ba3baab5d44652bf99c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/READY_FOR_COMMIT.json'
-External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: AUTHOR_COMPILED_ALL23_STD3_ACTUAL_COLLARS — 
-External reservation CX-RETAINED-COLLAR-HALFSPACE: AUTHOR_COMPILED_ALL32_STD3_ACTUAL_ORIGINAL_TWO_SIDED_HALFSPACE — 
+External reservation CX-COLLARED-NEAT-TUBE-PRODUCER: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-RETAINED-COLLAR-HALFSPACE: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
 External reservation CX-TARGET-WINDOW-LATERAL-FRONTIER: AUTHOR_COMPILED_ALL25_STD3_ACTUAL_FRONTIER_NO_CELL_CERTIFICATE — 
 External reservation development-pull-a3e4a4aeff114be0879194b13acc1098: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-134-actual-enlarged-tail-connectivity/build/ActualEnlargedTailConnectivity-004.log
@@ -698,9 +701,45 @@ hint: Use -f if you really want to add them.
 hint: Turn this message off by running
 hint: "git config advice.addIgnoredFile false"
 
-External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: EXACT_ACTUAL_NEW_TAIL_INTERIOR_AND_LATERAL_FRONTIER — 
+External reservation DS-135-ACTUAL-ENLARGED-TAIL-FRONTIER: AUTHOR_COMPILED_HOST_COMMITTED_BOUNDED_STOP_METADATA_RECOVERY — 
 External reservation development-pull-c14486f9145a4637aab8b1599e1e093e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-135-actual-enlarged-tail-frontier/READY_FOR_COMMIT.json'
-External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: AUTHOR_COMPILED_STD3_SAFETY_PENDING_NEXT_ASSEMBLED_MILESTONE — 
+External reservation CX-ORIGINAL-COLLARED-NEAT-TUBE-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation CX-ORIGINAL-BOUNDARY-COMPATIBLE-NEAT-FAMILY: SCOPED_L2_KERNEL_AND_INDEPENDENT_SEMANTIC_ACCEPTED — 
+External reservation DS-136-ACTUAL-RELATIVE-HANDLE-FOOT-CORNER: AUTHOR_COMPILED_ALL37_STD3_HOST_RECOVERY_ONLY — 
+External reservation development-pull-6efd7e53af0d42f9911780a9d8c37027: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-136-actual-relative-handle-foot-corner/READY_FOR_COMMIT.json'
+External reservation CX-ACTUAL-COMPACT-END-COLLAR: AUTHOR_COMPILED_ALL75_STD3_NATIVE_SMOOTH_TRACE_RESIDUAL — 
+External reservation CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION: AUTHOR_COMPILED_ALL15_STD3_ACTUAL_SMOOTH_CALIBRATION — 
+External reservation CX-NATIVE-SMOOTH-END-COLLAR: AUTHOR_COMPILED_NATIVE_INFINITY_CHARTS_ALL126_STD3 — 
+External reservation CX-ACTUAL-HEIGHT-COMPENSATED-FOOT: AUTHOR_COMPILED_ORIGINAL_BOTHEND_ACTUAL_HEIGHT_COMPACT_CLOSED_EMBEDDING — 
+External reservation DS-137-ACTUAL-FOOT-CORNER-FRONTIER: GUIDED_SECOND_ATTEMPT_EXACT_NATIVE_API_AND_EARLY_COMPILE — 
+External reservation development-pull-e702b88e358f4df9adad37e3a7602727: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/READY_FOR_COMMIT.json'
+External reservation CX-COMPENSATED-RETAINED-SIDE: AUTHOR_COMPILED_ACTUAL_IMAGE_RETENTION_ALL11_STD3 — 
+External reservation CX-NORMAL-PRESERVING-NATIVE-LIFT: AUTHOR_COMPILED_NATIVE_INFINITY_NORMAL_LIFT_ALL24_STD3 — 
+External reservation development-pull-f09aa99c25cb43f6ac72a259478d6d27: HANDED_OFF — Author compiled 4a411f08aa545e9263e3458a1c88b0f947bc0122
+External reservation CX-ACTUAL-COMPENSATED-RETAINED-FOOT: AUTHOR_COMPILED_ALL84_STD3_TRUE_ORIGINAL_FOUR_FOOT_RETENTION — 
+External reservation CX-ACTUAL-SMOOTH-COMPENSATED-FOOT-CHART: AUTHOR_COMPILED_ALL30_STD3_ACTUAL_NATIVE_FOOT_CHARTS — 
+External reservation CX-GLOBAL-SCALAR-NORMAL-SPLICE: AUTHOR_COMPILED_ALL5_STD3_GLOBAL_SAME_K_STRICT_FIBERS — 
+External reservation DS-138-ACTUAL-COMPACT-MIDDLE-AVOIDANCE: ACTUAL_ORIGINAL_R_POSITIVE_ISLAND_SAFE_COMPACT_MIDDLE_CONSUMER — 
+External reservation development-pull-d89521d3c9cd4597b995624c20fcf84d: HANDED_OFF — Author compiled 291aee418e3708e6b60916f1d11115a22b1fa8ce
+External reservation CX-GLOBAL-SCALAR-NORMAL-INTERVAL-CONTROL: AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation CX-GLOBAL-NORMAL-RETIMING-DIFFEOMORPH: AUTHOR_COMPILED_ALL_OWNED_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation CX-ACTUAL-WHOLE-CALIBRATED-HALFHANDLE: CP1_CP2_AUTHOR_COMPILED_ALL184_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation CX-ACTUAL-WHOLE-RETAINED-HALFHANDLE: AUTHOR_COMPILED_ALL148_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation DS-139-ACTUAL-WHOLE-HALFHANDLE-SEPARATION: AUTHOR_COMPILED_ALL5_STD3_HOST_AUDIT_RECOVERY — 
+External reservation development-pull-54744eb22a994416a02a7b6e8f60f681: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-139-actual-whole-halfhandle-separation/READY_FOR_COMMIT.json'
+External reservation DS-140-ACTUAL-WHOLE-HALFHANDLE-TAIL-ADJUNCTION: WAIT_EXACT_DS139_AUTHOR_CANDIDATE_NOT_A_MODEL_FAILURE — 
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-NATIVE-EXTENSION: AUTHOR_COMPILED_ALL20_STD3_NOT_MILESTONE_ACCEPTED — 
+External reservation development-pull-cbca44a9da334eef8b5ed9fdff316072: HANDED_OFF — Author compiled 1a95abb46535b7a5604708da430dd11998ba79cb
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-CLOCK-RESTRICTION: AUTHOR_COMPILED_ALL25_STD3_SHARED_CLOCK_RESTRICTION — 
+External reservation CX-ACTUAL-SMOOTH-RETAINED-HALFHANDLE: AUTHOR_COMPILED_ALL44_STD3_SAME_ACTUAL_MAP_NATIVE_AND_RETENTION — 
+External reservation DS-141-ACTUAL-FINITE-SMOOTH-RETAINED-HALFHANDLES: AUTHOR_COMPILED_ALL33_STD3_METADATA_ONLY_RECOVERY — 
+External reservation development-pull-65a5594f189a4f769648eeb653145f63: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-141-actual-finite-smooth-retained-halfhandles/READY_FOR_COMMIT.json'
+External reservation CX-ORIGINAL-SMOOTH-RETAINED-HALFHANDLE-FAMILY: AUTHOR_COMPILED_ALL3_STD3_R_ONLY_ORIGINAL_STAGE_FAMILY — 
+External reservation DS-142-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: ACTUAL_COMPACT_WHOLE_IMAGES_TO_DISJOINT_NATIVE_TARGETS — 
+External reservation development-pull-d6ace34c376545f5b5a7c51463e8e1c1: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-142-actual-disjoint-native-halfhandle-targets/READY_FOR_COMMIT.json'
+External reservation DS-143-ACTUAL-FINITE-HALFHANDLE-ADJUNCTION-HOMEOMORPH: PREQUEUED_EXACT_GEOMETRIC_FEET_ADJUNCTION_NOT_RUNNING — 
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-PROTECTED-TAIL: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
+External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: ASSIGNED_EXACT_GEOMETRY_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

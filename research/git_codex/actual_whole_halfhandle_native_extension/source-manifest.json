@@ -1,0 +1,50 @@
+{
+  "task": "CX-ACTUAL-WHOLE-HALFHANDLE-NATIVE-EXTENSION",
+  "status": "AUTHOR_COMPILED_NOT_INDEPENDENTLY_ACCEPTED",
+  "sources": {
+    "WholeNativeRawCompatibility.lean": "a35e08e622cf00173548d8cf49510db8864064e1eaba9ef343b91bc24fe4c49b",
+    "ActualWholeHalfhandleNativeExtension.lean": "153517d93c74d7c10f5e4cfde23f6bf072d25eb340da085068dfc9168b70ad78",
+    "Audit.lean": "fc5012e8f28f435e6779e7e92d4b727caa3ef9752d09f7b021c3375163b17795"
+  },
+  "frozen_clock_dependency": {
+    "proof_commit": "53bdb40594b9b6ab93a969f5c9e7a9fea655cb7b",
+    "source_sha256": "2a41a75183997029697a50d0f1c130664f8cfba7692d9eea95162062c25b9734",
+    "manifest": "clock-source-manifest.json",
+    "manifest_sha256": "a899d105fee94b6ba93e4a2d839ff4ed9cb8508679ec410d674fd87be7393522",
+    "already_audited_owned": 25
+  },
+  "build_driver": {
+    "path": "build.py",
+    "sha256": "ecfc090c3ce6584e4b15c162090ecb2c8dca3bdd461d87f61df515e2f41e868b"
+  },
+  "environment": {
+    "path": "environment.json",
+    "sha256": "1d496761396631b9845cb6d643d945b1ba836c559007fa57ae1c159043169e9c"
+  },
+  "successful_receipts": [
+    "build/WholeNativeRawCompatibility-003.json",
+    "build/ActualWholeHalfhandleNativeExtension-002.json",
+    "build/Audit-001.json"
+  ],
+  "audit": {
+    "all_new_owned_declarations": 20,
+    "generated_declarations": 8,
+    "modules": {
+      "WholeNativeRawCompatibility": 14,
+      "ActualWholeHalfhandleNativeExtension": 6
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "includes_private_and_generated": true,
+    "clock_audit_note": "The unchanged clock module was independently frozen/audited once under its committed predecessor; this final audit checks both new modules and terminal transitive axioms without rebuilding or re-censusing that dependency."
+  }
+}
