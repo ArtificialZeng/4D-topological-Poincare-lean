@@ -1585593,6 +1585593,13 @@
       "task": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
       "previous": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE",
       "root_verified_top_inward_sign": "plus"
+    },
+    {
+      "at": "2026-10-20T14:05:25.502601+00:00",
+      "kind": "development_claimed",
+      "task": "DS-126-ORIGINAL-TOP-REGULAR-FOOT",
+      "claim_id": "development-pull-3cb06598039b43e5813072608f6869d3",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1586517,7 +1586524,7 @@
       "deepseek": 45
     }
   },
-  "updated_at": "2026-10-20T14:05:23.219696+00:00",
+  "updated_at": "2026-10-20T14:05:25.502665+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1610043,7 +1610050,7 @@
         "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE"
       ],
       "sources": [],
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "READY_EXACT_ORIGINAL_TOP_FOOT_PLUS_INWARD_SIGN",
       "spec_approved": true,
       "proof_accepted": false,
@@ -1610052,8 +1610059,8 @@
       "obligation_key": "same-original-top-physical-end-compensated-regular-foot",
       "theorem_statement": "with the ambient assumptions from ed9c178c5, `R : OriginalRealization U`, `n : Nat`, `p : U`, `hp : R.top_function p = R.inputs.level n`, prove `exists_original_top_regular_foot_halfcorner`. Internally construct chi : FootCoordinates U, positive delta, e : unitInterval with 0<e<1 and e<=delta, wide target box inclusion, and Psi : FootCornerBox (chi p).2 delta × unitInterval -> CappedCylinder U which is a CLOSED EMBEDDING, entirely in ORIGINAL R.data.top_neighborhood, with exact base chi.symm(a+eta-e*t/2,z).val, original nativeTime=1-e*t/2, original height g(Psi)=a+eta, top membership iff t=0, bottom avoidance, exact zero face=top(chi.symm(a+eta,z)), prescribed origin=top p. Chi itself must be produced from R.data.top_smooth and R.inputs.top_regular using existing genuine RegularLevel coordinates, not provided as input. A record with these exact fields is acceptable; no weakened terminal.",
       "consumer": "Actual opposite-end attaching-foot geometry for finite relative(5,4) handle exchanges.",
-      "next_step": "Actual source, official435 compile, all-owned axiom audit, guarded host Git handoff.",
-      "updated_at": "2026-10-20T14:05:23.212515+00:00",
+      "next_step": "Development pull claim development-pull-3cb06598039b43e5813072608f6869d3",
+      "updated_at": "2026-10-20T14:05:25.502596+00:00",
       "development_dependency_pins": [
         {
           "task_id": "CX-ACTUAL-REGULAR-FOOT-HALFCORNER",
@@ -1610063,7 +1610070,43 @@
           "task_id": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE",
           "candidate_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd"
         }
+      ],
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-3cb06598039b43e5813072608f6869d3",
+          "at": "2026-10-20T14:05:25.502598+00:00"
+        }
       ]
+    },
+    "development-pull-3cb06598039b43e5813072608f6869d3": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-126-ORIGINAL-TOP-REGULAR-FOOT"
+      ],
+      "obligation_key": "same-original-top-physical-end-compensated-regular-foot",
+      "allowed_paths": [
+        "research/git_deepseek/DS-126-original-top-regular-foot/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "d4120d6d14e140e1bec7a37202394353",
+      "dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-REGULAR-FOOT-HALFCORNER",
+          "candidate_sha": "ed9c178c58f59a34f70df3ae0dc42f9d520a8714"
+        },
+        {
+          "task_id": "DS-125-ACTUAL-RETAINED-FOOT-PREIMAGE",
+          "candidate_sha": "a0c6908e58ccec96545d6a5c7a811972e60dc6bd"
+        }
+      ],
+      "claimed_at": "2026-10-20T14:05:25.502565+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
