@@ -20,7 +20,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Local call-count ceilings removed. Preserve accepted DeepSeek results; no live worker until root supplies an exact non-overlapping consumer (current DS-086 preflight is stale/duplicate; DS-088 belongs to Codex). No blind retry of the recorded resource-lock error. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1 | codex | SUBMITTED | `0fe73926` compiled on Lean 4.35.0; std3 axioms only; next consumer is finite reverse-slab adapter; full theorem incomplete. |
-| CX-ACTUAL-FINITE-REVERSE-SLAB-PI1 | codex | IN_PROGRESS |  |
+| CX-ACTUAL-FINITE-REVERSE-SLAB-PI1 | codex | SUBMITTED | `82d9fb4cf0` compiled on Lean 4.35.0; current source hashes match receipts; std3 axioms only; semantic review pending; original theorem incomplete. |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -454,7 +454,7 @@ External reservation CX-CURVE-AVOIDING-PARALLEL-BELT: ACTUAL_AUTHOR_COMPILED_FRO
 External reservation CX-ACTUAL-SUPERLEVEL-REGULAR-DEFORMATION: ACTUAL_AUTHOR_COMPILED_FROZEN_IMMEDIATELY_USABLE — 
 External reservation CX-PROPER-NATIVE-CRITICAL-ATTACHMENT: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
 External reservation CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
-External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
+External reservation CX-ACTUAL-FINITE-REVERSE-SLAB-PI1: AUTHOR_COMPILED_CANDIDATE_FAST_LANE — proof 82d9fb4cf0e376c3e4417451c1cc26fff4931a6b, handoff 24956901393b6bedb8bcb576e4ad00c92167cd0f; claim released, semantic review pending.
 External reservation CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE: ACTUAL_AGENT_ACK_BOUNDED_PROOF_IMPLEMENTATION — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
