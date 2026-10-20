@@ -1582734,6 +1582734,34 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-20T00:46:58.040319+00:00",
+      "kind": "development_claimed",
+      "task": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
+      "claim_id": "development-pull-4b4d5558486e46ebab5a2b6c0e52466b",
+      "worker_slot": "deepseek-4"
+    },
+    {
+      "at": "2026-10-20T00:47:00.698335+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-4b4d5558486e46ebab5a2b6c0e52466b",
+      "reason": "Author compiled b64a1f459ca4852c3581aefb8b2e3ccf4f109b49"
+    },
+    {
+      "at": "2026-10-20T00:47:00.698343+00:00",
+      "kind": "author_compiled",
+      "task": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
+      "candidate_sha": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+      "record_sha256": "8211daab138c501f76f391878d9d6da3510697152b77399d4de48729656c9de0"
+    },
+    {
+      "at": "2026-10-20T00:47:00.698363+00:00",
+      "kind": "DS091_exact_unchanged_source_actual_kernel_receipt_recovery",
+      "candidate_sha": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+      "new_model_calls": 0,
+      "original_source_unchanged": true,
+      "proof_accepted": false
     }
   ],
   "milestones": [
@@ -1583658,7 +1583686,7 @@
       "deepseek": 3
     }
   },
-  "updated_at": "2026-10-20T00:41:45.791630+00:00",
+  "updated_at": "2026-10-20T00:47:00.698365+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1595193,8 +1595221,8 @@
     "DS-091-NORMAL-PROJECTION-COMPLEMENT": {
       "id": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
       "owner": "deepseek",
-      "state": "BLOCKED",
-      "status": "PREQUEUED_EXACT_TUBE_SARD_LINEAR_CONSUMER",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_KERNEL_PASS_ROOT_ADMIN_RECOVERY_SOURCE_UNCHANGED",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
       "worker_slot": "deepseek-4",
@@ -1595209,8 +1595237,8 @@
       "theorem_statement": "B:E->L[R](ExF), finiteDimensional E, Surjective(fst.comp B) iff IsCompl(inr.range)(B.range), no desired injectivity/complement as premise.",
       "obligation_key": "DS091-actual-normal-projection-complement-iff",
       "consumer": "Codex actual same normal-tube/Sard parallel-sphere transversality producer, explicit author relinquishment of linear block",
-      "updated_at": "2026-10-20T00:41:45.791616+00:00",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/READY_FOR_COMMIT.json'",
+      "updated_at": "2026-10-20T00:47:00.698360+00:00",
+      "next_step": "Author compilation recorded; milestone validation remains pending",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1595224,9 +1595252,75 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/READY_FOR_COMMIT.json'",
           "at": "2026-10-20T00:41:45.791623+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Exact development prerequisites available",
+          "at": "2026-10-20T00:46:58.040314+00:00"
+        },
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-4b4d5558486e46ebab5a2b6c0e52466b",
+          "at": "2026-10-20T00:46:58.040317+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+          "at": "2026-10-20T00:47:00.698329+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T00:47:00.698341+00:00"
         }
       ],
-      "auto_unblock": false
+      "recovery_mode": "ROOT_ACTUAL_LOCAL_KERNEL_AND_RECEIPT_NO_MODEL_CALL",
+      "development_candidates": {
+        "DS-091-NORMAL-PROJECTION-COMPLEMENT": {
+          "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
+            "candidate_sha": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+            "base_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+            "sources": {
+              "research/git_deepseek/DS-091-normal-projection-complement/NormalProjectionComplement.lean": "f1808019f23d73df59ce83b751112a8c5eb21480973f6573e47a993df880ae71",
+              "research/git_deepseek/DS-091-normal-projection-complement/Audit.lean": "d54963e9022212df9c6ba913b6edf912730f8e11faa69b4327c9c3a70aa67ec6"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/NormalProjectionComplement.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/objects/NormalProjectionComplement.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T00:45:33.640182+00:00",
+              "seconds": 2.943209708,
+              "source_sha256": "f1808019f23d73df59ce83b751112a8c5eb21480973f6573e47a993df880ae71",
+              "source_stable": true,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/logs/NormalProjectionComplement.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "dependency_pins": [],
+            "record_sha256": "8211daab138c501f76f391878d9d6da3510697152b77399d4de48729656c9de0",
+            "recorded_at": "2026-10-20T00:47:00.698301+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-091-NORMAL-PROJECTION-COMPLEMENT": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49"
+      },
+      "candidate_sha": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+      "base_sha": "0492f2b7bac4db9fb7880ec38f5c851332a15878",
+      "recovery_actor": "root Codex",
+      "source_author": "external DeepSeek",
+      "recovery_model_calls": 0
     },
     "CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY": {
       "id": "CX-NORMAL-TUBE-PARALLEL-TRANSVERSALITY",
@@ -1595303,6 +1595397,26 @@
       "claimed_at": "2026-10-20T00:39:26.933406+00:00",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-091-normal-projection-complement/READY_FOR_COMMIT.json'",
       "released_at": "2026-10-20T00:41:45.791598+00:00"
+    },
+    "development-pull-4b4d5558486e46ebab5a2b6c0e52466b": {
+      "status": "HANDED_OFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-091-NORMAL-PROJECTION-COMPLEMENT"
+      ],
+      "obligation_key": "DS091-actual-normal-projection-complement-iff",
+      "allowed_paths": [
+        "research/git_deepseek/DS-091-normal-projection-complement/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "54dff1fc6f594ae094c7902f60ded809",
+      "dependency_pins": [],
+      "claimed_at": "2026-10-20T00:46:58.040305+00:00",
+      "reason": "Author compiled b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+      "released_at": "2026-10-20T00:47:00.698322+00:00"
     }
   },
   "recovery": {
@@ -1595459,6 +1595573,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "625411420134ed998ae3e5cd163a54c9dbcb6bd6f23ef8652b50cd044c72403b",
       "updated_at": "2026-10-20T00:38:35.506155+00:00"
+    },
+    "DS091-actual-normal-projection-complement-iff": {
+      "task_id": "DS-091-NORMAL-PROJECTION-COMPLEMENT",
+      "candidate_sha": "b64a1f459ca4852c3581aefb8b2e3ccf4f109b49",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "8211daab138c501f76f391878d9d6da3510697152b77399d4de48729656c9de0",
+      "updated_at": "2026-10-20T00:47:00.698319+00:00"
     }
   },
   "dispatch_context_policy": {
