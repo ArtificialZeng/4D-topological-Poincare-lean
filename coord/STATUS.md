@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T09:06:37.266107+00:00
+Updated: 2026-10-20T09:07:14.960524+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T07:21:17.146058+00:00 | Actual canonical original4 e222, transverse ambient53 16dd plus source peer6ee1, open exterior collar20 79e728 compiled/committed. Gpt6.1-sol max actual-read ACK on global critical union gluing. |
 | claude | BUSY | 2026-10-20T08:56:45.100704+00:00 | Current native original session running E2 explicit D-face isotopy; actual Lean4ed265cee/handoff3881b19cc; emptyinput/no projectpermissionprompt; preserved author. |
-| deepseek | AVAILABLE | 2026-10-20T09:06:36.047877+00:00 | Capability available; actual liveDS108 writer56791 successor tracked by current exclusive task lease/runtime, not observer BUSY flag. |
+| deepseek | AVAILABLE | 2026-10-20T09:06:36.047877+00:00 | Capability AVAILABLE; actual live DS108 runner58553/provider58554 governed by exclusive task lease/runtime; do not use observer BUSY as capability gate. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
