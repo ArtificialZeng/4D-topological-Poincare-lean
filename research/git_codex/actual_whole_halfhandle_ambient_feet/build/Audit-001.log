@@ -1,0 +1,86 @@
+AUDIT	Poincare4D.ActualClosedTailCompactRegion.retainedSet.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.exists_ambient_foot_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.FootParameters	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.realTimeSlice_contDiffAt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.exists_ambient_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.exists_positive_ambient_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.exists_uniform_foot_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.deriv_eq_of_inner_germ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.exists_inner_foot_height_germ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.timeDerivative_continuousOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.exists_inner_foot_height_germ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.realTimeSlice	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.footAmbient.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.exists_ambient_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.timeDerivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.exists_negative_ambient_foot	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.foot_time_derivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.footAmbient	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.exists_ambient_foot_source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.foot_time_derivative	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	WholeFootAmbientSource	5
+MODULE	NativeTimeDerivative	4
+MODULE	WholeFootInnerHeight	2
+MODULE	WholeFootTimeDerivative	3
+MODULE	AmbientFootSaturation	2
+MODULE	ActualWholeHalfhandleAmbientFeet	4
+COUNT	20
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.exists_ambient_foot : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m : ℕ}
+  {D : Set P} {p q : P} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.bottom_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  (S : Poincare4D.ActualSmoothRetainedHalfhandle.BottomSmoothRetainedHalfhandle R m C H),
+  deriv (fun t => R.bottom_function (T.center t)) 0 < 0 →
+    0 < deriv (fun t => R.bottom_function (T.center t)) 1 →
+      ∀ (c : ℝ),
+        c = 0 ∨ c = 1 →
+          ∃ η,
+            0 < η ∧
+              η < 1 / 4 ∧
+                ∀ (t : ℝ),
+                  |t - c| ≤ η →
+                    ∀ (v : ↑(Metric.closedBall 0 S.calibrated.base.radius)) (s : ↑unitInterval),
+                      ((t, ↑v), Poincare4D.NativeSmoothEndCollar.halfClock s) ∈ S.chart.source ∧
+                        (↑S.chart.toPartialEquiv ((t, ↑v), Poincare4D.NativeSmoothEndCollar.halfClock s) ∈
+                            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ↔
+                          if c = 0 then t ≤ 0 else 1 ≤ t)
+@Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.exists_ambient_foot : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {m : ℕ}
+  {D : Set ↥U} {p q : ↥U} {T : Poincare4D.RegularEmbeddedArcTube.RegularArcTube D p q}
+  {C :
+    Poincare4D.CollaredNeatTubeProducer.CollaredNeatTube T R.top_function (R.inputs.level m)
+      {x | (Poincare4D.ProperCobordism.top ↑U) x ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R m}}
+  {H :
+    Poincare4D.SourceSafeRetainedHalfspaceChart.RetainedHalfspaceChart C R.function
+      ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  (S : Poincare4D.ActualSmoothRetainedHalfhandle.TopSmoothRetainedHalfhandle R m C H),
+  deriv (fun t => R.top_function (T.center t)) 0 < 0 →
+    0 < deriv (fun t => R.top_function (T.center t)) 1 →
+      ∀ (c : ℝ),
+        c = 0 ∨ c = 1 →
+          ∃ η,
+            0 < η ∧
+              η < 1 / 4 ∧
+                ∀ (t : ℝ),
+                  |t - c| ≤ η →
+                    ∀ (v : ↑(Metric.closedBall 0 S.calibrated.base.radius)) (s : ↑unitInterval),
+                      ((t, ↑v), Poincare4D.NativeSmoothEndCollar.halfClock s) ∈ S.chart.source ∧
+                        (↑S.chart.toPartialEquiv ((t, ↑v), Poincare4D.NativeSmoothEndCollar.halfClock s) ∈
+                            Poincare4D.ActualClosedTailCompactRegion.retainedSet R m ↔
+                          if c = 0 then t ≤ 0 else 1 ≤ t)
+'Poincare4D.ActualWholeHalfhandleAmbientFeet.Bottom.exists_ambient_foot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeHalfhandleAmbientFeet.Top.exists_ambient_foot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

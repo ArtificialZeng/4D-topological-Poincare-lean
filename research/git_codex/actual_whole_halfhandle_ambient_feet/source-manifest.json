@@ -1,0 +1,55 @@
+{
+  "task": "CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET",
+  "status": "AUTHOR_COMPILED_NOT_INDEPENDENTLY_ACCEPTED",
+  "sources": {
+    "WholeFootAmbientSource.lean": "5c60342ecc46247a1c7338012d0743301529c9e12b6b302d31fb8160712e65db",
+    "NativeTimeDerivative.lean": "4a58fb2e0e4cee97cc4d9a859de0975b0b8d7b3b1484951e7ce49ae9b7cb5117",
+    "WholeFootInnerHeight.lean": "027bdd93ef147ac155c0dd13b320423946f991d86b06870327bb593a0a1aa173",
+    "WholeFootTimeDerivative.lean": "223f82a42cfe334be440fd75aa0b8fffb6d0ed9fe83ccedf22e39c14388118b0",
+    "AmbientFootSaturation.lean": "e03931447360f2c6367b654f3f3c139cb30658de30378154042ff11010caa06e",
+    "ActualWholeHalfhandleAmbientFeet.lean": "db7c75ebc5c2dcbb0b07d25067f86c0aec5d4d65ac9c319241b1da2fc885a8ee",
+    "Audit.lean": "b5de36c6524a10cdc6b4599bf82ebb49155e1baca04af160b6326c87d17d0c19"
+  },
+  "build_driver": {
+    "path": "build.py",
+    "sha256": "ecfc090c3ce6584e4b15c162090ecb2c8dca3bdd461d87f61df515e2f41e868b"
+  },
+  "environment": {
+    "path": "environment.json",
+    "sha256": "09f6aebe65c7b5ac5bfa994aa31ee2e87db6d5935eb3ee4a56b9f4dbd706c119"
+  },
+  "successful_receipts": [
+    "build/WholeFootAmbientSource-002.json",
+    "build/NativeTimeDerivative-005.json",
+    "build/WholeFootInnerHeight-001.json",
+    "build/WholeFootTimeDerivative-002.json",
+    "build/AmbientFootSaturation-002.json",
+    "build/ActualWholeHalfhandleAmbientFeet-002.json",
+    "build/Audit-001.json"
+  ],
+  "audit": {
+    "all_owned_declarations": 20,
+    "generated_declarations": 2,
+    "modules": {
+      "WholeFootAmbientSource": 5,
+      "NativeTimeDerivative": 4,
+      "WholeFootInnerHeight": 2,
+      "WholeFootTimeDerivative": 3,
+      "AmbientFootSaturation": 2,
+      "ActualWholeHalfhandleAmbientFeet": 4
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "includes_private_and_generated": true,
+    "generated_note": "Module ownership also catches the generated ActualClosedTailCompactRegion.retainedSet.eq_1 emitted outside the new namespace."
+  }
+}
