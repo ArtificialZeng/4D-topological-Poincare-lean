@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCellFaces.lean:89:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * -?b
+in the target expression
+  bconj (s ^^ true) I * (-bconj (s ^^ true) I * x.2) = x.2
+
+case snd
+s a b : Bool
+x : ℝ × ℂ
+hθ : x.1 = 2 * Real.pi + 1 / 4
+hq : ‖x.2‖ = 8
+hsign : 0 ≤ sgn a * x.2.re ∧ 0 ≤ sgn b * x.2.im
+q' : ℂ := -bconj (s ^^ true) I * x.2
+hn : ‖q'‖ = 8
+hf : (thF', q') ∈ floorSurf (s ^^ true)
+⊢ bconj (s ^^ true) I * (-bconj (s ^^ true) I * x.2) = x.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCellFaces.lean:127:44: error(lean.unknownIdentifier): Unknown constant `Complex.ofNat_im`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCellFaces.lean:126:37: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [φA, sub_self, mul_zero, Real.cos_zero, Real.sin_zero, mul_one, Complex.ofReal_zero, zero_add,
+    Complex.ofNat_im, mul_zero, zero_mul, add_zero] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCellFaces.lean:128:4: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [φA, sub_self, mul_zero, neg_zero, Real.cos_zero, Real.sin_zero, mul_one, Complex.ofReal_zero,
+    zero_add, Complex.ofNat_im, mul_zero, add_zero] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCellFaces.lean:128:14: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [φA, sub_self, mul_zero, neg_zero, Real.cos_zero, Real.sin_zero, mul_one, Complex.ofReal_zero,
+    zero_add, Complex.ofNat_im, mul_zero, zero_mul] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

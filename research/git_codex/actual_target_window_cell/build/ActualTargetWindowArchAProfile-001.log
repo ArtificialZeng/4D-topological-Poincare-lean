@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:44:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  archARadius x
+in the target expression
+  archAProfile x
+
+case mp
+x : ℝ × ℂ
+hθ : x.1 ≤ 2 * Real.pi + θA
+hm : max (128 * (x.1 - (2 * Real.pi + θA))) 0 = 0
+hr : archARadius x = |x.2.re|
+hp : ‖x.2 - 1‖ ^ 2 = (x.2.re - 1) ^ 2 + x.2.im ^ 2
+hn : ‖x.2 + 1‖ ^ 2 = (x.2.re + 1) ^ 2 + x.2.im ^ 2
+hx : archAProfile x
+⊢ ‖x.2 - 1‖ < 1 / 32 ∨ ‖x.2 + 1‖ < 1 / 32
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:70:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:74:2: error: unsolved goals
+case snd.true
+σ : ℝ
+hσ1 : sI ≤ σ
+hσ2 : σ < sW1
+ζ : ℂ
+hθ : thF' ≤ ΘI σ
+hhigh : 3 / 8 + 1 / 128 ≤ ΘI σ
+hhigh1 : 1 ≤ ΘI σ
+hl : bandLev (σ, ζ) = ΘI σ
+⊢ ((starRingEnd ℂ) 4)⁻¹ * 4 + ((starRingEnd ℂ) 256)⁻¹ * (starRingEnd ℂ) ζ * 4 = 1 + (starRingEnd ℂ) ζ * (1 / 64)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:87:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:87:55: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:91:2: error: unsolved goals
+case snd.false
+σ : ℝ
+hσ1 : sW2 < σ
+hσ2 : σ ≤ sIII
+ζ : ℂ
+hθ : thF' ≤ ΘIII σ
+hhigh : 3 / 8 + 1 / 128 ≤ ΘIII σ
+hhigh1 : 1 ≤ ΘIII σ
+hl : bandLev (σ, ζ) = ΘIII σ
+⊢ -1 + frameMap Real.pi true ζ * (1 / 64) = -1 + (starRingEnd ℂ) ζ * (-1 / 64)
+
+case snd.true
+σ : ℝ
+hσ1 : sW2 < σ
+hσ2 : σ ≤ sIII
+ζ : ℂ
+hθ : thF' ≤ ΘIII σ
+hhigh : 3 / 8 + 1 / 128 ≤ ΘIII σ
+hhigh1 : 1 ≤ ΘIII σ
+hl : bandLev (σ, ζ) = ΘIII σ
+⊢ -(((starRingEnd ℂ) 4)⁻¹ * 4) + ((starRingEnd ℂ) 256)⁻¹ * (starRingEnd ℂ) (frameMap Real.pi true ζ) * 4 =
+    -1 + ζ * (-1 / 64)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:91:68: warning: This simp argument is unused:
+  frameMap_pi_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcMap, WIII, AIII, WI_of_ge hhigh, AI_of_ge hhigh1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:102:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:102:28: error: Ambiguous term
+  ΘI_sW1
+Possible interpretations:
+  BingShrinking.Whitehead.ΘI_sW1 : ΘI sW1 = 2 * Real.pi + θA
+  
+  TorusCore.ΘI_sW1 : ΘI sW1 = 2 * Real.pi + θA
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:104:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:104:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowArchAProfile.lean:104:4: error: unsolved goals
+case fst.inr
+c : Bool
+σ : ℝ
+hσ1 : sW1 ≤ σ
+hσ2 : σ ≤ sW2
+ζ : ℂ
+h : sW1 < σ
+⊢ 2 * Real.pi + θA + wtε * ((1 / 4 + wtr * (σ, ζ).2.re) * Real.cos (φA (σ, ζ).1)) = (hookAPoint c σ ζ).1
