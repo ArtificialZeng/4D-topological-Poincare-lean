@@ -1,0 +1,95 @@
+@OriginalRealization.top_baseline : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (self : OriginalRealization U)
+  (x : ↑↑U), self.function ((top ↑U) x) = self.top_function x
+@OriginalRealization.data : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] →
+          {U : Opens P} →
+            (self : OriginalRealization U) →
+              CountableMorseSupplier.OriginalMorseData U self.function self.bottom_function self.top_function
+@CountableBufferedAttachments.MorseInputs.top_regular : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ) (x : ↥U),
+  f₁ x ∈ Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+@CountableBufferedAttachments.MorseInputs.bottom_regular : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ) (x : P),
+  f₀ x ∈ Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+@CountableBufferedAttachments.MorseInputs.lower : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ), self.level n < self.buffer n
+@CountableBufferedAttachments.MorseInputs.level : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → CountableBufferedAttachments.MorseInputs U g f₀ f₁ → ℕ → ℝ
+@CountableBufferedAttachments.MorseInputs.top_regular : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (self : CountableBufferedAttachments.MorseInputs U g f₀ f₁) (n : ℕ) (x : ↥U),
+  f₁ x ∈ Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+R.data.top_smooth : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, ℝ) ∞ R.top_function
+R.data.top_form : EqOn R.function (fun z => if hp : (↑z).1 ∈ U then R.top_function ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0)
+  R.data.top_neighborhood
+R.data.top_open : IsOpen[instTopologicalSpaceSubtype] R.data.top_neighborhood
+R.data.top_in : range ⇑(top ↑U) ⊆ R.data.top_neighborhood
+R.data.top_neighborhood : Set ↑(CappedCylinder ↑U)
+@DifferentialGeometry.Manifold.RegularLevel.exists_product_coordinates_of_contMDiffOn : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {m : ℕ} {H : Type u_2}
+  [inst_3 : TopologicalSpace H] {M : Type u_3} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  (I : ModelWithCorners ℝ E H) [I.Boundaryless] [IsManifold I ∞ M],
+  Module.finrank ℝ E = m + 1 →
+    ∀ {f : M → ℝ} {s : Set M},
+      IsOpen s →
+        ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f s →
+          ∀ {x : M},
+            x ∈ s → mfderiv% f x ≠ 0 → ∃ Φ, x ∈ Φ.source ∧ Φ.source ⊆ s ∧ ∀ y ∈ Φ.source, (↑Φ.toPartialEquiv y).1 = f y
+@top : {X : Type u_1} → [inst : TopologicalSpace X] → (U : Set X) → C(↑U, ↑(CappedCylinder U))
+@topRay : {P : Type u_1} →
+  {K : Type u_2} → [inst : TopologicalSpace P] → (U : Opens P) → (K → ↥U) → K × ↑unitInterval → ↑(CappedCylinder ↑U)
+@topHalf : {P : Type u_1} →
+  {K : Type u_2} →
+    [inst : TopologicalSpace P] → (U : Opens P) → (K → ↥U) → ↑unitInterval → K × ↑unitInterval → ↑(CappedCylinder ↑U)
+@isClosedEmbedding_topHalf : ∀ {P : Type u_1} {K : Type u_2} [inst : TopologicalSpace P] [inst_1 : TopologicalSpace K]
+  (U : Opens P) [CompactSpace K] [T2Space P] (h : K → ↥U),
+  Continuous h → Injective h → ∀ (e : ↑unitInterval), 0 < ↑e → IsClosedEmbedding (topHalf U h e)
+@exists_top_half_handle : ∀ {P : Type u_1} {K : Type u_2} [inst : TopologicalSpace P] [inst_1 : TopologicalSpace K]
+  (U : Opens P) [CompactSpace K] [T2Space P] (h : K → ↥U),
+  Continuous h →
+    Injective h →
+      ∀ (g : ↑(CappedCylinder ↑U) → ℝ),
+        Continuous g →
+          ∀ (f₁ : ↥U → ℝ) (N : Set ↑(CappedCylinder ↑U)),
+            IsOpen N →
+              range ⇑(top ↑U) ⊆ N →
+                EqOn g (fun z => if hp : (↑z).1 ∈ U then f₁ ⟨(↑z).1, hp⟩ + (1 - ↑(↑z).2) else 0) N →
+                  ∀ (a b : ℝ),
+                    (∀ (q : K), a < f₁ (h q) ∧ f₁ (h q) < b) →
+                      ∃ e,
+                        0 < ↑e ∧
+                          ↑e < 1 ∧
+                            IsClosedEmbedding (topHalf U h e) ∧
+                              (∀ (q : K × ↑unitInterval),
+                                  topHalf U h e q ∈ N ∧ a < g (topHalf U h e q) ∧ g (topHalf U h e q) < b) ∧
+                                (∀ (q : K × ↑unitInterval), g (topHalf U h e q) = f₁ (h q.1) + ↑e * ↑q.2 / 2) ∧
+                                  ∀ (q : K), topHalf U h e (q, 0) = (top ↑U) (h q)
+@isClosedEmbedding_wideFootInverse : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] (χ : FootCoordinates P) (a : ℝ) (z : FootEuclidean3) (δ : ℝ),
+  (∀ (q : WideFootBox a z δ), wideFootPoint q ∈ χ.target) → IsClosedEmbedding (wideFootInverse χ a z δ)
+@wideFootInverse : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      FootCoordinates P → (a : ℝ) → (z : FootEuclidean3) → (δ : ℝ) → WideFootBox a z δ → P
+compensatedFootParameters : (a : ℝ) →
+  (z : FootEuclidean3) →
+    (δ : ℝ) →
+      0 < δ → (e : ↑unitInterval) → ↑e ≤ δ → FootCornerBox z δ × ↑unitInterval → WideFootBox a z δ × ↑unitInterval
+isClosedEmbedding_compensatedFootParameters : ∀ (a : ℝ) (z : FootEuclidean3) (δ : ℝ) (hδ : 0 < δ) (e : ↑unitInterval)
+  (heδ : ↑e ≤ δ), IsClosedEmbedding (compensatedFootParameters a z δ hδ e heδ)
+FootCornerBox : FootEuclidean3 → ℝ → Type
+footCornerOrigin : (z : FootEuclidean3) → (δ : ℝ) → 0 < δ → FootCornerBox z δ

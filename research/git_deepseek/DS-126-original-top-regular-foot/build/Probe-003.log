@@ -1,0 +1,24 @@
+@OriginalRealization.top_baseline : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (self : OriginalRealization U)
+  (x : ↑↑U), self.function ((top ↑U) x) = self.top_function x
+@retainedSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : T2Space P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} → OriginalRealization U → ℕ → Set ↑(CappedCylinder ↑U)
+@component_subset_retained : ∀ {X : Type u_1} [inst : TopologicalSpace X] {A : Set X} {x : X},
+  x ∈ retained A → connectedComponentIn A x ⊆ retained A
+@retained : {X : Type u_1} → [TopologicalSpace X] → Set X → Set X
+@original_retained_frontier_eq_level_inter : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : T2Space P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ),
+  frontier (retainedSet R n) = retainedSet R n ∩ {x | R.function x = R.inputs.level n}
+@frontier : {X : Type u_1} → [TopologicalSpace X] → Set X → Set X
+@IsPathConnected.prod : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set X} {t : Set Y}, IsPathConnected s → IsPathConnected t → IsPathConnected (s ×ˢ t)
+@isPathConnected_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X] [PathConnectedSpace X], IsPathConnected univ
+PathConnectedSpace : (X : Type u_1) → [TopologicalSpace X] → Prop
+@pathConnectedSpace_iff_univ : ∀ {X : Type u_1} [inst : TopologicalSpace X], PathConnectedSpace X ↔ IsPathConnected univ
+@isPathConnected_iff_pathConnectedSpace : ∀ {X : Type u_1} [inst : TopologicalSpace X] {F : Set X},
+  IsPathConnected F ↔ PathConnectedSpace ↑F

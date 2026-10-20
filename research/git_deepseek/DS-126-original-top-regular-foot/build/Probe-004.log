@@ -1,0 +1,134 @@
+@exists_original_top_regular_foot_coordinates : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ) (p : ↥U),
+  R.top_function p = R.inputs.level n →
+    ∃ χ,
+      p ∈ χ.source ∧
+        (↑χ.toPartialEquiv p).1 = R.inputs.level n ∧ ∀ y ∈ χ.source, (↑χ.toPartialEquiv y).1 = R.top_function y
+@exists_original_top_wide_foot_coordinates : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ) (p : ↥U),
+  R.top_function p = R.inputs.level n →
+    ∃ χ,
+      p ∈ χ.source ∧
+        (↑χ.toPartialEquiv p).1 = R.inputs.level n ∧
+          (∀ y ∈ χ.source, (↑χ.toPartialEquiv y).1 = R.top_function y) ∧
+            ∃ δ,
+              0 < δ ∧
+                (∀ (q : WideFootBox (R.inputs.level n) (↑χ.toPartialEquiv p).2 δ), wideFootPoint q ∈ χ.target) ∧
+                  IsClosedEmbedding (wideFootInverse χ (R.inputs.level n) (↑χ.toPartialEquiv p).2 δ)
+@topCompensatedFootMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        FootCoordinates ↥U →
+          ℝ →
+            (z : FootEuclidean3) →
+              (δ : ℝ) → 0 < δ → (e : ↑unitInterval) → ↑e ≤ δ → FootCornerBox z δ × ↑unitInterval → ↑(CappedCylinder ↑U)
+@OriginalTopFootHalfcornerData : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] → {U : Opens P} → OriginalRealization U → ℕ → ↥U → Type
+@OriginalTopFootHalfcornerData.chart : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] →
+          {U : Opens P} →
+            {R : OriginalRealization U} → {n : ℕ} → {p : ↥U} → OriginalTopFootHalfcornerData R n p → FootCoordinates ↥U
+@OriginalTopFootHalfcornerData.radius_pos : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p), 0 < self.radius
+@OriginalTopFootHalfcornerData.thickness_pos : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p), 0 < ↑self.thickness
+@OriginalTopFootHalfcornerData.thickness_lt_one : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p), ↑self.thickness < 1
+@OriginalTopFootHalfcornerData.thickness_le_radius : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p),
+  ↑self.thickness ≤ self.radius
+@OriginalTopFootHalfcornerData.wide_target : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : WideFootBox (R.inputs.level n) (↑self.chart.toPartialEquiv p).2 self.radius), wideFootPoint q ∈ self.chart.target
+@OriginalTopFootHalfcornerData.embedding : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p), IsClosedEmbedding self.map
+@OriginalTopFootHalfcornerData.in_top_neighborhood : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval), self.map q ∈ R.data.top_neighborhood
+@OriginalTopFootHalfcornerData.base : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  (↑(self.map q)).1 =
+    ↑(↑(PartialDiffeomorph.symm self.chart).toPartialEquiv
+        (R.inputs.level n + ↑q.1.1 - ↑self.thickness * ↑q.2 / 2, ↑q.1.2))
+@OriginalTopFootHalfcornerData.nativeTime : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  ↑(↑(self.map q)).2 = 1 - ↑self.thickness * ↑q.2 / 2
+@OriginalTopFootHalfcornerData.height : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  R.function (self.map q) = R.inputs.level n + ↑q.1.1
+@OriginalTopFootHalfcornerData.top_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval),
+  self.map q ∈ range ⇑(top ↑U) ↔ q.2 = 0
+@OriginalTopFootHalfcornerData.avoids_bottom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {R : OriginalRealization U} {n : ℕ} {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius × ↑unitInterval), self.map q ∉ range ⇑(bottom ↑U)
+@OriginalTopFootHalfcornerData.zero : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p)
+  (q : FootCornerBox (↑self.chart.toPartialEquiv p).2 self.radius),
+  self.map (q, 0) = (top ↑U) (↑(PartialDiffeomorph.symm self.chart).toPartialEquiv (R.inputs.level n + ↑q.1, ↑q.2))
+@OriginalTopFootHalfcornerData.center : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {R : OriginalRealization U} {n : ℕ}
+  {p : ↥U} (self : OriginalTopFootHalfcornerData R n p),
+  self.map (footCornerOrigin (↑self.chart.toPartialEquiv p).2 self.radius ⋯, 0) = (top ↑U) p
+@exists_original_top_regular_foot_halfcorner : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ) (p : ↥U),
+  R.top_function p = R.inputs.level n → Nonempty (OriginalTopFootHalfcornerData R n p)
+@upperTopFootMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        [inst_3 : T2Space P] →
+          {U : Opens P} →
+            (R : OriginalRealization U) →
+              (n : ℕ) →
+                (p : ↥U) → (D : OriginalTopFootHalfcornerData R n p) → UpperTopFootSource R n p D → ↑(CappedCylinder ↑U)
+@isPathConnected_upperTopFootSource : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (R : OriginalRealization U) (n : ℕ)
+  (p : ↥U) (D : OriginalTopFootHalfcornerData R n p), IsPathConnected univ
+@upperTopFootMap_mem_retained : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} (R : OriginalRealization U) (n : ℕ)
+  (p : ↥U) (D : OriginalTopFootHalfcornerData R n p),
+  (top ↑U) p ∈ retainedSet R n → ∀ (q : UpperTopFootSource R n p D), upperTopFootMap R n p D q ∈ retainedSet R n
+@exists_actual_retained_top_foot_preimage : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  (R : OriginalRealization U) (n : ℕ) (p : ↥U),
+  R.top_function p = R.inputs.level n →
+    (top ↑U) p ∈ retainedSet R n →
+      ∃ D,
+        (∀ (q : FootCornerBox (↑D.chart.toPartialEquiv p).2 D.radius × ↑unitInterval),
+            D.map q ∈ retainedSet R n ↔ 0 ≤ ↑q.1.1) ∧
+          ∀ (q : FootCornerBox (↑D.chart.toPartialEquiv p).2 D.radius × ↑unitInterval),
+            D.map q ∈ frontier (retainedSet R n) ↔ ↑q.1.1 = 0
+'Poincare4D.ActualTopRegularFootHalfcorner.exists_original_top_regular_foot_halfcorner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualTopRegularFootHalfcorner.exists_actual_retained_top_foot_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
