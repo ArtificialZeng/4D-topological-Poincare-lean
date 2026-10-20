@@ -1,0 +1,9 @@
+# DS152: exact cofinal compact cuts
+
+Mathematical author DeepSeek (deepseek-official/deepseek-flash/max); Codex supplied the proof route and actual physical-tail consumer. All mathematical checkpoints actually compiled before the bounded worker reached STEP_LIMIT41 while preparing packaging. Model/runner PIDs74369/74368 are terminal. Root wrote ONLY the administrative report/manifest after inspecting current successful receipts; no mathematical source edit or recompile, no quota/auth/payment failure, no counter reset or automatic retry.
+
+Generic arbitrary topological X, antitone closed A_n, compact closures of complements and escape of all compact sets supply the literal compact cuts, actual recursively strictly increasing original indices starting0, an exact CompactExhaustion whose values are those cuts, and compact closed shells A_m\interior(A_n). There is no supplied exhaustion/interior nesting/local compactness input. The root actual physical family1cb323e4af1420e0460fa9f961f2d49fe3cee43b supplies all these hypotheses; no project geometry was imported by this standalone Mathlib-shaped module.
+
+Final mathematical source003 exit0/empty log; ONE Audit001 exit0, ALL32 owned declarations transitive std3/safety. Primary002 is an actual intermediate checkpoint;001 only import preflight and is not counted as proof. Generic lemma docstring's phrase open complement 'is the interior of the cut' is imprecise: the proof correctly uses its INCLUSION into that interior, not equality. No theorem relies on the inaccurate prose. Source is preserved with author attribution, without a cosmetic recompile.
+
+No new actual frontier atlas, collar/rounding, handle exchange, Whitney/DET, product or Poincare theorem follows. These remain separate. Root next consumes the exact cuts in the actual physical cofinal geometry, preserving its selected original indices.
