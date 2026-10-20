@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:52:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialBoundaryTrackAgreement.physicalChartTrack_eq_normalized`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:70:52: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:73:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialBoundaryTrackAgreement.physicalModelTrack_mem_shell`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:87:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialBoundaryTrackAgreement.hasDerivAt_physicalModelTrack`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:110:63: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+η : ℝ
+x : ↑(incomingActualRegion Dq η)
+t : ℝ
+ht : t ∈ Icc 0 (3 * handleHeight Dq / 2)
+⊢ handleHeight Dq * t / handleHeight Dq = t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:125:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖CellAttachment.negPart two_le_five ?y‖ ^ 2 + ‖CellAttachment.posPart two_le_five ?y‖ ^ 2
+in the target expression
+  ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).1‖ ^ 2 + ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).2‖ ^ 2 =
+    barrierRadius Dq ρ ^ 2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+Dq : MorseChart 5 2 two_le_five c fiveModel g
+η ρ : ℝ
+x : ↑(incomingActualRegion Dq η)
+hx : morseNorm 5 (↑Dq.χ.symm ↑↑x) = barrierRadius Dq ρ
+t : ℝ
+ht : t ∈ Icc 0 (3 * handleHeight Dq / 2)
+hn :
+  ‖(physicalSplitTrack (splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)) t).1‖ ^ 2 +
+      ‖(physicalSplitTrack (splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)) t).2‖ ^ 2 =
+    ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).1‖ ^ 2 + ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).2‖ ^ 2
+⊢ ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).1‖ ^ 2 + ‖(splitCoordinates two_le_five (↑Dq.χ.symm ↑↑x)).2‖ ^ 2 =
+    barrierRadius Dq ρ ^ 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/ActualBoundaryTrack.lean:128:28: error(lean.unknownIdentifier): Unknown constant `PiLp.toLp`

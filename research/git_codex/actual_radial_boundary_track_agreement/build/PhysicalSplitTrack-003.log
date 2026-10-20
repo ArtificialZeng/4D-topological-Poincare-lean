@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:22:50: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:30:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialBoundaryTrackAgreement.physicalSplitTrack_args_pos`:
+  [NormedSpace ℝ E]
+  [NormedSpace ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [NormedSpace ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:55:10: error: typeclass instance problem is stuck
+  IsScalarTower ℝ ℝ ?m.221
+
+Note: Lean will not try to resolve this typeclass instance problem because the third, fifth, and sixth type arguments to `IsScalarTower` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:58:4: error: Type mismatch
+  HasDerivAt.smul_const
+    (HasDerivAt.sqrt (HasDerivAt.add (hasDerivAt_const t (‖p.2‖ ^ 2)) (hasDerivAt_id t)) (LT.lt.ne' ha.right)) ?m.372
+has type
+  HasDerivAt (fun y => √(((fun x => ‖p.2‖ ^ 2) + id) y) • ?m.372)
+    (((0 + 1) / (2 * √(((fun x => ‖p.2‖ ^ 2) + id) t))) • ?m.372) t
+but is expected to have type
+  HasDerivAt (fun s => √(‖p.2‖ ^ 2 + s) • direction p.2) ((1 / (2 * √(‖p.2‖ ^ 2 + t))) • direction p.2) t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:68:2: error: Tactic `apply` failed: could not unify the conclusion of `@Prod.ext`
+  ?x = ?y
+with the goal
+  physicalSplitTrack p = fun x => (√(‖p.1‖ ^ 2 - x) • direction p.1, √(‖p.2‖ ^ 2 + x) • direction p.2)
+
+Note: The full type of `@Prod.ext` is
+  ∀ {α : Type ?u.349} {β : Type ?u.348} {x y : α × β}, x.1 = y.1 → x.2 = y.2 → x = y
+
+case e'_8
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : NormedAddCommGroup F
+inst✝² : NormedSpace ℝ F
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : InnerProductSpace ℝ F
+h ρ L t : ℝ
+hh : 0 < h
+p : E × F
+hp : p ∈ incomingSet h ρ L
+ht : t ∈ Icc 0 (3 * h / 2)
+ha : 0 < ‖p.1‖ ^ 2 - t ∧ 0 < ‖p.2‖ ^ 2 + t
+hn : ‖(physicalSplitTrack p t).1‖ ^ 2 = ‖p.1‖ ^ 2 - t ∧ ‖(physicalSplitTrack p t).2‖ ^ 2 = ‖p.2‖ ^ 2 + t
+hu : HasDerivAt (fun s => √(‖p.1‖ ^ 2 - s) • direction p.1) ((-1 / (2 * √(‖p.1‖ ^ 2 - t))) • direction p.1) t
+hv : HasDerivAt (fun s => √(‖p.2‖ ^ 2 + s) • direction p.2) ((1 / (2 * √(‖p.2‖ ^ 2 + t))) • direction p.2) t
+hucoef : -(2 * (‖p.1‖ ^ 2 - t))⁻¹ * √(‖p.1‖ ^ 2 - t) = -1 / (2 * √(‖p.1‖ ^ 2 - t))
+hvcoef : (2 * (‖p.2‖ ^ 2 + t))⁻¹ * √(‖p.2‖ ^ 2 + t) = 1 / (2 * √(‖p.2‖ ^ 2 + t))
+⊢ physicalSplitTrack p = fun x => (√(‖p.1‖ ^ 2 - x) • direction p.1, √(‖p.2‖ ^ 2 + x) • direction p.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_radial_boundary_track_agreement/PhysicalSplitTrack.lean:46:8: warning: Overlapping instance parameters in `hasDerivAt_physicalSplitTrack`:
+
+⚠️ `[NormedSpace ℝ E]` and `[InnerProductSpace ℝ E]` can be used to infer conflicting versions of `[SMul ℝ E]`.
+💡️ Of these, `[NormedSpace ℝ E]` may be removed.
+⚠️ `[NormedSpace ℝ F]` and `[InnerProductSpace ℝ F]` can be used to infer conflicting versions of `[SMul ℝ F]`.
+💡️ Of these, `[NormedSpace ℝ F]` may be removed.
+
+When a data-carrying type class has multiple potential instances coming from different instance parameters, then these potential instances are incompatible. This is an example of an "instance diamond", which leads to unexpected unification failures.
+
+Delete or combine some of your instance parameters to avoid this.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
