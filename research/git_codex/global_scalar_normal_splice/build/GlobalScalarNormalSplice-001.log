@@ -1,0 +1,116 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/GlobalScalarNormalSplice.lean:138:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (t, ν).2
+in the target expression
+  h (↑Ψ₀.toPartialEquiv (t, ν)).1 + ν = h t
+
+case refine_3.left
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 ≠ 0
+hd₁ : deriv h 1 ≠ 0
+Ψ₀ : PartialDiffeomorph NormalPlaneModel NormalPlaneModel (ℝ × ℝ) (ℝ × ℝ) ∞
+left✝⁵ : (0, 0) ∈ Ψ₀.source
+hread₀ : ∀ z ∈ Ψ₀.source, (↑Ψ₀.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ₀.toPartialEquiv z).1 + (↑Ψ₀.toPartialEquiv z).2 = h z.1
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+hrect₀ : ∀ (t ν : ℝ), |t - 0| < ε₀ → |ν| ≤ ε₀ → (t, ν) ∈ Ψ₀.source
+haxis₀ : ∀ (t : ℝ), |t - 0| < ε₀ → ↑Ψ₀.toPartialEquiv (t, 0) = (t, 0)
+Ψ₁ : PartialDiffeomorph NormalPlaneModel NormalPlaneModel (ℝ × ℝ) (ℝ × ℝ) ∞
+left✝⁴ : (1, 0) ∈ Ψ₁.source
+hread₁ : ∀ z ∈ Ψ₁.source, (↑Ψ₁.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ₁.toPartialEquiv z).1 + (↑Ψ₁.toPartialEquiv z).2 = h z.1
+ε₁ : ℝ
+hε₁ : 0 < ε₁
+hrect₁ : ∀ (t ν : ℝ), |t - 1| < ε₁ → |ν| ≤ ε₁ → (t, ν) ∈ Ψ₁.source
+haxis₁ : ∀ (t : ℝ), |t - 1| < ε₁ → ↑Ψ₁.toPartialEquiv (t, 0) = (t, 0)
+b₀ : ℝ × ℝ → ℝ
+left✝³ : ContDiff ℝ ∞ b₀
+hc₀ : ContDiff ℝ ∞ fun z => b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1)
+ha₀ : ∀ (t : ℝ), b₀ (t, 0) * ((↑Ψ₀.toPartialEquiv (t, 0)).1 - t) = 0
+hz₀ : ∀ (z : ℝ × ℝ), 1 / 4 ≤ |z.1 - 0| → b₀ z = 0
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+left✝² : δ₀ < 1 / 4
+hn₀ : ∀ (t v : ℝ), |t - 0| < δ₀ → |v| ≤ δ₀ → b₀ (t, v) = 1 ∧ (t, v) ∈ Ψ₀.source
+b₁ : ℝ × ℝ → ℝ
+left✝¹ : ContDiff ℝ ∞ b₁
+hc₁ : ContDiff ℝ ∞ fun z => b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+ha₁ : ∀ (t : ℝ), b₁ (t, 0) * ((↑Ψ₁.toPartialEquiv (t, 0)).1 - t) = 0
+hz₁ : ∀ (z : ℝ × ℝ), 1 / 4 ≤ |z.1 - 1| → b₁ z = 0
+δ₁ : ℝ
+hδ₁ : 0 < δ₁
+left✝ : δ₁ < 1 / 4
+hn₁ : ∀ (t v : ℝ), |t - 1| < δ₁ → |v| ≤ δ₁ → b₁ (t, v) = 1 ∧ (t, v) ∈ Ψ₁.source
+k : ℝ × ℝ → ℝ := fun z => z.1 + b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1) + b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+hk : ContDiff ℝ ∞ k
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+η : ℝ := min δ₀ (min δ₁ (1 / 8))
+hη : 0 < η
+hη₀ : η ≤ δ₀
+hη₁ : η ≤ δ₁
+hηsmall : η ≤ 1 / 8
+t ν : ℝ
+hν : |ν| ≤ η
+ht : |t| < η
+hb₀ : b₀ (t, ν) = 1
+hsrc₀ : (t, ν) ∈ Ψ₀.source
+hb₁ : b₁ (t, ν) = 0
+he : k (t, ν) = (↑Ψ₀.toPartialEquiv (t, ν)).1
+⊢ h (↑Ψ₀.toPartialEquiv (t, ν)).1 + ν = h t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/global_scalar_normal_splice/GlobalScalarNormalSplice.lean:153:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (t, ν).2
+in the target expression
+  h (↑Ψ₁.toPartialEquiv (t, ν)).1 + ν = h t
+
+case refine_3.right
+h : ℝ → ℝ
+hh : ContDiff ℝ ∞ h
+hd₀ : deriv h 0 ≠ 0
+hd₁ : deriv h 1 ≠ 0
+Ψ₀ : PartialDiffeomorph NormalPlaneModel NormalPlaneModel (ℝ × ℝ) (ℝ × ℝ) ∞
+left✝⁵ : (0, 0) ∈ Ψ₀.source
+hread₀ : ∀ z ∈ Ψ₀.source, (↑Ψ₀.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ₀.toPartialEquiv z).1 + (↑Ψ₀.toPartialEquiv z).2 = h z.1
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+hrect₀ : ∀ (t ν : ℝ), |t - 0| < ε₀ → |ν| ≤ ε₀ → (t, ν) ∈ Ψ₀.source
+haxis₀ : ∀ (t : ℝ), |t - 0| < ε₀ → ↑Ψ₀.toPartialEquiv (t, 0) = (t, 0)
+Ψ₁ : PartialDiffeomorph NormalPlaneModel NormalPlaneModel (ℝ × ℝ) (ℝ × ℝ) ∞
+left✝⁴ : (1, 0) ∈ Ψ₁.source
+hread₁ : ∀ z ∈ Ψ₁.source, (↑Ψ₁.toPartialEquiv z).2 = z.2 ∧ h (↑Ψ₁.toPartialEquiv z).1 + (↑Ψ₁.toPartialEquiv z).2 = h z.1
+ε₁ : ℝ
+hε₁ : 0 < ε₁
+hrect₁ : ∀ (t ν : ℝ), |t - 1| < ε₁ → |ν| ≤ ε₁ → (t, ν) ∈ Ψ₁.source
+haxis₁ : ∀ (t : ℝ), |t - 1| < ε₁ → ↑Ψ₁.toPartialEquiv (t, 0) = (t, 0)
+b₀ : ℝ × ℝ → ℝ
+left✝³ : ContDiff ℝ ∞ b₀
+hc₀ : ContDiff ℝ ∞ fun z => b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1)
+ha₀ : ∀ (t : ℝ), b₀ (t, 0) * ((↑Ψ₀.toPartialEquiv (t, 0)).1 - t) = 0
+hz₀ : ∀ (z : ℝ × ℝ), 1 / 4 ≤ |z.1 - 0| → b₀ z = 0
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+left✝² : δ₀ < 1 / 4
+hn₀ : ∀ (t v : ℝ), |t - 0| < δ₀ → |v| ≤ δ₀ → b₀ (t, v) = 1 ∧ (t, v) ∈ Ψ₀.source
+b₁ : ℝ × ℝ → ℝ
+left✝¹ : ContDiff ℝ ∞ b₁
+hc₁ : ContDiff ℝ ∞ fun z => b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+ha₁ : ∀ (t : ℝ), b₁ (t, 0) * ((↑Ψ₁.toPartialEquiv (t, 0)).1 - t) = 0
+hz₁ : ∀ (z : ℝ × ℝ), 1 / 4 ≤ |z.1 - 1| → b₁ z = 0
+δ₁ : ℝ
+hδ₁ : 0 < δ₁
+left✝ : δ₁ < 1 / 4
+hn₁ : ∀ (t v : ℝ), |t - 1| < δ₁ → |v| ≤ δ₁ → b₁ (t, v) = 1 ∧ (t, v) ∈ Ψ₁.source
+k : ℝ × ℝ → ℝ := fun z => z.1 + b₀ z * ((↑Ψ₀.toPartialEquiv z).1 - z.1) + b₁ z * ((↑Ψ₁.toPartialEquiv z).1 - z.1)
+hk : ContDiff ℝ ∞ k
+hoff : ∀ (t ν : ℝ), 1 / 4 ≤ |t| → 1 / 4 ≤ |t - 1| → k (t, ν) = t
+η : ℝ := min δ₀ (min δ₁ (1 / 8))
+hη : 0 < η
+hη₀ : η ≤ δ₀
+hη₁ : η ≤ δ₁
+hηsmall : η ≤ 1 / 8
+t ν : ℝ
+hν : |ν| ≤ η
+ht : |t - 1| < η
+hb₁ : b₁ (t, ν) = 1
+hsrc₁ : (t, ν) ∈ Ψ₁.source
+hb₀ : b₀ (t, ν) = 0
+he : k (t, ν) = (↑Ψ₁.toPartialEquiv (t, ν)).1
+⊢ h (↑Ψ₁.toPartialEquiv (t, ν)).1 + ν = h t

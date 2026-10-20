@@ -1,0 +1,41 @@
+{
+  "task": "CX-GLOBAL-SCALAR-NORMAL-SPLICE",
+  "status": "AUTHOR_COMPILED_NOT_INDEPENDENTLY_ACCEPTED",
+  "sources": {
+    "GlobalScalarNormalSplice.lean": "740bb858e48d5f1233d9efff80085e33c87967724ab681b11c5fa857ef62dd25",
+    "GlobalScalarNormalMonotonicity.lean": "9c77e97ca5eec1ea5afe4698f653ff36ec4a7c292bd8edb2658519ebf8688228",
+    "Audit.lean": "1da74506b9c9f5928b566f0915906c6ce759aa7ff1a5dec1df6a33b75db561ce"
+  },
+  "build_driver": {
+    "path": "build.py",
+    "sha256": "ecfc090c3ce6584e4b15c162090ecb2c8dca3bdd461d87f61df515e2f41e868b"
+  },
+  "environment": {
+    "path": "environment.json",
+    "sha256": "6962381ee73bb6292a7cbbd05b891288dd48c01d9ae39522ad32766a265016ad"
+  },
+  "successful_receipts": [
+    "build/GlobalScalarNormalSplice-002.json",
+    "build/GlobalScalarNormalMonotonicity-003.json",
+    "build/Audit-001.json"
+  ],
+  "audit": {
+    "all_owned_declarations": 5,
+    "modules": [
+      "GlobalScalarNormalSplice",
+      "GlobalScalarNormalMonotonicity"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "includes_private_and_generated": true
+  }
+}
