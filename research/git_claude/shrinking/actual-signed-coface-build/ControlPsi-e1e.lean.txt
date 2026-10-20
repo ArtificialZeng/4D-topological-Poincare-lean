@@ -1,0 +1,29 @@
+import ActualBoundaryPsiTilted
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+open Set Metric Topology unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the right meridian point with the clockwise orientation `e^{-i vR}`. -/
+theorem control_eR_add_hR_I_wrong (θ : ℝ) :
+    ((eR s θ : ℝ) : ℂ) + (hR s θ : ℂ) * Complex.I = (rho s : ℂ) * (Circle.exp (-vR θ) : ℂ) := by
+  rw [Circle.coe_exp]
+  unfold eR hR
+  push_cast
+  rw [Complex.exp_mul_I]
+  ring
+
+/-- CONTROL 2 (must fail): the two sides at the same height (the untilted symmetric slab). -/
+theorem control_heights_equal (θ : ℝ) : vR θ = vL θ := by
+  unfold vR vL
+  ring
+
+end Poincare4D.ActualBoundaryPsi
