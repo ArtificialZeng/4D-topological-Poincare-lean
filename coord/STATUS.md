@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T08:56:45.957299+00:00
+Updated: 2026-10-20T08:59:53.665445+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -25,13 +25,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-SMOOTH-LITERAL-CRITICAL-COMPLEMENT | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 | CX-ACTUAL-MOVED-BELT-CRITICAL-TUBE | codex | IN_PROGRESS | Use actual outgoing full tube in two-tube transverse local geometry; separately prove precise frame-normal-derivative coherence if required. |
 | CX-ACTUAL-CORNER-THICKENING-CHART | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
-| DS-107-CORNER-SPHERE-TANGENCY | deepseek | CLAIMED | Development pull claim development-pull-6fb29d81c73b485a8334a2c81c346671 |
 | CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE | codex | IN_PROGRESS | Consume actual full tube with its now-proved exact concrete framing in actual two-tube geometry; no disk framing/global Whitney extension claimed. |
 | CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM | codex | IN_PROGRESS | Exact scoped successor may consume fixed-SHA candidate immediately; independent milestone acceptance remains separate. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-107-CORNER-SPHERE-TANGENCY |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -527,7 +526,7 @@ External reservation CX-ACTUAL-CORNER-THICKENING-CHART: AUTHOR_COMPILED —
 External reservation DS-106-WHOLE-OPEN-CORNER-EMBEDDING: TRANSFERRED_TO_CODEX — 
 External reservation development-pull-58fef48339fa4922a501e69a18af2638: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-106-whole-open-corner-embedding/READY_FOR_COMMIT.json'
 External reservation DS-107-CORNER-SPHERE-TANGENCY: READY_EXACT_TANGENT_KERNEL_PRODUCER — 
-External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-6fb29d81c73b485a8334a2c81c346671: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-107-corner-sphere-tangency/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-MOVED-BELT-TUBE-FRAME-COHERENCE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-CRITICAL-CLOSED-TUBE-SEAM: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
