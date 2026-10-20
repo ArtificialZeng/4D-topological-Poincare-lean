@@ -1,0 +1,3 @@
+# CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR
+
+Root isolated repair of DeepSeek DS143 CP1. Original draft and failed logs remain in DS143 unchanged; original source copied as DEEPSEEK_ORIGINAL.lean.txt with attribution. Mathematical scope same actual F/SAMEW: genuine q from actual Aold plus finite actual whole domains is continuous/closed and range=literalAplus, hence strict. Root fixes implicit-U/match/parser/finite-image details, no weaker hypotheses. DS143 kernel/true-two-foot gluing CP2 remains separate until actually compiled. Owner mixed DeepSeek/Codex. No old dependency rebuild; official435 and one owned standard3/safety audit.

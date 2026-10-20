@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:42:59: error: unexpected token '/--'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:77:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualHalfhandleAdjunction.handleClosedEmbedding`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:92:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualHalfhandleAdjunction.range_handle`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:101:2: error: Type mismatch: After simplification, term
+  F.pairwiseDisjoint
+ has type
+  @PairwiseDisjoint (Set ↑(CappedCylinder ↑U)) (Ib ⊕ Jt) ChainCompletePartialOrder.instOfCompleteLattice.toPartialOrder
+    CompleteBooleanAlgebra.toCompleteDistribLattice.toHeytingAlgebra.toOrderBot univ fun s =>
+    match s with
+    | Sum.inl i => range (F.Sb i).calibrated.map
+    | Sum.inr j => range (F.St j).calibrated.map
+but is expected to have type
+  @PairwiseDisjoint (Set ↑(CappedCylinder ↑U)) (Ib ⊕ Jt) ChainCompletePartialOrder.instOfCompleteLattice.toPartialOrder
+    CompleteBooleanAlgebra.toCompleteDistribLattice.toHeytingAlgebra.toOrderBot univ (handleRange F)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:113:39: error: Application type mismatch: The argument
+  Sigma.mk s
+has type
+  ?m.298 s → Sigma ?m.298
+but is expected to have type
+  WholeHalfHandleDomain (handleRadius F s) → (s : Ib ⊕ Jt) × WholeHalfHandleDomain (handleRadius F s)
+in the application
+  preimage (Sigma.mk s)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_halfhandle_adjunction_map_repair/source/ActualHalfhandleAdjunctionMap.lean:144:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualHalfhandleAdjunction.range_totalMap`:
+  [Fintype Ib]
+  [Fintype Jt]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ib] [Fintype Jt] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
