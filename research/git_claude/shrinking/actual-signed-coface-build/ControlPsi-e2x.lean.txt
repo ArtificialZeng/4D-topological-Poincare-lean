@@ -1,0 +1,36 @@
+import ActualBoundaryPsiCeilCorr
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.CoreFramedTubeBridge
+open TorusCore (floorPage torSurf floorChart Tor)
+
+variable (s : Bool) (kW : ℤ) (h : HRegion s)
+
+/-- CONTROL 1 (must fail): the ceiling on the pants part claimed at the floor level. -/
+theorem control_ceil_level {m : torSurf} {q : ℂ} (hq : q ∈ floorPage) (hm : (rhoHomeo s m : Tor) = floorChart q) :
+    adjunctionLower (i := GeneratorRadiusChange.handleAttach (rho s))
+        (GeneratorRadiusChange.restrictedTube s (rho_protected s))
+        ((windowCol s (G1 s kW h m, 1) : GlobalPlumbingBoundaryDefs.BoundarySpace s) : GlobalSelfPlumbing.Space s) =
+      slabPoint s (lamNMap s kW h) thF (Rq s q) := by
+  rw [ceil_page s kW h hq hm]
+
+/-- CONTROL 2 (must fail): the ceiling on the pants part claimed without the window symmetry `Rq`. -/
+theorem control_ceil_Rq {m : torSurf} {q : ℂ} (hq : q ∈ floorPage) (hm : (rhoHomeo s m : Tor) = floorChart q) :
+    adjunctionLower (i := GeneratorRadiusChange.handleAttach (rho s))
+        (GeneratorRadiusChange.restrictedTube s (rho_protected s))
+        ((windowCol s (G1 s kW h m, 1) : GlobalPlumbingBoundaryDefs.BoundarySpace s) : GlobalSelfPlumbing.Space s) =
+      slabPoint s (lamNMap s kW h) thC q := by
+  rw [ceil_page s kW h hq hm]
+
+/-- CONTROL 3 (must fail): the gauge-normal inverse claimed to be the identity for the negative sign. -/
+theorem control_zOf (w : ℂ) (hw : ‖w‖ = 2) : ((zOf true w hw : Metric.closedBall (0 : ℂ) 2) : ℂ) = w := by
+  rfl
+
+end Poincare4D.ActualBoundaryPsi
