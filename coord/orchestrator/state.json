@@ -1585826,6 +1585826,12 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-127-ORIGINAL-TOP-OPEN-CORNER",
       "reason": "Host handoff blocked; WIP preserved: No fresh READY_FOR_COMMIT handoff from this run"
+    },
+    {
+      "at": "2026-10-20T14:49:44.228769+00:00",
+      "kind": "next_nonconflicting_exact_real_crossing_task_queued",
+      "task": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+      "no_model_call_until_existing_lease_release": true
     }
   ],
   "milestones": [
@@ -1586750,7 +1586756,7 @@
       "deepseek": 49
     }
   },
-  "updated_at": "2026-10-20T14:46:50.756367+00:00",
+  "updated_at": "2026-10-20T14:49:44.228773+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1611130,6 +1611136,29 @@
       "theorem_statement": "Genuine Euclidean4 smooth sigmaCompact manifold, smoothf/regularvaluea, actualregular embeddedγ inopenD and endpointheights!=a: internally produce compact-supported diffeo F inD fixing both originalendpoints such that every originalfixedlevela crossing of f∘F∘γ has nonzero realderivative. No supplied field/flow/transversalitycertificate.",
       "consumer": "Finite transverse crossing decomposition and neat attaching feet for original paper441 index1 tracing.",
       "updated_at": "2026-10-20T14:43:54.276845+00:00"
+    },
+    "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS": {
+      "id": "DS-128-FINITE-TRANSVERSE-LEVEL-CROSSINGS",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-128-finite-transverse-level-crossings/"
+      ],
+      "dependencies": [],
+      "sources": [],
+      "state": "READY",
+      "status": "READY_EXACT_FINITE_ORDERED_FIXED_LEVEL_CROSSINGS",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "prompt_path": "coord/dispatch/deepseek-finite-transverse-level-crossings/PROMPT.txt",
+      "packet": "coord/dispatch/deepseek-finite-transverse-level-crossings/BRIEF.md",
+      "obligation_key": "finite-ordered-transverse-real-height-crossings",
+      "theorem_statement": ", no desired finite-set input:\n```lean\ntheorem finite_transverse_level_crossings (phi : Real -> Real)\n  (hphi : ContDiff Real 1 phi) (a : Real)\n  (htrans : forall t in Set.Icc (0:Real) 1, phi t=a -> deriv phi t != 0) :\n  {t:Real | t in Set.Icc (0:Real) 1 /\\ phi t=a}.Finite\n```\n\nSecond mandatory theorem: from same data produce N:Nat and tau:Fin N -> Real with StrictMono tau and Set.range tau exactly that LITERAL crossing set. Empty crossing set must work N=0. With endpoint noncrossing assumptions phi0!=a/phi1!=a also record all enumerated values in Ioo01. No assumed Finite/DiscreteTopology/crossing enumeration as final input. ",
+      "consumer": "Actual fixed original regular-level transverse arc subdivision for finite relative handle tracing; no transversality producer assumed solved.",
+      "next_step": "Actual one-variable proof, sorted exact crossing enumeration, official435/all-owned audit/Git handoff.",
+      "updated_at": "2026-10-20T14:49:44.228468+00:00"
     }
   },
   "recovery": {
