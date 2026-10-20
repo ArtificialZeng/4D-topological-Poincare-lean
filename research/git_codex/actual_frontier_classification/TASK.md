@@ -1,0 +1,1 @@
+Root-only proof: actual full finite frontier outside ALL whole images internally supplies retained membership and original regular level; combine real interior and two physical-end charts. No ALL-frontier/rounding claim. Preserve all other scopes.
