@@ -130,3 +130,11 @@ DS103 exact same-prescribed-patch WHOLE-openSquare derivative-injectivity packet
 Claude existing original native E2 session remains RUNNING, latest observation numerical reference-twist model/source reads,227.8k thinkingtokens, inputempty, no project approval prompt. No extra Claude CLI, session restart, account or permission change. Current handoff340c7fc4/0c745c197 is numerical reasoning, not new Lean E2 proof.
 
 No original theorem completion, DET/Whitney move/product, changed percentages, public push, or proof acceptance is inferred from these author builds.
+
+### Follow-up correction: DS103 transfer, DS104 independent component
+
+The one guided DS103 context also stopped without writing source: actual max-tokens output/reasoning exhaustion after7 steps (25530 output tokens), not subscription/auth/API billing failure. Dead PIDs49072/49073 verified; both runtimes retained. No third unchanged context. Exact original DS103 full target remains OPEN and transferred to gpt6.1-sol max in isolated Codex `actual_prescribed_corner_immersion/`; author actually ACKed. DeepSeek receives the independent smaller normed mixed-map fderiv-injectivity component DS104 with exact full type and real named Codex consumer. It is not a weakening or completion of DS103. Shared claims/dependencies remain authoritative.
+
+Root direct open-subset normal frames are now committed `89b14aa095df4d5b3c1f277132b69959faee7148`, owned28/std3/source-stable official435 builds. The previous nonauthor union reviewer finished PASS of the exact117 open-union claim, report SHA25656144ac033689f90608a5d2139c8f14d14ff69c56918f404d186a1c5ff0345bc; that reviewer is now independently writing the actual moved original belt critical-crossing framing consumer in a distinct scope. No unchanged rebuild or ordinary repeated audit is imposed on authors.
+
+The literal closedtube-image author has actually compiled the first source identifying both union sets with complements of the true original map subdisk images at sigma=rho/2 and beta=sqrt(sigma²+h/2), including genuine bounds and closedness; actual original-J Homeomorph consumer/branch laws are still being authored. This source activity is not yet a committed full candidate.
