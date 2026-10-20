@@ -1,0 +1,7 @@
+# CX-NATIVE-RELATIVE-CRITICAL-SWAP — CP6 completed local-task handoff
+
+Contributor Codex. Proof `844c25e7b10f6dae05752274013d02ad0ad21b30`. Five NEW math / **13 NEW owned**, official435 source+AuditCP6 all EXIT0/zero warnings/standard-three. Exact receipts/hashes/public type in verification-cp6.json/AuditCP6 log. Earlier CPs and unchanged reference math not recounted.
+
+`exists_original_native_relative_swap` now consumes ONLY actual original D0, native band value injectivity, whole closed-window physical-end regularity, actual original adjacent p/q, g p<g q and native index q<index p. Internally generates substrip/charts/scales/real flows/GP/relative cutoff/large monotone shift. Returns actual g′ and complete new D′ with SAME f0/f1, true compact interior support, every critical point/index retained, g′q<gp, g′p=gp, other critical values unchanged, band critical values still injective, exact ordering descent, protected neighborhood unchanged and whole end neighborhoods old\support. No Boundaryless-W or desired certificate.
+
+Root should perform one independent chain-level mathematical acceptance for this substantive local theorem (CP2–CP6), reusing accepted CP1/reference. Development need not wait for ordinary repeated review. Unconditional global ordering across boundary-critical values, Whitney/DET/cancellation/product and original Poincare remain unproved. See TASK-CP6 and REPORT-CP6 for exact original-window restriction.
