@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T21:09:18.115609+00:00
+Updated: 2026-10-20T21:09:49.703577+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -768,7 +768,7 @@ External reservation CX-ACTUAL-PHYSICAL-FOREST-CONNECTIVITY: AUTHOR_COMPILED_STD
 External reservation CX-ACTUAL-ACTIVE-SLOT-COORDINATES: AUTHOR_COMPILED_STD3_SCOPED_ACCEPTANCE_PENDING — 
 External reservation CX-ACTUAL-FOOT-CORNER-PULLBACK: AUTHOR_ACK_ACTUAL_SOURCE_COMPILER_ACTIVITY — 
 External reservation CX-ORIGINAL-FINITE-PI0-AUGMENTATION: AUTHOR_COMPILED_STD3_SCOPED_ACCEPTANCE_PENDING — 
-External reservation DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER: ROOT_EXACT_MATH_ROUTE_AND_CORRECT_COMPACTLY_COHERENT_API — 
+External reservation DS-149-COMPACTLY-SUPPORTED-HOMOTOPY-PROPER: AUTHOR_COMPILED_ALL3_STD3_HOST_LOG_INCLUDE_RECOVERED — 
 External reservation development-pull-029dacbb434f41b4927c26870565efcf: HANDED_OFF — Host handoff blocked; WIP preserved: Git operation failed: The following paths are ignored by one of your .gitignore files:
 research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/Audit-001.log
 research/git_deepseek/DS-149-compactly-supported-homotopy-proper/build/CompactlySupportedHomotopyProper-001.log
