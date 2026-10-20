@@ -116,3 +116,17 @@ not a new Lean proof beyond its already recorded receipt59.
 
 No module weights or completion percentages were changed. Original full
 Whitney disks/DET/cancellation/product/Freedman theorem remain incomplete.
+
+## Current continuation: actual union gluing and prescribed corner patch
+
+DeepSeek DS102 mathematical source was authored and compiled by DeepSeek, both generic and actual two-tube producers. After its bounded STEP_LIMIT, root first ran already-written Audit and Probe (28 owned declarations, std3/safety), recovered administrative metadata only, and performed guarded host commit `a98630c680cedf4c74a9319d71eaecb57d4a2f1d`. This is a local prescribed embedded square, not yet its immersion or a global Whitney disk. No source theorem was edited by root.
+
+Codex gpt6.1-sol max authored the actual critical open-union Homeomorph, actual inverse, open-cover continuity, both branch laws/region iff and both physical-end set iff, with original M/h/p producer: math `8b67ea93cddbbda22b455c455b341f227a45220c`, exact successful log/evidence commit `b7e5a32c04210771389c28df54bc03d3ee86a1f9`. Official435 and all-owned117 Audit002 pass. Independent bounded semantic peer now reads that frozen claim; literal removed closed-tube image identification is a separate actual author successor.
+
+Root directly authored actual partial smooth-map normal quotient frame transport after selected internal model capacity failure before source; both modules now compile and all-owned28 Audit001 passes. Root repairs included real open-inclusion inverse smoothness and target tangent-bundle continuity. It proves frame transport between inherited OPEN submanifolds, not framing extension over a Whitney disk. Actual moved-belt critical crossing framing consumer remains next.
+
+DS103 exact same-prescribed-patch WHOLE-openSquare derivative-injectivity packet supplied. First actual CLI run PID48162/48163 ended STEP_LIMIT after40 API/planning steps with no source; this is a real execution stall, not auth/quota or a mathematical impossibility. Both stopped PIDs verified. Root supplied a materially different one-time source-first guided context with exact known derivative APIs, compiler-error-driven lookup bound and same unchanged mathematical target; cumulative counters/logs preserved, no duplicate writer. Current actual successor runtime and activity are in the shared monitor. A second such empty API loop will be transferred to root/appropriate Codex scope rather than recycled.
+
+Claude existing original native E2 session remains RUNNING, latest observation numerical reference-twist model/source reads,227.8k thinkingtokens, inputempty, no project approval prompt. No extra Claude CLI, session restart, account or permission change. Current handoff340c7fc4/0c745c197 is numerical reasoning, not new Lean E2 proof.
+
+No original theorem completion, DET/Whitney move/product, changed percentages, public push, or proof acceptance is inferred from these author builds.
