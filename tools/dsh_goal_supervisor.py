@@ -185,12 +185,14 @@ class GuardedEngine:
 
 class Supervisor:
     def __init__(self, engine, slot, goal_id=DEFAULT_GOAL, poll_seconds=30,
-                 max_seconds=7200, max_calls=3, clock=time.monotonic,
+                 max_seconds=None, max_calls=None, clock=time.monotonic,
                  sleep=time.sleep, process_probe=live_dsh_processes,
                  ready=development_ready, compiled=compiled_candidate,
                  preview=preview_claim, queue=run_queue, runner=subprocess.run):
-        if not 1 <= poll_seconds <= 30 or not 1 <= max_seconds <= 7200 or not 1 <= max_calls <= 3:
-            raise ValueError('Bounds: polling <=30s, wall <=7200s, new calls <=3')
+        if (not 1 <= poll_seconds <= 30 or
+                (max_seconds is not None and max_seconds < 1) or
+                (max_calls is not None and max_calls < 1)):
+            raise ValueError('Polling must be 1..30s; optional wall/call bounds must be positive')
         config = engine.cfg.get('pull_workers', {}).get(slot)
         if not config or config.get('owner') != 'deepseek':
             raise ValueError('An existing configured DeepSeek pull slot is required')
@@ -233,9 +235,9 @@ class Supervisor:
     def inspect(self, restore_busy=True):
         if (self.engine.runtime / 'dsh-supervisor-stop-request').exists():
             return {'status': 'STOP_REQUESTED'}
-        if self.elapsed() >= self.max_seconds:
+        if self.max_seconds is not None and self.elapsed() >= self.max_seconds:
             return {'status': 'WALL_BUDGET_REACHED'}
-        if self.record['started_calls'] >= self.max_calls:
+        if self.max_calls is not None and self.record['started_calls'] >= self.max_calls:
             return {'status': 'CALL_BUDGET_REACHED'}
         goal, children = _goal(self.engine, self.goal_id)
         busy = active_reservations(self.engine, self.goal_id, self.slot)
@@ -385,8 +387,10 @@ def main():
     parser.add_argument('--slot', default='deepseek-4')
     parser.add_argument('--goal', default=DEFAULT_GOAL)
     parser.add_argument('--poll-seconds', type=int, default=30)
-    parser.add_argument('--max-seconds', type=int, default=7200)
-    parser.add_argument('--max-calls', type=int, default=3)
+    parser.add_argument('--max-seconds', type=int, default=None,
+                        help='Optional local wall-time limit; omitted means no local time cap')
+    parser.add_argument('--max-calls', type=int, default=None,
+                        help='Optional local call-count limit; omitted means no local call cap')
     parser.add_argument('--once', action='store_true')
     args = parser.parse_args()
     supervisor = Supervisor(Engine(args.config), args.slot, args.goal, args.poll_seconds,

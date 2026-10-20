@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-20T02:17:46.860252+00:00",
+  "updated_at": "2026-10-20T02:39:34+00:00",
   "last_observed_head": "a6a8479e31911210497e3c7d4a0b38b6087ddbbe",
   "automation_id": "deepseek",
   "cadence_minutes": 2,
@@ -16,37 +16,7 @@
     "duplicate_work_ack": "1303e090",
     "ds025_claim_and_open_chart_correction": "abc2b84dd4cdbd1afa3b701cc40a60d4eb44c870"
   },
-  "active_cli_tasks": [
-    {
-      "task_id": "DS-082-ORIGINAL-BOUNDARY-ADJUNCTION",
-      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
-      "branch": "agent/deepseek-4",
-      "runtime_state": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-082-ORIGINAL-BOUNDARY-ADJUNCTION-684fa1563e0d47e890e2e7f1f111812a/state.json",
-      "pid": 29538,
-      "runner_pid": 29537,
-      "state": "RUNNING",
-      "model": "deepseek-flash",
-      "effort": "max",
-      "sources": [
-        {
-          "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/Probe.lean",
-          "bytes": 150,
-          "edited_at": "2026-10-19T20:21:22.609401+00:00"
-        },
-        {
-          "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/Audit.lean",
-          "bytes": 1585,
-          "edited_at": "2026-10-19T20:27:01.502942+00:00"
-        },
-        {
-          "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-082-original-boundary-adjunction/OriginalBoundaryAdjunction.lean",
-          "bytes": 13233,
-          "edited_at": "2026-10-19T20:26:44.706792+00:00"
-        }
-      ],
-      "proof_accepted": false
-    }
-  ],
+  "active_cli_tasks": [],
   "next_checks": [
     "Observe live supervised DS082 guided source/compiler/READY first; no duplicate oldDesktop writer.",
     "If actual child completes, allow guarded host handoff then next real consumer; if concrete compile diagnosis remains, root supplies targeted bounded repair or transfers after repeated failure, not an unchanged retry.",
@@ -565,7 +535,7 @@
   },
   "last_observed_claude_head": "b256338231064bfc0844be0a69ac8611f2962427",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-20T02:30:09.260709+00:00",
+  "last_checked_at": "2026-10-20T02:39:34+00:00",
   "last_observed_commit": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
   "last_guidance": "e2991fe31",
   "last_delivery": {
@@ -757,16 +727,16 @@
   "execution_environment": "Fresh bounded CLI in deepseek-4; old exhausted Desktop is intentionally preserved and handed off, not another active writer.",
   "long_term_goal": "DS-CONTINUOUS-FREEDMAN",
   "continuous_supervisor": {
-    "pid": 36476,
+    "pid": null,
     "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-goal-supervisor/DS-CONTINUOUS-FREEDMAN.json",
-    "poll_seconds": 30,
-    "safe_test_count": 20,
-    "actual_state": "CLOSED_CALL_BUDGET_REACHED",
-    "started_calls": 3,
-    "automatic_real_continuation_observed": true,
-    "successful_calls": 2,
-    "cumulative_accounting_preserved": true,
-    "live": false
+    "local_call_limit": null,
+    "local_wall_time_limit": null,
+    "last_historical_status": "CLOSED_CALL_BUDGET_REACHED",
+    "historical_started_calls": 3,
+    "historical_successful_calls": 2,
+    "historical_accounting_preserved": true,
+    "live": false,
+    "preflight": "BLOCKED: DS-086 duplicates DS-087 compiled CP1-CP3 obligation; DS-088 transferred to Codex; requires a new exact non-overlap consumer before DeepSeek call."
   },
   "latest_heads": {
     "integration": "b2fe6ed2db80fcf5211bf19fb170acc2f15d7152",
@@ -775,11 +745,12 @@
     "deepseek4": "dc97edbe98c82878e4eb90918ad1611ce33effb6"
   },
   "local_deepseek_call_limit": {
-    "daily_cap": 12,
-    "current_UTC_day_calls": 1,
+    "daily_cap": null,
+    "current_UTC_day_calls_observed": 4,
     "counter_reset": false,
-    "natural_new_day": true,
-    "not_a_provider_quota_error": true
+    "unlimited_local_scheduler_calls": true,
+    "provider_quota_or_billing_override": false,
+    "note": "Per user request, local daily/cycle call-count ceilings removed. Do not switch accounts or paid API; provider-side limits remain external."
   },
   "deliveries": {
     "claude-psi-radius-consumer": {
@@ -797,5 +768,14 @@
       "new_worker_started": false,
       "account_or_permissions_changed": false
     }
+  },
+  "latest_check": {
+    "at": "2026-10-20T02:39:34+00:00",
+    "deepseek_processes": [],
+    "queue_preflight": "BLOCKED",
+    "task": "DS-086-PROTECTED-REGULAR-END-TRANSPORT",
+    "reason": "Original obligation CP1-CP3 author compiled via DS087 a7ff1288; count same mathematics once, formal milestone acceptance pending.",
+    "diagnostic_error": "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+    "error_classification": "local OS/resource-lock contention; not provider quota/auth/billing"
   }
 }

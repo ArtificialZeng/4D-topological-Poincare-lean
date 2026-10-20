@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T02:30:10.207120+00:00
+Updated: 2026-10-20T02:39:34+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-19T21:50:50.450930+00:00 | Actual original Type0 Morse-to-countable source adapter passed; core actual level spheres and smooth wholelevel atlas active; original product/DET incomplete. |
 | claude | BUSY | 2026-10-19T21:57:17.080495+00:00 | Actual message60 ACK and Git checkpoint read; precise actual tube-phase equation under implementation, no completed E1 claim. |
-| deepseek | AVAILABLE | 2026-10-20T00:08:29.918247+00:00 | Actual UTC2026-10-20 natural new-day existing allowance; exact DS089 requested by current real IFT consumer, no counter reset/limit increase/account change. |
+| deepseek | AVAILABLE | 2026-10-20T02:39:34+00:00 | Local per-cycle and daily call-count ceilings removed per user request; no live CLI writer. Current queue preflight has no eligible non-overlapping task: DS-086 duplicates DS-087's compiled CP1–CP3 obligation, while DS-088 is transferred to Codex. Provider-side quotas/auth/billing remain external. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Continue original source slab and full marked boundary psi; same original parent/coface parameters. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Current protected critical quotient contract transferred to Codex; retain complete DeepSeek accepted results and current UTC local12-call cap, no automatic repeated API-inventory run. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Local call-count ceilings removed. Preserve accepted DeepSeek results; no live worker until root supplies an exact non-overlapping consumer (current DS-086 preflight is stale/duplicate; DS-088 belongs to Codex). No blind retry of the recorded resource-lock error. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-REVERSE-NATIVE-STAGE-PI1 | codex | IN_PROGRESS |  |
 | CX-ACTUAL-FINITE-REVERSE-SLAB-PI1 | codex | IN_PROGRESS |  |
