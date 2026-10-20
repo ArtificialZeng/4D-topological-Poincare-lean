@@ -1,0 +1,34 @@
+AUDIT	Poincare4D.ActualRetainedTailFiniteComponents.original_retained_finite_components	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_meets_frontier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_isClopen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.ActualRetainedTailFiniteComponents.0.Poincare4D.ActualRetainedTailFiniteComponents.intrinsic_component_eq_preimage	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualRetainedTailFiniteComponents	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_isClopen : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ)
+  (x : ↑(Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)), IsClopen (connectedComponent x)
+@Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_meets_frontier : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Poincare4D.ActualClosedTailCompactRegion.retainedSet R n ≠ Set.univ →
+    ∀ (x : ↑(Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)),
+      (connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n) ↑x ∩
+          frontier (Poincare4D.ActualClosedTailCompactRegion.retainedSet R n)).Nonempty
+@Poincare4D.ActualRetainedTailFiniteComponents.original_retained_finite_components : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Finite (ConnectedComponents ↑(Poincare4D.ActualClosedTailCompactRegion.retainedSet R n))
+'Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_isClopen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedTailFiniteComponents.original_retained_component_meets_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRetainedTailFiniteComponents.original_retained_finite_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
