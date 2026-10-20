@@ -1,0 +1,30 @@
+import ActualBoundaryPsiTorusChartMid
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.TorusCore
+open Complex
+
+/-- CONTROL 1 (must fail): the cell edge on the collar circle claimed to lie on the hole circle `X = 1/4` instead of
+the collar circle `X = 3/16`. -/
+theorem control_collar_on_hole (τ : ℝ) :
+    collarIChart (mp2 τ) = π (((1 / 4 : ℝ) : ℂ) + ((1 / 2 + τ / 2 : ℝ) : ℂ) * I) := by
+  have h : mp2 τ = 1 + ((1 / 4 : ℝ) : ℂ) * Complex.exp (((Real.pi + τ * (0 - Real.pi) : ℝ) : ℂ) * I) := rfl
+  rw [h, collarIChart_polar _ (by norm_num : (0 : ℝ) < 1 / 4), collarX_edge]
+  unfold π
+  refine Prod.ext ?_ ?_
+  · simp
+  · have e : (1 / 2 + τ / 2 : ℝ) = -(Real.pi + τ * (0 - Real.pi)) / (2 * Real.pi) + 1 := by
+      field_simp; ring
+    simp only [Complex.add_im, Complex.ofReal_im, Complex.im_ofReal_mul, Complex.I_im, mul_one, zero_add]
+    rw [e, AddCircle.coe_add_period]
+
+/-- CONTROL 2 (must fail): with a bite of radius `1` about hole I instead of `1/4`, the bite circle would meet the
+circle `|q| = 2` (at `q = 2`), so the page cell would not be bounded by a Jordan curve of five pieces. -/
+theorem control_bite_one : ∀ q : ℂ, (q.re - 1) ^ 2 + q.im ^ 2 = 1 → 0 ≤ q.im → q ∉ MS4 := by
+  rintro q h1 - ⟨h2, -, -⟩
+  have hre : q.re = 2 := by linear_combination (h2 - h1) / 2
+  rw [hre] at h2
+  nlinarith [sq_nonneg q.im]
+
+end Poincare4D.ActualBoundaryPsi.TorusCore
