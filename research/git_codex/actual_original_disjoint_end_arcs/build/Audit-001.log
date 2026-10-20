@@ -1,0 +1,128 @@
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_separated_end_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.exists_separated_open_neighborhoods	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_disjoint_end_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.injOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.disjoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.stays	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.exists_original_model_disjoint_regular_arcs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.source	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.FiniteCompactNeighborhoods.exists_pairwise_disjoint_open_neighborhoods	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily.velocity	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalDisjointEndArcs.exists_original_model_disjoint_regular_arcs._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	FiniteCompactNeighborhoods	1
+MODULE	OriginalModelDisjointRegularArcs	15
+MODULE	ActualOriginalDisjointEndArcs	1
+MODULE	ActualOriginalSeparatedEndArcs	2
+COUNT	19
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.FiniteCompactNeighborhoods.exists_pairwise_disjoint_open_neighborhoods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_disjoint_end_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_separated_end_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_disjoint_end_arcs : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            (∀ {N : ℕ} (p q : Fin N → P),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                      ∃ γ,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                          {z |
+                            (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                              interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                          p q γ) ∧
+              ∀ {N : ℕ} (p q : Fin N → ↥U),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                      ∃ γ,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                          {z |
+                            (Poincare4D.ProperCobordism.top ↑U) z ∈
+                              interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                          p q γ
+@Poincare4D.ActualOriginalDisjointEndArcs.exists_original_controlled_separated_end_arcs : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  ∃ j,
+    j 0 = 0 ∧
+      StrictMono j ∧
+        (∀ (m : ℕ), ∃ n, m < j n) ∧
+          ∀ (n : ℕ),
+            (∀ {N : ℕ} (p q : Fin N → P),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.bottom ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.bottom ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.bottom ↑U) (p i))) →
+                      ∃ γ V,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                            {z |
+                              (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                            p q γ ∧
+                          (∀ (i : Fin N),
+                              IsOpen (V i) ∧
+                                γ i '' Set.Icc 0 1 ⊆ V i ∧
+                                  V i ⊆
+                                    {z |
+                                      (Poincare4D.ProperCobordism.bottom ↑U) z ∈
+                                        interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}) ∧
+                            Pairwise fun i j => Disjoint (V i) (V j)) ∧
+              ∀ {N : ℕ} (p q : Fin N → ↥U),
+                Function.Injective (Poincare4D.FiniteDisjointRegularArcFamily.endpoint p q) →
+                  (∀ (i : Fin N),
+                      (Poincare4D.ProperCobordism.top ↑U) (p i) ∈
+                        Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1))) →
+                    (∀ (i : Fin N),
+                        (Poincare4D.ProperCobordism.top ↑U) (q i) ∈
+                          connectedComponentIn (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j (n + 1)))
+                            ((Poincare4D.ProperCobordism.top ↑U) (p i))) →
+                      ∃ γ V,
+                        Poincare4D.ActualOriginalDisjointEndArcs.OriginalRegularArcFamily
+                            {z |
+                              (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}
+                            p q γ ∧
+                          (∀ (i : Fin N),
+                              IsOpen (V i) ∧
+                                γ i '' Set.Icc 0 1 ⊆ V i ∧
+                                  V i ⊆
+                                    {z |
+                                      (Poincare4D.ProperCobordism.top ↑U) z ∈
+                                        interior (Poincare4D.ActualClosedTailCompactRegion.retainedSet R (j n))}) ∧
+                            Pairwise fun i j => Disjoint (V i) (V j)
