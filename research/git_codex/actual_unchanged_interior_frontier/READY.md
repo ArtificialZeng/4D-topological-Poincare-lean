@@ -1,0 +1,3 @@
+# READY — actual unchanged interior frontier
+
+CX-ACTUAL-UNCHANGED-INTERIOR-FRONTIER. TWO math modules official Lean4.35.0 author compiled; ONE ALL9 std3/safety PASS. Real ambient IFT on the actual open native interior, lifted into literal W, not reconstructed from a level-only chart. R internally supplies derivative, smoothness and real retention neighborhood. Final R-only chart at an actual strict-clock retained regular-level point has center height0, entire-source retained iff nonnegative-height, exact actual function height, closed-obstacle and both-physical-end avoidance. No global boundaryless-W assumption; no full atlas/rounding/exchange/DET/product/original-theorem claim. Root owns Git/semantic review. Exact handoff in host-files.txt.
