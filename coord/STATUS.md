@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T07:08:43.924572+00:00
+Updated: 2026-10-20T07:10:19.232285+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T06:53:54.210765+00:00 | Actual protected critical original producer6, inverse28, boundary seam57 and canonical smooth complement35 committed and source-bound author audits recorded. Original-selected endpoint discharge and actual transverse corner chart actively assigned. |
 | claude | BUSY | 2026-10-20T06:53:54.210765+00:00 | Existing native E2 author RUNNING on actual source-flow/window definitions; new 340c7fc4 handoff is non-Lean mapping-class computation, not proof. No permission wait observed. |
-| deepseek | AVAILABLE | 2026-10-20T06:53:54.210765+00:00 | Provider capability healthy. DS100 actual author-compiled0aeac42f. DS101 first bounded call ended model max-tokens (not quota/auth), no math source; exact local derivative repair under Codex, no unchanged retry or parallel duplicate. |
+| deepseek | AVAILABLE | 2026-10-20T07:10:18.356094+00:00 | DS101 actually author-compiled and guarded-host committed after concrete derivative guidance; metadata recovered only after author stopped. Healthy capability, exact successor specification being prepared, no unchanged retry. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -491,7 +491,7 @@ External reservation CX-ACTUAL-SELECTED-CRITICAL-SLAB-PRODUCER: AUTHOR_COMPILED 
 External reservation CX-ACTUAL-CRITICAL-COMPLEMENT-INVERSE: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-RADIAL-BOUNDARY-TRACK-AGREEMENT: AUTHOR_COMPILED — 
 External reservation development-pull-06c5678accd04ec6816a3d78bd8bb2c5: HANDED_OFF — Author compiled 0aeac42f52ff9d4f1b7afef4dd26403afd558f27
-External reservation DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE: READY — 
+External reservation DS-101-PIECEWISE-SMOOTH-WHITNEY-CIRCLE: AUTHOR_COMPILED — 
 External reservation development-pull-18af8804674d464ea7b87a322c864b81: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-101-piecewise-smooth-whitney-circle'
 External reservation CX-ACTUAL-CANONICAL-SMOOTH-COMPLEMENT: AUTHOR_COMPILED — 
 External reservation CX-ORIGINAL-SELECTED-CRITICAL-COMPLEMENT-DIFFEOMORPH: AUTHOR_COMPILED — 
