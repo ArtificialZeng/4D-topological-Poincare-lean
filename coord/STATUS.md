@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T20:06:47.982701+00:00
+Updated: 2026-10-20T20:09:06.934244+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -39,7 +39,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-UPPER-LEVEL-PI1 | codex | IN_PROGRESS | DS112 discharges actual incomingLiteralSC from actual wholeincoming levelSC. Preserve latter premise; joint-negligibility/Whitney/DET/cancellation remain open. |
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
-| CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART | codex | IN_PROGRESS |  |
 | CX-WHOLE-HALFHANDLE-RELATIVE-COLLAPSE | codex | IN_PROGRESS |  |
 | DS-145-ACTUAL-GLUED-HALFHANDLE-HOMOTOPY | deepseek | CLAIMED | Development pull claim development-pull-f30f88e96fe94b86ba7237d57b8ac45b |
 
@@ -743,7 +742,7 @@ External reservation CX-ACTUAL-WHOLE-HALFHANDLE-AMBIENT-FEET: AUTHOR_COMPILED_AL
 External reservation development-pull-9ebbb30e37ea43a6b6e309c1fcfa1222: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-143-actual-finite-halfhandle-adjunction-homeomorph/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-DISJOINT-NATIVE-HALFHANDLE-TARGETS: AUTHOR_COMPILED_ALL51_STD3_TRUE_DISJOINT_PROTECTED_NATIVE_TARGETS — 
 External reservation CX-DS143-ACTUAL-ADJUNCTION-MAP-REPAIR: AUTHOR_COMPILED_ALL22_STD3_MIXED_DEEPSEEK_CODEX_REPAIR — 
-External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: ACTUAL_AGENT_ACK_PRECISE_OPEN_PAIR_SOURCE — 
+External reservation CX-ACTUAL-OPEN-HALFHANDLE-FOOT-PAIR-CHART: AUTHOR_COMPILED_ALL99_STD3_OPEN_NATIVE_FOOT_PAIR — 
 External reservation CX-ORIGINAL-PROTECTED-NATIVE-HALFHANDLE-FAMILY: AUTHOR_COMPILED_SCOPED_STD3 — 
 External reservation DS-144-ACTUAL-TWO-FOOT-GLUING-HOMEOMORPH: AUTHOR_COMPILED_ALL18_STD3_FULL_TWO_FOOT_GLUING — 
 External reservation development-pull-da3b167e4e0f4dd3beed23c202fb918a: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-144-actual-two-foot-gluing-homeomorph/READY_FOR_COMMIT.json'
