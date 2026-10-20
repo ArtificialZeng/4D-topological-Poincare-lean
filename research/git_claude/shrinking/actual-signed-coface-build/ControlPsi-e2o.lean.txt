@@ -1,0 +1,26 @@
+import ActualBoundaryPsiOChart
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the top edge of the outside chart claimed on port `-1`. -/
+theorem control_top_port :
+    oChart s ⟨0, 1⟩ = annulusPage s (CoreFramedTubeBridge.GeneratorAnnulusCut.portSigma true, Circle.exp (kHinv s 0)) := by
+  rw [oChart_top s (by norm_num) (by norm_num)]
+
+/-- CONTROL 2 (must fail): the right side claimed to be the RIGHT kept strip edge. -/
+theorem control_right_edge :
+    oChart s ⟨1 / 4, 3 / 4⟩ = pageChart s ((((3 / 4 : ℝ)) : loopCircle), rightEdge s) := by
+  rw [oChart_right s (by norm_num) (by norm_num)]
+
+/-- CONTROL 3 (must fail): the bottom edge claimed without the sign shift. -/
+theorem control_bot_noshift :
+    oChart s ⟨0, 1 / 2⟩ = annulusPage s (CoreFramedTubeBridge.GeneratorAnnulusCut.portSigma true, Circle.exp (kHinv s 0)) := by
+  rw [oChart_bot s (by norm_num) (by norm_num)]
+
+end Poincare4D.ActualBoundaryPsi
