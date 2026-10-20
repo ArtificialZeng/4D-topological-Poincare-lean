@@ -1582616,6 +1582616,19 @@
       "review": "5d37c8a560ff3204bc0c39da838542d93b8e6c10",
       "owned": 113,
       "original_complete": false
+    },
+    {
+      "at": "2026-10-20T00:14:04.743188+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-74499ea4025d4b298ae622d88ef7a8e4",
+      "reason": "Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56"
+    },
+    {
+      "at": "2026-10-20T00:14:04.743195+00:00",
+      "kind": "author_compiled",
+      "task": "DS-089-PAIRED-DERIVATIVE-EQUIV",
+      "candidate_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+      "record_sha256": "a0d344662f0c052d0ff3e7115d59fba3d88bfb61d8644aaccc5250e1ca121ba1"
     }
   ],
   "milestones": [
@@ -1583540,7 +1583553,7 @@
       "deepseek": 1
     }
   },
-  "updated_at": "2026-10-20T00:12:38.895401+00:00",
+  "updated_at": "2026-10-20T00:14:04.743222+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1594591,7 +1594604,7 @@
     "DS-089-PAIRED-DERIVATIVE-EQUIV": {
       "id": "DS-089-PAIRED-DERIVATIVE-EQUIV",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_EXACT_NONOVERLAPPING_LINEAR_CONSUMER",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1594607,8 +1594620,8 @@
       "obligation_key": "DS089-actual-paired-difference-continuous-linear-equivalence",
       "consumer": "Codex actual transverse sphere local IFT, native writer paused this exact linear block",
       "proof_accepted": false,
-      "updated_at": "2026-10-20T00:08:32.224507+00:00",
-      "next_step": "Development pull claim development-pull-74499ea4025d4b298ae622d88ef7a8e4",
+      "updated_at": "2026-10-20T00:14:04.743192+00:00",
+      "next_step": "Codex's independently owned manifold-chart/IFT consumer (not duplicated in DS-089): at each actual transverse intersection of the two embedded S^2s in the real 4D regular level, instantiate pairedDerivativeEquiv with A = derivative of the first sphere embedding and B = derivative of the second (both injective with literal complementary ranges), then feed the resulting (E x F) =~L[R] G difference-map equivalence to the finite-dimensional inverse function theorem to obtain the local product chart. DS-089 is only the linear-algebra prerequisite; no Whitney/DET/Poincare completion is claimed.",
       "development_dependency_pins": [],
       "history": [
         {
@@ -1594616,11 +1594629,100 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-74499ea4025d4b298ae622d88ef7a8e4",
           "at": "2026-10-20T00:08:32.224508+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56",
+          "at": "2026-10-20T00:14:04.743184+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-20T00:14:04.743193+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-089-PAIRED-DERIVATIVE-EQUIV": {
+          "7fb2b826ff79831b53944af93b6492a691d6ab56": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-089-PAIRED-DERIVATIVE-EQUIV",
+            "candidate_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+            "base_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+            "sources": {
+              "research/git_deepseek/DS-089-paired-derivative-equiv/PairedDerivativeEquiv.lean": "31390021f84e62678f611d491ccb6380a1e467de51a1a1f6543c4ee020b40b3c",
+              "research/git_deepseek/DS-089-paired-derivative-equiv/Audit.lean": "9e5918135bd42359d8467f8deb00a52b2e93c776579007c1dd43fff6370ae511"
+            },
+            "build": {
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/PairedDerivativeEquiv.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/objects/PairedDerivativeEquiv.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv",
+              "exit_code": 0,
+              "finished_at": "2026-10-20T00:13:25.831481+00:00",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/logs/PairedDerivativeEquiv.txt",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "dependency_pins": [],
+            "record_sha256": "a0d344662f0c052d0ff3e7115d59fba3d88bfb61d8644aaccc5250e1ca121ba1",
+            "recorded_at": "2026-10-20T00:14:04.743152+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-089-PAIRED-DERIVATIVE-EQUIV": "7fb2b826ff79831b53944af93b6492a691d6ab56"
+      },
+      "candidate_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+      "base_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+      "host_commit": {
+        "candidate_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+        "base_sha": "a7ff1288c9546bbbb719f6c87daf26d9099fea2a",
+        "sources": {
+          "research/git_deepseek/DS-089-paired-derivative-equiv/PairedDerivativeEquiv.lean": "31390021f84e62678f611d491ccb6380a1e467de51a1a1f6543c4ee020b40b3c",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/Audit.lean": "9e5918135bd42359d8467f8deb00a52b2e93c776579007c1dd43fff6370ae511"
+        },
+        "build": {
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/PairedDerivativeEquiv.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/objects/PairedDerivativeEquiv.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv",
+          "exit_code": 0,
+          "finished_at": "2026-10-20T00:13:25.831481+00:00",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-089-paired-derivative-equiv/logs/PairedDerivativeEquiv.txt",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "next_step": "Codex's independently owned manifold-chart/IFT consumer (not duplicated in DS-089): at each actual transverse intersection of the two embedded S^2s in the real 4D regular level, instantiate pairedDerivativeEquiv with A = derivative of the first sphere embedding and B = derivative of the second (both injective with literal complementary ranges), then feed the resulting (E x F) =~L[R] G difference-map equivalence to the finite-dimensional inverse function theorem to obtain the local product chart. DS-089 is only the linear-algebra prerequisite; no Whitney/DET/Poincare completion is claimed.",
+        "manifest_sha256": "81add8740e658300a0aeda32dbd01be78340e6948498940474ea88145b5b7c79",
+        "committed_files": [
+          "research/git_deepseek/DS-089-paired-derivative-equiv/Audit.lean",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/PairedDerivativeEquiv.lean",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/REPORT.md",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/build.py",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/build/Audit.json",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/build/PairedDerivativeEquiv.json",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/build/SUMMARY.json",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/environment.json",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/logs/Audit.txt",
+          "research/git_deepseek/DS-089-paired-derivative-equiv/logs/PairedDerivativeEquiv.txt"
+        ]
+      }
     },
     "development-pull-74499ea4025d4b298ae622d88ef7a8e4": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-089-PAIRED-DERIVATIVE-EQUIV"
@@ -1594636,7 +1594738,8 @@
       "lease_token": "97ca147045d24d1496e1129f357f2da2",
       "dependency_pins": [],
       "claimed_at": "2026-10-20T00:08:32.224499+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 7fb2b826ff79831b53944af93b6492a691d6ab56",
+      "released_at": "2026-10-20T00:14:04.743172+00:00"
     },
     "CX-HIGH-INDEX-CELL-PI1-PEER": {
       "id": "CX-HIGH-INDEX-CELL-PI1-PEER",
@@ -1594797,6 +1594900,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "c9156e856b511a446c67a4f96efa901abbf1871c8cae0ab2c05b26e31e23389c",
       "updated_at": "2026-10-19T21:41:03.101339+00:00"
+    },
+    "DS089-actual-paired-difference-continuous-linear-equivalence": {
+      "task_id": "DS-089-PAIRED-DERIVATIVE-EQUIV",
+      "candidate_sha": "7fb2b826ff79831b53944af93b6492a691d6ab56",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "a0d344662f0c052d0ff3e7115d59fba3d88bfb61d8644aaccc5250e1ca121ba1",
+      "updated_at": "2026-10-20T00:14:04.743168+00:00"
     }
   },
   "dispatch_context_policy": {
