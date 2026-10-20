@@ -82,6 +82,29 @@ retained. Generic high-index cell inclusion pi1 invariance is separately
 active; this is not construction of an actual common working piece or its
 group. No original theorem or completion percentage claim follows.
 
+## Accepted original globally distinct native Morse realization
+
+The exact18-source/all113-owned chain is now independently accepted: review
+5d37c8a5/handoff6ca34741, semantic15 nonauthor peer +3 nonauthor root. Original
+M/h/p internally produce NEW height-normalized global Morse data, globally
+distinct NATIVE critical values and ALL NEW Morse inputs/families/buffered
+countable literal source/realization on SAME actual W. Actual topological end
+controls are retained; numerical end functions are lawfully translated. Oldg
+inputs are not relabelled as belonging to newg. New families are then refined
+for stage sphere/frame/collar/separation and smooth regular-buffer geometry.
+
+Still missing: index ordering/1-4 elimination, actual controlled working
+pieces and2/3 common-level sphere geometry, transverse/intersection data,
+geometricduals/Whitney/DET/cancellation/proper product. Generic high-cell
+pi1 ddd4ad29 is an author candidate, not construction of such a middle.
+Native relative critical swap and actual transverse-sphere intersection
+lemmas are the two active nonoverlapping Codex hard tasks. External Claude
+continues marked boundary psi; actual UI ACKed the exact Brown locator, no
+permission wait. External DeepSeek DS089 is actually running in its own
+deepseek-4 via existing bounded CLI after NATURAL UTC new-day allowance;
+its exact linear IFT block was handed off by the Codex author, not duplicated.
+No completion percentage or original theorem success is claimed.
+
 ## Preserved baseline and environment
 
 Baseline `611ef5cffea2c42b666ac9d690cf3b0d47e70126` contains 19,208 selected files, including the existing canonical sources, research sources, failed experiments, citations, small verification receipts and dependency patches. Large evidence and all original caches/exports remain at the original root; 2,846 large JSON artifacts have a digest index. No source or history was deleted. No public remote is configured.

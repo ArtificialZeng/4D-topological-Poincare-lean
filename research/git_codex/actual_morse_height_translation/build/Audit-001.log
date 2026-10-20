@@ -1,0 +1,134 @@
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_neighborhoods	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_top	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.normalized_height_bounded_below	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_15	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_8	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.level_add_const	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_13	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.nondegenerate_add_const_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_14	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_9	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_17	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_1	#[propext]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_10	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_7	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_12	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.sublevel_add_const	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_values_injective	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_16	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_11	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_index	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_bottom	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.MorseHeightTranslation.originalMorseDataAddConst._proof_18	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualMorseHeightTranslation	29
+COUNT	29
+@Poincare4D.MorseHeightTranslation.nondegenerate_add_const_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f : M → ℝ},
+  ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+    ∀ (d : ℝ) (x : M),
+      DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} I
+          (fun y => HAdd.hAdd.{0, 0, 0} (f y) d) x ↔
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} I f x
+'Poincare4D.MorseHeightTranslation.nondegenerate_add_const_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens.{0} P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁ →
+                (d : ℝ) →
+                  Poincare4D.CountableMorseSupplier.OriginalMorseData U (fun x => HAdd.hAdd.{0, 0, 0} (g x) d)
+                    (fun x => HAdd.hAdd.{0, 0, 0} (f₀ x) d) fun x => HAdd.hAdd.{0, 0, 0} (f₁ x) d
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_neighborhoods : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ),
+  have D' := Poincare4D.MorseHeightTranslation.originalMorseDataAddConst D d;
+  Eq.{1} D'.neighborhood D.neighborhood ∧
+    Eq.{1} D'.bottom_neighborhood D.bottom_neighborhood ∧
+      Eq.{1} D'.top_neighborhood
+        (Inter.inter.{0} D.top_neighborhood (Set.ofPred.{0} fun z => Membership.mem.{0, 0} U (↑z).1))
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_neighborhoods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_iff : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+      (fun y => HAdd.hAdd.{0, 0, 0} (g y) d) x ↔
+    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g x
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_index : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (_D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ)
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+  Eq.{1}
+    (DifferentialGeometry.Topology.morseIndex.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+      (fun y => HAdd.hAdd.{0, 0, 0} (g y) d) x)
+    (DifferentialGeometry.Topology.morseIndex.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g x)
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_values_injective : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ),
+  Set.InjOn.{0, 0} g
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          g x) →
+    Set.InjOn.{0, 0} (fun x => HAdd.hAdd.{0, 0, 0} (g x) d)
+      (Set.ofPred.{0} fun x =>
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+          (fun y => HAdd.hAdd.{0, 0, 0} (g y) d) x)
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_critical_values_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_bottom : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ) (x : P),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) d) (HAdd.hAdd.{0, 0, 0} (f₀ x) d)
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_top : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (d : ℝ) (x : ↥U),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) d) (HAdd.hAdd.{0, 0, 0} (f₁ x) d)
+'Poincare4D.MorseHeightTranslation.originalMorseDataAddConst_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.MorseHeightTranslation.sublevel_add_const.{u_1} : ∀ {X : Type u_1} (f : X → ℝ) (d a : ℝ),
+  Eq.{u_1 + 1} (Set.ofPred.{u_1} fun x => LE.le.{0} (HAdd.hAdd.{0, 0, 0} (f x) d) a)
+    (Set.ofPred.{u_1} fun x => LE.le.{0} (f x) (HSub.hSub.{0, 0, 0} a d))
+'Poincare4D.MorseHeightTranslation.sublevel_add_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.MorseHeightTranslation.level_add_const.{u_1} : ∀ {X : Type u_1} (f : X → ℝ) (d a : ℝ),
+  Eq.{u_1 + 1} (Set.ofPred.{u_1} fun x => Eq.{1} (HAdd.hAdd.{0, 0, 0} (f x) d) a)
+    (Set.ofPred.{u_1} fun x => Eq.{1} (f x) (HSub.hSub.{0, 0, 0} a d))
+'Poincare4D.MorseHeightTranslation.level_add_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.MorseHeightTranslation.normalized_height_bounded_below.{u_1} : ∀ {X : Type u_1} (f : X → ℝ) (l : ℝ),
+  (∀ (x : X), LT.lt.{0} l (f x)) → ∀ (x : X), LT.lt.{0} (-3) (HAdd.hAdd.{0, 0, 0} (f x) (HSub.hSub.{0, 0, 0} (-2) l))
+'Poincare4D.MorseHeightTranslation.normalized_height_bounded_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

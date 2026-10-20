@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/LocalShiftShape.lean:21:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% (f + fun x => ?m.117) x
+in the target expression
+  (mfderiv% fun y => f y + ε) x = 0 ↔ mfderiv% f x = 0
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+f : M → ℝ
+hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f
+ε : ℝ
+x : M
+⊢ (mfderiv% fun y => f y + ε) x = 0 ↔ mfderiv% f x = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/LocalShiftShape.lean:53:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  hessianAt ?m.153 (fun y => ?f y + ?ε) ?x
+in the target expression
+  IsCriticalPointAt I f x ∧
+      LinearMap.SeparatingLeft
+        (QuadraticMap.associated
+          (chartHessianAt (fun y => (fun y => f y + ε) (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x))) ↔
+    IsCriticalPointAt I f x ∧
+      LinearMap.SeparatingLeft
+        (QuadraticMap.associated (chartHessianAt (fun y => f (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x)))
+
+case inr.inl
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+f g : M → ℝ
+ε : ℝ
+x : M
+hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f
+h : g =ᶠ[𝓝 x] fun y => f y + ε
+⊢ IsCriticalPointAt I f x ∧
+      LinearMap.SeparatingLeft
+        (QuadraticMap.associated
+          (chartHessianAt (fun y => (fun y => f y + ε) (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x))) ↔
+    IsCriticalPointAt I f x ∧
+      LinearMap.SeparatingLeft
+        (QuadraticMap.associated (chartHessianAt (fun y => f (↑(extChartAt I x).symm y)) (↑(extChartAt I x) x)))

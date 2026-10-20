@@ -1,0 +1,191 @@
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_small_shift_avoiding : ∀ {Q : ℝ → Prop},
+  (∀ᶠ (ε : ℝ) in nhds 0, Q ε) → ∀ (v : ℝ) {B : Set ℝ}, B.Finite → ∃ ε, 0 < ε ∧ Q ε ∧ v + ε ∉ B
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_shift_avoiding_finite_with_support : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g p →
+    g p ∈ Set.Ioo a b →
+      ∀ {B : Set ℝ},
+        B.Finite →
+          ∃ g' D' K,
+            IsCompact K ∧
+              K ⊆ g ⁻¹' Set.Ioo a b ∧
+                (∀ x ∈ K, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                  Set.EqOn g' g Kᶜ ∧
+                    DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                Poincare4D.NativeComparisonTransport.nativeModel g x →
+                              DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel
+                                  g' x =
+                                DifferentialGeometry.Topology.morseIndex
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                              DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                x ≠ p → g' x = g x) ∧
+                            g' p ∉ B ∧
+                              D'.neighborhood = D₀.neighborhood ∧
+                                D'.bottom_neighborhood = D₀.bottom_neighborhood \ K ∧
+                                  D'.top_neighborhood = D₀.top_neighborhood \ K
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_shift_avoiding_finite : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g p →
+    g p ∈ Set.Ioo a b →
+      ∀ {B : Set ℝ},
+        B.Finite →
+          ∃ g' D',
+            DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                      g' x ↔
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                      Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g x →
+                      DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g' x =
+                        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g x →
+                        x ≠ p → g' x = g x) ∧
+                    g' p ∉ B ∧ D'.neighborhood = D₀.neighborhood
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finset_critical_value_separation_with_support : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ} (s : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  (∀ x ∈ s,
+      g x ∈ Set.Ioo a b ∧
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x) →
+    ∃ g' D' K,
+      IsCompact K ∧
+        K ⊆ g ⁻¹' Set.Ioo a b ∧
+          (∀ x ∈ K, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+            Set.EqOn g' g Kᶜ ∧
+              DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                    DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g x →
+                        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g' x =
+                          DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g
+                            x) ∧
+                    Set.InjOn g' ↑s ∧
+                      D'.neighborhood = D₀.neighborhood ∧
+                        D'.bottom_neighborhood = D₀.bottom_neighborhood \ K ∧
+                          D'.top_neighborhood = D₀.top_neighborhood \ K
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finite_critical_value_separation_with_support : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  a < b →
+    Poincare4D.CountableMorseSupplier.RegularAt a →
+      Poincare4D.CountableMorseSupplier.RegularAt b →
+        ∃ g' D' K,
+          IsCompact K ∧
+            K ⊆ g ⁻¹' Set.Ioo a b ∧
+              (∀ x ∈ K, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                Set.EqOn g' g Kᶜ ∧
+                  DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                        DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              Poincare4D.NativeComparisonTransport.nativeModel g x →
+                            DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g'
+                                x =
+                              DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel
+                                g x) ∧
+                        Set.InjOn g'
+                            {x |
+                              g x ∈ Set.Ioo a b ∧
+                                DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x} ∧
+                          Set.InjOn g'
+                              {x |
+                                g' x ∈ Set.Ioo a b ∧
+                                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                                    Poincare4D.NativeComparisonTransport.nativeModel g' x} ∧
+                            Poincare4D.CountableMorseSupplier.RegularAt a ∧
+                              Poincare4D.CountableMorseSupplier.RegularAt b ∧
+                                (∀ (x : P), g' ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) ∧
+                                  (∀ (x : ↥U), g' ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) ∧
+                                    D'.neighborhood = D₀.neighborhood ∧
+                                      D'.bottom_neighborhood = D₀.bottom_neighborhood \ K ∧
+                                        D'.top_neighborhood = D₀.top_neighborhood \ K
+@Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finite_critical_value_separation : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {a b : ℝ} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁),
+  a < b →
+    Poincare4D.CountableMorseSupplier.RegularAt a →
+      Poincare4D.CountableMorseSupplier.RegularAt b →
+        ∃ g' D',
+          DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    g' x ↔
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                    g x) ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                      g x →
+                    DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g' x =
+                      DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                Set.InjOn g'
+                    {x |
+                      g x ∈ Set.Ioo a b ∧
+                        DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g x} ∧
+                  Set.InjOn g'
+                      {x |
+                        g' x ∈ Set.Ioo a b ∧
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x} ∧
+                    Poincare4D.CountableMorseSupplier.RegularAt a ∧
+                      Poincare4D.CountableMorseSupplier.RegularAt b ∧
+                        (∀ (x : P), g' ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) ∧
+                          (∀ (x : ↥U), g' ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) ∧
+                            D'.neighborhood = D₀.neighborhood
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_small_shift_avoiding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_shift_avoiding_finite_with_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_shift_avoiding_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finset_critical_value_separation_with_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finite_critical_value_separation_with_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteCriticalValueSeparation.exists_actual_finite_critical_value_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

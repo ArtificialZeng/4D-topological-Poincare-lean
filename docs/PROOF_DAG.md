@@ -93,6 +93,29 @@ the former. These are not index ordering, a common cancellation working-piece
 or a way to transport through critical values. Accepted scope remains local
 geometry; corrected DET and actual handle cancellation/product are missing.
 
+### Accepted original globally distinct native Morse realization
+
+The exact18-source/all113-owned chain is now independently accepted: review
+5d37c8a5/handoff6ca34741, semantic15 nonauthor peer +3 nonauthor root. Original
+M/h/p internally produce NEW height-normalized global Morse data, globally
+distinct NATIVE critical values and ALL NEW Morse inputs/families/buffered
+countable literal source/realization on SAME actual W. Actual topological end
+controls are retained; numerical end functions are lawfully translated. Oldg
+inputs are not relabelled as belonging to newg. New families are then refined
+for stage sphere/frame/collar/separation and smooth regular-buffer geometry.
+
+Still missing: index ordering/1-4 elimination, actual controlled working
+pieces and2/3 common-level sphere geometry, transverse/intersection data,
+geometricduals/Whitney/DET/cancellation/proper product. Generic high-cell
+pi1 ddd4ad29 is an author candidate, not construction of such a middle.
+Native relative critical swap and actual transverse-sphere intersection
+lemmas are the two active nonoverlapping Codex hard tasks. External Claude
+continues marked boundary psi; actual UI ACKed the exact Brown locator, no
+permission wait. External DeepSeek DS089 is actually running in its own
+deepseek-4 via existing bounded CLI after NATURAL UTC new-day allowance;
+its exact linear IFT block was handed off by the Codex author, not duplicated.
+No completion percentage or original theorem success is claimed.
+
 ### Proper-route guard
 
 Freedman1982 printed p439 gives a common middle level for the COMPACT warm-up

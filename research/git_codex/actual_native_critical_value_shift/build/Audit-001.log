@@ -1,0 +1,352 @@
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_12	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.exists_arbitrarily_small_nonzero_actual_shift._simp_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_10	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift_neighborhoods	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.morseStrip_of_localShiftShape	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_morse_strip_shift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_8	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.critical_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_9	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.exists_arbitrarily_small_nonzero_actual_shift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.exists_isolating_neighborhood	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.interior_support_avoids_ends	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_5	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_critical_value_shift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_7	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.index_eq	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.index_add_const	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.eventually_exists_local_bump_shift	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.compact_sublevels_of_eqOn_compl_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.critical_add_const_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_11	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.nondegenerate_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.proper_of_eqOn_compl_compact	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift._proof_1	#[propext]
+AUDIT	Poincare4D.ActualNativeCriticalValueShift.hessian_add_const	#[propext, Classical.choice, Quot.sound]
+MODULE	LocalShiftShape	8
+MODULE	LocalBumpShift	1
+MODULE	CompactPerturbation	3
+MODULE	NativeShiftMorseData	15
+MODULE	ActualNativeCriticalValueShift	2
+MODULE	ActualNonzeroShift	2
+COUNT	31
+@Poincare4D.ActualNativeCriticalValueShift.critical_add_const_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f : M → ℝ},
+  ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+    ∀ (ε : ℝ) (x : M),
+      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I (fun y => HAdd.hAdd.{0, 0, 0} (f y) ε) x ↔
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x
+'Poincare4D.ActualNativeCriticalValueShift.critical_add_const_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.hessian_add_const.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} (f : M → ℝ) (ε : ℝ) (x : M),
+  Eq.{u_1 + 1} (DifferentialGeometry.Topology.hessianAt.{u_1, u_2, u_3} I (fun y => HAdd.hAdd.{0, 0, 0} (f y) ε) x)
+    (DifferentialGeometry.Topology.hessianAt.{u_1, u_2, u_3} I f x)
+'Poincare4D.ActualNativeCriticalValueShift.hessian_add_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.critical_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f g : M → ℝ} {ε : ℝ} {x : M},
+  ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+    Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{u_1, u_2, u_3} f g ε x →
+      (DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I g x ↔
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x)
+'Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.critical_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.nondegenerate_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f g : M → ℝ} {ε : ℝ} {x : M},
+  ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+    Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{u_1, u_2, u_3} f g ε x →
+      (DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} I g x ↔
+        DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt.{u_1, u_2, u_3} I f x)
+'Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.nondegenerate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.index_eq.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f g : M → ℝ} {ε : ℝ} {x : M},
+  Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{u_1, u_2, u_3} f g ε x →
+    DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x →
+      Eq.{1} (DifferentialGeometry.Topology.morseIndex.{u_1, u_2, u_3} I g x)
+        (DifferentialGeometry.Topology.morseIndex.{u_1, u_2, u_3} I f x)
+'Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.index_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.morseStrip_of_localShiftShape.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [inst_2 : TopologicalSpace.{u_2} H] [inst_3 : TopologicalSpace.{u_3} M]
+  [inst_4 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} {f g : M → ℝ} {a b ε : ℝ},
+  DifferentialGeometry.Topology.MorseStrip.{u_1, u_2, u_3} I f a b →
+    ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g →
+      DifferentialGeometry.Topology.ModifiedWithin.{u_3} f a b g →
+        (∀ (x : M), Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{u_1, u_2, u_3} f g ε x) →
+          DifferentialGeometry.Topology.MorseStrip.{u_1, u_2, u_3} I g a b
+'Poincare4D.ActualNativeCriticalValueShift.morseStrip_of_localShiftShape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.eventually_exists_local_bump_shift.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [FiniteDimensional.{0, u_1} ℝ E] [inst_3 : TopologicalSpace.{u_2} H]
+  [inst_4 : TopologicalSpace.{u_3} M] [inst_5 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H}
+  [IsManifold.{0, u_1, u_2, u_3} I (↑Top.top.{0}) M] [T2Space.{u_3} M] {f : M → ℝ},
+  ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) f →
+    ∀ (c : PartialDiffeomorph.{0, u_1, u_1, u_2, u_1, u_3, u_1} I (modelWithCornersSelf.{0, u_1} ℝ E) M E ↑Top.top.{0})
+      {p : M} (O : Set.{u_3} M),
+      IsOpen.{u_3} O →
+        Membership.mem.{u_3, u_3} O p →
+          O ⊆ PartialEquiv.source.{u_3, u_1} (PartialDiffeomorph.toPartialEquiv.{0, u_1, u_1, u_2, u_1, u_3, u_1} c) →
+            ∀ {a b : ℝ},
+              (∀ (x : M), Membership.mem.{u_3, u_3} O x → Membership.mem.{0, 0} (Set.Ioo.{0} a b) (f x)) →
+                (∀ (x : M),
+                    Membership.mem.{u_3, u_3} O x →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x → Eq.{u_3 + 1} x p) →
+                  ∀ᶠ (ε : ℝ) in nhds.{0} 0,
+                    ∃ g K,
+                      IsCompact.{u_3} K ∧
+                        K ⊆ O ∧
+                          Set.EqOn.{u_3, 0} g f (compl.{u_3} K) ∧
+                            ContMDiff.{0, u_1, u_2, u_3, 0, 0, 0} I (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g ∧
+                              DifferentialGeometry.Topology.ModifiedWithin.{u_3} f a b g ∧
+                                (∀ (x : M),
+                                    Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{u_1, u_2, u_3} f g ε x) ∧
+                                  Eq.{1} (g p) (HAdd.hAdd.{0, 0, 0} (f p) ε) ∧
+                                    ∀ (x : M),
+                                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x →
+                                        Ne.{u_3 + 1} x p → Eq.{1} (g x) (f x)
+'Poincare4D.ActualNativeCriticalValueShift.eventually_exists_local_bump_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.proper_of_eqOn_compl_compact.{u_1} : ∀ {M : Type u_1}
+  [inst : TopologicalSpace.{u_1} M] {f g : M → ℝ},
+  IsProperMap.{u_1, 0} f →
+    Continuous.{u_1, 0} g →
+      ∀ {K : Set.{u_1} M}, IsCompact.{u_1} K → Set.EqOn.{u_1, 0} g f (compl.{u_1} K) → IsProperMap.{u_1, 0} g
+'Poincare4D.ActualNativeCriticalValueShift.proper_of_eqOn_compl_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.exists_isolating_neighborhood.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] [FiniteDimensional.{0, u_1} ℝ E] [inst_3 : TopologicalSpace.{u_2} H]
+  [inst_4 : TopologicalSpace.{u_3} M] [inst_5 : ChartedSpace.{u_2, u_3} H M] {I : ModelWithCorners.{0, u_1, u_2} ℝ E H}
+  [T2Space.{u_3} M] {f : M → ℝ},
+  (∀ (K : Set.{u_3} M),
+      IsCompact.{u_3} K →
+        Set.Finite.{u_3}
+          (Set.ofPred.{u_3} fun x =>
+            Membership.mem.{u_3, u_3} K x ∧
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x)) →
+    ∀ {p : M} (O : Set.{u_3} M),
+      IsOpen.{u_3} O →
+        Membership.mem.{u_3, u_3} O p →
+          ∃ V,
+            IsOpen.{u_3} V ∧
+              Membership.mem.{u_3, u_3} V p ∧
+                V ⊆ O ∧
+                  ∀ (x : M),
+                    Membership.mem.{u_3, u_3} V x →
+                      DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} I f x → Eq.{u_3 + 1} x p
+'Poincare4D.ActualNativeCriticalValueShift.exists_isolating_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.interior_support_avoids_ends : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens.{0} P}
+  {K : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)},
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+      Membership.mem.{0, 0} K x →
+        ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel x) →
+    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+      Membership.mem.{0, 0}
+          (Union.union.{0} (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)))
+          x →
+        x ∉ K
+'Poincare4D.ActualNativeCriticalValueShift.interior_support_avoids_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift : {P : Type} →
+  [inst : TopologicalSpace.{0} P] →
+    [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] →
+      [T2Space.{0} P] →
+        {U : TopologicalSpace.Opens.{0} P} →
+          {g g' : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁ →
+                  {ε : ℝ} →
+                    {K : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)} →
+                      IsCompact.{0} K →
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            Membership.mem.{0, 0} K x →
+                              ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel x) →
+                          Set.EqOn.{0, 0} g' g (compl.{0} K) →
+                            ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                                (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g' →
+                              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                  Poincare4D.ActualNativeCriticalValueShift.LocalShiftShape.{0, 0, 0} g g' ε x) →
+                                Poincare4D.CountableMorseSupplier.OriginalMorseData U g' f₀ f₁
+'Poincare4D.ActualNativeCriticalValueShift.originalMorseDataOfLocalShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_critical_value_shift : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {k : ℕ} {hk : LE.le.{0} k 5}
+  {c a b : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g
+      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D) →
+    Membership.mem.{0, 0} (Set.Ioo.{0} a b)
+        (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D)) →
+      ∀ᶠ (ε : ℝ) in nhds.{0} 0,
+        ∃ g' D' K,
+          IsCompact.{0} K ∧
+            K ⊆
+                PartialEquiv.target.{0, 0}
+                  (PartialHomeomorph.toPartialEquiv.{0, 0}
+                    (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0}
+                      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.χ.{0, 0} D))) ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                  Membership.mem.{0, 0} K x →
+                    ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel x) ∧
+                Set.EqOn.{0, 0} g' g (compl.{0} K) ∧
+                  Set.EqOn.{0, 0} g' g
+                      (compl.{0}
+                        (PartialEquiv.target.{0, 0}
+                          (PartialHomeomorph.toPartialEquiv.{0, 0}
+                            (OpenPartialHomeomorph.toPartialHomeomorph.{0, 0}
+                              (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.χ.{0, 0} D))))) ∧
+                    DifferentialGeometry.Topology.ModifiedWithin.{0} g a b g' ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x →
+                              Eq.{1}
+                                (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                                (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x)) ∧
+                          Eq.{1} (g' (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D))
+                              (HAdd.hAdd.{0, 0, 0}
+                                (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D))
+                                ε) ∧
+                            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                  Ne.{1} x
+                                      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0}
+                                        D) →
+                                    Eq.{1} (g' x) (g x)) ∧
+                              (∀ (x : P), Eq.{1} (g' ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) ∧
+                                (∀ (x : ↥U), Eq.{1} (g' ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) ∧
+                                  Eq.{1} D'.neighborhood D₀.neighborhood ∧
+                                    Eq.{1} D'.bottom_neighborhood (sdiff.{0} D₀.bottom_neighborhood K) ∧
+                                      Eq.{1} D'.top_neighborhood (sdiff.{0} D₀.top_neighborhood K)
+'Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_critical_value_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_morse_strip_shift : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {k : ℕ} {hk : LE.le.{0} k 5}
+  {c a b : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g
+      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D) →
+    Membership.mem.{0, 0} (Set.Ioo.{0} a b)
+        (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D)) →
+      Poincare4D.CountableMorseSupplier.RegularAt a →
+        Poincare4D.CountableMorseSupplier.RegularAt b →
+          ∀ᶠ (ε : ℝ) in nhds.{0} 0,
+            ∃ g',
+              DifferentialGeometry.Topology.ModifiedWithin.{0} g a b g' ∧
+                DifferentialGeometry.Topology.MorseStrip.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g' a
+                    b ∧
+                  Eq.{1} (g' (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D))
+                      (HAdd.hAdd.{0, 0, 0}
+                        (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D)) ε) ∧
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                        DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                            Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                          DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                              Poincare4D.NativeComparisonTransport.nativeModel g x →
+                            Eq.{1}
+                              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                              (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x)) ∧
+                        (∀ (x : P), Eq.{1} (g' ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) ∧
+                          ∀ (x : ↥U), Eq.{1} (g' ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)
+'Poincare4D.ActualNativeCriticalValueShift.eventually_exists_actual_morse_strip_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualNativeCriticalValueShift.exists_arbitrarily_small_nonzero_actual_shift : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {k : ℕ} {hk : LE.le.{0} k 5}
+  {c a b : ℝ}
+  (D :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 k hk c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel g
+      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D) →
+    Membership.mem.{0, 0} (Set.Ioo.{0} a b)
+        (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D)) →
+      ∀ (η : ℝ),
+        LT.lt.{0} 0 η →
+          ∃ ε,
+            LT.lt.{0} 0 ε ∧
+              LT.lt.{0} ε η ∧
+                ∃ g',
+                  Nonempty.{1} (Poincare4D.CountableMorseSupplier.OriginalMorseData U g' f₀ f₁) ∧
+                    Eq.{1} (g' (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D))
+                        (HAdd.hAdd.{0, 0, 0}
+                          (g (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.p.{0, 0} D)) ε) ∧
+                      Ne.{1} g' g ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                            DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g' x ↔
+                              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                              DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                                  Poincare4D.NativeComparisonTransport.nativeModel g x →
+                                Eq.{1}
+                                  (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g' x)
+                                  (DifferentialGeometry.Topology.morseIndex.{0, 0, 0}
+                                    Poincare4D.NativeComparisonTransport.nativeModel g x)) ∧
+                            (∀ (x : P), Eq.{1} (g' ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) ∧
+                              ∀ (x : ↥U), Eq.{1} (g' ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)
+'Poincare4D.ActualNativeCriticalValueShift.exists_arbitrarily_small_nonzero_actual_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
