@@ -1,0 +1,31 @@
+@Poincare4D.ActualRegularMiddleLevelBoundary.fullLevelHalfspaceChartedSpace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        (U : TopologicalSpace.Opens P) →
+          (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) →
+            ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+              (c : ℝ) →
+                (∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+                    Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          Poincare4D.NativeComparisonTransport.nativeModel g ↑w) →
+                  (∀ (p : P),
+                      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                            (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p) →
+                    (∀ (p : ↥U),
+                        g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+                          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                              (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                              (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p) →
+                      ChartedSpace (EuclideanHalfSpace 4) (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c)
+ChartedSpace.locallyConnectedSpace : ∀ (H : Type u_1) (M : Type u_2) [inst : TopologicalSpace H]
+  [inst_1 : TopologicalSpace M] [ChartedSpace H M] [LocallyConnectedSpace H], LocallyConnectedSpace M
+@IsOpen.locallyConnectedSpace : ∀ {α : Type u_1} [inst : TopologicalSpace α] [LocallyConnectedSpace α] {U : Set α},
+  IsOpen U → LocallyConnectedSpace ↑U
+@IsCompact.of_isClosed_subset : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s t : Set X},
+  IsCompact s → IsClosed t → t ⊆ s → IsCompact t
+@isCompact_iff_compactSpace : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X}, IsCompact s ↔ CompactSpace ↑s
+instLocallyConnectedSpace
