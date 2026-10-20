@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/source/MarkedClosedTubeNormalization.lean:162:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((tubeDomainScale ?r ?hr) ?z).2
+in the target expression
+  (tubeDomainScale r hr) z ∈ {w | ‖↑w.2‖ = r}
+
+case mp
+r : ℝ
+hr : 0 < r
+z : TubeDomain 1
+hz : z ∈ {z | ‖↑z.2‖ = 1}
+⊢ (tubeDomainScale r hr) z ∈ {w | ‖↑w.2‖ = r}
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-133-marked-tube-normalization/source/MarkedClosedTubeNormalization.lean:166:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((tubeDomainScale ?r ?hr).symm ?w).2
+in the target expression
+  (tubeDomainScale r hr).symm w ∈ {z | ‖↑z.2‖ = 1}
+
+case mpr.refine_1
+r : ℝ
+hr : 0 < r
+w : TubeDomain r
+hw : w ∈ {w | ‖↑w.2‖ = r}
+⊢ (tubeDomainScale r hr).symm w ∈ {z | ‖↑z.2‖ = 1}
