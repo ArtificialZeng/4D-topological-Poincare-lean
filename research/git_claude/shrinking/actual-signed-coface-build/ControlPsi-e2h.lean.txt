@@ -1,0 +1,21 @@
+import ActualBoundaryPsiTorusMaps
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi.TorusCore
+open Complex
+
+/-- CONTROL 1 (must fail): the quarter rotation claimed to fix the torus point `π (1/4)` (it moves it to `π (i/4)`). -/
+theorem control_qrot_fixes : qrot false ((1 / 4 : ℝ) : ℂ) = ((1 / 4 : ℝ) : ℂ) := by
+  unfold qrot
+  simp
+
+/-- CONTROL 2 (must fail): a vertical shear with a non-integer net turn (`h x = x / 2`) claimed lattice compatible. -/
+theorem control_half_turn : Compat (vShear (fun x : ℝ => x / 2)) := by
+  intro z m n
+  refine ⟨m, n, ?_⟩
+  unfold vShear
+  simp
+  ring
+
+end Poincare4D.ActualBoundaryPsi.TorusCore
