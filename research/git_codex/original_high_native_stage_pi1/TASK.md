@@ -1,0 +1,7 @@
+# CX-ORIGINAL-HIGH-NATIVE-STAGE-PI1
+
+Owner internal Codex progress_deepseek, new exclusive scope. Prior 34725bedd actual native stage5 is frozen/read-only. Final goal original Type0 M/h/p internally supply SAME Rgood preserving actual frames/buffers, then every genuine intrinsic native critical q of index>=3 has arbitrarily small surrounding literal sublevel LOW->UPPER natural FG.map Bijective, with actual lowerPC explicitly quantified. No hidden selected-cell-index equality.
+
+Index bridge: strengthen exact existing finite chart producer by retaining its real k:=sigNeg(chartHessianAt...) as k=morseIndex in the output. Reuse actual original end families, genuinely rebuild indexed interior family preserving ALL fields/whole end-region avoidance. Convert true five-model index to original native index via already proved original_native_five_index_eq on same data. Do not prove general arbitrary-chart uniqueness unnecessarily, do not alter old reference/API.
+
+Final sameR window and true JointFamily/rounding/comparison internally generated; no input desired flow/map/iso/k-equality. Result only literal same Rgood.function, so no requirement that newly generated chart equals old R.inputs.family chart. No levelSC/WSC substitution/common2/3 piece/Whitney/DET/cancel/Poincare claim. Only new sources official435/allowned std3/safety, no old reference/library rebuild. Source reuse explicitly attributed to existing MorseHandleCharts.lean and JointHandleSeparation.lean proof bodies.

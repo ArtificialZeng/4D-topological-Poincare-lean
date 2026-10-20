@@ -1,0 +1,148 @@
+AUDIT	IndexedFiniteHandleCharts	Poincare4D.OriginalHighNativeStagePi1.exists_indexed_finite_disjoint_handle_charts	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalHighNativeStagePi1	Poincare4D.OriginalHighNativeStagePi1.exists_original_high_native_stage_pi1	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IndexedOriginalJointFamily	Poincare4D.OriginalHighNativeStagePi1.exists_indexed_original_joint_family	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSameOriginalHighStage	Poincare4D.OriginalHighNativeStagePi1.exists_same_original_high_native_stage_pi1	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IndexedFiniteHandleCharts	_private.IndexedFiniteHandleCharts.0.Poincare4D.OriginalHighNativeStagePi1.index_le	true	true	#[propext, Classical.choice, Quot.sound]
+COUNT	5
+@Poincare4D.OriginalHighNativeStagePi1.exists_indexed_finite_disjoint_handle_charts : ∀ {n : ℕ} {H : Type u_1}
+  {X : Type u_2} [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  (I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H) [IsManifold I (↑⊤) X] [T2Space X]
+  {f : X → ℝ},
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+    ∀ (A : Set X),
+      A.Finite →
+        (∀ p ∈ A, I.IsInteriorPoint p) →
+          (∀ p ∈ A, DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I f p) →
+            ∀ (O : Set X),
+              IsOpen O →
+                A ⊆ O →
+                  ∃ k,
+                    ∃ (hk : ∀ (p : ↑A), k p ≤ n),
+                      ∃ D,
+                        (∀ (p : ↑A), k p = DifferentialGeometry.Topology.morseIndex I f ↑p) ∧
+                          (∀ (p : ↑A),
+                              (D p).p = ↑p ∧
+                                0 ∈ (D p).χ.source ∧
+                                  ↑p ∈ (D p).χ.target ∧
+                                    (D p).χ.target ⊆ O ∧
+                                      (∀ x ∈ (D p).χ.target, I.IsInteriorPoint x) ∧
+                                        ∀ y ∈ (D p).χ.source,
+                                          f (↑(D p).χ y) =
+                                            DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (f ↑p)
+                                              y) ∧
+                            Pairwise fun p q => Disjoint (D p).χ.target (D q).χ.target
+@Poincare4D.OriginalHighNativeStagePi1.exists_indexed_original_joint_family : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  [T2Space P] {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} (D₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (a b : ℝ),
+  Poincare4D.CountableMorseSupplier.RegularAt a →
+    Poincare4D.CountableMorseSupplier.RegularAt b →
+      ∃ F,
+        ∀
+          (p :
+            ↑{p |
+                g p ∈ Set.Icc a b ∧
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                    ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g p}),
+          F.interior.k p =
+            DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel g ↑p
+@Poincare4D.OriginalHighNativeStagePi1.exists_same_original_high_native_stage_pi1 : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  Set.InjOn R.function
+      {x |
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+          R.function x} →
+    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x →
+          (∀ (y : P),
+              R.bottom_function y = R.function x →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                    R.bottom_function y) ∧
+            ∀ (y : ↥U),
+              R.top_function y = R.function x →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                    R.top_function y) →
+      ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+            R.function q →
+          3 ≤ DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel R.function q →
+            ∀ (a b : ℝ),
+              R.function q ∈ Set.Ioo a b →
+                ∀ (η : ℝ),
+                  0 < η →
+                    ∃ ℓ r,
+                      ∃ (hℓ : ℓ < R.function q) (hr : R.function q < r),
+                        a < ℓ ∧
+                          r < b ∧
+                            r - ℓ ≤ η ∧
+                              ℓ + r = 2 * R.function q ∧
+                                (PathConnectedSpace (DifferentialGeometry.Topology.Morse.SublevelSpace R.function ℓ) →
+                                  ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace R.function ℓ),
+                                    Function.Bijective
+                                      ⇑(FundamentalGroup.map
+                                          (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x))
+@Poincare4D.OriginalHighNativeStagePi1.exists_original_high_native_stage_pi1 : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : T2Space M] [ChartedSpace Poincare4D.Euclidean4 M] (h : ContinuousMap.HomotopyEquiv M ↑Poincare4D.Sphere4)
+  (p : M),
+  ∃ c,
+    have this := c;
+    ∃ (hc : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) ↑⊤ ↑{p}ᶜ),
+      have this_1 := hc;
+      ∃ U R,
+        Set.InjOn R.function
+            {x |
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                R.function x} ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+              DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                  R.function x →
+                (∀ (y : ↑{p}ᶜ),
+                    R.bottom_function y = R.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R.bottom_function y) ∧
+                  ∀ (y : ↥U),
+                    R.top_function y = R.function x →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R.top_function y) ∧
+            Poincare4D.OriginalSmoothBufferTransport.HasOriginalStageFrames R ∧
+              (∀ (n : ℕ),
+                  Nonempty
+                    (Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U R.function ⋯ (R.inputs.level n)
+                      (R.inputs.buffer n) ⋯)) ∧
+                ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+                      R.function q →
+                    3 ≤
+                        DifferentialGeometry.Topology.morseIndex Poincare4D.NativeComparisonTransport.nativeModel
+                          R.function q →
+                      ∀ (a b : ℝ),
+                        R.function q ∈ Set.Ioo a b →
+                          ∀ (η : ℝ),
+                            0 < η →
+                              ∃ ℓ r,
+                                ∃ (hℓ : ℓ < R.function q) (hr : R.function q < r),
+                                  a < ℓ ∧
+                                    r < b ∧
+                                      r - ℓ ≤ η ∧
+                                        ℓ + r = 2 * R.function q ∧
+                                          (PathConnectedSpace
+                                              (DifferentialGeometry.Topology.Morse.SublevelSpace R.function ℓ) →
+                                            ∀ (x : DifferentialGeometry.Topology.Morse.SublevelSpace R.function ℓ),
+                                              Function.Bijective
+                                                ⇑(FundamentalGroup.map
+                                                    (Poincare4D.ActualNativeStageInclusionPi1.sublevelInclusion ⋯) x))
+'Poincare4D.OriginalHighNativeStagePi1.exists_indexed_finite_disjoint_handle_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalHighNativeStagePi1.exists_indexed_original_joint_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalHighNativeStagePi1.exists_same_original_high_native_stage_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalHighNativeStagePi1.exists_original_high_native_stage_pi1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

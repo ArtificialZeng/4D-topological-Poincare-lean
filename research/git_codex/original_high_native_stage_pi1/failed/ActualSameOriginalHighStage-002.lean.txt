@@ -1,0 +1,67 @@
+import IndexedOriginalJointFamily
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff Classical ContinuousMap
+
+namespace Poincare4D.OriginalHighNativeStagePi1
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open ProperCobordism ProperJointHandles NativeComparisonTransport CountableMorseSupplier
+open OriginalCountableMorseDecomposition SameOriginalSingletonDynamics
+open ActualNativeStageInclusionPi1 AllStrataCommonCut
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P}
+
+/-- All window/family/rounding/comparison/index-transfer data are internally
+produced. Only intrinsic native index>=3 is assumed, never a selected-chart
+index certificate. The result is a LITERAL symmetric original sublevel map. -/
+theorem exists_same_original_high_native_stage_pi1 (R : OriginalRealization U)
+    (hinj : InjOn R.function {x|IsCriticalPointAt nativeModel R.function x})
+    (hphysical : ∀x,IsCriticalPointAt nativeModel R.function x→
+      (∀y:P,R.bottom_function y=R.function x→
+        ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R.bottom_function y) ∧
+      (∀y:U,R.top_function y=R.function x→
+        ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R.top_function y))
+    (q : CappedCylinder (U:Set P)) (hq : IsCriticalPointAt nativeModel R.function q)
+    (hk : 3≤morseIndex nativeModel R.function q)
+    (a b : ℝ) (hqab : R.function q∈Ioo a b) (η : ℝ) (hη : 0<η) :
+    ∃ε:ℝ,∃hε:0<ε,ε≤η ∧
+      Icc (R.function q-ε) (R.function q+ε)⊆Ioo a b ∧
+      ∀hPC:PathConnectedSpace (SublevelSpace R.function (R.function q-ε)),
+        ∀x:SublevelSpace R.function (R.function q-ε),
+          Bijective (FundamentalGroup.map
+            (sublevelInclusion (g:=R.function)
+              (show R.function q-ε≤R.function q+ε by linarith [hε])) x) := by
+  obtain ⟨S⟩:=exists_same_original_critical_window R hinj q hq (hphysical q hq) hqab
+  obtain ⟨F,hindex⟩:=exists_indexed_original_joint_family R.data S.lower S.upper
+    S.lower_regular S.upper_regular
+  let p:{x:CappedCylinder (U:Set P)|R.function x∈Icc S.lower S.upper ∧
+      IsCriticalPointAt nativeModel R.function x}:=
+    ⟨q,Ioo_subset_Icc_self S.point_in_window,hq⟩
+  have hkp:3≤F.interior.k p:=by rw [hindex p];exact hk
+  let c:=R.function q
+  let η₀:ℝ:=min η (min (c-a) (b-c))
+  have hη₀:0<η₀:=lt_min hη (lt_min (sub_pos.mpr hqab.1) (sub_pos.mpr hqab.2))
+  have hηη:η₀≤η:=min_le_left _ _
+  have hηa:η₀≤c-a:=(min_le_right _ _).trans (min_le_left _ _)
+  have hηb:η₀≤b-c:=(min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨ρ,_hρ,hρη,A,hstage⟩:=exists_actual_native_stage_inclusion_pi1
+    R.data F p S.point_in_window S.only_critical S.bottom_regular S.top_regular hkp η₀ hη₀
+  let ε:ℝ:=A.b/4
+  have hε:0<ε:=div_pos A.positive (by norm_num)
+  have hεη:ε≤η:=by have hb:=A.small;dsimp [ε];linarith
+  have hεa:ε<c-a:=by have hb:=A.small;dsimp [ε];linarith [A.positive]
+  have hεb:ε<b-c:=by have hb:=A.small;dsimp [ε];linarith [A.positive]
+  refine ⟨ε,hε,hεη,?_,?_⟩
+  · intro t ht
+    constructor <;> linarith [ht.1,ht.2]
+  · dsimp only [actualStageInclusion,CutFamily.lowerSet] at hstage
+    simp_rw [A.cut_eq] at hstage
+    exact hstage
+
+end Poincare4D.OriginalHighNativeStagePi1
