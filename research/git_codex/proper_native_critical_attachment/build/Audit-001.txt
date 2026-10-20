@@ -1,0 +1,140 @@
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height._simp_1_3	#[propext]
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height._simp_1_1	#[propext]
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperRegularNormalizedFamily	Poincare4D.ProperNativeCriticalAttachment.exists_proper_full_regular_normalized_family	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperUpperTransport	Poincare4D.ProperNativeCriticalAttachment.exists_proper_joint_upper_transport_fixing_deep	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height._simp_1_2	#[propext]
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.normalizedFamily_compact_strip_of_proper	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperNormalizedStrip	Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height._simp_1_4	#[propext]
+AUDIT	ProperSpatialFamilyField	Poincare4D.ProperNativeCriticalAttachment.exists_proper_spatial_family_field	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperRelativeAllCellAttachment	Poincare4D.ProperNativeCriticalAttachment.exists_proper_relative_all_cell_attachment	#[propext, Classical.choice, Quot.sound]
+AUDIT	ProperDeepSuspension	Poincare4D.ProperNativeCriticalAttachment.exists_proper_deep_suspension	#[propext, Classical.choice, Quot.sound]
+COUNT	11
+@Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height.{u_1} : ∀ {X : Type u_1}
+  [inst : TopologicalSpace.{u_1} X] (g : X → ℝ), IsProperMap.{u_1, 0} g → SigmaCompactSpace.{u_1} X
+'Poincare4D.ProperNativeCriticalAttachment.sigmaCompactSpace_of_proper_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ProperNativeCriticalAttachment.normalizedFamily_compact_strip_of_proper : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P] [T2Space.{0} P]
+  {U : TopologicalSpace.Opens.{0} P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v c η : ℝ} {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N}
+  (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c η),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    IsProperMap.{0, 0} g →
+      IsCompact.{0}
+        (Set.ofPred.{0} fun z =>
+          LE.le.{0} (abs.{0} (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A z))
+              (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} A.b 200)) ∧
+            Membership.mem.{0, 0} (Set.Icc.{0} 0 1) z.2)
+'Poincare4D.ProperNativeCriticalAttachment.normalizedFamily_compact_strip_of_proper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ProperNativeCriticalAttachment.exists_proper_relative_all_cell_attachment : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P]
+  [inst_3 : T2Space.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set.{0} ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)}
+  (F : Poincare4D.ProperJointHandles.JointFamily.{0} U g f₀ f₁ u v N),
+  Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+    ∀ (c : ℝ),
+      Membership.mem.{0, 0} (Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F) c →
+        ∀ (η : ℝ),
+          LT.lt.{0} 0 η →
+            ∀
+              (hg :
+                ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel
+                  (modelWithCornersSelf.{0, 0} ℝ ℝ) (↑Top.top.{0}) g),
+              IsProperMap.{0, 0} g →
+                (∀ (x : P), Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) (f₀ x)) →
+                  (∀ (x : ↥U), Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) (f₁ x)) →
+                    ∃ ρ,
+                      LT.lt.{0} 0 ρ ∧
+                        LE.le.{0} ρ η ∧
+                          ∃ A E e,
+                            (∀ (x : ↑(Union.union.{0} A.cut.lowerSet (Set.range.{0, 1} A.cut.allCellMap))),
+                                Eq.{1} (↑(e x))
+                                  (E
+                                    ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph A)
+                                        x))) ∧
+                              (∀ (x : ↑(Union.union.{0} A.cut.lowerSet (Set.range.{0, 1} A.cut.allCellMap))),
+                                  LE.le.{0} (g ↑x) (HSub.hSub.{0, 0, 0} c A.b) → Eq.{1} ↑(e x) ↑x) ∧
+                                (∀
+                                    (y :
+                                      ↑(Set.ofPred.{0} fun x =>
+                                          LE.le.{0} (g x) (HAdd.hAdd.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} A.b 4)))),
+                                    LE.le.{0} (g ↑y) (HSub.hSub.{0, 0, 0} c A.b) →
+                                      Eq.{1} ↑((Homeomorph.symm.{0, 0} e) y) ↑y) ∧
+                                  (∀ (x : ↑(Union.union.{0} A.cut.lowerSet (Set.range.{0, 1} A.cut.allCellMap))),
+                                      (Membership.mem.{0, 0}
+                                            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U)) ↑(e x) ↔
+                                          Membership.mem.{0, 0}
+                                            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U)) ↑x) ∧
+                                        (Membership.mem.{0, 0}
+                                            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)) ↑(e x) ↔
+                                          Membership.mem.{0, 0}
+                                            (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)) ↑x)) ∧
+                                    (∀
+                                        (y :
+                                          ↑(Set.ofPred.{0} fun x =>
+                                              LE.le.{0} (g x) (HAdd.hAdd.{0, 0, 0} c (HDiv.hDiv.{0, 0, 0} A.b 4)))),
+                                        (Membership.mem.{0, 0}
+                                              (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                              ↑((Homeomorph.symm.{0, 0} e) y) ↔
+                                            Membership.mem.{0, 0}
+                                              (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U)) ↑y) ∧
+                                          (Membership.mem.{0, 0}
+                                              (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                              ↑((Homeomorph.symm.{0, 0} e) y) ↔
+                                            Membership.mem.{0, 0}
+                                              (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U)) ↑y)) ∧
+                                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U)),
+                                          LE.le.{0} (g x) (HSub.hSub.{0, 0, 0} c A.b) →
+                                            Eq.{1} (E x) x ∧ Eq.{1} ((Homeomorph.symm.{0, 0} E) x) x) ∧
+                                        ∃ a,
+                                          (∀ (z : A.cut.adjunction), Eq.{1} ↑(a z) ↑(e ((A.cut.unionHomeomorph ⋯) z))) ∧
+                                            (∀ (x : ↑A.cut.lowerSet),
+                                                Eq.{1} ↑(a (A.cut.lowerCopy x)) ↑(e (Subtype.mk.{1} ↑x ⋯))) ∧
+                                              (∀ (x : ↑A.cut.lowerSet),
+                                                  LE.le.{0} (g ↑x) (HSub.hSub.{0, 0, 0} c A.b) →
+                                                    Eq.{1} ↑(a (A.cut.lowerCopy x)) ↑x) ∧
+                                                (∀ (q : A.cut.cells),
+                                                    Eq.{1} ↑(a (A.cut.cellCopy q))
+                                                      ↑(e (Subtype.mk.{1} (A.cut.allCellMap q) ⋯))) ∧
+                                                  ∀ (z : A.cut.adjunction),
+                                                    (Membership.mem.{0, 0}
+                                                          (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                                          ↑(a z) ↔
+                                                        (∃ x,
+                                                            Membership.mem.{0, 0}
+                                                                (Set.range.{0, 1}
+                                                                  ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                                                ↑x ∧
+                                                              Eq.{1} z (A.cut.lowerCopy x)) ∨
+                                                          ∃ q,
+                                                            Membership.mem.{0, 0}
+                                                                (Set.range.{0, 1}
+                                                                  ⇑(Poincare4D.ProperCobordism.bottom.{0} ↑U))
+                                                                (A.cut.allCellMap q) ∧
+                                                              Eq.{1} z (A.cut.cellCopy q)) ∧
+                                                      (Membership.mem.{0, 0}
+                                                          (Set.range.{0, 1} ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                                          ↑(a z) ↔
+                                                        (∃ x,
+                                                            Membership.mem.{0, 0}
+                                                                (Set.range.{0, 1}
+                                                                  ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                                                ↑x ∧
+                                                              Eq.{1} z (A.cut.lowerCopy x)) ∨
+                                                          ∃ q,
+                                                            Membership.mem.{0, 0}
+                                                                (Set.range.{0, 1}
+                                                                  ⇑(Poincare4D.ProperCobordism.top.{0} ↑U))
+                                                                (A.cut.allCellMap q) ∧
+                                                              Eq.{1} z (A.cut.cellCopy q))
+'Poincare4D.ProperNativeCriticalAttachment.exists_proper_relative_all_cell_attachment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
