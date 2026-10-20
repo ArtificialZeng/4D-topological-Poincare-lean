@@ -1,0 +1,39 @@
+AUDIT	Poincare4D.OriginalRetainedFrontierFinite.original_full_level_locallyConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_compact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_locallyConnected	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_finite_components	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	OriginalRetainedFrontierFinite	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.OriginalRetainedFrontierFinite.original_full_level_locallyConnected : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  LocallyConnectedSpace (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U R.function (R.inputs.level n))
+@Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_compact : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  CompactSpace { q // ↑q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n }
+@Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_locallyConnected : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  LocallyConnectedSpace { q // ↑q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n }
+@Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_finite_components : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : T2Space P]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n : ℕ),
+  Finite (ConnectedComponents { q // ↑q ∈ Poincare4D.ActualClosedTailCompactRegion.retainedSet R n })
+'Poincare4D.OriginalRetainedFrontierFinite.original_full_level_locallyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_locallyConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.OriginalRetainedFrontierFinite.original_retained_frontier_finite_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
