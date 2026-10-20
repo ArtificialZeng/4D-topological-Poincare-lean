@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:58:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.22 = ?m.22
+with the goal
+  ↑(bottomHalf U h e (z, 0)) = ↑((bottom ↑U) (h z))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.22.2 = ?m.22.2 → ?m.22 = ?m.22
+
+P : Type u_1
+K : Type u_2
+inst✝¹ : TopologicalSpace P
+inst✝ : TopologicalSpace K
+U : Opens P
+h : K → P
+e : ↑unitInterval
+z : K
+⊢ ↑(bottomHalf U h e (z, 0)) = ↑((bottom ↑U) (h z))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:66:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.23 = ?m.23
+with the goal
+  ↑(topHalf U h e (z, 0)) = ↑((top ↑U) (h z))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.23.2 = ?m.23.2 → ?m.23 = ?m.23
+
+P : Type u_1
+K : Type u_2
+inst✝¹ : TopologicalSpace P
+inst✝ : TopologicalSpace K
+U : Opens P
+h : K → ↥U
+e : ↑unitInterval
+z : K
+⊢ ↑(topHalf U h e (z, 0)) = ↑((top ↑U) (h z))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:71:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactEndCollar.bottomHalf_time_recovery`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:78:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactEndCollar.topHalf_time_recovery`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:96:20: error: Type mismatch: After simplification, term
+  Eq.symm (bottomHalf_zero U h e q.1)
+ has type
+  (bottom ↑U) (h q.1) = bottomHalf U h e (q.1, 0)
+but is expected to have type
+  (bottom ↑U) (h q.1) = bottomHalf U h e q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:109:20: error: Type mismatch: After simplification, term
+  Eq.symm (topHalf_zero U h e q.1)
+ has type
+  (top ↑U) (h q.1) = topHalf U h e (q.1, 0)
+but is expected to have type
+  (top ↑U) (h q.1) = topHalf U h e q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:111:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactEndCollar.bottomHalf_not_top`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_end_collar/LiteralCompactEndCollar.lean:119:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactEndCollar.topHalf_not_bottom`:
+  [TopologicalSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -1,0 +1,7 @@
+# CX-ACTUAL-COMPACT-END-COLLAR
+
+Exclusive scope; no Git/index/Engine/old-source or dependency rebuilds. SAME original R and arbitrary CompactSpace parameter K, actual continuous h:K→P(bottom) or h:K→U(top). Internally construct one positive epsilon≤1/2 and literal native lifts of ALL K×unitInterval into the original W and original bottom/top product-germ neighborhood. Native times epsilon*s / 1−epsilon*s, s0 fixed original boundary whole map, actual original g=f_end(hz)+epsilon*s on BOTH ends. Output native base/time recovery, exact boundary iff, avoidance of opposite end, and genuine whole closed embedding conditional on IsClosedEmbedding h. No band, epsilon, collar, desired-map, smooth-lift or crossing input.
+
+Reuse public bottomHalf/topHalf and their embedding proofs from CappedHalfHandles; the compact uniform-time selection proof is private there, so supply the necessary local variant here and internally discharge its neighborhood inputs from R.data. Original model I4.prod(𝓡∂1) is already inherited on W by CappedBoundary; do not rebuild/replace it. Native joint C∞ collar compatibility is a SEPARATE unproved obligation unless actually constructed, never an implicit premise or trace claim. No full relative(5,4)1handle, exchange/pi0 injection/Whitney/DET/product.
+
+Changed math only official435, then automatic all-owned standard3/safety Audit and exact source/environment/log/object-bound freeze.
