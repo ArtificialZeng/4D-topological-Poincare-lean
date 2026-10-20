@@ -1,0 +1,26 @@
+import ActualBoundaryPsiPasteK
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open DifferentialGeometry.Topology
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the positive-sign Hopf region claimed to start on port `-1`. -/
+theorem control_hReg_top :
+    hRegFalse.f ⟨0, 0⟩ = annulusPage false (CoreFramedTubeBridge.GeneratorAnnulusCut.portSigma true,
+      Circle.exp (kHinv false 0)) := by
+  rw [hRegFalse.top (by norm_num) (by norm_num)]
+
+/-- CONTROL 2 (must fail): the right side of the kept chart claimed to be the RIGHT kept strip edge. -/
+theorem control_gK_right (h : HRegion s) :
+    gK s h ⟨1 / 4, 1 / 4⟩ = pageChart s ((((1 / 4 : ℝ)) : loopCircle), rightEdge s) := by
+  rw [gK_right s h (by norm_num) (by norm_num)]
+
+/-- CONTROL 3 (must fail): the kept chart claimed to cover the whole page, open strip included. -/
+theorem control_gK_univ (h : HRegion s) : gK s h '' Kpage = Set.univ := by
+  rw [image_gK s h]
+
+end Poincare4D.ActualBoundaryPsi
