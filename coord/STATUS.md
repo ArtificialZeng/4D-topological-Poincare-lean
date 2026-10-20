@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T06:25:29.185529+00:00
+Updated: 2026-10-20T06:27:38.377581+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T06:05:17.514005+00:00 | Whole-annulus field59 and actual safe slab48 compiled; bounded delta review PASS23459a042. Genuine no-entry author active in isolated scope. |
 | claude | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual pants homeomorphism9060e28 with receipt59; existing native session RUNNING on E2, no permission prompt. |
-| deepseek | BUSY | 2026-10-20T06:05:17.514005+00:00 | Actual DS098 compiled+host e8b72364; DS099 source-bound successor really running in existing isolated CLI. No repeat-review wait or quota/auth error. |
+| deepseek | AVAILABLE | 2026-10-20T06:27:37.572143+00:00 | Provider capability healthy; no live previous DS099 process/claim. Runtime activity is tracked by the exact pull lease/monitor, not by this capability gate. Root BUSY observation incorrectly blocked DS100 claim and is corrected. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
